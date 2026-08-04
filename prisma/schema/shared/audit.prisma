@@ -1,0 +1,101 @@
+enum AuditAction {
+  CREATE
+  UPDATE
+  DELETE
+  LOGIN
+  LOGOUT
+  EXPORT
+  APPROVE
+  REJECT
+  VIEW
+}
+
+enum NotificationChannel {
+  EMAIL
+  SMS
+  WHATSAPP
+  PUSH
+  IN_APP
+}
+
+/// Append-only. Never soft-delete or mutate rows here — that defeats the
+/// point of an audit trail. If you need to "undo" something, write a new
+/// row describing the correction, don't touch the old one.
+model AuditLog {
+  id       String @id @default(cuid())
+  tenantId String
+  tenant   Tenant @relation(fields: [tenantId], references: [id])
+
+  actorUserId String?
+  actorUser   User?   @relation(fields: [actorUserId], references: [id])
+
+  action     AuditAction
+  entityType String
+  entityId   String?
+  summary    String?
+  before     Json?
+  after      Json?
+  ipAddress  String?
+  userAgent  String?
+
+  createdAt DateTime @default(now())
+
+  // Range/lookup queries: "show me everything that happened to this
+  // record" and "show me this tenant's activity in a time window" are the
+  // two access patterns that matter for an audit log.
+  @@index([tenantId, entityType, entityId])
+  @@index([tenantId, action, createdAt])
+  @@index([tenantId, createdAt])
+  @@index([tenantId, actorUserId, createdAt])
+}
+
+model Notification {
+  id       String @id @default(cuid())
+  tenantId String
+  tenant   Tenant @relation(fields: [tenantId], references: [id])
+
+  userId String?
+  user   User?   @relation(fields: [userId], references: [id])
+
+  channel  NotificationChannel
+  title    String
+  body     String
+  isRead   Boolean             @default(false)
+  sentAt   DateTime?
+  metadata Json?
+
+  createdAt DateTime @default(now())
+
+  // Primary access pattern: a user's unread notifications, newest first.
+  @@index([tenantId, userId, isRead, createdAt])
+}
+
+model FileAttachment {
+  id       String @id @default(cuid())
+  tenantId String
+  tenant   Tenant @relation(fields: [tenantId], references: [id])
+
+  fileName     String
+  originalName String
+  mimeType     String
+  sizeBytes    Int
+  url          String
+  storageKey   String?
+
+  // Polymorphic attach target (e.g. entityType="Encounter", entityId=<id>).
+  // No FK here by design — it points at many different models. If a given
+  // domain ends up needing referential integrity on its attachments,
+  // give that domain its own dedicated join table instead of stretching
+  // this one.
+  entityType String?
+  entityId   String?
+
+  uploadedById String?
+  uploadedBy   User?   @relation(fields: [uploadedById], references: [id])
+
+  createdAt DateTime  @default(now())
+  deletedAt DateTime?
+
+  @@index([tenantId, entityType, entityId])
+  @@index([tenantId, uploadedById])
+}

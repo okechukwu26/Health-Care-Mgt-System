@@ -1,0 +1,10 @@
+// Convention: enums live next to the model that owns them (e.g.
+// AppointmentStatus is declared in consultation/appointment.prisma), not
+// centralized here. Prisma has no per-file scoping anyway — everything
+// shares one global namespace once concatenated — so a single giant
+// enums.prisma just becomes a merge-conflict magnet with no real benefit.
+//
+// This file is reserved ONLY for enums that don't have one obvious
+// domain owner and are referenced across multiple unrelated domains.
+// Currently: none. Kept as a placeholder so the convention is documented
+// somewhere a new contributor will actually find it.

@@ -1,0 +1,69 @@
+enum LocationType {
+  HEADQUARTERS
+  REGIONAL_OFFICE
+  HOSPITAL
+  CLINIC
+  SPECIALIST_CENTER
+  DIAGNOSTIC_CENTER
+  LABORATORY
+  PHARMACY
+  WAREHOUSE
+  ADMIN_OFFICE
+  OTHER
+}
+
+model Location {
+  id       String @id @default(cuid())
+  tenantId String
+  tenant   Tenant @relation(fields: [tenantId], references: [id])
+
+  parentLocationId String?
+  parentLocation   Location?  @relation("LocationHierarchy", fields: [parentLocationId], references: [id])
+  childLocations   Location[] @relation("LocationHierarchy")
+
+  code          String
+  name          String
+  type          LocationType
+  isOperational Boolean      @default(true)
+
+  country       String
+  stateProvince String?
+  city          String?
+  addressLine1  String?
+  addressLine2  String?
+  postalCode    String?
+  timezone      String  @default("UTC")
+  latitude      Float?
+  longitude     Float?
+
+  phone String?
+  email String?
+
+  departments      Department[]
+  staffProfiles    StaffProfile[]
+  staffAssignments StaffAssignment[]
+  userRoleScopes   UserRole[]
+  primaryUsers     User[]
+  wards            Ward[]
+
+  appointments    Appointment[]
+  encounters      Encounter[]
+  labOrders       LabOrder[]
+  radiologyOrders RadiologyOrder[]
+  dispenseRecords DispenseRecord[]
+
+  invoices       Invoice[]
+  payments       Payment[]
+  inventoryItems InventoryItem[]
+  stockMovements StockMovement[]
+
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+  deletedAt DateTime?
+
+  @@unique([tenantId, code])
+  @@index([tenantId, type])
+  @@index([tenantId, isOperational])
+  @@index([tenantId, country, stateProvince, city])
+  @@index([parentLocationId])
+}

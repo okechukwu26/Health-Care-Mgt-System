@@ -1,0 +1,58 @@
+model Prescription {
+  id             String  @id @default(cuid())
+  tenantId       String
+  encounterId    String
+  prescribedById String?
+
+  tenant       Tenant    @relation(fields: [tenantId], references: [id])
+  encounter    Encounter @relation(fields: [encounterId], references: [id])
+  prescribedBy User?     @relation(fields: [prescribedById], references: [id])
+
+  notes  String?
+  status String  @default("ACTIVE")
+
+  items           PrescriptionItem[]
+  dispenseRecords DispenseRecord[]
+
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+  deletedAt DateTime?
+
+  @@index([tenantId, encounterId])
+  @@index([tenantId, prescribedById])
+  @@index([tenantId, status])
+}
+
+model PrescriptionItem {
+  id             String @id @default(cuid())
+  tenantId       String
+  prescriptionId String
+
+  // Nullable + a cached display name: lets Phase 1 keep working with
+  // free-text entry, while giving Phase 2+ (pharmacy formulary, and
+  // eventually Phase 4 drug-interaction checks) a real FK to build on.
+  // medicationName is a point-in-time cache — don't let it silently
+  // drift from Medication.name if the catalog entry is later renamed;
+  // a historical prescription should keep showing what was actually
+  // prescribed at the time.
+  medicationId   String?
+  medicationName String
+
+  tenant       Tenant       @relation(fields: [tenantId], references: [id])
+  prescription Prescription @relation(fields: [prescriptionId], references: [id])
+  medication   Medication?  @relation(fields: [medicationId], references: [id])
+
+  dosage       String?
+  frequency    String?
+  durationDays Int?
+  instructions String?
+  quantity     Decimal? @db.Decimal(12, 3)
+
+  dispenseItems DispenseItem[]
+
+  createdAt DateTime  @default(now())
+  deletedAt DateTime?
+
+  @@index([tenantId, prescriptionId])
+  @@index([tenantId, medicationId])
+}

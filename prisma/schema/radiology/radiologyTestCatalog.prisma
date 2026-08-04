@@ -1,0 +1,22 @@
+model RadiologyTestCatalog {
+  id       String @id @default(cuid())
+  tenantId String
+  tenant   Tenant @relation(fields: [tenantId], references: [id])
+
+  code        String
+  name        String
+  description String?
+  modality    String? // XRAY, CT, MRI, ULTRASOUND, etc.
+  price       Decimal @default(0) @db.Decimal(12, 2)
+  isActive    Boolean @default(true)
+
+  orderItems RadiologyOrderItem[]
+
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+  deletedAt DateTime?
+
+  @@unique([tenantId, code])
+  @@index([tenantId, isActive])
+  @@index([tenantId, modality])
+}

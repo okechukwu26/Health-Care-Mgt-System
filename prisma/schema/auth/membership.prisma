@@ -1,0 +1,34 @@
+enum MembershipRole {
+  OWNER
+  ADMIN
+  MEMBER
+}
+
+enum MembershipStatus {
+  ACTIVE
+  INVITED
+  SUSPENDED
+}
+
+/// Links a global User to a Tenant. This is what makes "the same email can
+/// belong to two hospitals" possible: User is the identity, Membership is
+/// the (tenant, access-level) pair — a person can have many.
+model Membership {
+  id       String @id @default(cuid())
+  userId   String
+  tenantId String
+
+  user   User   @relation(fields: [userId], references: [id])
+  tenant Tenant @relation(fields: [tenantId], references: [id])
+
+  role   MembershipRole   @default(MEMBER)
+  status MembershipStatus @default(INVITED)
+
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+  deletedAt DateTime?
+
+  @@unique([userId, tenantId])
+  @@index([tenantId, status])
+  @@index([userId])
+}

@@ -1,0 +1,60 @@
+enum Sex {
+  MALE
+  FEMALE
+  INTERSEX
+  UNKNOWN
+}
+
+enum Gender {
+  MALE
+  FEMALE
+  OTHER
+  UNKNOWN
+}
+
+model Patient {
+  id       String @id @default(cuid())
+  tenantId String
+  tenant   Tenant @relation(fields: [tenantId], references: [id])
+
+  medicalRecordNo String
+  firstName       String
+  lastName        String
+  otherNames      String?
+  dateOfBirth     DateTime?
+  sex             Sex       @default(UNKNOWN)
+  gender          Gender    @default(UNKNOWN)
+  maritalStatus   String?
+  bloodGroup      String?
+  genotype        String?
+
+  email         String?
+  phone         String?
+  address       String?
+  country       String?
+  stateProvince String?
+  city          String?
+  postalCode    String?
+
+  nationality String?
+  language    String?
+  religion    String?
+
+  emergencyContacts EmergencyContact[]
+  insurancePolicies InsurancePolicy[]
+  allergies         Allergy[]
+  appointments      Appointment[]
+  encounters        Encounter[]
+  admissions        Admission[]
+  invoices          Invoice[]
+  payments          Payment[]
+
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+  deletedAt DateTime?
+
+  @@unique([tenantId, medicalRecordNo])
+  @@index([tenantId, lastName, firstName])
+  @@index([tenantId, phone])
+  @@index([tenantId, dateOfBirth])
+}

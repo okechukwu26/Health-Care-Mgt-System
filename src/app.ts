@@ -1,0 +1,32 @@
+import express from "express";
+import http from "http";
+import helmet from "helmet";
+import cors from "cors";
+import router from "./routes";
+import { swaggerDocs } from "./util/swagger";
+import { errorHandler } from "./shared/middleware/errorHandler";
+import { registerEventHandlers } from "./shared/kernel/registerEventHandler";
+
+const app = express();
+const server = http.createServer(app);
+app.set("trust proxy", 1);
+app.use(
+  helmet.contentSecurityPolicy({
+    directives: {
+      defaultSrc: ["'self'"],
+      scriptSrc: ["'self'"],
+      imgSrc: ["'self'", "data:"],
+      styleSrc: ["'self'"],
+    },
+  }),
+);
+registerEventHandlers();
+swaggerDocs(app, Number(process.env.PORT || 5005));
+app.use(cors());
+app.use(express.urlencoded({ extended: true }));
+app.use(express.json());
+
+app.use("/api/v1", router);
+app.get("/health", (_req, res) => res.json({ status: "ok" }));
+app.use(errorHandler as unknown as express.ErrorRequestHandler);
+export { server, app };

@@ -1,0 +1,33 @@
+enum AllergySeverity {
+  MILD
+  MODERATE
+  SEVERE
+  LIFE_THREATENING
+}
+
+/// Not present in the original schema. Flagging this as a real gap: any
+/// system that writes prescriptions without a structured allergy list has
+/// no way to warn a clinician "this patient is allergic to penicillin"
+/// before Diagnosis/Prescription gets built out further.
+model Allergy {
+  id        String @id @default(cuid())
+  tenantId  String
+  patientId String
+
+  tenant  Tenant  @relation(fields: [tenantId], references: [id])
+  patient Patient @relation(fields: [patientId], references: [id])
+
+  substance String
+  reaction  String?
+  severity  AllergySeverity @default(MODERATE)
+  notedAt   DateTime        @default(now())
+  isActive  Boolean         @default(true)
+
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+  deletedAt DateTime?
+
+  // Every read of this table in practice is "give me this patient's
+  // active allergies" — usually on the hot path of writing a prescription.
+  @@index([tenantId, patientId, isActive])
+}

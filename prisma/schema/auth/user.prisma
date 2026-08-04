@@ -1,0 +1,93 @@
+enum UserStatus {
+  ACTIVE
+  SUSPENDED
+  DEACTIVATED
+}
+
+/// Global identity — no tenantId. What a person can do at a given tenant
+/// lives on Membership, not here. A person can hold multiple Memberships
+/// (e.g. a locum clinician staffing two unrelated hospitals) under one
+/// email and one set of credentials.
+model User {
+  id String @id @default(cuid())
+
+  primaryLocationId String?
+  primaryLocation   Location? @relation(fields: [primaryLocationId], references: [id])
+
+  firstName    String
+  lastName     String
+  otherNames   String?
+  email        String     @unique
+  phone        String?
+  passwordHash String?
+  status       UserStatus @default(ACTIVE)
+  lastLoginAt  DateTime?
+otp    Otp?
+  memberships  Membership[]
+  staffProfiles StaffProfile[]
+  roles        UserRole[]
+
+  // ── audit / notifications / files ──────────────────────────────────
+  auditLogs     AuditLog[]
+  notifications Notification[]
+  uploadedFiles FileAttachment[]
+
+  // ── clinical "acting as" relations ─────────────────────────────────
+  // NOTE: these still point straight at User, and that's fine — each
+  // target row (Encounter, Prescription, ...) already carries its own
+  // tenantId. What the schema can no longer guarantee on its own is that
+  // this User actually holds a Membership at that row's tenant — that
+  // becomes an application-layer check now, not a DB constraint.
+  appointmentsAsClinician Appointment[]
+  encountersAsClinician   Encounter[]
+  prescriptionsWritten    Prescription[]
+  labOrdersOrdered        LabOrder[]
+  radiologyOrdersOrdered  RadiologyOrder[]
+  admissionsAdmitted      Admission[]      @relation("AdmissionAdmittedBy")
+  admissionsDischarged    Admission[]      @relation("AdmissionDischargedBy")
+  dispenseRecordsHandled  DispenseRecord[]
+
+  // ── inventory / finance actor relations ────────────────────────────
+  stockMovementsCreated StockMovement[]
+  createdInvoices       Invoice[]       @relation("InvoiceCreatedBy")
+  createdPayments       Payment[]       @relation("PaymentCreatedBy")
+   sessions   Session[]
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+  deletedAt DateTime?
+
+  @@index(status)
+  @@index([phone])
+  @@index([primaryLocationId])
+}
+
+model Session {
+  id           String   @id @default(uuid())
+  jti          String   @unique   // was tokenHash — now the JWT's own id claim
+  userId       String
+  tenantId     String
+ currentTokenHash String @db.VarChar(64) @unique 
+  userAgent    String?
+  ipAddress    String?
+
+  createdAt    DateTime @default(now())
+  lastUsedAt   DateTime @default(now())
+  expiresAt    DateTime
+
+  revokedAt    DateTime?
+  revokedReason SessionRevokedReason?
+
+  user         User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, tenantId, revokedAt])
+  @@index([expiresAt])
+
+}
+enum SessionRevokedReason {
+  LOGOUT
+  EVICTED_OLDEST   // kicked out by the "max 2" rule
+  EXPIRED
+  ADMIN_REVOKED
+  PASSWORD_CHANGED 
+  TOKEN_REUSE_DETECTED
+}

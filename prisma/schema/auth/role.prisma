@@ -1,0 +1,40 @@
+model Role {
+  id       String @id @default(cuid())
+  tenantId String
+  tenant   Tenant @relation(fields: [tenantId], references: [id])
+
+  code        String
+  name        String
+  description String?
+  isSystem    Boolean @default(false)
+
+  users       UserRole[]
+  permissions RolePermission[]
+
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+  deletedAt DateTime?
+
+  @@unique([tenantId, code])
+  @@index([tenantId, isSystem])
+}
+
+/// A user's role, optionally scoped to a single location (e.g. "Nurse at
+/// Location A" vs "Nurse everywhere"). locationId = null means tenant-wide.
+model UserRole {
+  id         String  @id @default(cuid())
+  userId     String
+  roleId     String
+  locationId String?
+
+  user     User      @relation(fields: [userId], references: [id])
+  role     Role      @relation(fields: [roleId], references: [id])
+  location Location? @relation(fields: [locationId], references: [id])
+
+  createdAt DateTime @default(now())
+
+  @@unique([userId, roleId, locationId])
+  @@index([userId])
+  @@index([roleId])
+  @@index([locationId])
+}

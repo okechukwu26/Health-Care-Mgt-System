@@ -1,0 +1,22 @@
+model LabTestCatalog {
+  id       String @id @default(cuid())
+  tenantId String
+  tenant   Tenant @relation(fields: [tenantId], references: [id])
+
+  code        String
+  name        String
+  description String?
+  category    String?
+  price       Decimal @default(0) @db.Decimal(12, 2)
+  isActive    Boolean @default(true)
+
+  labItems LabOrderItem[]
+
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+  deletedAt DateTime?
+
+  @@unique([tenantId, code])
+  @@index([tenantId, isActive])
+  @@index([tenantId, category])
+}

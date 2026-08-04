@@ -1,0 +1,52 @@
+model LabOrder {
+  id          String  @id @default(cuid())
+  tenantId    String
+  encounterId String
+  orderedById String?
+  locationId  String
+
+  tenant    Tenant    @relation(fields: [tenantId], references: [id])
+  encounter Encounter @relation(fields: [encounterId], references: [id])
+  orderedBy User?     @relation(fields: [orderedById], references: [id])
+  location  Location  @relation(fields: [locationId], references: [id])
+
+  status String  @default("PENDING")
+  notes  String?
+
+  items LabOrderItem[]
+
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+  deletedAt DateTime?
+
+  @@index([tenantId, encounterId])
+  @@index([tenantId, locationId, status])
+  @@index([tenantId, orderedById])
+}
+
+model LabOrderItem {
+  id               String @id @default(cuid())
+  tenantId         String
+  labOrderId       String
+  labTestCatalogId String
+
+  tenant         Tenant         @relation(fields: [tenantId], references: [id])
+  labOrder       LabOrder       @relation(fields: [labOrderId], references: [id])
+  labTestCatalog LabTestCatalog @relation(fields: [labTestCatalogId], references: [id])
+
+  result         String?
+  resultValue    String?
+  unit           String?
+  referenceRange String?
+  status         String    @default("PENDING")
+  reportedAt     DateTime?
+
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+  deletedAt DateTime?
+
+  // "pending results worklist" for the lab is the dominant query.
+  @@index([tenantId, labOrderId])
+  @@index([tenantId, status])
+  @@index([tenantId, labTestCatalogId])
+}

@@ -1,0 +1,41 @@
+enum InventoryItemType {
+  CONSUMABLE
+  MEDICINE
+  EQUIPMENT
+  ASSET
+  SPARE_PART
+  OTHER
+}
+
+model InventoryItem {
+  id         String  @id @default(cuid())
+  tenantId   String
+  locationId String?
+
+  tenant   Tenant    @relation(fields: [tenantId], references: [id])
+  location Location? @relation(fields: [locationId], references: [id])
+
+  code          String
+  name          String
+  type          InventoryItemType @default(OTHER)
+  description   String?
+  unitOfMeasure String?
+  reorderLevel  Decimal?          @db.Decimal(12, 3)
+  currentStock  Decimal           @default(0) @db.Decimal(12, 3)
+  unitCost      Decimal           @default(0) @db.Decimal(12, 2)
+  isActive      Boolean           @default(true)
+
+  stockMovements StockMovement[]
+  dispenseItems  DispenseItem[]
+
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+  deletedAt DateTime?
+
+  @@unique([tenantId, code])
+  @@index([tenantId, type])
+  @@index([tenantId, locationId])
+  // Low-stock / reorder dashboards filter active items and compare
+  // currentStock to reorderLevel — this index covers the active-item scan.
+  @@index([tenantId, isActive])
+}

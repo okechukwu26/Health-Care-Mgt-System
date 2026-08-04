@@ -1,0 +1,81 @@
+enum SubscriptionStatus {
+  TRIALING
+  ACTIVE
+  PAST_DUE
+  PAUSED
+  CANCELLED
+  EXPIRED
+}
+
+enum BillingInterval {
+  MONTHLY
+  QUARTERLY
+  YEARLY
+  CUSTOM
+}
+
+/// Global catalog — NOT tenant-scoped. Plans are the same across tenants;
+/// individual tenant entitlements come from the Subscription row.
+model SubscriptionPlan {
+  id              String          @id @default(cuid())
+  code            String          @unique // BASIC, PROFESSIONAL, ENTERPRISE
+  name            String
+  description     String?
+  price           Decimal         @default(0) @db.Decimal(12, 2)
+  currency        String          @default("USD")
+  billingInterval BillingInterval @default(MONTHLY)
+
+  maxUsers        Int?
+  maxLocations    Int?
+  maxPatients     Int?
+  storageLimitMb  Int?
+  apiAccess       Boolean @default(false)
+  whiteLabel      Boolean @default(false)
+  prioritySupport Boolean @default(false)
+
+  isActive Boolean @default(true)
+  isCustom Boolean @default(false)
+
+  subscriptions Subscription[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([isActive])
+}
+
+model Subscription {
+  id       String @id @default(cuid())
+  tenantId String
+  planId   String
+
+  tenant Tenant           @relation(fields: [tenantId], references: [id])
+  plan   SubscriptionPlan @relation(fields: [planId], references: [id])
+
+  status          SubscriptionStatus @default(TRIALING)
+  billingInterval BillingInterval    @default(MONTHLY)
+
+  startsAt    DateTime
+  endsAt      DateTime?
+  trialEndsAt DateTime?
+  renewedAt   DateTime?
+  cancelledAt DateTime?
+
+  seatsUsed  Int   @default(0)
+  seatsLimit Int?
+  metadata   Json?
+
+  currentTenant Tenant? @relation("TenantCurrentSubscription")
+
+  invoices Invoice[]
+
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+  deletedAt DateTime?
+
+  // "this tenant's active subscription" is the hot path; status alone
+  // (e.g. sweeping PAST_DUE across all tenants for dunning) is the second.
+  @@index([tenantId, status])
+  @@index([planId])
+  @@index([status, endsAt])
+}

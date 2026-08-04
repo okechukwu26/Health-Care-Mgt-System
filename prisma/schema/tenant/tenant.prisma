@@ -1,0 +1,93 @@
+enum TenantStatus {
+  ACTIVE
+  SUSPENDED
+  PENDING
+  CLOSED
+}
+
+model Tenant {
+  id                     String         @id @default(cuid())
+  name                   String
+  slug                   String         @unique
+  legalName              String?
+  logoUrl                String?
+  email                  String?
+  phone                  String?
+  website                String?
+  status                 TenantStatus   @default(PENDING)
+
+  defaultCurrency        String         @default("USD")
+  defaultTimezone        String         @default("UTC")
+  defaultLocale          String         @default("en")
+
+  currentSubscriptionId  String?        @unique
+  currentSubscription    Subscription?  @relation("TenantCurrentSubscription", fields: [currentSubscriptionId], references: [id])
+
+  // ── tenant ──────────────────────────────────────────────────────────
+  subscriptions          Subscription[]
+  settings               TenantSetting[]
+
+  // ── auth ────────────────────────────────────────────────────────────
+  memberships             Membership[]
+  roles                   Role[]
+
+  // ── organization ────────────────────────────────────────────────────
+  locations              Location[]
+  departments            Department[]
+  staffProfiles          StaffProfile[]
+  staffAssignments       StaffAssignment[]
+  wards                  Ward[]
+  rooms                  Room[]
+  beds                   Bed[]
+
+  // ── patient ─────────────────────────────────────────────────────────
+  patients               Patient[]
+  allergies              Allergy[]
+  insurancePolicies      InsurancePolicy[]
+  emergencyContacts      EmergencyContact[]
+
+  // ── consultation ────────────────────────────────────────────────────
+  appointments           Appointment[]
+  encounters             Encounter[]
+  admissions             Admission[]
+  vitalSigns             VitalSign[]
+  diagnoses              Diagnosis[]
+  prescriptions          Prescription[]
+  prescriptionItems      PrescriptionItem[]
+
+  // ── pharmacy ────────────────────────────────────────────────────────
+  medications            Medication[]
+  dispenseRecords        DispenseRecord[]
+  dispenseItems          DispenseItem[]
+
+  // ── laboratory ──────────────────────────────────────────────────────
+  labTestCatalogs        LabTestCatalog[]
+  labOrders              LabOrder[]
+  labOrderItems          LabOrderItem[]
+
+  // ── radiology ───────────────────────────────────────────────────────
+  radiologyTestCatalogs  RadiologyTestCatalog[]
+  radiologyOrders        RadiologyOrder[]
+  radiologyOrderItems    RadiologyOrderItem[]
+
+  // ── inventory ───────────────────────────────────────────────────────
+  inventoryItems         InventoryItem[]
+  stockMovements         StockMovement[]
+
+  // ── finance ─────────────────────────────────────────────────────────
+  invoices               Invoice[]
+  invoiceItems           InvoiceItem[]
+  payments               Payment[]
+
+  // ── shared ──────────────────────────────────────────────────────────
+  auditLogs              AuditLog[]
+  notifications          Notification[]
+  files                  FileAttachment[]
+
+  createdAt              DateTime       @default(now())
+  updatedAt              DateTime       @updatedAt
+  deletedAt              DateTime?
+
+  @@index([status])
+  @@index([slug])
+}

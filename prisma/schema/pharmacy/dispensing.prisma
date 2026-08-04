@@ -1,0 +1,64 @@
+enum DispenseStatus {
+  PENDING
+  PARTIAL
+  COMPLETED
+  CANCELLED
+}
+
+/// One dispensing event against a Prescription — a pharmacist handing over
+/// some or all of the prescribed items. Kept separate from Prescription
+/// itself because a prescription can be partially filled across multiple
+/// visits (e.g. patient collects half now, rest next week).
+model DispenseRecord {
+  id             String  @id @default(cuid())
+  tenantId       String
+  prescriptionId String
+  locationId     String
+  dispensedById  String?
+
+  tenant       Tenant       @relation(fields: [tenantId], references: [id])
+  prescription Prescription @relation(fields: [prescriptionId], references: [id])
+  location     Location     @relation(fields: [locationId], references: [id])
+  dispensedBy  User?        @relation(fields: [dispensedById], references: [id])
+
+  status      DispenseStatus @default(PENDING)
+  notes       String?
+  dispensedAt DateTime       @default(now())
+
+  items DispenseItem[]
+
+  createdAt DateTime  @default(now())
+  deletedAt DateTime?
+
+  @@index([tenantId, prescriptionId])
+  @@index([tenantId, locationId, dispensedAt])
+  @@index([tenantId, status])
+}
+
+model DispenseItem {
+  id                 String  @id @default(cuid())
+  tenantId           String
+  dispenseRecordId   String
+  prescriptionItemId String
+  medicationId       String
+  inventoryItemId    String?
+  stockMovementId    String? @unique
+
+  tenant           Tenant           @relation(fields: [tenantId], references: [id])
+  dispenseRecord   DispenseRecord   @relation(fields: [dispenseRecordId], references: [id])
+  prescriptionItem PrescriptionItem @relation(fields: [prescriptionItemId], references: [id])
+  medication       Medication       @relation(fields: [medicationId], references: [id])
+  inventoryItem    InventoryItem?   @relation(fields: [inventoryItemId], references: [id])
+  stockMovement    StockMovement?   @relation(fields: [stockMovementId], references: [id])
+
+  quantityDispensed Decimal   @db.Decimal(12, 3)
+  batchNo           String?
+  expiryDate        DateTime?
+  unitCost          Decimal?  @db.Decimal(12, 2)
+
+  createdAt DateTime @default(now())
+
+  @@index([tenantId, dispenseRecordId])
+  @@index([tenantId, medicationId])
+  @@index([inventoryItemId])
+}

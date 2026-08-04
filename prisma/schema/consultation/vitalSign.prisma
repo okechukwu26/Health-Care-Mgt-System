@@ -1,0 +1,24 @@
+model VitalSign {
+  id          String @id @default(cuid())
+  tenantId    String
+  encounterId String
+
+  tenant    Tenant    @relation(fields: [tenantId], references: [id])
+  encounter Encounter @relation(fields: [encounterId], references: [id])
+
+  temperature Decimal? @db.Decimal(4, 1) // °C, e.g. 37.5
+  pulse       Int?
+  respiration Int?
+  systolic    Int?
+  diastolic   Int?
+  spo2        Int?
+  weightKg    Decimal? @db.Decimal(6, 2)
+  heightCm    Decimal? @db.Decimal(6, 2)
+  bmi         Decimal? @db.Decimal(5, 2)
+  recordedAt  DateTime @default(now())
+
+  createdAt DateTime  @default(now())
+  deletedAt DateTime?
+
+  @@index([tenantId, encounterId, recordedAt])
+}

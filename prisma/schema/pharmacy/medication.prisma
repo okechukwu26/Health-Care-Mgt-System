@@ -1,0 +1,38 @@
+/// Tenant-scoped formulary (hospitals commonly manage their own approved
+/// drug list and pricing) rather than a single global catalog. If you
+/// later want a shared base catalog that tenants customize from, add a
+/// separate global GlobalMedicationCatalog and seed Medication from it —
+/// don't try to retrofit that distinction into this table later.
+model Medication {
+  id       String @id @default(cuid())
+  tenantId String
+  tenant   Tenant @relation(fields: [tenantId], references: [id])
+
+  code                String
+  name                String
+  genericName         String?
+  form                String? // TABLET, SYRUP, INJECTION, etc.
+  strength            String? // e.g. "500mg"
+  unit                String?
+  controlledSubstance Boolean @default(false)
+
+  // Phase 4 roadmap item ("drug interaction alerts") needs *something*
+  // structured to match against. A flat tag array is a placeholder, not
+  // a real interaction engine — treat it as seed data for whatever
+  // interaction-checking approach you settle on later, not the final
+  // model for it.
+  interactionTags Json @default("[]")
+
+  isActive Boolean @default(true)
+
+  prescriptionItems PrescriptionItem[]
+  dispenseItems     DispenseItem[]
+
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+  deletedAt DateTime?
+
+  @@unique([tenantId, code])
+  @@index([tenantId, isActive])
+  @@index([tenantId, name])
+}

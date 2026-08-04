@@ -1,0 +1,53 @@
+model Room {
+  id       String @id @default(cuid())
+  tenantId String
+  wardId   String
+
+  tenant Tenant @relation(fields: [tenantId], references: [id])
+  ward   Ward   @relation(fields: [wardId], references: [id])
+
+  code     String
+  name     String?
+  roomType String? // e.g. PRIVATE, SHARED, ISOLATION
+  isActive Boolean @default(true)
+
+  beds Bed[]
+
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+  deletedAt DateTime?
+
+  @@unique([tenantId, wardId, code])
+  @@index([tenantId, wardId])
+}
+
+enum BedStatus {
+  AVAILABLE
+  OCCUPIED
+  MAINTENANCE
+  RESERVED
+}
+
+model Bed {
+  id       String @id @default(cuid())
+  tenantId String
+  roomId   String
+
+  tenant Tenant @relation(fields: [tenantId], references: [id])
+  room   Room   @relation(fields: [roomId], references: [id])
+
+  code   String
+  status BedStatus @default(AVAILABLE)
+
+  admissions Admission[]
+
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+  deletedAt DateTime?
+
+  @@unique([tenantId, roomId, code])
+  // "find me an available bed" is the single most time-sensitive query
+  // this table serves — keep tenantId + status as the lead index.
+  @@index([tenantId, status])
+  @@index([roomId])
+}

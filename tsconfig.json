@@ -1,0 +1,31 @@
+{
+  "compilerOptions": {
+    "module": "ESNext",
+    "target": "ES2023",
+    "types": ["node"],
+    "jsx": "react-jsx",
+
+    "sourceMap": true,
+    "moduleResolution": "bundler",
+
+    "declaration": true,
+    "declarationMap": true,
+
+    "noUncheckedIndexedAccess": true,
+    "exactOptionalPropertyTypes": true,
+
+    "strict": true,
+
+    "isolatedModules": true,
+    "noUncheckedSideEffectImports": true,
+    "moduleDetection": "force",
+    "skipLibCheck": true,
+    "rootDir": "./src",
+    "outDir": "./dist",
+
+    "esModuleInterop": true,
+    "resolveJsonModule": true
+  },
+  "include": ["prisma/**/*.ts", "src/**/*.ts", "src/notification/emails/otp.email.tsx", "src/modules/auth/otp.requested.tsx", "src/modules/auth/welcomeEmail.tsx"],
+  "exclude": ["node_modules", "dist"]
+}

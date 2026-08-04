@@ -1,0 +1,60 @@
+/// Not part of the originally requested folder list, but StaffProfile and
+/// StaffAssignment are organizational concepts (who works where), not
+/// auth concepts (how they log in) — they read more naturally here than
+/// wedged into auth/user.prisma. Move it if you'd rather keep everything
+/// people-related under auth/.
+model StaffProfile {
+  id           String  @id @default(cuid())
+  tenantId     String
+  userId       String  @unique
+  employeeNo   String
+  locationId   String?
+  departmentId String?
+
+  tenant     Tenant      @relation(fields: [tenantId], references: [id])
+  user       User        @relation(fields: [userId], references: [id])
+  location   Location?   @relation(fields: [locationId], references: [id])
+  department Department? @relation(fields: [departmentId], references: [id])
+
+  jobTitle       String?
+  specialty      String?
+  licenseNumber  String?
+  employmentType String?
+  hireDate       DateTime?
+  isActive       Boolean   @default(true)
+
+  assignments StaffAssignment[]
+
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+  deletedAt DateTime?
+
+  @@unique([tenantId, employeeNo])
+  @@index([tenantId, isActive])
+  @@index([locationId])
+  @@index([departmentId])
+}
+
+model StaffAssignment {
+  id             String  @id @default(cuid())
+  tenantId       String
+  staffProfileId String
+  locationId     String
+  departmentId   String?
+
+  tenant       Tenant       @relation(fields: [tenantId], references: [id])
+  staffProfile StaffProfile @relation(fields: [staffProfileId], references: [id])
+  location     Location     @relation(fields: [locationId], references: [id])
+  department   Department?  @relation(fields: [departmentId], references: [id])
+
+  isPrimary Boolean   @default(false)
+  startDate DateTime?
+  endDate   DateTime?
+
+  createdAt DateTime  @default(now())
+  deletedAt DateTime?
+
+  @@index([tenantId, staffProfileId])
+  @@index([tenantId, locationId])
+  @@index([departmentId])
+}
