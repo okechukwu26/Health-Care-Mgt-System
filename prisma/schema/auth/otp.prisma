@@ -1,20 +1,20 @@
 model Otp {
-  id           String     @id @default(uuid())
-  userId       String     @unique
-  tenantId     String
-  purpose      OtpPurpose
+  id       String     @id @default(uuid())
+  userId   String     @unique
 
-  codeHash     String
-  attempts     Int        @default(0)
-  maxAttempts  Int        @default(5)
+  purpose  OtpPurpose
 
-  createdAt    DateTime   @default(now())
-  updatedAt    DateTime   @updatedAt
-  expiresAt    DateTime
+  codeHash    String  @unique
+  attempts    Int    @default(0)
+  maxAttempts Int    @default(5)
 
-  consumedAt   DateTime?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  expiresAt DateTime
 
-  user         User       @relation(fields: [userId], references: [id], onDelete: Cascade)
+  consumedAt DateTime?
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
 
   @@index([expiresAt]) // for cleanup jobs
 }

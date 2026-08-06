@@ -9,7 +9,7 @@ enum StockMovementType {
 }
 
 model StockMovement {
-  id              String  @id @default(cuid())
+  id              String  @id @default(uuid())
   tenantId        String
   inventoryItemId String
   locationId      String?

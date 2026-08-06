@@ -7,6 +7,9 @@ import { eventBus } from "../../../shared/kernel/eventBus";
 import { runWithTenantContext } from "../../../shared/kernel/tenantContext";
 import { runInTransaction } from "../../../shared/kernel/prisma";
 
+import { MembershipRepository } from "../../auth/domain/membership.repository";
+import { Membership } from "../../auth/domain/membership.entity";
+
 export interface SignupTenantInput {
   tenantName: string;
   slug: string;
@@ -19,8 +22,8 @@ export interface SignupTenantInput {
 export interface SignupTenantResult {
   tenant: {
     id: string;
-    slug:string;
-    name:string
+    slug: string;
+    name: string;
   };
   user: {
     id: string;
@@ -35,6 +38,7 @@ export class SignupTenantUseCase {
     private tenants: TenantRepository,
     private registerUser: RegisterUserUseCase,
     private hasher: PasswordHasher,
+    private memberships: MembershipRepository,
   ) {}
 
   async execute(input: SignupTenantInput): Promise<SignupTenantResult> {
@@ -45,7 +49,7 @@ export class SignupTenantUseCase {
 
     const tenant = Tenant.create({ name: input.tenantName, slug: input.slug });
 
-    const { user, membership } = await runInTransaction(async () => {
+    const user = await runInTransaction(async () => {
       await this.tenants.save(tenant);
 
       const result = await this.registerUser.execute({
@@ -56,6 +60,12 @@ export class SignupTenantUseCase {
         passwordHash,
         role: "OWNER",
       });
+      const membership = Membership.create({
+        userId: result.id,
+        tenantId: tenant.id,
+        role: "OWNER",
+      });
+      await this.memberships.save(membership);
 
       tenant.activate();
       await this.tenants.save(tenant);
@@ -78,8 +88,8 @@ export class SignupTenantUseCase {
     return {
       tenant: {
         id: tenant.id,
-        slug:tenant.slug,
-        name:tenant.name
+        slug: tenant.slug,
+        name: tenant.name,
       },
       user: {
         id: user.id,

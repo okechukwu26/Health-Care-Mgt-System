@@ -7,7 +7,7 @@ enum EncounterType {
 }
 
 model Encounter {
-  id            String  @id @default(cuid())
+  id            String  @id @default(uuid())
   tenantId      String
   patientId     String
   appointmentId String? @unique
@@ -57,7 +57,7 @@ enum AdmissionStatus {
 /// an enum value in the original schema with nothing behind it; this is
 /// what actually links an inpatient encounter to a bed and a stay.
 model Admission {
-  id          String @id @default(cuid())
+  id          String @id @default(uuid())
   tenantId    String
   patientId   String
   encounterId String @unique

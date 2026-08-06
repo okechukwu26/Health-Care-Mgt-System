@@ -1,30 +1,118 @@
 import { Request, Response, NextFunction } from "express";
+import crypto from "node:crypto";
 import { JwtTokenService } from "../../modules/auth/infrastructure/jwtTokenService";
-import { ForbiddenError } from "../../errors";
+import { PrismaSessionRepository } from "../../modules/auth/infrastructure/prismaSession.repository";
+import { db } from "../kernel/prisma";
+import { DomainError } from "../kernel/domainError";
+import { SessionRevokedReason } from "../../generated/prisma/enums";
+import { RefreshTokenPayload } from "../../modules/auth/domain/tokenService";
+import { AuthContext } from "../../types/express";
 
 const tokenService = new JwtTokenService();
+const sessionRepo = new PrismaSessionRepository();
 
-/**
- * Verifies the bearer token issued by LoginUserUseCase and populates
- * req.auth = { tenantId, userId } — tenantScope middleware reads that next.
- */
-export function authenticate(
+// What we attach to req so downstream middleware and handlers can read it
+// without hitting the DB again.
+// declare global {
+//   namespace Express {
+//     interface Request {
+//       auth?: {
+//         userId: string;
+//         tenantId: string;
+//         membershipId: string;
+//         role: string;
+//         sessionId: string;
+//       };
+//     }
+//   }
+// }
+
+class UnauthorizedError extends DomainError {
+  readonly statusCode = 401;
+  readonly code = "UNAUTHORIZED";
+}
+
+class ForbiddenError extends DomainError {
+  readonly statusCode = 403;
+  readonly code = "FORBIDDEN";
+}
+
+function sha256(value: string): string {
+  return crypto.createHash("sha256").update(value).digest("hex");
+}
+
+export async function authenticate(
   req: Request,
   res: Response,
   next: NextFunction,
-): void {
-  const header = req.header("authorization");
-  const token = header?.startsWith("Bearer ")
-    ? header.slice("Bearer ".length)
-    : undefined;
-
-  if (!token) {
-    throw new ForbiddenError("Missing bearer token");
-  }
-
+): Promise<void> {
   try {
-    const payload = tokenService.verify(token);
-    req.auth = { tenantId: payload.tenantId, userId: payload.userId };
+    // ── 1. Extract bearer token ──────────────────────────────────────────────
+    const header = req.header("authorization") ?? "";
+    const rawToken = header.startsWith("Bearer ") ? header.slice(7) : "";
+    if (!rawToken) throw new UnauthorizedError("Missing bearer token");
+
+    const payload = tokenService.verify(rawToken);
+    const { jti, tenantId, userId } = payload as RefreshTokenPayload;
+    if (!jti) throw new UnauthorizedError("Token missing jti claim");
+
+    const session = await sessionRepo.findByJti(jti);
+    if (!session) throw new UnauthorizedError("Session not found");
+
+    // ── 4. Check session is still valid (not revoked, not expired) ───────────
+    const now = new Date();
+    if (!session.isValid(now)) {
+      throw new UnauthorizedError(
+        session.revokedReason === SessionRevokedReason.SUSPENDED
+          ? "Your access to this workspace has been suspended"
+          : "Session expired or revoked — please log in again",
+      );
+    }
+
+    if (!session.matchesTokenHash(sha256(rawToken))) {
+      throw new UnauthorizedError(
+        "Token has been rotated — please log in again",
+      );
+    }
+
+    const membership = await db().membership.findFirst({
+      where: {
+        id: session.membershipId,
+        deletedAt: null,
+      },
+      select: { id: true, tenantId: true, role: true, status: true },
+    });
+    if (!membership) throw new ForbiddenError("Membership not found");
+    if (membership.status === "SUSPENDED") {
+      throw new ForbiddenError(
+        "Your access to this workspace has been suspended",
+      );
+    }
+    if (membership.tenantId !== tenantId) {
+      throw new ForbiddenError("Token tenant does not match membership");
+    }
+
+    const user = await db().user.findFirst({
+      where: { id: userId, deletedAt: null },
+      select: { id: true, status: true },
+    });
+    if (!user) throw new UnauthorizedError("User not found");
+    if (user.status === "SUSPENDED" || user.status === "DEACTIVATED") {
+      throw new ForbiddenError("This account has been suspended");
+    }
+
+    sessionRepo.touchLastUsed(session.id).catch((err) => {
+      console.error("[authenticate] touchLastUsed failed", err);
+    });
+
+    req.auth = {
+      userId: user.id,
+      tenantId: membership.tenantId,
+      membershipId: membership.id,
+      role: membership.role,
+      sessionId: session.id,
+    } as AuthContext;
+
     next();
   } catch (err) {
     next(err);

@@ -1,5 +1,9 @@
-import { InvalidUserDataError, UserSuspendedError } from "./user.errors";
-
+import {
+  InvalidUserDataError,
+  UserNoPasswordError,
+  UserSuspendedError,
+} from "./user.errors";
+import { v7 as uuidv7 } from "uuid";
 export type UserStatus = "ACTIVE" | "SUSPENDED" | "DEACTIVATED";
 
 // Global identity — no tenantId. What a person can do at a given tenant
@@ -9,11 +13,12 @@ export interface UserProps {
   firstName: string;
   lastName: string;
   email: string;
-  passwordHash: string;
+  passwordHash?: string;
   status: UserStatus;
   lastLoginAt: Date | null;
   createdAt: Date;
   updatedAt: Date;
+  hasPassword?: boolean;
 }
 
 export class User {
@@ -26,8 +31,9 @@ export class User {
     firstName: string;
     lastName: string;
     email: string;
-    passwordHash: string;
+    passwordHash?: string;
     status?: UserStatus;
+    hasPassword?: boolean;
   }): User {
     if (!input.firstName.trim() || !input.lastName.trim()) {
       throw new InvalidUserDataError("firstName and lastName are required");
@@ -38,11 +44,14 @@ export class User {
 
     const now = new Date();
     return new User({
-      id: crypto.randomUUID(),
+      id: uuidv7(),
       firstName: input.firstName,
       lastName: input.lastName,
       email: input.email.toLowerCase(),
-      passwordHash: input.passwordHash,
+      ...(input.passwordHash && {
+        passwordHash: input.passwordHash,
+        hasPassword: input.hasPassword,
+      }),
       status: input.status ?? "ACTIVE",
       lastLoginAt: null,
       createdAt: now,
@@ -54,10 +63,6 @@ export class User {
     return new User(props);
   }
 
-  // Guard belongs on the entity: "can this user log in right now" is a
-  // business rule, not something the route handler should decide inline.
-  // This is a GLOBAL check (account-level) — whether they can act inside
-  // a specific tenant is Membership.assertActive()'s job, not this one.
   assertCanLogIn(): void {
     if (
       this.props.status === "SUSPENDED" ||
@@ -71,6 +76,11 @@ export class User {
     this.props.lastLoginAt = now;
     this.props.updatedAt = now;
   }
+  noPassword(): void {
+    if (!this.props.passwordHash || !this.props.hasPassword) {
+      throw new UserNoPasswordError();
+    }
+  }
 
   get id(): string {
     return this.props.id;
@@ -78,7 +88,7 @@ export class User {
   get email(): string {
     return this.props.email;
   }
-  get passwordHash(): string {
+  get passwordHash(): string | undefined {
     return this.props.passwordHash;
   }
   get status(): UserStatus {
@@ -86,6 +96,9 @@ export class User {
   }
   get firstName(): string {
     return this.props.firstName;
+  }
+  get hasPassword(): boolean {
+    return this.props.hasPassword!;
   }
   get lastName(): string {
     return this.props.lastName;

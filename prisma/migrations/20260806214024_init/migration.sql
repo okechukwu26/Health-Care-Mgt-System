@@ -16,10 +16,37 @@ CREATE TABLE `Membership` (
 ) DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 
 -- CreateTable
+CREATE TABLE `MembershipInvite` (
+    `id` VARCHAR(191) NOT NULL,
+    `membershipId` VARCHAR(191) NULL,
+    `tenantId` VARCHAR(191) NOT NULL,
+    `email` VARCHAR(191) NOT NULL,
+    `role` ENUM('OWNER', 'ADMIN', 'MEMBER') NOT NULL DEFAULT 'MEMBER',
+    `status` ENUM('PENDING', 'ACCEPTED', 'EXPIRED', 'REVOKED') NOT NULL DEFAULT 'PENDING',
+    `tokenHash` VARCHAR(191) NOT NULL,
+    `invitedById` VARCHAR(191) NOT NULL,
+    `expiresAt` DATETIME(3) NOT NULL,
+    `acceptedAt` DATETIME(3) NULL,
+    `acceptedById` VARCHAR(191) NULL,
+    `firstName` VARCHAR(191) NOT NULL,
+    `lastName` VARCHAR(191) NOT NULL,
+    `createdAt` DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3),
+    `updatedAt` DATETIME(3) NOT NULL,
+    `deletedAt` DATETIME(3) NULL,
+
+    UNIQUE INDEX `MembershipInvite_membershipId_key`(`membershipId`),
+    UNIQUE INDEX `MembershipInvite_tokenHash_key`(`tokenHash`),
+    INDEX `MembershipInvite_tenantId_status_idx`(`tenantId`, `status`),
+    INDEX `MembershipInvite_email_idx`(`email`),
+    INDEX `MembershipInvite_expiresAt_idx`(`expiresAt`),
+    UNIQUE INDEX `MembershipInvite_tenantId_email_status_key`(`tenantId`, `email`, `status`),
+    PRIMARY KEY (`id`)
+) DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+
+-- CreateTable
 CREATE TABLE `Otp` (
     `id` VARCHAR(191) NOT NULL,
     `userId` VARCHAR(191) NOT NULL,
-    `tenantId` VARCHAR(191) NOT NULL,
     `purpose` ENUM('EMAIL_VERIFICATION', 'LOGIN_2FA', 'PASSWORD_RESET') NOT NULL,
     `codeHash` VARCHAR(191) NOT NULL,
     `attempts` INTEGER NOT NULL DEFAULT 0,
@@ -30,6 +57,7 @@ CREATE TABLE `Otp` (
     `consumedAt` DATETIME(3) NULL,
 
     UNIQUE INDEX `Otp_userId_key`(`userId`),
+    UNIQUE INDEX `Otp_codeHash_key`(`codeHash`),
     INDEX `Otp_expiresAt_idx`(`expiresAt`),
     PRIMARY KEY (`id`)
 ) DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
@@ -105,6 +133,7 @@ CREATE TABLE `User` (
     `passwordHash` VARCHAR(191) NULL,
     `status` ENUM('ACTIVE', 'SUSPENDED', 'DEACTIVATED') NOT NULL DEFAULT 'ACTIVE',
     `lastLoginAt` DATETIME(3) NULL,
+    `hasPassword` BOOLEAN NOT NULL DEFAULT false,
     `createdAt` DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3),
     `updatedAt` DATETIME(3) NOT NULL,
     `deletedAt` DATETIME(3) NULL,
@@ -121,7 +150,7 @@ CREATE TABLE `Session` (
     `id` VARCHAR(191) NOT NULL,
     `jti` VARCHAR(191) NOT NULL,
     `userId` VARCHAR(191) NOT NULL,
-    `tenantId` VARCHAR(191) NOT NULL,
+    `membershipId` VARCHAR(191) NOT NULL,
     `currentTokenHash` VARCHAR(64) NOT NULL,
     `userAgent` VARCHAR(191) NULL,
     `ipAddress` VARCHAR(191) NULL,
@@ -129,11 +158,12 @@ CREATE TABLE `Session` (
     `lastUsedAt` DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3),
     `expiresAt` DATETIME(3) NOT NULL,
     `revokedAt` DATETIME(3) NULL,
-    `revokedReason` ENUM('LOGOUT', 'EVICTED_OLDEST', 'EXPIRED', 'ADMIN_REVOKED', 'PASSWORD_CHANGED', 'TOKEN_REUSE_DETECTED') NULL,
+    `revokedReason` ENUM('LOGOUT', 'EVICTED_OLDEST', 'EXPIRED', 'ADMIN_REVOKED', 'PASSWORD_CHANGED', 'TOKEN_REUSE_DETECTED', 'SUSPENDED') NULL,
 
     UNIQUE INDEX `Session_jti_key`(`jti`),
     UNIQUE INDEX `Session_currentTokenHash_key`(`currentTokenHash`),
-    INDEX `Session_userId_tenantId_revokedAt_idx`(`userId`, `tenantId`, `revokedAt`),
+    INDEX `Session_membershipId_revokedAt_idx`(`membershipId`, `revokedAt`),
+    INDEX `Session_userId_revokedAt_idx`(`userId`, `revokedAt`),
     INDEX `Session_expiresAt_idx`(`expiresAt`),
     PRIMARY KEY (`id`)
 ) DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
@@ -1005,6 +1035,18 @@ ALTER TABLE `Membership` ADD CONSTRAINT `Membership_userId_fkey` FOREIGN KEY (`u
 ALTER TABLE `Membership` ADD CONSTRAINT `Membership_tenantId_fkey` FOREIGN KEY (`tenantId`) REFERENCES `Tenant`(`id`) ON DELETE RESTRICT ON UPDATE CASCADE;
 
 -- AddForeignKey
+ALTER TABLE `MembershipInvite` ADD CONSTRAINT `MembershipInvite_membershipId_fkey` FOREIGN KEY (`membershipId`) REFERENCES `Membership`(`id`) ON DELETE SET NULL ON UPDATE CASCADE;
+
+-- AddForeignKey
+ALTER TABLE `MembershipInvite` ADD CONSTRAINT `MembershipInvite_invitedById_fkey` FOREIGN KEY (`invitedById`) REFERENCES `User`(`id`) ON DELETE RESTRICT ON UPDATE CASCADE;
+
+-- AddForeignKey
+ALTER TABLE `MembershipInvite` ADD CONSTRAINT `MembershipInvite_acceptedById_fkey` FOREIGN KEY (`acceptedById`) REFERENCES `User`(`id`) ON DELETE SET NULL ON UPDATE CASCADE;
+
+-- AddForeignKey
+ALTER TABLE `MembershipInvite` ADD CONSTRAINT `MembershipInvite_tenantId_fkey` FOREIGN KEY (`tenantId`) REFERENCES `Tenant`(`id`) ON DELETE RESTRICT ON UPDATE CASCADE;
+
+-- AddForeignKey
 ALTER TABLE `Otp` ADD CONSTRAINT `Otp_userId_fkey` FOREIGN KEY (`userId`) REFERENCES `User`(`id`) ON DELETE CASCADE ON UPDATE CASCADE;
 
 -- AddForeignKey
@@ -1030,6 +1072,9 @@ ALTER TABLE `User` ADD CONSTRAINT `User_primaryLocationId_fkey` FOREIGN KEY (`pr
 
 -- AddForeignKey
 ALTER TABLE `Session` ADD CONSTRAINT `Session_userId_fkey` FOREIGN KEY (`userId`) REFERENCES `User`(`id`) ON DELETE CASCADE ON UPDATE CASCADE;
+
+-- AddForeignKey
+ALTER TABLE `Session` ADD CONSTRAINT `Session_membershipId_fkey` FOREIGN KEY (`membershipId`) REFERENCES `Membership`(`id`) ON DELETE CASCADE ON UPDATE CASCADE;
 
 -- AddForeignKey
 ALTER TABLE `Appointment` ADD CONSTRAINT `Appointment_tenantId_fkey` FOREIGN KEY (`tenantId`) REFERENCES `Tenant`(`id`) ON DELETE RESTRICT ON UPDATE CASCADE;

@@ -1,5 +1,5 @@
 import { InvalidTenantDataError } from "./tenant.errors";
-
+import { v7 as uuidv7 } from "uuid";
 export type TenantStatus = "ACTIVE" | "SUSPENDED" | "PENDING" | "CLOSED";
 export interface TenantCurrentSubscription {
   id: string;
@@ -54,7 +54,7 @@ export class Tenant {
 
     const now = new Date();
     return new Tenant({
-      id: crypto.randomUUID(),
+      id: uuidv7(),
       name: input.name,
       slug: input.slug,
       status: "PENDING",
@@ -95,7 +95,7 @@ export class Tenant {
     return this.props.status;
   }
   get name(): string {
-    return this.props.name
+    return this.props.name;
   }
   get legalName(): string {
     return this.props.legalName;

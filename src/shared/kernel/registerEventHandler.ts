@@ -1,11 +1,13 @@
 // ...one per module that listens to events
 
 import { registerOtpEmailListener } from "../../modules/auth/otp.requested";
-import {registerWelcomeEmailListener} from "../../modules/auth/welcomeEmail"
+import { registerWelcomeEmailListener } from "../../modules/auth/welcomeEmail";
 import { registerSubscriptionEventHandlers } from "../../modules/subscription";
+import { registerInviteEmailListener } from "../../modules/auth/inviteEmail";
 
 export function registerEventHandlers(): void {
   registerSubscriptionEventHandlers();
   registerOtpEmailListener();
-  registerWelcomeEmailListener()
+  registerWelcomeEmailListener();
+  registerInviteEmailListener();
 }

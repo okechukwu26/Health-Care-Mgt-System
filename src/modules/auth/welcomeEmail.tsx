@@ -1,17 +1,15 @@
-
 import { Resend } from "resend";
 import { DomainEvents, eventBus } from "../../shared/kernel/eventBus";
-import { configs } from '../../config/app.config';
+import { configs } from "../../config/app.config";
 import { PrismaTenantRepository } from "../tenant/infrastructure/prismaTenant.repository";
 import { TenantRepository } from "../tenant/domain/tenant.repository";
 import WelcomeEmail from "../../notification/emails/WelcomeEmail";
 import { currentTenantId } from "../../shared/kernel/tenantContext";
-
-
+import React from "react";
 const resend = new Resend(configs.RESEND_API_KEY);
 
 const WELCOME_SUBJECT = "Welcome aboard!";
-const LOGIN_URL = configs.API_URL
+const LOGIN_URL = configs.APP_URL;
 
 export function registerWelcomeEmailListener(): void {
   eventBus.on("welcome.email", async (payload) => {
@@ -30,15 +28,19 @@ async function createWelcomeEmail(
 ) {
   const { userId, email, firstName, lastName } = payload;
 
-  const  tenantId  = currentTenantId();
+  const tenantId = currentTenantId();
   if (!tenantId) {
-    console.error(`[welcome-email] no tenant in context — skipping send for user ${userId}`);
+    console.error(
+      `[welcome-email] no tenant in context — skipping send for user ${userId}`,
+    );
     return;
   }
 
   const tenant = await tenants.findById(tenantId);
   if (!tenant) {
-    console.error(`[welcome-email] tenant ${tenantId} not found — skipping send`);
+    console.error(
+      `[welcome-email] tenant ${tenantId} not found — skipping send`,
+    );
     return;
   }
 

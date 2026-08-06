@@ -21,11 +21,11 @@ export interface LoginInput {
 
 export interface LoginResult {
   token: string;
-   user: Omit<UserProps, "passwordHash">
+  user: Omit<UserProps, "passwordHash">;
   tenant: TenantProps;
 
-  refreshToken:string
-  member:MembershipProps
+  refreshToken: string;
+  member: MembershipProps;
 }
 export class LoginUserUseCase {
   constructor(
@@ -34,13 +34,14 @@ export class LoginUserUseCase {
     private tenants: TenantRepository,
     private hasher: PasswordHasher,
     private tokens: TokenService,
-    private session:SessionRepository
+    private session: SessionRepository,
   ) {}
 
   async execute(input: LoginInput): Promise<LoginResult> {
     const tenant = await this.tenants.findBySlug(input.tenantSlug);
     if (!tenant) throw new TenantNotFoundError(input.tenantSlug);
     const user = await this.users.findByEmail(input.email);
+
     if (!user) throw new InvalidCredentialsError();
 
     user.assertCanLogIn(); // account-level (SUSPENDED/DEACTIVATED)
@@ -52,9 +53,10 @@ export class LoginUserUseCase {
     if (!membership) throw new MembershipNotFoundError();
     membership.assertActive();
 
-    const valid = await this.hasher.compare(input.password, user.passwordHash);
+    const valid = await this.hasher.compare(input.password, user.passwordHash!);
     if (!valid) throw new InvalidCredentialsError();
-
+    console.log({ user });
+    user.noPassword();
     user.recordLogin(new Date());
     await this.users.save(user);
 
@@ -62,30 +64,30 @@ export class LoginUserUseCase {
     const token = this.tokens.signAccess({
       tenantId: tenant.id,
       userId: user.id,
-      jti:newJti
+      jti: newJti,
     });
     const newRefreshToken = this.tokens.signRefresh({
       userId: user.id,
       tenantId: tenant.id,
       jti: newJti,
     });
-     
+
     const SESSION_TTL_DAYS = 30;
-    const currentTokenHash =  hashToken(token)
+    const currentTokenHash = hashToken(token);
 
     await this.session.createWithEviction({
       jti: newJti,
       expiresAt: new Date(Date.now() + SESSION_TTL_DAYS * 24 * 60 * 60 * 1000),
       currentTokenHash,
-      tenantId: tenant.id,
+      membershipId: membership.id,
       userId: user.id,
       maxConcurrent: 2,
     });
 
     return {
       token,
-      refreshToken:newRefreshToken,
-     user:user.toPublicProps() ,
+      refreshToken: newRefreshToken,
+      user: user.toPublicProps(),
       tenant: tenant.toProps(),
       member: membership.toProps(),
     };

@@ -9,7 +9,7 @@ enum AppointmentStatus {
 }
 
 model Appointment {
-  id           String  @id @default(cuid())
+  id           String  @id @default(uuid())
   tenantId     String
   patientId    String
   locationId   String

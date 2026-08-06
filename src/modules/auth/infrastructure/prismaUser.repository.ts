@@ -9,6 +9,37 @@ export class PrismaUserRepository implements UserRepository {
     const row = await db().user.findFirst({ where: { id, deletedAt: null } });
     return row ? this.toDomain(row) : null;
   }
+  async update(
+    id: string,
+    data: Partial<
+      Pick<
+        UserProps,
+        | "firstName"
+        | "lastName"
+        | "passwordHash"
+        | "hasPassword"
+        | "status"
+        | "lastLoginAt"
+      >
+    >,
+  ): Promise<void> {
+    await db().user.update({
+      where: { id },
+      data: {
+        ...(data.firstName !== undefined && { firstName: data.firstName }),
+        ...(data.lastName !== undefined && { lastName: data.lastName }),
+        ...(data.status !== undefined && { status: data.status }),
+        ...(data.lastLoginAt !== undefined && {
+          lastLoginAt: data.lastLoginAt,
+        }),
+        ...(data.passwordHash !== undefined && {
+          passwordHash: data.passwordHash,
+          hasPassword: data.hasPassword ?? true,
+        }),
+        updatedAt: new Date(),
+      },
+    });
+  }
 
   async findByEmail(email: string): Promise<User | null> {
     const row = await db().user.findFirst({
@@ -27,7 +58,10 @@ export class PrismaUserRepository implements UserRepository {
           firstName: props.firstName,
           lastName: props.lastName,
           email: props.email,
-          passwordHash: props.passwordHash,
+          ...(props.hasPassword && {
+            passwordHash: props.passwordHash,
+            hasPassword: true,
+          }),
           status: props.status,
           lastLoginAt: props.lastLoginAt ?? null,
         },
@@ -40,10 +74,6 @@ export class PrismaUserRepository implements UserRepository {
         },
       });
     } catch (err) {
-      // P2002 = unique constraint violation on email (@@unique([email])).
-      // The find-then-create in RegisterUserUseCase is a friendly early
-      // check; this catch is what actually closes the race between two
-      // concurrent registrations with the same email.
       if (
         err instanceof Prisma.PrismaClientKnownRequestError &&
         err.code === "P2002"
@@ -61,6 +91,7 @@ export class PrismaUserRepository implements UserRepository {
       lastName: row.lastName,
       email: row.email,
       passwordHash: row.passwordHash ?? "",
+      hasPassword: row.hasPassword,
       status: row.status,
       lastLoginAt: row.lastLoginAt,
       createdAt: row.createdAt,

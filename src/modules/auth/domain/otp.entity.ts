@@ -1,13 +1,13 @@
+import { OtpPurpose } from "../../../generated/prisma/enums";
 import { InvalidOtpDataError } from "./otp.errors";
 import { OtpUser } from "./otp.userSnapshot";
 import { User } from "./user.entity";
-
-export type OtpPurpose = "EMAIL_VERIFICATION" | "LOGIN_2FA" | "PASSWORD_RESET";
+import { v7 as uuidv7 } from "uuid";
 
 export interface OtpProps {
   id: string;
   userId: string;
-  tenantId: string;
+
   purpose: OtpPurpose;
   codeHash: string;
   attempts: number;
@@ -27,7 +27,7 @@ export class Otp {
 
   static create(input: {
     userId: string;
-    tenantId: string;
+
     purpose: OtpPurpose;
     codeHash: string;
     expiryMinutes?: number;
@@ -39,9 +39,9 @@ export class Otp {
 
     const now = new Date();
     return new Otp({
-      id: crypto.randomUUID(),
+      id: uuidv7(),
       userId: input.userId,
-      tenantId: input.tenantId,
+
       purpose: input.purpose,
       codeHash: input.codeHash,
       attempts: 0,
@@ -67,9 +67,7 @@ export class Otp {
   get userId() {
     return this.props.userId;
   }
-  get tenantId() {
-    return this.props.tenantId;
-  }
+
   get purpose() {
     return this.props.purpose;
   }

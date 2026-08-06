@@ -17,7 +17,7 @@ enum BillingInterval {
 /// Global catalog — NOT tenant-scoped. Plans are the same across tenants;
 /// individual tenant entitlements come from the Subscription row.
 model SubscriptionPlan {
-  id              String          @id @default(cuid())
+  id              String          @id @default(uuid())
   code            String          @unique // BASIC, PROFESSIONAL, ENTERPRISE
   name            String
   description     String?
@@ -45,7 +45,7 @@ model SubscriptionPlan {
 }
 
 model Subscription {
-  id       String @id @default(cuid())
+  id       String @id @default(uuid())
   tenantId String
   planId   String
 

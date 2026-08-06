@@ -27,20 +27,19 @@ export class PrismaSessionRepository implements SessionRepository {
       const activeSessions = await db().$queryRaw<{ id: string }[]>`
       SELECT id FROM \`Session\`
       WHERE \`userId\` = ${input.userId}
-        AND \`tenantId\` = ${input.tenantId}
+        AND \`membershipId\` = ${input.membershipId}
         AND \`revokedAt\` IS NULL
         AND \`expiresAt\` > NOW()
       ORDER BY \`lastUsedAt\` ASC
       FOR UPDATE
     `;
-  
 
       if (activeSessions.length >= input.maxConcurrent) {
         const toEvict = activeSessions.slice(
           0,
           activeSessions.length - input.maxConcurrent + 1,
         );
-    
+
         await db().session.updateMany({
           where: { id: { in: toEvict.map((s) => s.id) } },
           data: { revokedAt: new Date(), revokedReason: "EVICTED_OLDEST" },
@@ -50,7 +49,7 @@ export class PrismaSessionRepository implements SessionRepository {
       const row = await db().session.create({
         data: {
           userId: input.userId,
-          tenantId: input.tenantId,
+          membershipId: input.membershipId,
           jti: input.jti,
           currentTokenHash: input.currentTokenHash,
           expiresAt: input.expiresAt,
@@ -89,11 +88,11 @@ export class PrismaSessionRepository implements SessionRepository {
 
   async revokeAllForUser(
     userId: string,
-    tenantId: string,
+    membershipId: string,
     reason: SessionRevokedReason,
   ): Promise<void> {
     await db().session.updateMany({
-      where: { userId, tenantId, revokedAt: null },
+      where: { userId, membershipId, revokedAt: null },
       data: { revokedAt: new Date(), revokedReason: reason },
     });
   }
@@ -111,7 +110,7 @@ export class PrismaSessionRepository implements SessionRepository {
       jti: row.jti,
       currentTokenHash: row.currentTokenHash,
       userId: row.userId,
-      tenantId: row.tenantId,
+      membershipId: row.membershipId,
       userAgent: row.userAgent,
       ipAddress: row.ipAddress,
       createdAt: row.createdAt,

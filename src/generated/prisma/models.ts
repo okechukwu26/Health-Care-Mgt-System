@@ -9,6 +9,7 @@
  * 🟢 You can import this file directly.
  */
 export type * from './models/Membership'
+export type * from './models/MembershipInvite'
 export type * from './models/Otp'
 export type * from './models/Permission'
 export type * from './models/RolePermission'

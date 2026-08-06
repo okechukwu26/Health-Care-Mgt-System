@@ -14,18 +14,19 @@ enum MembershipStatus {
 /// belong to two hospitals" possible: User is the identity, Membership is
 /// the (tenant, access-level) pair — a person can have many.
 model Membership {
-  id       String @id @default(cuid())
+  id       String @id @default(uuid())
   userId   String
   tenantId String
 
   user   User   @relation(fields: [userId], references: [id])
   tenant Tenant @relation(fields: [tenantId], references: [id])
 
-  role   MembershipRole   @default(MEMBER)
-  status MembershipStatus @default(INVITED)
-
-  createdAt DateTime  @default(now())
-  updatedAt DateTime  @updatedAt
+  role      MembershipRole    @default(MEMBER)
+  status    MembershipStatus  @default(INVITED)
+  sessions  Session[]
+  invite    MembershipInvite?
+  createdAt DateTime          @default(now())
+  updatedAt DateTime          @updatedAt
   deletedAt DateTime?
 
   @@unique([userId, tenantId])

@@ -6,12 +6,10 @@
 // has graduated to stable — check `npx prisma -v` before relying on this.
 
 generator client {
-  provider        = "prisma-client"
-    output   = "../src/generated/prisma"
-
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
 }
 
 datasource db {
   provider = "mysql"
-
 }

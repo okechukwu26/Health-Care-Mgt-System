@@ -39,7 +39,6 @@ export type OtpSumAggregateOutputType = {
 export type OtpMinAggregateOutputType = {
   id: string | null
   userId: string | null
-  tenantId: string | null
   purpose: $Enums.OtpPurpose | null
   codeHash: string | null
   attempts: number | null
@@ -53,7 +52,6 @@ export type OtpMinAggregateOutputType = {
 export type OtpMaxAggregateOutputType = {
   id: string | null
   userId: string | null
-  tenantId: string | null
   purpose: $Enums.OtpPurpose | null
   codeHash: string | null
   attempts: number | null
@@ -67,7 +65,6 @@ export type OtpMaxAggregateOutputType = {
 export type OtpCountAggregateOutputType = {
   id: number
   userId: number
-  tenantId: number
   purpose: number
   codeHash: number
   attempts: number
@@ -93,7 +90,6 @@ export type OtpSumAggregateInputType = {
 export type OtpMinAggregateInputType = {
   id?: true
   userId?: true
-  tenantId?: true
   purpose?: true
   codeHash?: true
   attempts?: true
@@ -107,7 +103,6 @@ export type OtpMinAggregateInputType = {
 export type OtpMaxAggregateInputType = {
   id?: true
   userId?: true
-  tenantId?: true
   purpose?: true
   codeHash?: true
   attempts?: true
@@ -121,7 +116,6 @@ export type OtpMaxAggregateInputType = {
 export type OtpCountAggregateInputType = {
   id?: true
   userId?: true
-  tenantId?: true
   purpose?: true
   codeHash?: true
   attempts?: true
@@ -222,7 +216,6 @@ export type OtpGroupByArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs
 export type OtpGroupByOutputType = {
   id: string
   userId: string
-  tenantId: string
   purpose: $Enums.OtpPurpose
   codeHash: string
   attempts: number
@@ -259,7 +252,6 @@ export type OtpWhereInput = {
   NOT?: Prisma.OtpWhereInput | Prisma.OtpWhereInput[]
   id?: Prisma.StringFilter<"Otp"> | string
   userId?: Prisma.StringFilter<"Otp"> | string
-  tenantId?: Prisma.StringFilter<"Otp"> | string
   purpose?: Prisma.EnumOtpPurposeFilter<"Otp"> | $Enums.OtpPurpose
   codeHash?: Prisma.StringFilter<"Otp"> | string
   attempts?: Prisma.IntFilter<"Otp"> | number
@@ -274,7 +266,6 @@ export type OtpWhereInput = {
 export type OtpOrderByWithRelationInput = {
   id?: Prisma.SortOrder
   userId?: Prisma.SortOrder
-  tenantId?: Prisma.SortOrder
   purpose?: Prisma.SortOrder
   codeHash?: Prisma.SortOrder
   attempts?: Prisma.SortOrder
@@ -290,12 +281,11 @@ export type OtpOrderByWithRelationInput = {
 export type OtpWhereUniqueInput = Prisma.AtLeast<{
   id?: string
   userId?: string
+  codeHash?: string
   AND?: Prisma.OtpWhereInput | Prisma.OtpWhereInput[]
   OR?: Prisma.OtpWhereInput[]
   NOT?: Prisma.OtpWhereInput | Prisma.OtpWhereInput[]
-  tenantId?: Prisma.StringFilter<"Otp"> | string
   purpose?: Prisma.EnumOtpPurposeFilter<"Otp"> | $Enums.OtpPurpose
-  codeHash?: Prisma.StringFilter<"Otp"> | string
   attempts?: Prisma.IntFilter<"Otp"> | number
   maxAttempts?: Prisma.IntFilter<"Otp"> | number
   createdAt?: Prisma.DateTimeFilter<"Otp"> | Date | string
@@ -303,12 +293,11 @@ export type OtpWhereUniqueInput = Prisma.AtLeast<{
   expiresAt?: Prisma.DateTimeFilter<"Otp"> | Date | string
   consumedAt?: Prisma.DateTimeNullableFilter<"Otp"> | Date | string | null
   user?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
-}, "id" | "userId">
+}, "id" | "userId" | "codeHash">
 
 export type OtpOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
   userId?: Prisma.SortOrder
-  tenantId?: Prisma.SortOrder
   purpose?: Prisma.SortOrder
   codeHash?: Prisma.SortOrder
   attempts?: Prisma.SortOrder
@@ -330,7 +319,6 @@ export type OtpScalarWhereWithAggregatesInput = {
   NOT?: Prisma.OtpScalarWhereWithAggregatesInput | Prisma.OtpScalarWhereWithAggregatesInput[]
   id?: Prisma.StringWithAggregatesFilter<"Otp"> | string
   userId?: Prisma.StringWithAggregatesFilter<"Otp"> | string
-  tenantId?: Prisma.StringWithAggregatesFilter<"Otp"> | string
   purpose?: Prisma.EnumOtpPurposeWithAggregatesFilter<"Otp"> | $Enums.OtpPurpose
   codeHash?: Prisma.StringWithAggregatesFilter<"Otp"> | string
   attempts?: Prisma.IntWithAggregatesFilter<"Otp"> | number
@@ -343,7 +331,6 @@ export type OtpScalarWhereWithAggregatesInput = {
 
 export type OtpCreateInput = {
   id?: string
-  tenantId: string
   purpose: $Enums.OtpPurpose
   codeHash: string
   attempts?: number
@@ -358,7 +345,6 @@ export type OtpCreateInput = {
 export type OtpUncheckedCreateInput = {
   id?: string
   userId: string
-  tenantId: string
   purpose: $Enums.OtpPurpose
   codeHash: string
   attempts?: number
@@ -371,7 +357,6 @@ export type OtpUncheckedCreateInput = {
 
 export type OtpUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  tenantId?: Prisma.StringFieldUpdateOperationsInput | string
   purpose?: Prisma.EnumOtpPurposeFieldUpdateOperationsInput | $Enums.OtpPurpose
   codeHash?: Prisma.StringFieldUpdateOperationsInput | string
   attempts?: Prisma.IntFieldUpdateOperationsInput | number
@@ -386,7 +371,6 @@ export type OtpUpdateInput = {
 export type OtpUncheckedUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   userId?: Prisma.StringFieldUpdateOperationsInput | string
-  tenantId?: Prisma.StringFieldUpdateOperationsInput | string
   purpose?: Prisma.EnumOtpPurposeFieldUpdateOperationsInput | $Enums.OtpPurpose
   codeHash?: Prisma.StringFieldUpdateOperationsInput | string
   attempts?: Prisma.IntFieldUpdateOperationsInput | number
@@ -400,7 +384,6 @@ export type OtpUncheckedUpdateInput = {
 export type OtpCreateManyInput = {
   id?: string
   userId: string
-  tenantId: string
   purpose: $Enums.OtpPurpose
   codeHash: string
   attempts?: number
@@ -413,7 +396,6 @@ export type OtpCreateManyInput = {
 
 export type OtpUpdateManyMutationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  tenantId?: Prisma.StringFieldUpdateOperationsInput | string
   purpose?: Prisma.EnumOtpPurposeFieldUpdateOperationsInput | $Enums.OtpPurpose
   codeHash?: Prisma.StringFieldUpdateOperationsInput | string
   attempts?: Prisma.IntFieldUpdateOperationsInput | number
@@ -427,7 +409,6 @@ export type OtpUpdateManyMutationInput = {
 export type OtpUncheckedUpdateManyInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   userId?: Prisma.StringFieldUpdateOperationsInput | string
-  tenantId?: Prisma.StringFieldUpdateOperationsInput | string
   purpose?: Prisma.EnumOtpPurposeFieldUpdateOperationsInput | $Enums.OtpPurpose
   codeHash?: Prisma.StringFieldUpdateOperationsInput | string
   attempts?: Prisma.IntFieldUpdateOperationsInput | number
@@ -447,7 +428,6 @@ export type OtpOrderByRelevanceInput = {
 export type OtpCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
   userId?: Prisma.SortOrder
-  tenantId?: Prisma.SortOrder
   purpose?: Prisma.SortOrder
   codeHash?: Prisma.SortOrder
   attempts?: Prisma.SortOrder
@@ -466,7 +446,6 @@ export type OtpAvgOrderByAggregateInput = {
 export type OtpMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder
   userId?: Prisma.SortOrder
-  tenantId?: Prisma.SortOrder
   purpose?: Prisma.SortOrder
   codeHash?: Prisma.SortOrder
   attempts?: Prisma.SortOrder
@@ -480,7 +459,6 @@ export type OtpMaxOrderByAggregateInput = {
 export type OtpMinOrderByAggregateInput = {
   id?: Prisma.SortOrder
   userId?: Prisma.SortOrder
-  tenantId?: Prisma.SortOrder
   purpose?: Prisma.SortOrder
   codeHash?: Prisma.SortOrder
   attempts?: Prisma.SortOrder
@@ -547,7 +525,6 @@ export type OtpUncheckedUpdateOneWithoutUserNestedInput = {
 
 export type OtpCreateWithoutUserInput = {
   id?: string
-  tenantId: string
   purpose: $Enums.OtpPurpose
   codeHash: string
   attempts?: number
@@ -560,7 +537,6 @@ export type OtpCreateWithoutUserInput = {
 
 export type OtpUncheckedCreateWithoutUserInput = {
   id?: string
-  tenantId: string
   purpose: $Enums.OtpPurpose
   codeHash: string
   attempts?: number
@@ -589,7 +565,6 @@ export type OtpUpdateToOneWithWhereWithoutUserInput = {
 
 export type OtpUpdateWithoutUserInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  tenantId?: Prisma.StringFieldUpdateOperationsInput | string
   purpose?: Prisma.EnumOtpPurposeFieldUpdateOperationsInput | $Enums.OtpPurpose
   codeHash?: Prisma.StringFieldUpdateOperationsInput | string
   attempts?: Prisma.IntFieldUpdateOperationsInput | number
@@ -602,7 +577,6 @@ export type OtpUpdateWithoutUserInput = {
 
 export type OtpUncheckedUpdateWithoutUserInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  tenantId?: Prisma.StringFieldUpdateOperationsInput | string
   purpose?: Prisma.EnumOtpPurposeFieldUpdateOperationsInput | $Enums.OtpPurpose
   codeHash?: Prisma.StringFieldUpdateOperationsInput | string
   attempts?: Prisma.IntFieldUpdateOperationsInput | number
@@ -618,7 +592,6 @@ export type OtpUncheckedUpdateWithoutUserInput = {
 export type OtpSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   userId?: boolean
-  tenantId?: boolean
   purpose?: boolean
   codeHash?: boolean
   attempts?: boolean
@@ -635,7 +608,6 @@ export type OtpSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = ru
 export type OtpSelectScalar = {
   id?: boolean
   userId?: boolean
-  tenantId?: boolean
   purpose?: boolean
   codeHash?: boolean
   attempts?: boolean
@@ -646,7 +618,7 @@ export type OtpSelectScalar = {
   consumedAt?: boolean
 }
 
-export type OtpOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "userId" | "tenantId" | "purpose" | "codeHash" | "attempts" | "maxAttempts" | "createdAt" | "updatedAt" | "expiresAt" | "consumedAt", ExtArgs["result"]["otp"]>
+export type OtpOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "userId" | "purpose" | "codeHash" | "attempts" | "maxAttempts" | "createdAt" | "updatedAt" | "expiresAt" | "consumedAt", ExtArgs["result"]["otp"]>
 export type OtpInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
 }
@@ -659,7 +631,6 @@ export type $OtpPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
     userId: string
-    tenantId: string
     purpose: $Enums.OtpPurpose
     codeHash: string
     attempts: number
@@ -1040,7 +1011,6 @@ export interface Prisma__OtpClient<T, Null = never, ExtArgs extends runtime.Type
 export interface OtpFieldRefs {
   readonly id: Prisma.FieldRef<"Otp", 'String'>
   readonly userId: Prisma.FieldRef<"Otp", 'String'>
-  readonly tenantId: Prisma.FieldRef<"Otp", 'String'>
   readonly purpose: Prisma.FieldRef<"Otp", 'OtpPurpose'>
   readonly codeHash: Prisma.FieldRef<"Otp", 'String'>
   readonly attempts: Prisma.FieldRef<"Otp", 'Int'>

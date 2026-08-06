@@ -1,0 +1,35 @@
+enum InviteStatus {
+  PENDING
+  ACCEPTED
+  EXPIRED
+  REVOKED
+}
+
+model MembershipInvite {
+  id           String         @id @default(uuid())
+  membershipId     String?        @unique
+  membership       Membership?    @relation(fields: [membershipId], references: [id])
+  tenantId     String
+  email        String
+  role         MembershipRole @default(MEMBER)
+  status       InviteStatus   @default(PENDING)
+  tokenHash    String         @unique
+  invitedById  String
+  invitedBy    User           @relation("InvitesSent", fields: [invitedById], references: [id])
+  expiresAt    DateTime
+  acceptedAt   DateTime?
+  acceptedById String?
+  acceptedBy   User?          @relation("InvitesAccepted", fields: [acceptedById], references: [id])
+  firstName   String
+  lastName    String
+  tenant Tenant @relation(fields: [tenantId], references: [id])
+
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+  deletedAt DateTime?
+
+  @@unique([tenantId, email, status])
+  @@index([tenantId, status])
+  @@index([email])
+  @@index([expiresAt])
+}

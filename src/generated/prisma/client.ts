@@ -49,6 +49,11 @@ export { Prisma }
  */
 export type Membership = Prisma.MembershipModel
 /**
+ * Model MembershipInvite
+ * 
+ */
+export type MembershipInvite = Prisma.MembershipInviteModel
+/**
  * Model Otp
  * 
  */

@@ -4,7 +4,7 @@
 /// wedged into auth/user.prisma. Move it if you'd rather keep everything
 /// people-related under auth/.
 model StaffProfile {
-  id           String  @id @default(cuid())
+  id           String  @id @default(uuid())
   tenantId     String
   userId       String  @unique
   employeeNo   String
@@ -36,7 +36,7 @@ model StaffProfile {
 }
 
 model StaffAssignment {
-  id             String  @id @default(cuid())
+  id             String  @id @default(uuid())
   tenantId       String
   staffProfileId String
   locationId     String

@@ -15,6 +15,14 @@ export class PrismaOtpRepository implements OtpRepository {
     });
     return row ? this.toDomain(row) : null;
   }
+  async findByHashCode(codeHash: string): Promise<Otp | null> {
+    const otp = await db().otp.findFirst({
+      where: {
+        codeHash,
+      },
+    });
+    return otp ? this.toDomain(otp) : null;
+  }
 
   async save(otp: Otp): Promise<void> {
     const props = otp.toProps();
@@ -23,7 +31,7 @@ export class PrismaOtpRepository implements OtpRepository {
       create: {
         id: props.id,
         userId: props.userId,
-        tenantId: props.tenantId,
+
         purpose: props.purpose,
         codeHash: props.codeHash,
         attempts: props.attempts,
@@ -47,7 +55,7 @@ export class PrismaOtpRepository implements OtpRepository {
     const props: OtpProps = {
       id: row.id,
       userId: row.userId,
-      tenantId: row.tenantId,
+
       purpose: row.purpose,
       codeHash: row.codeHash,
       attempts: row.attempts,

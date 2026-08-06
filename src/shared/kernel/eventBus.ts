@@ -1,3 +1,4 @@
+import { InviteEmailProps } from "./../../notification/emails/inviteEmail";
 import { EventEmitter } from "node:events";
 import { currentTenantId } from "./tenantContext";
 import { OtpPurpose } from "../../generated/prisma/enums";
@@ -24,14 +25,22 @@ export interface DomainEvents {
     firstName: string;
     lastName: string;
   };
+  "invite.email": InviteEmailProps;
   "otp.email": {
     userId: string;
-    tenantId:string,
-    purpose:OtpPurpose
+    tenantId: string;
+    purpose: OtpPurpose;
     email: string;
     firstName: string;
     lastName: string;
     otp: string;
+  };
+  "password.reset": {
+    firstName: string;
+    lastName: string;
+    expireAt: string;
+    otpCode: string;
+    email: string;
   };
 }
 

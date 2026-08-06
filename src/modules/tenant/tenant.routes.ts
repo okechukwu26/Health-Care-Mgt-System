@@ -5,14 +5,16 @@ import { SignupTenantUseCase } from "./application/signupTenant.usecase";
 import { passwordHasher, registerUserUseCase } from "../auth";
 import { GetTenantUseCase } from "./application/getTenant.usecase";
 import { successHandler } from "../../shared/middleware/successHandler";
+import { hasher, membershipRepo, tenantRepo } from "../repo";
 
 const router = Router();
 const signupTenant = new SignupTenantUseCase(
-  new PrismaTenantRepository(),
+  tenantRepo,
   registerUserUseCase,
-  passwordHasher,
+  hasher,
+  membershipRepo,
 );
-const getTenant = new GetTenantUseCase(new PrismaTenantRepository());
+const getTenant = new GetTenantUseCase(tenantRepo);
 /**
  * @openapi
  * /api/v1/tenant/signup:
@@ -177,7 +179,7 @@ router.get(
       const { identifier } = req.params as unknown as { identifier: string };
       const data = await getTenant.execute(identifier);
       successHandler(res, {
-        data:data.toProps(),
+        data: data.toProps(),
         message: "tenant returned",
         statusCode: 200,
       });

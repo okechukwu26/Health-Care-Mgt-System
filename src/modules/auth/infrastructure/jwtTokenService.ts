@@ -7,7 +7,7 @@ import {
 import { InvalidCredentialsError } from "../domain/user.errors";
 
 const SECRET = process.env.JWT_SECRET ?? "dev-secret-change-me";
-const ACCESS_TOKEN_EXPIRES_IN = "15m";
+const ACCESS_TOKEN_EXPIRES_IN = "24h";
 const REFRESH_TOKEN_EXPIRES_IN = "30d";
 const REFRESH_TOKEN_EXPIRES_MS = 30 * 24 * 60 * 60 * 1000;
 
@@ -23,9 +23,15 @@ export class JwtTokenService implements TokenService {
   verify(token: string): RefreshTokenPayload {
     try {
       return jwt.verify(token, SECRET) as RefreshTokenPayload;
-    } catch {
-      // Reuse InvalidCredentialsError so an expired/tampered token and a
-      // wrong password look identical to the client — don't leak which.
+    } catch (err) {
+      if (err instanceof jwt.TokenExpiredError) {
+        console.log({ event: "refresh_token_expired" });
+      } else {
+        console.warn({
+          event: "refresh_token_invalid",
+          name: err instanceof Error ? err.name : "unknown",
+        });
+      }
       throw new InvalidCredentialsError();
     }
   }

@@ -26,6 +26,14 @@
     "esModuleInterop": true,
     "resolveJsonModule": true
   },
-  "include": ["prisma/**/*.ts", "src/**/*.ts", "src/notification/emails/otp.email.tsx", "src/modules/auth/otp.requested.tsx", "src/modules/auth/welcomeEmail.tsx"],
+  "include": [
+    "prisma/**/*.ts",
+    "src/**/*.ts",
+    "src/notification/emails/otp.email.tsx",
+    "src/modules/auth/otp.requested.tsx",
+    "src/modules/auth/inviteEmail.tsx",
+    "src/modules/auth/welcomeEmail.tsx",
+    "src/notification/emails/inviteEmail.tsx"
+  ],
   "exclude": ["node_modules", "dist"]
 }

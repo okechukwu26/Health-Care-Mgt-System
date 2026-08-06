@@ -10,7 +10,7 @@ enum DispenseStatus {
 /// itself because a prescription can be partially filled across multiple
 /// visits (e.g. patient collects half now, rest next week).
 model DispenseRecord {
-  id             String  @id @default(cuid())
+  id             String  @id @default(uuid())
   tenantId       String
   prescriptionId String
   locationId     String
@@ -36,7 +36,7 @@ model DispenseRecord {
 }
 
 model DispenseItem {
-  id                 String  @id @default(cuid())
+  id                 String  @id @default(uuid())
   tenantId           String
   dispenseRecordId   String
   prescriptionItemId String

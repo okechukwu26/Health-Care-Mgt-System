@@ -9,23 +9,26 @@ enum UserStatus {
 /// (e.g. a locum clinician staffing two unrelated hospitals) under one
 /// email and one set of credentials.
 model User {
-  id String @id @default(cuid())
+  id String @id @default(uuid())
 
   primaryLocationId String?
-  primaryLocation   Location? @relation(fields: [primaryLocationId], references: [id])
+  primaryLocation   Location?          @relation(fields: [primaryLocationId], references: [id])
+  invitesSent       MembershipInvite[] @relation("InvitesSent")
+  invitesAccepted   MembershipInvite[] @relation("InvitesAccepted")
 
-  firstName    String
-  lastName     String
-  otherNames   String?
-  email        String     @unique
-  phone        String?
-  passwordHash String?
-  status       UserStatus @default(ACTIVE)
-  lastLoginAt  DateTime?
-otp    Otp?
-  memberships  Membership[]
+  firstName     String
+  lastName      String
+  otherNames    String?
+  email         String         @unique
+  phone         String?
+  passwordHash  String?
+  status        UserStatus     @default(ACTIVE)
+  lastLoginAt   DateTime?
+  otp           Otp?
+  hasPassword   Boolean        @default(false)
+  memberships   Membership[]
   staffProfiles StaffProfile[]
-  roles        UserRole[]
+  roles         UserRole[]
 
   // ── audit / notifications / files ──────────────────────────────────
   auditLogs     AuditLog[]
@@ -51,10 +54,10 @@ otp    Otp?
   stockMovementsCreated StockMovement[]
   createdInvoices       Invoice[]       @relation("InvoiceCreatedBy")
   createdPayments       Payment[]       @relation("PaymentCreatedBy")
-   sessions   Session[]
-  createdAt DateTime  @default(now())
-  updatedAt DateTime  @updatedAt
-  deletedAt DateTime?
+  sessions              Session[]
+  createdAt             DateTime        @default(now())
+  updatedAt             DateTime        @updatedAt
+  deletedAt             DateTime?
 
   @@index(status)
   @@index([phone])
@@ -62,32 +65,37 @@ otp    Otp?
 }
 
 model Session {
-  id           String   @id @default(uuid())
-  jti          String   @unique   // was tokenHash — now the JWT's own id claim
+  id           String @id @default(uuid())
+  jti          String @unique
   userId       String
-  tenantId     String
- currentTokenHash String @db.VarChar(64) @unique 
-  userAgent    String?
-  ipAddress    String?
+  membershipId String
 
-  createdAt    DateTime @default(now())
-  lastUsedAt   DateTime @default(now())
-  expiresAt    DateTime
+  user       User       @relation(fields: [userId], references: [id], onDelete: Cascade)
+  membership Membership @relation(fields: [membershipId], references: [id], onDelete: Cascade)
 
-  revokedAt    DateTime?
+  currentTokenHash String  @unique @db.VarChar(64)
+  userAgent        String?
+  ipAddress        String?
+
+  createdAt  DateTime @default(now())
+  lastUsedAt DateTime @default(now())
+  expiresAt  DateTime
+
+  revokedAt     DateTime?
   revokedReason SessionRevokedReason?
 
-  user         User     @relation(fields: [userId], references: [id], onDelete: Cascade)
-
-  @@index([userId, tenantId, revokedAt])
+  @@index([membershipId, revokedAt])
+  @@index([userId, revokedAt])
   @@index([expiresAt])
-
 }
+
 enum SessionRevokedReason {
   LOGOUT
-  EVICTED_OLDEST   // kicked out by the "max 2" rule
+  EVICTED_OLDEST // kicked out by the "max 2" rule
   EXPIRED
   ADMIN_REVOKED
-  PASSWORD_CHANGED 
+  PASSWORD_CHANGED
   TOKEN_REUSE_DETECTED
+
+  SUSPENDED
 }

@@ -8,7 +8,7 @@ enum InventoryItemType {
 }
 
 model InventoryItem {
-  id         String  @id @default(cuid())
+  id         String  @id @default(uuid())
   tenantId   String
   locationId String?
 

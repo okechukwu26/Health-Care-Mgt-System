@@ -1,5 +1,5 @@
 model Room {
-  id       String @id @default(cuid())
+  id       String @id @default(uuid())
   tenantId String
   wardId   String
 
@@ -29,7 +29,7 @@ enum BedStatus {
 }
 
 model Bed {
-  id       String @id @default(cuid())
+  id       String @id @default(uuid())
   tenantId String
   roomId   String
 

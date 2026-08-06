@@ -1,6 +1,10 @@
-import { ConcurrentActivationError, InvalidDowngradeError } from './subscription.errors';
-
-export type SubscriptionStatus = 'TRIALING' | 'ACTIVE' | 'PAST_DUE' | 'PAUSED' | 'CANCELLED' | 'EXPIRED';
+import {
+  ConcurrentActivationError,
+  InvalidDowngradeError,
+} from "./subscription.errors";
+import { v7 as uuidv7 } from "uuid";
+export type SubscriptionStatus =
+  "TRIALING" | "ACTIVE" | "PAST_DUE" | "PAUSED" | "CANCELLED" | "EXPIRED";
 
 export interface SubscriptionProps {
   id: string;
@@ -18,14 +22,20 @@ export interface SubscriptionProps {
 export class Subscription {
   private constructor(private props: SubscriptionProps) {}
 
-  static startTrial(input: { tenantId: string; planId: string; trialDays: number }): Subscription {
+  static startTrial(input: {
+    tenantId: string;
+    planId: string;
+    trialDays: number;
+  }): Subscription {
     const now = new Date();
-    const trialEndsAt = new Date(now.getTime() + input.trialDays * 24 * 60 * 60 * 1000);
+    const trialEndsAt = new Date(
+      now.getTime() + input.trialDays * 24 * 60 * 60 * 1000,
+    );
     return new Subscription({
-      id: crypto.randomUUID(),
+      id: uuidv7(),
       tenantId: input.tenantId,
       planId: input.planId,
-      status: 'TRIALING',
+      status: "TRIALING",
       startsAt: now,
       endsAt: trialEndsAt,
       trialEndsAt,
@@ -45,15 +55,19 @@ export class Subscription {
    * subscription is caught the moment anyone looks at it.
    */
   expireIfDue(now: Date): void {
-    if (this.props.status === 'EXPIRED' || this.props.status === 'CANCELLED') return;
+    if (this.props.status === "EXPIRED" || this.props.status === "CANCELLED")
+      return;
     if (this.props.endsAt && this.props.endsAt < now) {
-      this.props.status = 'EXPIRED';
+      this.props.status = "EXPIRED";
       this.props.updatedAt = now;
     }
   }
 
   isExpired(now: Date): boolean {
-    return this.props.status === 'EXPIRED' || (this.props.endsAt !== null && this.props.endsAt < now);
+    return (
+      this.props.status === "EXPIRED" ||
+      (this.props.endsAt !== null && this.props.endsAt < now)
+    );
   }
 
   /**
@@ -63,10 +77,10 @@ export class Subscription {
    * an error instead of quietly re-running side effects (e.g. re-billing).
    */
   activate(now: Date, newEndsAt: Date | null): void {
-    if (this.props.status === 'ACTIVE') {
+    if (this.props.status === "ACTIVE") {
       throw new ConcurrentActivationError(this.props.id);
     }
-    this.props.status = 'ACTIVE';
+    this.props.status = "ACTIVE";
     this.props.endsAt = newEndsAt;
     this.props.updatedAt = now;
   }
@@ -83,8 +97,16 @@ export class Subscription {
     this.props.updatedAt = new Date();
   }
 
-  get id(): string { return this.props.id; }
-  get tenantId(): string { return this.props.tenantId; }
-  get status(): SubscriptionStatus { return this.props.status; }
-  toProps(): Readonly<SubscriptionProps> { return this.props; }
+  get id(): string {
+    return this.props.id;
+  }
+  get tenantId(): string {
+    return this.props.tenantId;
+  }
+  get status(): SubscriptionStatus {
+    return this.props.status;
+  }
+  toProps(): Readonly<SubscriptionProps> {
+    return this.props;
+  }
 }

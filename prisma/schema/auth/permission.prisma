@@ -2,7 +2,7 @@
 /// (e.g. "patient:read", "invoice:void") apply across every tenant;
 /// what varies per tenant is which permissions a Role grants.
 model Permission {
-  id          String  @id @default(cuid())
+  id          String  @id @default(uuid())
   code        String  @unique
   name        String
   description String?
@@ -15,7 +15,7 @@ model Permission {
 }
 
 model RolePermission {
-  id           String @id @default(cuid())
+  id           String @id @default(uuid())
   roleId       String
   permissionId String
 

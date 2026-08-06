@@ -1,5 +1,5 @@
 import { MembershipSuspendedError } from "./membership.errors";
-
+import { v7 as uuidv7 } from "uuid";
 export type MembershipRole = "OWNER" | "ADMIN" | "MEMBER";
 export type MembershipStatus = "ACTIVE" | "INVITED" | "SUSPENDED";
 
@@ -11,6 +11,7 @@ export interface MembershipProps {
   status: MembershipStatus;
   createdAt: Date;
   updatedAt: Date;
+  inviteId?: string;
 }
 
 export class Membership {
@@ -21,16 +22,20 @@ export class Membership {
     tenantId: string;
     role?: MembershipRole;
     status?: MembershipStatus;
+    inviteId?: string;
   }): Membership {
     const now = new Date();
     return new Membership({
-      id: crypto.randomUUID(),
+      id: uuidv7(),
       userId: input.userId,
       tenantId: input.tenantId,
       role: input.role ?? "MEMBER",
       status: input.status ?? "ACTIVE",
       createdAt: now,
       updatedAt: now,
+      ...(input.inviteId && {
+        inviteId: input.inviteId,
+      }),
     });
   }
 
@@ -62,6 +67,9 @@ export class Membership {
   }
   get tenantId(): string {
     return this.props.tenantId;
+  }
+  get inviteId(): string | undefined {
+    return this.props.inviteId;
   }
   get role(): MembershipRole {
     return this.props.role;

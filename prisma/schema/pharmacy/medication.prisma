@@ -4,7 +4,7 @@
 /// separate global GlobalMedicationCatalog and seed Medication from it —
 /// don't try to retrofit that distinction into this table later.
 model Medication {
-  id       String @id @default(cuid())
+  id       String @id @default(uuid())
   tenantId String
   tenant   Tenant @relation(fields: [tenantId], references: [id])
 

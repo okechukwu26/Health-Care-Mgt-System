@@ -1,18 +1,19 @@
 import { SessionRevokedReason } from "../../../generated/prisma/enums";
-
+import { v7 as uuidv7 } from "uuid";
 export interface SessionProps {
   id: string;
   jti: string;
   currentTokenHash: string;
   userId: string;
-  tenantId: string;
+  membershipId: string;
+
   userAgent?: string | null;
   ipAddress?: string | null;
   createdAt: Date;
   lastUsedAt: Date;
   expiresAt: Date;
   revokedAt?: Date | null;
-  revokedReason?: SessionRevokedReason | null;
+  revokedReason: SessionRevokedReason | null;
 }
 
 export class Session {
@@ -20,6 +21,12 @@ export class Session {
 
   static reconstitute(props: SessionProps): Session {
     return new Session(props);
+  }
+  isValid(now: Date): boolean {
+    return !this.props.revokedAt && this.props.expiresAt > now;
+  }
+  matchesTokenHash(hash: string): boolean {
+    return this.props.currentTokenHash === hash;
   }
 
   get id() {
@@ -31,14 +38,18 @@ export class Session {
   get userId() {
     return this.props.userId;
   }
-  get tenantId() {
-    return this.props.tenantId;
+
+  get membershipId() {
+    return this.props.membershipId;
   }
   get currentTokenHash() {
     return this.props.currentTokenHash;
   }
   get isActive() {
     return !this.props.revokedAt && this.props.expiresAt > new Date();
+  }
+  get revokedReason(): SessionRevokedReason | null {
+    return this.props.revokedReason;
   }
 
   toProps(): SessionProps {

@@ -1,7 +1,10 @@
-import { DuplicateMedicalRecordNoError, InvalidPatientDataError } from './patient.errors';
-
-export type Sex = 'MALE' | 'FEMALE' | 'INTERSEX' | 'UNKNOWN';
-export type Gender = 'MALE' | 'FEMALE' | 'OTHER' | 'UNKNOWN';
+import {
+  DuplicateMedicalRecordNoError,
+  InvalidPatientDataError,
+} from "./patient.errors";
+import { v7 as uuidv7 } from "uuid";
+export type Sex = "MALE" | "FEMALE" | "INTERSEX" | "UNKNOWN";
+export type Gender = "MALE" | "FEMALE" | "OTHER" | "UNKNOWN";
 
 export interface PatientProps {
   id: string;
@@ -33,21 +36,21 @@ export class Patient {
     dateOfBirth?: Date;
   }): Patient {
     if (!input.firstName.trim() || !input.lastName.trim()) {
-      throw new InvalidPatientDataError('firstName and lastName are required');
+      throw new InvalidPatientDataError("firstName and lastName are required");
     }
     if (!input.medicalRecordNo.trim()) {
-      throw new InvalidPatientDataError('medicalRecordNo is required');
+      throw new InvalidPatientDataError("medicalRecordNo is required");
     }
 
     const now = new Date();
     return new Patient({
-      id: crypto.randomUUID(),
+      id: uuidv7(),
       tenantId: input.tenantId,
       medicalRecordNo: input.medicalRecordNo,
       firstName: input.firstName,
       lastName: input.lastName,
-      sex: input.sex ?? 'UNKNOWN',
-      gender: input.gender ?? 'UNKNOWN',
+      sex: input.sex ?? "UNKNOWN",
+      gender: input.gender ?? "UNKNOWN",
       dateOfBirth: input.dateOfBirth ?? null,
       createdAt: now,
       updatedAt: now,
@@ -79,7 +82,9 @@ export class Patient {
     return this.props.medicalRecordNo;
   }
   get fullName(): string {
-    return [this.props.firstName, this.props.otherNames, this.props.lastName].filter(Boolean).join(' ');
+    return [this.props.firstName, this.props.otherNames, this.props.lastName]
+      .filter(Boolean)
+      .join(" ");
   }
   toProps(): Readonly<PatientProps> {
     return this.props;

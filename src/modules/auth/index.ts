@@ -13,6 +13,5 @@ export type { PasswordHasher } from "./domain/passwordHasher";
 // password without reaching into auth's domain/infrastructure folders.
 export const registerUserUseCase = new RegisterUserUseCase(
   new PrismaUserRepository(),
-  new PrismaMembershipRepository(),
 );
 export const passwordHasher = new BcryptPasswordHasher();

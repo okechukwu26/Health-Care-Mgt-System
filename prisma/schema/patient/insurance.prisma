@@ -1,5 +1,5 @@
 model InsurancePolicy {
-  id        String @id @default(cuid())
+  id        String @id @default(uuid())
   tenantId  String
   patientId String
 

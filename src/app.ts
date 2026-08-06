@@ -2,10 +2,13 @@ import express from "express";
 import http from "http";
 import helmet from "helmet";
 import cors from "cors";
-import router from "./routes";
 import { swaggerDocs } from "./util/swagger";
 import { errorHandler } from "./shared/middleware/errorHandler";
 import { registerEventHandlers } from "./shared/kernel/registerEventHandler";
+import { authenticate } from "./shared/middleware/auth.middleware";
+import { tenantScope } from "./shared/middleware/tenantScope.middleware";
+import { authProtectedRoutes, authPublicRoutes } from "./modules/auth";
+import { tenantRoutes } from "./modules/tenant";
 
 const app = express();
 const server = http.createServer(app);
@@ -26,7 +29,10 @@ app.use(cors());
 app.use(express.urlencoded({ extended: true }));
 app.use(express.json());
 
-app.use("/api/v1", router);
+app.use("/api/v1/auth", authPublicRoutes);
+app.use("/api/v1/tenant", tenantRoutes);
+app.use(authenticate, tenantScope);
+app.use("/api/v1", authProtectedRoutes);
 app.get("/health", (_req, res) => res.json({ status: "ok" }));
 app.use(errorHandler as unknown as express.ErrorRequestHandler);
 export { server, app };

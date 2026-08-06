@@ -1,0 +1,57 @@
+import { DomainError } from '../../../shared/kernel/domainError';
+
+export class InviteNotFoundError extends DomainError {
+  readonly statusCode = 404;
+  readonly code = 'INVITE_NOT_FOUND';
+  constructor() {
+    super('Invite not found or has already been used');
+  }
+}
+
+export class InviteExpiredError extends DomainError {
+  readonly statusCode = 410;
+  readonly code = 'INVITE_EXPIRED';
+  constructor() {
+    super('This invite link has expired — ask the sender to send a new one');
+  }
+}
+
+export class InviteAlreadyAcceptedError extends DomainError {
+  readonly statusCode = 409;
+  readonly code = 'INVITE_ALREADY_ACCEPTED';
+  constructor() {
+    super('This invite has already been accepted');
+  }
+}
+
+export class InviteRevokedError extends DomainError {
+  readonly statusCode = 410;
+  readonly code = 'INVITE_REVOKED';
+  constructor() {
+    super('This invite has been revoked');
+  }
+}
+
+export class DuplicatePendingInviteError extends DomainError {
+  readonly statusCode = 409;
+  readonly code = 'DUPLICATE_PENDING_INVITE';
+  constructor(email: string) {
+    super(`A pending invite for "${email}" already exists at this tenant`);
+  }
+}
+
+export class InviteNotPendingError extends DomainError {
+  readonly statusCode = 409;
+  readonly code = 'INVITE_NOT_PENDING';
+  constructor(status: string) {
+    super(`Cannot perform this action — invite is already ${status.toLowerCase()}`);
+  }
+}
+
+export class UnauthorizedInviteRevokeError extends DomainError {
+  readonly statusCode = 403;
+  readonly code = 'UNAUTHORIZED_INVITE_REVOKE';
+  constructor() {
+    super('Only the sender or a tenant admin can revoke an invite');
+  }
+}

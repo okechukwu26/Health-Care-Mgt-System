@@ -52,6 +52,7 @@ export const AnyNull = runtime.AnyNull
 
 export const ModelName = {
   Membership: 'Membership',
+  MembershipInvite: 'MembershipInvite',
   Otp: 'Otp',
   Permission: 'Permission',
   RolePermission: 'RolePermission',
@@ -130,10 +131,31 @@ export const MembershipScalarFieldEnum = {
 export type MembershipScalarFieldEnum = (typeof MembershipScalarFieldEnum)[keyof typeof MembershipScalarFieldEnum]
 
 
+export const MembershipInviteScalarFieldEnum = {
+  id: 'id',
+  membershipId: 'membershipId',
+  tenantId: 'tenantId',
+  email: 'email',
+  role: 'role',
+  status: 'status',
+  tokenHash: 'tokenHash',
+  invitedById: 'invitedById',
+  expiresAt: 'expiresAt',
+  acceptedAt: 'acceptedAt',
+  acceptedById: 'acceptedById',
+  firstName: 'firstName',
+  lastName: 'lastName',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+  deletedAt: 'deletedAt'
+} as const
+
+export type MembershipInviteScalarFieldEnum = (typeof MembershipInviteScalarFieldEnum)[keyof typeof MembershipInviteScalarFieldEnum]
+
+
 export const OtpScalarFieldEnum = {
   id: 'id',
   userId: 'userId',
-  tenantId: 'tenantId',
   purpose: 'purpose',
   codeHash: 'codeHash',
   attempts: 'attempts',
@@ -207,6 +229,7 @@ export const UserScalarFieldEnum = {
   passwordHash: 'passwordHash',
   status: 'status',
   lastLoginAt: 'lastLoginAt',
+  hasPassword: 'hasPassword',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt',
   deletedAt: 'deletedAt'
@@ -219,7 +242,7 @@ export const SessionScalarFieldEnum = {
   id: 'id',
   jti: 'jti',
   userId: 'userId',
-  tenantId: 'tenantId',
+  membershipId: 'membershipId',
   currentTokenHash: 'currentTokenHash',
   userAgent: 'userAgent',
   ipAddress: 'ipAddress',
@@ -1016,10 +1039,24 @@ export const MembershipOrderByRelevanceFieldEnum = {
 export type MembershipOrderByRelevanceFieldEnum = (typeof MembershipOrderByRelevanceFieldEnum)[keyof typeof MembershipOrderByRelevanceFieldEnum]
 
 
+export const MembershipInviteOrderByRelevanceFieldEnum = {
+  id: 'id',
+  membershipId: 'membershipId',
+  tenantId: 'tenantId',
+  email: 'email',
+  tokenHash: 'tokenHash',
+  invitedById: 'invitedById',
+  acceptedById: 'acceptedById',
+  firstName: 'firstName',
+  lastName: 'lastName'
+} as const
+
+export type MembershipInviteOrderByRelevanceFieldEnum = (typeof MembershipInviteOrderByRelevanceFieldEnum)[keyof typeof MembershipInviteOrderByRelevanceFieldEnum]
+
+
 export const OtpOrderByRelevanceFieldEnum = {
   id: 'id',
   userId: 'userId',
-  tenantId: 'tenantId',
   codeHash: 'codeHash'
 } as const
 
@@ -1084,7 +1121,7 @@ export const SessionOrderByRelevanceFieldEnum = {
   id: 'id',
   jti: 'jti',
   userId: 'userId',
-  tenantId: 'tenantId',
+  membershipId: 'membershipId',
   currentTokenHash: 'currentTokenHash',
   userAgent: 'userAgent',
   ipAddress: 'ipAddress'

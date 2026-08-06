@@ -1,0 +1,128 @@
+import { Prisma } from "@prisma/client";
+import { db } from "../../../shared/kernel/prisma";
+import {
+  MembershipInvite,
+  MembershipInviteProps,
+} from "../domain/membershipInvite.entity";
+import { MembershipInviteRepository } from "../domain/membershipInvite.repository";
+import { DuplicatePendingInviteError } from "../domain/membershipInvite.errors";
+import { MembershipRole } from "../domain/membership.entity";
+import { InviteStatus } from "../../../generated/prisma/enums";
+
+export class PrismaMembershipInviteRepository implements MembershipInviteRepository {
+  async findByTokenHash(tokenHash: string): Promise<MembershipInvite | null> {
+    const row = await db().membershipInvite.findUnique({
+      where: { tokenHash },
+    });
+    return row ? this.toDomain(row) : null;
+  }
+
+  async findPendingByEmailAndTenant(
+    email: string,
+    tenantId: string,
+  ): Promise<MembershipInvite | null> {
+    const row = await db().membershipInvite.findFirst({
+      where: {
+        email: email.toLowerCase(),
+        tenantId,
+        status: "PENDING",
+        deletedAt: null,
+      },
+    });
+    return row ? this.toDomain(row) : null;
+  }
+
+  async findAllByTenant(
+    tenantId: string,
+    status?: InviteStatus,
+  ): Promise<MembershipInvite[]> {
+    const rows = await db().membershipInvite.findMany({
+      where: {
+        tenantId,
+        deletedAt: null,
+        ...(status ? { status } : {}),
+      },
+      orderBy: { createdAt: "desc" },
+    });
+    return rows.map((row: any) => this.toDomain(row));
+  }
+
+  async findPendingByEmail(email: string): Promise<MembershipInvite[]> {
+    const rows = await db().membershipInvite.findMany({
+      where: {
+        email: email.toLowerCase(),
+        status: "PENDING",
+        deletedAt: null,
+      },
+      orderBy: { createdAt: "desc" },
+    });
+    return rows.map((row: any) => this.toDomain(row));
+  }
+
+  async save(invite: MembershipInvite): Promise<MembershipInvite> {
+    const props = invite.toProps();
+    try {
+      const row = await db().membershipInvite.upsert({
+        where: { id: props.id },
+        create: {
+          id: props.id,
+          firstName: props.firstName,
+          lastName: props.lastName,
+          tenantId: props.tenantId,
+          email: props.email,
+          role: props.role,
+          status: props.status,
+          tokenHash: props.tokenHash,
+          invitedById: props.invitedById,
+          expiresAt: props.expiresAt,
+          acceptedAt: props.acceptedAt ?? null,
+          acceptedById: props.acceptedById ?? null,
+          membershipId: props.membershipId ?? null,
+        },
+        update: {
+          status: props.status,
+          acceptedAt: props.acceptedAt ?? null,
+          acceptedById: props.acceptedById ?? null,
+          membershipId: props.membershipId ?? null,
+          updatedAt: props.updatedAt ?? null,
+          deletedAt: props.deletedAt ?? null,
+        },
+      });
+      return this.toDomain(row);
+    } catch (err) {
+      // P2002 on @@unique([tenantId, email, status]) — a PENDING invite
+      // for this email at this tenant already exists. The application-level
+      // findPendingByEmailAndTenant() check in the use-case is the friendly
+      // early error; this catch is what closes the race under concurrency.
+      if (
+        err instanceof Prisma.PrismaClientKnownRequestError &&
+        err.code === "P2002"
+      ) {
+        throw new DuplicatePendingInviteError(props.email);
+      }
+      throw err;
+    }
+  }
+
+  private toDomain(row: any): MembershipInvite {
+    const props: MembershipInviteProps = {
+      id: row.id,
+      tenantId: row.tenantId,
+      email: row.email,
+      role: row.role as MembershipRole,
+      status: row.status as InviteStatus,
+      firstName: row.firstName,
+      lastName: row.lastName,
+      tokenHash: row.tokenHash,
+      invitedById: row.invitedById,
+      expiresAt: row.expiresAt,
+      acceptedAt: row.acceptedAt,
+      acceptedById: row.acceptedById,
+      membershipId: row.membershipId,
+      createdAt: row.createdAt,
+      updatedAt: row.updatedAt,
+      deletedAt: row.deletedAt,
+    };
+    return MembershipInvite.reconstitute(props);
+  }
+}

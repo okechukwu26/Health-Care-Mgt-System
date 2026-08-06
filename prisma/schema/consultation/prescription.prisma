@@ -1,5 +1,5 @@
 model Prescription {
-  id             String  @id @default(cuid())
+  id             String  @id @default(uuid())
   tenantId       String
   encounterId    String
   prescribedById String?
@@ -24,7 +24,7 @@ model Prescription {
 }
 
 model PrescriptionItem {
-  id             String @id @default(cuid())
+  id             String @id @default(uuid())
   tenantId       String
   prescriptionId String
 

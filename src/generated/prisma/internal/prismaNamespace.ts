@@ -385,6 +385,7 @@ type FieldRefInputType<Model, FieldType> = Model extends never ? never : FieldRe
 
 export const ModelName = {
   Membership: 'Membership',
+  MembershipInvite: 'MembershipInvite',
   Otp: 'Otp',
   Permission: 'Permission',
   RolePermission: 'RolePermission',
@@ -446,7 +447,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "membership" | "otp" | "permission" | "rolePermission" | "role" | "userRole" | "user" | "session" | "appointment" | "diagnosis" | "encounter" | "admission" | "prescription" | "prescriptionItem" | "vitalSign" | "invoice" | "invoiceItem" | "payment" | "inventoryItem" | "stockMovement" | "labOrder" | "labOrderItem" | "labTestCatalog" | "department" | "location" | "room" | "bed" | "staffProfile" | "staffAssignment" | "ward" | "allergy" | "emergencyContact" | "insurancePolicy" | "patient" | "dispenseRecord" | "dispenseItem" | "medication" | "radiologyOrder" | "radiologyOrderItem" | "radiologyTestCatalog" | "auditLog" | "notification" | "fileAttachment" | "tenantSetting" | "subscriptionPlan" | "subscription" | "tenant"
+    modelProps: "membership" | "membershipInvite" | "otp" | "permission" | "rolePermission" | "role" | "userRole" | "user" | "session" | "appointment" | "diagnosis" | "encounter" | "admission" | "prescription" | "prescriptionItem" | "vitalSign" | "invoice" | "invoiceItem" | "payment" | "inventoryItem" | "stockMovement" | "labOrder" | "labOrderItem" | "labTestCatalog" | "department" | "location" | "room" | "bed" | "staffProfile" | "staffAssignment" | "ward" | "allergy" | "emergencyContact" | "insurancePolicy" | "patient" | "dispenseRecord" | "dispenseItem" | "medication" | "radiologyOrder" | "radiologyOrderItem" | "radiologyTestCatalog" | "auditLog" | "notification" | "fileAttachment" | "tenantSetting" | "subscriptionPlan" | "subscription" | "tenant"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -513,6 +514,72 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         count: {
           args: Prisma.MembershipCountArgs<ExtArgs>
           result: runtime.Types.Utils.Optional<Prisma.MembershipCountAggregateOutputType> | number
+        }
+      }
+    }
+    MembershipInvite: {
+      payload: Prisma.$MembershipInvitePayload<ExtArgs>
+      fields: Prisma.MembershipInviteFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.MembershipInviteFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MembershipInvitePayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.MembershipInviteFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MembershipInvitePayload>
+        }
+        findFirst: {
+          args: Prisma.MembershipInviteFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MembershipInvitePayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.MembershipInviteFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MembershipInvitePayload>
+        }
+        findMany: {
+          args: Prisma.MembershipInviteFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MembershipInvitePayload>[]
+        }
+        create: {
+          args: Prisma.MembershipInviteCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MembershipInvitePayload>
+        }
+        createMany: {
+          args: Prisma.MembershipInviteCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        delete: {
+          args: Prisma.MembershipInviteDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MembershipInvitePayload>
+        }
+        update: {
+          args: Prisma.MembershipInviteUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MembershipInvitePayload>
+        }
+        deleteMany: {
+          args: Prisma.MembershipInviteDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.MembershipInviteUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        upsert: {
+          args: Prisma.MembershipInviteUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MembershipInvitePayload>
+        }
+        aggregate: {
+          args: Prisma.MembershipInviteAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateMembershipInvite>
+        }
+        groupBy: {
+          args: Prisma.MembershipInviteGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.MembershipInviteGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.MembershipInviteCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.MembershipInviteCountAggregateOutputType> | number
         }
       }
     }
@@ -3605,10 +3672,31 @@ export const MembershipScalarFieldEnum = {
 export type MembershipScalarFieldEnum = (typeof MembershipScalarFieldEnum)[keyof typeof MembershipScalarFieldEnum]
 
 
+export const MembershipInviteScalarFieldEnum = {
+  id: 'id',
+  membershipId: 'membershipId',
+  tenantId: 'tenantId',
+  email: 'email',
+  role: 'role',
+  status: 'status',
+  tokenHash: 'tokenHash',
+  invitedById: 'invitedById',
+  expiresAt: 'expiresAt',
+  acceptedAt: 'acceptedAt',
+  acceptedById: 'acceptedById',
+  firstName: 'firstName',
+  lastName: 'lastName',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+  deletedAt: 'deletedAt'
+} as const
+
+export type MembershipInviteScalarFieldEnum = (typeof MembershipInviteScalarFieldEnum)[keyof typeof MembershipInviteScalarFieldEnum]
+
+
 export const OtpScalarFieldEnum = {
   id: 'id',
   userId: 'userId',
-  tenantId: 'tenantId',
   purpose: 'purpose',
   codeHash: 'codeHash',
   attempts: 'attempts',
@@ -3682,6 +3770,7 @@ export const UserScalarFieldEnum = {
   passwordHash: 'passwordHash',
   status: 'status',
   lastLoginAt: 'lastLoginAt',
+  hasPassword: 'hasPassword',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt',
   deletedAt: 'deletedAt'
@@ -3694,7 +3783,7 @@ export const SessionScalarFieldEnum = {
   id: 'id',
   jti: 'jti',
   userId: 'userId',
-  tenantId: 'tenantId',
+  membershipId: 'membershipId',
   currentTokenHash: 'currentTokenHash',
   userAgent: 'userAgent',
   ipAddress: 'ipAddress',
@@ -4491,10 +4580,24 @@ export const MembershipOrderByRelevanceFieldEnum = {
 export type MembershipOrderByRelevanceFieldEnum = (typeof MembershipOrderByRelevanceFieldEnum)[keyof typeof MembershipOrderByRelevanceFieldEnum]
 
 
+export const MembershipInviteOrderByRelevanceFieldEnum = {
+  id: 'id',
+  membershipId: 'membershipId',
+  tenantId: 'tenantId',
+  email: 'email',
+  tokenHash: 'tokenHash',
+  invitedById: 'invitedById',
+  acceptedById: 'acceptedById',
+  firstName: 'firstName',
+  lastName: 'lastName'
+} as const
+
+export type MembershipInviteOrderByRelevanceFieldEnum = (typeof MembershipInviteOrderByRelevanceFieldEnum)[keyof typeof MembershipInviteOrderByRelevanceFieldEnum]
+
+
 export const OtpOrderByRelevanceFieldEnum = {
   id: 'id',
   userId: 'userId',
-  tenantId: 'tenantId',
   codeHash: 'codeHash'
 } as const
 
@@ -4559,7 +4662,7 @@ export const SessionOrderByRelevanceFieldEnum = {
   id: 'id',
   jti: 'jti',
   userId: 'userId',
-  tenantId: 'tenantId',
+  membershipId: 'membershipId',
   currentTokenHash: 'currentTokenHash',
   userAgent: 'userAgent',
   ipAddress: 'ipAddress'
@@ -5144,6 +5247,13 @@ export type DateTimeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel
 
 
 /**
+ * Reference to a field of type 'InviteStatus'
+ */
+export type EnumInviteStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'InviteStatus'>
+    
+
+
+/**
  * Reference to a field of type 'OtpPurpose'
  */
 export type EnumOtpPurposeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'OtpPurpose'>
@@ -5427,6 +5537,7 @@ export type PrismaClientOptions = ({
 }
 export type GlobalOmitConfig = {
   membership?: Prisma.MembershipOmit
+  membershipInvite?: Prisma.MembershipInviteOmit
   otp?: Prisma.OtpOmit
   permission?: Prisma.PermissionOmit
   rolePermission?: Prisma.RolePermissionOmit

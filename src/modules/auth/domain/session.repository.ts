@@ -3,7 +3,7 @@ import { Session } from "./session.entity";
 
 export interface CreateSessionWithEvictionInput {
   userId: string;
-  tenantId: string;
+  membershipId: string;
   jti: string;
   currentTokenHash: string;
   expiresAt: Date;
@@ -46,7 +46,7 @@ export interface SessionRepository {
    */
   revokeAllForUser(
     userId: string,
-    tenantId: string,
+    membershipId: string,
     reason: SessionRevokedReason,
   ): Promise<void>;
 

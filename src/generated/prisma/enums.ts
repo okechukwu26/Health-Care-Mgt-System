@@ -27,6 +27,16 @@ export const MembershipStatus = {
 export type MembershipStatus = (typeof MembershipStatus)[keyof typeof MembershipStatus]
 
 
+export const InviteStatus = {
+  PENDING: 'PENDING',
+  ACCEPTED: 'ACCEPTED',
+  EXPIRED: 'EXPIRED',
+  REVOKED: 'REVOKED'
+} as const
+
+export type InviteStatus = (typeof InviteStatus)[keyof typeof InviteStatus]
+
+
 export const OtpPurpose = {
   EMAIL_VERIFICATION: 'EMAIL_VERIFICATION',
   LOGIN_2FA: 'LOGIN_2FA',
@@ -51,7 +61,8 @@ export const SessionRevokedReason = {
   EXPIRED: 'EXPIRED',
   ADMIN_REVOKED: 'ADMIN_REVOKED',
   PASSWORD_CHANGED: 'PASSWORD_CHANGED',
-  TOKEN_REUSE_DETECTED: 'TOKEN_REUSE_DETECTED'
+  TOKEN_REUSE_DETECTED: 'TOKEN_REUSE_DETECTED',
+  SUSPENDED: 'SUSPENDED'
 } as const
 
 export type SessionRevokedReason = (typeof SessionRevokedReason)[keyof typeof SessionRevokedReason]

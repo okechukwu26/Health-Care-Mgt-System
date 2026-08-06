@@ -7,7 +7,7 @@ enum PaymentStatus {
 }
 
 model Payment {
-  id         String  @id @default(cuid())
+  id         String  @id @default(uuid())
   tenantId   String
   invoiceId  String?
   locationId String?

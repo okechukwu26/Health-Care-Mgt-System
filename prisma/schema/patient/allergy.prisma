@@ -10,7 +10,7 @@ enum AllergySeverity {
 /// no way to warn a clinician "this patient is allergic to penicillin"
 /// before Diagnosis/Prescription gets built out further.
 model Allergy {
-  id        String @id @default(cuid())
+  id        String @id @default(uuid())
   tenantId  String
   patientId String
 
