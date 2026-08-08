@@ -1,6 +1,7 @@
 import { configs } from "../../../config/app.config";
 import { BadRequestError } from "../../../errors";
-import { MembershipRole } from "../../../generated/prisma/enums";
+import { MembershipType } from "../../../generated/prisma/enums";
+
 import { eventBus } from "../../../shared/kernel/eventBus";
 import {
   generateInviteToken,
@@ -8,22 +9,31 @@ import {
 } from "../../../shared/kernel/hashToken";
 import { runInTransaction } from "../../../shared/kernel/prisma";
 import { runWithTenantContext } from "../../../shared/kernel/tenantContext";
-import { TenantNotFoundError } from "../../tenant/domain/tenant.errors";
-import { TenantRepository } from "../../tenant/domain/tenant.repository";
-import { DuplicateMembershipError } from "../domain/membership.errors";
-import { MembershipRepository } from "../domain/membership.repository";
+import { DuplicateMembershipError } from "../../member/domain/membership.errors";
+import { MembershipRepository } from "../../member/domain/membership.repository";
 import { MembershipInvite } from "../domain/membershipInvite.entity";
 import { DuplicatePendingInviteError } from "../domain/membershipInvite.errors";
+import { MembershipRole } from "../../role/domain/membershipRole.entity";
+import { MembershipRoleRepository } from "../../role/domain/membershipRole.repository";
+import { TenantNotFoundError } from "../../tenant/domain/tenant.errors";
+import { TenantRepository } from "../../tenant/domain/tenant.repository";
+
+import { UserRepository } from "../../auth/domain/user.repository";
 import { MembershipInviteRepository } from "../domain/membershipInvite.repository";
-import { UserRepository } from "../domain/user.repository";
+import { LocationRepository } from "../../location/domain/location.repository";
+import { MembershipInviteRole } from "../domain/membershipInviteRole.entity";
+import { membershipInviteRoleRepository } from "../domain/membershipInviteRole.respository";
 
 export interface SendInviteInput {
   email: string;
   tenantId: string;
-  role: MembershipRole;
+  roleId: string;
+  locationId?: string;
+  departmentId?: string;
   invitedById: string;
   firstName: string;
   lastName: string;
+  type: MembershipType;
 }
 
 // sendInvite.usecase.ts
@@ -33,6 +43,9 @@ export class SendInviteUseCase {
     private invites: MembershipInviteRepository,
     private memberships: MembershipRepository,
     private tenantRepo: TenantRepository,
+    private membershipRole: MembershipRoleRepository,
+    private location: LocationRepository,
+    private membershipInviteRole: membershipInviteRoleRepository,
   ) {}
 
   async execute(input: SendInviteInput): Promise<void> {
@@ -59,6 +72,21 @@ export class SendInviteUseCase {
       if (existingMembership) throw new DuplicateMembershipError();
     }
     const INVITE_TTL_HOURS = 24;
+    const role = await this.membershipRole.findRoleById(input.roleId);
+    if (!role) {
+      throw new BadRequestError("role not found");
+    }
+    if (input.locationId) {
+      const location = await this.location.findLocationById(
+        input.locationId,
+        input.tenantId,
+      );
+      if (!location) {
+        throw new BadRequestError("location not found");
+      }
+    }
+    if (input.departmentId) {
+    }
 
     const rawToken = generateInviteToken();
     const tokenHash = hashToken(rawToken);
@@ -66,7 +94,7 @@ export class SendInviteUseCase {
       const invite = MembershipInvite.create({
         tenantId: input.tenantId,
         email: input.email,
-        role: input.role ?? "MEMBER",
+        type: input.type,
         tokenHash,
         invitedById: input.invitedById,
         firstName: input.firstName,
@@ -74,6 +102,14 @@ export class SendInviteUseCase {
         ttlHours: INVITE_TTL_HOURS,
       });
       await this.invites.save(invite);
+      const memberInviteRole = MembershipInviteRole.create({
+        membershipInviteId: invite.id,
+        roleId: input.roleId,
+        ...(input.locationId && {
+          locationId: input.locationId,
+        }),
+      });
+      await this.membershipInviteRole.save(memberInviteRole);
 
       return invite;
     });
@@ -87,7 +123,8 @@ export class SendInviteUseCase {
         firstName: input.firstName,
         lastName: input.lastName,
         inviteUrl: inviteLink,
-        role: input.role,
+        type: input.type,
+        role: role.name,
         expiresInHours: INVITE_TTL_HOURS,
       });
     });

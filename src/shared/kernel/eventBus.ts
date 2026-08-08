@@ -42,6 +42,9 @@ export interface DomainEvents {
     otpCode: string;
     email: string;
   };
+  "create.role.tenant": {
+    tenantId: string;
+  };
 }
 
 class TypedEventBus {

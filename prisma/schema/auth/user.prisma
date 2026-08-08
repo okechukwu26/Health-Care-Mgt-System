@@ -3,44 +3,50 @@ enum UserStatus {
   SUSPENDED
   DEACTIVATED
 }
+enum SessionRevokedReason {
+  LOGOUT
+  EVICTED_OLDEST       // kicked out by the "max N sessions" rule
+  EXPIRED
+  ADMIN_REVOKED
+  PASSWORD_CHANGED
+  TOKEN_REUSE_DETECTED
+  SUSPENDED
+}
 
-/// Global identity — no tenantId. What a person can do at a given tenant
-/// lives on Membership, not here. A person can hold multiple Memberships
-/// (e.g. a locum clinician staffing two unrelated hospitals) under one
-/// email and one set of credentials.
 model User {
   id String @id @default(uuid())
 
+  firstName    String
+  lastName     String
+  otherNames   String?
+  email        String     @unique
+  phone        String?
+  passwordHash String?
+  hasPassword  Boolean    @default(false)
+  status       UserStatus @default(ACTIVE)
+  lastLoginAt  DateTime?
+
+  // ── primary location (informational — not access-control) ───────────
+  // Indicates where this user is physically based. Access is governed
+  // by MembershipRole.locationId, not this field.
   primaryLocationId String?
-  primaryLocation   Location?          @relation(fields: [primaryLocationId], references: [id])
-  invitesSent       MembershipInvite[] @relation("InvitesSent")
-  invitesAccepted   MembershipInvite[] @relation("InvitesAccepted")
+  primaryLocation   Location? @relation("UserPrimaryLocation", fields: [primaryLocationId], references: [id], onDelete: SetNull)
 
-  firstName     String
-  lastName      String
-  otherNames    String?
-  email         String         @unique
-  phone         String?
-  passwordHash  String?
-  status        UserStatus     @default(ACTIVE)
-  lastLoginAt   DateTime?
-  otp           Otp?
-  hasPassword   Boolean        @default(false)
-  memberships   Membership[]
+  // ── auth / session ──────────────────────────────────────────────────
+  otp      Otp?
+  sessions Session[]
+
+  // ── tenant memberships ──────────────────────────────────────────────
+  memberships Membership[]
+
+  // ── invites ─────────────────────────────────────────────────────────
+  invitesSent     MembershipInvite[] @relation("InvitesSent")
+  invitesAccepted MembershipInvite[] @relation("InvitesAccepted")
+
+  // ── staff ───────────────────────────────────────────────────────────
   staffProfiles StaffProfile[]
-  roles         UserRole[]
 
-  // ── audit / notifications / files ──────────────────────────────────
-  auditLogs     AuditLog[]
-  notifications Notification[]
-  uploadedFiles FileAttachment[]
-
-  // ── clinical "acting as" relations ─────────────────────────────────
-  // NOTE: these still point straight at User, and that's fine — each
-  // target row (Encounter, Prescription, ...) already carries its own
-  // tenantId. What the schema can no longer guarantee on its own is that
-  // this User actually holds a Membership at that row's tenant — that
-  // becomes an application-layer check now, not a DB constraint.
+  
   appointmentsAsClinician Appointment[]
   encountersAsClinician   Encounter[]
   prescriptionsWritten    Prescription[]
@@ -50,16 +56,21 @@ model User {
   admissionsDischarged    Admission[]      @relation("AdmissionDischargedBy")
   dispenseRecordsHandled  DispenseRecord[]
 
-  // ── inventory / finance actor relations ────────────────────────────
+  // ── inventory / finance actor relations ─────────────────────────────
   stockMovementsCreated StockMovement[]
   createdInvoices       Invoice[]       @relation("InvoiceCreatedBy")
   createdPayments       Payment[]       @relation("PaymentCreatedBy")
-  sessions              Session[]
-  createdAt             DateTime        @default(now())
-  updatedAt             DateTime        @updatedAt
-  deletedAt             DateTime?
 
-  @@index(status)
+  // ── audit / notifications / files ──────────────────────────────────
+  auditLogs     AuditLog[]
+  notifications Notification[]
+  uploadedFiles FileAttachment[]
+
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+  deletedAt DateTime?
+
+  @@index([status])
   @@index([phone])
   @@index([primaryLocationId])
 }
@@ -73,29 +84,25 @@ model Session {
   user       User       @relation(fields: [userId], references: [id], onDelete: Cascade)
   membership Membership @relation(fields: [membershipId], references: [id], onDelete: Cascade)
 
-  currentTokenHash String  @unique @db.VarChar(64)
+  // The location this session was initiated from (e.g. Lagos branch).
+  // Useful for audit trails and location-aware access decisions.
+  locationId String?
+  location   Location? @relation("SessionLocation", fields: [locationId], references: [id], onDelete: SetNull)
+
+  currentTokenHash String               @unique @db.VarChar(64)
   userAgent        String?
   ipAddress        String?
+  revokedAt        DateTime?
+  revokedReason    SessionRevokedReason?
 
   createdAt  DateTime @default(now())
   lastUsedAt DateTime @default(now())
   expiresAt  DateTime
 
-  revokedAt     DateTime?
-  revokedReason SessionRevokedReason?
-
   @@index([membershipId, revokedAt])
   @@index([userId, revokedAt])
   @@index([expiresAt])
+  @@index([locationId])
 }
 
-enum SessionRevokedReason {
-  LOGOUT
-  EVICTED_OLDEST // kicked out by the "max 2" rule
-  EXPIRED
-  ADMIN_REVOKED
-  PASSWORD_CHANGED
-  TOKEN_REUSE_DETECTED
 
-  SUSPENDED
-}

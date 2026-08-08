@@ -80,7 +80,7 @@ export async function authenticate(
         id: session.membershipId,
         deletedAt: null,
       },
-      select: { id: true, tenantId: true, role: true, status: true },
+      select: { id: true, tenantId: true, roles: true, status: true },
     });
     if (!membership) throw new ForbiddenError("Membership not found");
     if (membership.status === "SUSPENDED") {
@@ -109,7 +109,7 @@ export async function authenticate(
       userId: user.id,
       tenantId: membership.tenantId,
       membershipId: membership.id,
-      role: membership.role,
+      role: membership.roles,
       sessionId: session.id,
     } as AuthContext;
 

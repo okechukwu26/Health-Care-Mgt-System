@@ -61,6 +61,7 @@ async function createInviteEmail(
         email={email}
         inviterName={payload.inviterName}
         expiresInHours={24}
+        type={payload.type}
       />
     ),
   });

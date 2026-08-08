@@ -9,6 +9,11 @@ import { authenticate } from "./shared/middleware/auth.middleware";
 import { tenantScope } from "./shared/middleware/tenantScope.middleware";
 import { authProtectedRoutes, authPublicRoutes } from "./modules/auth";
 import { tenantRoutes } from "./modules/tenant";
+import { LocationRouter } from "./modules/location/location.routes";
+import {
+  InviteRouter,
+  PublicInviteRouter,
+} from "./modules/invite/invite.routes";
 
 const app = express();
 const server = http.createServer(app);
@@ -31,8 +36,11 @@ app.use(express.json());
 
 app.use("/api/v1/auth", authPublicRoutes);
 app.use("/api/v1/tenant", tenantRoutes);
+app.use("/api/v1/invite", PublicInviteRouter);
 app.use(authenticate, tenantScope);
 app.use("/api/v1", authProtectedRoutes);
+app.use("/api/v1/locations", LocationRouter);
+app.use("/api/v1/invite", InviteRouter);
 app.get("/health", (_req, res) => res.json({ status: "ok" }));
 app.use(errorHandler as unknown as express.ErrorRequestHandler);
 export { server, app };

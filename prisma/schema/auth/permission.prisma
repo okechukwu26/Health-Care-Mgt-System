@@ -1,26 +1,14 @@
-/// Global catalog — NOT tenant-scoped. The same permission codes
-/// (e.g. "patient:read", "invoice:void") apply across every tenant;
-/// what varies per tenant is which permissions a Role grants.
-model Permission {
-  id          String  @id @default(uuid())
-  code        String  @unique
-  name        String
-  description String?
 
-  roles RolePermission[]
 
-  createdAt DateTime  @default(now())
-  updatedAt DateTime  @updatedAt
-  deletedAt DateTime?
-}
 
 model RolePermission {
-  id           String @id @default(uuid())
+  id String @id @default(uuid())
+
   roleId       String
   permissionId String
 
-  role       Role       @relation(fields: [roleId], references: [id])
-  permission Permission @relation(fields: [permissionId], references: [id])
+  role       Role       @relation(fields: [roleId], references: [id], onDelete: Cascade)
+  permission Permission @relation(fields: [permissionId], references: [id], onDelete: Cascade)
 
   createdAt DateTime @default(now())
 
@@ -28,3 +16,30 @@ model RolePermission {
   @@index([roleId])
   @@index([permissionId])
 }
+model Permission {
+  id String @id @default(uuid())
+
+  // Unique machine code, e.g. "lab:result:write"
+  code        String  @unique
+  name        String
+  description String?
+
+  // Structural fields for grouping and querying
+  module   String  // matches DDD module folder, e.g. "laboratory"
+  resource String  // e.g. "result"
+  action   String  // e.g. "write"
+
+  // Display-level grouping for tenant admin UI, e.g. "Clinical", "Finance"
+  group String?
+
+  rolePermissions RolePermission[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([module])
+  @@index([group])
+  @@index([module, resource])
+}
+
+

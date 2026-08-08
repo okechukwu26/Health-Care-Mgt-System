@@ -385,12 +385,13 @@ type FieldRefInputType<Model, FieldType> = Model extends never ? never : FieldRe
 
 export const ModelName = {
   Membership: 'Membership',
+  MembershipRole: 'MembershipRole',
   MembershipInvite: 'MembershipInvite',
+  MembershipInviteRole: 'MembershipInviteRole',
   Otp: 'Otp',
-  Permission: 'Permission',
   RolePermission: 'RolePermission',
+  Permission: 'Permission',
   Role: 'Role',
-  UserRole: 'UserRole',
   User: 'User',
   Session: 'Session',
   Appointment: 'Appointment',
@@ -447,7 +448,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "membership" | "membershipInvite" | "otp" | "permission" | "rolePermission" | "role" | "userRole" | "user" | "session" | "appointment" | "diagnosis" | "encounter" | "admission" | "prescription" | "prescriptionItem" | "vitalSign" | "invoice" | "invoiceItem" | "payment" | "inventoryItem" | "stockMovement" | "labOrder" | "labOrderItem" | "labTestCatalog" | "department" | "location" | "room" | "bed" | "staffProfile" | "staffAssignment" | "ward" | "allergy" | "emergencyContact" | "insurancePolicy" | "patient" | "dispenseRecord" | "dispenseItem" | "medication" | "radiologyOrder" | "radiologyOrderItem" | "radiologyTestCatalog" | "auditLog" | "notification" | "fileAttachment" | "tenantSetting" | "subscriptionPlan" | "subscription" | "tenant"
+    modelProps: "membership" | "membershipRole" | "membershipInvite" | "membershipInviteRole" | "otp" | "rolePermission" | "permission" | "role" | "user" | "session" | "appointment" | "diagnosis" | "encounter" | "admission" | "prescription" | "prescriptionItem" | "vitalSign" | "invoice" | "invoiceItem" | "payment" | "inventoryItem" | "stockMovement" | "labOrder" | "labOrderItem" | "labTestCatalog" | "department" | "location" | "room" | "bed" | "staffProfile" | "staffAssignment" | "ward" | "allergy" | "emergencyContact" | "insurancePolicy" | "patient" | "dispenseRecord" | "dispenseItem" | "medication" | "radiologyOrder" | "radiologyOrderItem" | "radiologyTestCatalog" | "auditLog" | "notification" | "fileAttachment" | "tenantSetting" | "subscriptionPlan" | "subscription" | "tenant"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -517,6 +518,72 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    MembershipRole: {
+      payload: Prisma.$MembershipRolePayload<ExtArgs>
+      fields: Prisma.MembershipRoleFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.MembershipRoleFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MembershipRolePayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.MembershipRoleFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MembershipRolePayload>
+        }
+        findFirst: {
+          args: Prisma.MembershipRoleFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MembershipRolePayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.MembershipRoleFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MembershipRolePayload>
+        }
+        findMany: {
+          args: Prisma.MembershipRoleFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MembershipRolePayload>[]
+        }
+        create: {
+          args: Prisma.MembershipRoleCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MembershipRolePayload>
+        }
+        createMany: {
+          args: Prisma.MembershipRoleCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        delete: {
+          args: Prisma.MembershipRoleDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MembershipRolePayload>
+        }
+        update: {
+          args: Prisma.MembershipRoleUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MembershipRolePayload>
+        }
+        deleteMany: {
+          args: Prisma.MembershipRoleDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.MembershipRoleUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        upsert: {
+          args: Prisma.MembershipRoleUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MembershipRolePayload>
+        }
+        aggregate: {
+          args: Prisma.MembershipRoleAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateMembershipRole>
+        }
+        groupBy: {
+          args: Prisma.MembershipRoleGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.MembershipRoleGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.MembershipRoleCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.MembershipRoleCountAggregateOutputType> | number
+        }
+      }
+    }
     MembershipInvite: {
       payload: Prisma.$MembershipInvitePayload<ExtArgs>
       fields: Prisma.MembershipInviteFieldRefs
@@ -580,6 +647,72 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         count: {
           args: Prisma.MembershipInviteCountArgs<ExtArgs>
           result: runtime.Types.Utils.Optional<Prisma.MembershipInviteCountAggregateOutputType> | number
+        }
+      }
+    }
+    MembershipInviteRole: {
+      payload: Prisma.$MembershipInviteRolePayload<ExtArgs>
+      fields: Prisma.MembershipInviteRoleFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.MembershipInviteRoleFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MembershipInviteRolePayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.MembershipInviteRoleFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MembershipInviteRolePayload>
+        }
+        findFirst: {
+          args: Prisma.MembershipInviteRoleFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MembershipInviteRolePayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.MembershipInviteRoleFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MembershipInviteRolePayload>
+        }
+        findMany: {
+          args: Prisma.MembershipInviteRoleFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MembershipInviteRolePayload>[]
+        }
+        create: {
+          args: Prisma.MembershipInviteRoleCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MembershipInviteRolePayload>
+        }
+        createMany: {
+          args: Prisma.MembershipInviteRoleCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        delete: {
+          args: Prisma.MembershipInviteRoleDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MembershipInviteRolePayload>
+        }
+        update: {
+          args: Prisma.MembershipInviteRoleUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MembershipInviteRolePayload>
+        }
+        deleteMany: {
+          args: Prisma.MembershipInviteRoleDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.MembershipInviteRoleUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        upsert: {
+          args: Prisma.MembershipInviteRoleUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MembershipInviteRolePayload>
+        }
+        aggregate: {
+          args: Prisma.MembershipInviteRoleAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateMembershipInviteRole>
+        }
+        groupBy: {
+          args: Prisma.MembershipInviteRoleGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.MembershipInviteRoleGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.MembershipInviteRoleCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.MembershipInviteRoleCountAggregateOutputType> | number
         }
       }
     }
@@ -649,72 +782,6 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
-    Permission: {
-      payload: Prisma.$PermissionPayload<ExtArgs>
-      fields: Prisma.PermissionFieldRefs
-      operations: {
-        findUnique: {
-          args: Prisma.PermissionFindUniqueArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$PermissionPayload> | null
-        }
-        findUniqueOrThrow: {
-          args: Prisma.PermissionFindUniqueOrThrowArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$PermissionPayload>
-        }
-        findFirst: {
-          args: Prisma.PermissionFindFirstArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$PermissionPayload> | null
-        }
-        findFirstOrThrow: {
-          args: Prisma.PermissionFindFirstOrThrowArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$PermissionPayload>
-        }
-        findMany: {
-          args: Prisma.PermissionFindManyArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$PermissionPayload>[]
-        }
-        create: {
-          args: Prisma.PermissionCreateArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$PermissionPayload>
-        }
-        createMany: {
-          args: Prisma.PermissionCreateManyArgs<ExtArgs>
-          result: BatchPayload
-        }
-        delete: {
-          args: Prisma.PermissionDeleteArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$PermissionPayload>
-        }
-        update: {
-          args: Prisma.PermissionUpdateArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$PermissionPayload>
-        }
-        deleteMany: {
-          args: Prisma.PermissionDeleteManyArgs<ExtArgs>
-          result: BatchPayload
-        }
-        updateMany: {
-          args: Prisma.PermissionUpdateManyArgs<ExtArgs>
-          result: BatchPayload
-        }
-        upsert: {
-          args: Prisma.PermissionUpsertArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$PermissionPayload>
-        }
-        aggregate: {
-          args: Prisma.PermissionAggregateArgs<ExtArgs>
-          result: runtime.Types.Utils.Optional<Prisma.AggregatePermission>
-        }
-        groupBy: {
-          args: Prisma.PermissionGroupByArgs<ExtArgs>
-          result: runtime.Types.Utils.Optional<Prisma.PermissionGroupByOutputType>[]
-        }
-        count: {
-          args: Prisma.PermissionCountArgs<ExtArgs>
-          result: runtime.Types.Utils.Optional<Prisma.PermissionCountAggregateOutputType> | number
-        }
-      }
-    }
     RolePermission: {
       payload: Prisma.$RolePermissionPayload<ExtArgs>
       fields: Prisma.RolePermissionFieldRefs
@@ -781,6 +848,72 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    Permission: {
+      payload: Prisma.$PermissionPayload<ExtArgs>
+      fields: Prisma.PermissionFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.PermissionFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PermissionPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.PermissionFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PermissionPayload>
+        }
+        findFirst: {
+          args: Prisma.PermissionFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PermissionPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.PermissionFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PermissionPayload>
+        }
+        findMany: {
+          args: Prisma.PermissionFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PermissionPayload>[]
+        }
+        create: {
+          args: Prisma.PermissionCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PermissionPayload>
+        }
+        createMany: {
+          args: Prisma.PermissionCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        delete: {
+          args: Prisma.PermissionDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PermissionPayload>
+        }
+        update: {
+          args: Prisma.PermissionUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PermissionPayload>
+        }
+        deleteMany: {
+          args: Prisma.PermissionDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.PermissionUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        upsert: {
+          args: Prisma.PermissionUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PermissionPayload>
+        }
+        aggregate: {
+          args: Prisma.PermissionAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregatePermission>
+        }
+        groupBy: {
+          args: Prisma.PermissionGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.PermissionGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.PermissionCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.PermissionCountAggregateOutputType> | number
+        }
+      }
+    }
     Role: {
       payload: Prisma.$RolePayload<ExtArgs>
       fields: Prisma.RoleFieldRefs
@@ -844,72 +977,6 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         count: {
           args: Prisma.RoleCountArgs<ExtArgs>
           result: runtime.Types.Utils.Optional<Prisma.RoleCountAggregateOutputType> | number
-        }
-      }
-    }
-    UserRole: {
-      payload: Prisma.$UserRolePayload<ExtArgs>
-      fields: Prisma.UserRoleFieldRefs
-      operations: {
-        findUnique: {
-          args: Prisma.UserRoleFindUniqueArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$UserRolePayload> | null
-        }
-        findUniqueOrThrow: {
-          args: Prisma.UserRoleFindUniqueOrThrowArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$UserRolePayload>
-        }
-        findFirst: {
-          args: Prisma.UserRoleFindFirstArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$UserRolePayload> | null
-        }
-        findFirstOrThrow: {
-          args: Prisma.UserRoleFindFirstOrThrowArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$UserRolePayload>
-        }
-        findMany: {
-          args: Prisma.UserRoleFindManyArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$UserRolePayload>[]
-        }
-        create: {
-          args: Prisma.UserRoleCreateArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$UserRolePayload>
-        }
-        createMany: {
-          args: Prisma.UserRoleCreateManyArgs<ExtArgs>
-          result: BatchPayload
-        }
-        delete: {
-          args: Prisma.UserRoleDeleteArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$UserRolePayload>
-        }
-        update: {
-          args: Prisma.UserRoleUpdateArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$UserRolePayload>
-        }
-        deleteMany: {
-          args: Prisma.UserRoleDeleteManyArgs<ExtArgs>
-          result: BatchPayload
-        }
-        updateMany: {
-          args: Prisma.UserRoleUpdateManyArgs<ExtArgs>
-          result: BatchPayload
-        }
-        upsert: {
-          args: Prisma.UserRoleUpsertArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$UserRolePayload>
-        }
-        aggregate: {
-          args: Prisma.UserRoleAggregateArgs<ExtArgs>
-          result: runtime.Types.Utils.Optional<Prisma.AggregateUserRole>
-        }
-        groupBy: {
-          args: Prisma.UserRoleGroupByArgs<ExtArgs>
-          result: runtime.Types.Utils.Optional<Prisma.UserRoleGroupByOutputType>[]
-        }
-        count: {
-          args: Prisma.UserRoleCountArgs<ExtArgs>
-          result: runtime.Types.Utils.Optional<Prisma.UserRoleCountAggregateOutputType> | number
         }
       }
     }
@@ -3662,8 +3729,10 @@ export const MembershipScalarFieldEnum = {
   id: 'id',
   userId: 'userId',
   tenantId: 'tenantId',
-  role: 'role',
+  type: 'type',
   status: 'status',
+  primaryLocationId: 'primaryLocationId',
+  primaryDepartmentId: 'primaryDepartmentId',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt',
   deletedAt: 'deletedAt'
@@ -3672,26 +3741,49 @@ export const MembershipScalarFieldEnum = {
 export type MembershipScalarFieldEnum = (typeof MembershipScalarFieldEnum)[keyof typeof MembershipScalarFieldEnum]
 
 
-export const MembershipInviteScalarFieldEnum = {
+export const MembershipRoleScalarFieldEnum = {
   id: 'id',
   membershipId: 'membershipId',
+  roleId: 'roleId',
+  locationId: 'locationId',
+  createdAt: 'createdAt'
+} as const
+
+export type MembershipRoleScalarFieldEnum = (typeof MembershipRoleScalarFieldEnum)[keyof typeof MembershipRoleScalarFieldEnum]
+
+
+export const MembershipInviteScalarFieldEnum = {
+  id: 'id',
   tenantId: 'tenantId',
   email: 'email',
-  role: 'role',
+  membershipId: 'membershipId',
+  firstName: 'firstName',
+  lastName: 'lastName',
+  primaryLocationId: 'primaryLocationId',
+  primaryDepartmentId: 'primaryDepartmentId',
   status: 'status',
   tokenHash: 'tokenHash',
   invitedById: 'invitedById',
-  expiresAt: 'expiresAt',
   acceptedAt: 'acceptedAt',
   acceptedById: 'acceptedById',
-  firstName: 'firstName',
-  lastName: 'lastName',
+  expiresAt: 'expiresAt',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt',
   deletedAt: 'deletedAt'
 } as const
 
 export type MembershipInviteScalarFieldEnum = (typeof MembershipInviteScalarFieldEnum)[keyof typeof MembershipInviteScalarFieldEnum]
+
+
+export const MembershipInviteRoleScalarFieldEnum = {
+  id: 'id',
+  membershipInviteId: 'membershipInviteId',
+  roleId: 'roleId',
+  locationId: 'locationId',
+  createdAt: 'createdAt'
+} as const
+
+export type MembershipInviteRoleScalarFieldEnum = (typeof MembershipInviteRoleScalarFieldEnum)[keyof typeof MembershipInviteRoleScalarFieldEnum]
 
 
 export const OtpScalarFieldEnum = {
@@ -3710,19 +3802,6 @@ export const OtpScalarFieldEnum = {
 export type OtpScalarFieldEnum = (typeof OtpScalarFieldEnum)[keyof typeof OtpScalarFieldEnum]
 
 
-export const PermissionScalarFieldEnum = {
-  id: 'id',
-  code: 'code',
-  name: 'name',
-  description: 'description',
-  createdAt: 'createdAt',
-  updatedAt: 'updatedAt',
-  deletedAt: 'deletedAt'
-} as const
-
-export type PermissionScalarFieldEnum = (typeof PermissionScalarFieldEnum)[keyof typeof PermissionScalarFieldEnum]
-
-
 export const RolePermissionScalarFieldEnum = {
   id: 'id',
   roleId: 'roleId',
@@ -3733,6 +3812,22 @@ export const RolePermissionScalarFieldEnum = {
 export type RolePermissionScalarFieldEnum = (typeof RolePermissionScalarFieldEnum)[keyof typeof RolePermissionScalarFieldEnum]
 
 
+export const PermissionScalarFieldEnum = {
+  id: 'id',
+  code: 'code',
+  name: 'name',
+  description: 'description',
+  module: 'module',
+  resource: 'resource',
+  action: 'action',
+  group: 'group',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type PermissionScalarFieldEnum = (typeof PermissionScalarFieldEnum)[keyof typeof PermissionScalarFieldEnum]
+
+
 export const RoleScalarFieldEnum = {
   id: 'id',
   tenantId: 'tenantId',
@@ -3740,6 +3835,8 @@ export const RoleScalarFieldEnum = {
   name: 'name',
   description: 'description',
   isSystem: 'isSystem',
+  isEditable: 'isEditable',
+  isDeletable: 'isDeletable',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt',
   deletedAt: 'deletedAt'
@@ -3748,29 +3845,18 @@ export const RoleScalarFieldEnum = {
 export type RoleScalarFieldEnum = (typeof RoleScalarFieldEnum)[keyof typeof RoleScalarFieldEnum]
 
 
-export const UserRoleScalarFieldEnum = {
-  id: 'id',
-  userId: 'userId',
-  roleId: 'roleId',
-  locationId: 'locationId',
-  createdAt: 'createdAt'
-} as const
-
-export type UserRoleScalarFieldEnum = (typeof UserRoleScalarFieldEnum)[keyof typeof UserRoleScalarFieldEnum]
-
-
 export const UserScalarFieldEnum = {
   id: 'id',
-  primaryLocationId: 'primaryLocationId',
   firstName: 'firstName',
   lastName: 'lastName',
   otherNames: 'otherNames',
   email: 'email',
   phone: 'phone',
   passwordHash: 'passwordHash',
+  hasPassword: 'hasPassword',
   status: 'status',
   lastLoginAt: 'lastLoginAt',
-  hasPassword: 'hasPassword',
+  primaryLocationId: 'primaryLocationId',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt',
   deletedAt: 'deletedAt'
@@ -3784,14 +3870,15 @@ export const SessionScalarFieldEnum = {
   jti: 'jti',
   userId: 'userId',
   membershipId: 'membershipId',
+  locationId: 'locationId',
   currentTokenHash: 'currentTokenHash',
   userAgent: 'userAgent',
   ipAddress: 'ipAddress',
+  revokedAt: 'revokedAt',
+  revokedReason: 'revokedReason',
   createdAt: 'createdAt',
   lastUsedAt: 'lastUsedAt',
-  expiresAt: 'expiresAt',
-  revokedAt: 'revokedAt',
-  revokedReason: 'revokedReason'
+  expiresAt: 'expiresAt'
 } as const
 
 export type SessionScalarFieldEnum = (typeof SessionScalarFieldEnum)[keyof typeof SessionScalarFieldEnum]
@@ -4122,6 +4209,7 @@ export const LocationScalarFieldEnum = {
   timezone: 'timezone',
   latitude: 'latitude',
   longitude: 'longitude',
+  memberCreatedById: 'memberCreatedById',
   phone: 'phone',
   email: 'email',
   createdAt: 'createdAt',
@@ -4574,25 +4662,49 @@ export type NullsOrder = (typeof NullsOrder)[keyof typeof NullsOrder]
 export const MembershipOrderByRelevanceFieldEnum = {
   id: 'id',
   userId: 'userId',
-  tenantId: 'tenantId'
+  tenantId: 'tenantId',
+  primaryLocationId: 'primaryLocationId',
+  primaryDepartmentId: 'primaryDepartmentId'
 } as const
 
 export type MembershipOrderByRelevanceFieldEnum = (typeof MembershipOrderByRelevanceFieldEnum)[keyof typeof MembershipOrderByRelevanceFieldEnum]
 
 
-export const MembershipInviteOrderByRelevanceFieldEnum = {
+export const MembershipRoleOrderByRelevanceFieldEnum = {
   id: 'id',
   membershipId: 'membershipId',
+  roleId: 'roleId',
+  locationId: 'locationId'
+} as const
+
+export type MembershipRoleOrderByRelevanceFieldEnum = (typeof MembershipRoleOrderByRelevanceFieldEnum)[keyof typeof MembershipRoleOrderByRelevanceFieldEnum]
+
+
+export const MembershipInviteOrderByRelevanceFieldEnum = {
+  id: 'id',
   tenantId: 'tenantId',
   email: 'email',
+  membershipId: 'membershipId',
+  firstName: 'firstName',
+  lastName: 'lastName',
+  primaryLocationId: 'primaryLocationId',
+  primaryDepartmentId: 'primaryDepartmentId',
   tokenHash: 'tokenHash',
   invitedById: 'invitedById',
-  acceptedById: 'acceptedById',
-  firstName: 'firstName',
-  lastName: 'lastName'
+  acceptedById: 'acceptedById'
 } as const
 
 export type MembershipInviteOrderByRelevanceFieldEnum = (typeof MembershipInviteOrderByRelevanceFieldEnum)[keyof typeof MembershipInviteOrderByRelevanceFieldEnum]
+
+
+export const MembershipInviteRoleOrderByRelevanceFieldEnum = {
+  id: 'id',
+  membershipInviteId: 'membershipInviteId',
+  roleId: 'roleId',
+  locationId: 'locationId'
+} as const
+
+export type MembershipInviteRoleOrderByRelevanceFieldEnum = (typeof MembershipInviteRoleOrderByRelevanceFieldEnum)[keyof typeof MembershipInviteRoleOrderByRelevanceFieldEnum]
 
 
 export const OtpOrderByRelevanceFieldEnum = {
@@ -4604,16 +4716,6 @@ export const OtpOrderByRelevanceFieldEnum = {
 export type OtpOrderByRelevanceFieldEnum = (typeof OtpOrderByRelevanceFieldEnum)[keyof typeof OtpOrderByRelevanceFieldEnum]
 
 
-export const PermissionOrderByRelevanceFieldEnum = {
-  id: 'id',
-  code: 'code',
-  name: 'name',
-  description: 'description'
-} as const
-
-export type PermissionOrderByRelevanceFieldEnum = (typeof PermissionOrderByRelevanceFieldEnum)[keyof typeof PermissionOrderByRelevanceFieldEnum]
-
-
 export const RolePermissionOrderByRelevanceFieldEnum = {
   id: 'id',
   roleId: 'roleId',
@@ -4621,6 +4723,20 @@ export const RolePermissionOrderByRelevanceFieldEnum = {
 } as const
 
 export type RolePermissionOrderByRelevanceFieldEnum = (typeof RolePermissionOrderByRelevanceFieldEnum)[keyof typeof RolePermissionOrderByRelevanceFieldEnum]
+
+
+export const PermissionOrderByRelevanceFieldEnum = {
+  id: 'id',
+  code: 'code',
+  name: 'name',
+  description: 'description',
+  module: 'module',
+  resource: 'resource',
+  action: 'action',
+  group: 'group'
+} as const
+
+export type PermissionOrderByRelevanceFieldEnum = (typeof PermissionOrderByRelevanceFieldEnum)[keyof typeof PermissionOrderByRelevanceFieldEnum]
 
 
 export const RoleOrderByRelevanceFieldEnum = {
@@ -4634,25 +4750,15 @@ export const RoleOrderByRelevanceFieldEnum = {
 export type RoleOrderByRelevanceFieldEnum = (typeof RoleOrderByRelevanceFieldEnum)[keyof typeof RoleOrderByRelevanceFieldEnum]
 
 
-export const UserRoleOrderByRelevanceFieldEnum = {
-  id: 'id',
-  userId: 'userId',
-  roleId: 'roleId',
-  locationId: 'locationId'
-} as const
-
-export type UserRoleOrderByRelevanceFieldEnum = (typeof UserRoleOrderByRelevanceFieldEnum)[keyof typeof UserRoleOrderByRelevanceFieldEnum]
-
-
 export const UserOrderByRelevanceFieldEnum = {
   id: 'id',
-  primaryLocationId: 'primaryLocationId',
   firstName: 'firstName',
   lastName: 'lastName',
   otherNames: 'otherNames',
   email: 'email',
   phone: 'phone',
-  passwordHash: 'passwordHash'
+  passwordHash: 'passwordHash',
+  primaryLocationId: 'primaryLocationId'
 } as const
 
 export type UserOrderByRelevanceFieldEnum = (typeof UserOrderByRelevanceFieldEnum)[keyof typeof UserOrderByRelevanceFieldEnum]
@@ -4663,6 +4769,7 @@ export const SessionOrderByRelevanceFieldEnum = {
   jti: 'jti',
   userId: 'userId',
   membershipId: 'membershipId',
+  locationId: 'locationId',
   currentTokenHash: 'currentTokenHash',
   userAgent: 'userAgent',
   ipAddress: 'ipAddress'
@@ -4914,6 +5021,7 @@ export const LocationOrderByRelevanceFieldEnum = {
   addressLine2: 'addressLine2',
   postalCode: 'postalCode',
   timezone: 'timezone',
+  memberCreatedById: 'memberCreatedById',
   phone: 'phone',
   email: 'email'
 } as const
@@ -5226,9 +5334,9 @@ export type StringFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 
 
 
 /**
- * Reference to a field of type 'MembershipRole'
+ * Reference to a field of type 'MembershipType'
  */
-export type EnumMembershipRoleFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'MembershipRole'>
+export type EnumMembershipTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'MembershipType'>
     
 
 
@@ -5537,12 +5645,13 @@ export type PrismaClientOptions = ({
 }
 export type GlobalOmitConfig = {
   membership?: Prisma.MembershipOmit
+  membershipRole?: Prisma.MembershipRoleOmit
   membershipInvite?: Prisma.MembershipInviteOmit
+  membershipInviteRole?: Prisma.MembershipInviteRoleOmit
   otp?: Prisma.OtpOmit
-  permission?: Prisma.PermissionOmit
   rolePermission?: Prisma.RolePermissionOmit
+  permission?: Prisma.PermissionOmit
   role?: Prisma.RoleOmit
-  userRole?: Prisma.UserRoleOmit
   user?: Prisma.UserOmit
   session?: Prisma.SessionOmit
   appointment?: Prisma.AppointmentOmit

@@ -224,8 +224,8 @@ export type RolePermissionScalarWhereWithAggregatesInput = {
 export type RolePermissionCreateInput = {
   id?: string
   createdAt?: Date | string
-  role: Prisma.RoleCreateNestedOneWithoutPermissionsInput
-  permission: Prisma.PermissionCreateNestedOneWithoutRolesInput
+  role: Prisma.RoleCreateNestedOneWithoutRolePermissionsInput
+  permission: Prisma.PermissionCreateNestedOneWithoutRolePermissionsInput
 }
 
 export type RolePermissionUncheckedCreateInput = {
@@ -238,8 +238,8 @@ export type RolePermissionUncheckedCreateInput = {
 export type RolePermissionUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  role?: Prisma.RoleUpdateOneRequiredWithoutPermissionsNestedInput
-  permission?: Prisma.PermissionUpdateOneRequiredWithoutRolesNestedInput
+  role?: Prisma.RoleUpdateOneRequiredWithoutRolePermissionsNestedInput
+  permission?: Prisma.PermissionUpdateOneRequiredWithoutRolePermissionsNestedInput
 }
 
 export type RolePermissionUncheckedUpdateInput = {
@@ -266,16 +266,6 @@ export type RolePermissionUncheckedUpdateManyInput = {
   roleId?: Prisma.StringFieldUpdateOperationsInput | string
   permissionId?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-}
-
-export type RolePermissionListRelationFilter = {
-  every?: Prisma.RolePermissionWhereInput
-  some?: Prisma.RolePermissionWhereInput
-  none?: Prisma.RolePermissionWhereInput
-}
-
-export type RolePermissionOrderByRelationAggregateInput = {
-  _count?: Prisma.SortOrder
 }
 
 export type RolePermissionOrderByRelevanceInput = {
@@ -308,6 +298,16 @@ export type RolePermissionMinOrderByAggregateInput = {
   roleId?: Prisma.SortOrder
   permissionId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
+}
+
+export type RolePermissionListRelationFilter = {
+  every?: Prisma.RolePermissionWhereInput
+  some?: Prisma.RolePermissionWhereInput
+  none?: Prisma.RolePermissionWhereInput
+}
+
+export type RolePermissionOrderByRelationAggregateInput = {
+  _count?: Prisma.SortOrder
 }
 
 export type RolePermissionCreateNestedManyWithoutPermissionInput = {
@@ -397,7 +397,7 @@ export type RolePermissionUncheckedUpdateManyWithoutRoleNestedInput = {
 export type RolePermissionCreateWithoutPermissionInput = {
   id?: string
   createdAt?: Date | string
-  role: Prisma.RoleCreateNestedOneWithoutPermissionsInput
+  role: Prisma.RoleCreateNestedOneWithoutRolePermissionsInput
 }
 
 export type RolePermissionUncheckedCreateWithoutPermissionInput = {
@@ -445,7 +445,7 @@ export type RolePermissionScalarWhereInput = {
 export type RolePermissionCreateWithoutRoleInput = {
   id?: string
   createdAt?: Date | string
-  permission: Prisma.PermissionCreateNestedOneWithoutRolesInput
+  permission: Prisma.PermissionCreateNestedOneWithoutRolePermissionsInput
 }
 
 export type RolePermissionUncheckedCreateWithoutRoleInput = {
@@ -489,7 +489,7 @@ export type RolePermissionCreateManyPermissionInput = {
 export type RolePermissionUpdateWithoutPermissionInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  role?: Prisma.RoleUpdateOneRequiredWithoutPermissionsNestedInput
+  role?: Prisma.RoleUpdateOneRequiredWithoutRolePermissionsNestedInput
 }
 
 export type RolePermissionUncheckedUpdateWithoutPermissionInput = {
@@ -513,7 +513,7 @@ export type RolePermissionCreateManyRoleInput = {
 export type RolePermissionUpdateWithoutRoleInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  permission?: Prisma.PermissionUpdateOneRequiredWithoutRolesNestedInput
+  permission?: Prisma.PermissionUpdateOneRequiredWithoutRolePermissionsNestedInput
 }
 
 export type RolePermissionUncheckedUpdateWithoutRoleInput = {

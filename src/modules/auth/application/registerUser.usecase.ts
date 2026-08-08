@@ -1,9 +1,7 @@
 import { passwordHasher } from "./../index";
 import { User } from "../domain/user.entity";
 import { UserRepository } from "../domain/user.repository";
-import { Membership, MembershipRole } from "../domain/membership.entity";
-import { MembershipRepository } from "../domain/membership.repository";
-import { DuplicateMembershipError } from "../domain/membership.errors";
+
 import { PasswordHasher } from "../domain/passwordHasher";
 import { runWithTenantContext } from "../../../shared/kernel/tenantContext";
 import { eventBus } from "../../../shared/kernel/eventBus";
@@ -11,11 +9,13 @@ import { OtpPurpose } from "../../../generated/prisma/enums";
 import { OtpRepository } from "../domain/otp.repository";
 import { Otp } from "../domain/otp.entity";
 import { generateOtpCode, hashOtpCode } from "../../../shared/kernel/hashOtp";
-import { MembershipInvite } from "../domain/membershipInvite.entity";
+
 import {
   generateInviteToken,
   hashToken,
 } from "../../../shared/kernel/hashToken";
+import { MembershipRole } from "../../role/domain/membershipRole.entity";
+import { Membership } from "../../member/domain/membership.entity";
 
 export interface RegisterUserInput {
   tenantId: string;
@@ -23,7 +23,7 @@ export interface RegisterUserInput {
   lastName: string;
   email: string;
   passwordHash?: string;
-  role: MembershipRole;
+  role?: MembershipRole;
 }
 
 export interface RegisterUserResult {

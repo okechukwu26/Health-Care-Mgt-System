@@ -29,14 +29,15 @@ export type SessionMinAggregateOutputType = {
   jti: string | null
   userId: string | null
   membershipId: string | null
+  locationId: string | null
   currentTokenHash: string | null
   userAgent: string | null
   ipAddress: string | null
+  revokedAt: Date | null
+  revokedReason: $Enums.SessionRevokedReason | null
   createdAt: Date | null
   lastUsedAt: Date | null
   expiresAt: Date | null
-  revokedAt: Date | null
-  revokedReason: $Enums.SessionRevokedReason | null
 }
 
 export type SessionMaxAggregateOutputType = {
@@ -44,14 +45,15 @@ export type SessionMaxAggregateOutputType = {
   jti: string | null
   userId: string | null
   membershipId: string | null
+  locationId: string | null
   currentTokenHash: string | null
   userAgent: string | null
   ipAddress: string | null
+  revokedAt: Date | null
+  revokedReason: $Enums.SessionRevokedReason | null
   createdAt: Date | null
   lastUsedAt: Date | null
   expiresAt: Date | null
-  revokedAt: Date | null
-  revokedReason: $Enums.SessionRevokedReason | null
 }
 
 export type SessionCountAggregateOutputType = {
@@ -59,14 +61,15 @@ export type SessionCountAggregateOutputType = {
   jti: number
   userId: number
   membershipId: number
+  locationId: number
   currentTokenHash: number
   userAgent: number
   ipAddress: number
+  revokedAt: number
+  revokedReason: number
   createdAt: number
   lastUsedAt: number
   expiresAt: number
-  revokedAt: number
-  revokedReason: number
   _all: number
 }
 
@@ -76,14 +79,15 @@ export type SessionMinAggregateInputType = {
   jti?: true
   userId?: true
   membershipId?: true
+  locationId?: true
   currentTokenHash?: true
   userAgent?: true
   ipAddress?: true
+  revokedAt?: true
+  revokedReason?: true
   createdAt?: true
   lastUsedAt?: true
   expiresAt?: true
-  revokedAt?: true
-  revokedReason?: true
 }
 
 export type SessionMaxAggregateInputType = {
@@ -91,14 +95,15 @@ export type SessionMaxAggregateInputType = {
   jti?: true
   userId?: true
   membershipId?: true
+  locationId?: true
   currentTokenHash?: true
   userAgent?: true
   ipAddress?: true
+  revokedAt?: true
+  revokedReason?: true
   createdAt?: true
   lastUsedAt?: true
   expiresAt?: true
-  revokedAt?: true
-  revokedReason?: true
 }
 
 export type SessionCountAggregateInputType = {
@@ -106,14 +111,15 @@ export type SessionCountAggregateInputType = {
   jti?: true
   userId?: true
   membershipId?: true
+  locationId?: true
   currentTokenHash?: true
   userAgent?: true
   ipAddress?: true
+  revokedAt?: true
+  revokedReason?: true
   createdAt?: true
   lastUsedAt?: true
   expiresAt?: true
-  revokedAt?: true
-  revokedReason?: true
   _all?: true
 }
 
@@ -194,14 +200,15 @@ export type SessionGroupByOutputType = {
   jti: string
   userId: string
   membershipId: string
+  locationId: string | null
   currentTokenHash: string
   userAgent: string | null
   ipAddress: string | null
+  revokedAt: Date | null
+  revokedReason: $Enums.SessionRevokedReason | null
   createdAt: Date
   lastUsedAt: Date
   expiresAt: Date
-  revokedAt: Date | null
-  revokedReason: $Enums.SessionRevokedReason | null
   _count: SessionCountAggregateOutputType | null
   _min: SessionMinAggregateOutputType | null
   _max: SessionMaxAggregateOutputType | null
@@ -230,16 +237,18 @@ export type SessionWhereInput = {
   jti?: Prisma.StringFilter<"Session"> | string
   userId?: Prisma.StringFilter<"Session"> | string
   membershipId?: Prisma.StringFilter<"Session"> | string
+  locationId?: Prisma.StringNullableFilter<"Session"> | string | null
   currentTokenHash?: Prisma.StringFilter<"Session"> | string
   userAgent?: Prisma.StringNullableFilter<"Session"> | string | null
   ipAddress?: Prisma.StringNullableFilter<"Session"> | string | null
+  revokedAt?: Prisma.DateTimeNullableFilter<"Session"> | Date | string | null
+  revokedReason?: Prisma.EnumSessionRevokedReasonNullableFilter<"Session"> | $Enums.SessionRevokedReason | null
   createdAt?: Prisma.DateTimeFilter<"Session"> | Date | string
   lastUsedAt?: Prisma.DateTimeFilter<"Session"> | Date | string
   expiresAt?: Prisma.DateTimeFilter<"Session"> | Date | string
-  revokedAt?: Prisma.DateTimeNullableFilter<"Session"> | Date | string | null
-  revokedReason?: Prisma.EnumSessionRevokedReasonNullableFilter<"Session"> | $Enums.SessionRevokedReason | null
   user?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
   membership?: Prisma.XOR<Prisma.MembershipScalarRelationFilter, Prisma.MembershipWhereInput>
+  location?: Prisma.XOR<Prisma.LocationNullableScalarRelationFilter, Prisma.LocationWhereInput> | null
 }
 
 export type SessionOrderByWithRelationInput = {
@@ -247,16 +256,18 @@ export type SessionOrderByWithRelationInput = {
   jti?: Prisma.SortOrder
   userId?: Prisma.SortOrder
   membershipId?: Prisma.SortOrder
+  locationId?: Prisma.SortOrderInput | Prisma.SortOrder
   currentTokenHash?: Prisma.SortOrder
   userAgent?: Prisma.SortOrderInput | Prisma.SortOrder
   ipAddress?: Prisma.SortOrderInput | Prisma.SortOrder
+  revokedAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  revokedReason?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   lastUsedAt?: Prisma.SortOrder
   expiresAt?: Prisma.SortOrder
-  revokedAt?: Prisma.SortOrderInput | Prisma.SortOrder
-  revokedReason?: Prisma.SortOrderInput | Prisma.SortOrder
   user?: Prisma.UserOrderByWithRelationInput
   membership?: Prisma.MembershipOrderByWithRelationInput
+  location?: Prisma.LocationOrderByWithRelationInput
   _relevance?: Prisma.SessionOrderByRelevanceInput
 }
 
@@ -269,15 +280,17 @@ export type SessionWhereUniqueInput = Prisma.AtLeast<{
   NOT?: Prisma.SessionWhereInput | Prisma.SessionWhereInput[]
   userId?: Prisma.StringFilter<"Session"> | string
   membershipId?: Prisma.StringFilter<"Session"> | string
+  locationId?: Prisma.StringNullableFilter<"Session"> | string | null
   userAgent?: Prisma.StringNullableFilter<"Session"> | string | null
   ipAddress?: Prisma.StringNullableFilter<"Session"> | string | null
+  revokedAt?: Prisma.DateTimeNullableFilter<"Session"> | Date | string | null
+  revokedReason?: Prisma.EnumSessionRevokedReasonNullableFilter<"Session"> | $Enums.SessionRevokedReason | null
   createdAt?: Prisma.DateTimeFilter<"Session"> | Date | string
   lastUsedAt?: Prisma.DateTimeFilter<"Session"> | Date | string
   expiresAt?: Prisma.DateTimeFilter<"Session"> | Date | string
-  revokedAt?: Prisma.DateTimeNullableFilter<"Session"> | Date | string | null
-  revokedReason?: Prisma.EnumSessionRevokedReasonNullableFilter<"Session"> | $Enums.SessionRevokedReason | null
   user?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
   membership?: Prisma.XOR<Prisma.MembershipScalarRelationFilter, Prisma.MembershipWhereInput>
+  location?: Prisma.XOR<Prisma.LocationNullableScalarRelationFilter, Prisma.LocationWhereInput> | null
 }, "id" | "jti" | "currentTokenHash">
 
 export type SessionOrderByWithAggregationInput = {
@@ -285,14 +298,15 @@ export type SessionOrderByWithAggregationInput = {
   jti?: Prisma.SortOrder
   userId?: Prisma.SortOrder
   membershipId?: Prisma.SortOrder
+  locationId?: Prisma.SortOrderInput | Prisma.SortOrder
   currentTokenHash?: Prisma.SortOrder
   userAgent?: Prisma.SortOrderInput | Prisma.SortOrder
   ipAddress?: Prisma.SortOrderInput | Prisma.SortOrder
+  revokedAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  revokedReason?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   lastUsedAt?: Prisma.SortOrder
   expiresAt?: Prisma.SortOrder
-  revokedAt?: Prisma.SortOrderInput | Prisma.SortOrder
-  revokedReason?: Prisma.SortOrderInput | Prisma.SortOrder
   _count?: Prisma.SessionCountOrderByAggregateInput
   _max?: Prisma.SessionMaxOrderByAggregateInput
   _min?: Prisma.SessionMinOrderByAggregateInput
@@ -306,14 +320,15 @@ export type SessionScalarWhereWithAggregatesInput = {
   jti?: Prisma.StringWithAggregatesFilter<"Session"> | string
   userId?: Prisma.StringWithAggregatesFilter<"Session"> | string
   membershipId?: Prisma.StringWithAggregatesFilter<"Session"> | string
+  locationId?: Prisma.StringNullableWithAggregatesFilter<"Session"> | string | null
   currentTokenHash?: Prisma.StringWithAggregatesFilter<"Session"> | string
   userAgent?: Prisma.StringNullableWithAggregatesFilter<"Session"> | string | null
   ipAddress?: Prisma.StringNullableWithAggregatesFilter<"Session"> | string | null
+  revokedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"Session"> | Date | string | null
+  revokedReason?: Prisma.EnumSessionRevokedReasonNullableWithAggregatesFilter<"Session"> | $Enums.SessionRevokedReason | null
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"Session"> | Date | string
   lastUsedAt?: Prisma.DateTimeWithAggregatesFilter<"Session"> | Date | string
   expiresAt?: Prisma.DateTimeWithAggregatesFilter<"Session"> | Date | string
-  revokedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"Session"> | Date | string | null
-  revokedReason?: Prisma.EnumSessionRevokedReasonNullableWithAggregatesFilter<"Session"> | $Enums.SessionRevokedReason | null
 }
 
 export type SessionCreateInput = {
@@ -322,13 +337,14 @@ export type SessionCreateInput = {
   currentTokenHash: string
   userAgent?: string | null
   ipAddress?: string | null
+  revokedAt?: Date | string | null
+  revokedReason?: $Enums.SessionRevokedReason | null
   createdAt?: Date | string
   lastUsedAt?: Date | string
   expiresAt: Date | string
-  revokedAt?: Date | string | null
-  revokedReason?: $Enums.SessionRevokedReason | null
   user: Prisma.UserCreateNestedOneWithoutSessionsInput
   membership: Prisma.MembershipCreateNestedOneWithoutSessionsInput
+  location?: Prisma.LocationCreateNestedOneWithoutSessionsInput
 }
 
 export type SessionUncheckedCreateInput = {
@@ -336,14 +352,15 @@ export type SessionUncheckedCreateInput = {
   jti: string
   userId: string
   membershipId: string
+  locationId?: string | null
   currentTokenHash: string
   userAgent?: string | null
   ipAddress?: string | null
+  revokedAt?: Date | string | null
+  revokedReason?: $Enums.SessionRevokedReason | null
   createdAt?: Date | string
   lastUsedAt?: Date | string
   expiresAt: Date | string
-  revokedAt?: Date | string | null
-  revokedReason?: $Enums.SessionRevokedReason | null
 }
 
 export type SessionUpdateInput = {
@@ -352,13 +369,14 @@ export type SessionUpdateInput = {
   currentTokenHash?: Prisma.StringFieldUpdateOperationsInput | string
   userAgent?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   ipAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  revokedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  revokedReason?: Prisma.NullableEnumSessionRevokedReasonFieldUpdateOperationsInput | $Enums.SessionRevokedReason | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   lastUsedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   expiresAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  revokedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  revokedReason?: Prisma.NullableEnumSessionRevokedReasonFieldUpdateOperationsInput | $Enums.SessionRevokedReason | null
   user?: Prisma.UserUpdateOneRequiredWithoutSessionsNestedInput
   membership?: Prisma.MembershipUpdateOneRequiredWithoutSessionsNestedInput
+  location?: Prisma.LocationUpdateOneWithoutSessionsNestedInput
 }
 
 export type SessionUncheckedUpdateInput = {
@@ -366,14 +384,15 @@ export type SessionUncheckedUpdateInput = {
   jti?: Prisma.StringFieldUpdateOperationsInput | string
   userId?: Prisma.StringFieldUpdateOperationsInput | string
   membershipId?: Prisma.StringFieldUpdateOperationsInput | string
+  locationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   currentTokenHash?: Prisma.StringFieldUpdateOperationsInput | string
   userAgent?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   ipAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  revokedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  revokedReason?: Prisma.NullableEnumSessionRevokedReasonFieldUpdateOperationsInput | $Enums.SessionRevokedReason | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   lastUsedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   expiresAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  revokedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  revokedReason?: Prisma.NullableEnumSessionRevokedReasonFieldUpdateOperationsInput | $Enums.SessionRevokedReason | null
 }
 
 export type SessionCreateManyInput = {
@@ -381,14 +400,15 @@ export type SessionCreateManyInput = {
   jti: string
   userId: string
   membershipId: string
+  locationId?: string | null
   currentTokenHash: string
   userAgent?: string | null
   ipAddress?: string | null
+  revokedAt?: Date | string | null
+  revokedReason?: $Enums.SessionRevokedReason | null
   createdAt?: Date | string
   lastUsedAt?: Date | string
   expiresAt: Date | string
-  revokedAt?: Date | string | null
-  revokedReason?: $Enums.SessionRevokedReason | null
 }
 
 export type SessionUpdateManyMutationInput = {
@@ -397,11 +417,11 @@ export type SessionUpdateManyMutationInput = {
   currentTokenHash?: Prisma.StringFieldUpdateOperationsInput | string
   userAgent?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   ipAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  revokedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  revokedReason?: Prisma.NullableEnumSessionRevokedReasonFieldUpdateOperationsInput | $Enums.SessionRevokedReason | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   lastUsedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   expiresAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  revokedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  revokedReason?: Prisma.NullableEnumSessionRevokedReasonFieldUpdateOperationsInput | $Enums.SessionRevokedReason | null
 }
 
 export type SessionUncheckedUpdateManyInput = {
@@ -409,14 +429,15 @@ export type SessionUncheckedUpdateManyInput = {
   jti?: Prisma.StringFieldUpdateOperationsInput | string
   userId?: Prisma.StringFieldUpdateOperationsInput | string
   membershipId?: Prisma.StringFieldUpdateOperationsInput | string
+  locationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   currentTokenHash?: Prisma.StringFieldUpdateOperationsInput | string
   userAgent?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   ipAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  revokedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  revokedReason?: Prisma.NullableEnumSessionRevokedReasonFieldUpdateOperationsInput | $Enums.SessionRevokedReason | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   lastUsedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   expiresAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  revokedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  revokedReason?: Prisma.NullableEnumSessionRevokedReasonFieldUpdateOperationsInput | $Enums.SessionRevokedReason | null
 }
 
 export type SessionListRelationFilter = {
@@ -440,14 +461,15 @@ export type SessionCountOrderByAggregateInput = {
   jti?: Prisma.SortOrder
   userId?: Prisma.SortOrder
   membershipId?: Prisma.SortOrder
+  locationId?: Prisma.SortOrder
   currentTokenHash?: Prisma.SortOrder
   userAgent?: Prisma.SortOrder
   ipAddress?: Prisma.SortOrder
+  revokedAt?: Prisma.SortOrder
+  revokedReason?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   lastUsedAt?: Prisma.SortOrder
   expiresAt?: Prisma.SortOrder
-  revokedAt?: Prisma.SortOrder
-  revokedReason?: Prisma.SortOrder
 }
 
 export type SessionMaxOrderByAggregateInput = {
@@ -455,14 +477,15 @@ export type SessionMaxOrderByAggregateInput = {
   jti?: Prisma.SortOrder
   userId?: Prisma.SortOrder
   membershipId?: Prisma.SortOrder
+  locationId?: Prisma.SortOrder
   currentTokenHash?: Prisma.SortOrder
   userAgent?: Prisma.SortOrder
   ipAddress?: Prisma.SortOrder
+  revokedAt?: Prisma.SortOrder
+  revokedReason?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   lastUsedAt?: Prisma.SortOrder
   expiresAt?: Prisma.SortOrder
-  revokedAt?: Prisma.SortOrder
-  revokedReason?: Prisma.SortOrder
 }
 
 export type SessionMinOrderByAggregateInput = {
@@ -470,14 +493,15 @@ export type SessionMinOrderByAggregateInput = {
   jti?: Prisma.SortOrder
   userId?: Prisma.SortOrder
   membershipId?: Prisma.SortOrder
+  locationId?: Prisma.SortOrder
   currentTokenHash?: Prisma.SortOrder
   userAgent?: Prisma.SortOrder
   ipAddress?: Prisma.SortOrder
+  revokedAt?: Prisma.SortOrder
+  revokedReason?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   lastUsedAt?: Prisma.SortOrder
   expiresAt?: Prisma.SortOrder
-  revokedAt?: Prisma.SortOrder
-  revokedReason?: Prisma.SortOrder
 }
 
 export type SessionCreateNestedManyWithoutMembershipInput = {
@@ -568,32 +592,76 @@ export type NullableEnumSessionRevokedReasonFieldUpdateOperationsInput = {
   set?: $Enums.SessionRevokedReason | null
 }
 
+export type SessionCreateNestedManyWithoutLocationInput = {
+  create?: Prisma.XOR<Prisma.SessionCreateWithoutLocationInput, Prisma.SessionUncheckedCreateWithoutLocationInput> | Prisma.SessionCreateWithoutLocationInput[] | Prisma.SessionUncheckedCreateWithoutLocationInput[]
+  connectOrCreate?: Prisma.SessionCreateOrConnectWithoutLocationInput | Prisma.SessionCreateOrConnectWithoutLocationInput[]
+  createMany?: Prisma.SessionCreateManyLocationInputEnvelope
+  connect?: Prisma.SessionWhereUniqueInput | Prisma.SessionWhereUniqueInput[]
+}
+
+export type SessionUncheckedCreateNestedManyWithoutLocationInput = {
+  create?: Prisma.XOR<Prisma.SessionCreateWithoutLocationInput, Prisma.SessionUncheckedCreateWithoutLocationInput> | Prisma.SessionCreateWithoutLocationInput[] | Prisma.SessionUncheckedCreateWithoutLocationInput[]
+  connectOrCreate?: Prisma.SessionCreateOrConnectWithoutLocationInput | Prisma.SessionCreateOrConnectWithoutLocationInput[]
+  createMany?: Prisma.SessionCreateManyLocationInputEnvelope
+  connect?: Prisma.SessionWhereUniqueInput | Prisma.SessionWhereUniqueInput[]
+}
+
+export type SessionUpdateManyWithoutLocationNestedInput = {
+  create?: Prisma.XOR<Prisma.SessionCreateWithoutLocationInput, Prisma.SessionUncheckedCreateWithoutLocationInput> | Prisma.SessionCreateWithoutLocationInput[] | Prisma.SessionUncheckedCreateWithoutLocationInput[]
+  connectOrCreate?: Prisma.SessionCreateOrConnectWithoutLocationInput | Prisma.SessionCreateOrConnectWithoutLocationInput[]
+  upsert?: Prisma.SessionUpsertWithWhereUniqueWithoutLocationInput | Prisma.SessionUpsertWithWhereUniqueWithoutLocationInput[]
+  createMany?: Prisma.SessionCreateManyLocationInputEnvelope
+  set?: Prisma.SessionWhereUniqueInput | Prisma.SessionWhereUniqueInput[]
+  disconnect?: Prisma.SessionWhereUniqueInput | Prisma.SessionWhereUniqueInput[]
+  delete?: Prisma.SessionWhereUniqueInput | Prisma.SessionWhereUniqueInput[]
+  connect?: Prisma.SessionWhereUniqueInput | Prisma.SessionWhereUniqueInput[]
+  update?: Prisma.SessionUpdateWithWhereUniqueWithoutLocationInput | Prisma.SessionUpdateWithWhereUniqueWithoutLocationInput[]
+  updateMany?: Prisma.SessionUpdateManyWithWhereWithoutLocationInput | Prisma.SessionUpdateManyWithWhereWithoutLocationInput[]
+  deleteMany?: Prisma.SessionScalarWhereInput | Prisma.SessionScalarWhereInput[]
+}
+
+export type SessionUncheckedUpdateManyWithoutLocationNestedInput = {
+  create?: Prisma.XOR<Prisma.SessionCreateWithoutLocationInput, Prisma.SessionUncheckedCreateWithoutLocationInput> | Prisma.SessionCreateWithoutLocationInput[] | Prisma.SessionUncheckedCreateWithoutLocationInput[]
+  connectOrCreate?: Prisma.SessionCreateOrConnectWithoutLocationInput | Prisma.SessionCreateOrConnectWithoutLocationInput[]
+  upsert?: Prisma.SessionUpsertWithWhereUniqueWithoutLocationInput | Prisma.SessionUpsertWithWhereUniqueWithoutLocationInput[]
+  createMany?: Prisma.SessionCreateManyLocationInputEnvelope
+  set?: Prisma.SessionWhereUniqueInput | Prisma.SessionWhereUniqueInput[]
+  disconnect?: Prisma.SessionWhereUniqueInput | Prisma.SessionWhereUniqueInput[]
+  delete?: Prisma.SessionWhereUniqueInput | Prisma.SessionWhereUniqueInput[]
+  connect?: Prisma.SessionWhereUniqueInput | Prisma.SessionWhereUniqueInput[]
+  update?: Prisma.SessionUpdateWithWhereUniqueWithoutLocationInput | Prisma.SessionUpdateWithWhereUniqueWithoutLocationInput[]
+  updateMany?: Prisma.SessionUpdateManyWithWhereWithoutLocationInput | Prisma.SessionUpdateManyWithWhereWithoutLocationInput[]
+  deleteMany?: Prisma.SessionScalarWhereInput | Prisma.SessionScalarWhereInput[]
+}
+
 export type SessionCreateWithoutMembershipInput = {
   id?: string
   jti: string
   currentTokenHash: string
   userAgent?: string | null
   ipAddress?: string | null
+  revokedAt?: Date | string | null
+  revokedReason?: $Enums.SessionRevokedReason | null
   createdAt?: Date | string
   lastUsedAt?: Date | string
   expiresAt: Date | string
-  revokedAt?: Date | string | null
-  revokedReason?: $Enums.SessionRevokedReason | null
   user: Prisma.UserCreateNestedOneWithoutSessionsInput
+  location?: Prisma.LocationCreateNestedOneWithoutSessionsInput
 }
 
 export type SessionUncheckedCreateWithoutMembershipInput = {
   id?: string
   jti: string
   userId: string
+  locationId?: string | null
   currentTokenHash: string
   userAgent?: string | null
   ipAddress?: string | null
+  revokedAt?: Date | string | null
+  revokedReason?: $Enums.SessionRevokedReason | null
   createdAt?: Date | string
   lastUsedAt?: Date | string
   expiresAt: Date | string
-  revokedAt?: Date | string | null
-  revokedReason?: $Enums.SessionRevokedReason | null
 }
 
 export type SessionCreateOrConnectWithoutMembershipInput = {
@@ -630,14 +698,15 @@ export type SessionScalarWhereInput = {
   jti?: Prisma.StringFilter<"Session"> | string
   userId?: Prisma.StringFilter<"Session"> | string
   membershipId?: Prisma.StringFilter<"Session"> | string
+  locationId?: Prisma.StringNullableFilter<"Session"> | string | null
   currentTokenHash?: Prisma.StringFilter<"Session"> | string
   userAgent?: Prisma.StringNullableFilter<"Session"> | string | null
   ipAddress?: Prisma.StringNullableFilter<"Session"> | string | null
+  revokedAt?: Prisma.DateTimeNullableFilter<"Session"> | Date | string | null
+  revokedReason?: Prisma.EnumSessionRevokedReasonNullableFilter<"Session"> | $Enums.SessionRevokedReason | null
   createdAt?: Prisma.DateTimeFilter<"Session"> | Date | string
   lastUsedAt?: Prisma.DateTimeFilter<"Session"> | Date | string
   expiresAt?: Prisma.DateTimeFilter<"Session"> | Date | string
-  revokedAt?: Prisma.DateTimeNullableFilter<"Session"> | Date | string | null
-  revokedReason?: Prisma.EnumSessionRevokedReasonNullableFilter<"Session"> | $Enums.SessionRevokedReason | null
 }
 
 export type SessionCreateWithoutUserInput = {
@@ -646,26 +715,28 @@ export type SessionCreateWithoutUserInput = {
   currentTokenHash: string
   userAgent?: string | null
   ipAddress?: string | null
+  revokedAt?: Date | string | null
+  revokedReason?: $Enums.SessionRevokedReason | null
   createdAt?: Date | string
   lastUsedAt?: Date | string
   expiresAt: Date | string
-  revokedAt?: Date | string | null
-  revokedReason?: $Enums.SessionRevokedReason | null
   membership: Prisma.MembershipCreateNestedOneWithoutSessionsInput
+  location?: Prisma.LocationCreateNestedOneWithoutSessionsInput
 }
 
 export type SessionUncheckedCreateWithoutUserInput = {
   id?: string
   jti: string
   membershipId: string
+  locationId?: string | null
   currentTokenHash: string
   userAgent?: string | null
   ipAddress?: string | null
+  revokedAt?: Date | string | null
+  revokedReason?: $Enums.SessionRevokedReason | null
   createdAt?: Date | string
   lastUsedAt?: Date | string
   expiresAt: Date | string
-  revokedAt?: Date | string | null
-  revokedReason?: $Enums.SessionRevokedReason | null
 }
 
 export type SessionCreateOrConnectWithoutUserInput = {
@@ -694,18 +765,75 @@ export type SessionUpdateManyWithWhereWithoutUserInput = {
   data: Prisma.XOR<Prisma.SessionUpdateManyMutationInput, Prisma.SessionUncheckedUpdateManyWithoutUserInput>
 }
 
+export type SessionCreateWithoutLocationInput = {
+  id?: string
+  jti: string
+  currentTokenHash: string
+  userAgent?: string | null
+  ipAddress?: string | null
+  revokedAt?: Date | string | null
+  revokedReason?: $Enums.SessionRevokedReason | null
+  createdAt?: Date | string
+  lastUsedAt?: Date | string
+  expiresAt: Date | string
+  user: Prisma.UserCreateNestedOneWithoutSessionsInput
+  membership: Prisma.MembershipCreateNestedOneWithoutSessionsInput
+}
+
+export type SessionUncheckedCreateWithoutLocationInput = {
+  id?: string
+  jti: string
+  userId: string
+  membershipId: string
+  currentTokenHash: string
+  userAgent?: string | null
+  ipAddress?: string | null
+  revokedAt?: Date | string | null
+  revokedReason?: $Enums.SessionRevokedReason | null
+  createdAt?: Date | string
+  lastUsedAt?: Date | string
+  expiresAt: Date | string
+}
+
+export type SessionCreateOrConnectWithoutLocationInput = {
+  where: Prisma.SessionWhereUniqueInput
+  create: Prisma.XOR<Prisma.SessionCreateWithoutLocationInput, Prisma.SessionUncheckedCreateWithoutLocationInput>
+}
+
+export type SessionCreateManyLocationInputEnvelope = {
+  data: Prisma.SessionCreateManyLocationInput | Prisma.SessionCreateManyLocationInput[]
+  skipDuplicates?: boolean
+}
+
+export type SessionUpsertWithWhereUniqueWithoutLocationInput = {
+  where: Prisma.SessionWhereUniqueInput
+  update: Prisma.XOR<Prisma.SessionUpdateWithoutLocationInput, Prisma.SessionUncheckedUpdateWithoutLocationInput>
+  create: Prisma.XOR<Prisma.SessionCreateWithoutLocationInput, Prisma.SessionUncheckedCreateWithoutLocationInput>
+}
+
+export type SessionUpdateWithWhereUniqueWithoutLocationInput = {
+  where: Prisma.SessionWhereUniqueInput
+  data: Prisma.XOR<Prisma.SessionUpdateWithoutLocationInput, Prisma.SessionUncheckedUpdateWithoutLocationInput>
+}
+
+export type SessionUpdateManyWithWhereWithoutLocationInput = {
+  where: Prisma.SessionScalarWhereInput
+  data: Prisma.XOR<Prisma.SessionUpdateManyMutationInput, Prisma.SessionUncheckedUpdateManyWithoutLocationInput>
+}
+
 export type SessionCreateManyMembershipInput = {
   id?: string
   jti: string
   userId: string
+  locationId?: string | null
   currentTokenHash: string
   userAgent?: string | null
   ipAddress?: string | null
+  revokedAt?: Date | string | null
+  revokedReason?: $Enums.SessionRevokedReason | null
   createdAt?: Date | string
   lastUsedAt?: Date | string
   expiresAt: Date | string
-  revokedAt?: Date | string | null
-  revokedReason?: $Enums.SessionRevokedReason | null
 }
 
 export type SessionUpdateWithoutMembershipInput = {
@@ -714,54 +842,58 @@ export type SessionUpdateWithoutMembershipInput = {
   currentTokenHash?: Prisma.StringFieldUpdateOperationsInput | string
   userAgent?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   ipAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  revokedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  revokedReason?: Prisma.NullableEnumSessionRevokedReasonFieldUpdateOperationsInput | $Enums.SessionRevokedReason | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   lastUsedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   expiresAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  revokedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  revokedReason?: Prisma.NullableEnumSessionRevokedReasonFieldUpdateOperationsInput | $Enums.SessionRevokedReason | null
   user?: Prisma.UserUpdateOneRequiredWithoutSessionsNestedInput
+  location?: Prisma.LocationUpdateOneWithoutSessionsNestedInput
 }
 
 export type SessionUncheckedUpdateWithoutMembershipInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   jti?: Prisma.StringFieldUpdateOperationsInput | string
   userId?: Prisma.StringFieldUpdateOperationsInput | string
+  locationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   currentTokenHash?: Prisma.StringFieldUpdateOperationsInput | string
   userAgent?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   ipAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  revokedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  revokedReason?: Prisma.NullableEnumSessionRevokedReasonFieldUpdateOperationsInput | $Enums.SessionRevokedReason | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   lastUsedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   expiresAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  revokedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  revokedReason?: Prisma.NullableEnumSessionRevokedReasonFieldUpdateOperationsInput | $Enums.SessionRevokedReason | null
 }
 
 export type SessionUncheckedUpdateManyWithoutMembershipInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   jti?: Prisma.StringFieldUpdateOperationsInput | string
   userId?: Prisma.StringFieldUpdateOperationsInput | string
+  locationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   currentTokenHash?: Prisma.StringFieldUpdateOperationsInput | string
   userAgent?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   ipAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  revokedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  revokedReason?: Prisma.NullableEnumSessionRevokedReasonFieldUpdateOperationsInput | $Enums.SessionRevokedReason | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   lastUsedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   expiresAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  revokedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  revokedReason?: Prisma.NullableEnumSessionRevokedReasonFieldUpdateOperationsInput | $Enums.SessionRevokedReason | null
 }
 
 export type SessionCreateManyUserInput = {
   id?: string
   jti: string
   membershipId: string
+  locationId?: string | null
   currentTokenHash: string
   userAgent?: string | null
   ipAddress?: string | null
+  revokedAt?: Date | string | null
+  revokedReason?: $Enums.SessionRevokedReason | null
   createdAt?: Date | string
   lastUsedAt?: Date | string
   expiresAt: Date | string
-  revokedAt?: Date | string | null
-  revokedReason?: $Enums.SessionRevokedReason | null
 }
 
 export type SessionUpdateWithoutUserInput = {
@@ -770,40 +902,103 @@ export type SessionUpdateWithoutUserInput = {
   currentTokenHash?: Prisma.StringFieldUpdateOperationsInput | string
   userAgent?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   ipAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  revokedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  revokedReason?: Prisma.NullableEnumSessionRevokedReasonFieldUpdateOperationsInput | $Enums.SessionRevokedReason | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   lastUsedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   expiresAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  revokedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  revokedReason?: Prisma.NullableEnumSessionRevokedReasonFieldUpdateOperationsInput | $Enums.SessionRevokedReason | null
   membership?: Prisma.MembershipUpdateOneRequiredWithoutSessionsNestedInput
+  location?: Prisma.LocationUpdateOneWithoutSessionsNestedInput
 }
 
 export type SessionUncheckedUpdateWithoutUserInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   jti?: Prisma.StringFieldUpdateOperationsInput | string
   membershipId?: Prisma.StringFieldUpdateOperationsInput | string
+  locationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   currentTokenHash?: Prisma.StringFieldUpdateOperationsInput | string
   userAgent?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   ipAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  revokedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  revokedReason?: Prisma.NullableEnumSessionRevokedReasonFieldUpdateOperationsInput | $Enums.SessionRevokedReason | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   lastUsedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   expiresAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  revokedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  revokedReason?: Prisma.NullableEnumSessionRevokedReasonFieldUpdateOperationsInput | $Enums.SessionRevokedReason | null
 }
 
 export type SessionUncheckedUpdateManyWithoutUserInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   jti?: Prisma.StringFieldUpdateOperationsInput | string
   membershipId?: Prisma.StringFieldUpdateOperationsInput | string
+  locationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   currentTokenHash?: Prisma.StringFieldUpdateOperationsInput | string
   userAgent?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   ipAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  revokedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  revokedReason?: Prisma.NullableEnumSessionRevokedReasonFieldUpdateOperationsInput | $Enums.SessionRevokedReason | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   lastUsedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   expiresAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type SessionCreateManyLocationInput = {
+  id?: string
+  jti: string
+  userId: string
+  membershipId: string
+  currentTokenHash: string
+  userAgent?: string | null
+  ipAddress?: string | null
+  revokedAt?: Date | string | null
+  revokedReason?: $Enums.SessionRevokedReason | null
+  createdAt?: Date | string
+  lastUsedAt?: Date | string
+  expiresAt: Date | string
+}
+
+export type SessionUpdateWithoutLocationInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  jti?: Prisma.StringFieldUpdateOperationsInput | string
+  currentTokenHash?: Prisma.StringFieldUpdateOperationsInput | string
+  userAgent?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  ipAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   revokedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   revokedReason?: Prisma.NullableEnumSessionRevokedReasonFieldUpdateOperationsInput | $Enums.SessionRevokedReason | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  lastUsedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  expiresAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  user?: Prisma.UserUpdateOneRequiredWithoutSessionsNestedInput
+  membership?: Prisma.MembershipUpdateOneRequiredWithoutSessionsNestedInput
+}
+
+export type SessionUncheckedUpdateWithoutLocationInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  jti?: Prisma.StringFieldUpdateOperationsInput | string
+  userId?: Prisma.StringFieldUpdateOperationsInput | string
+  membershipId?: Prisma.StringFieldUpdateOperationsInput | string
+  currentTokenHash?: Prisma.StringFieldUpdateOperationsInput | string
+  userAgent?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  ipAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  revokedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  revokedReason?: Prisma.NullableEnumSessionRevokedReasonFieldUpdateOperationsInput | $Enums.SessionRevokedReason | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  lastUsedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  expiresAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type SessionUncheckedUpdateManyWithoutLocationInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  jti?: Prisma.StringFieldUpdateOperationsInput | string
+  userId?: Prisma.StringFieldUpdateOperationsInput | string
+  membershipId?: Prisma.StringFieldUpdateOperationsInput | string
+  currentTokenHash?: Prisma.StringFieldUpdateOperationsInput | string
+  userAgent?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  ipAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  revokedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  revokedReason?: Prisma.NullableEnumSessionRevokedReasonFieldUpdateOperationsInput | $Enums.SessionRevokedReason | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  lastUsedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  expiresAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 
@@ -813,16 +1008,18 @@ export type SessionSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   jti?: boolean
   userId?: boolean
   membershipId?: boolean
+  locationId?: boolean
   currentTokenHash?: boolean
   userAgent?: boolean
   ipAddress?: boolean
+  revokedAt?: boolean
+  revokedReason?: boolean
   createdAt?: boolean
   lastUsedAt?: boolean
   expiresAt?: boolean
-  revokedAt?: boolean
-  revokedReason?: boolean
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   membership?: boolean | Prisma.MembershipDefaultArgs<ExtArgs>
+  location?: boolean | Prisma.Session$locationArgs<ExtArgs>
 }, ExtArgs["result"]["session"]>
 
 
@@ -832,20 +1029,22 @@ export type SessionSelectScalar = {
   jti?: boolean
   userId?: boolean
   membershipId?: boolean
+  locationId?: boolean
   currentTokenHash?: boolean
   userAgent?: boolean
   ipAddress?: boolean
+  revokedAt?: boolean
+  revokedReason?: boolean
   createdAt?: boolean
   lastUsedAt?: boolean
   expiresAt?: boolean
-  revokedAt?: boolean
-  revokedReason?: boolean
 }
 
-export type SessionOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "jti" | "userId" | "membershipId" | "currentTokenHash" | "userAgent" | "ipAddress" | "createdAt" | "lastUsedAt" | "expiresAt" | "revokedAt" | "revokedReason", ExtArgs["result"]["session"]>
+export type SessionOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "jti" | "userId" | "membershipId" | "locationId" | "currentTokenHash" | "userAgent" | "ipAddress" | "revokedAt" | "revokedReason" | "createdAt" | "lastUsedAt" | "expiresAt", ExtArgs["result"]["session"]>
 export type SessionInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   membership?: boolean | Prisma.MembershipDefaultArgs<ExtArgs>
+  location?: boolean | Prisma.Session$locationArgs<ExtArgs>
 }
 
 export type $SessionPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -853,20 +1052,22 @@ export type $SessionPayload<ExtArgs extends runtime.Types.Extensions.InternalArg
   objects: {
     user: Prisma.$UserPayload<ExtArgs>
     membership: Prisma.$MembershipPayload<ExtArgs>
+    location: Prisma.$LocationPayload<ExtArgs> | null
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
     jti: string
     userId: string
     membershipId: string
+    locationId: string | null
     currentTokenHash: string
     userAgent: string | null
     ipAddress: string | null
+    revokedAt: Date | null
+    revokedReason: $Enums.SessionRevokedReason | null
     createdAt: Date
     lastUsedAt: Date
     expiresAt: Date
-    revokedAt: Date | null
-    revokedReason: $Enums.SessionRevokedReason | null
   }, ExtArgs["result"]["session"]>
   composites: {}
 }
@@ -1209,6 +1410,7 @@ export interface Prisma__SessionClient<T, Null = never, ExtArgs extends runtime.
   readonly [Symbol.toStringTag]: "PrismaPromise"
   user<T extends Prisma.UserDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.UserDefaultArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   membership<T extends Prisma.MembershipDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.MembershipDefaultArgs<ExtArgs>>): Prisma.Prisma__MembershipClient<runtime.Types.Result.GetResult<Prisma.$MembershipPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+  location<T extends Prisma.Session$locationArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Session$locationArgs<ExtArgs>>): Prisma.Prisma__LocationClient<runtime.Types.Result.GetResult<Prisma.$LocationPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1242,14 +1444,15 @@ export interface SessionFieldRefs {
   readonly jti: Prisma.FieldRef<"Session", 'String'>
   readonly userId: Prisma.FieldRef<"Session", 'String'>
   readonly membershipId: Prisma.FieldRef<"Session", 'String'>
+  readonly locationId: Prisma.FieldRef<"Session", 'String'>
   readonly currentTokenHash: Prisma.FieldRef<"Session", 'String'>
   readonly userAgent: Prisma.FieldRef<"Session", 'String'>
   readonly ipAddress: Prisma.FieldRef<"Session", 'String'>
+  readonly revokedAt: Prisma.FieldRef<"Session", 'DateTime'>
+  readonly revokedReason: Prisma.FieldRef<"Session", 'SessionRevokedReason'>
   readonly createdAt: Prisma.FieldRef<"Session", 'DateTime'>
   readonly lastUsedAt: Prisma.FieldRef<"Session", 'DateTime'>
   readonly expiresAt: Prisma.FieldRef<"Session", 'DateTime'>
-  readonly revokedAt: Prisma.FieldRef<"Session", 'DateTime'>
-  readonly revokedReason: Prisma.FieldRef<"Session", 'SessionRevokedReason'>
 }
     
 
@@ -1595,6 +1798,25 @@ export type SessionDeleteManyArgs<ExtArgs extends runtime.Types.Extensions.Inter
    * Limit how many Sessions to delete.
    */
   limit?: number
+}
+
+/**
+ * Session.location
+ */
+export type Session$locationArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Location
+   */
+  select?: Prisma.LocationSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Location
+   */
+  omit?: Prisma.LocationOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.LocationInclude<ExtArgs> | null
+  where?: Prisma.LocationWhereInput
 }
 
 /**

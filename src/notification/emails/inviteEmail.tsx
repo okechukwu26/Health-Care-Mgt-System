@@ -13,12 +13,13 @@ import {
 import type { FC } from "react";
 import React from "react";
 import { InviteEmailLayout, styles } from "./components/InviteEmailLayout";
+import { MembershipType } from "../../generated/prisma/enums";
 export interface InviteEmailProps {
   firstName: string;
   lastName: string;
   inviterName: string;
   tenantName: string;
-
+  type: MembershipType;
   tenantLogoUrl?: string;
   email: string;
   role: string;
@@ -35,6 +36,7 @@ export const InviteEmail: FC<InviteEmailProps> = ({
   role,
   inviteUrl,
   expiresInHours = 72,
+  type,
 }) => {
   const expiryLabel =
     expiresInHours >= 24
@@ -54,7 +56,8 @@ export const InviteEmail: FC<InviteEmailProps> = ({
       <Text style={styles.subheading}>
         <strong style={{ color: "#374151" }}>{inviterName}</strong> has invited
         you to join <strong style={{ color: "#374151" }}>{tenantName}</strong>{" "}
-        as <strong style={{ color: "#374151" }}>{role}</strong>.
+        as <strong style={{ color: "#374151" }}>{role} role </strong> and{" "}
+        <strong style={{ color: "#374151" }}>{type} type</strong>.
       </Text>
 
       {/* ── detail card ── */}

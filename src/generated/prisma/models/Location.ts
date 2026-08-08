@@ -53,6 +53,7 @@ export type LocationMinAggregateOutputType = {
   timezone: string | null
   latitude: number | null
   longitude: number | null
+  memberCreatedById: string | null
   phone: string | null
   email: string | null
   createdAt: Date | null
@@ -77,6 +78,7 @@ export type LocationMaxAggregateOutputType = {
   timezone: string | null
   latitude: number | null
   longitude: number | null
+  memberCreatedById: string | null
   phone: string | null
   email: string | null
   createdAt: Date | null
@@ -101,6 +103,7 @@ export type LocationCountAggregateOutputType = {
   timezone: number
   latitude: number
   longitude: number
+  memberCreatedById: number
   phone: number
   email: number
   createdAt: number
@@ -137,6 +140,7 @@ export type LocationMinAggregateInputType = {
   timezone?: true
   latitude?: true
   longitude?: true
+  memberCreatedById?: true
   phone?: true
   email?: true
   createdAt?: true
@@ -161,6 +165,7 @@ export type LocationMaxAggregateInputType = {
   timezone?: true
   latitude?: true
   longitude?: true
+  memberCreatedById?: true
   phone?: true
   email?: true
   createdAt?: true
@@ -185,6 +190,7 @@ export type LocationCountAggregateInputType = {
   timezone?: true
   latitude?: true
   longitude?: true
+  memberCreatedById?: true
   phone?: true
   email?: true
   createdAt?: true
@@ -296,6 +302,7 @@ export type LocationGroupByOutputType = {
   timezone: string
   latitude: number | null
   longitude: number | null
+  memberCreatedById: string
   phone: string | null
   email: string | null
   createdAt: Date
@@ -343,6 +350,7 @@ export type LocationWhereInput = {
   timezone?: Prisma.StringFilter<"Location"> | string
   latitude?: Prisma.FloatNullableFilter<"Location"> | number | null
   longitude?: Prisma.FloatNullableFilter<"Location"> | number | null
+  memberCreatedById?: Prisma.StringFilter<"Location"> | string
   phone?: Prisma.StringNullableFilter<"Location"> | string | null
   email?: Prisma.StringNullableFilter<"Location"> | string | null
   createdAt?: Prisma.DateTimeFilter<"Location"> | Date | string
@@ -351,12 +359,17 @@ export type LocationWhereInput = {
   tenant?: Prisma.XOR<Prisma.TenantScalarRelationFilter, Prisma.TenantWhereInput>
   parentLocation?: Prisma.XOR<Prisma.LocationNullableScalarRelationFilter, Prisma.LocationWhereInput> | null
   childLocations?: Prisma.LocationListRelationFilter
+  memberCreatedBy?: Prisma.XOR<Prisma.MembershipScalarRelationFilter, Prisma.MembershipWhereInput>
+  membershipRoles?: Prisma.MembershipRoleListRelationFilter
+  membershipInviteRoles?: Prisma.MembershipInviteRoleListRelationFilter
+  sessions?: Prisma.SessionListRelationFilter
   departments?: Prisma.DepartmentListRelationFilter
   staffProfiles?: Prisma.StaffProfileListRelationFilter
   staffAssignments?: Prisma.StaffAssignmentListRelationFilter
-  userRoleScopes?: Prisma.UserRoleListRelationFilter
-  primaryUsers?: Prisma.UserListRelationFilter
   wards?: Prisma.WardListRelationFilter
+  primaryUsers?: Prisma.UserListRelationFilter
+  primaryMemberships?: Prisma.MembershipListRelationFilter
+  primaryInvites?: Prisma.MembershipInviteListRelationFilter
   appointments?: Prisma.AppointmentListRelationFilter
   encounters?: Prisma.EncounterListRelationFilter
   labOrders?: Prisma.LabOrderListRelationFilter
@@ -385,6 +398,7 @@ export type LocationOrderByWithRelationInput = {
   timezone?: Prisma.SortOrder
   latitude?: Prisma.SortOrderInput | Prisma.SortOrder
   longitude?: Prisma.SortOrderInput | Prisma.SortOrder
+  memberCreatedById?: Prisma.SortOrder
   phone?: Prisma.SortOrderInput | Prisma.SortOrder
   email?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -393,12 +407,17 @@ export type LocationOrderByWithRelationInput = {
   tenant?: Prisma.TenantOrderByWithRelationInput
   parentLocation?: Prisma.LocationOrderByWithRelationInput
   childLocations?: Prisma.LocationOrderByRelationAggregateInput
+  memberCreatedBy?: Prisma.MembershipOrderByWithRelationInput
+  membershipRoles?: Prisma.MembershipRoleOrderByRelationAggregateInput
+  membershipInviteRoles?: Prisma.MembershipInviteRoleOrderByRelationAggregateInput
+  sessions?: Prisma.SessionOrderByRelationAggregateInput
   departments?: Prisma.DepartmentOrderByRelationAggregateInput
   staffProfiles?: Prisma.StaffProfileOrderByRelationAggregateInput
   staffAssignments?: Prisma.StaffAssignmentOrderByRelationAggregateInput
-  userRoleScopes?: Prisma.UserRoleOrderByRelationAggregateInput
-  primaryUsers?: Prisma.UserOrderByRelationAggregateInput
   wards?: Prisma.WardOrderByRelationAggregateInput
+  primaryUsers?: Prisma.UserOrderByRelationAggregateInput
+  primaryMemberships?: Prisma.MembershipOrderByRelationAggregateInput
+  primaryInvites?: Prisma.MembershipInviteOrderByRelationAggregateInput
   appointments?: Prisma.AppointmentOrderByRelationAggregateInput
   encounters?: Prisma.EncounterOrderByRelationAggregateInput
   labOrders?: Prisma.LabOrderOrderByRelationAggregateInput
@@ -432,6 +451,7 @@ export type LocationWhereUniqueInput = Prisma.AtLeast<{
   timezone?: Prisma.StringFilter<"Location"> | string
   latitude?: Prisma.FloatNullableFilter<"Location"> | number | null
   longitude?: Prisma.FloatNullableFilter<"Location"> | number | null
+  memberCreatedById?: Prisma.StringFilter<"Location"> | string
   phone?: Prisma.StringNullableFilter<"Location"> | string | null
   email?: Prisma.StringNullableFilter<"Location"> | string | null
   createdAt?: Prisma.DateTimeFilter<"Location"> | Date | string
@@ -440,12 +460,17 @@ export type LocationWhereUniqueInput = Prisma.AtLeast<{
   tenant?: Prisma.XOR<Prisma.TenantScalarRelationFilter, Prisma.TenantWhereInput>
   parentLocation?: Prisma.XOR<Prisma.LocationNullableScalarRelationFilter, Prisma.LocationWhereInput> | null
   childLocations?: Prisma.LocationListRelationFilter
+  memberCreatedBy?: Prisma.XOR<Prisma.MembershipScalarRelationFilter, Prisma.MembershipWhereInput>
+  membershipRoles?: Prisma.MembershipRoleListRelationFilter
+  membershipInviteRoles?: Prisma.MembershipInviteRoleListRelationFilter
+  sessions?: Prisma.SessionListRelationFilter
   departments?: Prisma.DepartmentListRelationFilter
   staffProfiles?: Prisma.StaffProfileListRelationFilter
   staffAssignments?: Prisma.StaffAssignmentListRelationFilter
-  userRoleScopes?: Prisma.UserRoleListRelationFilter
-  primaryUsers?: Prisma.UserListRelationFilter
   wards?: Prisma.WardListRelationFilter
+  primaryUsers?: Prisma.UserListRelationFilter
+  primaryMemberships?: Prisma.MembershipListRelationFilter
+  primaryInvites?: Prisma.MembershipInviteListRelationFilter
   appointments?: Prisma.AppointmentListRelationFilter
   encounters?: Prisma.EncounterListRelationFilter
   labOrders?: Prisma.LabOrderListRelationFilter
@@ -474,6 +499,7 @@ export type LocationOrderByWithAggregationInput = {
   timezone?: Prisma.SortOrder
   latitude?: Prisma.SortOrderInput | Prisma.SortOrder
   longitude?: Prisma.SortOrderInput | Prisma.SortOrder
+  memberCreatedById?: Prisma.SortOrder
   phone?: Prisma.SortOrderInput | Prisma.SortOrder
   email?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -506,6 +532,7 @@ export type LocationScalarWhereWithAggregatesInput = {
   timezone?: Prisma.StringWithAggregatesFilter<"Location"> | string
   latitude?: Prisma.FloatNullableWithAggregatesFilter<"Location"> | number | null
   longitude?: Prisma.FloatNullableWithAggregatesFilter<"Location"> | number | null
+  memberCreatedById?: Prisma.StringWithAggregatesFilter<"Location"> | string
   phone?: Prisma.StringNullableWithAggregatesFilter<"Location"> | string | null
   email?: Prisma.StringNullableWithAggregatesFilter<"Location"> | string | null
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"Location"> | Date | string
@@ -536,12 +563,17 @@ export type LocationCreateInput = {
   tenant: Prisma.TenantCreateNestedOneWithoutLocationsInput
   parentLocation?: Prisma.LocationCreateNestedOneWithoutChildLocationsInput
   childLocations?: Prisma.LocationCreateNestedManyWithoutParentLocationInput
+  memberCreatedBy: Prisma.MembershipCreateNestedOneWithoutCreatedLocationInput
+  membershipRoles?: Prisma.MembershipRoleCreateNestedManyWithoutLocationInput
+  membershipInviteRoles?: Prisma.MembershipInviteRoleCreateNestedManyWithoutLocationInput
+  sessions?: Prisma.SessionCreateNestedManyWithoutLocationInput
   departments?: Prisma.DepartmentCreateNestedManyWithoutLocationInput
   staffProfiles?: Prisma.StaffProfileCreateNestedManyWithoutLocationInput
   staffAssignments?: Prisma.StaffAssignmentCreateNestedManyWithoutLocationInput
-  userRoleScopes?: Prisma.UserRoleCreateNestedManyWithoutLocationInput
-  primaryUsers?: Prisma.UserCreateNestedManyWithoutPrimaryLocationInput
   wards?: Prisma.WardCreateNestedManyWithoutLocationInput
+  primaryUsers?: Prisma.UserCreateNestedManyWithoutPrimaryLocationInput
+  primaryMemberships?: Prisma.MembershipCreateNestedManyWithoutPrimaryLocationInput
+  primaryInvites?: Prisma.MembershipInviteCreateNestedManyWithoutPrimaryLocationInput
   appointments?: Prisma.AppointmentCreateNestedManyWithoutLocationInput
   encounters?: Prisma.EncounterCreateNestedManyWithoutLocationInput
   labOrders?: Prisma.LabOrderCreateNestedManyWithoutLocationInput
@@ -570,18 +602,23 @@ export type LocationUncheckedCreateInput = {
   timezone?: string
   latitude?: number | null
   longitude?: number | null
+  memberCreatedById: string
   phone?: string | null
   email?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
   childLocations?: Prisma.LocationUncheckedCreateNestedManyWithoutParentLocationInput
+  membershipRoles?: Prisma.MembershipRoleUncheckedCreateNestedManyWithoutLocationInput
+  membershipInviteRoles?: Prisma.MembershipInviteRoleUncheckedCreateNestedManyWithoutLocationInput
+  sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutLocationInput
   departments?: Prisma.DepartmentUncheckedCreateNestedManyWithoutLocationInput
   staffProfiles?: Prisma.StaffProfileUncheckedCreateNestedManyWithoutLocationInput
   staffAssignments?: Prisma.StaffAssignmentUncheckedCreateNestedManyWithoutLocationInput
-  userRoleScopes?: Prisma.UserRoleUncheckedCreateNestedManyWithoutLocationInput
-  primaryUsers?: Prisma.UserUncheckedCreateNestedManyWithoutPrimaryLocationInput
   wards?: Prisma.WardUncheckedCreateNestedManyWithoutLocationInput
+  primaryUsers?: Prisma.UserUncheckedCreateNestedManyWithoutPrimaryLocationInput
+  primaryMemberships?: Prisma.MembershipUncheckedCreateNestedManyWithoutPrimaryLocationInput
+  primaryInvites?: Prisma.MembershipInviteUncheckedCreateNestedManyWithoutPrimaryLocationInput
   appointments?: Prisma.AppointmentUncheckedCreateNestedManyWithoutLocationInput
   encounters?: Prisma.EncounterUncheckedCreateNestedManyWithoutLocationInput
   labOrders?: Prisma.LabOrderUncheckedCreateNestedManyWithoutLocationInput
@@ -616,12 +653,17 @@ export type LocationUpdateInput = {
   tenant?: Prisma.TenantUpdateOneRequiredWithoutLocationsNestedInput
   parentLocation?: Prisma.LocationUpdateOneWithoutChildLocationsNestedInput
   childLocations?: Prisma.LocationUpdateManyWithoutParentLocationNestedInput
+  memberCreatedBy?: Prisma.MembershipUpdateOneRequiredWithoutCreatedLocationNestedInput
+  membershipRoles?: Prisma.MembershipRoleUpdateManyWithoutLocationNestedInput
+  membershipInviteRoles?: Prisma.MembershipInviteRoleUpdateManyWithoutLocationNestedInput
+  sessions?: Prisma.SessionUpdateManyWithoutLocationNestedInput
   departments?: Prisma.DepartmentUpdateManyWithoutLocationNestedInput
   staffProfiles?: Prisma.StaffProfileUpdateManyWithoutLocationNestedInput
   staffAssignments?: Prisma.StaffAssignmentUpdateManyWithoutLocationNestedInput
-  userRoleScopes?: Prisma.UserRoleUpdateManyWithoutLocationNestedInput
-  primaryUsers?: Prisma.UserUpdateManyWithoutPrimaryLocationNestedInput
   wards?: Prisma.WardUpdateManyWithoutLocationNestedInput
+  primaryUsers?: Prisma.UserUpdateManyWithoutPrimaryLocationNestedInput
+  primaryMemberships?: Prisma.MembershipUpdateManyWithoutPrimaryLocationNestedInput
+  primaryInvites?: Prisma.MembershipInviteUpdateManyWithoutPrimaryLocationNestedInput
   appointments?: Prisma.AppointmentUpdateManyWithoutLocationNestedInput
   encounters?: Prisma.EncounterUpdateManyWithoutLocationNestedInput
   labOrders?: Prisma.LabOrderUpdateManyWithoutLocationNestedInput
@@ -650,18 +692,23 @@ export type LocationUncheckedUpdateInput = {
   timezone?: Prisma.StringFieldUpdateOperationsInput | string
   latitude?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   longitude?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  memberCreatedById?: Prisma.StringFieldUpdateOperationsInput | string
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   childLocations?: Prisma.LocationUncheckedUpdateManyWithoutParentLocationNestedInput
+  membershipRoles?: Prisma.MembershipRoleUncheckedUpdateManyWithoutLocationNestedInput
+  membershipInviteRoles?: Prisma.MembershipInviteRoleUncheckedUpdateManyWithoutLocationNestedInput
+  sessions?: Prisma.SessionUncheckedUpdateManyWithoutLocationNestedInput
   departments?: Prisma.DepartmentUncheckedUpdateManyWithoutLocationNestedInput
   staffProfiles?: Prisma.StaffProfileUncheckedUpdateManyWithoutLocationNestedInput
   staffAssignments?: Prisma.StaffAssignmentUncheckedUpdateManyWithoutLocationNestedInput
-  userRoleScopes?: Prisma.UserRoleUncheckedUpdateManyWithoutLocationNestedInput
-  primaryUsers?: Prisma.UserUncheckedUpdateManyWithoutPrimaryLocationNestedInput
   wards?: Prisma.WardUncheckedUpdateManyWithoutLocationNestedInput
+  primaryUsers?: Prisma.UserUncheckedUpdateManyWithoutPrimaryLocationNestedInput
+  primaryMemberships?: Prisma.MembershipUncheckedUpdateManyWithoutPrimaryLocationNestedInput
+  primaryInvites?: Prisma.MembershipInviteUncheckedUpdateManyWithoutPrimaryLocationNestedInput
   appointments?: Prisma.AppointmentUncheckedUpdateManyWithoutLocationNestedInput
   encounters?: Prisma.EncounterUncheckedUpdateManyWithoutLocationNestedInput
   labOrders?: Prisma.LabOrderUncheckedUpdateManyWithoutLocationNestedInput
@@ -690,6 +737,7 @@ export type LocationCreateManyInput = {
   timezone?: string
   latitude?: number | null
   longitude?: number | null
+  memberCreatedById: string
   phone?: string | null
   email?: string | null
   createdAt?: Date | string
@@ -736,21 +784,12 @@ export type LocationUncheckedUpdateManyInput = {
   timezone?: Prisma.StringFieldUpdateOperationsInput | string
   latitude?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   longitude?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  memberCreatedById?: Prisma.StringFieldUpdateOperationsInput | string
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-}
-
-export type LocationNullableScalarRelationFilter = {
-  is?: Prisma.LocationWhereInput | null
-  isNot?: Prisma.LocationWhereInput | null
-}
-
-export type LocationScalarRelationFilter = {
-  is?: Prisma.LocationWhereInput
-  isNot?: Prisma.LocationWhereInput
 }
 
 export type LocationListRelationFilter = {
@@ -759,8 +798,18 @@ export type LocationListRelationFilter = {
   none?: Prisma.LocationWhereInput
 }
 
+export type LocationNullableScalarRelationFilter = {
+  is?: Prisma.LocationWhereInput | null
+  isNot?: Prisma.LocationWhereInput | null
+}
+
 export type LocationOrderByRelationAggregateInput = {
   _count?: Prisma.SortOrder
+}
+
+export type LocationScalarRelationFilter = {
+  is?: Prisma.LocationWhereInput
+  isNot?: Prisma.LocationWhereInput
 }
 
 export type LocationOrderByRelevanceInput = {
@@ -791,6 +840,7 @@ export type LocationCountOrderByAggregateInput = {
   timezone?: Prisma.SortOrder
   latitude?: Prisma.SortOrder
   longitude?: Prisma.SortOrder
+  memberCreatedById?: Prisma.SortOrder
   phone?: Prisma.SortOrder
   email?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -820,6 +870,7 @@ export type LocationMaxOrderByAggregateInput = {
   timezone?: Prisma.SortOrder
   latitude?: Prisma.SortOrder
   longitude?: Prisma.SortOrder
+  memberCreatedById?: Prisma.SortOrder
   phone?: Prisma.SortOrder
   email?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -844,6 +895,7 @@ export type LocationMinOrderByAggregateInput = {
   timezone?: Prisma.SortOrder
   latitude?: Prisma.SortOrder
   longitude?: Prisma.SortOrder
+  memberCreatedById?: Prisma.SortOrder
   phone?: Prisma.SortOrder
   email?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -856,20 +908,110 @@ export type LocationSumOrderByAggregateInput = {
   longitude?: Prisma.SortOrder
 }
 
-export type LocationCreateNestedOneWithoutUserRoleScopesInput = {
-  create?: Prisma.XOR<Prisma.LocationCreateWithoutUserRoleScopesInput, Prisma.LocationUncheckedCreateWithoutUserRoleScopesInput>
-  connectOrCreate?: Prisma.LocationCreateOrConnectWithoutUserRoleScopesInput
+export type LocationCreateNestedManyWithoutMemberCreatedByInput = {
+  create?: Prisma.XOR<Prisma.LocationCreateWithoutMemberCreatedByInput, Prisma.LocationUncheckedCreateWithoutMemberCreatedByInput> | Prisma.LocationCreateWithoutMemberCreatedByInput[] | Prisma.LocationUncheckedCreateWithoutMemberCreatedByInput[]
+  connectOrCreate?: Prisma.LocationCreateOrConnectWithoutMemberCreatedByInput | Prisma.LocationCreateOrConnectWithoutMemberCreatedByInput[]
+  createMany?: Prisma.LocationCreateManyMemberCreatedByInputEnvelope
+  connect?: Prisma.LocationWhereUniqueInput | Prisma.LocationWhereUniqueInput[]
+}
+
+export type LocationCreateNestedOneWithoutPrimaryMembershipsInput = {
+  create?: Prisma.XOR<Prisma.LocationCreateWithoutPrimaryMembershipsInput, Prisma.LocationUncheckedCreateWithoutPrimaryMembershipsInput>
+  connectOrCreate?: Prisma.LocationCreateOrConnectWithoutPrimaryMembershipsInput
   connect?: Prisma.LocationWhereUniqueInput
 }
 
-export type LocationUpdateOneWithoutUserRoleScopesNestedInput = {
-  create?: Prisma.XOR<Prisma.LocationCreateWithoutUserRoleScopesInput, Prisma.LocationUncheckedCreateWithoutUserRoleScopesInput>
-  connectOrCreate?: Prisma.LocationCreateOrConnectWithoutUserRoleScopesInput
-  upsert?: Prisma.LocationUpsertWithoutUserRoleScopesInput
+export type LocationUncheckedCreateNestedManyWithoutMemberCreatedByInput = {
+  create?: Prisma.XOR<Prisma.LocationCreateWithoutMemberCreatedByInput, Prisma.LocationUncheckedCreateWithoutMemberCreatedByInput> | Prisma.LocationCreateWithoutMemberCreatedByInput[] | Prisma.LocationUncheckedCreateWithoutMemberCreatedByInput[]
+  connectOrCreate?: Prisma.LocationCreateOrConnectWithoutMemberCreatedByInput | Prisma.LocationCreateOrConnectWithoutMemberCreatedByInput[]
+  createMany?: Prisma.LocationCreateManyMemberCreatedByInputEnvelope
+  connect?: Prisma.LocationWhereUniqueInput | Prisma.LocationWhereUniqueInput[]
+}
+
+export type LocationUpdateManyWithoutMemberCreatedByNestedInput = {
+  create?: Prisma.XOR<Prisma.LocationCreateWithoutMemberCreatedByInput, Prisma.LocationUncheckedCreateWithoutMemberCreatedByInput> | Prisma.LocationCreateWithoutMemberCreatedByInput[] | Prisma.LocationUncheckedCreateWithoutMemberCreatedByInput[]
+  connectOrCreate?: Prisma.LocationCreateOrConnectWithoutMemberCreatedByInput | Prisma.LocationCreateOrConnectWithoutMemberCreatedByInput[]
+  upsert?: Prisma.LocationUpsertWithWhereUniqueWithoutMemberCreatedByInput | Prisma.LocationUpsertWithWhereUniqueWithoutMemberCreatedByInput[]
+  createMany?: Prisma.LocationCreateManyMemberCreatedByInputEnvelope
+  set?: Prisma.LocationWhereUniqueInput | Prisma.LocationWhereUniqueInput[]
+  disconnect?: Prisma.LocationWhereUniqueInput | Prisma.LocationWhereUniqueInput[]
+  delete?: Prisma.LocationWhereUniqueInput | Prisma.LocationWhereUniqueInput[]
+  connect?: Prisma.LocationWhereUniqueInput | Prisma.LocationWhereUniqueInput[]
+  update?: Prisma.LocationUpdateWithWhereUniqueWithoutMemberCreatedByInput | Prisma.LocationUpdateWithWhereUniqueWithoutMemberCreatedByInput[]
+  updateMany?: Prisma.LocationUpdateManyWithWhereWithoutMemberCreatedByInput | Prisma.LocationUpdateManyWithWhereWithoutMemberCreatedByInput[]
+  deleteMany?: Prisma.LocationScalarWhereInput | Prisma.LocationScalarWhereInput[]
+}
+
+export type LocationUpdateOneWithoutPrimaryMembershipsNestedInput = {
+  create?: Prisma.XOR<Prisma.LocationCreateWithoutPrimaryMembershipsInput, Prisma.LocationUncheckedCreateWithoutPrimaryMembershipsInput>
+  connectOrCreate?: Prisma.LocationCreateOrConnectWithoutPrimaryMembershipsInput
+  upsert?: Prisma.LocationUpsertWithoutPrimaryMembershipsInput
   disconnect?: Prisma.LocationWhereInput | boolean
   delete?: Prisma.LocationWhereInput | boolean
   connect?: Prisma.LocationWhereUniqueInput
-  update?: Prisma.XOR<Prisma.XOR<Prisma.LocationUpdateToOneWithWhereWithoutUserRoleScopesInput, Prisma.LocationUpdateWithoutUserRoleScopesInput>, Prisma.LocationUncheckedUpdateWithoutUserRoleScopesInput>
+  update?: Prisma.XOR<Prisma.XOR<Prisma.LocationUpdateToOneWithWhereWithoutPrimaryMembershipsInput, Prisma.LocationUpdateWithoutPrimaryMembershipsInput>, Prisma.LocationUncheckedUpdateWithoutPrimaryMembershipsInput>
+}
+
+export type LocationUncheckedUpdateManyWithoutMemberCreatedByNestedInput = {
+  create?: Prisma.XOR<Prisma.LocationCreateWithoutMemberCreatedByInput, Prisma.LocationUncheckedCreateWithoutMemberCreatedByInput> | Prisma.LocationCreateWithoutMemberCreatedByInput[] | Prisma.LocationUncheckedCreateWithoutMemberCreatedByInput[]
+  connectOrCreate?: Prisma.LocationCreateOrConnectWithoutMemberCreatedByInput | Prisma.LocationCreateOrConnectWithoutMemberCreatedByInput[]
+  upsert?: Prisma.LocationUpsertWithWhereUniqueWithoutMemberCreatedByInput | Prisma.LocationUpsertWithWhereUniqueWithoutMemberCreatedByInput[]
+  createMany?: Prisma.LocationCreateManyMemberCreatedByInputEnvelope
+  set?: Prisma.LocationWhereUniqueInput | Prisma.LocationWhereUniqueInput[]
+  disconnect?: Prisma.LocationWhereUniqueInput | Prisma.LocationWhereUniqueInput[]
+  delete?: Prisma.LocationWhereUniqueInput | Prisma.LocationWhereUniqueInput[]
+  connect?: Prisma.LocationWhereUniqueInput | Prisma.LocationWhereUniqueInput[]
+  update?: Prisma.LocationUpdateWithWhereUniqueWithoutMemberCreatedByInput | Prisma.LocationUpdateWithWhereUniqueWithoutMemberCreatedByInput[]
+  updateMany?: Prisma.LocationUpdateManyWithWhereWithoutMemberCreatedByInput | Prisma.LocationUpdateManyWithWhereWithoutMemberCreatedByInput[]
+  deleteMany?: Prisma.LocationScalarWhereInput | Prisma.LocationScalarWhereInput[]
+}
+
+export type LocationCreateNestedOneWithoutMembershipRolesInput = {
+  create?: Prisma.XOR<Prisma.LocationCreateWithoutMembershipRolesInput, Prisma.LocationUncheckedCreateWithoutMembershipRolesInput>
+  connectOrCreate?: Prisma.LocationCreateOrConnectWithoutMembershipRolesInput
+  connect?: Prisma.LocationWhereUniqueInput
+}
+
+export type LocationUpdateOneWithoutMembershipRolesNestedInput = {
+  create?: Prisma.XOR<Prisma.LocationCreateWithoutMembershipRolesInput, Prisma.LocationUncheckedCreateWithoutMembershipRolesInput>
+  connectOrCreate?: Prisma.LocationCreateOrConnectWithoutMembershipRolesInput
+  upsert?: Prisma.LocationUpsertWithoutMembershipRolesInput
+  disconnect?: Prisma.LocationWhereInput | boolean
+  delete?: Prisma.LocationWhereInput | boolean
+  connect?: Prisma.LocationWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.LocationUpdateToOneWithWhereWithoutMembershipRolesInput, Prisma.LocationUpdateWithoutMembershipRolesInput>, Prisma.LocationUncheckedUpdateWithoutMembershipRolesInput>
+}
+
+export type LocationCreateNestedOneWithoutPrimaryInvitesInput = {
+  create?: Prisma.XOR<Prisma.LocationCreateWithoutPrimaryInvitesInput, Prisma.LocationUncheckedCreateWithoutPrimaryInvitesInput>
+  connectOrCreate?: Prisma.LocationCreateOrConnectWithoutPrimaryInvitesInput
+  connect?: Prisma.LocationWhereUniqueInput
+}
+
+export type LocationUpdateOneWithoutPrimaryInvitesNestedInput = {
+  create?: Prisma.XOR<Prisma.LocationCreateWithoutPrimaryInvitesInput, Prisma.LocationUncheckedCreateWithoutPrimaryInvitesInput>
+  connectOrCreate?: Prisma.LocationCreateOrConnectWithoutPrimaryInvitesInput
+  upsert?: Prisma.LocationUpsertWithoutPrimaryInvitesInput
+  disconnect?: Prisma.LocationWhereInput | boolean
+  delete?: Prisma.LocationWhereInput | boolean
+  connect?: Prisma.LocationWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.LocationUpdateToOneWithWhereWithoutPrimaryInvitesInput, Prisma.LocationUpdateWithoutPrimaryInvitesInput>, Prisma.LocationUncheckedUpdateWithoutPrimaryInvitesInput>
+}
+
+export type LocationCreateNestedOneWithoutMembershipInviteRolesInput = {
+  create?: Prisma.XOR<Prisma.LocationCreateWithoutMembershipInviteRolesInput, Prisma.LocationUncheckedCreateWithoutMembershipInviteRolesInput>
+  connectOrCreate?: Prisma.LocationCreateOrConnectWithoutMembershipInviteRolesInput
+  connect?: Prisma.LocationWhereUniqueInput
+}
+
+export type LocationUpdateOneWithoutMembershipInviteRolesNestedInput = {
+  create?: Prisma.XOR<Prisma.LocationCreateWithoutMembershipInviteRolesInput, Prisma.LocationUncheckedCreateWithoutMembershipInviteRolesInput>
+  connectOrCreate?: Prisma.LocationCreateOrConnectWithoutMembershipInviteRolesInput
+  upsert?: Prisma.LocationUpsertWithoutMembershipInviteRolesInput
+  disconnect?: Prisma.LocationWhereInput | boolean
+  delete?: Prisma.LocationWhereInput | boolean
+  connect?: Prisma.LocationWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.LocationUpdateToOneWithWhereWithoutMembershipInviteRolesInput, Prisma.LocationUpdateWithoutMembershipInviteRolesInput>, Prisma.LocationUncheckedUpdateWithoutMembershipInviteRolesInput>
 }
 
 export type LocationCreateNestedOneWithoutPrimaryUsersInput = {
@@ -886,6 +1028,22 @@ export type LocationUpdateOneWithoutPrimaryUsersNestedInput = {
   delete?: Prisma.LocationWhereInput | boolean
   connect?: Prisma.LocationWhereUniqueInput
   update?: Prisma.XOR<Prisma.XOR<Prisma.LocationUpdateToOneWithWhereWithoutPrimaryUsersInput, Prisma.LocationUpdateWithoutPrimaryUsersInput>, Prisma.LocationUncheckedUpdateWithoutPrimaryUsersInput>
+}
+
+export type LocationCreateNestedOneWithoutSessionsInput = {
+  create?: Prisma.XOR<Prisma.LocationCreateWithoutSessionsInput, Prisma.LocationUncheckedCreateWithoutSessionsInput>
+  connectOrCreate?: Prisma.LocationCreateOrConnectWithoutSessionsInput
+  connect?: Prisma.LocationWhereUniqueInput
+}
+
+export type LocationUpdateOneWithoutSessionsNestedInput = {
+  create?: Prisma.XOR<Prisma.LocationCreateWithoutSessionsInput, Prisma.LocationUncheckedCreateWithoutSessionsInput>
+  connectOrCreate?: Prisma.LocationCreateOrConnectWithoutSessionsInput
+  upsert?: Prisma.LocationUpsertWithoutSessionsInput
+  disconnect?: Prisma.LocationWhereInput | boolean
+  delete?: Prisma.LocationWhereInput | boolean
+  connect?: Prisma.LocationWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.LocationUpdateToOneWithWhereWithoutSessionsInput, Prisma.LocationUpdateWithoutSessionsInput>, Prisma.LocationUncheckedUpdateWithoutSessionsInput>
 }
 
 export type LocationCreateNestedOneWithoutAppointmentsInput = {
@@ -1194,7 +1352,7 @@ export type LocationUncheckedUpdateManyWithoutTenantNestedInput = {
   deleteMany?: Prisma.LocationScalarWhereInput | Prisma.LocationScalarWhereInput[]
 }
 
-export type LocationCreateWithoutUserRoleScopesInput = {
+export type LocationCreateWithoutMemberCreatedByInput = {
   id?: string
   code: string
   name: string
@@ -1217,11 +1375,16 @@ export type LocationCreateWithoutUserRoleScopesInput = {
   tenant: Prisma.TenantCreateNestedOneWithoutLocationsInput
   parentLocation?: Prisma.LocationCreateNestedOneWithoutChildLocationsInput
   childLocations?: Prisma.LocationCreateNestedManyWithoutParentLocationInput
+  membershipRoles?: Prisma.MembershipRoleCreateNestedManyWithoutLocationInput
+  membershipInviteRoles?: Prisma.MembershipInviteRoleCreateNestedManyWithoutLocationInput
+  sessions?: Prisma.SessionCreateNestedManyWithoutLocationInput
   departments?: Prisma.DepartmentCreateNestedManyWithoutLocationInput
   staffProfiles?: Prisma.StaffProfileCreateNestedManyWithoutLocationInput
   staffAssignments?: Prisma.StaffAssignmentCreateNestedManyWithoutLocationInput
-  primaryUsers?: Prisma.UserCreateNestedManyWithoutPrimaryLocationInput
   wards?: Prisma.WardCreateNestedManyWithoutLocationInput
+  primaryUsers?: Prisma.UserCreateNestedManyWithoutPrimaryLocationInput
+  primaryMemberships?: Prisma.MembershipCreateNestedManyWithoutPrimaryLocationInput
+  primaryInvites?: Prisma.MembershipInviteCreateNestedManyWithoutPrimaryLocationInput
   appointments?: Prisma.AppointmentCreateNestedManyWithoutLocationInput
   encounters?: Prisma.EncounterCreateNestedManyWithoutLocationInput
   labOrders?: Prisma.LabOrderCreateNestedManyWithoutLocationInput
@@ -1233,7 +1396,7 @@ export type LocationCreateWithoutUserRoleScopesInput = {
   stockMovements?: Prisma.StockMovementCreateNestedManyWithoutLocationInput
 }
 
-export type LocationUncheckedCreateWithoutUserRoleScopesInput = {
+export type LocationUncheckedCreateWithoutMemberCreatedByInput = {
   id?: string
   tenantId: string
   parentLocationId?: string | null
@@ -1256,11 +1419,16 @@ export type LocationUncheckedCreateWithoutUserRoleScopesInput = {
   updatedAt?: Date | string
   deletedAt?: Date | string | null
   childLocations?: Prisma.LocationUncheckedCreateNestedManyWithoutParentLocationInput
+  membershipRoles?: Prisma.MembershipRoleUncheckedCreateNestedManyWithoutLocationInput
+  membershipInviteRoles?: Prisma.MembershipInviteRoleUncheckedCreateNestedManyWithoutLocationInput
+  sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutLocationInput
   departments?: Prisma.DepartmentUncheckedCreateNestedManyWithoutLocationInput
   staffProfiles?: Prisma.StaffProfileUncheckedCreateNestedManyWithoutLocationInput
   staffAssignments?: Prisma.StaffAssignmentUncheckedCreateNestedManyWithoutLocationInput
-  primaryUsers?: Prisma.UserUncheckedCreateNestedManyWithoutPrimaryLocationInput
   wards?: Prisma.WardUncheckedCreateNestedManyWithoutLocationInput
+  primaryUsers?: Prisma.UserUncheckedCreateNestedManyWithoutPrimaryLocationInput
+  primaryMemberships?: Prisma.MembershipUncheckedCreateNestedManyWithoutPrimaryLocationInput
+  primaryInvites?: Prisma.MembershipInviteUncheckedCreateNestedManyWithoutPrimaryLocationInput
   appointments?: Prisma.AppointmentUncheckedCreateNestedManyWithoutLocationInput
   encounters?: Prisma.EncounterUncheckedCreateNestedManyWithoutLocationInput
   labOrders?: Prisma.LabOrderUncheckedCreateNestedManyWithoutLocationInput
@@ -1272,23 +1440,165 @@ export type LocationUncheckedCreateWithoutUserRoleScopesInput = {
   stockMovements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutLocationInput
 }
 
-export type LocationCreateOrConnectWithoutUserRoleScopesInput = {
+export type LocationCreateOrConnectWithoutMemberCreatedByInput = {
   where: Prisma.LocationWhereUniqueInput
-  create: Prisma.XOR<Prisma.LocationCreateWithoutUserRoleScopesInput, Prisma.LocationUncheckedCreateWithoutUserRoleScopesInput>
+  create: Prisma.XOR<Prisma.LocationCreateWithoutMemberCreatedByInput, Prisma.LocationUncheckedCreateWithoutMemberCreatedByInput>
 }
 
-export type LocationUpsertWithoutUserRoleScopesInput = {
-  update: Prisma.XOR<Prisma.LocationUpdateWithoutUserRoleScopesInput, Prisma.LocationUncheckedUpdateWithoutUserRoleScopesInput>
-  create: Prisma.XOR<Prisma.LocationCreateWithoutUserRoleScopesInput, Prisma.LocationUncheckedCreateWithoutUserRoleScopesInput>
+export type LocationCreateManyMemberCreatedByInputEnvelope = {
+  data: Prisma.LocationCreateManyMemberCreatedByInput | Prisma.LocationCreateManyMemberCreatedByInput[]
+  skipDuplicates?: boolean
+}
+
+export type LocationCreateWithoutPrimaryMembershipsInput = {
+  id?: string
+  code: string
+  name: string
+  type: $Enums.LocationType
+  isOperational?: boolean
+  country: string
+  stateProvince?: string | null
+  city?: string | null
+  addressLine1?: string | null
+  addressLine2?: string | null
+  postalCode?: string | null
+  timezone?: string
+  latitude?: number | null
+  longitude?: number | null
+  phone?: string | null
+  email?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  deletedAt?: Date | string | null
+  tenant: Prisma.TenantCreateNestedOneWithoutLocationsInput
+  parentLocation?: Prisma.LocationCreateNestedOneWithoutChildLocationsInput
+  childLocations?: Prisma.LocationCreateNestedManyWithoutParentLocationInput
+  memberCreatedBy: Prisma.MembershipCreateNestedOneWithoutCreatedLocationInput
+  membershipRoles?: Prisma.MembershipRoleCreateNestedManyWithoutLocationInput
+  membershipInviteRoles?: Prisma.MembershipInviteRoleCreateNestedManyWithoutLocationInput
+  sessions?: Prisma.SessionCreateNestedManyWithoutLocationInput
+  departments?: Prisma.DepartmentCreateNestedManyWithoutLocationInput
+  staffProfiles?: Prisma.StaffProfileCreateNestedManyWithoutLocationInput
+  staffAssignments?: Prisma.StaffAssignmentCreateNestedManyWithoutLocationInput
+  wards?: Prisma.WardCreateNestedManyWithoutLocationInput
+  primaryUsers?: Prisma.UserCreateNestedManyWithoutPrimaryLocationInput
+  primaryInvites?: Prisma.MembershipInviteCreateNestedManyWithoutPrimaryLocationInput
+  appointments?: Prisma.AppointmentCreateNestedManyWithoutLocationInput
+  encounters?: Prisma.EncounterCreateNestedManyWithoutLocationInput
+  labOrders?: Prisma.LabOrderCreateNestedManyWithoutLocationInput
+  radiologyOrders?: Prisma.RadiologyOrderCreateNestedManyWithoutLocationInput
+  dispenseRecords?: Prisma.DispenseRecordCreateNestedManyWithoutLocationInput
+  invoices?: Prisma.InvoiceCreateNestedManyWithoutLocationInput
+  payments?: Prisma.PaymentCreateNestedManyWithoutLocationInput
+  inventoryItems?: Prisma.InventoryItemCreateNestedManyWithoutLocationInput
+  stockMovements?: Prisma.StockMovementCreateNestedManyWithoutLocationInput
+}
+
+export type LocationUncheckedCreateWithoutPrimaryMembershipsInput = {
+  id?: string
+  tenantId: string
+  parentLocationId?: string | null
+  code: string
+  name: string
+  type: $Enums.LocationType
+  isOperational?: boolean
+  country: string
+  stateProvince?: string | null
+  city?: string | null
+  addressLine1?: string | null
+  addressLine2?: string | null
+  postalCode?: string | null
+  timezone?: string
+  latitude?: number | null
+  longitude?: number | null
+  memberCreatedById: string
+  phone?: string | null
+  email?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  deletedAt?: Date | string | null
+  childLocations?: Prisma.LocationUncheckedCreateNestedManyWithoutParentLocationInput
+  membershipRoles?: Prisma.MembershipRoleUncheckedCreateNestedManyWithoutLocationInput
+  membershipInviteRoles?: Prisma.MembershipInviteRoleUncheckedCreateNestedManyWithoutLocationInput
+  sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutLocationInput
+  departments?: Prisma.DepartmentUncheckedCreateNestedManyWithoutLocationInput
+  staffProfiles?: Prisma.StaffProfileUncheckedCreateNestedManyWithoutLocationInput
+  staffAssignments?: Prisma.StaffAssignmentUncheckedCreateNestedManyWithoutLocationInput
+  wards?: Prisma.WardUncheckedCreateNestedManyWithoutLocationInput
+  primaryUsers?: Prisma.UserUncheckedCreateNestedManyWithoutPrimaryLocationInput
+  primaryInvites?: Prisma.MembershipInviteUncheckedCreateNestedManyWithoutPrimaryLocationInput
+  appointments?: Prisma.AppointmentUncheckedCreateNestedManyWithoutLocationInput
+  encounters?: Prisma.EncounterUncheckedCreateNestedManyWithoutLocationInput
+  labOrders?: Prisma.LabOrderUncheckedCreateNestedManyWithoutLocationInput
+  radiologyOrders?: Prisma.RadiologyOrderUncheckedCreateNestedManyWithoutLocationInput
+  dispenseRecords?: Prisma.DispenseRecordUncheckedCreateNestedManyWithoutLocationInput
+  invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutLocationInput
+  payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutLocationInput
+  inventoryItems?: Prisma.InventoryItemUncheckedCreateNestedManyWithoutLocationInput
+  stockMovements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutLocationInput
+}
+
+export type LocationCreateOrConnectWithoutPrimaryMembershipsInput = {
+  where: Prisma.LocationWhereUniqueInput
+  create: Prisma.XOR<Prisma.LocationCreateWithoutPrimaryMembershipsInput, Prisma.LocationUncheckedCreateWithoutPrimaryMembershipsInput>
+}
+
+export type LocationUpsertWithWhereUniqueWithoutMemberCreatedByInput = {
+  where: Prisma.LocationWhereUniqueInput
+  update: Prisma.XOR<Prisma.LocationUpdateWithoutMemberCreatedByInput, Prisma.LocationUncheckedUpdateWithoutMemberCreatedByInput>
+  create: Prisma.XOR<Prisma.LocationCreateWithoutMemberCreatedByInput, Prisma.LocationUncheckedCreateWithoutMemberCreatedByInput>
+}
+
+export type LocationUpdateWithWhereUniqueWithoutMemberCreatedByInput = {
+  where: Prisma.LocationWhereUniqueInput
+  data: Prisma.XOR<Prisma.LocationUpdateWithoutMemberCreatedByInput, Prisma.LocationUncheckedUpdateWithoutMemberCreatedByInput>
+}
+
+export type LocationUpdateManyWithWhereWithoutMemberCreatedByInput = {
+  where: Prisma.LocationScalarWhereInput
+  data: Prisma.XOR<Prisma.LocationUpdateManyMutationInput, Prisma.LocationUncheckedUpdateManyWithoutMemberCreatedByInput>
+}
+
+export type LocationScalarWhereInput = {
+  AND?: Prisma.LocationScalarWhereInput | Prisma.LocationScalarWhereInput[]
+  OR?: Prisma.LocationScalarWhereInput[]
+  NOT?: Prisma.LocationScalarWhereInput | Prisma.LocationScalarWhereInput[]
+  id?: Prisma.StringFilter<"Location"> | string
+  tenantId?: Prisma.StringFilter<"Location"> | string
+  parentLocationId?: Prisma.StringNullableFilter<"Location"> | string | null
+  code?: Prisma.StringFilter<"Location"> | string
+  name?: Prisma.StringFilter<"Location"> | string
+  type?: Prisma.EnumLocationTypeFilter<"Location"> | $Enums.LocationType
+  isOperational?: Prisma.BoolFilter<"Location"> | boolean
+  country?: Prisma.StringFilter<"Location"> | string
+  stateProvince?: Prisma.StringNullableFilter<"Location"> | string | null
+  city?: Prisma.StringNullableFilter<"Location"> | string | null
+  addressLine1?: Prisma.StringNullableFilter<"Location"> | string | null
+  addressLine2?: Prisma.StringNullableFilter<"Location"> | string | null
+  postalCode?: Prisma.StringNullableFilter<"Location"> | string | null
+  timezone?: Prisma.StringFilter<"Location"> | string
+  latitude?: Prisma.FloatNullableFilter<"Location"> | number | null
+  longitude?: Prisma.FloatNullableFilter<"Location"> | number | null
+  memberCreatedById?: Prisma.StringFilter<"Location"> | string
+  phone?: Prisma.StringNullableFilter<"Location"> | string | null
+  email?: Prisma.StringNullableFilter<"Location"> | string | null
+  createdAt?: Prisma.DateTimeFilter<"Location"> | Date | string
+  updatedAt?: Prisma.DateTimeFilter<"Location"> | Date | string
+  deletedAt?: Prisma.DateTimeNullableFilter<"Location"> | Date | string | null
+}
+
+export type LocationUpsertWithoutPrimaryMembershipsInput = {
+  update: Prisma.XOR<Prisma.LocationUpdateWithoutPrimaryMembershipsInput, Prisma.LocationUncheckedUpdateWithoutPrimaryMembershipsInput>
+  create: Prisma.XOR<Prisma.LocationCreateWithoutPrimaryMembershipsInput, Prisma.LocationUncheckedCreateWithoutPrimaryMembershipsInput>
   where?: Prisma.LocationWhereInput
 }
 
-export type LocationUpdateToOneWithWhereWithoutUserRoleScopesInput = {
+export type LocationUpdateToOneWithWhereWithoutPrimaryMembershipsInput = {
   where?: Prisma.LocationWhereInput
-  data: Prisma.XOR<Prisma.LocationUpdateWithoutUserRoleScopesInput, Prisma.LocationUncheckedUpdateWithoutUserRoleScopesInput>
+  data: Prisma.XOR<Prisma.LocationUpdateWithoutPrimaryMembershipsInput, Prisma.LocationUncheckedUpdateWithoutPrimaryMembershipsInput>
 }
 
-export type LocationUpdateWithoutUserRoleScopesInput = {
+export type LocationUpdateWithoutPrimaryMembershipsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   code?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1311,11 +1621,16 @@ export type LocationUpdateWithoutUserRoleScopesInput = {
   tenant?: Prisma.TenantUpdateOneRequiredWithoutLocationsNestedInput
   parentLocation?: Prisma.LocationUpdateOneWithoutChildLocationsNestedInput
   childLocations?: Prisma.LocationUpdateManyWithoutParentLocationNestedInput
+  memberCreatedBy?: Prisma.MembershipUpdateOneRequiredWithoutCreatedLocationNestedInput
+  membershipRoles?: Prisma.MembershipRoleUpdateManyWithoutLocationNestedInput
+  membershipInviteRoles?: Prisma.MembershipInviteRoleUpdateManyWithoutLocationNestedInput
+  sessions?: Prisma.SessionUpdateManyWithoutLocationNestedInput
   departments?: Prisma.DepartmentUpdateManyWithoutLocationNestedInput
   staffProfiles?: Prisma.StaffProfileUpdateManyWithoutLocationNestedInput
   staffAssignments?: Prisma.StaffAssignmentUpdateManyWithoutLocationNestedInput
-  primaryUsers?: Prisma.UserUpdateManyWithoutPrimaryLocationNestedInput
   wards?: Prisma.WardUpdateManyWithoutLocationNestedInput
+  primaryUsers?: Prisma.UserUpdateManyWithoutPrimaryLocationNestedInput
+  primaryInvites?: Prisma.MembershipInviteUpdateManyWithoutPrimaryLocationNestedInput
   appointments?: Prisma.AppointmentUpdateManyWithoutLocationNestedInput
   encounters?: Prisma.EncounterUpdateManyWithoutLocationNestedInput
   labOrders?: Prisma.LabOrderUpdateManyWithoutLocationNestedInput
@@ -1327,10 +1642,156 @@ export type LocationUpdateWithoutUserRoleScopesInput = {
   stockMovements?: Prisma.StockMovementUpdateManyWithoutLocationNestedInput
 }
 
-export type LocationUncheckedUpdateWithoutUserRoleScopesInput = {
+export type LocationUncheckedUpdateWithoutPrimaryMembershipsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   tenantId?: Prisma.StringFieldUpdateOperationsInput | string
   parentLocationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  code?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  type?: Prisma.EnumLocationTypeFieldUpdateOperationsInput | $Enums.LocationType
+  isOperational?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  country?: Prisma.StringFieldUpdateOperationsInput | string
+  stateProvince?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  addressLine1?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  addressLine2?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  postalCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  timezone?: Prisma.StringFieldUpdateOperationsInput | string
+  latitude?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  longitude?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  memberCreatedById?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  childLocations?: Prisma.LocationUncheckedUpdateManyWithoutParentLocationNestedInput
+  membershipRoles?: Prisma.MembershipRoleUncheckedUpdateManyWithoutLocationNestedInput
+  membershipInviteRoles?: Prisma.MembershipInviteRoleUncheckedUpdateManyWithoutLocationNestedInput
+  sessions?: Prisma.SessionUncheckedUpdateManyWithoutLocationNestedInput
+  departments?: Prisma.DepartmentUncheckedUpdateManyWithoutLocationNestedInput
+  staffProfiles?: Prisma.StaffProfileUncheckedUpdateManyWithoutLocationNestedInput
+  staffAssignments?: Prisma.StaffAssignmentUncheckedUpdateManyWithoutLocationNestedInput
+  wards?: Prisma.WardUncheckedUpdateManyWithoutLocationNestedInput
+  primaryUsers?: Prisma.UserUncheckedUpdateManyWithoutPrimaryLocationNestedInput
+  primaryInvites?: Prisma.MembershipInviteUncheckedUpdateManyWithoutPrimaryLocationNestedInput
+  appointments?: Prisma.AppointmentUncheckedUpdateManyWithoutLocationNestedInput
+  encounters?: Prisma.EncounterUncheckedUpdateManyWithoutLocationNestedInput
+  labOrders?: Prisma.LabOrderUncheckedUpdateManyWithoutLocationNestedInput
+  radiologyOrders?: Prisma.RadiologyOrderUncheckedUpdateManyWithoutLocationNestedInput
+  dispenseRecords?: Prisma.DispenseRecordUncheckedUpdateManyWithoutLocationNestedInput
+  invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutLocationNestedInput
+  payments?: Prisma.PaymentUncheckedUpdateManyWithoutLocationNestedInput
+  inventoryItems?: Prisma.InventoryItemUncheckedUpdateManyWithoutLocationNestedInput
+  stockMovements?: Prisma.StockMovementUncheckedUpdateManyWithoutLocationNestedInput
+}
+
+export type LocationCreateWithoutMembershipRolesInput = {
+  id?: string
+  code: string
+  name: string
+  type: $Enums.LocationType
+  isOperational?: boolean
+  country: string
+  stateProvince?: string | null
+  city?: string | null
+  addressLine1?: string | null
+  addressLine2?: string | null
+  postalCode?: string | null
+  timezone?: string
+  latitude?: number | null
+  longitude?: number | null
+  phone?: string | null
+  email?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  deletedAt?: Date | string | null
+  tenant: Prisma.TenantCreateNestedOneWithoutLocationsInput
+  parentLocation?: Prisma.LocationCreateNestedOneWithoutChildLocationsInput
+  childLocations?: Prisma.LocationCreateNestedManyWithoutParentLocationInput
+  memberCreatedBy: Prisma.MembershipCreateNestedOneWithoutCreatedLocationInput
+  membershipInviteRoles?: Prisma.MembershipInviteRoleCreateNestedManyWithoutLocationInput
+  sessions?: Prisma.SessionCreateNestedManyWithoutLocationInput
+  departments?: Prisma.DepartmentCreateNestedManyWithoutLocationInput
+  staffProfiles?: Prisma.StaffProfileCreateNestedManyWithoutLocationInput
+  staffAssignments?: Prisma.StaffAssignmentCreateNestedManyWithoutLocationInput
+  wards?: Prisma.WardCreateNestedManyWithoutLocationInput
+  primaryUsers?: Prisma.UserCreateNestedManyWithoutPrimaryLocationInput
+  primaryMemberships?: Prisma.MembershipCreateNestedManyWithoutPrimaryLocationInput
+  primaryInvites?: Prisma.MembershipInviteCreateNestedManyWithoutPrimaryLocationInput
+  appointments?: Prisma.AppointmentCreateNestedManyWithoutLocationInput
+  encounters?: Prisma.EncounterCreateNestedManyWithoutLocationInput
+  labOrders?: Prisma.LabOrderCreateNestedManyWithoutLocationInput
+  radiologyOrders?: Prisma.RadiologyOrderCreateNestedManyWithoutLocationInput
+  dispenseRecords?: Prisma.DispenseRecordCreateNestedManyWithoutLocationInput
+  invoices?: Prisma.InvoiceCreateNestedManyWithoutLocationInput
+  payments?: Prisma.PaymentCreateNestedManyWithoutLocationInput
+  inventoryItems?: Prisma.InventoryItemCreateNestedManyWithoutLocationInput
+  stockMovements?: Prisma.StockMovementCreateNestedManyWithoutLocationInput
+}
+
+export type LocationUncheckedCreateWithoutMembershipRolesInput = {
+  id?: string
+  tenantId: string
+  parentLocationId?: string | null
+  code: string
+  name: string
+  type: $Enums.LocationType
+  isOperational?: boolean
+  country: string
+  stateProvince?: string | null
+  city?: string | null
+  addressLine1?: string | null
+  addressLine2?: string | null
+  postalCode?: string | null
+  timezone?: string
+  latitude?: number | null
+  longitude?: number | null
+  memberCreatedById: string
+  phone?: string | null
+  email?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  deletedAt?: Date | string | null
+  childLocations?: Prisma.LocationUncheckedCreateNestedManyWithoutParentLocationInput
+  membershipInviteRoles?: Prisma.MembershipInviteRoleUncheckedCreateNestedManyWithoutLocationInput
+  sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutLocationInput
+  departments?: Prisma.DepartmentUncheckedCreateNestedManyWithoutLocationInput
+  staffProfiles?: Prisma.StaffProfileUncheckedCreateNestedManyWithoutLocationInput
+  staffAssignments?: Prisma.StaffAssignmentUncheckedCreateNestedManyWithoutLocationInput
+  wards?: Prisma.WardUncheckedCreateNestedManyWithoutLocationInput
+  primaryUsers?: Prisma.UserUncheckedCreateNestedManyWithoutPrimaryLocationInput
+  primaryMemberships?: Prisma.MembershipUncheckedCreateNestedManyWithoutPrimaryLocationInput
+  primaryInvites?: Prisma.MembershipInviteUncheckedCreateNestedManyWithoutPrimaryLocationInput
+  appointments?: Prisma.AppointmentUncheckedCreateNestedManyWithoutLocationInput
+  encounters?: Prisma.EncounterUncheckedCreateNestedManyWithoutLocationInput
+  labOrders?: Prisma.LabOrderUncheckedCreateNestedManyWithoutLocationInput
+  radiologyOrders?: Prisma.RadiologyOrderUncheckedCreateNestedManyWithoutLocationInput
+  dispenseRecords?: Prisma.DispenseRecordUncheckedCreateNestedManyWithoutLocationInput
+  invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutLocationInput
+  payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutLocationInput
+  inventoryItems?: Prisma.InventoryItemUncheckedCreateNestedManyWithoutLocationInput
+  stockMovements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutLocationInput
+}
+
+export type LocationCreateOrConnectWithoutMembershipRolesInput = {
+  where: Prisma.LocationWhereUniqueInput
+  create: Prisma.XOR<Prisma.LocationCreateWithoutMembershipRolesInput, Prisma.LocationUncheckedCreateWithoutMembershipRolesInput>
+}
+
+export type LocationUpsertWithoutMembershipRolesInput = {
+  update: Prisma.XOR<Prisma.LocationUpdateWithoutMembershipRolesInput, Prisma.LocationUncheckedUpdateWithoutMembershipRolesInput>
+  create: Prisma.XOR<Prisma.LocationCreateWithoutMembershipRolesInput, Prisma.LocationUncheckedCreateWithoutMembershipRolesInput>
+  where?: Prisma.LocationWhereInput
+}
+
+export type LocationUpdateToOneWithWhereWithoutMembershipRolesInput = {
+  where?: Prisma.LocationWhereInput
+  data: Prisma.XOR<Prisma.LocationUpdateWithoutMembershipRolesInput, Prisma.LocationUncheckedUpdateWithoutMembershipRolesInput>
+}
+
+export type LocationUpdateWithoutMembershipRolesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
   code?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   type?: Prisma.EnumLocationTypeFieldUpdateOperationsInput | $Enums.LocationType
@@ -1349,12 +1810,447 @@ export type LocationUncheckedUpdateWithoutUserRoleScopesInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  tenant?: Prisma.TenantUpdateOneRequiredWithoutLocationsNestedInput
+  parentLocation?: Prisma.LocationUpdateOneWithoutChildLocationsNestedInput
+  childLocations?: Prisma.LocationUpdateManyWithoutParentLocationNestedInput
+  memberCreatedBy?: Prisma.MembershipUpdateOneRequiredWithoutCreatedLocationNestedInput
+  membershipInviteRoles?: Prisma.MembershipInviteRoleUpdateManyWithoutLocationNestedInput
+  sessions?: Prisma.SessionUpdateManyWithoutLocationNestedInput
+  departments?: Prisma.DepartmentUpdateManyWithoutLocationNestedInput
+  staffProfiles?: Prisma.StaffProfileUpdateManyWithoutLocationNestedInput
+  staffAssignments?: Prisma.StaffAssignmentUpdateManyWithoutLocationNestedInput
+  wards?: Prisma.WardUpdateManyWithoutLocationNestedInput
+  primaryUsers?: Prisma.UserUpdateManyWithoutPrimaryLocationNestedInput
+  primaryMemberships?: Prisma.MembershipUpdateManyWithoutPrimaryLocationNestedInput
+  primaryInvites?: Prisma.MembershipInviteUpdateManyWithoutPrimaryLocationNestedInput
+  appointments?: Prisma.AppointmentUpdateManyWithoutLocationNestedInput
+  encounters?: Prisma.EncounterUpdateManyWithoutLocationNestedInput
+  labOrders?: Prisma.LabOrderUpdateManyWithoutLocationNestedInput
+  radiologyOrders?: Prisma.RadiologyOrderUpdateManyWithoutLocationNestedInput
+  dispenseRecords?: Prisma.DispenseRecordUpdateManyWithoutLocationNestedInput
+  invoices?: Prisma.InvoiceUpdateManyWithoutLocationNestedInput
+  payments?: Prisma.PaymentUpdateManyWithoutLocationNestedInput
+  inventoryItems?: Prisma.InventoryItemUpdateManyWithoutLocationNestedInput
+  stockMovements?: Prisma.StockMovementUpdateManyWithoutLocationNestedInput
+}
+
+export type LocationUncheckedUpdateWithoutMembershipRolesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  tenantId?: Prisma.StringFieldUpdateOperationsInput | string
+  parentLocationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  code?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  type?: Prisma.EnumLocationTypeFieldUpdateOperationsInput | $Enums.LocationType
+  isOperational?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  country?: Prisma.StringFieldUpdateOperationsInput | string
+  stateProvince?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  addressLine1?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  addressLine2?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  postalCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  timezone?: Prisma.StringFieldUpdateOperationsInput | string
+  latitude?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  longitude?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  memberCreatedById?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   childLocations?: Prisma.LocationUncheckedUpdateManyWithoutParentLocationNestedInput
+  membershipInviteRoles?: Prisma.MembershipInviteRoleUncheckedUpdateManyWithoutLocationNestedInput
+  sessions?: Prisma.SessionUncheckedUpdateManyWithoutLocationNestedInput
   departments?: Prisma.DepartmentUncheckedUpdateManyWithoutLocationNestedInput
   staffProfiles?: Prisma.StaffProfileUncheckedUpdateManyWithoutLocationNestedInput
   staffAssignments?: Prisma.StaffAssignmentUncheckedUpdateManyWithoutLocationNestedInput
-  primaryUsers?: Prisma.UserUncheckedUpdateManyWithoutPrimaryLocationNestedInput
   wards?: Prisma.WardUncheckedUpdateManyWithoutLocationNestedInput
+  primaryUsers?: Prisma.UserUncheckedUpdateManyWithoutPrimaryLocationNestedInput
+  primaryMemberships?: Prisma.MembershipUncheckedUpdateManyWithoutPrimaryLocationNestedInput
+  primaryInvites?: Prisma.MembershipInviteUncheckedUpdateManyWithoutPrimaryLocationNestedInput
+  appointments?: Prisma.AppointmentUncheckedUpdateManyWithoutLocationNestedInput
+  encounters?: Prisma.EncounterUncheckedUpdateManyWithoutLocationNestedInput
+  labOrders?: Prisma.LabOrderUncheckedUpdateManyWithoutLocationNestedInput
+  radiologyOrders?: Prisma.RadiologyOrderUncheckedUpdateManyWithoutLocationNestedInput
+  dispenseRecords?: Prisma.DispenseRecordUncheckedUpdateManyWithoutLocationNestedInput
+  invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutLocationNestedInput
+  payments?: Prisma.PaymentUncheckedUpdateManyWithoutLocationNestedInput
+  inventoryItems?: Prisma.InventoryItemUncheckedUpdateManyWithoutLocationNestedInput
+  stockMovements?: Prisma.StockMovementUncheckedUpdateManyWithoutLocationNestedInput
+}
+
+export type LocationCreateWithoutPrimaryInvitesInput = {
+  id?: string
+  code: string
+  name: string
+  type: $Enums.LocationType
+  isOperational?: boolean
+  country: string
+  stateProvince?: string | null
+  city?: string | null
+  addressLine1?: string | null
+  addressLine2?: string | null
+  postalCode?: string | null
+  timezone?: string
+  latitude?: number | null
+  longitude?: number | null
+  phone?: string | null
+  email?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  deletedAt?: Date | string | null
+  tenant: Prisma.TenantCreateNestedOneWithoutLocationsInput
+  parentLocation?: Prisma.LocationCreateNestedOneWithoutChildLocationsInput
+  childLocations?: Prisma.LocationCreateNestedManyWithoutParentLocationInput
+  memberCreatedBy: Prisma.MembershipCreateNestedOneWithoutCreatedLocationInput
+  membershipRoles?: Prisma.MembershipRoleCreateNestedManyWithoutLocationInput
+  membershipInviteRoles?: Prisma.MembershipInviteRoleCreateNestedManyWithoutLocationInput
+  sessions?: Prisma.SessionCreateNestedManyWithoutLocationInput
+  departments?: Prisma.DepartmentCreateNestedManyWithoutLocationInput
+  staffProfiles?: Prisma.StaffProfileCreateNestedManyWithoutLocationInput
+  staffAssignments?: Prisma.StaffAssignmentCreateNestedManyWithoutLocationInput
+  wards?: Prisma.WardCreateNestedManyWithoutLocationInput
+  primaryUsers?: Prisma.UserCreateNestedManyWithoutPrimaryLocationInput
+  primaryMemberships?: Prisma.MembershipCreateNestedManyWithoutPrimaryLocationInput
+  appointments?: Prisma.AppointmentCreateNestedManyWithoutLocationInput
+  encounters?: Prisma.EncounterCreateNestedManyWithoutLocationInput
+  labOrders?: Prisma.LabOrderCreateNestedManyWithoutLocationInput
+  radiologyOrders?: Prisma.RadiologyOrderCreateNestedManyWithoutLocationInput
+  dispenseRecords?: Prisma.DispenseRecordCreateNestedManyWithoutLocationInput
+  invoices?: Prisma.InvoiceCreateNestedManyWithoutLocationInput
+  payments?: Prisma.PaymentCreateNestedManyWithoutLocationInput
+  inventoryItems?: Prisma.InventoryItemCreateNestedManyWithoutLocationInput
+  stockMovements?: Prisma.StockMovementCreateNestedManyWithoutLocationInput
+}
+
+export type LocationUncheckedCreateWithoutPrimaryInvitesInput = {
+  id?: string
+  tenantId: string
+  parentLocationId?: string | null
+  code: string
+  name: string
+  type: $Enums.LocationType
+  isOperational?: boolean
+  country: string
+  stateProvince?: string | null
+  city?: string | null
+  addressLine1?: string | null
+  addressLine2?: string | null
+  postalCode?: string | null
+  timezone?: string
+  latitude?: number | null
+  longitude?: number | null
+  memberCreatedById: string
+  phone?: string | null
+  email?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  deletedAt?: Date | string | null
+  childLocations?: Prisma.LocationUncheckedCreateNestedManyWithoutParentLocationInput
+  membershipRoles?: Prisma.MembershipRoleUncheckedCreateNestedManyWithoutLocationInput
+  membershipInviteRoles?: Prisma.MembershipInviteRoleUncheckedCreateNestedManyWithoutLocationInput
+  sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutLocationInput
+  departments?: Prisma.DepartmentUncheckedCreateNestedManyWithoutLocationInput
+  staffProfiles?: Prisma.StaffProfileUncheckedCreateNestedManyWithoutLocationInput
+  staffAssignments?: Prisma.StaffAssignmentUncheckedCreateNestedManyWithoutLocationInput
+  wards?: Prisma.WardUncheckedCreateNestedManyWithoutLocationInput
+  primaryUsers?: Prisma.UserUncheckedCreateNestedManyWithoutPrimaryLocationInput
+  primaryMemberships?: Prisma.MembershipUncheckedCreateNestedManyWithoutPrimaryLocationInput
+  appointments?: Prisma.AppointmentUncheckedCreateNestedManyWithoutLocationInput
+  encounters?: Prisma.EncounterUncheckedCreateNestedManyWithoutLocationInput
+  labOrders?: Prisma.LabOrderUncheckedCreateNestedManyWithoutLocationInput
+  radiologyOrders?: Prisma.RadiologyOrderUncheckedCreateNestedManyWithoutLocationInput
+  dispenseRecords?: Prisma.DispenseRecordUncheckedCreateNestedManyWithoutLocationInput
+  invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutLocationInput
+  payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutLocationInput
+  inventoryItems?: Prisma.InventoryItemUncheckedCreateNestedManyWithoutLocationInput
+  stockMovements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutLocationInput
+}
+
+export type LocationCreateOrConnectWithoutPrimaryInvitesInput = {
+  where: Prisma.LocationWhereUniqueInput
+  create: Prisma.XOR<Prisma.LocationCreateWithoutPrimaryInvitesInput, Prisma.LocationUncheckedCreateWithoutPrimaryInvitesInput>
+}
+
+export type LocationUpsertWithoutPrimaryInvitesInput = {
+  update: Prisma.XOR<Prisma.LocationUpdateWithoutPrimaryInvitesInput, Prisma.LocationUncheckedUpdateWithoutPrimaryInvitesInput>
+  create: Prisma.XOR<Prisma.LocationCreateWithoutPrimaryInvitesInput, Prisma.LocationUncheckedCreateWithoutPrimaryInvitesInput>
+  where?: Prisma.LocationWhereInput
+}
+
+export type LocationUpdateToOneWithWhereWithoutPrimaryInvitesInput = {
+  where?: Prisma.LocationWhereInput
+  data: Prisma.XOR<Prisma.LocationUpdateWithoutPrimaryInvitesInput, Prisma.LocationUncheckedUpdateWithoutPrimaryInvitesInput>
+}
+
+export type LocationUpdateWithoutPrimaryInvitesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  code?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  type?: Prisma.EnumLocationTypeFieldUpdateOperationsInput | $Enums.LocationType
+  isOperational?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  country?: Prisma.StringFieldUpdateOperationsInput | string
+  stateProvince?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  addressLine1?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  addressLine2?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  postalCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  timezone?: Prisma.StringFieldUpdateOperationsInput | string
+  latitude?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  longitude?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  tenant?: Prisma.TenantUpdateOneRequiredWithoutLocationsNestedInput
+  parentLocation?: Prisma.LocationUpdateOneWithoutChildLocationsNestedInput
+  childLocations?: Prisma.LocationUpdateManyWithoutParentLocationNestedInput
+  memberCreatedBy?: Prisma.MembershipUpdateOneRequiredWithoutCreatedLocationNestedInput
+  membershipRoles?: Prisma.MembershipRoleUpdateManyWithoutLocationNestedInput
+  membershipInviteRoles?: Prisma.MembershipInviteRoleUpdateManyWithoutLocationNestedInput
+  sessions?: Prisma.SessionUpdateManyWithoutLocationNestedInput
+  departments?: Prisma.DepartmentUpdateManyWithoutLocationNestedInput
+  staffProfiles?: Prisma.StaffProfileUpdateManyWithoutLocationNestedInput
+  staffAssignments?: Prisma.StaffAssignmentUpdateManyWithoutLocationNestedInput
+  wards?: Prisma.WardUpdateManyWithoutLocationNestedInput
+  primaryUsers?: Prisma.UserUpdateManyWithoutPrimaryLocationNestedInput
+  primaryMemberships?: Prisma.MembershipUpdateManyWithoutPrimaryLocationNestedInput
+  appointments?: Prisma.AppointmentUpdateManyWithoutLocationNestedInput
+  encounters?: Prisma.EncounterUpdateManyWithoutLocationNestedInput
+  labOrders?: Prisma.LabOrderUpdateManyWithoutLocationNestedInput
+  radiologyOrders?: Prisma.RadiologyOrderUpdateManyWithoutLocationNestedInput
+  dispenseRecords?: Prisma.DispenseRecordUpdateManyWithoutLocationNestedInput
+  invoices?: Prisma.InvoiceUpdateManyWithoutLocationNestedInput
+  payments?: Prisma.PaymentUpdateManyWithoutLocationNestedInput
+  inventoryItems?: Prisma.InventoryItemUpdateManyWithoutLocationNestedInput
+  stockMovements?: Prisma.StockMovementUpdateManyWithoutLocationNestedInput
+}
+
+export type LocationUncheckedUpdateWithoutPrimaryInvitesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  tenantId?: Prisma.StringFieldUpdateOperationsInput | string
+  parentLocationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  code?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  type?: Prisma.EnumLocationTypeFieldUpdateOperationsInput | $Enums.LocationType
+  isOperational?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  country?: Prisma.StringFieldUpdateOperationsInput | string
+  stateProvince?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  addressLine1?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  addressLine2?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  postalCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  timezone?: Prisma.StringFieldUpdateOperationsInput | string
+  latitude?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  longitude?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  memberCreatedById?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  childLocations?: Prisma.LocationUncheckedUpdateManyWithoutParentLocationNestedInput
+  membershipRoles?: Prisma.MembershipRoleUncheckedUpdateManyWithoutLocationNestedInput
+  membershipInviteRoles?: Prisma.MembershipInviteRoleUncheckedUpdateManyWithoutLocationNestedInput
+  sessions?: Prisma.SessionUncheckedUpdateManyWithoutLocationNestedInput
+  departments?: Prisma.DepartmentUncheckedUpdateManyWithoutLocationNestedInput
+  staffProfiles?: Prisma.StaffProfileUncheckedUpdateManyWithoutLocationNestedInput
+  staffAssignments?: Prisma.StaffAssignmentUncheckedUpdateManyWithoutLocationNestedInput
+  wards?: Prisma.WardUncheckedUpdateManyWithoutLocationNestedInput
+  primaryUsers?: Prisma.UserUncheckedUpdateManyWithoutPrimaryLocationNestedInput
+  primaryMemberships?: Prisma.MembershipUncheckedUpdateManyWithoutPrimaryLocationNestedInput
+  appointments?: Prisma.AppointmentUncheckedUpdateManyWithoutLocationNestedInput
+  encounters?: Prisma.EncounterUncheckedUpdateManyWithoutLocationNestedInput
+  labOrders?: Prisma.LabOrderUncheckedUpdateManyWithoutLocationNestedInput
+  radiologyOrders?: Prisma.RadiologyOrderUncheckedUpdateManyWithoutLocationNestedInput
+  dispenseRecords?: Prisma.DispenseRecordUncheckedUpdateManyWithoutLocationNestedInput
+  invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutLocationNestedInput
+  payments?: Prisma.PaymentUncheckedUpdateManyWithoutLocationNestedInput
+  inventoryItems?: Prisma.InventoryItemUncheckedUpdateManyWithoutLocationNestedInput
+  stockMovements?: Prisma.StockMovementUncheckedUpdateManyWithoutLocationNestedInput
+}
+
+export type LocationCreateWithoutMembershipInviteRolesInput = {
+  id?: string
+  code: string
+  name: string
+  type: $Enums.LocationType
+  isOperational?: boolean
+  country: string
+  stateProvince?: string | null
+  city?: string | null
+  addressLine1?: string | null
+  addressLine2?: string | null
+  postalCode?: string | null
+  timezone?: string
+  latitude?: number | null
+  longitude?: number | null
+  phone?: string | null
+  email?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  deletedAt?: Date | string | null
+  tenant: Prisma.TenantCreateNestedOneWithoutLocationsInput
+  parentLocation?: Prisma.LocationCreateNestedOneWithoutChildLocationsInput
+  childLocations?: Prisma.LocationCreateNestedManyWithoutParentLocationInput
+  memberCreatedBy: Prisma.MembershipCreateNestedOneWithoutCreatedLocationInput
+  membershipRoles?: Prisma.MembershipRoleCreateNestedManyWithoutLocationInput
+  sessions?: Prisma.SessionCreateNestedManyWithoutLocationInput
+  departments?: Prisma.DepartmentCreateNestedManyWithoutLocationInput
+  staffProfiles?: Prisma.StaffProfileCreateNestedManyWithoutLocationInput
+  staffAssignments?: Prisma.StaffAssignmentCreateNestedManyWithoutLocationInput
+  wards?: Prisma.WardCreateNestedManyWithoutLocationInput
+  primaryUsers?: Prisma.UserCreateNestedManyWithoutPrimaryLocationInput
+  primaryMemberships?: Prisma.MembershipCreateNestedManyWithoutPrimaryLocationInput
+  primaryInvites?: Prisma.MembershipInviteCreateNestedManyWithoutPrimaryLocationInput
+  appointments?: Prisma.AppointmentCreateNestedManyWithoutLocationInput
+  encounters?: Prisma.EncounterCreateNestedManyWithoutLocationInput
+  labOrders?: Prisma.LabOrderCreateNestedManyWithoutLocationInput
+  radiologyOrders?: Prisma.RadiologyOrderCreateNestedManyWithoutLocationInput
+  dispenseRecords?: Prisma.DispenseRecordCreateNestedManyWithoutLocationInput
+  invoices?: Prisma.InvoiceCreateNestedManyWithoutLocationInput
+  payments?: Prisma.PaymentCreateNestedManyWithoutLocationInput
+  inventoryItems?: Prisma.InventoryItemCreateNestedManyWithoutLocationInput
+  stockMovements?: Prisma.StockMovementCreateNestedManyWithoutLocationInput
+}
+
+export type LocationUncheckedCreateWithoutMembershipInviteRolesInput = {
+  id?: string
+  tenantId: string
+  parentLocationId?: string | null
+  code: string
+  name: string
+  type: $Enums.LocationType
+  isOperational?: boolean
+  country: string
+  stateProvince?: string | null
+  city?: string | null
+  addressLine1?: string | null
+  addressLine2?: string | null
+  postalCode?: string | null
+  timezone?: string
+  latitude?: number | null
+  longitude?: number | null
+  memberCreatedById: string
+  phone?: string | null
+  email?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  deletedAt?: Date | string | null
+  childLocations?: Prisma.LocationUncheckedCreateNestedManyWithoutParentLocationInput
+  membershipRoles?: Prisma.MembershipRoleUncheckedCreateNestedManyWithoutLocationInput
+  sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutLocationInput
+  departments?: Prisma.DepartmentUncheckedCreateNestedManyWithoutLocationInput
+  staffProfiles?: Prisma.StaffProfileUncheckedCreateNestedManyWithoutLocationInput
+  staffAssignments?: Prisma.StaffAssignmentUncheckedCreateNestedManyWithoutLocationInput
+  wards?: Prisma.WardUncheckedCreateNestedManyWithoutLocationInput
+  primaryUsers?: Prisma.UserUncheckedCreateNestedManyWithoutPrimaryLocationInput
+  primaryMemberships?: Prisma.MembershipUncheckedCreateNestedManyWithoutPrimaryLocationInput
+  primaryInvites?: Prisma.MembershipInviteUncheckedCreateNestedManyWithoutPrimaryLocationInput
+  appointments?: Prisma.AppointmentUncheckedCreateNestedManyWithoutLocationInput
+  encounters?: Prisma.EncounterUncheckedCreateNestedManyWithoutLocationInput
+  labOrders?: Prisma.LabOrderUncheckedCreateNestedManyWithoutLocationInput
+  radiologyOrders?: Prisma.RadiologyOrderUncheckedCreateNestedManyWithoutLocationInput
+  dispenseRecords?: Prisma.DispenseRecordUncheckedCreateNestedManyWithoutLocationInput
+  invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutLocationInput
+  payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutLocationInput
+  inventoryItems?: Prisma.InventoryItemUncheckedCreateNestedManyWithoutLocationInput
+  stockMovements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutLocationInput
+}
+
+export type LocationCreateOrConnectWithoutMembershipInviteRolesInput = {
+  where: Prisma.LocationWhereUniqueInput
+  create: Prisma.XOR<Prisma.LocationCreateWithoutMembershipInviteRolesInput, Prisma.LocationUncheckedCreateWithoutMembershipInviteRolesInput>
+}
+
+export type LocationUpsertWithoutMembershipInviteRolesInput = {
+  update: Prisma.XOR<Prisma.LocationUpdateWithoutMembershipInviteRolesInput, Prisma.LocationUncheckedUpdateWithoutMembershipInviteRolesInput>
+  create: Prisma.XOR<Prisma.LocationCreateWithoutMembershipInviteRolesInput, Prisma.LocationUncheckedCreateWithoutMembershipInviteRolesInput>
+  where?: Prisma.LocationWhereInput
+}
+
+export type LocationUpdateToOneWithWhereWithoutMembershipInviteRolesInput = {
+  where?: Prisma.LocationWhereInput
+  data: Prisma.XOR<Prisma.LocationUpdateWithoutMembershipInviteRolesInput, Prisma.LocationUncheckedUpdateWithoutMembershipInviteRolesInput>
+}
+
+export type LocationUpdateWithoutMembershipInviteRolesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  code?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  type?: Prisma.EnumLocationTypeFieldUpdateOperationsInput | $Enums.LocationType
+  isOperational?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  country?: Prisma.StringFieldUpdateOperationsInput | string
+  stateProvince?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  addressLine1?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  addressLine2?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  postalCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  timezone?: Prisma.StringFieldUpdateOperationsInput | string
+  latitude?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  longitude?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  tenant?: Prisma.TenantUpdateOneRequiredWithoutLocationsNestedInput
+  parentLocation?: Prisma.LocationUpdateOneWithoutChildLocationsNestedInput
+  childLocations?: Prisma.LocationUpdateManyWithoutParentLocationNestedInput
+  memberCreatedBy?: Prisma.MembershipUpdateOneRequiredWithoutCreatedLocationNestedInput
+  membershipRoles?: Prisma.MembershipRoleUpdateManyWithoutLocationNestedInput
+  sessions?: Prisma.SessionUpdateManyWithoutLocationNestedInput
+  departments?: Prisma.DepartmentUpdateManyWithoutLocationNestedInput
+  staffProfiles?: Prisma.StaffProfileUpdateManyWithoutLocationNestedInput
+  staffAssignments?: Prisma.StaffAssignmentUpdateManyWithoutLocationNestedInput
+  wards?: Prisma.WardUpdateManyWithoutLocationNestedInput
+  primaryUsers?: Prisma.UserUpdateManyWithoutPrimaryLocationNestedInput
+  primaryMemberships?: Prisma.MembershipUpdateManyWithoutPrimaryLocationNestedInput
+  primaryInvites?: Prisma.MembershipInviteUpdateManyWithoutPrimaryLocationNestedInput
+  appointments?: Prisma.AppointmentUpdateManyWithoutLocationNestedInput
+  encounters?: Prisma.EncounterUpdateManyWithoutLocationNestedInput
+  labOrders?: Prisma.LabOrderUpdateManyWithoutLocationNestedInput
+  radiologyOrders?: Prisma.RadiologyOrderUpdateManyWithoutLocationNestedInput
+  dispenseRecords?: Prisma.DispenseRecordUpdateManyWithoutLocationNestedInput
+  invoices?: Prisma.InvoiceUpdateManyWithoutLocationNestedInput
+  payments?: Prisma.PaymentUpdateManyWithoutLocationNestedInput
+  inventoryItems?: Prisma.InventoryItemUpdateManyWithoutLocationNestedInput
+  stockMovements?: Prisma.StockMovementUpdateManyWithoutLocationNestedInput
+}
+
+export type LocationUncheckedUpdateWithoutMembershipInviteRolesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  tenantId?: Prisma.StringFieldUpdateOperationsInput | string
+  parentLocationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  code?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  type?: Prisma.EnumLocationTypeFieldUpdateOperationsInput | $Enums.LocationType
+  isOperational?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  country?: Prisma.StringFieldUpdateOperationsInput | string
+  stateProvince?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  addressLine1?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  addressLine2?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  postalCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  timezone?: Prisma.StringFieldUpdateOperationsInput | string
+  latitude?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  longitude?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  memberCreatedById?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  childLocations?: Prisma.LocationUncheckedUpdateManyWithoutParentLocationNestedInput
+  membershipRoles?: Prisma.MembershipRoleUncheckedUpdateManyWithoutLocationNestedInput
+  sessions?: Prisma.SessionUncheckedUpdateManyWithoutLocationNestedInput
+  departments?: Prisma.DepartmentUncheckedUpdateManyWithoutLocationNestedInput
+  staffProfiles?: Prisma.StaffProfileUncheckedUpdateManyWithoutLocationNestedInput
+  staffAssignments?: Prisma.StaffAssignmentUncheckedUpdateManyWithoutLocationNestedInput
+  wards?: Prisma.WardUncheckedUpdateManyWithoutLocationNestedInput
+  primaryUsers?: Prisma.UserUncheckedUpdateManyWithoutPrimaryLocationNestedInput
+  primaryMemberships?: Prisma.MembershipUncheckedUpdateManyWithoutPrimaryLocationNestedInput
+  primaryInvites?: Prisma.MembershipInviteUncheckedUpdateManyWithoutPrimaryLocationNestedInput
   appointments?: Prisma.AppointmentUncheckedUpdateManyWithoutLocationNestedInput
   encounters?: Prisma.EncounterUncheckedUpdateManyWithoutLocationNestedInput
   labOrders?: Prisma.LabOrderUncheckedUpdateManyWithoutLocationNestedInput
@@ -1389,11 +2285,16 @@ export type LocationCreateWithoutPrimaryUsersInput = {
   tenant: Prisma.TenantCreateNestedOneWithoutLocationsInput
   parentLocation?: Prisma.LocationCreateNestedOneWithoutChildLocationsInput
   childLocations?: Prisma.LocationCreateNestedManyWithoutParentLocationInput
+  memberCreatedBy: Prisma.MembershipCreateNestedOneWithoutCreatedLocationInput
+  membershipRoles?: Prisma.MembershipRoleCreateNestedManyWithoutLocationInput
+  membershipInviteRoles?: Prisma.MembershipInviteRoleCreateNestedManyWithoutLocationInput
+  sessions?: Prisma.SessionCreateNestedManyWithoutLocationInput
   departments?: Prisma.DepartmentCreateNestedManyWithoutLocationInput
   staffProfiles?: Prisma.StaffProfileCreateNestedManyWithoutLocationInput
   staffAssignments?: Prisma.StaffAssignmentCreateNestedManyWithoutLocationInput
-  userRoleScopes?: Prisma.UserRoleCreateNestedManyWithoutLocationInput
   wards?: Prisma.WardCreateNestedManyWithoutLocationInput
+  primaryMemberships?: Prisma.MembershipCreateNestedManyWithoutPrimaryLocationInput
+  primaryInvites?: Prisma.MembershipInviteCreateNestedManyWithoutPrimaryLocationInput
   appointments?: Prisma.AppointmentCreateNestedManyWithoutLocationInput
   encounters?: Prisma.EncounterCreateNestedManyWithoutLocationInput
   labOrders?: Prisma.LabOrderCreateNestedManyWithoutLocationInput
@@ -1422,17 +2323,22 @@ export type LocationUncheckedCreateWithoutPrimaryUsersInput = {
   timezone?: string
   latitude?: number | null
   longitude?: number | null
+  memberCreatedById: string
   phone?: string | null
   email?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
   childLocations?: Prisma.LocationUncheckedCreateNestedManyWithoutParentLocationInput
+  membershipRoles?: Prisma.MembershipRoleUncheckedCreateNestedManyWithoutLocationInput
+  membershipInviteRoles?: Prisma.MembershipInviteRoleUncheckedCreateNestedManyWithoutLocationInput
+  sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutLocationInput
   departments?: Prisma.DepartmentUncheckedCreateNestedManyWithoutLocationInput
   staffProfiles?: Prisma.StaffProfileUncheckedCreateNestedManyWithoutLocationInput
   staffAssignments?: Prisma.StaffAssignmentUncheckedCreateNestedManyWithoutLocationInput
-  userRoleScopes?: Prisma.UserRoleUncheckedCreateNestedManyWithoutLocationInput
   wards?: Prisma.WardUncheckedCreateNestedManyWithoutLocationInput
+  primaryMemberships?: Prisma.MembershipUncheckedCreateNestedManyWithoutPrimaryLocationInput
+  primaryInvites?: Prisma.MembershipInviteUncheckedCreateNestedManyWithoutPrimaryLocationInput
   appointments?: Prisma.AppointmentUncheckedCreateNestedManyWithoutLocationInput
   encounters?: Prisma.EncounterUncheckedCreateNestedManyWithoutLocationInput
   labOrders?: Prisma.LabOrderUncheckedCreateNestedManyWithoutLocationInput
@@ -1483,11 +2389,16 @@ export type LocationUpdateWithoutPrimaryUsersInput = {
   tenant?: Prisma.TenantUpdateOneRequiredWithoutLocationsNestedInput
   parentLocation?: Prisma.LocationUpdateOneWithoutChildLocationsNestedInput
   childLocations?: Prisma.LocationUpdateManyWithoutParentLocationNestedInput
+  memberCreatedBy?: Prisma.MembershipUpdateOneRequiredWithoutCreatedLocationNestedInput
+  membershipRoles?: Prisma.MembershipRoleUpdateManyWithoutLocationNestedInput
+  membershipInviteRoles?: Prisma.MembershipInviteRoleUpdateManyWithoutLocationNestedInput
+  sessions?: Prisma.SessionUpdateManyWithoutLocationNestedInput
   departments?: Prisma.DepartmentUpdateManyWithoutLocationNestedInput
   staffProfiles?: Prisma.StaffProfileUpdateManyWithoutLocationNestedInput
   staffAssignments?: Prisma.StaffAssignmentUpdateManyWithoutLocationNestedInput
-  userRoleScopes?: Prisma.UserRoleUpdateManyWithoutLocationNestedInput
   wards?: Prisma.WardUpdateManyWithoutLocationNestedInput
+  primaryMemberships?: Prisma.MembershipUpdateManyWithoutPrimaryLocationNestedInput
+  primaryInvites?: Prisma.MembershipInviteUpdateManyWithoutPrimaryLocationNestedInput
   appointments?: Prisma.AppointmentUpdateManyWithoutLocationNestedInput
   encounters?: Prisma.EncounterUpdateManyWithoutLocationNestedInput
   labOrders?: Prisma.LabOrderUpdateManyWithoutLocationNestedInput
@@ -1516,17 +2427,214 @@ export type LocationUncheckedUpdateWithoutPrimaryUsersInput = {
   timezone?: Prisma.StringFieldUpdateOperationsInput | string
   latitude?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   longitude?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  memberCreatedById?: Prisma.StringFieldUpdateOperationsInput | string
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   childLocations?: Prisma.LocationUncheckedUpdateManyWithoutParentLocationNestedInput
+  membershipRoles?: Prisma.MembershipRoleUncheckedUpdateManyWithoutLocationNestedInput
+  membershipInviteRoles?: Prisma.MembershipInviteRoleUncheckedUpdateManyWithoutLocationNestedInput
+  sessions?: Prisma.SessionUncheckedUpdateManyWithoutLocationNestedInput
   departments?: Prisma.DepartmentUncheckedUpdateManyWithoutLocationNestedInput
   staffProfiles?: Prisma.StaffProfileUncheckedUpdateManyWithoutLocationNestedInput
   staffAssignments?: Prisma.StaffAssignmentUncheckedUpdateManyWithoutLocationNestedInput
-  userRoleScopes?: Prisma.UserRoleUncheckedUpdateManyWithoutLocationNestedInput
   wards?: Prisma.WardUncheckedUpdateManyWithoutLocationNestedInput
+  primaryMemberships?: Prisma.MembershipUncheckedUpdateManyWithoutPrimaryLocationNestedInput
+  primaryInvites?: Prisma.MembershipInviteUncheckedUpdateManyWithoutPrimaryLocationNestedInput
+  appointments?: Prisma.AppointmentUncheckedUpdateManyWithoutLocationNestedInput
+  encounters?: Prisma.EncounterUncheckedUpdateManyWithoutLocationNestedInput
+  labOrders?: Prisma.LabOrderUncheckedUpdateManyWithoutLocationNestedInput
+  radiologyOrders?: Prisma.RadiologyOrderUncheckedUpdateManyWithoutLocationNestedInput
+  dispenseRecords?: Prisma.DispenseRecordUncheckedUpdateManyWithoutLocationNestedInput
+  invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutLocationNestedInput
+  payments?: Prisma.PaymentUncheckedUpdateManyWithoutLocationNestedInput
+  inventoryItems?: Prisma.InventoryItemUncheckedUpdateManyWithoutLocationNestedInput
+  stockMovements?: Prisma.StockMovementUncheckedUpdateManyWithoutLocationNestedInput
+}
+
+export type LocationCreateWithoutSessionsInput = {
+  id?: string
+  code: string
+  name: string
+  type: $Enums.LocationType
+  isOperational?: boolean
+  country: string
+  stateProvince?: string | null
+  city?: string | null
+  addressLine1?: string | null
+  addressLine2?: string | null
+  postalCode?: string | null
+  timezone?: string
+  latitude?: number | null
+  longitude?: number | null
+  phone?: string | null
+  email?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  deletedAt?: Date | string | null
+  tenant: Prisma.TenantCreateNestedOneWithoutLocationsInput
+  parentLocation?: Prisma.LocationCreateNestedOneWithoutChildLocationsInput
+  childLocations?: Prisma.LocationCreateNestedManyWithoutParentLocationInput
+  memberCreatedBy: Prisma.MembershipCreateNestedOneWithoutCreatedLocationInput
+  membershipRoles?: Prisma.MembershipRoleCreateNestedManyWithoutLocationInput
+  membershipInviteRoles?: Prisma.MembershipInviteRoleCreateNestedManyWithoutLocationInput
+  departments?: Prisma.DepartmentCreateNestedManyWithoutLocationInput
+  staffProfiles?: Prisma.StaffProfileCreateNestedManyWithoutLocationInput
+  staffAssignments?: Prisma.StaffAssignmentCreateNestedManyWithoutLocationInput
+  wards?: Prisma.WardCreateNestedManyWithoutLocationInput
+  primaryUsers?: Prisma.UserCreateNestedManyWithoutPrimaryLocationInput
+  primaryMemberships?: Prisma.MembershipCreateNestedManyWithoutPrimaryLocationInput
+  primaryInvites?: Prisma.MembershipInviteCreateNestedManyWithoutPrimaryLocationInput
+  appointments?: Prisma.AppointmentCreateNestedManyWithoutLocationInput
+  encounters?: Prisma.EncounterCreateNestedManyWithoutLocationInput
+  labOrders?: Prisma.LabOrderCreateNestedManyWithoutLocationInput
+  radiologyOrders?: Prisma.RadiologyOrderCreateNestedManyWithoutLocationInput
+  dispenseRecords?: Prisma.DispenseRecordCreateNestedManyWithoutLocationInput
+  invoices?: Prisma.InvoiceCreateNestedManyWithoutLocationInput
+  payments?: Prisma.PaymentCreateNestedManyWithoutLocationInput
+  inventoryItems?: Prisma.InventoryItemCreateNestedManyWithoutLocationInput
+  stockMovements?: Prisma.StockMovementCreateNestedManyWithoutLocationInput
+}
+
+export type LocationUncheckedCreateWithoutSessionsInput = {
+  id?: string
+  tenantId: string
+  parentLocationId?: string | null
+  code: string
+  name: string
+  type: $Enums.LocationType
+  isOperational?: boolean
+  country: string
+  stateProvince?: string | null
+  city?: string | null
+  addressLine1?: string | null
+  addressLine2?: string | null
+  postalCode?: string | null
+  timezone?: string
+  latitude?: number | null
+  longitude?: number | null
+  memberCreatedById: string
+  phone?: string | null
+  email?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  deletedAt?: Date | string | null
+  childLocations?: Prisma.LocationUncheckedCreateNestedManyWithoutParentLocationInput
+  membershipRoles?: Prisma.MembershipRoleUncheckedCreateNestedManyWithoutLocationInput
+  membershipInviteRoles?: Prisma.MembershipInviteRoleUncheckedCreateNestedManyWithoutLocationInput
+  departments?: Prisma.DepartmentUncheckedCreateNestedManyWithoutLocationInput
+  staffProfiles?: Prisma.StaffProfileUncheckedCreateNestedManyWithoutLocationInput
+  staffAssignments?: Prisma.StaffAssignmentUncheckedCreateNestedManyWithoutLocationInput
+  wards?: Prisma.WardUncheckedCreateNestedManyWithoutLocationInput
+  primaryUsers?: Prisma.UserUncheckedCreateNestedManyWithoutPrimaryLocationInput
+  primaryMemberships?: Prisma.MembershipUncheckedCreateNestedManyWithoutPrimaryLocationInput
+  primaryInvites?: Prisma.MembershipInviteUncheckedCreateNestedManyWithoutPrimaryLocationInput
+  appointments?: Prisma.AppointmentUncheckedCreateNestedManyWithoutLocationInput
+  encounters?: Prisma.EncounterUncheckedCreateNestedManyWithoutLocationInput
+  labOrders?: Prisma.LabOrderUncheckedCreateNestedManyWithoutLocationInput
+  radiologyOrders?: Prisma.RadiologyOrderUncheckedCreateNestedManyWithoutLocationInput
+  dispenseRecords?: Prisma.DispenseRecordUncheckedCreateNestedManyWithoutLocationInput
+  invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutLocationInput
+  payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutLocationInput
+  inventoryItems?: Prisma.InventoryItemUncheckedCreateNestedManyWithoutLocationInput
+  stockMovements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutLocationInput
+}
+
+export type LocationCreateOrConnectWithoutSessionsInput = {
+  where: Prisma.LocationWhereUniqueInput
+  create: Prisma.XOR<Prisma.LocationCreateWithoutSessionsInput, Prisma.LocationUncheckedCreateWithoutSessionsInput>
+}
+
+export type LocationUpsertWithoutSessionsInput = {
+  update: Prisma.XOR<Prisma.LocationUpdateWithoutSessionsInput, Prisma.LocationUncheckedUpdateWithoutSessionsInput>
+  create: Prisma.XOR<Prisma.LocationCreateWithoutSessionsInput, Prisma.LocationUncheckedCreateWithoutSessionsInput>
+  where?: Prisma.LocationWhereInput
+}
+
+export type LocationUpdateToOneWithWhereWithoutSessionsInput = {
+  where?: Prisma.LocationWhereInput
+  data: Prisma.XOR<Prisma.LocationUpdateWithoutSessionsInput, Prisma.LocationUncheckedUpdateWithoutSessionsInput>
+}
+
+export type LocationUpdateWithoutSessionsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  code?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  type?: Prisma.EnumLocationTypeFieldUpdateOperationsInput | $Enums.LocationType
+  isOperational?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  country?: Prisma.StringFieldUpdateOperationsInput | string
+  stateProvince?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  addressLine1?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  addressLine2?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  postalCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  timezone?: Prisma.StringFieldUpdateOperationsInput | string
+  latitude?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  longitude?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  tenant?: Prisma.TenantUpdateOneRequiredWithoutLocationsNestedInput
+  parentLocation?: Prisma.LocationUpdateOneWithoutChildLocationsNestedInput
+  childLocations?: Prisma.LocationUpdateManyWithoutParentLocationNestedInput
+  memberCreatedBy?: Prisma.MembershipUpdateOneRequiredWithoutCreatedLocationNestedInput
+  membershipRoles?: Prisma.MembershipRoleUpdateManyWithoutLocationNestedInput
+  membershipInviteRoles?: Prisma.MembershipInviteRoleUpdateManyWithoutLocationNestedInput
+  departments?: Prisma.DepartmentUpdateManyWithoutLocationNestedInput
+  staffProfiles?: Prisma.StaffProfileUpdateManyWithoutLocationNestedInput
+  staffAssignments?: Prisma.StaffAssignmentUpdateManyWithoutLocationNestedInput
+  wards?: Prisma.WardUpdateManyWithoutLocationNestedInput
+  primaryUsers?: Prisma.UserUpdateManyWithoutPrimaryLocationNestedInput
+  primaryMemberships?: Prisma.MembershipUpdateManyWithoutPrimaryLocationNestedInput
+  primaryInvites?: Prisma.MembershipInviteUpdateManyWithoutPrimaryLocationNestedInput
+  appointments?: Prisma.AppointmentUpdateManyWithoutLocationNestedInput
+  encounters?: Prisma.EncounterUpdateManyWithoutLocationNestedInput
+  labOrders?: Prisma.LabOrderUpdateManyWithoutLocationNestedInput
+  radiologyOrders?: Prisma.RadiologyOrderUpdateManyWithoutLocationNestedInput
+  dispenseRecords?: Prisma.DispenseRecordUpdateManyWithoutLocationNestedInput
+  invoices?: Prisma.InvoiceUpdateManyWithoutLocationNestedInput
+  payments?: Prisma.PaymentUpdateManyWithoutLocationNestedInput
+  inventoryItems?: Prisma.InventoryItemUpdateManyWithoutLocationNestedInput
+  stockMovements?: Prisma.StockMovementUpdateManyWithoutLocationNestedInput
+}
+
+export type LocationUncheckedUpdateWithoutSessionsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  tenantId?: Prisma.StringFieldUpdateOperationsInput | string
+  parentLocationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  code?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  type?: Prisma.EnumLocationTypeFieldUpdateOperationsInput | $Enums.LocationType
+  isOperational?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  country?: Prisma.StringFieldUpdateOperationsInput | string
+  stateProvince?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  addressLine1?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  addressLine2?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  postalCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  timezone?: Prisma.StringFieldUpdateOperationsInput | string
+  latitude?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  longitude?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  memberCreatedById?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  childLocations?: Prisma.LocationUncheckedUpdateManyWithoutParentLocationNestedInput
+  membershipRoles?: Prisma.MembershipRoleUncheckedUpdateManyWithoutLocationNestedInput
+  membershipInviteRoles?: Prisma.MembershipInviteRoleUncheckedUpdateManyWithoutLocationNestedInput
+  departments?: Prisma.DepartmentUncheckedUpdateManyWithoutLocationNestedInput
+  staffProfiles?: Prisma.StaffProfileUncheckedUpdateManyWithoutLocationNestedInput
+  staffAssignments?: Prisma.StaffAssignmentUncheckedUpdateManyWithoutLocationNestedInput
+  wards?: Prisma.WardUncheckedUpdateManyWithoutLocationNestedInput
+  primaryUsers?: Prisma.UserUncheckedUpdateManyWithoutPrimaryLocationNestedInput
+  primaryMemberships?: Prisma.MembershipUncheckedUpdateManyWithoutPrimaryLocationNestedInput
+  primaryInvites?: Prisma.MembershipInviteUncheckedUpdateManyWithoutPrimaryLocationNestedInput
   appointments?: Prisma.AppointmentUncheckedUpdateManyWithoutLocationNestedInput
   encounters?: Prisma.EncounterUncheckedUpdateManyWithoutLocationNestedInput
   labOrders?: Prisma.LabOrderUncheckedUpdateManyWithoutLocationNestedInput
@@ -1561,12 +2669,17 @@ export type LocationCreateWithoutAppointmentsInput = {
   tenant: Prisma.TenantCreateNestedOneWithoutLocationsInput
   parentLocation?: Prisma.LocationCreateNestedOneWithoutChildLocationsInput
   childLocations?: Prisma.LocationCreateNestedManyWithoutParentLocationInput
+  memberCreatedBy: Prisma.MembershipCreateNestedOneWithoutCreatedLocationInput
+  membershipRoles?: Prisma.MembershipRoleCreateNestedManyWithoutLocationInput
+  membershipInviteRoles?: Prisma.MembershipInviteRoleCreateNestedManyWithoutLocationInput
+  sessions?: Prisma.SessionCreateNestedManyWithoutLocationInput
   departments?: Prisma.DepartmentCreateNestedManyWithoutLocationInput
   staffProfiles?: Prisma.StaffProfileCreateNestedManyWithoutLocationInput
   staffAssignments?: Prisma.StaffAssignmentCreateNestedManyWithoutLocationInput
-  userRoleScopes?: Prisma.UserRoleCreateNestedManyWithoutLocationInput
-  primaryUsers?: Prisma.UserCreateNestedManyWithoutPrimaryLocationInput
   wards?: Prisma.WardCreateNestedManyWithoutLocationInput
+  primaryUsers?: Prisma.UserCreateNestedManyWithoutPrimaryLocationInput
+  primaryMemberships?: Prisma.MembershipCreateNestedManyWithoutPrimaryLocationInput
+  primaryInvites?: Prisma.MembershipInviteCreateNestedManyWithoutPrimaryLocationInput
   encounters?: Prisma.EncounterCreateNestedManyWithoutLocationInput
   labOrders?: Prisma.LabOrderCreateNestedManyWithoutLocationInput
   radiologyOrders?: Prisma.RadiologyOrderCreateNestedManyWithoutLocationInput
@@ -1594,18 +2707,23 @@ export type LocationUncheckedCreateWithoutAppointmentsInput = {
   timezone?: string
   latitude?: number | null
   longitude?: number | null
+  memberCreatedById: string
   phone?: string | null
   email?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
   childLocations?: Prisma.LocationUncheckedCreateNestedManyWithoutParentLocationInput
+  membershipRoles?: Prisma.MembershipRoleUncheckedCreateNestedManyWithoutLocationInput
+  membershipInviteRoles?: Prisma.MembershipInviteRoleUncheckedCreateNestedManyWithoutLocationInput
+  sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutLocationInput
   departments?: Prisma.DepartmentUncheckedCreateNestedManyWithoutLocationInput
   staffProfiles?: Prisma.StaffProfileUncheckedCreateNestedManyWithoutLocationInput
   staffAssignments?: Prisma.StaffAssignmentUncheckedCreateNestedManyWithoutLocationInput
-  userRoleScopes?: Prisma.UserRoleUncheckedCreateNestedManyWithoutLocationInput
-  primaryUsers?: Prisma.UserUncheckedCreateNestedManyWithoutPrimaryLocationInput
   wards?: Prisma.WardUncheckedCreateNestedManyWithoutLocationInput
+  primaryUsers?: Prisma.UserUncheckedCreateNestedManyWithoutPrimaryLocationInput
+  primaryMemberships?: Prisma.MembershipUncheckedCreateNestedManyWithoutPrimaryLocationInput
+  primaryInvites?: Prisma.MembershipInviteUncheckedCreateNestedManyWithoutPrimaryLocationInput
   encounters?: Prisma.EncounterUncheckedCreateNestedManyWithoutLocationInput
   labOrders?: Prisma.LabOrderUncheckedCreateNestedManyWithoutLocationInput
   radiologyOrders?: Prisma.RadiologyOrderUncheckedCreateNestedManyWithoutLocationInput
@@ -1655,12 +2773,17 @@ export type LocationUpdateWithoutAppointmentsInput = {
   tenant?: Prisma.TenantUpdateOneRequiredWithoutLocationsNestedInput
   parentLocation?: Prisma.LocationUpdateOneWithoutChildLocationsNestedInput
   childLocations?: Prisma.LocationUpdateManyWithoutParentLocationNestedInput
+  memberCreatedBy?: Prisma.MembershipUpdateOneRequiredWithoutCreatedLocationNestedInput
+  membershipRoles?: Prisma.MembershipRoleUpdateManyWithoutLocationNestedInput
+  membershipInviteRoles?: Prisma.MembershipInviteRoleUpdateManyWithoutLocationNestedInput
+  sessions?: Prisma.SessionUpdateManyWithoutLocationNestedInput
   departments?: Prisma.DepartmentUpdateManyWithoutLocationNestedInput
   staffProfiles?: Prisma.StaffProfileUpdateManyWithoutLocationNestedInput
   staffAssignments?: Prisma.StaffAssignmentUpdateManyWithoutLocationNestedInput
-  userRoleScopes?: Prisma.UserRoleUpdateManyWithoutLocationNestedInput
-  primaryUsers?: Prisma.UserUpdateManyWithoutPrimaryLocationNestedInput
   wards?: Prisma.WardUpdateManyWithoutLocationNestedInput
+  primaryUsers?: Prisma.UserUpdateManyWithoutPrimaryLocationNestedInput
+  primaryMemberships?: Prisma.MembershipUpdateManyWithoutPrimaryLocationNestedInput
+  primaryInvites?: Prisma.MembershipInviteUpdateManyWithoutPrimaryLocationNestedInput
   encounters?: Prisma.EncounterUpdateManyWithoutLocationNestedInput
   labOrders?: Prisma.LabOrderUpdateManyWithoutLocationNestedInput
   radiologyOrders?: Prisma.RadiologyOrderUpdateManyWithoutLocationNestedInput
@@ -1688,18 +2811,23 @@ export type LocationUncheckedUpdateWithoutAppointmentsInput = {
   timezone?: Prisma.StringFieldUpdateOperationsInput | string
   latitude?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   longitude?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  memberCreatedById?: Prisma.StringFieldUpdateOperationsInput | string
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   childLocations?: Prisma.LocationUncheckedUpdateManyWithoutParentLocationNestedInput
+  membershipRoles?: Prisma.MembershipRoleUncheckedUpdateManyWithoutLocationNestedInput
+  membershipInviteRoles?: Prisma.MembershipInviteRoleUncheckedUpdateManyWithoutLocationNestedInput
+  sessions?: Prisma.SessionUncheckedUpdateManyWithoutLocationNestedInput
   departments?: Prisma.DepartmentUncheckedUpdateManyWithoutLocationNestedInput
   staffProfiles?: Prisma.StaffProfileUncheckedUpdateManyWithoutLocationNestedInput
   staffAssignments?: Prisma.StaffAssignmentUncheckedUpdateManyWithoutLocationNestedInput
-  userRoleScopes?: Prisma.UserRoleUncheckedUpdateManyWithoutLocationNestedInput
-  primaryUsers?: Prisma.UserUncheckedUpdateManyWithoutPrimaryLocationNestedInput
   wards?: Prisma.WardUncheckedUpdateManyWithoutLocationNestedInput
+  primaryUsers?: Prisma.UserUncheckedUpdateManyWithoutPrimaryLocationNestedInput
+  primaryMemberships?: Prisma.MembershipUncheckedUpdateManyWithoutPrimaryLocationNestedInput
+  primaryInvites?: Prisma.MembershipInviteUncheckedUpdateManyWithoutPrimaryLocationNestedInput
   encounters?: Prisma.EncounterUncheckedUpdateManyWithoutLocationNestedInput
   labOrders?: Prisma.LabOrderUncheckedUpdateManyWithoutLocationNestedInput
   radiologyOrders?: Prisma.RadiologyOrderUncheckedUpdateManyWithoutLocationNestedInput
@@ -1733,12 +2861,17 @@ export type LocationCreateWithoutEncountersInput = {
   tenant: Prisma.TenantCreateNestedOneWithoutLocationsInput
   parentLocation?: Prisma.LocationCreateNestedOneWithoutChildLocationsInput
   childLocations?: Prisma.LocationCreateNestedManyWithoutParentLocationInput
+  memberCreatedBy: Prisma.MembershipCreateNestedOneWithoutCreatedLocationInput
+  membershipRoles?: Prisma.MembershipRoleCreateNestedManyWithoutLocationInput
+  membershipInviteRoles?: Prisma.MembershipInviteRoleCreateNestedManyWithoutLocationInput
+  sessions?: Prisma.SessionCreateNestedManyWithoutLocationInput
   departments?: Prisma.DepartmentCreateNestedManyWithoutLocationInput
   staffProfiles?: Prisma.StaffProfileCreateNestedManyWithoutLocationInput
   staffAssignments?: Prisma.StaffAssignmentCreateNestedManyWithoutLocationInput
-  userRoleScopes?: Prisma.UserRoleCreateNestedManyWithoutLocationInput
-  primaryUsers?: Prisma.UserCreateNestedManyWithoutPrimaryLocationInput
   wards?: Prisma.WardCreateNestedManyWithoutLocationInput
+  primaryUsers?: Prisma.UserCreateNestedManyWithoutPrimaryLocationInput
+  primaryMemberships?: Prisma.MembershipCreateNestedManyWithoutPrimaryLocationInput
+  primaryInvites?: Prisma.MembershipInviteCreateNestedManyWithoutPrimaryLocationInput
   appointments?: Prisma.AppointmentCreateNestedManyWithoutLocationInput
   labOrders?: Prisma.LabOrderCreateNestedManyWithoutLocationInput
   radiologyOrders?: Prisma.RadiologyOrderCreateNestedManyWithoutLocationInput
@@ -1766,18 +2899,23 @@ export type LocationUncheckedCreateWithoutEncountersInput = {
   timezone?: string
   latitude?: number | null
   longitude?: number | null
+  memberCreatedById: string
   phone?: string | null
   email?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
   childLocations?: Prisma.LocationUncheckedCreateNestedManyWithoutParentLocationInput
+  membershipRoles?: Prisma.MembershipRoleUncheckedCreateNestedManyWithoutLocationInput
+  membershipInviteRoles?: Prisma.MembershipInviteRoleUncheckedCreateNestedManyWithoutLocationInput
+  sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutLocationInput
   departments?: Prisma.DepartmentUncheckedCreateNestedManyWithoutLocationInput
   staffProfiles?: Prisma.StaffProfileUncheckedCreateNestedManyWithoutLocationInput
   staffAssignments?: Prisma.StaffAssignmentUncheckedCreateNestedManyWithoutLocationInput
-  userRoleScopes?: Prisma.UserRoleUncheckedCreateNestedManyWithoutLocationInput
-  primaryUsers?: Prisma.UserUncheckedCreateNestedManyWithoutPrimaryLocationInput
   wards?: Prisma.WardUncheckedCreateNestedManyWithoutLocationInput
+  primaryUsers?: Prisma.UserUncheckedCreateNestedManyWithoutPrimaryLocationInput
+  primaryMemberships?: Prisma.MembershipUncheckedCreateNestedManyWithoutPrimaryLocationInput
+  primaryInvites?: Prisma.MembershipInviteUncheckedCreateNestedManyWithoutPrimaryLocationInput
   appointments?: Prisma.AppointmentUncheckedCreateNestedManyWithoutLocationInput
   labOrders?: Prisma.LabOrderUncheckedCreateNestedManyWithoutLocationInput
   radiologyOrders?: Prisma.RadiologyOrderUncheckedCreateNestedManyWithoutLocationInput
@@ -1827,12 +2965,17 @@ export type LocationUpdateWithoutEncountersInput = {
   tenant?: Prisma.TenantUpdateOneRequiredWithoutLocationsNestedInput
   parentLocation?: Prisma.LocationUpdateOneWithoutChildLocationsNestedInput
   childLocations?: Prisma.LocationUpdateManyWithoutParentLocationNestedInput
+  memberCreatedBy?: Prisma.MembershipUpdateOneRequiredWithoutCreatedLocationNestedInput
+  membershipRoles?: Prisma.MembershipRoleUpdateManyWithoutLocationNestedInput
+  membershipInviteRoles?: Prisma.MembershipInviteRoleUpdateManyWithoutLocationNestedInput
+  sessions?: Prisma.SessionUpdateManyWithoutLocationNestedInput
   departments?: Prisma.DepartmentUpdateManyWithoutLocationNestedInput
   staffProfiles?: Prisma.StaffProfileUpdateManyWithoutLocationNestedInput
   staffAssignments?: Prisma.StaffAssignmentUpdateManyWithoutLocationNestedInput
-  userRoleScopes?: Prisma.UserRoleUpdateManyWithoutLocationNestedInput
-  primaryUsers?: Prisma.UserUpdateManyWithoutPrimaryLocationNestedInput
   wards?: Prisma.WardUpdateManyWithoutLocationNestedInput
+  primaryUsers?: Prisma.UserUpdateManyWithoutPrimaryLocationNestedInput
+  primaryMemberships?: Prisma.MembershipUpdateManyWithoutPrimaryLocationNestedInput
+  primaryInvites?: Prisma.MembershipInviteUpdateManyWithoutPrimaryLocationNestedInput
   appointments?: Prisma.AppointmentUpdateManyWithoutLocationNestedInput
   labOrders?: Prisma.LabOrderUpdateManyWithoutLocationNestedInput
   radiologyOrders?: Prisma.RadiologyOrderUpdateManyWithoutLocationNestedInput
@@ -1860,18 +3003,23 @@ export type LocationUncheckedUpdateWithoutEncountersInput = {
   timezone?: Prisma.StringFieldUpdateOperationsInput | string
   latitude?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   longitude?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  memberCreatedById?: Prisma.StringFieldUpdateOperationsInput | string
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   childLocations?: Prisma.LocationUncheckedUpdateManyWithoutParentLocationNestedInput
+  membershipRoles?: Prisma.MembershipRoleUncheckedUpdateManyWithoutLocationNestedInput
+  membershipInviteRoles?: Prisma.MembershipInviteRoleUncheckedUpdateManyWithoutLocationNestedInput
+  sessions?: Prisma.SessionUncheckedUpdateManyWithoutLocationNestedInput
   departments?: Prisma.DepartmentUncheckedUpdateManyWithoutLocationNestedInput
   staffProfiles?: Prisma.StaffProfileUncheckedUpdateManyWithoutLocationNestedInput
   staffAssignments?: Prisma.StaffAssignmentUncheckedUpdateManyWithoutLocationNestedInput
-  userRoleScopes?: Prisma.UserRoleUncheckedUpdateManyWithoutLocationNestedInput
-  primaryUsers?: Prisma.UserUncheckedUpdateManyWithoutPrimaryLocationNestedInput
   wards?: Prisma.WardUncheckedUpdateManyWithoutLocationNestedInput
+  primaryUsers?: Prisma.UserUncheckedUpdateManyWithoutPrimaryLocationNestedInput
+  primaryMemberships?: Prisma.MembershipUncheckedUpdateManyWithoutPrimaryLocationNestedInput
+  primaryInvites?: Prisma.MembershipInviteUncheckedUpdateManyWithoutPrimaryLocationNestedInput
   appointments?: Prisma.AppointmentUncheckedUpdateManyWithoutLocationNestedInput
   labOrders?: Prisma.LabOrderUncheckedUpdateManyWithoutLocationNestedInput
   radiologyOrders?: Prisma.RadiologyOrderUncheckedUpdateManyWithoutLocationNestedInput
@@ -1905,12 +3053,17 @@ export type LocationCreateWithoutInvoicesInput = {
   tenant: Prisma.TenantCreateNestedOneWithoutLocationsInput
   parentLocation?: Prisma.LocationCreateNestedOneWithoutChildLocationsInput
   childLocations?: Prisma.LocationCreateNestedManyWithoutParentLocationInput
+  memberCreatedBy: Prisma.MembershipCreateNestedOneWithoutCreatedLocationInput
+  membershipRoles?: Prisma.MembershipRoleCreateNestedManyWithoutLocationInput
+  membershipInviteRoles?: Prisma.MembershipInviteRoleCreateNestedManyWithoutLocationInput
+  sessions?: Prisma.SessionCreateNestedManyWithoutLocationInput
   departments?: Prisma.DepartmentCreateNestedManyWithoutLocationInput
   staffProfiles?: Prisma.StaffProfileCreateNestedManyWithoutLocationInput
   staffAssignments?: Prisma.StaffAssignmentCreateNestedManyWithoutLocationInput
-  userRoleScopes?: Prisma.UserRoleCreateNestedManyWithoutLocationInput
-  primaryUsers?: Prisma.UserCreateNestedManyWithoutPrimaryLocationInput
   wards?: Prisma.WardCreateNestedManyWithoutLocationInput
+  primaryUsers?: Prisma.UserCreateNestedManyWithoutPrimaryLocationInput
+  primaryMemberships?: Prisma.MembershipCreateNestedManyWithoutPrimaryLocationInput
+  primaryInvites?: Prisma.MembershipInviteCreateNestedManyWithoutPrimaryLocationInput
   appointments?: Prisma.AppointmentCreateNestedManyWithoutLocationInput
   encounters?: Prisma.EncounterCreateNestedManyWithoutLocationInput
   labOrders?: Prisma.LabOrderCreateNestedManyWithoutLocationInput
@@ -1938,18 +3091,23 @@ export type LocationUncheckedCreateWithoutInvoicesInput = {
   timezone?: string
   latitude?: number | null
   longitude?: number | null
+  memberCreatedById: string
   phone?: string | null
   email?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
   childLocations?: Prisma.LocationUncheckedCreateNestedManyWithoutParentLocationInput
+  membershipRoles?: Prisma.MembershipRoleUncheckedCreateNestedManyWithoutLocationInput
+  membershipInviteRoles?: Prisma.MembershipInviteRoleUncheckedCreateNestedManyWithoutLocationInput
+  sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutLocationInput
   departments?: Prisma.DepartmentUncheckedCreateNestedManyWithoutLocationInput
   staffProfiles?: Prisma.StaffProfileUncheckedCreateNestedManyWithoutLocationInput
   staffAssignments?: Prisma.StaffAssignmentUncheckedCreateNestedManyWithoutLocationInput
-  userRoleScopes?: Prisma.UserRoleUncheckedCreateNestedManyWithoutLocationInput
-  primaryUsers?: Prisma.UserUncheckedCreateNestedManyWithoutPrimaryLocationInput
   wards?: Prisma.WardUncheckedCreateNestedManyWithoutLocationInput
+  primaryUsers?: Prisma.UserUncheckedCreateNestedManyWithoutPrimaryLocationInput
+  primaryMemberships?: Prisma.MembershipUncheckedCreateNestedManyWithoutPrimaryLocationInput
+  primaryInvites?: Prisma.MembershipInviteUncheckedCreateNestedManyWithoutPrimaryLocationInput
   appointments?: Prisma.AppointmentUncheckedCreateNestedManyWithoutLocationInput
   encounters?: Prisma.EncounterUncheckedCreateNestedManyWithoutLocationInput
   labOrders?: Prisma.LabOrderUncheckedCreateNestedManyWithoutLocationInput
@@ -1999,12 +3157,17 @@ export type LocationUpdateWithoutInvoicesInput = {
   tenant?: Prisma.TenantUpdateOneRequiredWithoutLocationsNestedInput
   parentLocation?: Prisma.LocationUpdateOneWithoutChildLocationsNestedInput
   childLocations?: Prisma.LocationUpdateManyWithoutParentLocationNestedInput
+  memberCreatedBy?: Prisma.MembershipUpdateOneRequiredWithoutCreatedLocationNestedInput
+  membershipRoles?: Prisma.MembershipRoleUpdateManyWithoutLocationNestedInput
+  membershipInviteRoles?: Prisma.MembershipInviteRoleUpdateManyWithoutLocationNestedInput
+  sessions?: Prisma.SessionUpdateManyWithoutLocationNestedInput
   departments?: Prisma.DepartmentUpdateManyWithoutLocationNestedInput
   staffProfiles?: Prisma.StaffProfileUpdateManyWithoutLocationNestedInput
   staffAssignments?: Prisma.StaffAssignmentUpdateManyWithoutLocationNestedInput
-  userRoleScopes?: Prisma.UserRoleUpdateManyWithoutLocationNestedInput
-  primaryUsers?: Prisma.UserUpdateManyWithoutPrimaryLocationNestedInput
   wards?: Prisma.WardUpdateManyWithoutLocationNestedInput
+  primaryUsers?: Prisma.UserUpdateManyWithoutPrimaryLocationNestedInput
+  primaryMemberships?: Prisma.MembershipUpdateManyWithoutPrimaryLocationNestedInput
+  primaryInvites?: Prisma.MembershipInviteUpdateManyWithoutPrimaryLocationNestedInput
   appointments?: Prisma.AppointmentUpdateManyWithoutLocationNestedInput
   encounters?: Prisma.EncounterUpdateManyWithoutLocationNestedInput
   labOrders?: Prisma.LabOrderUpdateManyWithoutLocationNestedInput
@@ -2032,18 +3195,23 @@ export type LocationUncheckedUpdateWithoutInvoicesInput = {
   timezone?: Prisma.StringFieldUpdateOperationsInput | string
   latitude?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   longitude?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  memberCreatedById?: Prisma.StringFieldUpdateOperationsInput | string
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   childLocations?: Prisma.LocationUncheckedUpdateManyWithoutParentLocationNestedInput
+  membershipRoles?: Prisma.MembershipRoleUncheckedUpdateManyWithoutLocationNestedInput
+  membershipInviteRoles?: Prisma.MembershipInviteRoleUncheckedUpdateManyWithoutLocationNestedInput
+  sessions?: Prisma.SessionUncheckedUpdateManyWithoutLocationNestedInput
   departments?: Prisma.DepartmentUncheckedUpdateManyWithoutLocationNestedInput
   staffProfiles?: Prisma.StaffProfileUncheckedUpdateManyWithoutLocationNestedInput
   staffAssignments?: Prisma.StaffAssignmentUncheckedUpdateManyWithoutLocationNestedInput
-  userRoleScopes?: Prisma.UserRoleUncheckedUpdateManyWithoutLocationNestedInput
-  primaryUsers?: Prisma.UserUncheckedUpdateManyWithoutPrimaryLocationNestedInput
   wards?: Prisma.WardUncheckedUpdateManyWithoutLocationNestedInput
+  primaryUsers?: Prisma.UserUncheckedUpdateManyWithoutPrimaryLocationNestedInput
+  primaryMemberships?: Prisma.MembershipUncheckedUpdateManyWithoutPrimaryLocationNestedInput
+  primaryInvites?: Prisma.MembershipInviteUncheckedUpdateManyWithoutPrimaryLocationNestedInput
   appointments?: Prisma.AppointmentUncheckedUpdateManyWithoutLocationNestedInput
   encounters?: Prisma.EncounterUncheckedUpdateManyWithoutLocationNestedInput
   labOrders?: Prisma.LabOrderUncheckedUpdateManyWithoutLocationNestedInput
@@ -2077,12 +3245,17 @@ export type LocationCreateWithoutPaymentsInput = {
   tenant: Prisma.TenantCreateNestedOneWithoutLocationsInput
   parentLocation?: Prisma.LocationCreateNestedOneWithoutChildLocationsInput
   childLocations?: Prisma.LocationCreateNestedManyWithoutParentLocationInput
+  memberCreatedBy: Prisma.MembershipCreateNestedOneWithoutCreatedLocationInput
+  membershipRoles?: Prisma.MembershipRoleCreateNestedManyWithoutLocationInput
+  membershipInviteRoles?: Prisma.MembershipInviteRoleCreateNestedManyWithoutLocationInput
+  sessions?: Prisma.SessionCreateNestedManyWithoutLocationInput
   departments?: Prisma.DepartmentCreateNestedManyWithoutLocationInput
   staffProfiles?: Prisma.StaffProfileCreateNestedManyWithoutLocationInput
   staffAssignments?: Prisma.StaffAssignmentCreateNestedManyWithoutLocationInput
-  userRoleScopes?: Prisma.UserRoleCreateNestedManyWithoutLocationInput
-  primaryUsers?: Prisma.UserCreateNestedManyWithoutPrimaryLocationInput
   wards?: Prisma.WardCreateNestedManyWithoutLocationInput
+  primaryUsers?: Prisma.UserCreateNestedManyWithoutPrimaryLocationInput
+  primaryMemberships?: Prisma.MembershipCreateNestedManyWithoutPrimaryLocationInput
+  primaryInvites?: Prisma.MembershipInviteCreateNestedManyWithoutPrimaryLocationInput
   appointments?: Prisma.AppointmentCreateNestedManyWithoutLocationInput
   encounters?: Prisma.EncounterCreateNestedManyWithoutLocationInput
   labOrders?: Prisma.LabOrderCreateNestedManyWithoutLocationInput
@@ -2110,18 +3283,23 @@ export type LocationUncheckedCreateWithoutPaymentsInput = {
   timezone?: string
   latitude?: number | null
   longitude?: number | null
+  memberCreatedById: string
   phone?: string | null
   email?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
   childLocations?: Prisma.LocationUncheckedCreateNestedManyWithoutParentLocationInput
+  membershipRoles?: Prisma.MembershipRoleUncheckedCreateNestedManyWithoutLocationInput
+  membershipInviteRoles?: Prisma.MembershipInviteRoleUncheckedCreateNestedManyWithoutLocationInput
+  sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutLocationInput
   departments?: Prisma.DepartmentUncheckedCreateNestedManyWithoutLocationInput
   staffProfiles?: Prisma.StaffProfileUncheckedCreateNestedManyWithoutLocationInput
   staffAssignments?: Prisma.StaffAssignmentUncheckedCreateNestedManyWithoutLocationInput
-  userRoleScopes?: Prisma.UserRoleUncheckedCreateNestedManyWithoutLocationInput
-  primaryUsers?: Prisma.UserUncheckedCreateNestedManyWithoutPrimaryLocationInput
   wards?: Prisma.WardUncheckedCreateNestedManyWithoutLocationInput
+  primaryUsers?: Prisma.UserUncheckedCreateNestedManyWithoutPrimaryLocationInput
+  primaryMemberships?: Prisma.MembershipUncheckedCreateNestedManyWithoutPrimaryLocationInput
+  primaryInvites?: Prisma.MembershipInviteUncheckedCreateNestedManyWithoutPrimaryLocationInput
   appointments?: Prisma.AppointmentUncheckedCreateNestedManyWithoutLocationInput
   encounters?: Prisma.EncounterUncheckedCreateNestedManyWithoutLocationInput
   labOrders?: Prisma.LabOrderUncheckedCreateNestedManyWithoutLocationInput
@@ -2171,12 +3349,17 @@ export type LocationUpdateWithoutPaymentsInput = {
   tenant?: Prisma.TenantUpdateOneRequiredWithoutLocationsNestedInput
   parentLocation?: Prisma.LocationUpdateOneWithoutChildLocationsNestedInput
   childLocations?: Prisma.LocationUpdateManyWithoutParentLocationNestedInput
+  memberCreatedBy?: Prisma.MembershipUpdateOneRequiredWithoutCreatedLocationNestedInput
+  membershipRoles?: Prisma.MembershipRoleUpdateManyWithoutLocationNestedInput
+  membershipInviteRoles?: Prisma.MembershipInviteRoleUpdateManyWithoutLocationNestedInput
+  sessions?: Prisma.SessionUpdateManyWithoutLocationNestedInput
   departments?: Prisma.DepartmentUpdateManyWithoutLocationNestedInput
   staffProfiles?: Prisma.StaffProfileUpdateManyWithoutLocationNestedInput
   staffAssignments?: Prisma.StaffAssignmentUpdateManyWithoutLocationNestedInput
-  userRoleScopes?: Prisma.UserRoleUpdateManyWithoutLocationNestedInput
-  primaryUsers?: Prisma.UserUpdateManyWithoutPrimaryLocationNestedInput
   wards?: Prisma.WardUpdateManyWithoutLocationNestedInput
+  primaryUsers?: Prisma.UserUpdateManyWithoutPrimaryLocationNestedInput
+  primaryMemberships?: Prisma.MembershipUpdateManyWithoutPrimaryLocationNestedInput
+  primaryInvites?: Prisma.MembershipInviteUpdateManyWithoutPrimaryLocationNestedInput
   appointments?: Prisma.AppointmentUpdateManyWithoutLocationNestedInput
   encounters?: Prisma.EncounterUpdateManyWithoutLocationNestedInput
   labOrders?: Prisma.LabOrderUpdateManyWithoutLocationNestedInput
@@ -2204,18 +3387,23 @@ export type LocationUncheckedUpdateWithoutPaymentsInput = {
   timezone?: Prisma.StringFieldUpdateOperationsInput | string
   latitude?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   longitude?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  memberCreatedById?: Prisma.StringFieldUpdateOperationsInput | string
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   childLocations?: Prisma.LocationUncheckedUpdateManyWithoutParentLocationNestedInput
+  membershipRoles?: Prisma.MembershipRoleUncheckedUpdateManyWithoutLocationNestedInput
+  membershipInviteRoles?: Prisma.MembershipInviteRoleUncheckedUpdateManyWithoutLocationNestedInput
+  sessions?: Prisma.SessionUncheckedUpdateManyWithoutLocationNestedInput
   departments?: Prisma.DepartmentUncheckedUpdateManyWithoutLocationNestedInput
   staffProfiles?: Prisma.StaffProfileUncheckedUpdateManyWithoutLocationNestedInput
   staffAssignments?: Prisma.StaffAssignmentUncheckedUpdateManyWithoutLocationNestedInput
-  userRoleScopes?: Prisma.UserRoleUncheckedUpdateManyWithoutLocationNestedInput
-  primaryUsers?: Prisma.UserUncheckedUpdateManyWithoutPrimaryLocationNestedInput
   wards?: Prisma.WardUncheckedUpdateManyWithoutLocationNestedInput
+  primaryUsers?: Prisma.UserUncheckedUpdateManyWithoutPrimaryLocationNestedInput
+  primaryMemberships?: Prisma.MembershipUncheckedUpdateManyWithoutPrimaryLocationNestedInput
+  primaryInvites?: Prisma.MembershipInviteUncheckedUpdateManyWithoutPrimaryLocationNestedInput
   appointments?: Prisma.AppointmentUncheckedUpdateManyWithoutLocationNestedInput
   encounters?: Prisma.EncounterUncheckedUpdateManyWithoutLocationNestedInput
   labOrders?: Prisma.LabOrderUncheckedUpdateManyWithoutLocationNestedInput
@@ -2249,12 +3437,17 @@ export type LocationCreateWithoutInventoryItemsInput = {
   tenant: Prisma.TenantCreateNestedOneWithoutLocationsInput
   parentLocation?: Prisma.LocationCreateNestedOneWithoutChildLocationsInput
   childLocations?: Prisma.LocationCreateNestedManyWithoutParentLocationInput
+  memberCreatedBy: Prisma.MembershipCreateNestedOneWithoutCreatedLocationInput
+  membershipRoles?: Prisma.MembershipRoleCreateNestedManyWithoutLocationInput
+  membershipInviteRoles?: Prisma.MembershipInviteRoleCreateNestedManyWithoutLocationInput
+  sessions?: Prisma.SessionCreateNestedManyWithoutLocationInput
   departments?: Prisma.DepartmentCreateNestedManyWithoutLocationInput
   staffProfiles?: Prisma.StaffProfileCreateNestedManyWithoutLocationInput
   staffAssignments?: Prisma.StaffAssignmentCreateNestedManyWithoutLocationInput
-  userRoleScopes?: Prisma.UserRoleCreateNestedManyWithoutLocationInput
-  primaryUsers?: Prisma.UserCreateNestedManyWithoutPrimaryLocationInput
   wards?: Prisma.WardCreateNestedManyWithoutLocationInput
+  primaryUsers?: Prisma.UserCreateNestedManyWithoutPrimaryLocationInput
+  primaryMemberships?: Prisma.MembershipCreateNestedManyWithoutPrimaryLocationInput
+  primaryInvites?: Prisma.MembershipInviteCreateNestedManyWithoutPrimaryLocationInput
   appointments?: Prisma.AppointmentCreateNestedManyWithoutLocationInput
   encounters?: Prisma.EncounterCreateNestedManyWithoutLocationInput
   labOrders?: Prisma.LabOrderCreateNestedManyWithoutLocationInput
@@ -2282,18 +3475,23 @@ export type LocationUncheckedCreateWithoutInventoryItemsInput = {
   timezone?: string
   latitude?: number | null
   longitude?: number | null
+  memberCreatedById: string
   phone?: string | null
   email?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
   childLocations?: Prisma.LocationUncheckedCreateNestedManyWithoutParentLocationInput
+  membershipRoles?: Prisma.MembershipRoleUncheckedCreateNestedManyWithoutLocationInput
+  membershipInviteRoles?: Prisma.MembershipInviteRoleUncheckedCreateNestedManyWithoutLocationInput
+  sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutLocationInput
   departments?: Prisma.DepartmentUncheckedCreateNestedManyWithoutLocationInput
   staffProfiles?: Prisma.StaffProfileUncheckedCreateNestedManyWithoutLocationInput
   staffAssignments?: Prisma.StaffAssignmentUncheckedCreateNestedManyWithoutLocationInput
-  userRoleScopes?: Prisma.UserRoleUncheckedCreateNestedManyWithoutLocationInput
-  primaryUsers?: Prisma.UserUncheckedCreateNestedManyWithoutPrimaryLocationInput
   wards?: Prisma.WardUncheckedCreateNestedManyWithoutLocationInput
+  primaryUsers?: Prisma.UserUncheckedCreateNestedManyWithoutPrimaryLocationInput
+  primaryMemberships?: Prisma.MembershipUncheckedCreateNestedManyWithoutPrimaryLocationInput
+  primaryInvites?: Prisma.MembershipInviteUncheckedCreateNestedManyWithoutPrimaryLocationInput
   appointments?: Prisma.AppointmentUncheckedCreateNestedManyWithoutLocationInput
   encounters?: Prisma.EncounterUncheckedCreateNestedManyWithoutLocationInput
   labOrders?: Prisma.LabOrderUncheckedCreateNestedManyWithoutLocationInput
@@ -2343,12 +3541,17 @@ export type LocationUpdateWithoutInventoryItemsInput = {
   tenant?: Prisma.TenantUpdateOneRequiredWithoutLocationsNestedInput
   parentLocation?: Prisma.LocationUpdateOneWithoutChildLocationsNestedInput
   childLocations?: Prisma.LocationUpdateManyWithoutParentLocationNestedInput
+  memberCreatedBy?: Prisma.MembershipUpdateOneRequiredWithoutCreatedLocationNestedInput
+  membershipRoles?: Prisma.MembershipRoleUpdateManyWithoutLocationNestedInput
+  membershipInviteRoles?: Prisma.MembershipInviteRoleUpdateManyWithoutLocationNestedInput
+  sessions?: Prisma.SessionUpdateManyWithoutLocationNestedInput
   departments?: Prisma.DepartmentUpdateManyWithoutLocationNestedInput
   staffProfiles?: Prisma.StaffProfileUpdateManyWithoutLocationNestedInput
   staffAssignments?: Prisma.StaffAssignmentUpdateManyWithoutLocationNestedInput
-  userRoleScopes?: Prisma.UserRoleUpdateManyWithoutLocationNestedInput
-  primaryUsers?: Prisma.UserUpdateManyWithoutPrimaryLocationNestedInput
   wards?: Prisma.WardUpdateManyWithoutLocationNestedInput
+  primaryUsers?: Prisma.UserUpdateManyWithoutPrimaryLocationNestedInput
+  primaryMemberships?: Prisma.MembershipUpdateManyWithoutPrimaryLocationNestedInput
+  primaryInvites?: Prisma.MembershipInviteUpdateManyWithoutPrimaryLocationNestedInput
   appointments?: Prisma.AppointmentUpdateManyWithoutLocationNestedInput
   encounters?: Prisma.EncounterUpdateManyWithoutLocationNestedInput
   labOrders?: Prisma.LabOrderUpdateManyWithoutLocationNestedInput
@@ -2376,18 +3579,23 @@ export type LocationUncheckedUpdateWithoutInventoryItemsInput = {
   timezone?: Prisma.StringFieldUpdateOperationsInput | string
   latitude?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   longitude?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  memberCreatedById?: Prisma.StringFieldUpdateOperationsInput | string
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   childLocations?: Prisma.LocationUncheckedUpdateManyWithoutParentLocationNestedInput
+  membershipRoles?: Prisma.MembershipRoleUncheckedUpdateManyWithoutLocationNestedInput
+  membershipInviteRoles?: Prisma.MembershipInviteRoleUncheckedUpdateManyWithoutLocationNestedInput
+  sessions?: Prisma.SessionUncheckedUpdateManyWithoutLocationNestedInput
   departments?: Prisma.DepartmentUncheckedUpdateManyWithoutLocationNestedInput
   staffProfiles?: Prisma.StaffProfileUncheckedUpdateManyWithoutLocationNestedInput
   staffAssignments?: Prisma.StaffAssignmentUncheckedUpdateManyWithoutLocationNestedInput
-  userRoleScopes?: Prisma.UserRoleUncheckedUpdateManyWithoutLocationNestedInput
-  primaryUsers?: Prisma.UserUncheckedUpdateManyWithoutPrimaryLocationNestedInput
   wards?: Prisma.WardUncheckedUpdateManyWithoutLocationNestedInput
+  primaryUsers?: Prisma.UserUncheckedUpdateManyWithoutPrimaryLocationNestedInput
+  primaryMemberships?: Prisma.MembershipUncheckedUpdateManyWithoutPrimaryLocationNestedInput
+  primaryInvites?: Prisma.MembershipInviteUncheckedUpdateManyWithoutPrimaryLocationNestedInput
   appointments?: Prisma.AppointmentUncheckedUpdateManyWithoutLocationNestedInput
   encounters?: Prisma.EncounterUncheckedUpdateManyWithoutLocationNestedInput
   labOrders?: Prisma.LabOrderUncheckedUpdateManyWithoutLocationNestedInput
@@ -2421,12 +3629,17 @@ export type LocationCreateWithoutStockMovementsInput = {
   tenant: Prisma.TenantCreateNestedOneWithoutLocationsInput
   parentLocation?: Prisma.LocationCreateNestedOneWithoutChildLocationsInput
   childLocations?: Prisma.LocationCreateNestedManyWithoutParentLocationInput
+  memberCreatedBy: Prisma.MembershipCreateNestedOneWithoutCreatedLocationInput
+  membershipRoles?: Prisma.MembershipRoleCreateNestedManyWithoutLocationInput
+  membershipInviteRoles?: Prisma.MembershipInviteRoleCreateNestedManyWithoutLocationInput
+  sessions?: Prisma.SessionCreateNestedManyWithoutLocationInput
   departments?: Prisma.DepartmentCreateNestedManyWithoutLocationInput
   staffProfiles?: Prisma.StaffProfileCreateNestedManyWithoutLocationInput
   staffAssignments?: Prisma.StaffAssignmentCreateNestedManyWithoutLocationInput
-  userRoleScopes?: Prisma.UserRoleCreateNestedManyWithoutLocationInput
-  primaryUsers?: Prisma.UserCreateNestedManyWithoutPrimaryLocationInput
   wards?: Prisma.WardCreateNestedManyWithoutLocationInput
+  primaryUsers?: Prisma.UserCreateNestedManyWithoutPrimaryLocationInput
+  primaryMemberships?: Prisma.MembershipCreateNestedManyWithoutPrimaryLocationInput
+  primaryInvites?: Prisma.MembershipInviteCreateNestedManyWithoutPrimaryLocationInput
   appointments?: Prisma.AppointmentCreateNestedManyWithoutLocationInput
   encounters?: Prisma.EncounterCreateNestedManyWithoutLocationInput
   labOrders?: Prisma.LabOrderCreateNestedManyWithoutLocationInput
@@ -2454,18 +3667,23 @@ export type LocationUncheckedCreateWithoutStockMovementsInput = {
   timezone?: string
   latitude?: number | null
   longitude?: number | null
+  memberCreatedById: string
   phone?: string | null
   email?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
   childLocations?: Prisma.LocationUncheckedCreateNestedManyWithoutParentLocationInput
+  membershipRoles?: Prisma.MembershipRoleUncheckedCreateNestedManyWithoutLocationInput
+  membershipInviteRoles?: Prisma.MembershipInviteRoleUncheckedCreateNestedManyWithoutLocationInput
+  sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutLocationInput
   departments?: Prisma.DepartmentUncheckedCreateNestedManyWithoutLocationInput
   staffProfiles?: Prisma.StaffProfileUncheckedCreateNestedManyWithoutLocationInput
   staffAssignments?: Prisma.StaffAssignmentUncheckedCreateNestedManyWithoutLocationInput
-  userRoleScopes?: Prisma.UserRoleUncheckedCreateNestedManyWithoutLocationInput
-  primaryUsers?: Prisma.UserUncheckedCreateNestedManyWithoutPrimaryLocationInput
   wards?: Prisma.WardUncheckedCreateNestedManyWithoutLocationInput
+  primaryUsers?: Prisma.UserUncheckedCreateNestedManyWithoutPrimaryLocationInput
+  primaryMemberships?: Prisma.MembershipUncheckedCreateNestedManyWithoutPrimaryLocationInput
+  primaryInvites?: Prisma.MembershipInviteUncheckedCreateNestedManyWithoutPrimaryLocationInput
   appointments?: Prisma.AppointmentUncheckedCreateNestedManyWithoutLocationInput
   encounters?: Prisma.EncounterUncheckedCreateNestedManyWithoutLocationInput
   labOrders?: Prisma.LabOrderUncheckedCreateNestedManyWithoutLocationInput
@@ -2515,12 +3733,17 @@ export type LocationUpdateWithoutStockMovementsInput = {
   tenant?: Prisma.TenantUpdateOneRequiredWithoutLocationsNestedInput
   parentLocation?: Prisma.LocationUpdateOneWithoutChildLocationsNestedInput
   childLocations?: Prisma.LocationUpdateManyWithoutParentLocationNestedInput
+  memberCreatedBy?: Prisma.MembershipUpdateOneRequiredWithoutCreatedLocationNestedInput
+  membershipRoles?: Prisma.MembershipRoleUpdateManyWithoutLocationNestedInput
+  membershipInviteRoles?: Prisma.MembershipInviteRoleUpdateManyWithoutLocationNestedInput
+  sessions?: Prisma.SessionUpdateManyWithoutLocationNestedInput
   departments?: Prisma.DepartmentUpdateManyWithoutLocationNestedInput
   staffProfiles?: Prisma.StaffProfileUpdateManyWithoutLocationNestedInput
   staffAssignments?: Prisma.StaffAssignmentUpdateManyWithoutLocationNestedInput
-  userRoleScopes?: Prisma.UserRoleUpdateManyWithoutLocationNestedInput
-  primaryUsers?: Prisma.UserUpdateManyWithoutPrimaryLocationNestedInput
   wards?: Prisma.WardUpdateManyWithoutLocationNestedInput
+  primaryUsers?: Prisma.UserUpdateManyWithoutPrimaryLocationNestedInput
+  primaryMemberships?: Prisma.MembershipUpdateManyWithoutPrimaryLocationNestedInput
+  primaryInvites?: Prisma.MembershipInviteUpdateManyWithoutPrimaryLocationNestedInput
   appointments?: Prisma.AppointmentUpdateManyWithoutLocationNestedInput
   encounters?: Prisma.EncounterUpdateManyWithoutLocationNestedInput
   labOrders?: Prisma.LabOrderUpdateManyWithoutLocationNestedInput
@@ -2548,18 +3771,23 @@ export type LocationUncheckedUpdateWithoutStockMovementsInput = {
   timezone?: Prisma.StringFieldUpdateOperationsInput | string
   latitude?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   longitude?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  memberCreatedById?: Prisma.StringFieldUpdateOperationsInput | string
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   childLocations?: Prisma.LocationUncheckedUpdateManyWithoutParentLocationNestedInput
+  membershipRoles?: Prisma.MembershipRoleUncheckedUpdateManyWithoutLocationNestedInput
+  membershipInviteRoles?: Prisma.MembershipInviteRoleUncheckedUpdateManyWithoutLocationNestedInput
+  sessions?: Prisma.SessionUncheckedUpdateManyWithoutLocationNestedInput
   departments?: Prisma.DepartmentUncheckedUpdateManyWithoutLocationNestedInput
   staffProfiles?: Prisma.StaffProfileUncheckedUpdateManyWithoutLocationNestedInput
   staffAssignments?: Prisma.StaffAssignmentUncheckedUpdateManyWithoutLocationNestedInput
-  userRoleScopes?: Prisma.UserRoleUncheckedUpdateManyWithoutLocationNestedInput
-  primaryUsers?: Prisma.UserUncheckedUpdateManyWithoutPrimaryLocationNestedInput
   wards?: Prisma.WardUncheckedUpdateManyWithoutLocationNestedInput
+  primaryUsers?: Prisma.UserUncheckedUpdateManyWithoutPrimaryLocationNestedInput
+  primaryMemberships?: Prisma.MembershipUncheckedUpdateManyWithoutPrimaryLocationNestedInput
+  primaryInvites?: Prisma.MembershipInviteUncheckedUpdateManyWithoutPrimaryLocationNestedInput
   appointments?: Prisma.AppointmentUncheckedUpdateManyWithoutLocationNestedInput
   encounters?: Prisma.EncounterUncheckedUpdateManyWithoutLocationNestedInput
   labOrders?: Prisma.LabOrderUncheckedUpdateManyWithoutLocationNestedInput
@@ -2593,12 +3821,17 @@ export type LocationCreateWithoutLabOrdersInput = {
   tenant: Prisma.TenantCreateNestedOneWithoutLocationsInput
   parentLocation?: Prisma.LocationCreateNestedOneWithoutChildLocationsInput
   childLocations?: Prisma.LocationCreateNestedManyWithoutParentLocationInput
+  memberCreatedBy: Prisma.MembershipCreateNestedOneWithoutCreatedLocationInput
+  membershipRoles?: Prisma.MembershipRoleCreateNestedManyWithoutLocationInput
+  membershipInviteRoles?: Prisma.MembershipInviteRoleCreateNestedManyWithoutLocationInput
+  sessions?: Prisma.SessionCreateNestedManyWithoutLocationInput
   departments?: Prisma.DepartmentCreateNestedManyWithoutLocationInput
   staffProfiles?: Prisma.StaffProfileCreateNestedManyWithoutLocationInput
   staffAssignments?: Prisma.StaffAssignmentCreateNestedManyWithoutLocationInput
-  userRoleScopes?: Prisma.UserRoleCreateNestedManyWithoutLocationInput
-  primaryUsers?: Prisma.UserCreateNestedManyWithoutPrimaryLocationInput
   wards?: Prisma.WardCreateNestedManyWithoutLocationInput
+  primaryUsers?: Prisma.UserCreateNestedManyWithoutPrimaryLocationInput
+  primaryMemberships?: Prisma.MembershipCreateNestedManyWithoutPrimaryLocationInput
+  primaryInvites?: Prisma.MembershipInviteCreateNestedManyWithoutPrimaryLocationInput
   appointments?: Prisma.AppointmentCreateNestedManyWithoutLocationInput
   encounters?: Prisma.EncounterCreateNestedManyWithoutLocationInput
   radiologyOrders?: Prisma.RadiologyOrderCreateNestedManyWithoutLocationInput
@@ -2626,18 +3859,23 @@ export type LocationUncheckedCreateWithoutLabOrdersInput = {
   timezone?: string
   latitude?: number | null
   longitude?: number | null
+  memberCreatedById: string
   phone?: string | null
   email?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
   childLocations?: Prisma.LocationUncheckedCreateNestedManyWithoutParentLocationInput
+  membershipRoles?: Prisma.MembershipRoleUncheckedCreateNestedManyWithoutLocationInput
+  membershipInviteRoles?: Prisma.MembershipInviteRoleUncheckedCreateNestedManyWithoutLocationInput
+  sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutLocationInput
   departments?: Prisma.DepartmentUncheckedCreateNestedManyWithoutLocationInput
   staffProfiles?: Prisma.StaffProfileUncheckedCreateNestedManyWithoutLocationInput
   staffAssignments?: Prisma.StaffAssignmentUncheckedCreateNestedManyWithoutLocationInput
-  userRoleScopes?: Prisma.UserRoleUncheckedCreateNestedManyWithoutLocationInput
-  primaryUsers?: Prisma.UserUncheckedCreateNestedManyWithoutPrimaryLocationInput
   wards?: Prisma.WardUncheckedCreateNestedManyWithoutLocationInput
+  primaryUsers?: Prisma.UserUncheckedCreateNestedManyWithoutPrimaryLocationInput
+  primaryMemberships?: Prisma.MembershipUncheckedCreateNestedManyWithoutPrimaryLocationInput
+  primaryInvites?: Prisma.MembershipInviteUncheckedCreateNestedManyWithoutPrimaryLocationInput
   appointments?: Prisma.AppointmentUncheckedCreateNestedManyWithoutLocationInput
   encounters?: Prisma.EncounterUncheckedCreateNestedManyWithoutLocationInput
   radiologyOrders?: Prisma.RadiologyOrderUncheckedCreateNestedManyWithoutLocationInput
@@ -2687,12 +3925,17 @@ export type LocationUpdateWithoutLabOrdersInput = {
   tenant?: Prisma.TenantUpdateOneRequiredWithoutLocationsNestedInput
   parentLocation?: Prisma.LocationUpdateOneWithoutChildLocationsNestedInput
   childLocations?: Prisma.LocationUpdateManyWithoutParentLocationNestedInput
+  memberCreatedBy?: Prisma.MembershipUpdateOneRequiredWithoutCreatedLocationNestedInput
+  membershipRoles?: Prisma.MembershipRoleUpdateManyWithoutLocationNestedInput
+  membershipInviteRoles?: Prisma.MembershipInviteRoleUpdateManyWithoutLocationNestedInput
+  sessions?: Prisma.SessionUpdateManyWithoutLocationNestedInput
   departments?: Prisma.DepartmentUpdateManyWithoutLocationNestedInput
   staffProfiles?: Prisma.StaffProfileUpdateManyWithoutLocationNestedInput
   staffAssignments?: Prisma.StaffAssignmentUpdateManyWithoutLocationNestedInput
-  userRoleScopes?: Prisma.UserRoleUpdateManyWithoutLocationNestedInput
-  primaryUsers?: Prisma.UserUpdateManyWithoutPrimaryLocationNestedInput
   wards?: Prisma.WardUpdateManyWithoutLocationNestedInput
+  primaryUsers?: Prisma.UserUpdateManyWithoutPrimaryLocationNestedInput
+  primaryMemberships?: Prisma.MembershipUpdateManyWithoutPrimaryLocationNestedInput
+  primaryInvites?: Prisma.MembershipInviteUpdateManyWithoutPrimaryLocationNestedInput
   appointments?: Prisma.AppointmentUpdateManyWithoutLocationNestedInput
   encounters?: Prisma.EncounterUpdateManyWithoutLocationNestedInput
   radiologyOrders?: Prisma.RadiologyOrderUpdateManyWithoutLocationNestedInput
@@ -2720,18 +3963,23 @@ export type LocationUncheckedUpdateWithoutLabOrdersInput = {
   timezone?: Prisma.StringFieldUpdateOperationsInput | string
   latitude?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   longitude?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  memberCreatedById?: Prisma.StringFieldUpdateOperationsInput | string
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   childLocations?: Prisma.LocationUncheckedUpdateManyWithoutParentLocationNestedInput
+  membershipRoles?: Prisma.MembershipRoleUncheckedUpdateManyWithoutLocationNestedInput
+  membershipInviteRoles?: Prisma.MembershipInviteRoleUncheckedUpdateManyWithoutLocationNestedInput
+  sessions?: Prisma.SessionUncheckedUpdateManyWithoutLocationNestedInput
   departments?: Prisma.DepartmentUncheckedUpdateManyWithoutLocationNestedInput
   staffProfiles?: Prisma.StaffProfileUncheckedUpdateManyWithoutLocationNestedInput
   staffAssignments?: Prisma.StaffAssignmentUncheckedUpdateManyWithoutLocationNestedInput
-  userRoleScopes?: Prisma.UserRoleUncheckedUpdateManyWithoutLocationNestedInput
-  primaryUsers?: Prisma.UserUncheckedUpdateManyWithoutPrimaryLocationNestedInput
   wards?: Prisma.WardUncheckedUpdateManyWithoutLocationNestedInput
+  primaryUsers?: Prisma.UserUncheckedUpdateManyWithoutPrimaryLocationNestedInput
+  primaryMemberships?: Prisma.MembershipUncheckedUpdateManyWithoutPrimaryLocationNestedInput
+  primaryInvites?: Prisma.MembershipInviteUncheckedUpdateManyWithoutPrimaryLocationNestedInput
   appointments?: Prisma.AppointmentUncheckedUpdateManyWithoutLocationNestedInput
   encounters?: Prisma.EncounterUncheckedUpdateManyWithoutLocationNestedInput
   radiologyOrders?: Prisma.RadiologyOrderUncheckedUpdateManyWithoutLocationNestedInput
@@ -2765,11 +4013,16 @@ export type LocationCreateWithoutDepartmentsInput = {
   tenant: Prisma.TenantCreateNestedOneWithoutLocationsInput
   parentLocation?: Prisma.LocationCreateNestedOneWithoutChildLocationsInput
   childLocations?: Prisma.LocationCreateNestedManyWithoutParentLocationInput
+  memberCreatedBy: Prisma.MembershipCreateNestedOneWithoutCreatedLocationInput
+  membershipRoles?: Prisma.MembershipRoleCreateNestedManyWithoutLocationInput
+  membershipInviteRoles?: Prisma.MembershipInviteRoleCreateNestedManyWithoutLocationInput
+  sessions?: Prisma.SessionCreateNestedManyWithoutLocationInput
   staffProfiles?: Prisma.StaffProfileCreateNestedManyWithoutLocationInput
   staffAssignments?: Prisma.StaffAssignmentCreateNestedManyWithoutLocationInput
-  userRoleScopes?: Prisma.UserRoleCreateNestedManyWithoutLocationInput
-  primaryUsers?: Prisma.UserCreateNestedManyWithoutPrimaryLocationInput
   wards?: Prisma.WardCreateNestedManyWithoutLocationInput
+  primaryUsers?: Prisma.UserCreateNestedManyWithoutPrimaryLocationInput
+  primaryMemberships?: Prisma.MembershipCreateNestedManyWithoutPrimaryLocationInput
+  primaryInvites?: Prisma.MembershipInviteCreateNestedManyWithoutPrimaryLocationInput
   appointments?: Prisma.AppointmentCreateNestedManyWithoutLocationInput
   encounters?: Prisma.EncounterCreateNestedManyWithoutLocationInput
   labOrders?: Prisma.LabOrderCreateNestedManyWithoutLocationInput
@@ -2798,17 +4051,22 @@ export type LocationUncheckedCreateWithoutDepartmentsInput = {
   timezone?: string
   latitude?: number | null
   longitude?: number | null
+  memberCreatedById: string
   phone?: string | null
   email?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
   childLocations?: Prisma.LocationUncheckedCreateNestedManyWithoutParentLocationInput
+  membershipRoles?: Prisma.MembershipRoleUncheckedCreateNestedManyWithoutLocationInput
+  membershipInviteRoles?: Prisma.MembershipInviteRoleUncheckedCreateNestedManyWithoutLocationInput
+  sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutLocationInput
   staffProfiles?: Prisma.StaffProfileUncheckedCreateNestedManyWithoutLocationInput
   staffAssignments?: Prisma.StaffAssignmentUncheckedCreateNestedManyWithoutLocationInput
-  userRoleScopes?: Prisma.UserRoleUncheckedCreateNestedManyWithoutLocationInput
-  primaryUsers?: Prisma.UserUncheckedCreateNestedManyWithoutPrimaryLocationInput
   wards?: Prisma.WardUncheckedCreateNestedManyWithoutLocationInput
+  primaryUsers?: Prisma.UserUncheckedCreateNestedManyWithoutPrimaryLocationInput
+  primaryMemberships?: Prisma.MembershipUncheckedCreateNestedManyWithoutPrimaryLocationInput
+  primaryInvites?: Prisma.MembershipInviteUncheckedCreateNestedManyWithoutPrimaryLocationInput
   appointments?: Prisma.AppointmentUncheckedCreateNestedManyWithoutLocationInput
   encounters?: Prisma.EncounterUncheckedCreateNestedManyWithoutLocationInput
   labOrders?: Prisma.LabOrderUncheckedCreateNestedManyWithoutLocationInput
@@ -2859,11 +4117,16 @@ export type LocationUpdateWithoutDepartmentsInput = {
   tenant?: Prisma.TenantUpdateOneRequiredWithoutLocationsNestedInput
   parentLocation?: Prisma.LocationUpdateOneWithoutChildLocationsNestedInput
   childLocations?: Prisma.LocationUpdateManyWithoutParentLocationNestedInput
+  memberCreatedBy?: Prisma.MembershipUpdateOneRequiredWithoutCreatedLocationNestedInput
+  membershipRoles?: Prisma.MembershipRoleUpdateManyWithoutLocationNestedInput
+  membershipInviteRoles?: Prisma.MembershipInviteRoleUpdateManyWithoutLocationNestedInput
+  sessions?: Prisma.SessionUpdateManyWithoutLocationNestedInput
   staffProfiles?: Prisma.StaffProfileUpdateManyWithoutLocationNestedInput
   staffAssignments?: Prisma.StaffAssignmentUpdateManyWithoutLocationNestedInput
-  userRoleScopes?: Prisma.UserRoleUpdateManyWithoutLocationNestedInput
-  primaryUsers?: Prisma.UserUpdateManyWithoutPrimaryLocationNestedInput
   wards?: Prisma.WardUpdateManyWithoutLocationNestedInput
+  primaryUsers?: Prisma.UserUpdateManyWithoutPrimaryLocationNestedInput
+  primaryMemberships?: Prisma.MembershipUpdateManyWithoutPrimaryLocationNestedInput
+  primaryInvites?: Prisma.MembershipInviteUpdateManyWithoutPrimaryLocationNestedInput
   appointments?: Prisma.AppointmentUpdateManyWithoutLocationNestedInput
   encounters?: Prisma.EncounterUpdateManyWithoutLocationNestedInput
   labOrders?: Prisma.LabOrderUpdateManyWithoutLocationNestedInput
@@ -2892,17 +4155,22 @@ export type LocationUncheckedUpdateWithoutDepartmentsInput = {
   timezone?: Prisma.StringFieldUpdateOperationsInput | string
   latitude?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   longitude?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  memberCreatedById?: Prisma.StringFieldUpdateOperationsInput | string
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   childLocations?: Prisma.LocationUncheckedUpdateManyWithoutParentLocationNestedInput
+  membershipRoles?: Prisma.MembershipRoleUncheckedUpdateManyWithoutLocationNestedInput
+  membershipInviteRoles?: Prisma.MembershipInviteRoleUncheckedUpdateManyWithoutLocationNestedInput
+  sessions?: Prisma.SessionUncheckedUpdateManyWithoutLocationNestedInput
   staffProfiles?: Prisma.StaffProfileUncheckedUpdateManyWithoutLocationNestedInput
   staffAssignments?: Prisma.StaffAssignmentUncheckedUpdateManyWithoutLocationNestedInput
-  userRoleScopes?: Prisma.UserRoleUncheckedUpdateManyWithoutLocationNestedInput
-  primaryUsers?: Prisma.UserUncheckedUpdateManyWithoutPrimaryLocationNestedInput
   wards?: Prisma.WardUncheckedUpdateManyWithoutLocationNestedInput
+  primaryUsers?: Prisma.UserUncheckedUpdateManyWithoutPrimaryLocationNestedInput
+  primaryMemberships?: Prisma.MembershipUncheckedUpdateManyWithoutPrimaryLocationNestedInput
+  primaryInvites?: Prisma.MembershipInviteUncheckedUpdateManyWithoutPrimaryLocationNestedInput
   appointments?: Prisma.AppointmentUncheckedUpdateManyWithoutLocationNestedInput
   encounters?: Prisma.EncounterUncheckedUpdateManyWithoutLocationNestedInput
   labOrders?: Prisma.LabOrderUncheckedUpdateManyWithoutLocationNestedInput
@@ -2936,12 +4204,17 @@ export type LocationCreateWithoutChildLocationsInput = {
   deletedAt?: Date | string | null
   tenant: Prisma.TenantCreateNestedOneWithoutLocationsInput
   parentLocation?: Prisma.LocationCreateNestedOneWithoutChildLocationsInput
+  memberCreatedBy: Prisma.MembershipCreateNestedOneWithoutCreatedLocationInput
+  membershipRoles?: Prisma.MembershipRoleCreateNestedManyWithoutLocationInput
+  membershipInviteRoles?: Prisma.MembershipInviteRoleCreateNestedManyWithoutLocationInput
+  sessions?: Prisma.SessionCreateNestedManyWithoutLocationInput
   departments?: Prisma.DepartmentCreateNestedManyWithoutLocationInput
   staffProfiles?: Prisma.StaffProfileCreateNestedManyWithoutLocationInput
   staffAssignments?: Prisma.StaffAssignmentCreateNestedManyWithoutLocationInput
-  userRoleScopes?: Prisma.UserRoleCreateNestedManyWithoutLocationInput
-  primaryUsers?: Prisma.UserCreateNestedManyWithoutPrimaryLocationInput
   wards?: Prisma.WardCreateNestedManyWithoutLocationInput
+  primaryUsers?: Prisma.UserCreateNestedManyWithoutPrimaryLocationInput
+  primaryMemberships?: Prisma.MembershipCreateNestedManyWithoutPrimaryLocationInput
+  primaryInvites?: Prisma.MembershipInviteCreateNestedManyWithoutPrimaryLocationInput
   appointments?: Prisma.AppointmentCreateNestedManyWithoutLocationInput
   encounters?: Prisma.EncounterCreateNestedManyWithoutLocationInput
   labOrders?: Prisma.LabOrderCreateNestedManyWithoutLocationInput
@@ -2970,17 +4243,22 @@ export type LocationUncheckedCreateWithoutChildLocationsInput = {
   timezone?: string
   latitude?: number | null
   longitude?: number | null
+  memberCreatedById: string
   phone?: string | null
   email?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
+  membershipRoles?: Prisma.MembershipRoleUncheckedCreateNestedManyWithoutLocationInput
+  membershipInviteRoles?: Prisma.MembershipInviteRoleUncheckedCreateNestedManyWithoutLocationInput
+  sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutLocationInput
   departments?: Prisma.DepartmentUncheckedCreateNestedManyWithoutLocationInput
   staffProfiles?: Prisma.StaffProfileUncheckedCreateNestedManyWithoutLocationInput
   staffAssignments?: Prisma.StaffAssignmentUncheckedCreateNestedManyWithoutLocationInput
-  userRoleScopes?: Prisma.UserRoleUncheckedCreateNestedManyWithoutLocationInput
-  primaryUsers?: Prisma.UserUncheckedCreateNestedManyWithoutPrimaryLocationInput
   wards?: Prisma.WardUncheckedCreateNestedManyWithoutLocationInput
+  primaryUsers?: Prisma.UserUncheckedCreateNestedManyWithoutPrimaryLocationInput
+  primaryMemberships?: Prisma.MembershipUncheckedCreateNestedManyWithoutPrimaryLocationInput
+  primaryInvites?: Prisma.MembershipInviteUncheckedCreateNestedManyWithoutPrimaryLocationInput
   appointments?: Prisma.AppointmentUncheckedCreateNestedManyWithoutLocationInput
   encounters?: Prisma.EncounterUncheckedCreateNestedManyWithoutLocationInput
   labOrders?: Prisma.LabOrderUncheckedCreateNestedManyWithoutLocationInput
@@ -3019,12 +4297,17 @@ export type LocationCreateWithoutParentLocationInput = {
   deletedAt?: Date | string | null
   tenant: Prisma.TenantCreateNestedOneWithoutLocationsInput
   childLocations?: Prisma.LocationCreateNestedManyWithoutParentLocationInput
+  memberCreatedBy: Prisma.MembershipCreateNestedOneWithoutCreatedLocationInput
+  membershipRoles?: Prisma.MembershipRoleCreateNestedManyWithoutLocationInput
+  membershipInviteRoles?: Prisma.MembershipInviteRoleCreateNestedManyWithoutLocationInput
+  sessions?: Prisma.SessionCreateNestedManyWithoutLocationInput
   departments?: Prisma.DepartmentCreateNestedManyWithoutLocationInput
   staffProfiles?: Prisma.StaffProfileCreateNestedManyWithoutLocationInput
   staffAssignments?: Prisma.StaffAssignmentCreateNestedManyWithoutLocationInput
-  userRoleScopes?: Prisma.UserRoleCreateNestedManyWithoutLocationInput
-  primaryUsers?: Prisma.UserCreateNestedManyWithoutPrimaryLocationInput
   wards?: Prisma.WardCreateNestedManyWithoutLocationInput
+  primaryUsers?: Prisma.UserCreateNestedManyWithoutPrimaryLocationInput
+  primaryMemberships?: Prisma.MembershipCreateNestedManyWithoutPrimaryLocationInput
+  primaryInvites?: Prisma.MembershipInviteCreateNestedManyWithoutPrimaryLocationInput
   appointments?: Prisma.AppointmentCreateNestedManyWithoutLocationInput
   encounters?: Prisma.EncounterCreateNestedManyWithoutLocationInput
   labOrders?: Prisma.LabOrderCreateNestedManyWithoutLocationInput
@@ -3052,18 +4335,23 @@ export type LocationUncheckedCreateWithoutParentLocationInput = {
   timezone?: string
   latitude?: number | null
   longitude?: number | null
+  memberCreatedById: string
   phone?: string | null
   email?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
   childLocations?: Prisma.LocationUncheckedCreateNestedManyWithoutParentLocationInput
+  membershipRoles?: Prisma.MembershipRoleUncheckedCreateNestedManyWithoutLocationInput
+  membershipInviteRoles?: Prisma.MembershipInviteRoleUncheckedCreateNestedManyWithoutLocationInput
+  sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutLocationInput
   departments?: Prisma.DepartmentUncheckedCreateNestedManyWithoutLocationInput
   staffProfiles?: Prisma.StaffProfileUncheckedCreateNestedManyWithoutLocationInput
   staffAssignments?: Prisma.StaffAssignmentUncheckedCreateNestedManyWithoutLocationInput
-  userRoleScopes?: Prisma.UserRoleUncheckedCreateNestedManyWithoutLocationInput
-  primaryUsers?: Prisma.UserUncheckedCreateNestedManyWithoutPrimaryLocationInput
   wards?: Prisma.WardUncheckedCreateNestedManyWithoutLocationInput
+  primaryUsers?: Prisma.UserUncheckedCreateNestedManyWithoutPrimaryLocationInput
+  primaryMemberships?: Prisma.MembershipUncheckedCreateNestedManyWithoutPrimaryLocationInput
+  primaryInvites?: Prisma.MembershipInviteUncheckedCreateNestedManyWithoutPrimaryLocationInput
   appointments?: Prisma.AppointmentUncheckedCreateNestedManyWithoutLocationInput
   encounters?: Prisma.EncounterUncheckedCreateNestedManyWithoutLocationInput
   labOrders?: Prisma.LabOrderUncheckedCreateNestedManyWithoutLocationInput
@@ -3118,12 +4406,17 @@ export type LocationUpdateWithoutChildLocationsInput = {
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   tenant?: Prisma.TenantUpdateOneRequiredWithoutLocationsNestedInput
   parentLocation?: Prisma.LocationUpdateOneWithoutChildLocationsNestedInput
+  memberCreatedBy?: Prisma.MembershipUpdateOneRequiredWithoutCreatedLocationNestedInput
+  membershipRoles?: Prisma.MembershipRoleUpdateManyWithoutLocationNestedInput
+  membershipInviteRoles?: Prisma.MembershipInviteRoleUpdateManyWithoutLocationNestedInput
+  sessions?: Prisma.SessionUpdateManyWithoutLocationNestedInput
   departments?: Prisma.DepartmentUpdateManyWithoutLocationNestedInput
   staffProfiles?: Prisma.StaffProfileUpdateManyWithoutLocationNestedInput
   staffAssignments?: Prisma.StaffAssignmentUpdateManyWithoutLocationNestedInput
-  userRoleScopes?: Prisma.UserRoleUpdateManyWithoutLocationNestedInput
-  primaryUsers?: Prisma.UserUpdateManyWithoutPrimaryLocationNestedInput
   wards?: Prisma.WardUpdateManyWithoutLocationNestedInput
+  primaryUsers?: Prisma.UserUpdateManyWithoutPrimaryLocationNestedInput
+  primaryMemberships?: Prisma.MembershipUpdateManyWithoutPrimaryLocationNestedInput
+  primaryInvites?: Prisma.MembershipInviteUpdateManyWithoutPrimaryLocationNestedInput
   appointments?: Prisma.AppointmentUpdateManyWithoutLocationNestedInput
   encounters?: Prisma.EncounterUpdateManyWithoutLocationNestedInput
   labOrders?: Prisma.LabOrderUpdateManyWithoutLocationNestedInput
@@ -3152,17 +4445,22 @@ export type LocationUncheckedUpdateWithoutChildLocationsInput = {
   timezone?: Prisma.StringFieldUpdateOperationsInput | string
   latitude?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   longitude?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  memberCreatedById?: Prisma.StringFieldUpdateOperationsInput | string
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  membershipRoles?: Prisma.MembershipRoleUncheckedUpdateManyWithoutLocationNestedInput
+  membershipInviteRoles?: Prisma.MembershipInviteRoleUncheckedUpdateManyWithoutLocationNestedInput
+  sessions?: Prisma.SessionUncheckedUpdateManyWithoutLocationNestedInput
   departments?: Prisma.DepartmentUncheckedUpdateManyWithoutLocationNestedInput
   staffProfiles?: Prisma.StaffProfileUncheckedUpdateManyWithoutLocationNestedInput
   staffAssignments?: Prisma.StaffAssignmentUncheckedUpdateManyWithoutLocationNestedInput
-  userRoleScopes?: Prisma.UserRoleUncheckedUpdateManyWithoutLocationNestedInput
-  primaryUsers?: Prisma.UserUncheckedUpdateManyWithoutPrimaryLocationNestedInput
   wards?: Prisma.WardUncheckedUpdateManyWithoutLocationNestedInput
+  primaryUsers?: Prisma.UserUncheckedUpdateManyWithoutPrimaryLocationNestedInput
+  primaryMemberships?: Prisma.MembershipUncheckedUpdateManyWithoutPrimaryLocationNestedInput
+  primaryInvites?: Prisma.MembershipInviteUncheckedUpdateManyWithoutPrimaryLocationNestedInput
   appointments?: Prisma.AppointmentUncheckedUpdateManyWithoutLocationNestedInput
   encounters?: Prisma.EncounterUncheckedUpdateManyWithoutLocationNestedInput
   labOrders?: Prisma.LabOrderUncheckedUpdateManyWithoutLocationNestedInput
@@ -3190,33 +4488,6 @@ export type LocationUpdateManyWithWhereWithoutParentLocationInput = {
   data: Prisma.XOR<Prisma.LocationUpdateManyMutationInput, Prisma.LocationUncheckedUpdateManyWithoutParentLocationInput>
 }
 
-export type LocationScalarWhereInput = {
-  AND?: Prisma.LocationScalarWhereInput | Prisma.LocationScalarWhereInput[]
-  OR?: Prisma.LocationScalarWhereInput[]
-  NOT?: Prisma.LocationScalarWhereInput | Prisma.LocationScalarWhereInput[]
-  id?: Prisma.StringFilter<"Location"> | string
-  tenantId?: Prisma.StringFilter<"Location"> | string
-  parentLocationId?: Prisma.StringNullableFilter<"Location"> | string | null
-  code?: Prisma.StringFilter<"Location"> | string
-  name?: Prisma.StringFilter<"Location"> | string
-  type?: Prisma.EnumLocationTypeFilter<"Location"> | $Enums.LocationType
-  isOperational?: Prisma.BoolFilter<"Location"> | boolean
-  country?: Prisma.StringFilter<"Location"> | string
-  stateProvince?: Prisma.StringNullableFilter<"Location"> | string | null
-  city?: Prisma.StringNullableFilter<"Location"> | string | null
-  addressLine1?: Prisma.StringNullableFilter<"Location"> | string | null
-  addressLine2?: Prisma.StringNullableFilter<"Location"> | string | null
-  postalCode?: Prisma.StringNullableFilter<"Location"> | string | null
-  timezone?: Prisma.StringFilter<"Location"> | string
-  latitude?: Prisma.FloatNullableFilter<"Location"> | number | null
-  longitude?: Prisma.FloatNullableFilter<"Location"> | number | null
-  phone?: Prisma.StringNullableFilter<"Location"> | string | null
-  email?: Prisma.StringNullableFilter<"Location"> | string | null
-  createdAt?: Prisma.DateTimeFilter<"Location"> | Date | string
-  updatedAt?: Prisma.DateTimeFilter<"Location"> | Date | string
-  deletedAt?: Prisma.DateTimeNullableFilter<"Location"> | Date | string | null
-}
-
 export type LocationCreateWithoutStaffProfilesInput = {
   id?: string
   code: string
@@ -3240,11 +4511,16 @@ export type LocationCreateWithoutStaffProfilesInput = {
   tenant: Prisma.TenantCreateNestedOneWithoutLocationsInput
   parentLocation?: Prisma.LocationCreateNestedOneWithoutChildLocationsInput
   childLocations?: Prisma.LocationCreateNestedManyWithoutParentLocationInput
+  memberCreatedBy: Prisma.MembershipCreateNestedOneWithoutCreatedLocationInput
+  membershipRoles?: Prisma.MembershipRoleCreateNestedManyWithoutLocationInput
+  membershipInviteRoles?: Prisma.MembershipInviteRoleCreateNestedManyWithoutLocationInput
+  sessions?: Prisma.SessionCreateNestedManyWithoutLocationInput
   departments?: Prisma.DepartmentCreateNestedManyWithoutLocationInput
   staffAssignments?: Prisma.StaffAssignmentCreateNestedManyWithoutLocationInput
-  userRoleScopes?: Prisma.UserRoleCreateNestedManyWithoutLocationInput
-  primaryUsers?: Prisma.UserCreateNestedManyWithoutPrimaryLocationInput
   wards?: Prisma.WardCreateNestedManyWithoutLocationInput
+  primaryUsers?: Prisma.UserCreateNestedManyWithoutPrimaryLocationInput
+  primaryMemberships?: Prisma.MembershipCreateNestedManyWithoutPrimaryLocationInput
+  primaryInvites?: Prisma.MembershipInviteCreateNestedManyWithoutPrimaryLocationInput
   appointments?: Prisma.AppointmentCreateNestedManyWithoutLocationInput
   encounters?: Prisma.EncounterCreateNestedManyWithoutLocationInput
   labOrders?: Prisma.LabOrderCreateNestedManyWithoutLocationInput
@@ -3273,17 +4549,22 @@ export type LocationUncheckedCreateWithoutStaffProfilesInput = {
   timezone?: string
   latitude?: number | null
   longitude?: number | null
+  memberCreatedById: string
   phone?: string | null
   email?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
   childLocations?: Prisma.LocationUncheckedCreateNestedManyWithoutParentLocationInput
+  membershipRoles?: Prisma.MembershipRoleUncheckedCreateNestedManyWithoutLocationInput
+  membershipInviteRoles?: Prisma.MembershipInviteRoleUncheckedCreateNestedManyWithoutLocationInput
+  sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutLocationInput
   departments?: Prisma.DepartmentUncheckedCreateNestedManyWithoutLocationInput
   staffAssignments?: Prisma.StaffAssignmentUncheckedCreateNestedManyWithoutLocationInput
-  userRoleScopes?: Prisma.UserRoleUncheckedCreateNestedManyWithoutLocationInput
-  primaryUsers?: Prisma.UserUncheckedCreateNestedManyWithoutPrimaryLocationInput
   wards?: Prisma.WardUncheckedCreateNestedManyWithoutLocationInput
+  primaryUsers?: Prisma.UserUncheckedCreateNestedManyWithoutPrimaryLocationInput
+  primaryMemberships?: Prisma.MembershipUncheckedCreateNestedManyWithoutPrimaryLocationInput
+  primaryInvites?: Prisma.MembershipInviteUncheckedCreateNestedManyWithoutPrimaryLocationInput
   appointments?: Prisma.AppointmentUncheckedCreateNestedManyWithoutLocationInput
   encounters?: Prisma.EncounterUncheckedCreateNestedManyWithoutLocationInput
   labOrders?: Prisma.LabOrderUncheckedCreateNestedManyWithoutLocationInput
@@ -3334,11 +4615,16 @@ export type LocationUpdateWithoutStaffProfilesInput = {
   tenant?: Prisma.TenantUpdateOneRequiredWithoutLocationsNestedInput
   parentLocation?: Prisma.LocationUpdateOneWithoutChildLocationsNestedInput
   childLocations?: Prisma.LocationUpdateManyWithoutParentLocationNestedInput
+  memberCreatedBy?: Prisma.MembershipUpdateOneRequiredWithoutCreatedLocationNestedInput
+  membershipRoles?: Prisma.MembershipRoleUpdateManyWithoutLocationNestedInput
+  membershipInviteRoles?: Prisma.MembershipInviteRoleUpdateManyWithoutLocationNestedInput
+  sessions?: Prisma.SessionUpdateManyWithoutLocationNestedInput
   departments?: Prisma.DepartmentUpdateManyWithoutLocationNestedInput
   staffAssignments?: Prisma.StaffAssignmentUpdateManyWithoutLocationNestedInput
-  userRoleScopes?: Prisma.UserRoleUpdateManyWithoutLocationNestedInput
-  primaryUsers?: Prisma.UserUpdateManyWithoutPrimaryLocationNestedInput
   wards?: Prisma.WardUpdateManyWithoutLocationNestedInput
+  primaryUsers?: Prisma.UserUpdateManyWithoutPrimaryLocationNestedInput
+  primaryMemberships?: Prisma.MembershipUpdateManyWithoutPrimaryLocationNestedInput
+  primaryInvites?: Prisma.MembershipInviteUpdateManyWithoutPrimaryLocationNestedInput
   appointments?: Prisma.AppointmentUpdateManyWithoutLocationNestedInput
   encounters?: Prisma.EncounterUpdateManyWithoutLocationNestedInput
   labOrders?: Prisma.LabOrderUpdateManyWithoutLocationNestedInput
@@ -3367,17 +4653,22 @@ export type LocationUncheckedUpdateWithoutStaffProfilesInput = {
   timezone?: Prisma.StringFieldUpdateOperationsInput | string
   latitude?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   longitude?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  memberCreatedById?: Prisma.StringFieldUpdateOperationsInput | string
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   childLocations?: Prisma.LocationUncheckedUpdateManyWithoutParentLocationNestedInput
+  membershipRoles?: Prisma.MembershipRoleUncheckedUpdateManyWithoutLocationNestedInput
+  membershipInviteRoles?: Prisma.MembershipInviteRoleUncheckedUpdateManyWithoutLocationNestedInput
+  sessions?: Prisma.SessionUncheckedUpdateManyWithoutLocationNestedInput
   departments?: Prisma.DepartmentUncheckedUpdateManyWithoutLocationNestedInput
   staffAssignments?: Prisma.StaffAssignmentUncheckedUpdateManyWithoutLocationNestedInput
-  userRoleScopes?: Prisma.UserRoleUncheckedUpdateManyWithoutLocationNestedInput
-  primaryUsers?: Prisma.UserUncheckedUpdateManyWithoutPrimaryLocationNestedInput
   wards?: Prisma.WardUncheckedUpdateManyWithoutLocationNestedInput
+  primaryUsers?: Prisma.UserUncheckedUpdateManyWithoutPrimaryLocationNestedInput
+  primaryMemberships?: Prisma.MembershipUncheckedUpdateManyWithoutPrimaryLocationNestedInput
+  primaryInvites?: Prisma.MembershipInviteUncheckedUpdateManyWithoutPrimaryLocationNestedInput
   appointments?: Prisma.AppointmentUncheckedUpdateManyWithoutLocationNestedInput
   encounters?: Prisma.EncounterUncheckedUpdateManyWithoutLocationNestedInput
   labOrders?: Prisma.LabOrderUncheckedUpdateManyWithoutLocationNestedInput
@@ -3412,11 +4703,16 @@ export type LocationCreateWithoutStaffAssignmentsInput = {
   tenant: Prisma.TenantCreateNestedOneWithoutLocationsInput
   parentLocation?: Prisma.LocationCreateNestedOneWithoutChildLocationsInput
   childLocations?: Prisma.LocationCreateNestedManyWithoutParentLocationInput
+  memberCreatedBy: Prisma.MembershipCreateNestedOneWithoutCreatedLocationInput
+  membershipRoles?: Prisma.MembershipRoleCreateNestedManyWithoutLocationInput
+  membershipInviteRoles?: Prisma.MembershipInviteRoleCreateNestedManyWithoutLocationInput
+  sessions?: Prisma.SessionCreateNestedManyWithoutLocationInput
   departments?: Prisma.DepartmentCreateNestedManyWithoutLocationInput
   staffProfiles?: Prisma.StaffProfileCreateNestedManyWithoutLocationInput
-  userRoleScopes?: Prisma.UserRoleCreateNestedManyWithoutLocationInput
-  primaryUsers?: Prisma.UserCreateNestedManyWithoutPrimaryLocationInput
   wards?: Prisma.WardCreateNestedManyWithoutLocationInput
+  primaryUsers?: Prisma.UserCreateNestedManyWithoutPrimaryLocationInput
+  primaryMemberships?: Prisma.MembershipCreateNestedManyWithoutPrimaryLocationInput
+  primaryInvites?: Prisma.MembershipInviteCreateNestedManyWithoutPrimaryLocationInput
   appointments?: Prisma.AppointmentCreateNestedManyWithoutLocationInput
   encounters?: Prisma.EncounterCreateNestedManyWithoutLocationInput
   labOrders?: Prisma.LabOrderCreateNestedManyWithoutLocationInput
@@ -3445,17 +4741,22 @@ export type LocationUncheckedCreateWithoutStaffAssignmentsInput = {
   timezone?: string
   latitude?: number | null
   longitude?: number | null
+  memberCreatedById: string
   phone?: string | null
   email?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
   childLocations?: Prisma.LocationUncheckedCreateNestedManyWithoutParentLocationInput
+  membershipRoles?: Prisma.MembershipRoleUncheckedCreateNestedManyWithoutLocationInput
+  membershipInviteRoles?: Prisma.MembershipInviteRoleUncheckedCreateNestedManyWithoutLocationInput
+  sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutLocationInput
   departments?: Prisma.DepartmentUncheckedCreateNestedManyWithoutLocationInput
   staffProfiles?: Prisma.StaffProfileUncheckedCreateNestedManyWithoutLocationInput
-  userRoleScopes?: Prisma.UserRoleUncheckedCreateNestedManyWithoutLocationInput
-  primaryUsers?: Prisma.UserUncheckedCreateNestedManyWithoutPrimaryLocationInput
   wards?: Prisma.WardUncheckedCreateNestedManyWithoutLocationInput
+  primaryUsers?: Prisma.UserUncheckedCreateNestedManyWithoutPrimaryLocationInput
+  primaryMemberships?: Prisma.MembershipUncheckedCreateNestedManyWithoutPrimaryLocationInput
+  primaryInvites?: Prisma.MembershipInviteUncheckedCreateNestedManyWithoutPrimaryLocationInput
   appointments?: Prisma.AppointmentUncheckedCreateNestedManyWithoutLocationInput
   encounters?: Prisma.EncounterUncheckedCreateNestedManyWithoutLocationInput
   labOrders?: Prisma.LabOrderUncheckedCreateNestedManyWithoutLocationInput
@@ -3506,11 +4807,16 @@ export type LocationUpdateWithoutStaffAssignmentsInput = {
   tenant?: Prisma.TenantUpdateOneRequiredWithoutLocationsNestedInput
   parentLocation?: Prisma.LocationUpdateOneWithoutChildLocationsNestedInput
   childLocations?: Prisma.LocationUpdateManyWithoutParentLocationNestedInput
+  memberCreatedBy?: Prisma.MembershipUpdateOneRequiredWithoutCreatedLocationNestedInput
+  membershipRoles?: Prisma.MembershipRoleUpdateManyWithoutLocationNestedInput
+  membershipInviteRoles?: Prisma.MembershipInviteRoleUpdateManyWithoutLocationNestedInput
+  sessions?: Prisma.SessionUpdateManyWithoutLocationNestedInput
   departments?: Prisma.DepartmentUpdateManyWithoutLocationNestedInput
   staffProfiles?: Prisma.StaffProfileUpdateManyWithoutLocationNestedInput
-  userRoleScopes?: Prisma.UserRoleUpdateManyWithoutLocationNestedInput
-  primaryUsers?: Prisma.UserUpdateManyWithoutPrimaryLocationNestedInput
   wards?: Prisma.WardUpdateManyWithoutLocationNestedInput
+  primaryUsers?: Prisma.UserUpdateManyWithoutPrimaryLocationNestedInput
+  primaryMemberships?: Prisma.MembershipUpdateManyWithoutPrimaryLocationNestedInput
+  primaryInvites?: Prisma.MembershipInviteUpdateManyWithoutPrimaryLocationNestedInput
   appointments?: Prisma.AppointmentUpdateManyWithoutLocationNestedInput
   encounters?: Prisma.EncounterUpdateManyWithoutLocationNestedInput
   labOrders?: Prisma.LabOrderUpdateManyWithoutLocationNestedInput
@@ -3539,17 +4845,22 @@ export type LocationUncheckedUpdateWithoutStaffAssignmentsInput = {
   timezone?: Prisma.StringFieldUpdateOperationsInput | string
   latitude?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   longitude?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  memberCreatedById?: Prisma.StringFieldUpdateOperationsInput | string
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   childLocations?: Prisma.LocationUncheckedUpdateManyWithoutParentLocationNestedInput
+  membershipRoles?: Prisma.MembershipRoleUncheckedUpdateManyWithoutLocationNestedInput
+  membershipInviteRoles?: Prisma.MembershipInviteRoleUncheckedUpdateManyWithoutLocationNestedInput
+  sessions?: Prisma.SessionUncheckedUpdateManyWithoutLocationNestedInput
   departments?: Prisma.DepartmentUncheckedUpdateManyWithoutLocationNestedInput
   staffProfiles?: Prisma.StaffProfileUncheckedUpdateManyWithoutLocationNestedInput
-  userRoleScopes?: Prisma.UserRoleUncheckedUpdateManyWithoutLocationNestedInput
-  primaryUsers?: Prisma.UserUncheckedUpdateManyWithoutPrimaryLocationNestedInput
   wards?: Prisma.WardUncheckedUpdateManyWithoutLocationNestedInput
+  primaryUsers?: Prisma.UserUncheckedUpdateManyWithoutPrimaryLocationNestedInput
+  primaryMemberships?: Prisma.MembershipUncheckedUpdateManyWithoutPrimaryLocationNestedInput
+  primaryInvites?: Prisma.MembershipInviteUncheckedUpdateManyWithoutPrimaryLocationNestedInput
   appointments?: Prisma.AppointmentUncheckedUpdateManyWithoutLocationNestedInput
   encounters?: Prisma.EncounterUncheckedUpdateManyWithoutLocationNestedInput
   labOrders?: Prisma.LabOrderUncheckedUpdateManyWithoutLocationNestedInput
@@ -3584,11 +4895,16 @@ export type LocationCreateWithoutWardsInput = {
   tenant: Prisma.TenantCreateNestedOneWithoutLocationsInput
   parentLocation?: Prisma.LocationCreateNestedOneWithoutChildLocationsInput
   childLocations?: Prisma.LocationCreateNestedManyWithoutParentLocationInput
+  memberCreatedBy: Prisma.MembershipCreateNestedOneWithoutCreatedLocationInput
+  membershipRoles?: Prisma.MembershipRoleCreateNestedManyWithoutLocationInput
+  membershipInviteRoles?: Prisma.MembershipInviteRoleCreateNestedManyWithoutLocationInput
+  sessions?: Prisma.SessionCreateNestedManyWithoutLocationInput
   departments?: Prisma.DepartmentCreateNestedManyWithoutLocationInput
   staffProfiles?: Prisma.StaffProfileCreateNestedManyWithoutLocationInput
   staffAssignments?: Prisma.StaffAssignmentCreateNestedManyWithoutLocationInput
-  userRoleScopes?: Prisma.UserRoleCreateNestedManyWithoutLocationInput
   primaryUsers?: Prisma.UserCreateNestedManyWithoutPrimaryLocationInput
+  primaryMemberships?: Prisma.MembershipCreateNestedManyWithoutPrimaryLocationInput
+  primaryInvites?: Prisma.MembershipInviteCreateNestedManyWithoutPrimaryLocationInput
   appointments?: Prisma.AppointmentCreateNestedManyWithoutLocationInput
   encounters?: Prisma.EncounterCreateNestedManyWithoutLocationInput
   labOrders?: Prisma.LabOrderCreateNestedManyWithoutLocationInput
@@ -3617,17 +4933,22 @@ export type LocationUncheckedCreateWithoutWardsInput = {
   timezone?: string
   latitude?: number | null
   longitude?: number | null
+  memberCreatedById: string
   phone?: string | null
   email?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
   childLocations?: Prisma.LocationUncheckedCreateNestedManyWithoutParentLocationInput
+  membershipRoles?: Prisma.MembershipRoleUncheckedCreateNestedManyWithoutLocationInput
+  membershipInviteRoles?: Prisma.MembershipInviteRoleUncheckedCreateNestedManyWithoutLocationInput
+  sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutLocationInput
   departments?: Prisma.DepartmentUncheckedCreateNestedManyWithoutLocationInput
   staffProfiles?: Prisma.StaffProfileUncheckedCreateNestedManyWithoutLocationInput
   staffAssignments?: Prisma.StaffAssignmentUncheckedCreateNestedManyWithoutLocationInput
-  userRoleScopes?: Prisma.UserRoleUncheckedCreateNestedManyWithoutLocationInput
   primaryUsers?: Prisma.UserUncheckedCreateNestedManyWithoutPrimaryLocationInput
+  primaryMemberships?: Prisma.MembershipUncheckedCreateNestedManyWithoutPrimaryLocationInput
+  primaryInvites?: Prisma.MembershipInviteUncheckedCreateNestedManyWithoutPrimaryLocationInput
   appointments?: Prisma.AppointmentUncheckedCreateNestedManyWithoutLocationInput
   encounters?: Prisma.EncounterUncheckedCreateNestedManyWithoutLocationInput
   labOrders?: Prisma.LabOrderUncheckedCreateNestedManyWithoutLocationInput
@@ -3678,11 +4999,16 @@ export type LocationUpdateWithoutWardsInput = {
   tenant?: Prisma.TenantUpdateOneRequiredWithoutLocationsNestedInput
   parentLocation?: Prisma.LocationUpdateOneWithoutChildLocationsNestedInput
   childLocations?: Prisma.LocationUpdateManyWithoutParentLocationNestedInput
+  memberCreatedBy?: Prisma.MembershipUpdateOneRequiredWithoutCreatedLocationNestedInput
+  membershipRoles?: Prisma.MembershipRoleUpdateManyWithoutLocationNestedInput
+  membershipInviteRoles?: Prisma.MembershipInviteRoleUpdateManyWithoutLocationNestedInput
+  sessions?: Prisma.SessionUpdateManyWithoutLocationNestedInput
   departments?: Prisma.DepartmentUpdateManyWithoutLocationNestedInput
   staffProfiles?: Prisma.StaffProfileUpdateManyWithoutLocationNestedInput
   staffAssignments?: Prisma.StaffAssignmentUpdateManyWithoutLocationNestedInput
-  userRoleScopes?: Prisma.UserRoleUpdateManyWithoutLocationNestedInput
   primaryUsers?: Prisma.UserUpdateManyWithoutPrimaryLocationNestedInput
+  primaryMemberships?: Prisma.MembershipUpdateManyWithoutPrimaryLocationNestedInput
+  primaryInvites?: Prisma.MembershipInviteUpdateManyWithoutPrimaryLocationNestedInput
   appointments?: Prisma.AppointmentUpdateManyWithoutLocationNestedInput
   encounters?: Prisma.EncounterUpdateManyWithoutLocationNestedInput
   labOrders?: Prisma.LabOrderUpdateManyWithoutLocationNestedInput
@@ -3711,17 +5037,22 @@ export type LocationUncheckedUpdateWithoutWardsInput = {
   timezone?: Prisma.StringFieldUpdateOperationsInput | string
   latitude?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   longitude?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  memberCreatedById?: Prisma.StringFieldUpdateOperationsInput | string
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   childLocations?: Prisma.LocationUncheckedUpdateManyWithoutParentLocationNestedInput
+  membershipRoles?: Prisma.MembershipRoleUncheckedUpdateManyWithoutLocationNestedInput
+  membershipInviteRoles?: Prisma.MembershipInviteRoleUncheckedUpdateManyWithoutLocationNestedInput
+  sessions?: Prisma.SessionUncheckedUpdateManyWithoutLocationNestedInput
   departments?: Prisma.DepartmentUncheckedUpdateManyWithoutLocationNestedInput
   staffProfiles?: Prisma.StaffProfileUncheckedUpdateManyWithoutLocationNestedInput
   staffAssignments?: Prisma.StaffAssignmentUncheckedUpdateManyWithoutLocationNestedInput
-  userRoleScopes?: Prisma.UserRoleUncheckedUpdateManyWithoutLocationNestedInput
   primaryUsers?: Prisma.UserUncheckedUpdateManyWithoutPrimaryLocationNestedInput
+  primaryMemberships?: Prisma.MembershipUncheckedUpdateManyWithoutPrimaryLocationNestedInput
+  primaryInvites?: Prisma.MembershipInviteUncheckedUpdateManyWithoutPrimaryLocationNestedInput
   appointments?: Prisma.AppointmentUncheckedUpdateManyWithoutLocationNestedInput
   encounters?: Prisma.EncounterUncheckedUpdateManyWithoutLocationNestedInput
   labOrders?: Prisma.LabOrderUncheckedUpdateManyWithoutLocationNestedInput
@@ -3756,12 +5087,17 @@ export type LocationCreateWithoutDispenseRecordsInput = {
   tenant: Prisma.TenantCreateNestedOneWithoutLocationsInput
   parentLocation?: Prisma.LocationCreateNestedOneWithoutChildLocationsInput
   childLocations?: Prisma.LocationCreateNestedManyWithoutParentLocationInput
+  memberCreatedBy: Prisma.MembershipCreateNestedOneWithoutCreatedLocationInput
+  membershipRoles?: Prisma.MembershipRoleCreateNestedManyWithoutLocationInput
+  membershipInviteRoles?: Prisma.MembershipInviteRoleCreateNestedManyWithoutLocationInput
+  sessions?: Prisma.SessionCreateNestedManyWithoutLocationInput
   departments?: Prisma.DepartmentCreateNestedManyWithoutLocationInput
   staffProfiles?: Prisma.StaffProfileCreateNestedManyWithoutLocationInput
   staffAssignments?: Prisma.StaffAssignmentCreateNestedManyWithoutLocationInput
-  userRoleScopes?: Prisma.UserRoleCreateNestedManyWithoutLocationInput
-  primaryUsers?: Prisma.UserCreateNestedManyWithoutPrimaryLocationInput
   wards?: Prisma.WardCreateNestedManyWithoutLocationInput
+  primaryUsers?: Prisma.UserCreateNestedManyWithoutPrimaryLocationInput
+  primaryMemberships?: Prisma.MembershipCreateNestedManyWithoutPrimaryLocationInput
+  primaryInvites?: Prisma.MembershipInviteCreateNestedManyWithoutPrimaryLocationInput
   appointments?: Prisma.AppointmentCreateNestedManyWithoutLocationInput
   encounters?: Prisma.EncounterCreateNestedManyWithoutLocationInput
   labOrders?: Prisma.LabOrderCreateNestedManyWithoutLocationInput
@@ -3789,18 +5125,23 @@ export type LocationUncheckedCreateWithoutDispenseRecordsInput = {
   timezone?: string
   latitude?: number | null
   longitude?: number | null
+  memberCreatedById: string
   phone?: string | null
   email?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
   childLocations?: Prisma.LocationUncheckedCreateNestedManyWithoutParentLocationInput
+  membershipRoles?: Prisma.MembershipRoleUncheckedCreateNestedManyWithoutLocationInput
+  membershipInviteRoles?: Prisma.MembershipInviteRoleUncheckedCreateNestedManyWithoutLocationInput
+  sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutLocationInput
   departments?: Prisma.DepartmentUncheckedCreateNestedManyWithoutLocationInput
   staffProfiles?: Prisma.StaffProfileUncheckedCreateNestedManyWithoutLocationInput
   staffAssignments?: Prisma.StaffAssignmentUncheckedCreateNestedManyWithoutLocationInput
-  userRoleScopes?: Prisma.UserRoleUncheckedCreateNestedManyWithoutLocationInput
-  primaryUsers?: Prisma.UserUncheckedCreateNestedManyWithoutPrimaryLocationInput
   wards?: Prisma.WardUncheckedCreateNestedManyWithoutLocationInput
+  primaryUsers?: Prisma.UserUncheckedCreateNestedManyWithoutPrimaryLocationInput
+  primaryMemberships?: Prisma.MembershipUncheckedCreateNestedManyWithoutPrimaryLocationInput
+  primaryInvites?: Prisma.MembershipInviteUncheckedCreateNestedManyWithoutPrimaryLocationInput
   appointments?: Prisma.AppointmentUncheckedCreateNestedManyWithoutLocationInput
   encounters?: Prisma.EncounterUncheckedCreateNestedManyWithoutLocationInput
   labOrders?: Prisma.LabOrderUncheckedCreateNestedManyWithoutLocationInput
@@ -3850,12 +5191,17 @@ export type LocationUpdateWithoutDispenseRecordsInput = {
   tenant?: Prisma.TenantUpdateOneRequiredWithoutLocationsNestedInput
   parentLocation?: Prisma.LocationUpdateOneWithoutChildLocationsNestedInput
   childLocations?: Prisma.LocationUpdateManyWithoutParentLocationNestedInput
+  memberCreatedBy?: Prisma.MembershipUpdateOneRequiredWithoutCreatedLocationNestedInput
+  membershipRoles?: Prisma.MembershipRoleUpdateManyWithoutLocationNestedInput
+  membershipInviteRoles?: Prisma.MembershipInviteRoleUpdateManyWithoutLocationNestedInput
+  sessions?: Prisma.SessionUpdateManyWithoutLocationNestedInput
   departments?: Prisma.DepartmentUpdateManyWithoutLocationNestedInput
   staffProfiles?: Prisma.StaffProfileUpdateManyWithoutLocationNestedInput
   staffAssignments?: Prisma.StaffAssignmentUpdateManyWithoutLocationNestedInput
-  userRoleScopes?: Prisma.UserRoleUpdateManyWithoutLocationNestedInput
-  primaryUsers?: Prisma.UserUpdateManyWithoutPrimaryLocationNestedInput
   wards?: Prisma.WardUpdateManyWithoutLocationNestedInput
+  primaryUsers?: Prisma.UserUpdateManyWithoutPrimaryLocationNestedInput
+  primaryMemberships?: Prisma.MembershipUpdateManyWithoutPrimaryLocationNestedInput
+  primaryInvites?: Prisma.MembershipInviteUpdateManyWithoutPrimaryLocationNestedInput
   appointments?: Prisma.AppointmentUpdateManyWithoutLocationNestedInput
   encounters?: Prisma.EncounterUpdateManyWithoutLocationNestedInput
   labOrders?: Prisma.LabOrderUpdateManyWithoutLocationNestedInput
@@ -3883,18 +5229,23 @@ export type LocationUncheckedUpdateWithoutDispenseRecordsInput = {
   timezone?: Prisma.StringFieldUpdateOperationsInput | string
   latitude?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   longitude?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  memberCreatedById?: Prisma.StringFieldUpdateOperationsInput | string
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   childLocations?: Prisma.LocationUncheckedUpdateManyWithoutParentLocationNestedInput
+  membershipRoles?: Prisma.MembershipRoleUncheckedUpdateManyWithoutLocationNestedInput
+  membershipInviteRoles?: Prisma.MembershipInviteRoleUncheckedUpdateManyWithoutLocationNestedInput
+  sessions?: Prisma.SessionUncheckedUpdateManyWithoutLocationNestedInput
   departments?: Prisma.DepartmentUncheckedUpdateManyWithoutLocationNestedInput
   staffProfiles?: Prisma.StaffProfileUncheckedUpdateManyWithoutLocationNestedInput
   staffAssignments?: Prisma.StaffAssignmentUncheckedUpdateManyWithoutLocationNestedInput
-  userRoleScopes?: Prisma.UserRoleUncheckedUpdateManyWithoutLocationNestedInput
-  primaryUsers?: Prisma.UserUncheckedUpdateManyWithoutPrimaryLocationNestedInput
   wards?: Prisma.WardUncheckedUpdateManyWithoutLocationNestedInput
+  primaryUsers?: Prisma.UserUncheckedUpdateManyWithoutPrimaryLocationNestedInput
+  primaryMemberships?: Prisma.MembershipUncheckedUpdateManyWithoutPrimaryLocationNestedInput
+  primaryInvites?: Prisma.MembershipInviteUncheckedUpdateManyWithoutPrimaryLocationNestedInput
   appointments?: Prisma.AppointmentUncheckedUpdateManyWithoutLocationNestedInput
   encounters?: Prisma.EncounterUncheckedUpdateManyWithoutLocationNestedInput
   labOrders?: Prisma.LabOrderUncheckedUpdateManyWithoutLocationNestedInput
@@ -3928,12 +5279,17 @@ export type LocationCreateWithoutRadiologyOrdersInput = {
   tenant: Prisma.TenantCreateNestedOneWithoutLocationsInput
   parentLocation?: Prisma.LocationCreateNestedOneWithoutChildLocationsInput
   childLocations?: Prisma.LocationCreateNestedManyWithoutParentLocationInput
+  memberCreatedBy: Prisma.MembershipCreateNestedOneWithoutCreatedLocationInput
+  membershipRoles?: Prisma.MembershipRoleCreateNestedManyWithoutLocationInput
+  membershipInviteRoles?: Prisma.MembershipInviteRoleCreateNestedManyWithoutLocationInput
+  sessions?: Prisma.SessionCreateNestedManyWithoutLocationInput
   departments?: Prisma.DepartmentCreateNestedManyWithoutLocationInput
   staffProfiles?: Prisma.StaffProfileCreateNestedManyWithoutLocationInput
   staffAssignments?: Prisma.StaffAssignmentCreateNestedManyWithoutLocationInput
-  userRoleScopes?: Prisma.UserRoleCreateNestedManyWithoutLocationInput
-  primaryUsers?: Prisma.UserCreateNestedManyWithoutPrimaryLocationInput
   wards?: Prisma.WardCreateNestedManyWithoutLocationInput
+  primaryUsers?: Prisma.UserCreateNestedManyWithoutPrimaryLocationInput
+  primaryMemberships?: Prisma.MembershipCreateNestedManyWithoutPrimaryLocationInput
+  primaryInvites?: Prisma.MembershipInviteCreateNestedManyWithoutPrimaryLocationInput
   appointments?: Prisma.AppointmentCreateNestedManyWithoutLocationInput
   encounters?: Prisma.EncounterCreateNestedManyWithoutLocationInput
   labOrders?: Prisma.LabOrderCreateNestedManyWithoutLocationInput
@@ -3961,18 +5317,23 @@ export type LocationUncheckedCreateWithoutRadiologyOrdersInput = {
   timezone?: string
   latitude?: number | null
   longitude?: number | null
+  memberCreatedById: string
   phone?: string | null
   email?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
   childLocations?: Prisma.LocationUncheckedCreateNestedManyWithoutParentLocationInput
+  membershipRoles?: Prisma.MembershipRoleUncheckedCreateNestedManyWithoutLocationInput
+  membershipInviteRoles?: Prisma.MembershipInviteRoleUncheckedCreateNestedManyWithoutLocationInput
+  sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutLocationInput
   departments?: Prisma.DepartmentUncheckedCreateNestedManyWithoutLocationInput
   staffProfiles?: Prisma.StaffProfileUncheckedCreateNestedManyWithoutLocationInput
   staffAssignments?: Prisma.StaffAssignmentUncheckedCreateNestedManyWithoutLocationInput
-  userRoleScopes?: Prisma.UserRoleUncheckedCreateNestedManyWithoutLocationInput
-  primaryUsers?: Prisma.UserUncheckedCreateNestedManyWithoutPrimaryLocationInput
   wards?: Prisma.WardUncheckedCreateNestedManyWithoutLocationInput
+  primaryUsers?: Prisma.UserUncheckedCreateNestedManyWithoutPrimaryLocationInput
+  primaryMemberships?: Prisma.MembershipUncheckedCreateNestedManyWithoutPrimaryLocationInput
+  primaryInvites?: Prisma.MembershipInviteUncheckedCreateNestedManyWithoutPrimaryLocationInput
   appointments?: Prisma.AppointmentUncheckedCreateNestedManyWithoutLocationInput
   encounters?: Prisma.EncounterUncheckedCreateNestedManyWithoutLocationInput
   labOrders?: Prisma.LabOrderUncheckedCreateNestedManyWithoutLocationInput
@@ -4022,12 +5383,17 @@ export type LocationUpdateWithoutRadiologyOrdersInput = {
   tenant?: Prisma.TenantUpdateOneRequiredWithoutLocationsNestedInput
   parentLocation?: Prisma.LocationUpdateOneWithoutChildLocationsNestedInput
   childLocations?: Prisma.LocationUpdateManyWithoutParentLocationNestedInput
+  memberCreatedBy?: Prisma.MembershipUpdateOneRequiredWithoutCreatedLocationNestedInput
+  membershipRoles?: Prisma.MembershipRoleUpdateManyWithoutLocationNestedInput
+  membershipInviteRoles?: Prisma.MembershipInviteRoleUpdateManyWithoutLocationNestedInput
+  sessions?: Prisma.SessionUpdateManyWithoutLocationNestedInput
   departments?: Prisma.DepartmentUpdateManyWithoutLocationNestedInput
   staffProfiles?: Prisma.StaffProfileUpdateManyWithoutLocationNestedInput
   staffAssignments?: Prisma.StaffAssignmentUpdateManyWithoutLocationNestedInput
-  userRoleScopes?: Prisma.UserRoleUpdateManyWithoutLocationNestedInput
-  primaryUsers?: Prisma.UserUpdateManyWithoutPrimaryLocationNestedInput
   wards?: Prisma.WardUpdateManyWithoutLocationNestedInput
+  primaryUsers?: Prisma.UserUpdateManyWithoutPrimaryLocationNestedInput
+  primaryMemberships?: Prisma.MembershipUpdateManyWithoutPrimaryLocationNestedInput
+  primaryInvites?: Prisma.MembershipInviteUpdateManyWithoutPrimaryLocationNestedInput
   appointments?: Prisma.AppointmentUpdateManyWithoutLocationNestedInput
   encounters?: Prisma.EncounterUpdateManyWithoutLocationNestedInput
   labOrders?: Prisma.LabOrderUpdateManyWithoutLocationNestedInput
@@ -4055,18 +5421,23 @@ export type LocationUncheckedUpdateWithoutRadiologyOrdersInput = {
   timezone?: Prisma.StringFieldUpdateOperationsInput | string
   latitude?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   longitude?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  memberCreatedById?: Prisma.StringFieldUpdateOperationsInput | string
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   childLocations?: Prisma.LocationUncheckedUpdateManyWithoutParentLocationNestedInput
+  membershipRoles?: Prisma.MembershipRoleUncheckedUpdateManyWithoutLocationNestedInput
+  membershipInviteRoles?: Prisma.MembershipInviteRoleUncheckedUpdateManyWithoutLocationNestedInput
+  sessions?: Prisma.SessionUncheckedUpdateManyWithoutLocationNestedInput
   departments?: Prisma.DepartmentUncheckedUpdateManyWithoutLocationNestedInput
   staffProfiles?: Prisma.StaffProfileUncheckedUpdateManyWithoutLocationNestedInput
   staffAssignments?: Prisma.StaffAssignmentUncheckedUpdateManyWithoutLocationNestedInput
-  userRoleScopes?: Prisma.UserRoleUncheckedUpdateManyWithoutLocationNestedInput
-  primaryUsers?: Prisma.UserUncheckedUpdateManyWithoutPrimaryLocationNestedInput
   wards?: Prisma.WardUncheckedUpdateManyWithoutLocationNestedInput
+  primaryUsers?: Prisma.UserUncheckedUpdateManyWithoutPrimaryLocationNestedInput
+  primaryMemberships?: Prisma.MembershipUncheckedUpdateManyWithoutPrimaryLocationNestedInput
+  primaryInvites?: Prisma.MembershipInviteUncheckedUpdateManyWithoutPrimaryLocationNestedInput
   appointments?: Prisma.AppointmentUncheckedUpdateManyWithoutLocationNestedInput
   encounters?: Prisma.EncounterUncheckedUpdateManyWithoutLocationNestedInput
   labOrders?: Prisma.LabOrderUncheckedUpdateManyWithoutLocationNestedInput
@@ -4099,12 +5470,17 @@ export type LocationCreateWithoutTenantInput = {
   deletedAt?: Date | string | null
   parentLocation?: Prisma.LocationCreateNestedOneWithoutChildLocationsInput
   childLocations?: Prisma.LocationCreateNestedManyWithoutParentLocationInput
+  memberCreatedBy: Prisma.MembershipCreateNestedOneWithoutCreatedLocationInput
+  membershipRoles?: Prisma.MembershipRoleCreateNestedManyWithoutLocationInput
+  membershipInviteRoles?: Prisma.MembershipInviteRoleCreateNestedManyWithoutLocationInput
+  sessions?: Prisma.SessionCreateNestedManyWithoutLocationInput
   departments?: Prisma.DepartmentCreateNestedManyWithoutLocationInput
   staffProfiles?: Prisma.StaffProfileCreateNestedManyWithoutLocationInput
   staffAssignments?: Prisma.StaffAssignmentCreateNestedManyWithoutLocationInput
-  userRoleScopes?: Prisma.UserRoleCreateNestedManyWithoutLocationInput
-  primaryUsers?: Prisma.UserCreateNestedManyWithoutPrimaryLocationInput
   wards?: Prisma.WardCreateNestedManyWithoutLocationInput
+  primaryUsers?: Prisma.UserCreateNestedManyWithoutPrimaryLocationInput
+  primaryMemberships?: Prisma.MembershipCreateNestedManyWithoutPrimaryLocationInput
+  primaryInvites?: Prisma.MembershipInviteCreateNestedManyWithoutPrimaryLocationInput
   appointments?: Prisma.AppointmentCreateNestedManyWithoutLocationInput
   encounters?: Prisma.EncounterCreateNestedManyWithoutLocationInput
   labOrders?: Prisma.LabOrderCreateNestedManyWithoutLocationInput
@@ -4132,18 +5508,23 @@ export type LocationUncheckedCreateWithoutTenantInput = {
   timezone?: string
   latitude?: number | null
   longitude?: number | null
+  memberCreatedById: string
   phone?: string | null
   email?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
   childLocations?: Prisma.LocationUncheckedCreateNestedManyWithoutParentLocationInput
+  membershipRoles?: Prisma.MembershipRoleUncheckedCreateNestedManyWithoutLocationInput
+  membershipInviteRoles?: Prisma.MembershipInviteRoleUncheckedCreateNestedManyWithoutLocationInput
+  sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutLocationInput
   departments?: Prisma.DepartmentUncheckedCreateNestedManyWithoutLocationInput
   staffProfiles?: Prisma.StaffProfileUncheckedCreateNestedManyWithoutLocationInput
   staffAssignments?: Prisma.StaffAssignmentUncheckedCreateNestedManyWithoutLocationInput
-  userRoleScopes?: Prisma.UserRoleUncheckedCreateNestedManyWithoutLocationInput
-  primaryUsers?: Prisma.UserUncheckedCreateNestedManyWithoutPrimaryLocationInput
   wards?: Prisma.WardUncheckedCreateNestedManyWithoutLocationInput
+  primaryUsers?: Prisma.UserUncheckedCreateNestedManyWithoutPrimaryLocationInput
+  primaryMemberships?: Prisma.MembershipUncheckedCreateNestedManyWithoutPrimaryLocationInput
+  primaryInvites?: Prisma.MembershipInviteUncheckedCreateNestedManyWithoutPrimaryLocationInput
   appointments?: Prisma.AppointmentUncheckedCreateNestedManyWithoutLocationInput
   encounters?: Prisma.EncounterUncheckedCreateNestedManyWithoutLocationInput
   labOrders?: Prisma.LabOrderUncheckedCreateNestedManyWithoutLocationInput
@@ -4181,6 +5562,142 @@ export type LocationUpdateManyWithWhereWithoutTenantInput = {
   data: Prisma.XOR<Prisma.LocationUpdateManyMutationInput, Prisma.LocationUncheckedUpdateManyWithoutTenantInput>
 }
 
+export type LocationCreateManyMemberCreatedByInput = {
+  id?: string
+  tenantId: string
+  parentLocationId?: string | null
+  code: string
+  name: string
+  type: $Enums.LocationType
+  isOperational?: boolean
+  country: string
+  stateProvince?: string | null
+  city?: string | null
+  addressLine1?: string | null
+  addressLine2?: string | null
+  postalCode?: string | null
+  timezone?: string
+  latitude?: number | null
+  longitude?: number | null
+  phone?: string | null
+  email?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  deletedAt?: Date | string | null
+}
+
+export type LocationUpdateWithoutMemberCreatedByInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  code?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  type?: Prisma.EnumLocationTypeFieldUpdateOperationsInput | $Enums.LocationType
+  isOperational?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  country?: Prisma.StringFieldUpdateOperationsInput | string
+  stateProvince?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  addressLine1?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  addressLine2?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  postalCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  timezone?: Prisma.StringFieldUpdateOperationsInput | string
+  latitude?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  longitude?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  tenant?: Prisma.TenantUpdateOneRequiredWithoutLocationsNestedInput
+  parentLocation?: Prisma.LocationUpdateOneWithoutChildLocationsNestedInput
+  childLocations?: Prisma.LocationUpdateManyWithoutParentLocationNestedInput
+  membershipRoles?: Prisma.MembershipRoleUpdateManyWithoutLocationNestedInput
+  membershipInviteRoles?: Prisma.MembershipInviteRoleUpdateManyWithoutLocationNestedInput
+  sessions?: Prisma.SessionUpdateManyWithoutLocationNestedInput
+  departments?: Prisma.DepartmentUpdateManyWithoutLocationNestedInput
+  staffProfiles?: Prisma.StaffProfileUpdateManyWithoutLocationNestedInput
+  staffAssignments?: Prisma.StaffAssignmentUpdateManyWithoutLocationNestedInput
+  wards?: Prisma.WardUpdateManyWithoutLocationNestedInput
+  primaryUsers?: Prisma.UserUpdateManyWithoutPrimaryLocationNestedInput
+  primaryMemberships?: Prisma.MembershipUpdateManyWithoutPrimaryLocationNestedInput
+  primaryInvites?: Prisma.MembershipInviteUpdateManyWithoutPrimaryLocationNestedInput
+  appointments?: Prisma.AppointmentUpdateManyWithoutLocationNestedInput
+  encounters?: Prisma.EncounterUpdateManyWithoutLocationNestedInput
+  labOrders?: Prisma.LabOrderUpdateManyWithoutLocationNestedInput
+  radiologyOrders?: Prisma.RadiologyOrderUpdateManyWithoutLocationNestedInput
+  dispenseRecords?: Prisma.DispenseRecordUpdateManyWithoutLocationNestedInput
+  invoices?: Prisma.InvoiceUpdateManyWithoutLocationNestedInput
+  payments?: Prisma.PaymentUpdateManyWithoutLocationNestedInput
+  inventoryItems?: Prisma.InventoryItemUpdateManyWithoutLocationNestedInput
+  stockMovements?: Prisma.StockMovementUpdateManyWithoutLocationNestedInput
+}
+
+export type LocationUncheckedUpdateWithoutMemberCreatedByInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  tenantId?: Prisma.StringFieldUpdateOperationsInput | string
+  parentLocationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  code?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  type?: Prisma.EnumLocationTypeFieldUpdateOperationsInput | $Enums.LocationType
+  isOperational?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  country?: Prisma.StringFieldUpdateOperationsInput | string
+  stateProvince?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  addressLine1?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  addressLine2?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  postalCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  timezone?: Prisma.StringFieldUpdateOperationsInput | string
+  latitude?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  longitude?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  childLocations?: Prisma.LocationUncheckedUpdateManyWithoutParentLocationNestedInput
+  membershipRoles?: Prisma.MembershipRoleUncheckedUpdateManyWithoutLocationNestedInput
+  membershipInviteRoles?: Prisma.MembershipInviteRoleUncheckedUpdateManyWithoutLocationNestedInput
+  sessions?: Prisma.SessionUncheckedUpdateManyWithoutLocationNestedInput
+  departments?: Prisma.DepartmentUncheckedUpdateManyWithoutLocationNestedInput
+  staffProfiles?: Prisma.StaffProfileUncheckedUpdateManyWithoutLocationNestedInput
+  staffAssignments?: Prisma.StaffAssignmentUncheckedUpdateManyWithoutLocationNestedInput
+  wards?: Prisma.WardUncheckedUpdateManyWithoutLocationNestedInput
+  primaryUsers?: Prisma.UserUncheckedUpdateManyWithoutPrimaryLocationNestedInput
+  primaryMemberships?: Prisma.MembershipUncheckedUpdateManyWithoutPrimaryLocationNestedInput
+  primaryInvites?: Prisma.MembershipInviteUncheckedUpdateManyWithoutPrimaryLocationNestedInput
+  appointments?: Prisma.AppointmentUncheckedUpdateManyWithoutLocationNestedInput
+  encounters?: Prisma.EncounterUncheckedUpdateManyWithoutLocationNestedInput
+  labOrders?: Prisma.LabOrderUncheckedUpdateManyWithoutLocationNestedInput
+  radiologyOrders?: Prisma.RadiologyOrderUncheckedUpdateManyWithoutLocationNestedInput
+  dispenseRecords?: Prisma.DispenseRecordUncheckedUpdateManyWithoutLocationNestedInput
+  invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutLocationNestedInput
+  payments?: Prisma.PaymentUncheckedUpdateManyWithoutLocationNestedInput
+  inventoryItems?: Prisma.InventoryItemUncheckedUpdateManyWithoutLocationNestedInput
+  stockMovements?: Prisma.StockMovementUncheckedUpdateManyWithoutLocationNestedInput
+}
+
+export type LocationUncheckedUpdateManyWithoutMemberCreatedByInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  tenantId?: Prisma.StringFieldUpdateOperationsInput | string
+  parentLocationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  code?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  type?: Prisma.EnumLocationTypeFieldUpdateOperationsInput | $Enums.LocationType
+  isOperational?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  country?: Prisma.StringFieldUpdateOperationsInput | string
+  stateProvince?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  addressLine1?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  addressLine2?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  postalCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  timezone?: Prisma.StringFieldUpdateOperationsInput | string
+  latitude?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  longitude?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+}
+
 export type LocationCreateManyParentLocationInput = {
   id?: string
   tenantId: string
@@ -4197,6 +5714,7 @@ export type LocationCreateManyParentLocationInput = {
   timezone?: string
   latitude?: number | null
   longitude?: number | null
+  memberCreatedById: string
   phone?: string | null
   email?: string | null
   createdAt?: Date | string
@@ -4226,12 +5744,17 @@ export type LocationUpdateWithoutParentLocationInput = {
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   tenant?: Prisma.TenantUpdateOneRequiredWithoutLocationsNestedInput
   childLocations?: Prisma.LocationUpdateManyWithoutParentLocationNestedInput
+  memberCreatedBy?: Prisma.MembershipUpdateOneRequiredWithoutCreatedLocationNestedInput
+  membershipRoles?: Prisma.MembershipRoleUpdateManyWithoutLocationNestedInput
+  membershipInviteRoles?: Prisma.MembershipInviteRoleUpdateManyWithoutLocationNestedInput
+  sessions?: Prisma.SessionUpdateManyWithoutLocationNestedInput
   departments?: Prisma.DepartmentUpdateManyWithoutLocationNestedInput
   staffProfiles?: Prisma.StaffProfileUpdateManyWithoutLocationNestedInput
   staffAssignments?: Prisma.StaffAssignmentUpdateManyWithoutLocationNestedInput
-  userRoleScopes?: Prisma.UserRoleUpdateManyWithoutLocationNestedInput
-  primaryUsers?: Prisma.UserUpdateManyWithoutPrimaryLocationNestedInput
   wards?: Prisma.WardUpdateManyWithoutLocationNestedInput
+  primaryUsers?: Prisma.UserUpdateManyWithoutPrimaryLocationNestedInput
+  primaryMemberships?: Prisma.MembershipUpdateManyWithoutPrimaryLocationNestedInput
+  primaryInvites?: Prisma.MembershipInviteUpdateManyWithoutPrimaryLocationNestedInput
   appointments?: Prisma.AppointmentUpdateManyWithoutLocationNestedInput
   encounters?: Prisma.EncounterUpdateManyWithoutLocationNestedInput
   labOrders?: Prisma.LabOrderUpdateManyWithoutLocationNestedInput
@@ -4259,18 +5782,23 @@ export type LocationUncheckedUpdateWithoutParentLocationInput = {
   timezone?: Prisma.StringFieldUpdateOperationsInput | string
   latitude?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   longitude?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  memberCreatedById?: Prisma.StringFieldUpdateOperationsInput | string
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   childLocations?: Prisma.LocationUncheckedUpdateManyWithoutParentLocationNestedInput
+  membershipRoles?: Prisma.MembershipRoleUncheckedUpdateManyWithoutLocationNestedInput
+  membershipInviteRoles?: Prisma.MembershipInviteRoleUncheckedUpdateManyWithoutLocationNestedInput
+  sessions?: Prisma.SessionUncheckedUpdateManyWithoutLocationNestedInput
   departments?: Prisma.DepartmentUncheckedUpdateManyWithoutLocationNestedInput
   staffProfiles?: Prisma.StaffProfileUncheckedUpdateManyWithoutLocationNestedInput
   staffAssignments?: Prisma.StaffAssignmentUncheckedUpdateManyWithoutLocationNestedInput
-  userRoleScopes?: Prisma.UserRoleUncheckedUpdateManyWithoutLocationNestedInput
-  primaryUsers?: Prisma.UserUncheckedUpdateManyWithoutPrimaryLocationNestedInput
   wards?: Prisma.WardUncheckedUpdateManyWithoutLocationNestedInput
+  primaryUsers?: Prisma.UserUncheckedUpdateManyWithoutPrimaryLocationNestedInput
+  primaryMemberships?: Prisma.MembershipUncheckedUpdateManyWithoutPrimaryLocationNestedInput
+  primaryInvites?: Prisma.MembershipInviteUncheckedUpdateManyWithoutPrimaryLocationNestedInput
   appointments?: Prisma.AppointmentUncheckedUpdateManyWithoutLocationNestedInput
   encounters?: Prisma.EncounterUncheckedUpdateManyWithoutLocationNestedInput
   labOrders?: Prisma.LabOrderUncheckedUpdateManyWithoutLocationNestedInput
@@ -4298,6 +5826,7 @@ export type LocationUncheckedUpdateManyWithoutParentLocationInput = {
   timezone?: Prisma.StringFieldUpdateOperationsInput | string
   latitude?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   longitude?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  memberCreatedById?: Prisma.StringFieldUpdateOperationsInput | string
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -4321,6 +5850,7 @@ export type LocationCreateManyTenantInput = {
   timezone?: string
   latitude?: number | null
   longitude?: number | null
+  memberCreatedById: string
   phone?: string | null
   email?: string | null
   createdAt?: Date | string
@@ -4350,12 +5880,17 @@ export type LocationUpdateWithoutTenantInput = {
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   parentLocation?: Prisma.LocationUpdateOneWithoutChildLocationsNestedInput
   childLocations?: Prisma.LocationUpdateManyWithoutParentLocationNestedInput
+  memberCreatedBy?: Prisma.MembershipUpdateOneRequiredWithoutCreatedLocationNestedInput
+  membershipRoles?: Prisma.MembershipRoleUpdateManyWithoutLocationNestedInput
+  membershipInviteRoles?: Prisma.MembershipInviteRoleUpdateManyWithoutLocationNestedInput
+  sessions?: Prisma.SessionUpdateManyWithoutLocationNestedInput
   departments?: Prisma.DepartmentUpdateManyWithoutLocationNestedInput
   staffProfiles?: Prisma.StaffProfileUpdateManyWithoutLocationNestedInput
   staffAssignments?: Prisma.StaffAssignmentUpdateManyWithoutLocationNestedInput
-  userRoleScopes?: Prisma.UserRoleUpdateManyWithoutLocationNestedInput
-  primaryUsers?: Prisma.UserUpdateManyWithoutPrimaryLocationNestedInput
   wards?: Prisma.WardUpdateManyWithoutLocationNestedInput
+  primaryUsers?: Prisma.UserUpdateManyWithoutPrimaryLocationNestedInput
+  primaryMemberships?: Prisma.MembershipUpdateManyWithoutPrimaryLocationNestedInput
+  primaryInvites?: Prisma.MembershipInviteUpdateManyWithoutPrimaryLocationNestedInput
   appointments?: Prisma.AppointmentUpdateManyWithoutLocationNestedInput
   encounters?: Prisma.EncounterUpdateManyWithoutLocationNestedInput
   labOrders?: Prisma.LabOrderUpdateManyWithoutLocationNestedInput
@@ -4383,18 +5918,23 @@ export type LocationUncheckedUpdateWithoutTenantInput = {
   timezone?: Prisma.StringFieldUpdateOperationsInput | string
   latitude?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   longitude?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  memberCreatedById?: Prisma.StringFieldUpdateOperationsInput | string
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   childLocations?: Prisma.LocationUncheckedUpdateManyWithoutParentLocationNestedInput
+  membershipRoles?: Prisma.MembershipRoleUncheckedUpdateManyWithoutLocationNestedInput
+  membershipInviteRoles?: Prisma.MembershipInviteRoleUncheckedUpdateManyWithoutLocationNestedInput
+  sessions?: Prisma.SessionUncheckedUpdateManyWithoutLocationNestedInput
   departments?: Prisma.DepartmentUncheckedUpdateManyWithoutLocationNestedInput
   staffProfiles?: Prisma.StaffProfileUncheckedUpdateManyWithoutLocationNestedInput
   staffAssignments?: Prisma.StaffAssignmentUncheckedUpdateManyWithoutLocationNestedInput
-  userRoleScopes?: Prisma.UserRoleUncheckedUpdateManyWithoutLocationNestedInput
-  primaryUsers?: Prisma.UserUncheckedUpdateManyWithoutPrimaryLocationNestedInput
   wards?: Prisma.WardUncheckedUpdateManyWithoutLocationNestedInput
+  primaryUsers?: Prisma.UserUncheckedUpdateManyWithoutPrimaryLocationNestedInput
+  primaryMemberships?: Prisma.MembershipUncheckedUpdateManyWithoutPrimaryLocationNestedInput
+  primaryInvites?: Prisma.MembershipInviteUncheckedUpdateManyWithoutPrimaryLocationNestedInput
   appointments?: Prisma.AppointmentUncheckedUpdateManyWithoutLocationNestedInput
   encounters?: Prisma.EncounterUncheckedUpdateManyWithoutLocationNestedInput
   labOrders?: Prisma.LabOrderUncheckedUpdateManyWithoutLocationNestedInput
@@ -4422,6 +5962,7 @@ export type LocationUncheckedUpdateManyWithoutTenantInput = {
   timezone?: Prisma.StringFieldUpdateOperationsInput | string
   latitude?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   longitude?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  memberCreatedById?: Prisma.StringFieldUpdateOperationsInput | string
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -4436,12 +5977,16 @@ export type LocationUncheckedUpdateManyWithoutTenantInput = {
 
 export type LocationCountOutputType = {
   childLocations: number
+  membershipRoles: number
+  membershipInviteRoles: number
+  sessions: number
   departments: number
   staffProfiles: number
   staffAssignments: number
-  userRoleScopes: number
-  primaryUsers: number
   wards: number
+  primaryUsers: number
+  primaryMemberships: number
+  primaryInvites: number
   appointments: number
   encounters: number
   labOrders: number
@@ -4455,12 +6000,16 @@ export type LocationCountOutputType = {
 
 export type LocationCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   childLocations?: boolean | LocationCountOutputTypeCountChildLocationsArgs
+  membershipRoles?: boolean | LocationCountOutputTypeCountMembershipRolesArgs
+  membershipInviteRoles?: boolean | LocationCountOutputTypeCountMembershipInviteRolesArgs
+  sessions?: boolean | LocationCountOutputTypeCountSessionsArgs
   departments?: boolean | LocationCountOutputTypeCountDepartmentsArgs
   staffProfiles?: boolean | LocationCountOutputTypeCountStaffProfilesArgs
   staffAssignments?: boolean | LocationCountOutputTypeCountStaffAssignmentsArgs
-  userRoleScopes?: boolean | LocationCountOutputTypeCountUserRoleScopesArgs
-  primaryUsers?: boolean | LocationCountOutputTypeCountPrimaryUsersArgs
   wards?: boolean | LocationCountOutputTypeCountWardsArgs
+  primaryUsers?: boolean | LocationCountOutputTypeCountPrimaryUsersArgs
+  primaryMemberships?: boolean | LocationCountOutputTypeCountPrimaryMembershipsArgs
+  primaryInvites?: boolean | LocationCountOutputTypeCountPrimaryInvitesArgs
   appointments?: boolean | LocationCountOutputTypeCountAppointmentsArgs
   encounters?: boolean | LocationCountOutputTypeCountEncountersArgs
   labOrders?: boolean | LocationCountOutputTypeCountLabOrdersArgs
@@ -4492,6 +6041,27 @@ export type LocationCountOutputTypeCountChildLocationsArgs<ExtArgs extends runti
 /**
  * LocationCountOutputType without action
  */
+export type LocationCountOutputTypeCountMembershipRolesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.MembershipRoleWhereInput
+}
+
+/**
+ * LocationCountOutputType without action
+ */
+export type LocationCountOutputTypeCountMembershipInviteRolesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.MembershipInviteRoleWhereInput
+}
+
+/**
+ * LocationCountOutputType without action
+ */
+export type LocationCountOutputTypeCountSessionsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.SessionWhereInput
+}
+
+/**
+ * LocationCountOutputType without action
+ */
 export type LocationCountOutputTypeCountDepartmentsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   where?: Prisma.DepartmentWhereInput
 }
@@ -4513,8 +6083,8 @@ export type LocationCountOutputTypeCountStaffAssignmentsArgs<ExtArgs extends run
 /**
  * LocationCountOutputType without action
  */
-export type LocationCountOutputTypeCountUserRoleScopesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  where?: Prisma.UserRoleWhereInput
+export type LocationCountOutputTypeCountWardsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.WardWhereInput
 }
 
 /**
@@ -4527,8 +6097,15 @@ export type LocationCountOutputTypeCountPrimaryUsersArgs<ExtArgs extends runtime
 /**
  * LocationCountOutputType without action
  */
-export type LocationCountOutputTypeCountWardsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  where?: Prisma.WardWhereInput
+export type LocationCountOutputTypeCountPrimaryMembershipsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.MembershipWhereInput
+}
+
+/**
+ * LocationCountOutputType without action
+ */
+export type LocationCountOutputTypeCountPrimaryInvitesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.MembershipInviteWhereInput
 }
 
 /**
@@ -4612,6 +6189,7 @@ export type LocationSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs
   timezone?: boolean
   latitude?: boolean
   longitude?: boolean
+  memberCreatedById?: boolean
   phone?: boolean
   email?: boolean
   createdAt?: boolean
@@ -4620,12 +6198,17 @@ export type LocationSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs
   tenant?: boolean | Prisma.TenantDefaultArgs<ExtArgs>
   parentLocation?: boolean | Prisma.Location$parentLocationArgs<ExtArgs>
   childLocations?: boolean | Prisma.Location$childLocationsArgs<ExtArgs>
+  memberCreatedBy?: boolean | Prisma.MembershipDefaultArgs<ExtArgs>
+  membershipRoles?: boolean | Prisma.Location$membershipRolesArgs<ExtArgs>
+  membershipInviteRoles?: boolean | Prisma.Location$membershipInviteRolesArgs<ExtArgs>
+  sessions?: boolean | Prisma.Location$sessionsArgs<ExtArgs>
   departments?: boolean | Prisma.Location$departmentsArgs<ExtArgs>
   staffProfiles?: boolean | Prisma.Location$staffProfilesArgs<ExtArgs>
   staffAssignments?: boolean | Prisma.Location$staffAssignmentsArgs<ExtArgs>
-  userRoleScopes?: boolean | Prisma.Location$userRoleScopesArgs<ExtArgs>
-  primaryUsers?: boolean | Prisma.Location$primaryUsersArgs<ExtArgs>
   wards?: boolean | Prisma.Location$wardsArgs<ExtArgs>
+  primaryUsers?: boolean | Prisma.Location$primaryUsersArgs<ExtArgs>
+  primaryMemberships?: boolean | Prisma.Location$primaryMembershipsArgs<ExtArgs>
+  primaryInvites?: boolean | Prisma.Location$primaryInvitesArgs<ExtArgs>
   appointments?: boolean | Prisma.Location$appointmentsArgs<ExtArgs>
   encounters?: boolean | Prisma.Location$encountersArgs<ExtArgs>
   labOrders?: boolean | Prisma.Location$labOrdersArgs<ExtArgs>
@@ -4657,6 +6240,7 @@ export type LocationSelectScalar = {
   timezone?: boolean
   latitude?: boolean
   longitude?: boolean
+  memberCreatedById?: boolean
   phone?: boolean
   email?: boolean
   createdAt?: boolean
@@ -4664,17 +6248,22 @@ export type LocationSelectScalar = {
   deletedAt?: boolean
 }
 
-export type LocationOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "tenantId" | "parentLocationId" | "code" | "name" | "type" | "isOperational" | "country" | "stateProvince" | "city" | "addressLine1" | "addressLine2" | "postalCode" | "timezone" | "latitude" | "longitude" | "phone" | "email" | "createdAt" | "updatedAt" | "deletedAt", ExtArgs["result"]["location"]>
+export type LocationOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "tenantId" | "parentLocationId" | "code" | "name" | "type" | "isOperational" | "country" | "stateProvince" | "city" | "addressLine1" | "addressLine2" | "postalCode" | "timezone" | "latitude" | "longitude" | "memberCreatedById" | "phone" | "email" | "createdAt" | "updatedAt" | "deletedAt", ExtArgs["result"]["location"]>
 export type LocationInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   tenant?: boolean | Prisma.TenantDefaultArgs<ExtArgs>
   parentLocation?: boolean | Prisma.Location$parentLocationArgs<ExtArgs>
   childLocations?: boolean | Prisma.Location$childLocationsArgs<ExtArgs>
+  memberCreatedBy?: boolean | Prisma.MembershipDefaultArgs<ExtArgs>
+  membershipRoles?: boolean | Prisma.Location$membershipRolesArgs<ExtArgs>
+  membershipInviteRoles?: boolean | Prisma.Location$membershipInviteRolesArgs<ExtArgs>
+  sessions?: boolean | Prisma.Location$sessionsArgs<ExtArgs>
   departments?: boolean | Prisma.Location$departmentsArgs<ExtArgs>
   staffProfiles?: boolean | Prisma.Location$staffProfilesArgs<ExtArgs>
   staffAssignments?: boolean | Prisma.Location$staffAssignmentsArgs<ExtArgs>
-  userRoleScopes?: boolean | Prisma.Location$userRoleScopesArgs<ExtArgs>
-  primaryUsers?: boolean | Prisma.Location$primaryUsersArgs<ExtArgs>
   wards?: boolean | Prisma.Location$wardsArgs<ExtArgs>
+  primaryUsers?: boolean | Prisma.Location$primaryUsersArgs<ExtArgs>
+  primaryMemberships?: boolean | Prisma.Location$primaryMembershipsArgs<ExtArgs>
+  primaryInvites?: boolean | Prisma.Location$primaryInvitesArgs<ExtArgs>
   appointments?: boolean | Prisma.Location$appointmentsArgs<ExtArgs>
   encounters?: boolean | Prisma.Location$encountersArgs<ExtArgs>
   labOrders?: boolean | Prisma.Location$labOrdersArgs<ExtArgs>
@@ -4693,12 +6282,17 @@ export type $LocationPayload<ExtArgs extends runtime.Types.Extensions.InternalAr
     tenant: Prisma.$TenantPayload<ExtArgs>
     parentLocation: Prisma.$LocationPayload<ExtArgs> | null
     childLocations: Prisma.$LocationPayload<ExtArgs>[]
+    memberCreatedBy: Prisma.$MembershipPayload<ExtArgs>
+    membershipRoles: Prisma.$MembershipRolePayload<ExtArgs>[]
+    membershipInviteRoles: Prisma.$MembershipInviteRolePayload<ExtArgs>[]
+    sessions: Prisma.$SessionPayload<ExtArgs>[]
     departments: Prisma.$DepartmentPayload<ExtArgs>[]
     staffProfiles: Prisma.$StaffProfilePayload<ExtArgs>[]
     staffAssignments: Prisma.$StaffAssignmentPayload<ExtArgs>[]
-    userRoleScopes: Prisma.$UserRolePayload<ExtArgs>[]
-    primaryUsers: Prisma.$UserPayload<ExtArgs>[]
     wards: Prisma.$WardPayload<ExtArgs>[]
+    primaryUsers: Prisma.$UserPayload<ExtArgs>[]
+    primaryMemberships: Prisma.$MembershipPayload<ExtArgs>[]
+    primaryInvites: Prisma.$MembershipInvitePayload<ExtArgs>[]
     appointments: Prisma.$AppointmentPayload<ExtArgs>[]
     encounters: Prisma.$EncounterPayload<ExtArgs>[]
     labOrders: Prisma.$LabOrderPayload<ExtArgs>[]
@@ -4726,6 +6320,7 @@ export type $LocationPayload<ExtArgs extends runtime.Types.Extensions.InternalAr
     timezone: string
     latitude: number | null
     longitude: number | null
+    memberCreatedById: string
     phone: string | null
     email: string | null
     createdAt: Date
@@ -5074,12 +6669,17 @@ export interface Prisma__LocationClient<T, Null = never, ExtArgs extends runtime
   tenant<T extends Prisma.TenantDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.TenantDefaultArgs<ExtArgs>>): Prisma.Prisma__TenantClient<runtime.Types.Result.GetResult<Prisma.$TenantPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   parentLocation<T extends Prisma.Location$parentLocationArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Location$parentLocationArgs<ExtArgs>>): Prisma.Prisma__LocationClient<runtime.Types.Result.GetResult<Prisma.$LocationPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   childLocations<T extends Prisma.Location$childLocationsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Location$childLocationsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$LocationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  memberCreatedBy<T extends Prisma.MembershipDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.MembershipDefaultArgs<ExtArgs>>): Prisma.Prisma__MembershipClient<runtime.Types.Result.GetResult<Prisma.$MembershipPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+  membershipRoles<T extends Prisma.Location$membershipRolesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Location$membershipRolesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$MembershipRolePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  membershipInviteRoles<T extends Prisma.Location$membershipInviteRolesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Location$membershipInviteRolesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$MembershipInviteRolePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  sessions<T extends Prisma.Location$sessionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Location$sessionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$SessionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   departments<T extends Prisma.Location$departmentsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Location$departmentsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$DepartmentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   staffProfiles<T extends Prisma.Location$staffProfilesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Location$staffProfilesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$StaffProfilePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   staffAssignments<T extends Prisma.Location$staffAssignmentsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Location$staffAssignmentsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$StaffAssignmentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
-  userRoleScopes<T extends Prisma.Location$userRoleScopesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Location$userRoleScopesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$UserRolePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
-  primaryUsers<T extends Prisma.Location$primaryUsersArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Location$primaryUsersArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   wards<T extends Prisma.Location$wardsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Location$wardsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$WardPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  primaryUsers<T extends Prisma.Location$primaryUsersArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Location$primaryUsersArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  primaryMemberships<T extends Prisma.Location$primaryMembershipsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Location$primaryMembershipsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$MembershipPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  primaryInvites<T extends Prisma.Location$primaryInvitesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Location$primaryInvitesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$MembershipInvitePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   appointments<T extends Prisma.Location$appointmentsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Location$appointmentsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AppointmentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   encounters<T extends Prisma.Location$encountersArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Location$encountersArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$EncounterPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   labOrders<T extends Prisma.Location$labOrdersArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Location$labOrdersArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$LabOrderPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
@@ -5134,6 +6734,7 @@ export interface LocationFieldRefs {
   readonly timezone: Prisma.FieldRef<"Location", 'String'>
   readonly latitude: Prisma.FieldRef<"Location", 'Float'>
   readonly longitude: Prisma.FieldRef<"Location", 'Float'>
+  readonly memberCreatedById: Prisma.FieldRef<"Location", 'String'>
   readonly phone: Prisma.FieldRef<"Location", 'String'>
   readonly email: Prisma.FieldRef<"Location", 'String'>
   readonly createdAt: Prisma.FieldRef<"Location", 'DateTime'>
@@ -5530,6 +7131,78 @@ export type Location$childLocationsArgs<ExtArgs extends runtime.Types.Extensions
 }
 
 /**
+ * Location.membershipRoles
+ */
+export type Location$membershipRolesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the MembershipRole
+   */
+  select?: Prisma.MembershipRoleSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the MembershipRole
+   */
+  omit?: Prisma.MembershipRoleOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.MembershipRoleInclude<ExtArgs> | null
+  where?: Prisma.MembershipRoleWhereInput
+  orderBy?: Prisma.MembershipRoleOrderByWithRelationInput | Prisma.MembershipRoleOrderByWithRelationInput[]
+  cursor?: Prisma.MembershipRoleWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.MembershipRoleScalarFieldEnum | Prisma.MembershipRoleScalarFieldEnum[]
+}
+
+/**
+ * Location.membershipInviteRoles
+ */
+export type Location$membershipInviteRolesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the MembershipInviteRole
+   */
+  select?: Prisma.MembershipInviteRoleSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the MembershipInviteRole
+   */
+  omit?: Prisma.MembershipInviteRoleOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.MembershipInviteRoleInclude<ExtArgs> | null
+  where?: Prisma.MembershipInviteRoleWhereInput
+  orderBy?: Prisma.MembershipInviteRoleOrderByWithRelationInput | Prisma.MembershipInviteRoleOrderByWithRelationInput[]
+  cursor?: Prisma.MembershipInviteRoleWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.MembershipInviteRoleScalarFieldEnum | Prisma.MembershipInviteRoleScalarFieldEnum[]
+}
+
+/**
+ * Location.sessions
+ */
+export type Location$sessionsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Session
+   */
+  select?: Prisma.SessionSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Session
+   */
+  omit?: Prisma.SessionOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.SessionInclude<ExtArgs> | null
+  where?: Prisma.SessionWhereInput
+  orderBy?: Prisma.SessionOrderByWithRelationInput | Prisma.SessionOrderByWithRelationInput[]
+  cursor?: Prisma.SessionWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.SessionScalarFieldEnum | Prisma.SessionScalarFieldEnum[]
+}
+
+/**
  * Location.departments
  */
 export type Location$departmentsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -5602,27 +7275,27 @@ export type Location$staffAssignmentsArgs<ExtArgs extends runtime.Types.Extensio
 }
 
 /**
- * Location.userRoleScopes
+ * Location.wards
  */
-export type Location$userRoleScopesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+export type Location$wardsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   /**
-   * Select specific fields to fetch from the UserRole
+   * Select specific fields to fetch from the Ward
    */
-  select?: Prisma.UserRoleSelect<ExtArgs> | null
+  select?: Prisma.WardSelect<ExtArgs> | null
   /**
-   * Omit specific fields from the UserRole
+   * Omit specific fields from the Ward
    */
-  omit?: Prisma.UserRoleOmit<ExtArgs> | null
+  omit?: Prisma.WardOmit<ExtArgs> | null
   /**
    * Choose, which related nodes to fetch as well
    */
-  include?: Prisma.UserRoleInclude<ExtArgs> | null
-  where?: Prisma.UserRoleWhereInput
-  orderBy?: Prisma.UserRoleOrderByWithRelationInput | Prisma.UserRoleOrderByWithRelationInput[]
-  cursor?: Prisma.UserRoleWhereUniqueInput
+  include?: Prisma.WardInclude<ExtArgs> | null
+  where?: Prisma.WardWhereInput
+  orderBy?: Prisma.WardOrderByWithRelationInput | Prisma.WardOrderByWithRelationInput[]
+  cursor?: Prisma.WardWhereUniqueInput
   take?: number
   skip?: number
-  distinct?: Prisma.UserRoleScalarFieldEnum | Prisma.UserRoleScalarFieldEnum[]
+  distinct?: Prisma.WardScalarFieldEnum | Prisma.WardScalarFieldEnum[]
 }
 
 /**
@@ -5650,27 +7323,51 @@ export type Location$primaryUsersArgs<ExtArgs extends runtime.Types.Extensions.I
 }
 
 /**
- * Location.wards
+ * Location.primaryMemberships
  */
-export type Location$wardsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+export type Location$primaryMembershipsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   /**
-   * Select specific fields to fetch from the Ward
+   * Select specific fields to fetch from the Membership
    */
-  select?: Prisma.WardSelect<ExtArgs> | null
+  select?: Prisma.MembershipSelect<ExtArgs> | null
   /**
-   * Omit specific fields from the Ward
+   * Omit specific fields from the Membership
    */
-  omit?: Prisma.WardOmit<ExtArgs> | null
+  omit?: Prisma.MembershipOmit<ExtArgs> | null
   /**
    * Choose, which related nodes to fetch as well
    */
-  include?: Prisma.WardInclude<ExtArgs> | null
-  where?: Prisma.WardWhereInput
-  orderBy?: Prisma.WardOrderByWithRelationInput | Prisma.WardOrderByWithRelationInput[]
-  cursor?: Prisma.WardWhereUniqueInput
+  include?: Prisma.MembershipInclude<ExtArgs> | null
+  where?: Prisma.MembershipWhereInput
+  orderBy?: Prisma.MembershipOrderByWithRelationInput | Prisma.MembershipOrderByWithRelationInput[]
+  cursor?: Prisma.MembershipWhereUniqueInput
   take?: number
   skip?: number
-  distinct?: Prisma.WardScalarFieldEnum | Prisma.WardScalarFieldEnum[]
+  distinct?: Prisma.MembershipScalarFieldEnum | Prisma.MembershipScalarFieldEnum[]
+}
+
+/**
+ * Location.primaryInvites
+ */
+export type Location$primaryInvitesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the MembershipInvite
+   */
+  select?: Prisma.MembershipInviteSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the MembershipInvite
+   */
+  omit?: Prisma.MembershipInviteOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.MembershipInviteInclude<ExtArgs> | null
+  where?: Prisma.MembershipInviteWhereInput
+  orderBy?: Prisma.MembershipInviteOrderByWithRelationInput | Prisma.MembershipInviteOrderByWithRelationInput[]
+  cursor?: Prisma.MembershipInviteWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.MembershipInviteScalarFieldEnum | Prisma.MembershipInviteScalarFieldEnum[]
 }
 
 /**

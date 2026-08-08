@@ -1,40 +1,34 @@
+
 model Role {
   id       String @id @default(uuid())
   tenantId String
-  tenant   Tenant @relation(fields: [tenantId], references: [id])
 
-  code        String
+  tenant Tenant @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+
+  // code is used for system roles (DOCTOR, NURSE, ADMIN, etc.).
+  // Tenant-created roles may leave this null.
+  // null values are excluded from the unique index in Postgres, so two
+  // tenant-created roles with code = null will not conflict.
+  code        String?
   name        String
   description String?
-  isSystem    Boolean @default(false)
 
-  users       UserRole[]
-  permissions RolePermission[]
+  isSystem    Boolean @default(false)
+  isEditable  Boolean @default(true)
+  isDeletable Boolean @default(true)
+
+  rolePermissions       RolePermission[]
+  membershipRoles       MembershipRole[]
+  membershipInviteRoles MembershipInviteRole[]
 
   createdAt DateTime  @default(now())
   updatedAt DateTime  @updatedAt
   deletedAt DateTime?
 
-  @@unique([tenantId, code])
+  @@unique([tenantId, name])
+  @@unique([tenantId, code])  // null-safe in Postgres; system role codes must be unique per tenant
+  @@index([tenantId])
   @@index([tenantId, isSystem])
 }
 
-/// A user's role, optionally scoped to a single location (e.g. "Nurse at
-/// Location A" vs "Nurse everywhere"). locationId = null means tenant-wide.
-model UserRole {
-  id         String  @id @default(uuid())
-  userId     String
-  roleId     String
-  locationId String?
 
-  user     User      @relation(fields: [userId], references: [id])
-  role     Role      @relation(fields: [roleId], references: [id])
-  location Location? @relation(fields: [locationId], references: [id])
-
-  createdAt DateTime @default(now())
-
-  @@unique([userId, roleId, locationId])
-  @@index([userId])
-  @@index([roleId])
-  @@index([locationId])
-}

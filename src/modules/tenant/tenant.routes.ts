@@ -2,10 +2,20 @@ import { Identifier } from "./../../../node_modules/acorn/dist/acorn.d";
 import { Router, Request, Response, NextFunction } from "express";
 import { PrismaTenantRepository } from "./infrastructure/prismaTenant.repository";
 import { SignupTenantUseCase } from "./application/signupTenant.usecase";
-import { passwordHasher, registerUserUseCase } from "../auth";
+import {
+  clonseSystemService,
+  passwordHasher,
+  registerUserUseCase,
+} from "../auth";
 import { GetTenantUseCase } from "./application/getTenant.usecase";
 import { successHandler } from "../../shared/middleware/successHandler";
-import { hasher, membershipRepo, tenantRepo } from "../repo";
+import {
+  hasher,
+  membershipRepo,
+  memberShipRoleRepo,
+  tenantRepo,
+} from "../repo";
+import { CloneSystemRolesService } from "../auth/application/cloneSystemRoles.service";
 
 const router = Router();
 const signupTenant = new SignupTenantUseCase(
@@ -13,6 +23,8 @@ const signupTenant = new SignupTenantUseCase(
   registerUserUseCase,
   hasher,
   membershipRepo,
+  clonseSystemService,
+  memberShipRoleRepo,
 );
 const getTenant = new GetTenantUseCase(tenantRepo);
 /**

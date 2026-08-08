@@ -25,44 +25,43 @@ export * from './enums';
  */
 export type Membership = Prisma.MembershipModel
 /**
+ * Model MembershipRole
+ * 
+ */
+export type MembershipRole = Prisma.MembershipRoleModel
+/**
  * Model MembershipInvite
  * 
  */
 export type MembershipInvite = Prisma.MembershipInviteModel
+/**
+ * Model MembershipInviteRole
+ * 
+ */
+export type MembershipInviteRole = Prisma.MembershipInviteRoleModel
 /**
  * Model Otp
  * 
  */
 export type Otp = Prisma.OtpModel
 /**
- * Model Permission
- * Global catalog — NOT tenant-scoped. The same permission codes
- * (e.g. "patient:read", "invoice:void") apply across every tenant;
- * what varies per tenant is which permissions a Role grants.
- */
-export type Permission = Prisma.PermissionModel
-/**
  * Model RolePermission
  * 
  */
 export type RolePermission = Prisma.RolePermissionModel
+/**
+ * Model Permission
+ * 
+ */
+export type Permission = Prisma.PermissionModel
 /**
  * Model Role
  * 
  */
 export type Role = Prisma.RoleModel
 /**
- * Model UserRole
- * A user's role, optionally scoped to a single location (e.g. "Nurse at
- * Location A" vs "Nurse everywhere"). locationId = null means tenant-wide.
- */
-export type UserRole = Prisma.UserRoleModel
-/**
  * Model User
- * Global identity — no tenantId. What a person can do at a given tenant
- * lives on Membership, not here. A person can hold multiple Memberships
- * (e.g. a locum clinician staffing two unrelated hospitals) under one
- * email and one set of credentials.
+ * 
  */
 export type User = Prisma.UserModel
 /**

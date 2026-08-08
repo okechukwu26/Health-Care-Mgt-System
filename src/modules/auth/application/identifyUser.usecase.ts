@@ -1,11 +1,11 @@
 import { UserRepository } from "../domain/user.repository";
-import { MembershipRepository } from "../domain/membership.repository";
+
 import { PasswordHasher } from "../domain/passwordHasher";
 import { InvalidCredentialsError } from "../domain/user.errors";
 import {
   MembershipWithTenant,
   TenantMemberShipRepository,
-} from "../domain/tenantMembership.repository";
+} from "../../member/domain/tenantMembership.repository";
 import { BadRequestError } from "../../../errors";
 
 export interface IdentifyUserInput {

@@ -6,30 +6,74 @@ enum InviteStatus {
 }
 
 model MembershipInvite {
-  id           String         @id @default(uuid())
-  membershipId     String?        @unique
-  membership       Membership?    @relation(fields: [membershipId], references: [id])
-  tenantId     String
-  email        String
-  role         MembershipRole @default(MEMBER)
-  status       InviteStatus   @default(PENDING)
-  tokenHash    String         @unique
-  invitedById  String
-  invitedBy    User           @relation("InvitesSent", fields: [invitedById], references: [id])
-  expiresAt    DateTime
+  id       String @id @default(uuid())
+  tenantId String
+  email    String
+
+  tenant Tenant @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+
+  // Linked once the invite is accepted and a Membership is created.
+  membershipId String?    @unique
+  membership   Membership? @relation(fields: [membershipId], references: [id], onDelete: SetNull)
+
+  // Pre-filled profile info for the invitee.
+  firstName String
+  lastName  String
+  type     MembershipType
+  // Where the invitee is being onboarded to.
+  // Mirrors Membership.primaryLocationId / primaryDepartmentId.
+  primaryLocationId   String?
+  primaryDepartmentId String?
+
+  primaryLocation   Location?   @relation("InvitePrimaryLocation", fields: [primaryLocationId], references: [id], onDelete: SetNull)
+  primaryDepartment Department? @relation("InvitePrimaryDepartment", fields: [primaryDepartmentId], references: [id], onDelete: SetNull)
+
+  roles MembershipInviteRole[]
+
+  status    InviteStatus @default(PENDING)
+  tokenHash String       @unique
+
+  invitedById String
+  invitedBy   User   @relation("InvitesSent", fields: [invitedById], references: [id], onDelete: Restrict)
+
   acceptedAt   DateTime?
   acceptedById String?
-  acceptedBy   User?          @relation("InvitesAccepted", fields: [acceptedById], references: [id])
-  firstName   String
-  lastName    String
-  tenant Tenant @relation(fields: [tenantId], references: [id])
+  acceptedBy   User?     @relation("InvitesAccepted", fields: [acceptedById], references: [id], onDelete: SetNull)
+
+  expiresAt DateTime
 
   createdAt DateTime  @default(now())
   updatedAt DateTime  @updatedAt
   deletedAt DateTime?
 
+  // A person can only have one PENDING invite per tenant at a time.
+  // Other statuses (ACCEPTED, EXPIRED, REVOKED) are historical and can repeat.
   @@unique([tenantId, email, status])
   @@index([tenantId, status])
   @@index([email])
   @@index([expiresAt])
+  @@index([primaryLocationId])
+  @@index([primaryDepartmentId])
+}
+
+
+model MembershipInviteRole {
+  id String @id @default(uuid())
+
+  membershipInviteId String
+  roleId             String
+
+  // Null = tenant-wide scope.
+  locationId String?
+
+  membershipInvite MembershipInvite @relation(fields: [membershipInviteId], references: [id], onDelete: Cascade)
+  role             Role             @relation(fields: [roleId], references: [id], onDelete: Cascade)
+  location         Location?        @relation("MembershipInviteRoleLocation", fields: [locationId], references: [id], onDelete: SetNull)
+
+  createdAt DateTime @default(now())
+
+  @@unique([membershipInviteId, roleId, locationId])
+  @@index([membershipInviteId])
+  @@index([roleId])
+  @@index([locationId])
 }

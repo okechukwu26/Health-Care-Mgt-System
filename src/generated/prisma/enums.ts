@@ -9,19 +9,19 @@
 * 🟢 You can import this file directly.
 */
 
-export const MembershipRole = {
+export const MembershipType = {
   OWNER: 'OWNER',
-  ADMIN: 'ADMIN',
-  MEMBER: 'MEMBER'
+  STANDARD: 'STANDARD'
 } as const
 
-export type MembershipRole = (typeof MembershipRole)[keyof typeof MembershipRole]
+export type MembershipType = (typeof MembershipType)[keyof typeof MembershipType]
 
 
 export const MembershipStatus = {
-  ACTIVE: 'ACTIVE',
   INVITED: 'INVITED',
-  SUSPENDED: 'SUSPENDED'
+  ACTIVE: 'ACTIVE',
+  SUSPENDED: 'SUSPENDED',
+  DEACTIVATED: 'DEACTIVATED'
 } as const
 
 export type MembershipStatus = (typeof MembershipStatus)[keyof typeof MembershipStatus]

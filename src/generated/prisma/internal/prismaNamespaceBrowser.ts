@@ -52,12 +52,13 @@ export const AnyNull = runtime.AnyNull
 
 export const ModelName = {
   Membership: 'Membership',
+  MembershipRole: 'MembershipRole',
   MembershipInvite: 'MembershipInvite',
+  MembershipInviteRole: 'MembershipInviteRole',
   Otp: 'Otp',
-  Permission: 'Permission',
   RolePermission: 'RolePermission',
+  Permission: 'Permission',
   Role: 'Role',
-  UserRole: 'UserRole',
   User: 'User',
   Session: 'Session',
   Appointment: 'Appointment',
@@ -121,8 +122,10 @@ export const MembershipScalarFieldEnum = {
   id: 'id',
   userId: 'userId',
   tenantId: 'tenantId',
-  role: 'role',
+  type: 'type',
   status: 'status',
+  primaryLocationId: 'primaryLocationId',
+  primaryDepartmentId: 'primaryDepartmentId',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt',
   deletedAt: 'deletedAt'
@@ -131,26 +134,49 @@ export const MembershipScalarFieldEnum = {
 export type MembershipScalarFieldEnum = (typeof MembershipScalarFieldEnum)[keyof typeof MembershipScalarFieldEnum]
 
 
-export const MembershipInviteScalarFieldEnum = {
+export const MembershipRoleScalarFieldEnum = {
   id: 'id',
   membershipId: 'membershipId',
+  roleId: 'roleId',
+  locationId: 'locationId',
+  createdAt: 'createdAt'
+} as const
+
+export type MembershipRoleScalarFieldEnum = (typeof MembershipRoleScalarFieldEnum)[keyof typeof MembershipRoleScalarFieldEnum]
+
+
+export const MembershipInviteScalarFieldEnum = {
+  id: 'id',
   tenantId: 'tenantId',
   email: 'email',
-  role: 'role',
+  membershipId: 'membershipId',
+  firstName: 'firstName',
+  lastName: 'lastName',
+  primaryLocationId: 'primaryLocationId',
+  primaryDepartmentId: 'primaryDepartmentId',
   status: 'status',
   tokenHash: 'tokenHash',
   invitedById: 'invitedById',
-  expiresAt: 'expiresAt',
   acceptedAt: 'acceptedAt',
   acceptedById: 'acceptedById',
-  firstName: 'firstName',
-  lastName: 'lastName',
+  expiresAt: 'expiresAt',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt',
   deletedAt: 'deletedAt'
 } as const
 
 export type MembershipInviteScalarFieldEnum = (typeof MembershipInviteScalarFieldEnum)[keyof typeof MembershipInviteScalarFieldEnum]
+
+
+export const MembershipInviteRoleScalarFieldEnum = {
+  id: 'id',
+  membershipInviteId: 'membershipInviteId',
+  roleId: 'roleId',
+  locationId: 'locationId',
+  createdAt: 'createdAt'
+} as const
+
+export type MembershipInviteRoleScalarFieldEnum = (typeof MembershipInviteRoleScalarFieldEnum)[keyof typeof MembershipInviteRoleScalarFieldEnum]
 
 
 export const OtpScalarFieldEnum = {
@@ -169,19 +195,6 @@ export const OtpScalarFieldEnum = {
 export type OtpScalarFieldEnum = (typeof OtpScalarFieldEnum)[keyof typeof OtpScalarFieldEnum]
 
 
-export const PermissionScalarFieldEnum = {
-  id: 'id',
-  code: 'code',
-  name: 'name',
-  description: 'description',
-  createdAt: 'createdAt',
-  updatedAt: 'updatedAt',
-  deletedAt: 'deletedAt'
-} as const
-
-export type PermissionScalarFieldEnum = (typeof PermissionScalarFieldEnum)[keyof typeof PermissionScalarFieldEnum]
-
-
 export const RolePermissionScalarFieldEnum = {
   id: 'id',
   roleId: 'roleId',
@@ -192,6 +205,22 @@ export const RolePermissionScalarFieldEnum = {
 export type RolePermissionScalarFieldEnum = (typeof RolePermissionScalarFieldEnum)[keyof typeof RolePermissionScalarFieldEnum]
 
 
+export const PermissionScalarFieldEnum = {
+  id: 'id',
+  code: 'code',
+  name: 'name',
+  description: 'description',
+  module: 'module',
+  resource: 'resource',
+  action: 'action',
+  group: 'group',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type PermissionScalarFieldEnum = (typeof PermissionScalarFieldEnum)[keyof typeof PermissionScalarFieldEnum]
+
+
 export const RoleScalarFieldEnum = {
   id: 'id',
   tenantId: 'tenantId',
@@ -199,6 +228,8 @@ export const RoleScalarFieldEnum = {
   name: 'name',
   description: 'description',
   isSystem: 'isSystem',
+  isEditable: 'isEditable',
+  isDeletable: 'isDeletable',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt',
   deletedAt: 'deletedAt'
@@ -207,29 +238,18 @@ export const RoleScalarFieldEnum = {
 export type RoleScalarFieldEnum = (typeof RoleScalarFieldEnum)[keyof typeof RoleScalarFieldEnum]
 
 
-export const UserRoleScalarFieldEnum = {
-  id: 'id',
-  userId: 'userId',
-  roleId: 'roleId',
-  locationId: 'locationId',
-  createdAt: 'createdAt'
-} as const
-
-export type UserRoleScalarFieldEnum = (typeof UserRoleScalarFieldEnum)[keyof typeof UserRoleScalarFieldEnum]
-
-
 export const UserScalarFieldEnum = {
   id: 'id',
-  primaryLocationId: 'primaryLocationId',
   firstName: 'firstName',
   lastName: 'lastName',
   otherNames: 'otherNames',
   email: 'email',
   phone: 'phone',
   passwordHash: 'passwordHash',
+  hasPassword: 'hasPassword',
   status: 'status',
   lastLoginAt: 'lastLoginAt',
-  hasPassword: 'hasPassword',
+  primaryLocationId: 'primaryLocationId',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt',
   deletedAt: 'deletedAt'
@@ -243,14 +263,15 @@ export const SessionScalarFieldEnum = {
   jti: 'jti',
   userId: 'userId',
   membershipId: 'membershipId',
+  locationId: 'locationId',
   currentTokenHash: 'currentTokenHash',
   userAgent: 'userAgent',
   ipAddress: 'ipAddress',
+  revokedAt: 'revokedAt',
+  revokedReason: 'revokedReason',
   createdAt: 'createdAt',
   lastUsedAt: 'lastUsedAt',
-  expiresAt: 'expiresAt',
-  revokedAt: 'revokedAt',
-  revokedReason: 'revokedReason'
+  expiresAt: 'expiresAt'
 } as const
 
 export type SessionScalarFieldEnum = (typeof SessionScalarFieldEnum)[keyof typeof SessionScalarFieldEnum]
@@ -581,6 +602,7 @@ export const LocationScalarFieldEnum = {
   timezone: 'timezone',
   latitude: 'latitude',
   longitude: 'longitude',
+  memberCreatedById: 'memberCreatedById',
   phone: 'phone',
   email: 'email',
   createdAt: 'createdAt',
@@ -1033,25 +1055,49 @@ export type NullsOrder = (typeof NullsOrder)[keyof typeof NullsOrder]
 export const MembershipOrderByRelevanceFieldEnum = {
   id: 'id',
   userId: 'userId',
-  tenantId: 'tenantId'
+  tenantId: 'tenantId',
+  primaryLocationId: 'primaryLocationId',
+  primaryDepartmentId: 'primaryDepartmentId'
 } as const
 
 export type MembershipOrderByRelevanceFieldEnum = (typeof MembershipOrderByRelevanceFieldEnum)[keyof typeof MembershipOrderByRelevanceFieldEnum]
 
 
-export const MembershipInviteOrderByRelevanceFieldEnum = {
+export const MembershipRoleOrderByRelevanceFieldEnum = {
   id: 'id',
   membershipId: 'membershipId',
+  roleId: 'roleId',
+  locationId: 'locationId'
+} as const
+
+export type MembershipRoleOrderByRelevanceFieldEnum = (typeof MembershipRoleOrderByRelevanceFieldEnum)[keyof typeof MembershipRoleOrderByRelevanceFieldEnum]
+
+
+export const MembershipInviteOrderByRelevanceFieldEnum = {
+  id: 'id',
   tenantId: 'tenantId',
   email: 'email',
+  membershipId: 'membershipId',
+  firstName: 'firstName',
+  lastName: 'lastName',
+  primaryLocationId: 'primaryLocationId',
+  primaryDepartmentId: 'primaryDepartmentId',
   tokenHash: 'tokenHash',
   invitedById: 'invitedById',
-  acceptedById: 'acceptedById',
-  firstName: 'firstName',
-  lastName: 'lastName'
+  acceptedById: 'acceptedById'
 } as const
 
 export type MembershipInviteOrderByRelevanceFieldEnum = (typeof MembershipInviteOrderByRelevanceFieldEnum)[keyof typeof MembershipInviteOrderByRelevanceFieldEnum]
+
+
+export const MembershipInviteRoleOrderByRelevanceFieldEnum = {
+  id: 'id',
+  membershipInviteId: 'membershipInviteId',
+  roleId: 'roleId',
+  locationId: 'locationId'
+} as const
+
+export type MembershipInviteRoleOrderByRelevanceFieldEnum = (typeof MembershipInviteRoleOrderByRelevanceFieldEnum)[keyof typeof MembershipInviteRoleOrderByRelevanceFieldEnum]
 
 
 export const OtpOrderByRelevanceFieldEnum = {
@@ -1063,16 +1109,6 @@ export const OtpOrderByRelevanceFieldEnum = {
 export type OtpOrderByRelevanceFieldEnum = (typeof OtpOrderByRelevanceFieldEnum)[keyof typeof OtpOrderByRelevanceFieldEnum]
 
 
-export const PermissionOrderByRelevanceFieldEnum = {
-  id: 'id',
-  code: 'code',
-  name: 'name',
-  description: 'description'
-} as const
-
-export type PermissionOrderByRelevanceFieldEnum = (typeof PermissionOrderByRelevanceFieldEnum)[keyof typeof PermissionOrderByRelevanceFieldEnum]
-
-
 export const RolePermissionOrderByRelevanceFieldEnum = {
   id: 'id',
   roleId: 'roleId',
@@ -1080,6 +1116,20 @@ export const RolePermissionOrderByRelevanceFieldEnum = {
 } as const
 
 export type RolePermissionOrderByRelevanceFieldEnum = (typeof RolePermissionOrderByRelevanceFieldEnum)[keyof typeof RolePermissionOrderByRelevanceFieldEnum]
+
+
+export const PermissionOrderByRelevanceFieldEnum = {
+  id: 'id',
+  code: 'code',
+  name: 'name',
+  description: 'description',
+  module: 'module',
+  resource: 'resource',
+  action: 'action',
+  group: 'group'
+} as const
+
+export type PermissionOrderByRelevanceFieldEnum = (typeof PermissionOrderByRelevanceFieldEnum)[keyof typeof PermissionOrderByRelevanceFieldEnum]
 
 
 export const RoleOrderByRelevanceFieldEnum = {
@@ -1093,25 +1143,15 @@ export const RoleOrderByRelevanceFieldEnum = {
 export type RoleOrderByRelevanceFieldEnum = (typeof RoleOrderByRelevanceFieldEnum)[keyof typeof RoleOrderByRelevanceFieldEnum]
 
 
-export const UserRoleOrderByRelevanceFieldEnum = {
-  id: 'id',
-  userId: 'userId',
-  roleId: 'roleId',
-  locationId: 'locationId'
-} as const
-
-export type UserRoleOrderByRelevanceFieldEnum = (typeof UserRoleOrderByRelevanceFieldEnum)[keyof typeof UserRoleOrderByRelevanceFieldEnum]
-
-
 export const UserOrderByRelevanceFieldEnum = {
   id: 'id',
-  primaryLocationId: 'primaryLocationId',
   firstName: 'firstName',
   lastName: 'lastName',
   otherNames: 'otherNames',
   email: 'email',
   phone: 'phone',
-  passwordHash: 'passwordHash'
+  passwordHash: 'passwordHash',
+  primaryLocationId: 'primaryLocationId'
 } as const
 
 export type UserOrderByRelevanceFieldEnum = (typeof UserOrderByRelevanceFieldEnum)[keyof typeof UserOrderByRelevanceFieldEnum]
@@ -1122,6 +1162,7 @@ export const SessionOrderByRelevanceFieldEnum = {
   jti: 'jti',
   userId: 'userId',
   membershipId: 'membershipId',
+  locationId: 'locationId',
   currentTokenHash: 'currentTokenHash',
   userAgent: 'userAgent',
   ipAddress: 'ipAddress'
@@ -1373,6 +1414,7 @@ export const LocationOrderByRelevanceFieldEnum = {
   addressLine2: 'addressLine2',
   postalCode: 'postalCode',
   timezone: 'timezone',
+  memberCreatedById: 'memberCreatedById',
   phone: 'phone',
   email: 'email'
 } as const

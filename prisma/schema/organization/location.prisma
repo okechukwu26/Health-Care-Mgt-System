@@ -15,10 +15,12 @@ enum LocationType {
 model Location {
   id       String @id @default(uuid())
   tenantId String
-  tenant   Tenant @relation(fields: [tenantId], references: [id])
 
+  tenant Tenant @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+
+  // Self-referential hierarchy (e.g. hospital → ward → room)
   parentLocationId String?
-  parentLocation   Location?  @relation("LocationHierarchy", fields: [parentLocationId], references: [id])
+  parentLocation   Location?  @relation("LocationHierarchy", fields: [parentLocationId], references: [id], onDelete: Restrict)
   childLocations   Location[] @relation("LocationHierarchy")
 
   code          String
@@ -26,32 +28,46 @@ model Location {
   type          LocationType
   isOperational Boolean      @default(true)
 
+  // Address
   country       String
   stateProvince String?
   city          String?
   addressLine1  String?
   addressLine2  String?
   postalCode    String?
-  timezone      String  @default("UTC")
+  timezone      String @default("UTC")
   latitude      Float?
   longitude     Float?
+  memberCreatedById      String
+  memberCreatedBy     Membership @relation(fields: [memberCreatedById], references: [id])
 
   phone String?
   email String?
 
+  // ── RBAC back-relations ─────────────────────────────────────────────
+  membershipRoles       MembershipRole[]       @relation("MembershipRoleLocation")
+  membershipInviteRoles MembershipInviteRole[] @relation("MembershipInviteRoleLocation")
+  sessions              Session[]              @relation("SessionLocation")
+
+  // ── org structure back-relations ────────────────────────────────────
   departments      Department[]
   staffProfiles    StaffProfile[]
   staffAssignments StaffAssignment[]
-  userRoleScopes   UserRole[]
-  primaryUsers     User[]
   wards            Ward[]
 
+  // ── membership primary location back-relations ──────────────────────
+  primaryUsers       User[]             @relation("UserPrimaryLocation")
+  primaryMemberships Membership[]       @relation("MembershipPrimaryLocation")
+  primaryInvites     MembershipInvite[] @relation("InvitePrimaryLocation")
+
+  // ── clinical / operational back-relations ───────────────────────────
   appointments    Appointment[]
   encounters      Encounter[]
   labOrders       LabOrder[]
   radiologyOrders RadiologyOrder[]
   dispenseRecords DispenseRecord[]
 
+  // ── finance / inventory back-relations ──────────────────────────────
   invoices       Invoice[]
   payments       Payment[]
   inventoryItems InventoryItem[]

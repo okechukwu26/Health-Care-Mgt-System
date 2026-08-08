@@ -1,13 +1,16 @@
-import { MembershipInviteRepository } from "./auth/domain/membershipInvite.repository";
 import { BcryptPasswordHasher } from "./auth/infrastructure/bcryptPasswordHasher";
 import { JwtTokenService } from "./auth/infrastructure/jwtTokenService";
-import { PrismaMembershipRepository } from "./auth/infrastructure/prismaMembership.repository";
-import { PrismaMembershipInviteRepository } from "./auth/infrastructure/prismaMembershipInvite.repository";
+import { PrismaMembershipRepository } from "./member/infrastructure/prismaMembership.repository";
+import { PrismaMembershipInviteRepository } from "./invite/infrastructure/prismaMembershipInvite.repository";
+
 import { PrismaOtpRepository } from "./auth/infrastructure/prismaOtp.repository";
 import { PrismaSessionRepository } from "./auth/infrastructure/prismaSession.repository";
-import { PrismaTenantMembershipRepository } from "./auth/infrastructure/prismaTenantMembership.repository";
+import { PrismaTenantMembershipRepository } from "./member/infrastructure/prismaTenantMembership.repository";
 import { PrismaUserRepository } from "./auth/infrastructure/prismaUser.repository";
+import { PrismaLocationRepository } from "./location/infrastructure/prismaLocationRepository";
 import { PrismaTenantRepository } from "./tenant/infrastructure/prismaTenant.repository";
+import { PrismaMembershipRoleRepository } from "./role/infrastructure/prismaMembershipRole.repository";
+import { PrismaMembershipInviteRole } from "./invite/infrastructure/prismaInviteRole.repository";
 
 const userRepo = new PrismaUserRepository();
 const membershipRepo = new PrismaMembershipRepository();
@@ -19,6 +22,9 @@ const otpRepo = new PrismaOtpRepository();
 const membershipInviteRepo = new PrismaMembershipInviteRepository();
 const tenantRepo = new PrismaTenantRepository();
 const inviteRepo = new PrismaMembershipInviteRepository();
+const locationRepo = new PrismaLocationRepository();
+const memberShipRoleRepo = new PrismaMembershipRoleRepository();
+const membershipRoleInviteRepo = new PrismaMembershipInviteRole();
 
 export {
   userRepo,
@@ -31,4 +37,7 @@ export {
   hasher,
   tenantRepo,
   inviteRepo,
+  locationRepo,
+  memberShipRoleRepo,
+  membershipRoleInviteRepo,
 };

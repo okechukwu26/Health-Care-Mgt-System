@@ -15,7 +15,6 @@ export class GetAllTenantUseCase {
     if (!tenant) {
       throw new TenantNotFoundError(identifier);
     }
-    console.log(extractTimestampFromUUIDv7(tenant.id));
 
     return tenant;
   }

@@ -4,15 +4,20 @@ import {
   MembershipInvite,
   MembershipInviteProps,
 } from "../domain/membershipInvite.entity";
-import { MembershipInviteRepository } from "../domain/membershipInvite.repository";
+
 import { DuplicatePendingInviteError } from "../domain/membershipInvite.errors";
-import { MembershipRole } from "../domain/membership.entity";
+
 import { InviteStatus } from "../../../generated/prisma/enums";
+import { MembershipRole } from "../../../generated/prisma/client";
+import { MembershipInviteRepository } from "../domain/membershipInvite.repository";
 
 export class PrismaMembershipInviteRepository implements MembershipInviteRepository {
   async findByTokenHash(tokenHash: string): Promise<MembershipInvite | null> {
     const row = await db().membershipInvite.findUnique({
       where: { tokenHash },
+      include: {
+        roles: true,
+      },
     });
     return row ? this.toDomain(row) : null;
   }
@@ -70,7 +75,7 @@ export class PrismaMembershipInviteRepository implements MembershipInviteReposit
           lastName: props.lastName,
           tenantId: props.tenantId,
           email: props.email,
-          role: props.role,
+          // role: props.role,
           status: props.status,
           tokenHash: props.tokenHash,
           invitedById: props.invitedById,
@@ -109,7 +114,8 @@ export class PrismaMembershipInviteRepository implements MembershipInviteReposit
       id: row.id,
       tenantId: row.tenantId,
       email: row.email,
-      role: row.role as MembershipRole,
+      type: row.type,
+      roles: row.roles,
       status: row.status as InviteStatus,
       firstName: row.firstName,
       lastName: row.lastName,

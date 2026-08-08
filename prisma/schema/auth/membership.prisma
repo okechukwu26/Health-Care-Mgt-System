@@ -1,13 +1,17 @@
-enum MembershipRole {
+enum MembershipType {
   OWNER
-  ADMIN
-  MEMBER
+  STANDARD
 }
-
 enum MembershipStatus {
-  ACTIVE
+
   INVITED
+
+  ACTIVE
+
   SUSPENDED
+
+  DEACTIVATED
+
 }
 
 /// Links a global User to a Tenant. This is what makes "the same email can
@@ -17,19 +21,56 @@ model Membership {
   id       String @id @default(uuid())
   userId   String
   tenantId String
+ createdLocation   Location[]
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+  tenant Tenant @relation(fields: [tenantId], references: [id], onDelete: Cascade)
 
-  user   User   @relation(fields: [userId], references: [id])
-  tenant Tenant @relation(fields: [tenantId], references: [id])
+  type   MembershipType   @default(STANDARD)
+  status MembershipStatus @default(INVITED)
 
-  role      MembershipRole    @default(MEMBER)
-  status    MembershipStatus  @default(INVITED)
-  sessions  Session[]
-  invite    MembershipInvite?
-  createdAt DateTime          @default(now())
-  updatedAt DateTime          @updatedAt
+  // Where this member is primarily based within the tenant.
+  // This is informational / UI convenience. Access scope lives on MembershipRole.
+  primaryLocationId   String?
+  primaryDepartmentId String?
+
+  primaryLocation   Location?   @relation("MembershipPrimaryLocation", fields: [primaryLocationId], references: [id], onDelete: SetNull)
+  primaryDepartment Department? @relation("MembershipPrimaryDepartment", fields: [primaryDepartmentId], references: [id], onDelete: SetNull)
+
+  roles    MembershipRole[]
+  sessions Session[]
+  invite   MembershipInvite?
+
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
   deletedAt DateTime?
 
   @@unique([userId, tenantId])
   @@index([tenantId, status])
   @@index([userId])
+  @@index([primaryLocationId])
+  @@index([primaryDepartmentId])
+}
+model MembershipRole {
+  id String @id @default(uuid())
+
+  membershipId String
+  roleId       String
+
+  // Null = tenant-wide scope. Non-null = role applies only at this location.
+  locationId String?
+
+  membership Membership @relation(fields: [membershipId], references: [id], onDelete: Cascade)
+  role       Role       @relation(fields: [roleId], references: [id], onDelete: Cascade)
+
+  // SetNull so that deleting a location doesn't cascade-delete the membership role.
+  // The application should detect orphaned (locationId = null after SetNull) roles
+  // and prompt an admin to re-scope them.
+  location Location? @relation("MembershipRoleLocation", fields: [locationId], references: [id], onDelete: SetNull)
+
+  createdAt DateTime @default(now())
+
+  @@unique([membershipId, roleId, locationId])
+  @@index([membershipId])
+  @@index([roleId])
+  @@index([locationId])
 }

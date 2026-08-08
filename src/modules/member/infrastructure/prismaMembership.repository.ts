@@ -33,7 +33,7 @@ export class PrismaMembershipRepository implements MembershipRepository {
           id: props.id,
           userId: props.userId,
           tenantId: props.tenantId,
-          role: props.role,
+
           status: props.status,
           ...(membership.inviteId && {
             invite: {
@@ -44,7 +44,6 @@ export class PrismaMembershipRepository implements MembershipRepository {
           }),
         },
         update: {
-          role: props.role,
           status: props.status,
           updatedAt: props.updatedAt,
         },
@@ -70,7 +69,7 @@ export class PrismaMembershipRepository implements MembershipRepository {
       id: row.id,
       userId: row.userId,
       tenantId: row.tenantId,
-      role: row.role,
+      type: row.type,
       status: row.status,
       createdAt: row.createdAt,
       updatedAt: row.updatedAt,

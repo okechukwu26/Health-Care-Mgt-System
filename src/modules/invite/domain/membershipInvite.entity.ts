@@ -5,17 +5,17 @@ import {
   InviteRevokedError,
   InviteNotPendingError,
 } from "./membershipInvite.errors";
-import { MembershipRole } from "./membership.entity";
-import { InviteStatus } from "../../../generated/prisma/enums";
+
+import { InviteStatus, MembershipType } from "../../../generated/prisma/enums";
 
 export interface MembershipInviteProps {
   id: string;
   tenantId: string;
-
+  type: MembershipType;
   // Who is being invited. Email only — they may not have an account yet.
   // userId gets linked on acceptance when their account is known.
   email: string;
-  role: MembershipRole;
+
   status: InviteStatus;
   firstName: string;
   lastName: string;
@@ -37,24 +37,23 @@ export interface MembershipInviteProps {
   createdAt: Date;
   updatedAt: Date;
   deletedAt: Date | null;
+  roles: MembershipInviteRoles[] | null;
+}
+export interface MembershipInviteRoles {
+  id: string;
+  membershipInviteId: string;
+  locationId?: string;
+  roleId: string;
 }
 
 const INVITE_TTL_HOURS = 24;
 
 export class MembershipInvite {
   private constructor(private props: MembershipInviteProps) {}
-
-  /**
-   * Create a new pending invite. Does NOT generate the raw token here —
-   * that's the use-case's job (it needs to email it), so it passes the
-   * already-hashed value in. Pattern: use-case generates raw token, hashes
-   * it, passes tokenHash here, emails the raw token. The raw token never
-   * touches this entity or the repository.
-   */
   static create(input: {
     tenantId: string;
     email: string;
-    role: MembershipRole;
+    type: MembershipType;
     tokenHash: string;
     invitedById: string;
     firstName: string;
@@ -67,7 +66,7 @@ export class MembershipInvite {
       id: uuidv7(),
       tenantId: input.tenantId,
       email: input.email.toLowerCase(),
-      role: input.role,
+      type: input.type,
       status: "PENDING",
       tokenHash: input.tokenHash,
       firstName: input.firstName,
@@ -80,6 +79,7 @@ export class MembershipInvite {
       createdAt: now,
       updatedAt: now,
       deletedAt: null,
+      roles: null,
     });
   }
 
@@ -142,8 +142,8 @@ export class MembershipInvite {
   get email(): string {
     return this.props.email;
   }
-  get role(): MembershipRole {
-    return this.props.role;
+  get type(): MembershipType {
+    return this.props.type;
   }
   get status(): InviteStatus {
     return this.props.status;
@@ -171,6 +171,9 @@ export class MembershipInvite {
   }
   get isPending(): boolean {
     return this.props.status === "PENDING";
+  }
+  get roles(): MembershipInviteRoles[] | null {
+    return this.props.roles;
   }
 
   toProps(): Readonly<MembershipInviteProps> {

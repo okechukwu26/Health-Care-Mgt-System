@@ -1,17 +1,26 @@
 import { UserRepository } from "../domain/user.repository";
-import { MembershipRepository } from "../domain/membership.repository";
+
 import { PasswordHasher } from "../domain/passwordHasher";
 import { TokenService } from "../domain/tokenService";
 import { InvalidCredentialsError } from "../domain/user.errors";
-import { MembershipNotFoundError } from "../domain/membership.errors";
+
 import { TenantRepository } from "../../tenant/domain/tenant.repository";
 import { TenantNotFoundError } from "../../tenant/domain/tenant.errors";
 import { SessionRepository } from "../domain/session.repository";
 import { hashToken } from "../../../shared/kernel/hashToken";
 import { Tenant } from "../../tenant";
 import { User, UserProps } from "../domain/user.entity";
-import { Membership, MembershipProps } from "../domain/membership.entity";
+
 import { TenantProps } from "../../tenant/domain/tenant.entity";
+
+import {
+  MembershipRole,
+  MembershipRoleProps,
+} from "../../role/domain/membershipRole.entity";
+import { MembershipProps } from "../../member/domain/membership.entity";
+import { MembershipNotFoundError } from "../../member/domain/membership.errors";
+import { MembershipRepository } from "../../member/domain/membership.repository";
+import { MembershipRoleRepository } from "../../role/domain/membershipRole.repository";
 
 export interface LoginInput {
   tenantSlug: string;
@@ -26,6 +35,7 @@ export interface LoginResult {
 
   refreshToken: string;
   member: MembershipProps;
+  role: MembershipRoleProps[];
 }
 export class LoginUserUseCase {
   constructor(
@@ -35,6 +45,7 @@ export class LoginUserUseCase {
     private hasher: PasswordHasher,
     private tokens: TokenService,
     private session: SessionRepository,
+    private membershipRole: MembershipRoleRepository,
   ) {}
 
   async execute(input: LoginInput): Promise<LoginResult> {
@@ -55,7 +66,10 @@ export class LoginUserUseCase {
 
     const valid = await this.hasher.compare(input.password, user.passwordHash!);
     if (!valid) throw new InvalidCredentialsError();
-    console.log({ user });
+    const membershipRole = await this.membershipRole.findByMembershipWithAccess(
+      membership.id,
+    );
+
     user.noPassword();
     user.recordLogin(new Date());
     await this.users.save(user);
@@ -90,6 +104,7 @@ export class LoginUserUseCase {
       user: user.toPublicProps(),
       tenant: tenant.toProps(),
       member: membership.toProps(),
+      role: membershipRole.map((mr: MembershipRole) => mr.toProps()),
     };
   }
 }

@@ -1,17 +1,19 @@
-import { MembershipSuspendedError } from "./membership.errors";
+import { MembershipType } from "../../../generated/prisma/enums";
+
 import { v7 as uuidv7 } from "uuid";
-export type MembershipRole = "OWNER" | "ADMIN" | "MEMBER";
+import { MembershipSuspendedError } from "./membership.errors";
 export type MembershipStatus = "ACTIVE" | "INVITED" | "SUSPENDED";
 
 export interface MembershipProps {
   id: string;
   userId: string;
   tenantId: string;
-  role: MembershipRole;
+
   status: MembershipStatus;
   createdAt: Date;
   updatedAt: Date;
   inviteId?: string;
+  type: MembershipType;
 }
 
 export class Membership {
@@ -20,17 +22,19 @@ export class Membership {
   static create(input: {
     userId: string;
     tenantId: string;
-    role?: MembershipRole;
+
     status?: MembershipStatus;
     inviteId?: string;
+    type: MembershipType;
   }): Membership {
     const now = new Date();
     return new Membership({
       id: uuidv7(),
       userId: input.userId,
       tenantId: input.tenantId,
-      role: input.role ?? "MEMBER",
+
       status: input.status ?? "ACTIVE",
+      type: input.type,
       createdAt: now,
       updatedAt: now,
       ...(input.inviteId && {
@@ -71,8 +75,9 @@ export class Membership {
   get inviteId(): string | undefined {
     return this.props.inviteId;
   }
-  get role(): MembershipRole {
-    return this.props.role;
+
+  get type(): MembershipType {
+    return this.props.type;
   }
   get status(): MembershipStatus {
     return this.props.status;

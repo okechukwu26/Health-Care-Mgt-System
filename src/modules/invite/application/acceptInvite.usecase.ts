@@ -1,12 +1,16 @@
 import { hashToken } from "../../../shared/kernel/hashToken";
 import { runInTransaction } from "../../../shared/kernel/prisma";
-import { Membership } from "../domain/membership.entity";
-import { MembershipRepository } from "../domain/membership.repository";
+
 import { InviteNotFoundError } from "../domain/membershipInvite.errors";
 import { MembershipInviteRepository } from "../domain/membershipInvite.repository";
-import { PasswordHasher } from "../domain/passwordHasher";
-import { User } from "../domain/user.entity";
-import { UserRepository } from "../domain/user.repository";
+import { PasswordHasher } from "../../auth/domain/passwordHasher";
+import { User } from "../../auth/domain/user.entity";
+import { UserRepository } from "../../auth/domain/user.repository";
+import { MembershipRepository } from "../../member/domain/membership.repository";
+import { Membership } from "../../member/domain/membership.entity";
+import { MembershipRole } from "../../role/domain/membershipRole.entity";
+import { MembershipRoleRepository } from "../../role/domain/membershipRole.repository";
+import { BadRequestError } from "../../../errors";
 
 export interface AcceptInviteInput {
   rawToken: string;
@@ -20,6 +24,7 @@ export class AcceptInviteUseCase {
     private users: UserRepository,
     private memberships: MembershipRepository,
     private hasher: PasswordHasher,
+    private membershipRole: MembershipRoleRepository,
   ) {}
 
   async execute(input: AcceptInviteInput): Promise<AcceptInviteResult> {
@@ -49,7 +54,7 @@ export class AcceptInviteUseCase {
       const membership = Membership.create({
         userId: user.id,
         tenantId: invite.tenantId,
-        role: invite.role,
+        type: invite.type,
         inviteId: invite.id,
       });
       await this.memberships.save(membership);
@@ -57,6 +62,18 @@ export class AcceptInviteUseCase {
       // Mark invite accepted
       invite.accept(user.id, membership.id, new Date());
       await this.invites.save(invite);
+      const invitesRoles = invite?.roles?.[0]?.roleId!;
+
+      const roleExist = await this.membershipRole.findRoleById(invitesRoles);
+      if (!roleExist) {
+        throw new BadRequestError("role not found");
+      }
+      const membershipRole = MembershipRole.create({
+        membershipId: membership.id,
+        roleId: invitesRoles,
+      });
+
+      await this.membershipRole.assign(membershipRole);
 
       return { user: user.toProps(), membership: membership.toProps() };
     });

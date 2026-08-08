@@ -7,8 +7,13 @@ import { eventBus } from "../../../shared/kernel/eventBus";
 import { runWithTenantContext } from "../../../shared/kernel/tenantContext";
 import { runInTransaction } from "../../../shared/kernel/prisma";
 
-import { MembershipRepository } from "../../auth/domain/membership.repository";
-import { Membership } from "../../auth/domain/membership.entity";
+import { MembershipType } from "../../../generated/prisma/enums";
+import { CloneSystemRolesService } from "../../auth/application/cloneSystemRoles.service";
+import { RoleCode } from "../../role/roleEnum";
+import { MembershipRole } from "../../role/domain/membershipRole.entity";
+import { MembershipRoleRepository } from "../../role/domain/membershipRole.repository";
+import { MembershipRepository } from "../../member/domain/membership.repository";
+import { Membership } from "../../member/domain/membership.entity";
 
 export interface SignupTenantInput {
   tenantName: string;
@@ -39,6 +44,8 @@ export class SignupTenantUseCase {
     private registerUser: RegisterUserUseCase,
     private hasher: PasswordHasher,
     private memberships: MembershipRepository,
+    private cloneSystemRoles: CloneSystemRolesService,
+    private membershipRole: MembershipRoleRepository,
   ) {}
 
   async execute(input: SignupTenantInput): Promise<SignupTenantResult> {
@@ -58,15 +65,30 @@ export class SignupTenantUseCase {
         lastName: input.ownerLastName,
         email: input.ownerEmail,
         passwordHash,
-        role: "OWNER",
       });
       const membership = Membership.create({
         userId: result.id,
         tenantId: tenant.id,
-        role: "OWNER",
-      });
-      await this.memberships.save(membership);
 
+        type: MembershipType.OWNER,
+      });
+
+      await this.memberships.save(membership);
+      const roleIdByCode = await this.cloneSystemRoles.execute(tenant.id);
+
+      const superAdminRoleId = roleIdByCode[RoleCode.SUPER_ADMIN!];
+
+      if (!superAdminRoleId) {
+        throw new Error(
+          "System role SUPER_ADMIN was not cloned for tenant " + tenant.id,
+        );
+      }
+
+      const membershipRole = MembershipRole.create({
+        membershipId: membership.id,
+        roleId: superAdminRoleId,
+      });
+      await this.membershipRole.assign(membershipRole);
       tenant.activate();
       await this.tenants.save(tenant);
 

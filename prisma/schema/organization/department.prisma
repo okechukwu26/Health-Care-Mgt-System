@@ -3,8 +3,9 @@ model Department {
   tenantId   String
   locationId String?
 
-  tenant   Tenant    @relation(fields: [tenantId], references: [id])
-  location Location? @relation(fields: [locationId], references: [id])
+  tenant   Tenant    @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  // SetNull: deleting a location does not delete the department, just detaches it.
+  location Location? @relation(fields: [locationId], references: [id], onDelete: SetNull)
 
   code        String
   name        String
@@ -15,6 +16,10 @@ model Department {
   staffAssignments StaffAssignment[]
   appointments     Appointment[]
   encounters       Encounter[]
+
+  // ── membership primary department back-relations ────────────────────
+  primaryMemberships Membership[]       @relation("MembershipPrimaryDepartment")
+  primaryInvites     MembershipInvite[] @relation("InvitePrimaryDepartment")
 
   createdAt DateTime  @default(now())
   updatedAt DateTime  @updatedAt
