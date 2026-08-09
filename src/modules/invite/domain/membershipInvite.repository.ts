@@ -7,6 +7,7 @@ export interface MembershipInviteRepository {
     email: string,
     tenantId: string,
   ): Promise<MembershipInvite | null>;
+  findById(id: string): Promise<MembershipInvite | null>;
 
   findAllByTenant(
     tenantId: string,

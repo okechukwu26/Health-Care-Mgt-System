@@ -29,6 +29,18 @@ export class PrismaMembershipInviteRole implements membershipInviteRoleRepositor
 
     return this.toDomain(row);
   }
+  async findByInviteId(id: string): Promise<MembershipInviteRole | null> {
+    const row = await db().membershipInviteRole.findUnique({
+      where: {
+        id,
+      },
+      include: {
+        role: true,
+      },
+    });
+
+    return row ? this.toDomain(row) : null;
+  }
 
   private toDomain(row: any): MembershipInviteRole {
     const props: InviteRoleProps = {
@@ -36,6 +48,7 @@ export class PrismaMembershipInviteRole implements membershipInviteRoleRepositor
       membershipInviteId: row.membershipInviteId,
       roleId: row.roleId,
       locationId: row.locationId ?? undefined,
+      role: row.role,
     };
     return MembershipInviteRole.reconstitute(props);
   }

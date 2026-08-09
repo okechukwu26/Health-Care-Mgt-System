@@ -4,6 +4,7 @@ import {
   InviteAlreadyAcceptedError,
   InviteRevokedError,
   InviteNotPendingError,
+  InviteNotResendableError,
 } from "./membershipInvite.errors";
 
 import { InviteStatus, MembershipType } from "../../../generated/prisma/enums";
@@ -104,7 +105,14 @@ export class MembershipInvite {
       throw new InviteExpiredError();
     }
   }
-
+  resend(newTokenHash: string, ttlHours: number): void {
+    if (this.props.status !== "PENDING") {
+      throw new InviteNotResendableError(this.props.status);
+    }
+    this.props.tokenHash = newTokenHash;
+    this.props.expiresAt = new Date(Date.now() + ttlHours * 60 * 60 * 1000);
+    this.props.updatedAt = new Date();
+  }
   // ── state transitions ────────────────────────────────────────────────────────
 
   accept(acceptedById: string, membershipId: string, now: Date): void {

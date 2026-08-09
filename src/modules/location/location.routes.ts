@@ -3,6 +3,7 @@ import { CreateLocationUseCase } from "./application/createLocation.usecase";
 import { locationRepo, tenantRepo } from "../repo";
 import { AuthContext } from "../../types/express";
 import { successHandler } from "../../shared/middleware/successHandler";
+import { GetAllLocationsUseCase } from "./application/getAllLocation.usecase";
 
 const router = Router();
 
@@ -10,6 +11,7 @@ const createLocationUseCase = new CreateLocationUseCase(
   tenantRepo,
   locationRepo,
 );
+const getAllPaginatedLocation = new GetAllLocationsUseCase(locationRepo);
 /**
  * @openapi
  * /api/v1/locations:
@@ -150,6 +152,168 @@ router.post("/", async (req: Request, res: Response, next: NextFunction) => {
       data,
       message: "location created successfully",
       statusCode: 201,
+    });
+  } catch (error) {
+    next(error);
+  }
+});
+/**
+ * @openapi
+ * /api/v1/locations:
+ *   get:
+ *     tags:
+ *       - Location
+ *     summary: List locations
+ *     description: >
+ *       Returns a paginated list of locations for the authenticated tenant.
+ *       The tenant ID is obtained from the authenticated user's access token
+ *       and does not need to be provided in the request.
+ *     security:
+ *       - bearerAuth: []
+ *     parameters:
+ *       - in: query
+ *         name: page
+ *         schema:
+ *           type: integer
+ *           minimum: 1
+ *           default: 1
+ *         required: false
+ *         description: Page number to retrieve.
+ *         example: 1
+ *       - in: query
+ *         name: limit
+ *         schema:
+ *           type: integer
+ *           minimum: 1
+ *           maximum: 100
+ *           default: 20
+ *         required: false
+ *         description: Number of locations to return per page.
+ *         example: 20
+ *       - in: query
+ *         name: search
+ *         schema:
+ *           type: string
+ *         required: false
+ *         description: Filters locations by name or code (case-insensitive partial match).
+ *         example: Lagos
+ *     responses:
+ *       200:
+ *         description: Locations retrieved successfully.
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: object
+ *               properties:
+ *                 success:
+ *                   type: boolean
+ *                   example: true
+ *                 message:
+ *                   type: string
+ *                   example: location return successfully
+ *                 data:
+ *                   type: object
+ *                   properties:
+ *                     total:
+ *                       type: integer
+ *                       description: Number of locations in this page's result.
+ *                       example: 20
+ *                     totalInDb:
+ *                       type: integer
+ *                       description: Total number of matching locations across all pages.
+ *                       example: 143
+ *                     totalPages:
+ *                       type: integer
+ *                       description: Total number of pages available.
+ *                       example: 8
+ *                     result:
+ *                       type: array
+ *                       items:
+ *                         type: object
+ *                         properties:
+ *                           id:
+ *                             type: string
+ *                             example: cmj8x9k2a0001abc123def456
+ *                           code:
+ *                             type: string
+ *                             example: LAG-HQ
+ *                           name:
+ *                             type: string
+ *                             example: Lagos Headquarters
+ *                           type:
+ *                             type: string
+ *                             enum:
+ *                               - OFFICE
+ *                               - WAREHOUSE
+ *                               - SITE
+ *                               - BRANCH
+ *                             example: OFFICE
+ *                           isOperational:
+ *                             type: boolean
+ *                             example: true
+ *                           country:
+ *                             type: string
+ *                             example: Nigeria
+ *                           stateProvince:
+ *                             type: string
+ *                             example: Lagos
+ *                           city:
+ *                             type: string
+ *                             example: Ikeja
+ *                           addressLine1:
+ *                             type: string
+ *                             example: 15 Allen Avenue
+ *                           addressLine2:
+ *                             type: string
+ *                             example: Ikeja GRA
+ *                           postalCode:
+ *                             type: string
+ *                             example: 100271
+ *                           timezone:
+ *                             type: string
+ *                             example: Africa/Lagos
+ *                           phone:
+ *                             type: string
+ *                             example: "+2348012345678"
+ *                           email:
+ *                             type: string
+ *                             format: email
+ *                             example: location@example.com
+ *                           latitude:
+ *                             type: number
+ *                             format: double
+ *                             example: 6.6018
+ *                           longitude:
+ *                             type: number
+ *                             format: double
+ *                             example: 3.3515
+ *                           parentLocationId:
+ *                             type: string
+ *                             nullable: true
+ *                             example: cmj8x9k2a0001abc123def456
+ *       401:
+ *         description: Unauthorized. Missing or invalid access token.
+ *       500:
+ *         description: Internal server error.
+ */
+router.get("/", async (req: Request, res: Response, next: NextFunction) => {
+  try {
+    const { page, limit, search } = req.query as unknown as {
+      page: number;
+      limit: number;
+      search: string;
+    };
+    const { tenantId } = req.auth as AuthContext;
+    const data = await getAllPaginatedLocation.execute({
+      page: Number(page),
+      limit: Number(limit),
+      search,
+      tenantId,
+    });
+    successHandler(res, {
+      data,
+      message: "location return successfully",
+      statusCode: 200,
     });
   } catch (error) {
     next(error);

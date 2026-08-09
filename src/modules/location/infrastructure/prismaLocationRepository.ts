@@ -1,16 +1,36 @@
+import { Prisma } from "../../../generated/prisma/client";
 import { db } from "../../../shared/kernel/prisma";
+import { paginate, PaginatedResult } from "../../../shared/pagination";
 import { locationEntity, LocationProps } from "../domain/location.entity";
 import { LocationRepository } from "../domain/location.repository";
 
 export class PrismaLocationRepository implements LocationRepository {
-  async findAllLocationByTenantId(tenantId: string): Promise<locationEntity[]> {
-    const rows = await db().location.findMany({
-      where: {
-        tenantId,
+  async findAllLocationByTenantId(
+    page: number,
+    limit: number,
+    where: Prisma.LocationWhereInput,
+    select: Prisma.LocationSelect,
+  ): Promise<PaginatedResult<locationEntity[] | []>> {
+    const data = await paginate("location", {
+      page,
+      limit,
+      where,
+      select,
+      orderBy: {
+        createdAt: "desc",
       },
     });
 
-    return rows.map((row) => this.toDomain(row));
+    const result = data.result.map((item) => this.toDomain(item));
+
+    return data;
+    // const rows = await db().location.findMany({
+    //   where: {
+    //     tenantId,
+    //   },
+    // });
+
+    // return rows.map((row) => this.toDomain(row));
   }
 
   async findLocationById(

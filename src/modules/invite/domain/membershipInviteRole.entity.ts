@@ -4,6 +4,9 @@ export interface InviteRoleProps {
   membershipInviteId: string;
   roleId: string;
   locationId?: string;
+  role: {
+    name: string | null;
+  };
 }
 export class MembershipInviteRole {
   private constructor(private props: InviteRoleProps) {}
@@ -19,6 +22,9 @@ export class MembershipInviteRole {
       ...(input.locationId && {
         locationId: input.locationId,
       }),
+      role: {
+        name: null,
+      },
     });
   }
   static reconstitute(props: InviteRoleProps): MembershipInviteRole {
@@ -32,6 +38,9 @@ export class MembershipInviteRole {
   }
   get locationId(): string | undefined {
     return this.props.locationId;
+  }
+  get role(): { name: string | null } {
+    return this.props.role;
   }
   get membershipInviteId(): string {
     return this.props.membershipInviteId;

@@ -21,6 +21,14 @@ export class PrismaMembershipInviteRepository implements MembershipInviteReposit
     });
     return row ? this.toDomain(row) : null;
   }
+  async findById(id: string): Promise<MembershipInvite | null> {
+    const row = await db().membershipInvite.findUnique({
+      where: {
+        id,
+      },
+    });
+    return row ? this.toDomain(row) : null;
+  }
 
   async findPendingByEmailAndTenant(
     email: string,

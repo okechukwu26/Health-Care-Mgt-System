@@ -1,8 +1,11 @@
-import { Prisma } from "@prisma/client";
+import { MembershipWhereInput } from "./../../../generated/prisma/models/Membership";
+
 import { db } from "../../../shared/kernel/prisma";
 import { Membership, MembershipProps } from "../domain/membership.entity";
 import { MembershipRepository } from "../domain/membership.repository";
 import { DuplicateMembershipError } from "../domain/membership.errors";
+import { PrismaClient, Prisma } from "../../../generated/prisma/client";
+import { paginate, PaginatedResult } from "../../../shared/pagination";
 
 export class PrismaMembershipRepository implements MembershipRepository {
   async findByUserAndTenant(
@@ -62,6 +65,23 @@ export class PrismaMembershipRepository implements MembershipRepository {
       }
       throw err;
     }
+  }
+  async findAllPaginationMembers(
+    page: number,
+    limit: number,
+    where: Prisma.MembershipWhereInput,
+    select: Prisma.MembershipSelect,
+  ): Promise<PaginatedResult<Membership[] | []>> {
+    const data = await paginate("membership", {
+      page,
+      limit,
+      where,
+      select,
+      orderBy: {
+        createdAt: "desc",
+      },
+    });
+    return data;
   }
 
   private toDomain(row: any): Membership {

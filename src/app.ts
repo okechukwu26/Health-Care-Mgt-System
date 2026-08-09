@@ -14,6 +14,7 @@ import {
   InviteRouter,
   PublicInviteRouter,
 } from "./modules/invite/invite.routes";
+import { MembershipRouter } from "./modules/member/member.routes";
 
 const app = express();
 const server = http.createServer(app);
@@ -41,6 +42,7 @@ app.use(authenticate, tenantScope);
 app.use("/api/v1", authProtectedRoutes);
 app.use("/api/v1/locations", LocationRouter);
 app.use("/api/v1/invite", InviteRouter);
+app.use("/api/v1/membership", MembershipRouter);
 app.get("/health", (_req, res) => res.json({ status: "ok" }));
 app.use(errorHandler as unknown as express.ErrorRequestHandler);
 export { server, app };
