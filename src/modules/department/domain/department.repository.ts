@@ -1,0 +1,19 @@
+import { Prisma } from "../../../generated/prisma/client";
+import { PaginatedResult } from "../../../shared/pagination";
+import { DepartmentEntity, departmentProps } from "./department.entity";
+
+export interface DepartmentRepository {
+  save(input: DepartmentEntity): Promise<void>;
+  findById(id: string, tenantId: string): Promise<DepartmentEntity | null>;
+  findByName(name: string, tenantId: string): Promise<DepartmentEntity | null>;
+  getPaginatedDepartments(
+    page: number,
+    limit: number,
+    where: Prisma.DepartmentWhereInput,
+    select: Prisma.DepartmentSelect,
+  ): Promise<PaginatedResult<DepartmentEntity[] | []>>;
+  findDepartments(
+    where: Prisma.DepartmentWhereInput,
+    select: Prisma.DepartmentSelect,
+  ): Promise<departmentProps[] | []>;
+}

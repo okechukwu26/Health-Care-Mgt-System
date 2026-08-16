@@ -23,14 +23,7 @@ export class RefreshSessionUseCase {
     if (!session || !session.isActive) {
       throw new SessionRevokedError();
     }
-    const incomingHash = await this.hasher.hash(incomingRefreshToken);
-    console.log({
-      incomingHash,
-      current: session.currentTokenHash,
-      incomingRefreshToken,
-      session,
-      claims,
-    });
+    await this.hasher.hash(incomingRefreshToken);
 
     return await runInTransaction(async () => {
       if (session.jti !== claims.jti) {

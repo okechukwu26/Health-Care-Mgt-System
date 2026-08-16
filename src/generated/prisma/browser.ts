@@ -168,11 +168,7 @@ export type Room = Prisma.RoomModel
 export type Bed = Prisma.BedModel
 /**
  * Model StaffProfile
- * Not part of the originally requested folder list, but StaffProfile and
- * StaffAssignment are organizational concepts (who works where), not
- * auth concepts (how they log in) — they read more naturally here than
- * wedged into auth/user.prisma. Move it if you'd rather keep everything
- * people-related under auth/.
+ * 
  */
 export type StaffProfile = Prisma.StaffProfileModel
 /**

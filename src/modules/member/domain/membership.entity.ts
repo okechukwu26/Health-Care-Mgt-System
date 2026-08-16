@@ -2,6 +2,8 @@ import { MembershipType } from "../../../generated/prisma/enums";
 
 import { v7 as uuidv7 } from "uuid";
 import { MembershipSuspendedError } from "./membership.errors";
+import { departmentProps } from "../../department/domain/department.entity";
+import { LocationProps } from "../../location/domain/location.entity";
 export type MembershipStatus = "ACTIVE" | "INVITED" | "SUSPENDED";
 
 export interface MembershipProps {
@@ -14,6 +16,8 @@ export interface MembershipProps {
   updatedAt: Date;
   inviteId?: string;
   type: MembershipType;
+  primaryDepartment?: departmentProps;
+  primaryLocation?: LocationProps;
 }
 
 export class Membership {
@@ -32,7 +36,8 @@ export class Membership {
       id: uuidv7(),
       userId: input.userId,
       tenantId: input.tenantId,
-
+      // primaryDepartment: null,
+      // primaryLocation: null,
       status: input.status ?? "ACTIVE",
       type: input.type,
       createdAt: now,
@@ -81,6 +86,12 @@ export class Membership {
   }
   get status(): MembershipStatus {
     return this.props.status;
+  }
+  get primaryLocation(): LocationProps | undefined {
+    return this.props.primaryLocation;
+  }
+  get primaryDepartment(): departmentProps | undefined {
+    return this.props.primaryDepartment;
   }
   toProps(): Readonly<MembershipProps> {
     return this.props;

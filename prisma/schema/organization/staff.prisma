@@ -1,26 +1,24 @@
-/// Not part of the originally requested folder list, but StaffProfile and
-/// StaffAssignment are organizational concepts (who works where), not
-/// auth concepts (how they log in) — they read more naturally here than
-/// wedged into auth/user.prisma. Move it if you'd rather keep everything
-/// people-related under auth/.
 model StaffProfile {
-  id           String  @id @default(uuid())
+  id           String @id @default(uuid())
   tenantId     String
-  userId       String  @unique
+  membershipId String @unique   
   employeeNo   String
+
   locationId   String?
   departmentId String?
 
-  tenant     Tenant      @relation(fields: [tenantId], references: [id])
-  user       User        @relation(fields: [userId], references: [id])
-  location   Location?   @relation(fields: [locationId], references: [id])
-  department Department? @relation(fields: [departmentId], references: [id])
+  tenant     Tenant      @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  membership Membership  @relation(fields: [membershipId], references: [id], onDelete: Cascade)
+
+  location   Location?   @relation(fields: [locationId], references: [id], onDelete: SetNull)
+  department Department? @relation(fields: [departmentId], references: [id], onDelete: SetNull)
 
   jobTitle       String?
   specialty      String?
   licenseNumber  String?
   employmentType String?
   hireDate       DateTime?
+  terminationDate DateTime?
   isActive       Boolean   @default(true)
 
   assignments StaffAssignment[]
@@ -42,19 +40,24 @@ model StaffAssignment {
   locationId     String
   departmentId   String?
 
-  tenant       Tenant       @relation(fields: [tenantId], references: [id])
-  staffProfile StaffProfile @relation(fields: [staffProfileId], references: [id])
-  location     Location     @relation(fields: [locationId], references: [id])
-  department   Department?  @relation(fields: [departmentId], references: [id])
+  tenant       Tenant       @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  staffProfile StaffProfile @relation(fields: [staffProfileId], references: [id], onDelete: Cascade)
+ 
+  location     Location     @relation(fields: [locationId], references: [id], onDelete: Restrict)
+  department   Department?  @relation(fields: [departmentId], references: [id], onDelete: SetNull)
 
   isPrimary Boolean   @default(false)
-  startDate DateTime?
+  isActive  Boolean   @default(true)
+  startDate DateTime  @default(now())
   endDate   DateTime?
 
   createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
   deletedAt DateTime?
 
   @@index([tenantId, staffProfileId])
   @@index([tenantId, locationId])
   @@index([departmentId])
+  @@index([staffProfileId, isActive])
+  @@index([staffProfileId, isPrimary])
 }

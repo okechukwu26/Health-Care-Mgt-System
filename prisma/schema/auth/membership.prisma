@@ -39,6 +39,7 @@ model Membership {
   roles    MembershipRole[]
   sessions Session[]
   invite   MembershipInvite?
+   staffProfile   StaffProfile?
 
   createdAt DateTime  @default(now())
   updatedAt DateTime  @updatedAt

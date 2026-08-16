@@ -1,5 +1,6 @@
+import { BadRequestError } from "../../../errors";
 import { Membership } from "../../../generated/prisma/client";
-import { LocationType } from "../../../generated/prisma/enums";
+import { LocationStatus, LocationType } from "../../../generated/prisma/enums";
 import { v7 as uuidv7 } from "uuid";
 
 export interface LocationProps {
@@ -16,13 +17,45 @@ export interface LocationProps {
   addressLine1?: string;
   addressLine2?: string;
   postalCode?: string;
+  status: LocationStatus;
   timezone?: string;
   phone?: string;
   latitude?: number;
   longitude?: number;
   email?: string;
+
   parentLocationId?: string;
+  parentLocation?: {
+    name: string;
+    id: string;
+  } | null;
+  memberCreatedBy: {
+    user: {
+      firstName: string;
+      lastName: string;
+      id: string;
+    };
+  } | null;
 }
+
+export type LocationUpdateInput = Partial<
+  Pick<
+    LocationProps,
+    | "addressLine1"
+    | "addressLine2"
+    | "city"
+    | "code"
+    | "latitude"
+    | "longitude"
+    | "name"
+    | "phone"
+    | "postalCode"
+    | "timezone"
+    | "stateProvince"
+    | "country"
+    | "status"
+  >
+>;
 
 export class locationEntity {
   private constructor(private props: LocationProps) {}
@@ -46,6 +79,7 @@ export class locationEntity {
     email?: string;
     parentLocationId?: string;
     memberCreatedById: string;
+    status: LocationStatus;
   }) {
     return new locationEntity({
       id: uuidv7(),
@@ -55,10 +89,14 @@ export class locationEntity {
       type: input.locationType,
       isOperational: input.isOperational,
       country: input.country,
+      parentLocation: null,
+      memberCreatedBy: null,
+      status: input.status,
       ...(input.parentLocationId && {
         parentLocationId: input.parentLocationId,
       }),
       memberCreatedById: input.memberCreatedById,
+
       ...(input.stateProvince !== undefined && {
         stateProvince: input.stateProvince,
       }),
@@ -103,6 +141,15 @@ export class locationEntity {
 
   static reconstitute(props: LocationProps): locationEntity {
     return new locationEntity(props);
+  }
+
+  isActive(status: LocationStatus): void {
+    if (status !== LocationStatus.ACTIVE) {
+      throw new BadRequestError("this location is not active");
+    }
+  }
+  updateLocation(input: LocationUpdateInput): void {
+    Object.assign(this.props, input);
   }
 
   get id(): string {

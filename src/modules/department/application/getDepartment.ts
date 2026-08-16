@@ -1,0 +1,74 @@
+import { BadRequestError } from "../../../errors";
+import { Prisma } from "../../../generated/prisma/client";
+import { departmentProps } from "../domain/department.entity";
+import { DepartmentRepository } from "../domain/department.repository";
+
+interface departmentQuery {
+  page?: number;
+  limit?: number;
+  search: string;
+  active?: string;
+  locationId?: string;
+  tenantId: string;
+}
+export class GetDepartmentUseCase {
+  constructor(private departmentRepo: DepartmentRepository) {}
+
+  async getAllDepartments(payload: departmentQuery) {
+    const { tenantId, page, limit, search, locationId, active } = payload;
+    const isActive = Boolean(active && active === "true");
+
+    const where: Prisma.DepartmentWhereInput = {
+      tenantId,
+    };
+    if (search) {
+      where.OR = [
+        {
+          name: {
+            contains: search,
+          },
+        },
+        {
+          code: {
+            contains: search,
+          },
+        },
+      ];
+    }
+    if (active) {
+      where.isActive = isActive;
+    }
+    if (locationId) {
+      where.locationId = locationId;
+    }
+    const select: Prisma.DepartmentSelect = {
+      id: true,
+      code: true,
+      name: true,
+      description: true,
+      location: true,
+      locationId: true,
+      tenant: true,
+      tenantId: true,
+      isActive: true,
+    };
+
+    if (!page || !limit) {
+      return await this.departmentRepo.findDepartments(where, select);
+    }
+
+    return await this.departmentRepo.getPaginatedDepartments(
+      Number(page),
+      Number(limit),
+      where,
+      select,
+    );
+  }
+  async getDepartment(id: string, tenantId: string): Promise<departmentProps> {
+    const department = await this.departmentRepo.findById(id, tenantId);
+    if (!department) {
+      throw new BadRequestError("department not found");
+    }
+    return department.toProps();
+  }
+}

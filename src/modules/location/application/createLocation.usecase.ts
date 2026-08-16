@@ -1,5 +1,5 @@
 import { BadRequestError } from "../../../errors";
-import { LocationType } from "../../../generated/prisma/enums";
+import { LocationStatus, LocationType } from "../../../generated/prisma/enums";
 import { runInTransaction } from "../../../shared/kernel/prisma";
 import { TenantRepository } from "../../tenant/domain/tenant.repository";
 import { locationEntity } from "../domain/location.entity";
@@ -11,7 +11,7 @@ export interface CreateLocationInput {
   code: string;
   parentLocationId: string;
   name: string;
-
+  status: LocationStatus;
   type: LocationType;
 
   isOperational: boolean;
@@ -64,7 +64,7 @@ export class CreateLocationUseCase {
       tenantId: input.tenantId,
       memberCreatedById: input.membershipId,
       code: input.code,
-
+      status: input.status,
       name: input.name,
 
       locationType: input.type,

@@ -110,9 +110,6 @@ export class Tenant {
     return this.props;
   }
   updateProfile(input: TenantUpdateInput): void {
-    if (input.name !== undefined && !input.name.trim()) {
-      throw new InvalidTenantDataError("name is required");
-    }
     Object.assign(this.props, input);
     this.props.updatedAt = new Date();
   }

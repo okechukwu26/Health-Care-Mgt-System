@@ -39,6 +39,7 @@ export interface MembershipInviteProps {
   updatedAt: Date;
   deletedAt: Date | null;
   roles: MembershipInviteRoles[] | null;
+  primaryLocationId?: string;
 }
 export interface MembershipInviteRoles {
   id: string;
@@ -173,6 +174,9 @@ export class MembershipInvite {
   }
   get membershipId(): string | null {
     return this.props.membershipId;
+  }
+  get primaryLocationId(): string | undefined {
+    return this.props.primaryLocationId;
   }
   get acceptedById(): string | null {
     return this.props.acceptedById;

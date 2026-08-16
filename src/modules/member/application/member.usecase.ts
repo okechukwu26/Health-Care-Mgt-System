@@ -1,5 +1,6 @@
 import { Prisma } from "../../../generated/prisma/client";
 import { MembershipStatus } from "../../../generated/prisma/enums";
+import { MembershipNotFoundError } from "../domain/membership.errors";
 import { MembershipRepository } from "../domain/membership.repository";
 
 export interface MemberQuery {
@@ -109,5 +110,22 @@ export class MembershipUsecase {
       where,
       select,
     );
+  }
+  async getMemberById(id: string, tenantId: string) {
+    const member = await this.membership.findTenantMember(id, tenantId);
+    if (!member) {
+      throw new MembershipNotFoundError();
+    }
+    return member;
+  }
+  async getMyMember(userId: string, tenantId: string) {
+    const member = await this.membership.findMemberByUserId(userId, tenantId);
+    if (!member) {
+      throw new MembershipNotFoundError();
+    }
+    return member;
+  }
+  async getAllMyMembers(userId: string) {
+    return await this.membership.getAllMyMembers(userId);
   }
 }

@@ -113,6 +113,7 @@ export class SendInviteUseCase {
 
       return invite;
     });
+    console.log(rawToken);
 
     const inviteLink = `${configs.APP_URL}/invite/accept?token=${rawToken}`;
     await runWithTenantContext({ tenantId: input.tenantId }, async () => {

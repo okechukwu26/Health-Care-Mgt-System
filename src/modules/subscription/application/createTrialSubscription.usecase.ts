@@ -23,7 +23,7 @@ export async function createTrialSubscription(
       );
       return;
     }
- console.log("sub event")
+
     const subscription = Subscription.startTrial({
       tenantId: payload.tenantId,
       planId: plan.id,

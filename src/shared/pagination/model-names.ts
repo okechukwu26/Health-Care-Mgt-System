@@ -10,7 +10,8 @@ export type ModelName =
   | "permission"
   | "user"
   | "subscription"
-  | "location";
+  | "location"
+  | "department";
 
 export type IncludeArgs =
   | Prisma.TenantInclude
@@ -22,7 +23,8 @@ export type IncludeArgs =
   | Prisma.UserInclude
   | Prisma.PermissionInclude
   | Prisma.SubscriptionInclude
-  | Prisma.LocationInclude;
+  | Prisma.LocationInclude
+  | Prisma.DepartmentInclude;
 export type SelectArgs =
   | Prisma.TenantSelect
   | Prisma.MembershipSelect
@@ -33,7 +35,8 @@ export type SelectArgs =
   | Prisma.UserSelect
   | Prisma.PermissionSelect
   | Prisma.SubscriptionSelect
-  | Prisma.LocationSelect;
+  | Prisma.LocationSelect
+  | Prisma.DepartmentSelect;
 export type WhereInputArgs =
   | Prisma.TenantWhereInput
   | Prisma.MembershipWhereInput
@@ -44,4 +47,5 @@ export type WhereInputArgs =
   | Prisma.UserWhereInput
   | Prisma.PermissionWhereInput
   | Prisma.SubscriptionWhereInput
-  | Prisma.LocationWhereInput;
+  | Prisma.LocationWhereInput
+  | Prisma.DepartmentWhereInput;

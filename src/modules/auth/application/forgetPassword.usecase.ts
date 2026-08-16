@@ -10,7 +10,7 @@ import {
 import { UserRepository } from "../domain/user.repository";
 import { BadRequestError } from "../../../errors";
 import { OtpPurpose } from "../../../generated/prisma/enums";
-import { MembershipRepository } from "../domain/membership.repository";
+import { MembershipRepository } from "../../member/domain/membership.repository";
 
 export interface forgetPasswordInput {
   email: string;
@@ -42,7 +42,6 @@ export class ForgetPasswordUseCase {
       purpose: OtpPurpose.PASSWORD_RESET,
       expiryMinutes: DEFAULT_EXPIRY_MINUTES,
     });
-    console.log("after hash");
 
     await this.otpRepo.save(otp);
     await runWithTenantContext({ tenantId: member.tenantId }, async () => {

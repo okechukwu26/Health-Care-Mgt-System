@@ -16,6 +16,8 @@ import {
   tenantRepo,
 } from "../repo";
 import { CloneSystemRolesService } from "../auth/application/cloneSystemRoles.service";
+import { validate } from "../../shared/middleware/validate";
+import { signupTenantSchema } from "./validation";
 
 const router = Router();
 const signupTenant = new SignupTenantUseCase(
@@ -133,6 +135,7 @@ const getTenant = new GetTenantUseCase(tenantRepo);
 // Public — this is how a tenant context gets created in the first place.
 router.post(
   "/signup",
+  validate({ body: signupTenantSchema }),
   async (req: Request, res: Response, next: NextFunction) => {
     try {
       const result = await signupTenant.execute({

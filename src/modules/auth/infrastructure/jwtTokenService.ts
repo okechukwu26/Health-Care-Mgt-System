@@ -24,14 +24,14 @@ export class JwtTokenService implements TokenService {
     try {
       return jwt.verify(token, SECRET) as RefreshTokenPayload;
     } catch (err) {
-      if (err instanceof jwt.TokenExpiredError) {
-        console.log({ event: "refresh_token_expired" });
-      } else {
-        console.warn({
-          event: "refresh_token_invalid",
-          name: err instanceof Error ? err.name : "unknown",
-        });
-      }
+      // if (err instanceof jwt.TokenExpiredError) {
+      //   console.log({ event: "refresh_token_expired" });
+      // } else {
+      //   console.warn({
+      //     event: "refresh_token_invalid",
+      //     name: err instanceof Error ? err.name : "unknown",
+      //   });
+      // }
       throw new InvalidCredentialsError();
     }
   }

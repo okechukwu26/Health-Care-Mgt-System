@@ -11,13 +11,22 @@ enum LocationType {
   ADMIN_OFFICE
   OTHER
 }
+enum LocationStatus {
+  ACTIVE     
+  INACTIVE     
+  SUSPENDED   
+  UNDER_MAINTENANCE 
+  PENDING   
+  CLOSED    
+  ARCHIVED     
+}
 
 model Location {
   id       String @id @default(uuid())
   tenantId String
 
   tenant Tenant @relation(fields: [tenantId], references: [id], onDelete: Cascade)
-
+ status LocationStatus @default(ACTIVE)   
   // Self-referential hierarchy (e.g. hospital → ward → room)
   parentLocationId String?
   parentLocation   Location?  @relation("LocationHierarchy", fields: [parentLocationId], references: [id], onDelete: Restrict)
@@ -44,30 +53,30 @@ model Location {
   phone String?
   email String?
 
-  // ── RBAC back-relations ─────────────────────────────────────────────
+
   membershipRoles       MembershipRole[]       @relation("MembershipRoleLocation")
   membershipInviteRoles MembershipInviteRole[] @relation("MembershipInviteRoleLocation")
   sessions              Session[]              @relation("SessionLocation")
 
-  // ── org structure back-relations ────────────────────────────────────
+
   departments      Department[]
   staffProfiles    StaffProfile[]
   staffAssignments StaffAssignment[]
   wards            Ward[]
 
-  // ── membership primary location back-relations ──────────────────────
+
   primaryUsers       User[]             @relation("UserPrimaryLocation")
   primaryMemberships Membership[]       @relation("MembershipPrimaryLocation")
   primaryInvites     MembershipInvite[] @relation("InvitePrimaryLocation")
 
-  // ── clinical / operational back-relations ───────────────────────────
+
   appointments    Appointment[]
   encounters      Encounter[]
   labOrders       LabOrder[]
   radiologyOrders RadiologyOrder[]
   dispenseRecords DispenseRecord[]
 
-  // ── finance / inventory back-relations ──────────────────────────────
+
   invoices       Invoice[]
   payments       Payment[]
   inventoryItems InventoryItem[]

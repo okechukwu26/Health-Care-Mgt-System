@@ -16,6 +16,12 @@ import { successHandler } from "../../shared/middleware/successHandler";
 import { AuthContext } from "../../types/express";
 import { AcceptInviteUseCase } from "./application/acceptInvite.usecase";
 import { ResendInviteUseCase } from "./application/resendInvite.usecase";
+import { validate } from "../../shared/middleware/validate";
+import {
+  acceptInviteSchema,
+  resendInviteSchema,
+  sendInviteSchema,
+} from "./validation";
 const router = Router();
 
 const sendinvite = new SendInviteUseCase(
@@ -106,23 +112,27 @@ const resendInvite = new ResendInviteUseCase(
  *       "409":
  *         description: User has already been invited or is already a member
  */
-router.post("", async (req: Request, res: Response, next: NextFunction) => {
-  try {
-    const { userId } = req.auth as AuthContext;
-    const payload = {
-      ...req.body,
-      invitedById: userId,
-    };
-    const data = await sendinvite.execute(payload);
-    successHandler(res, {
-      data,
-      message: "invites send successfully",
-      statusCode: 201,
-    });
-  } catch (error) {
-    next(error);
-  }
-});
+router.post(
+  "",
+  validate({ body: sendInviteSchema }),
+  async (req: Request, res: Response, next: NextFunction) => {
+    try {
+      const { userId } = req.auth as AuthContext;
+      const payload = {
+        ...req.body,
+        invitedById: userId,
+      };
+      const data = await sendinvite.execute(payload);
+      successHandler(res, {
+        data,
+        message: "invites send successfully",
+        statusCode: 201,
+      });
+    } catch (error) {
+      next(error);
+    }
+  },
+);
 const publicRouter = Router();
 
 /**
@@ -182,6 +192,7 @@ const publicRouter = Router();
  */
 publicRouter.post(
   "/accept",
+  validate({ body: acceptInviteSchema }),
   async (req: Request, res: Response, next: NextFunction) => {
     try {
       const data = await acceptInvite.execute(req.body);
@@ -255,6 +266,7 @@ publicRouter.post(
  */
 router.post(
   "/resend",
+  validate({ body: resendInviteSchema }),
   async (req: Request, res: Response, next: NextFunction) => {
     try {
       const { tenantId, userId } = req.auth as AuthContext;

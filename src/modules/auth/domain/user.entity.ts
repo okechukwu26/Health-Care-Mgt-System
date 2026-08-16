@@ -1,3 +1,4 @@
+import { LocationProps } from "../../location/domain/location.entity";
 import {
   InvalidUserDataError,
   UserNoPasswordError,
@@ -19,14 +20,13 @@ export interface UserProps {
   createdAt: Date;
   updatedAt: Date;
   hasPassword?: boolean;
+  primaryLocationId?: string;
+  primaryLocation?: LocationProps | null;
 }
 
 export class User {
   private constructor(private props: UserProps) {}
 
-  // passwordHash must already be hashed — hashing is the password hasher
-  // port's job (infrastructure concern), the entity never sees a plaintext
-  // password or knows bcrypt exists.
   static create(input: {
     firstName: string;
     lastName: string;
@@ -34,6 +34,7 @@ export class User {
     passwordHash?: string;
     status?: UserStatus;
     hasPassword?: boolean;
+    locationId?: string;
   }): User {
     if (!input.firstName.trim() || !input.lastName.trim()) {
       throw new InvalidUserDataError("firstName and lastName are required");
@@ -51,6 +52,9 @@ export class User {
       ...(input.passwordHash && {
         passwordHash: input.passwordHash,
         hasPassword: input.hasPassword,
+      }),
+      ...(input.locationId && {
+        primaryLocationId: input.locationId,
       }),
       status: input.status ?? "ACTIVE",
       lastLoginAt: null,
@@ -102,6 +106,9 @@ export class User {
   }
   get lastName(): string {
     return this.props.lastName;
+  }
+  get primaryLocation(): LocationProps | undefined | null {
+    return this.props.primaryLocation;
   }
   toProps(): Readonly<UserProps> {
     return this.props;

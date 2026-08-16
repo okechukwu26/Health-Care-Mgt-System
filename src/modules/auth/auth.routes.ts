@@ -19,11 +19,20 @@ import {
   userRepo,
 } from "../repo";
 import { AuthContext } from "../../types/express";
-import { SendInviteUseCase } from "../invite/application/sendInvite.usecase";
-import { AcceptInviteUseCase } from "../invite/application/acceptInvite.usecase";
+
 import { ResetPasswordUseCase } from "./application/resetPassword.usecase";
 import { ForgetPasswordUseCase } from "./application/forgetPassword.usecase";
 import { ChangePasswordUseCase } from "./application/changePassword.usecase";
+
+import {
+  changePasswordSchema,
+  forgetPasswordSchema,
+  identitySchema,
+  loginSchema,
+  refreshTokenSchema,
+  resetPasswordSchema,
+} from "./validation";
+import { validate } from "../../shared/middleware/validate";
 
 const loginUser = new LoginUserUseCase(
   userRepo,
@@ -103,6 +112,7 @@ const changePasswordUseCase = new ChangePasswordUseCase(userRepo, hasher);
 const publicRouter = Router();
 publicRouter.post(
   "/login",
+  validate({ body: loginSchema }),
   async (req: Request, res: Response, next: NextFunction) => {
     try {
       const data = await loginUser.execute({
@@ -120,59 +130,7 @@ publicRouter.post(
     }
   },
 );
-/**
- * @openapi
- * /api/v1/auth/refresh-token:
- *   post:
- *     tags:
- *       - Authentication
- *     summary: Refresh access token
- *     operationId: refreshAccessToken
- *     requestBody:
- *       required: true
- *       content:
- *         application/json:
- *           schema:
- *             type: object
- *             required:
- *               - refreshToken
- *             properties:
- *               refreshToken:
- *                 type: string
- *                 description: Refresh token issued during login
- *                 example: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...
- *     responses:
- *       "200":
- *         description: Token refreshed successfully
- *         content:
- *           application/json:
- *             schema:
- *               type: object
- *               properties:
- *                 message:
- *                   type: string
- *                   example: token issued
- *                 data:
- *                   $ref: "#/components/schemas/AuthTokens"
- *       "401":
- *         description: Invalid or expired refresh token
- */
-publicRouter.post(
-  "/refresh-token",
-  async (req: Request, res: Response, next: NextFunction) => {
-    try {
-      const { refreshToken } = req.body;
-      const data = await refreshToken.execute(refreshToken);
-      successHandler(res, {
-        data,
-        message: "token issued",
-        statusCode: 200,
-      });
-    } catch (err) {
-      next(err);
-    }
-  },
-);
+
 /**
  * @openapi
  * /api/v1/auth/identify:
@@ -254,6 +212,7 @@ publicRouter.post(
  */
 publicRouter.post(
   "/identify",
+  validate({ body: identitySchema }),
   async (req: Request, res: Response, next: NextFunction) => {
     try {
       const data = await identityUserTenants.execute(req.body);
@@ -324,6 +283,7 @@ publicRouter.post(
  */
 publicRouter.post(
   "/reset-password",
+  validate({ body: resetPasswordSchema }),
   async (req: Request, res: Response, next: NextFunction) => {
     try {
       const data = await resetPasswordUseCase.execute(req.body);
@@ -387,6 +347,7 @@ publicRouter.post(
  */
 publicRouter.post(
   "/forget-password",
+  validate({ body: forgetPasswordSchema }),
   async (req: Request, res: Response, next: NextFunction) => {
     try {
       const data = await forgetPasswordUseCase.execute(req.body);
@@ -457,6 +418,7 @@ publicRouter.post(
  */
 publicRouter.post(
   "/refresh",
+  validate({ body: refreshTokenSchema }),
   async (req: Request, res: Response, next: NextFunction) => {
     try {
       const { refreshToken } = req.body;
@@ -532,6 +494,7 @@ const protectedRouter = Router();
  */
 protectedRouter.post(
   "/auth/change-password",
+  validate({ body: changePasswordSchema }),
   async (req: Request, res: Response, next: NextFunction) => {
     try {
       const { userId } = req.auth as AuthContext;

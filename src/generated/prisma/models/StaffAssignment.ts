@@ -31,9 +31,11 @@ export type StaffAssignmentMinAggregateOutputType = {
   locationId: string | null
   departmentId: string | null
   isPrimary: boolean | null
+  isActive: boolean | null
   startDate: Date | null
   endDate: Date | null
   createdAt: Date | null
+  updatedAt: Date | null
   deletedAt: Date | null
 }
 
@@ -44,9 +46,11 @@ export type StaffAssignmentMaxAggregateOutputType = {
   locationId: string | null
   departmentId: string | null
   isPrimary: boolean | null
+  isActive: boolean | null
   startDate: Date | null
   endDate: Date | null
   createdAt: Date | null
+  updatedAt: Date | null
   deletedAt: Date | null
 }
 
@@ -57,9 +61,11 @@ export type StaffAssignmentCountAggregateOutputType = {
   locationId: number
   departmentId: number
   isPrimary: number
+  isActive: number
   startDate: number
   endDate: number
   createdAt: number
+  updatedAt: number
   deletedAt: number
   _all: number
 }
@@ -72,9 +78,11 @@ export type StaffAssignmentMinAggregateInputType = {
   locationId?: true
   departmentId?: true
   isPrimary?: true
+  isActive?: true
   startDate?: true
   endDate?: true
   createdAt?: true
+  updatedAt?: true
   deletedAt?: true
 }
 
@@ -85,9 +93,11 @@ export type StaffAssignmentMaxAggregateInputType = {
   locationId?: true
   departmentId?: true
   isPrimary?: true
+  isActive?: true
   startDate?: true
   endDate?: true
   createdAt?: true
+  updatedAt?: true
   deletedAt?: true
 }
 
@@ -98,9 +108,11 @@ export type StaffAssignmentCountAggregateInputType = {
   locationId?: true
   departmentId?: true
   isPrimary?: true
+  isActive?: true
   startDate?: true
   endDate?: true
   createdAt?: true
+  updatedAt?: true
   deletedAt?: true
   _all?: true
 }
@@ -184,9 +196,11 @@ export type StaffAssignmentGroupByOutputType = {
   locationId: string
   departmentId: string | null
   isPrimary: boolean
-  startDate: Date | null
+  isActive: boolean
+  startDate: Date
   endDate: Date | null
   createdAt: Date
+  updatedAt: Date
   deletedAt: Date | null
   _count: StaffAssignmentCountAggregateOutputType | null
   _min: StaffAssignmentMinAggregateOutputType | null
@@ -218,9 +232,11 @@ export type StaffAssignmentWhereInput = {
   locationId?: Prisma.StringFilter<"StaffAssignment"> | string
   departmentId?: Prisma.StringNullableFilter<"StaffAssignment"> | string | null
   isPrimary?: Prisma.BoolFilter<"StaffAssignment"> | boolean
-  startDate?: Prisma.DateTimeNullableFilter<"StaffAssignment"> | Date | string | null
+  isActive?: Prisma.BoolFilter<"StaffAssignment"> | boolean
+  startDate?: Prisma.DateTimeFilter<"StaffAssignment"> | Date | string
   endDate?: Prisma.DateTimeNullableFilter<"StaffAssignment"> | Date | string | null
   createdAt?: Prisma.DateTimeFilter<"StaffAssignment"> | Date | string
+  updatedAt?: Prisma.DateTimeFilter<"StaffAssignment"> | Date | string
   deletedAt?: Prisma.DateTimeNullableFilter<"StaffAssignment"> | Date | string | null
   tenant?: Prisma.XOR<Prisma.TenantScalarRelationFilter, Prisma.TenantWhereInput>
   staffProfile?: Prisma.XOR<Prisma.StaffProfileScalarRelationFilter, Prisma.StaffProfileWhereInput>
@@ -235,9 +251,11 @@ export type StaffAssignmentOrderByWithRelationInput = {
   locationId?: Prisma.SortOrder
   departmentId?: Prisma.SortOrderInput | Prisma.SortOrder
   isPrimary?: Prisma.SortOrder
-  startDate?: Prisma.SortOrderInput | Prisma.SortOrder
+  isActive?: Prisma.SortOrder
+  startDate?: Prisma.SortOrder
   endDate?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
+  updatedAt?: Prisma.SortOrder
   deletedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   tenant?: Prisma.TenantOrderByWithRelationInput
   staffProfile?: Prisma.StaffProfileOrderByWithRelationInput
@@ -256,9 +274,11 @@ export type StaffAssignmentWhereUniqueInput = Prisma.AtLeast<{
   locationId?: Prisma.StringFilter<"StaffAssignment"> | string
   departmentId?: Prisma.StringNullableFilter<"StaffAssignment"> | string | null
   isPrimary?: Prisma.BoolFilter<"StaffAssignment"> | boolean
-  startDate?: Prisma.DateTimeNullableFilter<"StaffAssignment"> | Date | string | null
+  isActive?: Prisma.BoolFilter<"StaffAssignment"> | boolean
+  startDate?: Prisma.DateTimeFilter<"StaffAssignment"> | Date | string
   endDate?: Prisma.DateTimeNullableFilter<"StaffAssignment"> | Date | string | null
   createdAt?: Prisma.DateTimeFilter<"StaffAssignment"> | Date | string
+  updatedAt?: Prisma.DateTimeFilter<"StaffAssignment"> | Date | string
   deletedAt?: Prisma.DateTimeNullableFilter<"StaffAssignment"> | Date | string | null
   tenant?: Prisma.XOR<Prisma.TenantScalarRelationFilter, Prisma.TenantWhereInput>
   staffProfile?: Prisma.XOR<Prisma.StaffProfileScalarRelationFilter, Prisma.StaffProfileWhereInput>
@@ -273,9 +293,11 @@ export type StaffAssignmentOrderByWithAggregationInput = {
   locationId?: Prisma.SortOrder
   departmentId?: Prisma.SortOrderInput | Prisma.SortOrder
   isPrimary?: Prisma.SortOrder
-  startDate?: Prisma.SortOrderInput | Prisma.SortOrder
+  isActive?: Prisma.SortOrder
+  startDate?: Prisma.SortOrder
   endDate?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
+  updatedAt?: Prisma.SortOrder
   deletedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   _count?: Prisma.StaffAssignmentCountOrderByAggregateInput
   _max?: Prisma.StaffAssignmentMaxOrderByAggregateInput
@@ -292,18 +314,22 @@ export type StaffAssignmentScalarWhereWithAggregatesInput = {
   locationId?: Prisma.StringWithAggregatesFilter<"StaffAssignment"> | string
   departmentId?: Prisma.StringNullableWithAggregatesFilter<"StaffAssignment"> | string | null
   isPrimary?: Prisma.BoolWithAggregatesFilter<"StaffAssignment"> | boolean
-  startDate?: Prisma.DateTimeNullableWithAggregatesFilter<"StaffAssignment"> | Date | string | null
+  isActive?: Prisma.BoolWithAggregatesFilter<"StaffAssignment"> | boolean
+  startDate?: Prisma.DateTimeWithAggregatesFilter<"StaffAssignment"> | Date | string
   endDate?: Prisma.DateTimeNullableWithAggregatesFilter<"StaffAssignment"> | Date | string | null
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"StaffAssignment"> | Date | string
+  updatedAt?: Prisma.DateTimeWithAggregatesFilter<"StaffAssignment"> | Date | string
   deletedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"StaffAssignment"> | Date | string | null
 }
 
 export type StaffAssignmentCreateInput = {
   id?: string
   isPrimary?: boolean
-  startDate?: Date | string | null
+  isActive?: boolean
+  startDate?: Date | string
   endDate?: Date | string | null
   createdAt?: Date | string
+  updatedAt?: Date | string
   deletedAt?: Date | string | null
   tenant: Prisma.TenantCreateNestedOneWithoutStaffAssignmentsInput
   staffProfile: Prisma.StaffProfileCreateNestedOneWithoutAssignmentsInput
@@ -318,18 +344,22 @@ export type StaffAssignmentUncheckedCreateInput = {
   locationId: string
   departmentId?: string | null
   isPrimary?: boolean
-  startDate?: Date | string | null
+  isActive?: boolean
+  startDate?: Date | string
   endDate?: Date | string | null
   createdAt?: Date | string
+  updatedAt?: Date | string
   deletedAt?: Date | string | null
 }
 
 export type StaffAssignmentUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   isPrimary?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  startDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  startDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   endDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   tenant?: Prisma.TenantUpdateOneRequiredWithoutStaffAssignmentsNestedInput
   staffProfile?: Prisma.StaffProfileUpdateOneRequiredWithoutAssignmentsNestedInput
@@ -344,9 +374,11 @@ export type StaffAssignmentUncheckedUpdateInput = {
   locationId?: Prisma.StringFieldUpdateOperationsInput | string
   departmentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isPrimary?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  startDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  startDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   endDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
 
@@ -357,18 +389,22 @@ export type StaffAssignmentCreateManyInput = {
   locationId: string
   departmentId?: string | null
   isPrimary?: boolean
-  startDate?: Date | string | null
+  isActive?: boolean
+  startDate?: Date | string
   endDate?: Date | string | null
   createdAt?: Date | string
+  updatedAt?: Date | string
   deletedAt?: Date | string | null
 }
 
 export type StaffAssignmentUpdateManyMutationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   isPrimary?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  startDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  startDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   endDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
 
@@ -379,9 +415,11 @@ export type StaffAssignmentUncheckedUpdateManyInput = {
   locationId?: Prisma.StringFieldUpdateOperationsInput | string
   departmentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isPrimary?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  startDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  startDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   endDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
 
@@ -408,9 +446,11 @@ export type StaffAssignmentCountOrderByAggregateInput = {
   locationId?: Prisma.SortOrder
   departmentId?: Prisma.SortOrder
   isPrimary?: Prisma.SortOrder
+  isActive?: Prisma.SortOrder
   startDate?: Prisma.SortOrder
   endDate?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
+  updatedAt?: Prisma.SortOrder
   deletedAt?: Prisma.SortOrder
 }
 
@@ -421,9 +461,11 @@ export type StaffAssignmentMaxOrderByAggregateInput = {
   locationId?: Prisma.SortOrder
   departmentId?: Prisma.SortOrder
   isPrimary?: Prisma.SortOrder
+  isActive?: Prisma.SortOrder
   startDate?: Prisma.SortOrder
   endDate?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
+  updatedAt?: Prisma.SortOrder
   deletedAt?: Prisma.SortOrder
 }
 
@@ -434,9 +476,11 @@ export type StaffAssignmentMinOrderByAggregateInput = {
   locationId?: Prisma.SortOrder
   departmentId?: Prisma.SortOrder
   isPrimary?: Prisma.SortOrder
+  isActive?: Prisma.SortOrder
   startDate?: Prisma.SortOrder
   endDate?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
+  updatedAt?: Prisma.SortOrder
   deletedAt?: Prisma.SortOrder
 }
 
@@ -611,9 +655,11 @@ export type StaffAssignmentUncheckedUpdateManyWithoutTenantNestedInput = {
 export type StaffAssignmentCreateWithoutDepartmentInput = {
   id?: string
   isPrimary?: boolean
-  startDate?: Date | string | null
+  isActive?: boolean
+  startDate?: Date | string
   endDate?: Date | string | null
   createdAt?: Date | string
+  updatedAt?: Date | string
   deletedAt?: Date | string | null
   tenant: Prisma.TenantCreateNestedOneWithoutStaffAssignmentsInput
   staffProfile: Prisma.StaffProfileCreateNestedOneWithoutAssignmentsInput
@@ -626,9 +672,11 @@ export type StaffAssignmentUncheckedCreateWithoutDepartmentInput = {
   staffProfileId: string
   locationId: string
   isPrimary?: boolean
-  startDate?: Date | string | null
+  isActive?: boolean
+  startDate?: Date | string
   endDate?: Date | string | null
   createdAt?: Date | string
+  updatedAt?: Date | string
   deletedAt?: Date | string | null
 }
 
@@ -668,18 +716,22 @@ export type StaffAssignmentScalarWhereInput = {
   locationId?: Prisma.StringFilter<"StaffAssignment"> | string
   departmentId?: Prisma.StringNullableFilter<"StaffAssignment"> | string | null
   isPrimary?: Prisma.BoolFilter<"StaffAssignment"> | boolean
-  startDate?: Prisma.DateTimeNullableFilter<"StaffAssignment"> | Date | string | null
+  isActive?: Prisma.BoolFilter<"StaffAssignment"> | boolean
+  startDate?: Prisma.DateTimeFilter<"StaffAssignment"> | Date | string
   endDate?: Prisma.DateTimeNullableFilter<"StaffAssignment"> | Date | string | null
   createdAt?: Prisma.DateTimeFilter<"StaffAssignment"> | Date | string
+  updatedAt?: Prisma.DateTimeFilter<"StaffAssignment"> | Date | string
   deletedAt?: Prisma.DateTimeNullableFilter<"StaffAssignment"> | Date | string | null
 }
 
 export type StaffAssignmentCreateWithoutLocationInput = {
   id?: string
   isPrimary?: boolean
-  startDate?: Date | string | null
+  isActive?: boolean
+  startDate?: Date | string
   endDate?: Date | string | null
   createdAt?: Date | string
+  updatedAt?: Date | string
   deletedAt?: Date | string | null
   tenant: Prisma.TenantCreateNestedOneWithoutStaffAssignmentsInput
   staffProfile: Prisma.StaffProfileCreateNestedOneWithoutAssignmentsInput
@@ -692,9 +744,11 @@ export type StaffAssignmentUncheckedCreateWithoutLocationInput = {
   staffProfileId: string
   departmentId?: string | null
   isPrimary?: boolean
-  startDate?: Date | string | null
+  isActive?: boolean
+  startDate?: Date | string
   endDate?: Date | string | null
   createdAt?: Date | string
+  updatedAt?: Date | string
   deletedAt?: Date | string | null
 }
 
@@ -727,9 +781,11 @@ export type StaffAssignmentUpdateManyWithWhereWithoutLocationInput = {
 export type StaffAssignmentCreateWithoutStaffProfileInput = {
   id?: string
   isPrimary?: boolean
-  startDate?: Date | string | null
+  isActive?: boolean
+  startDate?: Date | string
   endDate?: Date | string | null
   createdAt?: Date | string
+  updatedAt?: Date | string
   deletedAt?: Date | string | null
   tenant: Prisma.TenantCreateNestedOneWithoutStaffAssignmentsInput
   location: Prisma.LocationCreateNestedOneWithoutStaffAssignmentsInput
@@ -742,9 +798,11 @@ export type StaffAssignmentUncheckedCreateWithoutStaffProfileInput = {
   locationId: string
   departmentId?: string | null
   isPrimary?: boolean
-  startDate?: Date | string | null
+  isActive?: boolean
+  startDate?: Date | string
   endDate?: Date | string | null
   createdAt?: Date | string
+  updatedAt?: Date | string
   deletedAt?: Date | string | null
 }
 
@@ -777,9 +835,11 @@ export type StaffAssignmentUpdateManyWithWhereWithoutStaffProfileInput = {
 export type StaffAssignmentCreateWithoutTenantInput = {
   id?: string
   isPrimary?: boolean
-  startDate?: Date | string | null
+  isActive?: boolean
+  startDate?: Date | string
   endDate?: Date | string | null
   createdAt?: Date | string
+  updatedAt?: Date | string
   deletedAt?: Date | string | null
   staffProfile: Prisma.StaffProfileCreateNestedOneWithoutAssignmentsInput
   location: Prisma.LocationCreateNestedOneWithoutStaffAssignmentsInput
@@ -792,9 +852,11 @@ export type StaffAssignmentUncheckedCreateWithoutTenantInput = {
   locationId: string
   departmentId?: string | null
   isPrimary?: boolean
-  startDate?: Date | string | null
+  isActive?: boolean
+  startDate?: Date | string
   endDate?: Date | string | null
   createdAt?: Date | string
+  updatedAt?: Date | string
   deletedAt?: Date | string | null
 }
 
@@ -830,18 +892,22 @@ export type StaffAssignmentCreateManyDepartmentInput = {
   staffProfileId: string
   locationId: string
   isPrimary?: boolean
-  startDate?: Date | string | null
+  isActive?: boolean
+  startDate?: Date | string
   endDate?: Date | string | null
   createdAt?: Date | string
+  updatedAt?: Date | string
   deletedAt?: Date | string | null
 }
 
 export type StaffAssignmentUpdateWithoutDepartmentInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   isPrimary?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  startDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  startDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   endDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   tenant?: Prisma.TenantUpdateOneRequiredWithoutStaffAssignmentsNestedInput
   staffProfile?: Prisma.StaffProfileUpdateOneRequiredWithoutAssignmentsNestedInput
@@ -854,9 +920,11 @@ export type StaffAssignmentUncheckedUpdateWithoutDepartmentInput = {
   staffProfileId?: Prisma.StringFieldUpdateOperationsInput | string
   locationId?: Prisma.StringFieldUpdateOperationsInput | string
   isPrimary?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  startDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  startDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   endDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
 
@@ -866,9 +934,11 @@ export type StaffAssignmentUncheckedUpdateManyWithoutDepartmentInput = {
   staffProfileId?: Prisma.StringFieldUpdateOperationsInput | string
   locationId?: Prisma.StringFieldUpdateOperationsInput | string
   isPrimary?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  startDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  startDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   endDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
 
@@ -878,18 +948,22 @@ export type StaffAssignmentCreateManyLocationInput = {
   staffProfileId: string
   departmentId?: string | null
   isPrimary?: boolean
-  startDate?: Date | string | null
+  isActive?: boolean
+  startDate?: Date | string
   endDate?: Date | string | null
   createdAt?: Date | string
+  updatedAt?: Date | string
   deletedAt?: Date | string | null
 }
 
 export type StaffAssignmentUpdateWithoutLocationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   isPrimary?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  startDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  startDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   endDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   tenant?: Prisma.TenantUpdateOneRequiredWithoutStaffAssignmentsNestedInput
   staffProfile?: Prisma.StaffProfileUpdateOneRequiredWithoutAssignmentsNestedInput
@@ -902,9 +976,11 @@ export type StaffAssignmentUncheckedUpdateWithoutLocationInput = {
   staffProfileId?: Prisma.StringFieldUpdateOperationsInput | string
   departmentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isPrimary?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  startDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  startDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   endDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
 
@@ -914,9 +990,11 @@ export type StaffAssignmentUncheckedUpdateManyWithoutLocationInput = {
   staffProfileId?: Prisma.StringFieldUpdateOperationsInput | string
   departmentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isPrimary?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  startDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  startDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   endDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
 
@@ -926,18 +1004,22 @@ export type StaffAssignmentCreateManyStaffProfileInput = {
   locationId: string
   departmentId?: string | null
   isPrimary?: boolean
-  startDate?: Date | string | null
+  isActive?: boolean
+  startDate?: Date | string
   endDate?: Date | string | null
   createdAt?: Date | string
+  updatedAt?: Date | string
   deletedAt?: Date | string | null
 }
 
 export type StaffAssignmentUpdateWithoutStaffProfileInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   isPrimary?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  startDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  startDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   endDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   tenant?: Prisma.TenantUpdateOneRequiredWithoutStaffAssignmentsNestedInput
   location?: Prisma.LocationUpdateOneRequiredWithoutStaffAssignmentsNestedInput
@@ -950,9 +1032,11 @@ export type StaffAssignmentUncheckedUpdateWithoutStaffProfileInput = {
   locationId?: Prisma.StringFieldUpdateOperationsInput | string
   departmentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isPrimary?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  startDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  startDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   endDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
 
@@ -962,9 +1046,11 @@ export type StaffAssignmentUncheckedUpdateManyWithoutStaffProfileInput = {
   locationId?: Prisma.StringFieldUpdateOperationsInput | string
   departmentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isPrimary?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  startDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  startDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   endDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
 
@@ -974,18 +1060,22 @@ export type StaffAssignmentCreateManyTenantInput = {
   locationId: string
   departmentId?: string | null
   isPrimary?: boolean
-  startDate?: Date | string | null
+  isActive?: boolean
+  startDate?: Date | string
   endDate?: Date | string | null
   createdAt?: Date | string
+  updatedAt?: Date | string
   deletedAt?: Date | string | null
 }
 
 export type StaffAssignmentUpdateWithoutTenantInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   isPrimary?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  startDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  startDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   endDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   staffProfile?: Prisma.StaffProfileUpdateOneRequiredWithoutAssignmentsNestedInput
   location?: Prisma.LocationUpdateOneRequiredWithoutStaffAssignmentsNestedInput
@@ -998,9 +1088,11 @@ export type StaffAssignmentUncheckedUpdateWithoutTenantInput = {
   locationId?: Prisma.StringFieldUpdateOperationsInput | string
   departmentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isPrimary?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  startDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  startDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   endDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
 
@@ -1010,9 +1102,11 @@ export type StaffAssignmentUncheckedUpdateManyWithoutTenantInput = {
   locationId?: Prisma.StringFieldUpdateOperationsInput | string
   departmentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isPrimary?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  startDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  startDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   endDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
 
@@ -1025,9 +1119,11 @@ export type StaffAssignmentSelect<ExtArgs extends runtime.Types.Extensions.Inter
   locationId?: boolean
   departmentId?: boolean
   isPrimary?: boolean
+  isActive?: boolean
   startDate?: boolean
   endDate?: boolean
   createdAt?: boolean
+  updatedAt?: boolean
   deletedAt?: boolean
   tenant?: boolean | Prisma.TenantDefaultArgs<ExtArgs>
   staffProfile?: boolean | Prisma.StaffProfileDefaultArgs<ExtArgs>
@@ -1044,13 +1140,15 @@ export type StaffAssignmentSelectScalar = {
   locationId?: boolean
   departmentId?: boolean
   isPrimary?: boolean
+  isActive?: boolean
   startDate?: boolean
   endDate?: boolean
   createdAt?: boolean
+  updatedAt?: boolean
   deletedAt?: boolean
 }
 
-export type StaffAssignmentOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "tenantId" | "staffProfileId" | "locationId" | "departmentId" | "isPrimary" | "startDate" | "endDate" | "createdAt" | "deletedAt", ExtArgs["result"]["staffAssignment"]>
+export type StaffAssignmentOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "tenantId" | "staffProfileId" | "locationId" | "departmentId" | "isPrimary" | "isActive" | "startDate" | "endDate" | "createdAt" | "updatedAt" | "deletedAt", ExtArgs["result"]["staffAssignment"]>
 export type StaffAssignmentInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   tenant?: boolean | Prisma.TenantDefaultArgs<ExtArgs>
   staffProfile?: boolean | Prisma.StaffProfileDefaultArgs<ExtArgs>
@@ -1073,9 +1171,11 @@ export type $StaffAssignmentPayload<ExtArgs extends runtime.Types.Extensions.Int
     locationId: string
     departmentId: string | null
     isPrimary: boolean
-    startDate: Date | null
+    isActive: boolean
+    startDate: Date
     endDate: Date | null
     createdAt: Date
+    updatedAt: Date
     deletedAt: Date | null
   }, ExtArgs["result"]["staffAssignment"]>
   composites: {}
@@ -1456,9 +1556,11 @@ export interface StaffAssignmentFieldRefs {
   readonly locationId: Prisma.FieldRef<"StaffAssignment", 'String'>
   readonly departmentId: Prisma.FieldRef<"StaffAssignment", 'String'>
   readonly isPrimary: Prisma.FieldRef<"StaffAssignment", 'Boolean'>
+  readonly isActive: Prisma.FieldRef<"StaffAssignment", 'Boolean'>
   readonly startDate: Prisma.FieldRef<"StaffAssignment", 'DateTime'>
   readonly endDate: Prisma.FieldRef<"StaffAssignment", 'DateTime'>
   readonly createdAt: Prisma.FieldRef<"StaffAssignment", 'DateTime'>
+  readonly updatedAt: Prisma.FieldRef<"StaffAssignment", 'DateTime'>
   readonly deletedAt: Prisma.FieldRef<"StaffAssignment", 'DateTime'>
 }
     

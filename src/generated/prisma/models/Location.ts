@@ -39,6 +39,7 @@ export type LocationSumAggregateOutputType = {
 export type LocationMinAggregateOutputType = {
   id: string | null
   tenantId: string | null
+  status: $Enums.LocationStatus | null
   parentLocationId: string | null
   code: string | null
   name: string | null
@@ -64,6 +65,7 @@ export type LocationMinAggregateOutputType = {
 export type LocationMaxAggregateOutputType = {
   id: string | null
   tenantId: string | null
+  status: $Enums.LocationStatus | null
   parentLocationId: string | null
   code: string | null
   name: string | null
@@ -89,6 +91,7 @@ export type LocationMaxAggregateOutputType = {
 export type LocationCountAggregateOutputType = {
   id: number
   tenantId: number
+  status: number
   parentLocationId: number
   code: number
   name: number
@@ -126,6 +129,7 @@ export type LocationSumAggregateInputType = {
 export type LocationMinAggregateInputType = {
   id?: true
   tenantId?: true
+  status?: true
   parentLocationId?: true
   code?: true
   name?: true
@@ -151,6 +155,7 @@ export type LocationMinAggregateInputType = {
 export type LocationMaxAggregateInputType = {
   id?: true
   tenantId?: true
+  status?: true
   parentLocationId?: true
   code?: true
   name?: true
@@ -176,6 +181,7 @@ export type LocationMaxAggregateInputType = {
 export type LocationCountAggregateInputType = {
   id?: true
   tenantId?: true
+  status?: true
   parentLocationId?: true
   code?: true
   name?: true
@@ -288,6 +294,7 @@ export type LocationGroupByArgs<ExtArgs extends runtime.Types.Extensions.Interna
 export type LocationGroupByOutputType = {
   id: string
   tenantId: string
+  status: $Enums.LocationStatus
   parentLocationId: string | null
   code: string
   name: string
@@ -336,6 +343,7 @@ export type LocationWhereInput = {
   NOT?: Prisma.LocationWhereInput | Prisma.LocationWhereInput[]
   id?: Prisma.StringFilter<"Location"> | string
   tenantId?: Prisma.StringFilter<"Location"> | string
+  status?: Prisma.EnumLocationStatusFilter<"Location"> | $Enums.LocationStatus
   parentLocationId?: Prisma.StringNullableFilter<"Location"> | string | null
   code?: Prisma.StringFilter<"Location"> | string
   name?: Prisma.StringFilter<"Location"> | string
@@ -384,6 +392,7 @@ export type LocationWhereInput = {
 export type LocationOrderByWithRelationInput = {
   id?: Prisma.SortOrder
   tenantId?: Prisma.SortOrder
+  status?: Prisma.SortOrder
   parentLocationId?: Prisma.SortOrderInput | Prisma.SortOrder
   code?: Prisma.SortOrder
   name?: Prisma.SortOrder
@@ -437,6 +446,7 @@ export type LocationWhereUniqueInput = Prisma.AtLeast<{
   OR?: Prisma.LocationWhereInput[]
   NOT?: Prisma.LocationWhereInput | Prisma.LocationWhereInput[]
   tenantId?: Prisma.StringFilter<"Location"> | string
+  status?: Prisma.EnumLocationStatusFilter<"Location"> | $Enums.LocationStatus
   parentLocationId?: Prisma.StringNullableFilter<"Location"> | string | null
   code?: Prisma.StringFilter<"Location"> | string
   name?: Prisma.StringFilter<"Location"> | string
@@ -485,6 +495,7 @@ export type LocationWhereUniqueInput = Prisma.AtLeast<{
 export type LocationOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
   tenantId?: Prisma.SortOrder
+  status?: Prisma.SortOrder
   parentLocationId?: Prisma.SortOrderInput | Prisma.SortOrder
   code?: Prisma.SortOrder
   name?: Prisma.SortOrder
@@ -518,6 +529,7 @@ export type LocationScalarWhereWithAggregatesInput = {
   NOT?: Prisma.LocationScalarWhereWithAggregatesInput | Prisma.LocationScalarWhereWithAggregatesInput[]
   id?: Prisma.StringWithAggregatesFilter<"Location"> | string
   tenantId?: Prisma.StringWithAggregatesFilter<"Location"> | string
+  status?: Prisma.EnumLocationStatusWithAggregatesFilter<"Location"> | $Enums.LocationStatus
   parentLocationId?: Prisma.StringNullableWithAggregatesFilter<"Location"> | string | null
   code?: Prisma.StringWithAggregatesFilter<"Location"> | string
   name?: Prisma.StringWithAggregatesFilter<"Location"> | string
@@ -542,6 +554,7 @@ export type LocationScalarWhereWithAggregatesInput = {
 
 export type LocationCreateInput = {
   id?: string
+  status?: $Enums.LocationStatus
   code: string
   name: string
   type: $Enums.LocationType
@@ -588,6 +601,7 @@ export type LocationCreateInput = {
 export type LocationUncheckedCreateInput = {
   id?: string
   tenantId: string
+  status?: $Enums.LocationStatus
   parentLocationId?: string | null
   code: string
   name: string
@@ -632,6 +646,7 @@ export type LocationUncheckedCreateInput = {
 
 export type LocationUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumLocationStatusFieldUpdateOperationsInput | $Enums.LocationStatus
   code?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   type?: Prisma.EnumLocationTypeFieldUpdateOperationsInput | $Enums.LocationType
@@ -678,6 +693,7 @@ export type LocationUpdateInput = {
 export type LocationUncheckedUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   tenantId?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumLocationStatusFieldUpdateOperationsInput | $Enums.LocationStatus
   parentLocationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   code?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
@@ -723,6 +739,7 @@ export type LocationUncheckedUpdateInput = {
 export type LocationCreateManyInput = {
   id?: string
   tenantId: string
+  status?: $Enums.LocationStatus
   parentLocationId?: string | null
   code: string
   name: string
@@ -747,6 +764,7 @@ export type LocationCreateManyInput = {
 
 export type LocationUpdateManyMutationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumLocationStatusFieldUpdateOperationsInput | $Enums.LocationStatus
   code?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   type?: Prisma.EnumLocationTypeFieldUpdateOperationsInput | $Enums.LocationType
@@ -770,6 +788,7 @@ export type LocationUpdateManyMutationInput = {
 export type LocationUncheckedUpdateManyInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   tenantId?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumLocationStatusFieldUpdateOperationsInput | $Enums.LocationStatus
   parentLocationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   code?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
@@ -826,6 +845,7 @@ export type LocationTenantIdCodeCompoundUniqueInput = {
 export type LocationCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
   tenantId?: Prisma.SortOrder
+  status?: Prisma.SortOrder
   parentLocationId?: Prisma.SortOrder
   code?: Prisma.SortOrder
   name?: Prisma.SortOrder
@@ -856,6 +876,7 @@ export type LocationAvgOrderByAggregateInput = {
 export type LocationMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder
   tenantId?: Prisma.SortOrder
+  status?: Prisma.SortOrder
   parentLocationId?: Prisma.SortOrder
   code?: Prisma.SortOrder
   name?: Prisma.SortOrder
@@ -881,6 +902,7 @@ export type LocationMaxOrderByAggregateInput = {
 export type LocationMinOrderByAggregateInput = {
   id?: Prisma.SortOrder
   tenantId?: Prisma.SortOrder
+  status?: Prisma.SortOrder
   parentLocationId?: Prisma.SortOrder
   code?: Prisma.SortOrder
   name?: Prisma.SortOrder
@@ -1188,6 +1210,10 @@ export type LocationUncheckedCreateNestedManyWithoutParentLocationInput = {
   connect?: Prisma.LocationWhereUniqueInput | Prisma.LocationWhereUniqueInput[]
 }
 
+export type EnumLocationStatusFieldUpdateOperationsInput = {
+  set?: $Enums.LocationStatus
+}
+
 export type EnumLocationTypeFieldUpdateOperationsInput = {
   set?: $Enums.LocationType
 }
@@ -1354,6 +1380,7 @@ export type LocationUncheckedUpdateManyWithoutTenantNestedInput = {
 
 export type LocationCreateWithoutMemberCreatedByInput = {
   id?: string
+  status?: $Enums.LocationStatus
   code: string
   name: string
   type: $Enums.LocationType
@@ -1399,6 +1426,7 @@ export type LocationCreateWithoutMemberCreatedByInput = {
 export type LocationUncheckedCreateWithoutMemberCreatedByInput = {
   id?: string
   tenantId: string
+  status?: $Enums.LocationStatus
   parentLocationId?: string | null
   code: string
   name: string
@@ -1452,6 +1480,7 @@ export type LocationCreateManyMemberCreatedByInputEnvelope = {
 
 export type LocationCreateWithoutPrimaryMembershipsInput = {
   id?: string
+  status?: $Enums.LocationStatus
   code: string
   name: string
   type: $Enums.LocationType
@@ -1497,6 +1526,7 @@ export type LocationCreateWithoutPrimaryMembershipsInput = {
 export type LocationUncheckedCreateWithoutPrimaryMembershipsInput = {
   id?: string
   tenantId: string
+  status?: $Enums.LocationStatus
   parentLocationId?: string | null
   code: string
   name: string
@@ -1565,6 +1595,7 @@ export type LocationScalarWhereInput = {
   NOT?: Prisma.LocationScalarWhereInput | Prisma.LocationScalarWhereInput[]
   id?: Prisma.StringFilter<"Location"> | string
   tenantId?: Prisma.StringFilter<"Location"> | string
+  status?: Prisma.EnumLocationStatusFilter<"Location"> | $Enums.LocationStatus
   parentLocationId?: Prisma.StringNullableFilter<"Location"> | string | null
   code?: Prisma.StringFilter<"Location"> | string
   name?: Prisma.StringFilter<"Location"> | string
@@ -1600,6 +1631,7 @@ export type LocationUpdateToOneWithWhereWithoutPrimaryMembershipsInput = {
 
 export type LocationUpdateWithoutPrimaryMembershipsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumLocationStatusFieldUpdateOperationsInput | $Enums.LocationStatus
   code?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   type?: Prisma.EnumLocationTypeFieldUpdateOperationsInput | $Enums.LocationType
@@ -1645,6 +1677,7 @@ export type LocationUpdateWithoutPrimaryMembershipsInput = {
 export type LocationUncheckedUpdateWithoutPrimaryMembershipsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   tenantId?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumLocationStatusFieldUpdateOperationsInput | $Enums.LocationStatus
   parentLocationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   code?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1688,6 +1721,7 @@ export type LocationUncheckedUpdateWithoutPrimaryMembershipsInput = {
 
 export type LocationCreateWithoutMembershipRolesInput = {
   id?: string
+  status?: $Enums.LocationStatus
   code: string
   name: string
   type: $Enums.LocationType
@@ -1733,6 +1767,7 @@ export type LocationCreateWithoutMembershipRolesInput = {
 export type LocationUncheckedCreateWithoutMembershipRolesInput = {
   id?: string
   tenantId: string
+  status?: $Enums.LocationStatus
   parentLocationId?: string | null
   code: string
   name: string
@@ -1792,6 +1827,7 @@ export type LocationUpdateToOneWithWhereWithoutMembershipRolesInput = {
 
 export type LocationUpdateWithoutMembershipRolesInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumLocationStatusFieldUpdateOperationsInput | $Enums.LocationStatus
   code?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   type?: Prisma.EnumLocationTypeFieldUpdateOperationsInput | $Enums.LocationType
@@ -1837,6 +1873,7 @@ export type LocationUpdateWithoutMembershipRolesInput = {
 export type LocationUncheckedUpdateWithoutMembershipRolesInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   tenantId?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumLocationStatusFieldUpdateOperationsInput | $Enums.LocationStatus
   parentLocationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   code?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1880,6 +1917,7 @@ export type LocationUncheckedUpdateWithoutMembershipRolesInput = {
 
 export type LocationCreateWithoutPrimaryInvitesInput = {
   id?: string
+  status?: $Enums.LocationStatus
   code: string
   name: string
   type: $Enums.LocationType
@@ -1925,6 +1963,7 @@ export type LocationCreateWithoutPrimaryInvitesInput = {
 export type LocationUncheckedCreateWithoutPrimaryInvitesInput = {
   id?: string
   tenantId: string
+  status?: $Enums.LocationStatus
   parentLocationId?: string | null
   code: string
   name: string
@@ -1984,6 +2023,7 @@ export type LocationUpdateToOneWithWhereWithoutPrimaryInvitesInput = {
 
 export type LocationUpdateWithoutPrimaryInvitesInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumLocationStatusFieldUpdateOperationsInput | $Enums.LocationStatus
   code?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   type?: Prisma.EnumLocationTypeFieldUpdateOperationsInput | $Enums.LocationType
@@ -2029,6 +2069,7 @@ export type LocationUpdateWithoutPrimaryInvitesInput = {
 export type LocationUncheckedUpdateWithoutPrimaryInvitesInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   tenantId?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumLocationStatusFieldUpdateOperationsInput | $Enums.LocationStatus
   parentLocationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   code?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
@@ -2072,6 +2113,7 @@ export type LocationUncheckedUpdateWithoutPrimaryInvitesInput = {
 
 export type LocationCreateWithoutMembershipInviteRolesInput = {
   id?: string
+  status?: $Enums.LocationStatus
   code: string
   name: string
   type: $Enums.LocationType
@@ -2117,6 +2159,7 @@ export type LocationCreateWithoutMembershipInviteRolesInput = {
 export type LocationUncheckedCreateWithoutMembershipInviteRolesInput = {
   id?: string
   tenantId: string
+  status?: $Enums.LocationStatus
   parentLocationId?: string | null
   code: string
   name: string
@@ -2176,6 +2219,7 @@ export type LocationUpdateToOneWithWhereWithoutMembershipInviteRolesInput = {
 
 export type LocationUpdateWithoutMembershipInviteRolesInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumLocationStatusFieldUpdateOperationsInput | $Enums.LocationStatus
   code?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   type?: Prisma.EnumLocationTypeFieldUpdateOperationsInput | $Enums.LocationType
@@ -2221,6 +2265,7 @@ export type LocationUpdateWithoutMembershipInviteRolesInput = {
 export type LocationUncheckedUpdateWithoutMembershipInviteRolesInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   tenantId?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumLocationStatusFieldUpdateOperationsInput | $Enums.LocationStatus
   parentLocationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   code?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
@@ -2264,6 +2309,7 @@ export type LocationUncheckedUpdateWithoutMembershipInviteRolesInput = {
 
 export type LocationCreateWithoutPrimaryUsersInput = {
   id?: string
+  status?: $Enums.LocationStatus
   code: string
   name: string
   type: $Enums.LocationType
@@ -2309,6 +2355,7 @@ export type LocationCreateWithoutPrimaryUsersInput = {
 export type LocationUncheckedCreateWithoutPrimaryUsersInput = {
   id?: string
   tenantId: string
+  status?: $Enums.LocationStatus
   parentLocationId?: string | null
   code: string
   name: string
@@ -2368,6 +2415,7 @@ export type LocationUpdateToOneWithWhereWithoutPrimaryUsersInput = {
 
 export type LocationUpdateWithoutPrimaryUsersInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumLocationStatusFieldUpdateOperationsInput | $Enums.LocationStatus
   code?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   type?: Prisma.EnumLocationTypeFieldUpdateOperationsInput | $Enums.LocationType
@@ -2413,6 +2461,7 @@ export type LocationUpdateWithoutPrimaryUsersInput = {
 export type LocationUncheckedUpdateWithoutPrimaryUsersInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   tenantId?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumLocationStatusFieldUpdateOperationsInput | $Enums.LocationStatus
   parentLocationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   code?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
@@ -2456,6 +2505,7 @@ export type LocationUncheckedUpdateWithoutPrimaryUsersInput = {
 
 export type LocationCreateWithoutSessionsInput = {
   id?: string
+  status?: $Enums.LocationStatus
   code: string
   name: string
   type: $Enums.LocationType
@@ -2501,6 +2551,7 @@ export type LocationCreateWithoutSessionsInput = {
 export type LocationUncheckedCreateWithoutSessionsInput = {
   id?: string
   tenantId: string
+  status?: $Enums.LocationStatus
   parentLocationId?: string | null
   code: string
   name: string
@@ -2560,6 +2611,7 @@ export type LocationUpdateToOneWithWhereWithoutSessionsInput = {
 
 export type LocationUpdateWithoutSessionsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumLocationStatusFieldUpdateOperationsInput | $Enums.LocationStatus
   code?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   type?: Prisma.EnumLocationTypeFieldUpdateOperationsInput | $Enums.LocationType
@@ -2605,6 +2657,7 @@ export type LocationUpdateWithoutSessionsInput = {
 export type LocationUncheckedUpdateWithoutSessionsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   tenantId?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumLocationStatusFieldUpdateOperationsInput | $Enums.LocationStatus
   parentLocationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   code?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
@@ -2648,6 +2701,7 @@ export type LocationUncheckedUpdateWithoutSessionsInput = {
 
 export type LocationCreateWithoutAppointmentsInput = {
   id?: string
+  status?: $Enums.LocationStatus
   code: string
   name: string
   type: $Enums.LocationType
@@ -2693,6 +2747,7 @@ export type LocationCreateWithoutAppointmentsInput = {
 export type LocationUncheckedCreateWithoutAppointmentsInput = {
   id?: string
   tenantId: string
+  status?: $Enums.LocationStatus
   parentLocationId?: string | null
   code: string
   name: string
@@ -2752,6 +2807,7 @@ export type LocationUpdateToOneWithWhereWithoutAppointmentsInput = {
 
 export type LocationUpdateWithoutAppointmentsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumLocationStatusFieldUpdateOperationsInput | $Enums.LocationStatus
   code?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   type?: Prisma.EnumLocationTypeFieldUpdateOperationsInput | $Enums.LocationType
@@ -2797,6 +2853,7 @@ export type LocationUpdateWithoutAppointmentsInput = {
 export type LocationUncheckedUpdateWithoutAppointmentsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   tenantId?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumLocationStatusFieldUpdateOperationsInput | $Enums.LocationStatus
   parentLocationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   code?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
@@ -2840,6 +2897,7 @@ export type LocationUncheckedUpdateWithoutAppointmentsInput = {
 
 export type LocationCreateWithoutEncountersInput = {
   id?: string
+  status?: $Enums.LocationStatus
   code: string
   name: string
   type: $Enums.LocationType
@@ -2885,6 +2943,7 @@ export type LocationCreateWithoutEncountersInput = {
 export type LocationUncheckedCreateWithoutEncountersInput = {
   id?: string
   tenantId: string
+  status?: $Enums.LocationStatus
   parentLocationId?: string | null
   code: string
   name: string
@@ -2944,6 +3003,7 @@ export type LocationUpdateToOneWithWhereWithoutEncountersInput = {
 
 export type LocationUpdateWithoutEncountersInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumLocationStatusFieldUpdateOperationsInput | $Enums.LocationStatus
   code?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   type?: Prisma.EnumLocationTypeFieldUpdateOperationsInput | $Enums.LocationType
@@ -2989,6 +3049,7 @@ export type LocationUpdateWithoutEncountersInput = {
 export type LocationUncheckedUpdateWithoutEncountersInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   tenantId?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumLocationStatusFieldUpdateOperationsInput | $Enums.LocationStatus
   parentLocationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   code?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
@@ -3032,6 +3093,7 @@ export type LocationUncheckedUpdateWithoutEncountersInput = {
 
 export type LocationCreateWithoutInvoicesInput = {
   id?: string
+  status?: $Enums.LocationStatus
   code: string
   name: string
   type: $Enums.LocationType
@@ -3077,6 +3139,7 @@ export type LocationCreateWithoutInvoicesInput = {
 export type LocationUncheckedCreateWithoutInvoicesInput = {
   id?: string
   tenantId: string
+  status?: $Enums.LocationStatus
   parentLocationId?: string | null
   code: string
   name: string
@@ -3136,6 +3199,7 @@ export type LocationUpdateToOneWithWhereWithoutInvoicesInput = {
 
 export type LocationUpdateWithoutInvoicesInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumLocationStatusFieldUpdateOperationsInput | $Enums.LocationStatus
   code?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   type?: Prisma.EnumLocationTypeFieldUpdateOperationsInput | $Enums.LocationType
@@ -3181,6 +3245,7 @@ export type LocationUpdateWithoutInvoicesInput = {
 export type LocationUncheckedUpdateWithoutInvoicesInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   tenantId?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumLocationStatusFieldUpdateOperationsInput | $Enums.LocationStatus
   parentLocationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   code?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
@@ -3224,6 +3289,7 @@ export type LocationUncheckedUpdateWithoutInvoicesInput = {
 
 export type LocationCreateWithoutPaymentsInput = {
   id?: string
+  status?: $Enums.LocationStatus
   code: string
   name: string
   type: $Enums.LocationType
@@ -3269,6 +3335,7 @@ export type LocationCreateWithoutPaymentsInput = {
 export type LocationUncheckedCreateWithoutPaymentsInput = {
   id?: string
   tenantId: string
+  status?: $Enums.LocationStatus
   parentLocationId?: string | null
   code: string
   name: string
@@ -3328,6 +3395,7 @@ export type LocationUpdateToOneWithWhereWithoutPaymentsInput = {
 
 export type LocationUpdateWithoutPaymentsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumLocationStatusFieldUpdateOperationsInput | $Enums.LocationStatus
   code?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   type?: Prisma.EnumLocationTypeFieldUpdateOperationsInput | $Enums.LocationType
@@ -3373,6 +3441,7 @@ export type LocationUpdateWithoutPaymentsInput = {
 export type LocationUncheckedUpdateWithoutPaymentsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   tenantId?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumLocationStatusFieldUpdateOperationsInput | $Enums.LocationStatus
   parentLocationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   code?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
@@ -3416,6 +3485,7 @@ export type LocationUncheckedUpdateWithoutPaymentsInput = {
 
 export type LocationCreateWithoutInventoryItemsInput = {
   id?: string
+  status?: $Enums.LocationStatus
   code: string
   name: string
   type: $Enums.LocationType
@@ -3461,6 +3531,7 @@ export type LocationCreateWithoutInventoryItemsInput = {
 export type LocationUncheckedCreateWithoutInventoryItemsInput = {
   id?: string
   tenantId: string
+  status?: $Enums.LocationStatus
   parentLocationId?: string | null
   code: string
   name: string
@@ -3520,6 +3591,7 @@ export type LocationUpdateToOneWithWhereWithoutInventoryItemsInput = {
 
 export type LocationUpdateWithoutInventoryItemsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumLocationStatusFieldUpdateOperationsInput | $Enums.LocationStatus
   code?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   type?: Prisma.EnumLocationTypeFieldUpdateOperationsInput | $Enums.LocationType
@@ -3565,6 +3637,7 @@ export type LocationUpdateWithoutInventoryItemsInput = {
 export type LocationUncheckedUpdateWithoutInventoryItemsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   tenantId?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumLocationStatusFieldUpdateOperationsInput | $Enums.LocationStatus
   parentLocationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   code?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
@@ -3608,6 +3681,7 @@ export type LocationUncheckedUpdateWithoutInventoryItemsInput = {
 
 export type LocationCreateWithoutStockMovementsInput = {
   id?: string
+  status?: $Enums.LocationStatus
   code: string
   name: string
   type: $Enums.LocationType
@@ -3653,6 +3727,7 @@ export type LocationCreateWithoutStockMovementsInput = {
 export type LocationUncheckedCreateWithoutStockMovementsInput = {
   id?: string
   tenantId: string
+  status?: $Enums.LocationStatus
   parentLocationId?: string | null
   code: string
   name: string
@@ -3712,6 +3787,7 @@ export type LocationUpdateToOneWithWhereWithoutStockMovementsInput = {
 
 export type LocationUpdateWithoutStockMovementsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumLocationStatusFieldUpdateOperationsInput | $Enums.LocationStatus
   code?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   type?: Prisma.EnumLocationTypeFieldUpdateOperationsInput | $Enums.LocationType
@@ -3757,6 +3833,7 @@ export type LocationUpdateWithoutStockMovementsInput = {
 export type LocationUncheckedUpdateWithoutStockMovementsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   tenantId?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumLocationStatusFieldUpdateOperationsInput | $Enums.LocationStatus
   parentLocationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   code?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
@@ -3800,6 +3877,7 @@ export type LocationUncheckedUpdateWithoutStockMovementsInput = {
 
 export type LocationCreateWithoutLabOrdersInput = {
   id?: string
+  status?: $Enums.LocationStatus
   code: string
   name: string
   type: $Enums.LocationType
@@ -3845,6 +3923,7 @@ export type LocationCreateWithoutLabOrdersInput = {
 export type LocationUncheckedCreateWithoutLabOrdersInput = {
   id?: string
   tenantId: string
+  status?: $Enums.LocationStatus
   parentLocationId?: string | null
   code: string
   name: string
@@ -3904,6 +3983,7 @@ export type LocationUpdateToOneWithWhereWithoutLabOrdersInput = {
 
 export type LocationUpdateWithoutLabOrdersInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumLocationStatusFieldUpdateOperationsInput | $Enums.LocationStatus
   code?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   type?: Prisma.EnumLocationTypeFieldUpdateOperationsInput | $Enums.LocationType
@@ -3949,6 +4029,7 @@ export type LocationUpdateWithoutLabOrdersInput = {
 export type LocationUncheckedUpdateWithoutLabOrdersInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   tenantId?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumLocationStatusFieldUpdateOperationsInput | $Enums.LocationStatus
   parentLocationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   code?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
@@ -3992,6 +4073,7 @@ export type LocationUncheckedUpdateWithoutLabOrdersInput = {
 
 export type LocationCreateWithoutDepartmentsInput = {
   id?: string
+  status?: $Enums.LocationStatus
   code: string
   name: string
   type: $Enums.LocationType
@@ -4037,6 +4119,7 @@ export type LocationCreateWithoutDepartmentsInput = {
 export type LocationUncheckedCreateWithoutDepartmentsInput = {
   id?: string
   tenantId: string
+  status?: $Enums.LocationStatus
   parentLocationId?: string | null
   code: string
   name: string
@@ -4096,6 +4179,7 @@ export type LocationUpdateToOneWithWhereWithoutDepartmentsInput = {
 
 export type LocationUpdateWithoutDepartmentsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumLocationStatusFieldUpdateOperationsInput | $Enums.LocationStatus
   code?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   type?: Prisma.EnumLocationTypeFieldUpdateOperationsInput | $Enums.LocationType
@@ -4141,6 +4225,7 @@ export type LocationUpdateWithoutDepartmentsInput = {
 export type LocationUncheckedUpdateWithoutDepartmentsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   tenantId?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumLocationStatusFieldUpdateOperationsInput | $Enums.LocationStatus
   parentLocationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   code?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
@@ -4184,6 +4269,7 @@ export type LocationUncheckedUpdateWithoutDepartmentsInput = {
 
 export type LocationCreateWithoutChildLocationsInput = {
   id?: string
+  status?: $Enums.LocationStatus
   code: string
   name: string
   type: $Enums.LocationType
@@ -4229,6 +4315,7 @@ export type LocationCreateWithoutChildLocationsInput = {
 export type LocationUncheckedCreateWithoutChildLocationsInput = {
   id?: string
   tenantId: string
+  status?: $Enums.LocationStatus
   parentLocationId?: string | null
   code: string
   name: string
@@ -4277,6 +4364,7 @@ export type LocationCreateOrConnectWithoutChildLocationsInput = {
 
 export type LocationCreateWithoutParentLocationInput = {
   id?: string
+  status?: $Enums.LocationStatus
   code: string
   name: string
   type: $Enums.LocationType
@@ -4322,6 +4410,7 @@ export type LocationCreateWithoutParentLocationInput = {
 export type LocationUncheckedCreateWithoutParentLocationInput = {
   id?: string
   tenantId: string
+  status?: $Enums.LocationStatus
   code: string
   name: string
   type: $Enums.LocationType
@@ -4386,6 +4475,7 @@ export type LocationUpdateToOneWithWhereWithoutChildLocationsInput = {
 
 export type LocationUpdateWithoutChildLocationsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumLocationStatusFieldUpdateOperationsInput | $Enums.LocationStatus
   code?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   type?: Prisma.EnumLocationTypeFieldUpdateOperationsInput | $Enums.LocationType
@@ -4431,6 +4521,7 @@ export type LocationUpdateWithoutChildLocationsInput = {
 export type LocationUncheckedUpdateWithoutChildLocationsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   tenantId?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumLocationStatusFieldUpdateOperationsInput | $Enums.LocationStatus
   parentLocationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   code?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
@@ -4490,6 +4581,7 @@ export type LocationUpdateManyWithWhereWithoutParentLocationInput = {
 
 export type LocationCreateWithoutStaffProfilesInput = {
   id?: string
+  status?: $Enums.LocationStatus
   code: string
   name: string
   type: $Enums.LocationType
@@ -4535,6 +4627,7 @@ export type LocationCreateWithoutStaffProfilesInput = {
 export type LocationUncheckedCreateWithoutStaffProfilesInput = {
   id?: string
   tenantId: string
+  status?: $Enums.LocationStatus
   parentLocationId?: string | null
   code: string
   name: string
@@ -4594,6 +4687,7 @@ export type LocationUpdateToOneWithWhereWithoutStaffProfilesInput = {
 
 export type LocationUpdateWithoutStaffProfilesInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumLocationStatusFieldUpdateOperationsInput | $Enums.LocationStatus
   code?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   type?: Prisma.EnumLocationTypeFieldUpdateOperationsInput | $Enums.LocationType
@@ -4639,6 +4733,7 @@ export type LocationUpdateWithoutStaffProfilesInput = {
 export type LocationUncheckedUpdateWithoutStaffProfilesInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   tenantId?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumLocationStatusFieldUpdateOperationsInput | $Enums.LocationStatus
   parentLocationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   code?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
@@ -4682,6 +4777,7 @@ export type LocationUncheckedUpdateWithoutStaffProfilesInput = {
 
 export type LocationCreateWithoutStaffAssignmentsInput = {
   id?: string
+  status?: $Enums.LocationStatus
   code: string
   name: string
   type: $Enums.LocationType
@@ -4727,6 +4823,7 @@ export type LocationCreateWithoutStaffAssignmentsInput = {
 export type LocationUncheckedCreateWithoutStaffAssignmentsInput = {
   id?: string
   tenantId: string
+  status?: $Enums.LocationStatus
   parentLocationId?: string | null
   code: string
   name: string
@@ -4786,6 +4883,7 @@ export type LocationUpdateToOneWithWhereWithoutStaffAssignmentsInput = {
 
 export type LocationUpdateWithoutStaffAssignmentsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumLocationStatusFieldUpdateOperationsInput | $Enums.LocationStatus
   code?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   type?: Prisma.EnumLocationTypeFieldUpdateOperationsInput | $Enums.LocationType
@@ -4831,6 +4929,7 @@ export type LocationUpdateWithoutStaffAssignmentsInput = {
 export type LocationUncheckedUpdateWithoutStaffAssignmentsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   tenantId?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumLocationStatusFieldUpdateOperationsInput | $Enums.LocationStatus
   parentLocationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   code?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
@@ -4874,6 +4973,7 @@ export type LocationUncheckedUpdateWithoutStaffAssignmentsInput = {
 
 export type LocationCreateWithoutWardsInput = {
   id?: string
+  status?: $Enums.LocationStatus
   code: string
   name: string
   type: $Enums.LocationType
@@ -4919,6 +5019,7 @@ export type LocationCreateWithoutWardsInput = {
 export type LocationUncheckedCreateWithoutWardsInput = {
   id?: string
   tenantId: string
+  status?: $Enums.LocationStatus
   parentLocationId?: string | null
   code: string
   name: string
@@ -4978,6 +5079,7 @@ export type LocationUpdateToOneWithWhereWithoutWardsInput = {
 
 export type LocationUpdateWithoutWardsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumLocationStatusFieldUpdateOperationsInput | $Enums.LocationStatus
   code?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   type?: Prisma.EnumLocationTypeFieldUpdateOperationsInput | $Enums.LocationType
@@ -5023,6 +5125,7 @@ export type LocationUpdateWithoutWardsInput = {
 export type LocationUncheckedUpdateWithoutWardsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   tenantId?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumLocationStatusFieldUpdateOperationsInput | $Enums.LocationStatus
   parentLocationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   code?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
@@ -5066,6 +5169,7 @@ export type LocationUncheckedUpdateWithoutWardsInput = {
 
 export type LocationCreateWithoutDispenseRecordsInput = {
   id?: string
+  status?: $Enums.LocationStatus
   code: string
   name: string
   type: $Enums.LocationType
@@ -5111,6 +5215,7 @@ export type LocationCreateWithoutDispenseRecordsInput = {
 export type LocationUncheckedCreateWithoutDispenseRecordsInput = {
   id?: string
   tenantId: string
+  status?: $Enums.LocationStatus
   parentLocationId?: string | null
   code: string
   name: string
@@ -5170,6 +5275,7 @@ export type LocationUpdateToOneWithWhereWithoutDispenseRecordsInput = {
 
 export type LocationUpdateWithoutDispenseRecordsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumLocationStatusFieldUpdateOperationsInput | $Enums.LocationStatus
   code?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   type?: Prisma.EnumLocationTypeFieldUpdateOperationsInput | $Enums.LocationType
@@ -5215,6 +5321,7 @@ export type LocationUpdateWithoutDispenseRecordsInput = {
 export type LocationUncheckedUpdateWithoutDispenseRecordsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   tenantId?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumLocationStatusFieldUpdateOperationsInput | $Enums.LocationStatus
   parentLocationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   code?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
@@ -5258,6 +5365,7 @@ export type LocationUncheckedUpdateWithoutDispenseRecordsInput = {
 
 export type LocationCreateWithoutRadiologyOrdersInput = {
   id?: string
+  status?: $Enums.LocationStatus
   code: string
   name: string
   type: $Enums.LocationType
@@ -5303,6 +5411,7 @@ export type LocationCreateWithoutRadiologyOrdersInput = {
 export type LocationUncheckedCreateWithoutRadiologyOrdersInput = {
   id?: string
   tenantId: string
+  status?: $Enums.LocationStatus
   parentLocationId?: string | null
   code: string
   name: string
@@ -5362,6 +5471,7 @@ export type LocationUpdateToOneWithWhereWithoutRadiologyOrdersInput = {
 
 export type LocationUpdateWithoutRadiologyOrdersInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumLocationStatusFieldUpdateOperationsInput | $Enums.LocationStatus
   code?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   type?: Prisma.EnumLocationTypeFieldUpdateOperationsInput | $Enums.LocationType
@@ -5407,6 +5517,7 @@ export type LocationUpdateWithoutRadiologyOrdersInput = {
 export type LocationUncheckedUpdateWithoutRadiologyOrdersInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   tenantId?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumLocationStatusFieldUpdateOperationsInput | $Enums.LocationStatus
   parentLocationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   code?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
@@ -5450,6 +5561,7 @@ export type LocationUncheckedUpdateWithoutRadiologyOrdersInput = {
 
 export type LocationCreateWithoutTenantInput = {
   id?: string
+  status?: $Enums.LocationStatus
   code: string
   name: string
   type: $Enums.LocationType
@@ -5494,6 +5606,7 @@ export type LocationCreateWithoutTenantInput = {
 
 export type LocationUncheckedCreateWithoutTenantInput = {
   id?: string
+  status?: $Enums.LocationStatus
   parentLocationId?: string | null
   code: string
   name: string
@@ -5565,6 +5678,7 @@ export type LocationUpdateManyWithWhereWithoutTenantInput = {
 export type LocationCreateManyMemberCreatedByInput = {
   id?: string
   tenantId: string
+  status?: $Enums.LocationStatus
   parentLocationId?: string | null
   code: string
   name: string
@@ -5588,6 +5702,7 @@ export type LocationCreateManyMemberCreatedByInput = {
 
 export type LocationUpdateWithoutMemberCreatedByInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumLocationStatusFieldUpdateOperationsInput | $Enums.LocationStatus
   code?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   type?: Prisma.EnumLocationTypeFieldUpdateOperationsInput | $Enums.LocationType
@@ -5633,6 +5748,7 @@ export type LocationUpdateWithoutMemberCreatedByInput = {
 export type LocationUncheckedUpdateWithoutMemberCreatedByInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   tenantId?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumLocationStatusFieldUpdateOperationsInput | $Enums.LocationStatus
   parentLocationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   code?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
@@ -5677,6 +5793,7 @@ export type LocationUncheckedUpdateWithoutMemberCreatedByInput = {
 export type LocationUncheckedUpdateManyWithoutMemberCreatedByInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   tenantId?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumLocationStatusFieldUpdateOperationsInput | $Enums.LocationStatus
   parentLocationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   code?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
@@ -5701,6 +5818,7 @@ export type LocationUncheckedUpdateManyWithoutMemberCreatedByInput = {
 export type LocationCreateManyParentLocationInput = {
   id?: string
   tenantId: string
+  status?: $Enums.LocationStatus
   code: string
   name: string
   type: $Enums.LocationType
@@ -5724,6 +5842,7 @@ export type LocationCreateManyParentLocationInput = {
 
 export type LocationUpdateWithoutParentLocationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumLocationStatusFieldUpdateOperationsInput | $Enums.LocationStatus
   code?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   type?: Prisma.EnumLocationTypeFieldUpdateOperationsInput | $Enums.LocationType
@@ -5769,6 +5888,7 @@ export type LocationUpdateWithoutParentLocationInput = {
 export type LocationUncheckedUpdateWithoutParentLocationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   tenantId?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumLocationStatusFieldUpdateOperationsInput | $Enums.LocationStatus
   code?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   type?: Prisma.EnumLocationTypeFieldUpdateOperationsInput | $Enums.LocationType
@@ -5813,6 +5933,7 @@ export type LocationUncheckedUpdateWithoutParentLocationInput = {
 export type LocationUncheckedUpdateManyWithoutParentLocationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   tenantId?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumLocationStatusFieldUpdateOperationsInput | $Enums.LocationStatus
   code?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   type?: Prisma.EnumLocationTypeFieldUpdateOperationsInput | $Enums.LocationType
@@ -5836,6 +5957,7 @@ export type LocationUncheckedUpdateManyWithoutParentLocationInput = {
 
 export type LocationCreateManyTenantInput = {
   id?: string
+  status?: $Enums.LocationStatus
   parentLocationId?: string | null
   code: string
   name: string
@@ -5860,6 +5982,7 @@ export type LocationCreateManyTenantInput = {
 
 export type LocationUpdateWithoutTenantInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumLocationStatusFieldUpdateOperationsInput | $Enums.LocationStatus
   code?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   type?: Prisma.EnumLocationTypeFieldUpdateOperationsInput | $Enums.LocationType
@@ -5904,6 +6027,7 @@ export type LocationUpdateWithoutTenantInput = {
 
 export type LocationUncheckedUpdateWithoutTenantInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumLocationStatusFieldUpdateOperationsInput | $Enums.LocationStatus
   parentLocationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   code?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
@@ -5948,6 +6072,7 @@ export type LocationUncheckedUpdateWithoutTenantInput = {
 
 export type LocationUncheckedUpdateManyWithoutTenantInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumLocationStatusFieldUpdateOperationsInput | $Enums.LocationStatus
   parentLocationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   code?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
@@ -6175,6 +6300,7 @@ export type LocationCountOutputTypeCountStockMovementsArgs<ExtArgs extends runti
 export type LocationSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   tenantId?: boolean
+  status?: boolean
   parentLocationId?: boolean
   code?: boolean
   name?: boolean
@@ -6226,6 +6352,7 @@ export type LocationSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs
 export type LocationSelectScalar = {
   id?: boolean
   tenantId?: boolean
+  status?: boolean
   parentLocationId?: boolean
   code?: boolean
   name?: boolean
@@ -6248,7 +6375,7 @@ export type LocationSelectScalar = {
   deletedAt?: boolean
 }
 
-export type LocationOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "tenantId" | "parentLocationId" | "code" | "name" | "type" | "isOperational" | "country" | "stateProvince" | "city" | "addressLine1" | "addressLine2" | "postalCode" | "timezone" | "latitude" | "longitude" | "memberCreatedById" | "phone" | "email" | "createdAt" | "updatedAt" | "deletedAt", ExtArgs["result"]["location"]>
+export type LocationOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "tenantId" | "status" | "parentLocationId" | "code" | "name" | "type" | "isOperational" | "country" | "stateProvince" | "city" | "addressLine1" | "addressLine2" | "postalCode" | "timezone" | "latitude" | "longitude" | "memberCreatedById" | "phone" | "email" | "createdAt" | "updatedAt" | "deletedAt", ExtArgs["result"]["location"]>
 export type LocationInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   tenant?: boolean | Prisma.TenantDefaultArgs<ExtArgs>
   parentLocation?: boolean | Prisma.Location$parentLocationArgs<ExtArgs>
@@ -6306,6 +6433,7 @@ export type $LocationPayload<ExtArgs extends runtime.Types.Extensions.InternalAr
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
     tenantId: string
+    status: $Enums.LocationStatus
     parentLocationId: string | null
     code: string
     name: string
@@ -6720,6 +6848,7 @@ export interface Prisma__LocationClient<T, Null = never, ExtArgs extends runtime
 export interface LocationFieldRefs {
   readonly id: Prisma.FieldRef<"Location", 'String'>
   readonly tenantId: Prisma.FieldRef<"Location", 'String'>
+  readonly status: Prisma.FieldRef<"Location", 'LocationStatus'>
   readonly parentLocationId: Prisma.FieldRef<"Location", 'String'>
   readonly code: Prisma.FieldRef<"Location", 'String'>
   readonly name: Prisma.FieldRef<"Location", 'String'>

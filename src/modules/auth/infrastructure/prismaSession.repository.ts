@@ -40,9 +40,8 @@ export class PrismaSessionRepository implements SessionRepository {
           activeSessions.length - input.maxConcurrent + 1,
         );
 
-        await db().session.updateMany({
+        await db().session.deleteMany({
           where: { id: { in: toEvict.map((s) => s.id) } },
-          data: { revokedAt: new Date(), revokedReason: "EVICTED_OLDEST" },
         });
       }
 
@@ -63,10 +62,6 @@ export class PrismaSessionRepository implements SessionRepository {
   }
 
   async rotate(input: RotateSessionInput): Promise<Session> {
-    // No eviction check here — rotation replaces this session's own
-    // token, it doesn't create a new slot, so the "max concurrent" count
-    // is unaffected. Plain update is sufficient (no FOR UPDATE needed
-    // since we're keying off a single known row, not counting a set).
     const row = await db().session.update({
       where: { id: input.sessionId },
       data: {

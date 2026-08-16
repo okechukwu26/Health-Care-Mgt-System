@@ -11,7 +11,6 @@ import { BadRequestError } from "../../../errors";
 
 export class PrismaMembershipRoleRepository implements MembershipRoleRepository {
   async assign(input: MembershipRole): Promise<void> {
-    console.log({ input });
     try {
       await db().membershipRole.create({
         data: {

@@ -1,4 +1,5 @@
-import { Prisma } from "../../../generated/prisma/client";
+import { LocationUpdateInput } from "./../../../generated/prisma/models/Location";
+import { LocationStatus, Prisma } from "../../../generated/prisma/client";
 import { db } from "../../../shared/kernel/prisma";
 import { paginate, PaginatedResult } from "../../../shared/pagination";
 import { locationEntity, LocationProps } from "../domain/location.entity";
@@ -6,6 +7,20 @@ import { LocationRepository } from "../domain/location.repository";
 
 export class PrismaLocationRepository implements LocationRepository {
   async findAllLocationByTenantId(
+    where: Prisma.LocationWhereInput,
+    select: Prisma.LocationSelect,
+  ): Promise<LocationProps[] | []> {
+    const data = await db().location.findMany({
+      where,
+      select,
+      orderBy: {
+        createdAt: "desc",
+      },
+    });
+
+    return data.map((item) => this.toDomain(item).toProps());
+  }
+  async getAllPaginatedLocationByTenantId(
     page: number,
     limit: number,
     where: Prisma.LocationWhereInput,
@@ -21,25 +36,128 @@ export class PrismaLocationRepository implements LocationRepository {
       },
     });
 
-    const result = data.result.map((item) => this.toDomain(item));
-
     return data;
-    // const rows = await db().location.findMany({
-    //   where: {
-    //     tenantId,
-    //   },
-    // });
-
-    // return rows.map((row) => this.toDomain(row));
   }
 
   async findLocationById(
+    locationId: string,
+    tenantId: string,
+  ): Promise<LocationProps | null> {
+    const row = await db().location.findUnique({
+      where: {
+        id: locationId,
+        tenantId,
+        status: LocationStatus.ACTIVE,
+      },
+      select: {
+        id: true,
+        addressLine1: true,
+        name: true,
+        addressLine2: true,
+        city: true,
+        code: true,
+        isOperational: true,
+        stateProvince: true,
+        tenant: {
+          select: {
+            name: true,
+            id: true,
+          },
+        },
+        status: true,
+        country: true,
+        postalCode: true,
+        tenantId: true,
+        timezone: true,
+        parentLocationId: true,
+        memberCreatedById: true,
+        parentLocation: {
+          select: {
+            id: true,
+            name: true,
+            code: true,
+            addressLine1: true,
+            addressLine2: true,
+          },
+        },
+        latitude: true,
+        longitude: true,
+        memberCreatedBy: {
+          select: {
+            user: {
+              select: {
+                firstName: true,
+                lastName: true,
+                email: true,
+                id: true,
+              },
+            },
+          },
+        },
+      },
+    });
+
+    if (!row) {
+      return null;
+    }
+
+    return this.toDomain(row).toProps();
+  }
+  async find(
     locationId: string,
     tenantId: string,
   ): Promise<locationEntity | null> {
     const row = await db().location.findUnique({
       where: {
         id: locationId,
+        tenantId,
+        status: LocationStatus.ACTIVE,
+      },
+      select: {
+        id: true,
+        addressLine1: true,
+        name: true,
+        addressLine2: true,
+        city: true,
+        code: true,
+        isOperational: true,
+        stateProvince: true,
+        tenant: {
+          select: {
+            name: true,
+            id: true,
+          },
+        },
+        status: true,
+        country: true,
+        postalCode: true,
+        tenantId: true,
+        timezone: true,
+        parentLocationId: true,
+        memberCreatedById: true,
+        parentLocation: {
+          select: {
+            id: true,
+            name: true,
+            code: true,
+            addressLine1: true,
+            addressLine2: true,
+          },
+        },
+        latitude: true,
+        longitude: true,
+        memberCreatedBy: {
+          select: {
+            user: {
+              select: {
+                firstName: true,
+                lastName: true,
+                email: true,
+                id: true,
+              },
+            },
+          },
+        },
       },
     });
 
@@ -161,6 +279,24 @@ export class PrismaLocationRepository implements LocationRepository {
 
     return this.toDomain(row);
   }
+  async update(id: string, payload: LocationUpdateInput): Promise<void> {
+    await db().location.update({
+      where: {
+        id,
+      },
+      data: {
+        ...payload,
+        ...(payload.status &&
+          payload.status === LocationStatus.ACTIVE && {
+            deletedAt: null,
+          }),
+        ...(payload.status &&
+          payload.status === LocationStatus.ARCHIVED && {
+            deletedAt: new Date(),
+          }),
+      },
+    });
+  }
 
   private toDomain(row: any): locationEntity {
     const props: LocationProps = {
@@ -173,6 +309,7 @@ export class PrismaLocationRepository implements LocationRepository {
       country: row.country,
       stateProvince: row.stateProvince ?? undefined,
       city: row.city ?? undefined,
+      status: row.status,
       addressLine1: row.addressLine1 ?? undefined,
       addressLine2: row.addressLine2 ?? undefined,
       postalCode: row.postalCode ?? undefined,
@@ -183,6 +320,8 @@ export class PrismaLocationRepository implements LocationRepository {
       email: row.email ?? undefined,
       parentLocationId: row.parentLocationId,
       memberCreatedById: row.memberCreatedById,
+      memberCreatedBy: row.memberCreatedBy,
+      parentLocation: row.parentLocation,
     };
 
     return locationEntity.reconstitute(props);

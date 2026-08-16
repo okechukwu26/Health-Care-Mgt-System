@@ -260,7 +260,6 @@ export type UserWhereInput = {
   memberships?: Prisma.MembershipListRelationFilter
   invitesSent?: Prisma.MembershipInviteListRelationFilter
   invitesAccepted?: Prisma.MembershipInviteListRelationFilter
-  staffProfiles?: Prisma.StaffProfileListRelationFilter
   appointmentsAsClinician?: Prisma.AppointmentListRelationFilter
   encountersAsClinician?: Prisma.EncounterListRelationFilter
   prescriptionsWritten?: Prisma.PrescriptionListRelationFilter
@@ -298,7 +297,6 @@ export type UserOrderByWithRelationInput = {
   memberships?: Prisma.MembershipOrderByRelationAggregateInput
   invitesSent?: Prisma.MembershipInviteOrderByRelationAggregateInput
   invitesAccepted?: Prisma.MembershipInviteOrderByRelationAggregateInput
-  staffProfiles?: Prisma.StaffProfileOrderByRelationAggregateInput
   appointmentsAsClinician?: Prisma.AppointmentOrderByRelationAggregateInput
   encountersAsClinician?: Prisma.EncounterOrderByRelationAggregateInput
   prescriptionsWritten?: Prisma.PrescriptionOrderByRelationAggregateInput
@@ -340,7 +338,6 @@ export type UserWhereUniqueInput = Prisma.AtLeast<{
   memberships?: Prisma.MembershipListRelationFilter
   invitesSent?: Prisma.MembershipInviteListRelationFilter
   invitesAccepted?: Prisma.MembershipInviteListRelationFilter
-  staffProfiles?: Prisma.StaffProfileListRelationFilter
   appointmentsAsClinician?: Prisma.AppointmentListRelationFilter
   encountersAsClinician?: Prisma.EncounterListRelationFilter
   prescriptionsWritten?: Prisma.PrescriptionListRelationFilter
@@ -417,7 +414,6 @@ export type UserCreateInput = {
   memberships?: Prisma.MembershipCreateNestedManyWithoutUserInput
   invitesSent?: Prisma.MembershipInviteCreateNestedManyWithoutInvitedByInput
   invitesAccepted?: Prisma.MembershipInviteCreateNestedManyWithoutAcceptedByInput
-  staffProfiles?: Prisma.StaffProfileCreateNestedManyWithoutUserInput
   appointmentsAsClinician?: Prisma.AppointmentCreateNestedManyWithoutClinicianInput
   encountersAsClinician?: Prisma.EncounterCreateNestedManyWithoutClinicianInput
   prescriptionsWritten?: Prisma.PrescriptionCreateNestedManyWithoutPrescribedByInput
@@ -454,7 +450,6 @@ export type UserUncheckedCreateInput = {
   memberships?: Prisma.MembershipUncheckedCreateNestedManyWithoutUserInput
   invitesSent?: Prisma.MembershipInviteUncheckedCreateNestedManyWithoutInvitedByInput
   invitesAccepted?: Prisma.MembershipInviteUncheckedCreateNestedManyWithoutAcceptedByInput
-  staffProfiles?: Prisma.StaffProfileUncheckedCreateNestedManyWithoutUserInput
   appointmentsAsClinician?: Prisma.AppointmentUncheckedCreateNestedManyWithoutClinicianInput
   encountersAsClinician?: Prisma.EncounterUncheckedCreateNestedManyWithoutClinicianInput
   prescriptionsWritten?: Prisma.PrescriptionUncheckedCreateNestedManyWithoutPrescribedByInput
@@ -491,7 +486,6 @@ export type UserUpdateInput = {
   memberships?: Prisma.MembershipUpdateManyWithoutUserNestedInput
   invitesSent?: Prisma.MembershipInviteUpdateManyWithoutInvitedByNestedInput
   invitesAccepted?: Prisma.MembershipInviteUpdateManyWithoutAcceptedByNestedInput
-  staffProfiles?: Prisma.StaffProfileUpdateManyWithoutUserNestedInput
   appointmentsAsClinician?: Prisma.AppointmentUpdateManyWithoutClinicianNestedInput
   encountersAsClinician?: Prisma.EncounterUpdateManyWithoutClinicianNestedInput
   prescriptionsWritten?: Prisma.PrescriptionUpdateManyWithoutPrescribedByNestedInput
@@ -528,7 +522,6 @@ export type UserUncheckedUpdateInput = {
   memberships?: Prisma.MembershipUncheckedUpdateManyWithoutUserNestedInput
   invitesSent?: Prisma.MembershipInviteUncheckedUpdateManyWithoutInvitedByNestedInput
   invitesAccepted?: Prisma.MembershipInviteUncheckedUpdateManyWithoutAcceptedByNestedInput
-  staffProfiles?: Prisma.StaffProfileUncheckedUpdateManyWithoutUserNestedInput
   appointmentsAsClinician?: Prisma.AppointmentUncheckedUpdateManyWithoutClinicianNestedInput
   encountersAsClinician?: Prisma.EncounterUncheckedUpdateManyWithoutClinicianNestedInput
   prescriptionsWritten?: Prisma.PrescriptionUncheckedUpdateManyWithoutPrescribedByNestedInput
@@ -934,20 +927,6 @@ export type UserUncheckedUpdateManyWithoutPrimaryLocationNestedInput = {
   deleteMany?: Prisma.UserScalarWhereInput | Prisma.UserScalarWhereInput[]
 }
 
-export type UserCreateNestedOneWithoutStaffProfilesInput = {
-  create?: Prisma.XOR<Prisma.UserCreateWithoutStaffProfilesInput, Prisma.UserUncheckedCreateWithoutStaffProfilesInput>
-  connectOrCreate?: Prisma.UserCreateOrConnectWithoutStaffProfilesInput
-  connect?: Prisma.UserWhereUniqueInput
-}
-
-export type UserUpdateOneRequiredWithoutStaffProfilesNestedInput = {
-  create?: Prisma.XOR<Prisma.UserCreateWithoutStaffProfilesInput, Prisma.UserUncheckedCreateWithoutStaffProfilesInput>
-  connectOrCreate?: Prisma.UserCreateOrConnectWithoutStaffProfilesInput
-  upsert?: Prisma.UserUpsertWithoutStaffProfilesInput
-  connect?: Prisma.UserWhereUniqueInput
-  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutStaffProfilesInput, Prisma.UserUpdateWithoutStaffProfilesInput>, Prisma.UserUncheckedUpdateWithoutStaffProfilesInput>
-}
-
 export type UserCreateNestedOneWithoutDispenseRecordsHandledInput = {
   create?: Prisma.XOR<Prisma.UserCreateWithoutDispenseRecordsHandledInput, Prisma.UserUncheckedCreateWithoutDispenseRecordsHandledInput>
   connectOrCreate?: Prisma.UserCreateOrConnectWithoutDispenseRecordsHandledInput
@@ -1047,7 +1026,6 @@ export type UserCreateWithoutMembershipsInput = {
   sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
   invitesSent?: Prisma.MembershipInviteCreateNestedManyWithoutInvitedByInput
   invitesAccepted?: Prisma.MembershipInviteCreateNestedManyWithoutAcceptedByInput
-  staffProfiles?: Prisma.StaffProfileCreateNestedManyWithoutUserInput
   appointmentsAsClinician?: Prisma.AppointmentCreateNestedManyWithoutClinicianInput
   encountersAsClinician?: Prisma.EncounterCreateNestedManyWithoutClinicianInput
   prescriptionsWritten?: Prisma.PrescriptionCreateNestedManyWithoutPrescribedByInput
@@ -1083,7 +1061,6 @@ export type UserUncheckedCreateWithoutMembershipsInput = {
   sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
   invitesSent?: Prisma.MembershipInviteUncheckedCreateNestedManyWithoutInvitedByInput
   invitesAccepted?: Prisma.MembershipInviteUncheckedCreateNestedManyWithoutAcceptedByInput
-  staffProfiles?: Prisma.StaffProfileUncheckedCreateNestedManyWithoutUserInput
   appointmentsAsClinician?: Prisma.AppointmentUncheckedCreateNestedManyWithoutClinicianInput
   encountersAsClinician?: Prisma.EncounterUncheckedCreateNestedManyWithoutClinicianInput
   prescriptionsWritten?: Prisma.PrescriptionUncheckedCreateNestedManyWithoutPrescribedByInput
@@ -1135,7 +1112,6 @@ export type UserUpdateWithoutMembershipsInput = {
   sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
   invitesSent?: Prisma.MembershipInviteUpdateManyWithoutInvitedByNestedInput
   invitesAccepted?: Prisma.MembershipInviteUpdateManyWithoutAcceptedByNestedInput
-  staffProfiles?: Prisma.StaffProfileUpdateManyWithoutUserNestedInput
   appointmentsAsClinician?: Prisma.AppointmentUpdateManyWithoutClinicianNestedInput
   encountersAsClinician?: Prisma.EncounterUpdateManyWithoutClinicianNestedInput
   prescriptionsWritten?: Prisma.PrescriptionUpdateManyWithoutPrescribedByNestedInput
@@ -1171,7 +1147,6 @@ export type UserUncheckedUpdateWithoutMembershipsInput = {
   sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
   invitesSent?: Prisma.MembershipInviteUncheckedUpdateManyWithoutInvitedByNestedInput
   invitesAccepted?: Prisma.MembershipInviteUncheckedUpdateManyWithoutAcceptedByNestedInput
-  staffProfiles?: Prisma.StaffProfileUncheckedUpdateManyWithoutUserNestedInput
   appointmentsAsClinician?: Prisma.AppointmentUncheckedUpdateManyWithoutClinicianNestedInput
   encountersAsClinician?: Prisma.EncounterUncheckedUpdateManyWithoutClinicianNestedInput
   prescriptionsWritten?: Prisma.PrescriptionUncheckedUpdateManyWithoutPrescribedByNestedInput
@@ -1207,7 +1182,6 @@ export type UserCreateWithoutInvitesSentInput = {
   sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
   memberships?: Prisma.MembershipCreateNestedManyWithoutUserInput
   invitesAccepted?: Prisma.MembershipInviteCreateNestedManyWithoutAcceptedByInput
-  staffProfiles?: Prisma.StaffProfileCreateNestedManyWithoutUserInput
   appointmentsAsClinician?: Prisma.AppointmentCreateNestedManyWithoutClinicianInput
   encountersAsClinician?: Prisma.EncounterCreateNestedManyWithoutClinicianInput
   prescriptionsWritten?: Prisma.PrescriptionCreateNestedManyWithoutPrescribedByInput
@@ -1243,7 +1217,6 @@ export type UserUncheckedCreateWithoutInvitesSentInput = {
   sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
   memberships?: Prisma.MembershipUncheckedCreateNestedManyWithoutUserInput
   invitesAccepted?: Prisma.MembershipInviteUncheckedCreateNestedManyWithoutAcceptedByInput
-  staffProfiles?: Prisma.StaffProfileUncheckedCreateNestedManyWithoutUserInput
   appointmentsAsClinician?: Prisma.AppointmentUncheckedCreateNestedManyWithoutClinicianInput
   encountersAsClinician?: Prisma.EncounterUncheckedCreateNestedManyWithoutClinicianInput
   prescriptionsWritten?: Prisma.PrescriptionUncheckedCreateNestedManyWithoutPrescribedByInput
@@ -1284,7 +1257,6 @@ export type UserCreateWithoutInvitesAcceptedInput = {
   sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
   memberships?: Prisma.MembershipCreateNestedManyWithoutUserInput
   invitesSent?: Prisma.MembershipInviteCreateNestedManyWithoutInvitedByInput
-  staffProfiles?: Prisma.StaffProfileCreateNestedManyWithoutUserInput
   appointmentsAsClinician?: Prisma.AppointmentCreateNestedManyWithoutClinicianInput
   encountersAsClinician?: Prisma.EncounterCreateNestedManyWithoutClinicianInput
   prescriptionsWritten?: Prisma.PrescriptionCreateNestedManyWithoutPrescribedByInput
@@ -1320,7 +1292,6 @@ export type UserUncheckedCreateWithoutInvitesAcceptedInput = {
   sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
   memberships?: Prisma.MembershipUncheckedCreateNestedManyWithoutUserInput
   invitesSent?: Prisma.MembershipInviteUncheckedCreateNestedManyWithoutInvitedByInput
-  staffProfiles?: Prisma.StaffProfileUncheckedCreateNestedManyWithoutUserInput
   appointmentsAsClinician?: Prisma.AppointmentUncheckedCreateNestedManyWithoutClinicianInput
   encountersAsClinician?: Prisma.EncounterUncheckedCreateNestedManyWithoutClinicianInput
   prescriptionsWritten?: Prisma.PrescriptionUncheckedCreateNestedManyWithoutPrescribedByInput
@@ -1372,7 +1343,6 @@ export type UserUpdateWithoutInvitesSentInput = {
   sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
   memberships?: Prisma.MembershipUpdateManyWithoutUserNestedInput
   invitesAccepted?: Prisma.MembershipInviteUpdateManyWithoutAcceptedByNestedInput
-  staffProfiles?: Prisma.StaffProfileUpdateManyWithoutUserNestedInput
   appointmentsAsClinician?: Prisma.AppointmentUpdateManyWithoutClinicianNestedInput
   encountersAsClinician?: Prisma.EncounterUpdateManyWithoutClinicianNestedInput
   prescriptionsWritten?: Prisma.PrescriptionUpdateManyWithoutPrescribedByNestedInput
@@ -1408,7 +1378,6 @@ export type UserUncheckedUpdateWithoutInvitesSentInput = {
   sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
   memberships?: Prisma.MembershipUncheckedUpdateManyWithoutUserNestedInput
   invitesAccepted?: Prisma.MembershipInviteUncheckedUpdateManyWithoutAcceptedByNestedInput
-  staffProfiles?: Prisma.StaffProfileUncheckedUpdateManyWithoutUserNestedInput
   appointmentsAsClinician?: Prisma.AppointmentUncheckedUpdateManyWithoutClinicianNestedInput
   encountersAsClinician?: Prisma.EncounterUncheckedUpdateManyWithoutClinicianNestedInput
   prescriptionsWritten?: Prisma.PrescriptionUncheckedUpdateManyWithoutPrescribedByNestedInput
@@ -1455,7 +1424,6 @@ export type UserUpdateWithoutInvitesAcceptedInput = {
   sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
   memberships?: Prisma.MembershipUpdateManyWithoutUserNestedInput
   invitesSent?: Prisma.MembershipInviteUpdateManyWithoutInvitedByNestedInput
-  staffProfiles?: Prisma.StaffProfileUpdateManyWithoutUserNestedInput
   appointmentsAsClinician?: Prisma.AppointmentUpdateManyWithoutClinicianNestedInput
   encountersAsClinician?: Prisma.EncounterUpdateManyWithoutClinicianNestedInput
   prescriptionsWritten?: Prisma.PrescriptionUpdateManyWithoutPrescribedByNestedInput
@@ -1491,7 +1459,6 @@ export type UserUncheckedUpdateWithoutInvitesAcceptedInput = {
   sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
   memberships?: Prisma.MembershipUncheckedUpdateManyWithoutUserNestedInput
   invitesSent?: Prisma.MembershipInviteUncheckedUpdateManyWithoutInvitedByNestedInput
-  staffProfiles?: Prisma.StaffProfileUncheckedUpdateManyWithoutUserNestedInput
   appointmentsAsClinician?: Prisma.AppointmentUncheckedUpdateManyWithoutClinicianNestedInput
   encountersAsClinician?: Prisma.EncounterUncheckedUpdateManyWithoutClinicianNestedInput
   prescriptionsWritten?: Prisma.PrescriptionUncheckedUpdateManyWithoutPrescribedByNestedInput
@@ -1527,7 +1494,6 @@ export type UserCreateWithoutOtpInput = {
   memberships?: Prisma.MembershipCreateNestedManyWithoutUserInput
   invitesSent?: Prisma.MembershipInviteCreateNestedManyWithoutInvitedByInput
   invitesAccepted?: Prisma.MembershipInviteCreateNestedManyWithoutAcceptedByInput
-  staffProfiles?: Prisma.StaffProfileCreateNestedManyWithoutUserInput
   appointmentsAsClinician?: Prisma.AppointmentCreateNestedManyWithoutClinicianInput
   encountersAsClinician?: Prisma.EncounterCreateNestedManyWithoutClinicianInput
   prescriptionsWritten?: Prisma.PrescriptionCreateNestedManyWithoutPrescribedByInput
@@ -1563,7 +1529,6 @@ export type UserUncheckedCreateWithoutOtpInput = {
   memberships?: Prisma.MembershipUncheckedCreateNestedManyWithoutUserInput
   invitesSent?: Prisma.MembershipInviteUncheckedCreateNestedManyWithoutInvitedByInput
   invitesAccepted?: Prisma.MembershipInviteUncheckedCreateNestedManyWithoutAcceptedByInput
-  staffProfiles?: Prisma.StaffProfileUncheckedCreateNestedManyWithoutUserInput
   appointmentsAsClinician?: Prisma.AppointmentUncheckedCreateNestedManyWithoutClinicianInput
   encountersAsClinician?: Prisma.EncounterUncheckedCreateNestedManyWithoutClinicianInput
   prescriptionsWritten?: Prisma.PrescriptionUncheckedCreateNestedManyWithoutPrescribedByInput
@@ -1615,7 +1580,6 @@ export type UserUpdateWithoutOtpInput = {
   memberships?: Prisma.MembershipUpdateManyWithoutUserNestedInput
   invitesSent?: Prisma.MembershipInviteUpdateManyWithoutInvitedByNestedInput
   invitesAccepted?: Prisma.MembershipInviteUpdateManyWithoutAcceptedByNestedInput
-  staffProfiles?: Prisma.StaffProfileUpdateManyWithoutUserNestedInput
   appointmentsAsClinician?: Prisma.AppointmentUpdateManyWithoutClinicianNestedInput
   encountersAsClinician?: Prisma.EncounterUpdateManyWithoutClinicianNestedInput
   prescriptionsWritten?: Prisma.PrescriptionUpdateManyWithoutPrescribedByNestedInput
@@ -1651,7 +1615,6 @@ export type UserUncheckedUpdateWithoutOtpInput = {
   memberships?: Prisma.MembershipUncheckedUpdateManyWithoutUserNestedInput
   invitesSent?: Prisma.MembershipInviteUncheckedUpdateManyWithoutInvitedByNestedInput
   invitesAccepted?: Prisma.MembershipInviteUncheckedUpdateManyWithoutAcceptedByNestedInput
-  staffProfiles?: Prisma.StaffProfileUncheckedUpdateManyWithoutUserNestedInput
   appointmentsAsClinician?: Prisma.AppointmentUncheckedUpdateManyWithoutClinicianNestedInput
   encountersAsClinician?: Prisma.EncounterUncheckedUpdateManyWithoutClinicianNestedInput
   prescriptionsWritten?: Prisma.PrescriptionUncheckedUpdateManyWithoutPrescribedByNestedInput
@@ -1687,7 +1650,6 @@ export type UserCreateWithoutSessionsInput = {
   memberships?: Prisma.MembershipCreateNestedManyWithoutUserInput
   invitesSent?: Prisma.MembershipInviteCreateNestedManyWithoutInvitedByInput
   invitesAccepted?: Prisma.MembershipInviteCreateNestedManyWithoutAcceptedByInput
-  staffProfiles?: Prisma.StaffProfileCreateNestedManyWithoutUserInput
   appointmentsAsClinician?: Prisma.AppointmentCreateNestedManyWithoutClinicianInput
   encountersAsClinician?: Prisma.EncounterCreateNestedManyWithoutClinicianInput
   prescriptionsWritten?: Prisma.PrescriptionCreateNestedManyWithoutPrescribedByInput
@@ -1723,7 +1685,6 @@ export type UserUncheckedCreateWithoutSessionsInput = {
   memberships?: Prisma.MembershipUncheckedCreateNestedManyWithoutUserInput
   invitesSent?: Prisma.MembershipInviteUncheckedCreateNestedManyWithoutInvitedByInput
   invitesAccepted?: Prisma.MembershipInviteUncheckedCreateNestedManyWithoutAcceptedByInput
-  staffProfiles?: Prisma.StaffProfileUncheckedCreateNestedManyWithoutUserInput
   appointmentsAsClinician?: Prisma.AppointmentUncheckedCreateNestedManyWithoutClinicianInput
   encountersAsClinician?: Prisma.EncounterUncheckedCreateNestedManyWithoutClinicianInput
   prescriptionsWritten?: Prisma.PrescriptionUncheckedCreateNestedManyWithoutPrescribedByInput
@@ -1775,7 +1736,6 @@ export type UserUpdateWithoutSessionsInput = {
   memberships?: Prisma.MembershipUpdateManyWithoutUserNestedInput
   invitesSent?: Prisma.MembershipInviteUpdateManyWithoutInvitedByNestedInput
   invitesAccepted?: Prisma.MembershipInviteUpdateManyWithoutAcceptedByNestedInput
-  staffProfiles?: Prisma.StaffProfileUpdateManyWithoutUserNestedInput
   appointmentsAsClinician?: Prisma.AppointmentUpdateManyWithoutClinicianNestedInput
   encountersAsClinician?: Prisma.EncounterUpdateManyWithoutClinicianNestedInput
   prescriptionsWritten?: Prisma.PrescriptionUpdateManyWithoutPrescribedByNestedInput
@@ -1811,7 +1771,6 @@ export type UserUncheckedUpdateWithoutSessionsInput = {
   memberships?: Prisma.MembershipUncheckedUpdateManyWithoutUserNestedInput
   invitesSent?: Prisma.MembershipInviteUncheckedUpdateManyWithoutInvitedByNestedInput
   invitesAccepted?: Prisma.MembershipInviteUncheckedUpdateManyWithoutAcceptedByNestedInput
-  staffProfiles?: Prisma.StaffProfileUncheckedUpdateManyWithoutUserNestedInput
   appointmentsAsClinician?: Prisma.AppointmentUncheckedUpdateManyWithoutClinicianNestedInput
   encountersAsClinician?: Prisma.EncounterUncheckedUpdateManyWithoutClinicianNestedInput
   prescriptionsWritten?: Prisma.PrescriptionUncheckedUpdateManyWithoutPrescribedByNestedInput
@@ -1848,7 +1807,6 @@ export type UserCreateWithoutAppointmentsAsClinicianInput = {
   memberships?: Prisma.MembershipCreateNestedManyWithoutUserInput
   invitesSent?: Prisma.MembershipInviteCreateNestedManyWithoutInvitedByInput
   invitesAccepted?: Prisma.MembershipInviteCreateNestedManyWithoutAcceptedByInput
-  staffProfiles?: Prisma.StaffProfileCreateNestedManyWithoutUserInput
   encountersAsClinician?: Prisma.EncounterCreateNestedManyWithoutClinicianInput
   prescriptionsWritten?: Prisma.PrescriptionCreateNestedManyWithoutPrescribedByInput
   labOrdersOrdered?: Prisma.LabOrderCreateNestedManyWithoutOrderedByInput
@@ -1884,7 +1842,6 @@ export type UserUncheckedCreateWithoutAppointmentsAsClinicianInput = {
   memberships?: Prisma.MembershipUncheckedCreateNestedManyWithoutUserInput
   invitesSent?: Prisma.MembershipInviteUncheckedCreateNestedManyWithoutInvitedByInput
   invitesAccepted?: Prisma.MembershipInviteUncheckedCreateNestedManyWithoutAcceptedByInput
-  staffProfiles?: Prisma.StaffProfileUncheckedCreateNestedManyWithoutUserInput
   encountersAsClinician?: Prisma.EncounterUncheckedCreateNestedManyWithoutClinicianInput
   prescriptionsWritten?: Prisma.PrescriptionUncheckedCreateNestedManyWithoutPrescribedByInput
   labOrdersOrdered?: Prisma.LabOrderUncheckedCreateNestedManyWithoutOrderedByInput
@@ -1936,7 +1893,6 @@ export type UserUpdateWithoutAppointmentsAsClinicianInput = {
   memberships?: Prisma.MembershipUpdateManyWithoutUserNestedInput
   invitesSent?: Prisma.MembershipInviteUpdateManyWithoutInvitedByNestedInput
   invitesAccepted?: Prisma.MembershipInviteUpdateManyWithoutAcceptedByNestedInput
-  staffProfiles?: Prisma.StaffProfileUpdateManyWithoutUserNestedInput
   encountersAsClinician?: Prisma.EncounterUpdateManyWithoutClinicianNestedInput
   prescriptionsWritten?: Prisma.PrescriptionUpdateManyWithoutPrescribedByNestedInput
   labOrdersOrdered?: Prisma.LabOrderUpdateManyWithoutOrderedByNestedInput
@@ -1972,7 +1928,6 @@ export type UserUncheckedUpdateWithoutAppointmentsAsClinicianInput = {
   memberships?: Prisma.MembershipUncheckedUpdateManyWithoutUserNestedInput
   invitesSent?: Prisma.MembershipInviteUncheckedUpdateManyWithoutInvitedByNestedInput
   invitesAccepted?: Prisma.MembershipInviteUncheckedUpdateManyWithoutAcceptedByNestedInput
-  staffProfiles?: Prisma.StaffProfileUncheckedUpdateManyWithoutUserNestedInput
   encountersAsClinician?: Prisma.EncounterUncheckedUpdateManyWithoutClinicianNestedInput
   prescriptionsWritten?: Prisma.PrescriptionUncheckedUpdateManyWithoutPrescribedByNestedInput
   labOrdersOrdered?: Prisma.LabOrderUncheckedUpdateManyWithoutOrderedByNestedInput
@@ -2008,7 +1963,6 @@ export type UserCreateWithoutEncountersAsClinicianInput = {
   memberships?: Prisma.MembershipCreateNestedManyWithoutUserInput
   invitesSent?: Prisma.MembershipInviteCreateNestedManyWithoutInvitedByInput
   invitesAccepted?: Prisma.MembershipInviteCreateNestedManyWithoutAcceptedByInput
-  staffProfiles?: Prisma.StaffProfileCreateNestedManyWithoutUserInput
   appointmentsAsClinician?: Prisma.AppointmentCreateNestedManyWithoutClinicianInput
   prescriptionsWritten?: Prisma.PrescriptionCreateNestedManyWithoutPrescribedByInput
   labOrdersOrdered?: Prisma.LabOrderCreateNestedManyWithoutOrderedByInput
@@ -2044,7 +1998,6 @@ export type UserUncheckedCreateWithoutEncountersAsClinicianInput = {
   memberships?: Prisma.MembershipUncheckedCreateNestedManyWithoutUserInput
   invitesSent?: Prisma.MembershipInviteUncheckedCreateNestedManyWithoutInvitedByInput
   invitesAccepted?: Prisma.MembershipInviteUncheckedCreateNestedManyWithoutAcceptedByInput
-  staffProfiles?: Prisma.StaffProfileUncheckedCreateNestedManyWithoutUserInput
   appointmentsAsClinician?: Prisma.AppointmentUncheckedCreateNestedManyWithoutClinicianInput
   prescriptionsWritten?: Prisma.PrescriptionUncheckedCreateNestedManyWithoutPrescribedByInput
   labOrdersOrdered?: Prisma.LabOrderUncheckedCreateNestedManyWithoutOrderedByInput
@@ -2096,7 +2049,6 @@ export type UserUpdateWithoutEncountersAsClinicianInput = {
   memberships?: Prisma.MembershipUpdateManyWithoutUserNestedInput
   invitesSent?: Prisma.MembershipInviteUpdateManyWithoutInvitedByNestedInput
   invitesAccepted?: Prisma.MembershipInviteUpdateManyWithoutAcceptedByNestedInput
-  staffProfiles?: Prisma.StaffProfileUpdateManyWithoutUserNestedInput
   appointmentsAsClinician?: Prisma.AppointmentUpdateManyWithoutClinicianNestedInput
   prescriptionsWritten?: Prisma.PrescriptionUpdateManyWithoutPrescribedByNestedInput
   labOrdersOrdered?: Prisma.LabOrderUpdateManyWithoutOrderedByNestedInput
@@ -2132,7 +2084,6 @@ export type UserUncheckedUpdateWithoutEncountersAsClinicianInput = {
   memberships?: Prisma.MembershipUncheckedUpdateManyWithoutUserNestedInput
   invitesSent?: Prisma.MembershipInviteUncheckedUpdateManyWithoutInvitedByNestedInput
   invitesAccepted?: Prisma.MembershipInviteUncheckedUpdateManyWithoutAcceptedByNestedInput
-  staffProfiles?: Prisma.StaffProfileUncheckedUpdateManyWithoutUserNestedInput
   appointmentsAsClinician?: Prisma.AppointmentUncheckedUpdateManyWithoutClinicianNestedInput
   prescriptionsWritten?: Prisma.PrescriptionUncheckedUpdateManyWithoutPrescribedByNestedInput
   labOrdersOrdered?: Prisma.LabOrderUncheckedUpdateManyWithoutOrderedByNestedInput
@@ -2168,7 +2119,6 @@ export type UserCreateWithoutAdmissionsAdmittedInput = {
   memberships?: Prisma.MembershipCreateNestedManyWithoutUserInput
   invitesSent?: Prisma.MembershipInviteCreateNestedManyWithoutInvitedByInput
   invitesAccepted?: Prisma.MembershipInviteCreateNestedManyWithoutAcceptedByInput
-  staffProfiles?: Prisma.StaffProfileCreateNestedManyWithoutUserInput
   appointmentsAsClinician?: Prisma.AppointmentCreateNestedManyWithoutClinicianInput
   encountersAsClinician?: Prisma.EncounterCreateNestedManyWithoutClinicianInput
   prescriptionsWritten?: Prisma.PrescriptionCreateNestedManyWithoutPrescribedByInput
@@ -2204,7 +2154,6 @@ export type UserUncheckedCreateWithoutAdmissionsAdmittedInput = {
   memberships?: Prisma.MembershipUncheckedCreateNestedManyWithoutUserInput
   invitesSent?: Prisma.MembershipInviteUncheckedCreateNestedManyWithoutInvitedByInput
   invitesAccepted?: Prisma.MembershipInviteUncheckedCreateNestedManyWithoutAcceptedByInput
-  staffProfiles?: Prisma.StaffProfileUncheckedCreateNestedManyWithoutUserInput
   appointmentsAsClinician?: Prisma.AppointmentUncheckedCreateNestedManyWithoutClinicianInput
   encountersAsClinician?: Prisma.EncounterUncheckedCreateNestedManyWithoutClinicianInput
   prescriptionsWritten?: Prisma.PrescriptionUncheckedCreateNestedManyWithoutPrescribedByInput
@@ -2245,7 +2194,6 @@ export type UserCreateWithoutAdmissionsDischargedInput = {
   memberships?: Prisma.MembershipCreateNestedManyWithoutUserInput
   invitesSent?: Prisma.MembershipInviteCreateNestedManyWithoutInvitedByInput
   invitesAccepted?: Prisma.MembershipInviteCreateNestedManyWithoutAcceptedByInput
-  staffProfiles?: Prisma.StaffProfileCreateNestedManyWithoutUserInput
   appointmentsAsClinician?: Prisma.AppointmentCreateNestedManyWithoutClinicianInput
   encountersAsClinician?: Prisma.EncounterCreateNestedManyWithoutClinicianInput
   prescriptionsWritten?: Prisma.PrescriptionCreateNestedManyWithoutPrescribedByInput
@@ -2281,7 +2229,6 @@ export type UserUncheckedCreateWithoutAdmissionsDischargedInput = {
   memberships?: Prisma.MembershipUncheckedCreateNestedManyWithoutUserInput
   invitesSent?: Prisma.MembershipInviteUncheckedCreateNestedManyWithoutInvitedByInput
   invitesAccepted?: Prisma.MembershipInviteUncheckedCreateNestedManyWithoutAcceptedByInput
-  staffProfiles?: Prisma.StaffProfileUncheckedCreateNestedManyWithoutUserInput
   appointmentsAsClinician?: Prisma.AppointmentUncheckedCreateNestedManyWithoutClinicianInput
   encountersAsClinician?: Prisma.EncounterUncheckedCreateNestedManyWithoutClinicianInput
   prescriptionsWritten?: Prisma.PrescriptionUncheckedCreateNestedManyWithoutPrescribedByInput
@@ -2333,7 +2280,6 @@ export type UserUpdateWithoutAdmissionsAdmittedInput = {
   memberships?: Prisma.MembershipUpdateManyWithoutUserNestedInput
   invitesSent?: Prisma.MembershipInviteUpdateManyWithoutInvitedByNestedInput
   invitesAccepted?: Prisma.MembershipInviteUpdateManyWithoutAcceptedByNestedInput
-  staffProfiles?: Prisma.StaffProfileUpdateManyWithoutUserNestedInput
   appointmentsAsClinician?: Prisma.AppointmentUpdateManyWithoutClinicianNestedInput
   encountersAsClinician?: Prisma.EncounterUpdateManyWithoutClinicianNestedInput
   prescriptionsWritten?: Prisma.PrescriptionUpdateManyWithoutPrescribedByNestedInput
@@ -2369,7 +2315,6 @@ export type UserUncheckedUpdateWithoutAdmissionsAdmittedInput = {
   memberships?: Prisma.MembershipUncheckedUpdateManyWithoutUserNestedInput
   invitesSent?: Prisma.MembershipInviteUncheckedUpdateManyWithoutInvitedByNestedInput
   invitesAccepted?: Prisma.MembershipInviteUncheckedUpdateManyWithoutAcceptedByNestedInput
-  staffProfiles?: Prisma.StaffProfileUncheckedUpdateManyWithoutUserNestedInput
   appointmentsAsClinician?: Prisma.AppointmentUncheckedUpdateManyWithoutClinicianNestedInput
   encountersAsClinician?: Prisma.EncounterUncheckedUpdateManyWithoutClinicianNestedInput
   prescriptionsWritten?: Prisma.PrescriptionUncheckedUpdateManyWithoutPrescribedByNestedInput
@@ -2416,7 +2361,6 @@ export type UserUpdateWithoutAdmissionsDischargedInput = {
   memberships?: Prisma.MembershipUpdateManyWithoutUserNestedInput
   invitesSent?: Prisma.MembershipInviteUpdateManyWithoutInvitedByNestedInput
   invitesAccepted?: Prisma.MembershipInviteUpdateManyWithoutAcceptedByNestedInput
-  staffProfiles?: Prisma.StaffProfileUpdateManyWithoutUserNestedInput
   appointmentsAsClinician?: Prisma.AppointmentUpdateManyWithoutClinicianNestedInput
   encountersAsClinician?: Prisma.EncounterUpdateManyWithoutClinicianNestedInput
   prescriptionsWritten?: Prisma.PrescriptionUpdateManyWithoutPrescribedByNestedInput
@@ -2452,7 +2396,6 @@ export type UserUncheckedUpdateWithoutAdmissionsDischargedInput = {
   memberships?: Prisma.MembershipUncheckedUpdateManyWithoutUserNestedInput
   invitesSent?: Prisma.MembershipInviteUncheckedUpdateManyWithoutInvitedByNestedInput
   invitesAccepted?: Prisma.MembershipInviteUncheckedUpdateManyWithoutAcceptedByNestedInput
-  staffProfiles?: Prisma.StaffProfileUncheckedUpdateManyWithoutUserNestedInput
   appointmentsAsClinician?: Prisma.AppointmentUncheckedUpdateManyWithoutClinicianNestedInput
   encountersAsClinician?: Prisma.EncounterUncheckedUpdateManyWithoutClinicianNestedInput
   prescriptionsWritten?: Prisma.PrescriptionUncheckedUpdateManyWithoutPrescribedByNestedInput
@@ -2488,7 +2431,6 @@ export type UserCreateWithoutPrescriptionsWrittenInput = {
   memberships?: Prisma.MembershipCreateNestedManyWithoutUserInput
   invitesSent?: Prisma.MembershipInviteCreateNestedManyWithoutInvitedByInput
   invitesAccepted?: Prisma.MembershipInviteCreateNestedManyWithoutAcceptedByInput
-  staffProfiles?: Prisma.StaffProfileCreateNestedManyWithoutUserInput
   appointmentsAsClinician?: Prisma.AppointmentCreateNestedManyWithoutClinicianInput
   encountersAsClinician?: Prisma.EncounterCreateNestedManyWithoutClinicianInput
   labOrdersOrdered?: Prisma.LabOrderCreateNestedManyWithoutOrderedByInput
@@ -2524,7 +2466,6 @@ export type UserUncheckedCreateWithoutPrescriptionsWrittenInput = {
   memberships?: Prisma.MembershipUncheckedCreateNestedManyWithoutUserInput
   invitesSent?: Prisma.MembershipInviteUncheckedCreateNestedManyWithoutInvitedByInput
   invitesAccepted?: Prisma.MembershipInviteUncheckedCreateNestedManyWithoutAcceptedByInput
-  staffProfiles?: Prisma.StaffProfileUncheckedCreateNestedManyWithoutUserInput
   appointmentsAsClinician?: Prisma.AppointmentUncheckedCreateNestedManyWithoutClinicianInput
   encountersAsClinician?: Prisma.EncounterUncheckedCreateNestedManyWithoutClinicianInput
   labOrdersOrdered?: Prisma.LabOrderUncheckedCreateNestedManyWithoutOrderedByInput
@@ -2576,7 +2517,6 @@ export type UserUpdateWithoutPrescriptionsWrittenInput = {
   memberships?: Prisma.MembershipUpdateManyWithoutUserNestedInput
   invitesSent?: Prisma.MembershipInviteUpdateManyWithoutInvitedByNestedInput
   invitesAccepted?: Prisma.MembershipInviteUpdateManyWithoutAcceptedByNestedInput
-  staffProfiles?: Prisma.StaffProfileUpdateManyWithoutUserNestedInput
   appointmentsAsClinician?: Prisma.AppointmentUpdateManyWithoutClinicianNestedInput
   encountersAsClinician?: Prisma.EncounterUpdateManyWithoutClinicianNestedInput
   labOrdersOrdered?: Prisma.LabOrderUpdateManyWithoutOrderedByNestedInput
@@ -2612,7 +2552,6 @@ export type UserUncheckedUpdateWithoutPrescriptionsWrittenInput = {
   memberships?: Prisma.MembershipUncheckedUpdateManyWithoutUserNestedInput
   invitesSent?: Prisma.MembershipInviteUncheckedUpdateManyWithoutInvitedByNestedInput
   invitesAccepted?: Prisma.MembershipInviteUncheckedUpdateManyWithoutAcceptedByNestedInput
-  staffProfiles?: Prisma.StaffProfileUncheckedUpdateManyWithoutUserNestedInput
   appointmentsAsClinician?: Prisma.AppointmentUncheckedUpdateManyWithoutClinicianNestedInput
   encountersAsClinician?: Prisma.EncounterUncheckedUpdateManyWithoutClinicianNestedInput
   labOrdersOrdered?: Prisma.LabOrderUncheckedUpdateManyWithoutOrderedByNestedInput
@@ -2648,7 +2587,6 @@ export type UserCreateWithoutCreatedInvoicesInput = {
   memberships?: Prisma.MembershipCreateNestedManyWithoutUserInput
   invitesSent?: Prisma.MembershipInviteCreateNestedManyWithoutInvitedByInput
   invitesAccepted?: Prisma.MembershipInviteCreateNestedManyWithoutAcceptedByInput
-  staffProfiles?: Prisma.StaffProfileCreateNestedManyWithoutUserInput
   appointmentsAsClinician?: Prisma.AppointmentCreateNestedManyWithoutClinicianInput
   encountersAsClinician?: Prisma.EncounterCreateNestedManyWithoutClinicianInput
   prescriptionsWritten?: Prisma.PrescriptionCreateNestedManyWithoutPrescribedByInput
@@ -2684,7 +2622,6 @@ export type UserUncheckedCreateWithoutCreatedInvoicesInput = {
   memberships?: Prisma.MembershipUncheckedCreateNestedManyWithoutUserInput
   invitesSent?: Prisma.MembershipInviteUncheckedCreateNestedManyWithoutInvitedByInput
   invitesAccepted?: Prisma.MembershipInviteUncheckedCreateNestedManyWithoutAcceptedByInput
-  staffProfiles?: Prisma.StaffProfileUncheckedCreateNestedManyWithoutUserInput
   appointmentsAsClinician?: Prisma.AppointmentUncheckedCreateNestedManyWithoutClinicianInput
   encountersAsClinician?: Prisma.EncounterUncheckedCreateNestedManyWithoutClinicianInput
   prescriptionsWritten?: Prisma.PrescriptionUncheckedCreateNestedManyWithoutPrescribedByInput
@@ -2736,7 +2673,6 @@ export type UserUpdateWithoutCreatedInvoicesInput = {
   memberships?: Prisma.MembershipUpdateManyWithoutUserNestedInput
   invitesSent?: Prisma.MembershipInviteUpdateManyWithoutInvitedByNestedInput
   invitesAccepted?: Prisma.MembershipInviteUpdateManyWithoutAcceptedByNestedInput
-  staffProfiles?: Prisma.StaffProfileUpdateManyWithoutUserNestedInput
   appointmentsAsClinician?: Prisma.AppointmentUpdateManyWithoutClinicianNestedInput
   encountersAsClinician?: Prisma.EncounterUpdateManyWithoutClinicianNestedInput
   prescriptionsWritten?: Prisma.PrescriptionUpdateManyWithoutPrescribedByNestedInput
@@ -2772,7 +2708,6 @@ export type UserUncheckedUpdateWithoutCreatedInvoicesInput = {
   memberships?: Prisma.MembershipUncheckedUpdateManyWithoutUserNestedInput
   invitesSent?: Prisma.MembershipInviteUncheckedUpdateManyWithoutInvitedByNestedInput
   invitesAccepted?: Prisma.MembershipInviteUncheckedUpdateManyWithoutAcceptedByNestedInput
-  staffProfiles?: Prisma.StaffProfileUncheckedUpdateManyWithoutUserNestedInput
   appointmentsAsClinician?: Prisma.AppointmentUncheckedUpdateManyWithoutClinicianNestedInput
   encountersAsClinician?: Prisma.EncounterUncheckedUpdateManyWithoutClinicianNestedInput
   prescriptionsWritten?: Prisma.PrescriptionUncheckedUpdateManyWithoutPrescribedByNestedInput
@@ -2808,7 +2743,6 @@ export type UserCreateWithoutCreatedPaymentsInput = {
   memberships?: Prisma.MembershipCreateNestedManyWithoutUserInput
   invitesSent?: Prisma.MembershipInviteCreateNestedManyWithoutInvitedByInput
   invitesAccepted?: Prisma.MembershipInviteCreateNestedManyWithoutAcceptedByInput
-  staffProfiles?: Prisma.StaffProfileCreateNestedManyWithoutUserInput
   appointmentsAsClinician?: Prisma.AppointmentCreateNestedManyWithoutClinicianInput
   encountersAsClinician?: Prisma.EncounterCreateNestedManyWithoutClinicianInput
   prescriptionsWritten?: Prisma.PrescriptionCreateNestedManyWithoutPrescribedByInput
@@ -2844,7 +2778,6 @@ export type UserUncheckedCreateWithoutCreatedPaymentsInput = {
   memberships?: Prisma.MembershipUncheckedCreateNestedManyWithoutUserInput
   invitesSent?: Prisma.MembershipInviteUncheckedCreateNestedManyWithoutInvitedByInput
   invitesAccepted?: Prisma.MembershipInviteUncheckedCreateNestedManyWithoutAcceptedByInput
-  staffProfiles?: Prisma.StaffProfileUncheckedCreateNestedManyWithoutUserInput
   appointmentsAsClinician?: Prisma.AppointmentUncheckedCreateNestedManyWithoutClinicianInput
   encountersAsClinician?: Prisma.EncounterUncheckedCreateNestedManyWithoutClinicianInput
   prescriptionsWritten?: Prisma.PrescriptionUncheckedCreateNestedManyWithoutPrescribedByInput
@@ -2896,7 +2829,6 @@ export type UserUpdateWithoutCreatedPaymentsInput = {
   memberships?: Prisma.MembershipUpdateManyWithoutUserNestedInput
   invitesSent?: Prisma.MembershipInviteUpdateManyWithoutInvitedByNestedInput
   invitesAccepted?: Prisma.MembershipInviteUpdateManyWithoutAcceptedByNestedInput
-  staffProfiles?: Prisma.StaffProfileUpdateManyWithoutUserNestedInput
   appointmentsAsClinician?: Prisma.AppointmentUpdateManyWithoutClinicianNestedInput
   encountersAsClinician?: Prisma.EncounterUpdateManyWithoutClinicianNestedInput
   prescriptionsWritten?: Prisma.PrescriptionUpdateManyWithoutPrescribedByNestedInput
@@ -2932,7 +2864,6 @@ export type UserUncheckedUpdateWithoutCreatedPaymentsInput = {
   memberships?: Prisma.MembershipUncheckedUpdateManyWithoutUserNestedInput
   invitesSent?: Prisma.MembershipInviteUncheckedUpdateManyWithoutInvitedByNestedInput
   invitesAccepted?: Prisma.MembershipInviteUncheckedUpdateManyWithoutAcceptedByNestedInput
-  staffProfiles?: Prisma.StaffProfileUncheckedUpdateManyWithoutUserNestedInput
   appointmentsAsClinician?: Prisma.AppointmentUncheckedUpdateManyWithoutClinicianNestedInput
   encountersAsClinician?: Prisma.EncounterUncheckedUpdateManyWithoutClinicianNestedInput
   prescriptionsWritten?: Prisma.PrescriptionUncheckedUpdateManyWithoutPrescribedByNestedInput
@@ -2968,7 +2899,6 @@ export type UserCreateWithoutStockMovementsCreatedInput = {
   memberships?: Prisma.MembershipCreateNestedManyWithoutUserInput
   invitesSent?: Prisma.MembershipInviteCreateNestedManyWithoutInvitedByInput
   invitesAccepted?: Prisma.MembershipInviteCreateNestedManyWithoutAcceptedByInput
-  staffProfiles?: Prisma.StaffProfileCreateNestedManyWithoutUserInput
   appointmentsAsClinician?: Prisma.AppointmentCreateNestedManyWithoutClinicianInput
   encountersAsClinician?: Prisma.EncounterCreateNestedManyWithoutClinicianInput
   prescriptionsWritten?: Prisma.PrescriptionCreateNestedManyWithoutPrescribedByInput
@@ -3004,7 +2934,6 @@ export type UserUncheckedCreateWithoutStockMovementsCreatedInput = {
   memberships?: Prisma.MembershipUncheckedCreateNestedManyWithoutUserInput
   invitesSent?: Prisma.MembershipInviteUncheckedCreateNestedManyWithoutInvitedByInput
   invitesAccepted?: Prisma.MembershipInviteUncheckedCreateNestedManyWithoutAcceptedByInput
-  staffProfiles?: Prisma.StaffProfileUncheckedCreateNestedManyWithoutUserInput
   appointmentsAsClinician?: Prisma.AppointmentUncheckedCreateNestedManyWithoutClinicianInput
   encountersAsClinician?: Prisma.EncounterUncheckedCreateNestedManyWithoutClinicianInput
   prescriptionsWritten?: Prisma.PrescriptionUncheckedCreateNestedManyWithoutPrescribedByInput
@@ -3056,7 +2985,6 @@ export type UserUpdateWithoutStockMovementsCreatedInput = {
   memberships?: Prisma.MembershipUpdateManyWithoutUserNestedInput
   invitesSent?: Prisma.MembershipInviteUpdateManyWithoutInvitedByNestedInput
   invitesAccepted?: Prisma.MembershipInviteUpdateManyWithoutAcceptedByNestedInput
-  staffProfiles?: Prisma.StaffProfileUpdateManyWithoutUserNestedInput
   appointmentsAsClinician?: Prisma.AppointmentUpdateManyWithoutClinicianNestedInput
   encountersAsClinician?: Prisma.EncounterUpdateManyWithoutClinicianNestedInput
   prescriptionsWritten?: Prisma.PrescriptionUpdateManyWithoutPrescribedByNestedInput
@@ -3092,7 +3020,6 @@ export type UserUncheckedUpdateWithoutStockMovementsCreatedInput = {
   memberships?: Prisma.MembershipUncheckedUpdateManyWithoutUserNestedInput
   invitesSent?: Prisma.MembershipInviteUncheckedUpdateManyWithoutInvitedByNestedInput
   invitesAccepted?: Prisma.MembershipInviteUncheckedUpdateManyWithoutAcceptedByNestedInput
-  staffProfiles?: Prisma.StaffProfileUncheckedUpdateManyWithoutUserNestedInput
   appointmentsAsClinician?: Prisma.AppointmentUncheckedUpdateManyWithoutClinicianNestedInput
   encountersAsClinician?: Prisma.EncounterUncheckedUpdateManyWithoutClinicianNestedInput
   prescriptionsWritten?: Prisma.PrescriptionUncheckedUpdateManyWithoutPrescribedByNestedInput
@@ -3128,7 +3055,6 @@ export type UserCreateWithoutLabOrdersOrderedInput = {
   memberships?: Prisma.MembershipCreateNestedManyWithoutUserInput
   invitesSent?: Prisma.MembershipInviteCreateNestedManyWithoutInvitedByInput
   invitesAccepted?: Prisma.MembershipInviteCreateNestedManyWithoutAcceptedByInput
-  staffProfiles?: Prisma.StaffProfileCreateNestedManyWithoutUserInput
   appointmentsAsClinician?: Prisma.AppointmentCreateNestedManyWithoutClinicianInput
   encountersAsClinician?: Prisma.EncounterCreateNestedManyWithoutClinicianInput
   prescriptionsWritten?: Prisma.PrescriptionCreateNestedManyWithoutPrescribedByInput
@@ -3164,7 +3090,6 @@ export type UserUncheckedCreateWithoutLabOrdersOrderedInput = {
   memberships?: Prisma.MembershipUncheckedCreateNestedManyWithoutUserInput
   invitesSent?: Prisma.MembershipInviteUncheckedCreateNestedManyWithoutInvitedByInput
   invitesAccepted?: Prisma.MembershipInviteUncheckedCreateNestedManyWithoutAcceptedByInput
-  staffProfiles?: Prisma.StaffProfileUncheckedCreateNestedManyWithoutUserInput
   appointmentsAsClinician?: Prisma.AppointmentUncheckedCreateNestedManyWithoutClinicianInput
   encountersAsClinician?: Prisma.EncounterUncheckedCreateNestedManyWithoutClinicianInput
   prescriptionsWritten?: Prisma.PrescriptionUncheckedCreateNestedManyWithoutPrescribedByInput
@@ -3216,7 +3141,6 @@ export type UserUpdateWithoutLabOrdersOrderedInput = {
   memberships?: Prisma.MembershipUpdateManyWithoutUserNestedInput
   invitesSent?: Prisma.MembershipInviteUpdateManyWithoutInvitedByNestedInput
   invitesAccepted?: Prisma.MembershipInviteUpdateManyWithoutAcceptedByNestedInput
-  staffProfiles?: Prisma.StaffProfileUpdateManyWithoutUserNestedInput
   appointmentsAsClinician?: Prisma.AppointmentUpdateManyWithoutClinicianNestedInput
   encountersAsClinician?: Prisma.EncounterUpdateManyWithoutClinicianNestedInput
   prescriptionsWritten?: Prisma.PrescriptionUpdateManyWithoutPrescribedByNestedInput
@@ -3252,7 +3176,6 @@ export type UserUncheckedUpdateWithoutLabOrdersOrderedInput = {
   memberships?: Prisma.MembershipUncheckedUpdateManyWithoutUserNestedInput
   invitesSent?: Prisma.MembershipInviteUncheckedUpdateManyWithoutInvitedByNestedInput
   invitesAccepted?: Prisma.MembershipInviteUncheckedUpdateManyWithoutAcceptedByNestedInput
-  staffProfiles?: Prisma.StaffProfileUncheckedUpdateManyWithoutUserNestedInput
   appointmentsAsClinician?: Prisma.AppointmentUncheckedUpdateManyWithoutClinicianNestedInput
   encountersAsClinician?: Prisma.EncounterUncheckedUpdateManyWithoutClinicianNestedInput
   prescriptionsWritten?: Prisma.PrescriptionUncheckedUpdateManyWithoutPrescribedByNestedInput
@@ -3287,7 +3210,6 @@ export type UserCreateWithoutPrimaryLocationInput = {
   memberships?: Prisma.MembershipCreateNestedManyWithoutUserInput
   invitesSent?: Prisma.MembershipInviteCreateNestedManyWithoutInvitedByInput
   invitesAccepted?: Prisma.MembershipInviteCreateNestedManyWithoutAcceptedByInput
-  staffProfiles?: Prisma.StaffProfileCreateNestedManyWithoutUserInput
   appointmentsAsClinician?: Prisma.AppointmentCreateNestedManyWithoutClinicianInput
   encountersAsClinician?: Prisma.EncounterCreateNestedManyWithoutClinicianInput
   prescriptionsWritten?: Prisma.PrescriptionCreateNestedManyWithoutPrescribedByInput
@@ -3323,7 +3245,6 @@ export type UserUncheckedCreateWithoutPrimaryLocationInput = {
   memberships?: Prisma.MembershipUncheckedCreateNestedManyWithoutUserInput
   invitesSent?: Prisma.MembershipInviteUncheckedCreateNestedManyWithoutInvitedByInput
   invitesAccepted?: Prisma.MembershipInviteUncheckedCreateNestedManyWithoutAcceptedByInput
-  staffProfiles?: Prisma.StaffProfileUncheckedCreateNestedManyWithoutUserInput
   appointmentsAsClinician?: Prisma.AppointmentUncheckedCreateNestedManyWithoutClinicianInput
   encountersAsClinician?: Prisma.EncounterUncheckedCreateNestedManyWithoutClinicianInput
   prescriptionsWritten?: Prisma.PrescriptionUncheckedCreateNestedManyWithoutPrescribedByInput
@@ -3386,166 +3307,6 @@ export type UserScalarWhereInput = {
   deletedAt?: Prisma.DateTimeNullableFilter<"User"> | Date | string | null
 }
 
-export type UserCreateWithoutStaffProfilesInput = {
-  id?: string
-  firstName: string
-  lastName: string
-  otherNames?: string | null
-  email: string
-  phone?: string | null
-  passwordHash?: string | null
-  hasPassword?: boolean
-  status?: $Enums.UserStatus
-  lastLoginAt?: Date | string | null
-  createdAt?: Date | string
-  updatedAt?: Date | string
-  deletedAt?: Date | string | null
-  primaryLocation?: Prisma.LocationCreateNestedOneWithoutPrimaryUsersInput
-  otp?: Prisma.OtpCreateNestedOneWithoutUserInput
-  sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
-  memberships?: Prisma.MembershipCreateNestedManyWithoutUserInput
-  invitesSent?: Prisma.MembershipInviteCreateNestedManyWithoutInvitedByInput
-  invitesAccepted?: Prisma.MembershipInviteCreateNestedManyWithoutAcceptedByInput
-  appointmentsAsClinician?: Prisma.AppointmentCreateNestedManyWithoutClinicianInput
-  encountersAsClinician?: Prisma.EncounterCreateNestedManyWithoutClinicianInput
-  prescriptionsWritten?: Prisma.PrescriptionCreateNestedManyWithoutPrescribedByInput
-  labOrdersOrdered?: Prisma.LabOrderCreateNestedManyWithoutOrderedByInput
-  radiologyOrdersOrdered?: Prisma.RadiologyOrderCreateNestedManyWithoutOrderedByInput
-  admissionsAdmitted?: Prisma.AdmissionCreateNestedManyWithoutAdmittedByInput
-  admissionsDischarged?: Prisma.AdmissionCreateNestedManyWithoutDischargedByInput
-  dispenseRecordsHandled?: Prisma.DispenseRecordCreateNestedManyWithoutDispensedByInput
-  stockMovementsCreated?: Prisma.StockMovementCreateNestedManyWithoutCreatedByInput
-  createdInvoices?: Prisma.InvoiceCreateNestedManyWithoutCreatedByInput
-  createdPayments?: Prisma.PaymentCreateNestedManyWithoutCreatedByInput
-  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorUserInput
-  notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
-  uploadedFiles?: Prisma.FileAttachmentCreateNestedManyWithoutUploadedByInput
-}
-
-export type UserUncheckedCreateWithoutStaffProfilesInput = {
-  id?: string
-  firstName: string
-  lastName: string
-  otherNames?: string | null
-  email: string
-  phone?: string | null
-  passwordHash?: string | null
-  hasPassword?: boolean
-  status?: $Enums.UserStatus
-  lastLoginAt?: Date | string | null
-  primaryLocationId?: string | null
-  createdAt?: Date | string
-  updatedAt?: Date | string
-  deletedAt?: Date | string | null
-  otp?: Prisma.OtpUncheckedCreateNestedOneWithoutUserInput
-  sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
-  memberships?: Prisma.MembershipUncheckedCreateNestedManyWithoutUserInput
-  invitesSent?: Prisma.MembershipInviteUncheckedCreateNestedManyWithoutInvitedByInput
-  invitesAccepted?: Prisma.MembershipInviteUncheckedCreateNestedManyWithoutAcceptedByInput
-  appointmentsAsClinician?: Prisma.AppointmentUncheckedCreateNestedManyWithoutClinicianInput
-  encountersAsClinician?: Prisma.EncounterUncheckedCreateNestedManyWithoutClinicianInput
-  prescriptionsWritten?: Prisma.PrescriptionUncheckedCreateNestedManyWithoutPrescribedByInput
-  labOrdersOrdered?: Prisma.LabOrderUncheckedCreateNestedManyWithoutOrderedByInput
-  radiologyOrdersOrdered?: Prisma.RadiologyOrderUncheckedCreateNestedManyWithoutOrderedByInput
-  admissionsAdmitted?: Prisma.AdmissionUncheckedCreateNestedManyWithoutAdmittedByInput
-  admissionsDischarged?: Prisma.AdmissionUncheckedCreateNestedManyWithoutDischargedByInput
-  dispenseRecordsHandled?: Prisma.DispenseRecordUncheckedCreateNestedManyWithoutDispensedByInput
-  stockMovementsCreated?: Prisma.StockMovementUncheckedCreateNestedManyWithoutCreatedByInput
-  createdInvoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutCreatedByInput
-  createdPayments?: Prisma.PaymentUncheckedCreateNestedManyWithoutCreatedByInput
-  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorUserInput
-  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
-  uploadedFiles?: Prisma.FileAttachmentUncheckedCreateNestedManyWithoutUploadedByInput
-}
-
-export type UserCreateOrConnectWithoutStaffProfilesInput = {
-  where: Prisma.UserWhereUniqueInput
-  create: Prisma.XOR<Prisma.UserCreateWithoutStaffProfilesInput, Prisma.UserUncheckedCreateWithoutStaffProfilesInput>
-}
-
-export type UserUpsertWithoutStaffProfilesInput = {
-  update: Prisma.XOR<Prisma.UserUpdateWithoutStaffProfilesInput, Prisma.UserUncheckedUpdateWithoutStaffProfilesInput>
-  create: Prisma.XOR<Prisma.UserCreateWithoutStaffProfilesInput, Prisma.UserUncheckedCreateWithoutStaffProfilesInput>
-  where?: Prisma.UserWhereInput
-}
-
-export type UserUpdateToOneWithWhereWithoutStaffProfilesInput = {
-  where?: Prisma.UserWhereInput
-  data: Prisma.XOR<Prisma.UserUpdateWithoutStaffProfilesInput, Prisma.UserUncheckedUpdateWithoutStaffProfilesInput>
-}
-
-export type UserUpdateWithoutStaffProfilesInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  firstName?: Prisma.StringFieldUpdateOperationsInput | string
-  lastName?: Prisma.StringFieldUpdateOperationsInput | string
-  otherNames?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  email?: Prisma.StringFieldUpdateOperationsInput | string
-  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  hasPassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
-  lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  primaryLocation?: Prisma.LocationUpdateOneWithoutPrimaryUsersNestedInput
-  otp?: Prisma.OtpUpdateOneWithoutUserNestedInput
-  sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
-  memberships?: Prisma.MembershipUpdateManyWithoutUserNestedInput
-  invitesSent?: Prisma.MembershipInviteUpdateManyWithoutInvitedByNestedInput
-  invitesAccepted?: Prisma.MembershipInviteUpdateManyWithoutAcceptedByNestedInput
-  appointmentsAsClinician?: Prisma.AppointmentUpdateManyWithoutClinicianNestedInput
-  encountersAsClinician?: Prisma.EncounterUpdateManyWithoutClinicianNestedInput
-  prescriptionsWritten?: Prisma.PrescriptionUpdateManyWithoutPrescribedByNestedInput
-  labOrdersOrdered?: Prisma.LabOrderUpdateManyWithoutOrderedByNestedInput
-  radiologyOrdersOrdered?: Prisma.RadiologyOrderUpdateManyWithoutOrderedByNestedInput
-  admissionsAdmitted?: Prisma.AdmissionUpdateManyWithoutAdmittedByNestedInput
-  admissionsDischarged?: Prisma.AdmissionUpdateManyWithoutDischargedByNestedInput
-  dispenseRecordsHandled?: Prisma.DispenseRecordUpdateManyWithoutDispensedByNestedInput
-  stockMovementsCreated?: Prisma.StockMovementUpdateManyWithoutCreatedByNestedInput
-  createdInvoices?: Prisma.InvoiceUpdateManyWithoutCreatedByNestedInput
-  createdPayments?: Prisma.PaymentUpdateManyWithoutCreatedByNestedInput
-  auditLogs?: Prisma.AuditLogUpdateManyWithoutActorUserNestedInput
-  notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
-  uploadedFiles?: Prisma.FileAttachmentUpdateManyWithoutUploadedByNestedInput
-}
-
-export type UserUncheckedUpdateWithoutStaffProfilesInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  firstName?: Prisma.StringFieldUpdateOperationsInput | string
-  lastName?: Prisma.StringFieldUpdateOperationsInput | string
-  otherNames?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  email?: Prisma.StringFieldUpdateOperationsInput | string
-  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  hasPassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
-  lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  primaryLocationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  otp?: Prisma.OtpUncheckedUpdateOneWithoutUserNestedInput
-  sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
-  memberships?: Prisma.MembershipUncheckedUpdateManyWithoutUserNestedInput
-  invitesSent?: Prisma.MembershipInviteUncheckedUpdateManyWithoutInvitedByNestedInput
-  invitesAccepted?: Prisma.MembershipInviteUncheckedUpdateManyWithoutAcceptedByNestedInput
-  appointmentsAsClinician?: Prisma.AppointmentUncheckedUpdateManyWithoutClinicianNestedInput
-  encountersAsClinician?: Prisma.EncounterUncheckedUpdateManyWithoutClinicianNestedInput
-  prescriptionsWritten?: Prisma.PrescriptionUncheckedUpdateManyWithoutPrescribedByNestedInput
-  labOrdersOrdered?: Prisma.LabOrderUncheckedUpdateManyWithoutOrderedByNestedInput
-  radiologyOrdersOrdered?: Prisma.RadiologyOrderUncheckedUpdateManyWithoutOrderedByNestedInput
-  admissionsAdmitted?: Prisma.AdmissionUncheckedUpdateManyWithoutAdmittedByNestedInput
-  admissionsDischarged?: Prisma.AdmissionUncheckedUpdateManyWithoutDischargedByNestedInput
-  dispenseRecordsHandled?: Prisma.DispenseRecordUncheckedUpdateManyWithoutDispensedByNestedInput
-  stockMovementsCreated?: Prisma.StockMovementUncheckedUpdateManyWithoutCreatedByNestedInput
-  createdInvoices?: Prisma.InvoiceUncheckedUpdateManyWithoutCreatedByNestedInput
-  createdPayments?: Prisma.PaymentUncheckedUpdateManyWithoutCreatedByNestedInput
-  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorUserNestedInput
-  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
-  uploadedFiles?: Prisma.FileAttachmentUncheckedUpdateManyWithoutUploadedByNestedInput
-}
-
 export type UserCreateWithoutDispenseRecordsHandledInput = {
   id?: string
   firstName: string
@@ -3566,7 +3327,6 @@ export type UserCreateWithoutDispenseRecordsHandledInput = {
   memberships?: Prisma.MembershipCreateNestedManyWithoutUserInput
   invitesSent?: Prisma.MembershipInviteCreateNestedManyWithoutInvitedByInput
   invitesAccepted?: Prisma.MembershipInviteCreateNestedManyWithoutAcceptedByInput
-  staffProfiles?: Prisma.StaffProfileCreateNestedManyWithoutUserInput
   appointmentsAsClinician?: Prisma.AppointmentCreateNestedManyWithoutClinicianInput
   encountersAsClinician?: Prisma.EncounterCreateNestedManyWithoutClinicianInput
   prescriptionsWritten?: Prisma.PrescriptionCreateNestedManyWithoutPrescribedByInput
@@ -3602,7 +3362,6 @@ export type UserUncheckedCreateWithoutDispenseRecordsHandledInput = {
   memberships?: Prisma.MembershipUncheckedCreateNestedManyWithoutUserInput
   invitesSent?: Prisma.MembershipInviteUncheckedCreateNestedManyWithoutInvitedByInput
   invitesAccepted?: Prisma.MembershipInviteUncheckedCreateNestedManyWithoutAcceptedByInput
-  staffProfiles?: Prisma.StaffProfileUncheckedCreateNestedManyWithoutUserInput
   appointmentsAsClinician?: Prisma.AppointmentUncheckedCreateNestedManyWithoutClinicianInput
   encountersAsClinician?: Prisma.EncounterUncheckedCreateNestedManyWithoutClinicianInput
   prescriptionsWritten?: Prisma.PrescriptionUncheckedCreateNestedManyWithoutPrescribedByInput
@@ -3654,7 +3413,6 @@ export type UserUpdateWithoutDispenseRecordsHandledInput = {
   memberships?: Prisma.MembershipUpdateManyWithoutUserNestedInput
   invitesSent?: Prisma.MembershipInviteUpdateManyWithoutInvitedByNestedInput
   invitesAccepted?: Prisma.MembershipInviteUpdateManyWithoutAcceptedByNestedInput
-  staffProfiles?: Prisma.StaffProfileUpdateManyWithoutUserNestedInput
   appointmentsAsClinician?: Prisma.AppointmentUpdateManyWithoutClinicianNestedInput
   encountersAsClinician?: Prisma.EncounterUpdateManyWithoutClinicianNestedInput
   prescriptionsWritten?: Prisma.PrescriptionUpdateManyWithoutPrescribedByNestedInput
@@ -3690,7 +3448,6 @@ export type UserUncheckedUpdateWithoutDispenseRecordsHandledInput = {
   memberships?: Prisma.MembershipUncheckedUpdateManyWithoutUserNestedInput
   invitesSent?: Prisma.MembershipInviteUncheckedUpdateManyWithoutInvitedByNestedInput
   invitesAccepted?: Prisma.MembershipInviteUncheckedUpdateManyWithoutAcceptedByNestedInput
-  staffProfiles?: Prisma.StaffProfileUncheckedUpdateManyWithoutUserNestedInput
   appointmentsAsClinician?: Prisma.AppointmentUncheckedUpdateManyWithoutClinicianNestedInput
   encountersAsClinician?: Prisma.EncounterUncheckedUpdateManyWithoutClinicianNestedInput
   prescriptionsWritten?: Prisma.PrescriptionUncheckedUpdateManyWithoutPrescribedByNestedInput
@@ -3726,7 +3483,6 @@ export type UserCreateWithoutRadiologyOrdersOrderedInput = {
   memberships?: Prisma.MembershipCreateNestedManyWithoutUserInput
   invitesSent?: Prisma.MembershipInviteCreateNestedManyWithoutInvitedByInput
   invitesAccepted?: Prisma.MembershipInviteCreateNestedManyWithoutAcceptedByInput
-  staffProfiles?: Prisma.StaffProfileCreateNestedManyWithoutUserInput
   appointmentsAsClinician?: Prisma.AppointmentCreateNestedManyWithoutClinicianInput
   encountersAsClinician?: Prisma.EncounterCreateNestedManyWithoutClinicianInput
   prescriptionsWritten?: Prisma.PrescriptionCreateNestedManyWithoutPrescribedByInput
@@ -3762,7 +3518,6 @@ export type UserUncheckedCreateWithoutRadiologyOrdersOrderedInput = {
   memberships?: Prisma.MembershipUncheckedCreateNestedManyWithoutUserInput
   invitesSent?: Prisma.MembershipInviteUncheckedCreateNestedManyWithoutInvitedByInput
   invitesAccepted?: Prisma.MembershipInviteUncheckedCreateNestedManyWithoutAcceptedByInput
-  staffProfiles?: Prisma.StaffProfileUncheckedCreateNestedManyWithoutUserInput
   appointmentsAsClinician?: Prisma.AppointmentUncheckedCreateNestedManyWithoutClinicianInput
   encountersAsClinician?: Prisma.EncounterUncheckedCreateNestedManyWithoutClinicianInput
   prescriptionsWritten?: Prisma.PrescriptionUncheckedCreateNestedManyWithoutPrescribedByInput
@@ -3814,7 +3569,6 @@ export type UserUpdateWithoutRadiologyOrdersOrderedInput = {
   memberships?: Prisma.MembershipUpdateManyWithoutUserNestedInput
   invitesSent?: Prisma.MembershipInviteUpdateManyWithoutInvitedByNestedInput
   invitesAccepted?: Prisma.MembershipInviteUpdateManyWithoutAcceptedByNestedInput
-  staffProfiles?: Prisma.StaffProfileUpdateManyWithoutUserNestedInput
   appointmentsAsClinician?: Prisma.AppointmentUpdateManyWithoutClinicianNestedInput
   encountersAsClinician?: Prisma.EncounterUpdateManyWithoutClinicianNestedInput
   prescriptionsWritten?: Prisma.PrescriptionUpdateManyWithoutPrescribedByNestedInput
@@ -3850,7 +3604,6 @@ export type UserUncheckedUpdateWithoutRadiologyOrdersOrderedInput = {
   memberships?: Prisma.MembershipUncheckedUpdateManyWithoutUserNestedInput
   invitesSent?: Prisma.MembershipInviteUncheckedUpdateManyWithoutInvitedByNestedInput
   invitesAccepted?: Prisma.MembershipInviteUncheckedUpdateManyWithoutAcceptedByNestedInput
-  staffProfiles?: Prisma.StaffProfileUncheckedUpdateManyWithoutUserNestedInput
   appointmentsAsClinician?: Prisma.AppointmentUncheckedUpdateManyWithoutClinicianNestedInput
   encountersAsClinician?: Prisma.EncounterUncheckedUpdateManyWithoutClinicianNestedInput
   prescriptionsWritten?: Prisma.PrescriptionUncheckedUpdateManyWithoutPrescribedByNestedInput
@@ -3886,7 +3639,6 @@ export type UserCreateWithoutAuditLogsInput = {
   memberships?: Prisma.MembershipCreateNestedManyWithoutUserInput
   invitesSent?: Prisma.MembershipInviteCreateNestedManyWithoutInvitedByInput
   invitesAccepted?: Prisma.MembershipInviteCreateNestedManyWithoutAcceptedByInput
-  staffProfiles?: Prisma.StaffProfileCreateNestedManyWithoutUserInput
   appointmentsAsClinician?: Prisma.AppointmentCreateNestedManyWithoutClinicianInput
   encountersAsClinician?: Prisma.EncounterCreateNestedManyWithoutClinicianInput
   prescriptionsWritten?: Prisma.PrescriptionCreateNestedManyWithoutPrescribedByInput
@@ -3922,7 +3674,6 @@ export type UserUncheckedCreateWithoutAuditLogsInput = {
   memberships?: Prisma.MembershipUncheckedCreateNestedManyWithoutUserInput
   invitesSent?: Prisma.MembershipInviteUncheckedCreateNestedManyWithoutInvitedByInput
   invitesAccepted?: Prisma.MembershipInviteUncheckedCreateNestedManyWithoutAcceptedByInput
-  staffProfiles?: Prisma.StaffProfileUncheckedCreateNestedManyWithoutUserInput
   appointmentsAsClinician?: Prisma.AppointmentUncheckedCreateNestedManyWithoutClinicianInput
   encountersAsClinician?: Prisma.EncounterUncheckedCreateNestedManyWithoutClinicianInput
   prescriptionsWritten?: Prisma.PrescriptionUncheckedCreateNestedManyWithoutPrescribedByInput
@@ -3974,7 +3725,6 @@ export type UserUpdateWithoutAuditLogsInput = {
   memberships?: Prisma.MembershipUpdateManyWithoutUserNestedInput
   invitesSent?: Prisma.MembershipInviteUpdateManyWithoutInvitedByNestedInput
   invitesAccepted?: Prisma.MembershipInviteUpdateManyWithoutAcceptedByNestedInput
-  staffProfiles?: Prisma.StaffProfileUpdateManyWithoutUserNestedInput
   appointmentsAsClinician?: Prisma.AppointmentUpdateManyWithoutClinicianNestedInput
   encountersAsClinician?: Prisma.EncounterUpdateManyWithoutClinicianNestedInput
   prescriptionsWritten?: Prisma.PrescriptionUpdateManyWithoutPrescribedByNestedInput
@@ -4010,7 +3760,6 @@ export type UserUncheckedUpdateWithoutAuditLogsInput = {
   memberships?: Prisma.MembershipUncheckedUpdateManyWithoutUserNestedInput
   invitesSent?: Prisma.MembershipInviteUncheckedUpdateManyWithoutInvitedByNestedInput
   invitesAccepted?: Prisma.MembershipInviteUncheckedUpdateManyWithoutAcceptedByNestedInput
-  staffProfiles?: Prisma.StaffProfileUncheckedUpdateManyWithoutUserNestedInput
   appointmentsAsClinician?: Prisma.AppointmentUncheckedUpdateManyWithoutClinicianNestedInput
   encountersAsClinician?: Prisma.EncounterUncheckedUpdateManyWithoutClinicianNestedInput
   prescriptionsWritten?: Prisma.PrescriptionUncheckedUpdateManyWithoutPrescribedByNestedInput
@@ -4046,7 +3795,6 @@ export type UserCreateWithoutNotificationsInput = {
   memberships?: Prisma.MembershipCreateNestedManyWithoutUserInput
   invitesSent?: Prisma.MembershipInviteCreateNestedManyWithoutInvitedByInput
   invitesAccepted?: Prisma.MembershipInviteCreateNestedManyWithoutAcceptedByInput
-  staffProfiles?: Prisma.StaffProfileCreateNestedManyWithoutUserInput
   appointmentsAsClinician?: Prisma.AppointmentCreateNestedManyWithoutClinicianInput
   encountersAsClinician?: Prisma.EncounterCreateNestedManyWithoutClinicianInput
   prescriptionsWritten?: Prisma.PrescriptionCreateNestedManyWithoutPrescribedByInput
@@ -4082,7 +3830,6 @@ export type UserUncheckedCreateWithoutNotificationsInput = {
   memberships?: Prisma.MembershipUncheckedCreateNestedManyWithoutUserInput
   invitesSent?: Prisma.MembershipInviteUncheckedCreateNestedManyWithoutInvitedByInput
   invitesAccepted?: Prisma.MembershipInviteUncheckedCreateNestedManyWithoutAcceptedByInput
-  staffProfiles?: Prisma.StaffProfileUncheckedCreateNestedManyWithoutUserInput
   appointmentsAsClinician?: Prisma.AppointmentUncheckedCreateNestedManyWithoutClinicianInput
   encountersAsClinician?: Prisma.EncounterUncheckedCreateNestedManyWithoutClinicianInput
   prescriptionsWritten?: Prisma.PrescriptionUncheckedCreateNestedManyWithoutPrescribedByInput
@@ -4134,7 +3881,6 @@ export type UserUpdateWithoutNotificationsInput = {
   memberships?: Prisma.MembershipUpdateManyWithoutUserNestedInput
   invitesSent?: Prisma.MembershipInviteUpdateManyWithoutInvitedByNestedInput
   invitesAccepted?: Prisma.MembershipInviteUpdateManyWithoutAcceptedByNestedInput
-  staffProfiles?: Prisma.StaffProfileUpdateManyWithoutUserNestedInput
   appointmentsAsClinician?: Prisma.AppointmentUpdateManyWithoutClinicianNestedInput
   encountersAsClinician?: Prisma.EncounterUpdateManyWithoutClinicianNestedInput
   prescriptionsWritten?: Prisma.PrescriptionUpdateManyWithoutPrescribedByNestedInput
@@ -4170,7 +3916,6 @@ export type UserUncheckedUpdateWithoutNotificationsInput = {
   memberships?: Prisma.MembershipUncheckedUpdateManyWithoutUserNestedInput
   invitesSent?: Prisma.MembershipInviteUncheckedUpdateManyWithoutInvitedByNestedInput
   invitesAccepted?: Prisma.MembershipInviteUncheckedUpdateManyWithoutAcceptedByNestedInput
-  staffProfiles?: Prisma.StaffProfileUncheckedUpdateManyWithoutUserNestedInput
   appointmentsAsClinician?: Prisma.AppointmentUncheckedUpdateManyWithoutClinicianNestedInput
   encountersAsClinician?: Prisma.EncounterUncheckedUpdateManyWithoutClinicianNestedInput
   prescriptionsWritten?: Prisma.PrescriptionUncheckedUpdateManyWithoutPrescribedByNestedInput
@@ -4206,7 +3951,6 @@ export type UserCreateWithoutUploadedFilesInput = {
   memberships?: Prisma.MembershipCreateNestedManyWithoutUserInput
   invitesSent?: Prisma.MembershipInviteCreateNestedManyWithoutInvitedByInput
   invitesAccepted?: Prisma.MembershipInviteCreateNestedManyWithoutAcceptedByInput
-  staffProfiles?: Prisma.StaffProfileCreateNestedManyWithoutUserInput
   appointmentsAsClinician?: Prisma.AppointmentCreateNestedManyWithoutClinicianInput
   encountersAsClinician?: Prisma.EncounterCreateNestedManyWithoutClinicianInput
   prescriptionsWritten?: Prisma.PrescriptionCreateNestedManyWithoutPrescribedByInput
@@ -4242,7 +3986,6 @@ export type UserUncheckedCreateWithoutUploadedFilesInput = {
   memberships?: Prisma.MembershipUncheckedCreateNestedManyWithoutUserInput
   invitesSent?: Prisma.MembershipInviteUncheckedCreateNestedManyWithoutInvitedByInput
   invitesAccepted?: Prisma.MembershipInviteUncheckedCreateNestedManyWithoutAcceptedByInput
-  staffProfiles?: Prisma.StaffProfileUncheckedCreateNestedManyWithoutUserInput
   appointmentsAsClinician?: Prisma.AppointmentUncheckedCreateNestedManyWithoutClinicianInput
   encountersAsClinician?: Prisma.EncounterUncheckedCreateNestedManyWithoutClinicianInput
   prescriptionsWritten?: Prisma.PrescriptionUncheckedCreateNestedManyWithoutPrescribedByInput
@@ -4294,7 +4037,6 @@ export type UserUpdateWithoutUploadedFilesInput = {
   memberships?: Prisma.MembershipUpdateManyWithoutUserNestedInput
   invitesSent?: Prisma.MembershipInviteUpdateManyWithoutInvitedByNestedInput
   invitesAccepted?: Prisma.MembershipInviteUpdateManyWithoutAcceptedByNestedInput
-  staffProfiles?: Prisma.StaffProfileUpdateManyWithoutUserNestedInput
   appointmentsAsClinician?: Prisma.AppointmentUpdateManyWithoutClinicianNestedInput
   encountersAsClinician?: Prisma.EncounterUpdateManyWithoutClinicianNestedInput
   prescriptionsWritten?: Prisma.PrescriptionUpdateManyWithoutPrescribedByNestedInput
@@ -4330,7 +4072,6 @@ export type UserUncheckedUpdateWithoutUploadedFilesInput = {
   memberships?: Prisma.MembershipUncheckedUpdateManyWithoutUserNestedInput
   invitesSent?: Prisma.MembershipInviteUncheckedUpdateManyWithoutInvitedByNestedInput
   invitesAccepted?: Prisma.MembershipInviteUncheckedUpdateManyWithoutAcceptedByNestedInput
-  staffProfiles?: Prisma.StaffProfileUncheckedUpdateManyWithoutUserNestedInput
   appointmentsAsClinician?: Prisma.AppointmentUncheckedUpdateManyWithoutClinicianNestedInput
   encountersAsClinician?: Prisma.EncounterUncheckedUpdateManyWithoutClinicianNestedInput
   prescriptionsWritten?: Prisma.PrescriptionUncheckedUpdateManyWithoutPrescribedByNestedInput
@@ -4381,7 +4122,6 @@ export type UserUpdateWithoutPrimaryLocationInput = {
   memberships?: Prisma.MembershipUpdateManyWithoutUserNestedInput
   invitesSent?: Prisma.MembershipInviteUpdateManyWithoutInvitedByNestedInput
   invitesAccepted?: Prisma.MembershipInviteUpdateManyWithoutAcceptedByNestedInput
-  staffProfiles?: Prisma.StaffProfileUpdateManyWithoutUserNestedInput
   appointmentsAsClinician?: Prisma.AppointmentUpdateManyWithoutClinicianNestedInput
   encountersAsClinician?: Prisma.EncounterUpdateManyWithoutClinicianNestedInput
   prescriptionsWritten?: Prisma.PrescriptionUpdateManyWithoutPrescribedByNestedInput
@@ -4417,7 +4157,6 @@ export type UserUncheckedUpdateWithoutPrimaryLocationInput = {
   memberships?: Prisma.MembershipUncheckedUpdateManyWithoutUserNestedInput
   invitesSent?: Prisma.MembershipInviteUncheckedUpdateManyWithoutInvitedByNestedInput
   invitesAccepted?: Prisma.MembershipInviteUncheckedUpdateManyWithoutAcceptedByNestedInput
-  staffProfiles?: Prisma.StaffProfileUncheckedUpdateManyWithoutUserNestedInput
   appointmentsAsClinician?: Prisma.AppointmentUncheckedUpdateManyWithoutClinicianNestedInput
   encountersAsClinician?: Prisma.EncounterUncheckedUpdateManyWithoutClinicianNestedInput
   prescriptionsWritten?: Prisma.PrescriptionUncheckedUpdateManyWithoutPrescribedByNestedInput
@@ -4460,7 +4199,6 @@ export type UserCountOutputType = {
   memberships: number
   invitesSent: number
   invitesAccepted: number
-  staffProfiles: number
   appointmentsAsClinician: number
   encountersAsClinician: number
   prescriptionsWritten: number
@@ -4482,7 +4220,6 @@ export type UserCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.I
   memberships?: boolean | UserCountOutputTypeCountMembershipsArgs
   invitesSent?: boolean | UserCountOutputTypeCountInvitesSentArgs
   invitesAccepted?: boolean | UserCountOutputTypeCountInvitesAcceptedArgs
-  staffProfiles?: boolean | UserCountOutputTypeCountStaffProfilesArgs
   appointmentsAsClinician?: boolean | UserCountOutputTypeCountAppointmentsAsClinicianArgs
   encountersAsClinician?: boolean | UserCountOutputTypeCountEncountersAsClinicianArgs
   prescriptionsWritten?: boolean | UserCountOutputTypeCountPrescriptionsWrittenArgs
@@ -4535,13 +4272,6 @@ export type UserCountOutputTypeCountInvitesSentArgs<ExtArgs extends runtime.Type
  */
 export type UserCountOutputTypeCountInvitesAcceptedArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   where?: Prisma.MembershipInviteWhereInput
-}
-
-/**
- * UserCountOutputType without action
- */
-export type UserCountOutputTypeCountStaffProfilesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  where?: Prisma.StaffProfileWhereInput
 }
 
 /**
@@ -4664,7 +4394,6 @@ export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   memberships?: boolean | Prisma.User$membershipsArgs<ExtArgs>
   invitesSent?: boolean | Prisma.User$invitesSentArgs<ExtArgs>
   invitesAccepted?: boolean | Prisma.User$invitesAcceptedArgs<ExtArgs>
-  staffProfiles?: boolean | Prisma.User$staffProfilesArgs<ExtArgs>
   appointmentsAsClinician?: boolean | Prisma.User$appointmentsAsClinicianArgs<ExtArgs>
   encountersAsClinician?: boolean | Prisma.User$encountersAsClinicianArgs<ExtArgs>
   prescriptionsWritten?: boolean | Prisma.User$prescriptionsWrittenArgs<ExtArgs>
@@ -4709,7 +4438,6 @@ export type UserInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   memberships?: boolean | Prisma.User$membershipsArgs<ExtArgs>
   invitesSent?: boolean | Prisma.User$invitesSentArgs<ExtArgs>
   invitesAccepted?: boolean | Prisma.User$invitesAcceptedArgs<ExtArgs>
-  staffProfiles?: boolean | Prisma.User$staffProfilesArgs<ExtArgs>
   appointmentsAsClinician?: boolean | Prisma.User$appointmentsAsClinicianArgs<ExtArgs>
   encountersAsClinician?: boolean | Prisma.User$encountersAsClinicianArgs<ExtArgs>
   prescriptionsWritten?: boolean | Prisma.User$prescriptionsWrittenArgs<ExtArgs>
@@ -4736,7 +4464,6 @@ export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     memberships: Prisma.$MembershipPayload<ExtArgs>[]
     invitesSent: Prisma.$MembershipInvitePayload<ExtArgs>[]
     invitesAccepted: Prisma.$MembershipInvitePayload<ExtArgs>[]
-    staffProfiles: Prisma.$StaffProfilePayload<ExtArgs>[]
     appointmentsAsClinician: Prisma.$AppointmentPayload<ExtArgs>[]
     encountersAsClinician: Prisma.$EncounterPayload<ExtArgs>[]
     prescriptionsWritten: Prisma.$PrescriptionPayload<ExtArgs>[]
@@ -5113,7 +4840,6 @@ export interface Prisma__UserClient<T, Null = never, ExtArgs extends runtime.Typ
   memberships<T extends Prisma.User$membershipsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$membershipsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$MembershipPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   invitesSent<T extends Prisma.User$invitesSentArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$invitesSentArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$MembershipInvitePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   invitesAccepted<T extends Prisma.User$invitesAcceptedArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$invitesAcceptedArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$MembershipInvitePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
-  staffProfiles<T extends Prisma.User$staffProfilesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$staffProfilesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$StaffProfilePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   appointmentsAsClinician<T extends Prisma.User$appointmentsAsClinicianArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$appointmentsAsClinicianArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AppointmentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   encountersAsClinician<T extends Prisma.User$encountersAsClinicianArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$encountersAsClinicianArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$EncounterPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   prescriptionsWritten<T extends Prisma.User$prescriptionsWrittenArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$prescriptionsWrittenArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PrescriptionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
@@ -5650,30 +5376,6 @@ export type User$invitesAcceptedArgs<ExtArgs extends runtime.Types.Extensions.In
   take?: number
   skip?: number
   distinct?: Prisma.MembershipInviteScalarFieldEnum | Prisma.MembershipInviteScalarFieldEnum[]
-}
-
-/**
- * User.staffProfiles
- */
-export type User$staffProfilesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  /**
-   * Select specific fields to fetch from the StaffProfile
-   */
-  select?: Prisma.StaffProfileSelect<ExtArgs> | null
-  /**
-   * Omit specific fields from the StaffProfile
-   */
-  omit?: Prisma.StaffProfileOmit<ExtArgs> | null
-  /**
-   * Choose, which related nodes to fetch as well
-   */
-  include?: Prisma.StaffProfileInclude<ExtArgs> | null
-  where?: Prisma.StaffProfileWhereInput
-  orderBy?: Prisma.StaffProfileOrderByWithRelationInput | Prisma.StaffProfileOrderByWithRelationInput[]
-  cursor?: Prisma.StaffProfileWhereUniqueInput
-  take?: number
-  skip?: number
-  distinct?: Prisma.StaffProfileScalarFieldEnum | Prisma.StaffProfileScalarFieldEnum[]
 }
 
 /**

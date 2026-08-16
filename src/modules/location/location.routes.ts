@@ -4,6 +4,9 @@ import { locationRepo, tenantRepo } from "../repo";
 import { AuthContext } from "../../types/express";
 import { successHandler } from "../../shared/middleware/successHandler";
 import { GetAllLocationsUseCase } from "./application/getAllLocation.usecase";
+import { GetLocationUseCase } from "./application/getLocation.usecase";
+import { LocationStatus } from "../../generated/prisma/enums";
+import { LocationUpdateUsecase } from "./application/updateLocation.usecase";
 
 const router = Router();
 
@@ -12,6 +15,8 @@ const createLocationUseCase = new CreateLocationUseCase(
   locationRepo,
 );
 const getAllPaginatedLocation = new GetAllLocationsUseCase(locationRepo);
+const getLocation = new GetLocationUseCase(locationRepo);
+const locationUpdateCase = new LocationUpdateUsecase(locationRepo);
 /**
  * @openapi
  * /api/v1/locations:
@@ -298,10 +303,11 @@ router.post("/", async (req: Request, res: Response, next: NextFunction) => {
  */
 router.get("/", async (req: Request, res: Response, next: NextFunction) => {
   try {
-    const { page, limit, search } = req.query as unknown as {
+    const { page, limit, search, status } = req.query as unknown as {
       page: number;
       limit: number;
       search: string;
+      status: LocationStatus;
     };
     const { tenantId } = req.auth as AuthContext;
     const data = await getAllPaginatedLocation.execute({
@@ -309,6 +315,7 @@ router.get("/", async (req: Request, res: Response, next: NextFunction) => {
       limit: Number(limit),
       search,
       tenantId,
+      status,
     });
     successHandler(res, {
       data,
@@ -319,5 +326,512 @@ router.get("/", async (req: Request, res: Response, next: NextFunction) => {
     next(error);
   }
 });
+/**
+ * @openapi
+ * /api/v1/locations/{locationId}:
+ *   get:
+ *     tags:
+ *       - Location
+ *     summary: Get a single location
+ *     description: >
+ *       Returns a single location by ID, scoped to the authenticated tenant.
+ *       The tenant ID is obtained from the authenticated user's access token
+ *       and does not need to be provided in the request.
+ *     security:
+ *       - bearerAuth: []
+ *     parameters:
+ *       - in: path
+ *         name: locationId
+ *         required: true
+ *         schema:
+ *           type: string
+ *         description: ID of the location to retrieve.
+ *         example: cmj8x9k2a0001abc123def456
+ *     responses:
+ *       200:
+ *         description: Location retrieved successfully.
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: object
+ *               properties:
+ *                 success:
+ *                   type: boolean
+ *                   example: true
+ *                 message:
+ *                   type: string
+ *                   example: location returned successfully
+ *                 data:
+ *                   type: object
+ *                   properties:
+ *                     id:
+ *                       type: string
+ *                       example: cmj8x9k2a0001abc123def456
+ *                     code:
+ *                       type: string
+ *                       example: LAG-HQ
+ *                     name:
+ *                       type: string
+ *                       example: Lagos Headquarters
+ *                     type:
+ *                       type: string
+ *                       enum:
+ *                         - OFFICE
+ *                         - WAREHOUSE
+ *                         - SITE
+ *                         - BRANCH
+ *                       example: OFFICE
+ *                     isOperational:
+ *                       type: boolean
+ *                       example: true
+ *                     country:
+ *                       type: string
+ *                       example: Nigeria
+ *                     stateProvince:
+ *                       type: string
+ *                       example: Lagos
+ *                     city:
+ *                       type: string
+ *                       example: Ikeja
+ *                     addressLine1:
+ *                       type: string
+ *                       example: 15 Allen Avenue
+ *                     addressLine2:
+ *                       type: string
+ *                       example: Ikeja GRA
+ *                     postalCode:
+ *                       type: string
+ *                       example: 100271
+ *                     timezone:
+ *                       type: string
+ *                       example: Africa/Lagos
+ *                     phone:
+ *                       type: string
+ *                       example: "+2348012345678"
+ *                     email:
+ *                       type: string
+ *                       format: email
+ *                       example: location@example.com
+ *                     latitude:
+ *                       type: number
+ *                       format: double
+ *                       example: 6.6018
+ *                     longitude:
+ *                       type: number
+ *                       format: double
+ *                       example: 3.3515
+ *                     parentLocationId:
+ *                       type: string
+ *                       nullable: true
+ *                       example: cmj8x9k2a0001abc123def456
+ *       401:
+ *         description: Unauthorized. Missing or invalid access token.
+ *       404:
+ *         description: Location not found.
+ *       500:
+ *         description: Internal server error.
+ */
+router.get(
+  "/:locationId",
+  async (req: Request, res: Response, next: NextFunction) => {
+    try {
+      const { tenantId } = req.auth as AuthContext;
+      const { locationId } = req.params as { locationId: string };
+      const data = await getLocation.execute(locationId, tenantId);
+      successHandler(res, {
+        data,
+        message: "location returned successfully",
+        statusCode: 200,
+      });
+    } catch (error) {
+      next(error);
+    }
+  },
+);
+/**
+ * @openapi
+ * /api/v1/locations/edit/{locationId}:
+ *   patch:
+ *     tags:
+ *       - Location
+ *     summary: Update a location
+ *     description: >
+ *       Updates address and contact details for an existing location,
+ *       scoped to the authenticated tenant. To change only the location's
+ *       operational status, use PATCH /locations/edit/status/{locationId} instead.
+ *     security:
+ *       - bearerAuth: []
+ *     parameters:
+ *       - in: path
+ *         name: locationId
+ *         required: true
+ *         schema:
+ *           type: string
+ *         description: ID of the location to update.
+ *         example: cmj8x9k2a0001abc123def456
+ *     requestBody:
+ *       required: true
+ *       content:
+ *         application/json:
+ *           schema:
+ *             type: object
+ *             properties:
+ *               code:
+ *                 type: string
+ *                 example: LAG-HQ
+ *               name:
+ *                 type: string
+ *                 example: Lagos Headquarters
+ *               country:
+ *                 type: string
+ *                 example: Nigeria
+ *               stateProvince:
+ *                 type: string
+ *                 example: Lagos
+ *               city:
+ *                 type: string
+ *                 example: Ikeja
+ *               addressLine1:
+ *                 type: string
+ *                 example: 15 Allen Avenue
+ *               addressLine2:
+ *                 type: string
+ *                 example: Ikeja GRA
+ *               postalCode:
+ *                 type: string
+ *                 example: 100271
+ *               timeZone:
+ *                 type: string
+ *                 example: Africa/Lagos
+ *               phone:
+ *                 type: string
+ *                 example: "+2348012345678"
+ *               latitude:
+ *                 type: number
+ *                 format: double
+ *                 example: 6.6018
+ *               longitude:
+ *                 type: number
+ *                 format: double
+ *                 example: 3.3515
+ *     responses:
+ *       201:
+ *         description: Location updated successfully.
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: object
+ *               properties:
+ *                 success:
+ *                   type: boolean
+ *                   example: true
+ *                 message:
+ *                   type: string
+ *                   example: location updated successfully
+ *                 data:
+ *                   type: object
+ *                   properties:
+ *                     id:
+ *                       type: string
+ *                       example: cmj8x9k2a0001abc123def456
+ *                     code:
+ *                       type: string
+ *                       example: LAG-HQ
+ *                     name:
+ *                       type: string
+ *                       example: Lagos Headquarters
+ *                     country:
+ *                       type: string
+ *                       example: Nigeria
+ *                     stateProvince:
+ *                       type: string
+ *                       example: Lagos
+ *                     city:
+ *                       type: string
+ *                       example: Ikeja
+ *                     addressLine1:
+ *                       type: string
+ *                       example: 15 Allen Avenue
+ *                     addressLine2:
+ *                       type: string
+ *                       example: Ikeja GRA
+ *                     postalCode:
+ *                       type: string
+ *                       example: 100271
+ *                     timezone:
+ *                       type: string
+ *                       example: Africa/Lagos
+ *                     phone:
+ *                       type: string
+ *                       example: "+2348012345678"
+ *                     latitude:
+ *                       type: number
+ *                       format: double
+ *                       example: 6.6018
+ *                     longitude:
+ *                       type: number
+ *                       format: double
+ *                       example: 3.3515
+ *       400:
+ *         description: Location not found, or invalid request body.
+ *       401:
+ *         description: Unauthorized. Missing or invalid access token.
+ *       500:
+ *         description: Internal server error.
+ */
+
+/**
+ * @openapi
+ * /api/v1/locations/edit/status/{locationId}:
+ *   patch:
+ *     tags:
+ *       - Location
+ *     summary: Update a location's status
+ *     description: >
+ *       Changes the operational status of a location (e.g. suspend, close,
+ *       reactivate), scoped to the authenticated tenant. This does not affect
+ *       any other location fields.
+ *     security:
+ *       - bearerAuth: []
+ *     parameters:
+ *       - in: path
+ *         name: locationId
+ *         required: true
+ *         schema:
+ *           type: string
+ *         description: ID of the location to update.
+ *         example: cmj8x9k2a0001abc123def456
+ *     requestBody:
+ *       required: true
+ *       content:
+ *         application/json:
+ *           schema:
+ *             type: object
+ *             required:
+ *               - status
+ *             properties:
+ *               status:
+ *                 type: string
+ *                 enum:
+ *                   - ACTIVE
+ *                   - INACTIVE
+ *                   - SUSPENDED
+ *                   - UNDER_MAINTENANCE
+ *                   - PENDING
+ *                   - CLOSED
+ *                 example: SUSPENDED
+ *                 description: New operational status for the location.
+ *     responses:
+ *       201:
+ *         description: Location status updated successfully.
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: object
+ *               properties:
+ *                 success:
+ *                   type: boolean
+ *                   example: true
+ *                 message:
+ *                   type: string
+ *                   example: location updated successfully
+ *                 data:
+ *                   type: object
+ *                   properties:
+ *                     id:
+ *                       type: string
+ *                       example: cmj8x9k2a0001abc123def456
+ *                     status:
+ *                       type: string
+ *                       enum:
+ *                         - ACTIVE
+ *                         - INACTIVE
+ *                         - SUSPENDED
+ *                         - UNDER_MAINTENANCE
+ *                         - PENDING
+ *                         - CLOSED
+ *                       example: SUSPENDED
+ *       400:
+ *         description: Location not found, or invalid status value.
+ *       401:
+ *         description: Unauthorized. Missing or invalid access token.
+ *       500:
+ *         description: Internal server error.
+ */
+/**
+ * @openapi
+ * /api/v1/locations/edit/{locationId}:
+ *   patch:
+ *     tags:
+ *       - Location
+ *     summary: Update a location
+ *     description: >
+ *       Updates address and contact details for an existing location,
+ *       scoped to the authenticated tenant. To change only the location's
+ *       operational status, use PATCH /locations/edit/status/{locationId} instead.
+ *     security:
+ *       - bearerAuth: []
+ *     parameters:
+ *       - in: path
+ *         name: locationId
+ *         required: true
+ *         schema:
+ *           type: string
+ *         description: ID of the location to update.
+ *         example: cmj8x9k2a0001abc123def456
+ *     requestBody:
+ *       required: true
+ *       content:
+ *         application/json:
+ *           schema:
+ *             type: object
+ *             properties:
+ *               code:
+ *                 type: string
+ *                 example: LAG-HQ
+ *               name:
+ *                 type: string
+ *                 example: Lagos Headquarters
+ *               country:
+ *                 type: string
+ *                 example: Nigeria
+ *               stateProvince:
+ *                 type: string
+ *                 example: Lagos
+ *               city:
+ *                 type: string
+ *                 example: Ikeja
+ *               addressLine1:
+ *                 type: string
+ *                 example: 15 Allen Avenue
+ *               addressLine2:
+ *                 type: string
+ *                 example: Ikeja GRA
+ *               postalCode:
+ *                 type: string
+ *                 example: 100271
+ *               timeZone:
+ *                 type: string
+ *                 example: Africa/Lagos
+ *               phone:
+ *                 type: string
+ *                 example: "+2348012345678"
+ *               latitude:
+ *                 type: number
+ *                 format: double
+ *                 example: 6.6018
+ *               longitude:
+ *                 type: number
+ *                 format: double
+ *                 example: 3.3515
+ *     responses:
+ *       201:
+ *         description: Location updated successfully.
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: object
+ *               properties:
+ *                 success:
+ *                   type: boolean
+ *                   example: true
+ *                 message:
+ *                   type: string
+ *                   example: location updated successfully
+ *                 data:
+ *                   type: object
+ *                   properties:
+ *                     id:
+ *                       type: string
+ *                       example: cmj8x9k2a0001abc123def456
+ *                     code:
+ *                       type: string
+ *                       example: LAG-HQ
+ *                     name:
+ *                       type: string
+ *                       example: Lagos Headquarters
+ *                     country:
+ *                       type: string
+ *                       example: Nigeria
+ *                     stateProvince:
+ *                       type: string
+ *                       example: Lagos
+ *                     city:
+ *                       type: string
+ *                       example: Ikeja
+ *                     addressLine1:
+ *                       type: string
+ *                       example: 15 Allen Avenue
+ *                     addressLine2:
+ *                       type: string
+ *                       example: Ikeja GRA
+ *                     postalCode:
+ *                       type: string
+ *                       example: 100271
+ *                     timezone:
+ *                       type: string
+ *                       example: Africa/Lagos
+ *                     phone:
+ *                       type: string
+ *                       example: "+2348012345678"
+ *                     latitude:
+ *                       type: number
+ *                       format: double
+ *                       example: 6.6018
+ *                     longitude:
+ *                       type: number
+ *                       format: double
+ *                       example: 3.3515
+ *       400:
+ *         description: Location not found, or invalid request body.
+ *       401:
+ *         description: Unauthorized. Missing or invalid access token.
+ *       500:
+ *         description: Internal server error.
+ */
+
+router.patch(
+  "/edit/:locationId",
+  async (req: Request, res: Response, next: NextFunction) => {
+    try {
+      const { locationId } = req.params as { locationId: string };
+      const { tenantId } = req.auth as AuthContext;
+
+      const data = await locationUpdateCase.updateLocation(
+        locationId,
+        tenantId,
+        req.body,
+      );
+      successHandler(res, {
+        data,
+        message: "location updated successfully",
+        statusCode: 201,
+      });
+    } catch (error) {
+      next(error);
+    }
+  },
+);
+router.patch(
+  "/edit/status/:locationId",
+  async (req: Request, res: Response, next: NextFunction) => {
+    try {
+      const { locationId } = req.params as { locationId: string };
+      const { tenantId } = req.auth as AuthContext;
+      const data = await locationUpdateCase.updateLocationStatus(
+        locationId,
+        tenantId,
+        req.body,
+      );
+      successHandler(res, {
+        data,
+        message: "location updated successfully",
+        statusCode: 201,
+      });
+    } catch (error) {
+      next(error);
+    }
+  },
+);
 
 export { router as LocationRouter };

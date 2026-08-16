@@ -5,7 +5,7 @@ enum UserStatus {
 }
 enum SessionRevokedReason {
   LOGOUT
-  EVICTED_OLDEST       // kicked out by the "max N sessions" rule
+  EVICTED_OLDEST       
   EXPIRED
   ADMIN_REVOKED
   PASSWORD_CHANGED
@@ -26,25 +26,22 @@ model User {
   status       UserStatus @default(ACTIVE)
   lastLoginAt  DateTime?
 
-  // ── primary location (informational — not access-control) ───────────
-  // Indicates where this user is physically based. Access is governed
-  // by MembershipRole.locationId, not this field.
   primaryLocationId String?
   primaryLocation   Location? @relation("UserPrimaryLocation", fields: [primaryLocationId], references: [id], onDelete: SetNull)
 
-  // ── auth / session ──────────────────────────────────────────────────
+
   otp      Otp?
   sessions Session[]
 
-  // ── tenant memberships ──────────────────────────────────────────────
+
   memberships Membership[]
 
-  // ── invites ─────────────────────────────────────────────────────────
+
   invitesSent     MembershipInvite[] @relation("InvitesSent")
   invitesAccepted MembershipInvite[] @relation("InvitesAccepted")
 
-  // ── staff ───────────────────────────────────────────────────────────
-  staffProfiles StaffProfile[]
+
+ 
 
   
   appointmentsAsClinician Appointment[]
@@ -56,12 +53,12 @@ model User {
   admissionsDischarged    Admission[]      @relation("AdmissionDischargedBy")
   dispenseRecordsHandled  DispenseRecord[]
 
-  // ── inventory / finance actor relations ─────────────────────────────
+
   stockMovementsCreated StockMovement[]
   createdInvoices       Invoice[]       @relation("InvoiceCreatedBy")
   createdPayments       Payment[]       @relation("PaymentCreatedBy")
 
-  // ── audit / notifications / files ──────────────────────────────────
+
   auditLogs     AuditLog[]
   notifications Notification[]
   uploadedFiles FileAttachment[]
@@ -84,8 +81,7 @@ model Session {
   user       User       @relation(fields: [userId], references: [id], onDelete: Cascade)
   membership Membership @relation(fields: [membershipId], references: [id], onDelete: Cascade)
 
-  // The location this session was initiated from (e.g. Lagos branch).
-  // Useful for audit trails and location-aware access decisions.
+  
   locationId String?
   location   Location? @relation("SessionLocation", fields: [locationId], references: [id], onDelete: SetNull)
 

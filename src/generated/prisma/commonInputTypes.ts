@@ -528,6 +528,13 @@ export type EnumStockMovementTypeWithAggregatesFilter<$PrismaModel = never> = {
   _max?: Prisma.NestedEnumStockMovementTypeFilter<$PrismaModel>
 }
 
+export type EnumLocationStatusFilter<$PrismaModel = never> = {
+  equals?: $Enums.LocationStatus | Prisma.EnumLocationStatusFieldRefInput<$PrismaModel>
+  in?: $Enums.LocationStatus[]
+  notIn?: $Enums.LocationStatus[]
+  not?: Prisma.NestedEnumLocationStatusFilter<$PrismaModel> | $Enums.LocationStatus
+}
+
 export type EnumLocationTypeFilter<$PrismaModel = never> = {
   equals?: $Enums.LocationType | Prisma.EnumLocationTypeFieldRefInput<$PrismaModel>
   in?: $Enums.LocationType[]
@@ -544,6 +551,16 @@ export type FloatNullableFilter<$PrismaModel = never> = {
   gt?: number | Prisma.FloatFieldRefInput<$PrismaModel>
   gte?: number | Prisma.FloatFieldRefInput<$PrismaModel>
   not?: Prisma.NestedFloatNullableFilter<$PrismaModel> | number | null
+}
+
+export type EnumLocationStatusWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.LocationStatus | Prisma.EnumLocationStatusFieldRefInput<$PrismaModel>
+  in?: $Enums.LocationStatus[]
+  notIn?: $Enums.LocationStatus[]
+  not?: Prisma.NestedEnumLocationStatusWithAggregatesFilter<$PrismaModel> | $Enums.LocationStatus
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumLocationStatusFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumLocationStatusFilter<$PrismaModel>
 }
 
 export type EnumLocationTypeWithAggregatesFilter<$PrismaModel = never> = {
@@ -1297,11 +1314,28 @@ export type NestedEnumStockMovementTypeWithAggregatesFilter<$PrismaModel = never
   _max?: Prisma.NestedEnumStockMovementTypeFilter<$PrismaModel>
 }
 
+export type NestedEnumLocationStatusFilter<$PrismaModel = never> = {
+  equals?: $Enums.LocationStatus | Prisma.EnumLocationStatusFieldRefInput<$PrismaModel>
+  in?: $Enums.LocationStatus[]
+  notIn?: $Enums.LocationStatus[]
+  not?: Prisma.NestedEnumLocationStatusFilter<$PrismaModel> | $Enums.LocationStatus
+}
+
 export type NestedEnumLocationTypeFilter<$PrismaModel = never> = {
   equals?: $Enums.LocationType | Prisma.EnumLocationTypeFieldRefInput<$PrismaModel>
   in?: $Enums.LocationType[]
   notIn?: $Enums.LocationType[]
   not?: Prisma.NestedEnumLocationTypeFilter<$PrismaModel> | $Enums.LocationType
+}
+
+export type NestedEnumLocationStatusWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.LocationStatus | Prisma.EnumLocationStatusFieldRefInput<$PrismaModel>
+  in?: $Enums.LocationStatus[]
+  notIn?: $Enums.LocationStatus[]
+  not?: Prisma.NestedEnumLocationStatusWithAggregatesFilter<$PrismaModel> | $Enums.LocationStatus
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumLocationStatusFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumLocationStatusFilter<$PrismaModel>
 }
 
 export type NestedEnumLocationTypeWithAggregatesFilter<$PrismaModel = never> = {

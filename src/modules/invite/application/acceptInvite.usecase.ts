@@ -46,6 +46,9 @@ export class AcceptInviteUseCase {
           email: invite.email,
           passwordHash,
           hasPassword: true,
+          ...(invite.primaryLocationId && {
+            locationId: invite.primaryLocationId,
+          }),
         });
         await this.users.save(user);
       }
@@ -59,7 +62,6 @@ export class AcceptInviteUseCase {
       });
       await this.memberships.save(membership);
 
-      // Mark invite accepted
       invite.accept(user.id, membership.id, new Date());
       await this.invites.save(invite);
       const invitesRoles = invite?.roles?.[0]?.roleId!;

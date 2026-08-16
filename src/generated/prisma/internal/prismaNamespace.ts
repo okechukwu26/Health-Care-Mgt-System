@@ -3759,6 +3759,7 @@ export const MembershipInviteScalarFieldEnum = {
   membershipId: 'membershipId',
   firstName: 'firstName',
   lastName: 'lastName',
+  type: 'type',
   primaryLocationId: 'primaryLocationId',
   primaryDepartmentId: 'primaryDepartmentId',
   status: 'status',
@@ -4195,6 +4196,7 @@ export type DepartmentScalarFieldEnum = (typeof DepartmentScalarFieldEnum)[keyof
 export const LocationScalarFieldEnum = {
   id: 'id',
   tenantId: 'tenantId',
+  status: 'status',
   parentLocationId: 'parentLocationId',
   code: 'code',
   name: 'name',
@@ -4253,7 +4255,7 @@ export type BedScalarFieldEnum = (typeof BedScalarFieldEnum)[keyof typeof BedSca
 export const StaffProfileScalarFieldEnum = {
   id: 'id',
   tenantId: 'tenantId',
-  userId: 'userId',
+  membershipId: 'membershipId',
   employeeNo: 'employeeNo',
   locationId: 'locationId',
   departmentId: 'departmentId',
@@ -4262,6 +4264,7 @@ export const StaffProfileScalarFieldEnum = {
   licenseNumber: 'licenseNumber',
   employmentType: 'employmentType',
   hireDate: 'hireDate',
+  terminationDate: 'terminationDate',
   isActive: 'isActive',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt',
@@ -4278,9 +4281,11 @@ export const StaffAssignmentScalarFieldEnum = {
   locationId: 'locationId',
   departmentId: 'departmentId',
   isPrimary: 'isPrimary',
+  isActive: 'isActive',
   startDate: 'startDate',
   endDate: 'endDate',
   createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
   deletedAt: 'deletedAt'
 } as const
 
@@ -5054,7 +5059,7 @@ export type BedOrderByRelevanceFieldEnum = (typeof BedOrderByRelevanceFieldEnum)
 export const StaffProfileOrderByRelevanceFieldEnum = {
   id: 'id',
   tenantId: 'tenantId',
-  userId: 'userId',
+  membershipId: 'membershipId',
   employeeNo: 'employeeNo',
   locationId: 'locationId',
   departmentId: 'departmentId',
@@ -5463,6 +5468,13 @@ export type EnumInventoryItemTypeFieldRefInput<$PrismaModel> = FieldRefInputType
  * Reference to a field of type 'StockMovementType'
  */
 export type EnumStockMovementTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'StockMovementType'>
+    
+
+
+/**
+ * Reference to a field of type 'LocationStatus'
+ */
+export type EnumLocationStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'LocationStatus'>
     
 
 

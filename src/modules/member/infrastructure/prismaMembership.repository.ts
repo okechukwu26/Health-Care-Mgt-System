@@ -17,16 +17,49 @@ export class PrismaMembershipRepository implements MembershipRepository {
     });
     return row ? this.toDomain(row) : null;
   }
-  async findMemberByUserId(userId: string) {
+  async findMemberByUserId(userId: string, tenantId: string) {
     const row = await db().membership.findFirst({
-      where: { userId, deletedAt: null },
+      where: { userId, deletedAt: null, tenantId },
       orderBy: {
         createdAt: "desc",
       },
+      include: {
+        primaryDepartment: true,
+        primaryLocation: true,
+      },
     });
-    return row ? this.toDomain(row) : null;
+    return row ? this.toDomain(row).toProps() : null;
   }
+  async findTenantMember(id: string, tenantId: string) {
+    const row = await db().membership.findUnique({
+      where: { id, tenantId, deletedAt: null },
+      include: {
+        primaryDepartment: {
+          include: {
+            staffAssignments: true,
+          },
+        },
+        primaryLocation: true,
+      },
+    });
 
+    return row ? this.toDomain(row).toProps() : null;
+  }
+  async getAllMyMembers(userId: string) {
+    const member = await db().membership.findMany({
+      where: {
+        userId,
+        deletedAt: null,
+      },
+      include: {
+        primaryDepartment: true,
+        primaryLocation: true,
+      },
+    });
+    return member.length
+      ? member.map((item) => this.toDomain(item).toProps())
+      : [];
+  }
   async save(membership: Membership): Promise<Membership> {
     const props = membership.toProps();
     try {
@@ -93,6 +126,8 @@ export class PrismaMembershipRepository implements MembershipRepository {
       status: row.status,
       createdAt: row.createdAt,
       updatedAt: row.updatedAt,
+      primaryDepartment: row.primaryDepartment,
+      primaryLocation: row.primaryLocation,
     };
     return Membership.reconstitute(props);
   }

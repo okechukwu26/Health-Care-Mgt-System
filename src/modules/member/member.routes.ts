@@ -8,6 +8,7 @@ import { successHandler } from "../../shared/middleware/successHandler";
 const router = Router();
 
 const membershipUsecase = new MembershipUsecase(membershipRepo);
+
 /**
  * @openapi
  * /api/v1/membership:
@@ -149,5 +150,220 @@ router.get("/", async (req: Request, res: Response, next: NextFunction) => {
     next(error);
   }
 });
+/**
+ * @openapi
+ * /api/v1/membership/{memberId}:
+ *   get:
+ *     summary: Get a membership by ID
+ *     description: Retrieves a single membership record for the authenticated tenant by member ID.
+ *     tags:
+ *       - Membership
+ *     security:
+ *       - bearerAuth: []
+ *     parameters:
+ *       - in: path
+ *         name: memberId
+ *         required: true
+ *         schema:
+ *           type: string
+ *           format: uuid
+ *         description: The unique identifier of the member
+ *     responses:
+ *       200:
+ *         description: Member retrieved successfully
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: object
+ *               properties:
+ *                 statusCode:
+ *                   type: integer
+ *                   example: 200
+ *                 message:
+ *                   type: string
+ *                   example: member return successfully
+ *                 data:
+ *                   type: object
+ *                   properties:
+ *                     id:
+ *                       type: string
+ *                       format: uuid
+ *                     tenantId:
+ *                       type: string
+ *                       format: uuid
+ *                     role:
+ *                       type: string
+ *                     status:
+ *                       type: string
+ *                     createdAt:
+ *                       type: string
+ *                       format: date-time
+ *                     updatedAt:
+ *                       type: string
+ *                       format: date-time
+ *       401:
+ *         description: Unauthorized — missing or invalid auth token
+ *       404:
+ *         description: Member not found
+ *       500:
+ *         description: Internal server error
+ */
 
+router.get(
+  "/:memberId",
+  async (req: Request, res: Response, next: NextFunction) => {
+    try {
+      const { memberId } = req.params as unknown as { memberId: string };
+      const { tenantId } = req.auth as AuthContext;
+      const data = await membershipUsecase.getMemberById(memberId, tenantId);
+      successHandler(res, {
+        data,
+        message: "member  return successfully",
+        statusCode: 200,
+      });
+    } catch (error) {
+      next(error);
+    }
+  },
+);
+/**
+ * @openapi
+ * /api/v1/membership/all/account:
+ *   get:
+ *     summary: Get all memberships for the authenticated user
+ *     description: Retrieves every membership associated with the currently authenticated user across tenants.
+ *     tags:
+ *       - Membership
+ *     security:
+ *       - bearerAuth: []
+ *     responses:
+ *       200:
+ *         description: Memberships retrieved successfully
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: object
+ *               properties:
+ *                 statusCode:
+ *                   type: integer
+ *                   example: 200
+ *                 message:
+ *                   type: string
+ *                   example: members return successful
+ *                 data:
+ *                   type: array
+ *                   items:
+ *                     type: object
+ *                     properties:
+ *                       id:
+ *                         type: string
+ *                         format: uuid
+ *                       tenantId:
+ *                         type: string
+ *                         format: uuid
+ *                       userId:
+ *                         type: string
+ *                         format: uuid
+ *                       role:
+ *                         type: string
+ *                       status:
+ *                         type: string
+ *                       createdAt:
+ *                         type: string
+ *                         format: date-time
+ *                       updatedAt:
+ *                         type: string
+ *                         format: date-time
+ *       401:
+ *         description: Unauthorized — missing or invalid auth token
+ *       500:
+ *         description: Internal server error
+ */
+
+router.get(
+  "/all/account",
+  async (req: Request, res: Response, next: NextFunction) => {
+    try {
+      const { userId } = req.auth as AuthContext;
+      const data = await membershipUsecase.getAllMyMembers(userId);
+      successHandler(res, {
+        data,
+        message: "membes return successful",
+        statusCode: 200,
+      });
+    } catch (error) {
+      next(error);
+    }
+  },
+);
+/**
+ * @openapi
+ * /api/v1/membership/mine/account:
+ *   get:
+ *     summary: Get the authenticated user's membership for the current tenant
+ *     description: Retrieves the membership record belonging to the currently authenticated user within the current tenant context.
+ *     tags:
+ *       - Membership
+ *     security:
+ *       - bearerAuth: []
+ *     responses:
+ *       200:
+ *         description: Membership retrieved successfully
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: object
+ *               properties:
+ *                 statusCode:
+ *                   type: integer
+ *                   example: 200
+ *                 message:
+ *                   type: string
+ *                   example: member return successfully
+ *                 data:
+ *                   type: object
+ *                   properties:
+ *                     id:
+ *                       type: string
+ *                       format: uuid
+ *                     tenantId:
+ *                       type: string
+ *                       format: uuid
+ *                     userId:
+ *                       type: string
+ *                       format: uuid
+ *                     role:
+ *                       type: string
+ *                     status:
+ *                       type: string
+ *                     createdAt:
+ *                       type: string
+ *                       format: date-time
+ *                     updatedAt:
+ *                       type: string
+ *                       format: date-time
+ *       401:
+ *         description: Unauthorized — missing or invalid auth token
+ *       404:
+ *         description: Membership not found for this user/tenant
+ *       500:
+ *         description: Internal server error
+ */
+
+router.get(
+  "/mine/account",
+  async (req: Request, res: Response, next: NextFunction) => {
+    try {
+      const { userId, tenantId } = req.auth as AuthContext;
+      const data = await membershipUsecase.getMyMember(userId, tenantId);
+      successHandler(res, {
+        data,
+        message: "member return successfully",
+        statusCode: 200,
+      });
+    } catch (error) {
+      next(error);
+    }
+  },
+);
 export { router as MembershipRouter };
