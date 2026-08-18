@@ -21,10 +21,14 @@ export class PrismaMembershipInviteRepository implements MembershipInviteReposit
     });
     return row ? this.toDomain(row) : null;
   }
-  async findById(id: string): Promise<MembershipInvite | null> {
+  async findById(
+    id: string,
+    tenantId: string,
+  ): Promise<MembershipInvite | null> {
     const row = await db().membershipInvite.findUnique({
       where: {
         id,
+        tenantId,
       },
     });
     return row ? this.toDomain(row) : null;
@@ -83,7 +87,8 @@ export class PrismaMembershipInviteRepository implements MembershipInviteReposit
           lastName: props.lastName,
           tenantId: props.tenantId,
           email: props.email,
-          // role: props.role,
+          type: props.type,
+
           status: props.status,
           tokenHash: props.tokenHash,
           invitedById: props.invitedById,
@@ -91,6 +96,8 @@ export class PrismaMembershipInviteRepository implements MembershipInviteReposit
           acceptedAt: props.acceptedAt ?? null,
           acceptedById: props.acceptedById ?? null,
           membershipId: props.membershipId ?? null,
+          primaryDepartmentId: props.primaryDepartmentId ?? null,
+          primaryLocationId: props.primaryLocationId ?? null,
         },
         update: {
           status: props.status,
@@ -98,7 +105,10 @@ export class PrismaMembershipInviteRepository implements MembershipInviteReposit
           acceptedById: props.acceptedById ?? null,
           membershipId: props.membershipId ?? null,
           updatedAt: props.updatedAt ?? null,
+          tokenHash: props.tokenHash,
           deletedAt: props.deletedAt ?? null,
+          primaryDepartmentId: props.primaryDepartmentId ?? null,
+          primaryLocationId: props.primaryLocationId ?? null,
         },
       });
       return this.toDomain(row);
@@ -136,6 +146,7 @@ export class PrismaMembershipInviteRepository implements MembershipInviteReposit
       createdAt: row.createdAt,
       updatedAt: row.updatedAt,
       deletedAt: row.deletedAt,
+      primaryLocation: row.primaryLocation,
     };
     return MembershipInvite.reconstitute(props);
   }

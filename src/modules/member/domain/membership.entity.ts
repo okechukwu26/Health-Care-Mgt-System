@@ -18,6 +18,8 @@ export interface MembershipProps {
   type: MembershipType;
   primaryDepartment?: departmentProps;
   primaryLocation?: LocationProps;
+  primaryLocationId?: string;
+  primaryDepartmentId?: string;
 }
 
 export class Membership {
@@ -30,14 +32,21 @@ export class Membership {
     status?: MembershipStatus;
     inviteId?: string;
     type: MembershipType;
+    primaryLocationId?: string | undefined;
+    primaryDepartmentId?: string | undefined;
   }): Membership {
     const now = new Date();
     return new Membership({
       id: uuidv7(),
       userId: input.userId,
       tenantId: input.tenantId,
-      // primaryDepartment: null,
-      // primaryLocation: null,
+      ...(input.primaryDepartmentId && {
+        primaryDepartmentId: input.primaryDepartmentId,
+      }),
+      ...(input.primaryLocationId && {
+        primaryLocationId: input.primaryLocationId,
+      }),
+
       status: input.status ?? "ACTIVE",
       type: input.type,
       createdAt: now,
@@ -92,6 +101,12 @@ export class Membership {
   }
   get primaryDepartment(): departmentProps | undefined {
     return this.props.primaryDepartment;
+  }
+  get primaryLocationId(): string | undefined {
+    return this.props.primaryLocationId;
+  }
+  get primaryDepartmentId(): string | undefined {
+    return this.props.primaryDepartmentId;
   }
   toProps(): Readonly<MembershipProps> {
     return this.props;

@@ -5,7 +5,16 @@ import { DepartmentEntity, departmentProps } from "./department.entity";
 export interface DepartmentRepository {
   save(input: DepartmentEntity): Promise<void>;
   findById(id: string, tenantId: string): Promise<DepartmentEntity | null>;
-  findByName(name: string, tenantId: string): Promise<DepartmentEntity | null>;
+  findByLocation(
+    id: string,
+    locationId: string,
+    tenantId: string,
+  ): Promise<DepartmentEntity | null>;
+  findByName(
+    name: string,
+    locationId: string,
+    tenantId: string,
+  ): Promise<DepartmentEntity | null>;
   getPaginatedDepartments(
     page: number,
     limit: number,

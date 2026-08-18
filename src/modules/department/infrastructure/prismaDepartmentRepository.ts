@@ -48,13 +48,25 @@ export class PrismaDepartmentRepository implements DepartmentRepository {
     });
     return row ? this.toDomain(row) : null;
   }
+  async findByLocation(id: string, locationId: string, tenantId: string) {
+    const row = await db().department.findUnique({
+      where: {
+        id,
+        locationId,
+        tenantId,
+      },
+    });
+    return row ? this.toDomain(row) : null;
+  }
   async findByName(
     name: string,
+    locationId: string,
     tenantId: string,
   ): Promise<DepartmentEntity | null> {
     const row = await db().department.findFirst({
       where: {
         name,
+        locationId,
         tenantId,
       },
       include: {
@@ -107,6 +119,7 @@ export class PrismaDepartmentRepository implements DepartmentRepository {
       code: row.code,
       name: row.name,
       description: row.description,
+      deleteAt: row.deleteAt,
     };
 
     return DepartmentEntity.reconstitute(props);

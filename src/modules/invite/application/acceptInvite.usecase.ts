@@ -29,6 +29,7 @@ export class AcceptInviteUseCase {
 
   async execute(input: AcceptInviteInput): Promise<AcceptInviteResult> {
     const tokenHash = hashToken(input.rawToken);
+
     const invite = await this.invites.findByTokenHash(tokenHash);
     if (!invite) throw new InviteNotFoundError();
 
@@ -53,12 +54,17 @@ export class AcceptInviteUseCase {
         await this.users.save(user);
       }
 
-      // Create the membership
       const membership = Membership.create({
         userId: user.id,
         tenantId: invite.tenantId,
         type: invite.type,
         inviteId: invite.id,
+        ...(invite.primaryDepartmentId && {
+          primaryDepartmentId: invite.primaryDepartmentId,
+        }),
+        ...(invite.primaryLocationId && {
+          primaryLocationId: invite.primaryDepartmentId,
+        }),
       });
       await this.memberships.save(membership);
 
@@ -81,5 +87,13 @@ export class AcceptInviteUseCase {
     });
 
     return { user, membership, tenantId: invite.tenantId };
+  }
+  async verifyinviteStatus(token: string) {
+    const tokenHash = hashToken(token);
+    const invite = await this.invites.findByTokenHash(tokenHash);
+    if (!invite) {
+      throw new InviteNotFoundError();
+    }
+    return invite.toProps();
   }
 }

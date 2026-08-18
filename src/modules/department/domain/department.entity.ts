@@ -4,7 +4,7 @@ import { v7 as uuidv7 } from "uuid";
 export interface departmentProps {
   id: string;
   tenantId: string;
-  locationId?: string;
+  locationId: string;
   code: string;
   name: string;
   description?: string;
@@ -20,7 +20,7 @@ export interface createDepartmentInput {
   description?: string;
   isActive: boolean;
   tenantId: string;
-  locationId?: string;
+  locationId: string;
 }
 
 export class DepartmentEntity {
@@ -35,9 +35,9 @@ export class DepartmentEntity {
       }),
       isActive: input.isActive,
       tenantId: input.tenantId,
-      ...(input.locationId && {
-        locationId: input.locationId,
-      }),
+
+      locationId: input.locationId,
+
       tenant: null,
       location: null,
       deleteAt: null,
@@ -73,7 +73,7 @@ export class DepartmentEntity {
   get tenantId(): string {
     return this.props.tenantId;
   }
-  get locationId(): string | undefined {
+  get locationId(): string {
     return this.props.locationId;
   }
   get deletedAt(): Date | null {

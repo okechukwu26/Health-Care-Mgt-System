@@ -69,7 +69,12 @@ export class PrismaMembershipRepository implements MembershipRepository {
           id: props.id,
           userId: props.userId,
           tenantId: props.tenantId,
-
+          ...(props.primaryDepartmentId && {
+            primaryDepartmentId: props.primaryDepartmentId,
+          }),
+          ...(props.primaryLocationId && {
+            primaryLocationId: props.primaryLocationId,
+          }),
           status: props.status,
           ...(membership.inviteId && {
             invite: {
@@ -86,10 +91,6 @@ export class PrismaMembershipRepository implements MembershipRepository {
       });
       return this.toDomain(member);
     } catch (err) {
-      // P2002 here means @@unique([userId, tenantId]) — this user already
-      // has a membership at this tenant. Same belt-and-suspenders pattern
-      // as PrismaUserRepository: the application-level check is the fast
-      // path, this is what's actually atomic under concurrency.
       if (
         err instanceof Prisma.PrismaClientKnownRequestError &&
         err.code === "P2002"

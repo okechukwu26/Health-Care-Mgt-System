@@ -23,6 +23,7 @@ import { MembershipInviteRepository } from "../domain/membershipInvite.repositor
 import { LocationRepository } from "../../location/domain/location.repository";
 import { MembershipInviteRole } from "../domain/membershipInviteRole.entity";
 import { membershipInviteRoleRepository } from "../domain/membershipInviteRole.respository";
+import { DepartmentRepository } from "../../department/domain/department.repository";
 
 export interface SendInviteInput {
   email: string;
@@ -46,6 +47,7 @@ export class SendInviteUseCase {
     private membershipRole: MembershipRoleRepository,
     private location: LocationRepository,
     private membershipInviteRole: membershipInviteRoleRepository,
+    private departmentRepo: DepartmentRepository,
   ) {}
 
   async execute(input: SendInviteInput): Promise<void> {
@@ -85,7 +87,15 @@ export class SendInviteUseCase {
         throw new BadRequestError("location not found");
       }
     }
-    if (input.departmentId) {
+    if (input.departmentId && input.locationId) {
+      const department = await this.departmentRepo.findByLocation(
+        input.departmentId,
+        input.locationId,
+        input.tenantId,
+      );
+      if (!department) {
+        throw new BadRequestError("department not found");
+      }
     }
 
     const rawToken = generateInviteToken();
@@ -100,6 +110,12 @@ export class SendInviteUseCase {
         firstName: input.firstName,
         lastName: input.lastName,
         ttlHours: INVITE_TTL_HOURS,
+        ...(input.locationId && {
+          primaryLocationId: input.locationId,
+        }),
+        ...(input.departmentId && {
+          departmentId: input.departmentId,
+        }),
       });
       await this.invites.save(invite);
       const memberInviteRole = MembershipInviteRole.create({
@@ -113,7 +129,6 @@ export class SendInviteUseCase {
 
       return invite;
     });
-    console.log(rawToken);
 
     const inviteLink = `${configs.APP_URL}/invite/accept?token=${rawToken}`;
     await runWithTenantContext({ tenantId: input.tenantId }, async () => {

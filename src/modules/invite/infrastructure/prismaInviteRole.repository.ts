@@ -29,17 +29,18 @@ export class PrismaMembershipInviteRole implements membershipInviteRoleRepositor
 
     return this.toDomain(row);
   }
-  async findByInviteId(id: string): Promise<MembershipInviteRole | null> {
-    const row = await db().membershipInviteRole.findUnique({
+  async findByInviteId(id: string): Promise<InviteRoleProps[] | null> {
+    const row = await db().membershipInviteRole.findMany({
       where: {
-        id,
+        membershipInviteId: id,
       },
       include: {
         role: true,
       },
     });
+    console.log(row);
 
-    return row ? this.toDomain(row) : null;
+    return row ? row.map((item) => this.toDomain(item).toProps()) : null;
   }
 
   private toDomain(row: any): MembershipInviteRole {

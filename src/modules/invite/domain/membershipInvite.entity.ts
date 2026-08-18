@@ -8,31 +8,28 @@ import {
 } from "./membershipInvite.errors";
 
 import { InviteStatus, MembershipType } from "../../../generated/prisma/enums";
+import { LocationProps } from "../../location/domain/location.entity";
+import { departmentProps } from "../../department/domain/department.entity";
 
 export interface MembershipInviteProps {
   id: string;
   tenantId: string;
   type: MembershipType;
-  // Who is being invited. Email only — they may not have an account yet.
-  // userId gets linked on acceptance when their account is known.
+
   email: string;
 
   status: InviteStatus;
   firstName: string;
   lastName: string;
-  // Stored as a SHA-256 hash — the raw token lives only in the email
-  // link and never in the DB. Verified by hashing the submitted token
-  // and comparing to this value.
+
   tokenHash: string;
 
   invitedById: string;
   expiresAt: Date;
 
-  // Filled in on acceptance
   acceptedAt: Date | null;
   acceptedById: string | null;
 
-  // The Membership row created when the invite is accepted — null until then.
   membershipId: string | null;
 
   createdAt: Date;
@@ -40,6 +37,9 @@ export interface MembershipInviteProps {
   deletedAt: Date | null;
   roles: MembershipInviteRoles[] | null;
   primaryLocationId?: string;
+  primaryDepartmentId?: string;
+  primaryLocation?: LocationProps | null;
+  primaryDepartment?: departmentProps | null;
 }
 export interface MembershipInviteRoles {
   id: string;
@@ -61,6 +61,8 @@ export class MembershipInvite {
     firstName: string;
     lastName: string;
     ttlHours?: number;
+    primaryLocationId?: string;
+    departmentId?: string;
   }): MembershipInvite {
     const now = new Date();
     const ttl = input.ttlHours ?? INVITE_TTL_HOURS;
@@ -82,6 +84,12 @@ export class MembershipInvite {
       updatedAt: now,
       deletedAt: null,
       roles: null,
+      ...(input.primaryLocationId && {
+        primaryLocationId: input.primaryLocationId,
+      }),
+      ...(input.departmentId && {
+        primaryDepartmentId: input.departmentId,
+      }),
     });
   }
 
@@ -89,19 +97,11 @@ export class MembershipInvite {
     return new MembershipInvite(props);
   }
 
-  // ── guards ──────────────────────────────────────────────────────────────────
-
-  /**
-   * Call this before doing anything with the invite — it enforces the full
-   * state machine in one place so callers can't accidentally skip a check.
-   */
   assertRedeemable(now: Date): void {
     if (this.props.status === "ACCEPTED")
       throw new InviteAlreadyAcceptedError();
     if (this.props.status === "REVOKED") throw new InviteRevokedError();
     if (this.props.status === "EXPIRED" || this.props.expiresAt < now) {
-      // Lazily mark it expired on first read — same pattern as subscription
-      // lazy expiry, avoids needing a cron sweep.
       this.props.status = "EXPIRED";
       throw new InviteExpiredError();
     }
@@ -114,7 +114,6 @@ export class MembershipInvite {
     this.props.expiresAt = new Date(Date.now() + ttlHours * 60 * 60 * 1000);
     this.props.updatedAt = new Date();
   }
-  // ── state transitions ────────────────────────────────────────────────────────
 
   accept(acceptedById: string, membershipId: string, now: Date): void {
     this.assertRedeemable(now);
@@ -131,6 +130,7 @@ export class MembershipInvite {
     }
     this.props.status = "REVOKED";
     this.props.updatedAt = now;
+    this.props.deletedAt = now;
   }
 
   expireIfDue(now: Date): void {
@@ -139,8 +139,6 @@ export class MembershipInvite {
       this.props.updatedAt = now;
     }
   }
-
-  // ── getters ─────────────────────────────────────────────────────────────────
 
   get id(): string {
     return this.props.id;
@@ -178,8 +176,17 @@ export class MembershipInvite {
   get primaryLocationId(): string | undefined {
     return this.props.primaryLocationId;
   }
+  get primaryDepartmentId(): string | undefined {
+    return this.props.primaryDepartmentId;
+  }
   get acceptedById(): string | null {
     return this.props.acceptedById;
+  }
+  get primaryLocation(): LocationProps | undefined | null {
+    return this.props.primaryLocation;
+  }
+  get primaryDepartment(): departmentProps | undefined | null {
+    return this.props.primaryDepartment;
   }
   get isPending(): boolean {
     return this.props.status === "PENDING";

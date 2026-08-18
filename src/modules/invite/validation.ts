@@ -36,10 +36,6 @@ export const sendInviteSchema = z.object({
 
 export const resendInviteSchema = z.object({
   inviteId: z.string({ error: "is required" }).min(1, "cannot be empty"),
-
-  tenantId: z.string({ error: "is required" }).min(1, "cannot be empty"),
-
-  requestedById: z.string({ error: "is required" }).min(1, "cannot be empty"),
 });
 
 export const acceptInviteSchema = z.object({

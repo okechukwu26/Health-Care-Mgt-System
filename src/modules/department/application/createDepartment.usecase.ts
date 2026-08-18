@@ -11,6 +11,7 @@ export class CreateDepartmentUsecase {
   async execute(payload: createDepartmentInput) {
     const departExist = await this.depertmentRepo.findByName(
       payload.name,
+      payload.locationId,
       payload.tenantId,
     );
     if (departExist) {
