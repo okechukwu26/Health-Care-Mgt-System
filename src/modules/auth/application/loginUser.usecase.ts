@@ -79,11 +79,13 @@ export class LoginUserUseCase {
       tenantId: tenant.id,
       userId: user.id,
       jti: newJti,
+      membershipId: membership.id,
     });
     const newRefreshToken = this.tokens.signRefresh({
       userId: user.id,
       tenantId: tenant.id,
       jti: newJti,
+      membershipId: membership.id,
     });
 
     const SESSION_TTL_DAYS = 30;

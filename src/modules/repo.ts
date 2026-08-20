@@ -13,6 +13,8 @@ import { PrismaMembershipRoleRepository } from "./role/infrastructure/prismaMemb
 import { PrismaMembershipInviteRole } from "./invite/infrastructure/prismaInviteRole.repository";
 import { PrismaDepartmentRepository } from "./department/infrastructure/prismaDepartmentRepository";
 import { PrismaRoleRepository } from "./role/infrastructure/prismaRole.respository";
+import { PrismaStaffProfileRepository } from "./staffProfile/infrastructure/staffProfile.repository.prisma";
+import { PrismaStaffAssignmentRepository } from "./staffAssignment/infrastructure/staffAssignment.repository.prisma";
 
 const userRepo = new PrismaUserRepository();
 const membershipRepo = new PrismaMembershipRepository();
@@ -29,6 +31,8 @@ const memberShipRoleRepo = new PrismaMembershipRoleRepository();
 const membershipRoleInviteRepo = new PrismaMembershipInviteRole();
 const departmentRepo = new PrismaDepartmentRepository();
 const roleRepo = new PrismaRoleRepository();
+const staffProfileRepo = new PrismaStaffProfileRepository();
+const staffAssignmentRepo = new PrismaStaffAssignmentRepository();
 
 export {
   userRepo,
@@ -46,4 +50,6 @@ export {
   membershipRoleInviteRepo,
   departmentRepo,
   roleRepo,
+  staffAssignmentRepo,
+  staffProfileRepo,
 };

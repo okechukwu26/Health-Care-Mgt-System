@@ -24,6 +24,8 @@ import {
   sendInviteSchema,
 } from "./validation";
 import { Revokeinvite } from "./application/revokeinvite.usecase";
+import { validatePermission } from "../../shared/middleware/permission";
+import { PermissionCode } from "../role/permission.enum";
 const router = Router();
 
 const sendinvite = new SendInviteUseCase(
@@ -154,6 +156,7 @@ const revokeIvite = new Revokeinvite(inviteRepo);
  */
 router.post(
   "",
+  validatePermission(PermissionCode.UserInvite),
   validate({ body: sendInviteSchema }),
   async (req: Request, res: Response, next: NextFunction) => {
     try {
@@ -307,6 +310,7 @@ publicRouter.post(
  */
 router.post(
   "/resend",
+  validatePermission(PermissionCode.UserInvite),
   validate({ body: resendInviteSchema }),
   async (req: Request, res: Response, next: NextFunction) => {
     try {
@@ -401,6 +405,7 @@ router.post(
  */
 router.put(
   "/revoke/:inviteId",
+  validatePermission(PermissionCode.UserInvite),
   async (req: Request, res: Response, next: NextFunction) => {
     try {
       const { inviteId } = req.params as unknown as { inviteId: string };

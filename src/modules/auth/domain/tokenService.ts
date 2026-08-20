@@ -1,6 +1,7 @@
 export interface AuthTokenPayload {
   tenantId: string;
   userId: string;
+  membershipId: string;
 }
 
 export interface RefreshTokenPayload extends AuthTokenPayload {

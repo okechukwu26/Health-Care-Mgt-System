@@ -16,6 +16,7 @@ export const validate = (schemas: ValidationSchemas) => {
         req.body = schemas.body.parse(req.body);
       }
       if (schemas.query) {
+        console.log(schemas);
         req.query = schemas.query.parse(req.query) as any;
       }
       if (schemas.params) {

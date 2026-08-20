@@ -7,6 +7,8 @@ import { successHandler } from "../../shared/middleware/successHandler";
 import { GetDepartmentUseCase } from "./application/getDepartment";
 import { validate } from "../../shared/middleware/validate";
 import { createDepartmentSchema } from "./validation";
+import { validatePermission } from "../../shared/middleware/permission";
+import { PermissionCode } from "../role/permission.enum";
 
 const router = Router();
 
@@ -91,6 +93,7 @@ const getDepartmentUsecase = new GetDepartmentUseCase(departmentRepo);
  */
 router.post(
   "/",
+  validatePermission(PermissionCode.OrgDepartmentManage),
   validate({ body: createDepartmentSchema }),
   async (req: Request, res: Response, next: NextFunction) => {
     try {
@@ -232,36 +235,40 @@ router.post(
  *               $ref: '#/components/schemas/ErrorResponse'
  */
 
-router.get("/", async (req: Request, res: Response, next: NextFunction) => {
-  try {
-    const { page, limit, search, locationId, active } =
-      req.query as unknown as {
-        page: number;
-        limit: number;
-        search: string;
-        locationId: string;
-        active: string;
-      };
-    const { tenantId } = req.auth as AuthContext;
+router.get(
+  "/",
+  validatePermission(PermissionCode.OrgDepartmentManage),
+  async (req: Request, res: Response, next: NextFunction) => {
+    try {
+      const { page, limit, search, locationId, active } =
+        req.query as unknown as {
+          page: number;
+          limit: number;
+          search: string;
+          locationId: string;
+          active: string;
+        };
+      const { tenantId } = req.auth as AuthContext;
 
-    const payload = {
-      page,
-      limit,
-      tenantId,
-      locationId,
-      search,
-      active,
-    };
-    const data = await getDepartmentUsecase.getAllDepartments(payload);
-    successHandler(res, {
-      data,
-      message: "department return successfully",
-      statusCode: 200,
-    });
-  } catch (error) {
-    next(error);
-  }
-});
+      const payload = {
+        page,
+        limit,
+        tenantId,
+        locationId,
+        search,
+        active,
+      };
+      const data = await getDepartmentUsecase.getAllDepartments(payload);
+      successHandler(res, {
+        data,
+        message: "department return successfully",
+        statusCode: 200,
+      });
+    } catch (error) {
+      next(error);
+    }
+  },
+);
 /**
 
  * @openapi
@@ -356,6 +363,7 @@ router.get("/", async (req: Request, res: Response, next: NextFunction) => {
 
 router.get(
   "/:departmentId",
+  validatePermission(PermissionCode.OrgDepartmentManage),
   async (req: Request, res: Response, next: NextFunction) => {
     try {
       const { tenantId } = req.auth as AuthContext;

@@ -14,6 +14,8 @@ import {
   updateLocationStatusSchema,
 } from "./validation";
 import { validate } from "../../shared/middleware/validate";
+import { validatePermission } from "../../shared/middleware/permission";
+import { PermissionCode } from "../role/permission.enum";
 
 const router = Router();
 
@@ -152,6 +154,7 @@ const locationUpdateCase = new LocationUpdateUsecase(locationRepo);
 
 router.post(
   "/",
+  validatePermission(PermissionCode.OrgLocationManage),
   validate({ body: createLocationSchema }),
   async (req: Request, res: Response, next: NextFunction) => {
     try {
@@ -312,31 +315,35 @@ router.post(
  *       500:
  *         description: Internal server error.
  */
-router.get("/", async (req: Request, res: Response, next: NextFunction) => {
-  try {
-    const { page, limit, search, status } = req.query as unknown as {
-      page: number;
-      limit: number;
-      search: string;
-      status: LocationStatus;
-    };
-    const { tenantId } = req.auth as AuthContext;
-    const data = await getAllPaginatedLocation.execute({
-      page: Number(page),
-      limit: Number(limit),
-      search,
-      tenantId,
-      status,
-    });
-    successHandler(res, {
-      data,
-      message: "location return successfully",
-      statusCode: 200,
-    });
-  } catch (error) {
-    next(error);
-  }
-});
+router.get(
+  "/",
+  validatePermission(PermissionCode.OrgLocationManage),
+  async (req: Request, res: Response, next: NextFunction) => {
+    try {
+      const { page, limit, search, status } = req.query as unknown as {
+        page: number;
+        limit: number;
+        search: string;
+        status: LocationStatus;
+      };
+      const { tenantId } = req.auth as AuthContext;
+      const data = await getAllPaginatedLocation.execute({
+        page: Number(page),
+        limit: Number(limit),
+        search,
+        tenantId,
+        status,
+      });
+      successHandler(res, {
+        data,
+        message: "location return successfully",
+        statusCode: 200,
+      });
+    } catch (error) {
+      next(error);
+    }
+  },
+);
 /**
  * @openapi
  * /api/v1/locations/{locationId}:
@@ -444,6 +451,7 @@ router.get("/", async (req: Request, res: Response, next: NextFunction) => {
  */
 router.get(
   "/:locationId",
+  validatePermission(PermissionCode.OrgLocationManage),
   async (req: Request, res: Response, next: NextFunction) => {
     try {
       const { tenantId } = req.auth as AuthContext;
@@ -803,6 +811,7 @@ router.get(
 
 router.patch(
   "/edit/:locationId",
+  validatePermission(PermissionCode.OrgLocationManage),
   validate({ body: updateLocationSchema }),
   async (req: Request, res: Response, next: NextFunction) => {
     try {
@@ -826,6 +835,7 @@ router.patch(
 );
 router.patch(
   "/edit/status/:locationId",
+  validatePermission(PermissionCode.OrgLocationManage),
   validate({ body: updateLocationStatusSchema }),
   async (req: Request, res: Response, next: NextFunction) => {
     try {
