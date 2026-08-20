@@ -16,6 +16,7 @@ import {
 } from "./modules/invite/invite.routes";
 import { MembershipRouter } from "./modules/member/member.routes";
 import { DepartmentRouter } from "./modules/department/department.routes";
+import { RoleRouter } from "./modules/role/role.routes";
 
 const app = express();
 const server = http.createServer(app);
@@ -45,6 +46,7 @@ app.use("/api/v1/locations", LocationRouter);
 app.use("/api/v1/invite", InviteRouter);
 app.use("/api/v1/membership", MembershipRouter);
 app.use("/api/v1/departments", DepartmentRouter);
+app.use("/api/v1/role", RoleRouter);
 app.get("/health", (_req, res) => res.json({ status: "ok" }));
 app.use(errorHandler as unknown as express.ErrorRequestHandler);
 export { server, app };

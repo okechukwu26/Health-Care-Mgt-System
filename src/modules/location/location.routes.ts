@@ -8,6 +8,13 @@ import { GetLocationUseCase } from "./application/getLocation.usecase";
 import { LocationStatus } from "../../generated/prisma/enums";
 import { LocationUpdateUsecase } from "./application/updateLocation.usecase";
 
+import {
+  createLocationSchema,
+  updateLocationSchema,
+  updateLocationStatusSchema,
+} from "./validation";
+import { validate } from "../../shared/middleware/validate";
+
 const router = Router();
 
 const createLocationUseCase = new CreateLocationUseCase(
@@ -143,25 +150,29 @@ const locationUpdateCase = new LocationUpdateUsecase(locationRepo);
  *         description: Internal server error.
  */
 
-router.post("/", async (req: Request, res: Response, next: NextFunction) => {
-  try {
-    const { tenantId, membershipId } = req.auth as AuthContext;
+router.post(
+  "/",
+  validate({ body: createLocationSchema }),
+  async (req: Request, res: Response, next: NextFunction) => {
+    try {
+      const { tenantId, membershipId } = req.auth as AuthContext;
 
-    const payload = {
-      ...req.body,
-      tenantId,
-      membershipId,
-    };
-    const data = await createLocationUseCase.execute(payload);
-    successHandler(res, {
-      data,
-      message: "location created successfully",
-      statusCode: 201,
-    });
-  } catch (error) {
-    next(error);
-  }
-});
+      const payload = {
+        ...req.body,
+        tenantId,
+        membershipId,
+      };
+      const data = await createLocationUseCase.execute(payload);
+      successHandler(res, {
+        data,
+        message: "location created successfully",
+        statusCode: 201,
+      });
+    } catch (error) {
+      next(error);
+    }
+  },
+);
 /**
  * @openapi
  * /api/v1/locations:
@@ -792,6 +803,7 @@ router.get(
 
 router.patch(
   "/edit/:locationId",
+  validate({ body: updateLocationSchema }),
   async (req: Request, res: Response, next: NextFunction) => {
     try {
       const { locationId } = req.params as { locationId: string };
@@ -814,6 +826,7 @@ router.patch(
 );
 router.patch(
   "/edit/status/:locationId",
+  validate({ body: updateLocationStatusSchema }),
   async (req: Request, res: Response, next: NextFunction) => {
     try {
       const { locationId } = req.params as { locationId: string };

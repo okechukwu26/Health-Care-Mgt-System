@@ -1,5 +1,5 @@
 // validation/schemas/department.schema.ts
-import { uuid, z } from "zod";
+import { z } from "zod";
 export const createDepartmentSchema = z.object({
   name: z
     .string({ error: "is required" })
@@ -22,7 +22,7 @@ export const createDepartmentSchema = z.object({
     .optional(),
   isActive: z.boolean({ error: "is required" }),
 
-  locationId: z.uuid().optional(),
+  locationId: z.uuid({ error: "is required" }),
 });
 
 export type CreateDepartmentInput = z.infer<typeof createDepartmentSchema>;

@@ -1,38 +1,37 @@
 import { z } from "zod";
 import { MembershipType } from "../../generated/prisma/enums";
+export const sendInviteSchema = z
+  .object({
+    email: z
+      .string({ error: "is required" })
+      .email("is invalid")
+      .trim()
+      .toLowerCase(),
 
-export const sendInviteSchema = z.object({
-  email: z
-    .string({ error: "is required" })
-    .email("is invalid")
-    .trim()
-    .toLowerCase(),
+    roleId: z.string({ error: "is required" }).min(1, "cannot be empty"),
 
-  //   tenantId: z.string({ error: "is required" }).min(1, "cannot be empty"),
+    locationId: z.string().optional(),
 
-  roleId: z.string({ error: "is required" }).min(1, "cannot be empty"),
+    departmentId: z.string().optional(),
 
-  locationId: z
-    .string()
+    firstName: z
+      .string({ error: "is required" })
+      .min(1, "cannot be empty")
+      .trim(),
 
-    .optional(),
+    lastName: z
+      .string({ error: "is required" })
+      .min(1, "cannot be empty")
+      .trim(),
 
-  departmentId: z
-    .string()
-
-    .optional(),
-
-  firstName: z
-    .string({ error: "is required" })
-    .min(1, "cannot be empty")
-    .trim(),
-
-  lastName: z.string({ error: "is required" }).min(1, "cannot be empty").trim(),
-
-  type: z.enum(MembershipType, {
-    error: "is required or invalid",
-  }),
-});
+    type: z.enum(MembershipType, {
+      error: "is required or invalid",
+    }),
+  })
+  .refine((data) => !data.departmentId || !!data.locationId, {
+    message: "location is required when department is provided",
+    path: ["locationId"],
+  });
 
 export const resendInviteSchema = z.object({
   inviteId: z.string({ error: "is required" }).min(1, "cannot be empty"),
