@@ -1,0 +1,98 @@
+import { db } from "../../../shared/kernel/prisma";
+import {
+  EmergencyContact,
+  EmergencyContactProps,
+} from "../domain/emergencyContact.entity";
+import { EmergencyContactRepository } from "../domain/emergencyContact.repository";
+
+export class PrismaEmergencyContactRepository implements EmergencyContactRepository {
+  async create(contact: EmergencyContact): Promise<EmergencyContact> {
+    const props = contact.toProps();
+    const row = await db().emergencyContact.create({
+      data: {
+        id: props.id,
+        tenantId: props.tenantId,
+        patientId: props.patientId,
+        fullName: props.fullName,
+        relationship: props.relationship,
+        phone: props.phone,
+        email: props.email,
+        address: props.address,
+        isPrimary: props.isPrimary,
+      },
+    });
+    return this.toDomain(row);
+  }
+
+  async update(contact: EmergencyContact): Promise<EmergencyContact> {
+    const props = contact.toProps();
+    const row = await db().emergencyContact.update({
+      where: { id: props.id },
+      data: {
+        fullName: props.fullName,
+        relationship: props.relationship,
+        phone: props.phone,
+        email: props.email,
+        address: props.address,
+        isPrimary: props.isPrimary,
+        deletedAt: props.deletedAt,
+        updatedAt: props.updatedAt,
+      },
+    });
+    return this.toDomain(row);
+  }
+
+  async findById(
+    id: string,
+    tenantId: string,
+  ): Promise<EmergencyContact | null> {
+    const row = await db().emergencyContact.findFirst({
+      where: { id, tenantId, deletedAt: null },
+    });
+    return row ? this.toDomain(row) : null;
+  }
+
+  async findByPatientId(
+    patientId: string,
+    tenantId: string,
+  ): Promise<EmergencyContact[]> {
+    const rows = await db().emergencyContact.findMany({
+      where: { patientId, tenantId, deletedAt: null },
+      orderBy: [{ isPrimary: "desc" }, { createdAt: "desc" }],
+    });
+    return rows.map((row) => this.toDomain(row));
+  }
+
+  async unsetPrimaryForPatient(
+    patientId: string,
+    excludeContactId?: string,
+  ): Promise<void> {
+    await db().emergencyContact.updateMany({
+      where: {
+        patientId,
+        isPrimary: true,
+        deletedAt: null,
+        ...(excludeContactId && { id: { not: excludeContactId } }),
+      },
+      data: { isPrimary: false },
+    });
+  }
+
+  private toDomain(row: any): EmergencyContact {
+    const props: EmergencyContactProps = {
+      id: row.id,
+      tenantId: row.tenantId,
+      patientId: row.patientId,
+      fullName: row.fullName,
+      relationship: row.relationship,
+      phone: row.phone,
+      email: row.email,
+      address: row.address,
+      isPrimary: row.isPrimary,
+      createdAt: row.createdAt,
+      updatedAt: row.updatedAt,
+      deletedAt: row.deletedAt,
+    };
+    return EmergencyContact.reconstitute(props);
+  }
+}

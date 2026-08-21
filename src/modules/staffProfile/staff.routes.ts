@@ -1,7 +1,7 @@
 import { NextFunction, Request, Response, Router } from "express";
 import { AuthContext } from "../../types/express";
 import { successHandler } from "../../shared/middleware/successHandler";
-import { staffProfileRepo } from "../repo";
+import { departmentRepo, locationRepo, staffProfileRepo } from "../repo";
 import { CreateStaffProfileUsecase } from "./application/createStaffProfile.usecase";
 import { UpdateStaffProfileUsecase } from "./application/updateStaffProfile.usecase";
 import { TerminateStaffProfileUsecase } from "./application/terminateStaffProfile.usecase";
@@ -23,6 +23,8 @@ const employeeNoService = new EmployeeNoService(staffProfileRepo);
 const createStaffProfileUsecase = new CreateStaffProfileUsecase(
   staffProfileRepo,
   employeeNoService,
+  locationRepo,
+  departmentRepo,
 );
 const updateStaffProfileUsecase = new UpdateStaffProfileUsecase(
   staffProfileRepo,

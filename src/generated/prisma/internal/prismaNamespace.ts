@@ -432,7 +432,8 @@ export const ModelName = {
   TenantSetting: 'TenantSetting',
   SubscriptionPlan: 'SubscriptionPlan',
   Subscription: 'Subscription',
-  Tenant: 'Tenant'
+  Tenant: 'Tenant',
+  MrnSequence: 'MrnSequence'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -448,7 +449,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "membership" | "membershipRole" | "membershipInvite" | "membershipInviteRole" | "otp" | "rolePermission" | "permission" | "role" | "user" | "session" | "appointment" | "diagnosis" | "encounter" | "admission" | "prescription" | "prescriptionItem" | "vitalSign" | "invoice" | "invoiceItem" | "payment" | "inventoryItem" | "stockMovement" | "labOrder" | "labOrderItem" | "labTestCatalog" | "department" | "location" | "room" | "bed" | "staffProfile" | "staffAssignment" | "ward" | "allergy" | "emergencyContact" | "insurancePolicy" | "patient" | "dispenseRecord" | "dispenseItem" | "medication" | "radiologyOrder" | "radiologyOrderItem" | "radiologyTestCatalog" | "auditLog" | "notification" | "fileAttachment" | "tenantSetting" | "subscriptionPlan" | "subscription" | "tenant"
+    modelProps: "membership" | "membershipRole" | "membershipInvite" | "membershipInviteRole" | "otp" | "rolePermission" | "permission" | "role" | "user" | "session" | "appointment" | "diagnosis" | "encounter" | "admission" | "prescription" | "prescriptionItem" | "vitalSign" | "invoice" | "invoiceItem" | "payment" | "inventoryItem" | "stockMovement" | "labOrder" | "labOrderItem" | "labTestCatalog" | "department" | "location" | "room" | "bed" | "staffProfile" | "staffAssignment" | "ward" | "allergy" | "emergencyContact" | "insurancePolicy" | "patient" | "dispenseRecord" | "dispenseItem" | "medication" | "radiologyOrder" | "radiologyOrderItem" | "radiologyTestCatalog" | "auditLog" | "notification" | "fileAttachment" | "tenantSetting" | "subscriptionPlan" | "subscription" | "tenant" | "mrnSequence"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -3686,6 +3687,72 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    MrnSequence: {
+      payload: Prisma.$MrnSequencePayload<ExtArgs>
+      fields: Prisma.MrnSequenceFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.MrnSequenceFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MrnSequencePayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.MrnSequenceFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MrnSequencePayload>
+        }
+        findFirst: {
+          args: Prisma.MrnSequenceFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MrnSequencePayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.MrnSequenceFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MrnSequencePayload>
+        }
+        findMany: {
+          args: Prisma.MrnSequenceFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MrnSequencePayload>[]
+        }
+        create: {
+          args: Prisma.MrnSequenceCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MrnSequencePayload>
+        }
+        createMany: {
+          args: Prisma.MrnSequenceCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        delete: {
+          args: Prisma.MrnSequenceDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MrnSequencePayload>
+        }
+        update: {
+          args: Prisma.MrnSequenceUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MrnSequencePayload>
+        }
+        deleteMany: {
+          args: Prisma.MrnSequenceDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.MrnSequenceUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        upsert: {
+          args: Prisma.MrnSequenceUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MrnSequencePayload>
+        }
+        aggregate: {
+          args: Prisma.MrnSequenceAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateMrnSequence>
+        }
+        groupBy: {
+          args: Prisma.MrnSequenceGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.MrnSequenceGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.MrnSequenceCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.MrnSequenceCountAggregateOutputType> | number
+        }
+      }
+    }
   }
 } & {
   other: {
@@ -4378,6 +4445,7 @@ export const PatientScalarFieldEnum = {
   maritalStatus: 'maritalStatus',
   bloodGroup: 'bloodGroup',
   genotype: 'genotype',
+  status: 'status',
   email: 'email',
   phone: 'phone',
   address: 'address',
@@ -4388,6 +4456,8 @@ export const PatientScalarFieldEnum = {
   nationality: 'nationality',
   language: 'language',
   religion: 'religion',
+  registeredByMembershipId: 'registeredByMembershipId',
+  primaryLocationId: 'primaryLocationId',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt',
   deletedAt: 'deletedAt'
@@ -4631,6 +4701,15 @@ export const TenantScalarFieldEnum = {
 } as const
 
 export type TenantScalarFieldEnum = (typeof TenantScalarFieldEnum)[keyof typeof TenantScalarFieldEnum]
+
+
+export const MrnSequenceScalarFieldEnum = {
+  tenantId: 'tenantId',
+  lastValue: 'lastValue',
+  updatedAt: 'updatedAt'
+} as const
+
+export type MrnSequenceScalarFieldEnum = (typeof MrnSequenceScalarFieldEnum)[keyof typeof MrnSequenceScalarFieldEnum]
 
 
 export const SortOrder = {
@@ -5153,7 +5232,9 @@ export const PatientOrderByRelevanceFieldEnum = {
   postalCode: 'postalCode',
   nationality: 'nationality',
   language: 'language',
-  religion: 'religion'
+  religion: 'religion',
+  registeredByMembershipId: 'registeredByMembershipId',
+  primaryLocationId: 'primaryLocationId'
 } as const
 
 export type PatientOrderByRelevanceFieldEnum = (typeof PatientOrderByRelevanceFieldEnum)[keyof typeof PatientOrderByRelevanceFieldEnum]
@@ -5323,6 +5404,13 @@ export const TenantOrderByRelevanceFieldEnum = {
 } as const
 
 export type TenantOrderByRelevanceFieldEnum = (typeof TenantOrderByRelevanceFieldEnum)[keyof typeof TenantOrderByRelevanceFieldEnum]
+
+
+export const MrnSequenceOrderByRelevanceFieldEnum = {
+  tenantId: 'tenantId'
+} as const
+
+export type MrnSequenceOrderByRelevanceFieldEnum = (typeof MrnSequenceOrderByRelevanceFieldEnum)[keyof typeof MrnSequenceOrderByRelevanceFieldEnum]
 
 
 
@@ -5521,6 +5609,13 @@ export type EnumGenderFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaMod
 
 
 /**
+ * Reference to a field of type 'PatientStatus'
+ */
+export type EnumPatientStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'PatientStatus'>
+    
+
+
+/**
  * Reference to a field of type 'DispenseStatus'
  */
 export type EnumDispenseStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'DispenseStatus'>
@@ -5705,6 +5800,7 @@ export type GlobalOmitConfig = {
   subscriptionPlan?: Prisma.SubscriptionPlanOmit
   subscription?: Prisma.SubscriptionOmit
   tenant?: Prisma.TenantOmit
+  mrnSequence?: Prisma.MrnSequenceOmit
 }
 
 /* Types for Logging */

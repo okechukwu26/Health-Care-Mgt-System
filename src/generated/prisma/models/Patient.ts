@@ -37,6 +37,7 @@ export type PatientMinAggregateOutputType = {
   maritalStatus: string | null
   bloodGroup: string | null
   genotype: string | null
+  status: $Enums.PatientStatus | null
   email: string | null
   phone: string | null
   address: string | null
@@ -47,6 +48,8 @@ export type PatientMinAggregateOutputType = {
   nationality: string | null
   language: string | null
   religion: string | null
+  registeredByMembershipId: string | null
+  primaryLocationId: string | null
   createdAt: Date | null
   updatedAt: Date | null
   deletedAt: Date | null
@@ -65,6 +68,7 @@ export type PatientMaxAggregateOutputType = {
   maritalStatus: string | null
   bloodGroup: string | null
   genotype: string | null
+  status: $Enums.PatientStatus | null
   email: string | null
   phone: string | null
   address: string | null
@@ -75,6 +79,8 @@ export type PatientMaxAggregateOutputType = {
   nationality: string | null
   language: string | null
   religion: string | null
+  registeredByMembershipId: string | null
+  primaryLocationId: string | null
   createdAt: Date | null
   updatedAt: Date | null
   deletedAt: Date | null
@@ -93,6 +99,7 @@ export type PatientCountAggregateOutputType = {
   maritalStatus: number
   bloodGroup: number
   genotype: number
+  status: number
   email: number
   phone: number
   address: number
@@ -103,6 +110,8 @@ export type PatientCountAggregateOutputType = {
   nationality: number
   language: number
   religion: number
+  registeredByMembershipId: number
+  primaryLocationId: number
   createdAt: number
   updatedAt: number
   deletedAt: number
@@ -123,6 +132,7 @@ export type PatientMinAggregateInputType = {
   maritalStatus?: true
   bloodGroup?: true
   genotype?: true
+  status?: true
   email?: true
   phone?: true
   address?: true
@@ -133,6 +143,8 @@ export type PatientMinAggregateInputType = {
   nationality?: true
   language?: true
   religion?: true
+  registeredByMembershipId?: true
+  primaryLocationId?: true
   createdAt?: true
   updatedAt?: true
   deletedAt?: true
@@ -151,6 +163,7 @@ export type PatientMaxAggregateInputType = {
   maritalStatus?: true
   bloodGroup?: true
   genotype?: true
+  status?: true
   email?: true
   phone?: true
   address?: true
@@ -161,6 +174,8 @@ export type PatientMaxAggregateInputType = {
   nationality?: true
   language?: true
   religion?: true
+  registeredByMembershipId?: true
+  primaryLocationId?: true
   createdAt?: true
   updatedAt?: true
   deletedAt?: true
@@ -179,6 +194,7 @@ export type PatientCountAggregateInputType = {
   maritalStatus?: true
   bloodGroup?: true
   genotype?: true
+  status?: true
   email?: true
   phone?: true
   address?: true
@@ -189,6 +205,8 @@ export type PatientCountAggregateInputType = {
   nationality?: true
   language?: true
   religion?: true
+  registeredByMembershipId?: true
+  primaryLocationId?: true
   createdAt?: true
   updatedAt?: true
   deletedAt?: true
@@ -280,6 +298,7 @@ export type PatientGroupByOutputType = {
   maritalStatus: string | null
   bloodGroup: string | null
   genotype: string | null
+  status: $Enums.PatientStatus
   email: string | null
   phone: string | null
   address: string | null
@@ -290,6 +309,8 @@ export type PatientGroupByOutputType = {
   nationality: string | null
   language: string | null
   religion: string | null
+  registeredByMembershipId: string | null
+  primaryLocationId: string | null
   createdAt: Date
   updatedAt: Date
   deletedAt: Date | null
@@ -329,6 +350,7 @@ export type PatientWhereInput = {
   maritalStatus?: Prisma.StringNullableFilter<"Patient"> | string | null
   bloodGroup?: Prisma.StringNullableFilter<"Patient"> | string | null
   genotype?: Prisma.StringNullableFilter<"Patient"> | string | null
+  status?: Prisma.EnumPatientStatusFilter<"Patient"> | $Enums.PatientStatus
   email?: Prisma.StringNullableFilter<"Patient"> | string | null
   phone?: Prisma.StringNullableFilter<"Patient"> | string | null
   address?: Prisma.StringNullableFilter<"Patient"> | string | null
@@ -339,6 +361,8 @@ export type PatientWhereInput = {
   nationality?: Prisma.StringNullableFilter<"Patient"> | string | null
   language?: Prisma.StringNullableFilter<"Patient"> | string | null
   religion?: Prisma.StringNullableFilter<"Patient"> | string | null
+  registeredByMembershipId?: Prisma.StringNullableFilter<"Patient"> | string | null
+  primaryLocationId?: Prisma.StringNullableFilter<"Patient"> | string | null
   createdAt?: Prisma.DateTimeFilter<"Patient"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Patient"> | Date | string
   deletedAt?: Prisma.DateTimeNullableFilter<"Patient"> | Date | string | null
@@ -351,6 +375,8 @@ export type PatientWhereInput = {
   admissions?: Prisma.AdmissionListRelationFilter
   invoices?: Prisma.InvoiceListRelationFilter
   payments?: Prisma.PaymentListRelationFilter
+  registeredByMembership?: Prisma.XOR<Prisma.MembershipNullableScalarRelationFilter, Prisma.MembershipWhereInput> | null
+  primaryLocation?: Prisma.XOR<Prisma.LocationNullableScalarRelationFilter, Prisma.LocationWhereInput> | null
 }
 
 export type PatientOrderByWithRelationInput = {
@@ -366,6 +392,7 @@ export type PatientOrderByWithRelationInput = {
   maritalStatus?: Prisma.SortOrderInput | Prisma.SortOrder
   bloodGroup?: Prisma.SortOrderInput | Prisma.SortOrder
   genotype?: Prisma.SortOrderInput | Prisma.SortOrder
+  status?: Prisma.SortOrder
   email?: Prisma.SortOrderInput | Prisma.SortOrder
   phone?: Prisma.SortOrderInput | Prisma.SortOrder
   address?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -376,6 +403,8 @@ export type PatientOrderByWithRelationInput = {
   nationality?: Prisma.SortOrderInput | Prisma.SortOrder
   language?: Prisma.SortOrderInput | Prisma.SortOrder
   religion?: Prisma.SortOrderInput | Prisma.SortOrder
+  registeredByMembershipId?: Prisma.SortOrderInput | Prisma.SortOrder
+  primaryLocationId?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   deletedAt?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -388,6 +417,8 @@ export type PatientOrderByWithRelationInput = {
   admissions?: Prisma.AdmissionOrderByRelationAggregateInput
   invoices?: Prisma.InvoiceOrderByRelationAggregateInput
   payments?: Prisma.PaymentOrderByRelationAggregateInput
+  registeredByMembership?: Prisma.MembershipOrderByWithRelationInput
+  primaryLocation?: Prisma.LocationOrderByWithRelationInput
   _relevance?: Prisma.PatientOrderByRelevanceInput
 }
 
@@ -408,6 +439,7 @@ export type PatientWhereUniqueInput = Prisma.AtLeast<{
   maritalStatus?: Prisma.StringNullableFilter<"Patient"> | string | null
   bloodGroup?: Prisma.StringNullableFilter<"Patient"> | string | null
   genotype?: Prisma.StringNullableFilter<"Patient"> | string | null
+  status?: Prisma.EnumPatientStatusFilter<"Patient"> | $Enums.PatientStatus
   email?: Prisma.StringNullableFilter<"Patient"> | string | null
   phone?: Prisma.StringNullableFilter<"Patient"> | string | null
   address?: Prisma.StringNullableFilter<"Patient"> | string | null
@@ -418,6 +450,8 @@ export type PatientWhereUniqueInput = Prisma.AtLeast<{
   nationality?: Prisma.StringNullableFilter<"Patient"> | string | null
   language?: Prisma.StringNullableFilter<"Patient"> | string | null
   religion?: Prisma.StringNullableFilter<"Patient"> | string | null
+  registeredByMembershipId?: Prisma.StringNullableFilter<"Patient"> | string | null
+  primaryLocationId?: Prisma.StringNullableFilter<"Patient"> | string | null
   createdAt?: Prisma.DateTimeFilter<"Patient"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Patient"> | Date | string
   deletedAt?: Prisma.DateTimeNullableFilter<"Patient"> | Date | string | null
@@ -430,6 +464,8 @@ export type PatientWhereUniqueInput = Prisma.AtLeast<{
   admissions?: Prisma.AdmissionListRelationFilter
   invoices?: Prisma.InvoiceListRelationFilter
   payments?: Prisma.PaymentListRelationFilter
+  registeredByMembership?: Prisma.XOR<Prisma.MembershipNullableScalarRelationFilter, Prisma.MembershipWhereInput> | null
+  primaryLocation?: Prisma.XOR<Prisma.LocationNullableScalarRelationFilter, Prisma.LocationWhereInput> | null
 }, "id" | "tenantId_medicalRecordNo">
 
 export type PatientOrderByWithAggregationInput = {
@@ -445,6 +481,7 @@ export type PatientOrderByWithAggregationInput = {
   maritalStatus?: Prisma.SortOrderInput | Prisma.SortOrder
   bloodGroup?: Prisma.SortOrderInput | Prisma.SortOrder
   genotype?: Prisma.SortOrderInput | Prisma.SortOrder
+  status?: Prisma.SortOrder
   email?: Prisma.SortOrderInput | Prisma.SortOrder
   phone?: Prisma.SortOrderInput | Prisma.SortOrder
   address?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -455,6 +492,8 @@ export type PatientOrderByWithAggregationInput = {
   nationality?: Prisma.SortOrderInput | Prisma.SortOrder
   language?: Prisma.SortOrderInput | Prisma.SortOrder
   religion?: Prisma.SortOrderInput | Prisma.SortOrder
+  registeredByMembershipId?: Prisma.SortOrderInput | Prisma.SortOrder
+  primaryLocationId?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   deletedAt?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -479,6 +518,7 @@ export type PatientScalarWhereWithAggregatesInput = {
   maritalStatus?: Prisma.StringNullableWithAggregatesFilter<"Patient"> | string | null
   bloodGroup?: Prisma.StringNullableWithAggregatesFilter<"Patient"> | string | null
   genotype?: Prisma.StringNullableWithAggregatesFilter<"Patient"> | string | null
+  status?: Prisma.EnumPatientStatusWithAggregatesFilter<"Patient"> | $Enums.PatientStatus
   email?: Prisma.StringNullableWithAggregatesFilter<"Patient"> | string | null
   phone?: Prisma.StringNullableWithAggregatesFilter<"Patient"> | string | null
   address?: Prisma.StringNullableWithAggregatesFilter<"Patient"> | string | null
@@ -489,6 +529,8 @@ export type PatientScalarWhereWithAggregatesInput = {
   nationality?: Prisma.StringNullableWithAggregatesFilter<"Patient"> | string | null
   language?: Prisma.StringNullableWithAggregatesFilter<"Patient"> | string | null
   religion?: Prisma.StringNullableWithAggregatesFilter<"Patient"> | string | null
+  registeredByMembershipId?: Prisma.StringNullableWithAggregatesFilter<"Patient"> | string | null
+  primaryLocationId?: Prisma.StringNullableWithAggregatesFilter<"Patient"> | string | null
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"Patient"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"Patient"> | Date | string
   deletedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"Patient"> | Date | string | null
@@ -506,6 +548,7 @@ export type PatientCreateInput = {
   maritalStatus?: string | null
   bloodGroup?: string | null
   genotype?: string | null
+  status?: $Enums.PatientStatus
   email?: string | null
   phone?: string | null
   address?: string | null
@@ -528,6 +571,8 @@ export type PatientCreateInput = {
   admissions?: Prisma.AdmissionCreateNestedManyWithoutPatientInput
   invoices?: Prisma.InvoiceCreateNestedManyWithoutPatientInput
   payments?: Prisma.PaymentCreateNestedManyWithoutPatientInput
+  registeredByMembership?: Prisma.MembershipCreateNestedOneWithoutPatientsInput
+  primaryLocation?: Prisma.LocationCreateNestedOneWithoutPatientsInput
 }
 
 export type PatientUncheckedCreateInput = {
@@ -543,6 +588,7 @@ export type PatientUncheckedCreateInput = {
   maritalStatus?: string | null
   bloodGroup?: string | null
   genotype?: string | null
+  status?: $Enums.PatientStatus
   email?: string | null
   phone?: string | null
   address?: string | null
@@ -553,6 +599,8 @@ export type PatientUncheckedCreateInput = {
   nationality?: string | null
   language?: string | null
   religion?: string | null
+  registeredByMembershipId?: string | null
+  primaryLocationId?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
@@ -578,6 +626,7 @@ export type PatientUpdateInput = {
   maritalStatus?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   bloodGroup?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   genotype?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumPatientStatusFieldUpdateOperationsInput | $Enums.PatientStatus
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -600,6 +649,8 @@ export type PatientUpdateInput = {
   admissions?: Prisma.AdmissionUpdateManyWithoutPatientNestedInput
   invoices?: Prisma.InvoiceUpdateManyWithoutPatientNestedInput
   payments?: Prisma.PaymentUpdateManyWithoutPatientNestedInput
+  registeredByMembership?: Prisma.MembershipUpdateOneWithoutPatientsNestedInput
+  primaryLocation?: Prisma.LocationUpdateOneWithoutPatientsNestedInput
 }
 
 export type PatientUncheckedUpdateInput = {
@@ -615,6 +666,7 @@ export type PatientUncheckedUpdateInput = {
   maritalStatus?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   bloodGroup?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   genotype?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumPatientStatusFieldUpdateOperationsInput | $Enums.PatientStatus
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -625,6 +677,8 @@ export type PatientUncheckedUpdateInput = {
   nationality?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   language?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   religion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  registeredByMembershipId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  primaryLocationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -651,6 +705,7 @@ export type PatientCreateManyInput = {
   maritalStatus?: string | null
   bloodGroup?: string | null
   genotype?: string | null
+  status?: $Enums.PatientStatus
   email?: string | null
   phone?: string | null
   address?: string | null
@@ -661,6 +716,8 @@ export type PatientCreateManyInput = {
   nationality?: string | null
   language?: string | null
   religion?: string | null
+  registeredByMembershipId?: string | null
+  primaryLocationId?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
@@ -678,6 +735,7 @@ export type PatientUpdateManyMutationInput = {
   maritalStatus?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   bloodGroup?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   genotype?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumPatientStatusFieldUpdateOperationsInput | $Enums.PatientStatus
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -706,6 +764,7 @@ export type PatientUncheckedUpdateManyInput = {
   maritalStatus?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   bloodGroup?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   genotype?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumPatientStatusFieldUpdateOperationsInput | $Enums.PatientStatus
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -716,9 +775,21 @@ export type PatientUncheckedUpdateManyInput = {
   nationality?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   language?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   religion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  registeredByMembershipId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  primaryLocationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+}
+
+export type PatientListRelationFilter = {
+  every?: Prisma.PatientWhereInput
+  some?: Prisma.PatientWhereInput
+  none?: Prisma.PatientWhereInput
+}
+
+export type PatientOrderByRelationAggregateInput = {
+  _count?: Prisma.SortOrder
 }
 
 export type PatientScalarRelationFilter = {
@@ -755,6 +826,7 @@ export type PatientCountOrderByAggregateInput = {
   maritalStatus?: Prisma.SortOrder
   bloodGroup?: Prisma.SortOrder
   genotype?: Prisma.SortOrder
+  status?: Prisma.SortOrder
   email?: Prisma.SortOrder
   phone?: Prisma.SortOrder
   address?: Prisma.SortOrder
@@ -765,6 +837,8 @@ export type PatientCountOrderByAggregateInput = {
   nationality?: Prisma.SortOrder
   language?: Prisma.SortOrder
   religion?: Prisma.SortOrder
+  registeredByMembershipId?: Prisma.SortOrder
+  primaryLocationId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   deletedAt?: Prisma.SortOrder
@@ -783,6 +857,7 @@ export type PatientMaxOrderByAggregateInput = {
   maritalStatus?: Prisma.SortOrder
   bloodGroup?: Prisma.SortOrder
   genotype?: Prisma.SortOrder
+  status?: Prisma.SortOrder
   email?: Prisma.SortOrder
   phone?: Prisma.SortOrder
   address?: Prisma.SortOrder
@@ -793,6 +868,8 @@ export type PatientMaxOrderByAggregateInput = {
   nationality?: Prisma.SortOrder
   language?: Prisma.SortOrder
   religion?: Prisma.SortOrder
+  registeredByMembershipId?: Prisma.SortOrder
+  primaryLocationId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   deletedAt?: Prisma.SortOrder
@@ -811,6 +888,7 @@ export type PatientMinOrderByAggregateInput = {
   maritalStatus?: Prisma.SortOrder
   bloodGroup?: Prisma.SortOrder
   genotype?: Prisma.SortOrder
+  status?: Prisma.SortOrder
   email?: Prisma.SortOrder
   phone?: Prisma.SortOrder
   address?: Prisma.SortOrder
@@ -821,19 +899,53 @@ export type PatientMinOrderByAggregateInput = {
   nationality?: Prisma.SortOrder
   language?: Prisma.SortOrder
   religion?: Prisma.SortOrder
+  registeredByMembershipId?: Prisma.SortOrder
+  primaryLocationId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   deletedAt?: Prisma.SortOrder
 }
 
-export type PatientListRelationFilter = {
-  every?: Prisma.PatientWhereInput
-  some?: Prisma.PatientWhereInput
-  none?: Prisma.PatientWhereInput
+export type PatientCreateNestedManyWithoutRegisteredByMembershipInput = {
+  create?: Prisma.XOR<Prisma.PatientCreateWithoutRegisteredByMembershipInput, Prisma.PatientUncheckedCreateWithoutRegisteredByMembershipInput> | Prisma.PatientCreateWithoutRegisteredByMembershipInput[] | Prisma.PatientUncheckedCreateWithoutRegisteredByMembershipInput[]
+  connectOrCreate?: Prisma.PatientCreateOrConnectWithoutRegisteredByMembershipInput | Prisma.PatientCreateOrConnectWithoutRegisteredByMembershipInput[]
+  createMany?: Prisma.PatientCreateManyRegisteredByMembershipInputEnvelope
+  connect?: Prisma.PatientWhereUniqueInput | Prisma.PatientWhereUniqueInput[]
 }
 
-export type PatientOrderByRelationAggregateInput = {
-  _count?: Prisma.SortOrder
+export type PatientUncheckedCreateNestedManyWithoutRegisteredByMembershipInput = {
+  create?: Prisma.XOR<Prisma.PatientCreateWithoutRegisteredByMembershipInput, Prisma.PatientUncheckedCreateWithoutRegisteredByMembershipInput> | Prisma.PatientCreateWithoutRegisteredByMembershipInput[] | Prisma.PatientUncheckedCreateWithoutRegisteredByMembershipInput[]
+  connectOrCreate?: Prisma.PatientCreateOrConnectWithoutRegisteredByMembershipInput | Prisma.PatientCreateOrConnectWithoutRegisteredByMembershipInput[]
+  createMany?: Prisma.PatientCreateManyRegisteredByMembershipInputEnvelope
+  connect?: Prisma.PatientWhereUniqueInput | Prisma.PatientWhereUniqueInput[]
+}
+
+export type PatientUpdateManyWithoutRegisteredByMembershipNestedInput = {
+  create?: Prisma.XOR<Prisma.PatientCreateWithoutRegisteredByMembershipInput, Prisma.PatientUncheckedCreateWithoutRegisteredByMembershipInput> | Prisma.PatientCreateWithoutRegisteredByMembershipInput[] | Prisma.PatientUncheckedCreateWithoutRegisteredByMembershipInput[]
+  connectOrCreate?: Prisma.PatientCreateOrConnectWithoutRegisteredByMembershipInput | Prisma.PatientCreateOrConnectWithoutRegisteredByMembershipInput[]
+  upsert?: Prisma.PatientUpsertWithWhereUniqueWithoutRegisteredByMembershipInput | Prisma.PatientUpsertWithWhereUniqueWithoutRegisteredByMembershipInput[]
+  createMany?: Prisma.PatientCreateManyRegisteredByMembershipInputEnvelope
+  set?: Prisma.PatientWhereUniqueInput | Prisma.PatientWhereUniqueInput[]
+  disconnect?: Prisma.PatientWhereUniqueInput | Prisma.PatientWhereUniqueInput[]
+  delete?: Prisma.PatientWhereUniqueInput | Prisma.PatientWhereUniqueInput[]
+  connect?: Prisma.PatientWhereUniqueInput | Prisma.PatientWhereUniqueInput[]
+  update?: Prisma.PatientUpdateWithWhereUniqueWithoutRegisteredByMembershipInput | Prisma.PatientUpdateWithWhereUniqueWithoutRegisteredByMembershipInput[]
+  updateMany?: Prisma.PatientUpdateManyWithWhereWithoutRegisteredByMembershipInput | Prisma.PatientUpdateManyWithWhereWithoutRegisteredByMembershipInput[]
+  deleteMany?: Prisma.PatientScalarWhereInput | Prisma.PatientScalarWhereInput[]
+}
+
+export type PatientUncheckedUpdateManyWithoutRegisteredByMembershipNestedInput = {
+  create?: Prisma.XOR<Prisma.PatientCreateWithoutRegisteredByMembershipInput, Prisma.PatientUncheckedCreateWithoutRegisteredByMembershipInput> | Prisma.PatientCreateWithoutRegisteredByMembershipInput[] | Prisma.PatientUncheckedCreateWithoutRegisteredByMembershipInput[]
+  connectOrCreate?: Prisma.PatientCreateOrConnectWithoutRegisteredByMembershipInput | Prisma.PatientCreateOrConnectWithoutRegisteredByMembershipInput[]
+  upsert?: Prisma.PatientUpsertWithWhereUniqueWithoutRegisteredByMembershipInput | Prisma.PatientUpsertWithWhereUniqueWithoutRegisteredByMembershipInput[]
+  createMany?: Prisma.PatientCreateManyRegisteredByMembershipInputEnvelope
+  set?: Prisma.PatientWhereUniqueInput | Prisma.PatientWhereUniqueInput[]
+  disconnect?: Prisma.PatientWhereUniqueInput | Prisma.PatientWhereUniqueInput[]
+  delete?: Prisma.PatientWhereUniqueInput | Prisma.PatientWhereUniqueInput[]
+  connect?: Prisma.PatientWhereUniqueInput | Prisma.PatientWhereUniqueInput[]
+  update?: Prisma.PatientUpdateWithWhereUniqueWithoutRegisteredByMembershipInput | Prisma.PatientUpdateWithWhereUniqueWithoutRegisteredByMembershipInput[]
+  updateMany?: Prisma.PatientUpdateManyWithWhereWithoutRegisteredByMembershipInput | Prisma.PatientUpdateManyWithWhereWithoutRegisteredByMembershipInput[]
+  deleteMany?: Prisma.PatientScalarWhereInput | Prisma.PatientScalarWhereInput[]
 }
 
 export type PatientCreateNestedOneWithoutAppointmentsInput = {
@@ -910,6 +1022,48 @@ export type PatientUpdateOneWithoutPaymentsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.PatientUpdateToOneWithWhereWithoutPaymentsInput, Prisma.PatientUpdateWithoutPaymentsInput>, Prisma.PatientUncheckedUpdateWithoutPaymentsInput>
 }
 
+export type PatientCreateNestedManyWithoutPrimaryLocationInput = {
+  create?: Prisma.XOR<Prisma.PatientCreateWithoutPrimaryLocationInput, Prisma.PatientUncheckedCreateWithoutPrimaryLocationInput> | Prisma.PatientCreateWithoutPrimaryLocationInput[] | Prisma.PatientUncheckedCreateWithoutPrimaryLocationInput[]
+  connectOrCreate?: Prisma.PatientCreateOrConnectWithoutPrimaryLocationInput | Prisma.PatientCreateOrConnectWithoutPrimaryLocationInput[]
+  createMany?: Prisma.PatientCreateManyPrimaryLocationInputEnvelope
+  connect?: Prisma.PatientWhereUniqueInput | Prisma.PatientWhereUniqueInput[]
+}
+
+export type PatientUncheckedCreateNestedManyWithoutPrimaryLocationInput = {
+  create?: Prisma.XOR<Prisma.PatientCreateWithoutPrimaryLocationInput, Prisma.PatientUncheckedCreateWithoutPrimaryLocationInput> | Prisma.PatientCreateWithoutPrimaryLocationInput[] | Prisma.PatientUncheckedCreateWithoutPrimaryLocationInput[]
+  connectOrCreate?: Prisma.PatientCreateOrConnectWithoutPrimaryLocationInput | Prisma.PatientCreateOrConnectWithoutPrimaryLocationInput[]
+  createMany?: Prisma.PatientCreateManyPrimaryLocationInputEnvelope
+  connect?: Prisma.PatientWhereUniqueInput | Prisma.PatientWhereUniqueInput[]
+}
+
+export type PatientUpdateManyWithoutPrimaryLocationNestedInput = {
+  create?: Prisma.XOR<Prisma.PatientCreateWithoutPrimaryLocationInput, Prisma.PatientUncheckedCreateWithoutPrimaryLocationInput> | Prisma.PatientCreateWithoutPrimaryLocationInput[] | Prisma.PatientUncheckedCreateWithoutPrimaryLocationInput[]
+  connectOrCreate?: Prisma.PatientCreateOrConnectWithoutPrimaryLocationInput | Prisma.PatientCreateOrConnectWithoutPrimaryLocationInput[]
+  upsert?: Prisma.PatientUpsertWithWhereUniqueWithoutPrimaryLocationInput | Prisma.PatientUpsertWithWhereUniqueWithoutPrimaryLocationInput[]
+  createMany?: Prisma.PatientCreateManyPrimaryLocationInputEnvelope
+  set?: Prisma.PatientWhereUniqueInput | Prisma.PatientWhereUniqueInput[]
+  disconnect?: Prisma.PatientWhereUniqueInput | Prisma.PatientWhereUniqueInput[]
+  delete?: Prisma.PatientWhereUniqueInput | Prisma.PatientWhereUniqueInput[]
+  connect?: Prisma.PatientWhereUniqueInput | Prisma.PatientWhereUniqueInput[]
+  update?: Prisma.PatientUpdateWithWhereUniqueWithoutPrimaryLocationInput | Prisma.PatientUpdateWithWhereUniqueWithoutPrimaryLocationInput[]
+  updateMany?: Prisma.PatientUpdateManyWithWhereWithoutPrimaryLocationInput | Prisma.PatientUpdateManyWithWhereWithoutPrimaryLocationInput[]
+  deleteMany?: Prisma.PatientScalarWhereInput | Prisma.PatientScalarWhereInput[]
+}
+
+export type PatientUncheckedUpdateManyWithoutPrimaryLocationNestedInput = {
+  create?: Prisma.XOR<Prisma.PatientCreateWithoutPrimaryLocationInput, Prisma.PatientUncheckedCreateWithoutPrimaryLocationInput> | Prisma.PatientCreateWithoutPrimaryLocationInput[] | Prisma.PatientUncheckedCreateWithoutPrimaryLocationInput[]
+  connectOrCreate?: Prisma.PatientCreateOrConnectWithoutPrimaryLocationInput | Prisma.PatientCreateOrConnectWithoutPrimaryLocationInput[]
+  upsert?: Prisma.PatientUpsertWithWhereUniqueWithoutPrimaryLocationInput | Prisma.PatientUpsertWithWhereUniqueWithoutPrimaryLocationInput[]
+  createMany?: Prisma.PatientCreateManyPrimaryLocationInputEnvelope
+  set?: Prisma.PatientWhereUniqueInput | Prisma.PatientWhereUniqueInput[]
+  disconnect?: Prisma.PatientWhereUniqueInput | Prisma.PatientWhereUniqueInput[]
+  delete?: Prisma.PatientWhereUniqueInput | Prisma.PatientWhereUniqueInput[]
+  connect?: Prisma.PatientWhereUniqueInput | Prisma.PatientWhereUniqueInput[]
+  update?: Prisma.PatientUpdateWithWhereUniqueWithoutPrimaryLocationInput | Prisma.PatientUpdateWithWhereUniqueWithoutPrimaryLocationInput[]
+  updateMany?: Prisma.PatientUpdateManyWithWhereWithoutPrimaryLocationInput | Prisma.PatientUpdateManyWithWhereWithoutPrimaryLocationInput[]
+  deleteMany?: Prisma.PatientScalarWhereInput | Prisma.PatientScalarWhereInput[]
+}
+
 export type PatientCreateNestedOneWithoutAllergiesInput = {
   create?: Prisma.XOR<Prisma.PatientCreateWithoutAllergiesInput, Prisma.PatientUncheckedCreateWithoutAllergiesInput>
   connectOrCreate?: Prisma.PatientCreateOrConnectWithoutAllergiesInput
@@ -960,6 +1114,10 @@ export type EnumGenderFieldUpdateOperationsInput = {
   set?: $Enums.Gender
 }
 
+export type EnumPatientStatusFieldUpdateOperationsInput = {
+  set?: $Enums.PatientStatus
+}
+
 export type PatientCreateNestedManyWithoutTenantInput = {
   create?: Prisma.XOR<Prisma.PatientCreateWithoutTenantInput, Prisma.PatientUncheckedCreateWithoutTenantInput> | Prisma.PatientCreateWithoutTenantInput[] | Prisma.PatientUncheckedCreateWithoutTenantInput[]
   connectOrCreate?: Prisma.PatientCreateOrConnectWithoutTenantInput | Prisma.PatientCreateOrConnectWithoutTenantInput[]
@@ -1002,6 +1160,142 @@ export type PatientUncheckedUpdateManyWithoutTenantNestedInput = {
   deleteMany?: Prisma.PatientScalarWhereInput | Prisma.PatientScalarWhereInput[]
 }
 
+export type PatientCreateWithoutRegisteredByMembershipInput = {
+  id?: string
+  medicalRecordNo: string
+  firstName: string
+  lastName: string
+  otherNames?: string | null
+  dateOfBirth?: Date | string | null
+  sex?: $Enums.Sex
+  gender?: $Enums.Gender
+  maritalStatus?: string | null
+  bloodGroup?: string | null
+  genotype?: string | null
+  status?: $Enums.PatientStatus
+  email?: string | null
+  phone?: string | null
+  address?: string | null
+  country?: string | null
+  stateProvince?: string | null
+  city?: string | null
+  postalCode?: string | null
+  nationality?: string | null
+  language?: string | null
+  religion?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  deletedAt?: Date | string | null
+  tenant: Prisma.TenantCreateNestedOneWithoutPatientsInput
+  emergencyContacts?: Prisma.EmergencyContactCreateNestedManyWithoutPatientInput
+  insurancePolicies?: Prisma.InsurancePolicyCreateNestedManyWithoutPatientInput
+  allergies?: Prisma.AllergyCreateNestedManyWithoutPatientInput
+  appointments?: Prisma.AppointmentCreateNestedManyWithoutPatientInput
+  encounters?: Prisma.EncounterCreateNestedManyWithoutPatientInput
+  admissions?: Prisma.AdmissionCreateNestedManyWithoutPatientInput
+  invoices?: Prisma.InvoiceCreateNestedManyWithoutPatientInput
+  payments?: Prisma.PaymentCreateNestedManyWithoutPatientInput
+  primaryLocation?: Prisma.LocationCreateNestedOneWithoutPatientsInput
+}
+
+export type PatientUncheckedCreateWithoutRegisteredByMembershipInput = {
+  id?: string
+  tenantId: string
+  medicalRecordNo: string
+  firstName: string
+  lastName: string
+  otherNames?: string | null
+  dateOfBirth?: Date | string | null
+  sex?: $Enums.Sex
+  gender?: $Enums.Gender
+  maritalStatus?: string | null
+  bloodGroup?: string | null
+  genotype?: string | null
+  status?: $Enums.PatientStatus
+  email?: string | null
+  phone?: string | null
+  address?: string | null
+  country?: string | null
+  stateProvince?: string | null
+  city?: string | null
+  postalCode?: string | null
+  nationality?: string | null
+  language?: string | null
+  religion?: string | null
+  primaryLocationId?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  deletedAt?: Date | string | null
+  emergencyContacts?: Prisma.EmergencyContactUncheckedCreateNestedManyWithoutPatientInput
+  insurancePolicies?: Prisma.InsurancePolicyUncheckedCreateNestedManyWithoutPatientInput
+  allergies?: Prisma.AllergyUncheckedCreateNestedManyWithoutPatientInput
+  appointments?: Prisma.AppointmentUncheckedCreateNestedManyWithoutPatientInput
+  encounters?: Prisma.EncounterUncheckedCreateNestedManyWithoutPatientInput
+  admissions?: Prisma.AdmissionUncheckedCreateNestedManyWithoutPatientInput
+  invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutPatientInput
+  payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutPatientInput
+}
+
+export type PatientCreateOrConnectWithoutRegisteredByMembershipInput = {
+  where: Prisma.PatientWhereUniqueInput
+  create: Prisma.XOR<Prisma.PatientCreateWithoutRegisteredByMembershipInput, Prisma.PatientUncheckedCreateWithoutRegisteredByMembershipInput>
+}
+
+export type PatientCreateManyRegisteredByMembershipInputEnvelope = {
+  data: Prisma.PatientCreateManyRegisteredByMembershipInput | Prisma.PatientCreateManyRegisteredByMembershipInput[]
+  skipDuplicates?: boolean
+}
+
+export type PatientUpsertWithWhereUniqueWithoutRegisteredByMembershipInput = {
+  where: Prisma.PatientWhereUniqueInput
+  update: Prisma.XOR<Prisma.PatientUpdateWithoutRegisteredByMembershipInput, Prisma.PatientUncheckedUpdateWithoutRegisteredByMembershipInput>
+  create: Prisma.XOR<Prisma.PatientCreateWithoutRegisteredByMembershipInput, Prisma.PatientUncheckedCreateWithoutRegisteredByMembershipInput>
+}
+
+export type PatientUpdateWithWhereUniqueWithoutRegisteredByMembershipInput = {
+  where: Prisma.PatientWhereUniqueInput
+  data: Prisma.XOR<Prisma.PatientUpdateWithoutRegisteredByMembershipInput, Prisma.PatientUncheckedUpdateWithoutRegisteredByMembershipInput>
+}
+
+export type PatientUpdateManyWithWhereWithoutRegisteredByMembershipInput = {
+  where: Prisma.PatientScalarWhereInput
+  data: Prisma.XOR<Prisma.PatientUpdateManyMutationInput, Prisma.PatientUncheckedUpdateManyWithoutRegisteredByMembershipInput>
+}
+
+export type PatientScalarWhereInput = {
+  AND?: Prisma.PatientScalarWhereInput | Prisma.PatientScalarWhereInput[]
+  OR?: Prisma.PatientScalarWhereInput[]
+  NOT?: Prisma.PatientScalarWhereInput | Prisma.PatientScalarWhereInput[]
+  id?: Prisma.StringFilter<"Patient"> | string
+  tenantId?: Prisma.StringFilter<"Patient"> | string
+  medicalRecordNo?: Prisma.StringFilter<"Patient"> | string
+  firstName?: Prisma.StringFilter<"Patient"> | string
+  lastName?: Prisma.StringFilter<"Patient"> | string
+  otherNames?: Prisma.StringNullableFilter<"Patient"> | string | null
+  dateOfBirth?: Prisma.DateTimeNullableFilter<"Patient"> | Date | string | null
+  sex?: Prisma.EnumSexFilter<"Patient"> | $Enums.Sex
+  gender?: Prisma.EnumGenderFilter<"Patient"> | $Enums.Gender
+  maritalStatus?: Prisma.StringNullableFilter<"Patient"> | string | null
+  bloodGroup?: Prisma.StringNullableFilter<"Patient"> | string | null
+  genotype?: Prisma.StringNullableFilter<"Patient"> | string | null
+  status?: Prisma.EnumPatientStatusFilter<"Patient"> | $Enums.PatientStatus
+  email?: Prisma.StringNullableFilter<"Patient"> | string | null
+  phone?: Prisma.StringNullableFilter<"Patient"> | string | null
+  address?: Prisma.StringNullableFilter<"Patient"> | string | null
+  country?: Prisma.StringNullableFilter<"Patient"> | string | null
+  stateProvince?: Prisma.StringNullableFilter<"Patient"> | string | null
+  city?: Prisma.StringNullableFilter<"Patient"> | string | null
+  postalCode?: Prisma.StringNullableFilter<"Patient"> | string | null
+  nationality?: Prisma.StringNullableFilter<"Patient"> | string | null
+  language?: Prisma.StringNullableFilter<"Patient"> | string | null
+  religion?: Prisma.StringNullableFilter<"Patient"> | string | null
+  registeredByMembershipId?: Prisma.StringNullableFilter<"Patient"> | string | null
+  primaryLocationId?: Prisma.StringNullableFilter<"Patient"> | string | null
+  createdAt?: Prisma.DateTimeFilter<"Patient"> | Date | string
+  updatedAt?: Prisma.DateTimeFilter<"Patient"> | Date | string
+  deletedAt?: Prisma.DateTimeNullableFilter<"Patient"> | Date | string | null
+}
+
 export type PatientCreateWithoutAppointmentsInput = {
   id?: string
   medicalRecordNo: string
@@ -1014,6 +1308,7 @@ export type PatientCreateWithoutAppointmentsInput = {
   maritalStatus?: string | null
   bloodGroup?: string | null
   genotype?: string | null
+  status?: $Enums.PatientStatus
   email?: string | null
   phone?: string | null
   address?: string | null
@@ -1035,6 +1330,8 @@ export type PatientCreateWithoutAppointmentsInput = {
   admissions?: Prisma.AdmissionCreateNestedManyWithoutPatientInput
   invoices?: Prisma.InvoiceCreateNestedManyWithoutPatientInput
   payments?: Prisma.PaymentCreateNestedManyWithoutPatientInput
+  registeredByMembership?: Prisma.MembershipCreateNestedOneWithoutPatientsInput
+  primaryLocation?: Prisma.LocationCreateNestedOneWithoutPatientsInput
 }
 
 export type PatientUncheckedCreateWithoutAppointmentsInput = {
@@ -1050,6 +1347,7 @@ export type PatientUncheckedCreateWithoutAppointmentsInput = {
   maritalStatus?: string | null
   bloodGroup?: string | null
   genotype?: string | null
+  status?: $Enums.PatientStatus
   email?: string | null
   phone?: string | null
   address?: string | null
@@ -1060,6 +1358,8 @@ export type PatientUncheckedCreateWithoutAppointmentsInput = {
   nationality?: string | null
   language?: string | null
   religion?: string | null
+  registeredByMembershipId?: string | null
+  primaryLocationId?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
@@ -1100,6 +1400,7 @@ export type PatientUpdateWithoutAppointmentsInput = {
   maritalStatus?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   bloodGroup?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   genotype?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumPatientStatusFieldUpdateOperationsInput | $Enums.PatientStatus
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1121,6 +1422,8 @@ export type PatientUpdateWithoutAppointmentsInput = {
   admissions?: Prisma.AdmissionUpdateManyWithoutPatientNestedInput
   invoices?: Prisma.InvoiceUpdateManyWithoutPatientNestedInput
   payments?: Prisma.PaymentUpdateManyWithoutPatientNestedInput
+  registeredByMembership?: Prisma.MembershipUpdateOneWithoutPatientsNestedInput
+  primaryLocation?: Prisma.LocationUpdateOneWithoutPatientsNestedInput
 }
 
 export type PatientUncheckedUpdateWithoutAppointmentsInput = {
@@ -1136,6 +1439,7 @@ export type PatientUncheckedUpdateWithoutAppointmentsInput = {
   maritalStatus?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   bloodGroup?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   genotype?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumPatientStatusFieldUpdateOperationsInput | $Enums.PatientStatus
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1146,6 +1450,8 @@ export type PatientUncheckedUpdateWithoutAppointmentsInput = {
   nationality?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   language?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   religion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  registeredByMembershipId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  primaryLocationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1170,6 +1476,7 @@ export type PatientCreateWithoutEncountersInput = {
   maritalStatus?: string | null
   bloodGroup?: string | null
   genotype?: string | null
+  status?: $Enums.PatientStatus
   email?: string | null
   phone?: string | null
   address?: string | null
@@ -1191,6 +1498,8 @@ export type PatientCreateWithoutEncountersInput = {
   admissions?: Prisma.AdmissionCreateNestedManyWithoutPatientInput
   invoices?: Prisma.InvoiceCreateNestedManyWithoutPatientInput
   payments?: Prisma.PaymentCreateNestedManyWithoutPatientInput
+  registeredByMembership?: Prisma.MembershipCreateNestedOneWithoutPatientsInput
+  primaryLocation?: Prisma.LocationCreateNestedOneWithoutPatientsInput
 }
 
 export type PatientUncheckedCreateWithoutEncountersInput = {
@@ -1206,6 +1515,7 @@ export type PatientUncheckedCreateWithoutEncountersInput = {
   maritalStatus?: string | null
   bloodGroup?: string | null
   genotype?: string | null
+  status?: $Enums.PatientStatus
   email?: string | null
   phone?: string | null
   address?: string | null
@@ -1216,6 +1526,8 @@ export type PatientUncheckedCreateWithoutEncountersInput = {
   nationality?: string | null
   language?: string | null
   religion?: string | null
+  registeredByMembershipId?: string | null
+  primaryLocationId?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
@@ -1256,6 +1568,7 @@ export type PatientUpdateWithoutEncountersInput = {
   maritalStatus?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   bloodGroup?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   genotype?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumPatientStatusFieldUpdateOperationsInput | $Enums.PatientStatus
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1277,6 +1590,8 @@ export type PatientUpdateWithoutEncountersInput = {
   admissions?: Prisma.AdmissionUpdateManyWithoutPatientNestedInput
   invoices?: Prisma.InvoiceUpdateManyWithoutPatientNestedInput
   payments?: Prisma.PaymentUpdateManyWithoutPatientNestedInput
+  registeredByMembership?: Prisma.MembershipUpdateOneWithoutPatientsNestedInput
+  primaryLocation?: Prisma.LocationUpdateOneWithoutPatientsNestedInput
 }
 
 export type PatientUncheckedUpdateWithoutEncountersInput = {
@@ -1292,6 +1607,7 @@ export type PatientUncheckedUpdateWithoutEncountersInput = {
   maritalStatus?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   bloodGroup?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   genotype?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumPatientStatusFieldUpdateOperationsInput | $Enums.PatientStatus
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1302,6 +1618,8 @@ export type PatientUncheckedUpdateWithoutEncountersInput = {
   nationality?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   language?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   religion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  registeredByMembershipId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  primaryLocationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1326,6 +1644,7 @@ export type PatientCreateWithoutAdmissionsInput = {
   maritalStatus?: string | null
   bloodGroup?: string | null
   genotype?: string | null
+  status?: $Enums.PatientStatus
   email?: string | null
   phone?: string | null
   address?: string | null
@@ -1347,6 +1666,8 @@ export type PatientCreateWithoutAdmissionsInput = {
   encounters?: Prisma.EncounterCreateNestedManyWithoutPatientInput
   invoices?: Prisma.InvoiceCreateNestedManyWithoutPatientInput
   payments?: Prisma.PaymentCreateNestedManyWithoutPatientInput
+  registeredByMembership?: Prisma.MembershipCreateNestedOneWithoutPatientsInput
+  primaryLocation?: Prisma.LocationCreateNestedOneWithoutPatientsInput
 }
 
 export type PatientUncheckedCreateWithoutAdmissionsInput = {
@@ -1362,6 +1683,7 @@ export type PatientUncheckedCreateWithoutAdmissionsInput = {
   maritalStatus?: string | null
   bloodGroup?: string | null
   genotype?: string | null
+  status?: $Enums.PatientStatus
   email?: string | null
   phone?: string | null
   address?: string | null
@@ -1372,6 +1694,8 @@ export type PatientUncheckedCreateWithoutAdmissionsInput = {
   nationality?: string | null
   language?: string | null
   religion?: string | null
+  registeredByMembershipId?: string | null
+  primaryLocationId?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
@@ -1412,6 +1736,7 @@ export type PatientUpdateWithoutAdmissionsInput = {
   maritalStatus?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   bloodGroup?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   genotype?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumPatientStatusFieldUpdateOperationsInput | $Enums.PatientStatus
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1433,6 +1758,8 @@ export type PatientUpdateWithoutAdmissionsInput = {
   encounters?: Prisma.EncounterUpdateManyWithoutPatientNestedInput
   invoices?: Prisma.InvoiceUpdateManyWithoutPatientNestedInput
   payments?: Prisma.PaymentUpdateManyWithoutPatientNestedInput
+  registeredByMembership?: Prisma.MembershipUpdateOneWithoutPatientsNestedInput
+  primaryLocation?: Prisma.LocationUpdateOneWithoutPatientsNestedInput
 }
 
 export type PatientUncheckedUpdateWithoutAdmissionsInput = {
@@ -1448,6 +1775,7 @@ export type PatientUncheckedUpdateWithoutAdmissionsInput = {
   maritalStatus?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   bloodGroup?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   genotype?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumPatientStatusFieldUpdateOperationsInput | $Enums.PatientStatus
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1458,6 +1786,8 @@ export type PatientUncheckedUpdateWithoutAdmissionsInput = {
   nationality?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   language?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   religion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  registeredByMembershipId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  primaryLocationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1482,6 +1812,7 @@ export type PatientCreateWithoutInvoicesInput = {
   maritalStatus?: string | null
   bloodGroup?: string | null
   genotype?: string | null
+  status?: $Enums.PatientStatus
   email?: string | null
   phone?: string | null
   address?: string | null
@@ -1503,6 +1834,8 @@ export type PatientCreateWithoutInvoicesInput = {
   encounters?: Prisma.EncounterCreateNestedManyWithoutPatientInput
   admissions?: Prisma.AdmissionCreateNestedManyWithoutPatientInput
   payments?: Prisma.PaymentCreateNestedManyWithoutPatientInput
+  registeredByMembership?: Prisma.MembershipCreateNestedOneWithoutPatientsInput
+  primaryLocation?: Prisma.LocationCreateNestedOneWithoutPatientsInput
 }
 
 export type PatientUncheckedCreateWithoutInvoicesInput = {
@@ -1518,6 +1851,7 @@ export type PatientUncheckedCreateWithoutInvoicesInput = {
   maritalStatus?: string | null
   bloodGroup?: string | null
   genotype?: string | null
+  status?: $Enums.PatientStatus
   email?: string | null
   phone?: string | null
   address?: string | null
@@ -1528,6 +1862,8 @@ export type PatientUncheckedCreateWithoutInvoicesInput = {
   nationality?: string | null
   language?: string | null
   religion?: string | null
+  registeredByMembershipId?: string | null
+  primaryLocationId?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
@@ -1568,6 +1904,7 @@ export type PatientUpdateWithoutInvoicesInput = {
   maritalStatus?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   bloodGroup?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   genotype?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumPatientStatusFieldUpdateOperationsInput | $Enums.PatientStatus
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1589,6 +1926,8 @@ export type PatientUpdateWithoutInvoicesInput = {
   encounters?: Prisma.EncounterUpdateManyWithoutPatientNestedInput
   admissions?: Prisma.AdmissionUpdateManyWithoutPatientNestedInput
   payments?: Prisma.PaymentUpdateManyWithoutPatientNestedInput
+  registeredByMembership?: Prisma.MembershipUpdateOneWithoutPatientsNestedInput
+  primaryLocation?: Prisma.LocationUpdateOneWithoutPatientsNestedInput
 }
 
 export type PatientUncheckedUpdateWithoutInvoicesInput = {
@@ -1604,6 +1943,7 @@ export type PatientUncheckedUpdateWithoutInvoicesInput = {
   maritalStatus?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   bloodGroup?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   genotype?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumPatientStatusFieldUpdateOperationsInput | $Enums.PatientStatus
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1614,6 +1954,8 @@ export type PatientUncheckedUpdateWithoutInvoicesInput = {
   nationality?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   language?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   religion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  registeredByMembershipId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  primaryLocationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1638,6 +1980,7 @@ export type PatientCreateWithoutPaymentsInput = {
   maritalStatus?: string | null
   bloodGroup?: string | null
   genotype?: string | null
+  status?: $Enums.PatientStatus
   email?: string | null
   phone?: string | null
   address?: string | null
@@ -1659,6 +2002,8 @@ export type PatientCreateWithoutPaymentsInput = {
   encounters?: Prisma.EncounterCreateNestedManyWithoutPatientInput
   admissions?: Prisma.AdmissionCreateNestedManyWithoutPatientInput
   invoices?: Prisma.InvoiceCreateNestedManyWithoutPatientInput
+  registeredByMembership?: Prisma.MembershipCreateNestedOneWithoutPatientsInput
+  primaryLocation?: Prisma.LocationCreateNestedOneWithoutPatientsInput
 }
 
 export type PatientUncheckedCreateWithoutPaymentsInput = {
@@ -1674,6 +2019,7 @@ export type PatientUncheckedCreateWithoutPaymentsInput = {
   maritalStatus?: string | null
   bloodGroup?: string | null
   genotype?: string | null
+  status?: $Enums.PatientStatus
   email?: string | null
   phone?: string | null
   address?: string | null
@@ -1684,6 +2030,8 @@ export type PatientUncheckedCreateWithoutPaymentsInput = {
   nationality?: string | null
   language?: string | null
   religion?: string | null
+  registeredByMembershipId?: string | null
+  primaryLocationId?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
@@ -1724,6 +2072,7 @@ export type PatientUpdateWithoutPaymentsInput = {
   maritalStatus?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   bloodGroup?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   genotype?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumPatientStatusFieldUpdateOperationsInput | $Enums.PatientStatus
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1745,6 +2094,8 @@ export type PatientUpdateWithoutPaymentsInput = {
   encounters?: Prisma.EncounterUpdateManyWithoutPatientNestedInput
   admissions?: Prisma.AdmissionUpdateManyWithoutPatientNestedInput
   invoices?: Prisma.InvoiceUpdateManyWithoutPatientNestedInput
+  registeredByMembership?: Prisma.MembershipUpdateOneWithoutPatientsNestedInput
+  primaryLocation?: Prisma.LocationUpdateOneWithoutPatientsNestedInput
 }
 
 export type PatientUncheckedUpdateWithoutPaymentsInput = {
@@ -1760,6 +2111,7 @@ export type PatientUncheckedUpdateWithoutPaymentsInput = {
   maritalStatus?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   bloodGroup?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   genotype?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumPatientStatusFieldUpdateOperationsInput | $Enums.PatientStatus
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1770,6 +2122,8 @@ export type PatientUncheckedUpdateWithoutPaymentsInput = {
   nationality?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   language?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   religion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  registeredByMembershipId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  primaryLocationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1780,6 +2134,108 @@ export type PatientUncheckedUpdateWithoutPaymentsInput = {
   encounters?: Prisma.EncounterUncheckedUpdateManyWithoutPatientNestedInput
   admissions?: Prisma.AdmissionUncheckedUpdateManyWithoutPatientNestedInput
   invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutPatientNestedInput
+}
+
+export type PatientCreateWithoutPrimaryLocationInput = {
+  id?: string
+  medicalRecordNo: string
+  firstName: string
+  lastName: string
+  otherNames?: string | null
+  dateOfBirth?: Date | string | null
+  sex?: $Enums.Sex
+  gender?: $Enums.Gender
+  maritalStatus?: string | null
+  bloodGroup?: string | null
+  genotype?: string | null
+  status?: $Enums.PatientStatus
+  email?: string | null
+  phone?: string | null
+  address?: string | null
+  country?: string | null
+  stateProvince?: string | null
+  city?: string | null
+  postalCode?: string | null
+  nationality?: string | null
+  language?: string | null
+  religion?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  deletedAt?: Date | string | null
+  tenant: Prisma.TenantCreateNestedOneWithoutPatientsInput
+  emergencyContacts?: Prisma.EmergencyContactCreateNestedManyWithoutPatientInput
+  insurancePolicies?: Prisma.InsurancePolicyCreateNestedManyWithoutPatientInput
+  allergies?: Prisma.AllergyCreateNestedManyWithoutPatientInput
+  appointments?: Prisma.AppointmentCreateNestedManyWithoutPatientInput
+  encounters?: Prisma.EncounterCreateNestedManyWithoutPatientInput
+  admissions?: Prisma.AdmissionCreateNestedManyWithoutPatientInput
+  invoices?: Prisma.InvoiceCreateNestedManyWithoutPatientInput
+  payments?: Prisma.PaymentCreateNestedManyWithoutPatientInput
+  registeredByMembership?: Prisma.MembershipCreateNestedOneWithoutPatientsInput
+}
+
+export type PatientUncheckedCreateWithoutPrimaryLocationInput = {
+  id?: string
+  tenantId: string
+  medicalRecordNo: string
+  firstName: string
+  lastName: string
+  otherNames?: string | null
+  dateOfBirth?: Date | string | null
+  sex?: $Enums.Sex
+  gender?: $Enums.Gender
+  maritalStatus?: string | null
+  bloodGroup?: string | null
+  genotype?: string | null
+  status?: $Enums.PatientStatus
+  email?: string | null
+  phone?: string | null
+  address?: string | null
+  country?: string | null
+  stateProvince?: string | null
+  city?: string | null
+  postalCode?: string | null
+  nationality?: string | null
+  language?: string | null
+  religion?: string | null
+  registeredByMembershipId?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  deletedAt?: Date | string | null
+  emergencyContacts?: Prisma.EmergencyContactUncheckedCreateNestedManyWithoutPatientInput
+  insurancePolicies?: Prisma.InsurancePolicyUncheckedCreateNestedManyWithoutPatientInput
+  allergies?: Prisma.AllergyUncheckedCreateNestedManyWithoutPatientInput
+  appointments?: Prisma.AppointmentUncheckedCreateNestedManyWithoutPatientInput
+  encounters?: Prisma.EncounterUncheckedCreateNestedManyWithoutPatientInput
+  admissions?: Prisma.AdmissionUncheckedCreateNestedManyWithoutPatientInput
+  invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutPatientInput
+  payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutPatientInput
+}
+
+export type PatientCreateOrConnectWithoutPrimaryLocationInput = {
+  where: Prisma.PatientWhereUniqueInput
+  create: Prisma.XOR<Prisma.PatientCreateWithoutPrimaryLocationInput, Prisma.PatientUncheckedCreateWithoutPrimaryLocationInput>
+}
+
+export type PatientCreateManyPrimaryLocationInputEnvelope = {
+  data: Prisma.PatientCreateManyPrimaryLocationInput | Prisma.PatientCreateManyPrimaryLocationInput[]
+  skipDuplicates?: boolean
+}
+
+export type PatientUpsertWithWhereUniqueWithoutPrimaryLocationInput = {
+  where: Prisma.PatientWhereUniqueInput
+  update: Prisma.XOR<Prisma.PatientUpdateWithoutPrimaryLocationInput, Prisma.PatientUncheckedUpdateWithoutPrimaryLocationInput>
+  create: Prisma.XOR<Prisma.PatientCreateWithoutPrimaryLocationInput, Prisma.PatientUncheckedCreateWithoutPrimaryLocationInput>
+}
+
+export type PatientUpdateWithWhereUniqueWithoutPrimaryLocationInput = {
+  where: Prisma.PatientWhereUniqueInput
+  data: Prisma.XOR<Prisma.PatientUpdateWithoutPrimaryLocationInput, Prisma.PatientUncheckedUpdateWithoutPrimaryLocationInput>
+}
+
+export type PatientUpdateManyWithWhereWithoutPrimaryLocationInput = {
+  where: Prisma.PatientScalarWhereInput
+  data: Prisma.XOR<Prisma.PatientUpdateManyMutationInput, Prisma.PatientUncheckedUpdateManyWithoutPrimaryLocationInput>
 }
 
 export type PatientCreateWithoutAllergiesInput = {
@@ -1794,6 +2250,7 @@ export type PatientCreateWithoutAllergiesInput = {
   maritalStatus?: string | null
   bloodGroup?: string | null
   genotype?: string | null
+  status?: $Enums.PatientStatus
   email?: string | null
   phone?: string | null
   address?: string | null
@@ -1815,6 +2272,8 @@ export type PatientCreateWithoutAllergiesInput = {
   admissions?: Prisma.AdmissionCreateNestedManyWithoutPatientInput
   invoices?: Prisma.InvoiceCreateNestedManyWithoutPatientInput
   payments?: Prisma.PaymentCreateNestedManyWithoutPatientInput
+  registeredByMembership?: Prisma.MembershipCreateNestedOneWithoutPatientsInput
+  primaryLocation?: Prisma.LocationCreateNestedOneWithoutPatientsInput
 }
 
 export type PatientUncheckedCreateWithoutAllergiesInput = {
@@ -1830,6 +2289,7 @@ export type PatientUncheckedCreateWithoutAllergiesInput = {
   maritalStatus?: string | null
   bloodGroup?: string | null
   genotype?: string | null
+  status?: $Enums.PatientStatus
   email?: string | null
   phone?: string | null
   address?: string | null
@@ -1840,6 +2300,8 @@ export type PatientUncheckedCreateWithoutAllergiesInput = {
   nationality?: string | null
   language?: string | null
   religion?: string | null
+  registeredByMembershipId?: string | null
+  primaryLocationId?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
@@ -1880,6 +2342,7 @@ export type PatientUpdateWithoutAllergiesInput = {
   maritalStatus?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   bloodGroup?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   genotype?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumPatientStatusFieldUpdateOperationsInput | $Enums.PatientStatus
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1901,6 +2364,8 @@ export type PatientUpdateWithoutAllergiesInput = {
   admissions?: Prisma.AdmissionUpdateManyWithoutPatientNestedInput
   invoices?: Prisma.InvoiceUpdateManyWithoutPatientNestedInput
   payments?: Prisma.PaymentUpdateManyWithoutPatientNestedInput
+  registeredByMembership?: Prisma.MembershipUpdateOneWithoutPatientsNestedInput
+  primaryLocation?: Prisma.LocationUpdateOneWithoutPatientsNestedInput
 }
 
 export type PatientUncheckedUpdateWithoutAllergiesInput = {
@@ -1916,6 +2381,7 @@ export type PatientUncheckedUpdateWithoutAllergiesInput = {
   maritalStatus?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   bloodGroup?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   genotype?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumPatientStatusFieldUpdateOperationsInput | $Enums.PatientStatus
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1926,6 +2392,8 @@ export type PatientUncheckedUpdateWithoutAllergiesInput = {
   nationality?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   language?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   religion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  registeredByMembershipId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  primaryLocationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1950,6 +2418,7 @@ export type PatientCreateWithoutEmergencyContactsInput = {
   maritalStatus?: string | null
   bloodGroup?: string | null
   genotype?: string | null
+  status?: $Enums.PatientStatus
   email?: string | null
   phone?: string | null
   address?: string | null
@@ -1971,6 +2440,8 @@ export type PatientCreateWithoutEmergencyContactsInput = {
   admissions?: Prisma.AdmissionCreateNestedManyWithoutPatientInput
   invoices?: Prisma.InvoiceCreateNestedManyWithoutPatientInput
   payments?: Prisma.PaymentCreateNestedManyWithoutPatientInput
+  registeredByMembership?: Prisma.MembershipCreateNestedOneWithoutPatientsInput
+  primaryLocation?: Prisma.LocationCreateNestedOneWithoutPatientsInput
 }
 
 export type PatientUncheckedCreateWithoutEmergencyContactsInput = {
@@ -1986,6 +2457,7 @@ export type PatientUncheckedCreateWithoutEmergencyContactsInput = {
   maritalStatus?: string | null
   bloodGroup?: string | null
   genotype?: string | null
+  status?: $Enums.PatientStatus
   email?: string | null
   phone?: string | null
   address?: string | null
@@ -1996,6 +2468,8 @@ export type PatientUncheckedCreateWithoutEmergencyContactsInput = {
   nationality?: string | null
   language?: string | null
   religion?: string | null
+  registeredByMembershipId?: string | null
+  primaryLocationId?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
@@ -2036,6 +2510,7 @@ export type PatientUpdateWithoutEmergencyContactsInput = {
   maritalStatus?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   bloodGroup?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   genotype?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumPatientStatusFieldUpdateOperationsInput | $Enums.PatientStatus
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -2057,6 +2532,8 @@ export type PatientUpdateWithoutEmergencyContactsInput = {
   admissions?: Prisma.AdmissionUpdateManyWithoutPatientNestedInput
   invoices?: Prisma.InvoiceUpdateManyWithoutPatientNestedInput
   payments?: Prisma.PaymentUpdateManyWithoutPatientNestedInput
+  registeredByMembership?: Prisma.MembershipUpdateOneWithoutPatientsNestedInput
+  primaryLocation?: Prisma.LocationUpdateOneWithoutPatientsNestedInput
 }
 
 export type PatientUncheckedUpdateWithoutEmergencyContactsInput = {
@@ -2072,6 +2549,7 @@ export type PatientUncheckedUpdateWithoutEmergencyContactsInput = {
   maritalStatus?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   bloodGroup?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   genotype?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumPatientStatusFieldUpdateOperationsInput | $Enums.PatientStatus
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -2082,6 +2560,8 @@ export type PatientUncheckedUpdateWithoutEmergencyContactsInput = {
   nationality?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   language?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   religion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  registeredByMembershipId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  primaryLocationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -2106,6 +2586,7 @@ export type PatientCreateWithoutInsurancePoliciesInput = {
   maritalStatus?: string | null
   bloodGroup?: string | null
   genotype?: string | null
+  status?: $Enums.PatientStatus
   email?: string | null
   phone?: string | null
   address?: string | null
@@ -2127,6 +2608,8 @@ export type PatientCreateWithoutInsurancePoliciesInput = {
   admissions?: Prisma.AdmissionCreateNestedManyWithoutPatientInput
   invoices?: Prisma.InvoiceCreateNestedManyWithoutPatientInput
   payments?: Prisma.PaymentCreateNestedManyWithoutPatientInput
+  registeredByMembership?: Prisma.MembershipCreateNestedOneWithoutPatientsInput
+  primaryLocation?: Prisma.LocationCreateNestedOneWithoutPatientsInput
 }
 
 export type PatientUncheckedCreateWithoutInsurancePoliciesInput = {
@@ -2142,6 +2625,7 @@ export type PatientUncheckedCreateWithoutInsurancePoliciesInput = {
   maritalStatus?: string | null
   bloodGroup?: string | null
   genotype?: string | null
+  status?: $Enums.PatientStatus
   email?: string | null
   phone?: string | null
   address?: string | null
@@ -2152,6 +2636,8 @@ export type PatientUncheckedCreateWithoutInsurancePoliciesInput = {
   nationality?: string | null
   language?: string | null
   religion?: string | null
+  registeredByMembershipId?: string | null
+  primaryLocationId?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
@@ -2192,6 +2678,7 @@ export type PatientUpdateWithoutInsurancePoliciesInput = {
   maritalStatus?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   bloodGroup?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   genotype?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumPatientStatusFieldUpdateOperationsInput | $Enums.PatientStatus
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -2213,6 +2700,8 @@ export type PatientUpdateWithoutInsurancePoliciesInput = {
   admissions?: Prisma.AdmissionUpdateManyWithoutPatientNestedInput
   invoices?: Prisma.InvoiceUpdateManyWithoutPatientNestedInput
   payments?: Prisma.PaymentUpdateManyWithoutPatientNestedInput
+  registeredByMembership?: Prisma.MembershipUpdateOneWithoutPatientsNestedInput
+  primaryLocation?: Prisma.LocationUpdateOneWithoutPatientsNestedInput
 }
 
 export type PatientUncheckedUpdateWithoutInsurancePoliciesInput = {
@@ -2228,6 +2717,7 @@ export type PatientUncheckedUpdateWithoutInsurancePoliciesInput = {
   maritalStatus?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   bloodGroup?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   genotype?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumPatientStatusFieldUpdateOperationsInput | $Enums.PatientStatus
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -2238,6 +2728,8 @@ export type PatientUncheckedUpdateWithoutInsurancePoliciesInput = {
   nationality?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   language?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   religion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  registeredByMembershipId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  primaryLocationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -2262,6 +2754,7 @@ export type PatientCreateWithoutTenantInput = {
   maritalStatus?: string | null
   bloodGroup?: string | null
   genotype?: string | null
+  status?: $Enums.PatientStatus
   email?: string | null
   phone?: string | null
   address?: string | null
@@ -2283,6 +2776,8 @@ export type PatientCreateWithoutTenantInput = {
   admissions?: Prisma.AdmissionCreateNestedManyWithoutPatientInput
   invoices?: Prisma.InvoiceCreateNestedManyWithoutPatientInput
   payments?: Prisma.PaymentCreateNestedManyWithoutPatientInput
+  registeredByMembership?: Prisma.MembershipCreateNestedOneWithoutPatientsInput
+  primaryLocation?: Prisma.LocationCreateNestedOneWithoutPatientsInput
 }
 
 export type PatientUncheckedCreateWithoutTenantInput = {
@@ -2297,6 +2792,7 @@ export type PatientUncheckedCreateWithoutTenantInput = {
   maritalStatus?: string | null
   bloodGroup?: string | null
   genotype?: string | null
+  status?: $Enums.PatientStatus
   email?: string | null
   phone?: string | null
   address?: string | null
@@ -2307,6 +2803,8 @@ export type PatientUncheckedCreateWithoutTenantInput = {
   nationality?: string | null
   language?: string | null
   religion?: string | null
+  registeredByMembershipId?: string | null
+  primaryLocationId?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
@@ -2346,35 +2844,276 @@ export type PatientUpdateManyWithWhereWithoutTenantInput = {
   data: Prisma.XOR<Prisma.PatientUpdateManyMutationInput, Prisma.PatientUncheckedUpdateManyWithoutTenantInput>
 }
 
-export type PatientScalarWhereInput = {
-  AND?: Prisma.PatientScalarWhereInput | Prisma.PatientScalarWhereInput[]
-  OR?: Prisma.PatientScalarWhereInput[]
-  NOT?: Prisma.PatientScalarWhereInput | Prisma.PatientScalarWhereInput[]
-  id?: Prisma.StringFilter<"Patient"> | string
-  tenantId?: Prisma.StringFilter<"Patient"> | string
-  medicalRecordNo?: Prisma.StringFilter<"Patient"> | string
-  firstName?: Prisma.StringFilter<"Patient"> | string
-  lastName?: Prisma.StringFilter<"Patient"> | string
-  otherNames?: Prisma.StringNullableFilter<"Patient"> | string | null
-  dateOfBirth?: Prisma.DateTimeNullableFilter<"Patient"> | Date | string | null
-  sex?: Prisma.EnumSexFilter<"Patient"> | $Enums.Sex
-  gender?: Prisma.EnumGenderFilter<"Patient"> | $Enums.Gender
-  maritalStatus?: Prisma.StringNullableFilter<"Patient"> | string | null
-  bloodGroup?: Prisma.StringNullableFilter<"Patient"> | string | null
-  genotype?: Prisma.StringNullableFilter<"Patient"> | string | null
-  email?: Prisma.StringNullableFilter<"Patient"> | string | null
-  phone?: Prisma.StringNullableFilter<"Patient"> | string | null
-  address?: Prisma.StringNullableFilter<"Patient"> | string | null
-  country?: Prisma.StringNullableFilter<"Patient"> | string | null
-  stateProvince?: Prisma.StringNullableFilter<"Patient"> | string | null
-  city?: Prisma.StringNullableFilter<"Patient"> | string | null
-  postalCode?: Prisma.StringNullableFilter<"Patient"> | string | null
-  nationality?: Prisma.StringNullableFilter<"Patient"> | string | null
-  language?: Prisma.StringNullableFilter<"Patient"> | string | null
-  religion?: Prisma.StringNullableFilter<"Patient"> | string | null
-  createdAt?: Prisma.DateTimeFilter<"Patient"> | Date | string
-  updatedAt?: Prisma.DateTimeFilter<"Patient"> | Date | string
-  deletedAt?: Prisma.DateTimeNullableFilter<"Patient"> | Date | string | null
+export type PatientCreateManyRegisteredByMembershipInput = {
+  id?: string
+  tenantId: string
+  medicalRecordNo: string
+  firstName: string
+  lastName: string
+  otherNames?: string | null
+  dateOfBirth?: Date | string | null
+  sex?: $Enums.Sex
+  gender?: $Enums.Gender
+  maritalStatus?: string | null
+  bloodGroup?: string | null
+  genotype?: string | null
+  status?: $Enums.PatientStatus
+  email?: string | null
+  phone?: string | null
+  address?: string | null
+  country?: string | null
+  stateProvince?: string | null
+  city?: string | null
+  postalCode?: string | null
+  nationality?: string | null
+  language?: string | null
+  religion?: string | null
+  primaryLocationId?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  deletedAt?: Date | string | null
+}
+
+export type PatientUpdateWithoutRegisteredByMembershipInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  medicalRecordNo?: Prisma.StringFieldUpdateOperationsInput | string
+  firstName?: Prisma.StringFieldUpdateOperationsInput | string
+  lastName?: Prisma.StringFieldUpdateOperationsInput | string
+  otherNames?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  dateOfBirth?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  sex?: Prisma.EnumSexFieldUpdateOperationsInput | $Enums.Sex
+  gender?: Prisma.EnumGenderFieldUpdateOperationsInput | $Enums.Gender
+  maritalStatus?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bloodGroup?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  genotype?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumPatientStatusFieldUpdateOperationsInput | $Enums.PatientStatus
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  country?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  stateProvince?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  postalCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  nationality?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  language?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  religion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  tenant?: Prisma.TenantUpdateOneRequiredWithoutPatientsNestedInput
+  emergencyContacts?: Prisma.EmergencyContactUpdateManyWithoutPatientNestedInput
+  insurancePolicies?: Prisma.InsurancePolicyUpdateManyWithoutPatientNestedInput
+  allergies?: Prisma.AllergyUpdateManyWithoutPatientNestedInput
+  appointments?: Prisma.AppointmentUpdateManyWithoutPatientNestedInput
+  encounters?: Prisma.EncounterUpdateManyWithoutPatientNestedInput
+  admissions?: Prisma.AdmissionUpdateManyWithoutPatientNestedInput
+  invoices?: Prisma.InvoiceUpdateManyWithoutPatientNestedInput
+  payments?: Prisma.PaymentUpdateManyWithoutPatientNestedInput
+  primaryLocation?: Prisma.LocationUpdateOneWithoutPatientsNestedInput
+}
+
+export type PatientUncheckedUpdateWithoutRegisteredByMembershipInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  tenantId?: Prisma.StringFieldUpdateOperationsInput | string
+  medicalRecordNo?: Prisma.StringFieldUpdateOperationsInput | string
+  firstName?: Prisma.StringFieldUpdateOperationsInput | string
+  lastName?: Prisma.StringFieldUpdateOperationsInput | string
+  otherNames?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  dateOfBirth?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  sex?: Prisma.EnumSexFieldUpdateOperationsInput | $Enums.Sex
+  gender?: Prisma.EnumGenderFieldUpdateOperationsInput | $Enums.Gender
+  maritalStatus?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bloodGroup?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  genotype?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumPatientStatusFieldUpdateOperationsInput | $Enums.PatientStatus
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  country?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  stateProvince?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  postalCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  nationality?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  language?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  religion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  primaryLocationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  emergencyContacts?: Prisma.EmergencyContactUncheckedUpdateManyWithoutPatientNestedInput
+  insurancePolicies?: Prisma.InsurancePolicyUncheckedUpdateManyWithoutPatientNestedInput
+  allergies?: Prisma.AllergyUncheckedUpdateManyWithoutPatientNestedInput
+  appointments?: Prisma.AppointmentUncheckedUpdateManyWithoutPatientNestedInput
+  encounters?: Prisma.EncounterUncheckedUpdateManyWithoutPatientNestedInput
+  admissions?: Prisma.AdmissionUncheckedUpdateManyWithoutPatientNestedInput
+  invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutPatientNestedInput
+  payments?: Prisma.PaymentUncheckedUpdateManyWithoutPatientNestedInput
+}
+
+export type PatientUncheckedUpdateManyWithoutRegisteredByMembershipInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  tenantId?: Prisma.StringFieldUpdateOperationsInput | string
+  medicalRecordNo?: Prisma.StringFieldUpdateOperationsInput | string
+  firstName?: Prisma.StringFieldUpdateOperationsInput | string
+  lastName?: Prisma.StringFieldUpdateOperationsInput | string
+  otherNames?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  dateOfBirth?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  sex?: Prisma.EnumSexFieldUpdateOperationsInput | $Enums.Sex
+  gender?: Prisma.EnumGenderFieldUpdateOperationsInput | $Enums.Gender
+  maritalStatus?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bloodGroup?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  genotype?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumPatientStatusFieldUpdateOperationsInput | $Enums.PatientStatus
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  country?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  stateProvince?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  postalCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  nationality?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  language?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  religion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  primaryLocationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+}
+
+export type PatientCreateManyPrimaryLocationInput = {
+  id?: string
+  tenantId: string
+  medicalRecordNo: string
+  firstName: string
+  lastName: string
+  otherNames?: string | null
+  dateOfBirth?: Date | string | null
+  sex?: $Enums.Sex
+  gender?: $Enums.Gender
+  maritalStatus?: string | null
+  bloodGroup?: string | null
+  genotype?: string | null
+  status?: $Enums.PatientStatus
+  email?: string | null
+  phone?: string | null
+  address?: string | null
+  country?: string | null
+  stateProvince?: string | null
+  city?: string | null
+  postalCode?: string | null
+  nationality?: string | null
+  language?: string | null
+  religion?: string | null
+  registeredByMembershipId?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  deletedAt?: Date | string | null
+}
+
+export type PatientUpdateWithoutPrimaryLocationInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  medicalRecordNo?: Prisma.StringFieldUpdateOperationsInput | string
+  firstName?: Prisma.StringFieldUpdateOperationsInput | string
+  lastName?: Prisma.StringFieldUpdateOperationsInput | string
+  otherNames?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  dateOfBirth?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  sex?: Prisma.EnumSexFieldUpdateOperationsInput | $Enums.Sex
+  gender?: Prisma.EnumGenderFieldUpdateOperationsInput | $Enums.Gender
+  maritalStatus?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bloodGroup?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  genotype?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumPatientStatusFieldUpdateOperationsInput | $Enums.PatientStatus
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  country?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  stateProvince?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  postalCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  nationality?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  language?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  religion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  tenant?: Prisma.TenantUpdateOneRequiredWithoutPatientsNestedInput
+  emergencyContacts?: Prisma.EmergencyContactUpdateManyWithoutPatientNestedInput
+  insurancePolicies?: Prisma.InsurancePolicyUpdateManyWithoutPatientNestedInput
+  allergies?: Prisma.AllergyUpdateManyWithoutPatientNestedInput
+  appointments?: Prisma.AppointmentUpdateManyWithoutPatientNestedInput
+  encounters?: Prisma.EncounterUpdateManyWithoutPatientNestedInput
+  admissions?: Prisma.AdmissionUpdateManyWithoutPatientNestedInput
+  invoices?: Prisma.InvoiceUpdateManyWithoutPatientNestedInput
+  payments?: Prisma.PaymentUpdateManyWithoutPatientNestedInput
+  registeredByMembership?: Prisma.MembershipUpdateOneWithoutPatientsNestedInput
+}
+
+export type PatientUncheckedUpdateWithoutPrimaryLocationInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  tenantId?: Prisma.StringFieldUpdateOperationsInput | string
+  medicalRecordNo?: Prisma.StringFieldUpdateOperationsInput | string
+  firstName?: Prisma.StringFieldUpdateOperationsInput | string
+  lastName?: Prisma.StringFieldUpdateOperationsInput | string
+  otherNames?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  dateOfBirth?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  sex?: Prisma.EnumSexFieldUpdateOperationsInput | $Enums.Sex
+  gender?: Prisma.EnumGenderFieldUpdateOperationsInput | $Enums.Gender
+  maritalStatus?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bloodGroup?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  genotype?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumPatientStatusFieldUpdateOperationsInput | $Enums.PatientStatus
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  country?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  stateProvince?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  postalCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  nationality?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  language?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  religion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  registeredByMembershipId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  emergencyContacts?: Prisma.EmergencyContactUncheckedUpdateManyWithoutPatientNestedInput
+  insurancePolicies?: Prisma.InsurancePolicyUncheckedUpdateManyWithoutPatientNestedInput
+  allergies?: Prisma.AllergyUncheckedUpdateManyWithoutPatientNestedInput
+  appointments?: Prisma.AppointmentUncheckedUpdateManyWithoutPatientNestedInput
+  encounters?: Prisma.EncounterUncheckedUpdateManyWithoutPatientNestedInput
+  admissions?: Prisma.AdmissionUncheckedUpdateManyWithoutPatientNestedInput
+  invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutPatientNestedInput
+  payments?: Prisma.PaymentUncheckedUpdateManyWithoutPatientNestedInput
+}
+
+export type PatientUncheckedUpdateManyWithoutPrimaryLocationInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  tenantId?: Prisma.StringFieldUpdateOperationsInput | string
+  medicalRecordNo?: Prisma.StringFieldUpdateOperationsInput | string
+  firstName?: Prisma.StringFieldUpdateOperationsInput | string
+  lastName?: Prisma.StringFieldUpdateOperationsInput | string
+  otherNames?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  dateOfBirth?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  sex?: Prisma.EnumSexFieldUpdateOperationsInput | $Enums.Sex
+  gender?: Prisma.EnumGenderFieldUpdateOperationsInput | $Enums.Gender
+  maritalStatus?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bloodGroup?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  genotype?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumPatientStatusFieldUpdateOperationsInput | $Enums.PatientStatus
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  country?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  stateProvince?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  postalCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  nationality?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  language?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  religion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  registeredByMembershipId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
 
 export type PatientCreateManyTenantInput = {
@@ -2389,6 +3128,7 @@ export type PatientCreateManyTenantInput = {
   maritalStatus?: string | null
   bloodGroup?: string | null
   genotype?: string | null
+  status?: $Enums.PatientStatus
   email?: string | null
   phone?: string | null
   address?: string | null
@@ -2399,6 +3139,8 @@ export type PatientCreateManyTenantInput = {
   nationality?: string | null
   language?: string | null
   religion?: string | null
+  registeredByMembershipId?: string | null
+  primaryLocationId?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
@@ -2416,6 +3158,7 @@ export type PatientUpdateWithoutTenantInput = {
   maritalStatus?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   bloodGroup?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   genotype?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumPatientStatusFieldUpdateOperationsInput | $Enums.PatientStatus
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -2437,6 +3180,8 @@ export type PatientUpdateWithoutTenantInput = {
   admissions?: Prisma.AdmissionUpdateManyWithoutPatientNestedInput
   invoices?: Prisma.InvoiceUpdateManyWithoutPatientNestedInput
   payments?: Prisma.PaymentUpdateManyWithoutPatientNestedInput
+  registeredByMembership?: Prisma.MembershipUpdateOneWithoutPatientsNestedInput
+  primaryLocation?: Prisma.LocationUpdateOneWithoutPatientsNestedInput
 }
 
 export type PatientUncheckedUpdateWithoutTenantInput = {
@@ -2451,6 +3196,7 @@ export type PatientUncheckedUpdateWithoutTenantInput = {
   maritalStatus?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   bloodGroup?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   genotype?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumPatientStatusFieldUpdateOperationsInput | $Enums.PatientStatus
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -2461,6 +3207,8 @@ export type PatientUncheckedUpdateWithoutTenantInput = {
   nationality?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   language?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   religion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  registeredByMembershipId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  primaryLocationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -2486,6 +3234,7 @@ export type PatientUncheckedUpdateManyWithoutTenantInput = {
   maritalStatus?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   bloodGroup?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   genotype?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumPatientStatusFieldUpdateOperationsInput | $Enums.PatientStatus
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -2496,6 +3245,8 @@ export type PatientUncheckedUpdateManyWithoutTenantInput = {
   nationality?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   language?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   religion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  registeredByMembershipId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  primaryLocationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -2608,6 +3359,7 @@ export type PatientSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   maritalStatus?: boolean
   bloodGroup?: boolean
   genotype?: boolean
+  status?: boolean
   email?: boolean
   phone?: boolean
   address?: boolean
@@ -2618,6 +3370,8 @@ export type PatientSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   nationality?: boolean
   language?: boolean
   religion?: boolean
+  registeredByMembershipId?: boolean
+  primaryLocationId?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   deletedAt?: boolean
@@ -2630,6 +3384,8 @@ export type PatientSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   admissions?: boolean | Prisma.Patient$admissionsArgs<ExtArgs>
   invoices?: boolean | Prisma.Patient$invoicesArgs<ExtArgs>
   payments?: boolean | Prisma.Patient$paymentsArgs<ExtArgs>
+  registeredByMembership?: boolean | Prisma.Patient$registeredByMembershipArgs<ExtArgs>
+  primaryLocation?: boolean | Prisma.Patient$primaryLocationArgs<ExtArgs>
   _count?: boolean | Prisma.PatientCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["patient"]>
 
@@ -2648,6 +3404,7 @@ export type PatientSelectScalar = {
   maritalStatus?: boolean
   bloodGroup?: boolean
   genotype?: boolean
+  status?: boolean
   email?: boolean
   phone?: boolean
   address?: boolean
@@ -2658,12 +3415,14 @@ export type PatientSelectScalar = {
   nationality?: boolean
   language?: boolean
   religion?: boolean
+  registeredByMembershipId?: boolean
+  primaryLocationId?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   deletedAt?: boolean
 }
 
-export type PatientOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "tenantId" | "medicalRecordNo" | "firstName" | "lastName" | "otherNames" | "dateOfBirth" | "sex" | "gender" | "maritalStatus" | "bloodGroup" | "genotype" | "email" | "phone" | "address" | "country" | "stateProvince" | "city" | "postalCode" | "nationality" | "language" | "religion" | "createdAt" | "updatedAt" | "deletedAt", ExtArgs["result"]["patient"]>
+export type PatientOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "tenantId" | "medicalRecordNo" | "firstName" | "lastName" | "otherNames" | "dateOfBirth" | "sex" | "gender" | "maritalStatus" | "bloodGroup" | "genotype" | "status" | "email" | "phone" | "address" | "country" | "stateProvince" | "city" | "postalCode" | "nationality" | "language" | "religion" | "registeredByMembershipId" | "primaryLocationId" | "createdAt" | "updatedAt" | "deletedAt", ExtArgs["result"]["patient"]>
 export type PatientInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   tenant?: boolean | Prisma.TenantDefaultArgs<ExtArgs>
   emergencyContacts?: boolean | Prisma.Patient$emergencyContactsArgs<ExtArgs>
@@ -2674,6 +3433,8 @@ export type PatientInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs
   admissions?: boolean | Prisma.Patient$admissionsArgs<ExtArgs>
   invoices?: boolean | Prisma.Patient$invoicesArgs<ExtArgs>
   payments?: boolean | Prisma.Patient$paymentsArgs<ExtArgs>
+  registeredByMembership?: boolean | Prisma.Patient$registeredByMembershipArgs<ExtArgs>
+  primaryLocation?: boolean | Prisma.Patient$primaryLocationArgs<ExtArgs>
   _count?: boolean | Prisma.PatientCountOutputTypeDefaultArgs<ExtArgs>
 }
 
@@ -2689,6 +3450,8 @@ export type $PatientPayload<ExtArgs extends runtime.Types.Extensions.InternalArg
     admissions: Prisma.$AdmissionPayload<ExtArgs>[]
     invoices: Prisma.$InvoicePayload<ExtArgs>[]
     payments: Prisma.$PaymentPayload<ExtArgs>[]
+    registeredByMembership: Prisma.$MembershipPayload<ExtArgs> | null
+    primaryLocation: Prisma.$LocationPayload<ExtArgs> | null
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -2703,6 +3466,7 @@ export type $PatientPayload<ExtArgs extends runtime.Types.Extensions.InternalArg
     maritalStatus: string | null
     bloodGroup: string | null
     genotype: string | null
+    status: $Enums.PatientStatus
     email: string | null
     phone: string | null
     address: string | null
@@ -2713,6 +3477,8 @@ export type $PatientPayload<ExtArgs extends runtime.Types.Extensions.InternalArg
     nationality: string | null
     language: string | null
     religion: string | null
+    registeredByMembershipId: string | null
+    primaryLocationId: string | null
     createdAt: Date
     updatedAt: Date
     deletedAt: Date | null
@@ -3065,6 +3831,8 @@ export interface Prisma__PatientClient<T, Null = never, ExtArgs extends runtime.
   admissions<T extends Prisma.Patient$admissionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Patient$admissionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AdmissionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   invoices<T extends Prisma.Patient$invoicesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Patient$invoicesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$InvoicePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   payments<T extends Prisma.Patient$paymentsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Patient$paymentsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PaymentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  registeredByMembership<T extends Prisma.Patient$registeredByMembershipArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Patient$registeredByMembershipArgs<ExtArgs>>): Prisma.Prisma__MembershipClient<runtime.Types.Result.GetResult<Prisma.$MembershipPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  primaryLocation<T extends Prisma.Patient$primaryLocationArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Patient$primaryLocationArgs<ExtArgs>>): Prisma.Prisma__LocationClient<runtime.Types.Result.GetResult<Prisma.$LocationPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -3106,6 +3874,7 @@ export interface PatientFieldRefs {
   readonly maritalStatus: Prisma.FieldRef<"Patient", 'String'>
   readonly bloodGroup: Prisma.FieldRef<"Patient", 'String'>
   readonly genotype: Prisma.FieldRef<"Patient", 'String'>
+  readonly status: Prisma.FieldRef<"Patient", 'PatientStatus'>
   readonly email: Prisma.FieldRef<"Patient", 'String'>
   readonly phone: Prisma.FieldRef<"Patient", 'String'>
   readonly address: Prisma.FieldRef<"Patient", 'String'>
@@ -3116,6 +3885,8 @@ export interface PatientFieldRefs {
   readonly nationality: Prisma.FieldRef<"Patient", 'String'>
   readonly language: Prisma.FieldRef<"Patient", 'String'>
   readonly religion: Prisma.FieldRef<"Patient", 'String'>
+  readonly registeredByMembershipId: Prisma.FieldRef<"Patient", 'String'>
+  readonly primaryLocationId: Prisma.FieldRef<"Patient", 'String'>
   readonly createdAt: Prisma.FieldRef<"Patient", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"Patient", 'DateTime'>
   readonly deletedAt: Prisma.FieldRef<"Patient", 'DateTime'>
@@ -3656,6 +4427,44 @@ export type Patient$paymentsArgs<ExtArgs extends runtime.Types.Extensions.Intern
   take?: number
   skip?: number
   distinct?: Prisma.PaymentScalarFieldEnum | Prisma.PaymentScalarFieldEnum[]
+}
+
+/**
+ * Patient.registeredByMembership
+ */
+export type Patient$registeredByMembershipArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Membership
+   */
+  select?: Prisma.MembershipSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Membership
+   */
+  omit?: Prisma.MembershipOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.MembershipInclude<ExtArgs> | null
+  where?: Prisma.MembershipWhereInput
+}
+
+/**
+ * Patient.primaryLocation
+ */
+export type Patient$primaryLocationArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Location
+   */
+  select?: Prisma.LocationSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Location
+   */
+  omit?: Prisma.LocationOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.LocationInclude<ExtArgs> | null
+  where?: Prisma.LocationWhereInput
 }
 
 /**

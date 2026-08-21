@@ -1,9 +1,20 @@
-import { Patient } from './patient.entity';
+import { Prisma } from "../../../generated/prisma/client";
+import { PaginatedResult } from "../../../shared/pagination";
+import { Patient, PatientProps } from "./patient.entity";
 
-// Application code depends on this interface only — never on Prisma directly.
-// This is what makes the use-cases testable with an in-memory fake.
 export interface PatientRepository {
-  findById(id: string): Promise<Patient | null>;
-  findByMedicalRecordNo(medicalRecordNo: string): Promise<Patient | null>;
-  save(patient: Patient): Promise<void>;
+  save(patient: Patient): Promise<Patient>;
+  findById(id: string, tenantId: string): Promise<Patient | null>;
+  findByMedicalRecordNo(mrn: string, tenantId: string): Promise<Patient | null>;
+  getPaginatedTenantPatients(
+    page: number,
+    limit: number,
+    where: Prisma.PatientWhereInput,
+    select: Prisma.PatientSelect,
+  ): Promise<PaginatedResult<Patient[] | []>>;
+  getTenantPatients(
+    where: Prisma.PatientWhereInput,
+    select: Prisma.PatientSelect,
+  ): Promise<PatientProps[] | []>;
+  findByEmail(email: string, tenantId: string): Promise<Patient | null>;
 }

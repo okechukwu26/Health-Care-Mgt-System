@@ -19,8 +19,10 @@ export class GetStaffProfileUsecase {
     locationId?: string;
     departmentId?: string;
   }) {
-    let where: Prisma.StaffProfileWhereInput = { tenantId: input.tenantId };
-    console.log(input);
+    let where: Prisma.StaffProfileWhereInput = {
+      tenantId: input.tenantId,
+      deletedAt: null,
+    };
 
     if (input.isActive !== undefined) {
       where.isActive = input.isActive === "true";
@@ -31,11 +33,43 @@ export class GetStaffProfileUsecase {
     if (input.departmentId) {
       where.departmentId = input.departmentId;
     }
+    const select: Prisma.StaffProfileSelect = {
+      id: true,
+      department: true,
+      membership: {
+        select: {
+          id: true,
+          type: true,
+          user: {
+            select: {
+              id: true,
+              firstName: true,
+              lastName: true,
+              email: true,
+            },
+          },
+        },
+      },
+      location: true,
+      jobTitle: true,
+      employeeNo: true,
+      employmentType: true,
+      hireDate: true,
+      specialty: true,
+      isActive: true,
+      licenseNumber: true,
+      terminationDate: true,
+    };
 
+    if (!input.page || !input.limit) {
+      return this.staffProfileRepo.getTenantStaff(where, select);
+    }
+    console.log("got here", input);
     return this.staffProfileRepo.getPaginatedTenantStaff(
       input.page,
       input.limit,
       where,
+      select,
     );
   }
 }

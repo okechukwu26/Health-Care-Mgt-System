@@ -1,3 +1,4 @@
+import { isPrimary } from "node:cluster";
 import { z } from "zod";
 
 export const assignStaffSchema = z.object({
@@ -17,13 +18,14 @@ export const endStaffAssignmentSchema = z.object({
 });
 
 export const getAssignmentsQuerySchema = z.object({
-  page: z.coerce.number().int().min(1).default(1),
+  page: z.coerce.number().int().optional(),
 
-  limit: z.coerce.number().int().min(1).max(100).default(20),
+  limit: z.coerce.number().int().optional(),
 
   locationId: z.string().optional(),
 
   departmentId: z.string().optional(),
 
   isActive: z.enum(["true", "false"]).optional(),
+  isPrimary: z.enum(["true", "false"]).optional(),
 });

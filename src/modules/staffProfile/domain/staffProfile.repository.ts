@@ -1,6 +1,6 @@
 import { Prisma } from "../../../generated/prisma/client";
 import { PaginatedResult } from "../../../shared/pagination";
-import { StaffProfile } from "./staffProfile.entity";
+import { StaffProfile, StaffProfileProps } from "./staffProfile.entity";
 
 export interface StaffProfileRepository {
   save(profile: StaffProfile): Promise<StaffProfile>;
@@ -18,7 +18,12 @@ export interface StaffProfileRepository {
     page: number,
     limit: number,
     where: Prisma.StaffProfileWhereInput,
+    select: Prisma.StaffProfileSelect,
   ): Promise<PaginatedResult<StaffProfile[] | []>>;
+  getTenantStaff(
+    where: Prisma.StaffProfileWhereInput,
+    select: Prisma.StaffProfileSelect,
+  ): Promise<StaffProfileProps[] | []>;
   update(
     id: string,
     data: Partial<{

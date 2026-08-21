@@ -637,6 +637,13 @@ export type EnumGenderFilter<$PrismaModel = never> = {
   not?: Prisma.NestedEnumGenderFilter<$PrismaModel> | $Enums.Gender
 }
 
+export type EnumPatientStatusFilter<$PrismaModel = never> = {
+  equals?: $Enums.PatientStatus | Prisma.EnumPatientStatusFieldRefInput<$PrismaModel>
+  in?: $Enums.PatientStatus[]
+  notIn?: $Enums.PatientStatus[]
+  not?: Prisma.NestedEnumPatientStatusFilter<$PrismaModel> | $Enums.PatientStatus
+}
+
 export type EnumSexWithAggregatesFilter<$PrismaModel = never> = {
   equals?: $Enums.Sex | Prisma.EnumSexFieldRefInput<$PrismaModel>
   in?: $Enums.Sex[]
@@ -655,6 +662,16 @@ export type EnumGenderWithAggregatesFilter<$PrismaModel = never> = {
   _count?: Prisma.NestedIntFilter<$PrismaModel>
   _min?: Prisma.NestedEnumGenderFilter<$PrismaModel>
   _max?: Prisma.NestedEnumGenderFilter<$PrismaModel>
+}
+
+export type EnumPatientStatusWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.PatientStatus | Prisma.EnumPatientStatusFieldRefInput<$PrismaModel>
+  in?: $Enums.PatientStatus[]
+  notIn?: $Enums.PatientStatus[]
+  not?: Prisma.NestedEnumPatientStatusWithAggregatesFilter<$PrismaModel> | $Enums.PatientStatus
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumPatientStatusFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumPatientStatusFilter<$PrismaModel>
 }
 
 export type EnumDispenseStatusFilter<$PrismaModel = never> = {
@@ -1412,6 +1429,13 @@ export type NestedEnumGenderFilter<$PrismaModel = never> = {
   not?: Prisma.NestedEnumGenderFilter<$PrismaModel> | $Enums.Gender
 }
 
+export type NestedEnumPatientStatusFilter<$PrismaModel = never> = {
+  equals?: $Enums.PatientStatus | Prisma.EnumPatientStatusFieldRefInput<$PrismaModel>
+  in?: $Enums.PatientStatus[]
+  notIn?: $Enums.PatientStatus[]
+  not?: Prisma.NestedEnumPatientStatusFilter<$PrismaModel> | $Enums.PatientStatus
+}
+
 export type NestedEnumSexWithAggregatesFilter<$PrismaModel = never> = {
   equals?: $Enums.Sex | Prisma.EnumSexFieldRefInput<$PrismaModel>
   in?: $Enums.Sex[]
@@ -1430,6 +1454,16 @@ export type NestedEnumGenderWithAggregatesFilter<$PrismaModel = never> = {
   _count?: Prisma.NestedIntFilter<$PrismaModel>
   _min?: Prisma.NestedEnumGenderFilter<$PrismaModel>
   _max?: Prisma.NestedEnumGenderFilter<$PrismaModel>
+}
+
+export type NestedEnumPatientStatusWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.PatientStatus | Prisma.EnumPatientStatusFieldRefInput<$PrismaModel>
+  in?: $Enums.PatientStatus[]
+  notIn?: $Enums.PatientStatus[]
+  not?: Prisma.NestedEnumPatientStatusWithAggregatesFilter<$PrismaModel> | $Enums.PatientStatus
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumPatientStatusFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumPatientStatusFilter<$PrismaModel>
 }
 
 export type NestedEnumDispenseStatusFilter<$PrismaModel = never> = {

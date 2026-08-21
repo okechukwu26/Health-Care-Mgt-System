@@ -99,7 +99,8 @@ export const ModelName = {
   TenantSetting: 'TenantSetting',
   SubscriptionPlan: 'SubscriptionPlan',
   Subscription: 'Subscription',
-  Tenant: 'Tenant'
+  Tenant: 'Tenant',
+  MrnSequence: 'MrnSequence'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -771,6 +772,7 @@ export const PatientScalarFieldEnum = {
   maritalStatus: 'maritalStatus',
   bloodGroup: 'bloodGroup',
   genotype: 'genotype',
+  status: 'status',
   email: 'email',
   phone: 'phone',
   address: 'address',
@@ -781,6 +783,8 @@ export const PatientScalarFieldEnum = {
   nationality: 'nationality',
   language: 'language',
   religion: 'religion',
+  registeredByMembershipId: 'registeredByMembershipId',
+  primaryLocationId: 'primaryLocationId',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt',
   deletedAt: 'deletedAt'
@@ -1024,6 +1028,15 @@ export const TenantScalarFieldEnum = {
 } as const
 
 export type TenantScalarFieldEnum = (typeof TenantScalarFieldEnum)[keyof typeof TenantScalarFieldEnum]
+
+
+export const MrnSequenceScalarFieldEnum = {
+  tenantId: 'tenantId',
+  lastValue: 'lastValue',
+  updatedAt: 'updatedAt'
+} as const
+
+export type MrnSequenceScalarFieldEnum = (typeof MrnSequenceScalarFieldEnum)[keyof typeof MrnSequenceScalarFieldEnum]
 
 
 export const SortOrder = {
@@ -1546,7 +1559,9 @@ export const PatientOrderByRelevanceFieldEnum = {
   postalCode: 'postalCode',
   nationality: 'nationality',
   language: 'language',
-  religion: 'religion'
+  religion: 'religion',
+  registeredByMembershipId: 'registeredByMembershipId',
+  primaryLocationId: 'primaryLocationId'
 } as const
 
 export type PatientOrderByRelevanceFieldEnum = (typeof PatientOrderByRelevanceFieldEnum)[keyof typeof PatientOrderByRelevanceFieldEnum]
@@ -1716,4 +1731,11 @@ export const TenantOrderByRelevanceFieldEnum = {
 } as const
 
 export type TenantOrderByRelevanceFieldEnum = (typeof TenantOrderByRelevanceFieldEnum)[keyof typeof TenantOrderByRelevanceFieldEnum]
+
+
+export const MrnSequenceOrderByRelevanceFieldEnum = {
+  tenantId: 'tenantId'
+} as const
+
+export type MrnSequenceOrderByRelevanceFieldEnum = (typeof MrnSequenceOrderByRelevanceFieldEnum)[keyof typeof MrnSequenceOrderByRelevanceFieldEnum]
 

@@ -31,7 +31,7 @@ model Location {
   parentLocationId String?
   parentLocation   Location?  @relation("LocationHierarchy", fields: [parentLocationId], references: [id], onDelete: Restrict)
   childLocations   Location[] @relation("LocationHierarchy")
-
+  patients Patient[]
   code          String
   name          String
   type          LocationType

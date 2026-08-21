@@ -219,6 +219,15 @@ export const Gender = {
 export type Gender = (typeof Gender)[keyof typeof Gender]
 
 
+export const PatientStatus = {
+  ACTIVE: 'ACTIVE',
+  INACTIVE: 'INACTIVE',
+  DECEASED: 'DECEASED'
+} as const
+
+export type PatientStatus = (typeof PatientStatus)[keyof typeof PatientStatus]
+
+
 export const DispenseStatus = {
   PENDING: 'PENDING',
   PARTIAL: 'PARTIAL',

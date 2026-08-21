@@ -27,7 +27,7 @@ model Membership {
 
   type   MembershipType   @default(STANDARD)
   status MembershipStatus @default(INVITED)
-
+  patients  Patient[] @relation("PatientRegisteredBy")
   // Where this member is primarily based within the tenant.
   // This is informational / UI convenience. Access scope lives on MembershipRole.
   primaryLocationId   String?

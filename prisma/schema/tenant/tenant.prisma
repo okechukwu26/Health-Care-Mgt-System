@@ -83,11 +83,19 @@ model Tenant {
   auditLogs     AuditLog[]
   notifications Notification[]
   files         FileAttachment[]
-
+ mrnSequences    MrnSequence[]
   createdAt DateTime  @default(now())
   updatedAt DateTime  @updatedAt
   deletedAt DateTime?
 
   @@index([status])
   @@index([slug])
+}
+model MrnSequence {
+  tenantId  String @id
+  lastValue Int    @default(0)
+
+  tenant Tenant @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+
+  updatedAt DateTime @updatedAt
 }

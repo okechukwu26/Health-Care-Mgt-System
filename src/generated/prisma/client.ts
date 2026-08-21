@@ -306,3 +306,8 @@ export type Subscription = Prisma.SubscriptionModel
  * 
  */
 export type Tenant = Prisma.TenantModel
+/**
+ * Model MrnSequence
+ * 
+ */
+export type MrnSequence = Prisma.MrnSequenceModel

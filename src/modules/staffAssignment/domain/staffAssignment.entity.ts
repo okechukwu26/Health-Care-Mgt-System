@@ -3,6 +3,11 @@ import {
   AssignmentAlreadyEndedError,
   InvalidAssignmentDateRangeError,
 } from "./staffAssignment.errors";
+import { LocationProps } from "../../location/domain/location.entity";
+import { departmentProps } from "../../department/domain/department.entity";
+
+import { MembershipProps } from "../../member/domain/membership.entity";
+import { StaffProfileProps } from "../../staffProfile/domain/staffProfile.entity";
 
 export interface StaffAssignmentProps {
   id: string;
@@ -17,6 +22,10 @@ export interface StaffAssignmentProps {
   createdAt: Date;
   updatedAt: Date;
   deletedAt: Date | null;
+  location: LocationProps | null;
+  department: departmentProps | null;
+  membership: MembershipProps | null;
+  staffProfile: StaffProfileProps | null;
 }
 
 export class StaffAssignment {
@@ -44,6 +53,10 @@ export class StaffAssignment {
       createdAt: now,
       updatedAt: now,
       deletedAt: null,
+      location: null,
+      department: null,
+      membership: null,
+      staffProfile: null,
     });
   }
 
@@ -77,6 +90,18 @@ export class StaffAssignment {
   }
   get endDate(): Date | null {
     return this.props.endDate;
+  }
+  get location(): LocationProps | null {
+    return this.props.location;
+  }
+  get department(): departmentProps | null {
+    return this.props.department;
+  }
+  get membership(): MembershipProps | null {
+    return this.props.membership;
+  }
+  get staffProfile(): StaffProfileProps | null {
+    return this.props.staffProfile;
   }
 
   makePrimary(): void {

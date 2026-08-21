@@ -75,13 +75,26 @@ export class PrismaStaffAssignmentRepository implements StaffAssignmentRepositor
     page: number,
     limit: number,
     where: Prisma.StaffAssignmentWhereInput,
+    select: Prisma.StaffAssignmentSelect,
   ): Promise<PaginatedResult<StaffAssignment[] | []>> {
     return paginate("staffAssignment", {
       page,
       limit,
       where: { ...where, deletedAt: null },
+      select,
       orderBy: { startDate: "desc" },
     });
+  }
+  async getTenantAssignments(
+    where: Prisma.StaffAssignmentWhereInput,
+    select: Prisma.StaffAssignmentSelect,
+  ) {
+    const row = await db().staffAssignment.findMany({
+      where,
+      select,
+    });
+
+    return row.length ? row.map((item) => this.toDomain(item).toProps()) : [];
   }
 
   async unsetPrimaryForStaff(
@@ -114,6 +127,10 @@ export class PrismaStaffAssignmentRepository implements StaffAssignmentRepositor
       createdAt: row.createdAt,
       updatedAt: row.updatedAt,
       deletedAt: row.deletedAt,
+      location: row.location,
+      department: row.department,
+      membership: row.membership,
+      staffProfile: row.staffProfile,
     };
     return StaffAssignment.reconstitute(props);
   }

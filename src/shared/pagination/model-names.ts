@@ -13,7 +13,8 @@ export type ModelName =
   | "location"
   | "department"
   | "staffProfile"
-  | "staffAssignment";
+  | "staffAssignment"
+  | "patient";
 
 export type IncludeArgs =
   | Prisma.TenantInclude
@@ -28,7 +29,8 @@ export type IncludeArgs =
   | Prisma.LocationInclude
   | Prisma.DepartmentInclude
   | Prisma.StaffProfileInclude
-  | Prisma.StaffAssignmentInclude;
+  | Prisma.StaffAssignmentInclude
+  | Prisma.PatientInclude;
 export type SelectArgs =
   | Prisma.TenantSelect
   | Prisma.MembershipSelect
@@ -42,7 +44,8 @@ export type SelectArgs =
   | Prisma.LocationSelect
   | Prisma.DepartmentSelect
   | Prisma.StaffProfileSelect
-  | Prisma.StaffAssignmentSelect;
+  | Prisma.StaffAssignmentSelect
+  | Prisma.PatientSelect;
 export type WhereInputArgs =
   | Prisma.TenantWhereInput
   | Prisma.MembershipWhereInput
@@ -56,4 +59,5 @@ export type WhereInputArgs =
   | Prisma.LocationWhereInput
   | Prisma.DepartmentWhereInput
   | Prisma.StaffProfileWhereInput
-  | Prisma.StaffAssignmentWhereInput;
+  | Prisma.StaffAssignmentWhereInput
+  | Prisma.PatientWhereInput;

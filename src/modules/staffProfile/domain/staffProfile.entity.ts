@@ -1,5 +1,8 @@
 import { v7 as uuidv7 } from "uuid";
 import { StaffProfileInactiveError } from "./staffProfile.errors";
+import { LocationProps } from "../../location/domain/location.entity";
+import { departmentProps } from "../../department/domain/department.entity";
+import { MembershipProps } from "../../member/domain/membership.entity";
 
 export interface StaffProfileProps {
   id: string;
@@ -18,6 +21,9 @@ export interface StaffProfileProps {
   createdAt: Date;
   updatedAt: Date;
   deletedAt: Date | null;
+  location: LocationProps | null;
+  department: departmentProps | null;
+  membership: MembershipProps | null;
 }
 
 export class StaffProfile {
@@ -54,6 +60,9 @@ export class StaffProfile {
       createdAt: now,
       updatedAt: now,
       deletedAt: null,
+      location: null,
+      department: null,
+      membership: null,
     });
   }
 
@@ -102,6 +111,15 @@ export class StaffProfile {
   }
   get deletedAt(): Date | null {
     return this.props.deletedAt;
+  }
+  get location(): LocationProps | null {
+    return this.props.location;
+  }
+  get department(): departmentProps | null {
+    return this.props.department;
+  }
+  get membership(): MembershipProps | null {
+    return this.props.membership;
   }
 
   assertActive(): void {

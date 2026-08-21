@@ -17,6 +17,7 @@ export class UpdateStaffProfileUsecase {
     },
   ) {
     const profile = await this.staffProfileRepo.findById(id, tenantId);
+    console.log(profile);
     if (!profile) throw new StaffProfileNotFoundError();
 
     profile.updateDetails(input);

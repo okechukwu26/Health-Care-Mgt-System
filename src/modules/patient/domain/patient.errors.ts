@@ -1,24 +1,20 @@
-import { DomainError } from '../../../shared/kernel/domainError';
-
-export class InvalidPatientDataError extends DomainError {
-  readonly statusCode = 400;
-  readonly code = 'INVALID_PATIENT_DATA';
-}
-
-export class DuplicateMedicalRecordNoError extends DomainError {
-  readonly statusCode = 409;
-  readonly code = 'DUPLICATE_MEDICAL_RECORD_NO';
-
-  constructor(medicalRecordNo: string) {
-    super(`A patient with medical record number "${medicalRecordNo}" already exists`);
+export class PatientNotFoundError extends Error {
+  constructor() {
+    super("patient not found");
+    this.name = "PatientNotFoundError";
   }
 }
 
-export class PatientNotFoundError extends DomainError {
-  readonly statusCode = 404;
-  readonly code = 'PATIENT_NOT_FOUND';
+export class DuplicateMrnError extends Error {
+  constructor() {
+    super("a patient with this MRN already exists for this tenant");
+    this.name = "DuplicateMrnError";
+  }
+}
 
-  constructor(id: string) {
-    super(`Patient "${id}" not found`);
+export class PatientAlreadyDeceasedError extends Error {
+  constructor() {
+    super("patient is already marked as deceased");
+    this.name = "PatientAlreadyDeceasedError";
   }
 }

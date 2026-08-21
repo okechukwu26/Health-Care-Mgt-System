@@ -129,6 +129,11 @@ router.post(
  *           type: string
  *           format: uuid
  *       - in: query
+ *         name: isPrimary
+ *         schema:
+ *           type: string
+ *           enum: ["true",  "false"]
+ *       - in: query
  *         name: isActive
  *         schema:
  *           type: string
@@ -144,14 +149,21 @@ router.post(
 router.get(
   "/",
   validatePermission(PermissionCode.OrgStaffManage),
-  validate({ query: getAssignmentsQuerySchema }),
+
   async (req: Request, res: Response, next: NextFunction) => {
     try {
       const parsed = getAssignmentsQuerySchema.parse(req.query);
       const { tenantId } = req.auth as AuthContext;
+      const { page, limit, departmentId, locationId, isActive, isPrimary } =
+        parsed;
 
       const data = await getStaffAssignmentsUsecase.getAllTenantAssignments({
-        ...req.body,
+        page: Number(page),
+        limit: Number(limit),
+        locationId: locationId!,
+        departmentId: departmentId!,
+        isActive: isActive!,
+        isPrimary: isPrimary!,
         tenantId,
       });
       successHandler(res, {
@@ -268,6 +280,192 @@ router.patch(
         data,
         message: "staff assignment ended successfully",
         statusCode: 200,
+      });
+    } catch (error) {
+      next(error);
+    }
+  },
+);
+/**
+ * @openapi
+ * /api/v1/staff-assignment/make/primary/{staffAssignmentId}:
+ *   patch:
+ *     tags:
+ *       - Staff Assignment
+ *     summary: Mark a staff assignment as primary
+ *     description: >
+ *       Sets the given staff assignment as the primary assignment for its
+ *       staff profile. Any other active primary assignment for the same
+ *       staff profile is unset in the same operation.
+ *     operationId: makeAssignmentPrimary
+ *     security:
+ *       - bearerAuth: []
+ *     parameters:
+ *       - in: path
+ *         name: staffAssignmentId
+ *         required: true
+ *         schema:
+ *           type: string
+ *           format: uuid
+ *         description: ID of the staff assignment to mark as primary.
+ *     responses:
+ *       "201":
+ *         description: Assignment marked as primary successfully
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: object
+ *               properties:
+ *                 message:
+ *                   type: string
+ *                   example: operation successful
+ *                 data:
+ *                   type: object
+ *                   properties:
+ *                     id:
+ *                       type: string
+ *                       format: uuid
+ *                     tenantId:
+ *                       type: string
+ *                       format: uuid
+ *                     staffProfileId:
+ *                       type: string
+ *                       format: uuid
+ *                     locationId:
+ *                       type: string
+ *                       format: uuid
+ *                     departmentId:
+ *                       type: string
+ *                       format: uuid
+ *                       nullable: true
+ *                     isPrimary:
+ *                       type: boolean
+ *                       example: true
+ *                     isActive:
+ *                       type: boolean
+ *                       example: true
+ *                     startDate:
+ *                       type: string
+ *                       format: date-time
+ *                     endDate:
+ *                       type: string
+ *                       format: date-time
+ *                       nullable: true
+ *       "401":
+ *         description: Unauthorized
+ *       "404":
+ *         description: Staff assignment not found
+ */
+router.patch(
+  "/make/primary/:staffAssignmentId",
+  async (req: Request, res: Response, next: NextFunction) => {
+    try {
+      const { staffAssignmentId } = req.params as unknown as {
+        staffAssignmentId: string;
+      };
+      const { tenantId } = req.auth as AuthContext;
+
+      const data = await assignStaffUsecase.makePrimary(
+        staffAssignmentId,
+        tenantId,
+      );
+      successHandler(res, {
+        data,
+        statusCode: 201,
+        message: "operation successful",
+      });
+    } catch (error) {
+      next(error);
+    }
+  },
+);
+
+/**
+ * @openapi
+ * /api/v1/staff-assignment/make/secondary/{staffAssignmentId}:
+ *   patch:
+ *     tags:
+ *       - Staff Assignment
+ *     summary: Mark a staff assignment as secondary
+ *     description: >
+ *       Unsets the primary flag on the given staff assignment, demoting it
+ *       to a secondary assignment for its staff profile.
+ *     operationId: makeAssignmentSecondary
+ *     security:
+ *       - bearerAuth: []
+ *     parameters:
+ *       - in: path
+ *         name: staffAssignmentId
+ *         required: true
+ *         schema:
+ *           type: string
+ *           format: uuid
+ *         description: ID of the staff assignment to mark as secondary.
+ *     responses:
+ *       "201":
+ *         description: Assignment marked as secondary successfully
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: object
+ *               properties:
+ *                 message:
+ *                   type: string
+ *                   example: operation successful
+ *                 data:
+ *                   type: object
+ *                   properties:
+ *                     id:
+ *                       type: string
+ *                       format: uuid
+ *                     tenantId:
+ *                       type: string
+ *                       format: uuid
+ *                     staffProfileId:
+ *                       type: string
+ *                       format: uuid
+ *                     locationId:
+ *                       type: string
+ *                       format: uuid
+ *                     departmentId:
+ *                       type: string
+ *                       format: uuid
+ *                       nullable: true
+ *                     isPrimary:
+ *                       type: boolean
+ *                       example: false
+ *                     isActive:
+ *                       type: boolean
+ *                       example: true
+ *                     startDate:
+ *                       type: string
+ *                       format: date-time
+ *                     endDate:
+ *                       type: string
+ *                       format: date-time
+ *                       nullable: true
+ *       "401":
+ *         description: Unauthorized
+ *       "404":
+ *         description: Staff assignment not found
+ */
+router.patch(
+  "/make/secondary/:staffAssignmentId",
+  async (req: Request, res: Response, next: NextFunction) => {
+    try {
+      const { staffAssignmentId } = req.params as unknown as {
+        staffAssignmentId: string;
+      };
+      const { tenantId } = req.auth as AuthContext;
+
+      const data = await assignStaffUsecase.makeSecondary(
+        staffAssignmentId,
+        tenantId,
+      );
+      successHandler(res, {
+        data,
+        statusCode: 201,
+        message: "operation successful",
       });
     } catch (error) {
       next(error);

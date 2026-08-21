@@ -61,6 +61,27 @@ export class PrismaStaffProfileRepository implements StaffProfileRepository {
   async findById(id: string, tenantId: string): Promise<StaffProfile | null> {
     const row = await db().staffProfile.findFirst({
       where: { id, tenantId, deletedAt: null },
+      select: {
+        id: true,
+        tenantId: true,
+        membershipId: true,
+        employeeNo: true,
+        locationId: true,
+        departmentId: true,
+        jobTitle: true,
+        specialty: true,
+        licenseNumber: true,
+        employmentType: true,
+        hireDate: true,
+        terminationDate: true,
+        isActive: true,
+        createdAt: true,
+        updatedAt: true,
+        deletedAt: true,
+        location: true,
+        department: true,
+        membership: { select: { id: true, type: true, user: true } },
+      },
     });
     return row ? this.toDomain(row) : null;
   }
@@ -89,15 +110,26 @@ export class PrismaStaffProfileRepository implements StaffProfileRepository {
     page: number,
     limit: number,
     where: Prisma.StaffProfileWhereInput,
+    select: Prisma.StaffProfileSelect,
   ): Promise<PaginatedResult<StaffProfile[] | []>> {
     return paginate("staffProfile", {
       page,
       limit,
-      where: { ...where, deletedAt: null },
+      select,
+      where: { ...where },
       orderBy: { createdAt: "desc" },
     });
   }
-
+  async getTenantStaff(
+    where: Prisma.StaffProfileWhereInput,
+    select: Prisma.StaffProfileSelect,
+  ): Promise<StaffProfileProps[] | []> {
+    const row = await db().staffProfile.findMany({
+      where,
+      select,
+    });
+    return row ? row.map((item) => this.toDomain(item).toProps()) : [];
+  }
   async update(
     id: string,
     data: Partial<{
@@ -136,6 +168,9 @@ export class PrismaStaffProfileRepository implements StaffProfileRepository {
       createdAt: row.createdAt,
       updatedAt: row.updatedAt,
       deletedAt: row.deletedAt,
+      location: row.location,
+      department: row.department,
+      membership: row.membership,
     };
     return StaffProfile.reconstitute(props);
   }

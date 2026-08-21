@@ -1,6 +1,9 @@
 import { Prisma } from "../../../generated/prisma/client";
 import { PaginatedResult } from "../../../shared/pagination";
-import { StaffAssignment } from "./staffAssignment.entity";
+import {
+  StaffAssignment,
+  StaffAssignmentProps,
+} from "./staffAssignment.entity";
 
 export interface StaffAssignmentRepository {
   save(assignment: StaffAssignment): Promise<StaffAssignment>;
@@ -17,7 +20,12 @@ export interface StaffAssignmentRepository {
     page: number,
     limit: number,
     where: Prisma.StaffAssignmentWhereInput,
+    select: Prisma.StaffAssignmentSelect,
   ): Promise<PaginatedResult<StaffAssignment[] | []>>;
+  getTenantAssignments(
+    where: Prisma.StaffAssignmentWhereInput,
+    select: Prisma.StaffAssignmentSelect,
+  ): Promise<StaffAssignmentProps[] | []>;
   unsetPrimaryForStaff(
     staffProfileId: string,
     excludeAssignmentId?: string,
