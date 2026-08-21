@@ -1,0 +1,48 @@
+import { AppointmentRepository } from "../domain/appointment.repository";
+import { AppointmentNotFoundError } from "../domain/appointment.errors";
+
+export class UpdateAppointmentStatusUsecase {
+  constructor(private appointmentRepo: AppointmentRepository) {}
+
+  private async loadOrThrow(id: string, tenantId: string) {
+    const appointment = await this.appointmentRepo.findById(id, tenantId);
+    if (!appointment) throw new AppointmentNotFoundError();
+    return appointment;
+  }
+
+  async confirm(id: string, tenantId: string) {
+    const appointment = await this.loadOrThrow(id, tenantId);
+    appointment.confirm();
+    return this.appointmentRepo.save(appointment);
+  }
+
+  async checkIn(id: string, tenantId: string) {
+    const appointment = await this.loadOrThrow(id, tenantId);
+    appointment.checkIn();
+    return this.appointmentRepo.save(appointment);
+  }
+
+  async start(id: string, tenantId: string) {
+    const appointment = await this.loadOrThrow(id, tenantId);
+    appointment.start();
+    return this.appointmentRepo.save(appointment);
+  }
+
+  async complete(id: string, tenantId: string) {
+    const appointment = await this.loadOrThrow(id, tenantId);
+    appointment.complete();
+    return this.appointmentRepo.save(appointment);
+  }
+
+  async cancel(id: string, tenantId: string, reason?: string) {
+    const appointment = await this.loadOrThrow(id, tenantId);
+    appointment.cancel(reason);
+    return this.appointmentRepo.save(appointment);
+  }
+
+  async markNoShow(id: string, tenantId: string) {
+    const appointment = await this.loadOrThrow(id, tenantId);
+    appointment.markNoShow();
+    return this.appointmentRepo.save(appointment);
+  }
+}
