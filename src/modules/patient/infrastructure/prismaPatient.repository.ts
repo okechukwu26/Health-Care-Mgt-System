@@ -86,6 +86,26 @@ export class PrismaPatientRepository implements PatientRepository {
     });
     return row ? this.toDomain(row) : null;
   }
+  async find(id: string, tenantId: string): Promise<PatientProps | null> {
+    const row = await db().patient.findFirst({
+      where: { id, tenantId, deletedAt: null },
+      include: {
+        registeredByMembership: {
+          select: {
+            user: {
+              select: {
+                firstName: true,
+                lastName: true,
+                email: true,
+              },
+            },
+          },
+        },
+        primaryLocation: true,
+      },
+    });
+    return row ? this.toDomain(row).toProps() : null;
+  }
 
   async findByMedicalRecordNo(
     mrn: string,

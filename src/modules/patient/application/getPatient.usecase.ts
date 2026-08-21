@@ -1,4 +1,4 @@
-import { Patient } from "../domain/patient.entity";
+import { Patient, PatientProps } from "../domain/patient.entity";
 import { PatientRepository } from "../domain/patient.repository";
 import { PatientNotFoundError } from "../domain/patient.errors";
 import {
@@ -10,8 +10,8 @@ import {
 export class GetPatientUseCase {
   constructor(private repo: PatientRepository) {}
 
-  async execute(id: string, tenanntId: string): Promise<Patient> {
-    const patient = await this.repo.findById(id, tenanntId);
+  async execute(id: string, tenanntId: string): Promise<PatientProps> {
+    const patient = await this.repo.find(id, tenanntId);
     if (!patient) throw new PatientNotFoundError();
     return patient;
   }
@@ -104,6 +104,24 @@ export class GetPatientUseCase {
         {
           language: {
             contains: search,
+          },
+        },
+        {
+          registeredByMembership: {
+            user: {
+              firstName: {
+                contains: search,
+              },
+            },
+          },
+        },
+        {
+          registeredByMembership: {
+            user: {
+              lastName: {
+                contains: search,
+              },
+            },
           },
         },
       ];

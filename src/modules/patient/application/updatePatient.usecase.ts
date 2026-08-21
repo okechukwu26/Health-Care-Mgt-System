@@ -1,6 +1,6 @@
 import { PatientRepository } from "../domain/patient.repository";
-import { PatientGender } from "../domain/patient.entity";
 import { PatientNotFoundError } from "../domain/patient.errors";
+import { Gender } from "../../../generated/prisma/enums";
 
 export class UpdatePatientUsecase {
   constructor(private patientRepo: PatientRepository) {}
@@ -12,26 +12,27 @@ export class UpdatePatientUsecase {
       firstName?: string;
       lastName?: string;
       dateOfBirth?: Date;
-      gender?: PatientGender;
+      gender?: Gender;
       bloodGroup?: string;
       phone?: string;
       email?: string;
-      addressLine1?: string;
+      address?: string;
       addressLine2?: string;
       city?: string;
       stateProvince?: string;
       postalCode?: string;
       country?: string;
-      emergencyContactName?: string;
-      emergencyContactPhone?: string;
-      emergencyContactRelation?: string;
+      nationality?: string;
+      language?: string;
+      religion?: string;
       primaryLocationId?: string;
+      otherNames?: string;
     },
   ) {
     const patient = await this.patientRepo.findById(id, tenantId);
     if (!patient) throw new PatientNotFoundError();
 
     patient.updateDemographics(input);
-    return this.patientRepo.update(patient);
+    return this.patientRepo.save(patient);
   }
 }

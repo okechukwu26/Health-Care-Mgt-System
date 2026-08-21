@@ -20,6 +20,7 @@ import { RoleRouter } from "./modules/role/role.routes";
 import { StaffAssignmentRouter } from "./modules/staffAssignment/staffAssignment.routes";
 import { StaffProfileRouter } from "./modules/staffProfile/staff.routes";
 import { patientRouter } from "./modules/patient/patient.routes";
+import { EmergencyContactRouter } from "./modules/patient/emergencyContact.routes";
 
 const app = express();
 const server = http.createServer(app);
@@ -53,6 +54,7 @@ app.use("/api/v1/role", RoleRouter);
 app.use("/api/v1/staff-assignment", StaffAssignmentRouter);
 app.use("/api/v1/staff-profile", StaffProfileRouter);
 app.use("/api/v1/patients", patientRouter);
+app.use("/api/v1/emergency-contacts", EmergencyContactRouter);
 app.get("/health", (_req, res) => res.json({ status: "ok" }));
 app.use(errorHandler as unknown as express.ErrorRequestHandler);
 export { server, app };

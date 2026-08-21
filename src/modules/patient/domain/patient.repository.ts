@@ -5,6 +5,7 @@ import { Patient, PatientProps } from "./patient.entity";
 export interface PatientRepository {
   save(patient: Patient): Promise<Patient>;
   findById(id: string, tenantId: string): Promise<Patient | null>;
+  find(id: string, tenantId: string): Promise<PatientProps | null>;
   findByMedicalRecordNo(mrn: string, tenantId: string): Promise<Patient | null>;
   getPaginatedTenantPatients(
     page: number,
@@ -14,7 +15,7 @@ export interface PatientRepository {
   ): Promise<PaginatedResult<Patient[] | []>>;
   getTenantPatients(
     where: Prisma.PatientWhereInput,
-    select: Prisma.PatientSelect,
+    include: Prisma.PatientInclude,
   ): Promise<PatientProps[] | []>;
   findByEmail(email: string, tenantId: string): Promise<Patient | null>;
 }

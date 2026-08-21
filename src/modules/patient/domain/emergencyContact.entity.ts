@@ -5,10 +5,10 @@ export interface EmergencyContactProps {
   tenantId: string;
   patientId: string;
   fullName: string;
-  relationship: string | null;
-  phone: string | null;
-  email: string | null;
-  address: string | null;
+  relationship?: string | null;
+  phone?: string | null;
+  email?: string | null;
+  address?: string | null;
   isPrimary: boolean;
   createdAt: Date;
   updatedAt: Date;
@@ -34,9 +34,15 @@ export class EmergencyContact {
       tenantId: input.tenantId,
       patientId: input.patientId,
       fullName: input.fullName,
-      relationship: input.relationship ?? null,
-      phone: input.phone ?? null,
-      email: input.email ?? null,
+      ...(input.relationship && {
+        relationship: input.relationship ?? null,
+      }),
+      ...(input.email && {
+        phone: input.phone ?? null,
+      }),
+      ...(input.email && {
+        email: input.email ?? null,
+      }),
       address: input.address ?? null,
       isPrimary: input.isPrimary ?? false,
       createdAt: now,
@@ -54,6 +60,15 @@ export class EmergencyContact {
   }
   get patientId(): string {
     return this.props.patientId;
+  }
+  get fullName(): string {
+    return this.props.fullName;
+  }
+  get phone(): string | undefined | null {
+    return this.props.phone;
+  }
+  get relationship(): string | null | undefined {
+    return this.props.relationship;
   }
   get isPrimary(): boolean {
     return this.props.isPrimary;
