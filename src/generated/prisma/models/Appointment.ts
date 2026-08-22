@@ -28,10 +28,12 @@ export type AggregateAppointment = {
 
 export type AppointmentAvgAggregateOutputType = {
   durationMinutes: number | null
+  queueNumber: number | null
 }
 
 export type AppointmentSumAggregateOutputType = {
   durationMinutes: number | null
+  queueNumber: number | null
 }
 
 export type AppointmentMinAggregateOutputType = {
@@ -47,6 +49,7 @@ export type AppointmentMinAggregateOutputType = {
   durationMinutes: number | null
   checkInAt: Date | null
   checkOutAt: Date | null
+  queueNumber: number | null
   notes: string | null
   createdAt: Date | null
   updatedAt: Date | null
@@ -66,6 +69,7 @@ export type AppointmentMaxAggregateOutputType = {
   durationMinutes: number | null
   checkInAt: Date | null
   checkOutAt: Date | null
+  queueNumber: number | null
   notes: string | null
   createdAt: Date | null
   updatedAt: Date | null
@@ -85,6 +89,7 @@ export type AppointmentCountAggregateOutputType = {
   durationMinutes: number
   checkInAt: number
   checkOutAt: number
+  queueNumber: number
   notes: number
   metadata: number
   createdAt: number
@@ -96,10 +101,12 @@ export type AppointmentCountAggregateOutputType = {
 
 export type AppointmentAvgAggregateInputType = {
   durationMinutes?: true
+  queueNumber?: true
 }
 
 export type AppointmentSumAggregateInputType = {
   durationMinutes?: true
+  queueNumber?: true
 }
 
 export type AppointmentMinAggregateInputType = {
@@ -115,6 +122,7 @@ export type AppointmentMinAggregateInputType = {
   durationMinutes?: true
   checkInAt?: true
   checkOutAt?: true
+  queueNumber?: true
   notes?: true
   createdAt?: true
   updatedAt?: true
@@ -134,6 +142,7 @@ export type AppointmentMaxAggregateInputType = {
   durationMinutes?: true
   checkInAt?: true
   checkOutAt?: true
+  queueNumber?: true
   notes?: true
   createdAt?: true
   updatedAt?: true
@@ -153,6 +162,7 @@ export type AppointmentCountAggregateInputType = {
   durationMinutes?: true
   checkInAt?: true
   checkOutAt?: true
+  queueNumber?: true
   notes?: true
   metadata?: true
   createdAt?: true
@@ -260,6 +270,7 @@ export type AppointmentGroupByOutputType = {
   durationMinutes: number
   checkInAt: Date | null
   checkOutAt: Date | null
+  queueNumber: number | null
   notes: string | null
   metadata: runtime.JsonValue | null
   createdAt: Date
@@ -303,6 +314,7 @@ export type AppointmentWhereInput = {
   durationMinutes?: Prisma.IntFilter<"Appointment"> | number
   checkInAt?: Prisma.DateTimeNullableFilter<"Appointment"> | Date | string | null
   checkOutAt?: Prisma.DateTimeNullableFilter<"Appointment"> | Date | string | null
+  queueNumber?: Prisma.IntNullableFilter<"Appointment"> | number | null
   notes?: Prisma.StringNullableFilter<"Appointment"> | string | null
   metadata?: Prisma.JsonNullableFilter<"Appointment">
   createdAt?: Prisma.DateTimeFilter<"Appointment"> | Date | string
@@ -329,6 +341,7 @@ export type AppointmentOrderByWithRelationInput = {
   durationMinutes?: Prisma.SortOrder
   checkInAt?: Prisma.SortOrderInput | Prisma.SortOrder
   checkOutAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  queueNumber?: Prisma.SortOrderInput | Prisma.SortOrder
   notes?: Prisma.SortOrderInput | Prisma.SortOrder
   metadata?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -359,6 +372,7 @@ export type AppointmentWhereUniqueInput = Prisma.AtLeast<{
   durationMinutes?: Prisma.IntFilter<"Appointment"> | number
   checkInAt?: Prisma.DateTimeNullableFilter<"Appointment"> | Date | string | null
   checkOutAt?: Prisma.DateTimeNullableFilter<"Appointment"> | Date | string | null
+  queueNumber?: Prisma.IntNullableFilter<"Appointment"> | number | null
   notes?: Prisma.StringNullableFilter<"Appointment"> | string | null
   metadata?: Prisma.JsonNullableFilter<"Appointment">
   createdAt?: Prisma.DateTimeFilter<"Appointment"> | Date | string
@@ -385,6 +399,7 @@ export type AppointmentOrderByWithAggregationInput = {
   durationMinutes?: Prisma.SortOrder
   checkInAt?: Prisma.SortOrderInput | Prisma.SortOrder
   checkOutAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  queueNumber?: Prisma.SortOrderInput | Prisma.SortOrder
   notes?: Prisma.SortOrderInput | Prisma.SortOrder
   metadata?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -413,6 +428,7 @@ export type AppointmentScalarWhereWithAggregatesInput = {
   durationMinutes?: Prisma.IntWithAggregatesFilter<"Appointment"> | number
   checkInAt?: Prisma.DateTimeNullableWithAggregatesFilter<"Appointment"> | Date | string | null
   checkOutAt?: Prisma.DateTimeNullableWithAggregatesFilter<"Appointment"> | Date | string | null
+  queueNumber?: Prisma.IntNullableWithAggregatesFilter<"Appointment"> | number | null
   notes?: Prisma.StringNullableWithAggregatesFilter<"Appointment"> | string | null
   metadata?: Prisma.JsonNullableWithAggregatesFilter<"Appointment">
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"Appointment"> | Date | string
@@ -428,6 +444,7 @@ export type AppointmentCreateInput = {
   durationMinutes?: number
   checkInAt?: Date | string | null
   checkOutAt?: Date | string | null
+  queueNumber?: number | null
   notes?: string | null
   metadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
@@ -454,6 +471,7 @@ export type AppointmentUncheckedCreateInput = {
   durationMinutes?: number
   checkInAt?: Date | string | null
   checkOutAt?: Date | string | null
+  queueNumber?: number | null
   notes?: string | null
   metadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
@@ -470,6 +488,7 @@ export type AppointmentUpdateInput = {
   durationMinutes?: Prisma.IntFieldUpdateOperationsInput | number
   checkInAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   checkOutAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  queueNumber?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   metadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -496,6 +515,7 @@ export type AppointmentUncheckedUpdateInput = {
   durationMinutes?: Prisma.IntFieldUpdateOperationsInput | number
   checkInAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   checkOutAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  queueNumber?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   metadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -517,6 +537,7 @@ export type AppointmentCreateManyInput = {
   durationMinutes?: number
   checkInAt?: Date | string | null
   checkOutAt?: Date | string | null
+  queueNumber?: number | null
   notes?: string | null
   metadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
@@ -532,6 +553,7 @@ export type AppointmentUpdateManyMutationInput = {
   durationMinutes?: Prisma.IntFieldUpdateOperationsInput | number
   checkInAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   checkOutAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  queueNumber?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   metadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -552,6 +574,7 @@ export type AppointmentUncheckedUpdateManyInput = {
   durationMinutes?: Prisma.IntFieldUpdateOperationsInput | number
   checkInAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   checkOutAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  queueNumber?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   metadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -588,6 +611,7 @@ export type AppointmentCountOrderByAggregateInput = {
   durationMinutes?: Prisma.SortOrder
   checkInAt?: Prisma.SortOrder
   checkOutAt?: Prisma.SortOrder
+  queueNumber?: Prisma.SortOrder
   notes?: Prisma.SortOrder
   metadata?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -597,6 +621,7 @@ export type AppointmentCountOrderByAggregateInput = {
 
 export type AppointmentAvgOrderByAggregateInput = {
   durationMinutes?: Prisma.SortOrder
+  queueNumber?: Prisma.SortOrder
 }
 
 export type AppointmentMaxOrderByAggregateInput = {
@@ -612,6 +637,7 @@ export type AppointmentMaxOrderByAggregateInput = {
   durationMinutes?: Prisma.SortOrder
   checkInAt?: Prisma.SortOrder
   checkOutAt?: Prisma.SortOrder
+  queueNumber?: Prisma.SortOrder
   notes?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -631,6 +657,7 @@ export type AppointmentMinOrderByAggregateInput = {
   durationMinutes?: Prisma.SortOrder
   checkInAt?: Prisma.SortOrder
   checkOutAt?: Prisma.SortOrder
+  queueNumber?: Prisma.SortOrder
   notes?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -639,6 +666,7 @@ export type AppointmentMinOrderByAggregateInput = {
 
 export type AppointmentSumOrderByAggregateInput = {
   durationMinutes?: Prisma.SortOrder
+  queueNumber?: Prisma.SortOrder
 }
 
 export type AppointmentNullableScalarRelationFilter = {
@@ -690,6 +718,14 @@ export type AppointmentUncheckedUpdateManyWithoutClinicianNestedInput = {
 
 export type EnumAppointmentStatusFieldUpdateOperationsInput = {
   set?: $Enums.AppointmentStatus
+}
+
+export type NullableIntFieldUpdateOperationsInput = {
+  set?: number | null
+  increment?: number
+  decrement?: number
+  multiply?: number
+  divide?: number
 }
 
 export type AppointmentCreateNestedOneWithoutEncounterInput = {
@@ -884,6 +920,7 @@ export type AppointmentCreateWithoutClinicianInput = {
   durationMinutes?: number
   checkInAt?: Date | string | null
   checkOutAt?: Date | string | null
+  queueNumber?: number | null
   notes?: string | null
   metadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
@@ -908,6 +945,7 @@ export type AppointmentUncheckedCreateWithoutClinicianInput = {
   durationMinutes?: number
   checkInAt?: Date | string | null
   checkOutAt?: Date | string | null
+  queueNumber?: number | null
   notes?: string | null
   metadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
@@ -958,6 +996,7 @@ export type AppointmentScalarWhereInput = {
   durationMinutes?: Prisma.IntFilter<"Appointment"> | number
   checkInAt?: Prisma.DateTimeNullableFilter<"Appointment"> | Date | string | null
   checkOutAt?: Prisma.DateTimeNullableFilter<"Appointment"> | Date | string | null
+  queueNumber?: Prisma.IntNullableFilter<"Appointment"> | number | null
   notes?: Prisma.StringNullableFilter<"Appointment"> | string | null
   metadata?: Prisma.JsonNullableFilter<"Appointment">
   createdAt?: Prisma.DateTimeFilter<"Appointment"> | Date | string
@@ -973,6 +1012,7 @@ export type AppointmentCreateWithoutEncounterInput = {
   durationMinutes?: number
   checkInAt?: Date | string | null
   checkOutAt?: Date | string | null
+  queueNumber?: number | null
   notes?: string | null
   metadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
@@ -998,6 +1038,7 @@ export type AppointmentUncheckedCreateWithoutEncounterInput = {
   durationMinutes?: number
   checkInAt?: Date | string | null
   checkOutAt?: Date | string | null
+  queueNumber?: number | null
   notes?: string | null
   metadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
@@ -1029,6 +1070,7 @@ export type AppointmentUpdateWithoutEncounterInput = {
   durationMinutes?: Prisma.IntFieldUpdateOperationsInput | number
   checkInAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   checkOutAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  queueNumber?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   metadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1054,6 +1096,7 @@ export type AppointmentUncheckedUpdateWithoutEncounterInput = {
   durationMinutes?: Prisma.IntFieldUpdateOperationsInput | number
   checkInAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   checkOutAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  queueNumber?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   metadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1069,6 +1112,7 @@ export type AppointmentCreateWithoutDepartmentInput = {
   durationMinutes?: number
   checkInAt?: Date | string | null
   checkOutAt?: Date | string | null
+  queueNumber?: number | null
   notes?: string | null
   metadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
@@ -1093,6 +1137,7 @@ export type AppointmentUncheckedCreateWithoutDepartmentInput = {
   durationMinutes?: number
   checkInAt?: Date | string | null
   checkOutAt?: Date | string | null
+  queueNumber?: number | null
   notes?: string | null
   metadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
@@ -1135,6 +1180,7 @@ export type AppointmentCreateWithoutLocationInput = {
   durationMinutes?: number
   checkInAt?: Date | string | null
   checkOutAt?: Date | string | null
+  queueNumber?: number | null
   notes?: string | null
   metadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
@@ -1159,6 +1205,7 @@ export type AppointmentUncheckedCreateWithoutLocationInput = {
   durationMinutes?: number
   checkInAt?: Date | string | null
   checkOutAt?: Date | string | null
+  queueNumber?: number | null
   notes?: string | null
   metadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
@@ -1201,6 +1248,7 @@ export type AppointmentCreateWithoutPatientInput = {
   durationMinutes?: number
   checkInAt?: Date | string | null
   checkOutAt?: Date | string | null
+  queueNumber?: number | null
   notes?: string | null
   metadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
@@ -1225,6 +1273,7 @@ export type AppointmentUncheckedCreateWithoutPatientInput = {
   durationMinutes?: number
   checkInAt?: Date | string | null
   checkOutAt?: Date | string | null
+  queueNumber?: number | null
   notes?: string | null
   metadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
@@ -1267,6 +1316,7 @@ export type AppointmentCreateWithoutTenantInput = {
   durationMinutes?: number
   checkInAt?: Date | string | null
   checkOutAt?: Date | string | null
+  queueNumber?: number | null
   notes?: string | null
   metadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
@@ -1291,6 +1341,7 @@ export type AppointmentUncheckedCreateWithoutTenantInput = {
   durationMinutes?: number
   checkInAt?: Date | string | null
   checkOutAt?: Date | string | null
+  queueNumber?: number | null
   notes?: string | null
   metadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
@@ -1337,6 +1388,7 @@ export type AppointmentCreateManyClinicianInput = {
   durationMinutes?: number
   checkInAt?: Date | string | null
   checkOutAt?: Date | string | null
+  queueNumber?: number | null
   notes?: string | null
   metadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
@@ -1352,6 +1404,7 @@ export type AppointmentUpdateWithoutClinicianInput = {
   durationMinutes?: Prisma.IntFieldUpdateOperationsInput | number
   checkInAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   checkOutAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  queueNumber?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   metadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1376,6 +1429,7 @@ export type AppointmentUncheckedUpdateWithoutClinicianInput = {
   durationMinutes?: Prisma.IntFieldUpdateOperationsInput | number
   checkInAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   checkOutAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  queueNumber?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   metadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1396,6 +1450,7 @@ export type AppointmentUncheckedUpdateManyWithoutClinicianInput = {
   durationMinutes?: Prisma.IntFieldUpdateOperationsInput | number
   checkInAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   checkOutAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  queueNumber?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   metadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1415,6 +1470,7 @@ export type AppointmentCreateManyDepartmentInput = {
   durationMinutes?: number
   checkInAt?: Date | string | null
   checkOutAt?: Date | string | null
+  queueNumber?: number | null
   notes?: string | null
   metadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
@@ -1430,6 +1486,7 @@ export type AppointmentUpdateWithoutDepartmentInput = {
   durationMinutes?: Prisma.IntFieldUpdateOperationsInput | number
   checkInAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   checkOutAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  queueNumber?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   metadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1454,6 +1511,7 @@ export type AppointmentUncheckedUpdateWithoutDepartmentInput = {
   durationMinutes?: Prisma.IntFieldUpdateOperationsInput | number
   checkInAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   checkOutAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  queueNumber?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   metadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1474,6 +1532,7 @@ export type AppointmentUncheckedUpdateManyWithoutDepartmentInput = {
   durationMinutes?: Prisma.IntFieldUpdateOperationsInput | number
   checkInAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   checkOutAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  queueNumber?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   metadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1493,6 +1552,7 @@ export type AppointmentCreateManyLocationInput = {
   durationMinutes?: number
   checkInAt?: Date | string | null
   checkOutAt?: Date | string | null
+  queueNumber?: number | null
   notes?: string | null
   metadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
@@ -1508,6 +1568,7 @@ export type AppointmentUpdateWithoutLocationInput = {
   durationMinutes?: Prisma.IntFieldUpdateOperationsInput | number
   checkInAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   checkOutAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  queueNumber?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   metadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1532,6 +1593,7 @@ export type AppointmentUncheckedUpdateWithoutLocationInput = {
   durationMinutes?: Prisma.IntFieldUpdateOperationsInput | number
   checkInAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   checkOutAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  queueNumber?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   metadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1552,6 +1614,7 @@ export type AppointmentUncheckedUpdateManyWithoutLocationInput = {
   durationMinutes?: Prisma.IntFieldUpdateOperationsInput | number
   checkInAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   checkOutAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  queueNumber?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   metadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1571,6 +1634,7 @@ export type AppointmentCreateManyPatientInput = {
   durationMinutes?: number
   checkInAt?: Date | string | null
   checkOutAt?: Date | string | null
+  queueNumber?: number | null
   notes?: string | null
   metadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
@@ -1586,6 +1650,7 @@ export type AppointmentUpdateWithoutPatientInput = {
   durationMinutes?: Prisma.IntFieldUpdateOperationsInput | number
   checkInAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   checkOutAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  queueNumber?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   metadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1610,6 +1675,7 @@ export type AppointmentUncheckedUpdateWithoutPatientInput = {
   durationMinutes?: Prisma.IntFieldUpdateOperationsInput | number
   checkInAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   checkOutAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  queueNumber?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   metadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1630,6 +1696,7 @@ export type AppointmentUncheckedUpdateManyWithoutPatientInput = {
   durationMinutes?: Prisma.IntFieldUpdateOperationsInput | number
   checkInAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   checkOutAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  queueNumber?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   metadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1649,6 +1716,7 @@ export type AppointmentCreateManyTenantInput = {
   durationMinutes?: number
   checkInAt?: Date | string | null
   checkOutAt?: Date | string | null
+  queueNumber?: number | null
   notes?: string | null
   metadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
@@ -1664,6 +1732,7 @@ export type AppointmentUpdateWithoutTenantInput = {
   durationMinutes?: Prisma.IntFieldUpdateOperationsInput | number
   checkInAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   checkOutAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  queueNumber?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   metadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1688,6 +1757,7 @@ export type AppointmentUncheckedUpdateWithoutTenantInput = {
   durationMinutes?: Prisma.IntFieldUpdateOperationsInput | number
   checkInAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   checkOutAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  queueNumber?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   metadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1708,6 +1778,7 @@ export type AppointmentUncheckedUpdateManyWithoutTenantInput = {
   durationMinutes?: Prisma.IntFieldUpdateOperationsInput | number
   checkInAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   checkOutAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  queueNumber?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   metadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1730,6 +1801,7 @@ export type AppointmentSelect<ExtArgs extends runtime.Types.Extensions.InternalA
   durationMinutes?: boolean
   checkInAt?: boolean
   checkOutAt?: boolean
+  queueNumber?: boolean
   notes?: boolean
   metadata?: boolean
   createdAt?: boolean
@@ -1758,6 +1830,7 @@ export type AppointmentSelectScalar = {
   durationMinutes?: boolean
   checkInAt?: boolean
   checkOutAt?: boolean
+  queueNumber?: boolean
   notes?: boolean
   metadata?: boolean
   createdAt?: boolean
@@ -1765,7 +1838,7 @@ export type AppointmentSelectScalar = {
   deletedAt?: boolean
 }
 
-export type AppointmentOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "tenantId" | "patientId" | "locationId" | "departmentId" | "clinicianId" | "status" | "reason" | "scheduledAt" | "durationMinutes" | "checkInAt" | "checkOutAt" | "notes" | "metadata" | "createdAt" | "updatedAt" | "deletedAt", ExtArgs["result"]["appointment"]>
+export type AppointmentOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "tenantId" | "patientId" | "locationId" | "departmentId" | "clinicianId" | "status" | "reason" | "scheduledAt" | "durationMinutes" | "checkInAt" | "checkOutAt" | "queueNumber" | "notes" | "metadata" | "createdAt" | "updatedAt" | "deletedAt", ExtArgs["result"]["appointment"]>
 export type AppointmentInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   tenant?: boolean | Prisma.TenantDefaultArgs<ExtArgs>
   patient?: boolean | Prisma.PatientDefaultArgs<ExtArgs>
@@ -1798,6 +1871,7 @@ export type $AppointmentPayload<ExtArgs extends runtime.Types.Extensions.Interna
     durationMinutes: number
     checkInAt: Date | null
     checkOutAt: Date | null
+    queueNumber: number | null
     notes: string | null
     metadata: runtime.JsonValue | null
     createdAt: Date
@@ -2190,6 +2264,7 @@ export interface AppointmentFieldRefs {
   readonly durationMinutes: Prisma.FieldRef<"Appointment", 'Int'>
   readonly checkInAt: Prisma.FieldRef<"Appointment", 'DateTime'>
   readonly checkOutAt: Prisma.FieldRef<"Appointment", 'DateTime'>
+  readonly queueNumber: Prisma.FieldRef<"Appointment", 'Int'>
   readonly notes: Prisma.FieldRef<"Appointment", 'String'>
   readonly metadata: Prisma.FieldRef<"Appointment", 'Json'>
   readonly createdAt: Prisma.FieldRef<"Appointment", 'DateTime'>

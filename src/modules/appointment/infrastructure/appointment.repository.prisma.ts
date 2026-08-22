@@ -14,6 +14,7 @@ export class PrismaAppointmentRepository implements AppointmentRepository {
         tenantId: props.tenantId,
         patientId: props.patientId,
         locationId: props.locationId,
+        queueNumber: props.queueNumber,
         departmentId: props.departmentId,
         clinicianId: props.clinicianId,
         status: props.status,
@@ -28,6 +29,7 @@ export class PrismaAppointmentRepository implements AppointmentRepository {
       update: {
         departmentId: props.departmentId,
         clinicianId: props.clinicianId,
+        queueNumber: props.queueNumber,
         status: props.status,
         reason: props.reason,
         scheduledAt: props.scheduledAt,
@@ -156,13 +158,59 @@ export class PrismaAppointmentRepository implements AppointmentRepository {
 
     return row?.length ? row.map((item) => this.toDomain(item).toProps()) : [];
   }
+  // in PrismaAppointmentRepository
+  async findQueueForLocation(
+    tenantId: string,
+    locationId: string,
+    date: Date,
+  ): Promise<AppointmentProps[] | []> {
+    const start = new Date(date);
+    start.setHours(0, 0, 0, 0);
+    const end = new Date(start);
+    end.setDate(end.getDate() + 1);
 
+    const rows = await db().appointment.findMany({
+      where: {
+        tenantId,
+        locationId,
+        deletedAt: null,
+        status: { in: ["CHECKED_IN", "IN_PROGRESS"] },
+        checkInAt: { gte: start, lt: end },
+      },
+      include: {
+        location: true,
+        department: true,
+        clinician: {
+          select: {
+            id: true,
+            firstName: true,
+            lastName: true,
+            email: true,
+          },
+        },
+      },
+      orderBy: { queueNumber: "asc" },
+    });
+    return rows.map((row) => this.toDomain(row).toProps());
+  }
   async getPatientAppointments(
     patientId: string,
     tenantId: string,
   ): Promise<Appointment[]> {
     const rows = await db().appointment.findMany({
       where: { patientId, tenantId, deletedAt: null },
+      include: {
+        location: true,
+        department: true,
+        clinician: {
+          select: {
+            id: true,
+            firstName: true,
+            lastName: true,
+            email: true,
+          },
+        },
+      },
       orderBy: { scheduledAt: "desc" },
     });
     return rows.map((row) => this.toDomain(row));
@@ -187,6 +235,10 @@ export class PrismaAppointmentRepository implements AppointmentRepository {
       createdAt: row.createdAt,
       updatedAt: row.updatedAt,
       deletedAt: row.deletedAt,
+      queueNumber: row.queueNumber,
+      location: row.location,
+      department: row.department,
+      clinician: row.clinician,
     };
     return Appointment.reconstitute(props);
   }

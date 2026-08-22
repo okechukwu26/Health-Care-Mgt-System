@@ -19,7 +19,7 @@ model Tenant {
   defaultCurrency String @default("USD")
   defaultTimezone String @default("UTC")
   defaultLocale   String @default("en")
-
+ queueSequence  QueueSequence[]
   // ── subscription ────────────────────────────────────────────────────
   currentSubscriptionId String?       @unique
   currentSubscription   Subscription? @relation("TenantCurrentSubscription", fields: [currentSubscriptionId], references: [id])

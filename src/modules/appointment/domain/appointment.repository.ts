@@ -18,10 +18,15 @@ export interface AppointmentRepository {
     where: Prisma.AppointmentWhereInput,
     include: Prisma.AppointmentInclude,
   ): Promise<PaginatedResult<Appointment[] | []>>;
-  // getTenantAppointments(
-  //   include: Prisma.AppointmentInclude,
-  //   where: Prisma.AppointmentWhereInput,
-  // ): Promise<any>;
+  getTenantAppointments(
+    include: Prisma.AppointmentInclude,
+    where: Prisma.AppointmentWhereInput,
+  ): Promise<any>;
+  findQueueForLocation(
+    tenantId: string,
+    locationId: string,
+    date: Date,
+  ): Promise<AppointmentProps[] | []>;
   getPatientAppointments(
     patientId: string,
     tenantId: string,

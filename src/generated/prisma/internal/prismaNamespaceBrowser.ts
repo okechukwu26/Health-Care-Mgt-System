@@ -67,6 +67,7 @@ export const ModelName = {
   Admission: 'Admission',
   Prescription: 'Prescription',
   PrescriptionItem: 'PrescriptionItem',
+  QueueSequence: 'QueueSequence',
   VitalSign: 'VitalSign',
   Invoice: 'Invoice',
   InvoiceItem: 'InvoiceItem',
@@ -292,6 +293,7 @@ export const AppointmentScalarFieldEnum = {
   durationMinutes: 'durationMinutes',
   checkInAt: 'checkInAt',
   checkOutAt: 'checkOutAt',
+  queueNumber: 'queueNumber',
   notes: 'notes',
   metadata: 'metadata',
   createdAt: 'createdAt',
@@ -393,6 +395,18 @@ export const PrescriptionItemScalarFieldEnum = {
 } as const
 
 export type PrescriptionItemScalarFieldEnum = (typeof PrescriptionItemScalarFieldEnum)[keyof typeof PrescriptionItemScalarFieldEnum]
+
+
+export const QueueSequenceScalarFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  locationId: 'locationId',
+  queueDate: 'queueDate',
+  lastValue: 'lastValue',
+  updatedAt: 'updatedAt'
+} as const
+
+export type QueueSequenceScalarFieldEnum = (typeof QueueSequenceScalarFieldEnum)[keyof typeof QueueSequenceScalarFieldEnum]
 
 
 export const VitalSignScalarFieldEnum = {
@@ -1289,6 +1303,15 @@ export const PrescriptionItemOrderByRelevanceFieldEnum = {
 } as const
 
 export type PrescriptionItemOrderByRelevanceFieldEnum = (typeof PrescriptionItemOrderByRelevanceFieldEnum)[keyof typeof PrescriptionItemOrderByRelevanceFieldEnum]
+
+
+export const QueueSequenceOrderByRelevanceFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  locationId: 'locationId'
+} as const
+
+export type QueueSequenceOrderByRelevanceFieldEnum = (typeof QueueSequenceOrderByRelevanceFieldEnum)[keyof typeof QueueSequenceOrderByRelevanceFieldEnum]
 
 
 export const VitalSignOrderByRelevanceFieldEnum = {

@@ -19,9 +19,13 @@ import {
   updateAppointmentDetailsSchema,
   cancelAppointmentSchema,
   getAppointmentsQuerySchema,
+  getQueueQuerySchema,
+  walkInSchema,
 } from "./appointment.validation";
 import { validatePermission } from "../../shared/middleware/permission";
 import { PermissionCode } from "../role/permission.enum";
+import { GetQueueUsecase } from "./application/getQueue.usecase";
+import { WalkInUsecase } from "./application/walkIn.usecase";
 
 const router = Router();
 
@@ -42,6 +46,8 @@ const updateAppointmentDetailsUsecase = new UpdateAppointmentDetailsUsecase(
   appointmentRepo,
 );
 const getAppointmentUsecase = new GetAppointmentUsecase(appointmentRepo);
+const getQueueUsecase = new GetQueueUsecase(appointmentRepo);
+const walkInUsecase = new WalkInUsecase(appointmentRepo);
 
 /**
  * @openapi
@@ -821,6 +827,205 @@ router.patch(
       successHandler(res, {
         data,
         message: "appointment marked as no-show successfully",
+        statusCode: 200,
+      });
+    } catch (error) {
+      next(error);
+    }
+  },
+);
+/**
+ * @openapi
+ * /api/v1/appointments/walk-in:
+ *   post:
+ *     tags:
+ *       - Appointments
+ *     summary: Register a walk-in patient and add them to the queue
+ *     description: >
+ *       Creates an appointment for a walk-in patient and immediately
+ *       checks them in, assigning the next queue number for that
+ *       location and day.
+ *     operationId: registerWalkIn
+ *     security:
+ *       - bearerAuth: []
+ *     requestBody:
+ *       required: true
+ *       content:
+ *         application/json:
+ *           schema:
+ *             type: object
+ *             required:
+ *               - patientId
+ *               - locationId
+ *             properties:
+ *               patientId:
+ *                 type: string
+ *                 format: uuid
+ *               locationId:
+ *                 type: string
+ *                 format: uuid
+ *               departmentId:
+ *                 type: string
+ *                 format: uuid
+ *               clinicianId:
+ *                 type: string
+ *                 format: uuid
+ *               reason:
+ *                 type: string
+ *     responses:
+ *       "201":
+ *         description: Walk-in registered and added to queue successfully
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: object
+ *               properties:
+ *                 message:
+ *                   type: string
+ *                   example: walk-in added to queue
+ *                 data:
+ *                   type: object
+ *                   properties:
+ *                     id:
+ *                       type: string
+ *                       format: uuid
+ *                     status:
+ *                       type: string
+ *                       example: CHECKED_IN
+ *                     queueNumber:
+ *                       type: integer
+ *                       example: 14
+ *       "400":
+ *         description: Invalid request body
+ *       "401":
+ *         description: Unauthorized
+ */
+router.post(
+  "/walk-in",
+  async (req: Request, res: Response, next: NextFunction) => {
+    try {
+      const parsed = walkInSchema.parse(req.body);
+      const { tenantId } = req.auth as AuthContext;
+
+      const data = await walkInUsecase.execute({
+        locationId: parsed.locationId,
+        patientId: parsed.patientId,
+        departmentId: parsed.departmentId!,
+        clinicianId: parsed.clinicianId!,
+
+        tenantId,
+      });
+      successHandler(res, {
+        data,
+        message: "walk-in added to queue",
+        statusCode: 201,
+      });
+    } catch (error) {
+      next(error);
+    }
+  },
+);
+
+/**
+ * @openapi
+ * /api/v1/appointments/location/queue:
+ *   get:
+ *     tags:
+ *       - Appointments
+ *     summary: Get the current queue for a location
+ *     description: >
+ *       Returns patients currently waiting (CHECKED_IN) and in progress
+ *       (IN_PROGRESS) for a location on a given day, ordered by queue
+ *       number. Department is applied as a display filter over the
+ *       location-wide queue, not a separate queue.
+ *     operationId: getQueue
+ *     security:
+ *       - bearerAuth: []
+ *     parameters:
+ *       - in: query
+ *         name: locationId
+ *         required: true
+ *         schema:
+ *           type: string
+ *           format: uuid
+ *       - in: query
+ *         name: departmentId
+ *         required: false
+ *         schema:
+ *           type: string
+ *           format: uuid
+ *       - in: query
+ *         name: date
+ *         required: false
+ *         schema:
+ *           type: string
+ *           format: date-time
+ *         description: Defaults to today if omitted.
+ *     responses:
+ *       "200":
+ *         description: Queue retrieved successfully
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: object
+ *               properties:
+ *                 message:
+ *                   type: string
+ *                   example: okay
+ *                 data:
+ *                   type: object
+ *                   properties:
+ *                     waiting:
+ *                       type: array
+ *                       items:
+ *                         type: object
+ *                         properties:
+ *                           id:
+ *                             type: string
+ *                             format: uuid
+ *                           patientId:
+ *                             type: string
+ *                             format: uuid
+ *                           queueNumber:
+ *                             type: integer
+ *                             example: 14
+ *                           checkInAt:
+ *                             type: string
+ *                             format: date-time
+ *                     inProgress:
+ *                       type: array
+ *                       items:
+ *                         type: object
+ *                         properties:
+ *                           id:
+ *                             type: string
+ *                             format: uuid
+ *                           patientId:
+ *                             type: string
+ *                             format: uuid
+ *                           queueNumber:
+ *                             type: integer
+ *       "400":
+ *         description: Invalid query parameters
+ *       "401":
+ *         description: Unauthorized
+ */
+router.get(
+  "/location/queue",
+  async (req: Request, res: Response, next: NextFunction) => {
+    try {
+      const parsed = getQueueQuerySchema.parse(req.query);
+      const { tenantId } = req.auth as AuthContext;
+
+      const data = await getQueueUsecase.execute({
+        date: parsed.date!,
+        locationId: parsed.locationId,
+        departmentId: parsed.departmentId!,
+        tenantId,
+      });
+      successHandler(res, {
+        data,
+        message: "okay",
         statusCode: 200,
       });
     } catch (error) {

@@ -36,7 +36,7 @@ model Location {
   name          String
   type          LocationType
   isOperational Boolean      @default(true)
-
+  queueSequence  QueueSequence[]
   // Address
   country       String
   stateProvince String?

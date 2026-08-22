@@ -1,6 +1,9 @@
 import { v7 as uuidv7 } from "uuid";
 import { InvalidAppointmentStatusTransitionError } from "./appointment.errors";
 import { AppointmentStatus } from "../../../generated/prisma/enums";
+import { LocationProps } from "../../location/domain/location.entity";
+import { departmentProps } from "../../department/domain/department.entity";
+import { UserProps } from "../../auth/domain/user.entity";
 
 // Only these forward transitions are allowed. Anything not listed here
 // (e.g. COMPLETED -> CHECKED_IN) is rejected by assertTransition().
@@ -32,6 +35,10 @@ export interface AppointmentProps {
   createdAt: Date;
   updatedAt: Date;
   deletedAt: Date | null;
+  queueNumber: number | null;
+  location: LocationProps | null;
+  department: departmentProps | null;
+  clinician: UserProps | null;
 }
 
 export class Appointment {
@@ -58,6 +65,7 @@ export class Appointment {
       departmentId: input.departmentId ?? null,
       clinicianId: input.clinicianId ?? null,
       status: "PENDING",
+      queueNumber: null,
       reason: input.reason ?? null,
       scheduledAt: new Date(input.scheduledAt),
       durationMinutes: input.durationMinutes ?? 30,
@@ -68,6 +76,9 @@ export class Appointment {
       createdAt: now,
       updatedAt: now,
       deletedAt: null,
+      location: null,
+      department: null,
+      clinician: null,
     });
   }
 
@@ -75,6 +86,9 @@ export class Appointment {
     return new Appointment(props);
   }
 
+  get queueNumber(): number | null {
+    return this.props.queueNumber;
+  }
   get id(): string {
     return this.props.id;
   }
@@ -102,6 +116,15 @@ export class Appointment {
   get durationMinutes(): number {
     return this.props.durationMinutes;
   }
+  get location(): LocationProps | null {
+    return this.props.location;
+  }
+  get department(): departmentProps | null {
+    return this.props.department;
+  }
+  get clinician(): UserProps | null {
+    return this.props.clinician;
+  }
   get endsAt(): Date {
     return new Date(
       this.props.scheduledAt.getTime() + this.props.durationMinutes * 60_000,
@@ -121,10 +144,11 @@ export class Appointment {
     this.props.updatedAt = new Date();
   }
 
-  checkIn(): void {
+  checkIn(queueNumber: number): void {
     this.assertTransition("CHECKED_IN");
     this.props.status = "CHECKED_IN";
     this.props.checkInAt = new Date();
+    this.props.queueNumber = queueNumber;
     this.props.updatedAt = new Date();
   }
 

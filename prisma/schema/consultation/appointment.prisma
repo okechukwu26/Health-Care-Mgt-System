@@ -28,7 +28,7 @@ model Appointment {
   durationMinutes Int               @default(30)
   checkInAt       DateTime?
   checkOutAt      DateTime?
-
+  queueNumber Int?
   notes    String?
   metadata Json?
 
@@ -41,6 +41,7 @@ model Appointment {
   // Booking calendar (front desk view) and clinician schedule are the two
   // dominant queries; both are always time-ordered within a scope.
   @@index([tenantId, locationId, scheduledAt])
+    @@index([tenantId, locationId, queueNumber])
   @@index([tenantId, clinicianId, scheduledAt])
   @@index([tenantId, patientId, scheduledAt])
   @@index([tenantId, status, scheduledAt])

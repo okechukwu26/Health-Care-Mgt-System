@@ -126,6 +126,11 @@ export type Prescription = Prisma.PrescriptionModel
  */
 export type PrescriptionItem = Prisma.PrescriptionItemModel
 /**
+ * Model QueueSequence
+ * 
+ */
+export type QueueSequence = Prisma.QueueSequenceModel
+/**
  * Model VitalSign
  * 
  */

@@ -1,5 +1,6 @@
 import { AppointmentRepository } from "../domain/appointment.repository";
 import { AppointmentNotFoundError } from "../domain/appointment.errors";
+import { generateQueueNumber } from "../queue.generator";
 
 export class UpdateAppointmentStatusUsecase {
   constructor(private appointmentRepo: AppointmentRepository) {}
@@ -18,7 +19,11 @@ export class UpdateAppointmentStatusUsecase {
 
   async checkIn(id: string, tenantId: string) {
     const appointment = await this.loadOrThrow(id, tenantId);
-    appointment.checkIn();
+    const queueNumber = await generateQueueNumber(
+      tenantId,
+      appointment.locationId,
+    );
+    appointment.checkIn(queueNumber);
     return this.appointmentRepo.save(appointment);
   }
 

@@ -400,6 +400,7 @@ export const ModelName = {
   Admission: 'Admission',
   Prescription: 'Prescription',
   PrescriptionItem: 'PrescriptionItem',
+  QueueSequence: 'QueueSequence',
   VitalSign: 'VitalSign',
   Invoice: 'Invoice',
   InvoiceItem: 'InvoiceItem',
@@ -449,7 +450,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "membership" | "membershipRole" | "membershipInvite" | "membershipInviteRole" | "otp" | "rolePermission" | "permission" | "role" | "user" | "session" | "appointment" | "diagnosis" | "encounter" | "admission" | "prescription" | "prescriptionItem" | "vitalSign" | "invoice" | "invoiceItem" | "payment" | "inventoryItem" | "stockMovement" | "labOrder" | "labOrderItem" | "labTestCatalog" | "department" | "location" | "room" | "bed" | "staffProfile" | "staffAssignment" | "ward" | "allergy" | "emergencyContact" | "insurancePolicy" | "patient" | "dispenseRecord" | "dispenseItem" | "medication" | "radiologyOrder" | "radiologyOrderItem" | "radiologyTestCatalog" | "auditLog" | "notification" | "fileAttachment" | "tenantSetting" | "subscriptionPlan" | "subscription" | "tenant" | "mrnSequence"
+    modelProps: "membership" | "membershipRole" | "membershipInvite" | "membershipInviteRole" | "otp" | "rolePermission" | "permission" | "role" | "user" | "session" | "appointment" | "diagnosis" | "encounter" | "admission" | "prescription" | "prescriptionItem" | "queueSequence" | "vitalSign" | "invoice" | "invoiceItem" | "payment" | "inventoryItem" | "stockMovement" | "labOrder" | "labOrderItem" | "labTestCatalog" | "department" | "location" | "room" | "bed" | "staffProfile" | "staffAssignment" | "ward" | "allergy" | "emergencyContact" | "insurancePolicy" | "patient" | "dispenseRecord" | "dispenseItem" | "medication" | "radiologyOrder" | "radiologyOrderItem" | "radiologyTestCatalog" | "auditLog" | "notification" | "fileAttachment" | "tenantSetting" | "subscriptionPlan" | "subscription" | "tenant" | "mrnSequence"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -1506,6 +1507,72 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         count: {
           args: Prisma.PrescriptionItemCountArgs<ExtArgs>
           result: runtime.Types.Utils.Optional<Prisma.PrescriptionItemCountAggregateOutputType> | number
+        }
+      }
+    }
+    QueueSequence: {
+      payload: Prisma.$QueueSequencePayload<ExtArgs>
+      fields: Prisma.QueueSequenceFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.QueueSequenceFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$QueueSequencePayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.QueueSequenceFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$QueueSequencePayload>
+        }
+        findFirst: {
+          args: Prisma.QueueSequenceFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$QueueSequencePayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.QueueSequenceFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$QueueSequencePayload>
+        }
+        findMany: {
+          args: Prisma.QueueSequenceFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$QueueSequencePayload>[]
+        }
+        create: {
+          args: Prisma.QueueSequenceCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$QueueSequencePayload>
+        }
+        createMany: {
+          args: Prisma.QueueSequenceCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        delete: {
+          args: Prisma.QueueSequenceDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$QueueSequencePayload>
+        }
+        update: {
+          args: Prisma.QueueSequenceUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$QueueSequencePayload>
+        }
+        deleteMany: {
+          args: Prisma.QueueSequenceDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.QueueSequenceUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        upsert: {
+          args: Prisma.QueueSequenceUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$QueueSequencePayload>
+        }
+        aggregate: {
+          args: Prisma.QueueSequenceAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateQueueSequence>
+        }
+        groupBy: {
+          args: Prisma.QueueSequenceGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.QueueSequenceGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.QueueSequenceCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.QueueSequenceCountAggregateOutputType> | number
         }
       }
     }
@@ -3965,6 +4032,7 @@ export const AppointmentScalarFieldEnum = {
   durationMinutes: 'durationMinutes',
   checkInAt: 'checkInAt',
   checkOutAt: 'checkOutAt',
+  queueNumber: 'queueNumber',
   notes: 'notes',
   metadata: 'metadata',
   createdAt: 'createdAt',
@@ -4066,6 +4134,18 @@ export const PrescriptionItemScalarFieldEnum = {
 } as const
 
 export type PrescriptionItemScalarFieldEnum = (typeof PrescriptionItemScalarFieldEnum)[keyof typeof PrescriptionItemScalarFieldEnum]
+
+
+export const QueueSequenceScalarFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  locationId: 'locationId',
+  queueDate: 'queueDate',
+  lastValue: 'lastValue',
+  updatedAt: 'updatedAt'
+} as const
+
+export type QueueSequenceScalarFieldEnum = (typeof QueueSequenceScalarFieldEnum)[keyof typeof QueueSequenceScalarFieldEnum]
 
 
 export const VitalSignScalarFieldEnum = {
@@ -4964,6 +5044,15 @@ export const PrescriptionItemOrderByRelevanceFieldEnum = {
 export type PrescriptionItemOrderByRelevanceFieldEnum = (typeof PrescriptionItemOrderByRelevanceFieldEnum)[keyof typeof PrescriptionItemOrderByRelevanceFieldEnum]
 
 
+export const QueueSequenceOrderByRelevanceFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  locationId: 'locationId'
+} as const
+
+export type QueueSequenceOrderByRelevanceFieldEnum = (typeof QueueSequenceOrderByRelevanceFieldEnum)[keyof typeof QueueSequenceOrderByRelevanceFieldEnum]
+
+
 export const VitalSignOrderByRelevanceFieldEnum = {
   id: 'id',
   tenantId: 'tenantId',
@@ -5767,6 +5856,7 @@ export type GlobalOmitConfig = {
   admission?: Prisma.AdmissionOmit
   prescription?: Prisma.PrescriptionOmit
   prescriptionItem?: Prisma.PrescriptionItemOmit
+  queueSequence?: Prisma.QueueSequenceOmit
   vitalSign?: Prisma.VitalSignOmit
   invoice?: Prisma.InvoiceOmit
   invoiceItem?: Prisma.InvoiceItemOmit

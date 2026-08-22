@@ -65,3 +65,17 @@ export const getAppointmentsQuerySchema = z.object({
 
   toDate: z.coerce.date().optional(),
 });
+
+export const walkInSchema = z.object({
+  patientId: z.string({ error: "is required" }).min(1, "cannot be empty"),
+  locationId: z.string({ error: "is required" }).min(1, "cannot be empty"),
+  departmentId: z.string().optional(),
+  clinicianId: z.string().optional(),
+  reason: z.string().trim().optional(),
+});
+
+export const getQueueQuerySchema = z.object({
+  locationId: z.string({ error: "is required" }).min(1, "cannot be empty"),
+  departmentId: z.string().optional(),
+  date: z.coerce.date().optional(),
+});
