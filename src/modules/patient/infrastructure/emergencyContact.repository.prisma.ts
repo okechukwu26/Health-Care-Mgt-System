@@ -14,10 +14,18 @@ export class PrismaEmergencyContactRepository implements EmergencyContactReposit
         tenantId: props.tenantId,
         patientId: props.patientId,
         fullName: props.fullName,
-        relationship: props.relationship,
-        phone: props.phone,
-        email: props.email,
-        address: props.address,
+        ...(props.relationship && {
+          relationship: props.relationship,
+        }),
+        ...(props.phone && {
+          phone: props.phone,
+        }),
+        ...(props.email && {
+          email: props.email,
+        }),
+        ...(props.address && {
+          address: props.address,
+        }),
         isPrimary: props.isPrimary,
       },
     });
@@ -30,10 +38,18 @@ export class PrismaEmergencyContactRepository implements EmergencyContactReposit
       where: { id: props.id },
       data: {
         fullName: props.fullName,
-        relationship: props.relationship,
-        phone: props.phone,
-        email: props.email,
-        address: props.address,
+        ...(props.relationship && {
+          relationship: props.relationship,
+        }),
+        ...(props.phone && {
+          phone: props.phone,
+        }),
+        ...(props.email && {
+          email: props.email,
+        }),
+        ...(props.address && {
+          address: props.address,
+        }),
         isPrimary: props.isPrimary,
         deletedAt: props.deletedAt,
         updatedAt: props.updatedAt,

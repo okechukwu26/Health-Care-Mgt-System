@@ -45,6 +45,21 @@ export class PrismaMembershipRepository implements MembershipRepository {
 
     return row ? this.toDomain(row).toProps() : null;
   }
+  async findUserById(id: string) {
+    const row = await db().membership.findUnique({
+      where: { id, deletedAt: null },
+      include: {
+        primaryDepartment: {
+          include: {
+            staffAssignments: true,
+          },
+        },
+        primaryLocation: true,
+      },
+    });
+
+    return row ? this.toDomain(row).toProps() : null;
+  }
   async getAllMyMembers(userId: string) {
     const member = await db().membership.findMany({
       where: {

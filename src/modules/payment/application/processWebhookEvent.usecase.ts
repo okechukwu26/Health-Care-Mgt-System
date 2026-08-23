@@ -1,11 +1,11 @@
 import { PaymentRepository } from "../domain/payment.repository";
 import { PaymentWebhookEventRepository } from "../domain/paymentWebhookEvent.repository";
 import { db, runInTransaction } from "../../../shared/kernel/prisma";
-import { TenantSubscriptionRepository } from "../domain/tenantSubscription.repository";
+import { TenantSubscriptionRepository } from "../../subscription/domain/tenantSubscription.repository";
 import {
   calculatePeriodSeconds,
   calculateRenewalPeriodEnd,
-} from "../infrastructure/calculateRenewalPeriodEnd";
+} from "../../subscription/infrastructure/calculateRenewalPeriodEnd";
 import { TenantRepository } from "../../tenant/domain/tenant.repository";
 import { BadRequestError } from "../../../errors";
 import {

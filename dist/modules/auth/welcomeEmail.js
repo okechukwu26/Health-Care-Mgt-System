@@ -1,0 +1,44 @@
+import { jsx as _jsx } from "react/jsx-runtime";
+import { Resend } from "resend";
+import { eventBus } from "../../shared/kernel/eventBus";
+import { configs } from "../../config/app.config";
+import { PrismaTenantRepository } from "../tenant/infrastructure/prismaTenant.repository";
+import WelcomeEmail from "../../notification/emails/WelcomeEmail";
+import { currentTenantId } from "../../shared/kernel/tenantContext";
+const resend = new Resend(configs.RESEND_API_KEY);
+const WELCOME_SUBJECT = "Welcome aboard!";
+const LOGIN_URL = configs.APP_URL;
+export function registerWelcomeEmailListener() {
+    eventBus.on("welcome.email", async (payload) => {
+        try {
+            const repo = new PrismaTenantRepository();
+            await createWelcomeEmail(payload, repo);
+        }
+        catch (err) {
+            console.error(`[welcome-email] unhandled error processing event`, err);
+        }
+    });
+}
+async function createWelcomeEmail(payload, tenants) {
+    const { userId, email, firstName, lastName } = payload;
+    const tenantId = currentTenantId();
+    if (!tenantId) {
+        console.error(`[welcome-email] no tenant in context — skipping send for user ${userId}`);
+        return;
+    }
+    const tenant = await tenants.findById(tenantId);
+    if (!tenant) {
+        console.error(`[welcome-email] tenant ${tenantId} not found — skipping send`);
+        return;
+    }
+    const { error } = await resend.emails.send({
+        from: configs.FROM,
+        to: email,
+        subject: WELCOME_SUBJECT,
+        react: (_jsx(WelcomeEmail, { firstName: firstName, lastName: lastName, tenantName: tenant.name, role: "Owner", tenantLogoUrl: tenant.logoUrl, loginUrl: LOGIN_URL })),
+    });
+    if (error) {
+        console.error(`[welcome-email] failed to send for user ${userId}`, error);
+    }
+}
+//# sourceMappingURL=welcomeEmail.js.map

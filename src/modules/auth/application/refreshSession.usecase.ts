@@ -43,6 +43,7 @@ export class RefreshSessionUseCase {
         userId: session.userId,
         tenantId: claims.tenantId,
         jti: newJti,
+        membershipId: session.membershipId,
       });
 
       await this.sessions.rotate({
@@ -56,6 +57,7 @@ export class RefreshSessionUseCase {
         userId: session.userId,
         tenantId: claims.tenantId,
         jti: newJti,
+        membershipId: session.membershipId,
       });
 
       return { refreshToken: newRefreshToken, accessToken };

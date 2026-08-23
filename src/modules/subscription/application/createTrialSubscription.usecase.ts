@@ -7,8 +7,8 @@ import {
   PaymentProvider,
   BillingInterval,
 } from "../../../generated/prisma/enums";
-import { TenantSubscriptionRepository } from "../../payment/domain/tenantSubscription.repository";
-import { TenantSubscription } from "../../payment/domain/tenantSubscription.entity";
+import { TenantSubscriptionRepository } from "../domain/tenantSubscription.repository";
+import { TenantSubscription } from "../domain/tenantSubscription.entity";
 import { TenantRepository } from "../../tenant/domain/tenant.repository";
 import { BadRequestError } from "../../../errors";
 

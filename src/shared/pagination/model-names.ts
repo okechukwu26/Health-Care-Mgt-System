@@ -9,7 +9,6 @@ export type ModelName =
   | "role"
   | "permission"
   | "user"
-  | "subscription"
   | "location"
   | "department"
   | "staffProfile"
@@ -29,7 +28,6 @@ export type IncludeArgs =
   | Prisma.RoleInclude
   | Prisma.UserInclude
   | Prisma.PermissionInclude
-  | Prisma.SubscriptionInclude
   | Prisma.LocationInclude
   | Prisma.DepartmentInclude
   | Prisma.StaffProfileInclude
@@ -48,7 +46,6 @@ export type SelectArgs =
   | Prisma.RoleSelect
   | Prisma.UserSelect
   | Prisma.PermissionSelect
-  | Prisma.SubscriptionSelect
   | Prisma.LocationSelect
   | Prisma.DepartmentSelect
   | Prisma.StaffProfileSelect
@@ -67,7 +64,6 @@ export type WhereInputArgs =
   | Prisma.RoleWhereInput
   | Prisma.UserWhereInput
   | Prisma.PermissionWhereInput
-  | Prisma.SubscriptionWhereInput
   | Prisma.LocationWhereInput
   | Prisma.DepartmentWhereInput
   | Prisma.StaffProfileWhereInput

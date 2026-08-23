@@ -5,7 +5,7 @@ import { FlutterwaveGateway } from "./flutterwaveGateway.adapter";
 import { PaymentProvider } from "../../../generated/prisma/enums";
 
 const registry: Record<string, PaymentGateway> = {
-  STRIPE: new StripeGateway(),
+  // STRIPE: new StripeGateway(),
   PAYSTACK: new PaystackGateway(),
   FLUTTERWAVE: new FlutterwaveGateway(),
 };

@@ -25,7 +25,7 @@ import { AllergyRouter } from "./modules/patient/allergy.routes";
 import { AppointmentRouter } from "./modules/appointment/appointment.routes";
 import { EncounterRouter } from "./modules/encounter/encounter.routes";
 import { PaymentRouter } from "./modules/payment/payment.routes";
-import { PaystackWebhookRouter } from "./modules/payment/subscription.webhook.router";
+import { PaystackWebhookRouter } from "./modules/subscription/subscription.webhook.router";
 
 const app = express();
 const server = http.createServer(app);

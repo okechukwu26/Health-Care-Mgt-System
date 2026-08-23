@@ -2,14 +2,14 @@
 import { Prisma } from "../../../generated/prisma/client";
 import { EncounterRepository } from "../domain/encounter.repository";
 import { VitalSignRepository } from "../../vitalSign/domain/vitalSign.repository";
-import { DiagnosisRepository } from "../../diagnoses/domain/diagnoses.repository";
+import { DiagnosesRepository } from "../../diagnoses/domain/diagnoses.repository";
 import { EncounterNotFoundError } from "../domain/encounter.errors";
 
 export class GetEncounterUsecase {
   constructor(
     private encounterRepo: EncounterRepository,
     private vitalSignRepo: VitalSignRepository,
-    private diagnosisRepo: DiagnosisRepository,
+    private diagnosisRepo: DiagnosesRepository,
   ) {}
 
   async getById(id: string, tenantId: string) {

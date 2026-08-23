@@ -1,7 +1,7 @@
 import { NextFunction, Request, Response, Router } from "express";
 import { initializeTransactionSchema } from "./validation";
 import { AuthContext } from "../../types/express";
-import { InitializeTransactionUsecase } from "./application/initializeTransaction.usecase";
+import { InitializeTransactionUsecase } from "../subscription/application/initializeTransaction.usecase";
 import { paymentRepo, subscriptionRepo } from "../repo";
 import { successHandler } from "../../shared/middleware/successHandler";
 

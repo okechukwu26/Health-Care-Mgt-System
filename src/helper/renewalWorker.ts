@@ -3,10 +3,13 @@ import { Worker, Job } from "bullmq";
 import { RenewalSweepJobData } from "./renewalQueue";
 
 import { redisConnection } from "../shared/kernel/redis";
-import { paymentRepo } from "../modules/repo";
+import { paymentRepo, subscriptionRepo } from "../modules/repo";
 import { RenewSubscriptionsUsecase } from "../modules/payment/application/renewSubscriptions.usecase";
 
-const renewSubscriptionsUsecase = new RenewSubscriptionsUsecase(paymentRepo);
+const renewSubscriptionsUsecase = new RenewSubscriptionsUsecase(
+  paymentRepo,
+  subscriptionRepo,
+);
 
 export const renewalWorker = new Worker<RenewalSweepJobData>(
   "subscription-renewals",

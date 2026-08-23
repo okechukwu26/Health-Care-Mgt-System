@@ -1,7 +1,7 @@
 import { Worker, Job } from "bullmq";
 
 import { DowngradeSweepJobData } from "./downgradeQueue";
-import { applyDeferredDowngrades } from "../modules/payment/infrastructure/applyDeferredDowngrades.job";
+import { applyDeferredDowngrades } from "../modules/subscription/infrastructure/applyDeferredDowngrades.job";
 import { redisConnection } from "../shared/kernel/redis";
 
 export const downgradeWorker = new Worker<DowngradeSweepJobData>(

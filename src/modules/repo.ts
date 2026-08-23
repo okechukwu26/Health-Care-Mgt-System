@@ -24,7 +24,7 @@ import { PrismaDiagnosesRepository } from "./diagnoses/infrastructure/prismaDiag
 import { PrismaEncounterRepository } from "./encounter/infrastructure/encounter.repository.prisma";
 import { PrismaPaymentRepository } from "./payment/infrastructure/payment.repository.prisma";
 import { PrismaPaymentWebhookEventRepository } from "./payment/infrastructure/PrismaPaymentWebhookEventRepository";
-import { PrismaTenantSubscriptionRepository } from "./payment/infrastructure/tenantSubscription.repository.prisma";
+import { PrismaTenantSubscriptionRepository } from "./subscription/infrastructure/tenantSubscription.repository.prisma";
 
 const userRepo = new PrismaUserRepository();
 const membershipRepo = new PrismaMembershipRepository();

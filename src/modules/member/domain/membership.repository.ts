@@ -12,6 +12,7 @@ export interface MembershipRepository {
     userId: string,
     tenantId: string,
   ): Promise<MembershipProps | null>;
+  findUserById(userId: string): Promise<MembershipProps | null>;
   findTenantMember(
     id: string,
     tenantId: string,

@@ -21,7 +21,7 @@ export class PrismaInsurancePolicyRepository implements InsurancePolicyRepositor
         isPrimary: props.isPrimary,
         startDate: props.startDate,
         endDate: props.endDate,
-        metadata: props.metadata ?? undefined,
+        // metadata: props.metadata ?? undefined,
       },
     });
     return this.toDomain(row);
@@ -40,7 +40,7 @@ export class PrismaInsurancePolicyRepository implements InsurancePolicyRepositor
         isPrimary: props.isPrimary,
         startDate: props.startDate,
         endDate: props.endDate,
-        metadata: props.metadata ?? undefined,
+        // metadata: props.metadata ?? undefined,
         deletedAt: props.deletedAt,
         updatedAt: props.updatedAt,
       },

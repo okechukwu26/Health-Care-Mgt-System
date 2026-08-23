@@ -1,0 +1,1 @@
+{"version":3,"file":"webhookQueue.d.ts","sourceRoot":"","sources":["../../src/helper/webhookQueue.ts"],"names":[],"mappings":"AAAA,OAAO,EAAE,KAAK,EAAE,MAAM,QAAQ,CAAC;AAI/B,MAAM,WAAW,cAAc;IAC7B,cAAc,EAAE,MAAM,CAAC;IACvB,QAAQ,EAAE,QAAQ,GAAG,UAAU,GAAG,aAAa,CAAC;CACjD;AAED,eAAO,MAAM,YAAY,qGAQvB,CAAC"}

@@ -4,10 +4,12 @@ import { JwtTokenService } from "../../modules/auth/infrastructure/jwtTokenServi
 import { PrismaSessionRepository } from "../../modules/auth/infrastructure/prismaSession.repository";
 import { db } from "../kernel/prisma";
 import { DomainError } from "../kernel/domainError";
-import { SessionRevokedReason } from "../../generated/prisma/enums";
+import {
+  SessionRevokedReason,
+  SubscriptionStatus,
+} from "../../generated/prisma/enums";
 import { RefreshTokenPayload } from "../../modules/auth/domain/tokenService";
 import { AuthContext } from "../../types/express";
-import { SubscriptionStatus } from "@prisma/client";
 
 const tokenService = new JwtTokenService();
 const sessionRepo = new PrismaSessionRepository();
@@ -76,29 +78,33 @@ export async function authenticate(
       );
     }
 
-    const membership = await db().membership.findFirst({
-      where: {
-        id: session.membershipId,
-        deletedAt: null,
-      },
-      select: {
-        id: true,
-        tenantId: true,
-        roles: true,
-        status: true,
-        tenant: {
-          select: {
-            currentSubscription: {
-              select: {
-                id: true,
-                trialEndsAt: true,
-                status: true,
+    const [membership, user] = await Promise.all([
+      db().membership.findFirst({
+        where: { id: session.membershipId, deletedAt: null },
+        select: {
+          id: true,
+          tenantId: true,
+          roles: true,
+          status: true,
+          tenant: {
+            select: {
+              currentSubscription: {
+                select: {
+                  id: true,
+                  trialEndsAt: true,
+                  status: true,
+                  gracePeriodEndsAt: true, // see below
+                },
               },
             },
           },
         },
-      },
-    });
+      }),
+      db().user.findFirst({
+        where: { id: userId, deletedAt: null },
+        select: { id: true, status: true },
+      }),
+    ]);
     if (!membership) throw new ForbiddenError("Membership not found");
     if (membership.status === "SUSPENDED") {
       throw new ForbiddenError(
@@ -112,11 +118,11 @@ export async function authenticate(
     const isSubscriptionInitializationRoute =
       req.originalUrl.split("?")[0] ===
       "/api/v1/payment/subscriptions/initialize";
-    console.log(
-      isSubscriptionInitializationRoute,
-      req.originalUrl,
-      subscription,
-    );
+    if (!subscription) {
+      throw new ForbiddenError(
+        "This tenant doe not have a subscription record",
+      );
+    }
 
     if (
       !isSubscriptionInitializationRoute &&
@@ -129,10 +135,19 @@ export async function authenticate(
       );
     }
 
-    const user = await db().user.findFirst({
-      where: { id: userId, deletedAt: null },
-      select: { id: true, status: true },
-    });
+    if (subscription.status === SubscriptionStatus.DEACTIVATED) {
+      throw new ForbiddenError("your tenant subscription has been deactivated");
+    }
+    if (
+      subscription.status === SubscriptionStatus.PAST_DUE &&
+      subscription.gracePeriodEndsAt &&
+      subscription.gracePeriodEndsAt <= new Date()
+    ) {
+      throw new ForbiddenError(
+        "Your subscription grace period has ended. Please update your payment method to continue.",
+      );
+    }
+
     if (!user) throw new UnauthorizedError("User not found");
     if (user.status === "SUSPENDED" || user.status === "DEACTIVATED") {
       throw new ForbiddenError("This account has been suspended");

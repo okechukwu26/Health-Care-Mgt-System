@@ -1,0 +1,50 @@
+import { PaymentProvider } from "../../../generated/prisma/enums";
+export interface ChargeAuthorizationInput {
+    email: string;
+    amount: number;
+    currency: string;
+    authorizationCode: string;
+    reference: string;
+}
+export interface ChargeAuthorizationResult {
+    status: "success" | "failed";
+    providerTransactionRef: string;
+}
+export interface InitializeTransactionInput {
+    email: string;
+    amount: number;
+    currency: string;
+    reference: string;
+    callbackUrl?: string;
+    metadata?: Record<string, unknown>;
+}
+export interface InitializeTransactionResult {
+    authorizationUrl: string;
+    providerReference: string;
+}
+export interface VerifyTransactionResult {
+    status: "success" | "failed" | "pending";
+    providerTransactionRef: string;
+    amount: number;
+    currency: string;
+    paidAt: Date | null;
+    raw: unknown;
+}
+export interface CancelSubscriptionInput {
+    providerSubscriptionId: string;
+    providerCustomerId?: string;
+    authorizationCode?: string;
+}
+export interface CancelSubscriptionResult {
+    canceled: boolean;
+    raw?: unknown;
+}
+export interface PaymentGateway {
+    readonly provider: PaymentProvider;
+    initializeTransaction(input: InitializeTransactionInput): Promise<InitializeTransactionResult>;
+    verifyTransaction(providerTransactionRef: string): Promise<VerifyTransactionResult>;
+    constructWebhookEvent(rawBody: Buffer, headers: Record<string, string>): unknown;
+    chargeAuthorization(input: ChargeAuthorizationInput): Promise<ChargeAuthorizationResult>;
+    cancelSubscription(input: CancelSubscriptionInput): Promise<CancelSubscriptionResult>;
+}
+//# sourceMappingURL=paymentGateway.port.d.ts.map

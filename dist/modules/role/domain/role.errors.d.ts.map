@@ -1,0 +1,1 @@
+{"version":3,"file":"role.errors.d.ts","sourceRoot":"","sources":["../../../../src/modules/role/domain/role.errors.ts"],"names":[],"mappings":"AAAA,qBAAa,iBAAkB,SAAQ,KAAK;IAC1C,cAGC;CACF;AAED,qBAAa,oBAAqB,SAAQ,KAAK;IAC7C,cAGC;CACF;AAED,qBAAa,0BAA2B,SAAQ,KAAK;IACnD,cAGC;CACF;AAED,qBAAa,8BAA+B,SAAQ,KAAK;IACvD,cAGC;CACF;AAED,qBAAa,0BAA2B,SAAQ,KAAK;IACnD,cAGC;CACF"}

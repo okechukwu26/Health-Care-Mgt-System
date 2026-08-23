@@ -1,8 +1,9 @@
-import { DomainError } from '../../../shared/kernel/domainError';
+import { EncounterStatus } from "../../../generated/prisma/enums";
+import { DomainError } from "../../../shared/kernel/domainError";
 
 export class EncounterAlreadyClosedError extends DomainError {
   readonly statusCode = 409;
-  readonly code = 'ENCOUNTER_ALREADY_CLOSED';
+  readonly code = "ENCOUNTER_ALREADY_CLOSED";
   constructor(id: string) {
     super(`Encounter "${id}" is already closed`);
   }
@@ -12,7 +13,7 @@ export interface EncounterProps {
   id: string;
   tenantId: string;
   patientId: string;
-  status: string; // OPEN | CLOSED — matches the `status` field in encounter.prisma
+  status: EncounterStatus; // OPEN | CLOSED — matches the `status` field in encounter.prisma
 }
 
 export class Encounter {
@@ -23,10 +24,10 @@ export class Encounter {
   }
 
   close(): void {
-    if (this.props.status === 'CLOSED') {
+    if (this.props.status === "CLOSED") {
       throw new EncounterAlreadyClosedError(this.props.id);
     }
-    this.props.status = 'CLOSED';
+    this.props.status = "CLOSED";
   }
 
   get id(): string {

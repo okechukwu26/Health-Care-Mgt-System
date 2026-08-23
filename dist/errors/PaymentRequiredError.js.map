@@ -1,0 +1,1 @@
+{"version":3,"file":"PaymentRequiredError.js","sourceRoot":"","sources":["../../src/errors/PaymentRequiredError.ts"],"names":[],"mappings":"AAAA,OAAO,EAAE,SAAS,EAAE,MAAM,aAAa,CAAC;AAExC,MAAM,OAAO,oBAAqB,SAAQ,SAAS;IACjD,YAAY,OAAO,GAAG,kBAAkB;QACtC,KAAK,CAAC,OAAO,EAAE,kBAAkB,EAAE,GAAG,CAAC,CAAC;IAC1C,CAAC;CACF"}

@@ -1,0 +1,136 @@
+import crypto from "node:crypto";
+import { JwtTokenService } from "../../modules/auth/infrastructure/jwtTokenService";
+import { PrismaSessionRepository } from "../../modules/auth/infrastructure/prismaSession.repository";
+import { db } from "../kernel/prisma";
+import { DomainError } from "../kernel/domainError";
+import { SessionRevokedReason, SubscriptionStatus, } from "../../generated/prisma/enums";
+const tokenService = new JwtTokenService();
+const sessionRepo = new PrismaSessionRepository();
+// What we attach to req so downstream middleware and handlers can read it
+// without hitting the DB again.
+// declare global {
+//   namespace Express {
+//     interface Request {
+//       auth?: {
+//         userId: string;
+//         tenantId: string;
+//         membershipId: string;
+//         role: string;
+//         sessionId: string;
+//       };
+//     }
+//   }
+// }
+class UnauthorizedError extends DomainError {
+    statusCode = 401;
+    code = "UNAUTHORIZED";
+}
+class ForbiddenError extends DomainError {
+    statusCode = 403;
+    code = "FORBIDDEN";
+}
+function sha256(value) {
+    return crypto.createHash("sha256").update(value).digest("hex");
+}
+export async function authenticate(req, res, next) {
+    try {
+        // ── 1. Extract bearer token ──────────────────────────────────────────────
+        const header = req.header("authorization") ?? "";
+        const rawToken = header.startsWith("Bearer ") ? header.slice(7) : "";
+        if (!rawToken)
+            throw new UnauthorizedError("Missing bearer token");
+        const payload = tokenService.verify(rawToken);
+        const { jti, tenantId, userId } = payload;
+        if (!jti)
+            throw new UnauthorizedError("Token missing jti claim");
+        const session = await sessionRepo.findByJti(jti);
+        if (!session)
+            throw new UnauthorizedError("Session not found");
+        // ── 4. Check session is still valid (not revoked, not expired) ───────────
+        const now = new Date();
+        if (!session.isValid(now)) {
+            throw new UnauthorizedError(session.revokedReason === SessionRevokedReason.SUSPENDED
+                ? "Your access to this workspace has been suspended"
+                : "Session expired or revoked — please log in again");
+        }
+        if (!session.matchesTokenHash(sha256(rawToken))) {
+            throw new UnauthorizedError("Token has been rotated — please log in again");
+        }
+        const [membership, user] = await Promise.all([
+            db().membership.findFirst({
+                where: { id: session.membershipId, deletedAt: null },
+                select: {
+                    id: true,
+                    tenantId: true,
+                    roles: true,
+                    status: true,
+                    tenant: {
+                        select: {
+                            currentSubscription: {
+                                select: {
+                                    id: true,
+                                    trialEndsAt: true,
+                                    status: true,
+                                    gracePeriodEndsAt: true, // see below
+                                },
+                            },
+                        },
+                    },
+                },
+            }),
+            db().user.findFirst({
+                where: { id: userId, deletedAt: null },
+                select: { id: true, status: true },
+            }),
+        ]);
+        if (!membership)
+            throw new ForbiddenError("Membership not found");
+        if (membership.status === "SUSPENDED") {
+            throw new ForbiddenError("Your access to this workspace has been suspended");
+        }
+        if (membership.tenantId !== tenantId) {
+            throw new ForbiddenError("Token tenant does not match membership");
+        }
+        const subscription = membership.tenant.currentSubscription;
+        const isSubscriptionInitializationRoute = req.originalUrl.split("?")[0] ===
+            "/api/v1/payment/subscriptions/initialize";
+        if (!subscription) {
+            throw new ForbiddenError("This tenant doe not have a subscription record");
+        }
+        if (!isSubscriptionInitializationRoute &&
+            subscription?.status === SubscriptionStatus.TRIALING &&
+            subscription.trialEndsAt &&
+            subscription.trialEndsAt <= new Date()) {
+            throw new ForbiddenError("Your trial subscription has expired. Please subscribe to continue.");
+        }
+        if (subscription.status === SubscriptionStatus.DEACTIVATED) {
+            throw new ForbiddenError("your tenant subscription has been deactivated");
+        }
+        if (subscription.status === SubscriptionStatus.PAST_DUE &&
+            subscription.gracePeriodEndsAt &&
+            subscription.gracePeriodEndsAt <= new Date()) {
+            throw new ForbiddenError("Your subscription grace period has ended. Please update your payment method to continue.");
+        }
+        if (!user)
+            throw new UnauthorizedError("User not found");
+        if (user.status === "SUSPENDED" || user.status === "DEACTIVATED") {
+            throw new ForbiddenError("This account has been suspended");
+        }
+        sessionRepo.touchLastUsed(session.id).catch((err) => {
+            console.error("[authenticate] touchLastUsed failed", err);
+        });
+        req.auth = {
+            userId: user.id,
+            tenantId: membership.tenantId,
+            membershipId: membership.id,
+            role: membership.roles,
+            sessionId: session.id,
+            currentSubscription: membership.tenant.currentSubscription,
+        };
+        next();
+    }
+    catch (err) {
+        next(err);
+    }
+}
+//# sourceMappingURL=auth.middleware.js.map

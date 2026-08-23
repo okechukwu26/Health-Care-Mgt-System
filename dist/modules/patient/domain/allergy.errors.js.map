@@ -1,0 +1,1 @@
+{"version":3,"file":"allergy.errors.js","sourceRoot":"","sources":["../../../../src/modules/patient/domain/allergy.errors.ts"],"names":[],"mappings":"AAAA,MAAM,OAAO,oBAAqB,SAAQ,KAAK;IAC7C;QACE,KAAK,CAAC,mBAAmB,CAAC,CAAC;QAC3B,IAAI,CAAC,IAAI,GAAG,sBAAsB,CAAC;IACrC,CAAC;CACF"}

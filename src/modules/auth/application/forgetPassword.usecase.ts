@@ -28,7 +28,7 @@ export class ForgetPasswordUseCase {
     if (!user) {
       throw new BadRequestError("no user with this email exists");
     }
-    const member = await this.membership.findMemberByUserId(user.id);
+    const member = await this.membership.findUserById(user.id);
     if (!member) {
       throw new BadRequestError("This user does not have any member");
     }

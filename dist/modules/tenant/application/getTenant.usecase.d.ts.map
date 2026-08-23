@@ -1,0 +1,1 @@
+{"version":3,"file":"getTenant.usecase.d.ts","sourceRoot":"","sources":["../../../../src/modules/tenant/application/getTenant.usecase.ts"],"names":[],"mappings":"AAAA,OAAO,EAAE,gBAAgB,EAAE,MAAM,6BAA6B,CAAC;AAG/D,qBAAa,gBAAgB;IACf,OAAO,CAAC,MAAM;IAA1B,YAAoB,MAAM,EAAE,gBAAgB,EAAI;IAE1C,OAAO,CAAC,UAAU,EAAE,MAAM,gCAY/B;CACF"}

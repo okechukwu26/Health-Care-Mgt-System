@@ -7,7 +7,7 @@ import {
   PaymentProvider,
   SubscriptionStatus,
 } from "../../../generated/prisma/enums";
-import { TenantSubscriptionRepository } from "../domain/tenantSubscription.repository";
+import { TenantSubscriptionRepository } from "../../subscription/domain/tenantSubscription.repository";
 const GRACE_PERIOD_DAYS = 3;
 const MAX_RENEWAL_ATTEMPTS = 3;
 // day 1, day 2, day 3 — could be [1, 2, 3] or exponential; keep it linear for now

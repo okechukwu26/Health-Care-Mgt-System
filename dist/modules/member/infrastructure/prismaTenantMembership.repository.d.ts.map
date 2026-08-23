@@ -1,0 +1,1 @@
+{"version":3,"file":"prismaTenantMembership.repository.d.ts","sourceRoot":"","sources":["../../../../src/modules/member/infrastructure/prismaTenantMembership.repository.ts"],"names":[],"mappings":"AAEA,OAAO,EACL,oBAAoB,EACpB,0BAA0B,EAC3B,MAAM,uCAAuC,CAAC;AAE/C,qBAAa,gCAAiC,YAAW,0BAA0B;IAC3E,aAAa,CAAC,MAAM,EAAE,MAAM,GAAG,OAAO,CAAC,oBAAoB,EAAE,CAAC,CAwBnE;CACF"}

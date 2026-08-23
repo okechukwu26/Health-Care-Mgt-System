@@ -1,0 +1,1 @@
+{"version":3,"file":"domainError.js","sourceRoot":"","sources":["../../../src/shared/kernel/domainError.ts"],"names":[],"mappings":"AAAA;;;;GAIG;AACH,MAAM,OAAgB,WAAY,SAAQ,KAAK;IAI7C,YAAY,OAAe;QACzB,KAAK,CAAC,OAAO,CAAC,CAAC;QACf,IAAI,CAAC,IAAI,GAAG,IAAI,CAAC,WAAW,CAAC,IAAI,CAAC;IACpC,CAAC;CACF"}
