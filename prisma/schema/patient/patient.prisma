@@ -10,7 +10,8 @@ enum Gender {
   FEMALE
   OTHER
   UNKNOWN
-} 
+}
+
 enum PatientStatus {
   ACTIVE
   INACTIVE
@@ -27,37 +28,38 @@ model Patient {
   lastName        String
   otherNames      String?
   dateOfBirth     DateTime?
-  sex             Sex       @default(UNKNOWN)
-  gender          Gender    @default(UNKNOWN)
+  sex             Sex           @default(UNKNOWN)
+  gender          Gender        @default(UNKNOWN)
   maritalStatus   String?
   bloodGroup      String?
   genotype        String?
-   status PatientStatus @default(ACTIVE)
-  email         String?
-  phone         String?
-  address       String?
-  country       String?
-  stateProvince String?
-  city          String?
-  postalCode    String?
+  status          PatientStatus @default(ACTIVE)
+  email           String?
+  phone           String?
+  address         String?
+  country         String?
+  stateProvince   String?
+  city            String?
+  postalCode      String?
 
   nationality String?
   language    String?
   religion    String?
 
-  emergencyContacts EmergencyContact[]
-  insurancePolicies InsurancePolicy[]
-  allergies         Allergy[]
-  appointments      Appointment[]
-  encounters        Encounter[]
-  admissions        Admission[]
-  invoices          Invoice[]
-  payments          Payment[]
-    registeredByMembershipId String?
-  registeredByMembership   Membership? @relation("PatientRegisteredBy", fields: [registeredByMembershipId], references: [id], onDelete: SetNull)
-   primaryLocationId String?
-  primaryLocation   Location? @relation(fields: [primaryLocationId], references: [id], onDelete: SetNull)
-
+  emergencyContacts        EmergencyContact[]
+  insurancePolicies        InsurancePolicy[]
+  allergies                Allergy[]
+  appointments             Appointment[]
+  encounters               Encounter[]
+  admissions               Admission[]
+  invoices                 Invoice[]
+  payments                 Payment[]
+  vitalSigns               VitalSign[] // add this
+  diagnoses                Diagnoses[]
+  registeredByMembershipId String?
+  registeredByMembership   Membership?        @relation("PatientRegisteredBy", fields: [registeredByMembershipId], references: [id], onDelete: SetNull)
+  primaryLocationId        String?
+  primaryLocation          Location?          @relation(fields: [primaryLocationId], references: [id], onDelete: SetNull)
 
   createdAt DateTime  @default(now())
   updatedAt DateTime  @updatedAt
@@ -68,4 +70,3 @@ model Patient {
   @@index([tenantId, phone])
   @@index([tenantId, dateOfBirth])
 }
-

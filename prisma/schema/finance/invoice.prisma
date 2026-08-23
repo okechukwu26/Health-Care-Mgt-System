@@ -14,22 +14,23 @@ model Invoice {
   locationId     String?
   subscriptionId String?
 
-  tenant       Tenant        @relation(fields: [tenantId], references: [id])
-  patient      Patient?      @relation(fields: [patientId], references: [id])
-  location     Location?     @relation(fields: [locationId], references: [id])
-  subscription Subscription? @relation(fields: [subscriptionId], references: [id])
+  tenant       Tenant              @relation(fields: [tenantId], references: [id])
+  patient      Patient?            @relation(fields: [patientId], references: [id])
+  location     Location?           @relation(fields: [locationId], references: [id])
+  subscription TenantSubscription? @relation(fields: [subscriptionId], references: [id])
 
   invoiceNo     String
   status        InvoiceStatus @default(DRAFT)
-  currency      String        @default("USD")
-  subTotal      Decimal       @default(0) @db.Decimal(12, 2)
-  taxTotal      Decimal       @default(0) @db.Decimal(12, 2)
-  discountTotal Decimal       @default(0) @db.Decimal(12, 2)
-  grandTotal    Decimal       @default(0) @db.Decimal(12, 2)
-  balanceDue    Decimal       @default(0) @db.Decimal(12, 2)
-  issuedAt      DateTime      @default(now())
-  dueAt         DateTime?
-  notes         String?
+  currency      Currency      @default(USD)
+  subTotal      Int           @default(0)
+  taxTotal      Int           @default(0)
+  discountTotal Int           @default(0)
+  grandTotal    Int           @default(0)
+  balanceDue    Int           @default(0)
+
+  issuedAt DateTime  @default(now())
+  dueAt    DateTime?
+  notes    String?
 
   items    InvoiceItem[]
   payments Payment[]
@@ -59,8 +60,8 @@ model InvoiceItem {
 
   description String
   quantity    Decimal @default(1) @db.Decimal(12, 3)
-  unitPrice   Decimal @default(0) @db.Decimal(12, 2)
-  lineTotal   Decimal @default(0) @db.Decimal(12, 2)
+  unitPrice   Decimal @default(0)
+  lineTotal   Decimal @default(0)
   itemType    String?
 
   createdAt DateTime  @default(now())

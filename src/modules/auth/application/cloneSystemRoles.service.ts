@@ -44,12 +44,10 @@ export class CloneSystemRolesService {
         };
       }),
     );
-    runInTransaction(async () => {
-      await db().role.createMany({ data: roleRows, skipDuplicates: true });
-      await db().rolePermission.createMany({
-        data: rolePermissionRows,
-        skipDuplicates: true,
-      });
+    await db().role.createMany({ data: roleRows, skipDuplicates: true });
+    await db().rolePermission.createMany({
+      data: rolePermissionRows,
+      skipDuplicates: true,
     });
 
     return roleIdByCode;

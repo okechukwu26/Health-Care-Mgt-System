@@ -54,6 +54,7 @@ export type VitalSignMinAggregateOutputType = {
   id: string | null
   tenantId: string | null
   encounterId: string | null
+  patientId: string | null
   temperature: runtime.Decimal | null
   pulse: number | null
   respiration: number | null
@@ -72,6 +73,7 @@ export type VitalSignMaxAggregateOutputType = {
   id: string | null
   tenantId: string | null
   encounterId: string | null
+  patientId: string | null
   temperature: runtime.Decimal | null
   pulse: number | null
   respiration: number | null
@@ -90,6 +92,7 @@ export type VitalSignCountAggregateOutputType = {
   id: number
   tenantId: number
   encounterId: number
+  patientId: number
   temperature: number
   pulse: number
   respiration: number
@@ -134,6 +137,7 @@ export type VitalSignMinAggregateInputType = {
   id?: true
   tenantId?: true
   encounterId?: true
+  patientId?: true
   temperature?: true
   pulse?: true
   respiration?: true
@@ -152,6 +156,7 @@ export type VitalSignMaxAggregateInputType = {
   id?: true
   tenantId?: true
   encounterId?: true
+  patientId?: true
   temperature?: true
   pulse?: true
   respiration?: true
@@ -170,6 +175,7 @@ export type VitalSignCountAggregateInputType = {
   id?: true
   tenantId?: true
   encounterId?: true
+  patientId?: true
   temperature?: true
   pulse?: true
   respiration?: true
@@ -275,6 +281,7 @@ export type VitalSignGroupByOutputType = {
   id: string
   tenantId: string
   encounterId: string
+  patientId: string
   temperature: runtime.Decimal | null
   pulse: number | null
   respiration: number | null
@@ -316,6 +323,7 @@ export type VitalSignWhereInput = {
   id?: Prisma.StringFilter<"VitalSign"> | string
   tenantId?: Prisma.StringFilter<"VitalSign"> | string
   encounterId?: Prisma.StringFilter<"VitalSign"> | string
+  patientId?: Prisma.StringFilter<"VitalSign"> | string
   temperature?: Prisma.DecimalNullableFilter<"VitalSign"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   pulse?: Prisma.IntNullableFilter<"VitalSign"> | number | null
   respiration?: Prisma.IntNullableFilter<"VitalSign"> | number | null
@@ -330,12 +338,14 @@ export type VitalSignWhereInput = {
   deletedAt?: Prisma.DateTimeNullableFilter<"VitalSign"> | Date | string | null
   tenant?: Prisma.XOR<Prisma.TenantScalarRelationFilter, Prisma.TenantWhereInput>
   encounter?: Prisma.XOR<Prisma.EncounterScalarRelationFilter, Prisma.EncounterWhereInput>
+  patient?: Prisma.XOR<Prisma.PatientScalarRelationFilter, Prisma.PatientWhereInput>
 }
 
 export type VitalSignOrderByWithRelationInput = {
   id?: Prisma.SortOrder
   tenantId?: Prisma.SortOrder
   encounterId?: Prisma.SortOrder
+  patientId?: Prisma.SortOrder
   temperature?: Prisma.SortOrderInput | Prisma.SortOrder
   pulse?: Prisma.SortOrderInput | Prisma.SortOrder
   respiration?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -350,6 +360,7 @@ export type VitalSignOrderByWithRelationInput = {
   deletedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   tenant?: Prisma.TenantOrderByWithRelationInput
   encounter?: Prisma.EncounterOrderByWithRelationInput
+  patient?: Prisma.PatientOrderByWithRelationInput
   _relevance?: Prisma.VitalSignOrderByRelevanceInput
 }
 
@@ -360,6 +371,7 @@ export type VitalSignWhereUniqueInput = Prisma.AtLeast<{
   NOT?: Prisma.VitalSignWhereInput | Prisma.VitalSignWhereInput[]
   tenantId?: Prisma.StringFilter<"VitalSign"> | string
   encounterId?: Prisma.StringFilter<"VitalSign"> | string
+  patientId?: Prisma.StringFilter<"VitalSign"> | string
   temperature?: Prisma.DecimalNullableFilter<"VitalSign"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   pulse?: Prisma.IntNullableFilter<"VitalSign"> | number | null
   respiration?: Prisma.IntNullableFilter<"VitalSign"> | number | null
@@ -374,12 +386,14 @@ export type VitalSignWhereUniqueInput = Prisma.AtLeast<{
   deletedAt?: Prisma.DateTimeNullableFilter<"VitalSign"> | Date | string | null
   tenant?: Prisma.XOR<Prisma.TenantScalarRelationFilter, Prisma.TenantWhereInput>
   encounter?: Prisma.XOR<Prisma.EncounterScalarRelationFilter, Prisma.EncounterWhereInput>
+  patient?: Prisma.XOR<Prisma.PatientScalarRelationFilter, Prisma.PatientWhereInput>
 }, "id">
 
 export type VitalSignOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
   tenantId?: Prisma.SortOrder
   encounterId?: Prisma.SortOrder
+  patientId?: Prisma.SortOrder
   temperature?: Prisma.SortOrderInput | Prisma.SortOrder
   pulse?: Prisma.SortOrderInput | Prisma.SortOrder
   respiration?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -406,6 +420,7 @@ export type VitalSignScalarWhereWithAggregatesInput = {
   id?: Prisma.StringWithAggregatesFilter<"VitalSign"> | string
   tenantId?: Prisma.StringWithAggregatesFilter<"VitalSign"> | string
   encounterId?: Prisma.StringWithAggregatesFilter<"VitalSign"> | string
+  patientId?: Prisma.StringWithAggregatesFilter<"VitalSign"> | string
   temperature?: Prisma.DecimalNullableWithAggregatesFilter<"VitalSign"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   pulse?: Prisma.IntNullableWithAggregatesFilter<"VitalSign"> | number | null
   respiration?: Prisma.IntNullableWithAggregatesFilter<"VitalSign"> | number | null
@@ -436,12 +451,14 @@ export type VitalSignCreateInput = {
   deletedAt?: Date | string | null
   tenant: Prisma.TenantCreateNestedOneWithoutVitalSignsInput
   encounter: Prisma.EncounterCreateNestedOneWithoutVitalSignsInput
+  patient: Prisma.PatientCreateNestedOneWithoutVitalSignsInput
 }
 
 export type VitalSignUncheckedCreateInput = {
   id?: string
   tenantId: string
   encounterId: string
+  patientId: string
   temperature?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   pulse?: number | null
   respiration?: number | null
@@ -472,12 +489,14 @@ export type VitalSignUpdateInput = {
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   tenant?: Prisma.TenantUpdateOneRequiredWithoutVitalSignsNestedInput
   encounter?: Prisma.EncounterUpdateOneRequiredWithoutVitalSignsNestedInput
+  patient?: Prisma.PatientUpdateOneRequiredWithoutVitalSignsNestedInput
 }
 
 export type VitalSignUncheckedUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   tenantId?: Prisma.StringFieldUpdateOperationsInput | string
   encounterId?: Prisma.StringFieldUpdateOperationsInput | string
+  patientId?: Prisma.StringFieldUpdateOperationsInput | string
   temperature?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   pulse?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   respiration?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -496,6 +515,7 @@ export type VitalSignCreateManyInput = {
   id?: string
   tenantId: string
   encounterId: string
+  patientId: string
   temperature?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   pulse?: number | null
   respiration?: number | null
@@ -530,6 +550,7 @@ export type VitalSignUncheckedUpdateManyInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   tenantId?: Prisma.StringFieldUpdateOperationsInput | string
   encounterId?: Prisma.StringFieldUpdateOperationsInput | string
+  patientId?: Prisma.StringFieldUpdateOperationsInput | string
   temperature?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   pulse?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   respiration?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -564,6 +585,7 @@ export type VitalSignCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
   tenantId?: Prisma.SortOrder
   encounterId?: Prisma.SortOrder
+  patientId?: Prisma.SortOrder
   temperature?: Prisma.SortOrder
   pulse?: Prisma.SortOrder
   respiration?: Prisma.SortOrder
@@ -594,6 +616,7 @@ export type VitalSignMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder
   tenantId?: Prisma.SortOrder
   encounterId?: Prisma.SortOrder
+  patientId?: Prisma.SortOrder
   temperature?: Prisma.SortOrder
   pulse?: Prisma.SortOrder
   respiration?: Prisma.SortOrder
@@ -612,6 +635,7 @@ export type VitalSignMinOrderByAggregateInput = {
   id?: Prisma.SortOrder
   tenantId?: Prisma.SortOrder
   encounterId?: Prisma.SortOrder
+  patientId?: Prisma.SortOrder
   temperature?: Prisma.SortOrder
   pulse?: Prisma.SortOrder
   respiration?: Prisma.SortOrder
@@ -680,6 +704,48 @@ export type VitalSignUncheckedUpdateManyWithoutEncounterNestedInput = {
   deleteMany?: Prisma.VitalSignScalarWhereInput | Prisma.VitalSignScalarWhereInput[]
 }
 
+export type VitalSignCreateNestedManyWithoutPatientInput = {
+  create?: Prisma.XOR<Prisma.VitalSignCreateWithoutPatientInput, Prisma.VitalSignUncheckedCreateWithoutPatientInput> | Prisma.VitalSignCreateWithoutPatientInput[] | Prisma.VitalSignUncheckedCreateWithoutPatientInput[]
+  connectOrCreate?: Prisma.VitalSignCreateOrConnectWithoutPatientInput | Prisma.VitalSignCreateOrConnectWithoutPatientInput[]
+  createMany?: Prisma.VitalSignCreateManyPatientInputEnvelope
+  connect?: Prisma.VitalSignWhereUniqueInput | Prisma.VitalSignWhereUniqueInput[]
+}
+
+export type VitalSignUncheckedCreateNestedManyWithoutPatientInput = {
+  create?: Prisma.XOR<Prisma.VitalSignCreateWithoutPatientInput, Prisma.VitalSignUncheckedCreateWithoutPatientInput> | Prisma.VitalSignCreateWithoutPatientInput[] | Prisma.VitalSignUncheckedCreateWithoutPatientInput[]
+  connectOrCreate?: Prisma.VitalSignCreateOrConnectWithoutPatientInput | Prisma.VitalSignCreateOrConnectWithoutPatientInput[]
+  createMany?: Prisma.VitalSignCreateManyPatientInputEnvelope
+  connect?: Prisma.VitalSignWhereUniqueInput | Prisma.VitalSignWhereUniqueInput[]
+}
+
+export type VitalSignUpdateManyWithoutPatientNestedInput = {
+  create?: Prisma.XOR<Prisma.VitalSignCreateWithoutPatientInput, Prisma.VitalSignUncheckedCreateWithoutPatientInput> | Prisma.VitalSignCreateWithoutPatientInput[] | Prisma.VitalSignUncheckedCreateWithoutPatientInput[]
+  connectOrCreate?: Prisma.VitalSignCreateOrConnectWithoutPatientInput | Prisma.VitalSignCreateOrConnectWithoutPatientInput[]
+  upsert?: Prisma.VitalSignUpsertWithWhereUniqueWithoutPatientInput | Prisma.VitalSignUpsertWithWhereUniqueWithoutPatientInput[]
+  createMany?: Prisma.VitalSignCreateManyPatientInputEnvelope
+  set?: Prisma.VitalSignWhereUniqueInput | Prisma.VitalSignWhereUniqueInput[]
+  disconnect?: Prisma.VitalSignWhereUniqueInput | Prisma.VitalSignWhereUniqueInput[]
+  delete?: Prisma.VitalSignWhereUniqueInput | Prisma.VitalSignWhereUniqueInput[]
+  connect?: Prisma.VitalSignWhereUniqueInput | Prisma.VitalSignWhereUniqueInput[]
+  update?: Prisma.VitalSignUpdateWithWhereUniqueWithoutPatientInput | Prisma.VitalSignUpdateWithWhereUniqueWithoutPatientInput[]
+  updateMany?: Prisma.VitalSignUpdateManyWithWhereWithoutPatientInput | Prisma.VitalSignUpdateManyWithWhereWithoutPatientInput[]
+  deleteMany?: Prisma.VitalSignScalarWhereInput | Prisma.VitalSignScalarWhereInput[]
+}
+
+export type VitalSignUncheckedUpdateManyWithoutPatientNestedInput = {
+  create?: Prisma.XOR<Prisma.VitalSignCreateWithoutPatientInput, Prisma.VitalSignUncheckedCreateWithoutPatientInput> | Prisma.VitalSignCreateWithoutPatientInput[] | Prisma.VitalSignUncheckedCreateWithoutPatientInput[]
+  connectOrCreate?: Prisma.VitalSignCreateOrConnectWithoutPatientInput | Prisma.VitalSignCreateOrConnectWithoutPatientInput[]
+  upsert?: Prisma.VitalSignUpsertWithWhereUniqueWithoutPatientInput | Prisma.VitalSignUpsertWithWhereUniqueWithoutPatientInput[]
+  createMany?: Prisma.VitalSignCreateManyPatientInputEnvelope
+  set?: Prisma.VitalSignWhereUniqueInput | Prisma.VitalSignWhereUniqueInput[]
+  disconnect?: Prisma.VitalSignWhereUniqueInput | Prisma.VitalSignWhereUniqueInput[]
+  delete?: Prisma.VitalSignWhereUniqueInput | Prisma.VitalSignWhereUniqueInput[]
+  connect?: Prisma.VitalSignWhereUniqueInput | Prisma.VitalSignWhereUniqueInput[]
+  update?: Prisma.VitalSignUpdateWithWhereUniqueWithoutPatientInput | Prisma.VitalSignUpdateWithWhereUniqueWithoutPatientInput[]
+  updateMany?: Prisma.VitalSignUpdateManyWithWhereWithoutPatientInput | Prisma.VitalSignUpdateManyWithWhereWithoutPatientInput[]
+  deleteMany?: Prisma.VitalSignScalarWhereInput | Prisma.VitalSignScalarWhereInput[]
+}
+
 export type VitalSignCreateNestedManyWithoutTenantInput = {
   create?: Prisma.XOR<Prisma.VitalSignCreateWithoutTenantInput, Prisma.VitalSignUncheckedCreateWithoutTenantInput> | Prisma.VitalSignCreateWithoutTenantInput[] | Prisma.VitalSignUncheckedCreateWithoutTenantInput[]
   connectOrCreate?: Prisma.VitalSignCreateOrConnectWithoutTenantInput | Prisma.VitalSignCreateOrConnectWithoutTenantInput[]
@@ -737,11 +803,13 @@ export type VitalSignCreateWithoutEncounterInput = {
   createdAt?: Date | string
   deletedAt?: Date | string | null
   tenant: Prisma.TenantCreateNestedOneWithoutVitalSignsInput
+  patient: Prisma.PatientCreateNestedOneWithoutVitalSignsInput
 }
 
 export type VitalSignUncheckedCreateWithoutEncounterInput = {
   id?: string
   tenantId: string
+  patientId: string
   temperature?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   pulse?: number | null
   respiration?: number | null
@@ -789,6 +857,7 @@ export type VitalSignScalarWhereInput = {
   id?: Prisma.StringFilter<"VitalSign"> | string
   tenantId?: Prisma.StringFilter<"VitalSign"> | string
   encounterId?: Prisma.StringFilter<"VitalSign"> | string
+  patientId?: Prisma.StringFilter<"VitalSign"> | string
   temperature?: Prisma.DecimalNullableFilter<"VitalSign"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   pulse?: Prisma.IntNullableFilter<"VitalSign"> | number | null
   respiration?: Prisma.IntNullableFilter<"VitalSign"> | number | null
@@ -801,6 +870,68 @@ export type VitalSignScalarWhereInput = {
   recordedAt?: Prisma.DateTimeFilter<"VitalSign"> | Date | string
   createdAt?: Prisma.DateTimeFilter<"VitalSign"> | Date | string
   deletedAt?: Prisma.DateTimeNullableFilter<"VitalSign"> | Date | string | null
+}
+
+export type VitalSignCreateWithoutPatientInput = {
+  id?: string
+  temperature?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  pulse?: number | null
+  respiration?: number | null
+  systolic?: number | null
+  diastolic?: number | null
+  spo2?: number | null
+  weightKg?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  heightCm?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  bmi?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  recordedAt?: Date | string
+  createdAt?: Date | string
+  deletedAt?: Date | string | null
+  tenant: Prisma.TenantCreateNestedOneWithoutVitalSignsInput
+  encounter: Prisma.EncounterCreateNestedOneWithoutVitalSignsInput
+}
+
+export type VitalSignUncheckedCreateWithoutPatientInput = {
+  id?: string
+  tenantId: string
+  encounterId: string
+  temperature?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  pulse?: number | null
+  respiration?: number | null
+  systolic?: number | null
+  diastolic?: number | null
+  spo2?: number | null
+  weightKg?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  heightCm?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  bmi?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  recordedAt?: Date | string
+  createdAt?: Date | string
+  deletedAt?: Date | string | null
+}
+
+export type VitalSignCreateOrConnectWithoutPatientInput = {
+  where: Prisma.VitalSignWhereUniqueInput
+  create: Prisma.XOR<Prisma.VitalSignCreateWithoutPatientInput, Prisma.VitalSignUncheckedCreateWithoutPatientInput>
+}
+
+export type VitalSignCreateManyPatientInputEnvelope = {
+  data: Prisma.VitalSignCreateManyPatientInput | Prisma.VitalSignCreateManyPatientInput[]
+  skipDuplicates?: boolean
+}
+
+export type VitalSignUpsertWithWhereUniqueWithoutPatientInput = {
+  where: Prisma.VitalSignWhereUniqueInput
+  update: Prisma.XOR<Prisma.VitalSignUpdateWithoutPatientInput, Prisma.VitalSignUncheckedUpdateWithoutPatientInput>
+  create: Prisma.XOR<Prisma.VitalSignCreateWithoutPatientInput, Prisma.VitalSignUncheckedCreateWithoutPatientInput>
+}
+
+export type VitalSignUpdateWithWhereUniqueWithoutPatientInput = {
+  where: Prisma.VitalSignWhereUniqueInput
+  data: Prisma.XOR<Prisma.VitalSignUpdateWithoutPatientInput, Prisma.VitalSignUncheckedUpdateWithoutPatientInput>
+}
+
+export type VitalSignUpdateManyWithWhereWithoutPatientInput = {
+  where: Prisma.VitalSignScalarWhereInput
+  data: Prisma.XOR<Prisma.VitalSignUpdateManyMutationInput, Prisma.VitalSignUncheckedUpdateManyWithoutPatientInput>
 }
 
 export type VitalSignCreateWithoutTenantInput = {
@@ -818,11 +949,13 @@ export type VitalSignCreateWithoutTenantInput = {
   createdAt?: Date | string
   deletedAt?: Date | string | null
   encounter: Prisma.EncounterCreateNestedOneWithoutVitalSignsInput
+  patient: Prisma.PatientCreateNestedOneWithoutVitalSignsInput
 }
 
 export type VitalSignUncheckedCreateWithoutTenantInput = {
   id?: string
   encounterId: string
+  patientId: string
   temperature?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   pulse?: number | null
   respiration?: number | null
@@ -866,6 +999,7 @@ export type VitalSignUpdateManyWithWhereWithoutTenantInput = {
 export type VitalSignCreateManyEncounterInput = {
   id?: string
   tenantId: string
+  patientId: string
   temperature?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   pulse?: number | null
   respiration?: number | null
@@ -895,11 +1029,13 @@ export type VitalSignUpdateWithoutEncounterInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   tenant?: Prisma.TenantUpdateOneRequiredWithoutVitalSignsNestedInput
+  patient?: Prisma.PatientUpdateOneRequiredWithoutVitalSignsNestedInput
 }
 
 export type VitalSignUncheckedUpdateWithoutEncounterInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   tenantId?: Prisma.StringFieldUpdateOperationsInput | string
+  patientId?: Prisma.StringFieldUpdateOperationsInput | string
   temperature?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   pulse?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   respiration?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -917,6 +1053,79 @@ export type VitalSignUncheckedUpdateWithoutEncounterInput = {
 export type VitalSignUncheckedUpdateManyWithoutEncounterInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   tenantId?: Prisma.StringFieldUpdateOperationsInput | string
+  patientId?: Prisma.StringFieldUpdateOperationsInput | string
+  temperature?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  pulse?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  respiration?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  systolic?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  diastolic?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  spo2?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  weightKg?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  heightCm?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  bmi?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  recordedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+}
+
+export type VitalSignCreateManyPatientInput = {
+  id?: string
+  tenantId: string
+  encounterId: string
+  temperature?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  pulse?: number | null
+  respiration?: number | null
+  systolic?: number | null
+  diastolic?: number | null
+  spo2?: number | null
+  weightKg?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  heightCm?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  bmi?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  recordedAt?: Date | string
+  createdAt?: Date | string
+  deletedAt?: Date | string | null
+}
+
+export type VitalSignUpdateWithoutPatientInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  temperature?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  pulse?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  respiration?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  systolic?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  diastolic?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  spo2?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  weightKg?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  heightCm?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  bmi?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  recordedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  tenant?: Prisma.TenantUpdateOneRequiredWithoutVitalSignsNestedInput
+  encounter?: Prisma.EncounterUpdateOneRequiredWithoutVitalSignsNestedInput
+}
+
+export type VitalSignUncheckedUpdateWithoutPatientInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  tenantId?: Prisma.StringFieldUpdateOperationsInput | string
+  encounterId?: Prisma.StringFieldUpdateOperationsInput | string
+  temperature?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  pulse?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  respiration?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  systolic?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  diastolic?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  spo2?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  weightKg?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  heightCm?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  bmi?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  recordedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+}
+
+export type VitalSignUncheckedUpdateManyWithoutPatientInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  tenantId?: Prisma.StringFieldUpdateOperationsInput | string
+  encounterId?: Prisma.StringFieldUpdateOperationsInput | string
   temperature?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   pulse?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   respiration?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -934,6 +1143,7 @@ export type VitalSignUncheckedUpdateManyWithoutEncounterInput = {
 export type VitalSignCreateManyTenantInput = {
   id?: string
   encounterId: string
+  patientId: string
   temperature?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   pulse?: number | null
   respiration?: number | null
@@ -963,11 +1173,13 @@ export type VitalSignUpdateWithoutTenantInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   encounter?: Prisma.EncounterUpdateOneRequiredWithoutVitalSignsNestedInput
+  patient?: Prisma.PatientUpdateOneRequiredWithoutVitalSignsNestedInput
 }
 
 export type VitalSignUncheckedUpdateWithoutTenantInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   encounterId?: Prisma.StringFieldUpdateOperationsInput | string
+  patientId?: Prisma.StringFieldUpdateOperationsInput | string
   temperature?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   pulse?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   respiration?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -985,6 +1197,7 @@ export type VitalSignUncheckedUpdateWithoutTenantInput = {
 export type VitalSignUncheckedUpdateManyWithoutTenantInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   encounterId?: Prisma.StringFieldUpdateOperationsInput | string
+  patientId?: Prisma.StringFieldUpdateOperationsInput | string
   temperature?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   pulse?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   respiration?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -1005,6 +1218,7 @@ export type VitalSignSelect<ExtArgs extends runtime.Types.Extensions.InternalArg
   id?: boolean
   tenantId?: boolean
   encounterId?: boolean
+  patientId?: boolean
   temperature?: boolean
   pulse?: boolean
   respiration?: boolean
@@ -1019,6 +1233,7 @@ export type VitalSignSelect<ExtArgs extends runtime.Types.Extensions.InternalArg
   deletedAt?: boolean
   tenant?: boolean | Prisma.TenantDefaultArgs<ExtArgs>
   encounter?: boolean | Prisma.EncounterDefaultArgs<ExtArgs>
+  patient?: boolean | Prisma.PatientDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["vitalSign"]>
 
 
@@ -1027,6 +1242,7 @@ export type VitalSignSelectScalar = {
   id?: boolean
   tenantId?: boolean
   encounterId?: boolean
+  patientId?: boolean
   temperature?: boolean
   pulse?: boolean
   respiration?: boolean
@@ -1041,10 +1257,11 @@ export type VitalSignSelectScalar = {
   deletedAt?: boolean
 }
 
-export type VitalSignOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "tenantId" | "encounterId" | "temperature" | "pulse" | "respiration" | "systolic" | "diastolic" | "spo2" | "weightKg" | "heightCm" | "bmi" | "recordedAt" | "createdAt" | "deletedAt", ExtArgs["result"]["vitalSign"]>
+export type VitalSignOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "tenantId" | "encounterId" | "patientId" | "temperature" | "pulse" | "respiration" | "systolic" | "diastolic" | "spo2" | "weightKg" | "heightCm" | "bmi" | "recordedAt" | "createdAt" | "deletedAt", ExtArgs["result"]["vitalSign"]>
 export type VitalSignInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   tenant?: boolean | Prisma.TenantDefaultArgs<ExtArgs>
   encounter?: boolean | Prisma.EncounterDefaultArgs<ExtArgs>
+  patient?: boolean | Prisma.PatientDefaultArgs<ExtArgs>
 }
 
 export type $VitalSignPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1052,11 +1269,13 @@ export type $VitalSignPayload<ExtArgs extends runtime.Types.Extensions.InternalA
   objects: {
     tenant: Prisma.$TenantPayload<ExtArgs>
     encounter: Prisma.$EncounterPayload<ExtArgs>
+    patient: Prisma.$PatientPayload<ExtArgs>
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
     tenantId: string
     encounterId: string
+    patientId: string
     temperature: runtime.Decimal | null
     pulse: number | null
     respiration: number | null
@@ -1411,6 +1630,7 @@ export interface Prisma__VitalSignClient<T, Null = never, ExtArgs extends runtim
   readonly [Symbol.toStringTag]: "PrismaPromise"
   tenant<T extends Prisma.TenantDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.TenantDefaultArgs<ExtArgs>>): Prisma.Prisma__TenantClient<runtime.Types.Result.GetResult<Prisma.$TenantPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   encounter<T extends Prisma.EncounterDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.EncounterDefaultArgs<ExtArgs>>): Prisma.Prisma__EncounterClient<runtime.Types.Result.GetResult<Prisma.$EncounterPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+  patient<T extends Prisma.PatientDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.PatientDefaultArgs<ExtArgs>>): Prisma.Prisma__PatientClient<runtime.Types.Result.GetResult<Prisma.$PatientPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1443,6 +1663,7 @@ export interface VitalSignFieldRefs {
   readonly id: Prisma.FieldRef<"VitalSign", 'String'>
   readonly tenantId: Prisma.FieldRef<"VitalSign", 'String'>
   readonly encounterId: Prisma.FieldRef<"VitalSign", 'String'>
+  readonly patientId: Prisma.FieldRef<"VitalSign", 'String'>
   readonly temperature: Prisma.FieldRef<"VitalSign", 'Decimal'>
   readonly pulse: Prisma.FieldRef<"VitalSign", 'Int'>
   readonly respiration: Prisma.FieldRef<"VitalSign", 'Int'>

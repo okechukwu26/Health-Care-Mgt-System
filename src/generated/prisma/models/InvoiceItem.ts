@@ -534,6 +534,14 @@ export type InvoiceItemUncheckedUpdateManyWithoutInvoiceNestedInput = {
   deleteMany?: Prisma.InvoiceItemScalarWhereInput | Prisma.InvoiceItemScalarWhereInput[]
 }
 
+export type DecimalFieldUpdateOperationsInput = {
+  set?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  increment?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  decrement?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  multiply?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  divide?: runtime.Decimal | runtime.DecimalJsLike | number | string
+}
+
 export type InvoiceItemCreateNestedManyWithoutTenantInput = {
   create?: Prisma.XOR<Prisma.InvoiceItemCreateWithoutTenantInput, Prisma.InvoiceItemUncheckedCreateWithoutTenantInput> | Prisma.InvoiceItemCreateWithoutTenantInput[] | Prisma.InvoiceItemUncheckedCreateWithoutTenantInput[]
   connectOrCreate?: Prisma.InvoiceItemCreateOrConnectWithoutTenantInput | Prisma.InvoiceItemCreateOrConnectWithoutTenantInput[]

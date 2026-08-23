@@ -1,3 +1,4 @@
+import { Currency } from "../../../generated/prisma/enums";
 import { InvalidTenantDataError } from "./tenant.errors";
 import { v7 as uuidv7 } from "uuid";
 export type TenantStatus = "ACTIVE" | "SUSPENDED" | "PENDING" | "CLOSED";
@@ -28,7 +29,7 @@ export interface TenantProps {
   status: TenantStatus;
   legalName: string;
   logoUrl: string;
-  defaultCurrency: string;
+  defaultCurrency: Currency;
   defaultTimezone: string;
   defaultLocale: string;
   createdAt: Date;
@@ -80,6 +81,9 @@ export class Tenant {
     this.props.updatedAt = new Date();
   }
 
+  updateSub(currentSubscriptionId: string): void {
+    this.props.currentSubscriptionId = currentSubscriptionId;
+  }
   suspend(): void {
     this.props.status = "SUSPENDED";
     this.props.updatedAt = new Date();

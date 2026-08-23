@@ -1,0 +1,39 @@
+enum AdmissionStatus {
+  ADMITTED
+  DISCHARGED
+  TRANSFERRED
+}
+
+model Admission {
+  id          String @id @default(uuid())
+  tenantId    String
+  patientId   String
+  encounterId String @unique
+  bedId       String
+
+  admittedById   String?
+  dischargedById String?
+
+  tenant       Tenant    @relation(fields: [tenantId], references: [id])
+  patient      Patient   @relation(fields: [patientId], references: [id])
+  encounter    Encounter @relation(fields: [encounterId], references: [id])
+  bed          Bed       @relation(fields: [bedId], references: [id])
+  admittedBy   User?     @relation("AdmissionAdmittedBy", fields: [admittedById], references: [id])
+  dischargedBy User?     @relation("AdmissionDischargedBy", fields: [dischargedById], references: [id])
+
+  status              AdmissionStatus @default(ADMITTED)
+  admissionReason     String?
+  admittedAt          DateTime        @default(now())
+  expectedDischargeAt DateTime?
+  dischargedAt        DateTime?
+  dischargeSummary    String?
+
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+  deletedAt DateTime?
+
+  @@index([tenantId, status])
+  @@index([tenantId, patientId])
+  @@index([tenantId, bedId])
+  @@index([tenantId, admittedAt])
+}

@@ -7,6 +7,7 @@ export class UpdateAppointmentDetailsUsecase {
   async execute(
     id: string,
     tenantId: string,
+    patientId: string,
     input: {
       reason?: string;
       notes?: string;

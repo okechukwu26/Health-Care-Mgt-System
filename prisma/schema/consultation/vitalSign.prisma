@@ -2,11 +2,13 @@ model VitalSign {
   id          String @id @default(uuid())
   tenantId    String
   encounterId String
+  patientId   String // added — direct FK avoids joining through Encounter for "this patient's vitals over time" queries (growth charts, trend graphs)
 
   tenant    Tenant    @relation(fields: [tenantId], references: [id])
-  encounter Encounter @relation(fields: [encounterId], references: [id])
+  encounter Encounter @relation(fields: [encounterId], references: [id], onDelete: Cascade)
+  patient   Patient   @relation(fields: [patientId], references: [id])
 
-  temperature Decimal? @db.Decimal(4, 1) // °C, e.g. 37.5
+  temperature Decimal? @db.Decimal(4, 1)
   pulse       Int?
   respiration Int?
   systolic    Int?
@@ -14,11 +16,12 @@ model VitalSign {
   spo2        Int?
   weightKg    Decimal? @db.Decimal(6, 2)
   heightCm    Decimal? @db.Decimal(6, 2)
-  bmi         Decimal? @db.Decimal(5, 2)
-  recordedAt  DateTime @default(now())
+  bmi         Decimal? @db.Decimal(5, 2) // computed and persisted at write time by the usecase, not derived on read
 
-  createdAt DateTime  @default(now())
-  deletedAt DateTime?
+  recordedAt DateTime  @default(now())
+  createdAt  DateTime  @default(now())
+  deletedAt  DateTime?
 
   @@index([tenantId, encounterId, recordedAt])
+  @@index([tenantId, patientId, recordedAt])
 }

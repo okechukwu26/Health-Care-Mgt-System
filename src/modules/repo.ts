@@ -19,6 +19,12 @@ import { PrismaPatientRepository } from "./patient/infrastructure/prismaPatient.
 import { PrismaEmergencyContactRepository } from "./patient/infrastructure/emergencyContact.repository.prisma";
 import { PrismaAllergyRepository } from "./patient/infrastructure/allergy.repository.prisma";
 import { PrismaAppointmentRepository } from "./appointment/infrastructure/appointment.repository.prisma";
+import { PrismaVitalSignRepository } from "./vitalSign/infrastrcuture/vitalSign.repository.prisma";
+import { PrismaDiagnosesRepository } from "./diagnoses/infrastructure/prismaDiagnosesRepository";
+import { PrismaEncounterRepository } from "./encounter/infrastructure/encounter.repository.prisma";
+import { PrismaPaymentRepository } from "./payment/infrastructure/payment.repository.prisma";
+import { PrismaPaymentWebhookEventRepository } from "./payment/infrastructure/PrismaPaymentWebhookEventRepository";
+import { PrismaTenantSubscriptionRepository } from "./payment/infrastructure/tenantSubscription.repository.prisma";
 
 const userRepo = new PrismaUserRepository();
 const membershipRepo = new PrismaMembershipRepository();
@@ -41,7 +47,12 @@ const patientRepo = new PrismaPatientRepository();
 const emergencyContactRepo = new PrismaEmergencyContactRepository();
 const allergyRepo = new PrismaAllergyRepository();
 const appointmentRepo = new PrismaAppointmentRepository();
-
+const encounterRepo = new PrismaEncounterRepository();
+const vitalSignRepo = new PrismaVitalSignRepository();
+const diagnosesRepo = new PrismaDiagnosesRepository();
+const paymentRepo = new PrismaPaymentRepository();
+const paymentWebhookEventRepo = new PrismaPaymentWebhookEventRepository();
+const subscriptionRepo = new PrismaTenantSubscriptionRepository();
 export {
   userRepo,
   membershipInviteRepo,
@@ -64,4 +75,10 @@ export {
   emergencyContactRepo,
   allergyRepo,
   appointmentRepo,
+  encounterRepo,
+  vitalSignRepo,
+  diagnosesRepo,
+  paymentRepo,
+  paymentWebhookEventRepo,
+  subscriptionRepo,
 };

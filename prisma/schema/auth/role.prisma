@@ -1,4 +1,3 @@
-
 model Role {
   id       String @id @default(uuid())
   tenantId String
@@ -26,9 +25,7 @@ model Role {
   deletedAt DateTime?
 
   @@unique([tenantId, name])
-  @@unique([tenantId, code])  // null-safe in Postgres; system role codes must be unique per tenant
+  @@unique([tenantId, code]) // null-safe in Postgres; system role codes must be unique per tenant
   @@index([tenantId])
   @@index([tenantId, isSystem])
 }
-
-

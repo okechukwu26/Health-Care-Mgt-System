@@ -1,3 +1,5 @@
+import { SubscriptionStatus } from "../generated/prisma/enums";
+
 export interface AuthContext {
   userId: string;
 
@@ -8,6 +10,11 @@ export interface AuthContext {
   role: MembershipRole;
 
   sessionId: string;
+  currentSubscription: {
+    id: string;
+    trialEndsAt: Date;
+    status: SubscriptionStatus;
+  };
 }
 declare global {
   namespace Express {

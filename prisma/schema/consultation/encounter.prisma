@@ -6,6 +6,11 @@ enum EncounterType {
   TELEMEDICINE
 }
 
+enum EncounterStatus {
+  OPEN
+  CLOSED
+}
+
 model Encounter {
   id            String  @id @default(uuid())
   tenantId      String
@@ -22,16 +27,21 @@ model Encounter {
   department  Department?  @relation(fields: [departmentId], references: [id])
   clinician   User?        @relation(fields: [clinicianId], references: [id])
 
-  type           EncounterType @default(OUTPATIENT)
-  chiefComplaint String?
-  history        String?
-  assessment     String?
-  plan           String?
-  followUpDate   DateTime?
-  status         String?       @default("OPEN")
+  type   EncounterType   @default(OUTPATIENT)
+  status EncounterStatus @default(OPEN) // now enum-typed, DB-enforced instead of free String
+
+  chiefComplaint   String?
+  history          String?
+  examinationNotes String? // kept separate from `history` — exam findings vs presenting history are distinct clinical sections
+  assessment       String?
+  plan             String?
+  followUpDate     DateTime?
+
+  startedAt DateTime  @default(now())
+  endedAt   DateTime?
 
   vitalSigns      VitalSign[]
-  diagnoses       Diagnosis[]
+  diagnoses       Diagnoses[]
   prescriptions   Prescription[]
   labOrders       LabOrder[]
   radiologyOrders RadiologyOrder[]
@@ -44,50 +54,6 @@ model Encounter {
   @@index([tenantId, patientId, createdAt])
   @@index([tenantId, locationId, createdAt])
   @@index([tenantId, clinicianId, status])
-  @@index([departmentId])
-}
-
-enum AdmissionStatus {
-  ADMITTED
-  DISCHARGED
-  TRANSFERRED
-}
-
-/// New — inpatient admission tracking. EncounterType.INPATIENT existed as
-/// an enum value in the original schema with nothing behind it; this is
-/// what actually links an inpatient encounter to a bed and a stay.
-model Admission {
-  id          String @id @default(uuid())
-  tenantId    String
-  patientId   String
-  encounterId String @unique
-  bedId       String
-
-  admittedById   String?
-  dischargedById String?
-
-  tenant       Tenant    @relation(fields: [tenantId], references: [id])
-  patient      Patient   @relation(fields: [patientId], references: [id])
-  encounter    Encounter @relation(fields: [encounterId], references: [id])
-  bed          Bed       @relation(fields: [bedId], references: [id])
-  admittedBy   User?     @relation("AdmissionAdmittedBy", fields: [admittedById], references: [id])
-  dischargedBy User?     @relation("AdmissionDischargedBy", fields: [dischargedById], references: [id])
-
-  status              AdmissionStatus @default(ADMITTED)
-  admissionReason     String?
-  admittedAt          DateTime        @default(now())
-  expectedDischargeAt DateTime?
-  dischargedAt        DateTime?
-  dischargeSummary    String?
-
-  createdAt DateTime  @default(now())
-  updatedAt DateTime  @updatedAt
-  deletedAt DateTime?
-
-  // "who's currently admitted" (status = ADMITTED, no dischargedAt) is the
-  // ward dashboard's core query.
   @@index([tenantId, status])
-  @@index([tenantId, patientId])
-  @@index([tenantId, bedId])
-  @@index([tenantId, admittedAt])
+  @@index([departmentId])
 }

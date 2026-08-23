@@ -68,6 +68,15 @@ export const SessionRevokedReason = {
 export type SessionRevokedReason = (typeof SessionRevokedReason)[keyof typeof SessionRevokedReason]
 
 
+export const AdmissionStatus = {
+  ADMITTED: 'ADMITTED',
+  DISCHARGED: 'DISCHARGED',
+  TRANSFERRED: 'TRANSFERRED'
+} as const
+
+export type AdmissionStatus = (typeof AdmissionStatus)[keyof typeof AdmissionStatus]
+
+
 export const AppointmentStatus = {
   PENDING: 'PENDING',
   CONFIRMED: 'CONFIRMED',
@@ -81,6 +90,14 @@ export const AppointmentStatus = {
 export type AppointmentStatus = (typeof AppointmentStatus)[keyof typeof AppointmentStatus]
 
 
+export const DiagnosesType = {
+  PROVISIONAL: 'PROVISIONAL',
+  FINAL: 'FINAL'
+} as const
+
+export type DiagnosesType = (typeof DiagnosesType)[keyof typeof DiagnosesType]
+
+
 export const EncounterType = {
   OUTPATIENT: 'OUTPATIENT',
   INPATIENT: 'INPATIENT',
@@ -92,13 +109,12 @@ export const EncounterType = {
 export type EncounterType = (typeof EncounterType)[keyof typeof EncounterType]
 
 
-export const AdmissionStatus = {
-  ADMITTED: 'ADMITTED',
-  DISCHARGED: 'DISCHARGED',
-  TRANSFERRED: 'TRANSFERRED'
+export const EncounterStatus = {
+  OPEN: 'OPEN',
+  CLOSED: 'CLOSED'
 } as const
 
-export type AdmissionStatus = (typeof AdmissionStatus)[keyof typeof AdmissionStatus]
+export type EncounterStatus = (typeof EncounterStatus)[keyof typeof EncounterStatus]
 
 
 export const InvoiceStatus = {
@@ -115,13 +131,28 @@ export type InvoiceStatus = (typeof InvoiceStatus)[keyof typeof InvoiceStatus]
 
 export const PaymentStatus = {
   PENDING: 'PENDING',
-  SUCCESS: 'SUCCESS',
+  PROCESSING: 'PROCESSING',
+  SUCCEEDED: 'SUCCEEDED',
   FAILED: 'FAILED',
+  CANCELED: 'CANCELED',
   REFUNDED: 'REFUNDED',
-  PARTIAL_REFUND: 'PARTIAL_REFUND'
+  PARTIALLY_REFUNDED: 'PARTIALLY_REFUNDED'
 } as const
 
 export type PaymentStatus = (typeof PaymentStatus)[keyof typeof PaymentStatus]
+
+
+export const PaymentMethod = {
+  CARD: 'CARD',
+  BANK_TRANSFER: 'BANK_TRANSFER',
+  USSD: 'USSD',
+  WALLET: 'WALLET',
+  MOBILE_MONEY: 'MOBILE_MONEY',
+  CASH: 'CASH',
+  OTHER: 'OTHER'
+} as const
+
+export type PaymentMethod = (typeof PaymentMethod)[keyof typeof PaymentMethod]
 
 
 export const InventoryItemType = {
@@ -264,26 +295,116 @@ export const NotificationChannel = {
 export type NotificationChannel = (typeof NotificationChannel)[keyof typeof NotificationChannel]
 
 
+export const PlanTier = {
+  BASIC: 'BASIC',
+  STANDARD: 'STANDARD',
+  PROFESSIONAL: 'PROFESSIONAL',
+  ENTERPRISE: 'ENTERPRISE'
+} as const
+
+export type PlanTier = (typeof PlanTier)[keyof typeof PlanTier]
+
+
+export const BillingInterval = {
+  MONTH: 'MONTH',
+  YEAR: 'YEAR'
+} as const
+
+export type BillingInterval = (typeof BillingInterval)[keyof typeof BillingInterval]
+
+
+export const Currency = {
+  NGN: 'NGN',
+  USD: 'USD',
+  EUR: 'EUR',
+  GBP: 'GBP',
+  CAD: 'CAD',
+  AUD: 'AUD',
+  ZAR: 'ZAR',
+  GHS: 'GHS',
+  KES: 'KES'
+} as const
+
+export type Currency = (typeof Currency)[keyof typeof Currency]
+
+
+export const PaymentProvider = {
+  PAYSTACK: 'PAYSTACK',
+  FLUTTERWAVE: 'FLUTTERWAVE',
+  STRIPE: 'STRIPE'
+} as const
+
+export type PaymentProvider = (typeof PaymentProvider)[keyof typeof PaymentProvider]
+
+
+export const PaymentProviderStatus = {
+  ACTIVE: 'ACTIVE',
+  INACTIVE: 'INACTIVE'
+} as const
+
+export type PaymentProviderStatus = (typeof PaymentProviderStatus)[keyof typeof PaymentProviderStatus]
+
+
 export const SubscriptionStatus = {
   TRIALING: 'TRIALING',
   ACTIVE: 'ACTIVE',
   PAST_DUE: 'PAST_DUE',
-  PAUSED: 'PAUSED',
-  CANCELLED: 'CANCELLED',
-  EXPIRED: 'EXPIRED'
+  INCOMPLETE: 'INCOMPLETE',
+  CANCELED: 'CANCELED',
+  DEACTIVATED: 'DEACTIVATED'
 } as const
 
 export type SubscriptionStatus = (typeof SubscriptionStatus)[keyof typeof SubscriptionStatus]
 
 
-export const BillingInterval = {
-  MONTHLY: 'MONTHLY',
-  QUARTERLY: 'QUARTERLY',
-  YEARLY: 'YEARLY',
-  CUSTOM: 'CUSTOM'
+export const WebhookStatus = {
+  RECEIVED: 'RECEIVED',
+  PROCESSING: 'PROCESSING',
+  PROCESSED: 'PROCESSED',
+  FAILED: 'FAILED'
 } as const
 
-export type BillingInterval = (typeof BillingInterval)[keyof typeof BillingInterval]
+export type WebhookStatus = (typeof WebhookStatus)[keyof typeof WebhookStatus]
+
+
+export const LimitKey = {
+  MAX_STAFF: 'MAX_STAFF',
+  MAX_LOCATIONS: 'MAX_LOCATIONS',
+  MAX_DEPARTMENTS: 'MAX_DEPARTMENTS',
+  MAX_PATIENTS: 'MAX_PATIENTS',
+  MAX_APPOINTMENTS_PER_MONTH: 'MAX_APPOINTMENTS_PER_MONTH',
+  MAX_STORAGE_GB: 'MAX_STORAGE_GB',
+  MAX_API_REQUESTS_PER_MONTH: 'MAX_API_REQUESTS_PER_MONTH',
+  MAX_EMAILS_PER_MONTH: 'MAX_EMAILS_PER_MONTH',
+  MAX_SMS_PER_MONTH: 'MAX_SMS_PER_MONTH'
+} as const
+
+export type LimitKey = (typeof LimitKey)[keyof typeof LimitKey]
+
+
+export const FeatureKey = {
+  APPOINTMENTS: 'APPOINTMENTS',
+  QUEUE_MANAGEMENT: 'QUEUE_MANAGEMENT',
+  EMR: 'EMR',
+  BILLING: 'BILLING',
+  MULTI_LOCATION: 'MULTI_LOCATION',
+  ADVANCED_REPORTS: 'ADVANCED_REPORTS',
+  API_ACCESS: 'API_ACCESS',
+  PRIORITY_SUPPORT: 'PRIORITY_SUPPORT',
+  CUSTOM_BRANDING: 'CUSTOM_BRANDING'
+} as const
+
+export type FeatureKey = (typeof FeatureKey)[keyof typeof FeatureKey]
+
+
+export const PendingChangeType = {
+  NONE: 'NONE',
+  RENEWAL: 'RENEWAL',
+  UPGRADE: 'UPGRADE',
+  DOWNGRADE: 'DOWNGRADE'
+} as const
+
+export type PendingChangeType = (typeof PendingChangeType)[keyof typeof PendingChangeType]
 
 
 export const TenantStatus = {

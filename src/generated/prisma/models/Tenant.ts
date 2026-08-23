@@ -34,7 +34,7 @@ export type TenantMinAggregateOutputType = {
   phone: string | null
   website: string | null
   status: $Enums.TenantStatus | null
-  defaultCurrency: string | null
+  defaultCurrency: $Enums.Currency | null
   defaultTimezone: string | null
   defaultLocale: string | null
   currentSubscriptionId: string | null
@@ -53,7 +53,7 @@ export type TenantMaxAggregateOutputType = {
   phone: string | null
   website: string | null
   status: $Enums.TenantStatus | null
-  defaultCurrency: string | null
+  defaultCurrency: $Enums.Currency | null
   defaultTimezone: string | null
   defaultLocale: string | null
   currentSubscriptionId: string | null
@@ -223,7 +223,7 @@ export type TenantGroupByOutputType = {
   phone: string | null
   website: string | null
   status: $Enums.TenantStatus
-  defaultCurrency: string
+  defaultCurrency: $Enums.Currency
   defaultTimezone: string
   defaultLocale: string
   currentSubscriptionId: string | null
@@ -263,7 +263,7 @@ export type TenantWhereInput = {
   phone?: Prisma.StringNullableFilter<"Tenant"> | string | null
   website?: Prisma.StringNullableFilter<"Tenant"> | string | null
   status?: Prisma.EnumTenantStatusFilter<"Tenant"> | $Enums.TenantStatus
-  defaultCurrency?: Prisma.StringFilter<"Tenant"> | string
+  defaultCurrency?: Prisma.EnumCurrencyFilter<"Tenant"> | $Enums.Currency
   defaultTimezone?: Prisma.StringFilter<"Tenant"> | string
   defaultLocale?: Prisma.StringFilter<"Tenant"> | string
   currentSubscriptionId?: Prisma.StringNullableFilter<"Tenant"> | string | null
@@ -271,8 +271,8 @@ export type TenantWhereInput = {
   updatedAt?: Prisma.DateTimeFilter<"Tenant"> | Date | string
   deletedAt?: Prisma.DateTimeNullableFilter<"Tenant"> | Date | string | null
   queueSequence?: Prisma.QueueSequenceListRelationFilter
-  currentSubscription?: Prisma.XOR<Prisma.SubscriptionNullableScalarRelationFilter, Prisma.SubscriptionWhereInput> | null
-  subscriptions?: Prisma.SubscriptionListRelationFilter
+  currentSubscription?: Prisma.XOR<Prisma.TenantSubscriptionNullableScalarRelationFilter, Prisma.TenantSubscriptionWhereInput> | null
+  subscriptions?: Prisma.TenantSubscriptionListRelationFilter
   settings?: Prisma.TenantSettingListRelationFilter
   memberships?: Prisma.MembershipListRelationFilter
   membershipInvites?: Prisma.MembershipInviteListRelationFilter
@@ -292,7 +292,7 @@ export type TenantWhereInput = {
   encounters?: Prisma.EncounterListRelationFilter
   admissions?: Prisma.AdmissionListRelationFilter
   vitalSigns?: Prisma.VitalSignListRelationFilter
-  diagnoses?: Prisma.DiagnosisListRelationFilter
+  diagnoses?: Prisma.DiagnosesListRelationFilter
   prescriptions?: Prisma.PrescriptionListRelationFilter
   prescriptionItems?: Prisma.PrescriptionItemListRelationFilter
   medications?: Prisma.MedicationListRelationFilter
@@ -333,8 +333,8 @@ export type TenantOrderByWithRelationInput = {
   updatedAt?: Prisma.SortOrder
   deletedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   queueSequence?: Prisma.QueueSequenceOrderByRelationAggregateInput
-  currentSubscription?: Prisma.SubscriptionOrderByWithRelationInput
-  subscriptions?: Prisma.SubscriptionOrderByRelationAggregateInput
+  currentSubscription?: Prisma.TenantSubscriptionOrderByWithRelationInput
+  subscriptions?: Prisma.TenantSubscriptionOrderByRelationAggregateInput
   settings?: Prisma.TenantSettingOrderByRelationAggregateInput
   memberships?: Prisma.MembershipOrderByRelationAggregateInput
   membershipInvites?: Prisma.MembershipInviteOrderByRelationAggregateInput
@@ -354,7 +354,7 @@ export type TenantOrderByWithRelationInput = {
   encounters?: Prisma.EncounterOrderByRelationAggregateInput
   admissions?: Prisma.AdmissionOrderByRelationAggregateInput
   vitalSigns?: Prisma.VitalSignOrderByRelationAggregateInput
-  diagnoses?: Prisma.DiagnosisOrderByRelationAggregateInput
+  diagnoses?: Prisma.DiagnosesOrderByRelationAggregateInput
   prescriptions?: Prisma.PrescriptionOrderByRelationAggregateInput
   prescriptionItems?: Prisma.PrescriptionItemOrderByRelationAggregateInput
   medications?: Prisma.MedicationOrderByRelationAggregateInput
@@ -392,15 +392,15 @@ export type TenantWhereUniqueInput = Prisma.AtLeast<{
   phone?: Prisma.StringNullableFilter<"Tenant"> | string | null
   website?: Prisma.StringNullableFilter<"Tenant"> | string | null
   status?: Prisma.EnumTenantStatusFilter<"Tenant"> | $Enums.TenantStatus
-  defaultCurrency?: Prisma.StringFilter<"Tenant"> | string
+  defaultCurrency?: Prisma.EnumCurrencyFilter<"Tenant"> | $Enums.Currency
   defaultTimezone?: Prisma.StringFilter<"Tenant"> | string
   defaultLocale?: Prisma.StringFilter<"Tenant"> | string
   createdAt?: Prisma.DateTimeFilter<"Tenant"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Tenant"> | Date | string
   deletedAt?: Prisma.DateTimeNullableFilter<"Tenant"> | Date | string | null
   queueSequence?: Prisma.QueueSequenceListRelationFilter
-  currentSubscription?: Prisma.XOR<Prisma.SubscriptionNullableScalarRelationFilter, Prisma.SubscriptionWhereInput> | null
-  subscriptions?: Prisma.SubscriptionListRelationFilter
+  currentSubscription?: Prisma.XOR<Prisma.TenantSubscriptionNullableScalarRelationFilter, Prisma.TenantSubscriptionWhereInput> | null
+  subscriptions?: Prisma.TenantSubscriptionListRelationFilter
   settings?: Prisma.TenantSettingListRelationFilter
   memberships?: Prisma.MembershipListRelationFilter
   membershipInvites?: Prisma.MembershipInviteListRelationFilter
@@ -420,7 +420,7 @@ export type TenantWhereUniqueInput = Prisma.AtLeast<{
   encounters?: Prisma.EncounterListRelationFilter
   admissions?: Prisma.AdmissionListRelationFilter
   vitalSigns?: Prisma.VitalSignListRelationFilter
-  diagnoses?: Prisma.DiagnosisListRelationFilter
+  diagnoses?: Prisma.DiagnosesListRelationFilter
   prescriptions?: Prisma.PrescriptionListRelationFilter
   prescriptionItems?: Prisma.PrescriptionItemListRelationFilter
   medications?: Prisma.MedicationListRelationFilter
@@ -478,7 +478,7 @@ export type TenantScalarWhereWithAggregatesInput = {
   phone?: Prisma.StringNullableWithAggregatesFilter<"Tenant"> | string | null
   website?: Prisma.StringNullableWithAggregatesFilter<"Tenant"> | string | null
   status?: Prisma.EnumTenantStatusWithAggregatesFilter<"Tenant"> | $Enums.TenantStatus
-  defaultCurrency?: Prisma.StringWithAggregatesFilter<"Tenant"> | string
+  defaultCurrency?: Prisma.EnumCurrencyWithAggregatesFilter<"Tenant"> | $Enums.Currency
   defaultTimezone?: Prisma.StringWithAggregatesFilter<"Tenant"> | string
   defaultLocale?: Prisma.StringWithAggregatesFilter<"Tenant"> | string
   currentSubscriptionId?: Prisma.StringNullableWithAggregatesFilter<"Tenant"> | string | null
@@ -497,15 +497,15 @@ export type TenantCreateInput = {
   phone?: string | null
   website?: string | null
   status?: $Enums.TenantStatus
-  defaultCurrency?: string
+  defaultCurrency?: $Enums.Currency
   defaultTimezone?: string
   defaultLocale?: string
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
   queueSequence?: Prisma.QueueSequenceCreateNestedManyWithoutTenantInput
-  currentSubscription?: Prisma.SubscriptionCreateNestedOneWithoutCurrentTenantInput
-  subscriptions?: Prisma.SubscriptionCreateNestedManyWithoutTenantInput
+  currentSubscription?: Prisma.TenantSubscriptionCreateNestedOneWithoutCurrentForTenantInput
+  subscriptions?: Prisma.TenantSubscriptionCreateNestedManyWithoutTenantInput
   settings?: Prisma.TenantSettingCreateNestedManyWithoutTenantInput
   memberships?: Prisma.MembershipCreateNestedManyWithoutTenantInput
   membershipInvites?: Prisma.MembershipInviteCreateNestedManyWithoutTenantInput
@@ -525,7 +525,7 @@ export type TenantCreateInput = {
   encounters?: Prisma.EncounterCreateNestedManyWithoutTenantInput
   admissions?: Prisma.AdmissionCreateNestedManyWithoutTenantInput
   vitalSigns?: Prisma.VitalSignCreateNestedManyWithoutTenantInput
-  diagnoses?: Prisma.DiagnosisCreateNestedManyWithoutTenantInput
+  diagnoses?: Prisma.DiagnosesCreateNestedManyWithoutTenantInput
   prescriptions?: Prisma.PrescriptionCreateNestedManyWithoutTenantInput
   prescriptionItems?: Prisma.PrescriptionItemCreateNestedManyWithoutTenantInput
   medications?: Prisma.MedicationCreateNestedManyWithoutTenantInput
@@ -558,7 +558,7 @@ export type TenantUncheckedCreateInput = {
   phone?: string | null
   website?: string | null
   status?: $Enums.TenantStatus
-  defaultCurrency?: string
+  defaultCurrency?: $Enums.Currency
   defaultTimezone?: string
   defaultLocale?: string
   currentSubscriptionId?: string | null
@@ -566,7 +566,7 @@ export type TenantUncheckedCreateInput = {
   updatedAt?: Date | string
   deletedAt?: Date | string | null
   queueSequence?: Prisma.QueueSequenceUncheckedCreateNestedManyWithoutTenantInput
-  subscriptions?: Prisma.SubscriptionUncheckedCreateNestedManyWithoutTenantInput
+  subscriptions?: Prisma.TenantSubscriptionUncheckedCreateNestedManyWithoutTenantInput
   settings?: Prisma.TenantSettingUncheckedCreateNestedManyWithoutTenantInput
   memberships?: Prisma.MembershipUncheckedCreateNestedManyWithoutTenantInput
   membershipInvites?: Prisma.MembershipInviteUncheckedCreateNestedManyWithoutTenantInput
@@ -586,7 +586,7 @@ export type TenantUncheckedCreateInput = {
   encounters?: Prisma.EncounterUncheckedCreateNestedManyWithoutTenantInput
   admissions?: Prisma.AdmissionUncheckedCreateNestedManyWithoutTenantInput
   vitalSigns?: Prisma.VitalSignUncheckedCreateNestedManyWithoutTenantInput
-  diagnoses?: Prisma.DiagnosisUncheckedCreateNestedManyWithoutTenantInput
+  diagnoses?: Prisma.DiagnosesUncheckedCreateNestedManyWithoutTenantInput
   prescriptions?: Prisma.PrescriptionUncheckedCreateNestedManyWithoutTenantInput
   prescriptionItems?: Prisma.PrescriptionItemUncheckedCreateNestedManyWithoutTenantInput
   medications?: Prisma.MedicationUncheckedCreateNestedManyWithoutTenantInput
@@ -619,15 +619,15 @@ export type TenantUpdateInput = {
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   website?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumTenantStatusFieldUpdateOperationsInput | $Enums.TenantStatus
-  defaultCurrency?: Prisma.StringFieldUpdateOperationsInput | string
+  defaultCurrency?: Prisma.EnumCurrencyFieldUpdateOperationsInput | $Enums.Currency
   defaultTimezone?: Prisma.StringFieldUpdateOperationsInput | string
   defaultLocale?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   queueSequence?: Prisma.QueueSequenceUpdateManyWithoutTenantNestedInput
-  currentSubscription?: Prisma.SubscriptionUpdateOneWithoutCurrentTenantNestedInput
-  subscriptions?: Prisma.SubscriptionUpdateManyWithoutTenantNestedInput
+  currentSubscription?: Prisma.TenantSubscriptionUpdateOneWithoutCurrentForTenantNestedInput
+  subscriptions?: Prisma.TenantSubscriptionUpdateManyWithoutTenantNestedInput
   settings?: Prisma.TenantSettingUpdateManyWithoutTenantNestedInput
   memberships?: Prisma.MembershipUpdateManyWithoutTenantNestedInput
   membershipInvites?: Prisma.MembershipInviteUpdateManyWithoutTenantNestedInput
@@ -647,7 +647,7 @@ export type TenantUpdateInput = {
   encounters?: Prisma.EncounterUpdateManyWithoutTenantNestedInput
   admissions?: Prisma.AdmissionUpdateManyWithoutTenantNestedInput
   vitalSigns?: Prisma.VitalSignUpdateManyWithoutTenantNestedInput
-  diagnoses?: Prisma.DiagnosisUpdateManyWithoutTenantNestedInput
+  diagnoses?: Prisma.DiagnosesUpdateManyWithoutTenantNestedInput
   prescriptions?: Prisma.PrescriptionUpdateManyWithoutTenantNestedInput
   prescriptionItems?: Prisma.PrescriptionItemUpdateManyWithoutTenantNestedInput
   medications?: Prisma.MedicationUpdateManyWithoutTenantNestedInput
@@ -680,7 +680,7 @@ export type TenantUncheckedUpdateInput = {
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   website?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumTenantStatusFieldUpdateOperationsInput | $Enums.TenantStatus
-  defaultCurrency?: Prisma.StringFieldUpdateOperationsInput | string
+  defaultCurrency?: Prisma.EnumCurrencyFieldUpdateOperationsInput | $Enums.Currency
   defaultTimezone?: Prisma.StringFieldUpdateOperationsInput | string
   defaultLocale?: Prisma.StringFieldUpdateOperationsInput | string
   currentSubscriptionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -688,7 +688,7 @@ export type TenantUncheckedUpdateInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   queueSequence?: Prisma.QueueSequenceUncheckedUpdateManyWithoutTenantNestedInput
-  subscriptions?: Prisma.SubscriptionUncheckedUpdateManyWithoutTenantNestedInput
+  subscriptions?: Prisma.TenantSubscriptionUncheckedUpdateManyWithoutTenantNestedInput
   settings?: Prisma.TenantSettingUncheckedUpdateManyWithoutTenantNestedInput
   memberships?: Prisma.MembershipUncheckedUpdateManyWithoutTenantNestedInput
   membershipInvites?: Prisma.MembershipInviteUncheckedUpdateManyWithoutTenantNestedInput
@@ -708,7 +708,7 @@ export type TenantUncheckedUpdateInput = {
   encounters?: Prisma.EncounterUncheckedUpdateManyWithoutTenantNestedInput
   admissions?: Prisma.AdmissionUncheckedUpdateManyWithoutTenantNestedInput
   vitalSigns?: Prisma.VitalSignUncheckedUpdateManyWithoutTenantNestedInput
-  diagnoses?: Prisma.DiagnosisUncheckedUpdateManyWithoutTenantNestedInput
+  diagnoses?: Prisma.DiagnosesUncheckedUpdateManyWithoutTenantNestedInput
   prescriptions?: Prisma.PrescriptionUncheckedUpdateManyWithoutTenantNestedInput
   prescriptionItems?: Prisma.PrescriptionItemUncheckedUpdateManyWithoutTenantNestedInput
   medications?: Prisma.MedicationUncheckedUpdateManyWithoutTenantNestedInput
@@ -741,7 +741,7 @@ export type TenantCreateManyInput = {
   phone?: string | null
   website?: string | null
   status?: $Enums.TenantStatus
-  defaultCurrency?: string
+  defaultCurrency?: $Enums.Currency
   defaultTimezone?: string
   defaultLocale?: string
   currentSubscriptionId?: string | null
@@ -760,7 +760,7 @@ export type TenantUpdateManyMutationInput = {
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   website?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumTenantStatusFieldUpdateOperationsInput | $Enums.TenantStatus
-  defaultCurrency?: Prisma.StringFieldUpdateOperationsInput | string
+  defaultCurrency?: Prisma.EnumCurrencyFieldUpdateOperationsInput | $Enums.Currency
   defaultTimezone?: Prisma.StringFieldUpdateOperationsInput | string
   defaultLocale?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -778,7 +778,7 @@ export type TenantUncheckedUpdateManyInput = {
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   website?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumTenantStatusFieldUpdateOperationsInput | $Enums.TenantStatus
-  defaultCurrency?: Prisma.StringFieldUpdateOperationsInput | string
+  defaultCurrency?: Prisma.EnumCurrencyFieldUpdateOperationsInput | $Enums.Currency
   defaultTimezone?: Prisma.StringFieldUpdateOperationsInput | string
   defaultLocale?: Prisma.StringFieldUpdateOperationsInput | string
   currentSubscriptionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -902,6 +902,20 @@ export type TenantUpdateOneRequiredWithoutRolesNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.TenantUpdateToOneWithWhereWithoutRolesInput, Prisma.TenantUpdateWithoutRolesInput>, Prisma.TenantUncheckedUpdateWithoutRolesInput>
 }
 
+export type TenantCreateNestedOneWithoutAdmissionsInput = {
+  create?: Prisma.XOR<Prisma.TenantCreateWithoutAdmissionsInput, Prisma.TenantUncheckedCreateWithoutAdmissionsInput>
+  connectOrCreate?: Prisma.TenantCreateOrConnectWithoutAdmissionsInput
+  connect?: Prisma.TenantWhereUniqueInput
+}
+
+export type TenantUpdateOneRequiredWithoutAdmissionsNestedInput = {
+  create?: Prisma.XOR<Prisma.TenantCreateWithoutAdmissionsInput, Prisma.TenantUncheckedCreateWithoutAdmissionsInput>
+  connectOrCreate?: Prisma.TenantCreateOrConnectWithoutAdmissionsInput
+  upsert?: Prisma.TenantUpsertWithoutAdmissionsInput
+  connect?: Prisma.TenantWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.TenantUpdateToOneWithWhereWithoutAdmissionsInput, Prisma.TenantUpdateWithoutAdmissionsInput>, Prisma.TenantUncheckedUpdateWithoutAdmissionsInput>
+}
+
 export type TenantCreateNestedOneWithoutAppointmentsInput = {
   create?: Prisma.XOR<Prisma.TenantCreateWithoutAppointmentsInput, Prisma.TenantUncheckedCreateWithoutAppointmentsInput>
   connectOrCreate?: Prisma.TenantCreateOrConnectWithoutAppointmentsInput
@@ -942,20 +956,6 @@ export type TenantUpdateOneRequiredWithoutEncountersNestedInput = {
   upsert?: Prisma.TenantUpsertWithoutEncountersInput
   connect?: Prisma.TenantWhereUniqueInput
   update?: Prisma.XOR<Prisma.XOR<Prisma.TenantUpdateToOneWithWhereWithoutEncountersInput, Prisma.TenantUpdateWithoutEncountersInput>, Prisma.TenantUncheckedUpdateWithoutEncountersInput>
-}
-
-export type TenantCreateNestedOneWithoutAdmissionsInput = {
-  create?: Prisma.XOR<Prisma.TenantCreateWithoutAdmissionsInput, Prisma.TenantUncheckedCreateWithoutAdmissionsInput>
-  connectOrCreate?: Prisma.TenantCreateOrConnectWithoutAdmissionsInput
-  connect?: Prisma.TenantWhereUniqueInput
-}
-
-export type TenantUpdateOneRequiredWithoutAdmissionsNestedInput = {
-  create?: Prisma.XOR<Prisma.TenantCreateWithoutAdmissionsInput, Prisma.TenantUncheckedCreateWithoutAdmissionsInput>
-  connectOrCreate?: Prisma.TenantCreateOrConnectWithoutAdmissionsInput
-  upsert?: Prisma.TenantUpsertWithoutAdmissionsInput
-  connect?: Prisma.TenantWhereUniqueInput
-  update?: Prisma.XOR<Prisma.XOR<Prisma.TenantUpdateToOneWithWhereWithoutAdmissionsInput, Prisma.TenantUpdateWithoutAdmissionsInput>, Prisma.TenantUncheckedUpdateWithoutAdmissionsInput>
 }
 
 export type TenantCreateNestedOneWithoutPrescriptionsInput = {
@@ -1494,15 +1494,15 @@ export type TenantCreateWithoutMembershipsInput = {
   phone?: string | null
   website?: string | null
   status?: $Enums.TenantStatus
-  defaultCurrency?: string
+  defaultCurrency?: $Enums.Currency
   defaultTimezone?: string
   defaultLocale?: string
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
   queueSequence?: Prisma.QueueSequenceCreateNestedManyWithoutTenantInput
-  currentSubscription?: Prisma.SubscriptionCreateNestedOneWithoutCurrentTenantInput
-  subscriptions?: Prisma.SubscriptionCreateNestedManyWithoutTenantInput
+  currentSubscription?: Prisma.TenantSubscriptionCreateNestedOneWithoutCurrentForTenantInput
+  subscriptions?: Prisma.TenantSubscriptionCreateNestedManyWithoutTenantInput
   settings?: Prisma.TenantSettingCreateNestedManyWithoutTenantInput
   membershipInvites?: Prisma.MembershipInviteCreateNestedManyWithoutTenantInput
   roles?: Prisma.RoleCreateNestedManyWithoutTenantInput
@@ -1521,7 +1521,7 @@ export type TenantCreateWithoutMembershipsInput = {
   encounters?: Prisma.EncounterCreateNestedManyWithoutTenantInput
   admissions?: Prisma.AdmissionCreateNestedManyWithoutTenantInput
   vitalSigns?: Prisma.VitalSignCreateNestedManyWithoutTenantInput
-  diagnoses?: Prisma.DiagnosisCreateNestedManyWithoutTenantInput
+  diagnoses?: Prisma.DiagnosesCreateNestedManyWithoutTenantInput
   prescriptions?: Prisma.PrescriptionCreateNestedManyWithoutTenantInput
   prescriptionItems?: Prisma.PrescriptionItemCreateNestedManyWithoutTenantInput
   medications?: Prisma.MedicationCreateNestedManyWithoutTenantInput
@@ -1554,7 +1554,7 @@ export type TenantUncheckedCreateWithoutMembershipsInput = {
   phone?: string | null
   website?: string | null
   status?: $Enums.TenantStatus
-  defaultCurrency?: string
+  defaultCurrency?: $Enums.Currency
   defaultTimezone?: string
   defaultLocale?: string
   currentSubscriptionId?: string | null
@@ -1562,7 +1562,7 @@ export type TenantUncheckedCreateWithoutMembershipsInput = {
   updatedAt?: Date | string
   deletedAt?: Date | string | null
   queueSequence?: Prisma.QueueSequenceUncheckedCreateNestedManyWithoutTenantInput
-  subscriptions?: Prisma.SubscriptionUncheckedCreateNestedManyWithoutTenantInput
+  subscriptions?: Prisma.TenantSubscriptionUncheckedCreateNestedManyWithoutTenantInput
   settings?: Prisma.TenantSettingUncheckedCreateNestedManyWithoutTenantInput
   membershipInvites?: Prisma.MembershipInviteUncheckedCreateNestedManyWithoutTenantInput
   roles?: Prisma.RoleUncheckedCreateNestedManyWithoutTenantInput
@@ -1581,7 +1581,7 @@ export type TenantUncheckedCreateWithoutMembershipsInput = {
   encounters?: Prisma.EncounterUncheckedCreateNestedManyWithoutTenantInput
   admissions?: Prisma.AdmissionUncheckedCreateNestedManyWithoutTenantInput
   vitalSigns?: Prisma.VitalSignUncheckedCreateNestedManyWithoutTenantInput
-  diagnoses?: Prisma.DiagnosisUncheckedCreateNestedManyWithoutTenantInput
+  diagnoses?: Prisma.DiagnosesUncheckedCreateNestedManyWithoutTenantInput
   prescriptions?: Prisma.PrescriptionUncheckedCreateNestedManyWithoutTenantInput
   prescriptionItems?: Prisma.PrescriptionItemUncheckedCreateNestedManyWithoutTenantInput
   medications?: Prisma.MedicationUncheckedCreateNestedManyWithoutTenantInput
@@ -1630,15 +1630,15 @@ export type TenantUpdateWithoutMembershipsInput = {
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   website?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumTenantStatusFieldUpdateOperationsInput | $Enums.TenantStatus
-  defaultCurrency?: Prisma.StringFieldUpdateOperationsInput | string
+  defaultCurrency?: Prisma.EnumCurrencyFieldUpdateOperationsInput | $Enums.Currency
   defaultTimezone?: Prisma.StringFieldUpdateOperationsInput | string
   defaultLocale?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   queueSequence?: Prisma.QueueSequenceUpdateManyWithoutTenantNestedInput
-  currentSubscription?: Prisma.SubscriptionUpdateOneWithoutCurrentTenantNestedInput
-  subscriptions?: Prisma.SubscriptionUpdateManyWithoutTenantNestedInput
+  currentSubscription?: Prisma.TenantSubscriptionUpdateOneWithoutCurrentForTenantNestedInput
+  subscriptions?: Prisma.TenantSubscriptionUpdateManyWithoutTenantNestedInput
   settings?: Prisma.TenantSettingUpdateManyWithoutTenantNestedInput
   membershipInvites?: Prisma.MembershipInviteUpdateManyWithoutTenantNestedInput
   roles?: Prisma.RoleUpdateManyWithoutTenantNestedInput
@@ -1657,7 +1657,7 @@ export type TenantUpdateWithoutMembershipsInput = {
   encounters?: Prisma.EncounterUpdateManyWithoutTenantNestedInput
   admissions?: Prisma.AdmissionUpdateManyWithoutTenantNestedInput
   vitalSigns?: Prisma.VitalSignUpdateManyWithoutTenantNestedInput
-  diagnoses?: Prisma.DiagnosisUpdateManyWithoutTenantNestedInput
+  diagnoses?: Prisma.DiagnosesUpdateManyWithoutTenantNestedInput
   prescriptions?: Prisma.PrescriptionUpdateManyWithoutTenantNestedInput
   prescriptionItems?: Prisma.PrescriptionItemUpdateManyWithoutTenantNestedInput
   medications?: Prisma.MedicationUpdateManyWithoutTenantNestedInput
@@ -1690,7 +1690,7 @@ export type TenantUncheckedUpdateWithoutMembershipsInput = {
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   website?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumTenantStatusFieldUpdateOperationsInput | $Enums.TenantStatus
-  defaultCurrency?: Prisma.StringFieldUpdateOperationsInput | string
+  defaultCurrency?: Prisma.EnumCurrencyFieldUpdateOperationsInput | $Enums.Currency
   defaultTimezone?: Prisma.StringFieldUpdateOperationsInput | string
   defaultLocale?: Prisma.StringFieldUpdateOperationsInput | string
   currentSubscriptionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1698,7 +1698,7 @@ export type TenantUncheckedUpdateWithoutMembershipsInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   queueSequence?: Prisma.QueueSequenceUncheckedUpdateManyWithoutTenantNestedInput
-  subscriptions?: Prisma.SubscriptionUncheckedUpdateManyWithoutTenantNestedInput
+  subscriptions?: Prisma.TenantSubscriptionUncheckedUpdateManyWithoutTenantNestedInput
   settings?: Prisma.TenantSettingUncheckedUpdateManyWithoutTenantNestedInput
   membershipInvites?: Prisma.MembershipInviteUncheckedUpdateManyWithoutTenantNestedInput
   roles?: Prisma.RoleUncheckedUpdateManyWithoutTenantNestedInput
@@ -1717,7 +1717,7 @@ export type TenantUncheckedUpdateWithoutMembershipsInput = {
   encounters?: Prisma.EncounterUncheckedUpdateManyWithoutTenantNestedInput
   admissions?: Prisma.AdmissionUncheckedUpdateManyWithoutTenantNestedInput
   vitalSigns?: Prisma.VitalSignUncheckedUpdateManyWithoutTenantNestedInput
-  diagnoses?: Prisma.DiagnosisUncheckedUpdateManyWithoutTenantNestedInput
+  diagnoses?: Prisma.DiagnosesUncheckedUpdateManyWithoutTenantNestedInput
   prescriptions?: Prisma.PrescriptionUncheckedUpdateManyWithoutTenantNestedInput
   prescriptionItems?: Prisma.PrescriptionItemUncheckedUpdateManyWithoutTenantNestedInput
   medications?: Prisma.MedicationUncheckedUpdateManyWithoutTenantNestedInput
@@ -1750,15 +1750,15 @@ export type TenantCreateWithoutMembershipInvitesInput = {
   phone?: string | null
   website?: string | null
   status?: $Enums.TenantStatus
-  defaultCurrency?: string
+  defaultCurrency?: $Enums.Currency
   defaultTimezone?: string
   defaultLocale?: string
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
   queueSequence?: Prisma.QueueSequenceCreateNestedManyWithoutTenantInput
-  currentSubscription?: Prisma.SubscriptionCreateNestedOneWithoutCurrentTenantInput
-  subscriptions?: Prisma.SubscriptionCreateNestedManyWithoutTenantInput
+  currentSubscription?: Prisma.TenantSubscriptionCreateNestedOneWithoutCurrentForTenantInput
+  subscriptions?: Prisma.TenantSubscriptionCreateNestedManyWithoutTenantInput
   settings?: Prisma.TenantSettingCreateNestedManyWithoutTenantInput
   memberships?: Prisma.MembershipCreateNestedManyWithoutTenantInput
   roles?: Prisma.RoleCreateNestedManyWithoutTenantInput
@@ -1777,7 +1777,7 @@ export type TenantCreateWithoutMembershipInvitesInput = {
   encounters?: Prisma.EncounterCreateNestedManyWithoutTenantInput
   admissions?: Prisma.AdmissionCreateNestedManyWithoutTenantInput
   vitalSigns?: Prisma.VitalSignCreateNestedManyWithoutTenantInput
-  diagnoses?: Prisma.DiagnosisCreateNestedManyWithoutTenantInput
+  diagnoses?: Prisma.DiagnosesCreateNestedManyWithoutTenantInput
   prescriptions?: Prisma.PrescriptionCreateNestedManyWithoutTenantInput
   prescriptionItems?: Prisma.PrescriptionItemCreateNestedManyWithoutTenantInput
   medications?: Prisma.MedicationCreateNestedManyWithoutTenantInput
@@ -1810,7 +1810,7 @@ export type TenantUncheckedCreateWithoutMembershipInvitesInput = {
   phone?: string | null
   website?: string | null
   status?: $Enums.TenantStatus
-  defaultCurrency?: string
+  defaultCurrency?: $Enums.Currency
   defaultTimezone?: string
   defaultLocale?: string
   currentSubscriptionId?: string | null
@@ -1818,7 +1818,7 @@ export type TenantUncheckedCreateWithoutMembershipInvitesInput = {
   updatedAt?: Date | string
   deletedAt?: Date | string | null
   queueSequence?: Prisma.QueueSequenceUncheckedCreateNestedManyWithoutTenantInput
-  subscriptions?: Prisma.SubscriptionUncheckedCreateNestedManyWithoutTenantInput
+  subscriptions?: Prisma.TenantSubscriptionUncheckedCreateNestedManyWithoutTenantInput
   settings?: Prisma.TenantSettingUncheckedCreateNestedManyWithoutTenantInput
   memberships?: Prisma.MembershipUncheckedCreateNestedManyWithoutTenantInput
   roles?: Prisma.RoleUncheckedCreateNestedManyWithoutTenantInput
@@ -1837,7 +1837,7 @@ export type TenantUncheckedCreateWithoutMembershipInvitesInput = {
   encounters?: Prisma.EncounterUncheckedCreateNestedManyWithoutTenantInput
   admissions?: Prisma.AdmissionUncheckedCreateNestedManyWithoutTenantInput
   vitalSigns?: Prisma.VitalSignUncheckedCreateNestedManyWithoutTenantInput
-  diagnoses?: Prisma.DiagnosisUncheckedCreateNestedManyWithoutTenantInput
+  diagnoses?: Prisma.DiagnosesUncheckedCreateNestedManyWithoutTenantInput
   prescriptions?: Prisma.PrescriptionUncheckedCreateNestedManyWithoutTenantInput
   prescriptionItems?: Prisma.PrescriptionItemUncheckedCreateNestedManyWithoutTenantInput
   medications?: Prisma.MedicationUncheckedCreateNestedManyWithoutTenantInput
@@ -1886,15 +1886,15 @@ export type TenantUpdateWithoutMembershipInvitesInput = {
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   website?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumTenantStatusFieldUpdateOperationsInput | $Enums.TenantStatus
-  defaultCurrency?: Prisma.StringFieldUpdateOperationsInput | string
+  defaultCurrency?: Prisma.EnumCurrencyFieldUpdateOperationsInput | $Enums.Currency
   defaultTimezone?: Prisma.StringFieldUpdateOperationsInput | string
   defaultLocale?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   queueSequence?: Prisma.QueueSequenceUpdateManyWithoutTenantNestedInput
-  currentSubscription?: Prisma.SubscriptionUpdateOneWithoutCurrentTenantNestedInput
-  subscriptions?: Prisma.SubscriptionUpdateManyWithoutTenantNestedInput
+  currentSubscription?: Prisma.TenantSubscriptionUpdateOneWithoutCurrentForTenantNestedInput
+  subscriptions?: Prisma.TenantSubscriptionUpdateManyWithoutTenantNestedInput
   settings?: Prisma.TenantSettingUpdateManyWithoutTenantNestedInput
   memberships?: Prisma.MembershipUpdateManyWithoutTenantNestedInput
   roles?: Prisma.RoleUpdateManyWithoutTenantNestedInput
@@ -1913,7 +1913,7 @@ export type TenantUpdateWithoutMembershipInvitesInput = {
   encounters?: Prisma.EncounterUpdateManyWithoutTenantNestedInput
   admissions?: Prisma.AdmissionUpdateManyWithoutTenantNestedInput
   vitalSigns?: Prisma.VitalSignUpdateManyWithoutTenantNestedInput
-  diagnoses?: Prisma.DiagnosisUpdateManyWithoutTenantNestedInput
+  diagnoses?: Prisma.DiagnosesUpdateManyWithoutTenantNestedInput
   prescriptions?: Prisma.PrescriptionUpdateManyWithoutTenantNestedInput
   prescriptionItems?: Prisma.PrescriptionItemUpdateManyWithoutTenantNestedInput
   medications?: Prisma.MedicationUpdateManyWithoutTenantNestedInput
@@ -1946,7 +1946,7 @@ export type TenantUncheckedUpdateWithoutMembershipInvitesInput = {
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   website?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumTenantStatusFieldUpdateOperationsInput | $Enums.TenantStatus
-  defaultCurrency?: Prisma.StringFieldUpdateOperationsInput | string
+  defaultCurrency?: Prisma.EnumCurrencyFieldUpdateOperationsInput | $Enums.Currency
   defaultTimezone?: Prisma.StringFieldUpdateOperationsInput | string
   defaultLocale?: Prisma.StringFieldUpdateOperationsInput | string
   currentSubscriptionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1954,7 +1954,7 @@ export type TenantUncheckedUpdateWithoutMembershipInvitesInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   queueSequence?: Prisma.QueueSequenceUncheckedUpdateManyWithoutTenantNestedInput
-  subscriptions?: Prisma.SubscriptionUncheckedUpdateManyWithoutTenantNestedInput
+  subscriptions?: Prisma.TenantSubscriptionUncheckedUpdateManyWithoutTenantNestedInput
   settings?: Prisma.TenantSettingUncheckedUpdateManyWithoutTenantNestedInput
   memberships?: Prisma.MembershipUncheckedUpdateManyWithoutTenantNestedInput
   roles?: Prisma.RoleUncheckedUpdateManyWithoutTenantNestedInput
@@ -1973,7 +1973,7 @@ export type TenantUncheckedUpdateWithoutMembershipInvitesInput = {
   encounters?: Prisma.EncounterUncheckedUpdateManyWithoutTenantNestedInput
   admissions?: Prisma.AdmissionUncheckedUpdateManyWithoutTenantNestedInput
   vitalSigns?: Prisma.VitalSignUncheckedUpdateManyWithoutTenantNestedInput
-  diagnoses?: Prisma.DiagnosisUncheckedUpdateManyWithoutTenantNestedInput
+  diagnoses?: Prisma.DiagnosesUncheckedUpdateManyWithoutTenantNestedInput
   prescriptions?: Prisma.PrescriptionUncheckedUpdateManyWithoutTenantNestedInput
   prescriptionItems?: Prisma.PrescriptionItemUncheckedUpdateManyWithoutTenantNestedInput
   medications?: Prisma.MedicationUncheckedUpdateManyWithoutTenantNestedInput
@@ -2006,15 +2006,15 @@ export type TenantCreateWithoutRolesInput = {
   phone?: string | null
   website?: string | null
   status?: $Enums.TenantStatus
-  defaultCurrency?: string
+  defaultCurrency?: $Enums.Currency
   defaultTimezone?: string
   defaultLocale?: string
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
   queueSequence?: Prisma.QueueSequenceCreateNestedManyWithoutTenantInput
-  currentSubscription?: Prisma.SubscriptionCreateNestedOneWithoutCurrentTenantInput
-  subscriptions?: Prisma.SubscriptionCreateNestedManyWithoutTenantInput
+  currentSubscription?: Prisma.TenantSubscriptionCreateNestedOneWithoutCurrentForTenantInput
+  subscriptions?: Prisma.TenantSubscriptionCreateNestedManyWithoutTenantInput
   settings?: Prisma.TenantSettingCreateNestedManyWithoutTenantInput
   memberships?: Prisma.MembershipCreateNestedManyWithoutTenantInput
   membershipInvites?: Prisma.MembershipInviteCreateNestedManyWithoutTenantInput
@@ -2033,7 +2033,7 @@ export type TenantCreateWithoutRolesInput = {
   encounters?: Prisma.EncounterCreateNestedManyWithoutTenantInput
   admissions?: Prisma.AdmissionCreateNestedManyWithoutTenantInput
   vitalSigns?: Prisma.VitalSignCreateNestedManyWithoutTenantInput
-  diagnoses?: Prisma.DiagnosisCreateNestedManyWithoutTenantInput
+  diagnoses?: Prisma.DiagnosesCreateNestedManyWithoutTenantInput
   prescriptions?: Prisma.PrescriptionCreateNestedManyWithoutTenantInput
   prescriptionItems?: Prisma.PrescriptionItemCreateNestedManyWithoutTenantInput
   medications?: Prisma.MedicationCreateNestedManyWithoutTenantInput
@@ -2066,7 +2066,7 @@ export type TenantUncheckedCreateWithoutRolesInput = {
   phone?: string | null
   website?: string | null
   status?: $Enums.TenantStatus
-  defaultCurrency?: string
+  defaultCurrency?: $Enums.Currency
   defaultTimezone?: string
   defaultLocale?: string
   currentSubscriptionId?: string | null
@@ -2074,7 +2074,7 @@ export type TenantUncheckedCreateWithoutRolesInput = {
   updatedAt?: Date | string
   deletedAt?: Date | string | null
   queueSequence?: Prisma.QueueSequenceUncheckedCreateNestedManyWithoutTenantInput
-  subscriptions?: Prisma.SubscriptionUncheckedCreateNestedManyWithoutTenantInput
+  subscriptions?: Prisma.TenantSubscriptionUncheckedCreateNestedManyWithoutTenantInput
   settings?: Prisma.TenantSettingUncheckedCreateNestedManyWithoutTenantInput
   memberships?: Prisma.MembershipUncheckedCreateNestedManyWithoutTenantInput
   membershipInvites?: Prisma.MembershipInviteUncheckedCreateNestedManyWithoutTenantInput
@@ -2093,7 +2093,7 @@ export type TenantUncheckedCreateWithoutRolesInput = {
   encounters?: Prisma.EncounterUncheckedCreateNestedManyWithoutTenantInput
   admissions?: Prisma.AdmissionUncheckedCreateNestedManyWithoutTenantInput
   vitalSigns?: Prisma.VitalSignUncheckedCreateNestedManyWithoutTenantInput
-  diagnoses?: Prisma.DiagnosisUncheckedCreateNestedManyWithoutTenantInput
+  diagnoses?: Prisma.DiagnosesUncheckedCreateNestedManyWithoutTenantInput
   prescriptions?: Prisma.PrescriptionUncheckedCreateNestedManyWithoutTenantInput
   prescriptionItems?: Prisma.PrescriptionItemUncheckedCreateNestedManyWithoutTenantInput
   medications?: Prisma.MedicationUncheckedCreateNestedManyWithoutTenantInput
@@ -2142,15 +2142,15 @@ export type TenantUpdateWithoutRolesInput = {
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   website?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumTenantStatusFieldUpdateOperationsInput | $Enums.TenantStatus
-  defaultCurrency?: Prisma.StringFieldUpdateOperationsInput | string
+  defaultCurrency?: Prisma.EnumCurrencyFieldUpdateOperationsInput | $Enums.Currency
   defaultTimezone?: Prisma.StringFieldUpdateOperationsInput | string
   defaultLocale?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   queueSequence?: Prisma.QueueSequenceUpdateManyWithoutTenantNestedInput
-  currentSubscription?: Prisma.SubscriptionUpdateOneWithoutCurrentTenantNestedInput
-  subscriptions?: Prisma.SubscriptionUpdateManyWithoutTenantNestedInput
+  currentSubscription?: Prisma.TenantSubscriptionUpdateOneWithoutCurrentForTenantNestedInput
+  subscriptions?: Prisma.TenantSubscriptionUpdateManyWithoutTenantNestedInput
   settings?: Prisma.TenantSettingUpdateManyWithoutTenantNestedInput
   memberships?: Prisma.MembershipUpdateManyWithoutTenantNestedInput
   membershipInvites?: Prisma.MembershipInviteUpdateManyWithoutTenantNestedInput
@@ -2169,7 +2169,7 @@ export type TenantUpdateWithoutRolesInput = {
   encounters?: Prisma.EncounterUpdateManyWithoutTenantNestedInput
   admissions?: Prisma.AdmissionUpdateManyWithoutTenantNestedInput
   vitalSigns?: Prisma.VitalSignUpdateManyWithoutTenantNestedInput
-  diagnoses?: Prisma.DiagnosisUpdateManyWithoutTenantNestedInput
+  diagnoses?: Prisma.DiagnosesUpdateManyWithoutTenantNestedInput
   prescriptions?: Prisma.PrescriptionUpdateManyWithoutTenantNestedInput
   prescriptionItems?: Prisma.PrescriptionItemUpdateManyWithoutTenantNestedInput
   medications?: Prisma.MedicationUpdateManyWithoutTenantNestedInput
@@ -2202,7 +2202,7 @@ export type TenantUncheckedUpdateWithoutRolesInput = {
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   website?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumTenantStatusFieldUpdateOperationsInput | $Enums.TenantStatus
-  defaultCurrency?: Prisma.StringFieldUpdateOperationsInput | string
+  defaultCurrency?: Prisma.EnumCurrencyFieldUpdateOperationsInput | $Enums.Currency
   defaultTimezone?: Prisma.StringFieldUpdateOperationsInput | string
   defaultLocale?: Prisma.StringFieldUpdateOperationsInput | string
   currentSubscriptionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -2210,7 +2210,7 @@ export type TenantUncheckedUpdateWithoutRolesInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   queueSequence?: Prisma.QueueSequenceUncheckedUpdateManyWithoutTenantNestedInput
-  subscriptions?: Prisma.SubscriptionUncheckedUpdateManyWithoutTenantNestedInput
+  subscriptions?: Prisma.TenantSubscriptionUncheckedUpdateManyWithoutTenantNestedInput
   settings?: Prisma.TenantSettingUncheckedUpdateManyWithoutTenantNestedInput
   memberships?: Prisma.MembershipUncheckedUpdateManyWithoutTenantNestedInput
   membershipInvites?: Prisma.MembershipInviteUncheckedUpdateManyWithoutTenantNestedInput
@@ -2229,7 +2229,263 @@ export type TenantUncheckedUpdateWithoutRolesInput = {
   encounters?: Prisma.EncounterUncheckedUpdateManyWithoutTenantNestedInput
   admissions?: Prisma.AdmissionUncheckedUpdateManyWithoutTenantNestedInput
   vitalSigns?: Prisma.VitalSignUncheckedUpdateManyWithoutTenantNestedInput
-  diagnoses?: Prisma.DiagnosisUncheckedUpdateManyWithoutTenantNestedInput
+  diagnoses?: Prisma.DiagnosesUncheckedUpdateManyWithoutTenantNestedInput
+  prescriptions?: Prisma.PrescriptionUncheckedUpdateManyWithoutTenantNestedInput
+  prescriptionItems?: Prisma.PrescriptionItemUncheckedUpdateManyWithoutTenantNestedInput
+  medications?: Prisma.MedicationUncheckedUpdateManyWithoutTenantNestedInput
+  dispenseRecords?: Prisma.DispenseRecordUncheckedUpdateManyWithoutTenantNestedInput
+  dispenseItems?: Prisma.DispenseItemUncheckedUpdateManyWithoutTenantNestedInput
+  labTestCatalogs?: Prisma.LabTestCatalogUncheckedUpdateManyWithoutTenantNestedInput
+  labOrders?: Prisma.LabOrderUncheckedUpdateManyWithoutTenantNestedInput
+  labOrderItems?: Prisma.LabOrderItemUncheckedUpdateManyWithoutTenantNestedInput
+  radiologyTestCatalogs?: Prisma.RadiologyTestCatalogUncheckedUpdateManyWithoutTenantNestedInput
+  radiologyOrders?: Prisma.RadiologyOrderUncheckedUpdateManyWithoutTenantNestedInput
+  radiologyOrderItems?: Prisma.RadiologyOrderItemUncheckedUpdateManyWithoutTenantNestedInput
+  inventoryItems?: Prisma.InventoryItemUncheckedUpdateManyWithoutTenantNestedInput
+  stockMovements?: Prisma.StockMovementUncheckedUpdateManyWithoutTenantNestedInput
+  invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutTenantNestedInput
+  invoiceItems?: Prisma.InvoiceItemUncheckedUpdateManyWithoutTenantNestedInput
+  payments?: Prisma.PaymentUncheckedUpdateManyWithoutTenantNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutTenantNestedInput
+  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutTenantNestedInput
+  files?: Prisma.FileAttachmentUncheckedUpdateManyWithoutTenantNestedInput
+  mrnSequences?: Prisma.MrnSequenceUncheckedUpdateManyWithoutTenantNestedInput
+}
+
+export type TenantCreateWithoutAdmissionsInput = {
+  id?: string
+  name: string
+  slug: string
+  legalName?: string | null
+  logoUrl?: string | null
+  email?: string | null
+  phone?: string | null
+  website?: string | null
+  status?: $Enums.TenantStatus
+  defaultCurrency?: $Enums.Currency
+  defaultTimezone?: string
+  defaultLocale?: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  deletedAt?: Date | string | null
+  queueSequence?: Prisma.QueueSequenceCreateNestedManyWithoutTenantInput
+  currentSubscription?: Prisma.TenantSubscriptionCreateNestedOneWithoutCurrentForTenantInput
+  subscriptions?: Prisma.TenantSubscriptionCreateNestedManyWithoutTenantInput
+  settings?: Prisma.TenantSettingCreateNestedManyWithoutTenantInput
+  memberships?: Prisma.MembershipCreateNestedManyWithoutTenantInput
+  membershipInvites?: Prisma.MembershipInviteCreateNestedManyWithoutTenantInput
+  roles?: Prisma.RoleCreateNestedManyWithoutTenantInput
+  locations?: Prisma.LocationCreateNestedManyWithoutTenantInput
+  departments?: Prisma.DepartmentCreateNestedManyWithoutTenantInput
+  staffProfiles?: Prisma.StaffProfileCreateNestedManyWithoutTenantInput
+  staffAssignments?: Prisma.StaffAssignmentCreateNestedManyWithoutTenantInput
+  wards?: Prisma.WardCreateNestedManyWithoutTenantInput
+  rooms?: Prisma.RoomCreateNestedManyWithoutTenantInput
+  beds?: Prisma.BedCreateNestedManyWithoutTenantInput
+  patients?: Prisma.PatientCreateNestedManyWithoutTenantInput
+  allergies?: Prisma.AllergyCreateNestedManyWithoutTenantInput
+  insurancePolicies?: Prisma.InsurancePolicyCreateNestedManyWithoutTenantInput
+  emergencyContacts?: Prisma.EmergencyContactCreateNestedManyWithoutTenantInput
+  appointments?: Prisma.AppointmentCreateNestedManyWithoutTenantInput
+  encounters?: Prisma.EncounterCreateNestedManyWithoutTenantInput
+  vitalSigns?: Prisma.VitalSignCreateNestedManyWithoutTenantInput
+  diagnoses?: Prisma.DiagnosesCreateNestedManyWithoutTenantInput
+  prescriptions?: Prisma.PrescriptionCreateNestedManyWithoutTenantInput
+  prescriptionItems?: Prisma.PrescriptionItemCreateNestedManyWithoutTenantInput
+  medications?: Prisma.MedicationCreateNestedManyWithoutTenantInput
+  dispenseRecords?: Prisma.DispenseRecordCreateNestedManyWithoutTenantInput
+  dispenseItems?: Prisma.DispenseItemCreateNestedManyWithoutTenantInput
+  labTestCatalogs?: Prisma.LabTestCatalogCreateNestedManyWithoutTenantInput
+  labOrders?: Prisma.LabOrderCreateNestedManyWithoutTenantInput
+  labOrderItems?: Prisma.LabOrderItemCreateNestedManyWithoutTenantInput
+  radiologyTestCatalogs?: Prisma.RadiologyTestCatalogCreateNestedManyWithoutTenantInput
+  radiologyOrders?: Prisma.RadiologyOrderCreateNestedManyWithoutTenantInput
+  radiologyOrderItems?: Prisma.RadiologyOrderItemCreateNestedManyWithoutTenantInput
+  inventoryItems?: Prisma.InventoryItemCreateNestedManyWithoutTenantInput
+  stockMovements?: Prisma.StockMovementCreateNestedManyWithoutTenantInput
+  invoices?: Prisma.InvoiceCreateNestedManyWithoutTenantInput
+  invoiceItems?: Prisma.InvoiceItemCreateNestedManyWithoutTenantInput
+  payments?: Prisma.PaymentCreateNestedManyWithoutTenantInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutTenantInput
+  notifications?: Prisma.NotificationCreateNestedManyWithoutTenantInput
+  files?: Prisma.FileAttachmentCreateNestedManyWithoutTenantInput
+  mrnSequences?: Prisma.MrnSequenceCreateNestedManyWithoutTenantInput
+}
+
+export type TenantUncheckedCreateWithoutAdmissionsInput = {
+  id?: string
+  name: string
+  slug: string
+  legalName?: string | null
+  logoUrl?: string | null
+  email?: string | null
+  phone?: string | null
+  website?: string | null
+  status?: $Enums.TenantStatus
+  defaultCurrency?: $Enums.Currency
+  defaultTimezone?: string
+  defaultLocale?: string
+  currentSubscriptionId?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  deletedAt?: Date | string | null
+  queueSequence?: Prisma.QueueSequenceUncheckedCreateNestedManyWithoutTenantInput
+  subscriptions?: Prisma.TenantSubscriptionUncheckedCreateNestedManyWithoutTenantInput
+  settings?: Prisma.TenantSettingUncheckedCreateNestedManyWithoutTenantInput
+  memberships?: Prisma.MembershipUncheckedCreateNestedManyWithoutTenantInput
+  membershipInvites?: Prisma.MembershipInviteUncheckedCreateNestedManyWithoutTenantInput
+  roles?: Prisma.RoleUncheckedCreateNestedManyWithoutTenantInput
+  locations?: Prisma.LocationUncheckedCreateNestedManyWithoutTenantInput
+  departments?: Prisma.DepartmentUncheckedCreateNestedManyWithoutTenantInput
+  staffProfiles?: Prisma.StaffProfileUncheckedCreateNestedManyWithoutTenantInput
+  staffAssignments?: Prisma.StaffAssignmentUncheckedCreateNestedManyWithoutTenantInput
+  wards?: Prisma.WardUncheckedCreateNestedManyWithoutTenantInput
+  rooms?: Prisma.RoomUncheckedCreateNestedManyWithoutTenantInput
+  beds?: Prisma.BedUncheckedCreateNestedManyWithoutTenantInput
+  patients?: Prisma.PatientUncheckedCreateNestedManyWithoutTenantInput
+  allergies?: Prisma.AllergyUncheckedCreateNestedManyWithoutTenantInput
+  insurancePolicies?: Prisma.InsurancePolicyUncheckedCreateNestedManyWithoutTenantInput
+  emergencyContacts?: Prisma.EmergencyContactUncheckedCreateNestedManyWithoutTenantInput
+  appointments?: Prisma.AppointmentUncheckedCreateNestedManyWithoutTenantInput
+  encounters?: Prisma.EncounterUncheckedCreateNestedManyWithoutTenantInput
+  vitalSigns?: Prisma.VitalSignUncheckedCreateNestedManyWithoutTenantInput
+  diagnoses?: Prisma.DiagnosesUncheckedCreateNestedManyWithoutTenantInput
+  prescriptions?: Prisma.PrescriptionUncheckedCreateNestedManyWithoutTenantInput
+  prescriptionItems?: Prisma.PrescriptionItemUncheckedCreateNestedManyWithoutTenantInput
+  medications?: Prisma.MedicationUncheckedCreateNestedManyWithoutTenantInput
+  dispenseRecords?: Prisma.DispenseRecordUncheckedCreateNestedManyWithoutTenantInput
+  dispenseItems?: Prisma.DispenseItemUncheckedCreateNestedManyWithoutTenantInput
+  labTestCatalogs?: Prisma.LabTestCatalogUncheckedCreateNestedManyWithoutTenantInput
+  labOrders?: Prisma.LabOrderUncheckedCreateNestedManyWithoutTenantInput
+  labOrderItems?: Prisma.LabOrderItemUncheckedCreateNestedManyWithoutTenantInput
+  radiologyTestCatalogs?: Prisma.RadiologyTestCatalogUncheckedCreateNestedManyWithoutTenantInput
+  radiologyOrders?: Prisma.RadiologyOrderUncheckedCreateNestedManyWithoutTenantInput
+  radiologyOrderItems?: Prisma.RadiologyOrderItemUncheckedCreateNestedManyWithoutTenantInput
+  inventoryItems?: Prisma.InventoryItemUncheckedCreateNestedManyWithoutTenantInput
+  stockMovements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutTenantInput
+  invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutTenantInput
+  invoiceItems?: Prisma.InvoiceItemUncheckedCreateNestedManyWithoutTenantInput
+  payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutTenantInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutTenantInput
+  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutTenantInput
+  files?: Prisma.FileAttachmentUncheckedCreateNestedManyWithoutTenantInput
+  mrnSequences?: Prisma.MrnSequenceUncheckedCreateNestedManyWithoutTenantInput
+}
+
+export type TenantCreateOrConnectWithoutAdmissionsInput = {
+  where: Prisma.TenantWhereUniqueInput
+  create: Prisma.XOR<Prisma.TenantCreateWithoutAdmissionsInput, Prisma.TenantUncheckedCreateWithoutAdmissionsInput>
+}
+
+export type TenantUpsertWithoutAdmissionsInput = {
+  update: Prisma.XOR<Prisma.TenantUpdateWithoutAdmissionsInput, Prisma.TenantUncheckedUpdateWithoutAdmissionsInput>
+  create: Prisma.XOR<Prisma.TenantCreateWithoutAdmissionsInput, Prisma.TenantUncheckedCreateWithoutAdmissionsInput>
+  where?: Prisma.TenantWhereInput
+}
+
+export type TenantUpdateToOneWithWhereWithoutAdmissionsInput = {
+  where?: Prisma.TenantWhereInput
+  data: Prisma.XOR<Prisma.TenantUpdateWithoutAdmissionsInput, Prisma.TenantUncheckedUpdateWithoutAdmissionsInput>
+}
+
+export type TenantUpdateWithoutAdmissionsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  legalName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  logoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  website?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumTenantStatusFieldUpdateOperationsInput | $Enums.TenantStatus
+  defaultCurrency?: Prisma.EnumCurrencyFieldUpdateOperationsInput | $Enums.Currency
+  defaultTimezone?: Prisma.StringFieldUpdateOperationsInput | string
+  defaultLocale?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  queueSequence?: Prisma.QueueSequenceUpdateManyWithoutTenantNestedInput
+  currentSubscription?: Prisma.TenantSubscriptionUpdateOneWithoutCurrentForTenantNestedInput
+  subscriptions?: Prisma.TenantSubscriptionUpdateManyWithoutTenantNestedInput
+  settings?: Prisma.TenantSettingUpdateManyWithoutTenantNestedInput
+  memberships?: Prisma.MembershipUpdateManyWithoutTenantNestedInput
+  membershipInvites?: Prisma.MembershipInviteUpdateManyWithoutTenantNestedInput
+  roles?: Prisma.RoleUpdateManyWithoutTenantNestedInput
+  locations?: Prisma.LocationUpdateManyWithoutTenantNestedInput
+  departments?: Prisma.DepartmentUpdateManyWithoutTenantNestedInput
+  staffProfiles?: Prisma.StaffProfileUpdateManyWithoutTenantNestedInput
+  staffAssignments?: Prisma.StaffAssignmentUpdateManyWithoutTenantNestedInput
+  wards?: Prisma.WardUpdateManyWithoutTenantNestedInput
+  rooms?: Prisma.RoomUpdateManyWithoutTenantNestedInput
+  beds?: Prisma.BedUpdateManyWithoutTenantNestedInput
+  patients?: Prisma.PatientUpdateManyWithoutTenantNestedInput
+  allergies?: Prisma.AllergyUpdateManyWithoutTenantNestedInput
+  insurancePolicies?: Prisma.InsurancePolicyUpdateManyWithoutTenantNestedInput
+  emergencyContacts?: Prisma.EmergencyContactUpdateManyWithoutTenantNestedInput
+  appointments?: Prisma.AppointmentUpdateManyWithoutTenantNestedInput
+  encounters?: Prisma.EncounterUpdateManyWithoutTenantNestedInput
+  vitalSigns?: Prisma.VitalSignUpdateManyWithoutTenantNestedInput
+  diagnoses?: Prisma.DiagnosesUpdateManyWithoutTenantNestedInput
+  prescriptions?: Prisma.PrescriptionUpdateManyWithoutTenantNestedInput
+  prescriptionItems?: Prisma.PrescriptionItemUpdateManyWithoutTenantNestedInput
+  medications?: Prisma.MedicationUpdateManyWithoutTenantNestedInput
+  dispenseRecords?: Prisma.DispenseRecordUpdateManyWithoutTenantNestedInput
+  dispenseItems?: Prisma.DispenseItemUpdateManyWithoutTenantNestedInput
+  labTestCatalogs?: Prisma.LabTestCatalogUpdateManyWithoutTenantNestedInput
+  labOrders?: Prisma.LabOrderUpdateManyWithoutTenantNestedInput
+  labOrderItems?: Prisma.LabOrderItemUpdateManyWithoutTenantNestedInput
+  radiologyTestCatalogs?: Prisma.RadiologyTestCatalogUpdateManyWithoutTenantNestedInput
+  radiologyOrders?: Prisma.RadiologyOrderUpdateManyWithoutTenantNestedInput
+  radiologyOrderItems?: Prisma.RadiologyOrderItemUpdateManyWithoutTenantNestedInput
+  inventoryItems?: Prisma.InventoryItemUpdateManyWithoutTenantNestedInput
+  stockMovements?: Prisma.StockMovementUpdateManyWithoutTenantNestedInput
+  invoices?: Prisma.InvoiceUpdateManyWithoutTenantNestedInput
+  invoiceItems?: Prisma.InvoiceItemUpdateManyWithoutTenantNestedInput
+  payments?: Prisma.PaymentUpdateManyWithoutTenantNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutTenantNestedInput
+  notifications?: Prisma.NotificationUpdateManyWithoutTenantNestedInput
+  files?: Prisma.FileAttachmentUpdateManyWithoutTenantNestedInput
+  mrnSequences?: Prisma.MrnSequenceUpdateManyWithoutTenantNestedInput
+}
+
+export type TenantUncheckedUpdateWithoutAdmissionsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  legalName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  logoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  website?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumTenantStatusFieldUpdateOperationsInput | $Enums.TenantStatus
+  defaultCurrency?: Prisma.EnumCurrencyFieldUpdateOperationsInput | $Enums.Currency
+  defaultTimezone?: Prisma.StringFieldUpdateOperationsInput | string
+  defaultLocale?: Prisma.StringFieldUpdateOperationsInput | string
+  currentSubscriptionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  queueSequence?: Prisma.QueueSequenceUncheckedUpdateManyWithoutTenantNestedInput
+  subscriptions?: Prisma.TenantSubscriptionUncheckedUpdateManyWithoutTenantNestedInput
+  settings?: Prisma.TenantSettingUncheckedUpdateManyWithoutTenantNestedInput
+  memberships?: Prisma.MembershipUncheckedUpdateManyWithoutTenantNestedInput
+  membershipInvites?: Prisma.MembershipInviteUncheckedUpdateManyWithoutTenantNestedInput
+  roles?: Prisma.RoleUncheckedUpdateManyWithoutTenantNestedInput
+  locations?: Prisma.LocationUncheckedUpdateManyWithoutTenantNestedInput
+  departments?: Prisma.DepartmentUncheckedUpdateManyWithoutTenantNestedInput
+  staffProfiles?: Prisma.StaffProfileUncheckedUpdateManyWithoutTenantNestedInput
+  staffAssignments?: Prisma.StaffAssignmentUncheckedUpdateManyWithoutTenantNestedInput
+  wards?: Prisma.WardUncheckedUpdateManyWithoutTenantNestedInput
+  rooms?: Prisma.RoomUncheckedUpdateManyWithoutTenantNestedInput
+  beds?: Prisma.BedUncheckedUpdateManyWithoutTenantNestedInput
+  patients?: Prisma.PatientUncheckedUpdateManyWithoutTenantNestedInput
+  allergies?: Prisma.AllergyUncheckedUpdateManyWithoutTenantNestedInput
+  insurancePolicies?: Prisma.InsurancePolicyUncheckedUpdateManyWithoutTenantNestedInput
+  emergencyContacts?: Prisma.EmergencyContactUncheckedUpdateManyWithoutTenantNestedInput
+  appointments?: Prisma.AppointmentUncheckedUpdateManyWithoutTenantNestedInput
+  encounters?: Prisma.EncounterUncheckedUpdateManyWithoutTenantNestedInput
+  vitalSigns?: Prisma.VitalSignUncheckedUpdateManyWithoutTenantNestedInput
+  diagnoses?: Prisma.DiagnosesUncheckedUpdateManyWithoutTenantNestedInput
   prescriptions?: Prisma.PrescriptionUncheckedUpdateManyWithoutTenantNestedInput
   prescriptionItems?: Prisma.PrescriptionItemUncheckedUpdateManyWithoutTenantNestedInput
   medications?: Prisma.MedicationUncheckedUpdateManyWithoutTenantNestedInput
@@ -2262,15 +2518,15 @@ export type TenantCreateWithoutAppointmentsInput = {
   phone?: string | null
   website?: string | null
   status?: $Enums.TenantStatus
-  defaultCurrency?: string
+  defaultCurrency?: $Enums.Currency
   defaultTimezone?: string
   defaultLocale?: string
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
   queueSequence?: Prisma.QueueSequenceCreateNestedManyWithoutTenantInput
-  currentSubscription?: Prisma.SubscriptionCreateNestedOneWithoutCurrentTenantInput
-  subscriptions?: Prisma.SubscriptionCreateNestedManyWithoutTenantInput
+  currentSubscription?: Prisma.TenantSubscriptionCreateNestedOneWithoutCurrentForTenantInput
+  subscriptions?: Prisma.TenantSubscriptionCreateNestedManyWithoutTenantInput
   settings?: Prisma.TenantSettingCreateNestedManyWithoutTenantInput
   memberships?: Prisma.MembershipCreateNestedManyWithoutTenantInput
   membershipInvites?: Prisma.MembershipInviteCreateNestedManyWithoutTenantInput
@@ -2289,7 +2545,7 @@ export type TenantCreateWithoutAppointmentsInput = {
   encounters?: Prisma.EncounterCreateNestedManyWithoutTenantInput
   admissions?: Prisma.AdmissionCreateNestedManyWithoutTenantInput
   vitalSigns?: Prisma.VitalSignCreateNestedManyWithoutTenantInput
-  diagnoses?: Prisma.DiagnosisCreateNestedManyWithoutTenantInput
+  diagnoses?: Prisma.DiagnosesCreateNestedManyWithoutTenantInput
   prescriptions?: Prisma.PrescriptionCreateNestedManyWithoutTenantInput
   prescriptionItems?: Prisma.PrescriptionItemCreateNestedManyWithoutTenantInput
   medications?: Prisma.MedicationCreateNestedManyWithoutTenantInput
@@ -2322,7 +2578,7 @@ export type TenantUncheckedCreateWithoutAppointmentsInput = {
   phone?: string | null
   website?: string | null
   status?: $Enums.TenantStatus
-  defaultCurrency?: string
+  defaultCurrency?: $Enums.Currency
   defaultTimezone?: string
   defaultLocale?: string
   currentSubscriptionId?: string | null
@@ -2330,7 +2586,7 @@ export type TenantUncheckedCreateWithoutAppointmentsInput = {
   updatedAt?: Date | string
   deletedAt?: Date | string | null
   queueSequence?: Prisma.QueueSequenceUncheckedCreateNestedManyWithoutTenantInput
-  subscriptions?: Prisma.SubscriptionUncheckedCreateNestedManyWithoutTenantInput
+  subscriptions?: Prisma.TenantSubscriptionUncheckedCreateNestedManyWithoutTenantInput
   settings?: Prisma.TenantSettingUncheckedCreateNestedManyWithoutTenantInput
   memberships?: Prisma.MembershipUncheckedCreateNestedManyWithoutTenantInput
   membershipInvites?: Prisma.MembershipInviteUncheckedCreateNestedManyWithoutTenantInput
@@ -2349,7 +2605,7 @@ export type TenantUncheckedCreateWithoutAppointmentsInput = {
   encounters?: Prisma.EncounterUncheckedCreateNestedManyWithoutTenantInput
   admissions?: Prisma.AdmissionUncheckedCreateNestedManyWithoutTenantInput
   vitalSigns?: Prisma.VitalSignUncheckedCreateNestedManyWithoutTenantInput
-  diagnoses?: Prisma.DiagnosisUncheckedCreateNestedManyWithoutTenantInput
+  diagnoses?: Prisma.DiagnosesUncheckedCreateNestedManyWithoutTenantInput
   prescriptions?: Prisma.PrescriptionUncheckedCreateNestedManyWithoutTenantInput
   prescriptionItems?: Prisma.PrescriptionItemUncheckedCreateNestedManyWithoutTenantInput
   medications?: Prisma.MedicationUncheckedCreateNestedManyWithoutTenantInput
@@ -2398,15 +2654,15 @@ export type TenantUpdateWithoutAppointmentsInput = {
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   website?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumTenantStatusFieldUpdateOperationsInput | $Enums.TenantStatus
-  defaultCurrency?: Prisma.StringFieldUpdateOperationsInput | string
+  defaultCurrency?: Prisma.EnumCurrencyFieldUpdateOperationsInput | $Enums.Currency
   defaultTimezone?: Prisma.StringFieldUpdateOperationsInput | string
   defaultLocale?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   queueSequence?: Prisma.QueueSequenceUpdateManyWithoutTenantNestedInput
-  currentSubscription?: Prisma.SubscriptionUpdateOneWithoutCurrentTenantNestedInput
-  subscriptions?: Prisma.SubscriptionUpdateManyWithoutTenantNestedInput
+  currentSubscription?: Prisma.TenantSubscriptionUpdateOneWithoutCurrentForTenantNestedInput
+  subscriptions?: Prisma.TenantSubscriptionUpdateManyWithoutTenantNestedInput
   settings?: Prisma.TenantSettingUpdateManyWithoutTenantNestedInput
   memberships?: Prisma.MembershipUpdateManyWithoutTenantNestedInput
   membershipInvites?: Prisma.MembershipInviteUpdateManyWithoutTenantNestedInput
@@ -2425,7 +2681,7 @@ export type TenantUpdateWithoutAppointmentsInput = {
   encounters?: Prisma.EncounterUpdateManyWithoutTenantNestedInput
   admissions?: Prisma.AdmissionUpdateManyWithoutTenantNestedInput
   vitalSigns?: Prisma.VitalSignUpdateManyWithoutTenantNestedInput
-  diagnoses?: Prisma.DiagnosisUpdateManyWithoutTenantNestedInput
+  diagnoses?: Prisma.DiagnosesUpdateManyWithoutTenantNestedInput
   prescriptions?: Prisma.PrescriptionUpdateManyWithoutTenantNestedInput
   prescriptionItems?: Prisma.PrescriptionItemUpdateManyWithoutTenantNestedInput
   medications?: Prisma.MedicationUpdateManyWithoutTenantNestedInput
@@ -2458,7 +2714,7 @@ export type TenantUncheckedUpdateWithoutAppointmentsInput = {
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   website?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumTenantStatusFieldUpdateOperationsInput | $Enums.TenantStatus
-  defaultCurrency?: Prisma.StringFieldUpdateOperationsInput | string
+  defaultCurrency?: Prisma.EnumCurrencyFieldUpdateOperationsInput | $Enums.Currency
   defaultTimezone?: Prisma.StringFieldUpdateOperationsInput | string
   defaultLocale?: Prisma.StringFieldUpdateOperationsInput | string
   currentSubscriptionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -2466,7 +2722,7 @@ export type TenantUncheckedUpdateWithoutAppointmentsInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   queueSequence?: Prisma.QueueSequenceUncheckedUpdateManyWithoutTenantNestedInput
-  subscriptions?: Prisma.SubscriptionUncheckedUpdateManyWithoutTenantNestedInput
+  subscriptions?: Prisma.TenantSubscriptionUncheckedUpdateManyWithoutTenantNestedInput
   settings?: Prisma.TenantSettingUncheckedUpdateManyWithoutTenantNestedInput
   memberships?: Prisma.MembershipUncheckedUpdateManyWithoutTenantNestedInput
   membershipInvites?: Prisma.MembershipInviteUncheckedUpdateManyWithoutTenantNestedInput
@@ -2485,7 +2741,7 @@ export type TenantUncheckedUpdateWithoutAppointmentsInput = {
   encounters?: Prisma.EncounterUncheckedUpdateManyWithoutTenantNestedInput
   admissions?: Prisma.AdmissionUncheckedUpdateManyWithoutTenantNestedInput
   vitalSigns?: Prisma.VitalSignUncheckedUpdateManyWithoutTenantNestedInput
-  diagnoses?: Prisma.DiagnosisUncheckedUpdateManyWithoutTenantNestedInput
+  diagnoses?: Prisma.DiagnosesUncheckedUpdateManyWithoutTenantNestedInput
   prescriptions?: Prisma.PrescriptionUncheckedUpdateManyWithoutTenantNestedInput
   prescriptionItems?: Prisma.PrescriptionItemUncheckedUpdateManyWithoutTenantNestedInput
   medications?: Prisma.MedicationUncheckedUpdateManyWithoutTenantNestedInput
@@ -2518,15 +2774,15 @@ export type TenantCreateWithoutDiagnosesInput = {
   phone?: string | null
   website?: string | null
   status?: $Enums.TenantStatus
-  defaultCurrency?: string
+  defaultCurrency?: $Enums.Currency
   defaultTimezone?: string
   defaultLocale?: string
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
   queueSequence?: Prisma.QueueSequenceCreateNestedManyWithoutTenantInput
-  currentSubscription?: Prisma.SubscriptionCreateNestedOneWithoutCurrentTenantInput
-  subscriptions?: Prisma.SubscriptionCreateNestedManyWithoutTenantInput
+  currentSubscription?: Prisma.TenantSubscriptionCreateNestedOneWithoutCurrentForTenantInput
+  subscriptions?: Prisma.TenantSubscriptionCreateNestedManyWithoutTenantInput
   settings?: Prisma.TenantSettingCreateNestedManyWithoutTenantInput
   memberships?: Prisma.MembershipCreateNestedManyWithoutTenantInput
   membershipInvites?: Prisma.MembershipInviteCreateNestedManyWithoutTenantInput
@@ -2578,7 +2834,7 @@ export type TenantUncheckedCreateWithoutDiagnosesInput = {
   phone?: string | null
   website?: string | null
   status?: $Enums.TenantStatus
-  defaultCurrency?: string
+  defaultCurrency?: $Enums.Currency
   defaultTimezone?: string
   defaultLocale?: string
   currentSubscriptionId?: string | null
@@ -2586,7 +2842,7 @@ export type TenantUncheckedCreateWithoutDiagnosesInput = {
   updatedAt?: Date | string
   deletedAt?: Date | string | null
   queueSequence?: Prisma.QueueSequenceUncheckedCreateNestedManyWithoutTenantInput
-  subscriptions?: Prisma.SubscriptionUncheckedCreateNestedManyWithoutTenantInput
+  subscriptions?: Prisma.TenantSubscriptionUncheckedCreateNestedManyWithoutTenantInput
   settings?: Prisma.TenantSettingUncheckedCreateNestedManyWithoutTenantInput
   memberships?: Prisma.MembershipUncheckedCreateNestedManyWithoutTenantInput
   membershipInvites?: Prisma.MembershipInviteUncheckedCreateNestedManyWithoutTenantInput
@@ -2654,15 +2910,15 @@ export type TenantUpdateWithoutDiagnosesInput = {
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   website?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumTenantStatusFieldUpdateOperationsInput | $Enums.TenantStatus
-  defaultCurrency?: Prisma.StringFieldUpdateOperationsInput | string
+  defaultCurrency?: Prisma.EnumCurrencyFieldUpdateOperationsInput | $Enums.Currency
   defaultTimezone?: Prisma.StringFieldUpdateOperationsInput | string
   defaultLocale?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   queueSequence?: Prisma.QueueSequenceUpdateManyWithoutTenantNestedInput
-  currentSubscription?: Prisma.SubscriptionUpdateOneWithoutCurrentTenantNestedInput
-  subscriptions?: Prisma.SubscriptionUpdateManyWithoutTenantNestedInput
+  currentSubscription?: Prisma.TenantSubscriptionUpdateOneWithoutCurrentForTenantNestedInput
+  subscriptions?: Prisma.TenantSubscriptionUpdateManyWithoutTenantNestedInput
   settings?: Prisma.TenantSettingUpdateManyWithoutTenantNestedInput
   memberships?: Prisma.MembershipUpdateManyWithoutTenantNestedInput
   membershipInvites?: Prisma.MembershipInviteUpdateManyWithoutTenantNestedInput
@@ -2714,7 +2970,7 @@ export type TenantUncheckedUpdateWithoutDiagnosesInput = {
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   website?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumTenantStatusFieldUpdateOperationsInput | $Enums.TenantStatus
-  defaultCurrency?: Prisma.StringFieldUpdateOperationsInput | string
+  defaultCurrency?: Prisma.EnumCurrencyFieldUpdateOperationsInput | $Enums.Currency
   defaultTimezone?: Prisma.StringFieldUpdateOperationsInput | string
   defaultLocale?: Prisma.StringFieldUpdateOperationsInput | string
   currentSubscriptionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -2722,7 +2978,7 @@ export type TenantUncheckedUpdateWithoutDiagnosesInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   queueSequence?: Prisma.QueueSequenceUncheckedUpdateManyWithoutTenantNestedInput
-  subscriptions?: Prisma.SubscriptionUncheckedUpdateManyWithoutTenantNestedInput
+  subscriptions?: Prisma.TenantSubscriptionUncheckedUpdateManyWithoutTenantNestedInput
   settings?: Prisma.TenantSettingUncheckedUpdateManyWithoutTenantNestedInput
   memberships?: Prisma.MembershipUncheckedUpdateManyWithoutTenantNestedInput
   membershipInvites?: Prisma.MembershipInviteUncheckedUpdateManyWithoutTenantNestedInput
@@ -2774,15 +3030,15 @@ export type TenantCreateWithoutEncountersInput = {
   phone?: string | null
   website?: string | null
   status?: $Enums.TenantStatus
-  defaultCurrency?: string
+  defaultCurrency?: $Enums.Currency
   defaultTimezone?: string
   defaultLocale?: string
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
   queueSequence?: Prisma.QueueSequenceCreateNestedManyWithoutTenantInput
-  currentSubscription?: Prisma.SubscriptionCreateNestedOneWithoutCurrentTenantInput
-  subscriptions?: Prisma.SubscriptionCreateNestedManyWithoutTenantInput
+  currentSubscription?: Prisma.TenantSubscriptionCreateNestedOneWithoutCurrentForTenantInput
+  subscriptions?: Prisma.TenantSubscriptionCreateNestedManyWithoutTenantInput
   settings?: Prisma.TenantSettingCreateNestedManyWithoutTenantInput
   memberships?: Prisma.MembershipCreateNestedManyWithoutTenantInput
   membershipInvites?: Prisma.MembershipInviteCreateNestedManyWithoutTenantInput
@@ -2801,7 +3057,7 @@ export type TenantCreateWithoutEncountersInput = {
   appointments?: Prisma.AppointmentCreateNestedManyWithoutTenantInput
   admissions?: Prisma.AdmissionCreateNestedManyWithoutTenantInput
   vitalSigns?: Prisma.VitalSignCreateNestedManyWithoutTenantInput
-  diagnoses?: Prisma.DiagnosisCreateNestedManyWithoutTenantInput
+  diagnoses?: Prisma.DiagnosesCreateNestedManyWithoutTenantInput
   prescriptions?: Prisma.PrescriptionCreateNestedManyWithoutTenantInput
   prescriptionItems?: Prisma.PrescriptionItemCreateNestedManyWithoutTenantInput
   medications?: Prisma.MedicationCreateNestedManyWithoutTenantInput
@@ -2834,7 +3090,7 @@ export type TenantUncheckedCreateWithoutEncountersInput = {
   phone?: string | null
   website?: string | null
   status?: $Enums.TenantStatus
-  defaultCurrency?: string
+  defaultCurrency?: $Enums.Currency
   defaultTimezone?: string
   defaultLocale?: string
   currentSubscriptionId?: string | null
@@ -2842,7 +3098,7 @@ export type TenantUncheckedCreateWithoutEncountersInput = {
   updatedAt?: Date | string
   deletedAt?: Date | string | null
   queueSequence?: Prisma.QueueSequenceUncheckedCreateNestedManyWithoutTenantInput
-  subscriptions?: Prisma.SubscriptionUncheckedCreateNestedManyWithoutTenantInput
+  subscriptions?: Prisma.TenantSubscriptionUncheckedCreateNestedManyWithoutTenantInput
   settings?: Prisma.TenantSettingUncheckedCreateNestedManyWithoutTenantInput
   memberships?: Prisma.MembershipUncheckedCreateNestedManyWithoutTenantInput
   membershipInvites?: Prisma.MembershipInviteUncheckedCreateNestedManyWithoutTenantInput
@@ -2861,7 +3117,7 @@ export type TenantUncheckedCreateWithoutEncountersInput = {
   appointments?: Prisma.AppointmentUncheckedCreateNestedManyWithoutTenantInput
   admissions?: Prisma.AdmissionUncheckedCreateNestedManyWithoutTenantInput
   vitalSigns?: Prisma.VitalSignUncheckedCreateNestedManyWithoutTenantInput
-  diagnoses?: Prisma.DiagnosisUncheckedCreateNestedManyWithoutTenantInput
+  diagnoses?: Prisma.DiagnosesUncheckedCreateNestedManyWithoutTenantInput
   prescriptions?: Prisma.PrescriptionUncheckedCreateNestedManyWithoutTenantInput
   prescriptionItems?: Prisma.PrescriptionItemUncheckedCreateNestedManyWithoutTenantInput
   medications?: Prisma.MedicationUncheckedCreateNestedManyWithoutTenantInput
@@ -2910,15 +3166,15 @@ export type TenantUpdateWithoutEncountersInput = {
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   website?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumTenantStatusFieldUpdateOperationsInput | $Enums.TenantStatus
-  defaultCurrency?: Prisma.StringFieldUpdateOperationsInput | string
+  defaultCurrency?: Prisma.EnumCurrencyFieldUpdateOperationsInput | $Enums.Currency
   defaultTimezone?: Prisma.StringFieldUpdateOperationsInput | string
   defaultLocale?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   queueSequence?: Prisma.QueueSequenceUpdateManyWithoutTenantNestedInput
-  currentSubscription?: Prisma.SubscriptionUpdateOneWithoutCurrentTenantNestedInput
-  subscriptions?: Prisma.SubscriptionUpdateManyWithoutTenantNestedInput
+  currentSubscription?: Prisma.TenantSubscriptionUpdateOneWithoutCurrentForTenantNestedInput
+  subscriptions?: Prisma.TenantSubscriptionUpdateManyWithoutTenantNestedInput
   settings?: Prisma.TenantSettingUpdateManyWithoutTenantNestedInput
   memberships?: Prisma.MembershipUpdateManyWithoutTenantNestedInput
   membershipInvites?: Prisma.MembershipInviteUpdateManyWithoutTenantNestedInput
@@ -2937,7 +3193,7 @@ export type TenantUpdateWithoutEncountersInput = {
   appointments?: Prisma.AppointmentUpdateManyWithoutTenantNestedInput
   admissions?: Prisma.AdmissionUpdateManyWithoutTenantNestedInput
   vitalSigns?: Prisma.VitalSignUpdateManyWithoutTenantNestedInput
-  diagnoses?: Prisma.DiagnosisUpdateManyWithoutTenantNestedInput
+  diagnoses?: Prisma.DiagnosesUpdateManyWithoutTenantNestedInput
   prescriptions?: Prisma.PrescriptionUpdateManyWithoutTenantNestedInput
   prescriptionItems?: Prisma.PrescriptionItemUpdateManyWithoutTenantNestedInput
   medications?: Prisma.MedicationUpdateManyWithoutTenantNestedInput
@@ -2970,7 +3226,7 @@ export type TenantUncheckedUpdateWithoutEncountersInput = {
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   website?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumTenantStatusFieldUpdateOperationsInput | $Enums.TenantStatus
-  defaultCurrency?: Prisma.StringFieldUpdateOperationsInput | string
+  defaultCurrency?: Prisma.EnumCurrencyFieldUpdateOperationsInput | $Enums.Currency
   defaultTimezone?: Prisma.StringFieldUpdateOperationsInput | string
   defaultLocale?: Prisma.StringFieldUpdateOperationsInput | string
   currentSubscriptionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -2978,7 +3234,7 @@ export type TenantUncheckedUpdateWithoutEncountersInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   queueSequence?: Prisma.QueueSequenceUncheckedUpdateManyWithoutTenantNestedInput
-  subscriptions?: Prisma.SubscriptionUncheckedUpdateManyWithoutTenantNestedInput
+  subscriptions?: Prisma.TenantSubscriptionUncheckedUpdateManyWithoutTenantNestedInput
   settings?: Prisma.TenantSettingUncheckedUpdateManyWithoutTenantNestedInput
   memberships?: Prisma.MembershipUncheckedUpdateManyWithoutTenantNestedInput
   membershipInvites?: Prisma.MembershipInviteUncheckedUpdateManyWithoutTenantNestedInput
@@ -2997,263 +3253,7 @@ export type TenantUncheckedUpdateWithoutEncountersInput = {
   appointments?: Prisma.AppointmentUncheckedUpdateManyWithoutTenantNestedInput
   admissions?: Prisma.AdmissionUncheckedUpdateManyWithoutTenantNestedInput
   vitalSigns?: Prisma.VitalSignUncheckedUpdateManyWithoutTenantNestedInput
-  diagnoses?: Prisma.DiagnosisUncheckedUpdateManyWithoutTenantNestedInput
-  prescriptions?: Prisma.PrescriptionUncheckedUpdateManyWithoutTenantNestedInput
-  prescriptionItems?: Prisma.PrescriptionItemUncheckedUpdateManyWithoutTenantNestedInput
-  medications?: Prisma.MedicationUncheckedUpdateManyWithoutTenantNestedInput
-  dispenseRecords?: Prisma.DispenseRecordUncheckedUpdateManyWithoutTenantNestedInput
-  dispenseItems?: Prisma.DispenseItemUncheckedUpdateManyWithoutTenantNestedInput
-  labTestCatalogs?: Prisma.LabTestCatalogUncheckedUpdateManyWithoutTenantNestedInput
-  labOrders?: Prisma.LabOrderUncheckedUpdateManyWithoutTenantNestedInput
-  labOrderItems?: Prisma.LabOrderItemUncheckedUpdateManyWithoutTenantNestedInput
-  radiologyTestCatalogs?: Prisma.RadiologyTestCatalogUncheckedUpdateManyWithoutTenantNestedInput
-  radiologyOrders?: Prisma.RadiologyOrderUncheckedUpdateManyWithoutTenantNestedInput
-  radiologyOrderItems?: Prisma.RadiologyOrderItemUncheckedUpdateManyWithoutTenantNestedInput
-  inventoryItems?: Prisma.InventoryItemUncheckedUpdateManyWithoutTenantNestedInput
-  stockMovements?: Prisma.StockMovementUncheckedUpdateManyWithoutTenantNestedInput
-  invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutTenantNestedInput
-  invoiceItems?: Prisma.InvoiceItemUncheckedUpdateManyWithoutTenantNestedInput
-  payments?: Prisma.PaymentUncheckedUpdateManyWithoutTenantNestedInput
-  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutTenantNestedInput
-  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutTenantNestedInput
-  files?: Prisma.FileAttachmentUncheckedUpdateManyWithoutTenantNestedInput
-  mrnSequences?: Prisma.MrnSequenceUncheckedUpdateManyWithoutTenantNestedInput
-}
-
-export type TenantCreateWithoutAdmissionsInput = {
-  id?: string
-  name: string
-  slug: string
-  legalName?: string | null
-  logoUrl?: string | null
-  email?: string | null
-  phone?: string | null
-  website?: string | null
-  status?: $Enums.TenantStatus
-  defaultCurrency?: string
-  defaultTimezone?: string
-  defaultLocale?: string
-  createdAt?: Date | string
-  updatedAt?: Date | string
-  deletedAt?: Date | string | null
-  queueSequence?: Prisma.QueueSequenceCreateNestedManyWithoutTenantInput
-  currentSubscription?: Prisma.SubscriptionCreateNestedOneWithoutCurrentTenantInput
-  subscriptions?: Prisma.SubscriptionCreateNestedManyWithoutTenantInput
-  settings?: Prisma.TenantSettingCreateNestedManyWithoutTenantInput
-  memberships?: Prisma.MembershipCreateNestedManyWithoutTenantInput
-  membershipInvites?: Prisma.MembershipInviteCreateNestedManyWithoutTenantInput
-  roles?: Prisma.RoleCreateNestedManyWithoutTenantInput
-  locations?: Prisma.LocationCreateNestedManyWithoutTenantInput
-  departments?: Prisma.DepartmentCreateNestedManyWithoutTenantInput
-  staffProfiles?: Prisma.StaffProfileCreateNestedManyWithoutTenantInput
-  staffAssignments?: Prisma.StaffAssignmentCreateNestedManyWithoutTenantInput
-  wards?: Prisma.WardCreateNestedManyWithoutTenantInput
-  rooms?: Prisma.RoomCreateNestedManyWithoutTenantInput
-  beds?: Prisma.BedCreateNestedManyWithoutTenantInput
-  patients?: Prisma.PatientCreateNestedManyWithoutTenantInput
-  allergies?: Prisma.AllergyCreateNestedManyWithoutTenantInput
-  insurancePolicies?: Prisma.InsurancePolicyCreateNestedManyWithoutTenantInput
-  emergencyContacts?: Prisma.EmergencyContactCreateNestedManyWithoutTenantInput
-  appointments?: Prisma.AppointmentCreateNestedManyWithoutTenantInput
-  encounters?: Prisma.EncounterCreateNestedManyWithoutTenantInput
-  vitalSigns?: Prisma.VitalSignCreateNestedManyWithoutTenantInput
-  diagnoses?: Prisma.DiagnosisCreateNestedManyWithoutTenantInput
-  prescriptions?: Prisma.PrescriptionCreateNestedManyWithoutTenantInput
-  prescriptionItems?: Prisma.PrescriptionItemCreateNestedManyWithoutTenantInput
-  medications?: Prisma.MedicationCreateNestedManyWithoutTenantInput
-  dispenseRecords?: Prisma.DispenseRecordCreateNestedManyWithoutTenantInput
-  dispenseItems?: Prisma.DispenseItemCreateNestedManyWithoutTenantInput
-  labTestCatalogs?: Prisma.LabTestCatalogCreateNestedManyWithoutTenantInput
-  labOrders?: Prisma.LabOrderCreateNestedManyWithoutTenantInput
-  labOrderItems?: Prisma.LabOrderItemCreateNestedManyWithoutTenantInput
-  radiologyTestCatalogs?: Prisma.RadiologyTestCatalogCreateNestedManyWithoutTenantInput
-  radiologyOrders?: Prisma.RadiologyOrderCreateNestedManyWithoutTenantInput
-  radiologyOrderItems?: Prisma.RadiologyOrderItemCreateNestedManyWithoutTenantInput
-  inventoryItems?: Prisma.InventoryItemCreateNestedManyWithoutTenantInput
-  stockMovements?: Prisma.StockMovementCreateNestedManyWithoutTenantInput
-  invoices?: Prisma.InvoiceCreateNestedManyWithoutTenantInput
-  invoiceItems?: Prisma.InvoiceItemCreateNestedManyWithoutTenantInput
-  payments?: Prisma.PaymentCreateNestedManyWithoutTenantInput
-  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutTenantInput
-  notifications?: Prisma.NotificationCreateNestedManyWithoutTenantInput
-  files?: Prisma.FileAttachmentCreateNestedManyWithoutTenantInput
-  mrnSequences?: Prisma.MrnSequenceCreateNestedManyWithoutTenantInput
-}
-
-export type TenantUncheckedCreateWithoutAdmissionsInput = {
-  id?: string
-  name: string
-  slug: string
-  legalName?: string | null
-  logoUrl?: string | null
-  email?: string | null
-  phone?: string | null
-  website?: string | null
-  status?: $Enums.TenantStatus
-  defaultCurrency?: string
-  defaultTimezone?: string
-  defaultLocale?: string
-  currentSubscriptionId?: string | null
-  createdAt?: Date | string
-  updatedAt?: Date | string
-  deletedAt?: Date | string | null
-  queueSequence?: Prisma.QueueSequenceUncheckedCreateNestedManyWithoutTenantInput
-  subscriptions?: Prisma.SubscriptionUncheckedCreateNestedManyWithoutTenantInput
-  settings?: Prisma.TenantSettingUncheckedCreateNestedManyWithoutTenantInput
-  memberships?: Prisma.MembershipUncheckedCreateNestedManyWithoutTenantInput
-  membershipInvites?: Prisma.MembershipInviteUncheckedCreateNestedManyWithoutTenantInput
-  roles?: Prisma.RoleUncheckedCreateNestedManyWithoutTenantInput
-  locations?: Prisma.LocationUncheckedCreateNestedManyWithoutTenantInput
-  departments?: Prisma.DepartmentUncheckedCreateNestedManyWithoutTenantInput
-  staffProfiles?: Prisma.StaffProfileUncheckedCreateNestedManyWithoutTenantInput
-  staffAssignments?: Prisma.StaffAssignmentUncheckedCreateNestedManyWithoutTenantInput
-  wards?: Prisma.WardUncheckedCreateNestedManyWithoutTenantInput
-  rooms?: Prisma.RoomUncheckedCreateNestedManyWithoutTenantInput
-  beds?: Prisma.BedUncheckedCreateNestedManyWithoutTenantInput
-  patients?: Prisma.PatientUncheckedCreateNestedManyWithoutTenantInput
-  allergies?: Prisma.AllergyUncheckedCreateNestedManyWithoutTenantInput
-  insurancePolicies?: Prisma.InsurancePolicyUncheckedCreateNestedManyWithoutTenantInput
-  emergencyContacts?: Prisma.EmergencyContactUncheckedCreateNestedManyWithoutTenantInput
-  appointments?: Prisma.AppointmentUncheckedCreateNestedManyWithoutTenantInput
-  encounters?: Prisma.EncounterUncheckedCreateNestedManyWithoutTenantInput
-  vitalSigns?: Prisma.VitalSignUncheckedCreateNestedManyWithoutTenantInput
-  diagnoses?: Prisma.DiagnosisUncheckedCreateNestedManyWithoutTenantInput
-  prescriptions?: Prisma.PrescriptionUncheckedCreateNestedManyWithoutTenantInput
-  prescriptionItems?: Prisma.PrescriptionItemUncheckedCreateNestedManyWithoutTenantInput
-  medications?: Prisma.MedicationUncheckedCreateNestedManyWithoutTenantInput
-  dispenseRecords?: Prisma.DispenseRecordUncheckedCreateNestedManyWithoutTenantInput
-  dispenseItems?: Prisma.DispenseItemUncheckedCreateNestedManyWithoutTenantInput
-  labTestCatalogs?: Prisma.LabTestCatalogUncheckedCreateNestedManyWithoutTenantInput
-  labOrders?: Prisma.LabOrderUncheckedCreateNestedManyWithoutTenantInput
-  labOrderItems?: Prisma.LabOrderItemUncheckedCreateNestedManyWithoutTenantInput
-  radiologyTestCatalogs?: Prisma.RadiologyTestCatalogUncheckedCreateNestedManyWithoutTenantInput
-  radiologyOrders?: Prisma.RadiologyOrderUncheckedCreateNestedManyWithoutTenantInput
-  radiologyOrderItems?: Prisma.RadiologyOrderItemUncheckedCreateNestedManyWithoutTenantInput
-  inventoryItems?: Prisma.InventoryItemUncheckedCreateNestedManyWithoutTenantInput
-  stockMovements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutTenantInput
-  invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutTenantInput
-  invoiceItems?: Prisma.InvoiceItemUncheckedCreateNestedManyWithoutTenantInput
-  payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutTenantInput
-  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutTenantInput
-  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutTenantInput
-  files?: Prisma.FileAttachmentUncheckedCreateNestedManyWithoutTenantInput
-  mrnSequences?: Prisma.MrnSequenceUncheckedCreateNestedManyWithoutTenantInput
-}
-
-export type TenantCreateOrConnectWithoutAdmissionsInput = {
-  where: Prisma.TenantWhereUniqueInput
-  create: Prisma.XOR<Prisma.TenantCreateWithoutAdmissionsInput, Prisma.TenantUncheckedCreateWithoutAdmissionsInput>
-}
-
-export type TenantUpsertWithoutAdmissionsInput = {
-  update: Prisma.XOR<Prisma.TenantUpdateWithoutAdmissionsInput, Prisma.TenantUncheckedUpdateWithoutAdmissionsInput>
-  create: Prisma.XOR<Prisma.TenantCreateWithoutAdmissionsInput, Prisma.TenantUncheckedCreateWithoutAdmissionsInput>
-  where?: Prisma.TenantWhereInput
-}
-
-export type TenantUpdateToOneWithWhereWithoutAdmissionsInput = {
-  where?: Prisma.TenantWhereInput
-  data: Prisma.XOR<Prisma.TenantUpdateWithoutAdmissionsInput, Prisma.TenantUncheckedUpdateWithoutAdmissionsInput>
-}
-
-export type TenantUpdateWithoutAdmissionsInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  name?: Prisma.StringFieldUpdateOperationsInput | string
-  slug?: Prisma.StringFieldUpdateOperationsInput | string
-  legalName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  logoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  website?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  status?: Prisma.EnumTenantStatusFieldUpdateOperationsInput | $Enums.TenantStatus
-  defaultCurrency?: Prisma.StringFieldUpdateOperationsInput | string
-  defaultTimezone?: Prisma.StringFieldUpdateOperationsInput | string
-  defaultLocale?: Prisma.StringFieldUpdateOperationsInput | string
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  queueSequence?: Prisma.QueueSequenceUpdateManyWithoutTenantNestedInput
-  currentSubscription?: Prisma.SubscriptionUpdateOneWithoutCurrentTenantNestedInput
-  subscriptions?: Prisma.SubscriptionUpdateManyWithoutTenantNestedInput
-  settings?: Prisma.TenantSettingUpdateManyWithoutTenantNestedInput
-  memberships?: Prisma.MembershipUpdateManyWithoutTenantNestedInput
-  membershipInvites?: Prisma.MembershipInviteUpdateManyWithoutTenantNestedInput
-  roles?: Prisma.RoleUpdateManyWithoutTenantNestedInput
-  locations?: Prisma.LocationUpdateManyWithoutTenantNestedInput
-  departments?: Prisma.DepartmentUpdateManyWithoutTenantNestedInput
-  staffProfiles?: Prisma.StaffProfileUpdateManyWithoutTenantNestedInput
-  staffAssignments?: Prisma.StaffAssignmentUpdateManyWithoutTenantNestedInput
-  wards?: Prisma.WardUpdateManyWithoutTenantNestedInput
-  rooms?: Prisma.RoomUpdateManyWithoutTenantNestedInput
-  beds?: Prisma.BedUpdateManyWithoutTenantNestedInput
-  patients?: Prisma.PatientUpdateManyWithoutTenantNestedInput
-  allergies?: Prisma.AllergyUpdateManyWithoutTenantNestedInput
-  insurancePolicies?: Prisma.InsurancePolicyUpdateManyWithoutTenantNestedInput
-  emergencyContacts?: Prisma.EmergencyContactUpdateManyWithoutTenantNestedInput
-  appointments?: Prisma.AppointmentUpdateManyWithoutTenantNestedInput
-  encounters?: Prisma.EncounterUpdateManyWithoutTenantNestedInput
-  vitalSigns?: Prisma.VitalSignUpdateManyWithoutTenantNestedInput
-  diagnoses?: Prisma.DiagnosisUpdateManyWithoutTenantNestedInput
-  prescriptions?: Prisma.PrescriptionUpdateManyWithoutTenantNestedInput
-  prescriptionItems?: Prisma.PrescriptionItemUpdateManyWithoutTenantNestedInput
-  medications?: Prisma.MedicationUpdateManyWithoutTenantNestedInput
-  dispenseRecords?: Prisma.DispenseRecordUpdateManyWithoutTenantNestedInput
-  dispenseItems?: Prisma.DispenseItemUpdateManyWithoutTenantNestedInput
-  labTestCatalogs?: Prisma.LabTestCatalogUpdateManyWithoutTenantNestedInput
-  labOrders?: Prisma.LabOrderUpdateManyWithoutTenantNestedInput
-  labOrderItems?: Prisma.LabOrderItemUpdateManyWithoutTenantNestedInput
-  radiologyTestCatalogs?: Prisma.RadiologyTestCatalogUpdateManyWithoutTenantNestedInput
-  radiologyOrders?: Prisma.RadiologyOrderUpdateManyWithoutTenantNestedInput
-  radiologyOrderItems?: Prisma.RadiologyOrderItemUpdateManyWithoutTenantNestedInput
-  inventoryItems?: Prisma.InventoryItemUpdateManyWithoutTenantNestedInput
-  stockMovements?: Prisma.StockMovementUpdateManyWithoutTenantNestedInput
-  invoices?: Prisma.InvoiceUpdateManyWithoutTenantNestedInput
-  invoiceItems?: Prisma.InvoiceItemUpdateManyWithoutTenantNestedInput
-  payments?: Prisma.PaymentUpdateManyWithoutTenantNestedInput
-  auditLogs?: Prisma.AuditLogUpdateManyWithoutTenantNestedInput
-  notifications?: Prisma.NotificationUpdateManyWithoutTenantNestedInput
-  files?: Prisma.FileAttachmentUpdateManyWithoutTenantNestedInput
-  mrnSequences?: Prisma.MrnSequenceUpdateManyWithoutTenantNestedInput
-}
-
-export type TenantUncheckedUpdateWithoutAdmissionsInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  name?: Prisma.StringFieldUpdateOperationsInput | string
-  slug?: Prisma.StringFieldUpdateOperationsInput | string
-  legalName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  logoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  website?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  status?: Prisma.EnumTenantStatusFieldUpdateOperationsInput | $Enums.TenantStatus
-  defaultCurrency?: Prisma.StringFieldUpdateOperationsInput | string
-  defaultTimezone?: Prisma.StringFieldUpdateOperationsInput | string
-  defaultLocale?: Prisma.StringFieldUpdateOperationsInput | string
-  currentSubscriptionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  queueSequence?: Prisma.QueueSequenceUncheckedUpdateManyWithoutTenantNestedInput
-  subscriptions?: Prisma.SubscriptionUncheckedUpdateManyWithoutTenantNestedInput
-  settings?: Prisma.TenantSettingUncheckedUpdateManyWithoutTenantNestedInput
-  memberships?: Prisma.MembershipUncheckedUpdateManyWithoutTenantNestedInput
-  membershipInvites?: Prisma.MembershipInviteUncheckedUpdateManyWithoutTenantNestedInput
-  roles?: Prisma.RoleUncheckedUpdateManyWithoutTenantNestedInput
-  locations?: Prisma.LocationUncheckedUpdateManyWithoutTenantNestedInput
-  departments?: Prisma.DepartmentUncheckedUpdateManyWithoutTenantNestedInput
-  staffProfiles?: Prisma.StaffProfileUncheckedUpdateManyWithoutTenantNestedInput
-  staffAssignments?: Prisma.StaffAssignmentUncheckedUpdateManyWithoutTenantNestedInput
-  wards?: Prisma.WardUncheckedUpdateManyWithoutTenantNestedInput
-  rooms?: Prisma.RoomUncheckedUpdateManyWithoutTenantNestedInput
-  beds?: Prisma.BedUncheckedUpdateManyWithoutTenantNestedInput
-  patients?: Prisma.PatientUncheckedUpdateManyWithoutTenantNestedInput
-  allergies?: Prisma.AllergyUncheckedUpdateManyWithoutTenantNestedInput
-  insurancePolicies?: Prisma.InsurancePolicyUncheckedUpdateManyWithoutTenantNestedInput
-  emergencyContacts?: Prisma.EmergencyContactUncheckedUpdateManyWithoutTenantNestedInput
-  appointments?: Prisma.AppointmentUncheckedUpdateManyWithoutTenantNestedInput
-  encounters?: Prisma.EncounterUncheckedUpdateManyWithoutTenantNestedInput
-  vitalSigns?: Prisma.VitalSignUncheckedUpdateManyWithoutTenantNestedInput
-  diagnoses?: Prisma.DiagnosisUncheckedUpdateManyWithoutTenantNestedInput
+  diagnoses?: Prisma.DiagnosesUncheckedUpdateManyWithoutTenantNestedInput
   prescriptions?: Prisma.PrescriptionUncheckedUpdateManyWithoutTenantNestedInput
   prescriptionItems?: Prisma.PrescriptionItemUncheckedUpdateManyWithoutTenantNestedInput
   medications?: Prisma.MedicationUncheckedUpdateManyWithoutTenantNestedInput
@@ -3286,15 +3286,15 @@ export type TenantCreateWithoutPrescriptionsInput = {
   phone?: string | null
   website?: string | null
   status?: $Enums.TenantStatus
-  defaultCurrency?: string
+  defaultCurrency?: $Enums.Currency
   defaultTimezone?: string
   defaultLocale?: string
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
   queueSequence?: Prisma.QueueSequenceCreateNestedManyWithoutTenantInput
-  currentSubscription?: Prisma.SubscriptionCreateNestedOneWithoutCurrentTenantInput
-  subscriptions?: Prisma.SubscriptionCreateNestedManyWithoutTenantInput
+  currentSubscription?: Prisma.TenantSubscriptionCreateNestedOneWithoutCurrentForTenantInput
+  subscriptions?: Prisma.TenantSubscriptionCreateNestedManyWithoutTenantInput
   settings?: Prisma.TenantSettingCreateNestedManyWithoutTenantInput
   memberships?: Prisma.MembershipCreateNestedManyWithoutTenantInput
   membershipInvites?: Prisma.MembershipInviteCreateNestedManyWithoutTenantInput
@@ -3314,7 +3314,7 @@ export type TenantCreateWithoutPrescriptionsInput = {
   encounters?: Prisma.EncounterCreateNestedManyWithoutTenantInput
   admissions?: Prisma.AdmissionCreateNestedManyWithoutTenantInput
   vitalSigns?: Prisma.VitalSignCreateNestedManyWithoutTenantInput
-  diagnoses?: Prisma.DiagnosisCreateNestedManyWithoutTenantInput
+  diagnoses?: Prisma.DiagnosesCreateNestedManyWithoutTenantInput
   prescriptionItems?: Prisma.PrescriptionItemCreateNestedManyWithoutTenantInput
   medications?: Prisma.MedicationCreateNestedManyWithoutTenantInput
   dispenseRecords?: Prisma.DispenseRecordCreateNestedManyWithoutTenantInput
@@ -3346,7 +3346,7 @@ export type TenantUncheckedCreateWithoutPrescriptionsInput = {
   phone?: string | null
   website?: string | null
   status?: $Enums.TenantStatus
-  defaultCurrency?: string
+  defaultCurrency?: $Enums.Currency
   defaultTimezone?: string
   defaultLocale?: string
   currentSubscriptionId?: string | null
@@ -3354,7 +3354,7 @@ export type TenantUncheckedCreateWithoutPrescriptionsInput = {
   updatedAt?: Date | string
   deletedAt?: Date | string | null
   queueSequence?: Prisma.QueueSequenceUncheckedCreateNestedManyWithoutTenantInput
-  subscriptions?: Prisma.SubscriptionUncheckedCreateNestedManyWithoutTenantInput
+  subscriptions?: Prisma.TenantSubscriptionUncheckedCreateNestedManyWithoutTenantInput
   settings?: Prisma.TenantSettingUncheckedCreateNestedManyWithoutTenantInput
   memberships?: Prisma.MembershipUncheckedCreateNestedManyWithoutTenantInput
   membershipInvites?: Prisma.MembershipInviteUncheckedCreateNestedManyWithoutTenantInput
@@ -3374,7 +3374,7 @@ export type TenantUncheckedCreateWithoutPrescriptionsInput = {
   encounters?: Prisma.EncounterUncheckedCreateNestedManyWithoutTenantInput
   admissions?: Prisma.AdmissionUncheckedCreateNestedManyWithoutTenantInput
   vitalSigns?: Prisma.VitalSignUncheckedCreateNestedManyWithoutTenantInput
-  diagnoses?: Prisma.DiagnosisUncheckedCreateNestedManyWithoutTenantInput
+  diagnoses?: Prisma.DiagnosesUncheckedCreateNestedManyWithoutTenantInput
   prescriptionItems?: Prisma.PrescriptionItemUncheckedCreateNestedManyWithoutTenantInput
   medications?: Prisma.MedicationUncheckedCreateNestedManyWithoutTenantInput
   dispenseRecords?: Prisma.DispenseRecordUncheckedCreateNestedManyWithoutTenantInput
@@ -3422,15 +3422,15 @@ export type TenantUpdateWithoutPrescriptionsInput = {
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   website?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumTenantStatusFieldUpdateOperationsInput | $Enums.TenantStatus
-  defaultCurrency?: Prisma.StringFieldUpdateOperationsInput | string
+  defaultCurrency?: Prisma.EnumCurrencyFieldUpdateOperationsInput | $Enums.Currency
   defaultTimezone?: Prisma.StringFieldUpdateOperationsInput | string
   defaultLocale?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   queueSequence?: Prisma.QueueSequenceUpdateManyWithoutTenantNestedInput
-  currentSubscription?: Prisma.SubscriptionUpdateOneWithoutCurrentTenantNestedInput
-  subscriptions?: Prisma.SubscriptionUpdateManyWithoutTenantNestedInput
+  currentSubscription?: Prisma.TenantSubscriptionUpdateOneWithoutCurrentForTenantNestedInput
+  subscriptions?: Prisma.TenantSubscriptionUpdateManyWithoutTenantNestedInput
   settings?: Prisma.TenantSettingUpdateManyWithoutTenantNestedInput
   memberships?: Prisma.MembershipUpdateManyWithoutTenantNestedInput
   membershipInvites?: Prisma.MembershipInviteUpdateManyWithoutTenantNestedInput
@@ -3450,7 +3450,7 @@ export type TenantUpdateWithoutPrescriptionsInput = {
   encounters?: Prisma.EncounterUpdateManyWithoutTenantNestedInput
   admissions?: Prisma.AdmissionUpdateManyWithoutTenantNestedInput
   vitalSigns?: Prisma.VitalSignUpdateManyWithoutTenantNestedInput
-  diagnoses?: Prisma.DiagnosisUpdateManyWithoutTenantNestedInput
+  diagnoses?: Prisma.DiagnosesUpdateManyWithoutTenantNestedInput
   prescriptionItems?: Prisma.PrescriptionItemUpdateManyWithoutTenantNestedInput
   medications?: Prisma.MedicationUpdateManyWithoutTenantNestedInput
   dispenseRecords?: Prisma.DispenseRecordUpdateManyWithoutTenantNestedInput
@@ -3482,7 +3482,7 @@ export type TenantUncheckedUpdateWithoutPrescriptionsInput = {
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   website?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumTenantStatusFieldUpdateOperationsInput | $Enums.TenantStatus
-  defaultCurrency?: Prisma.StringFieldUpdateOperationsInput | string
+  defaultCurrency?: Prisma.EnumCurrencyFieldUpdateOperationsInput | $Enums.Currency
   defaultTimezone?: Prisma.StringFieldUpdateOperationsInput | string
   defaultLocale?: Prisma.StringFieldUpdateOperationsInput | string
   currentSubscriptionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -3490,7 +3490,7 @@ export type TenantUncheckedUpdateWithoutPrescriptionsInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   queueSequence?: Prisma.QueueSequenceUncheckedUpdateManyWithoutTenantNestedInput
-  subscriptions?: Prisma.SubscriptionUncheckedUpdateManyWithoutTenantNestedInput
+  subscriptions?: Prisma.TenantSubscriptionUncheckedUpdateManyWithoutTenantNestedInput
   settings?: Prisma.TenantSettingUncheckedUpdateManyWithoutTenantNestedInput
   memberships?: Prisma.MembershipUncheckedUpdateManyWithoutTenantNestedInput
   membershipInvites?: Prisma.MembershipInviteUncheckedUpdateManyWithoutTenantNestedInput
@@ -3510,7 +3510,7 @@ export type TenantUncheckedUpdateWithoutPrescriptionsInput = {
   encounters?: Prisma.EncounterUncheckedUpdateManyWithoutTenantNestedInput
   admissions?: Prisma.AdmissionUncheckedUpdateManyWithoutTenantNestedInput
   vitalSigns?: Prisma.VitalSignUncheckedUpdateManyWithoutTenantNestedInput
-  diagnoses?: Prisma.DiagnosisUncheckedUpdateManyWithoutTenantNestedInput
+  diagnoses?: Prisma.DiagnosesUncheckedUpdateManyWithoutTenantNestedInput
   prescriptionItems?: Prisma.PrescriptionItemUncheckedUpdateManyWithoutTenantNestedInput
   medications?: Prisma.MedicationUncheckedUpdateManyWithoutTenantNestedInput
   dispenseRecords?: Prisma.DispenseRecordUncheckedUpdateManyWithoutTenantNestedInput
@@ -3542,15 +3542,15 @@ export type TenantCreateWithoutPrescriptionItemsInput = {
   phone?: string | null
   website?: string | null
   status?: $Enums.TenantStatus
-  defaultCurrency?: string
+  defaultCurrency?: $Enums.Currency
   defaultTimezone?: string
   defaultLocale?: string
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
   queueSequence?: Prisma.QueueSequenceCreateNestedManyWithoutTenantInput
-  currentSubscription?: Prisma.SubscriptionCreateNestedOneWithoutCurrentTenantInput
-  subscriptions?: Prisma.SubscriptionCreateNestedManyWithoutTenantInput
+  currentSubscription?: Prisma.TenantSubscriptionCreateNestedOneWithoutCurrentForTenantInput
+  subscriptions?: Prisma.TenantSubscriptionCreateNestedManyWithoutTenantInput
   settings?: Prisma.TenantSettingCreateNestedManyWithoutTenantInput
   memberships?: Prisma.MembershipCreateNestedManyWithoutTenantInput
   membershipInvites?: Prisma.MembershipInviteCreateNestedManyWithoutTenantInput
@@ -3570,7 +3570,7 @@ export type TenantCreateWithoutPrescriptionItemsInput = {
   encounters?: Prisma.EncounterCreateNestedManyWithoutTenantInput
   admissions?: Prisma.AdmissionCreateNestedManyWithoutTenantInput
   vitalSigns?: Prisma.VitalSignCreateNestedManyWithoutTenantInput
-  diagnoses?: Prisma.DiagnosisCreateNestedManyWithoutTenantInput
+  diagnoses?: Prisma.DiagnosesCreateNestedManyWithoutTenantInput
   prescriptions?: Prisma.PrescriptionCreateNestedManyWithoutTenantInput
   medications?: Prisma.MedicationCreateNestedManyWithoutTenantInput
   dispenseRecords?: Prisma.DispenseRecordCreateNestedManyWithoutTenantInput
@@ -3602,7 +3602,7 @@ export type TenantUncheckedCreateWithoutPrescriptionItemsInput = {
   phone?: string | null
   website?: string | null
   status?: $Enums.TenantStatus
-  defaultCurrency?: string
+  defaultCurrency?: $Enums.Currency
   defaultTimezone?: string
   defaultLocale?: string
   currentSubscriptionId?: string | null
@@ -3610,7 +3610,7 @@ export type TenantUncheckedCreateWithoutPrescriptionItemsInput = {
   updatedAt?: Date | string
   deletedAt?: Date | string | null
   queueSequence?: Prisma.QueueSequenceUncheckedCreateNestedManyWithoutTenantInput
-  subscriptions?: Prisma.SubscriptionUncheckedCreateNestedManyWithoutTenantInput
+  subscriptions?: Prisma.TenantSubscriptionUncheckedCreateNestedManyWithoutTenantInput
   settings?: Prisma.TenantSettingUncheckedCreateNestedManyWithoutTenantInput
   memberships?: Prisma.MembershipUncheckedCreateNestedManyWithoutTenantInput
   membershipInvites?: Prisma.MembershipInviteUncheckedCreateNestedManyWithoutTenantInput
@@ -3630,7 +3630,7 @@ export type TenantUncheckedCreateWithoutPrescriptionItemsInput = {
   encounters?: Prisma.EncounterUncheckedCreateNestedManyWithoutTenantInput
   admissions?: Prisma.AdmissionUncheckedCreateNestedManyWithoutTenantInput
   vitalSigns?: Prisma.VitalSignUncheckedCreateNestedManyWithoutTenantInput
-  diagnoses?: Prisma.DiagnosisUncheckedCreateNestedManyWithoutTenantInput
+  diagnoses?: Prisma.DiagnosesUncheckedCreateNestedManyWithoutTenantInput
   prescriptions?: Prisma.PrescriptionUncheckedCreateNestedManyWithoutTenantInput
   medications?: Prisma.MedicationUncheckedCreateNestedManyWithoutTenantInput
   dispenseRecords?: Prisma.DispenseRecordUncheckedCreateNestedManyWithoutTenantInput
@@ -3678,15 +3678,15 @@ export type TenantUpdateWithoutPrescriptionItemsInput = {
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   website?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumTenantStatusFieldUpdateOperationsInput | $Enums.TenantStatus
-  defaultCurrency?: Prisma.StringFieldUpdateOperationsInput | string
+  defaultCurrency?: Prisma.EnumCurrencyFieldUpdateOperationsInput | $Enums.Currency
   defaultTimezone?: Prisma.StringFieldUpdateOperationsInput | string
   defaultLocale?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   queueSequence?: Prisma.QueueSequenceUpdateManyWithoutTenantNestedInput
-  currentSubscription?: Prisma.SubscriptionUpdateOneWithoutCurrentTenantNestedInput
-  subscriptions?: Prisma.SubscriptionUpdateManyWithoutTenantNestedInput
+  currentSubscription?: Prisma.TenantSubscriptionUpdateOneWithoutCurrentForTenantNestedInput
+  subscriptions?: Prisma.TenantSubscriptionUpdateManyWithoutTenantNestedInput
   settings?: Prisma.TenantSettingUpdateManyWithoutTenantNestedInput
   memberships?: Prisma.MembershipUpdateManyWithoutTenantNestedInput
   membershipInvites?: Prisma.MembershipInviteUpdateManyWithoutTenantNestedInput
@@ -3706,7 +3706,7 @@ export type TenantUpdateWithoutPrescriptionItemsInput = {
   encounters?: Prisma.EncounterUpdateManyWithoutTenantNestedInput
   admissions?: Prisma.AdmissionUpdateManyWithoutTenantNestedInput
   vitalSigns?: Prisma.VitalSignUpdateManyWithoutTenantNestedInput
-  diagnoses?: Prisma.DiagnosisUpdateManyWithoutTenantNestedInput
+  diagnoses?: Prisma.DiagnosesUpdateManyWithoutTenantNestedInput
   prescriptions?: Prisma.PrescriptionUpdateManyWithoutTenantNestedInput
   medications?: Prisma.MedicationUpdateManyWithoutTenantNestedInput
   dispenseRecords?: Prisma.DispenseRecordUpdateManyWithoutTenantNestedInput
@@ -3738,7 +3738,7 @@ export type TenantUncheckedUpdateWithoutPrescriptionItemsInput = {
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   website?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumTenantStatusFieldUpdateOperationsInput | $Enums.TenantStatus
-  defaultCurrency?: Prisma.StringFieldUpdateOperationsInput | string
+  defaultCurrency?: Prisma.EnumCurrencyFieldUpdateOperationsInput | $Enums.Currency
   defaultTimezone?: Prisma.StringFieldUpdateOperationsInput | string
   defaultLocale?: Prisma.StringFieldUpdateOperationsInput | string
   currentSubscriptionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -3746,7 +3746,7 @@ export type TenantUncheckedUpdateWithoutPrescriptionItemsInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   queueSequence?: Prisma.QueueSequenceUncheckedUpdateManyWithoutTenantNestedInput
-  subscriptions?: Prisma.SubscriptionUncheckedUpdateManyWithoutTenantNestedInput
+  subscriptions?: Prisma.TenantSubscriptionUncheckedUpdateManyWithoutTenantNestedInput
   settings?: Prisma.TenantSettingUncheckedUpdateManyWithoutTenantNestedInput
   memberships?: Prisma.MembershipUncheckedUpdateManyWithoutTenantNestedInput
   membershipInvites?: Prisma.MembershipInviteUncheckedUpdateManyWithoutTenantNestedInput
@@ -3766,7 +3766,7 @@ export type TenantUncheckedUpdateWithoutPrescriptionItemsInput = {
   encounters?: Prisma.EncounterUncheckedUpdateManyWithoutTenantNestedInput
   admissions?: Prisma.AdmissionUncheckedUpdateManyWithoutTenantNestedInput
   vitalSigns?: Prisma.VitalSignUncheckedUpdateManyWithoutTenantNestedInput
-  diagnoses?: Prisma.DiagnosisUncheckedUpdateManyWithoutTenantNestedInput
+  diagnoses?: Prisma.DiagnosesUncheckedUpdateManyWithoutTenantNestedInput
   prescriptions?: Prisma.PrescriptionUncheckedUpdateManyWithoutTenantNestedInput
   medications?: Prisma.MedicationUncheckedUpdateManyWithoutTenantNestedInput
   dispenseRecords?: Prisma.DispenseRecordUncheckedUpdateManyWithoutTenantNestedInput
@@ -3798,14 +3798,14 @@ export type TenantCreateWithoutQueueSequenceInput = {
   phone?: string | null
   website?: string | null
   status?: $Enums.TenantStatus
-  defaultCurrency?: string
+  defaultCurrency?: $Enums.Currency
   defaultTimezone?: string
   defaultLocale?: string
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
-  currentSubscription?: Prisma.SubscriptionCreateNestedOneWithoutCurrentTenantInput
-  subscriptions?: Prisma.SubscriptionCreateNestedManyWithoutTenantInput
+  currentSubscription?: Prisma.TenantSubscriptionCreateNestedOneWithoutCurrentForTenantInput
+  subscriptions?: Prisma.TenantSubscriptionCreateNestedManyWithoutTenantInput
   settings?: Prisma.TenantSettingCreateNestedManyWithoutTenantInput
   memberships?: Prisma.MembershipCreateNestedManyWithoutTenantInput
   membershipInvites?: Prisma.MembershipInviteCreateNestedManyWithoutTenantInput
@@ -3825,7 +3825,7 @@ export type TenantCreateWithoutQueueSequenceInput = {
   encounters?: Prisma.EncounterCreateNestedManyWithoutTenantInput
   admissions?: Prisma.AdmissionCreateNestedManyWithoutTenantInput
   vitalSigns?: Prisma.VitalSignCreateNestedManyWithoutTenantInput
-  diagnoses?: Prisma.DiagnosisCreateNestedManyWithoutTenantInput
+  diagnoses?: Prisma.DiagnosesCreateNestedManyWithoutTenantInput
   prescriptions?: Prisma.PrescriptionCreateNestedManyWithoutTenantInput
   prescriptionItems?: Prisma.PrescriptionItemCreateNestedManyWithoutTenantInput
   medications?: Prisma.MedicationCreateNestedManyWithoutTenantInput
@@ -3858,14 +3858,14 @@ export type TenantUncheckedCreateWithoutQueueSequenceInput = {
   phone?: string | null
   website?: string | null
   status?: $Enums.TenantStatus
-  defaultCurrency?: string
+  defaultCurrency?: $Enums.Currency
   defaultTimezone?: string
   defaultLocale?: string
   currentSubscriptionId?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
-  subscriptions?: Prisma.SubscriptionUncheckedCreateNestedManyWithoutTenantInput
+  subscriptions?: Prisma.TenantSubscriptionUncheckedCreateNestedManyWithoutTenantInput
   settings?: Prisma.TenantSettingUncheckedCreateNestedManyWithoutTenantInput
   memberships?: Prisma.MembershipUncheckedCreateNestedManyWithoutTenantInput
   membershipInvites?: Prisma.MembershipInviteUncheckedCreateNestedManyWithoutTenantInput
@@ -3885,7 +3885,7 @@ export type TenantUncheckedCreateWithoutQueueSequenceInput = {
   encounters?: Prisma.EncounterUncheckedCreateNestedManyWithoutTenantInput
   admissions?: Prisma.AdmissionUncheckedCreateNestedManyWithoutTenantInput
   vitalSigns?: Prisma.VitalSignUncheckedCreateNestedManyWithoutTenantInput
-  diagnoses?: Prisma.DiagnosisUncheckedCreateNestedManyWithoutTenantInput
+  diagnoses?: Prisma.DiagnosesUncheckedCreateNestedManyWithoutTenantInput
   prescriptions?: Prisma.PrescriptionUncheckedCreateNestedManyWithoutTenantInput
   prescriptionItems?: Prisma.PrescriptionItemUncheckedCreateNestedManyWithoutTenantInput
   medications?: Prisma.MedicationUncheckedCreateNestedManyWithoutTenantInput
@@ -3934,14 +3934,14 @@ export type TenantUpdateWithoutQueueSequenceInput = {
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   website?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumTenantStatusFieldUpdateOperationsInput | $Enums.TenantStatus
-  defaultCurrency?: Prisma.StringFieldUpdateOperationsInput | string
+  defaultCurrency?: Prisma.EnumCurrencyFieldUpdateOperationsInput | $Enums.Currency
   defaultTimezone?: Prisma.StringFieldUpdateOperationsInput | string
   defaultLocale?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  currentSubscription?: Prisma.SubscriptionUpdateOneWithoutCurrentTenantNestedInput
-  subscriptions?: Prisma.SubscriptionUpdateManyWithoutTenantNestedInput
+  currentSubscription?: Prisma.TenantSubscriptionUpdateOneWithoutCurrentForTenantNestedInput
+  subscriptions?: Prisma.TenantSubscriptionUpdateManyWithoutTenantNestedInput
   settings?: Prisma.TenantSettingUpdateManyWithoutTenantNestedInput
   memberships?: Prisma.MembershipUpdateManyWithoutTenantNestedInput
   membershipInvites?: Prisma.MembershipInviteUpdateManyWithoutTenantNestedInput
@@ -3961,7 +3961,7 @@ export type TenantUpdateWithoutQueueSequenceInput = {
   encounters?: Prisma.EncounterUpdateManyWithoutTenantNestedInput
   admissions?: Prisma.AdmissionUpdateManyWithoutTenantNestedInput
   vitalSigns?: Prisma.VitalSignUpdateManyWithoutTenantNestedInput
-  diagnoses?: Prisma.DiagnosisUpdateManyWithoutTenantNestedInput
+  diagnoses?: Prisma.DiagnosesUpdateManyWithoutTenantNestedInput
   prescriptions?: Prisma.PrescriptionUpdateManyWithoutTenantNestedInput
   prescriptionItems?: Prisma.PrescriptionItemUpdateManyWithoutTenantNestedInput
   medications?: Prisma.MedicationUpdateManyWithoutTenantNestedInput
@@ -3994,14 +3994,14 @@ export type TenantUncheckedUpdateWithoutQueueSequenceInput = {
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   website?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumTenantStatusFieldUpdateOperationsInput | $Enums.TenantStatus
-  defaultCurrency?: Prisma.StringFieldUpdateOperationsInput | string
+  defaultCurrency?: Prisma.EnumCurrencyFieldUpdateOperationsInput | $Enums.Currency
   defaultTimezone?: Prisma.StringFieldUpdateOperationsInput | string
   defaultLocale?: Prisma.StringFieldUpdateOperationsInput | string
   currentSubscriptionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  subscriptions?: Prisma.SubscriptionUncheckedUpdateManyWithoutTenantNestedInput
+  subscriptions?: Prisma.TenantSubscriptionUncheckedUpdateManyWithoutTenantNestedInput
   settings?: Prisma.TenantSettingUncheckedUpdateManyWithoutTenantNestedInput
   memberships?: Prisma.MembershipUncheckedUpdateManyWithoutTenantNestedInput
   membershipInvites?: Prisma.MembershipInviteUncheckedUpdateManyWithoutTenantNestedInput
@@ -4021,7 +4021,7 @@ export type TenantUncheckedUpdateWithoutQueueSequenceInput = {
   encounters?: Prisma.EncounterUncheckedUpdateManyWithoutTenantNestedInput
   admissions?: Prisma.AdmissionUncheckedUpdateManyWithoutTenantNestedInput
   vitalSigns?: Prisma.VitalSignUncheckedUpdateManyWithoutTenantNestedInput
-  diagnoses?: Prisma.DiagnosisUncheckedUpdateManyWithoutTenantNestedInput
+  diagnoses?: Prisma.DiagnosesUncheckedUpdateManyWithoutTenantNestedInput
   prescriptions?: Prisma.PrescriptionUncheckedUpdateManyWithoutTenantNestedInput
   prescriptionItems?: Prisma.PrescriptionItemUncheckedUpdateManyWithoutTenantNestedInput
   medications?: Prisma.MedicationUncheckedUpdateManyWithoutTenantNestedInput
@@ -4054,15 +4054,15 @@ export type TenantCreateWithoutVitalSignsInput = {
   phone?: string | null
   website?: string | null
   status?: $Enums.TenantStatus
-  defaultCurrency?: string
+  defaultCurrency?: $Enums.Currency
   defaultTimezone?: string
   defaultLocale?: string
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
   queueSequence?: Prisma.QueueSequenceCreateNestedManyWithoutTenantInput
-  currentSubscription?: Prisma.SubscriptionCreateNestedOneWithoutCurrentTenantInput
-  subscriptions?: Prisma.SubscriptionCreateNestedManyWithoutTenantInput
+  currentSubscription?: Prisma.TenantSubscriptionCreateNestedOneWithoutCurrentForTenantInput
+  subscriptions?: Prisma.TenantSubscriptionCreateNestedManyWithoutTenantInput
   settings?: Prisma.TenantSettingCreateNestedManyWithoutTenantInput
   memberships?: Prisma.MembershipCreateNestedManyWithoutTenantInput
   membershipInvites?: Prisma.MembershipInviteCreateNestedManyWithoutTenantInput
@@ -4081,7 +4081,7 @@ export type TenantCreateWithoutVitalSignsInput = {
   appointments?: Prisma.AppointmentCreateNestedManyWithoutTenantInput
   encounters?: Prisma.EncounterCreateNestedManyWithoutTenantInput
   admissions?: Prisma.AdmissionCreateNestedManyWithoutTenantInput
-  diagnoses?: Prisma.DiagnosisCreateNestedManyWithoutTenantInput
+  diagnoses?: Prisma.DiagnosesCreateNestedManyWithoutTenantInput
   prescriptions?: Prisma.PrescriptionCreateNestedManyWithoutTenantInput
   prescriptionItems?: Prisma.PrescriptionItemCreateNestedManyWithoutTenantInput
   medications?: Prisma.MedicationCreateNestedManyWithoutTenantInput
@@ -4114,7 +4114,7 @@ export type TenantUncheckedCreateWithoutVitalSignsInput = {
   phone?: string | null
   website?: string | null
   status?: $Enums.TenantStatus
-  defaultCurrency?: string
+  defaultCurrency?: $Enums.Currency
   defaultTimezone?: string
   defaultLocale?: string
   currentSubscriptionId?: string | null
@@ -4122,7 +4122,7 @@ export type TenantUncheckedCreateWithoutVitalSignsInput = {
   updatedAt?: Date | string
   deletedAt?: Date | string | null
   queueSequence?: Prisma.QueueSequenceUncheckedCreateNestedManyWithoutTenantInput
-  subscriptions?: Prisma.SubscriptionUncheckedCreateNestedManyWithoutTenantInput
+  subscriptions?: Prisma.TenantSubscriptionUncheckedCreateNestedManyWithoutTenantInput
   settings?: Prisma.TenantSettingUncheckedCreateNestedManyWithoutTenantInput
   memberships?: Prisma.MembershipUncheckedCreateNestedManyWithoutTenantInput
   membershipInvites?: Prisma.MembershipInviteUncheckedCreateNestedManyWithoutTenantInput
@@ -4141,7 +4141,7 @@ export type TenantUncheckedCreateWithoutVitalSignsInput = {
   appointments?: Prisma.AppointmentUncheckedCreateNestedManyWithoutTenantInput
   encounters?: Prisma.EncounterUncheckedCreateNestedManyWithoutTenantInput
   admissions?: Prisma.AdmissionUncheckedCreateNestedManyWithoutTenantInput
-  diagnoses?: Prisma.DiagnosisUncheckedCreateNestedManyWithoutTenantInput
+  diagnoses?: Prisma.DiagnosesUncheckedCreateNestedManyWithoutTenantInput
   prescriptions?: Prisma.PrescriptionUncheckedCreateNestedManyWithoutTenantInput
   prescriptionItems?: Prisma.PrescriptionItemUncheckedCreateNestedManyWithoutTenantInput
   medications?: Prisma.MedicationUncheckedCreateNestedManyWithoutTenantInput
@@ -4190,15 +4190,15 @@ export type TenantUpdateWithoutVitalSignsInput = {
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   website?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumTenantStatusFieldUpdateOperationsInput | $Enums.TenantStatus
-  defaultCurrency?: Prisma.StringFieldUpdateOperationsInput | string
+  defaultCurrency?: Prisma.EnumCurrencyFieldUpdateOperationsInput | $Enums.Currency
   defaultTimezone?: Prisma.StringFieldUpdateOperationsInput | string
   defaultLocale?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   queueSequence?: Prisma.QueueSequenceUpdateManyWithoutTenantNestedInput
-  currentSubscription?: Prisma.SubscriptionUpdateOneWithoutCurrentTenantNestedInput
-  subscriptions?: Prisma.SubscriptionUpdateManyWithoutTenantNestedInput
+  currentSubscription?: Prisma.TenantSubscriptionUpdateOneWithoutCurrentForTenantNestedInput
+  subscriptions?: Prisma.TenantSubscriptionUpdateManyWithoutTenantNestedInput
   settings?: Prisma.TenantSettingUpdateManyWithoutTenantNestedInput
   memberships?: Prisma.MembershipUpdateManyWithoutTenantNestedInput
   membershipInvites?: Prisma.MembershipInviteUpdateManyWithoutTenantNestedInput
@@ -4217,7 +4217,7 @@ export type TenantUpdateWithoutVitalSignsInput = {
   appointments?: Prisma.AppointmentUpdateManyWithoutTenantNestedInput
   encounters?: Prisma.EncounterUpdateManyWithoutTenantNestedInput
   admissions?: Prisma.AdmissionUpdateManyWithoutTenantNestedInput
-  diagnoses?: Prisma.DiagnosisUpdateManyWithoutTenantNestedInput
+  diagnoses?: Prisma.DiagnosesUpdateManyWithoutTenantNestedInput
   prescriptions?: Prisma.PrescriptionUpdateManyWithoutTenantNestedInput
   prescriptionItems?: Prisma.PrescriptionItemUpdateManyWithoutTenantNestedInput
   medications?: Prisma.MedicationUpdateManyWithoutTenantNestedInput
@@ -4250,7 +4250,7 @@ export type TenantUncheckedUpdateWithoutVitalSignsInput = {
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   website?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumTenantStatusFieldUpdateOperationsInput | $Enums.TenantStatus
-  defaultCurrency?: Prisma.StringFieldUpdateOperationsInput | string
+  defaultCurrency?: Prisma.EnumCurrencyFieldUpdateOperationsInput | $Enums.Currency
   defaultTimezone?: Prisma.StringFieldUpdateOperationsInput | string
   defaultLocale?: Prisma.StringFieldUpdateOperationsInput | string
   currentSubscriptionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -4258,7 +4258,7 @@ export type TenantUncheckedUpdateWithoutVitalSignsInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   queueSequence?: Prisma.QueueSequenceUncheckedUpdateManyWithoutTenantNestedInput
-  subscriptions?: Prisma.SubscriptionUncheckedUpdateManyWithoutTenantNestedInput
+  subscriptions?: Prisma.TenantSubscriptionUncheckedUpdateManyWithoutTenantNestedInput
   settings?: Prisma.TenantSettingUncheckedUpdateManyWithoutTenantNestedInput
   memberships?: Prisma.MembershipUncheckedUpdateManyWithoutTenantNestedInput
   membershipInvites?: Prisma.MembershipInviteUncheckedUpdateManyWithoutTenantNestedInput
@@ -4277,7 +4277,7 @@ export type TenantUncheckedUpdateWithoutVitalSignsInput = {
   appointments?: Prisma.AppointmentUncheckedUpdateManyWithoutTenantNestedInput
   encounters?: Prisma.EncounterUncheckedUpdateManyWithoutTenantNestedInput
   admissions?: Prisma.AdmissionUncheckedUpdateManyWithoutTenantNestedInput
-  diagnoses?: Prisma.DiagnosisUncheckedUpdateManyWithoutTenantNestedInput
+  diagnoses?: Prisma.DiagnosesUncheckedUpdateManyWithoutTenantNestedInput
   prescriptions?: Prisma.PrescriptionUncheckedUpdateManyWithoutTenantNestedInput
   prescriptionItems?: Prisma.PrescriptionItemUncheckedUpdateManyWithoutTenantNestedInput
   medications?: Prisma.MedicationUncheckedUpdateManyWithoutTenantNestedInput
@@ -4310,15 +4310,15 @@ export type TenantCreateWithoutInvoicesInput = {
   phone?: string | null
   website?: string | null
   status?: $Enums.TenantStatus
-  defaultCurrency?: string
+  defaultCurrency?: $Enums.Currency
   defaultTimezone?: string
   defaultLocale?: string
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
   queueSequence?: Prisma.QueueSequenceCreateNestedManyWithoutTenantInput
-  currentSubscription?: Prisma.SubscriptionCreateNestedOneWithoutCurrentTenantInput
-  subscriptions?: Prisma.SubscriptionCreateNestedManyWithoutTenantInput
+  currentSubscription?: Prisma.TenantSubscriptionCreateNestedOneWithoutCurrentForTenantInput
+  subscriptions?: Prisma.TenantSubscriptionCreateNestedManyWithoutTenantInput
   settings?: Prisma.TenantSettingCreateNestedManyWithoutTenantInput
   memberships?: Prisma.MembershipCreateNestedManyWithoutTenantInput
   membershipInvites?: Prisma.MembershipInviteCreateNestedManyWithoutTenantInput
@@ -4338,7 +4338,7 @@ export type TenantCreateWithoutInvoicesInput = {
   encounters?: Prisma.EncounterCreateNestedManyWithoutTenantInput
   admissions?: Prisma.AdmissionCreateNestedManyWithoutTenantInput
   vitalSigns?: Prisma.VitalSignCreateNestedManyWithoutTenantInput
-  diagnoses?: Prisma.DiagnosisCreateNestedManyWithoutTenantInput
+  diagnoses?: Prisma.DiagnosesCreateNestedManyWithoutTenantInput
   prescriptions?: Prisma.PrescriptionCreateNestedManyWithoutTenantInput
   prescriptionItems?: Prisma.PrescriptionItemCreateNestedManyWithoutTenantInput
   medications?: Prisma.MedicationCreateNestedManyWithoutTenantInput
@@ -4370,7 +4370,7 @@ export type TenantUncheckedCreateWithoutInvoicesInput = {
   phone?: string | null
   website?: string | null
   status?: $Enums.TenantStatus
-  defaultCurrency?: string
+  defaultCurrency?: $Enums.Currency
   defaultTimezone?: string
   defaultLocale?: string
   currentSubscriptionId?: string | null
@@ -4378,7 +4378,7 @@ export type TenantUncheckedCreateWithoutInvoicesInput = {
   updatedAt?: Date | string
   deletedAt?: Date | string | null
   queueSequence?: Prisma.QueueSequenceUncheckedCreateNestedManyWithoutTenantInput
-  subscriptions?: Prisma.SubscriptionUncheckedCreateNestedManyWithoutTenantInput
+  subscriptions?: Prisma.TenantSubscriptionUncheckedCreateNestedManyWithoutTenantInput
   settings?: Prisma.TenantSettingUncheckedCreateNestedManyWithoutTenantInput
   memberships?: Prisma.MembershipUncheckedCreateNestedManyWithoutTenantInput
   membershipInvites?: Prisma.MembershipInviteUncheckedCreateNestedManyWithoutTenantInput
@@ -4398,7 +4398,7 @@ export type TenantUncheckedCreateWithoutInvoicesInput = {
   encounters?: Prisma.EncounterUncheckedCreateNestedManyWithoutTenantInput
   admissions?: Prisma.AdmissionUncheckedCreateNestedManyWithoutTenantInput
   vitalSigns?: Prisma.VitalSignUncheckedCreateNestedManyWithoutTenantInput
-  diagnoses?: Prisma.DiagnosisUncheckedCreateNestedManyWithoutTenantInput
+  diagnoses?: Prisma.DiagnosesUncheckedCreateNestedManyWithoutTenantInput
   prescriptions?: Prisma.PrescriptionUncheckedCreateNestedManyWithoutTenantInput
   prescriptionItems?: Prisma.PrescriptionItemUncheckedCreateNestedManyWithoutTenantInput
   medications?: Prisma.MedicationUncheckedCreateNestedManyWithoutTenantInput
@@ -4446,15 +4446,15 @@ export type TenantUpdateWithoutInvoicesInput = {
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   website?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumTenantStatusFieldUpdateOperationsInput | $Enums.TenantStatus
-  defaultCurrency?: Prisma.StringFieldUpdateOperationsInput | string
+  defaultCurrency?: Prisma.EnumCurrencyFieldUpdateOperationsInput | $Enums.Currency
   defaultTimezone?: Prisma.StringFieldUpdateOperationsInput | string
   defaultLocale?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   queueSequence?: Prisma.QueueSequenceUpdateManyWithoutTenantNestedInput
-  currentSubscription?: Prisma.SubscriptionUpdateOneWithoutCurrentTenantNestedInput
-  subscriptions?: Prisma.SubscriptionUpdateManyWithoutTenantNestedInput
+  currentSubscription?: Prisma.TenantSubscriptionUpdateOneWithoutCurrentForTenantNestedInput
+  subscriptions?: Prisma.TenantSubscriptionUpdateManyWithoutTenantNestedInput
   settings?: Prisma.TenantSettingUpdateManyWithoutTenantNestedInput
   memberships?: Prisma.MembershipUpdateManyWithoutTenantNestedInput
   membershipInvites?: Prisma.MembershipInviteUpdateManyWithoutTenantNestedInput
@@ -4474,7 +4474,7 @@ export type TenantUpdateWithoutInvoicesInput = {
   encounters?: Prisma.EncounterUpdateManyWithoutTenantNestedInput
   admissions?: Prisma.AdmissionUpdateManyWithoutTenantNestedInput
   vitalSigns?: Prisma.VitalSignUpdateManyWithoutTenantNestedInput
-  diagnoses?: Prisma.DiagnosisUpdateManyWithoutTenantNestedInput
+  diagnoses?: Prisma.DiagnosesUpdateManyWithoutTenantNestedInput
   prescriptions?: Prisma.PrescriptionUpdateManyWithoutTenantNestedInput
   prescriptionItems?: Prisma.PrescriptionItemUpdateManyWithoutTenantNestedInput
   medications?: Prisma.MedicationUpdateManyWithoutTenantNestedInput
@@ -4506,7 +4506,7 @@ export type TenantUncheckedUpdateWithoutInvoicesInput = {
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   website?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumTenantStatusFieldUpdateOperationsInput | $Enums.TenantStatus
-  defaultCurrency?: Prisma.StringFieldUpdateOperationsInput | string
+  defaultCurrency?: Prisma.EnumCurrencyFieldUpdateOperationsInput | $Enums.Currency
   defaultTimezone?: Prisma.StringFieldUpdateOperationsInput | string
   defaultLocale?: Prisma.StringFieldUpdateOperationsInput | string
   currentSubscriptionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -4514,7 +4514,7 @@ export type TenantUncheckedUpdateWithoutInvoicesInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   queueSequence?: Prisma.QueueSequenceUncheckedUpdateManyWithoutTenantNestedInput
-  subscriptions?: Prisma.SubscriptionUncheckedUpdateManyWithoutTenantNestedInput
+  subscriptions?: Prisma.TenantSubscriptionUncheckedUpdateManyWithoutTenantNestedInput
   settings?: Prisma.TenantSettingUncheckedUpdateManyWithoutTenantNestedInput
   memberships?: Prisma.MembershipUncheckedUpdateManyWithoutTenantNestedInput
   membershipInvites?: Prisma.MembershipInviteUncheckedUpdateManyWithoutTenantNestedInput
@@ -4534,7 +4534,7 @@ export type TenantUncheckedUpdateWithoutInvoicesInput = {
   encounters?: Prisma.EncounterUncheckedUpdateManyWithoutTenantNestedInput
   admissions?: Prisma.AdmissionUncheckedUpdateManyWithoutTenantNestedInput
   vitalSigns?: Prisma.VitalSignUncheckedUpdateManyWithoutTenantNestedInput
-  diagnoses?: Prisma.DiagnosisUncheckedUpdateManyWithoutTenantNestedInput
+  diagnoses?: Prisma.DiagnosesUncheckedUpdateManyWithoutTenantNestedInput
   prescriptions?: Prisma.PrescriptionUncheckedUpdateManyWithoutTenantNestedInput
   prescriptionItems?: Prisma.PrescriptionItemUncheckedUpdateManyWithoutTenantNestedInput
   medications?: Prisma.MedicationUncheckedUpdateManyWithoutTenantNestedInput
@@ -4566,15 +4566,15 @@ export type TenantCreateWithoutInvoiceItemsInput = {
   phone?: string | null
   website?: string | null
   status?: $Enums.TenantStatus
-  defaultCurrency?: string
+  defaultCurrency?: $Enums.Currency
   defaultTimezone?: string
   defaultLocale?: string
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
   queueSequence?: Prisma.QueueSequenceCreateNestedManyWithoutTenantInput
-  currentSubscription?: Prisma.SubscriptionCreateNestedOneWithoutCurrentTenantInput
-  subscriptions?: Prisma.SubscriptionCreateNestedManyWithoutTenantInput
+  currentSubscription?: Prisma.TenantSubscriptionCreateNestedOneWithoutCurrentForTenantInput
+  subscriptions?: Prisma.TenantSubscriptionCreateNestedManyWithoutTenantInput
   settings?: Prisma.TenantSettingCreateNestedManyWithoutTenantInput
   memberships?: Prisma.MembershipCreateNestedManyWithoutTenantInput
   membershipInvites?: Prisma.MembershipInviteCreateNestedManyWithoutTenantInput
@@ -4594,7 +4594,7 @@ export type TenantCreateWithoutInvoiceItemsInput = {
   encounters?: Prisma.EncounterCreateNestedManyWithoutTenantInput
   admissions?: Prisma.AdmissionCreateNestedManyWithoutTenantInput
   vitalSigns?: Prisma.VitalSignCreateNestedManyWithoutTenantInput
-  diagnoses?: Prisma.DiagnosisCreateNestedManyWithoutTenantInput
+  diagnoses?: Prisma.DiagnosesCreateNestedManyWithoutTenantInput
   prescriptions?: Prisma.PrescriptionCreateNestedManyWithoutTenantInput
   prescriptionItems?: Prisma.PrescriptionItemCreateNestedManyWithoutTenantInput
   medications?: Prisma.MedicationCreateNestedManyWithoutTenantInput
@@ -4626,7 +4626,7 @@ export type TenantUncheckedCreateWithoutInvoiceItemsInput = {
   phone?: string | null
   website?: string | null
   status?: $Enums.TenantStatus
-  defaultCurrency?: string
+  defaultCurrency?: $Enums.Currency
   defaultTimezone?: string
   defaultLocale?: string
   currentSubscriptionId?: string | null
@@ -4634,7 +4634,7 @@ export type TenantUncheckedCreateWithoutInvoiceItemsInput = {
   updatedAt?: Date | string
   deletedAt?: Date | string | null
   queueSequence?: Prisma.QueueSequenceUncheckedCreateNestedManyWithoutTenantInput
-  subscriptions?: Prisma.SubscriptionUncheckedCreateNestedManyWithoutTenantInput
+  subscriptions?: Prisma.TenantSubscriptionUncheckedCreateNestedManyWithoutTenantInput
   settings?: Prisma.TenantSettingUncheckedCreateNestedManyWithoutTenantInput
   memberships?: Prisma.MembershipUncheckedCreateNestedManyWithoutTenantInput
   membershipInvites?: Prisma.MembershipInviteUncheckedCreateNestedManyWithoutTenantInput
@@ -4654,7 +4654,7 @@ export type TenantUncheckedCreateWithoutInvoiceItemsInput = {
   encounters?: Prisma.EncounterUncheckedCreateNestedManyWithoutTenantInput
   admissions?: Prisma.AdmissionUncheckedCreateNestedManyWithoutTenantInput
   vitalSigns?: Prisma.VitalSignUncheckedCreateNestedManyWithoutTenantInput
-  diagnoses?: Prisma.DiagnosisUncheckedCreateNestedManyWithoutTenantInput
+  diagnoses?: Prisma.DiagnosesUncheckedCreateNestedManyWithoutTenantInput
   prescriptions?: Prisma.PrescriptionUncheckedCreateNestedManyWithoutTenantInput
   prescriptionItems?: Prisma.PrescriptionItemUncheckedCreateNestedManyWithoutTenantInput
   medications?: Prisma.MedicationUncheckedCreateNestedManyWithoutTenantInput
@@ -4702,15 +4702,15 @@ export type TenantUpdateWithoutInvoiceItemsInput = {
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   website?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumTenantStatusFieldUpdateOperationsInput | $Enums.TenantStatus
-  defaultCurrency?: Prisma.StringFieldUpdateOperationsInput | string
+  defaultCurrency?: Prisma.EnumCurrencyFieldUpdateOperationsInput | $Enums.Currency
   defaultTimezone?: Prisma.StringFieldUpdateOperationsInput | string
   defaultLocale?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   queueSequence?: Prisma.QueueSequenceUpdateManyWithoutTenantNestedInput
-  currentSubscription?: Prisma.SubscriptionUpdateOneWithoutCurrentTenantNestedInput
-  subscriptions?: Prisma.SubscriptionUpdateManyWithoutTenantNestedInput
+  currentSubscription?: Prisma.TenantSubscriptionUpdateOneWithoutCurrentForTenantNestedInput
+  subscriptions?: Prisma.TenantSubscriptionUpdateManyWithoutTenantNestedInput
   settings?: Prisma.TenantSettingUpdateManyWithoutTenantNestedInput
   memberships?: Prisma.MembershipUpdateManyWithoutTenantNestedInput
   membershipInvites?: Prisma.MembershipInviteUpdateManyWithoutTenantNestedInput
@@ -4730,7 +4730,7 @@ export type TenantUpdateWithoutInvoiceItemsInput = {
   encounters?: Prisma.EncounterUpdateManyWithoutTenantNestedInput
   admissions?: Prisma.AdmissionUpdateManyWithoutTenantNestedInput
   vitalSigns?: Prisma.VitalSignUpdateManyWithoutTenantNestedInput
-  diagnoses?: Prisma.DiagnosisUpdateManyWithoutTenantNestedInput
+  diagnoses?: Prisma.DiagnosesUpdateManyWithoutTenantNestedInput
   prescriptions?: Prisma.PrescriptionUpdateManyWithoutTenantNestedInput
   prescriptionItems?: Prisma.PrescriptionItemUpdateManyWithoutTenantNestedInput
   medications?: Prisma.MedicationUpdateManyWithoutTenantNestedInput
@@ -4762,7 +4762,7 @@ export type TenantUncheckedUpdateWithoutInvoiceItemsInput = {
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   website?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumTenantStatusFieldUpdateOperationsInput | $Enums.TenantStatus
-  defaultCurrency?: Prisma.StringFieldUpdateOperationsInput | string
+  defaultCurrency?: Prisma.EnumCurrencyFieldUpdateOperationsInput | $Enums.Currency
   defaultTimezone?: Prisma.StringFieldUpdateOperationsInput | string
   defaultLocale?: Prisma.StringFieldUpdateOperationsInput | string
   currentSubscriptionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -4770,7 +4770,7 @@ export type TenantUncheckedUpdateWithoutInvoiceItemsInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   queueSequence?: Prisma.QueueSequenceUncheckedUpdateManyWithoutTenantNestedInput
-  subscriptions?: Prisma.SubscriptionUncheckedUpdateManyWithoutTenantNestedInput
+  subscriptions?: Prisma.TenantSubscriptionUncheckedUpdateManyWithoutTenantNestedInput
   settings?: Prisma.TenantSettingUncheckedUpdateManyWithoutTenantNestedInput
   memberships?: Prisma.MembershipUncheckedUpdateManyWithoutTenantNestedInput
   membershipInvites?: Prisma.MembershipInviteUncheckedUpdateManyWithoutTenantNestedInput
@@ -4790,7 +4790,7 @@ export type TenantUncheckedUpdateWithoutInvoiceItemsInput = {
   encounters?: Prisma.EncounterUncheckedUpdateManyWithoutTenantNestedInput
   admissions?: Prisma.AdmissionUncheckedUpdateManyWithoutTenantNestedInput
   vitalSigns?: Prisma.VitalSignUncheckedUpdateManyWithoutTenantNestedInput
-  diagnoses?: Prisma.DiagnosisUncheckedUpdateManyWithoutTenantNestedInput
+  diagnoses?: Prisma.DiagnosesUncheckedUpdateManyWithoutTenantNestedInput
   prescriptions?: Prisma.PrescriptionUncheckedUpdateManyWithoutTenantNestedInput
   prescriptionItems?: Prisma.PrescriptionItemUncheckedUpdateManyWithoutTenantNestedInput
   medications?: Prisma.MedicationUncheckedUpdateManyWithoutTenantNestedInput
@@ -4822,15 +4822,15 @@ export type TenantCreateWithoutPaymentsInput = {
   phone?: string | null
   website?: string | null
   status?: $Enums.TenantStatus
-  defaultCurrency?: string
+  defaultCurrency?: $Enums.Currency
   defaultTimezone?: string
   defaultLocale?: string
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
   queueSequence?: Prisma.QueueSequenceCreateNestedManyWithoutTenantInput
-  currentSubscription?: Prisma.SubscriptionCreateNestedOneWithoutCurrentTenantInput
-  subscriptions?: Prisma.SubscriptionCreateNestedManyWithoutTenantInput
+  currentSubscription?: Prisma.TenantSubscriptionCreateNestedOneWithoutCurrentForTenantInput
+  subscriptions?: Prisma.TenantSubscriptionCreateNestedManyWithoutTenantInput
   settings?: Prisma.TenantSettingCreateNestedManyWithoutTenantInput
   memberships?: Prisma.MembershipCreateNestedManyWithoutTenantInput
   membershipInvites?: Prisma.MembershipInviteCreateNestedManyWithoutTenantInput
@@ -4850,7 +4850,7 @@ export type TenantCreateWithoutPaymentsInput = {
   encounters?: Prisma.EncounterCreateNestedManyWithoutTenantInput
   admissions?: Prisma.AdmissionCreateNestedManyWithoutTenantInput
   vitalSigns?: Prisma.VitalSignCreateNestedManyWithoutTenantInput
-  diagnoses?: Prisma.DiagnosisCreateNestedManyWithoutTenantInput
+  diagnoses?: Prisma.DiagnosesCreateNestedManyWithoutTenantInput
   prescriptions?: Prisma.PrescriptionCreateNestedManyWithoutTenantInput
   prescriptionItems?: Prisma.PrescriptionItemCreateNestedManyWithoutTenantInput
   medications?: Prisma.MedicationCreateNestedManyWithoutTenantInput
@@ -4882,7 +4882,7 @@ export type TenantUncheckedCreateWithoutPaymentsInput = {
   phone?: string | null
   website?: string | null
   status?: $Enums.TenantStatus
-  defaultCurrency?: string
+  defaultCurrency?: $Enums.Currency
   defaultTimezone?: string
   defaultLocale?: string
   currentSubscriptionId?: string | null
@@ -4890,7 +4890,7 @@ export type TenantUncheckedCreateWithoutPaymentsInput = {
   updatedAt?: Date | string
   deletedAt?: Date | string | null
   queueSequence?: Prisma.QueueSequenceUncheckedCreateNestedManyWithoutTenantInput
-  subscriptions?: Prisma.SubscriptionUncheckedCreateNestedManyWithoutTenantInput
+  subscriptions?: Prisma.TenantSubscriptionUncheckedCreateNestedManyWithoutTenantInput
   settings?: Prisma.TenantSettingUncheckedCreateNestedManyWithoutTenantInput
   memberships?: Prisma.MembershipUncheckedCreateNestedManyWithoutTenantInput
   membershipInvites?: Prisma.MembershipInviteUncheckedCreateNestedManyWithoutTenantInput
@@ -4910,7 +4910,7 @@ export type TenantUncheckedCreateWithoutPaymentsInput = {
   encounters?: Prisma.EncounterUncheckedCreateNestedManyWithoutTenantInput
   admissions?: Prisma.AdmissionUncheckedCreateNestedManyWithoutTenantInput
   vitalSigns?: Prisma.VitalSignUncheckedCreateNestedManyWithoutTenantInput
-  diagnoses?: Prisma.DiagnosisUncheckedCreateNestedManyWithoutTenantInput
+  diagnoses?: Prisma.DiagnosesUncheckedCreateNestedManyWithoutTenantInput
   prescriptions?: Prisma.PrescriptionUncheckedCreateNestedManyWithoutTenantInput
   prescriptionItems?: Prisma.PrescriptionItemUncheckedCreateNestedManyWithoutTenantInput
   medications?: Prisma.MedicationUncheckedCreateNestedManyWithoutTenantInput
@@ -4958,15 +4958,15 @@ export type TenantUpdateWithoutPaymentsInput = {
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   website?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumTenantStatusFieldUpdateOperationsInput | $Enums.TenantStatus
-  defaultCurrency?: Prisma.StringFieldUpdateOperationsInput | string
+  defaultCurrency?: Prisma.EnumCurrencyFieldUpdateOperationsInput | $Enums.Currency
   defaultTimezone?: Prisma.StringFieldUpdateOperationsInput | string
   defaultLocale?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   queueSequence?: Prisma.QueueSequenceUpdateManyWithoutTenantNestedInput
-  currentSubscription?: Prisma.SubscriptionUpdateOneWithoutCurrentTenantNestedInput
-  subscriptions?: Prisma.SubscriptionUpdateManyWithoutTenantNestedInput
+  currentSubscription?: Prisma.TenantSubscriptionUpdateOneWithoutCurrentForTenantNestedInput
+  subscriptions?: Prisma.TenantSubscriptionUpdateManyWithoutTenantNestedInput
   settings?: Prisma.TenantSettingUpdateManyWithoutTenantNestedInput
   memberships?: Prisma.MembershipUpdateManyWithoutTenantNestedInput
   membershipInvites?: Prisma.MembershipInviteUpdateManyWithoutTenantNestedInput
@@ -4986,7 +4986,7 @@ export type TenantUpdateWithoutPaymentsInput = {
   encounters?: Prisma.EncounterUpdateManyWithoutTenantNestedInput
   admissions?: Prisma.AdmissionUpdateManyWithoutTenantNestedInput
   vitalSigns?: Prisma.VitalSignUpdateManyWithoutTenantNestedInput
-  diagnoses?: Prisma.DiagnosisUpdateManyWithoutTenantNestedInput
+  diagnoses?: Prisma.DiagnosesUpdateManyWithoutTenantNestedInput
   prescriptions?: Prisma.PrescriptionUpdateManyWithoutTenantNestedInput
   prescriptionItems?: Prisma.PrescriptionItemUpdateManyWithoutTenantNestedInput
   medications?: Prisma.MedicationUpdateManyWithoutTenantNestedInput
@@ -5018,7 +5018,7 @@ export type TenantUncheckedUpdateWithoutPaymentsInput = {
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   website?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumTenantStatusFieldUpdateOperationsInput | $Enums.TenantStatus
-  defaultCurrency?: Prisma.StringFieldUpdateOperationsInput | string
+  defaultCurrency?: Prisma.EnumCurrencyFieldUpdateOperationsInput | $Enums.Currency
   defaultTimezone?: Prisma.StringFieldUpdateOperationsInput | string
   defaultLocale?: Prisma.StringFieldUpdateOperationsInput | string
   currentSubscriptionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -5026,7 +5026,7 @@ export type TenantUncheckedUpdateWithoutPaymentsInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   queueSequence?: Prisma.QueueSequenceUncheckedUpdateManyWithoutTenantNestedInput
-  subscriptions?: Prisma.SubscriptionUncheckedUpdateManyWithoutTenantNestedInput
+  subscriptions?: Prisma.TenantSubscriptionUncheckedUpdateManyWithoutTenantNestedInput
   settings?: Prisma.TenantSettingUncheckedUpdateManyWithoutTenantNestedInput
   memberships?: Prisma.MembershipUncheckedUpdateManyWithoutTenantNestedInput
   membershipInvites?: Prisma.MembershipInviteUncheckedUpdateManyWithoutTenantNestedInput
@@ -5046,7 +5046,7 @@ export type TenantUncheckedUpdateWithoutPaymentsInput = {
   encounters?: Prisma.EncounterUncheckedUpdateManyWithoutTenantNestedInput
   admissions?: Prisma.AdmissionUncheckedUpdateManyWithoutTenantNestedInput
   vitalSigns?: Prisma.VitalSignUncheckedUpdateManyWithoutTenantNestedInput
-  diagnoses?: Prisma.DiagnosisUncheckedUpdateManyWithoutTenantNestedInput
+  diagnoses?: Prisma.DiagnosesUncheckedUpdateManyWithoutTenantNestedInput
   prescriptions?: Prisma.PrescriptionUncheckedUpdateManyWithoutTenantNestedInput
   prescriptionItems?: Prisma.PrescriptionItemUncheckedUpdateManyWithoutTenantNestedInput
   medications?: Prisma.MedicationUncheckedUpdateManyWithoutTenantNestedInput
@@ -5078,15 +5078,15 @@ export type TenantCreateWithoutInventoryItemsInput = {
   phone?: string | null
   website?: string | null
   status?: $Enums.TenantStatus
-  defaultCurrency?: string
+  defaultCurrency?: $Enums.Currency
   defaultTimezone?: string
   defaultLocale?: string
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
   queueSequence?: Prisma.QueueSequenceCreateNestedManyWithoutTenantInput
-  currentSubscription?: Prisma.SubscriptionCreateNestedOneWithoutCurrentTenantInput
-  subscriptions?: Prisma.SubscriptionCreateNestedManyWithoutTenantInput
+  currentSubscription?: Prisma.TenantSubscriptionCreateNestedOneWithoutCurrentForTenantInput
+  subscriptions?: Prisma.TenantSubscriptionCreateNestedManyWithoutTenantInput
   settings?: Prisma.TenantSettingCreateNestedManyWithoutTenantInput
   memberships?: Prisma.MembershipCreateNestedManyWithoutTenantInput
   membershipInvites?: Prisma.MembershipInviteCreateNestedManyWithoutTenantInput
@@ -5106,7 +5106,7 @@ export type TenantCreateWithoutInventoryItemsInput = {
   encounters?: Prisma.EncounterCreateNestedManyWithoutTenantInput
   admissions?: Prisma.AdmissionCreateNestedManyWithoutTenantInput
   vitalSigns?: Prisma.VitalSignCreateNestedManyWithoutTenantInput
-  diagnoses?: Prisma.DiagnosisCreateNestedManyWithoutTenantInput
+  diagnoses?: Prisma.DiagnosesCreateNestedManyWithoutTenantInput
   prescriptions?: Prisma.PrescriptionCreateNestedManyWithoutTenantInput
   prescriptionItems?: Prisma.PrescriptionItemCreateNestedManyWithoutTenantInput
   medications?: Prisma.MedicationCreateNestedManyWithoutTenantInput
@@ -5138,7 +5138,7 @@ export type TenantUncheckedCreateWithoutInventoryItemsInput = {
   phone?: string | null
   website?: string | null
   status?: $Enums.TenantStatus
-  defaultCurrency?: string
+  defaultCurrency?: $Enums.Currency
   defaultTimezone?: string
   defaultLocale?: string
   currentSubscriptionId?: string | null
@@ -5146,7 +5146,7 @@ export type TenantUncheckedCreateWithoutInventoryItemsInput = {
   updatedAt?: Date | string
   deletedAt?: Date | string | null
   queueSequence?: Prisma.QueueSequenceUncheckedCreateNestedManyWithoutTenantInput
-  subscriptions?: Prisma.SubscriptionUncheckedCreateNestedManyWithoutTenantInput
+  subscriptions?: Prisma.TenantSubscriptionUncheckedCreateNestedManyWithoutTenantInput
   settings?: Prisma.TenantSettingUncheckedCreateNestedManyWithoutTenantInput
   memberships?: Prisma.MembershipUncheckedCreateNestedManyWithoutTenantInput
   membershipInvites?: Prisma.MembershipInviteUncheckedCreateNestedManyWithoutTenantInput
@@ -5166,7 +5166,7 @@ export type TenantUncheckedCreateWithoutInventoryItemsInput = {
   encounters?: Prisma.EncounterUncheckedCreateNestedManyWithoutTenantInput
   admissions?: Prisma.AdmissionUncheckedCreateNestedManyWithoutTenantInput
   vitalSigns?: Prisma.VitalSignUncheckedCreateNestedManyWithoutTenantInput
-  diagnoses?: Prisma.DiagnosisUncheckedCreateNestedManyWithoutTenantInput
+  diagnoses?: Prisma.DiagnosesUncheckedCreateNestedManyWithoutTenantInput
   prescriptions?: Prisma.PrescriptionUncheckedCreateNestedManyWithoutTenantInput
   prescriptionItems?: Prisma.PrescriptionItemUncheckedCreateNestedManyWithoutTenantInput
   medications?: Prisma.MedicationUncheckedCreateNestedManyWithoutTenantInput
@@ -5214,15 +5214,15 @@ export type TenantUpdateWithoutInventoryItemsInput = {
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   website?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumTenantStatusFieldUpdateOperationsInput | $Enums.TenantStatus
-  defaultCurrency?: Prisma.StringFieldUpdateOperationsInput | string
+  defaultCurrency?: Prisma.EnumCurrencyFieldUpdateOperationsInput | $Enums.Currency
   defaultTimezone?: Prisma.StringFieldUpdateOperationsInput | string
   defaultLocale?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   queueSequence?: Prisma.QueueSequenceUpdateManyWithoutTenantNestedInput
-  currentSubscription?: Prisma.SubscriptionUpdateOneWithoutCurrentTenantNestedInput
-  subscriptions?: Prisma.SubscriptionUpdateManyWithoutTenantNestedInput
+  currentSubscription?: Prisma.TenantSubscriptionUpdateOneWithoutCurrentForTenantNestedInput
+  subscriptions?: Prisma.TenantSubscriptionUpdateManyWithoutTenantNestedInput
   settings?: Prisma.TenantSettingUpdateManyWithoutTenantNestedInput
   memberships?: Prisma.MembershipUpdateManyWithoutTenantNestedInput
   membershipInvites?: Prisma.MembershipInviteUpdateManyWithoutTenantNestedInput
@@ -5242,7 +5242,7 @@ export type TenantUpdateWithoutInventoryItemsInput = {
   encounters?: Prisma.EncounterUpdateManyWithoutTenantNestedInput
   admissions?: Prisma.AdmissionUpdateManyWithoutTenantNestedInput
   vitalSigns?: Prisma.VitalSignUpdateManyWithoutTenantNestedInput
-  diagnoses?: Prisma.DiagnosisUpdateManyWithoutTenantNestedInput
+  diagnoses?: Prisma.DiagnosesUpdateManyWithoutTenantNestedInput
   prescriptions?: Prisma.PrescriptionUpdateManyWithoutTenantNestedInput
   prescriptionItems?: Prisma.PrescriptionItemUpdateManyWithoutTenantNestedInput
   medications?: Prisma.MedicationUpdateManyWithoutTenantNestedInput
@@ -5274,7 +5274,7 @@ export type TenantUncheckedUpdateWithoutInventoryItemsInput = {
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   website?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumTenantStatusFieldUpdateOperationsInput | $Enums.TenantStatus
-  defaultCurrency?: Prisma.StringFieldUpdateOperationsInput | string
+  defaultCurrency?: Prisma.EnumCurrencyFieldUpdateOperationsInput | $Enums.Currency
   defaultTimezone?: Prisma.StringFieldUpdateOperationsInput | string
   defaultLocale?: Prisma.StringFieldUpdateOperationsInput | string
   currentSubscriptionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -5282,7 +5282,7 @@ export type TenantUncheckedUpdateWithoutInventoryItemsInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   queueSequence?: Prisma.QueueSequenceUncheckedUpdateManyWithoutTenantNestedInput
-  subscriptions?: Prisma.SubscriptionUncheckedUpdateManyWithoutTenantNestedInput
+  subscriptions?: Prisma.TenantSubscriptionUncheckedUpdateManyWithoutTenantNestedInput
   settings?: Prisma.TenantSettingUncheckedUpdateManyWithoutTenantNestedInput
   memberships?: Prisma.MembershipUncheckedUpdateManyWithoutTenantNestedInput
   membershipInvites?: Prisma.MembershipInviteUncheckedUpdateManyWithoutTenantNestedInput
@@ -5302,7 +5302,7 @@ export type TenantUncheckedUpdateWithoutInventoryItemsInput = {
   encounters?: Prisma.EncounterUncheckedUpdateManyWithoutTenantNestedInput
   admissions?: Prisma.AdmissionUncheckedUpdateManyWithoutTenantNestedInput
   vitalSigns?: Prisma.VitalSignUncheckedUpdateManyWithoutTenantNestedInput
-  diagnoses?: Prisma.DiagnosisUncheckedUpdateManyWithoutTenantNestedInput
+  diagnoses?: Prisma.DiagnosesUncheckedUpdateManyWithoutTenantNestedInput
   prescriptions?: Prisma.PrescriptionUncheckedUpdateManyWithoutTenantNestedInput
   prescriptionItems?: Prisma.PrescriptionItemUncheckedUpdateManyWithoutTenantNestedInput
   medications?: Prisma.MedicationUncheckedUpdateManyWithoutTenantNestedInput
@@ -5334,15 +5334,15 @@ export type TenantCreateWithoutStockMovementsInput = {
   phone?: string | null
   website?: string | null
   status?: $Enums.TenantStatus
-  defaultCurrency?: string
+  defaultCurrency?: $Enums.Currency
   defaultTimezone?: string
   defaultLocale?: string
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
   queueSequence?: Prisma.QueueSequenceCreateNestedManyWithoutTenantInput
-  currentSubscription?: Prisma.SubscriptionCreateNestedOneWithoutCurrentTenantInput
-  subscriptions?: Prisma.SubscriptionCreateNestedManyWithoutTenantInput
+  currentSubscription?: Prisma.TenantSubscriptionCreateNestedOneWithoutCurrentForTenantInput
+  subscriptions?: Prisma.TenantSubscriptionCreateNestedManyWithoutTenantInput
   settings?: Prisma.TenantSettingCreateNestedManyWithoutTenantInput
   memberships?: Prisma.MembershipCreateNestedManyWithoutTenantInput
   membershipInvites?: Prisma.MembershipInviteCreateNestedManyWithoutTenantInput
@@ -5362,7 +5362,7 @@ export type TenantCreateWithoutStockMovementsInput = {
   encounters?: Prisma.EncounterCreateNestedManyWithoutTenantInput
   admissions?: Prisma.AdmissionCreateNestedManyWithoutTenantInput
   vitalSigns?: Prisma.VitalSignCreateNestedManyWithoutTenantInput
-  diagnoses?: Prisma.DiagnosisCreateNestedManyWithoutTenantInput
+  diagnoses?: Prisma.DiagnosesCreateNestedManyWithoutTenantInput
   prescriptions?: Prisma.PrescriptionCreateNestedManyWithoutTenantInput
   prescriptionItems?: Prisma.PrescriptionItemCreateNestedManyWithoutTenantInput
   medications?: Prisma.MedicationCreateNestedManyWithoutTenantInput
@@ -5394,7 +5394,7 @@ export type TenantUncheckedCreateWithoutStockMovementsInput = {
   phone?: string | null
   website?: string | null
   status?: $Enums.TenantStatus
-  defaultCurrency?: string
+  defaultCurrency?: $Enums.Currency
   defaultTimezone?: string
   defaultLocale?: string
   currentSubscriptionId?: string | null
@@ -5402,7 +5402,7 @@ export type TenantUncheckedCreateWithoutStockMovementsInput = {
   updatedAt?: Date | string
   deletedAt?: Date | string | null
   queueSequence?: Prisma.QueueSequenceUncheckedCreateNestedManyWithoutTenantInput
-  subscriptions?: Prisma.SubscriptionUncheckedCreateNestedManyWithoutTenantInput
+  subscriptions?: Prisma.TenantSubscriptionUncheckedCreateNestedManyWithoutTenantInput
   settings?: Prisma.TenantSettingUncheckedCreateNestedManyWithoutTenantInput
   memberships?: Prisma.MembershipUncheckedCreateNestedManyWithoutTenantInput
   membershipInvites?: Prisma.MembershipInviteUncheckedCreateNestedManyWithoutTenantInput
@@ -5422,7 +5422,7 @@ export type TenantUncheckedCreateWithoutStockMovementsInput = {
   encounters?: Prisma.EncounterUncheckedCreateNestedManyWithoutTenantInput
   admissions?: Prisma.AdmissionUncheckedCreateNestedManyWithoutTenantInput
   vitalSigns?: Prisma.VitalSignUncheckedCreateNestedManyWithoutTenantInput
-  diagnoses?: Prisma.DiagnosisUncheckedCreateNestedManyWithoutTenantInput
+  diagnoses?: Prisma.DiagnosesUncheckedCreateNestedManyWithoutTenantInput
   prescriptions?: Prisma.PrescriptionUncheckedCreateNestedManyWithoutTenantInput
   prescriptionItems?: Prisma.PrescriptionItemUncheckedCreateNestedManyWithoutTenantInput
   medications?: Prisma.MedicationUncheckedCreateNestedManyWithoutTenantInput
@@ -5470,15 +5470,15 @@ export type TenantUpdateWithoutStockMovementsInput = {
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   website?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumTenantStatusFieldUpdateOperationsInput | $Enums.TenantStatus
-  defaultCurrency?: Prisma.StringFieldUpdateOperationsInput | string
+  defaultCurrency?: Prisma.EnumCurrencyFieldUpdateOperationsInput | $Enums.Currency
   defaultTimezone?: Prisma.StringFieldUpdateOperationsInput | string
   defaultLocale?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   queueSequence?: Prisma.QueueSequenceUpdateManyWithoutTenantNestedInput
-  currentSubscription?: Prisma.SubscriptionUpdateOneWithoutCurrentTenantNestedInput
-  subscriptions?: Prisma.SubscriptionUpdateManyWithoutTenantNestedInput
+  currentSubscription?: Prisma.TenantSubscriptionUpdateOneWithoutCurrentForTenantNestedInput
+  subscriptions?: Prisma.TenantSubscriptionUpdateManyWithoutTenantNestedInput
   settings?: Prisma.TenantSettingUpdateManyWithoutTenantNestedInput
   memberships?: Prisma.MembershipUpdateManyWithoutTenantNestedInput
   membershipInvites?: Prisma.MembershipInviteUpdateManyWithoutTenantNestedInput
@@ -5498,7 +5498,7 @@ export type TenantUpdateWithoutStockMovementsInput = {
   encounters?: Prisma.EncounterUpdateManyWithoutTenantNestedInput
   admissions?: Prisma.AdmissionUpdateManyWithoutTenantNestedInput
   vitalSigns?: Prisma.VitalSignUpdateManyWithoutTenantNestedInput
-  diagnoses?: Prisma.DiagnosisUpdateManyWithoutTenantNestedInput
+  diagnoses?: Prisma.DiagnosesUpdateManyWithoutTenantNestedInput
   prescriptions?: Prisma.PrescriptionUpdateManyWithoutTenantNestedInput
   prescriptionItems?: Prisma.PrescriptionItemUpdateManyWithoutTenantNestedInput
   medications?: Prisma.MedicationUpdateManyWithoutTenantNestedInput
@@ -5530,7 +5530,7 @@ export type TenantUncheckedUpdateWithoutStockMovementsInput = {
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   website?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumTenantStatusFieldUpdateOperationsInput | $Enums.TenantStatus
-  defaultCurrency?: Prisma.StringFieldUpdateOperationsInput | string
+  defaultCurrency?: Prisma.EnumCurrencyFieldUpdateOperationsInput | $Enums.Currency
   defaultTimezone?: Prisma.StringFieldUpdateOperationsInput | string
   defaultLocale?: Prisma.StringFieldUpdateOperationsInput | string
   currentSubscriptionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -5538,7 +5538,7 @@ export type TenantUncheckedUpdateWithoutStockMovementsInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   queueSequence?: Prisma.QueueSequenceUncheckedUpdateManyWithoutTenantNestedInput
-  subscriptions?: Prisma.SubscriptionUncheckedUpdateManyWithoutTenantNestedInput
+  subscriptions?: Prisma.TenantSubscriptionUncheckedUpdateManyWithoutTenantNestedInput
   settings?: Prisma.TenantSettingUncheckedUpdateManyWithoutTenantNestedInput
   memberships?: Prisma.MembershipUncheckedUpdateManyWithoutTenantNestedInput
   membershipInvites?: Prisma.MembershipInviteUncheckedUpdateManyWithoutTenantNestedInput
@@ -5558,7 +5558,7 @@ export type TenantUncheckedUpdateWithoutStockMovementsInput = {
   encounters?: Prisma.EncounterUncheckedUpdateManyWithoutTenantNestedInput
   admissions?: Prisma.AdmissionUncheckedUpdateManyWithoutTenantNestedInput
   vitalSigns?: Prisma.VitalSignUncheckedUpdateManyWithoutTenantNestedInput
-  diagnoses?: Prisma.DiagnosisUncheckedUpdateManyWithoutTenantNestedInput
+  diagnoses?: Prisma.DiagnosesUncheckedUpdateManyWithoutTenantNestedInput
   prescriptions?: Prisma.PrescriptionUncheckedUpdateManyWithoutTenantNestedInput
   prescriptionItems?: Prisma.PrescriptionItemUncheckedUpdateManyWithoutTenantNestedInput
   medications?: Prisma.MedicationUncheckedUpdateManyWithoutTenantNestedInput
@@ -5590,15 +5590,15 @@ export type TenantCreateWithoutLabOrdersInput = {
   phone?: string | null
   website?: string | null
   status?: $Enums.TenantStatus
-  defaultCurrency?: string
+  defaultCurrency?: $Enums.Currency
   defaultTimezone?: string
   defaultLocale?: string
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
   queueSequence?: Prisma.QueueSequenceCreateNestedManyWithoutTenantInput
-  currentSubscription?: Prisma.SubscriptionCreateNestedOneWithoutCurrentTenantInput
-  subscriptions?: Prisma.SubscriptionCreateNestedManyWithoutTenantInput
+  currentSubscription?: Prisma.TenantSubscriptionCreateNestedOneWithoutCurrentForTenantInput
+  subscriptions?: Prisma.TenantSubscriptionCreateNestedManyWithoutTenantInput
   settings?: Prisma.TenantSettingCreateNestedManyWithoutTenantInput
   memberships?: Prisma.MembershipCreateNestedManyWithoutTenantInput
   membershipInvites?: Prisma.MembershipInviteCreateNestedManyWithoutTenantInput
@@ -5618,7 +5618,7 @@ export type TenantCreateWithoutLabOrdersInput = {
   encounters?: Prisma.EncounterCreateNestedManyWithoutTenantInput
   admissions?: Prisma.AdmissionCreateNestedManyWithoutTenantInput
   vitalSigns?: Prisma.VitalSignCreateNestedManyWithoutTenantInput
-  diagnoses?: Prisma.DiagnosisCreateNestedManyWithoutTenantInput
+  diagnoses?: Prisma.DiagnosesCreateNestedManyWithoutTenantInput
   prescriptions?: Prisma.PrescriptionCreateNestedManyWithoutTenantInput
   prescriptionItems?: Prisma.PrescriptionItemCreateNestedManyWithoutTenantInput
   medications?: Prisma.MedicationCreateNestedManyWithoutTenantInput
@@ -5650,7 +5650,7 @@ export type TenantUncheckedCreateWithoutLabOrdersInput = {
   phone?: string | null
   website?: string | null
   status?: $Enums.TenantStatus
-  defaultCurrency?: string
+  defaultCurrency?: $Enums.Currency
   defaultTimezone?: string
   defaultLocale?: string
   currentSubscriptionId?: string | null
@@ -5658,7 +5658,7 @@ export type TenantUncheckedCreateWithoutLabOrdersInput = {
   updatedAt?: Date | string
   deletedAt?: Date | string | null
   queueSequence?: Prisma.QueueSequenceUncheckedCreateNestedManyWithoutTenantInput
-  subscriptions?: Prisma.SubscriptionUncheckedCreateNestedManyWithoutTenantInput
+  subscriptions?: Prisma.TenantSubscriptionUncheckedCreateNestedManyWithoutTenantInput
   settings?: Prisma.TenantSettingUncheckedCreateNestedManyWithoutTenantInput
   memberships?: Prisma.MembershipUncheckedCreateNestedManyWithoutTenantInput
   membershipInvites?: Prisma.MembershipInviteUncheckedCreateNestedManyWithoutTenantInput
@@ -5678,7 +5678,7 @@ export type TenantUncheckedCreateWithoutLabOrdersInput = {
   encounters?: Prisma.EncounterUncheckedCreateNestedManyWithoutTenantInput
   admissions?: Prisma.AdmissionUncheckedCreateNestedManyWithoutTenantInput
   vitalSigns?: Prisma.VitalSignUncheckedCreateNestedManyWithoutTenantInput
-  diagnoses?: Prisma.DiagnosisUncheckedCreateNestedManyWithoutTenantInput
+  diagnoses?: Prisma.DiagnosesUncheckedCreateNestedManyWithoutTenantInput
   prescriptions?: Prisma.PrescriptionUncheckedCreateNestedManyWithoutTenantInput
   prescriptionItems?: Prisma.PrescriptionItemUncheckedCreateNestedManyWithoutTenantInput
   medications?: Prisma.MedicationUncheckedCreateNestedManyWithoutTenantInput
@@ -5726,15 +5726,15 @@ export type TenantUpdateWithoutLabOrdersInput = {
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   website?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumTenantStatusFieldUpdateOperationsInput | $Enums.TenantStatus
-  defaultCurrency?: Prisma.StringFieldUpdateOperationsInput | string
+  defaultCurrency?: Prisma.EnumCurrencyFieldUpdateOperationsInput | $Enums.Currency
   defaultTimezone?: Prisma.StringFieldUpdateOperationsInput | string
   defaultLocale?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   queueSequence?: Prisma.QueueSequenceUpdateManyWithoutTenantNestedInput
-  currentSubscription?: Prisma.SubscriptionUpdateOneWithoutCurrentTenantNestedInput
-  subscriptions?: Prisma.SubscriptionUpdateManyWithoutTenantNestedInput
+  currentSubscription?: Prisma.TenantSubscriptionUpdateOneWithoutCurrentForTenantNestedInput
+  subscriptions?: Prisma.TenantSubscriptionUpdateManyWithoutTenantNestedInput
   settings?: Prisma.TenantSettingUpdateManyWithoutTenantNestedInput
   memberships?: Prisma.MembershipUpdateManyWithoutTenantNestedInput
   membershipInvites?: Prisma.MembershipInviteUpdateManyWithoutTenantNestedInput
@@ -5754,7 +5754,7 @@ export type TenantUpdateWithoutLabOrdersInput = {
   encounters?: Prisma.EncounterUpdateManyWithoutTenantNestedInput
   admissions?: Prisma.AdmissionUpdateManyWithoutTenantNestedInput
   vitalSigns?: Prisma.VitalSignUpdateManyWithoutTenantNestedInput
-  diagnoses?: Prisma.DiagnosisUpdateManyWithoutTenantNestedInput
+  diagnoses?: Prisma.DiagnosesUpdateManyWithoutTenantNestedInput
   prescriptions?: Prisma.PrescriptionUpdateManyWithoutTenantNestedInput
   prescriptionItems?: Prisma.PrescriptionItemUpdateManyWithoutTenantNestedInput
   medications?: Prisma.MedicationUpdateManyWithoutTenantNestedInput
@@ -5786,7 +5786,7 @@ export type TenantUncheckedUpdateWithoutLabOrdersInput = {
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   website?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumTenantStatusFieldUpdateOperationsInput | $Enums.TenantStatus
-  defaultCurrency?: Prisma.StringFieldUpdateOperationsInput | string
+  defaultCurrency?: Prisma.EnumCurrencyFieldUpdateOperationsInput | $Enums.Currency
   defaultTimezone?: Prisma.StringFieldUpdateOperationsInput | string
   defaultLocale?: Prisma.StringFieldUpdateOperationsInput | string
   currentSubscriptionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -5794,7 +5794,7 @@ export type TenantUncheckedUpdateWithoutLabOrdersInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   queueSequence?: Prisma.QueueSequenceUncheckedUpdateManyWithoutTenantNestedInput
-  subscriptions?: Prisma.SubscriptionUncheckedUpdateManyWithoutTenantNestedInput
+  subscriptions?: Prisma.TenantSubscriptionUncheckedUpdateManyWithoutTenantNestedInput
   settings?: Prisma.TenantSettingUncheckedUpdateManyWithoutTenantNestedInput
   memberships?: Prisma.MembershipUncheckedUpdateManyWithoutTenantNestedInput
   membershipInvites?: Prisma.MembershipInviteUncheckedUpdateManyWithoutTenantNestedInput
@@ -5814,7 +5814,7 @@ export type TenantUncheckedUpdateWithoutLabOrdersInput = {
   encounters?: Prisma.EncounterUncheckedUpdateManyWithoutTenantNestedInput
   admissions?: Prisma.AdmissionUncheckedUpdateManyWithoutTenantNestedInput
   vitalSigns?: Prisma.VitalSignUncheckedUpdateManyWithoutTenantNestedInput
-  diagnoses?: Prisma.DiagnosisUncheckedUpdateManyWithoutTenantNestedInput
+  diagnoses?: Prisma.DiagnosesUncheckedUpdateManyWithoutTenantNestedInput
   prescriptions?: Prisma.PrescriptionUncheckedUpdateManyWithoutTenantNestedInput
   prescriptionItems?: Prisma.PrescriptionItemUncheckedUpdateManyWithoutTenantNestedInput
   medications?: Prisma.MedicationUncheckedUpdateManyWithoutTenantNestedInput
@@ -5846,15 +5846,15 @@ export type TenantCreateWithoutLabOrderItemsInput = {
   phone?: string | null
   website?: string | null
   status?: $Enums.TenantStatus
-  defaultCurrency?: string
+  defaultCurrency?: $Enums.Currency
   defaultTimezone?: string
   defaultLocale?: string
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
   queueSequence?: Prisma.QueueSequenceCreateNestedManyWithoutTenantInput
-  currentSubscription?: Prisma.SubscriptionCreateNestedOneWithoutCurrentTenantInput
-  subscriptions?: Prisma.SubscriptionCreateNestedManyWithoutTenantInput
+  currentSubscription?: Prisma.TenantSubscriptionCreateNestedOneWithoutCurrentForTenantInput
+  subscriptions?: Prisma.TenantSubscriptionCreateNestedManyWithoutTenantInput
   settings?: Prisma.TenantSettingCreateNestedManyWithoutTenantInput
   memberships?: Prisma.MembershipCreateNestedManyWithoutTenantInput
   membershipInvites?: Prisma.MembershipInviteCreateNestedManyWithoutTenantInput
@@ -5874,7 +5874,7 @@ export type TenantCreateWithoutLabOrderItemsInput = {
   encounters?: Prisma.EncounterCreateNestedManyWithoutTenantInput
   admissions?: Prisma.AdmissionCreateNestedManyWithoutTenantInput
   vitalSigns?: Prisma.VitalSignCreateNestedManyWithoutTenantInput
-  diagnoses?: Prisma.DiagnosisCreateNestedManyWithoutTenantInput
+  diagnoses?: Prisma.DiagnosesCreateNestedManyWithoutTenantInput
   prescriptions?: Prisma.PrescriptionCreateNestedManyWithoutTenantInput
   prescriptionItems?: Prisma.PrescriptionItemCreateNestedManyWithoutTenantInput
   medications?: Prisma.MedicationCreateNestedManyWithoutTenantInput
@@ -5906,7 +5906,7 @@ export type TenantUncheckedCreateWithoutLabOrderItemsInput = {
   phone?: string | null
   website?: string | null
   status?: $Enums.TenantStatus
-  defaultCurrency?: string
+  defaultCurrency?: $Enums.Currency
   defaultTimezone?: string
   defaultLocale?: string
   currentSubscriptionId?: string | null
@@ -5914,7 +5914,7 @@ export type TenantUncheckedCreateWithoutLabOrderItemsInput = {
   updatedAt?: Date | string
   deletedAt?: Date | string | null
   queueSequence?: Prisma.QueueSequenceUncheckedCreateNestedManyWithoutTenantInput
-  subscriptions?: Prisma.SubscriptionUncheckedCreateNestedManyWithoutTenantInput
+  subscriptions?: Prisma.TenantSubscriptionUncheckedCreateNestedManyWithoutTenantInput
   settings?: Prisma.TenantSettingUncheckedCreateNestedManyWithoutTenantInput
   memberships?: Prisma.MembershipUncheckedCreateNestedManyWithoutTenantInput
   membershipInvites?: Prisma.MembershipInviteUncheckedCreateNestedManyWithoutTenantInput
@@ -5934,7 +5934,7 @@ export type TenantUncheckedCreateWithoutLabOrderItemsInput = {
   encounters?: Prisma.EncounterUncheckedCreateNestedManyWithoutTenantInput
   admissions?: Prisma.AdmissionUncheckedCreateNestedManyWithoutTenantInput
   vitalSigns?: Prisma.VitalSignUncheckedCreateNestedManyWithoutTenantInput
-  diagnoses?: Prisma.DiagnosisUncheckedCreateNestedManyWithoutTenantInput
+  diagnoses?: Prisma.DiagnosesUncheckedCreateNestedManyWithoutTenantInput
   prescriptions?: Prisma.PrescriptionUncheckedCreateNestedManyWithoutTenantInput
   prescriptionItems?: Prisma.PrescriptionItemUncheckedCreateNestedManyWithoutTenantInput
   medications?: Prisma.MedicationUncheckedCreateNestedManyWithoutTenantInput
@@ -5982,15 +5982,15 @@ export type TenantUpdateWithoutLabOrderItemsInput = {
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   website?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumTenantStatusFieldUpdateOperationsInput | $Enums.TenantStatus
-  defaultCurrency?: Prisma.StringFieldUpdateOperationsInput | string
+  defaultCurrency?: Prisma.EnumCurrencyFieldUpdateOperationsInput | $Enums.Currency
   defaultTimezone?: Prisma.StringFieldUpdateOperationsInput | string
   defaultLocale?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   queueSequence?: Prisma.QueueSequenceUpdateManyWithoutTenantNestedInput
-  currentSubscription?: Prisma.SubscriptionUpdateOneWithoutCurrentTenantNestedInput
-  subscriptions?: Prisma.SubscriptionUpdateManyWithoutTenantNestedInput
+  currentSubscription?: Prisma.TenantSubscriptionUpdateOneWithoutCurrentForTenantNestedInput
+  subscriptions?: Prisma.TenantSubscriptionUpdateManyWithoutTenantNestedInput
   settings?: Prisma.TenantSettingUpdateManyWithoutTenantNestedInput
   memberships?: Prisma.MembershipUpdateManyWithoutTenantNestedInput
   membershipInvites?: Prisma.MembershipInviteUpdateManyWithoutTenantNestedInput
@@ -6010,7 +6010,7 @@ export type TenantUpdateWithoutLabOrderItemsInput = {
   encounters?: Prisma.EncounterUpdateManyWithoutTenantNestedInput
   admissions?: Prisma.AdmissionUpdateManyWithoutTenantNestedInput
   vitalSigns?: Prisma.VitalSignUpdateManyWithoutTenantNestedInput
-  diagnoses?: Prisma.DiagnosisUpdateManyWithoutTenantNestedInput
+  diagnoses?: Prisma.DiagnosesUpdateManyWithoutTenantNestedInput
   prescriptions?: Prisma.PrescriptionUpdateManyWithoutTenantNestedInput
   prescriptionItems?: Prisma.PrescriptionItemUpdateManyWithoutTenantNestedInput
   medications?: Prisma.MedicationUpdateManyWithoutTenantNestedInput
@@ -6042,7 +6042,7 @@ export type TenantUncheckedUpdateWithoutLabOrderItemsInput = {
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   website?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumTenantStatusFieldUpdateOperationsInput | $Enums.TenantStatus
-  defaultCurrency?: Prisma.StringFieldUpdateOperationsInput | string
+  defaultCurrency?: Prisma.EnumCurrencyFieldUpdateOperationsInput | $Enums.Currency
   defaultTimezone?: Prisma.StringFieldUpdateOperationsInput | string
   defaultLocale?: Prisma.StringFieldUpdateOperationsInput | string
   currentSubscriptionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -6050,7 +6050,7 @@ export type TenantUncheckedUpdateWithoutLabOrderItemsInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   queueSequence?: Prisma.QueueSequenceUncheckedUpdateManyWithoutTenantNestedInput
-  subscriptions?: Prisma.SubscriptionUncheckedUpdateManyWithoutTenantNestedInput
+  subscriptions?: Prisma.TenantSubscriptionUncheckedUpdateManyWithoutTenantNestedInput
   settings?: Prisma.TenantSettingUncheckedUpdateManyWithoutTenantNestedInput
   memberships?: Prisma.MembershipUncheckedUpdateManyWithoutTenantNestedInput
   membershipInvites?: Prisma.MembershipInviteUncheckedUpdateManyWithoutTenantNestedInput
@@ -6070,7 +6070,7 @@ export type TenantUncheckedUpdateWithoutLabOrderItemsInput = {
   encounters?: Prisma.EncounterUncheckedUpdateManyWithoutTenantNestedInput
   admissions?: Prisma.AdmissionUncheckedUpdateManyWithoutTenantNestedInput
   vitalSigns?: Prisma.VitalSignUncheckedUpdateManyWithoutTenantNestedInput
-  diagnoses?: Prisma.DiagnosisUncheckedUpdateManyWithoutTenantNestedInput
+  diagnoses?: Prisma.DiagnosesUncheckedUpdateManyWithoutTenantNestedInput
   prescriptions?: Prisma.PrescriptionUncheckedUpdateManyWithoutTenantNestedInput
   prescriptionItems?: Prisma.PrescriptionItemUncheckedUpdateManyWithoutTenantNestedInput
   medications?: Prisma.MedicationUncheckedUpdateManyWithoutTenantNestedInput
@@ -6102,15 +6102,15 @@ export type TenantCreateWithoutLabTestCatalogsInput = {
   phone?: string | null
   website?: string | null
   status?: $Enums.TenantStatus
-  defaultCurrency?: string
+  defaultCurrency?: $Enums.Currency
   defaultTimezone?: string
   defaultLocale?: string
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
   queueSequence?: Prisma.QueueSequenceCreateNestedManyWithoutTenantInput
-  currentSubscription?: Prisma.SubscriptionCreateNestedOneWithoutCurrentTenantInput
-  subscriptions?: Prisma.SubscriptionCreateNestedManyWithoutTenantInput
+  currentSubscription?: Prisma.TenantSubscriptionCreateNestedOneWithoutCurrentForTenantInput
+  subscriptions?: Prisma.TenantSubscriptionCreateNestedManyWithoutTenantInput
   settings?: Prisma.TenantSettingCreateNestedManyWithoutTenantInput
   memberships?: Prisma.MembershipCreateNestedManyWithoutTenantInput
   membershipInvites?: Prisma.MembershipInviteCreateNestedManyWithoutTenantInput
@@ -6130,7 +6130,7 @@ export type TenantCreateWithoutLabTestCatalogsInput = {
   encounters?: Prisma.EncounterCreateNestedManyWithoutTenantInput
   admissions?: Prisma.AdmissionCreateNestedManyWithoutTenantInput
   vitalSigns?: Prisma.VitalSignCreateNestedManyWithoutTenantInput
-  diagnoses?: Prisma.DiagnosisCreateNestedManyWithoutTenantInput
+  diagnoses?: Prisma.DiagnosesCreateNestedManyWithoutTenantInput
   prescriptions?: Prisma.PrescriptionCreateNestedManyWithoutTenantInput
   prescriptionItems?: Prisma.PrescriptionItemCreateNestedManyWithoutTenantInput
   medications?: Prisma.MedicationCreateNestedManyWithoutTenantInput
@@ -6162,7 +6162,7 @@ export type TenantUncheckedCreateWithoutLabTestCatalogsInput = {
   phone?: string | null
   website?: string | null
   status?: $Enums.TenantStatus
-  defaultCurrency?: string
+  defaultCurrency?: $Enums.Currency
   defaultTimezone?: string
   defaultLocale?: string
   currentSubscriptionId?: string | null
@@ -6170,7 +6170,7 @@ export type TenantUncheckedCreateWithoutLabTestCatalogsInput = {
   updatedAt?: Date | string
   deletedAt?: Date | string | null
   queueSequence?: Prisma.QueueSequenceUncheckedCreateNestedManyWithoutTenantInput
-  subscriptions?: Prisma.SubscriptionUncheckedCreateNestedManyWithoutTenantInput
+  subscriptions?: Prisma.TenantSubscriptionUncheckedCreateNestedManyWithoutTenantInput
   settings?: Prisma.TenantSettingUncheckedCreateNestedManyWithoutTenantInput
   memberships?: Prisma.MembershipUncheckedCreateNestedManyWithoutTenantInput
   membershipInvites?: Prisma.MembershipInviteUncheckedCreateNestedManyWithoutTenantInput
@@ -6190,7 +6190,7 @@ export type TenantUncheckedCreateWithoutLabTestCatalogsInput = {
   encounters?: Prisma.EncounterUncheckedCreateNestedManyWithoutTenantInput
   admissions?: Prisma.AdmissionUncheckedCreateNestedManyWithoutTenantInput
   vitalSigns?: Prisma.VitalSignUncheckedCreateNestedManyWithoutTenantInput
-  diagnoses?: Prisma.DiagnosisUncheckedCreateNestedManyWithoutTenantInput
+  diagnoses?: Prisma.DiagnosesUncheckedCreateNestedManyWithoutTenantInput
   prescriptions?: Prisma.PrescriptionUncheckedCreateNestedManyWithoutTenantInput
   prescriptionItems?: Prisma.PrescriptionItemUncheckedCreateNestedManyWithoutTenantInput
   medications?: Prisma.MedicationUncheckedCreateNestedManyWithoutTenantInput
@@ -6238,15 +6238,15 @@ export type TenantUpdateWithoutLabTestCatalogsInput = {
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   website?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumTenantStatusFieldUpdateOperationsInput | $Enums.TenantStatus
-  defaultCurrency?: Prisma.StringFieldUpdateOperationsInput | string
+  defaultCurrency?: Prisma.EnumCurrencyFieldUpdateOperationsInput | $Enums.Currency
   defaultTimezone?: Prisma.StringFieldUpdateOperationsInput | string
   defaultLocale?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   queueSequence?: Prisma.QueueSequenceUpdateManyWithoutTenantNestedInput
-  currentSubscription?: Prisma.SubscriptionUpdateOneWithoutCurrentTenantNestedInput
-  subscriptions?: Prisma.SubscriptionUpdateManyWithoutTenantNestedInput
+  currentSubscription?: Prisma.TenantSubscriptionUpdateOneWithoutCurrentForTenantNestedInput
+  subscriptions?: Prisma.TenantSubscriptionUpdateManyWithoutTenantNestedInput
   settings?: Prisma.TenantSettingUpdateManyWithoutTenantNestedInput
   memberships?: Prisma.MembershipUpdateManyWithoutTenantNestedInput
   membershipInvites?: Prisma.MembershipInviteUpdateManyWithoutTenantNestedInput
@@ -6266,7 +6266,7 @@ export type TenantUpdateWithoutLabTestCatalogsInput = {
   encounters?: Prisma.EncounterUpdateManyWithoutTenantNestedInput
   admissions?: Prisma.AdmissionUpdateManyWithoutTenantNestedInput
   vitalSigns?: Prisma.VitalSignUpdateManyWithoutTenantNestedInput
-  diagnoses?: Prisma.DiagnosisUpdateManyWithoutTenantNestedInput
+  diagnoses?: Prisma.DiagnosesUpdateManyWithoutTenantNestedInput
   prescriptions?: Prisma.PrescriptionUpdateManyWithoutTenantNestedInput
   prescriptionItems?: Prisma.PrescriptionItemUpdateManyWithoutTenantNestedInput
   medications?: Prisma.MedicationUpdateManyWithoutTenantNestedInput
@@ -6298,7 +6298,7 @@ export type TenantUncheckedUpdateWithoutLabTestCatalogsInput = {
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   website?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumTenantStatusFieldUpdateOperationsInput | $Enums.TenantStatus
-  defaultCurrency?: Prisma.StringFieldUpdateOperationsInput | string
+  defaultCurrency?: Prisma.EnumCurrencyFieldUpdateOperationsInput | $Enums.Currency
   defaultTimezone?: Prisma.StringFieldUpdateOperationsInput | string
   defaultLocale?: Prisma.StringFieldUpdateOperationsInput | string
   currentSubscriptionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -6306,7 +6306,7 @@ export type TenantUncheckedUpdateWithoutLabTestCatalogsInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   queueSequence?: Prisma.QueueSequenceUncheckedUpdateManyWithoutTenantNestedInput
-  subscriptions?: Prisma.SubscriptionUncheckedUpdateManyWithoutTenantNestedInput
+  subscriptions?: Prisma.TenantSubscriptionUncheckedUpdateManyWithoutTenantNestedInput
   settings?: Prisma.TenantSettingUncheckedUpdateManyWithoutTenantNestedInput
   memberships?: Prisma.MembershipUncheckedUpdateManyWithoutTenantNestedInput
   membershipInvites?: Prisma.MembershipInviteUncheckedUpdateManyWithoutTenantNestedInput
@@ -6326,7 +6326,7 @@ export type TenantUncheckedUpdateWithoutLabTestCatalogsInput = {
   encounters?: Prisma.EncounterUncheckedUpdateManyWithoutTenantNestedInput
   admissions?: Prisma.AdmissionUncheckedUpdateManyWithoutTenantNestedInput
   vitalSigns?: Prisma.VitalSignUncheckedUpdateManyWithoutTenantNestedInput
-  diagnoses?: Prisma.DiagnosisUncheckedUpdateManyWithoutTenantNestedInput
+  diagnoses?: Prisma.DiagnosesUncheckedUpdateManyWithoutTenantNestedInput
   prescriptions?: Prisma.PrescriptionUncheckedUpdateManyWithoutTenantNestedInput
   prescriptionItems?: Prisma.PrescriptionItemUncheckedUpdateManyWithoutTenantNestedInput
   medications?: Prisma.MedicationUncheckedUpdateManyWithoutTenantNestedInput
@@ -6358,15 +6358,15 @@ export type TenantCreateWithoutDepartmentsInput = {
   phone?: string | null
   website?: string | null
   status?: $Enums.TenantStatus
-  defaultCurrency?: string
+  defaultCurrency?: $Enums.Currency
   defaultTimezone?: string
   defaultLocale?: string
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
   queueSequence?: Prisma.QueueSequenceCreateNestedManyWithoutTenantInput
-  currentSubscription?: Prisma.SubscriptionCreateNestedOneWithoutCurrentTenantInput
-  subscriptions?: Prisma.SubscriptionCreateNestedManyWithoutTenantInput
+  currentSubscription?: Prisma.TenantSubscriptionCreateNestedOneWithoutCurrentForTenantInput
+  subscriptions?: Prisma.TenantSubscriptionCreateNestedManyWithoutTenantInput
   settings?: Prisma.TenantSettingCreateNestedManyWithoutTenantInput
   memberships?: Prisma.MembershipCreateNestedManyWithoutTenantInput
   membershipInvites?: Prisma.MembershipInviteCreateNestedManyWithoutTenantInput
@@ -6385,7 +6385,7 @@ export type TenantCreateWithoutDepartmentsInput = {
   encounters?: Prisma.EncounterCreateNestedManyWithoutTenantInput
   admissions?: Prisma.AdmissionCreateNestedManyWithoutTenantInput
   vitalSigns?: Prisma.VitalSignCreateNestedManyWithoutTenantInput
-  diagnoses?: Prisma.DiagnosisCreateNestedManyWithoutTenantInput
+  diagnoses?: Prisma.DiagnosesCreateNestedManyWithoutTenantInput
   prescriptions?: Prisma.PrescriptionCreateNestedManyWithoutTenantInput
   prescriptionItems?: Prisma.PrescriptionItemCreateNestedManyWithoutTenantInput
   medications?: Prisma.MedicationCreateNestedManyWithoutTenantInput
@@ -6418,7 +6418,7 @@ export type TenantUncheckedCreateWithoutDepartmentsInput = {
   phone?: string | null
   website?: string | null
   status?: $Enums.TenantStatus
-  defaultCurrency?: string
+  defaultCurrency?: $Enums.Currency
   defaultTimezone?: string
   defaultLocale?: string
   currentSubscriptionId?: string | null
@@ -6426,7 +6426,7 @@ export type TenantUncheckedCreateWithoutDepartmentsInput = {
   updatedAt?: Date | string
   deletedAt?: Date | string | null
   queueSequence?: Prisma.QueueSequenceUncheckedCreateNestedManyWithoutTenantInput
-  subscriptions?: Prisma.SubscriptionUncheckedCreateNestedManyWithoutTenantInput
+  subscriptions?: Prisma.TenantSubscriptionUncheckedCreateNestedManyWithoutTenantInput
   settings?: Prisma.TenantSettingUncheckedCreateNestedManyWithoutTenantInput
   memberships?: Prisma.MembershipUncheckedCreateNestedManyWithoutTenantInput
   membershipInvites?: Prisma.MembershipInviteUncheckedCreateNestedManyWithoutTenantInput
@@ -6445,7 +6445,7 @@ export type TenantUncheckedCreateWithoutDepartmentsInput = {
   encounters?: Prisma.EncounterUncheckedCreateNestedManyWithoutTenantInput
   admissions?: Prisma.AdmissionUncheckedCreateNestedManyWithoutTenantInput
   vitalSigns?: Prisma.VitalSignUncheckedCreateNestedManyWithoutTenantInput
-  diagnoses?: Prisma.DiagnosisUncheckedCreateNestedManyWithoutTenantInput
+  diagnoses?: Prisma.DiagnosesUncheckedCreateNestedManyWithoutTenantInput
   prescriptions?: Prisma.PrescriptionUncheckedCreateNestedManyWithoutTenantInput
   prescriptionItems?: Prisma.PrescriptionItemUncheckedCreateNestedManyWithoutTenantInput
   medications?: Prisma.MedicationUncheckedCreateNestedManyWithoutTenantInput
@@ -6494,15 +6494,15 @@ export type TenantUpdateWithoutDepartmentsInput = {
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   website?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumTenantStatusFieldUpdateOperationsInput | $Enums.TenantStatus
-  defaultCurrency?: Prisma.StringFieldUpdateOperationsInput | string
+  defaultCurrency?: Prisma.EnumCurrencyFieldUpdateOperationsInput | $Enums.Currency
   defaultTimezone?: Prisma.StringFieldUpdateOperationsInput | string
   defaultLocale?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   queueSequence?: Prisma.QueueSequenceUpdateManyWithoutTenantNestedInput
-  currentSubscription?: Prisma.SubscriptionUpdateOneWithoutCurrentTenantNestedInput
-  subscriptions?: Prisma.SubscriptionUpdateManyWithoutTenantNestedInput
+  currentSubscription?: Prisma.TenantSubscriptionUpdateOneWithoutCurrentForTenantNestedInput
+  subscriptions?: Prisma.TenantSubscriptionUpdateManyWithoutTenantNestedInput
   settings?: Prisma.TenantSettingUpdateManyWithoutTenantNestedInput
   memberships?: Prisma.MembershipUpdateManyWithoutTenantNestedInput
   membershipInvites?: Prisma.MembershipInviteUpdateManyWithoutTenantNestedInput
@@ -6521,7 +6521,7 @@ export type TenantUpdateWithoutDepartmentsInput = {
   encounters?: Prisma.EncounterUpdateManyWithoutTenantNestedInput
   admissions?: Prisma.AdmissionUpdateManyWithoutTenantNestedInput
   vitalSigns?: Prisma.VitalSignUpdateManyWithoutTenantNestedInput
-  diagnoses?: Prisma.DiagnosisUpdateManyWithoutTenantNestedInput
+  diagnoses?: Prisma.DiagnosesUpdateManyWithoutTenantNestedInput
   prescriptions?: Prisma.PrescriptionUpdateManyWithoutTenantNestedInput
   prescriptionItems?: Prisma.PrescriptionItemUpdateManyWithoutTenantNestedInput
   medications?: Prisma.MedicationUpdateManyWithoutTenantNestedInput
@@ -6554,7 +6554,7 @@ export type TenantUncheckedUpdateWithoutDepartmentsInput = {
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   website?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumTenantStatusFieldUpdateOperationsInput | $Enums.TenantStatus
-  defaultCurrency?: Prisma.StringFieldUpdateOperationsInput | string
+  defaultCurrency?: Prisma.EnumCurrencyFieldUpdateOperationsInput | $Enums.Currency
   defaultTimezone?: Prisma.StringFieldUpdateOperationsInput | string
   defaultLocale?: Prisma.StringFieldUpdateOperationsInput | string
   currentSubscriptionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -6562,7 +6562,7 @@ export type TenantUncheckedUpdateWithoutDepartmentsInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   queueSequence?: Prisma.QueueSequenceUncheckedUpdateManyWithoutTenantNestedInput
-  subscriptions?: Prisma.SubscriptionUncheckedUpdateManyWithoutTenantNestedInput
+  subscriptions?: Prisma.TenantSubscriptionUncheckedUpdateManyWithoutTenantNestedInput
   settings?: Prisma.TenantSettingUncheckedUpdateManyWithoutTenantNestedInput
   memberships?: Prisma.MembershipUncheckedUpdateManyWithoutTenantNestedInput
   membershipInvites?: Prisma.MembershipInviteUncheckedUpdateManyWithoutTenantNestedInput
@@ -6581,7 +6581,7 @@ export type TenantUncheckedUpdateWithoutDepartmentsInput = {
   encounters?: Prisma.EncounterUncheckedUpdateManyWithoutTenantNestedInput
   admissions?: Prisma.AdmissionUncheckedUpdateManyWithoutTenantNestedInput
   vitalSigns?: Prisma.VitalSignUncheckedUpdateManyWithoutTenantNestedInput
-  diagnoses?: Prisma.DiagnosisUncheckedUpdateManyWithoutTenantNestedInput
+  diagnoses?: Prisma.DiagnosesUncheckedUpdateManyWithoutTenantNestedInput
   prescriptions?: Prisma.PrescriptionUncheckedUpdateManyWithoutTenantNestedInput
   prescriptionItems?: Prisma.PrescriptionItemUncheckedUpdateManyWithoutTenantNestedInput
   medications?: Prisma.MedicationUncheckedUpdateManyWithoutTenantNestedInput
@@ -6614,15 +6614,15 @@ export type TenantCreateWithoutLocationsInput = {
   phone?: string | null
   website?: string | null
   status?: $Enums.TenantStatus
-  defaultCurrency?: string
+  defaultCurrency?: $Enums.Currency
   defaultTimezone?: string
   defaultLocale?: string
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
   queueSequence?: Prisma.QueueSequenceCreateNestedManyWithoutTenantInput
-  currentSubscription?: Prisma.SubscriptionCreateNestedOneWithoutCurrentTenantInput
-  subscriptions?: Prisma.SubscriptionCreateNestedManyWithoutTenantInput
+  currentSubscription?: Prisma.TenantSubscriptionCreateNestedOneWithoutCurrentForTenantInput
+  subscriptions?: Prisma.TenantSubscriptionCreateNestedManyWithoutTenantInput
   settings?: Prisma.TenantSettingCreateNestedManyWithoutTenantInput
   memberships?: Prisma.MembershipCreateNestedManyWithoutTenantInput
   membershipInvites?: Prisma.MembershipInviteCreateNestedManyWithoutTenantInput
@@ -6641,7 +6641,7 @@ export type TenantCreateWithoutLocationsInput = {
   encounters?: Prisma.EncounterCreateNestedManyWithoutTenantInput
   admissions?: Prisma.AdmissionCreateNestedManyWithoutTenantInput
   vitalSigns?: Prisma.VitalSignCreateNestedManyWithoutTenantInput
-  diagnoses?: Prisma.DiagnosisCreateNestedManyWithoutTenantInput
+  diagnoses?: Prisma.DiagnosesCreateNestedManyWithoutTenantInput
   prescriptions?: Prisma.PrescriptionCreateNestedManyWithoutTenantInput
   prescriptionItems?: Prisma.PrescriptionItemCreateNestedManyWithoutTenantInput
   medications?: Prisma.MedicationCreateNestedManyWithoutTenantInput
@@ -6674,7 +6674,7 @@ export type TenantUncheckedCreateWithoutLocationsInput = {
   phone?: string | null
   website?: string | null
   status?: $Enums.TenantStatus
-  defaultCurrency?: string
+  defaultCurrency?: $Enums.Currency
   defaultTimezone?: string
   defaultLocale?: string
   currentSubscriptionId?: string | null
@@ -6682,7 +6682,7 @@ export type TenantUncheckedCreateWithoutLocationsInput = {
   updatedAt?: Date | string
   deletedAt?: Date | string | null
   queueSequence?: Prisma.QueueSequenceUncheckedCreateNestedManyWithoutTenantInput
-  subscriptions?: Prisma.SubscriptionUncheckedCreateNestedManyWithoutTenantInput
+  subscriptions?: Prisma.TenantSubscriptionUncheckedCreateNestedManyWithoutTenantInput
   settings?: Prisma.TenantSettingUncheckedCreateNestedManyWithoutTenantInput
   memberships?: Prisma.MembershipUncheckedCreateNestedManyWithoutTenantInput
   membershipInvites?: Prisma.MembershipInviteUncheckedCreateNestedManyWithoutTenantInput
@@ -6701,7 +6701,7 @@ export type TenantUncheckedCreateWithoutLocationsInput = {
   encounters?: Prisma.EncounterUncheckedCreateNestedManyWithoutTenantInput
   admissions?: Prisma.AdmissionUncheckedCreateNestedManyWithoutTenantInput
   vitalSigns?: Prisma.VitalSignUncheckedCreateNestedManyWithoutTenantInput
-  diagnoses?: Prisma.DiagnosisUncheckedCreateNestedManyWithoutTenantInput
+  diagnoses?: Prisma.DiagnosesUncheckedCreateNestedManyWithoutTenantInput
   prescriptions?: Prisma.PrescriptionUncheckedCreateNestedManyWithoutTenantInput
   prescriptionItems?: Prisma.PrescriptionItemUncheckedCreateNestedManyWithoutTenantInput
   medications?: Prisma.MedicationUncheckedCreateNestedManyWithoutTenantInput
@@ -6750,15 +6750,15 @@ export type TenantUpdateWithoutLocationsInput = {
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   website?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumTenantStatusFieldUpdateOperationsInput | $Enums.TenantStatus
-  defaultCurrency?: Prisma.StringFieldUpdateOperationsInput | string
+  defaultCurrency?: Prisma.EnumCurrencyFieldUpdateOperationsInput | $Enums.Currency
   defaultTimezone?: Prisma.StringFieldUpdateOperationsInput | string
   defaultLocale?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   queueSequence?: Prisma.QueueSequenceUpdateManyWithoutTenantNestedInput
-  currentSubscription?: Prisma.SubscriptionUpdateOneWithoutCurrentTenantNestedInput
-  subscriptions?: Prisma.SubscriptionUpdateManyWithoutTenantNestedInput
+  currentSubscription?: Prisma.TenantSubscriptionUpdateOneWithoutCurrentForTenantNestedInput
+  subscriptions?: Prisma.TenantSubscriptionUpdateManyWithoutTenantNestedInput
   settings?: Prisma.TenantSettingUpdateManyWithoutTenantNestedInput
   memberships?: Prisma.MembershipUpdateManyWithoutTenantNestedInput
   membershipInvites?: Prisma.MembershipInviteUpdateManyWithoutTenantNestedInput
@@ -6777,7 +6777,7 @@ export type TenantUpdateWithoutLocationsInput = {
   encounters?: Prisma.EncounterUpdateManyWithoutTenantNestedInput
   admissions?: Prisma.AdmissionUpdateManyWithoutTenantNestedInput
   vitalSigns?: Prisma.VitalSignUpdateManyWithoutTenantNestedInput
-  diagnoses?: Prisma.DiagnosisUpdateManyWithoutTenantNestedInput
+  diagnoses?: Prisma.DiagnosesUpdateManyWithoutTenantNestedInput
   prescriptions?: Prisma.PrescriptionUpdateManyWithoutTenantNestedInput
   prescriptionItems?: Prisma.PrescriptionItemUpdateManyWithoutTenantNestedInput
   medications?: Prisma.MedicationUpdateManyWithoutTenantNestedInput
@@ -6810,7 +6810,7 @@ export type TenantUncheckedUpdateWithoutLocationsInput = {
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   website?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumTenantStatusFieldUpdateOperationsInput | $Enums.TenantStatus
-  defaultCurrency?: Prisma.StringFieldUpdateOperationsInput | string
+  defaultCurrency?: Prisma.EnumCurrencyFieldUpdateOperationsInput | $Enums.Currency
   defaultTimezone?: Prisma.StringFieldUpdateOperationsInput | string
   defaultLocale?: Prisma.StringFieldUpdateOperationsInput | string
   currentSubscriptionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -6818,7 +6818,7 @@ export type TenantUncheckedUpdateWithoutLocationsInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   queueSequence?: Prisma.QueueSequenceUncheckedUpdateManyWithoutTenantNestedInput
-  subscriptions?: Prisma.SubscriptionUncheckedUpdateManyWithoutTenantNestedInput
+  subscriptions?: Prisma.TenantSubscriptionUncheckedUpdateManyWithoutTenantNestedInput
   settings?: Prisma.TenantSettingUncheckedUpdateManyWithoutTenantNestedInput
   memberships?: Prisma.MembershipUncheckedUpdateManyWithoutTenantNestedInput
   membershipInvites?: Prisma.MembershipInviteUncheckedUpdateManyWithoutTenantNestedInput
@@ -6837,7 +6837,7 @@ export type TenantUncheckedUpdateWithoutLocationsInput = {
   encounters?: Prisma.EncounterUncheckedUpdateManyWithoutTenantNestedInput
   admissions?: Prisma.AdmissionUncheckedUpdateManyWithoutTenantNestedInput
   vitalSigns?: Prisma.VitalSignUncheckedUpdateManyWithoutTenantNestedInput
-  diagnoses?: Prisma.DiagnosisUncheckedUpdateManyWithoutTenantNestedInput
+  diagnoses?: Prisma.DiagnosesUncheckedUpdateManyWithoutTenantNestedInput
   prescriptions?: Prisma.PrescriptionUncheckedUpdateManyWithoutTenantNestedInput
   prescriptionItems?: Prisma.PrescriptionItemUncheckedUpdateManyWithoutTenantNestedInput
   medications?: Prisma.MedicationUncheckedUpdateManyWithoutTenantNestedInput
@@ -6870,15 +6870,15 @@ export type TenantCreateWithoutRoomsInput = {
   phone?: string | null
   website?: string | null
   status?: $Enums.TenantStatus
-  defaultCurrency?: string
+  defaultCurrency?: $Enums.Currency
   defaultTimezone?: string
   defaultLocale?: string
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
   queueSequence?: Prisma.QueueSequenceCreateNestedManyWithoutTenantInput
-  currentSubscription?: Prisma.SubscriptionCreateNestedOneWithoutCurrentTenantInput
-  subscriptions?: Prisma.SubscriptionCreateNestedManyWithoutTenantInput
+  currentSubscription?: Prisma.TenantSubscriptionCreateNestedOneWithoutCurrentForTenantInput
+  subscriptions?: Prisma.TenantSubscriptionCreateNestedManyWithoutTenantInput
   settings?: Prisma.TenantSettingCreateNestedManyWithoutTenantInput
   memberships?: Prisma.MembershipCreateNestedManyWithoutTenantInput
   membershipInvites?: Prisma.MembershipInviteCreateNestedManyWithoutTenantInput
@@ -6897,7 +6897,7 @@ export type TenantCreateWithoutRoomsInput = {
   encounters?: Prisma.EncounterCreateNestedManyWithoutTenantInput
   admissions?: Prisma.AdmissionCreateNestedManyWithoutTenantInput
   vitalSigns?: Prisma.VitalSignCreateNestedManyWithoutTenantInput
-  diagnoses?: Prisma.DiagnosisCreateNestedManyWithoutTenantInput
+  diagnoses?: Prisma.DiagnosesCreateNestedManyWithoutTenantInput
   prescriptions?: Prisma.PrescriptionCreateNestedManyWithoutTenantInput
   prescriptionItems?: Prisma.PrescriptionItemCreateNestedManyWithoutTenantInput
   medications?: Prisma.MedicationCreateNestedManyWithoutTenantInput
@@ -6930,7 +6930,7 @@ export type TenantUncheckedCreateWithoutRoomsInput = {
   phone?: string | null
   website?: string | null
   status?: $Enums.TenantStatus
-  defaultCurrency?: string
+  defaultCurrency?: $Enums.Currency
   defaultTimezone?: string
   defaultLocale?: string
   currentSubscriptionId?: string | null
@@ -6938,7 +6938,7 @@ export type TenantUncheckedCreateWithoutRoomsInput = {
   updatedAt?: Date | string
   deletedAt?: Date | string | null
   queueSequence?: Prisma.QueueSequenceUncheckedCreateNestedManyWithoutTenantInput
-  subscriptions?: Prisma.SubscriptionUncheckedCreateNestedManyWithoutTenantInput
+  subscriptions?: Prisma.TenantSubscriptionUncheckedCreateNestedManyWithoutTenantInput
   settings?: Prisma.TenantSettingUncheckedCreateNestedManyWithoutTenantInput
   memberships?: Prisma.MembershipUncheckedCreateNestedManyWithoutTenantInput
   membershipInvites?: Prisma.MembershipInviteUncheckedCreateNestedManyWithoutTenantInput
@@ -6957,7 +6957,7 @@ export type TenantUncheckedCreateWithoutRoomsInput = {
   encounters?: Prisma.EncounterUncheckedCreateNestedManyWithoutTenantInput
   admissions?: Prisma.AdmissionUncheckedCreateNestedManyWithoutTenantInput
   vitalSigns?: Prisma.VitalSignUncheckedCreateNestedManyWithoutTenantInput
-  diagnoses?: Prisma.DiagnosisUncheckedCreateNestedManyWithoutTenantInput
+  diagnoses?: Prisma.DiagnosesUncheckedCreateNestedManyWithoutTenantInput
   prescriptions?: Prisma.PrescriptionUncheckedCreateNestedManyWithoutTenantInput
   prescriptionItems?: Prisma.PrescriptionItemUncheckedCreateNestedManyWithoutTenantInput
   medications?: Prisma.MedicationUncheckedCreateNestedManyWithoutTenantInput
@@ -7006,15 +7006,15 @@ export type TenantUpdateWithoutRoomsInput = {
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   website?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumTenantStatusFieldUpdateOperationsInput | $Enums.TenantStatus
-  defaultCurrency?: Prisma.StringFieldUpdateOperationsInput | string
+  defaultCurrency?: Prisma.EnumCurrencyFieldUpdateOperationsInput | $Enums.Currency
   defaultTimezone?: Prisma.StringFieldUpdateOperationsInput | string
   defaultLocale?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   queueSequence?: Prisma.QueueSequenceUpdateManyWithoutTenantNestedInput
-  currentSubscription?: Prisma.SubscriptionUpdateOneWithoutCurrentTenantNestedInput
-  subscriptions?: Prisma.SubscriptionUpdateManyWithoutTenantNestedInput
+  currentSubscription?: Prisma.TenantSubscriptionUpdateOneWithoutCurrentForTenantNestedInput
+  subscriptions?: Prisma.TenantSubscriptionUpdateManyWithoutTenantNestedInput
   settings?: Prisma.TenantSettingUpdateManyWithoutTenantNestedInput
   memberships?: Prisma.MembershipUpdateManyWithoutTenantNestedInput
   membershipInvites?: Prisma.MembershipInviteUpdateManyWithoutTenantNestedInput
@@ -7033,7 +7033,7 @@ export type TenantUpdateWithoutRoomsInput = {
   encounters?: Prisma.EncounterUpdateManyWithoutTenantNestedInput
   admissions?: Prisma.AdmissionUpdateManyWithoutTenantNestedInput
   vitalSigns?: Prisma.VitalSignUpdateManyWithoutTenantNestedInput
-  diagnoses?: Prisma.DiagnosisUpdateManyWithoutTenantNestedInput
+  diagnoses?: Prisma.DiagnosesUpdateManyWithoutTenantNestedInput
   prescriptions?: Prisma.PrescriptionUpdateManyWithoutTenantNestedInput
   prescriptionItems?: Prisma.PrescriptionItemUpdateManyWithoutTenantNestedInput
   medications?: Prisma.MedicationUpdateManyWithoutTenantNestedInput
@@ -7066,7 +7066,7 @@ export type TenantUncheckedUpdateWithoutRoomsInput = {
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   website?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumTenantStatusFieldUpdateOperationsInput | $Enums.TenantStatus
-  defaultCurrency?: Prisma.StringFieldUpdateOperationsInput | string
+  defaultCurrency?: Prisma.EnumCurrencyFieldUpdateOperationsInput | $Enums.Currency
   defaultTimezone?: Prisma.StringFieldUpdateOperationsInput | string
   defaultLocale?: Prisma.StringFieldUpdateOperationsInput | string
   currentSubscriptionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -7074,7 +7074,7 @@ export type TenantUncheckedUpdateWithoutRoomsInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   queueSequence?: Prisma.QueueSequenceUncheckedUpdateManyWithoutTenantNestedInput
-  subscriptions?: Prisma.SubscriptionUncheckedUpdateManyWithoutTenantNestedInput
+  subscriptions?: Prisma.TenantSubscriptionUncheckedUpdateManyWithoutTenantNestedInput
   settings?: Prisma.TenantSettingUncheckedUpdateManyWithoutTenantNestedInput
   memberships?: Prisma.MembershipUncheckedUpdateManyWithoutTenantNestedInput
   membershipInvites?: Prisma.MembershipInviteUncheckedUpdateManyWithoutTenantNestedInput
@@ -7093,7 +7093,7 @@ export type TenantUncheckedUpdateWithoutRoomsInput = {
   encounters?: Prisma.EncounterUncheckedUpdateManyWithoutTenantNestedInput
   admissions?: Prisma.AdmissionUncheckedUpdateManyWithoutTenantNestedInput
   vitalSigns?: Prisma.VitalSignUncheckedUpdateManyWithoutTenantNestedInput
-  diagnoses?: Prisma.DiagnosisUncheckedUpdateManyWithoutTenantNestedInput
+  diagnoses?: Prisma.DiagnosesUncheckedUpdateManyWithoutTenantNestedInput
   prescriptions?: Prisma.PrescriptionUncheckedUpdateManyWithoutTenantNestedInput
   prescriptionItems?: Prisma.PrescriptionItemUncheckedUpdateManyWithoutTenantNestedInput
   medications?: Prisma.MedicationUncheckedUpdateManyWithoutTenantNestedInput
@@ -7126,15 +7126,15 @@ export type TenantCreateWithoutBedsInput = {
   phone?: string | null
   website?: string | null
   status?: $Enums.TenantStatus
-  defaultCurrency?: string
+  defaultCurrency?: $Enums.Currency
   defaultTimezone?: string
   defaultLocale?: string
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
   queueSequence?: Prisma.QueueSequenceCreateNestedManyWithoutTenantInput
-  currentSubscription?: Prisma.SubscriptionCreateNestedOneWithoutCurrentTenantInput
-  subscriptions?: Prisma.SubscriptionCreateNestedManyWithoutTenantInput
+  currentSubscription?: Prisma.TenantSubscriptionCreateNestedOneWithoutCurrentForTenantInput
+  subscriptions?: Prisma.TenantSubscriptionCreateNestedManyWithoutTenantInput
   settings?: Prisma.TenantSettingCreateNestedManyWithoutTenantInput
   memberships?: Prisma.MembershipCreateNestedManyWithoutTenantInput
   membershipInvites?: Prisma.MembershipInviteCreateNestedManyWithoutTenantInput
@@ -7153,7 +7153,7 @@ export type TenantCreateWithoutBedsInput = {
   encounters?: Prisma.EncounterCreateNestedManyWithoutTenantInput
   admissions?: Prisma.AdmissionCreateNestedManyWithoutTenantInput
   vitalSigns?: Prisma.VitalSignCreateNestedManyWithoutTenantInput
-  diagnoses?: Prisma.DiagnosisCreateNestedManyWithoutTenantInput
+  diagnoses?: Prisma.DiagnosesCreateNestedManyWithoutTenantInput
   prescriptions?: Prisma.PrescriptionCreateNestedManyWithoutTenantInput
   prescriptionItems?: Prisma.PrescriptionItemCreateNestedManyWithoutTenantInput
   medications?: Prisma.MedicationCreateNestedManyWithoutTenantInput
@@ -7186,7 +7186,7 @@ export type TenantUncheckedCreateWithoutBedsInput = {
   phone?: string | null
   website?: string | null
   status?: $Enums.TenantStatus
-  defaultCurrency?: string
+  defaultCurrency?: $Enums.Currency
   defaultTimezone?: string
   defaultLocale?: string
   currentSubscriptionId?: string | null
@@ -7194,7 +7194,7 @@ export type TenantUncheckedCreateWithoutBedsInput = {
   updatedAt?: Date | string
   deletedAt?: Date | string | null
   queueSequence?: Prisma.QueueSequenceUncheckedCreateNestedManyWithoutTenantInput
-  subscriptions?: Prisma.SubscriptionUncheckedCreateNestedManyWithoutTenantInput
+  subscriptions?: Prisma.TenantSubscriptionUncheckedCreateNestedManyWithoutTenantInput
   settings?: Prisma.TenantSettingUncheckedCreateNestedManyWithoutTenantInput
   memberships?: Prisma.MembershipUncheckedCreateNestedManyWithoutTenantInput
   membershipInvites?: Prisma.MembershipInviteUncheckedCreateNestedManyWithoutTenantInput
@@ -7213,7 +7213,7 @@ export type TenantUncheckedCreateWithoutBedsInput = {
   encounters?: Prisma.EncounterUncheckedCreateNestedManyWithoutTenantInput
   admissions?: Prisma.AdmissionUncheckedCreateNestedManyWithoutTenantInput
   vitalSigns?: Prisma.VitalSignUncheckedCreateNestedManyWithoutTenantInput
-  diagnoses?: Prisma.DiagnosisUncheckedCreateNestedManyWithoutTenantInput
+  diagnoses?: Prisma.DiagnosesUncheckedCreateNestedManyWithoutTenantInput
   prescriptions?: Prisma.PrescriptionUncheckedCreateNestedManyWithoutTenantInput
   prescriptionItems?: Prisma.PrescriptionItemUncheckedCreateNestedManyWithoutTenantInput
   medications?: Prisma.MedicationUncheckedCreateNestedManyWithoutTenantInput
@@ -7262,15 +7262,15 @@ export type TenantUpdateWithoutBedsInput = {
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   website?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumTenantStatusFieldUpdateOperationsInput | $Enums.TenantStatus
-  defaultCurrency?: Prisma.StringFieldUpdateOperationsInput | string
+  defaultCurrency?: Prisma.EnumCurrencyFieldUpdateOperationsInput | $Enums.Currency
   defaultTimezone?: Prisma.StringFieldUpdateOperationsInput | string
   defaultLocale?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   queueSequence?: Prisma.QueueSequenceUpdateManyWithoutTenantNestedInput
-  currentSubscription?: Prisma.SubscriptionUpdateOneWithoutCurrentTenantNestedInput
-  subscriptions?: Prisma.SubscriptionUpdateManyWithoutTenantNestedInput
+  currentSubscription?: Prisma.TenantSubscriptionUpdateOneWithoutCurrentForTenantNestedInput
+  subscriptions?: Prisma.TenantSubscriptionUpdateManyWithoutTenantNestedInput
   settings?: Prisma.TenantSettingUpdateManyWithoutTenantNestedInput
   memberships?: Prisma.MembershipUpdateManyWithoutTenantNestedInput
   membershipInvites?: Prisma.MembershipInviteUpdateManyWithoutTenantNestedInput
@@ -7289,7 +7289,7 @@ export type TenantUpdateWithoutBedsInput = {
   encounters?: Prisma.EncounterUpdateManyWithoutTenantNestedInput
   admissions?: Prisma.AdmissionUpdateManyWithoutTenantNestedInput
   vitalSigns?: Prisma.VitalSignUpdateManyWithoutTenantNestedInput
-  diagnoses?: Prisma.DiagnosisUpdateManyWithoutTenantNestedInput
+  diagnoses?: Prisma.DiagnosesUpdateManyWithoutTenantNestedInput
   prescriptions?: Prisma.PrescriptionUpdateManyWithoutTenantNestedInput
   prescriptionItems?: Prisma.PrescriptionItemUpdateManyWithoutTenantNestedInput
   medications?: Prisma.MedicationUpdateManyWithoutTenantNestedInput
@@ -7322,7 +7322,7 @@ export type TenantUncheckedUpdateWithoutBedsInput = {
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   website?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumTenantStatusFieldUpdateOperationsInput | $Enums.TenantStatus
-  defaultCurrency?: Prisma.StringFieldUpdateOperationsInput | string
+  defaultCurrency?: Prisma.EnumCurrencyFieldUpdateOperationsInput | $Enums.Currency
   defaultTimezone?: Prisma.StringFieldUpdateOperationsInput | string
   defaultLocale?: Prisma.StringFieldUpdateOperationsInput | string
   currentSubscriptionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -7330,7 +7330,7 @@ export type TenantUncheckedUpdateWithoutBedsInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   queueSequence?: Prisma.QueueSequenceUncheckedUpdateManyWithoutTenantNestedInput
-  subscriptions?: Prisma.SubscriptionUncheckedUpdateManyWithoutTenantNestedInput
+  subscriptions?: Prisma.TenantSubscriptionUncheckedUpdateManyWithoutTenantNestedInput
   settings?: Prisma.TenantSettingUncheckedUpdateManyWithoutTenantNestedInput
   memberships?: Prisma.MembershipUncheckedUpdateManyWithoutTenantNestedInput
   membershipInvites?: Prisma.MembershipInviteUncheckedUpdateManyWithoutTenantNestedInput
@@ -7349,7 +7349,7 @@ export type TenantUncheckedUpdateWithoutBedsInput = {
   encounters?: Prisma.EncounterUncheckedUpdateManyWithoutTenantNestedInput
   admissions?: Prisma.AdmissionUncheckedUpdateManyWithoutTenantNestedInput
   vitalSigns?: Prisma.VitalSignUncheckedUpdateManyWithoutTenantNestedInput
-  diagnoses?: Prisma.DiagnosisUncheckedUpdateManyWithoutTenantNestedInput
+  diagnoses?: Prisma.DiagnosesUncheckedUpdateManyWithoutTenantNestedInput
   prescriptions?: Prisma.PrescriptionUncheckedUpdateManyWithoutTenantNestedInput
   prescriptionItems?: Prisma.PrescriptionItemUncheckedUpdateManyWithoutTenantNestedInput
   medications?: Prisma.MedicationUncheckedUpdateManyWithoutTenantNestedInput
@@ -7382,15 +7382,15 @@ export type TenantCreateWithoutStaffProfilesInput = {
   phone?: string | null
   website?: string | null
   status?: $Enums.TenantStatus
-  defaultCurrency?: string
+  defaultCurrency?: $Enums.Currency
   defaultTimezone?: string
   defaultLocale?: string
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
   queueSequence?: Prisma.QueueSequenceCreateNestedManyWithoutTenantInput
-  currentSubscription?: Prisma.SubscriptionCreateNestedOneWithoutCurrentTenantInput
-  subscriptions?: Prisma.SubscriptionCreateNestedManyWithoutTenantInput
+  currentSubscription?: Prisma.TenantSubscriptionCreateNestedOneWithoutCurrentForTenantInput
+  subscriptions?: Prisma.TenantSubscriptionCreateNestedManyWithoutTenantInput
   settings?: Prisma.TenantSettingCreateNestedManyWithoutTenantInput
   memberships?: Prisma.MembershipCreateNestedManyWithoutTenantInput
   membershipInvites?: Prisma.MembershipInviteCreateNestedManyWithoutTenantInput
@@ -7409,7 +7409,7 @@ export type TenantCreateWithoutStaffProfilesInput = {
   encounters?: Prisma.EncounterCreateNestedManyWithoutTenantInput
   admissions?: Prisma.AdmissionCreateNestedManyWithoutTenantInput
   vitalSigns?: Prisma.VitalSignCreateNestedManyWithoutTenantInput
-  diagnoses?: Prisma.DiagnosisCreateNestedManyWithoutTenantInput
+  diagnoses?: Prisma.DiagnosesCreateNestedManyWithoutTenantInput
   prescriptions?: Prisma.PrescriptionCreateNestedManyWithoutTenantInput
   prescriptionItems?: Prisma.PrescriptionItemCreateNestedManyWithoutTenantInput
   medications?: Prisma.MedicationCreateNestedManyWithoutTenantInput
@@ -7442,7 +7442,7 @@ export type TenantUncheckedCreateWithoutStaffProfilesInput = {
   phone?: string | null
   website?: string | null
   status?: $Enums.TenantStatus
-  defaultCurrency?: string
+  defaultCurrency?: $Enums.Currency
   defaultTimezone?: string
   defaultLocale?: string
   currentSubscriptionId?: string | null
@@ -7450,7 +7450,7 @@ export type TenantUncheckedCreateWithoutStaffProfilesInput = {
   updatedAt?: Date | string
   deletedAt?: Date | string | null
   queueSequence?: Prisma.QueueSequenceUncheckedCreateNestedManyWithoutTenantInput
-  subscriptions?: Prisma.SubscriptionUncheckedCreateNestedManyWithoutTenantInput
+  subscriptions?: Prisma.TenantSubscriptionUncheckedCreateNestedManyWithoutTenantInput
   settings?: Prisma.TenantSettingUncheckedCreateNestedManyWithoutTenantInput
   memberships?: Prisma.MembershipUncheckedCreateNestedManyWithoutTenantInput
   membershipInvites?: Prisma.MembershipInviteUncheckedCreateNestedManyWithoutTenantInput
@@ -7469,7 +7469,7 @@ export type TenantUncheckedCreateWithoutStaffProfilesInput = {
   encounters?: Prisma.EncounterUncheckedCreateNestedManyWithoutTenantInput
   admissions?: Prisma.AdmissionUncheckedCreateNestedManyWithoutTenantInput
   vitalSigns?: Prisma.VitalSignUncheckedCreateNestedManyWithoutTenantInput
-  diagnoses?: Prisma.DiagnosisUncheckedCreateNestedManyWithoutTenantInput
+  diagnoses?: Prisma.DiagnosesUncheckedCreateNestedManyWithoutTenantInput
   prescriptions?: Prisma.PrescriptionUncheckedCreateNestedManyWithoutTenantInput
   prescriptionItems?: Prisma.PrescriptionItemUncheckedCreateNestedManyWithoutTenantInput
   medications?: Prisma.MedicationUncheckedCreateNestedManyWithoutTenantInput
@@ -7518,15 +7518,15 @@ export type TenantUpdateWithoutStaffProfilesInput = {
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   website?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumTenantStatusFieldUpdateOperationsInput | $Enums.TenantStatus
-  defaultCurrency?: Prisma.StringFieldUpdateOperationsInput | string
+  defaultCurrency?: Prisma.EnumCurrencyFieldUpdateOperationsInput | $Enums.Currency
   defaultTimezone?: Prisma.StringFieldUpdateOperationsInput | string
   defaultLocale?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   queueSequence?: Prisma.QueueSequenceUpdateManyWithoutTenantNestedInput
-  currentSubscription?: Prisma.SubscriptionUpdateOneWithoutCurrentTenantNestedInput
-  subscriptions?: Prisma.SubscriptionUpdateManyWithoutTenantNestedInput
+  currentSubscription?: Prisma.TenantSubscriptionUpdateOneWithoutCurrentForTenantNestedInput
+  subscriptions?: Prisma.TenantSubscriptionUpdateManyWithoutTenantNestedInput
   settings?: Prisma.TenantSettingUpdateManyWithoutTenantNestedInput
   memberships?: Prisma.MembershipUpdateManyWithoutTenantNestedInput
   membershipInvites?: Prisma.MembershipInviteUpdateManyWithoutTenantNestedInput
@@ -7545,7 +7545,7 @@ export type TenantUpdateWithoutStaffProfilesInput = {
   encounters?: Prisma.EncounterUpdateManyWithoutTenantNestedInput
   admissions?: Prisma.AdmissionUpdateManyWithoutTenantNestedInput
   vitalSigns?: Prisma.VitalSignUpdateManyWithoutTenantNestedInput
-  diagnoses?: Prisma.DiagnosisUpdateManyWithoutTenantNestedInput
+  diagnoses?: Prisma.DiagnosesUpdateManyWithoutTenantNestedInput
   prescriptions?: Prisma.PrescriptionUpdateManyWithoutTenantNestedInput
   prescriptionItems?: Prisma.PrescriptionItemUpdateManyWithoutTenantNestedInput
   medications?: Prisma.MedicationUpdateManyWithoutTenantNestedInput
@@ -7578,7 +7578,7 @@ export type TenantUncheckedUpdateWithoutStaffProfilesInput = {
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   website?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumTenantStatusFieldUpdateOperationsInput | $Enums.TenantStatus
-  defaultCurrency?: Prisma.StringFieldUpdateOperationsInput | string
+  defaultCurrency?: Prisma.EnumCurrencyFieldUpdateOperationsInput | $Enums.Currency
   defaultTimezone?: Prisma.StringFieldUpdateOperationsInput | string
   defaultLocale?: Prisma.StringFieldUpdateOperationsInput | string
   currentSubscriptionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -7586,7 +7586,7 @@ export type TenantUncheckedUpdateWithoutStaffProfilesInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   queueSequence?: Prisma.QueueSequenceUncheckedUpdateManyWithoutTenantNestedInput
-  subscriptions?: Prisma.SubscriptionUncheckedUpdateManyWithoutTenantNestedInput
+  subscriptions?: Prisma.TenantSubscriptionUncheckedUpdateManyWithoutTenantNestedInput
   settings?: Prisma.TenantSettingUncheckedUpdateManyWithoutTenantNestedInput
   memberships?: Prisma.MembershipUncheckedUpdateManyWithoutTenantNestedInput
   membershipInvites?: Prisma.MembershipInviteUncheckedUpdateManyWithoutTenantNestedInput
@@ -7605,7 +7605,7 @@ export type TenantUncheckedUpdateWithoutStaffProfilesInput = {
   encounters?: Prisma.EncounterUncheckedUpdateManyWithoutTenantNestedInput
   admissions?: Prisma.AdmissionUncheckedUpdateManyWithoutTenantNestedInput
   vitalSigns?: Prisma.VitalSignUncheckedUpdateManyWithoutTenantNestedInput
-  diagnoses?: Prisma.DiagnosisUncheckedUpdateManyWithoutTenantNestedInput
+  diagnoses?: Prisma.DiagnosesUncheckedUpdateManyWithoutTenantNestedInput
   prescriptions?: Prisma.PrescriptionUncheckedUpdateManyWithoutTenantNestedInput
   prescriptionItems?: Prisma.PrescriptionItemUncheckedUpdateManyWithoutTenantNestedInput
   medications?: Prisma.MedicationUncheckedUpdateManyWithoutTenantNestedInput
@@ -7638,15 +7638,15 @@ export type TenantCreateWithoutStaffAssignmentsInput = {
   phone?: string | null
   website?: string | null
   status?: $Enums.TenantStatus
-  defaultCurrency?: string
+  defaultCurrency?: $Enums.Currency
   defaultTimezone?: string
   defaultLocale?: string
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
   queueSequence?: Prisma.QueueSequenceCreateNestedManyWithoutTenantInput
-  currentSubscription?: Prisma.SubscriptionCreateNestedOneWithoutCurrentTenantInput
-  subscriptions?: Prisma.SubscriptionCreateNestedManyWithoutTenantInput
+  currentSubscription?: Prisma.TenantSubscriptionCreateNestedOneWithoutCurrentForTenantInput
+  subscriptions?: Prisma.TenantSubscriptionCreateNestedManyWithoutTenantInput
   settings?: Prisma.TenantSettingCreateNestedManyWithoutTenantInput
   memberships?: Prisma.MembershipCreateNestedManyWithoutTenantInput
   membershipInvites?: Prisma.MembershipInviteCreateNestedManyWithoutTenantInput
@@ -7665,7 +7665,7 @@ export type TenantCreateWithoutStaffAssignmentsInput = {
   encounters?: Prisma.EncounterCreateNestedManyWithoutTenantInput
   admissions?: Prisma.AdmissionCreateNestedManyWithoutTenantInput
   vitalSigns?: Prisma.VitalSignCreateNestedManyWithoutTenantInput
-  diagnoses?: Prisma.DiagnosisCreateNestedManyWithoutTenantInput
+  diagnoses?: Prisma.DiagnosesCreateNestedManyWithoutTenantInput
   prescriptions?: Prisma.PrescriptionCreateNestedManyWithoutTenantInput
   prescriptionItems?: Prisma.PrescriptionItemCreateNestedManyWithoutTenantInput
   medications?: Prisma.MedicationCreateNestedManyWithoutTenantInput
@@ -7698,7 +7698,7 @@ export type TenantUncheckedCreateWithoutStaffAssignmentsInput = {
   phone?: string | null
   website?: string | null
   status?: $Enums.TenantStatus
-  defaultCurrency?: string
+  defaultCurrency?: $Enums.Currency
   defaultTimezone?: string
   defaultLocale?: string
   currentSubscriptionId?: string | null
@@ -7706,7 +7706,7 @@ export type TenantUncheckedCreateWithoutStaffAssignmentsInput = {
   updatedAt?: Date | string
   deletedAt?: Date | string | null
   queueSequence?: Prisma.QueueSequenceUncheckedCreateNestedManyWithoutTenantInput
-  subscriptions?: Prisma.SubscriptionUncheckedCreateNestedManyWithoutTenantInput
+  subscriptions?: Prisma.TenantSubscriptionUncheckedCreateNestedManyWithoutTenantInput
   settings?: Prisma.TenantSettingUncheckedCreateNestedManyWithoutTenantInput
   memberships?: Prisma.MembershipUncheckedCreateNestedManyWithoutTenantInput
   membershipInvites?: Prisma.MembershipInviteUncheckedCreateNestedManyWithoutTenantInput
@@ -7725,7 +7725,7 @@ export type TenantUncheckedCreateWithoutStaffAssignmentsInput = {
   encounters?: Prisma.EncounterUncheckedCreateNestedManyWithoutTenantInput
   admissions?: Prisma.AdmissionUncheckedCreateNestedManyWithoutTenantInput
   vitalSigns?: Prisma.VitalSignUncheckedCreateNestedManyWithoutTenantInput
-  diagnoses?: Prisma.DiagnosisUncheckedCreateNestedManyWithoutTenantInput
+  diagnoses?: Prisma.DiagnosesUncheckedCreateNestedManyWithoutTenantInput
   prescriptions?: Prisma.PrescriptionUncheckedCreateNestedManyWithoutTenantInput
   prescriptionItems?: Prisma.PrescriptionItemUncheckedCreateNestedManyWithoutTenantInput
   medications?: Prisma.MedicationUncheckedCreateNestedManyWithoutTenantInput
@@ -7774,15 +7774,15 @@ export type TenantUpdateWithoutStaffAssignmentsInput = {
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   website?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumTenantStatusFieldUpdateOperationsInput | $Enums.TenantStatus
-  defaultCurrency?: Prisma.StringFieldUpdateOperationsInput | string
+  defaultCurrency?: Prisma.EnumCurrencyFieldUpdateOperationsInput | $Enums.Currency
   defaultTimezone?: Prisma.StringFieldUpdateOperationsInput | string
   defaultLocale?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   queueSequence?: Prisma.QueueSequenceUpdateManyWithoutTenantNestedInput
-  currentSubscription?: Prisma.SubscriptionUpdateOneWithoutCurrentTenantNestedInput
-  subscriptions?: Prisma.SubscriptionUpdateManyWithoutTenantNestedInput
+  currentSubscription?: Prisma.TenantSubscriptionUpdateOneWithoutCurrentForTenantNestedInput
+  subscriptions?: Prisma.TenantSubscriptionUpdateManyWithoutTenantNestedInput
   settings?: Prisma.TenantSettingUpdateManyWithoutTenantNestedInput
   memberships?: Prisma.MembershipUpdateManyWithoutTenantNestedInput
   membershipInvites?: Prisma.MembershipInviteUpdateManyWithoutTenantNestedInput
@@ -7801,7 +7801,7 @@ export type TenantUpdateWithoutStaffAssignmentsInput = {
   encounters?: Prisma.EncounterUpdateManyWithoutTenantNestedInput
   admissions?: Prisma.AdmissionUpdateManyWithoutTenantNestedInput
   vitalSigns?: Prisma.VitalSignUpdateManyWithoutTenantNestedInput
-  diagnoses?: Prisma.DiagnosisUpdateManyWithoutTenantNestedInput
+  diagnoses?: Prisma.DiagnosesUpdateManyWithoutTenantNestedInput
   prescriptions?: Prisma.PrescriptionUpdateManyWithoutTenantNestedInput
   prescriptionItems?: Prisma.PrescriptionItemUpdateManyWithoutTenantNestedInput
   medications?: Prisma.MedicationUpdateManyWithoutTenantNestedInput
@@ -7834,7 +7834,7 @@ export type TenantUncheckedUpdateWithoutStaffAssignmentsInput = {
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   website?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumTenantStatusFieldUpdateOperationsInput | $Enums.TenantStatus
-  defaultCurrency?: Prisma.StringFieldUpdateOperationsInput | string
+  defaultCurrency?: Prisma.EnumCurrencyFieldUpdateOperationsInput | $Enums.Currency
   defaultTimezone?: Prisma.StringFieldUpdateOperationsInput | string
   defaultLocale?: Prisma.StringFieldUpdateOperationsInput | string
   currentSubscriptionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -7842,7 +7842,7 @@ export type TenantUncheckedUpdateWithoutStaffAssignmentsInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   queueSequence?: Prisma.QueueSequenceUncheckedUpdateManyWithoutTenantNestedInput
-  subscriptions?: Prisma.SubscriptionUncheckedUpdateManyWithoutTenantNestedInput
+  subscriptions?: Prisma.TenantSubscriptionUncheckedUpdateManyWithoutTenantNestedInput
   settings?: Prisma.TenantSettingUncheckedUpdateManyWithoutTenantNestedInput
   memberships?: Prisma.MembershipUncheckedUpdateManyWithoutTenantNestedInput
   membershipInvites?: Prisma.MembershipInviteUncheckedUpdateManyWithoutTenantNestedInput
@@ -7861,7 +7861,7 @@ export type TenantUncheckedUpdateWithoutStaffAssignmentsInput = {
   encounters?: Prisma.EncounterUncheckedUpdateManyWithoutTenantNestedInput
   admissions?: Prisma.AdmissionUncheckedUpdateManyWithoutTenantNestedInput
   vitalSigns?: Prisma.VitalSignUncheckedUpdateManyWithoutTenantNestedInput
-  diagnoses?: Prisma.DiagnosisUncheckedUpdateManyWithoutTenantNestedInput
+  diagnoses?: Prisma.DiagnosesUncheckedUpdateManyWithoutTenantNestedInput
   prescriptions?: Prisma.PrescriptionUncheckedUpdateManyWithoutTenantNestedInput
   prescriptionItems?: Prisma.PrescriptionItemUncheckedUpdateManyWithoutTenantNestedInput
   medications?: Prisma.MedicationUncheckedUpdateManyWithoutTenantNestedInput
@@ -7894,15 +7894,15 @@ export type TenantCreateWithoutWardsInput = {
   phone?: string | null
   website?: string | null
   status?: $Enums.TenantStatus
-  defaultCurrency?: string
+  defaultCurrency?: $Enums.Currency
   defaultTimezone?: string
   defaultLocale?: string
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
   queueSequence?: Prisma.QueueSequenceCreateNestedManyWithoutTenantInput
-  currentSubscription?: Prisma.SubscriptionCreateNestedOneWithoutCurrentTenantInput
-  subscriptions?: Prisma.SubscriptionCreateNestedManyWithoutTenantInput
+  currentSubscription?: Prisma.TenantSubscriptionCreateNestedOneWithoutCurrentForTenantInput
+  subscriptions?: Prisma.TenantSubscriptionCreateNestedManyWithoutTenantInput
   settings?: Prisma.TenantSettingCreateNestedManyWithoutTenantInput
   memberships?: Prisma.MembershipCreateNestedManyWithoutTenantInput
   membershipInvites?: Prisma.MembershipInviteCreateNestedManyWithoutTenantInput
@@ -7921,7 +7921,7 @@ export type TenantCreateWithoutWardsInput = {
   encounters?: Prisma.EncounterCreateNestedManyWithoutTenantInput
   admissions?: Prisma.AdmissionCreateNestedManyWithoutTenantInput
   vitalSigns?: Prisma.VitalSignCreateNestedManyWithoutTenantInput
-  diagnoses?: Prisma.DiagnosisCreateNestedManyWithoutTenantInput
+  diagnoses?: Prisma.DiagnosesCreateNestedManyWithoutTenantInput
   prescriptions?: Prisma.PrescriptionCreateNestedManyWithoutTenantInput
   prescriptionItems?: Prisma.PrescriptionItemCreateNestedManyWithoutTenantInput
   medications?: Prisma.MedicationCreateNestedManyWithoutTenantInput
@@ -7954,7 +7954,7 @@ export type TenantUncheckedCreateWithoutWardsInput = {
   phone?: string | null
   website?: string | null
   status?: $Enums.TenantStatus
-  defaultCurrency?: string
+  defaultCurrency?: $Enums.Currency
   defaultTimezone?: string
   defaultLocale?: string
   currentSubscriptionId?: string | null
@@ -7962,7 +7962,7 @@ export type TenantUncheckedCreateWithoutWardsInput = {
   updatedAt?: Date | string
   deletedAt?: Date | string | null
   queueSequence?: Prisma.QueueSequenceUncheckedCreateNestedManyWithoutTenantInput
-  subscriptions?: Prisma.SubscriptionUncheckedCreateNestedManyWithoutTenantInput
+  subscriptions?: Prisma.TenantSubscriptionUncheckedCreateNestedManyWithoutTenantInput
   settings?: Prisma.TenantSettingUncheckedCreateNestedManyWithoutTenantInput
   memberships?: Prisma.MembershipUncheckedCreateNestedManyWithoutTenantInput
   membershipInvites?: Prisma.MembershipInviteUncheckedCreateNestedManyWithoutTenantInput
@@ -7981,7 +7981,7 @@ export type TenantUncheckedCreateWithoutWardsInput = {
   encounters?: Prisma.EncounterUncheckedCreateNestedManyWithoutTenantInput
   admissions?: Prisma.AdmissionUncheckedCreateNestedManyWithoutTenantInput
   vitalSigns?: Prisma.VitalSignUncheckedCreateNestedManyWithoutTenantInput
-  diagnoses?: Prisma.DiagnosisUncheckedCreateNestedManyWithoutTenantInput
+  diagnoses?: Prisma.DiagnosesUncheckedCreateNestedManyWithoutTenantInput
   prescriptions?: Prisma.PrescriptionUncheckedCreateNestedManyWithoutTenantInput
   prescriptionItems?: Prisma.PrescriptionItemUncheckedCreateNestedManyWithoutTenantInput
   medications?: Prisma.MedicationUncheckedCreateNestedManyWithoutTenantInput
@@ -8030,15 +8030,15 @@ export type TenantUpdateWithoutWardsInput = {
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   website?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumTenantStatusFieldUpdateOperationsInput | $Enums.TenantStatus
-  defaultCurrency?: Prisma.StringFieldUpdateOperationsInput | string
+  defaultCurrency?: Prisma.EnumCurrencyFieldUpdateOperationsInput | $Enums.Currency
   defaultTimezone?: Prisma.StringFieldUpdateOperationsInput | string
   defaultLocale?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   queueSequence?: Prisma.QueueSequenceUpdateManyWithoutTenantNestedInput
-  currentSubscription?: Prisma.SubscriptionUpdateOneWithoutCurrentTenantNestedInput
-  subscriptions?: Prisma.SubscriptionUpdateManyWithoutTenantNestedInput
+  currentSubscription?: Prisma.TenantSubscriptionUpdateOneWithoutCurrentForTenantNestedInput
+  subscriptions?: Prisma.TenantSubscriptionUpdateManyWithoutTenantNestedInput
   settings?: Prisma.TenantSettingUpdateManyWithoutTenantNestedInput
   memberships?: Prisma.MembershipUpdateManyWithoutTenantNestedInput
   membershipInvites?: Prisma.MembershipInviteUpdateManyWithoutTenantNestedInput
@@ -8057,7 +8057,7 @@ export type TenantUpdateWithoutWardsInput = {
   encounters?: Prisma.EncounterUpdateManyWithoutTenantNestedInput
   admissions?: Prisma.AdmissionUpdateManyWithoutTenantNestedInput
   vitalSigns?: Prisma.VitalSignUpdateManyWithoutTenantNestedInput
-  diagnoses?: Prisma.DiagnosisUpdateManyWithoutTenantNestedInput
+  diagnoses?: Prisma.DiagnosesUpdateManyWithoutTenantNestedInput
   prescriptions?: Prisma.PrescriptionUpdateManyWithoutTenantNestedInput
   prescriptionItems?: Prisma.PrescriptionItemUpdateManyWithoutTenantNestedInput
   medications?: Prisma.MedicationUpdateManyWithoutTenantNestedInput
@@ -8090,7 +8090,7 @@ export type TenantUncheckedUpdateWithoutWardsInput = {
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   website?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumTenantStatusFieldUpdateOperationsInput | $Enums.TenantStatus
-  defaultCurrency?: Prisma.StringFieldUpdateOperationsInput | string
+  defaultCurrency?: Prisma.EnumCurrencyFieldUpdateOperationsInput | $Enums.Currency
   defaultTimezone?: Prisma.StringFieldUpdateOperationsInput | string
   defaultLocale?: Prisma.StringFieldUpdateOperationsInput | string
   currentSubscriptionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -8098,7 +8098,7 @@ export type TenantUncheckedUpdateWithoutWardsInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   queueSequence?: Prisma.QueueSequenceUncheckedUpdateManyWithoutTenantNestedInput
-  subscriptions?: Prisma.SubscriptionUncheckedUpdateManyWithoutTenantNestedInput
+  subscriptions?: Prisma.TenantSubscriptionUncheckedUpdateManyWithoutTenantNestedInput
   settings?: Prisma.TenantSettingUncheckedUpdateManyWithoutTenantNestedInput
   memberships?: Prisma.MembershipUncheckedUpdateManyWithoutTenantNestedInput
   membershipInvites?: Prisma.MembershipInviteUncheckedUpdateManyWithoutTenantNestedInput
@@ -8117,7 +8117,7 @@ export type TenantUncheckedUpdateWithoutWardsInput = {
   encounters?: Prisma.EncounterUncheckedUpdateManyWithoutTenantNestedInput
   admissions?: Prisma.AdmissionUncheckedUpdateManyWithoutTenantNestedInput
   vitalSigns?: Prisma.VitalSignUncheckedUpdateManyWithoutTenantNestedInput
-  diagnoses?: Prisma.DiagnosisUncheckedUpdateManyWithoutTenantNestedInput
+  diagnoses?: Prisma.DiagnosesUncheckedUpdateManyWithoutTenantNestedInput
   prescriptions?: Prisma.PrescriptionUncheckedUpdateManyWithoutTenantNestedInput
   prescriptionItems?: Prisma.PrescriptionItemUncheckedUpdateManyWithoutTenantNestedInput
   medications?: Prisma.MedicationUncheckedUpdateManyWithoutTenantNestedInput
@@ -8150,15 +8150,15 @@ export type TenantCreateWithoutAllergiesInput = {
   phone?: string | null
   website?: string | null
   status?: $Enums.TenantStatus
-  defaultCurrency?: string
+  defaultCurrency?: $Enums.Currency
   defaultTimezone?: string
   defaultLocale?: string
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
   queueSequence?: Prisma.QueueSequenceCreateNestedManyWithoutTenantInput
-  currentSubscription?: Prisma.SubscriptionCreateNestedOneWithoutCurrentTenantInput
-  subscriptions?: Prisma.SubscriptionCreateNestedManyWithoutTenantInput
+  currentSubscription?: Prisma.TenantSubscriptionCreateNestedOneWithoutCurrentForTenantInput
+  subscriptions?: Prisma.TenantSubscriptionCreateNestedManyWithoutTenantInput
   settings?: Prisma.TenantSettingCreateNestedManyWithoutTenantInput
   memberships?: Prisma.MembershipCreateNestedManyWithoutTenantInput
   membershipInvites?: Prisma.MembershipInviteCreateNestedManyWithoutTenantInput
@@ -8177,7 +8177,7 @@ export type TenantCreateWithoutAllergiesInput = {
   encounters?: Prisma.EncounterCreateNestedManyWithoutTenantInput
   admissions?: Prisma.AdmissionCreateNestedManyWithoutTenantInput
   vitalSigns?: Prisma.VitalSignCreateNestedManyWithoutTenantInput
-  diagnoses?: Prisma.DiagnosisCreateNestedManyWithoutTenantInput
+  diagnoses?: Prisma.DiagnosesCreateNestedManyWithoutTenantInput
   prescriptions?: Prisma.PrescriptionCreateNestedManyWithoutTenantInput
   prescriptionItems?: Prisma.PrescriptionItemCreateNestedManyWithoutTenantInput
   medications?: Prisma.MedicationCreateNestedManyWithoutTenantInput
@@ -8210,7 +8210,7 @@ export type TenantUncheckedCreateWithoutAllergiesInput = {
   phone?: string | null
   website?: string | null
   status?: $Enums.TenantStatus
-  defaultCurrency?: string
+  defaultCurrency?: $Enums.Currency
   defaultTimezone?: string
   defaultLocale?: string
   currentSubscriptionId?: string | null
@@ -8218,7 +8218,7 @@ export type TenantUncheckedCreateWithoutAllergiesInput = {
   updatedAt?: Date | string
   deletedAt?: Date | string | null
   queueSequence?: Prisma.QueueSequenceUncheckedCreateNestedManyWithoutTenantInput
-  subscriptions?: Prisma.SubscriptionUncheckedCreateNestedManyWithoutTenantInput
+  subscriptions?: Prisma.TenantSubscriptionUncheckedCreateNestedManyWithoutTenantInput
   settings?: Prisma.TenantSettingUncheckedCreateNestedManyWithoutTenantInput
   memberships?: Prisma.MembershipUncheckedCreateNestedManyWithoutTenantInput
   membershipInvites?: Prisma.MembershipInviteUncheckedCreateNestedManyWithoutTenantInput
@@ -8237,7 +8237,7 @@ export type TenantUncheckedCreateWithoutAllergiesInput = {
   encounters?: Prisma.EncounterUncheckedCreateNestedManyWithoutTenantInput
   admissions?: Prisma.AdmissionUncheckedCreateNestedManyWithoutTenantInput
   vitalSigns?: Prisma.VitalSignUncheckedCreateNestedManyWithoutTenantInput
-  diagnoses?: Prisma.DiagnosisUncheckedCreateNestedManyWithoutTenantInput
+  diagnoses?: Prisma.DiagnosesUncheckedCreateNestedManyWithoutTenantInput
   prescriptions?: Prisma.PrescriptionUncheckedCreateNestedManyWithoutTenantInput
   prescriptionItems?: Prisma.PrescriptionItemUncheckedCreateNestedManyWithoutTenantInput
   medications?: Prisma.MedicationUncheckedCreateNestedManyWithoutTenantInput
@@ -8286,15 +8286,15 @@ export type TenantUpdateWithoutAllergiesInput = {
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   website?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumTenantStatusFieldUpdateOperationsInput | $Enums.TenantStatus
-  defaultCurrency?: Prisma.StringFieldUpdateOperationsInput | string
+  defaultCurrency?: Prisma.EnumCurrencyFieldUpdateOperationsInput | $Enums.Currency
   defaultTimezone?: Prisma.StringFieldUpdateOperationsInput | string
   defaultLocale?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   queueSequence?: Prisma.QueueSequenceUpdateManyWithoutTenantNestedInput
-  currentSubscription?: Prisma.SubscriptionUpdateOneWithoutCurrentTenantNestedInput
-  subscriptions?: Prisma.SubscriptionUpdateManyWithoutTenantNestedInput
+  currentSubscription?: Prisma.TenantSubscriptionUpdateOneWithoutCurrentForTenantNestedInput
+  subscriptions?: Prisma.TenantSubscriptionUpdateManyWithoutTenantNestedInput
   settings?: Prisma.TenantSettingUpdateManyWithoutTenantNestedInput
   memberships?: Prisma.MembershipUpdateManyWithoutTenantNestedInput
   membershipInvites?: Prisma.MembershipInviteUpdateManyWithoutTenantNestedInput
@@ -8313,7 +8313,7 @@ export type TenantUpdateWithoutAllergiesInput = {
   encounters?: Prisma.EncounterUpdateManyWithoutTenantNestedInput
   admissions?: Prisma.AdmissionUpdateManyWithoutTenantNestedInput
   vitalSigns?: Prisma.VitalSignUpdateManyWithoutTenantNestedInput
-  diagnoses?: Prisma.DiagnosisUpdateManyWithoutTenantNestedInput
+  diagnoses?: Prisma.DiagnosesUpdateManyWithoutTenantNestedInput
   prescriptions?: Prisma.PrescriptionUpdateManyWithoutTenantNestedInput
   prescriptionItems?: Prisma.PrescriptionItemUpdateManyWithoutTenantNestedInput
   medications?: Prisma.MedicationUpdateManyWithoutTenantNestedInput
@@ -8346,7 +8346,7 @@ export type TenantUncheckedUpdateWithoutAllergiesInput = {
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   website?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumTenantStatusFieldUpdateOperationsInput | $Enums.TenantStatus
-  defaultCurrency?: Prisma.StringFieldUpdateOperationsInput | string
+  defaultCurrency?: Prisma.EnumCurrencyFieldUpdateOperationsInput | $Enums.Currency
   defaultTimezone?: Prisma.StringFieldUpdateOperationsInput | string
   defaultLocale?: Prisma.StringFieldUpdateOperationsInput | string
   currentSubscriptionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -8354,7 +8354,7 @@ export type TenantUncheckedUpdateWithoutAllergiesInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   queueSequence?: Prisma.QueueSequenceUncheckedUpdateManyWithoutTenantNestedInput
-  subscriptions?: Prisma.SubscriptionUncheckedUpdateManyWithoutTenantNestedInput
+  subscriptions?: Prisma.TenantSubscriptionUncheckedUpdateManyWithoutTenantNestedInput
   settings?: Prisma.TenantSettingUncheckedUpdateManyWithoutTenantNestedInput
   memberships?: Prisma.MembershipUncheckedUpdateManyWithoutTenantNestedInput
   membershipInvites?: Prisma.MembershipInviteUncheckedUpdateManyWithoutTenantNestedInput
@@ -8373,7 +8373,7 @@ export type TenantUncheckedUpdateWithoutAllergiesInput = {
   encounters?: Prisma.EncounterUncheckedUpdateManyWithoutTenantNestedInput
   admissions?: Prisma.AdmissionUncheckedUpdateManyWithoutTenantNestedInput
   vitalSigns?: Prisma.VitalSignUncheckedUpdateManyWithoutTenantNestedInput
-  diagnoses?: Prisma.DiagnosisUncheckedUpdateManyWithoutTenantNestedInput
+  diagnoses?: Prisma.DiagnosesUncheckedUpdateManyWithoutTenantNestedInput
   prescriptions?: Prisma.PrescriptionUncheckedUpdateManyWithoutTenantNestedInput
   prescriptionItems?: Prisma.PrescriptionItemUncheckedUpdateManyWithoutTenantNestedInput
   medications?: Prisma.MedicationUncheckedUpdateManyWithoutTenantNestedInput
@@ -8406,15 +8406,15 @@ export type TenantCreateWithoutEmergencyContactsInput = {
   phone?: string | null
   website?: string | null
   status?: $Enums.TenantStatus
-  defaultCurrency?: string
+  defaultCurrency?: $Enums.Currency
   defaultTimezone?: string
   defaultLocale?: string
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
   queueSequence?: Prisma.QueueSequenceCreateNestedManyWithoutTenantInput
-  currentSubscription?: Prisma.SubscriptionCreateNestedOneWithoutCurrentTenantInput
-  subscriptions?: Prisma.SubscriptionCreateNestedManyWithoutTenantInput
+  currentSubscription?: Prisma.TenantSubscriptionCreateNestedOneWithoutCurrentForTenantInput
+  subscriptions?: Prisma.TenantSubscriptionCreateNestedManyWithoutTenantInput
   settings?: Prisma.TenantSettingCreateNestedManyWithoutTenantInput
   memberships?: Prisma.MembershipCreateNestedManyWithoutTenantInput
   membershipInvites?: Prisma.MembershipInviteCreateNestedManyWithoutTenantInput
@@ -8433,7 +8433,7 @@ export type TenantCreateWithoutEmergencyContactsInput = {
   encounters?: Prisma.EncounterCreateNestedManyWithoutTenantInput
   admissions?: Prisma.AdmissionCreateNestedManyWithoutTenantInput
   vitalSigns?: Prisma.VitalSignCreateNestedManyWithoutTenantInput
-  diagnoses?: Prisma.DiagnosisCreateNestedManyWithoutTenantInput
+  diagnoses?: Prisma.DiagnosesCreateNestedManyWithoutTenantInput
   prescriptions?: Prisma.PrescriptionCreateNestedManyWithoutTenantInput
   prescriptionItems?: Prisma.PrescriptionItemCreateNestedManyWithoutTenantInput
   medications?: Prisma.MedicationCreateNestedManyWithoutTenantInput
@@ -8466,7 +8466,7 @@ export type TenantUncheckedCreateWithoutEmergencyContactsInput = {
   phone?: string | null
   website?: string | null
   status?: $Enums.TenantStatus
-  defaultCurrency?: string
+  defaultCurrency?: $Enums.Currency
   defaultTimezone?: string
   defaultLocale?: string
   currentSubscriptionId?: string | null
@@ -8474,7 +8474,7 @@ export type TenantUncheckedCreateWithoutEmergencyContactsInput = {
   updatedAt?: Date | string
   deletedAt?: Date | string | null
   queueSequence?: Prisma.QueueSequenceUncheckedCreateNestedManyWithoutTenantInput
-  subscriptions?: Prisma.SubscriptionUncheckedCreateNestedManyWithoutTenantInput
+  subscriptions?: Prisma.TenantSubscriptionUncheckedCreateNestedManyWithoutTenantInput
   settings?: Prisma.TenantSettingUncheckedCreateNestedManyWithoutTenantInput
   memberships?: Prisma.MembershipUncheckedCreateNestedManyWithoutTenantInput
   membershipInvites?: Prisma.MembershipInviteUncheckedCreateNestedManyWithoutTenantInput
@@ -8493,7 +8493,7 @@ export type TenantUncheckedCreateWithoutEmergencyContactsInput = {
   encounters?: Prisma.EncounterUncheckedCreateNestedManyWithoutTenantInput
   admissions?: Prisma.AdmissionUncheckedCreateNestedManyWithoutTenantInput
   vitalSigns?: Prisma.VitalSignUncheckedCreateNestedManyWithoutTenantInput
-  diagnoses?: Prisma.DiagnosisUncheckedCreateNestedManyWithoutTenantInput
+  diagnoses?: Prisma.DiagnosesUncheckedCreateNestedManyWithoutTenantInput
   prescriptions?: Prisma.PrescriptionUncheckedCreateNestedManyWithoutTenantInput
   prescriptionItems?: Prisma.PrescriptionItemUncheckedCreateNestedManyWithoutTenantInput
   medications?: Prisma.MedicationUncheckedCreateNestedManyWithoutTenantInput
@@ -8542,15 +8542,15 @@ export type TenantUpdateWithoutEmergencyContactsInput = {
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   website?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumTenantStatusFieldUpdateOperationsInput | $Enums.TenantStatus
-  defaultCurrency?: Prisma.StringFieldUpdateOperationsInput | string
+  defaultCurrency?: Prisma.EnumCurrencyFieldUpdateOperationsInput | $Enums.Currency
   defaultTimezone?: Prisma.StringFieldUpdateOperationsInput | string
   defaultLocale?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   queueSequence?: Prisma.QueueSequenceUpdateManyWithoutTenantNestedInput
-  currentSubscription?: Prisma.SubscriptionUpdateOneWithoutCurrentTenantNestedInput
-  subscriptions?: Prisma.SubscriptionUpdateManyWithoutTenantNestedInput
+  currentSubscription?: Prisma.TenantSubscriptionUpdateOneWithoutCurrentForTenantNestedInput
+  subscriptions?: Prisma.TenantSubscriptionUpdateManyWithoutTenantNestedInput
   settings?: Prisma.TenantSettingUpdateManyWithoutTenantNestedInput
   memberships?: Prisma.MembershipUpdateManyWithoutTenantNestedInput
   membershipInvites?: Prisma.MembershipInviteUpdateManyWithoutTenantNestedInput
@@ -8569,7 +8569,7 @@ export type TenantUpdateWithoutEmergencyContactsInput = {
   encounters?: Prisma.EncounterUpdateManyWithoutTenantNestedInput
   admissions?: Prisma.AdmissionUpdateManyWithoutTenantNestedInput
   vitalSigns?: Prisma.VitalSignUpdateManyWithoutTenantNestedInput
-  diagnoses?: Prisma.DiagnosisUpdateManyWithoutTenantNestedInput
+  diagnoses?: Prisma.DiagnosesUpdateManyWithoutTenantNestedInput
   prescriptions?: Prisma.PrescriptionUpdateManyWithoutTenantNestedInput
   prescriptionItems?: Prisma.PrescriptionItemUpdateManyWithoutTenantNestedInput
   medications?: Prisma.MedicationUpdateManyWithoutTenantNestedInput
@@ -8602,7 +8602,7 @@ export type TenantUncheckedUpdateWithoutEmergencyContactsInput = {
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   website?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumTenantStatusFieldUpdateOperationsInput | $Enums.TenantStatus
-  defaultCurrency?: Prisma.StringFieldUpdateOperationsInput | string
+  defaultCurrency?: Prisma.EnumCurrencyFieldUpdateOperationsInput | $Enums.Currency
   defaultTimezone?: Prisma.StringFieldUpdateOperationsInput | string
   defaultLocale?: Prisma.StringFieldUpdateOperationsInput | string
   currentSubscriptionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -8610,7 +8610,7 @@ export type TenantUncheckedUpdateWithoutEmergencyContactsInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   queueSequence?: Prisma.QueueSequenceUncheckedUpdateManyWithoutTenantNestedInput
-  subscriptions?: Prisma.SubscriptionUncheckedUpdateManyWithoutTenantNestedInput
+  subscriptions?: Prisma.TenantSubscriptionUncheckedUpdateManyWithoutTenantNestedInput
   settings?: Prisma.TenantSettingUncheckedUpdateManyWithoutTenantNestedInput
   memberships?: Prisma.MembershipUncheckedUpdateManyWithoutTenantNestedInput
   membershipInvites?: Prisma.MembershipInviteUncheckedUpdateManyWithoutTenantNestedInput
@@ -8629,7 +8629,7 @@ export type TenantUncheckedUpdateWithoutEmergencyContactsInput = {
   encounters?: Prisma.EncounterUncheckedUpdateManyWithoutTenantNestedInput
   admissions?: Prisma.AdmissionUncheckedUpdateManyWithoutTenantNestedInput
   vitalSigns?: Prisma.VitalSignUncheckedUpdateManyWithoutTenantNestedInput
-  diagnoses?: Prisma.DiagnosisUncheckedUpdateManyWithoutTenantNestedInput
+  diagnoses?: Prisma.DiagnosesUncheckedUpdateManyWithoutTenantNestedInput
   prescriptions?: Prisma.PrescriptionUncheckedUpdateManyWithoutTenantNestedInput
   prescriptionItems?: Prisma.PrescriptionItemUncheckedUpdateManyWithoutTenantNestedInput
   medications?: Prisma.MedicationUncheckedUpdateManyWithoutTenantNestedInput
@@ -8662,15 +8662,15 @@ export type TenantCreateWithoutInsurancePoliciesInput = {
   phone?: string | null
   website?: string | null
   status?: $Enums.TenantStatus
-  defaultCurrency?: string
+  defaultCurrency?: $Enums.Currency
   defaultTimezone?: string
   defaultLocale?: string
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
   queueSequence?: Prisma.QueueSequenceCreateNestedManyWithoutTenantInput
-  currentSubscription?: Prisma.SubscriptionCreateNestedOneWithoutCurrentTenantInput
-  subscriptions?: Prisma.SubscriptionCreateNestedManyWithoutTenantInput
+  currentSubscription?: Prisma.TenantSubscriptionCreateNestedOneWithoutCurrentForTenantInput
+  subscriptions?: Prisma.TenantSubscriptionCreateNestedManyWithoutTenantInput
   settings?: Prisma.TenantSettingCreateNestedManyWithoutTenantInput
   memberships?: Prisma.MembershipCreateNestedManyWithoutTenantInput
   membershipInvites?: Prisma.MembershipInviteCreateNestedManyWithoutTenantInput
@@ -8689,7 +8689,7 @@ export type TenantCreateWithoutInsurancePoliciesInput = {
   encounters?: Prisma.EncounterCreateNestedManyWithoutTenantInput
   admissions?: Prisma.AdmissionCreateNestedManyWithoutTenantInput
   vitalSigns?: Prisma.VitalSignCreateNestedManyWithoutTenantInput
-  diagnoses?: Prisma.DiagnosisCreateNestedManyWithoutTenantInput
+  diagnoses?: Prisma.DiagnosesCreateNestedManyWithoutTenantInput
   prescriptions?: Prisma.PrescriptionCreateNestedManyWithoutTenantInput
   prescriptionItems?: Prisma.PrescriptionItemCreateNestedManyWithoutTenantInput
   medications?: Prisma.MedicationCreateNestedManyWithoutTenantInput
@@ -8722,7 +8722,7 @@ export type TenantUncheckedCreateWithoutInsurancePoliciesInput = {
   phone?: string | null
   website?: string | null
   status?: $Enums.TenantStatus
-  defaultCurrency?: string
+  defaultCurrency?: $Enums.Currency
   defaultTimezone?: string
   defaultLocale?: string
   currentSubscriptionId?: string | null
@@ -8730,7 +8730,7 @@ export type TenantUncheckedCreateWithoutInsurancePoliciesInput = {
   updatedAt?: Date | string
   deletedAt?: Date | string | null
   queueSequence?: Prisma.QueueSequenceUncheckedCreateNestedManyWithoutTenantInput
-  subscriptions?: Prisma.SubscriptionUncheckedCreateNestedManyWithoutTenantInput
+  subscriptions?: Prisma.TenantSubscriptionUncheckedCreateNestedManyWithoutTenantInput
   settings?: Prisma.TenantSettingUncheckedCreateNestedManyWithoutTenantInput
   memberships?: Prisma.MembershipUncheckedCreateNestedManyWithoutTenantInput
   membershipInvites?: Prisma.MembershipInviteUncheckedCreateNestedManyWithoutTenantInput
@@ -8749,7 +8749,7 @@ export type TenantUncheckedCreateWithoutInsurancePoliciesInput = {
   encounters?: Prisma.EncounterUncheckedCreateNestedManyWithoutTenantInput
   admissions?: Prisma.AdmissionUncheckedCreateNestedManyWithoutTenantInput
   vitalSigns?: Prisma.VitalSignUncheckedCreateNestedManyWithoutTenantInput
-  diagnoses?: Prisma.DiagnosisUncheckedCreateNestedManyWithoutTenantInput
+  diagnoses?: Prisma.DiagnosesUncheckedCreateNestedManyWithoutTenantInput
   prescriptions?: Prisma.PrescriptionUncheckedCreateNestedManyWithoutTenantInput
   prescriptionItems?: Prisma.PrescriptionItemUncheckedCreateNestedManyWithoutTenantInput
   medications?: Prisma.MedicationUncheckedCreateNestedManyWithoutTenantInput
@@ -8798,15 +8798,15 @@ export type TenantUpdateWithoutInsurancePoliciesInput = {
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   website?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumTenantStatusFieldUpdateOperationsInput | $Enums.TenantStatus
-  defaultCurrency?: Prisma.StringFieldUpdateOperationsInput | string
+  defaultCurrency?: Prisma.EnumCurrencyFieldUpdateOperationsInput | $Enums.Currency
   defaultTimezone?: Prisma.StringFieldUpdateOperationsInput | string
   defaultLocale?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   queueSequence?: Prisma.QueueSequenceUpdateManyWithoutTenantNestedInput
-  currentSubscription?: Prisma.SubscriptionUpdateOneWithoutCurrentTenantNestedInput
-  subscriptions?: Prisma.SubscriptionUpdateManyWithoutTenantNestedInput
+  currentSubscription?: Prisma.TenantSubscriptionUpdateOneWithoutCurrentForTenantNestedInput
+  subscriptions?: Prisma.TenantSubscriptionUpdateManyWithoutTenantNestedInput
   settings?: Prisma.TenantSettingUpdateManyWithoutTenantNestedInput
   memberships?: Prisma.MembershipUpdateManyWithoutTenantNestedInput
   membershipInvites?: Prisma.MembershipInviteUpdateManyWithoutTenantNestedInput
@@ -8825,7 +8825,7 @@ export type TenantUpdateWithoutInsurancePoliciesInput = {
   encounters?: Prisma.EncounterUpdateManyWithoutTenantNestedInput
   admissions?: Prisma.AdmissionUpdateManyWithoutTenantNestedInput
   vitalSigns?: Prisma.VitalSignUpdateManyWithoutTenantNestedInput
-  diagnoses?: Prisma.DiagnosisUpdateManyWithoutTenantNestedInput
+  diagnoses?: Prisma.DiagnosesUpdateManyWithoutTenantNestedInput
   prescriptions?: Prisma.PrescriptionUpdateManyWithoutTenantNestedInput
   prescriptionItems?: Prisma.PrescriptionItemUpdateManyWithoutTenantNestedInput
   medications?: Prisma.MedicationUpdateManyWithoutTenantNestedInput
@@ -8858,7 +8858,7 @@ export type TenantUncheckedUpdateWithoutInsurancePoliciesInput = {
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   website?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumTenantStatusFieldUpdateOperationsInput | $Enums.TenantStatus
-  defaultCurrency?: Prisma.StringFieldUpdateOperationsInput | string
+  defaultCurrency?: Prisma.EnumCurrencyFieldUpdateOperationsInput | $Enums.Currency
   defaultTimezone?: Prisma.StringFieldUpdateOperationsInput | string
   defaultLocale?: Prisma.StringFieldUpdateOperationsInput | string
   currentSubscriptionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -8866,7 +8866,7 @@ export type TenantUncheckedUpdateWithoutInsurancePoliciesInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   queueSequence?: Prisma.QueueSequenceUncheckedUpdateManyWithoutTenantNestedInput
-  subscriptions?: Prisma.SubscriptionUncheckedUpdateManyWithoutTenantNestedInput
+  subscriptions?: Prisma.TenantSubscriptionUncheckedUpdateManyWithoutTenantNestedInput
   settings?: Prisma.TenantSettingUncheckedUpdateManyWithoutTenantNestedInput
   memberships?: Prisma.MembershipUncheckedUpdateManyWithoutTenantNestedInput
   membershipInvites?: Prisma.MembershipInviteUncheckedUpdateManyWithoutTenantNestedInput
@@ -8885,7 +8885,7 @@ export type TenantUncheckedUpdateWithoutInsurancePoliciesInput = {
   encounters?: Prisma.EncounterUncheckedUpdateManyWithoutTenantNestedInput
   admissions?: Prisma.AdmissionUncheckedUpdateManyWithoutTenantNestedInput
   vitalSigns?: Prisma.VitalSignUncheckedUpdateManyWithoutTenantNestedInput
-  diagnoses?: Prisma.DiagnosisUncheckedUpdateManyWithoutTenantNestedInput
+  diagnoses?: Prisma.DiagnosesUncheckedUpdateManyWithoutTenantNestedInput
   prescriptions?: Prisma.PrescriptionUncheckedUpdateManyWithoutTenantNestedInput
   prescriptionItems?: Prisma.PrescriptionItemUncheckedUpdateManyWithoutTenantNestedInput
   medications?: Prisma.MedicationUncheckedUpdateManyWithoutTenantNestedInput
@@ -8918,15 +8918,15 @@ export type TenantCreateWithoutPatientsInput = {
   phone?: string | null
   website?: string | null
   status?: $Enums.TenantStatus
-  defaultCurrency?: string
+  defaultCurrency?: $Enums.Currency
   defaultTimezone?: string
   defaultLocale?: string
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
   queueSequence?: Prisma.QueueSequenceCreateNestedManyWithoutTenantInput
-  currentSubscription?: Prisma.SubscriptionCreateNestedOneWithoutCurrentTenantInput
-  subscriptions?: Prisma.SubscriptionCreateNestedManyWithoutTenantInput
+  currentSubscription?: Prisma.TenantSubscriptionCreateNestedOneWithoutCurrentForTenantInput
+  subscriptions?: Prisma.TenantSubscriptionCreateNestedManyWithoutTenantInput
   settings?: Prisma.TenantSettingCreateNestedManyWithoutTenantInput
   memberships?: Prisma.MembershipCreateNestedManyWithoutTenantInput
   membershipInvites?: Prisma.MembershipInviteCreateNestedManyWithoutTenantInput
@@ -8945,7 +8945,7 @@ export type TenantCreateWithoutPatientsInput = {
   encounters?: Prisma.EncounterCreateNestedManyWithoutTenantInput
   admissions?: Prisma.AdmissionCreateNestedManyWithoutTenantInput
   vitalSigns?: Prisma.VitalSignCreateNestedManyWithoutTenantInput
-  diagnoses?: Prisma.DiagnosisCreateNestedManyWithoutTenantInput
+  diagnoses?: Prisma.DiagnosesCreateNestedManyWithoutTenantInput
   prescriptions?: Prisma.PrescriptionCreateNestedManyWithoutTenantInput
   prescriptionItems?: Prisma.PrescriptionItemCreateNestedManyWithoutTenantInput
   medications?: Prisma.MedicationCreateNestedManyWithoutTenantInput
@@ -8978,7 +8978,7 @@ export type TenantUncheckedCreateWithoutPatientsInput = {
   phone?: string | null
   website?: string | null
   status?: $Enums.TenantStatus
-  defaultCurrency?: string
+  defaultCurrency?: $Enums.Currency
   defaultTimezone?: string
   defaultLocale?: string
   currentSubscriptionId?: string | null
@@ -8986,7 +8986,7 @@ export type TenantUncheckedCreateWithoutPatientsInput = {
   updatedAt?: Date | string
   deletedAt?: Date | string | null
   queueSequence?: Prisma.QueueSequenceUncheckedCreateNestedManyWithoutTenantInput
-  subscriptions?: Prisma.SubscriptionUncheckedCreateNestedManyWithoutTenantInput
+  subscriptions?: Prisma.TenantSubscriptionUncheckedCreateNestedManyWithoutTenantInput
   settings?: Prisma.TenantSettingUncheckedCreateNestedManyWithoutTenantInput
   memberships?: Prisma.MembershipUncheckedCreateNestedManyWithoutTenantInput
   membershipInvites?: Prisma.MembershipInviteUncheckedCreateNestedManyWithoutTenantInput
@@ -9005,7 +9005,7 @@ export type TenantUncheckedCreateWithoutPatientsInput = {
   encounters?: Prisma.EncounterUncheckedCreateNestedManyWithoutTenantInput
   admissions?: Prisma.AdmissionUncheckedCreateNestedManyWithoutTenantInput
   vitalSigns?: Prisma.VitalSignUncheckedCreateNestedManyWithoutTenantInput
-  diagnoses?: Prisma.DiagnosisUncheckedCreateNestedManyWithoutTenantInput
+  diagnoses?: Prisma.DiagnosesUncheckedCreateNestedManyWithoutTenantInput
   prescriptions?: Prisma.PrescriptionUncheckedCreateNestedManyWithoutTenantInput
   prescriptionItems?: Prisma.PrescriptionItemUncheckedCreateNestedManyWithoutTenantInput
   medications?: Prisma.MedicationUncheckedCreateNestedManyWithoutTenantInput
@@ -9054,15 +9054,15 @@ export type TenantUpdateWithoutPatientsInput = {
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   website?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumTenantStatusFieldUpdateOperationsInput | $Enums.TenantStatus
-  defaultCurrency?: Prisma.StringFieldUpdateOperationsInput | string
+  defaultCurrency?: Prisma.EnumCurrencyFieldUpdateOperationsInput | $Enums.Currency
   defaultTimezone?: Prisma.StringFieldUpdateOperationsInput | string
   defaultLocale?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   queueSequence?: Prisma.QueueSequenceUpdateManyWithoutTenantNestedInput
-  currentSubscription?: Prisma.SubscriptionUpdateOneWithoutCurrentTenantNestedInput
-  subscriptions?: Prisma.SubscriptionUpdateManyWithoutTenantNestedInput
+  currentSubscription?: Prisma.TenantSubscriptionUpdateOneWithoutCurrentForTenantNestedInput
+  subscriptions?: Prisma.TenantSubscriptionUpdateManyWithoutTenantNestedInput
   settings?: Prisma.TenantSettingUpdateManyWithoutTenantNestedInput
   memberships?: Prisma.MembershipUpdateManyWithoutTenantNestedInput
   membershipInvites?: Prisma.MembershipInviteUpdateManyWithoutTenantNestedInput
@@ -9081,7 +9081,7 @@ export type TenantUpdateWithoutPatientsInput = {
   encounters?: Prisma.EncounterUpdateManyWithoutTenantNestedInput
   admissions?: Prisma.AdmissionUpdateManyWithoutTenantNestedInput
   vitalSigns?: Prisma.VitalSignUpdateManyWithoutTenantNestedInput
-  diagnoses?: Prisma.DiagnosisUpdateManyWithoutTenantNestedInput
+  diagnoses?: Prisma.DiagnosesUpdateManyWithoutTenantNestedInput
   prescriptions?: Prisma.PrescriptionUpdateManyWithoutTenantNestedInput
   prescriptionItems?: Prisma.PrescriptionItemUpdateManyWithoutTenantNestedInput
   medications?: Prisma.MedicationUpdateManyWithoutTenantNestedInput
@@ -9114,7 +9114,7 @@ export type TenantUncheckedUpdateWithoutPatientsInput = {
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   website?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumTenantStatusFieldUpdateOperationsInput | $Enums.TenantStatus
-  defaultCurrency?: Prisma.StringFieldUpdateOperationsInput | string
+  defaultCurrency?: Prisma.EnumCurrencyFieldUpdateOperationsInput | $Enums.Currency
   defaultTimezone?: Prisma.StringFieldUpdateOperationsInput | string
   defaultLocale?: Prisma.StringFieldUpdateOperationsInput | string
   currentSubscriptionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -9122,7 +9122,7 @@ export type TenantUncheckedUpdateWithoutPatientsInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   queueSequence?: Prisma.QueueSequenceUncheckedUpdateManyWithoutTenantNestedInput
-  subscriptions?: Prisma.SubscriptionUncheckedUpdateManyWithoutTenantNestedInput
+  subscriptions?: Prisma.TenantSubscriptionUncheckedUpdateManyWithoutTenantNestedInput
   settings?: Prisma.TenantSettingUncheckedUpdateManyWithoutTenantNestedInput
   memberships?: Prisma.MembershipUncheckedUpdateManyWithoutTenantNestedInput
   membershipInvites?: Prisma.MembershipInviteUncheckedUpdateManyWithoutTenantNestedInput
@@ -9141,7 +9141,7 @@ export type TenantUncheckedUpdateWithoutPatientsInput = {
   encounters?: Prisma.EncounterUncheckedUpdateManyWithoutTenantNestedInput
   admissions?: Prisma.AdmissionUncheckedUpdateManyWithoutTenantNestedInput
   vitalSigns?: Prisma.VitalSignUncheckedUpdateManyWithoutTenantNestedInput
-  diagnoses?: Prisma.DiagnosisUncheckedUpdateManyWithoutTenantNestedInput
+  diagnoses?: Prisma.DiagnosesUncheckedUpdateManyWithoutTenantNestedInput
   prescriptions?: Prisma.PrescriptionUncheckedUpdateManyWithoutTenantNestedInput
   prescriptionItems?: Prisma.PrescriptionItemUncheckedUpdateManyWithoutTenantNestedInput
   medications?: Prisma.MedicationUncheckedUpdateManyWithoutTenantNestedInput
@@ -9174,15 +9174,15 @@ export type TenantCreateWithoutDispenseRecordsInput = {
   phone?: string | null
   website?: string | null
   status?: $Enums.TenantStatus
-  defaultCurrency?: string
+  defaultCurrency?: $Enums.Currency
   defaultTimezone?: string
   defaultLocale?: string
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
   queueSequence?: Prisma.QueueSequenceCreateNestedManyWithoutTenantInput
-  currentSubscription?: Prisma.SubscriptionCreateNestedOneWithoutCurrentTenantInput
-  subscriptions?: Prisma.SubscriptionCreateNestedManyWithoutTenantInput
+  currentSubscription?: Prisma.TenantSubscriptionCreateNestedOneWithoutCurrentForTenantInput
+  subscriptions?: Prisma.TenantSubscriptionCreateNestedManyWithoutTenantInput
   settings?: Prisma.TenantSettingCreateNestedManyWithoutTenantInput
   memberships?: Prisma.MembershipCreateNestedManyWithoutTenantInput
   membershipInvites?: Prisma.MembershipInviteCreateNestedManyWithoutTenantInput
@@ -9202,7 +9202,7 @@ export type TenantCreateWithoutDispenseRecordsInput = {
   encounters?: Prisma.EncounterCreateNestedManyWithoutTenantInput
   admissions?: Prisma.AdmissionCreateNestedManyWithoutTenantInput
   vitalSigns?: Prisma.VitalSignCreateNestedManyWithoutTenantInput
-  diagnoses?: Prisma.DiagnosisCreateNestedManyWithoutTenantInput
+  diagnoses?: Prisma.DiagnosesCreateNestedManyWithoutTenantInput
   prescriptions?: Prisma.PrescriptionCreateNestedManyWithoutTenantInput
   prescriptionItems?: Prisma.PrescriptionItemCreateNestedManyWithoutTenantInput
   medications?: Prisma.MedicationCreateNestedManyWithoutTenantInput
@@ -9234,7 +9234,7 @@ export type TenantUncheckedCreateWithoutDispenseRecordsInput = {
   phone?: string | null
   website?: string | null
   status?: $Enums.TenantStatus
-  defaultCurrency?: string
+  defaultCurrency?: $Enums.Currency
   defaultTimezone?: string
   defaultLocale?: string
   currentSubscriptionId?: string | null
@@ -9242,7 +9242,7 @@ export type TenantUncheckedCreateWithoutDispenseRecordsInput = {
   updatedAt?: Date | string
   deletedAt?: Date | string | null
   queueSequence?: Prisma.QueueSequenceUncheckedCreateNestedManyWithoutTenantInput
-  subscriptions?: Prisma.SubscriptionUncheckedCreateNestedManyWithoutTenantInput
+  subscriptions?: Prisma.TenantSubscriptionUncheckedCreateNestedManyWithoutTenantInput
   settings?: Prisma.TenantSettingUncheckedCreateNestedManyWithoutTenantInput
   memberships?: Prisma.MembershipUncheckedCreateNestedManyWithoutTenantInput
   membershipInvites?: Prisma.MembershipInviteUncheckedCreateNestedManyWithoutTenantInput
@@ -9262,7 +9262,7 @@ export type TenantUncheckedCreateWithoutDispenseRecordsInput = {
   encounters?: Prisma.EncounterUncheckedCreateNestedManyWithoutTenantInput
   admissions?: Prisma.AdmissionUncheckedCreateNestedManyWithoutTenantInput
   vitalSigns?: Prisma.VitalSignUncheckedCreateNestedManyWithoutTenantInput
-  diagnoses?: Prisma.DiagnosisUncheckedCreateNestedManyWithoutTenantInput
+  diagnoses?: Prisma.DiagnosesUncheckedCreateNestedManyWithoutTenantInput
   prescriptions?: Prisma.PrescriptionUncheckedCreateNestedManyWithoutTenantInput
   prescriptionItems?: Prisma.PrescriptionItemUncheckedCreateNestedManyWithoutTenantInput
   medications?: Prisma.MedicationUncheckedCreateNestedManyWithoutTenantInput
@@ -9310,15 +9310,15 @@ export type TenantUpdateWithoutDispenseRecordsInput = {
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   website?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumTenantStatusFieldUpdateOperationsInput | $Enums.TenantStatus
-  defaultCurrency?: Prisma.StringFieldUpdateOperationsInput | string
+  defaultCurrency?: Prisma.EnumCurrencyFieldUpdateOperationsInput | $Enums.Currency
   defaultTimezone?: Prisma.StringFieldUpdateOperationsInput | string
   defaultLocale?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   queueSequence?: Prisma.QueueSequenceUpdateManyWithoutTenantNestedInput
-  currentSubscription?: Prisma.SubscriptionUpdateOneWithoutCurrentTenantNestedInput
-  subscriptions?: Prisma.SubscriptionUpdateManyWithoutTenantNestedInput
+  currentSubscription?: Prisma.TenantSubscriptionUpdateOneWithoutCurrentForTenantNestedInput
+  subscriptions?: Prisma.TenantSubscriptionUpdateManyWithoutTenantNestedInput
   settings?: Prisma.TenantSettingUpdateManyWithoutTenantNestedInput
   memberships?: Prisma.MembershipUpdateManyWithoutTenantNestedInput
   membershipInvites?: Prisma.MembershipInviteUpdateManyWithoutTenantNestedInput
@@ -9338,7 +9338,7 @@ export type TenantUpdateWithoutDispenseRecordsInput = {
   encounters?: Prisma.EncounterUpdateManyWithoutTenantNestedInput
   admissions?: Prisma.AdmissionUpdateManyWithoutTenantNestedInput
   vitalSigns?: Prisma.VitalSignUpdateManyWithoutTenantNestedInput
-  diagnoses?: Prisma.DiagnosisUpdateManyWithoutTenantNestedInput
+  diagnoses?: Prisma.DiagnosesUpdateManyWithoutTenantNestedInput
   prescriptions?: Prisma.PrescriptionUpdateManyWithoutTenantNestedInput
   prescriptionItems?: Prisma.PrescriptionItemUpdateManyWithoutTenantNestedInput
   medications?: Prisma.MedicationUpdateManyWithoutTenantNestedInput
@@ -9370,7 +9370,7 @@ export type TenantUncheckedUpdateWithoutDispenseRecordsInput = {
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   website?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumTenantStatusFieldUpdateOperationsInput | $Enums.TenantStatus
-  defaultCurrency?: Prisma.StringFieldUpdateOperationsInput | string
+  defaultCurrency?: Prisma.EnumCurrencyFieldUpdateOperationsInput | $Enums.Currency
   defaultTimezone?: Prisma.StringFieldUpdateOperationsInput | string
   defaultLocale?: Prisma.StringFieldUpdateOperationsInput | string
   currentSubscriptionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -9378,7 +9378,7 @@ export type TenantUncheckedUpdateWithoutDispenseRecordsInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   queueSequence?: Prisma.QueueSequenceUncheckedUpdateManyWithoutTenantNestedInput
-  subscriptions?: Prisma.SubscriptionUncheckedUpdateManyWithoutTenantNestedInput
+  subscriptions?: Prisma.TenantSubscriptionUncheckedUpdateManyWithoutTenantNestedInput
   settings?: Prisma.TenantSettingUncheckedUpdateManyWithoutTenantNestedInput
   memberships?: Prisma.MembershipUncheckedUpdateManyWithoutTenantNestedInput
   membershipInvites?: Prisma.MembershipInviteUncheckedUpdateManyWithoutTenantNestedInput
@@ -9398,7 +9398,7 @@ export type TenantUncheckedUpdateWithoutDispenseRecordsInput = {
   encounters?: Prisma.EncounterUncheckedUpdateManyWithoutTenantNestedInput
   admissions?: Prisma.AdmissionUncheckedUpdateManyWithoutTenantNestedInput
   vitalSigns?: Prisma.VitalSignUncheckedUpdateManyWithoutTenantNestedInput
-  diagnoses?: Prisma.DiagnosisUncheckedUpdateManyWithoutTenantNestedInput
+  diagnoses?: Prisma.DiagnosesUncheckedUpdateManyWithoutTenantNestedInput
   prescriptions?: Prisma.PrescriptionUncheckedUpdateManyWithoutTenantNestedInput
   prescriptionItems?: Prisma.PrescriptionItemUncheckedUpdateManyWithoutTenantNestedInput
   medications?: Prisma.MedicationUncheckedUpdateManyWithoutTenantNestedInput
@@ -9430,15 +9430,15 @@ export type TenantCreateWithoutDispenseItemsInput = {
   phone?: string | null
   website?: string | null
   status?: $Enums.TenantStatus
-  defaultCurrency?: string
+  defaultCurrency?: $Enums.Currency
   defaultTimezone?: string
   defaultLocale?: string
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
   queueSequence?: Prisma.QueueSequenceCreateNestedManyWithoutTenantInput
-  currentSubscription?: Prisma.SubscriptionCreateNestedOneWithoutCurrentTenantInput
-  subscriptions?: Prisma.SubscriptionCreateNestedManyWithoutTenantInput
+  currentSubscription?: Prisma.TenantSubscriptionCreateNestedOneWithoutCurrentForTenantInput
+  subscriptions?: Prisma.TenantSubscriptionCreateNestedManyWithoutTenantInput
   settings?: Prisma.TenantSettingCreateNestedManyWithoutTenantInput
   memberships?: Prisma.MembershipCreateNestedManyWithoutTenantInput
   membershipInvites?: Prisma.MembershipInviteCreateNestedManyWithoutTenantInput
@@ -9458,7 +9458,7 @@ export type TenantCreateWithoutDispenseItemsInput = {
   encounters?: Prisma.EncounterCreateNestedManyWithoutTenantInput
   admissions?: Prisma.AdmissionCreateNestedManyWithoutTenantInput
   vitalSigns?: Prisma.VitalSignCreateNestedManyWithoutTenantInput
-  diagnoses?: Prisma.DiagnosisCreateNestedManyWithoutTenantInput
+  diagnoses?: Prisma.DiagnosesCreateNestedManyWithoutTenantInput
   prescriptions?: Prisma.PrescriptionCreateNestedManyWithoutTenantInput
   prescriptionItems?: Prisma.PrescriptionItemCreateNestedManyWithoutTenantInput
   medications?: Prisma.MedicationCreateNestedManyWithoutTenantInput
@@ -9490,7 +9490,7 @@ export type TenantUncheckedCreateWithoutDispenseItemsInput = {
   phone?: string | null
   website?: string | null
   status?: $Enums.TenantStatus
-  defaultCurrency?: string
+  defaultCurrency?: $Enums.Currency
   defaultTimezone?: string
   defaultLocale?: string
   currentSubscriptionId?: string | null
@@ -9498,7 +9498,7 @@ export type TenantUncheckedCreateWithoutDispenseItemsInput = {
   updatedAt?: Date | string
   deletedAt?: Date | string | null
   queueSequence?: Prisma.QueueSequenceUncheckedCreateNestedManyWithoutTenantInput
-  subscriptions?: Prisma.SubscriptionUncheckedCreateNestedManyWithoutTenantInput
+  subscriptions?: Prisma.TenantSubscriptionUncheckedCreateNestedManyWithoutTenantInput
   settings?: Prisma.TenantSettingUncheckedCreateNestedManyWithoutTenantInput
   memberships?: Prisma.MembershipUncheckedCreateNestedManyWithoutTenantInput
   membershipInvites?: Prisma.MembershipInviteUncheckedCreateNestedManyWithoutTenantInput
@@ -9518,7 +9518,7 @@ export type TenantUncheckedCreateWithoutDispenseItemsInput = {
   encounters?: Prisma.EncounterUncheckedCreateNestedManyWithoutTenantInput
   admissions?: Prisma.AdmissionUncheckedCreateNestedManyWithoutTenantInput
   vitalSigns?: Prisma.VitalSignUncheckedCreateNestedManyWithoutTenantInput
-  diagnoses?: Prisma.DiagnosisUncheckedCreateNestedManyWithoutTenantInput
+  diagnoses?: Prisma.DiagnosesUncheckedCreateNestedManyWithoutTenantInput
   prescriptions?: Prisma.PrescriptionUncheckedCreateNestedManyWithoutTenantInput
   prescriptionItems?: Prisma.PrescriptionItemUncheckedCreateNestedManyWithoutTenantInput
   medications?: Prisma.MedicationUncheckedCreateNestedManyWithoutTenantInput
@@ -9566,15 +9566,15 @@ export type TenantUpdateWithoutDispenseItemsInput = {
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   website?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumTenantStatusFieldUpdateOperationsInput | $Enums.TenantStatus
-  defaultCurrency?: Prisma.StringFieldUpdateOperationsInput | string
+  defaultCurrency?: Prisma.EnumCurrencyFieldUpdateOperationsInput | $Enums.Currency
   defaultTimezone?: Prisma.StringFieldUpdateOperationsInput | string
   defaultLocale?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   queueSequence?: Prisma.QueueSequenceUpdateManyWithoutTenantNestedInput
-  currentSubscription?: Prisma.SubscriptionUpdateOneWithoutCurrentTenantNestedInput
-  subscriptions?: Prisma.SubscriptionUpdateManyWithoutTenantNestedInput
+  currentSubscription?: Prisma.TenantSubscriptionUpdateOneWithoutCurrentForTenantNestedInput
+  subscriptions?: Prisma.TenantSubscriptionUpdateManyWithoutTenantNestedInput
   settings?: Prisma.TenantSettingUpdateManyWithoutTenantNestedInput
   memberships?: Prisma.MembershipUpdateManyWithoutTenantNestedInput
   membershipInvites?: Prisma.MembershipInviteUpdateManyWithoutTenantNestedInput
@@ -9594,7 +9594,7 @@ export type TenantUpdateWithoutDispenseItemsInput = {
   encounters?: Prisma.EncounterUpdateManyWithoutTenantNestedInput
   admissions?: Prisma.AdmissionUpdateManyWithoutTenantNestedInput
   vitalSigns?: Prisma.VitalSignUpdateManyWithoutTenantNestedInput
-  diagnoses?: Prisma.DiagnosisUpdateManyWithoutTenantNestedInput
+  diagnoses?: Prisma.DiagnosesUpdateManyWithoutTenantNestedInput
   prescriptions?: Prisma.PrescriptionUpdateManyWithoutTenantNestedInput
   prescriptionItems?: Prisma.PrescriptionItemUpdateManyWithoutTenantNestedInput
   medications?: Prisma.MedicationUpdateManyWithoutTenantNestedInput
@@ -9626,7 +9626,7 @@ export type TenantUncheckedUpdateWithoutDispenseItemsInput = {
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   website?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumTenantStatusFieldUpdateOperationsInput | $Enums.TenantStatus
-  defaultCurrency?: Prisma.StringFieldUpdateOperationsInput | string
+  defaultCurrency?: Prisma.EnumCurrencyFieldUpdateOperationsInput | $Enums.Currency
   defaultTimezone?: Prisma.StringFieldUpdateOperationsInput | string
   defaultLocale?: Prisma.StringFieldUpdateOperationsInput | string
   currentSubscriptionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -9634,7 +9634,7 @@ export type TenantUncheckedUpdateWithoutDispenseItemsInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   queueSequence?: Prisma.QueueSequenceUncheckedUpdateManyWithoutTenantNestedInput
-  subscriptions?: Prisma.SubscriptionUncheckedUpdateManyWithoutTenantNestedInput
+  subscriptions?: Prisma.TenantSubscriptionUncheckedUpdateManyWithoutTenantNestedInput
   settings?: Prisma.TenantSettingUncheckedUpdateManyWithoutTenantNestedInput
   memberships?: Prisma.MembershipUncheckedUpdateManyWithoutTenantNestedInput
   membershipInvites?: Prisma.MembershipInviteUncheckedUpdateManyWithoutTenantNestedInput
@@ -9654,7 +9654,7 @@ export type TenantUncheckedUpdateWithoutDispenseItemsInput = {
   encounters?: Prisma.EncounterUncheckedUpdateManyWithoutTenantNestedInput
   admissions?: Prisma.AdmissionUncheckedUpdateManyWithoutTenantNestedInput
   vitalSigns?: Prisma.VitalSignUncheckedUpdateManyWithoutTenantNestedInput
-  diagnoses?: Prisma.DiagnosisUncheckedUpdateManyWithoutTenantNestedInput
+  diagnoses?: Prisma.DiagnosesUncheckedUpdateManyWithoutTenantNestedInput
   prescriptions?: Prisma.PrescriptionUncheckedUpdateManyWithoutTenantNestedInput
   prescriptionItems?: Prisma.PrescriptionItemUncheckedUpdateManyWithoutTenantNestedInput
   medications?: Prisma.MedicationUncheckedUpdateManyWithoutTenantNestedInput
@@ -9686,15 +9686,15 @@ export type TenantCreateWithoutMedicationsInput = {
   phone?: string | null
   website?: string | null
   status?: $Enums.TenantStatus
-  defaultCurrency?: string
+  defaultCurrency?: $Enums.Currency
   defaultTimezone?: string
   defaultLocale?: string
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
   queueSequence?: Prisma.QueueSequenceCreateNestedManyWithoutTenantInput
-  currentSubscription?: Prisma.SubscriptionCreateNestedOneWithoutCurrentTenantInput
-  subscriptions?: Prisma.SubscriptionCreateNestedManyWithoutTenantInput
+  currentSubscription?: Prisma.TenantSubscriptionCreateNestedOneWithoutCurrentForTenantInput
+  subscriptions?: Prisma.TenantSubscriptionCreateNestedManyWithoutTenantInput
   settings?: Prisma.TenantSettingCreateNestedManyWithoutTenantInput
   memberships?: Prisma.MembershipCreateNestedManyWithoutTenantInput
   membershipInvites?: Prisma.MembershipInviteCreateNestedManyWithoutTenantInput
@@ -9714,7 +9714,7 @@ export type TenantCreateWithoutMedicationsInput = {
   encounters?: Prisma.EncounterCreateNestedManyWithoutTenantInput
   admissions?: Prisma.AdmissionCreateNestedManyWithoutTenantInput
   vitalSigns?: Prisma.VitalSignCreateNestedManyWithoutTenantInput
-  diagnoses?: Prisma.DiagnosisCreateNestedManyWithoutTenantInput
+  diagnoses?: Prisma.DiagnosesCreateNestedManyWithoutTenantInput
   prescriptions?: Prisma.PrescriptionCreateNestedManyWithoutTenantInput
   prescriptionItems?: Prisma.PrescriptionItemCreateNestedManyWithoutTenantInput
   dispenseRecords?: Prisma.DispenseRecordCreateNestedManyWithoutTenantInput
@@ -9746,7 +9746,7 @@ export type TenantUncheckedCreateWithoutMedicationsInput = {
   phone?: string | null
   website?: string | null
   status?: $Enums.TenantStatus
-  defaultCurrency?: string
+  defaultCurrency?: $Enums.Currency
   defaultTimezone?: string
   defaultLocale?: string
   currentSubscriptionId?: string | null
@@ -9754,7 +9754,7 @@ export type TenantUncheckedCreateWithoutMedicationsInput = {
   updatedAt?: Date | string
   deletedAt?: Date | string | null
   queueSequence?: Prisma.QueueSequenceUncheckedCreateNestedManyWithoutTenantInput
-  subscriptions?: Prisma.SubscriptionUncheckedCreateNestedManyWithoutTenantInput
+  subscriptions?: Prisma.TenantSubscriptionUncheckedCreateNestedManyWithoutTenantInput
   settings?: Prisma.TenantSettingUncheckedCreateNestedManyWithoutTenantInput
   memberships?: Prisma.MembershipUncheckedCreateNestedManyWithoutTenantInput
   membershipInvites?: Prisma.MembershipInviteUncheckedCreateNestedManyWithoutTenantInput
@@ -9774,7 +9774,7 @@ export type TenantUncheckedCreateWithoutMedicationsInput = {
   encounters?: Prisma.EncounterUncheckedCreateNestedManyWithoutTenantInput
   admissions?: Prisma.AdmissionUncheckedCreateNestedManyWithoutTenantInput
   vitalSigns?: Prisma.VitalSignUncheckedCreateNestedManyWithoutTenantInput
-  diagnoses?: Prisma.DiagnosisUncheckedCreateNestedManyWithoutTenantInput
+  diagnoses?: Prisma.DiagnosesUncheckedCreateNestedManyWithoutTenantInput
   prescriptions?: Prisma.PrescriptionUncheckedCreateNestedManyWithoutTenantInput
   prescriptionItems?: Prisma.PrescriptionItemUncheckedCreateNestedManyWithoutTenantInput
   dispenseRecords?: Prisma.DispenseRecordUncheckedCreateNestedManyWithoutTenantInput
@@ -9822,15 +9822,15 @@ export type TenantUpdateWithoutMedicationsInput = {
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   website?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumTenantStatusFieldUpdateOperationsInput | $Enums.TenantStatus
-  defaultCurrency?: Prisma.StringFieldUpdateOperationsInput | string
+  defaultCurrency?: Prisma.EnumCurrencyFieldUpdateOperationsInput | $Enums.Currency
   defaultTimezone?: Prisma.StringFieldUpdateOperationsInput | string
   defaultLocale?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   queueSequence?: Prisma.QueueSequenceUpdateManyWithoutTenantNestedInput
-  currentSubscription?: Prisma.SubscriptionUpdateOneWithoutCurrentTenantNestedInput
-  subscriptions?: Prisma.SubscriptionUpdateManyWithoutTenantNestedInput
+  currentSubscription?: Prisma.TenantSubscriptionUpdateOneWithoutCurrentForTenantNestedInput
+  subscriptions?: Prisma.TenantSubscriptionUpdateManyWithoutTenantNestedInput
   settings?: Prisma.TenantSettingUpdateManyWithoutTenantNestedInput
   memberships?: Prisma.MembershipUpdateManyWithoutTenantNestedInput
   membershipInvites?: Prisma.MembershipInviteUpdateManyWithoutTenantNestedInput
@@ -9850,7 +9850,7 @@ export type TenantUpdateWithoutMedicationsInput = {
   encounters?: Prisma.EncounterUpdateManyWithoutTenantNestedInput
   admissions?: Prisma.AdmissionUpdateManyWithoutTenantNestedInput
   vitalSigns?: Prisma.VitalSignUpdateManyWithoutTenantNestedInput
-  diagnoses?: Prisma.DiagnosisUpdateManyWithoutTenantNestedInput
+  diagnoses?: Prisma.DiagnosesUpdateManyWithoutTenantNestedInput
   prescriptions?: Prisma.PrescriptionUpdateManyWithoutTenantNestedInput
   prescriptionItems?: Prisma.PrescriptionItemUpdateManyWithoutTenantNestedInput
   dispenseRecords?: Prisma.DispenseRecordUpdateManyWithoutTenantNestedInput
@@ -9882,7 +9882,7 @@ export type TenantUncheckedUpdateWithoutMedicationsInput = {
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   website?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumTenantStatusFieldUpdateOperationsInput | $Enums.TenantStatus
-  defaultCurrency?: Prisma.StringFieldUpdateOperationsInput | string
+  defaultCurrency?: Prisma.EnumCurrencyFieldUpdateOperationsInput | $Enums.Currency
   defaultTimezone?: Prisma.StringFieldUpdateOperationsInput | string
   defaultLocale?: Prisma.StringFieldUpdateOperationsInput | string
   currentSubscriptionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -9890,7 +9890,7 @@ export type TenantUncheckedUpdateWithoutMedicationsInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   queueSequence?: Prisma.QueueSequenceUncheckedUpdateManyWithoutTenantNestedInput
-  subscriptions?: Prisma.SubscriptionUncheckedUpdateManyWithoutTenantNestedInput
+  subscriptions?: Prisma.TenantSubscriptionUncheckedUpdateManyWithoutTenantNestedInput
   settings?: Prisma.TenantSettingUncheckedUpdateManyWithoutTenantNestedInput
   memberships?: Prisma.MembershipUncheckedUpdateManyWithoutTenantNestedInput
   membershipInvites?: Prisma.MembershipInviteUncheckedUpdateManyWithoutTenantNestedInput
@@ -9910,7 +9910,7 @@ export type TenantUncheckedUpdateWithoutMedicationsInput = {
   encounters?: Prisma.EncounterUncheckedUpdateManyWithoutTenantNestedInput
   admissions?: Prisma.AdmissionUncheckedUpdateManyWithoutTenantNestedInput
   vitalSigns?: Prisma.VitalSignUncheckedUpdateManyWithoutTenantNestedInput
-  diagnoses?: Prisma.DiagnosisUncheckedUpdateManyWithoutTenantNestedInput
+  diagnoses?: Prisma.DiagnosesUncheckedUpdateManyWithoutTenantNestedInput
   prescriptions?: Prisma.PrescriptionUncheckedUpdateManyWithoutTenantNestedInput
   prescriptionItems?: Prisma.PrescriptionItemUncheckedUpdateManyWithoutTenantNestedInput
   dispenseRecords?: Prisma.DispenseRecordUncheckedUpdateManyWithoutTenantNestedInput
@@ -9942,15 +9942,15 @@ export type TenantCreateWithoutRadiologyOrdersInput = {
   phone?: string | null
   website?: string | null
   status?: $Enums.TenantStatus
-  defaultCurrency?: string
+  defaultCurrency?: $Enums.Currency
   defaultTimezone?: string
   defaultLocale?: string
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
   queueSequence?: Prisma.QueueSequenceCreateNestedManyWithoutTenantInput
-  currentSubscription?: Prisma.SubscriptionCreateNestedOneWithoutCurrentTenantInput
-  subscriptions?: Prisma.SubscriptionCreateNestedManyWithoutTenantInput
+  currentSubscription?: Prisma.TenantSubscriptionCreateNestedOneWithoutCurrentForTenantInput
+  subscriptions?: Prisma.TenantSubscriptionCreateNestedManyWithoutTenantInput
   settings?: Prisma.TenantSettingCreateNestedManyWithoutTenantInput
   memberships?: Prisma.MembershipCreateNestedManyWithoutTenantInput
   membershipInvites?: Prisma.MembershipInviteCreateNestedManyWithoutTenantInput
@@ -9970,7 +9970,7 @@ export type TenantCreateWithoutRadiologyOrdersInput = {
   encounters?: Prisma.EncounterCreateNestedManyWithoutTenantInput
   admissions?: Prisma.AdmissionCreateNestedManyWithoutTenantInput
   vitalSigns?: Prisma.VitalSignCreateNestedManyWithoutTenantInput
-  diagnoses?: Prisma.DiagnosisCreateNestedManyWithoutTenantInput
+  diagnoses?: Prisma.DiagnosesCreateNestedManyWithoutTenantInput
   prescriptions?: Prisma.PrescriptionCreateNestedManyWithoutTenantInput
   prescriptionItems?: Prisma.PrescriptionItemCreateNestedManyWithoutTenantInput
   medications?: Prisma.MedicationCreateNestedManyWithoutTenantInput
@@ -10002,7 +10002,7 @@ export type TenantUncheckedCreateWithoutRadiologyOrdersInput = {
   phone?: string | null
   website?: string | null
   status?: $Enums.TenantStatus
-  defaultCurrency?: string
+  defaultCurrency?: $Enums.Currency
   defaultTimezone?: string
   defaultLocale?: string
   currentSubscriptionId?: string | null
@@ -10010,7 +10010,7 @@ export type TenantUncheckedCreateWithoutRadiologyOrdersInput = {
   updatedAt?: Date | string
   deletedAt?: Date | string | null
   queueSequence?: Prisma.QueueSequenceUncheckedCreateNestedManyWithoutTenantInput
-  subscriptions?: Prisma.SubscriptionUncheckedCreateNestedManyWithoutTenantInput
+  subscriptions?: Prisma.TenantSubscriptionUncheckedCreateNestedManyWithoutTenantInput
   settings?: Prisma.TenantSettingUncheckedCreateNestedManyWithoutTenantInput
   memberships?: Prisma.MembershipUncheckedCreateNestedManyWithoutTenantInput
   membershipInvites?: Prisma.MembershipInviteUncheckedCreateNestedManyWithoutTenantInput
@@ -10030,7 +10030,7 @@ export type TenantUncheckedCreateWithoutRadiologyOrdersInput = {
   encounters?: Prisma.EncounterUncheckedCreateNestedManyWithoutTenantInput
   admissions?: Prisma.AdmissionUncheckedCreateNestedManyWithoutTenantInput
   vitalSigns?: Prisma.VitalSignUncheckedCreateNestedManyWithoutTenantInput
-  diagnoses?: Prisma.DiagnosisUncheckedCreateNestedManyWithoutTenantInput
+  diagnoses?: Prisma.DiagnosesUncheckedCreateNestedManyWithoutTenantInput
   prescriptions?: Prisma.PrescriptionUncheckedCreateNestedManyWithoutTenantInput
   prescriptionItems?: Prisma.PrescriptionItemUncheckedCreateNestedManyWithoutTenantInput
   medications?: Prisma.MedicationUncheckedCreateNestedManyWithoutTenantInput
@@ -10078,15 +10078,15 @@ export type TenantUpdateWithoutRadiologyOrdersInput = {
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   website?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumTenantStatusFieldUpdateOperationsInput | $Enums.TenantStatus
-  defaultCurrency?: Prisma.StringFieldUpdateOperationsInput | string
+  defaultCurrency?: Prisma.EnumCurrencyFieldUpdateOperationsInput | $Enums.Currency
   defaultTimezone?: Prisma.StringFieldUpdateOperationsInput | string
   defaultLocale?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   queueSequence?: Prisma.QueueSequenceUpdateManyWithoutTenantNestedInput
-  currentSubscription?: Prisma.SubscriptionUpdateOneWithoutCurrentTenantNestedInput
-  subscriptions?: Prisma.SubscriptionUpdateManyWithoutTenantNestedInput
+  currentSubscription?: Prisma.TenantSubscriptionUpdateOneWithoutCurrentForTenantNestedInput
+  subscriptions?: Prisma.TenantSubscriptionUpdateManyWithoutTenantNestedInput
   settings?: Prisma.TenantSettingUpdateManyWithoutTenantNestedInput
   memberships?: Prisma.MembershipUpdateManyWithoutTenantNestedInput
   membershipInvites?: Prisma.MembershipInviteUpdateManyWithoutTenantNestedInput
@@ -10106,7 +10106,7 @@ export type TenantUpdateWithoutRadiologyOrdersInput = {
   encounters?: Prisma.EncounterUpdateManyWithoutTenantNestedInput
   admissions?: Prisma.AdmissionUpdateManyWithoutTenantNestedInput
   vitalSigns?: Prisma.VitalSignUpdateManyWithoutTenantNestedInput
-  diagnoses?: Prisma.DiagnosisUpdateManyWithoutTenantNestedInput
+  diagnoses?: Prisma.DiagnosesUpdateManyWithoutTenantNestedInput
   prescriptions?: Prisma.PrescriptionUpdateManyWithoutTenantNestedInput
   prescriptionItems?: Prisma.PrescriptionItemUpdateManyWithoutTenantNestedInput
   medications?: Prisma.MedicationUpdateManyWithoutTenantNestedInput
@@ -10138,7 +10138,7 @@ export type TenantUncheckedUpdateWithoutRadiologyOrdersInput = {
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   website?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumTenantStatusFieldUpdateOperationsInput | $Enums.TenantStatus
-  defaultCurrency?: Prisma.StringFieldUpdateOperationsInput | string
+  defaultCurrency?: Prisma.EnumCurrencyFieldUpdateOperationsInput | $Enums.Currency
   defaultTimezone?: Prisma.StringFieldUpdateOperationsInput | string
   defaultLocale?: Prisma.StringFieldUpdateOperationsInput | string
   currentSubscriptionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -10146,7 +10146,7 @@ export type TenantUncheckedUpdateWithoutRadiologyOrdersInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   queueSequence?: Prisma.QueueSequenceUncheckedUpdateManyWithoutTenantNestedInput
-  subscriptions?: Prisma.SubscriptionUncheckedUpdateManyWithoutTenantNestedInput
+  subscriptions?: Prisma.TenantSubscriptionUncheckedUpdateManyWithoutTenantNestedInput
   settings?: Prisma.TenantSettingUncheckedUpdateManyWithoutTenantNestedInput
   memberships?: Prisma.MembershipUncheckedUpdateManyWithoutTenantNestedInput
   membershipInvites?: Prisma.MembershipInviteUncheckedUpdateManyWithoutTenantNestedInput
@@ -10166,7 +10166,7 @@ export type TenantUncheckedUpdateWithoutRadiologyOrdersInput = {
   encounters?: Prisma.EncounterUncheckedUpdateManyWithoutTenantNestedInput
   admissions?: Prisma.AdmissionUncheckedUpdateManyWithoutTenantNestedInput
   vitalSigns?: Prisma.VitalSignUncheckedUpdateManyWithoutTenantNestedInput
-  diagnoses?: Prisma.DiagnosisUncheckedUpdateManyWithoutTenantNestedInput
+  diagnoses?: Prisma.DiagnosesUncheckedUpdateManyWithoutTenantNestedInput
   prescriptions?: Prisma.PrescriptionUncheckedUpdateManyWithoutTenantNestedInput
   prescriptionItems?: Prisma.PrescriptionItemUncheckedUpdateManyWithoutTenantNestedInput
   medications?: Prisma.MedicationUncheckedUpdateManyWithoutTenantNestedInput
@@ -10198,15 +10198,15 @@ export type TenantCreateWithoutRadiologyOrderItemsInput = {
   phone?: string | null
   website?: string | null
   status?: $Enums.TenantStatus
-  defaultCurrency?: string
+  defaultCurrency?: $Enums.Currency
   defaultTimezone?: string
   defaultLocale?: string
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
   queueSequence?: Prisma.QueueSequenceCreateNestedManyWithoutTenantInput
-  currentSubscription?: Prisma.SubscriptionCreateNestedOneWithoutCurrentTenantInput
-  subscriptions?: Prisma.SubscriptionCreateNestedManyWithoutTenantInput
+  currentSubscription?: Prisma.TenantSubscriptionCreateNestedOneWithoutCurrentForTenantInput
+  subscriptions?: Prisma.TenantSubscriptionCreateNestedManyWithoutTenantInput
   settings?: Prisma.TenantSettingCreateNestedManyWithoutTenantInput
   memberships?: Prisma.MembershipCreateNestedManyWithoutTenantInput
   membershipInvites?: Prisma.MembershipInviteCreateNestedManyWithoutTenantInput
@@ -10226,7 +10226,7 @@ export type TenantCreateWithoutRadiologyOrderItemsInput = {
   encounters?: Prisma.EncounterCreateNestedManyWithoutTenantInput
   admissions?: Prisma.AdmissionCreateNestedManyWithoutTenantInput
   vitalSigns?: Prisma.VitalSignCreateNestedManyWithoutTenantInput
-  diagnoses?: Prisma.DiagnosisCreateNestedManyWithoutTenantInput
+  diagnoses?: Prisma.DiagnosesCreateNestedManyWithoutTenantInput
   prescriptions?: Prisma.PrescriptionCreateNestedManyWithoutTenantInput
   prescriptionItems?: Prisma.PrescriptionItemCreateNestedManyWithoutTenantInput
   medications?: Prisma.MedicationCreateNestedManyWithoutTenantInput
@@ -10258,7 +10258,7 @@ export type TenantUncheckedCreateWithoutRadiologyOrderItemsInput = {
   phone?: string | null
   website?: string | null
   status?: $Enums.TenantStatus
-  defaultCurrency?: string
+  defaultCurrency?: $Enums.Currency
   defaultTimezone?: string
   defaultLocale?: string
   currentSubscriptionId?: string | null
@@ -10266,7 +10266,7 @@ export type TenantUncheckedCreateWithoutRadiologyOrderItemsInput = {
   updatedAt?: Date | string
   deletedAt?: Date | string | null
   queueSequence?: Prisma.QueueSequenceUncheckedCreateNestedManyWithoutTenantInput
-  subscriptions?: Prisma.SubscriptionUncheckedCreateNestedManyWithoutTenantInput
+  subscriptions?: Prisma.TenantSubscriptionUncheckedCreateNestedManyWithoutTenantInput
   settings?: Prisma.TenantSettingUncheckedCreateNestedManyWithoutTenantInput
   memberships?: Prisma.MembershipUncheckedCreateNestedManyWithoutTenantInput
   membershipInvites?: Prisma.MembershipInviteUncheckedCreateNestedManyWithoutTenantInput
@@ -10286,7 +10286,7 @@ export type TenantUncheckedCreateWithoutRadiologyOrderItemsInput = {
   encounters?: Prisma.EncounterUncheckedCreateNestedManyWithoutTenantInput
   admissions?: Prisma.AdmissionUncheckedCreateNestedManyWithoutTenantInput
   vitalSigns?: Prisma.VitalSignUncheckedCreateNestedManyWithoutTenantInput
-  diagnoses?: Prisma.DiagnosisUncheckedCreateNestedManyWithoutTenantInput
+  diagnoses?: Prisma.DiagnosesUncheckedCreateNestedManyWithoutTenantInput
   prescriptions?: Prisma.PrescriptionUncheckedCreateNestedManyWithoutTenantInput
   prescriptionItems?: Prisma.PrescriptionItemUncheckedCreateNestedManyWithoutTenantInput
   medications?: Prisma.MedicationUncheckedCreateNestedManyWithoutTenantInput
@@ -10334,15 +10334,15 @@ export type TenantUpdateWithoutRadiologyOrderItemsInput = {
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   website?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumTenantStatusFieldUpdateOperationsInput | $Enums.TenantStatus
-  defaultCurrency?: Prisma.StringFieldUpdateOperationsInput | string
+  defaultCurrency?: Prisma.EnumCurrencyFieldUpdateOperationsInput | $Enums.Currency
   defaultTimezone?: Prisma.StringFieldUpdateOperationsInput | string
   defaultLocale?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   queueSequence?: Prisma.QueueSequenceUpdateManyWithoutTenantNestedInput
-  currentSubscription?: Prisma.SubscriptionUpdateOneWithoutCurrentTenantNestedInput
-  subscriptions?: Prisma.SubscriptionUpdateManyWithoutTenantNestedInput
+  currentSubscription?: Prisma.TenantSubscriptionUpdateOneWithoutCurrentForTenantNestedInput
+  subscriptions?: Prisma.TenantSubscriptionUpdateManyWithoutTenantNestedInput
   settings?: Prisma.TenantSettingUpdateManyWithoutTenantNestedInput
   memberships?: Prisma.MembershipUpdateManyWithoutTenantNestedInput
   membershipInvites?: Prisma.MembershipInviteUpdateManyWithoutTenantNestedInput
@@ -10362,7 +10362,7 @@ export type TenantUpdateWithoutRadiologyOrderItemsInput = {
   encounters?: Prisma.EncounterUpdateManyWithoutTenantNestedInput
   admissions?: Prisma.AdmissionUpdateManyWithoutTenantNestedInput
   vitalSigns?: Prisma.VitalSignUpdateManyWithoutTenantNestedInput
-  diagnoses?: Prisma.DiagnosisUpdateManyWithoutTenantNestedInput
+  diagnoses?: Prisma.DiagnosesUpdateManyWithoutTenantNestedInput
   prescriptions?: Prisma.PrescriptionUpdateManyWithoutTenantNestedInput
   prescriptionItems?: Prisma.PrescriptionItemUpdateManyWithoutTenantNestedInput
   medications?: Prisma.MedicationUpdateManyWithoutTenantNestedInput
@@ -10394,7 +10394,7 @@ export type TenantUncheckedUpdateWithoutRadiologyOrderItemsInput = {
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   website?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumTenantStatusFieldUpdateOperationsInput | $Enums.TenantStatus
-  defaultCurrency?: Prisma.StringFieldUpdateOperationsInput | string
+  defaultCurrency?: Prisma.EnumCurrencyFieldUpdateOperationsInput | $Enums.Currency
   defaultTimezone?: Prisma.StringFieldUpdateOperationsInput | string
   defaultLocale?: Prisma.StringFieldUpdateOperationsInput | string
   currentSubscriptionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -10402,7 +10402,7 @@ export type TenantUncheckedUpdateWithoutRadiologyOrderItemsInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   queueSequence?: Prisma.QueueSequenceUncheckedUpdateManyWithoutTenantNestedInput
-  subscriptions?: Prisma.SubscriptionUncheckedUpdateManyWithoutTenantNestedInput
+  subscriptions?: Prisma.TenantSubscriptionUncheckedUpdateManyWithoutTenantNestedInput
   settings?: Prisma.TenantSettingUncheckedUpdateManyWithoutTenantNestedInput
   memberships?: Prisma.MembershipUncheckedUpdateManyWithoutTenantNestedInput
   membershipInvites?: Prisma.MembershipInviteUncheckedUpdateManyWithoutTenantNestedInput
@@ -10422,7 +10422,7 @@ export type TenantUncheckedUpdateWithoutRadiologyOrderItemsInput = {
   encounters?: Prisma.EncounterUncheckedUpdateManyWithoutTenantNestedInput
   admissions?: Prisma.AdmissionUncheckedUpdateManyWithoutTenantNestedInput
   vitalSigns?: Prisma.VitalSignUncheckedUpdateManyWithoutTenantNestedInput
-  diagnoses?: Prisma.DiagnosisUncheckedUpdateManyWithoutTenantNestedInput
+  diagnoses?: Prisma.DiagnosesUncheckedUpdateManyWithoutTenantNestedInput
   prescriptions?: Prisma.PrescriptionUncheckedUpdateManyWithoutTenantNestedInput
   prescriptionItems?: Prisma.PrescriptionItemUncheckedUpdateManyWithoutTenantNestedInput
   medications?: Prisma.MedicationUncheckedUpdateManyWithoutTenantNestedInput
@@ -10454,15 +10454,15 @@ export type TenantCreateWithoutRadiologyTestCatalogsInput = {
   phone?: string | null
   website?: string | null
   status?: $Enums.TenantStatus
-  defaultCurrency?: string
+  defaultCurrency?: $Enums.Currency
   defaultTimezone?: string
   defaultLocale?: string
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
   queueSequence?: Prisma.QueueSequenceCreateNestedManyWithoutTenantInput
-  currentSubscription?: Prisma.SubscriptionCreateNestedOneWithoutCurrentTenantInput
-  subscriptions?: Prisma.SubscriptionCreateNestedManyWithoutTenantInput
+  currentSubscription?: Prisma.TenantSubscriptionCreateNestedOneWithoutCurrentForTenantInput
+  subscriptions?: Prisma.TenantSubscriptionCreateNestedManyWithoutTenantInput
   settings?: Prisma.TenantSettingCreateNestedManyWithoutTenantInput
   memberships?: Prisma.MembershipCreateNestedManyWithoutTenantInput
   membershipInvites?: Prisma.MembershipInviteCreateNestedManyWithoutTenantInput
@@ -10482,7 +10482,7 @@ export type TenantCreateWithoutRadiologyTestCatalogsInput = {
   encounters?: Prisma.EncounterCreateNestedManyWithoutTenantInput
   admissions?: Prisma.AdmissionCreateNestedManyWithoutTenantInput
   vitalSigns?: Prisma.VitalSignCreateNestedManyWithoutTenantInput
-  diagnoses?: Prisma.DiagnosisCreateNestedManyWithoutTenantInput
+  diagnoses?: Prisma.DiagnosesCreateNestedManyWithoutTenantInput
   prescriptions?: Prisma.PrescriptionCreateNestedManyWithoutTenantInput
   prescriptionItems?: Prisma.PrescriptionItemCreateNestedManyWithoutTenantInput
   medications?: Prisma.MedicationCreateNestedManyWithoutTenantInput
@@ -10514,7 +10514,7 @@ export type TenantUncheckedCreateWithoutRadiologyTestCatalogsInput = {
   phone?: string | null
   website?: string | null
   status?: $Enums.TenantStatus
-  defaultCurrency?: string
+  defaultCurrency?: $Enums.Currency
   defaultTimezone?: string
   defaultLocale?: string
   currentSubscriptionId?: string | null
@@ -10522,7 +10522,7 @@ export type TenantUncheckedCreateWithoutRadiologyTestCatalogsInput = {
   updatedAt?: Date | string
   deletedAt?: Date | string | null
   queueSequence?: Prisma.QueueSequenceUncheckedCreateNestedManyWithoutTenantInput
-  subscriptions?: Prisma.SubscriptionUncheckedCreateNestedManyWithoutTenantInput
+  subscriptions?: Prisma.TenantSubscriptionUncheckedCreateNestedManyWithoutTenantInput
   settings?: Prisma.TenantSettingUncheckedCreateNestedManyWithoutTenantInput
   memberships?: Prisma.MembershipUncheckedCreateNestedManyWithoutTenantInput
   membershipInvites?: Prisma.MembershipInviteUncheckedCreateNestedManyWithoutTenantInput
@@ -10542,7 +10542,7 @@ export type TenantUncheckedCreateWithoutRadiologyTestCatalogsInput = {
   encounters?: Prisma.EncounterUncheckedCreateNestedManyWithoutTenantInput
   admissions?: Prisma.AdmissionUncheckedCreateNestedManyWithoutTenantInput
   vitalSigns?: Prisma.VitalSignUncheckedCreateNestedManyWithoutTenantInput
-  diagnoses?: Prisma.DiagnosisUncheckedCreateNestedManyWithoutTenantInput
+  diagnoses?: Prisma.DiagnosesUncheckedCreateNestedManyWithoutTenantInput
   prescriptions?: Prisma.PrescriptionUncheckedCreateNestedManyWithoutTenantInput
   prescriptionItems?: Prisma.PrescriptionItemUncheckedCreateNestedManyWithoutTenantInput
   medications?: Prisma.MedicationUncheckedCreateNestedManyWithoutTenantInput
@@ -10590,15 +10590,15 @@ export type TenantUpdateWithoutRadiologyTestCatalogsInput = {
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   website?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumTenantStatusFieldUpdateOperationsInput | $Enums.TenantStatus
-  defaultCurrency?: Prisma.StringFieldUpdateOperationsInput | string
+  defaultCurrency?: Prisma.EnumCurrencyFieldUpdateOperationsInput | $Enums.Currency
   defaultTimezone?: Prisma.StringFieldUpdateOperationsInput | string
   defaultLocale?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   queueSequence?: Prisma.QueueSequenceUpdateManyWithoutTenantNestedInput
-  currentSubscription?: Prisma.SubscriptionUpdateOneWithoutCurrentTenantNestedInput
-  subscriptions?: Prisma.SubscriptionUpdateManyWithoutTenantNestedInput
+  currentSubscription?: Prisma.TenantSubscriptionUpdateOneWithoutCurrentForTenantNestedInput
+  subscriptions?: Prisma.TenantSubscriptionUpdateManyWithoutTenantNestedInput
   settings?: Prisma.TenantSettingUpdateManyWithoutTenantNestedInput
   memberships?: Prisma.MembershipUpdateManyWithoutTenantNestedInput
   membershipInvites?: Prisma.MembershipInviteUpdateManyWithoutTenantNestedInput
@@ -10618,7 +10618,7 @@ export type TenantUpdateWithoutRadiologyTestCatalogsInput = {
   encounters?: Prisma.EncounterUpdateManyWithoutTenantNestedInput
   admissions?: Prisma.AdmissionUpdateManyWithoutTenantNestedInput
   vitalSigns?: Prisma.VitalSignUpdateManyWithoutTenantNestedInput
-  diagnoses?: Prisma.DiagnosisUpdateManyWithoutTenantNestedInput
+  diagnoses?: Prisma.DiagnosesUpdateManyWithoutTenantNestedInput
   prescriptions?: Prisma.PrescriptionUpdateManyWithoutTenantNestedInput
   prescriptionItems?: Prisma.PrescriptionItemUpdateManyWithoutTenantNestedInput
   medications?: Prisma.MedicationUpdateManyWithoutTenantNestedInput
@@ -10650,7 +10650,7 @@ export type TenantUncheckedUpdateWithoutRadiologyTestCatalogsInput = {
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   website?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumTenantStatusFieldUpdateOperationsInput | $Enums.TenantStatus
-  defaultCurrency?: Prisma.StringFieldUpdateOperationsInput | string
+  defaultCurrency?: Prisma.EnumCurrencyFieldUpdateOperationsInput | $Enums.Currency
   defaultTimezone?: Prisma.StringFieldUpdateOperationsInput | string
   defaultLocale?: Prisma.StringFieldUpdateOperationsInput | string
   currentSubscriptionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -10658,7 +10658,7 @@ export type TenantUncheckedUpdateWithoutRadiologyTestCatalogsInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   queueSequence?: Prisma.QueueSequenceUncheckedUpdateManyWithoutTenantNestedInput
-  subscriptions?: Prisma.SubscriptionUncheckedUpdateManyWithoutTenantNestedInput
+  subscriptions?: Prisma.TenantSubscriptionUncheckedUpdateManyWithoutTenantNestedInput
   settings?: Prisma.TenantSettingUncheckedUpdateManyWithoutTenantNestedInput
   memberships?: Prisma.MembershipUncheckedUpdateManyWithoutTenantNestedInput
   membershipInvites?: Prisma.MembershipInviteUncheckedUpdateManyWithoutTenantNestedInput
@@ -10678,7 +10678,7 @@ export type TenantUncheckedUpdateWithoutRadiologyTestCatalogsInput = {
   encounters?: Prisma.EncounterUncheckedUpdateManyWithoutTenantNestedInput
   admissions?: Prisma.AdmissionUncheckedUpdateManyWithoutTenantNestedInput
   vitalSigns?: Prisma.VitalSignUncheckedUpdateManyWithoutTenantNestedInput
-  diagnoses?: Prisma.DiagnosisUncheckedUpdateManyWithoutTenantNestedInput
+  diagnoses?: Prisma.DiagnosesUncheckedUpdateManyWithoutTenantNestedInput
   prescriptions?: Prisma.PrescriptionUncheckedUpdateManyWithoutTenantNestedInput
   prescriptionItems?: Prisma.PrescriptionItemUncheckedUpdateManyWithoutTenantNestedInput
   medications?: Prisma.MedicationUncheckedUpdateManyWithoutTenantNestedInput
@@ -10710,15 +10710,15 @@ export type TenantCreateWithoutAuditLogsInput = {
   phone?: string | null
   website?: string | null
   status?: $Enums.TenantStatus
-  defaultCurrency?: string
+  defaultCurrency?: $Enums.Currency
   defaultTimezone?: string
   defaultLocale?: string
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
   queueSequence?: Prisma.QueueSequenceCreateNestedManyWithoutTenantInput
-  currentSubscription?: Prisma.SubscriptionCreateNestedOneWithoutCurrentTenantInput
-  subscriptions?: Prisma.SubscriptionCreateNestedManyWithoutTenantInput
+  currentSubscription?: Prisma.TenantSubscriptionCreateNestedOneWithoutCurrentForTenantInput
+  subscriptions?: Prisma.TenantSubscriptionCreateNestedManyWithoutTenantInput
   settings?: Prisma.TenantSettingCreateNestedManyWithoutTenantInput
   memberships?: Prisma.MembershipCreateNestedManyWithoutTenantInput
   membershipInvites?: Prisma.MembershipInviteCreateNestedManyWithoutTenantInput
@@ -10738,7 +10738,7 @@ export type TenantCreateWithoutAuditLogsInput = {
   encounters?: Prisma.EncounterCreateNestedManyWithoutTenantInput
   admissions?: Prisma.AdmissionCreateNestedManyWithoutTenantInput
   vitalSigns?: Prisma.VitalSignCreateNestedManyWithoutTenantInput
-  diagnoses?: Prisma.DiagnosisCreateNestedManyWithoutTenantInput
+  diagnoses?: Prisma.DiagnosesCreateNestedManyWithoutTenantInput
   prescriptions?: Prisma.PrescriptionCreateNestedManyWithoutTenantInput
   prescriptionItems?: Prisma.PrescriptionItemCreateNestedManyWithoutTenantInput
   medications?: Prisma.MedicationCreateNestedManyWithoutTenantInput
@@ -10770,7 +10770,7 @@ export type TenantUncheckedCreateWithoutAuditLogsInput = {
   phone?: string | null
   website?: string | null
   status?: $Enums.TenantStatus
-  defaultCurrency?: string
+  defaultCurrency?: $Enums.Currency
   defaultTimezone?: string
   defaultLocale?: string
   currentSubscriptionId?: string | null
@@ -10778,7 +10778,7 @@ export type TenantUncheckedCreateWithoutAuditLogsInput = {
   updatedAt?: Date | string
   deletedAt?: Date | string | null
   queueSequence?: Prisma.QueueSequenceUncheckedCreateNestedManyWithoutTenantInput
-  subscriptions?: Prisma.SubscriptionUncheckedCreateNestedManyWithoutTenantInput
+  subscriptions?: Prisma.TenantSubscriptionUncheckedCreateNestedManyWithoutTenantInput
   settings?: Prisma.TenantSettingUncheckedCreateNestedManyWithoutTenantInput
   memberships?: Prisma.MembershipUncheckedCreateNestedManyWithoutTenantInput
   membershipInvites?: Prisma.MembershipInviteUncheckedCreateNestedManyWithoutTenantInput
@@ -10798,7 +10798,7 @@ export type TenantUncheckedCreateWithoutAuditLogsInput = {
   encounters?: Prisma.EncounterUncheckedCreateNestedManyWithoutTenantInput
   admissions?: Prisma.AdmissionUncheckedCreateNestedManyWithoutTenantInput
   vitalSigns?: Prisma.VitalSignUncheckedCreateNestedManyWithoutTenantInput
-  diagnoses?: Prisma.DiagnosisUncheckedCreateNestedManyWithoutTenantInput
+  diagnoses?: Prisma.DiagnosesUncheckedCreateNestedManyWithoutTenantInput
   prescriptions?: Prisma.PrescriptionUncheckedCreateNestedManyWithoutTenantInput
   prescriptionItems?: Prisma.PrescriptionItemUncheckedCreateNestedManyWithoutTenantInput
   medications?: Prisma.MedicationUncheckedCreateNestedManyWithoutTenantInput
@@ -10846,15 +10846,15 @@ export type TenantUpdateWithoutAuditLogsInput = {
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   website?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumTenantStatusFieldUpdateOperationsInput | $Enums.TenantStatus
-  defaultCurrency?: Prisma.StringFieldUpdateOperationsInput | string
+  defaultCurrency?: Prisma.EnumCurrencyFieldUpdateOperationsInput | $Enums.Currency
   defaultTimezone?: Prisma.StringFieldUpdateOperationsInput | string
   defaultLocale?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   queueSequence?: Prisma.QueueSequenceUpdateManyWithoutTenantNestedInput
-  currentSubscription?: Prisma.SubscriptionUpdateOneWithoutCurrentTenantNestedInput
-  subscriptions?: Prisma.SubscriptionUpdateManyWithoutTenantNestedInput
+  currentSubscription?: Prisma.TenantSubscriptionUpdateOneWithoutCurrentForTenantNestedInput
+  subscriptions?: Prisma.TenantSubscriptionUpdateManyWithoutTenantNestedInput
   settings?: Prisma.TenantSettingUpdateManyWithoutTenantNestedInput
   memberships?: Prisma.MembershipUpdateManyWithoutTenantNestedInput
   membershipInvites?: Prisma.MembershipInviteUpdateManyWithoutTenantNestedInput
@@ -10874,7 +10874,7 @@ export type TenantUpdateWithoutAuditLogsInput = {
   encounters?: Prisma.EncounterUpdateManyWithoutTenantNestedInput
   admissions?: Prisma.AdmissionUpdateManyWithoutTenantNestedInput
   vitalSigns?: Prisma.VitalSignUpdateManyWithoutTenantNestedInput
-  diagnoses?: Prisma.DiagnosisUpdateManyWithoutTenantNestedInput
+  diagnoses?: Prisma.DiagnosesUpdateManyWithoutTenantNestedInput
   prescriptions?: Prisma.PrescriptionUpdateManyWithoutTenantNestedInput
   prescriptionItems?: Prisma.PrescriptionItemUpdateManyWithoutTenantNestedInput
   medications?: Prisma.MedicationUpdateManyWithoutTenantNestedInput
@@ -10906,7 +10906,7 @@ export type TenantUncheckedUpdateWithoutAuditLogsInput = {
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   website?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumTenantStatusFieldUpdateOperationsInput | $Enums.TenantStatus
-  defaultCurrency?: Prisma.StringFieldUpdateOperationsInput | string
+  defaultCurrency?: Prisma.EnumCurrencyFieldUpdateOperationsInput | $Enums.Currency
   defaultTimezone?: Prisma.StringFieldUpdateOperationsInput | string
   defaultLocale?: Prisma.StringFieldUpdateOperationsInput | string
   currentSubscriptionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -10914,7 +10914,7 @@ export type TenantUncheckedUpdateWithoutAuditLogsInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   queueSequence?: Prisma.QueueSequenceUncheckedUpdateManyWithoutTenantNestedInput
-  subscriptions?: Prisma.SubscriptionUncheckedUpdateManyWithoutTenantNestedInput
+  subscriptions?: Prisma.TenantSubscriptionUncheckedUpdateManyWithoutTenantNestedInput
   settings?: Prisma.TenantSettingUncheckedUpdateManyWithoutTenantNestedInput
   memberships?: Prisma.MembershipUncheckedUpdateManyWithoutTenantNestedInput
   membershipInvites?: Prisma.MembershipInviteUncheckedUpdateManyWithoutTenantNestedInput
@@ -10934,7 +10934,7 @@ export type TenantUncheckedUpdateWithoutAuditLogsInput = {
   encounters?: Prisma.EncounterUncheckedUpdateManyWithoutTenantNestedInput
   admissions?: Prisma.AdmissionUncheckedUpdateManyWithoutTenantNestedInput
   vitalSigns?: Prisma.VitalSignUncheckedUpdateManyWithoutTenantNestedInput
-  diagnoses?: Prisma.DiagnosisUncheckedUpdateManyWithoutTenantNestedInput
+  diagnoses?: Prisma.DiagnosesUncheckedUpdateManyWithoutTenantNestedInput
   prescriptions?: Prisma.PrescriptionUncheckedUpdateManyWithoutTenantNestedInput
   prescriptionItems?: Prisma.PrescriptionItemUncheckedUpdateManyWithoutTenantNestedInput
   medications?: Prisma.MedicationUncheckedUpdateManyWithoutTenantNestedInput
@@ -10966,15 +10966,15 @@ export type TenantCreateWithoutNotificationsInput = {
   phone?: string | null
   website?: string | null
   status?: $Enums.TenantStatus
-  defaultCurrency?: string
+  defaultCurrency?: $Enums.Currency
   defaultTimezone?: string
   defaultLocale?: string
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
   queueSequence?: Prisma.QueueSequenceCreateNestedManyWithoutTenantInput
-  currentSubscription?: Prisma.SubscriptionCreateNestedOneWithoutCurrentTenantInput
-  subscriptions?: Prisma.SubscriptionCreateNestedManyWithoutTenantInput
+  currentSubscription?: Prisma.TenantSubscriptionCreateNestedOneWithoutCurrentForTenantInput
+  subscriptions?: Prisma.TenantSubscriptionCreateNestedManyWithoutTenantInput
   settings?: Prisma.TenantSettingCreateNestedManyWithoutTenantInput
   memberships?: Prisma.MembershipCreateNestedManyWithoutTenantInput
   membershipInvites?: Prisma.MembershipInviteCreateNestedManyWithoutTenantInput
@@ -10994,7 +10994,7 @@ export type TenantCreateWithoutNotificationsInput = {
   encounters?: Prisma.EncounterCreateNestedManyWithoutTenantInput
   admissions?: Prisma.AdmissionCreateNestedManyWithoutTenantInput
   vitalSigns?: Prisma.VitalSignCreateNestedManyWithoutTenantInput
-  diagnoses?: Prisma.DiagnosisCreateNestedManyWithoutTenantInput
+  diagnoses?: Prisma.DiagnosesCreateNestedManyWithoutTenantInput
   prescriptions?: Prisma.PrescriptionCreateNestedManyWithoutTenantInput
   prescriptionItems?: Prisma.PrescriptionItemCreateNestedManyWithoutTenantInput
   medications?: Prisma.MedicationCreateNestedManyWithoutTenantInput
@@ -11026,7 +11026,7 @@ export type TenantUncheckedCreateWithoutNotificationsInput = {
   phone?: string | null
   website?: string | null
   status?: $Enums.TenantStatus
-  defaultCurrency?: string
+  defaultCurrency?: $Enums.Currency
   defaultTimezone?: string
   defaultLocale?: string
   currentSubscriptionId?: string | null
@@ -11034,7 +11034,7 @@ export type TenantUncheckedCreateWithoutNotificationsInput = {
   updatedAt?: Date | string
   deletedAt?: Date | string | null
   queueSequence?: Prisma.QueueSequenceUncheckedCreateNestedManyWithoutTenantInput
-  subscriptions?: Prisma.SubscriptionUncheckedCreateNestedManyWithoutTenantInput
+  subscriptions?: Prisma.TenantSubscriptionUncheckedCreateNestedManyWithoutTenantInput
   settings?: Prisma.TenantSettingUncheckedCreateNestedManyWithoutTenantInput
   memberships?: Prisma.MembershipUncheckedCreateNestedManyWithoutTenantInput
   membershipInvites?: Prisma.MembershipInviteUncheckedCreateNestedManyWithoutTenantInput
@@ -11054,7 +11054,7 @@ export type TenantUncheckedCreateWithoutNotificationsInput = {
   encounters?: Prisma.EncounterUncheckedCreateNestedManyWithoutTenantInput
   admissions?: Prisma.AdmissionUncheckedCreateNestedManyWithoutTenantInput
   vitalSigns?: Prisma.VitalSignUncheckedCreateNestedManyWithoutTenantInput
-  diagnoses?: Prisma.DiagnosisUncheckedCreateNestedManyWithoutTenantInput
+  diagnoses?: Prisma.DiagnosesUncheckedCreateNestedManyWithoutTenantInput
   prescriptions?: Prisma.PrescriptionUncheckedCreateNestedManyWithoutTenantInput
   prescriptionItems?: Prisma.PrescriptionItemUncheckedCreateNestedManyWithoutTenantInput
   medications?: Prisma.MedicationUncheckedCreateNestedManyWithoutTenantInput
@@ -11102,15 +11102,15 @@ export type TenantUpdateWithoutNotificationsInput = {
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   website?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumTenantStatusFieldUpdateOperationsInput | $Enums.TenantStatus
-  defaultCurrency?: Prisma.StringFieldUpdateOperationsInput | string
+  defaultCurrency?: Prisma.EnumCurrencyFieldUpdateOperationsInput | $Enums.Currency
   defaultTimezone?: Prisma.StringFieldUpdateOperationsInput | string
   defaultLocale?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   queueSequence?: Prisma.QueueSequenceUpdateManyWithoutTenantNestedInput
-  currentSubscription?: Prisma.SubscriptionUpdateOneWithoutCurrentTenantNestedInput
-  subscriptions?: Prisma.SubscriptionUpdateManyWithoutTenantNestedInput
+  currentSubscription?: Prisma.TenantSubscriptionUpdateOneWithoutCurrentForTenantNestedInput
+  subscriptions?: Prisma.TenantSubscriptionUpdateManyWithoutTenantNestedInput
   settings?: Prisma.TenantSettingUpdateManyWithoutTenantNestedInput
   memberships?: Prisma.MembershipUpdateManyWithoutTenantNestedInput
   membershipInvites?: Prisma.MembershipInviteUpdateManyWithoutTenantNestedInput
@@ -11130,7 +11130,7 @@ export type TenantUpdateWithoutNotificationsInput = {
   encounters?: Prisma.EncounterUpdateManyWithoutTenantNestedInput
   admissions?: Prisma.AdmissionUpdateManyWithoutTenantNestedInput
   vitalSigns?: Prisma.VitalSignUpdateManyWithoutTenantNestedInput
-  diagnoses?: Prisma.DiagnosisUpdateManyWithoutTenantNestedInput
+  diagnoses?: Prisma.DiagnosesUpdateManyWithoutTenantNestedInput
   prescriptions?: Prisma.PrescriptionUpdateManyWithoutTenantNestedInput
   prescriptionItems?: Prisma.PrescriptionItemUpdateManyWithoutTenantNestedInput
   medications?: Prisma.MedicationUpdateManyWithoutTenantNestedInput
@@ -11162,7 +11162,7 @@ export type TenantUncheckedUpdateWithoutNotificationsInput = {
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   website?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumTenantStatusFieldUpdateOperationsInput | $Enums.TenantStatus
-  defaultCurrency?: Prisma.StringFieldUpdateOperationsInput | string
+  defaultCurrency?: Prisma.EnumCurrencyFieldUpdateOperationsInput | $Enums.Currency
   defaultTimezone?: Prisma.StringFieldUpdateOperationsInput | string
   defaultLocale?: Prisma.StringFieldUpdateOperationsInput | string
   currentSubscriptionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -11170,7 +11170,7 @@ export type TenantUncheckedUpdateWithoutNotificationsInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   queueSequence?: Prisma.QueueSequenceUncheckedUpdateManyWithoutTenantNestedInput
-  subscriptions?: Prisma.SubscriptionUncheckedUpdateManyWithoutTenantNestedInput
+  subscriptions?: Prisma.TenantSubscriptionUncheckedUpdateManyWithoutTenantNestedInput
   settings?: Prisma.TenantSettingUncheckedUpdateManyWithoutTenantNestedInput
   memberships?: Prisma.MembershipUncheckedUpdateManyWithoutTenantNestedInput
   membershipInvites?: Prisma.MembershipInviteUncheckedUpdateManyWithoutTenantNestedInput
@@ -11190,7 +11190,7 @@ export type TenantUncheckedUpdateWithoutNotificationsInput = {
   encounters?: Prisma.EncounterUncheckedUpdateManyWithoutTenantNestedInput
   admissions?: Prisma.AdmissionUncheckedUpdateManyWithoutTenantNestedInput
   vitalSigns?: Prisma.VitalSignUncheckedUpdateManyWithoutTenantNestedInput
-  diagnoses?: Prisma.DiagnosisUncheckedUpdateManyWithoutTenantNestedInput
+  diagnoses?: Prisma.DiagnosesUncheckedUpdateManyWithoutTenantNestedInput
   prescriptions?: Prisma.PrescriptionUncheckedUpdateManyWithoutTenantNestedInput
   prescriptionItems?: Prisma.PrescriptionItemUncheckedUpdateManyWithoutTenantNestedInput
   medications?: Prisma.MedicationUncheckedUpdateManyWithoutTenantNestedInput
@@ -11222,15 +11222,15 @@ export type TenantCreateWithoutFilesInput = {
   phone?: string | null
   website?: string | null
   status?: $Enums.TenantStatus
-  defaultCurrency?: string
+  defaultCurrency?: $Enums.Currency
   defaultTimezone?: string
   defaultLocale?: string
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
   queueSequence?: Prisma.QueueSequenceCreateNestedManyWithoutTenantInput
-  currentSubscription?: Prisma.SubscriptionCreateNestedOneWithoutCurrentTenantInput
-  subscriptions?: Prisma.SubscriptionCreateNestedManyWithoutTenantInput
+  currentSubscription?: Prisma.TenantSubscriptionCreateNestedOneWithoutCurrentForTenantInput
+  subscriptions?: Prisma.TenantSubscriptionCreateNestedManyWithoutTenantInput
   settings?: Prisma.TenantSettingCreateNestedManyWithoutTenantInput
   memberships?: Prisma.MembershipCreateNestedManyWithoutTenantInput
   membershipInvites?: Prisma.MembershipInviteCreateNestedManyWithoutTenantInput
@@ -11250,7 +11250,7 @@ export type TenantCreateWithoutFilesInput = {
   encounters?: Prisma.EncounterCreateNestedManyWithoutTenantInput
   admissions?: Prisma.AdmissionCreateNestedManyWithoutTenantInput
   vitalSigns?: Prisma.VitalSignCreateNestedManyWithoutTenantInput
-  diagnoses?: Prisma.DiagnosisCreateNestedManyWithoutTenantInput
+  diagnoses?: Prisma.DiagnosesCreateNestedManyWithoutTenantInput
   prescriptions?: Prisma.PrescriptionCreateNestedManyWithoutTenantInput
   prescriptionItems?: Prisma.PrescriptionItemCreateNestedManyWithoutTenantInput
   medications?: Prisma.MedicationCreateNestedManyWithoutTenantInput
@@ -11282,7 +11282,7 @@ export type TenantUncheckedCreateWithoutFilesInput = {
   phone?: string | null
   website?: string | null
   status?: $Enums.TenantStatus
-  defaultCurrency?: string
+  defaultCurrency?: $Enums.Currency
   defaultTimezone?: string
   defaultLocale?: string
   currentSubscriptionId?: string | null
@@ -11290,7 +11290,7 @@ export type TenantUncheckedCreateWithoutFilesInput = {
   updatedAt?: Date | string
   deletedAt?: Date | string | null
   queueSequence?: Prisma.QueueSequenceUncheckedCreateNestedManyWithoutTenantInput
-  subscriptions?: Prisma.SubscriptionUncheckedCreateNestedManyWithoutTenantInput
+  subscriptions?: Prisma.TenantSubscriptionUncheckedCreateNestedManyWithoutTenantInput
   settings?: Prisma.TenantSettingUncheckedCreateNestedManyWithoutTenantInput
   memberships?: Prisma.MembershipUncheckedCreateNestedManyWithoutTenantInput
   membershipInvites?: Prisma.MembershipInviteUncheckedCreateNestedManyWithoutTenantInput
@@ -11310,7 +11310,7 @@ export type TenantUncheckedCreateWithoutFilesInput = {
   encounters?: Prisma.EncounterUncheckedCreateNestedManyWithoutTenantInput
   admissions?: Prisma.AdmissionUncheckedCreateNestedManyWithoutTenantInput
   vitalSigns?: Prisma.VitalSignUncheckedCreateNestedManyWithoutTenantInput
-  diagnoses?: Prisma.DiagnosisUncheckedCreateNestedManyWithoutTenantInput
+  diagnoses?: Prisma.DiagnosesUncheckedCreateNestedManyWithoutTenantInput
   prescriptions?: Prisma.PrescriptionUncheckedCreateNestedManyWithoutTenantInput
   prescriptionItems?: Prisma.PrescriptionItemUncheckedCreateNestedManyWithoutTenantInput
   medications?: Prisma.MedicationUncheckedCreateNestedManyWithoutTenantInput
@@ -11358,15 +11358,15 @@ export type TenantUpdateWithoutFilesInput = {
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   website?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumTenantStatusFieldUpdateOperationsInput | $Enums.TenantStatus
-  defaultCurrency?: Prisma.StringFieldUpdateOperationsInput | string
+  defaultCurrency?: Prisma.EnumCurrencyFieldUpdateOperationsInput | $Enums.Currency
   defaultTimezone?: Prisma.StringFieldUpdateOperationsInput | string
   defaultLocale?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   queueSequence?: Prisma.QueueSequenceUpdateManyWithoutTenantNestedInput
-  currentSubscription?: Prisma.SubscriptionUpdateOneWithoutCurrentTenantNestedInput
-  subscriptions?: Prisma.SubscriptionUpdateManyWithoutTenantNestedInput
+  currentSubscription?: Prisma.TenantSubscriptionUpdateOneWithoutCurrentForTenantNestedInput
+  subscriptions?: Prisma.TenantSubscriptionUpdateManyWithoutTenantNestedInput
   settings?: Prisma.TenantSettingUpdateManyWithoutTenantNestedInput
   memberships?: Prisma.MembershipUpdateManyWithoutTenantNestedInput
   membershipInvites?: Prisma.MembershipInviteUpdateManyWithoutTenantNestedInput
@@ -11386,7 +11386,7 @@ export type TenantUpdateWithoutFilesInput = {
   encounters?: Prisma.EncounterUpdateManyWithoutTenantNestedInput
   admissions?: Prisma.AdmissionUpdateManyWithoutTenantNestedInput
   vitalSigns?: Prisma.VitalSignUpdateManyWithoutTenantNestedInput
-  diagnoses?: Prisma.DiagnosisUpdateManyWithoutTenantNestedInput
+  diagnoses?: Prisma.DiagnosesUpdateManyWithoutTenantNestedInput
   prescriptions?: Prisma.PrescriptionUpdateManyWithoutTenantNestedInput
   prescriptionItems?: Prisma.PrescriptionItemUpdateManyWithoutTenantNestedInput
   medications?: Prisma.MedicationUpdateManyWithoutTenantNestedInput
@@ -11418,7 +11418,7 @@ export type TenantUncheckedUpdateWithoutFilesInput = {
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   website?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumTenantStatusFieldUpdateOperationsInput | $Enums.TenantStatus
-  defaultCurrency?: Prisma.StringFieldUpdateOperationsInput | string
+  defaultCurrency?: Prisma.EnumCurrencyFieldUpdateOperationsInput | $Enums.Currency
   defaultTimezone?: Prisma.StringFieldUpdateOperationsInput | string
   defaultLocale?: Prisma.StringFieldUpdateOperationsInput | string
   currentSubscriptionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -11426,7 +11426,7 @@ export type TenantUncheckedUpdateWithoutFilesInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   queueSequence?: Prisma.QueueSequenceUncheckedUpdateManyWithoutTenantNestedInput
-  subscriptions?: Prisma.SubscriptionUncheckedUpdateManyWithoutTenantNestedInput
+  subscriptions?: Prisma.TenantSubscriptionUncheckedUpdateManyWithoutTenantNestedInput
   settings?: Prisma.TenantSettingUncheckedUpdateManyWithoutTenantNestedInput
   memberships?: Prisma.MembershipUncheckedUpdateManyWithoutTenantNestedInput
   membershipInvites?: Prisma.MembershipInviteUncheckedUpdateManyWithoutTenantNestedInput
@@ -11446,7 +11446,7 @@ export type TenantUncheckedUpdateWithoutFilesInput = {
   encounters?: Prisma.EncounterUncheckedUpdateManyWithoutTenantNestedInput
   admissions?: Prisma.AdmissionUncheckedUpdateManyWithoutTenantNestedInput
   vitalSigns?: Prisma.VitalSignUncheckedUpdateManyWithoutTenantNestedInput
-  diagnoses?: Prisma.DiagnosisUncheckedUpdateManyWithoutTenantNestedInput
+  diagnoses?: Prisma.DiagnosesUncheckedUpdateManyWithoutTenantNestedInput
   prescriptions?: Prisma.PrescriptionUncheckedUpdateManyWithoutTenantNestedInput
   prescriptionItems?: Prisma.PrescriptionItemUncheckedUpdateManyWithoutTenantNestedInput
   medications?: Prisma.MedicationUncheckedUpdateManyWithoutTenantNestedInput
@@ -11478,15 +11478,15 @@ export type TenantCreateWithoutSettingsInput = {
   phone?: string | null
   website?: string | null
   status?: $Enums.TenantStatus
-  defaultCurrency?: string
+  defaultCurrency?: $Enums.Currency
   defaultTimezone?: string
   defaultLocale?: string
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
   queueSequence?: Prisma.QueueSequenceCreateNestedManyWithoutTenantInput
-  currentSubscription?: Prisma.SubscriptionCreateNestedOneWithoutCurrentTenantInput
-  subscriptions?: Prisma.SubscriptionCreateNestedManyWithoutTenantInput
+  currentSubscription?: Prisma.TenantSubscriptionCreateNestedOneWithoutCurrentForTenantInput
+  subscriptions?: Prisma.TenantSubscriptionCreateNestedManyWithoutTenantInput
   memberships?: Prisma.MembershipCreateNestedManyWithoutTenantInput
   membershipInvites?: Prisma.MembershipInviteCreateNestedManyWithoutTenantInput
   roles?: Prisma.RoleCreateNestedManyWithoutTenantInput
@@ -11505,7 +11505,7 @@ export type TenantCreateWithoutSettingsInput = {
   encounters?: Prisma.EncounterCreateNestedManyWithoutTenantInput
   admissions?: Prisma.AdmissionCreateNestedManyWithoutTenantInput
   vitalSigns?: Prisma.VitalSignCreateNestedManyWithoutTenantInput
-  diagnoses?: Prisma.DiagnosisCreateNestedManyWithoutTenantInput
+  diagnoses?: Prisma.DiagnosesCreateNestedManyWithoutTenantInput
   prescriptions?: Prisma.PrescriptionCreateNestedManyWithoutTenantInput
   prescriptionItems?: Prisma.PrescriptionItemCreateNestedManyWithoutTenantInput
   medications?: Prisma.MedicationCreateNestedManyWithoutTenantInput
@@ -11538,7 +11538,7 @@ export type TenantUncheckedCreateWithoutSettingsInput = {
   phone?: string | null
   website?: string | null
   status?: $Enums.TenantStatus
-  defaultCurrency?: string
+  defaultCurrency?: $Enums.Currency
   defaultTimezone?: string
   defaultLocale?: string
   currentSubscriptionId?: string | null
@@ -11546,7 +11546,7 @@ export type TenantUncheckedCreateWithoutSettingsInput = {
   updatedAt?: Date | string
   deletedAt?: Date | string | null
   queueSequence?: Prisma.QueueSequenceUncheckedCreateNestedManyWithoutTenantInput
-  subscriptions?: Prisma.SubscriptionUncheckedCreateNestedManyWithoutTenantInput
+  subscriptions?: Prisma.TenantSubscriptionUncheckedCreateNestedManyWithoutTenantInput
   memberships?: Prisma.MembershipUncheckedCreateNestedManyWithoutTenantInput
   membershipInvites?: Prisma.MembershipInviteUncheckedCreateNestedManyWithoutTenantInput
   roles?: Prisma.RoleUncheckedCreateNestedManyWithoutTenantInput
@@ -11565,7 +11565,7 @@ export type TenantUncheckedCreateWithoutSettingsInput = {
   encounters?: Prisma.EncounterUncheckedCreateNestedManyWithoutTenantInput
   admissions?: Prisma.AdmissionUncheckedCreateNestedManyWithoutTenantInput
   vitalSigns?: Prisma.VitalSignUncheckedCreateNestedManyWithoutTenantInput
-  diagnoses?: Prisma.DiagnosisUncheckedCreateNestedManyWithoutTenantInput
+  diagnoses?: Prisma.DiagnosesUncheckedCreateNestedManyWithoutTenantInput
   prescriptions?: Prisma.PrescriptionUncheckedCreateNestedManyWithoutTenantInput
   prescriptionItems?: Prisma.PrescriptionItemUncheckedCreateNestedManyWithoutTenantInput
   medications?: Prisma.MedicationUncheckedCreateNestedManyWithoutTenantInput
@@ -11614,15 +11614,15 @@ export type TenantUpdateWithoutSettingsInput = {
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   website?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumTenantStatusFieldUpdateOperationsInput | $Enums.TenantStatus
-  defaultCurrency?: Prisma.StringFieldUpdateOperationsInput | string
+  defaultCurrency?: Prisma.EnumCurrencyFieldUpdateOperationsInput | $Enums.Currency
   defaultTimezone?: Prisma.StringFieldUpdateOperationsInput | string
   defaultLocale?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   queueSequence?: Prisma.QueueSequenceUpdateManyWithoutTenantNestedInput
-  currentSubscription?: Prisma.SubscriptionUpdateOneWithoutCurrentTenantNestedInput
-  subscriptions?: Prisma.SubscriptionUpdateManyWithoutTenantNestedInput
+  currentSubscription?: Prisma.TenantSubscriptionUpdateOneWithoutCurrentForTenantNestedInput
+  subscriptions?: Prisma.TenantSubscriptionUpdateManyWithoutTenantNestedInput
   memberships?: Prisma.MembershipUpdateManyWithoutTenantNestedInput
   membershipInvites?: Prisma.MembershipInviteUpdateManyWithoutTenantNestedInput
   roles?: Prisma.RoleUpdateManyWithoutTenantNestedInput
@@ -11641,7 +11641,7 @@ export type TenantUpdateWithoutSettingsInput = {
   encounters?: Prisma.EncounterUpdateManyWithoutTenantNestedInput
   admissions?: Prisma.AdmissionUpdateManyWithoutTenantNestedInput
   vitalSigns?: Prisma.VitalSignUpdateManyWithoutTenantNestedInput
-  diagnoses?: Prisma.DiagnosisUpdateManyWithoutTenantNestedInput
+  diagnoses?: Prisma.DiagnosesUpdateManyWithoutTenantNestedInput
   prescriptions?: Prisma.PrescriptionUpdateManyWithoutTenantNestedInput
   prescriptionItems?: Prisma.PrescriptionItemUpdateManyWithoutTenantNestedInput
   medications?: Prisma.MedicationUpdateManyWithoutTenantNestedInput
@@ -11674,7 +11674,7 @@ export type TenantUncheckedUpdateWithoutSettingsInput = {
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   website?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumTenantStatusFieldUpdateOperationsInput | $Enums.TenantStatus
-  defaultCurrency?: Prisma.StringFieldUpdateOperationsInput | string
+  defaultCurrency?: Prisma.EnumCurrencyFieldUpdateOperationsInput | $Enums.Currency
   defaultTimezone?: Prisma.StringFieldUpdateOperationsInput | string
   defaultLocale?: Prisma.StringFieldUpdateOperationsInput | string
   currentSubscriptionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -11682,7 +11682,7 @@ export type TenantUncheckedUpdateWithoutSettingsInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   queueSequence?: Prisma.QueueSequenceUncheckedUpdateManyWithoutTenantNestedInput
-  subscriptions?: Prisma.SubscriptionUncheckedUpdateManyWithoutTenantNestedInput
+  subscriptions?: Prisma.TenantSubscriptionUncheckedUpdateManyWithoutTenantNestedInput
   memberships?: Prisma.MembershipUncheckedUpdateManyWithoutTenantNestedInput
   membershipInvites?: Prisma.MembershipInviteUncheckedUpdateManyWithoutTenantNestedInput
   roles?: Prisma.RoleUncheckedUpdateManyWithoutTenantNestedInput
@@ -11701,7 +11701,7 @@ export type TenantUncheckedUpdateWithoutSettingsInput = {
   encounters?: Prisma.EncounterUncheckedUpdateManyWithoutTenantNestedInput
   admissions?: Prisma.AdmissionUncheckedUpdateManyWithoutTenantNestedInput
   vitalSigns?: Prisma.VitalSignUncheckedUpdateManyWithoutTenantNestedInput
-  diagnoses?: Prisma.DiagnosisUncheckedUpdateManyWithoutTenantNestedInput
+  diagnoses?: Prisma.DiagnosesUncheckedUpdateManyWithoutTenantNestedInput
   prescriptions?: Prisma.PrescriptionUncheckedUpdateManyWithoutTenantNestedInput
   prescriptionItems?: Prisma.PrescriptionItemUncheckedUpdateManyWithoutTenantNestedInput
   medications?: Prisma.MedicationUncheckedUpdateManyWithoutTenantNestedInput
@@ -11734,14 +11734,14 @@ export type TenantCreateWithoutSubscriptionsInput = {
   phone?: string | null
   website?: string | null
   status?: $Enums.TenantStatus
-  defaultCurrency?: string
+  defaultCurrency?: $Enums.Currency
   defaultTimezone?: string
   defaultLocale?: string
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
   queueSequence?: Prisma.QueueSequenceCreateNestedManyWithoutTenantInput
-  currentSubscription?: Prisma.SubscriptionCreateNestedOneWithoutCurrentTenantInput
+  currentSubscription?: Prisma.TenantSubscriptionCreateNestedOneWithoutCurrentForTenantInput
   settings?: Prisma.TenantSettingCreateNestedManyWithoutTenantInput
   memberships?: Prisma.MembershipCreateNestedManyWithoutTenantInput
   membershipInvites?: Prisma.MembershipInviteCreateNestedManyWithoutTenantInput
@@ -11761,7 +11761,7 @@ export type TenantCreateWithoutSubscriptionsInput = {
   encounters?: Prisma.EncounterCreateNestedManyWithoutTenantInput
   admissions?: Prisma.AdmissionCreateNestedManyWithoutTenantInput
   vitalSigns?: Prisma.VitalSignCreateNestedManyWithoutTenantInput
-  diagnoses?: Prisma.DiagnosisCreateNestedManyWithoutTenantInput
+  diagnoses?: Prisma.DiagnosesCreateNestedManyWithoutTenantInput
   prescriptions?: Prisma.PrescriptionCreateNestedManyWithoutTenantInput
   prescriptionItems?: Prisma.PrescriptionItemCreateNestedManyWithoutTenantInput
   medications?: Prisma.MedicationCreateNestedManyWithoutTenantInput
@@ -11794,7 +11794,7 @@ export type TenantUncheckedCreateWithoutSubscriptionsInput = {
   phone?: string | null
   website?: string | null
   status?: $Enums.TenantStatus
-  defaultCurrency?: string
+  defaultCurrency?: $Enums.Currency
   defaultTimezone?: string
   defaultLocale?: string
   currentSubscriptionId?: string | null
@@ -11821,7 +11821,7 @@ export type TenantUncheckedCreateWithoutSubscriptionsInput = {
   encounters?: Prisma.EncounterUncheckedCreateNestedManyWithoutTenantInput
   admissions?: Prisma.AdmissionUncheckedCreateNestedManyWithoutTenantInput
   vitalSigns?: Prisma.VitalSignUncheckedCreateNestedManyWithoutTenantInput
-  diagnoses?: Prisma.DiagnosisUncheckedCreateNestedManyWithoutTenantInput
+  diagnoses?: Prisma.DiagnosesUncheckedCreateNestedManyWithoutTenantInput
   prescriptions?: Prisma.PrescriptionUncheckedCreateNestedManyWithoutTenantInput
   prescriptionItems?: Prisma.PrescriptionItemUncheckedCreateNestedManyWithoutTenantInput
   medications?: Prisma.MedicationUncheckedCreateNestedManyWithoutTenantInput
@@ -11859,14 +11859,14 @@ export type TenantCreateWithoutCurrentSubscriptionInput = {
   phone?: string | null
   website?: string | null
   status?: $Enums.TenantStatus
-  defaultCurrency?: string
+  defaultCurrency?: $Enums.Currency
   defaultTimezone?: string
   defaultLocale?: string
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
   queueSequence?: Prisma.QueueSequenceCreateNestedManyWithoutTenantInput
-  subscriptions?: Prisma.SubscriptionCreateNestedManyWithoutTenantInput
+  subscriptions?: Prisma.TenantSubscriptionCreateNestedManyWithoutTenantInput
   settings?: Prisma.TenantSettingCreateNestedManyWithoutTenantInput
   memberships?: Prisma.MembershipCreateNestedManyWithoutTenantInput
   membershipInvites?: Prisma.MembershipInviteCreateNestedManyWithoutTenantInput
@@ -11886,7 +11886,7 @@ export type TenantCreateWithoutCurrentSubscriptionInput = {
   encounters?: Prisma.EncounterCreateNestedManyWithoutTenantInput
   admissions?: Prisma.AdmissionCreateNestedManyWithoutTenantInput
   vitalSigns?: Prisma.VitalSignCreateNestedManyWithoutTenantInput
-  diagnoses?: Prisma.DiagnosisCreateNestedManyWithoutTenantInput
+  diagnoses?: Prisma.DiagnosesCreateNestedManyWithoutTenantInput
   prescriptions?: Prisma.PrescriptionCreateNestedManyWithoutTenantInput
   prescriptionItems?: Prisma.PrescriptionItemCreateNestedManyWithoutTenantInput
   medications?: Prisma.MedicationCreateNestedManyWithoutTenantInput
@@ -11919,14 +11919,14 @@ export type TenantUncheckedCreateWithoutCurrentSubscriptionInput = {
   phone?: string | null
   website?: string | null
   status?: $Enums.TenantStatus
-  defaultCurrency?: string
+  defaultCurrency?: $Enums.Currency
   defaultTimezone?: string
   defaultLocale?: string
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
   queueSequence?: Prisma.QueueSequenceUncheckedCreateNestedManyWithoutTenantInput
-  subscriptions?: Prisma.SubscriptionUncheckedCreateNestedManyWithoutTenantInput
+  subscriptions?: Prisma.TenantSubscriptionUncheckedCreateNestedManyWithoutTenantInput
   settings?: Prisma.TenantSettingUncheckedCreateNestedManyWithoutTenantInput
   memberships?: Prisma.MembershipUncheckedCreateNestedManyWithoutTenantInput
   membershipInvites?: Prisma.MembershipInviteUncheckedCreateNestedManyWithoutTenantInput
@@ -11946,7 +11946,7 @@ export type TenantUncheckedCreateWithoutCurrentSubscriptionInput = {
   encounters?: Prisma.EncounterUncheckedCreateNestedManyWithoutTenantInput
   admissions?: Prisma.AdmissionUncheckedCreateNestedManyWithoutTenantInput
   vitalSigns?: Prisma.VitalSignUncheckedCreateNestedManyWithoutTenantInput
-  diagnoses?: Prisma.DiagnosisUncheckedCreateNestedManyWithoutTenantInput
+  diagnoses?: Prisma.DiagnosesUncheckedCreateNestedManyWithoutTenantInput
   prescriptions?: Prisma.PrescriptionUncheckedCreateNestedManyWithoutTenantInput
   prescriptionItems?: Prisma.PrescriptionItemUncheckedCreateNestedManyWithoutTenantInput
   medications?: Prisma.MedicationUncheckedCreateNestedManyWithoutTenantInput
@@ -11995,14 +11995,14 @@ export type TenantUpdateWithoutSubscriptionsInput = {
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   website?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumTenantStatusFieldUpdateOperationsInput | $Enums.TenantStatus
-  defaultCurrency?: Prisma.StringFieldUpdateOperationsInput | string
+  defaultCurrency?: Prisma.EnumCurrencyFieldUpdateOperationsInput | $Enums.Currency
   defaultTimezone?: Prisma.StringFieldUpdateOperationsInput | string
   defaultLocale?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   queueSequence?: Prisma.QueueSequenceUpdateManyWithoutTenantNestedInput
-  currentSubscription?: Prisma.SubscriptionUpdateOneWithoutCurrentTenantNestedInput
+  currentSubscription?: Prisma.TenantSubscriptionUpdateOneWithoutCurrentForTenantNestedInput
   settings?: Prisma.TenantSettingUpdateManyWithoutTenantNestedInput
   memberships?: Prisma.MembershipUpdateManyWithoutTenantNestedInput
   membershipInvites?: Prisma.MembershipInviteUpdateManyWithoutTenantNestedInput
@@ -12022,7 +12022,7 @@ export type TenantUpdateWithoutSubscriptionsInput = {
   encounters?: Prisma.EncounterUpdateManyWithoutTenantNestedInput
   admissions?: Prisma.AdmissionUpdateManyWithoutTenantNestedInput
   vitalSigns?: Prisma.VitalSignUpdateManyWithoutTenantNestedInput
-  diagnoses?: Prisma.DiagnosisUpdateManyWithoutTenantNestedInput
+  diagnoses?: Prisma.DiagnosesUpdateManyWithoutTenantNestedInput
   prescriptions?: Prisma.PrescriptionUpdateManyWithoutTenantNestedInput
   prescriptionItems?: Prisma.PrescriptionItemUpdateManyWithoutTenantNestedInput
   medications?: Prisma.MedicationUpdateManyWithoutTenantNestedInput
@@ -12055,7 +12055,7 @@ export type TenantUncheckedUpdateWithoutSubscriptionsInput = {
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   website?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumTenantStatusFieldUpdateOperationsInput | $Enums.TenantStatus
-  defaultCurrency?: Prisma.StringFieldUpdateOperationsInput | string
+  defaultCurrency?: Prisma.EnumCurrencyFieldUpdateOperationsInput | $Enums.Currency
   defaultTimezone?: Prisma.StringFieldUpdateOperationsInput | string
   defaultLocale?: Prisma.StringFieldUpdateOperationsInput | string
   currentSubscriptionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -12082,7 +12082,7 @@ export type TenantUncheckedUpdateWithoutSubscriptionsInput = {
   encounters?: Prisma.EncounterUncheckedUpdateManyWithoutTenantNestedInput
   admissions?: Prisma.AdmissionUncheckedUpdateManyWithoutTenantNestedInput
   vitalSigns?: Prisma.VitalSignUncheckedUpdateManyWithoutTenantNestedInput
-  diagnoses?: Prisma.DiagnosisUncheckedUpdateManyWithoutTenantNestedInput
+  diagnoses?: Prisma.DiagnosesUncheckedUpdateManyWithoutTenantNestedInput
   prescriptions?: Prisma.PrescriptionUncheckedUpdateManyWithoutTenantNestedInput
   prescriptionItems?: Prisma.PrescriptionItemUncheckedUpdateManyWithoutTenantNestedInput
   medications?: Prisma.MedicationUncheckedUpdateManyWithoutTenantNestedInput
@@ -12126,14 +12126,14 @@ export type TenantUpdateWithoutCurrentSubscriptionInput = {
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   website?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumTenantStatusFieldUpdateOperationsInput | $Enums.TenantStatus
-  defaultCurrency?: Prisma.StringFieldUpdateOperationsInput | string
+  defaultCurrency?: Prisma.EnumCurrencyFieldUpdateOperationsInput | $Enums.Currency
   defaultTimezone?: Prisma.StringFieldUpdateOperationsInput | string
   defaultLocale?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   queueSequence?: Prisma.QueueSequenceUpdateManyWithoutTenantNestedInput
-  subscriptions?: Prisma.SubscriptionUpdateManyWithoutTenantNestedInput
+  subscriptions?: Prisma.TenantSubscriptionUpdateManyWithoutTenantNestedInput
   settings?: Prisma.TenantSettingUpdateManyWithoutTenantNestedInput
   memberships?: Prisma.MembershipUpdateManyWithoutTenantNestedInput
   membershipInvites?: Prisma.MembershipInviteUpdateManyWithoutTenantNestedInput
@@ -12153,7 +12153,7 @@ export type TenantUpdateWithoutCurrentSubscriptionInput = {
   encounters?: Prisma.EncounterUpdateManyWithoutTenantNestedInput
   admissions?: Prisma.AdmissionUpdateManyWithoutTenantNestedInput
   vitalSigns?: Prisma.VitalSignUpdateManyWithoutTenantNestedInput
-  diagnoses?: Prisma.DiagnosisUpdateManyWithoutTenantNestedInput
+  diagnoses?: Prisma.DiagnosesUpdateManyWithoutTenantNestedInput
   prescriptions?: Prisma.PrescriptionUpdateManyWithoutTenantNestedInput
   prescriptionItems?: Prisma.PrescriptionItemUpdateManyWithoutTenantNestedInput
   medications?: Prisma.MedicationUpdateManyWithoutTenantNestedInput
@@ -12186,14 +12186,14 @@ export type TenantUncheckedUpdateWithoutCurrentSubscriptionInput = {
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   website?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumTenantStatusFieldUpdateOperationsInput | $Enums.TenantStatus
-  defaultCurrency?: Prisma.StringFieldUpdateOperationsInput | string
+  defaultCurrency?: Prisma.EnumCurrencyFieldUpdateOperationsInput | $Enums.Currency
   defaultTimezone?: Prisma.StringFieldUpdateOperationsInput | string
   defaultLocale?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   queueSequence?: Prisma.QueueSequenceUncheckedUpdateManyWithoutTenantNestedInput
-  subscriptions?: Prisma.SubscriptionUncheckedUpdateManyWithoutTenantNestedInput
+  subscriptions?: Prisma.TenantSubscriptionUncheckedUpdateManyWithoutTenantNestedInput
   settings?: Prisma.TenantSettingUncheckedUpdateManyWithoutTenantNestedInput
   memberships?: Prisma.MembershipUncheckedUpdateManyWithoutTenantNestedInput
   membershipInvites?: Prisma.MembershipInviteUncheckedUpdateManyWithoutTenantNestedInput
@@ -12213,7 +12213,7 @@ export type TenantUncheckedUpdateWithoutCurrentSubscriptionInput = {
   encounters?: Prisma.EncounterUncheckedUpdateManyWithoutTenantNestedInput
   admissions?: Prisma.AdmissionUncheckedUpdateManyWithoutTenantNestedInput
   vitalSigns?: Prisma.VitalSignUncheckedUpdateManyWithoutTenantNestedInput
-  diagnoses?: Prisma.DiagnosisUncheckedUpdateManyWithoutTenantNestedInput
+  diagnoses?: Prisma.DiagnosesUncheckedUpdateManyWithoutTenantNestedInput
   prescriptions?: Prisma.PrescriptionUncheckedUpdateManyWithoutTenantNestedInput
   prescriptionItems?: Prisma.PrescriptionItemUncheckedUpdateManyWithoutTenantNestedInput
   medications?: Prisma.MedicationUncheckedUpdateManyWithoutTenantNestedInput
@@ -12246,15 +12246,15 @@ export type TenantCreateWithoutMrnSequencesInput = {
   phone?: string | null
   website?: string | null
   status?: $Enums.TenantStatus
-  defaultCurrency?: string
+  defaultCurrency?: $Enums.Currency
   defaultTimezone?: string
   defaultLocale?: string
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
   queueSequence?: Prisma.QueueSequenceCreateNestedManyWithoutTenantInput
-  currentSubscription?: Prisma.SubscriptionCreateNestedOneWithoutCurrentTenantInput
-  subscriptions?: Prisma.SubscriptionCreateNestedManyWithoutTenantInput
+  currentSubscription?: Prisma.TenantSubscriptionCreateNestedOneWithoutCurrentForTenantInput
+  subscriptions?: Prisma.TenantSubscriptionCreateNestedManyWithoutTenantInput
   settings?: Prisma.TenantSettingCreateNestedManyWithoutTenantInput
   memberships?: Prisma.MembershipCreateNestedManyWithoutTenantInput
   membershipInvites?: Prisma.MembershipInviteCreateNestedManyWithoutTenantInput
@@ -12274,7 +12274,7 @@ export type TenantCreateWithoutMrnSequencesInput = {
   encounters?: Prisma.EncounterCreateNestedManyWithoutTenantInput
   admissions?: Prisma.AdmissionCreateNestedManyWithoutTenantInput
   vitalSigns?: Prisma.VitalSignCreateNestedManyWithoutTenantInput
-  diagnoses?: Prisma.DiagnosisCreateNestedManyWithoutTenantInput
+  diagnoses?: Prisma.DiagnosesCreateNestedManyWithoutTenantInput
   prescriptions?: Prisma.PrescriptionCreateNestedManyWithoutTenantInput
   prescriptionItems?: Prisma.PrescriptionItemCreateNestedManyWithoutTenantInput
   medications?: Prisma.MedicationCreateNestedManyWithoutTenantInput
@@ -12306,7 +12306,7 @@ export type TenantUncheckedCreateWithoutMrnSequencesInput = {
   phone?: string | null
   website?: string | null
   status?: $Enums.TenantStatus
-  defaultCurrency?: string
+  defaultCurrency?: $Enums.Currency
   defaultTimezone?: string
   defaultLocale?: string
   currentSubscriptionId?: string | null
@@ -12314,7 +12314,7 @@ export type TenantUncheckedCreateWithoutMrnSequencesInput = {
   updatedAt?: Date | string
   deletedAt?: Date | string | null
   queueSequence?: Prisma.QueueSequenceUncheckedCreateNestedManyWithoutTenantInput
-  subscriptions?: Prisma.SubscriptionUncheckedCreateNestedManyWithoutTenantInput
+  subscriptions?: Prisma.TenantSubscriptionUncheckedCreateNestedManyWithoutTenantInput
   settings?: Prisma.TenantSettingUncheckedCreateNestedManyWithoutTenantInput
   memberships?: Prisma.MembershipUncheckedCreateNestedManyWithoutTenantInput
   membershipInvites?: Prisma.MembershipInviteUncheckedCreateNestedManyWithoutTenantInput
@@ -12334,7 +12334,7 @@ export type TenantUncheckedCreateWithoutMrnSequencesInput = {
   encounters?: Prisma.EncounterUncheckedCreateNestedManyWithoutTenantInput
   admissions?: Prisma.AdmissionUncheckedCreateNestedManyWithoutTenantInput
   vitalSigns?: Prisma.VitalSignUncheckedCreateNestedManyWithoutTenantInput
-  diagnoses?: Prisma.DiagnosisUncheckedCreateNestedManyWithoutTenantInput
+  diagnoses?: Prisma.DiagnosesUncheckedCreateNestedManyWithoutTenantInput
   prescriptions?: Prisma.PrescriptionUncheckedCreateNestedManyWithoutTenantInput
   prescriptionItems?: Prisma.PrescriptionItemUncheckedCreateNestedManyWithoutTenantInput
   medications?: Prisma.MedicationUncheckedCreateNestedManyWithoutTenantInput
@@ -12382,15 +12382,15 @@ export type TenantUpdateWithoutMrnSequencesInput = {
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   website?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumTenantStatusFieldUpdateOperationsInput | $Enums.TenantStatus
-  defaultCurrency?: Prisma.StringFieldUpdateOperationsInput | string
+  defaultCurrency?: Prisma.EnumCurrencyFieldUpdateOperationsInput | $Enums.Currency
   defaultTimezone?: Prisma.StringFieldUpdateOperationsInput | string
   defaultLocale?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   queueSequence?: Prisma.QueueSequenceUpdateManyWithoutTenantNestedInput
-  currentSubscription?: Prisma.SubscriptionUpdateOneWithoutCurrentTenantNestedInput
-  subscriptions?: Prisma.SubscriptionUpdateManyWithoutTenantNestedInput
+  currentSubscription?: Prisma.TenantSubscriptionUpdateOneWithoutCurrentForTenantNestedInput
+  subscriptions?: Prisma.TenantSubscriptionUpdateManyWithoutTenantNestedInput
   settings?: Prisma.TenantSettingUpdateManyWithoutTenantNestedInput
   memberships?: Prisma.MembershipUpdateManyWithoutTenantNestedInput
   membershipInvites?: Prisma.MembershipInviteUpdateManyWithoutTenantNestedInput
@@ -12410,7 +12410,7 @@ export type TenantUpdateWithoutMrnSequencesInput = {
   encounters?: Prisma.EncounterUpdateManyWithoutTenantNestedInput
   admissions?: Prisma.AdmissionUpdateManyWithoutTenantNestedInput
   vitalSigns?: Prisma.VitalSignUpdateManyWithoutTenantNestedInput
-  diagnoses?: Prisma.DiagnosisUpdateManyWithoutTenantNestedInput
+  diagnoses?: Prisma.DiagnosesUpdateManyWithoutTenantNestedInput
   prescriptions?: Prisma.PrescriptionUpdateManyWithoutTenantNestedInput
   prescriptionItems?: Prisma.PrescriptionItemUpdateManyWithoutTenantNestedInput
   medications?: Prisma.MedicationUpdateManyWithoutTenantNestedInput
@@ -12442,7 +12442,7 @@ export type TenantUncheckedUpdateWithoutMrnSequencesInput = {
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   website?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumTenantStatusFieldUpdateOperationsInput | $Enums.TenantStatus
-  defaultCurrency?: Prisma.StringFieldUpdateOperationsInput | string
+  defaultCurrency?: Prisma.EnumCurrencyFieldUpdateOperationsInput | $Enums.Currency
   defaultTimezone?: Prisma.StringFieldUpdateOperationsInput | string
   defaultLocale?: Prisma.StringFieldUpdateOperationsInput | string
   currentSubscriptionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -12450,7 +12450,7 @@ export type TenantUncheckedUpdateWithoutMrnSequencesInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   queueSequence?: Prisma.QueueSequenceUncheckedUpdateManyWithoutTenantNestedInput
-  subscriptions?: Prisma.SubscriptionUncheckedUpdateManyWithoutTenantNestedInput
+  subscriptions?: Prisma.TenantSubscriptionUncheckedUpdateManyWithoutTenantNestedInput
   settings?: Prisma.TenantSettingUncheckedUpdateManyWithoutTenantNestedInput
   memberships?: Prisma.MembershipUncheckedUpdateManyWithoutTenantNestedInput
   membershipInvites?: Prisma.MembershipInviteUncheckedUpdateManyWithoutTenantNestedInput
@@ -12470,7 +12470,7 @@ export type TenantUncheckedUpdateWithoutMrnSequencesInput = {
   encounters?: Prisma.EncounterUncheckedUpdateManyWithoutTenantNestedInput
   admissions?: Prisma.AdmissionUncheckedUpdateManyWithoutTenantNestedInput
   vitalSigns?: Prisma.VitalSignUncheckedUpdateManyWithoutTenantNestedInput
-  diagnoses?: Prisma.DiagnosisUncheckedUpdateManyWithoutTenantNestedInput
+  diagnoses?: Prisma.DiagnosesUncheckedUpdateManyWithoutTenantNestedInput
   prescriptions?: Prisma.PrescriptionUncheckedUpdateManyWithoutTenantNestedInput
   prescriptionItems?: Prisma.PrescriptionItemUncheckedUpdateManyWithoutTenantNestedInput
   medications?: Prisma.MedicationUncheckedUpdateManyWithoutTenantNestedInput
@@ -12608,7 +12608,7 @@ export type TenantCountOutputTypeCountQueueSequenceArgs<ExtArgs extends runtime.
  * TenantCountOutputType without action
  */
 export type TenantCountOutputTypeCountSubscriptionsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  where?: Prisma.SubscriptionWhereInput
+  where?: Prisma.TenantSubscriptionWhereInput
 }
 
 /**
@@ -12748,7 +12748,7 @@ export type TenantCountOutputTypeCountVitalSignsArgs<ExtArgs extends runtime.Typ
  * TenantCountOutputType without action
  */
 export type TenantCountOutputTypeCountDiagnosesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  where?: Prisma.DiagnosisWhereInput
+  where?: Prisma.DiagnosesWhereInput
 }
 
 /**
@@ -13028,8 +13028,8 @@ export type $TenantPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs
   name: "Tenant"
   objects: {
     queueSequence: Prisma.$QueueSequencePayload<ExtArgs>[]
-    currentSubscription: Prisma.$SubscriptionPayload<ExtArgs> | null
-    subscriptions: Prisma.$SubscriptionPayload<ExtArgs>[]
+    currentSubscription: Prisma.$TenantSubscriptionPayload<ExtArgs> | null
+    subscriptions: Prisma.$TenantSubscriptionPayload<ExtArgs>[]
     settings: Prisma.$TenantSettingPayload<ExtArgs>[]
     memberships: Prisma.$MembershipPayload<ExtArgs>[]
     membershipInvites: Prisma.$MembershipInvitePayload<ExtArgs>[]
@@ -13049,7 +13049,7 @@ export type $TenantPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs
     encounters: Prisma.$EncounterPayload<ExtArgs>[]
     admissions: Prisma.$AdmissionPayload<ExtArgs>[]
     vitalSigns: Prisma.$VitalSignPayload<ExtArgs>[]
-    diagnoses: Prisma.$DiagnosisPayload<ExtArgs>[]
+    diagnoses: Prisma.$DiagnosesPayload<ExtArgs>[]
     prescriptions: Prisma.$PrescriptionPayload<ExtArgs>[]
     prescriptionItems: Prisma.$PrescriptionItemPayload<ExtArgs>[]
     medications: Prisma.$MedicationPayload<ExtArgs>[]
@@ -13081,7 +13081,7 @@ export type $TenantPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs
     phone: string | null
     website: string | null
     status: $Enums.TenantStatus
-    defaultCurrency: string
+    defaultCurrency: $Enums.Currency
     defaultTimezone: string
     defaultLocale: string
     currentSubscriptionId: string | null
@@ -13429,8 +13429,8 @@ readonly fields: TenantFieldRefs;
 export interface Prisma__TenantClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
   queueSequence<T extends Prisma.Tenant$queueSequenceArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Tenant$queueSequenceArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$QueueSequencePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
-  currentSubscription<T extends Prisma.Tenant$currentSubscriptionArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Tenant$currentSubscriptionArgs<ExtArgs>>): Prisma.Prisma__SubscriptionClient<runtime.Types.Result.GetResult<Prisma.$SubscriptionPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
-  subscriptions<T extends Prisma.Tenant$subscriptionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Tenant$subscriptionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$SubscriptionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  currentSubscription<T extends Prisma.Tenant$currentSubscriptionArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Tenant$currentSubscriptionArgs<ExtArgs>>): Prisma.Prisma__TenantSubscriptionClient<runtime.Types.Result.GetResult<Prisma.$TenantSubscriptionPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  subscriptions<T extends Prisma.Tenant$subscriptionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Tenant$subscriptionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$TenantSubscriptionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   settings<T extends Prisma.Tenant$settingsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Tenant$settingsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$TenantSettingPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   memberships<T extends Prisma.Tenant$membershipsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Tenant$membershipsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$MembershipPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   membershipInvites<T extends Prisma.Tenant$membershipInvitesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Tenant$membershipInvitesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$MembershipInvitePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
@@ -13450,7 +13450,7 @@ export interface Prisma__TenantClient<T, Null = never, ExtArgs extends runtime.T
   encounters<T extends Prisma.Tenant$encountersArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Tenant$encountersArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$EncounterPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   admissions<T extends Prisma.Tenant$admissionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Tenant$admissionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AdmissionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   vitalSigns<T extends Prisma.Tenant$vitalSignsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Tenant$vitalSignsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$VitalSignPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
-  diagnoses<T extends Prisma.Tenant$diagnosesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Tenant$diagnosesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$DiagnosisPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  diagnoses<T extends Prisma.Tenant$diagnosesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Tenant$diagnosesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$DiagnosesPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   prescriptions<T extends Prisma.Tenant$prescriptionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Tenant$prescriptionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PrescriptionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   prescriptionItems<T extends Prisma.Tenant$prescriptionItemsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Tenant$prescriptionItemsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PrescriptionItemPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   medications<T extends Prisma.Tenant$medicationsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Tenant$medicationsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$MedicationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
@@ -13509,7 +13509,7 @@ export interface TenantFieldRefs {
   readonly phone: Prisma.FieldRef<"Tenant", 'String'>
   readonly website: Prisma.FieldRef<"Tenant", 'String'>
   readonly status: Prisma.FieldRef<"Tenant", 'TenantStatus'>
-  readonly defaultCurrency: Prisma.FieldRef<"Tenant", 'String'>
+  readonly defaultCurrency: Prisma.FieldRef<"Tenant", 'Currency'>
   readonly defaultTimezone: Prisma.FieldRef<"Tenant", 'String'>
   readonly defaultLocale: Prisma.FieldRef<"Tenant", 'String'>
   readonly currentSubscriptionId: Prisma.FieldRef<"Tenant", 'String'>
@@ -13892,18 +13892,18 @@ export type Tenant$queueSequenceArgs<ExtArgs extends runtime.Types.Extensions.In
  */
 export type Tenant$currentSubscriptionArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   /**
-   * Select specific fields to fetch from the Subscription
+   * Select specific fields to fetch from the TenantSubscription
    */
-  select?: Prisma.SubscriptionSelect<ExtArgs> | null
+  select?: Prisma.TenantSubscriptionSelect<ExtArgs> | null
   /**
-   * Omit specific fields from the Subscription
+   * Omit specific fields from the TenantSubscription
    */
-  omit?: Prisma.SubscriptionOmit<ExtArgs> | null
+  omit?: Prisma.TenantSubscriptionOmit<ExtArgs> | null
   /**
    * Choose, which related nodes to fetch as well
    */
-  include?: Prisma.SubscriptionInclude<ExtArgs> | null
-  where?: Prisma.SubscriptionWhereInput
+  include?: Prisma.TenantSubscriptionInclude<ExtArgs> | null
+  where?: Prisma.TenantSubscriptionWhereInput
 }
 
 /**
@@ -13911,23 +13911,23 @@ export type Tenant$currentSubscriptionArgs<ExtArgs extends runtime.Types.Extensi
  */
 export type Tenant$subscriptionsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   /**
-   * Select specific fields to fetch from the Subscription
+   * Select specific fields to fetch from the TenantSubscription
    */
-  select?: Prisma.SubscriptionSelect<ExtArgs> | null
+  select?: Prisma.TenantSubscriptionSelect<ExtArgs> | null
   /**
-   * Omit specific fields from the Subscription
+   * Omit specific fields from the TenantSubscription
    */
-  omit?: Prisma.SubscriptionOmit<ExtArgs> | null
+  omit?: Prisma.TenantSubscriptionOmit<ExtArgs> | null
   /**
    * Choose, which related nodes to fetch as well
    */
-  include?: Prisma.SubscriptionInclude<ExtArgs> | null
-  where?: Prisma.SubscriptionWhereInput
-  orderBy?: Prisma.SubscriptionOrderByWithRelationInput | Prisma.SubscriptionOrderByWithRelationInput[]
-  cursor?: Prisma.SubscriptionWhereUniqueInput
+  include?: Prisma.TenantSubscriptionInclude<ExtArgs> | null
+  where?: Prisma.TenantSubscriptionWhereInput
+  orderBy?: Prisma.TenantSubscriptionOrderByWithRelationInput | Prisma.TenantSubscriptionOrderByWithRelationInput[]
+  cursor?: Prisma.TenantSubscriptionWhereUniqueInput
   take?: number
   skip?: number
-  distinct?: Prisma.SubscriptionScalarFieldEnum | Prisma.SubscriptionScalarFieldEnum[]
+  distinct?: Prisma.TenantSubscriptionScalarFieldEnum | Prisma.TenantSubscriptionScalarFieldEnum[]
 }
 
 /**
@@ -14391,23 +14391,23 @@ export type Tenant$vitalSignsArgs<ExtArgs extends runtime.Types.Extensions.Inter
  */
 export type Tenant$diagnosesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   /**
-   * Select specific fields to fetch from the Diagnosis
+   * Select specific fields to fetch from the Diagnoses
    */
-  select?: Prisma.DiagnosisSelect<ExtArgs> | null
+  select?: Prisma.DiagnosesSelect<ExtArgs> | null
   /**
-   * Omit specific fields from the Diagnosis
+   * Omit specific fields from the Diagnoses
    */
-  omit?: Prisma.DiagnosisOmit<ExtArgs> | null
+  omit?: Prisma.DiagnosesOmit<ExtArgs> | null
   /**
    * Choose, which related nodes to fetch as well
    */
-  include?: Prisma.DiagnosisInclude<ExtArgs> | null
-  where?: Prisma.DiagnosisWhereInput
-  orderBy?: Prisma.DiagnosisOrderByWithRelationInput | Prisma.DiagnosisOrderByWithRelationInput[]
-  cursor?: Prisma.DiagnosisWhereUniqueInput
+  include?: Prisma.DiagnosesInclude<ExtArgs> | null
+  where?: Prisma.DiagnosesWhereInput
+  orderBy?: Prisma.DiagnosesOrderByWithRelationInput | Prisma.DiagnosesOrderByWithRelationInput[]
+  cursor?: Prisma.DiagnosesWhereUniqueInput
   take?: number
   skip?: number
-  distinct?: Prisma.DiagnosisScalarFieldEnum | Prisma.DiagnosisScalarFieldEnum[]
+  distinct?: Prisma.DiagnosesScalarFieldEnum | Prisma.DiagnosesScalarFieldEnum[]
 }
 
 /**

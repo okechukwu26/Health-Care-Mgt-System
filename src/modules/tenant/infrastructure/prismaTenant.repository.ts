@@ -41,11 +41,13 @@ export class PrismaTenantRepository implements TenantRepository {
         defaultCurrency: props.defaultCurrency,
         defaultTimezone: props.defaultTimezone,
         defaultLocale: props.defaultLocale,
+        currentSubscriptionId: props.currentSubscriptionId,
       },
       update: {
         name: props.name,
         status: props.status,
         updatedAt: props.updatedAt,
+        currentSubscriptionId: props.currentSubscriptionId,
       },
     });
   }

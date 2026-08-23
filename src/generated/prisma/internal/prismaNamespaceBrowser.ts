@@ -61,10 +61,10 @@ export const ModelName = {
   Role: 'Role',
   User: 'User',
   Session: 'Session',
-  Appointment: 'Appointment',
-  Diagnosis: 'Diagnosis',
-  Encounter: 'Encounter',
   Admission: 'Admission',
+  Appointment: 'Appointment',
+  Diagnoses: 'Diagnoses',
+  Encounter: 'Encounter',
   Prescription: 'Prescription',
   PrescriptionItem: 'PrescriptionItem',
   QueueSequence: 'QueueSequence',
@@ -99,7 +99,13 @@ export const ModelName = {
   FileAttachment: 'FileAttachment',
   TenantSetting: 'TenantSetting',
   SubscriptionPlan: 'SubscriptionPlan',
-  Subscription: 'Subscription',
+  PlanPrice: 'PlanPrice',
+  PlanPriceProvider: 'PlanPriceProvider',
+  PlanLimit: 'PlanLimit',
+  PlanFeature: 'PlanFeature',
+  TenantSubscription: 'TenantSubscription',
+  SubscriptionProvider: 'SubscriptionProvider',
+  PaymentWebhookEvent: 'PaymentWebhookEvent',
   Tenant: 'Tenant',
   MrnSequence: 'MrnSequence'
 } as const
@@ -280,6 +286,28 @@ export const SessionScalarFieldEnum = {
 export type SessionScalarFieldEnum = (typeof SessionScalarFieldEnum)[keyof typeof SessionScalarFieldEnum]
 
 
+export const AdmissionScalarFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  patientId: 'patientId',
+  encounterId: 'encounterId',
+  bedId: 'bedId',
+  admittedById: 'admittedById',
+  dischargedById: 'dischargedById',
+  status: 'status',
+  admissionReason: 'admissionReason',
+  admittedAt: 'admittedAt',
+  expectedDischargeAt: 'expectedDischargeAt',
+  dischargedAt: 'dischargedAt',
+  dischargeSummary: 'dischargeSummary',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+  deletedAt: 'deletedAt'
+} as const
+
+export type AdmissionScalarFieldEnum = (typeof AdmissionScalarFieldEnum)[keyof typeof AdmissionScalarFieldEnum]
+
+
 export const AppointmentScalarFieldEnum = {
   id: 'id',
   tenantId: 'tenantId',
@@ -304,19 +332,22 @@ export const AppointmentScalarFieldEnum = {
 export type AppointmentScalarFieldEnum = (typeof AppointmentScalarFieldEnum)[keyof typeof AppointmentScalarFieldEnum]
 
 
-export const DiagnosisScalarFieldEnum = {
+export const DiagnosesScalarFieldEnum = {
   id: 'id',
   tenantId: 'tenantId',
   encounterId: 'encounterId',
+  patientId: 'patientId',
   code: 'code',
   name: 'name',
   notes: 'notes',
   isPrimary: 'isPrimary',
+  type: 'type',
+  diagnosedAt: 'diagnosedAt',
   createdAt: 'createdAt',
   deletedAt: 'deletedAt'
 } as const
 
-export type DiagnosisScalarFieldEnum = (typeof DiagnosisScalarFieldEnum)[keyof typeof DiagnosisScalarFieldEnum]
+export type DiagnosesScalarFieldEnum = (typeof DiagnosesScalarFieldEnum)[keyof typeof DiagnosesScalarFieldEnum]
 
 
 export const EncounterScalarFieldEnum = {
@@ -328,40 +359,21 @@ export const EncounterScalarFieldEnum = {
   departmentId: 'departmentId',
   clinicianId: 'clinicianId',
   type: 'type',
+  status: 'status',
   chiefComplaint: 'chiefComplaint',
   history: 'history',
+  examinationNotes: 'examinationNotes',
   assessment: 'assessment',
   plan: 'plan',
   followUpDate: 'followUpDate',
-  status: 'status',
+  startedAt: 'startedAt',
+  endedAt: 'endedAt',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt',
   deletedAt: 'deletedAt'
 } as const
 
 export type EncounterScalarFieldEnum = (typeof EncounterScalarFieldEnum)[keyof typeof EncounterScalarFieldEnum]
-
-
-export const AdmissionScalarFieldEnum = {
-  id: 'id',
-  tenantId: 'tenantId',
-  patientId: 'patientId',
-  encounterId: 'encounterId',
-  bedId: 'bedId',
-  admittedById: 'admittedById',
-  dischargedById: 'dischargedById',
-  status: 'status',
-  admissionReason: 'admissionReason',
-  admittedAt: 'admittedAt',
-  expectedDischargeAt: 'expectedDischargeAt',
-  dischargedAt: 'dischargedAt',
-  dischargeSummary: 'dischargeSummary',
-  createdAt: 'createdAt',
-  updatedAt: 'updatedAt',
-  deletedAt: 'deletedAt'
-} as const
-
-export type AdmissionScalarFieldEnum = (typeof AdmissionScalarFieldEnum)[keyof typeof AdmissionScalarFieldEnum]
 
 
 export const PrescriptionScalarFieldEnum = {
@@ -413,6 +425,7 @@ export const VitalSignScalarFieldEnum = {
   id: 'id',
   tenantId: 'tenantId',
   encounterId: 'encounterId',
+  patientId: 'patientId',
   temperature: 'temperature',
   pulse: 'pulse',
   respiration: 'respiration',
@@ -478,13 +491,21 @@ export const PaymentScalarFieldEnum = {
   invoiceId: 'invoiceId',
   locationId: 'locationId',
   patientId: 'patientId',
-  paymentRef: 'paymentRef',
+  subscriptionId: 'subscriptionId',
+  internalRef: 'internalRef',
+  providerTransactionRef: 'providerTransactionRef',
+  provider: 'provider',
   amount: 'amount',
   currency: 'currency',
   status: 'status',
   method: 'method',
+  renewalKey: 'renewalKey',
   paidAt: 'paidAt',
   metadata: 'metadata',
+  refundedAmount: 'refundedAmount',
+  refundReason: 'refundReason',
+  refundedAt: 'refundedAt',
+  webhookEventId: 'webhookEventId',
   createdById: 'createdById',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt',
@@ -978,21 +999,11 @@ export type TenantSettingScalarFieldEnum = (typeof TenantSettingScalarFieldEnum)
 
 export const SubscriptionPlanScalarFieldEnum = {
   id: 'id',
-  code: 'code',
+  tier: 'tier',
   name: 'name',
   description: 'description',
-  price: 'price',
-  currency: 'currency',
-  billingInterval: 'billingInterval',
-  maxUsers: 'maxUsers',
-  maxLocations: 'maxLocations',
-  maxPatients: 'maxPatients',
-  storageLimitMb: 'storageLimitMb',
-  apiAccess: 'apiAccess',
-  whiteLabel: 'whiteLabel',
-  prioritySupport: 'prioritySupport',
   isActive: 'isActive',
-  isCustom: 'isCustom',
+  sortOrder: 'sortOrder',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
@@ -1000,26 +1011,120 @@ export const SubscriptionPlanScalarFieldEnum = {
 export type SubscriptionPlanScalarFieldEnum = (typeof SubscriptionPlanScalarFieldEnum)[keyof typeof SubscriptionPlanScalarFieldEnum]
 
 
-export const SubscriptionScalarFieldEnum = {
+export const PlanPriceScalarFieldEnum = {
+  id: 'id',
+  planId: 'planId',
+  amount: 'amount',
+  currency: 'currency',
+  interval: 'interval',
+  isActive: 'isActive',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type PlanPriceScalarFieldEnum = (typeof PlanPriceScalarFieldEnum)[keyof typeof PlanPriceScalarFieldEnum]
+
+
+export const PlanPriceProviderScalarFieldEnum = {
+  id: 'id',
+  planPriceId: 'planPriceId',
+  provider: 'provider',
+  providerPriceId: 'providerPriceId',
+  status: 'status',
+  metadata: 'metadata',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type PlanPriceProviderScalarFieldEnum = (typeof PlanPriceProviderScalarFieldEnum)[keyof typeof PlanPriceProviderScalarFieldEnum]
+
+
+export const PlanLimitScalarFieldEnum = {
+  id: 'id',
+  planId: 'planId',
+  key: 'key',
+  value: 'value'
+} as const
+
+export type PlanLimitScalarFieldEnum = (typeof PlanLimitScalarFieldEnum)[keyof typeof PlanLimitScalarFieldEnum]
+
+
+export const PlanFeatureScalarFieldEnum = {
+  id: 'id',
+  planId: 'planId',
+  key: 'key',
+  enabled: 'enabled'
+} as const
+
+export type PlanFeatureScalarFieldEnum = (typeof PlanFeatureScalarFieldEnum)[keyof typeof PlanFeatureScalarFieldEnum]
+
+
+export const TenantSubscriptionScalarFieldEnum = {
   id: 'id',
   tenantId: 'tenantId',
   planId: 'planId',
+  planPriceId: 'planPriceId',
   status: 'status',
-  billingInterval: 'billingInterval',
-  startsAt: 'startsAt',
-  endsAt: 'endsAt',
+  startedAt: 'startedAt',
   trialEndsAt: 'trialEndsAt',
-  renewedAt: 'renewedAt',
-  cancelledAt: 'cancelledAt',
-  seatsUsed: 'seatsUsed',
-  seatsLimit: 'seatsLimit',
-  metadata: 'metadata',
+  currentPeriodStart: 'currentPeriodStart',
+  currentPeriodEnd: 'currentPeriodEnd',
+  cancelAtPeriodEnd: 'cancelAtPeriodEnd',
+  cancelAt: 'cancelAt',
+  gracePeriodEndsAt: 'gracePeriodEndsAt',
+  renewalAttempts: 'renewalAttempts',
+  nextRenewalAttemptAt: 'nextRenewalAttemptAt',
+  canceledAt: 'canceledAt',
+  deactivatedAt: 'deactivatedAt',
+  endedAt: 'endedAt',
+  pendingPlanId: 'pendingPlanId',
+  pendingPlanPriceId: 'pendingPlanPriceId',
+  pendingChangeType: 'pendingChangeType',
+  pendingEffectiveAt: 'pendingEffectiveAt',
+  failedPaymentCount: 'failedPaymentCount',
+  paymentProvider: 'paymentProvider',
   createdAt: 'createdAt',
-  updatedAt: 'updatedAt',
-  deletedAt: 'deletedAt'
+  updatedAt: 'updatedAt'
 } as const
 
-export type SubscriptionScalarFieldEnum = (typeof SubscriptionScalarFieldEnum)[keyof typeof SubscriptionScalarFieldEnum]
+export type TenantSubscriptionScalarFieldEnum = (typeof TenantSubscriptionScalarFieldEnum)[keyof typeof TenantSubscriptionScalarFieldEnum]
+
+
+export const SubscriptionProviderScalarFieldEnum = {
+  id: 'id',
+  subscriptionId: 'subscriptionId',
+  authorizationCode: 'authorizationCode',
+  provider: 'provider',
+  providerSubscriptionId: 'providerSubscriptionId',
+  status: 'status',
+  providerCustomerId: 'providerCustomerId',
+  providerPriceId: 'providerPriceId',
+  paymentMethodId: 'paymentMethodId',
+  cardBrand: 'cardBrand',
+  cardLast4: 'cardLast4',
+  metadata: 'metadata',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type SubscriptionProviderScalarFieldEnum = (typeof SubscriptionProviderScalarFieldEnum)[keyof typeof SubscriptionProviderScalarFieldEnum]
+
+
+export const PaymentWebhookEventScalarFieldEnum = {
+  id: 'id',
+  provider: 'provider',
+  providerEventId: 'providerEventId',
+  eventType: 'eventType',
+  status: 'status',
+  errorMessage: 'errorMessage',
+  providerCreatedAt: 'providerCreatedAt',
+  processedAt: 'processedAt',
+  payload: 'payload',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type PaymentWebhookEventScalarFieldEnum = (typeof PaymentWebhookEventScalarFieldEnum)[keyof typeof PaymentWebhookEventScalarFieldEnum]
 
 
 export const TenantScalarFieldEnum = {
@@ -1203,6 +1308,21 @@ export const SessionOrderByRelevanceFieldEnum = {
 export type SessionOrderByRelevanceFieldEnum = (typeof SessionOrderByRelevanceFieldEnum)[keyof typeof SessionOrderByRelevanceFieldEnum]
 
 
+export const AdmissionOrderByRelevanceFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  patientId: 'patientId',
+  encounterId: 'encounterId',
+  bedId: 'bedId',
+  admittedById: 'admittedById',
+  dischargedById: 'dischargedById',
+  admissionReason: 'admissionReason',
+  dischargeSummary: 'dischargeSummary'
+} as const
+
+export type AdmissionOrderByRelevanceFieldEnum = (typeof AdmissionOrderByRelevanceFieldEnum)[keyof typeof AdmissionOrderByRelevanceFieldEnum]
+
+
 export const JsonNullValueFilter = {
   DbNull: DbNull,
   JsonNull: JsonNull,
@@ -1234,16 +1354,17 @@ export const AppointmentOrderByRelevanceFieldEnum = {
 export type AppointmentOrderByRelevanceFieldEnum = (typeof AppointmentOrderByRelevanceFieldEnum)[keyof typeof AppointmentOrderByRelevanceFieldEnum]
 
 
-export const DiagnosisOrderByRelevanceFieldEnum = {
+export const DiagnosesOrderByRelevanceFieldEnum = {
   id: 'id',
   tenantId: 'tenantId',
   encounterId: 'encounterId',
+  patientId: 'patientId',
   code: 'code',
   name: 'name',
   notes: 'notes'
 } as const
 
-export type DiagnosisOrderByRelevanceFieldEnum = (typeof DiagnosisOrderByRelevanceFieldEnum)[keyof typeof DiagnosisOrderByRelevanceFieldEnum]
+export type DiagnosesOrderByRelevanceFieldEnum = (typeof DiagnosesOrderByRelevanceFieldEnum)[keyof typeof DiagnosesOrderByRelevanceFieldEnum]
 
 
 export const EncounterOrderByRelevanceFieldEnum = {
@@ -1256,27 +1377,12 @@ export const EncounterOrderByRelevanceFieldEnum = {
   clinicianId: 'clinicianId',
   chiefComplaint: 'chiefComplaint',
   history: 'history',
+  examinationNotes: 'examinationNotes',
   assessment: 'assessment',
-  plan: 'plan',
-  status: 'status'
+  plan: 'plan'
 } as const
 
 export type EncounterOrderByRelevanceFieldEnum = (typeof EncounterOrderByRelevanceFieldEnum)[keyof typeof EncounterOrderByRelevanceFieldEnum]
-
-
-export const AdmissionOrderByRelevanceFieldEnum = {
-  id: 'id',
-  tenantId: 'tenantId',
-  patientId: 'patientId',
-  encounterId: 'encounterId',
-  bedId: 'bedId',
-  admittedById: 'admittedById',
-  dischargedById: 'dischargedById',
-  admissionReason: 'admissionReason',
-  dischargeSummary: 'dischargeSummary'
-} as const
-
-export type AdmissionOrderByRelevanceFieldEnum = (typeof AdmissionOrderByRelevanceFieldEnum)[keyof typeof AdmissionOrderByRelevanceFieldEnum]
 
 
 export const PrescriptionOrderByRelevanceFieldEnum = {
@@ -1317,7 +1423,8 @@ export type QueueSequenceOrderByRelevanceFieldEnum = (typeof QueueSequenceOrderB
 export const VitalSignOrderByRelevanceFieldEnum = {
   id: 'id',
   tenantId: 'tenantId',
-  encounterId: 'encounterId'
+  encounterId: 'encounterId',
+  patientId: 'patientId'
 } as const
 
 export type VitalSignOrderByRelevanceFieldEnum = (typeof VitalSignOrderByRelevanceFieldEnum)[keyof typeof VitalSignOrderByRelevanceFieldEnum]
@@ -1330,7 +1437,6 @@ export const InvoiceOrderByRelevanceFieldEnum = {
   locationId: 'locationId',
   subscriptionId: 'subscriptionId',
   invoiceNo: 'invoiceNo',
-  currency: 'currency',
   notes: 'notes',
   createdById: 'createdById'
 } as const
@@ -1355,9 +1461,12 @@ export const PaymentOrderByRelevanceFieldEnum = {
   invoiceId: 'invoiceId',
   locationId: 'locationId',
   patientId: 'patientId',
-  paymentRef: 'paymentRef',
-  currency: 'currency',
-  method: 'method',
+  subscriptionId: 'subscriptionId',
+  internalRef: 'internalRef',
+  providerTransactionRef: 'providerTransactionRef',
+  renewalKey: 'renewalKey',
+  refundReason: 'refundReason',
+  webhookEventId: 'webhookEventId',
   createdById: 'createdById'
 } as const
 
@@ -1720,22 +1829,81 @@ export type TenantSettingOrderByRelevanceFieldEnum = (typeof TenantSettingOrderB
 
 export const SubscriptionPlanOrderByRelevanceFieldEnum = {
   id: 'id',
-  code: 'code',
   name: 'name',
-  description: 'description',
-  currency: 'currency'
+  description: 'description'
 } as const
 
 export type SubscriptionPlanOrderByRelevanceFieldEnum = (typeof SubscriptionPlanOrderByRelevanceFieldEnum)[keyof typeof SubscriptionPlanOrderByRelevanceFieldEnum]
 
 
-export const SubscriptionOrderByRelevanceFieldEnum = {
+export const PlanPriceOrderByRelevanceFieldEnum = {
   id: 'id',
-  tenantId: 'tenantId',
   planId: 'planId'
 } as const
 
-export type SubscriptionOrderByRelevanceFieldEnum = (typeof SubscriptionOrderByRelevanceFieldEnum)[keyof typeof SubscriptionOrderByRelevanceFieldEnum]
+export type PlanPriceOrderByRelevanceFieldEnum = (typeof PlanPriceOrderByRelevanceFieldEnum)[keyof typeof PlanPriceOrderByRelevanceFieldEnum]
+
+
+export const PlanPriceProviderOrderByRelevanceFieldEnum = {
+  id: 'id',
+  planPriceId: 'planPriceId',
+  providerPriceId: 'providerPriceId'
+} as const
+
+export type PlanPriceProviderOrderByRelevanceFieldEnum = (typeof PlanPriceProviderOrderByRelevanceFieldEnum)[keyof typeof PlanPriceProviderOrderByRelevanceFieldEnum]
+
+
+export const PlanLimitOrderByRelevanceFieldEnum = {
+  id: 'id',
+  planId: 'planId'
+} as const
+
+export type PlanLimitOrderByRelevanceFieldEnum = (typeof PlanLimitOrderByRelevanceFieldEnum)[keyof typeof PlanLimitOrderByRelevanceFieldEnum]
+
+
+export const PlanFeatureOrderByRelevanceFieldEnum = {
+  id: 'id',
+  planId: 'planId'
+} as const
+
+export type PlanFeatureOrderByRelevanceFieldEnum = (typeof PlanFeatureOrderByRelevanceFieldEnum)[keyof typeof PlanFeatureOrderByRelevanceFieldEnum]
+
+
+export const TenantSubscriptionOrderByRelevanceFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  planId: 'planId',
+  planPriceId: 'planPriceId',
+  pendingPlanId: 'pendingPlanId',
+  pendingPlanPriceId: 'pendingPlanPriceId'
+} as const
+
+export type TenantSubscriptionOrderByRelevanceFieldEnum = (typeof TenantSubscriptionOrderByRelevanceFieldEnum)[keyof typeof TenantSubscriptionOrderByRelevanceFieldEnum]
+
+
+export const SubscriptionProviderOrderByRelevanceFieldEnum = {
+  id: 'id',
+  subscriptionId: 'subscriptionId',
+  authorizationCode: 'authorizationCode',
+  providerSubscriptionId: 'providerSubscriptionId',
+  providerCustomerId: 'providerCustomerId',
+  providerPriceId: 'providerPriceId',
+  paymentMethodId: 'paymentMethodId',
+  cardBrand: 'cardBrand',
+  cardLast4: 'cardLast4'
+} as const
+
+export type SubscriptionProviderOrderByRelevanceFieldEnum = (typeof SubscriptionProviderOrderByRelevanceFieldEnum)[keyof typeof SubscriptionProviderOrderByRelevanceFieldEnum]
+
+
+export const PaymentWebhookEventOrderByRelevanceFieldEnum = {
+  id: 'id',
+  providerEventId: 'providerEventId',
+  eventType: 'eventType',
+  errorMessage: 'errorMessage'
+} as const
+
+export type PaymentWebhookEventOrderByRelevanceFieldEnum = (typeof PaymentWebhookEventOrderByRelevanceFieldEnum)[keyof typeof PaymentWebhookEventOrderByRelevanceFieldEnum]
 
 
 export const TenantOrderByRelevanceFieldEnum = {
@@ -1747,7 +1915,6 @@ export const TenantOrderByRelevanceFieldEnum = {
   email: 'email',
   phone: 'phone',
   website: 'website',
-  defaultCurrency: 'defaultCurrency',
   defaultTimezone: 'defaultTimezone',
   defaultLocale: 'defaultLocale',
   currentSubscriptionId: 'currentSubscriptionId'

@@ -2,8 +2,8 @@ enum MembershipType {
   OWNER
   STANDARD
 }
-enum MembershipStatus {
 
+enum MembershipStatus {
   INVITED
 
   ACTIVE
@@ -11,23 +11,22 @@ enum MembershipStatus {
   SUSPENDED
 
   DEACTIVATED
-
 }
 
 /// Links a global User to a Tenant. This is what makes "the same email can
 /// belong to two hospitals" possible: User is the identity, Membership is
 /// the (tenant, access-level) pair — a person can have many.
 model Membership {
-  id       String @id @default(uuid())
-  userId   String
-  tenantId String
- createdLocation   Location[]
-  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
-  tenant Tenant @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  id              String     @id @default(uuid())
+  userId          String
+  tenantId        String
+  createdLocation Location[]
+  user            User       @relation(fields: [userId], references: [id], onDelete: Cascade)
+  tenant          Tenant     @relation(fields: [tenantId], references: [id], onDelete: Cascade)
 
-  type   MembershipType   @default(STANDARD)
-  status MembershipStatus @default(INVITED)
-  patients  Patient[] @relation("PatientRegisteredBy")
+  type                MembershipType   @default(STANDARD)
+  status              MembershipStatus @default(INVITED)
+  patients            Patient[]        @relation("PatientRegisteredBy")
   // Where this member is primarily based within the tenant.
   // This is informational / UI convenience. Access scope lives on MembershipRole.
   primaryLocationId   String?
@@ -36,10 +35,10 @@ model Membership {
   primaryLocation   Location?   @relation("MembershipPrimaryLocation", fields: [primaryLocationId], references: [id], onDelete: SetNull)
   primaryDepartment Department? @relation("MembershipPrimaryDepartment", fields: [primaryDepartmentId], references: [id], onDelete: SetNull)
 
-  roles    MembershipRole[]
-  sessions Session[]
-  invite   MembershipInvite?
-   staffProfile   StaffProfile?
+  roles        MembershipRole[]
+  sessions     Session[]
+  invite       MembershipInvite?
+  staffProfile StaffProfile?
 
   createdAt DateTime  @default(now())
   updatedAt DateTime  @updatedAt
@@ -51,6 +50,7 @@ model Membership {
   @@index([primaryLocationId])
   @@index([primaryDepartmentId])
 }
+
 model MembershipRole {
   id String @id @default(uuid())
 

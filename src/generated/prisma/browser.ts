@@ -70,27 +70,25 @@ export type User = Prisma.UserModel
  */
 export type Session = Prisma.SessionModel
 /**
+ * Model Admission
+ * 
+ */
+export type Admission = Prisma.AdmissionModel
+/**
  * Model Appointment
  * 
  */
 export type Appointment = Prisma.AppointmentModel
 /**
- * Model Diagnosis
+ * Model Diagnoses
  * 
  */
-export type Diagnosis = Prisma.DiagnosisModel
+export type Diagnoses = Prisma.DiagnosesModel
 /**
  * Model Encounter
  * 
  */
 export type Encounter = Prisma.EncounterModel
-/**
- * Model Admission
- * New — inpatient admission tracking. EncounterType.INPATIENT existed as
- * an enum value in the original schema with nothing behind it; this is
- * what actually links an inpatient encounter to a bed and a stay.
- */
-export type Admission = Prisma.AdmissionModel
 /**
  * Model Prescription
  * 
@@ -273,15 +271,44 @@ export type FileAttachment = Prisma.FileAttachmentModel
 export type TenantSetting = Prisma.TenantSettingModel
 /**
  * Model SubscriptionPlan
- * Global catalog — NOT tenant-scoped. Plans are the same across tenants;
- * individual tenant entitlements come from the Subscription row.
+ * 
  */
 export type SubscriptionPlan = Prisma.SubscriptionPlanModel
 /**
- * Model Subscription
+ * Model PlanPrice
  * 
  */
-export type Subscription = Prisma.SubscriptionModel
+export type PlanPrice = Prisma.PlanPriceModel
+/**
+ * Model PlanPriceProvider
+ * 
+ */
+export type PlanPriceProvider = Prisma.PlanPriceProviderModel
+/**
+ * Model PlanLimit
+ * 
+ */
+export type PlanLimit = Prisma.PlanLimitModel
+/**
+ * Model PlanFeature
+ * 
+ */
+export type PlanFeature = Prisma.PlanFeatureModel
+/**
+ * Model TenantSubscription
+ * 
+ */
+export type TenantSubscription = Prisma.TenantSubscriptionModel
+/**
+ * Model SubscriptionProvider
+ * 
+ */
+export type SubscriptionProvider = Prisma.SubscriptionProviderModel
+/**
+ * Model PaymentWebhookEvent
+ * 
+ */
+export type PaymentWebhookEvent = Prisma.PaymentWebhookEventModel
 /**
  * Model Tenant
  * 

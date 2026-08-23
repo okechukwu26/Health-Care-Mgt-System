@@ -23,6 +23,9 @@ import { patientRouter } from "./modules/patient/patient.routes";
 import { EmergencyContactRouter } from "./modules/patient/emergencyContact.routes";
 import { AllergyRouter } from "./modules/patient/allergy.routes";
 import { AppointmentRouter } from "./modules/appointment/appointment.routes";
+import { EncounterRouter } from "./modules/encounter/encounter.routes";
+import { PaymentRouter } from "./modules/payment/payment.routes";
+import { PaystackWebhookRouter } from "./modules/payment/subscription.webhook.router";
 
 const app = express();
 const server = http.createServer(app);
@@ -40,9 +43,13 @@ app.use(
 registerEventHandlers();
 swaggerDocs(app, Number(process.env.PORT || 5005));
 app.use(cors());
+app.use(
+  "/webhook/paystack",
+  express.raw({ type: "application/json" }),
+  PaystackWebhookRouter,
+);
 app.use(express.urlencoded({ extended: true }));
 app.use(express.json());
-
 app.use("/api/v1/auth", authPublicRoutes);
 app.use("/api/v1/tenant", tenantRoutes);
 app.use("/api/v1/invite", PublicInviteRouter);
@@ -59,6 +66,8 @@ app.use("/api/v1/patients", patientRouter);
 app.use("/api/v1/emergency-contacts", EmergencyContactRouter);
 app.use("/api/v1/allergies", AllergyRouter);
 app.use("/api/v1/appointments", AppointmentRouter);
+app.use("/api/v1/encounters", EncounterRouter);
+app.use("/api/v1/payment", PaymentRouter);
 app.get("/health", (_req, res) => res.json({ status: "ok" }));
 app.use(errorHandler as unknown as express.ErrorRequestHandler);
 export { server, app };

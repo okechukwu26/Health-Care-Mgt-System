@@ -88,6 +88,7 @@ export class SignupTenantUseCase {
         membershipId: membership.id,
         roleId: superAdminRoleId,
       });
+
       await this.membershipRole.assign(membershipRole);
       tenant.activate();
       await this.tenants.save(tenant);

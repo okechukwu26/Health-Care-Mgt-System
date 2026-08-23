@@ -7,6 +7,7 @@ import { DomainError } from "../kernel/domainError";
 import { SessionRevokedReason } from "../../generated/prisma/enums";
 import { RefreshTokenPayload } from "../../modules/auth/domain/tokenService";
 import { AuthContext } from "../../types/express";
+import { SubscriptionStatus } from "@prisma/client";
 
 const tokenService = new JwtTokenService();
 const sessionRepo = new PrismaSessionRepository();
@@ -80,7 +81,23 @@ export async function authenticate(
         id: session.membershipId,
         deletedAt: null,
       },
-      select: { id: true, tenantId: true, roles: true, status: true },
+      select: {
+        id: true,
+        tenantId: true,
+        roles: true,
+        status: true,
+        tenant: {
+          select: {
+            currentSubscription: {
+              select: {
+                id: true,
+                trialEndsAt: true,
+                status: true,
+              },
+            },
+          },
+        },
+      },
     });
     if (!membership) throw new ForbiddenError("Membership not found");
     if (membership.status === "SUSPENDED") {
@@ -90,6 +107,26 @@ export async function authenticate(
     }
     if (membership.tenantId !== tenantId) {
       throw new ForbiddenError("Token tenant does not match membership");
+    }
+    const subscription = membership.tenant.currentSubscription;
+    const isSubscriptionInitializationRoute =
+      req.originalUrl.split("?")[0] ===
+      "/api/v1/payment/subscriptions/initialize";
+    console.log(
+      isSubscriptionInitializationRoute,
+      req.originalUrl,
+      subscription,
+    );
+
+    if (
+      !isSubscriptionInitializationRoute &&
+      subscription?.status === SubscriptionStatus.TRIALING &&
+      subscription.trialEndsAt &&
+      subscription.trialEndsAt <= new Date()
+    ) {
+      throw new ForbiddenError(
+        "Your trial subscription has expired. Please subscribe to continue.",
+      );
     }
 
     const user = await db().user.findFirst({
@@ -111,6 +148,7 @@ export async function authenticate(
       membershipId: membership.id,
       role: membership.roles,
       sessionId: session.id,
+      currentSubscription: membership.tenant.currentSubscription,
     } as AuthContext;
 
     next();

@@ -33,12 +33,15 @@ export type EncounterMinAggregateOutputType = {
   departmentId: string | null
   clinicianId: string | null
   type: $Enums.EncounterType | null
+  status: $Enums.EncounterStatus | null
   chiefComplaint: string | null
   history: string | null
+  examinationNotes: string | null
   assessment: string | null
   plan: string | null
   followUpDate: Date | null
-  status: string | null
+  startedAt: Date | null
+  endedAt: Date | null
   createdAt: Date | null
   updatedAt: Date | null
   deletedAt: Date | null
@@ -53,12 +56,15 @@ export type EncounterMaxAggregateOutputType = {
   departmentId: string | null
   clinicianId: string | null
   type: $Enums.EncounterType | null
+  status: $Enums.EncounterStatus | null
   chiefComplaint: string | null
   history: string | null
+  examinationNotes: string | null
   assessment: string | null
   plan: string | null
   followUpDate: Date | null
-  status: string | null
+  startedAt: Date | null
+  endedAt: Date | null
   createdAt: Date | null
   updatedAt: Date | null
   deletedAt: Date | null
@@ -73,12 +79,15 @@ export type EncounterCountAggregateOutputType = {
   departmentId: number
   clinicianId: number
   type: number
+  status: number
   chiefComplaint: number
   history: number
+  examinationNotes: number
   assessment: number
   plan: number
   followUpDate: number
-  status: number
+  startedAt: number
+  endedAt: number
   createdAt: number
   updatedAt: number
   deletedAt: number
@@ -95,12 +104,15 @@ export type EncounterMinAggregateInputType = {
   departmentId?: true
   clinicianId?: true
   type?: true
+  status?: true
   chiefComplaint?: true
   history?: true
+  examinationNotes?: true
   assessment?: true
   plan?: true
   followUpDate?: true
-  status?: true
+  startedAt?: true
+  endedAt?: true
   createdAt?: true
   updatedAt?: true
   deletedAt?: true
@@ -115,12 +127,15 @@ export type EncounterMaxAggregateInputType = {
   departmentId?: true
   clinicianId?: true
   type?: true
+  status?: true
   chiefComplaint?: true
   history?: true
+  examinationNotes?: true
   assessment?: true
   plan?: true
   followUpDate?: true
-  status?: true
+  startedAt?: true
+  endedAt?: true
   createdAt?: true
   updatedAt?: true
   deletedAt?: true
@@ -135,12 +150,15 @@ export type EncounterCountAggregateInputType = {
   departmentId?: true
   clinicianId?: true
   type?: true
+  status?: true
   chiefComplaint?: true
   history?: true
+  examinationNotes?: true
   assessment?: true
   plan?: true
   followUpDate?: true
-  status?: true
+  startedAt?: true
+  endedAt?: true
   createdAt?: true
   updatedAt?: true
   deletedAt?: true
@@ -228,12 +246,15 @@ export type EncounterGroupByOutputType = {
   departmentId: string | null
   clinicianId: string | null
   type: $Enums.EncounterType
+  status: $Enums.EncounterStatus
   chiefComplaint: string | null
   history: string | null
+  examinationNotes: string | null
   assessment: string | null
   plan: string | null
   followUpDate: Date | null
-  status: string | null
+  startedAt: Date
+  endedAt: Date | null
   createdAt: Date
   updatedAt: Date
   deletedAt: Date | null
@@ -269,12 +290,15 @@ export type EncounterWhereInput = {
   departmentId?: Prisma.StringNullableFilter<"Encounter"> | string | null
   clinicianId?: Prisma.StringNullableFilter<"Encounter"> | string | null
   type?: Prisma.EnumEncounterTypeFilter<"Encounter"> | $Enums.EncounterType
+  status?: Prisma.EnumEncounterStatusFilter<"Encounter"> | $Enums.EncounterStatus
   chiefComplaint?: Prisma.StringNullableFilter<"Encounter"> | string | null
   history?: Prisma.StringNullableFilter<"Encounter"> | string | null
+  examinationNotes?: Prisma.StringNullableFilter<"Encounter"> | string | null
   assessment?: Prisma.StringNullableFilter<"Encounter"> | string | null
   plan?: Prisma.StringNullableFilter<"Encounter"> | string | null
   followUpDate?: Prisma.DateTimeNullableFilter<"Encounter"> | Date | string | null
-  status?: Prisma.StringNullableFilter<"Encounter"> | string | null
+  startedAt?: Prisma.DateTimeFilter<"Encounter"> | Date | string
+  endedAt?: Prisma.DateTimeNullableFilter<"Encounter"> | Date | string | null
   createdAt?: Prisma.DateTimeFilter<"Encounter"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Encounter"> | Date | string
   deletedAt?: Prisma.DateTimeNullableFilter<"Encounter"> | Date | string | null
@@ -285,7 +309,7 @@ export type EncounterWhereInput = {
   department?: Prisma.XOR<Prisma.DepartmentNullableScalarRelationFilter, Prisma.DepartmentWhereInput> | null
   clinician?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
   vitalSigns?: Prisma.VitalSignListRelationFilter
-  diagnoses?: Prisma.DiagnosisListRelationFilter
+  diagnoses?: Prisma.DiagnosesListRelationFilter
   prescriptions?: Prisma.PrescriptionListRelationFilter
   labOrders?: Prisma.LabOrderListRelationFilter
   radiologyOrders?: Prisma.RadiologyOrderListRelationFilter
@@ -301,12 +325,15 @@ export type EncounterOrderByWithRelationInput = {
   departmentId?: Prisma.SortOrderInput | Prisma.SortOrder
   clinicianId?: Prisma.SortOrderInput | Prisma.SortOrder
   type?: Prisma.SortOrder
+  status?: Prisma.SortOrder
   chiefComplaint?: Prisma.SortOrderInput | Prisma.SortOrder
   history?: Prisma.SortOrderInput | Prisma.SortOrder
+  examinationNotes?: Prisma.SortOrderInput | Prisma.SortOrder
   assessment?: Prisma.SortOrderInput | Prisma.SortOrder
   plan?: Prisma.SortOrderInput | Prisma.SortOrder
   followUpDate?: Prisma.SortOrderInput | Prisma.SortOrder
-  status?: Prisma.SortOrderInput | Prisma.SortOrder
+  startedAt?: Prisma.SortOrder
+  endedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   deletedAt?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -317,7 +344,7 @@ export type EncounterOrderByWithRelationInput = {
   department?: Prisma.DepartmentOrderByWithRelationInput
   clinician?: Prisma.UserOrderByWithRelationInput
   vitalSigns?: Prisma.VitalSignOrderByRelationAggregateInput
-  diagnoses?: Prisma.DiagnosisOrderByRelationAggregateInput
+  diagnoses?: Prisma.DiagnosesOrderByRelationAggregateInput
   prescriptions?: Prisma.PrescriptionOrderByRelationAggregateInput
   labOrders?: Prisma.LabOrderOrderByRelationAggregateInput
   radiologyOrders?: Prisma.RadiologyOrderOrderByRelationAggregateInput
@@ -337,12 +364,15 @@ export type EncounterWhereUniqueInput = Prisma.AtLeast<{
   departmentId?: Prisma.StringNullableFilter<"Encounter"> | string | null
   clinicianId?: Prisma.StringNullableFilter<"Encounter"> | string | null
   type?: Prisma.EnumEncounterTypeFilter<"Encounter"> | $Enums.EncounterType
+  status?: Prisma.EnumEncounterStatusFilter<"Encounter"> | $Enums.EncounterStatus
   chiefComplaint?: Prisma.StringNullableFilter<"Encounter"> | string | null
   history?: Prisma.StringNullableFilter<"Encounter"> | string | null
+  examinationNotes?: Prisma.StringNullableFilter<"Encounter"> | string | null
   assessment?: Prisma.StringNullableFilter<"Encounter"> | string | null
   plan?: Prisma.StringNullableFilter<"Encounter"> | string | null
   followUpDate?: Prisma.DateTimeNullableFilter<"Encounter"> | Date | string | null
-  status?: Prisma.StringNullableFilter<"Encounter"> | string | null
+  startedAt?: Prisma.DateTimeFilter<"Encounter"> | Date | string
+  endedAt?: Prisma.DateTimeNullableFilter<"Encounter"> | Date | string | null
   createdAt?: Prisma.DateTimeFilter<"Encounter"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Encounter"> | Date | string
   deletedAt?: Prisma.DateTimeNullableFilter<"Encounter"> | Date | string | null
@@ -353,7 +383,7 @@ export type EncounterWhereUniqueInput = Prisma.AtLeast<{
   department?: Prisma.XOR<Prisma.DepartmentNullableScalarRelationFilter, Prisma.DepartmentWhereInput> | null
   clinician?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
   vitalSigns?: Prisma.VitalSignListRelationFilter
-  diagnoses?: Prisma.DiagnosisListRelationFilter
+  diagnoses?: Prisma.DiagnosesListRelationFilter
   prescriptions?: Prisma.PrescriptionListRelationFilter
   labOrders?: Prisma.LabOrderListRelationFilter
   radiologyOrders?: Prisma.RadiologyOrderListRelationFilter
@@ -369,12 +399,15 @@ export type EncounterOrderByWithAggregationInput = {
   departmentId?: Prisma.SortOrderInput | Prisma.SortOrder
   clinicianId?: Prisma.SortOrderInput | Prisma.SortOrder
   type?: Prisma.SortOrder
+  status?: Prisma.SortOrder
   chiefComplaint?: Prisma.SortOrderInput | Prisma.SortOrder
   history?: Prisma.SortOrderInput | Prisma.SortOrder
+  examinationNotes?: Prisma.SortOrderInput | Prisma.SortOrder
   assessment?: Prisma.SortOrderInput | Prisma.SortOrder
   plan?: Prisma.SortOrderInput | Prisma.SortOrder
   followUpDate?: Prisma.SortOrderInput | Prisma.SortOrder
-  status?: Prisma.SortOrderInput | Prisma.SortOrder
+  startedAt?: Prisma.SortOrder
+  endedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   deletedAt?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -395,12 +428,15 @@ export type EncounterScalarWhereWithAggregatesInput = {
   departmentId?: Prisma.StringNullableWithAggregatesFilter<"Encounter"> | string | null
   clinicianId?: Prisma.StringNullableWithAggregatesFilter<"Encounter"> | string | null
   type?: Prisma.EnumEncounterTypeWithAggregatesFilter<"Encounter"> | $Enums.EncounterType
+  status?: Prisma.EnumEncounterStatusWithAggregatesFilter<"Encounter"> | $Enums.EncounterStatus
   chiefComplaint?: Prisma.StringNullableWithAggregatesFilter<"Encounter"> | string | null
   history?: Prisma.StringNullableWithAggregatesFilter<"Encounter"> | string | null
+  examinationNotes?: Prisma.StringNullableWithAggregatesFilter<"Encounter"> | string | null
   assessment?: Prisma.StringNullableWithAggregatesFilter<"Encounter"> | string | null
   plan?: Prisma.StringNullableWithAggregatesFilter<"Encounter"> | string | null
   followUpDate?: Prisma.DateTimeNullableWithAggregatesFilter<"Encounter"> | Date | string | null
-  status?: Prisma.StringNullableWithAggregatesFilter<"Encounter"> | string | null
+  startedAt?: Prisma.DateTimeWithAggregatesFilter<"Encounter"> | Date | string
+  endedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"Encounter"> | Date | string | null
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"Encounter"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"Encounter"> | Date | string
   deletedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"Encounter"> | Date | string | null
@@ -409,12 +445,15 @@ export type EncounterScalarWhereWithAggregatesInput = {
 export type EncounterCreateInput = {
   id?: string
   type?: $Enums.EncounterType
+  status?: $Enums.EncounterStatus
   chiefComplaint?: string | null
   history?: string | null
+  examinationNotes?: string | null
   assessment?: string | null
   plan?: string | null
   followUpDate?: Date | string | null
-  status?: string | null
+  startedAt?: Date | string
+  endedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
@@ -425,7 +464,7 @@ export type EncounterCreateInput = {
   department?: Prisma.DepartmentCreateNestedOneWithoutEncountersInput
   clinician?: Prisma.UserCreateNestedOneWithoutEncountersAsClinicianInput
   vitalSigns?: Prisma.VitalSignCreateNestedManyWithoutEncounterInput
-  diagnoses?: Prisma.DiagnosisCreateNestedManyWithoutEncounterInput
+  diagnoses?: Prisma.DiagnosesCreateNestedManyWithoutEncounterInput
   prescriptions?: Prisma.PrescriptionCreateNestedManyWithoutEncounterInput
   labOrders?: Prisma.LabOrderCreateNestedManyWithoutEncounterInput
   radiologyOrders?: Prisma.RadiologyOrderCreateNestedManyWithoutEncounterInput
@@ -441,17 +480,20 @@ export type EncounterUncheckedCreateInput = {
   departmentId?: string | null
   clinicianId?: string | null
   type?: $Enums.EncounterType
+  status?: $Enums.EncounterStatus
   chiefComplaint?: string | null
   history?: string | null
+  examinationNotes?: string | null
   assessment?: string | null
   plan?: string | null
   followUpDate?: Date | string | null
-  status?: string | null
+  startedAt?: Date | string
+  endedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
   vitalSigns?: Prisma.VitalSignUncheckedCreateNestedManyWithoutEncounterInput
-  diagnoses?: Prisma.DiagnosisUncheckedCreateNestedManyWithoutEncounterInput
+  diagnoses?: Prisma.DiagnosesUncheckedCreateNestedManyWithoutEncounterInput
   prescriptions?: Prisma.PrescriptionUncheckedCreateNestedManyWithoutEncounterInput
   labOrders?: Prisma.LabOrderUncheckedCreateNestedManyWithoutEncounterInput
   radiologyOrders?: Prisma.RadiologyOrderUncheckedCreateNestedManyWithoutEncounterInput
@@ -461,12 +503,15 @@ export type EncounterUncheckedCreateInput = {
 export type EncounterUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   type?: Prisma.EnumEncounterTypeFieldUpdateOperationsInput | $Enums.EncounterType
+  status?: Prisma.EnumEncounterStatusFieldUpdateOperationsInput | $Enums.EncounterStatus
   chiefComplaint?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   history?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  examinationNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   assessment?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   plan?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   followUpDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  status?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  startedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  endedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -477,7 +522,7 @@ export type EncounterUpdateInput = {
   department?: Prisma.DepartmentUpdateOneWithoutEncountersNestedInput
   clinician?: Prisma.UserUpdateOneWithoutEncountersAsClinicianNestedInput
   vitalSigns?: Prisma.VitalSignUpdateManyWithoutEncounterNestedInput
-  diagnoses?: Prisma.DiagnosisUpdateManyWithoutEncounterNestedInput
+  diagnoses?: Prisma.DiagnosesUpdateManyWithoutEncounterNestedInput
   prescriptions?: Prisma.PrescriptionUpdateManyWithoutEncounterNestedInput
   labOrders?: Prisma.LabOrderUpdateManyWithoutEncounterNestedInput
   radiologyOrders?: Prisma.RadiologyOrderUpdateManyWithoutEncounterNestedInput
@@ -493,17 +538,20 @@ export type EncounterUncheckedUpdateInput = {
   departmentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   clinicianId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   type?: Prisma.EnumEncounterTypeFieldUpdateOperationsInput | $Enums.EncounterType
+  status?: Prisma.EnumEncounterStatusFieldUpdateOperationsInput | $Enums.EncounterStatus
   chiefComplaint?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   history?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  examinationNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   assessment?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   plan?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   followUpDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  status?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  startedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  endedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   vitalSigns?: Prisma.VitalSignUncheckedUpdateManyWithoutEncounterNestedInput
-  diagnoses?: Prisma.DiagnosisUncheckedUpdateManyWithoutEncounterNestedInput
+  diagnoses?: Prisma.DiagnosesUncheckedUpdateManyWithoutEncounterNestedInput
   prescriptions?: Prisma.PrescriptionUncheckedUpdateManyWithoutEncounterNestedInput
   labOrders?: Prisma.LabOrderUncheckedUpdateManyWithoutEncounterNestedInput
   radiologyOrders?: Prisma.RadiologyOrderUncheckedUpdateManyWithoutEncounterNestedInput
@@ -519,12 +567,15 @@ export type EncounterCreateManyInput = {
   departmentId?: string | null
   clinicianId?: string | null
   type?: $Enums.EncounterType
+  status?: $Enums.EncounterStatus
   chiefComplaint?: string | null
   history?: string | null
+  examinationNotes?: string | null
   assessment?: string | null
   plan?: string | null
   followUpDate?: Date | string | null
-  status?: string | null
+  startedAt?: Date | string
+  endedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
@@ -533,12 +584,15 @@ export type EncounterCreateManyInput = {
 export type EncounterUpdateManyMutationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   type?: Prisma.EnumEncounterTypeFieldUpdateOperationsInput | $Enums.EncounterType
+  status?: Prisma.EnumEncounterStatusFieldUpdateOperationsInput | $Enums.EncounterStatus
   chiefComplaint?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   history?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  examinationNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   assessment?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   plan?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   followUpDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  status?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  startedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  endedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -553,12 +607,15 @@ export type EncounterUncheckedUpdateManyInput = {
   departmentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   clinicianId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   type?: Prisma.EnumEncounterTypeFieldUpdateOperationsInput | $Enums.EncounterType
+  status?: Prisma.EnumEncounterStatusFieldUpdateOperationsInput | $Enums.EncounterStatus
   chiefComplaint?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   history?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  examinationNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   assessment?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   plan?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   followUpDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  status?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  startedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  endedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -574,14 +631,14 @@ export type EncounterOrderByRelationAggregateInput = {
   _count?: Prisma.SortOrder
 }
 
-export type EncounterNullableScalarRelationFilter = {
-  is?: Prisma.EncounterWhereInput | null
-  isNot?: Prisma.EncounterWhereInput | null
-}
-
 export type EncounterScalarRelationFilter = {
   is?: Prisma.EncounterWhereInput
   isNot?: Prisma.EncounterWhereInput
+}
+
+export type EncounterNullableScalarRelationFilter = {
+  is?: Prisma.EncounterWhereInput | null
+  isNot?: Prisma.EncounterWhereInput | null
 }
 
 export type EncounterOrderByRelevanceInput = {
@@ -599,12 +656,15 @@ export type EncounterCountOrderByAggregateInput = {
   departmentId?: Prisma.SortOrder
   clinicianId?: Prisma.SortOrder
   type?: Prisma.SortOrder
+  status?: Prisma.SortOrder
   chiefComplaint?: Prisma.SortOrder
   history?: Prisma.SortOrder
+  examinationNotes?: Prisma.SortOrder
   assessment?: Prisma.SortOrder
   plan?: Prisma.SortOrder
   followUpDate?: Prisma.SortOrder
-  status?: Prisma.SortOrder
+  startedAt?: Prisma.SortOrder
+  endedAt?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   deletedAt?: Prisma.SortOrder
@@ -619,12 +679,15 @@ export type EncounterMaxOrderByAggregateInput = {
   departmentId?: Prisma.SortOrder
   clinicianId?: Prisma.SortOrder
   type?: Prisma.SortOrder
+  status?: Prisma.SortOrder
   chiefComplaint?: Prisma.SortOrder
   history?: Prisma.SortOrder
+  examinationNotes?: Prisma.SortOrder
   assessment?: Prisma.SortOrder
   plan?: Prisma.SortOrder
   followUpDate?: Prisma.SortOrder
-  status?: Prisma.SortOrder
+  startedAt?: Prisma.SortOrder
+  endedAt?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   deletedAt?: Prisma.SortOrder
@@ -639,12 +702,15 @@ export type EncounterMinOrderByAggregateInput = {
   departmentId?: Prisma.SortOrder
   clinicianId?: Prisma.SortOrder
   type?: Prisma.SortOrder
+  status?: Prisma.SortOrder
   chiefComplaint?: Prisma.SortOrder
   history?: Prisma.SortOrder
+  examinationNotes?: Prisma.SortOrder
   assessment?: Prisma.SortOrder
   plan?: Prisma.SortOrder
   followUpDate?: Prisma.SortOrder
-  status?: Prisma.SortOrder
+  startedAt?: Prisma.SortOrder
+  endedAt?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   deletedAt?: Prisma.SortOrder
@@ -690,6 +756,20 @@ export type EncounterUncheckedUpdateManyWithoutClinicianNestedInput = {
   update?: Prisma.EncounterUpdateWithWhereUniqueWithoutClinicianInput | Prisma.EncounterUpdateWithWhereUniqueWithoutClinicianInput[]
   updateMany?: Prisma.EncounterUpdateManyWithWhereWithoutClinicianInput | Prisma.EncounterUpdateManyWithWhereWithoutClinicianInput[]
   deleteMany?: Prisma.EncounterScalarWhereInput | Prisma.EncounterScalarWhereInput[]
+}
+
+export type EncounterCreateNestedOneWithoutAdmissionInput = {
+  create?: Prisma.XOR<Prisma.EncounterCreateWithoutAdmissionInput, Prisma.EncounterUncheckedCreateWithoutAdmissionInput>
+  connectOrCreate?: Prisma.EncounterCreateOrConnectWithoutAdmissionInput
+  connect?: Prisma.EncounterWhereUniqueInput
+}
+
+export type EncounterUpdateOneRequiredWithoutAdmissionNestedInput = {
+  create?: Prisma.XOR<Prisma.EncounterCreateWithoutAdmissionInput, Prisma.EncounterUncheckedCreateWithoutAdmissionInput>
+  connectOrCreate?: Prisma.EncounterCreateOrConnectWithoutAdmissionInput
+  upsert?: Prisma.EncounterUpsertWithoutAdmissionInput
+  connect?: Prisma.EncounterWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.EncounterUpdateToOneWithWhereWithoutAdmissionInput, Prisma.EncounterUpdateWithoutAdmissionInput>, Prisma.EncounterUncheckedUpdateWithoutAdmissionInput>
 }
 
 export type EncounterCreateNestedOneWithoutAppointmentInput = {
@@ -742,18 +822,8 @@ export type EnumEncounterTypeFieldUpdateOperationsInput = {
   set?: $Enums.EncounterType
 }
 
-export type EncounterCreateNestedOneWithoutAdmissionInput = {
-  create?: Prisma.XOR<Prisma.EncounterCreateWithoutAdmissionInput, Prisma.EncounterUncheckedCreateWithoutAdmissionInput>
-  connectOrCreate?: Prisma.EncounterCreateOrConnectWithoutAdmissionInput
-  connect?: Prisma.EncounterWhereUniqueInput
-}
-
-export type EncounterUpdateOneRequiredWithoutAdmissionNestedInput = {
-  create?: Prisma.XOR<Prisma.EncounterCreateWithoutAdmissionInput, Prisma.EncounterUncheckedCreateWithoutAdmissionInput>
-  connectOrCreate?: Prisma.EncounterCreateOrConnectWithoutAdmissionInput
-  upsert?: Prisma.EncounterUpsertWithoutAdmissionInput
-  connect?: Prisma.EncounterWhereUniqueInput
-  update?: Prisma.XOR<Prisma.XOR<Prisma.EncounterUpdateToOneWithWhereWithoutAdmissionInput, Prisma.EncounterUpdateWithoutAdmissionInput>, Prisma.EncounterUncheckedUpdateWithoutAdmissionInput>
+export type EnumEncounterStatusFieldUpdateOperationsInput = {
+  set?: $Enums.EncounterStatus
 }
 
 export type EncounterCreateNestedOneWithoutPrescriptionsInput = {
@@ -983,12 +1053,15 @@ export type EncounterUncheckedUpdateManyWithoutTenantNestedInput = {
 export type EncounterCreateWithoutClinicianInput = {
   id?: string
   type?: $Enums.EncounterType
+  status?: $Enums.EncounterStatus
   chiefComplaint?: string | null
   history?: string | null
+  examinationNotes?: string | null
   assessment?: string | null
   plan?: string | null
   followUpDate?: Date | string | null
-  status?: string | null
+  startedAt?: Date | string
+  endedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
@@ -998,7 +1071,7 @@ export type EncounterCreateWithoutClinicianInput = {
   location: Prisma.LocationCreateNestedOneWithoutEncountersInput
   department?: Prisma.DepartmentCreateNestedOneWithoutEncountersInput
   vitalSigns?: Prisma.VitalSignCreateNestedManyWithoutEncounterInput
-  diagnoses?: Prisma.DiagnosisCreateNestedManyWithoutEncounterInput
+  diagnoses?: Prisma.DiagnosesCreateNestedManyWithoutEncounterInput
   prescriptions?: Prisma.PrescriptionCreateNestedManyWithoutEncounterInput
   labOrders?: Prisma.LabOrderCreateNestedManyWithoutEncounterInput
   radiologyOrders?: Prisma.RadiologyOrderCreateNestedManyWithoutEncounterInput
@@ -1013,17 +1086,20 @@ export type EncounterUncheckedCreateWithoutClinicianInput = {
   locationId: string
   departmentId?: string | null
   type?: $Enums.EncounterType
+  status?: $Enums.EncounterStatus
   chiefComplaint?: string | null
   history?: string | null
+  examinationNotes?: string | null
   assessment?: string | null
   plan?: string | null
   followUpDate?: Date | string | null
-  status?: string | null
+  startedAt?: Date | string
+  endedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
   vitalSigns?: Prisma.VitalSignUncheckedCreateNestedManyWithoutEncounterInput
-  diagnoses?: Prisma.DiagnosisUncheckedCreateNestedManyWithoutEncounterInput
+  diagnoses?: Prisma.DiagnosesUncheckedCreateNestedManyWithoutEncounterInput
   prescriptions?: Prisma.PrescriptionUncheckedCreateNestedManyWithoutEncounterInput
   labOrders?: Prisma.LabOrderUncheckedCreateNestedManyWithoutEncounterInput
   radiologyOrders?: Prisma.RadiologyOrderUncheckedCreateNestedManyWithoutEncounterInput
@@ -1068,26 +1144,160 @@ export type EncounterScalarWhereInput = {
   departmentId?: Prisma.StringNullableFilter<"Encounter"> | string | null
   clinicianId?: Prisma.StringNullableFilter<"Encounter"> | string | null
   type?: Prisma.EnumEncounterTypeFilter<"Encounter"> | $Enums.EncounterType
+  status?: Prisma.EnumEncounterStatusFilter<"Encounter"> | $Enums.EncounterStatus
   chiefComplaint?: Prisma.StringNullableFilter<"Encounter"> | string | null
   history?: Prisma.StringNullableFilter<"Encounter"> | string | null
+  examinationNotes?: Prisma.StringNullableFilter<"Encounter"> | string | null
   assessment?: Prisma.StringNullableFilter<"Encounter"> | string | null
   plan?: Prisma.StringNullableFilter<"Encounter"> | string | null
   followUpDate?: Prisma.DateTimeNullableFilter<"Encounter"> | Date | string | null
-  status?: Prisma.StringNullableFilter<"Encounter"> | string | null
+  startedAt?: Prisma.DateTimeFilter<"Encounter"> | Date | string
+  endedAt?: Prisma.DateTimeNullableFilter<"Encounter"> | Date | string | null
   createdAt?: Prisma.DateTimeFilter<"Encounter"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Encounter"> | Date | string
   deletedAt?: Prisma.DateTimeNullableFilter<"Encounter"> | Date | string | null
 }
 
-export type EncounterCreateWithoutAppointmentInput = {
+export type EncounterCreateWithoutAdmissionInput = {
   id?: string
   type?: $Enums.EncounterType
+  status?: $Enums.EncounterStatus
   chiefComplaint?: string | null
   history?: string | null
+  examinationNotes?: string | null
   assessment?: string | null
   plan?: string | null
   followUpDate?: Date | string | null
-  status?: string | null
+  startedAt?: Date | string
+  endedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  deletedAt?: Date | string | null
+  tenant: Prisma.TenantCreateNestedOneWithoutEncountersInput
+  patient: Prisma.PatientCreateNestedOneWithoutEncountersInput
+  appointment?: Prisma.AppointmentCreateNestedOneWithoutEncounterInput
+  location: Prisma.LocationCreateNestedOneWithoutEncountersInput
+  department?: Prisma.DepartmentCreateNestedOneWithoutEncountersInput
+  clinician?: Prisma.UserCreateNestedOneWithoutEncountersAsClinicianInput
+  vitalSigns?: Prisma.VitalSignCreateNestedManyWithoutEncounterInput
+  diagnoses?: Prisma.DiagnosesCreateNestedManyWithoutEncounterInput
+  prescriptions?: Prisma.PrescriptionCreateNestedManyWithoutEncounterInput
+  labOrders?: Prisma.LabOrderCreateNestedManyWithoutEncounterInput
+  radiologyOrders?: Prisma.RadiologyOrderCreateNestedManyWithoutEncounterInput
+}
+
+export type EncounterUncheckedCreateWithoutAdmissionInput = {
+  id?: string
+  tenantId: string
+  patientId: string
+  appointmentId?: string | null
+  locationId: string
+  departmentId?: string | null
+  clinicianId?: string | null
+  type?: $Enums.EncounterType
+  status?: $Enums.EncounterStatus
+  chiefComplaint?: string | null
+  history?: string | null
+  examinationNotes?: string | null
+  assessment?: string | null
+  plan?: string | null
+  followUpDate?: Date | string | null
+  startedAt?: Date | string
+  endedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  deletedAt?: Date | string | null
+  vitalSigns?: Prisma.VitalSignUncheckedCreateNestedManyWithoutEncounterInput
+  diagnoses?: Prisma.DiagnosesUncheckedCreateNestedManyWithoutEncounterInput
+  prescriptions?: Prisma.PrescriptionUncheckedCreateNestedManyWithoutEncounterInput
+  labOrders?: Prisma.LabOrderUncheckedCreateNestedManyWithoutEncounterInput
+  radiologyOrders?: Prisma.RadiologyOrderUncheckedCreateNestedManyWithoutEncounterInput
+}
+
+export type EncounterCreateOrConnectWithoutAdmissionInput = {
+  where: Prisma.EncounterWhereUniqueInput
+  create: Prisma.XOR<Prisma.EncounterCreateWithoutAdmissionInput, Prisma.EncounterUncheckedCreateWithoutAdmissionInput>
+}
+
+export type EncounterUpsertWithoutAdmissionInput = {
+  update: Prisma.XOR<Prisma.EncounterUpdateWithoutAdmissionInput, Prisma.EncounterUncheckedUpdateWithoutAdmissionInput>
+  create: Prisma.XOR<Prisma.EncounterCreateWithoutAdmissionInput, Prisma.EncounterUncheckedCreateWithoutAdmissionInput>
+  where?: Prisma.EncounterWhereInput
+}
+
+export type EncounterUpdateToOneWithWhereWithoutAdmissionInput = {
+  where?: Prisma.EncounterWhereInput
+  data: Prisma.XOR<Prisma.EncounterUpdateWithoutAdmissionInput, Prisma.EncounterUncheckedUpdateWithoutAdmissionInput>
+}
+
+export type EncounterUpdateWithoutAdmissionInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  type?: Prisma.EnumEncounterTypeFieldUpdateOperationsInput | $Enums.EncounterType
+  status?: Prisma.EnumEncounterStatusFieldUpdateOperationsInput | $Enums.EncounterStatus
+  chiefComplaint?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  history?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  examinationNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  assessment?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  plan?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  followUpDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  startedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  endedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  tenant?: Prisma.TenantUpdateOneRequiredWithoutEncountersNestedInput
+  patient?: Prisma.PatientUpdateOneRequiredWithoutEncountersNestedInput
+  appointment?: Prisma.AppointmentUpdateOneWithoutEncounterNestedInput
+  location?: Prisma.LocationUpdateOneRequiredWithoutEncountersNestedInput
+  department?: Prisma.DepartmentUpdateOneWithoutEncountersNestedInput
+  clinician?: Prisma.UserUpdateOneWithoutEncountersAsClinicianNestedInput
+  vitalSigns?: Prisma.VitalSignUpdateManyWithoutEncounterNestedInput
+  diagnoses?: Prisma.DiagnosesUpdateManyWithoutEncounterNestedInput
+  prescriptions?: Prisma.PrescriptionUpdateManyWithoutEncounterNestedInput
+  labOrders?: Prisma.LabOrderUpdateManyWithoutEncounterNestedInput
+  radiologyOrders?: Prisma.RadiologyOrderUpdateManyWithoutEncounterNestedInput
+}
+
+export type EncounterUncheckedUpdateWithoutAdmissionInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  tenantId?: Prisma.StringFieldUpdateOperationsInput | string
+  patientId?: Prisma.StringFieldUpdateOperationsInput | string
+  appointmentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  locationId?: Prisma.StringFieldUpdateOperationsInput | string
+  departmentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  clinicianId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  type?: Prisma.EnumEncounterTypeFieldUpdateOperationsInput | $Enums.EncounterType
+  status?: Prisma.EnumEncounterStatusFieldUpdateOperationsInput | $Enums.EncounterStatus
+  chiefComplaint?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  history?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  examinationNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  assessment?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  plan?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  followUpDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  startedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  endedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  vitalSigns?: Prisma.VitalSignUncheckedUpdateManyWithoutEncounterNestedInput
+  diagnoses?: Prisma.DiagnosesUncheckedUpdateManyWithoutEncounterNestedInput
+  prescriptions?: Prisma.PrescriptionUncheckedUpdateManyWithoutEncounterNestedInput
+  labOrders?: Prisma.LabOrderUncheckedUpdateManyWithoutEncounterNestedInput
+  radiologyOrders?: Prisma.RadiologyOrderUncheckedUpdateManyWithoutEncounterNestedInput
+}
+
+export type EncounterCreateWithoutAppointmentInput = {
+  id?: string
+  type?: $Enums.EncounterType
+  status?: $Enums.EncounterStatus
+  chiefComplaint?: string | null
+  history?: string | null
+  examinationNotes?: string | null
+  assessment?: string | null
+  plan?: string | null
+  followUpDate?: Date | string | null
+  startedAt?: Date | string
+  endedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
@@ -1097,7 +1307,7 @@ export type EncounterCreateWithoutAppointmentInput = {
   department?: Prisma.DepartmentCreateNestedOneWithoutEncountersInput
   clinician?: Prisma.UserCreateNestedOneWithoutEncountersAsClinicianInput
   vitalSigns?: Prisma.VitalSignCreateNestedManyWithoutEncounterInput
-  diagnoses?: Prisma.DiagnosisCreateNestedManyWithoutEncounterInput
+  diagnoses?: Prisma.DiagnosesCreateNestedManyWithoutEncounterInput
   prescriptions?: Prisma.PrescriptionCreateNestedManyWithoutEncounterInput
   labOrders?: Prisma.LabOrderCreateNestedManyWithoutEncounterInput
   radiologyOrders?: Prisma.RadiologyOrderCreateNestedManyWithoutEncounterInput
@@ -1112,17 +1322,20 @@ export type EncounterUncheckedCreateWithoutAppointmentInput = {
   departmentId?: string | null
   clinicianId?: string | null
   type?: $Enums.EncounterType
+  status?: $Enums.EncounterStatus
   chiefComplaint?: string | null
   history?: string | null
+  examinationNotes?: string | null
   assessment?: string | null
   plan?: string | null
   followUpDate?: Date | string | null
-  status?: string | null
+  startedAt?: Date | string
+  endedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
   vitalSigns?: Prisma.VitalSignUncheckedCreateNestedManyWithoutEncounterInput
-  diagnoses?: Prisma.DiagnosisUncheckedCreateNestedManyWithoutEncounterInput
+  diagnoses?: Prisma.DiagnosesUncheckedCreateNestedManyWithoutEncounterInput
   prescriptions?: Prisma.PrescriptionUncheckedCreateNestedManyWithoutEncounterInput
   labOrders?: Prisma.LabOrderUncheckedCreateNestedManyWithoutEncounterInput
   radiologyOrders?: Prisma.RadiologyOrderUncheckedCreateNestedManyWithoutEncounterInput
@@ -1148,12 +1361,15 @@ export type EncounterUpdateToOneWithWhereWithoutAppointmentInput = {
 export type EncounterUpdateWithoutAppointmentInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   type?: Prisma.EnumEncounterTypeFieldUpdateOperationsInput | $Enums.EncounterType
+  status?: Prisma.EnumEncounterStatusFieldUpdateOperationsInput | $Enums.EncounterStatus
   chiefComplaint?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   history?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  examinationNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   assessment?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   plan?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   followUpDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  status?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  startedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  endedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1163,7 +1379,7 @@ export type EncounterUpdateWithoutAppointmentInput = {
   department?: Prisma.DepartmentUpdateOneWithoutEncountersNestedInput
   clinician?: Prisma.UserUpdateOneWithoutEncountersAsClinicianNestedInput
   vitalSigns?: Prisma.VitalSignUpdateManyWithoutEncounterNestedInput
-  diagnoses?: Prisma.DiagnosisUpdateManyWithoutEncounterNestedInput
+  diagnoses?: Prisma.DiagnosesUpdateManyWithoutEncounterNestedInput
   prescriptions?: Prisma.PrescriptionUpdateManyWithoutEncounterNestedInput
   labOrders?: Prisma.LabOrderUpdateManyWithoutEncounterNestedInput
   radiologyOrders?: Prisma.RadiologyOrderUpdateManyWithoutEncounterNestedInput
@@ -1178,17 +1394,20 @@ export type EncounterUncheckedUpdateWithoutAppointmentInput = {
   departmentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   clinicianId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   type?: Prisma.EnumEncounterTypeFieldUpdateOperationsInput | $Enums.EncounterType
+  status?: Prisma.EnumEncounterStatusFieldUpdateOperationsInput | $Enums.EncounterStatus
   chiefComplaint?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   history?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  examinationNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   assessment?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   plan?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   followUpDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  status?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  startedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  endedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   vitalSigns?: Prisma.VitalSignUncheckedUpdateManyWithoutEncounterNestedInput
-  diagnoses?: Prisma.DiagnosisUncheckedUpdateManyWithoutEncounterNestedInput
+  diagnoses?: Prisma.DiagnosesUncheckedUpdateManyWithoutEncounterNestedInput
   prescriptions?: Prisma.PrescriptionUncheckedUpdateManyWithoutEncounterNestedInput
   labOrders?: Prisma.LabOrderUncheckedUpdateManyWithoutEncounterNestedInput
   radiologyOrders?: Prisma.RadiologyOrderUncheckedUpdateManyWithoutEncounterNestedInput
@@ -1198,12 +1417,15 @@ export type EncounterUncheckedUpdateWithoutAppointmentInput = {
 export type EncounterCreateWithoutDiagnosesInput = {
   id?: string
   type?: $Enums.EncounterType
+  status?: $Enums.EncounterStatus
   chiefComplaint?: string | null
   history?: string | null
+  examinationNotes?: string | null
   assessment?: string | null
   plan?: string | null
   followUpDate?: Date | string | null
-  status?: string | null
+  startedAt?: Date | string
+  endedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
@@ -1229,12 +1451,15 @@ export type EncounterUncheckedCreateWithoutDiagnosesInput = {
   departmentId?: string | null
   clinicianId?: string | null
   type?: $Enums.EncounterType
+  status?: $Enums.EncounterStatus
   chiefComplaint?: string | null
   history?: string | null
+  examinationNotes?: string | null
   assessment?: string | null
   plan?: string | null
   followUpDate?: Date | string | null
-  status?: string | null
+  startedAt?: Date | string
+  endedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
@@ -1264,12 +1489,15 @@ export type EncounterUpdateToOneWithWhereWithoutDiagnosesInput = {
 export type EncounterUpdateWithoutDiagnosesInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   type?: Prisma.EnumEncounterTypeFieldUpdateOperationsInput | $Enums.EncounterType
+  status?: Prisma.EnumEncounterStatusFieldUpdateOperationsInput | $Enums.EncounterStatus
   chiefComplaint?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   history?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  examinationNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   assessment?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   plan?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   followUpDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  status?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  startedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  endedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1295,12 +1523,15 @@ export type EncounterUncheckedUpdateWithoutDiagnosesInput = {
   departmentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   clinicianId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   type?: Prisma.EnumEncounterTypeFieldUpdateOperationsInput | $Enums.EncounterType
+  status?: Prisma.EnumEncounterStatusFieldUpdateOperationsInput | $Enums.EncounterStatus
   chiefComplaint?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   history?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  examinationNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   assessment?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   plan?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   followUpDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  status?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  startedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  endedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1311,131 +1542,18 @@ export type EncounterUncheckedUpdateWithoutDiagnosesInput = {
   admission?: Prisma.AdmissionUncheckedUpdateOneWithoutEncounterNestedInput
 }
 
-export type EncounterCreateWithoutAdmissionInput = {
-  id?: string
-  type?: $Enums.EncounterType
-  chiefComplaint?: string | null
-  history?: string | null
-  assessment?: string | null
-  plan?: string | null
-  followUpDate?: Date | string | null
-  status?: string | null
-  createdAt?: Date | string
-  updatedAt?: Date | string
-  deletedAt?: Date | string | null
-  tenant: Prisma.TenantCreateNestedOneWithoutEncountersInput
-  patient: Prisma.PatientCreateNestedOneWithoutEncountersInput
-  appointment?: Prisma.AppointmentCreateNestedOneWithoutEncounterInput
-  location: Prisma.LocationCreateNestedOneWithoutEncountersInput
-  department?: Prisma.DepartmentCreateNestedOneWithoutEncountersInput
-  clinician?: Prisma.UserCreateNestedOneWithoutEncountersAsClinicianInput
-  vitalSigns?: Prisma.VitalSignCreateNestedManyWithoutEncounterInput
-  diagnoses?: Prisma.DiagnosisCreateNestedManyWithoutEncounterInput
-  prescriptions?: Prisma.PrescriptionCreateNestedManyWithoutEncounterInput
-  labOrders?: Prisma.LabOrderCreateNestedManyWithoutEncounterInput
-  radiologyOrders?: Prisma.RadiologyOrderCreateNestedManyWithoutEncounterInput
-}
-
-export type EncounterUncheckedCreateWithoutAdmissionInput = {
-  id?: string
-  tenantId: string
-  patientId: string
-  appointmentId?: string | null
-  locationId: string
-  departmentId?: string | null
-  clinicianId?: string | null
-  type?: $Enums.EncounterType
-  chiefComplaint?: string | null
-  history?: string | null
-  assessment?: string | null
-  plan?: string | null
-  followUpDate?: Date | string | null
-  status?: string | null
-  createdAt?: Date | string
-  updatedAt?: Date | string
-  deletedAt?: Date | string | null
-  vitalSigns?: Prisma.VitalSignUncheckedCreateNestedManyWithoutEncounterInput
-  diagnoses?: Prisma.DiagnosisUncheckedCreateNestedManyWithoutEncounterInput
-  prescriptions?: Prisma.PrescriptionUncheckedCreateNestedManyWithoutEncounterInput
-  labOrders?: Prisma.LabOrderUncheckedCreateNestedManyWithoutEncounterInput
-  radiologyOrders?: Prisma.RadiologyOrderUncheckedCreateNestedManyWithoutEncounterInput
-}
-
-export type EncounterCreateOrConnectWithoutAdmissionInput = {
-  where: Prisma.EncounterWhereUniqueInput
-  create: Prisma.XOR<Prisma.EncounterCreateWithoutAdmissionInput, Prisma.EncounterUncheckedCreateWithoutAdmissionInput>
-}
-
-export type EncounterUpsertWithoutAdmissionInput = {
-  update: Prisma.XOR<Prisma.EncounterUpdateWithoutAdmissionInput, Prisma.EncounterUncheckedUpdateWithoutAdmissionInput>
-  create: Prisma.XOR<Prisma.EncounterCreateWithoutAdmissionInput, Prisma.EncounterUncheckedCreateWithoutAdmissionInput>
-  where?: Prisma.EncounterWhereInput
-}
-
-export type EncounterUpdateToOneWithWhereWithoutAdmissionInput = {
-  where?: Prisma.EncounterWhereInput
-  data: Prisma.XOR<Prisma.EncounterUpdateWithoutAdmissionInput, Prisma.EncounterUncheckedUpdateWithoutAdmissionInput>
-}
-
-export type EncounterUpdateWithoutAdmissionInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  type?: Prisma.EnumEncounterTypeFieldUpdateOperationsInput | $Enums.EncounterType
-  chiefComplaint?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  history?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  assessment?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  plan?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  followUpDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  status?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  tenant?: Prisma.TenantUpdateOneRequiredWithoutEncountersNestedInput
-  patient?: Prisma.PatientUpdateOneRequiredWithoutEncountersNestedInput
-  appointment?: Prisma.AppointmentUpdateOneWithoutEncounterNestedInput
-  location?: Prisma.LocationUpdateOneRequiredWithoutEncountersNestedInput
-  department?: Prisma.DepartmentUpdateOneWithoutEncountersNestedInput
-  clinician?: Prisma.UserUpdateOneWithoutEncountersAsClinicianNestedInput
-  vitalSigns?: Prisma.VitalSignUpdateManyWithoutEncounterNestedInput
-  diagnoses?: Prisma.DiagnosisUpdateManyWithoutEncounterNestedInput
-  prescriptions?: Prisma.PrescriptionUpdateManyWithoutEncounterNestedInput
-  labOrders?: Prisma.LabOrderUpdateManyWithoutEncounterNestedInput
-  radiologyOrders?: Prisma.RadiologyOrderUpdateManyWithoutEncounterNestedInput
-}
-
-export type EncounterUncheckedUpdateWithoutAdmissionInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  tenantId?: Prisma.StringFieldUpdateOperationsInput | string
-  patientId?: Prisma.StringFieldUpdateOperationsInput | string
-  appointmentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  locationId?: Prisma.StringFieldUpdateOperationsInput | string
-  departmentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  clinicianId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  type?: Prisma.EnumEncounterTypeFieldUpdateOperationsInput | $Enums.EncounterType
-  chiefComplaint?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  history?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  assessment?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  plan?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  followUpDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  status?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  vitalSigns?: Prisma.VitalSignUncheckedUpdateManyWithoutEncounterNestedInput
-  diagnoses?: Prisma.DiagnosisUncheckedUpdateManyWithoutEncounterNestedInput
-  prescriptions?: Prisma.PrescriptionUncheckedUpdateManyWithoutEncounterNestedInput
-  labOrders?: Prisma.LabOrderUncheckedUpdateManyWithoutEncounterNestedInput
-  radiologyOrders?: Prisma.RadiologyOrderUncheckedUpdateManyWithoutEncounterNestedInput
-}
-
 export type EncounterCreateWithoutPrescriptionsInput = {
   id?: string
   type?: $Enums.EncounterType
+  status?: $Enums.EncounterStatus
   chiefComplaint?: string | null
   history?: string | null
+  examinationNotes?: string | null
   assessment?: string | null
   plan?: string | null
   followUpDate?: Date | string | null
-  status?: string | null
+  startedAt?: Date | string
+  endedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
@@ -1446,7 +1564,7 @@ export type EncounterCreateWithoutPrescriptionsInput = {
   department?: Prisma.DepartmentCreateNestedOneWithoutEncountersInput
   clinician?: Prisma.UserCreateNestedOneWithoutEncountersAsClinicianInput
   vitalSigns?: Prisma.VitalSignCreateNestedManyWithoutEncounterInput
-  diagnoses?: Prisma.DiagnosisCreateNestedManyWithoutEncounterInput
+  diagnoses?: Prisma.DiagnosesCreateNestedManyWithoutEncounterInput
   labOrders?: Prisma.LabOrderCreateNestedManyWithoutEncounterInput
   radiologyOrders?: Prisma.RadiologyOrderCreateNestedManyWithoutEncounterInput
   admission?: Prisma.AdmissionCreateNestedOneWithoutEncounterInput
@@ -1461,17 +1579,20 @@ export type EncounterUncheckedCreateWithoutPrescriptionsInput = {
   departmentId?: string | null
   clinicianId?: string | null
   type?: $Enums.EncounterType
+  status?: $Enums.EncounterStatus
   chiefComplaint?: string | null
   history?: string | null
+  examinationNotes?: string | null
   assessment?: string | null
   plan?: string | null
   followUpDate?: Date | string | null
-  status?: string | null
+  startedAt?: Date | string
+  endedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
   vitalSigns?: Prisma.VitalSignUncheckedCreateNestedManyWithoutEncounterInput
-  diagnoses?: Prisma.DiagnosisUncheckedCreateNestedManyWithoutEncounterInput
+  diagnoses?: Prisma.DiagnosesUncheckedCreateNestedManyWithoutEncounterInput
   labOrders?: Prisma.LabOrderUncheckedCreateNestedManyWithoutEncounterInput
   radiologyOrders?: Prisma.RadiologyOrderUncheckedCreateNestedManyWithoutEncounterInput
   admission?: Prisma.AdmissionUncheckedCreateNestedOneWithoutEncounterInput
@@ -1496,12 +1617,15 @@ export type EncounterUpdateToOneWithWhereWithoutPrescriptionsInput = {
 export type EncounterUpdateWithoutPrescriptionsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   type?: Prisma.EnumEncounterTypeFieldUpdateOperationsInput | $Enums.EncounterType
+  status?: Prisma.EnumEncounterStatusFieldUpdateOperationsInput | $Enums.EncounterStatus
   chiefComplaint?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   history?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  examinationNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   assessment?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   plan?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   followUpDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  status?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  startedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  endedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1512,7 +1636,7 @@ export type EncounterUpdateWithoutPrescriptionsInput = {
   department?: Prisma.DepartmentUpdateOneWithoutEncountersNestedInput
   clinician?: Prisma.UserUpdateOneWithoutEncountersAsClinicianNestedInput
   vitalSigns?: Prisma.VitalSignUpdateManyWithoutEncounterNestedInput
-  diagnoses?: Prisma.DiagnosisUpdateManyWithoutEncounterNestedInput
+  diagnoses?: Prisma.DiagnosesUpdateManyWithoutEncounterNestedInput
   labOrders?: Prisma.LabOrderUpdateManyWithoutEncounterNestedInput
   radiologyOrders?: Prisma.RadiologyOrderUpdateManyWithoutEncounterNestedInput
   admission?: Prisma.AdmissionUpdateOneWithoutEncounterNestedInput
@@ -1527,17 +1651,20 @@ export type EncounterUncheckedUpdateWithoutPrescriptionsInput = {
   departmentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   clinicianId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   type?: Prisma.EnumEncounterTypeFieldUpdateOperationsInput | $Enums.EncounterType
+  status?: Prisma.EnumEncounterStatusFieldUpdateOperationsInput | $Enums.EncounterStatus
   chiefComplaint?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   history?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  examinationNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   assessment?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   plan?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   followUpDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  status?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  startedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  endedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   vitalSigns?: Prisma.VitalSignUncheckedUpdateManyWithoutEncounterNestedInput
-  diagnoses?: Prisma.DiagnosisUncheckedUpdateManyWithoutEncounterNestedInput
+  diagnoses?: Prisma.DiagnosesUncheckedUpdateManyWithoutEncounterNestedInput
   labOrders?: Prisma.LabOrderUncheckedUpdateManyWithoutEncounterNestedInput
   radiologyOrders?: Prisma.RadiologyOrderUncheckedUpdateManyWithoutEncounterNestedInput
   admission?: Prisma.AdmissionUncheckedUpdateOneWithoutEncounterNestedInput
@@ -1546,12 +1673,15 @@ export type EncounterUncheckedUpdateWithoutPrescriptionsInput = {
 export type EncounterCreateWithoutVitalSignsInput = {
   id?: string
   type?: $Enums.EncounterType
+  status?: $Enums.EncounterStatus
   chiefComplaint?: string | null
   history?: string | null
+  examinationNotes?: string | null
   assessment?: string | null
   plan?: string | null
   followUpDate?: Date | string | null
-  status?: string | null
+  startedAt?: Date | string
+  endedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
@@ -1561,7 +1691,7 @@ export type EncounterCreateWithoutVitalSignsInput = {
   location: Prisma.LocationCreateNestedOneWithoutEncountersInput
   department?: Prisma.DepartmentCreateNestedOneWithoutEncountersInput
   clinician?: Prisma.UserCreateNestedOneWithoutEncountersAsClinicianInput
-  diagnoses?: Prisma.DiagnosisCreateNestedManyWithoutEncounterInput
+  diagnoses?: Prisma.DiagnosesCreateNestedManyWithoutEncounterInput
   prescriptions?: Prisma.PrescriptionCreateNestedManyWithoutEncounterInput
   labOrders?: Prisma.LabOrderCreateNestedManyWithoutEncounterInput
   radiologyOrders?: Prisma.RadiologyOrderCreateNestedManyWithoutEncounterInput
@@ -1577,16 +1707,19 @@ export type EncounterUncheckedCreateWithoutVitalSignsInput = {
   departmentId?: string | null
   clinicianId?: string | null
   type?: $Enums.EncounterType
+  status?: $Enums.EncounterStatus
   chiefComplaint?: string | null
   history?: string | null
+  examinationNotes?: string | null
   assessment?: string | null
   plan?: string | null
   followUpDate?: Date | string | null
-  status?: string | null
+  startedAt?: Date | string
+  endedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
-  diagnoses?: Prisma.DiagnosisUncheckedCreateNestedManyWithoutEncounterInput
+  diagnoses?: Prisma.DiagnosesUncheckedCreateNestedManyWithoutEncounterInput
   prescriptions?: Prisma.PrescriptionUncheckedCreateNestedManyWithoutEncounterInput
   labOrders?: Prisma.LabOrderUncheckedCreateNestedManyWithoutEncounterInput
   radiologyOrders?: Prisma.RadiologyOrderUncheckedCreateNestedManyWithoutEncounterInput
@@ -1612,12 +1745,15 @@ export type EncounterUpdateToOneWithWhereWithoutVitalSignsInput = {
 export type EncounterUpdateWithoutVitalSignsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   type?: Prisma.EnumEncounterTypeFieldUpdateOperationsInput | $Enums.EncounterType
+  status?: Prisma.EnumEncounterStatusFieldUpdateOperationsInput | $Enums.EncounterStatus
   chiefComplaint?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   history?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  examinationNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   assessment?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   plan?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   followUpDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  status?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  startedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  endedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1627,7 +1763,7 @@ export type EncounterUpdateWithoutVitalSignsInput = {
   location?: Prisma.LocationUpdateOneRequiredWithoutEncountersNestedInput
   department?: Prisma.DepartmentUpdateOneWithoutEncountersNestedInput
   clinician?: Prisma.UserUpdateOneWithoutEncountersAsClinicianNestedInput
-  diagnoses?: Prisma.DiagnosisUpdateManyWithoutEncounterNestedInput
+  diagnoses?: Prisma.DiagnosesUpdateManyWithoutEncounterNestedInput
   prescriptions?: Prisma.PrescriptionUpdateManyWithoutEncounterNestedInput
   labOrders?: Prisma.LabOrderUpdateManyWithoutEncounterNestedInput
   radiologyOrders?: Prisma.RadiologyOrderUpdateManyWithoutEncounterNestedInput
@@ -1643,16 +1779,19 @@ export type EncounterUncheckedUpdateWithoutVitalSignsInput = {
   departmentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   clinicianId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   type?: Prisma.EnumEncounterTypeFieldUpdateOperationsInput | $Enums.EncounterType
+  status?: Prisma.EnumEncounterStatusFieldUpdateOperationsInput | $Enums.EncounterStatus
   chiefComplaint?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   history?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  examinationNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   assessment?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   plan?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   followUpDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  status?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  startedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  endedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  diagnoses?: Prisma.DiagnosisUncheckedUpdateManyWithoutEncounterNestedInput
+  diagnoses?: Prisma.DiagnosesUncheckedUpdateManyWithoutEncounterNestedInput
   prescriptions?: Prisma.PrescriptionUncheckedUpdateManyWithoutEncounterNestedInput
   labOrders?: Prisma.LabOrderUncheckedUpdateManyWithoutEncounterNestedInput
   radiologyOrders?: Prisma.RadiologyOrderUncheckedUpdateManyWithoutEncounterNestedInput
@@ -1662,12 +1801,15 @@ export type EncounterUncheckedUpdateWithoutVitalSignsInput = {
 export type EncounterCreateWithoutLabOrdersInput = {
   id?: string
   type?: $Enums.EncounterType
+  status?: $Enums.EncounterStatus
   chiefComplaint?: string | null
   history?: string | null
+  examinationNotes?: string | null
   assessment?: string | null
   plan?: string | null
   followUpDate?: Date | string | null
-  status?: string | null
+  startedAt?: Date | string
+  endedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
@@ -1678,7 +1820,7 @@ export type EncounterCreateWithoutLabOrdersInput = {
   department?: Prisma.DepartmentCreateNestedOneWithoutEncountersInput
   clinician?: Prisma.UserCreateNestedOneWithoutEncountersAsClinicianInput
   vitalSigns?: Prisma.VitalSignCreateNestedManyWithoutEncounterInput
-  diagnoses?: Prisma.DiagnosisCreateNestedManyWithoutEncounterInput
+  diagnoses?: Prisma.DiagnosesCreateNestedManyWithoutEncounterInput
   prescriptions?: Prisma.PrescriptionCreateNestedManyWithoutEncounterInput
   radiologyOrders?: Prisma.RadiologyOrderCreateNestedManyWithoutEncounterInput
   admission?: Prisma.AdmissionCreateNestedOneWithoutEncounterInput
@@ -1693,17 +1835,20 @@ export type EncounterUncheckedCreateWithoutLabOrdersInput = {
   departmentId?: string | null
   clinicianId?: string | null
   type?: $Enums.EncounterType
+  status?: $Enums.EncounterStatus
   chiefComplaint?: string | null
   history?: string | null
+  examinationNotes?: string | null
   assessment?: string | null
   plan?: string | null
   followUpDate?: Date | string | null
-  status?: string | null
+  startedAt?: Date | string
+  endedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
   vitalSigns?: Prisma.VitalSignUncheckedCreateNestedManyWithoutEncounterInput
-  diagnoses?: Prisma.DiagnosisUncheckedCreateNestedManyWithoutEncounterInput
+  diagnoses?: Prisma.DiagnosesUncheckedCreateNestedManyWithoutEncounterInput
   prescriptions?: Prisma.PrescriptionUncheckedCreateNestedManyWithoutEncounterInput
   radiologyOrders?: Prisma.RadiologyOrderUncheckedCreateNestedManyWithoutEncounterInput
   admission?: Prisma.AdmissionUncheckedCreateNestedOneWithoutEncounterInput
@@ -1728,12 +1873,15 @@ export type EncounterUpdateToOneWithWhereWithoutLabOrdersInput = {
 export type EncounterUpdateWithoutLabOrdersInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   type?: Prisma.EnumEncounterTypeFieldUpdateOperationsInput | $Enums.EncounterType
+  status?: Prisma.EnumEncounterStatusFieldUpdateOperationsInput | $Enums.EncounterStatus
   chiefComplaint?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   history?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  examinationNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   assessment?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   plan?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   followUpDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  status?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  startedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  endedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1744,7 +1892,7 @@ export type EncounterUpdateWithoutLabOrdersInput = {
   department?: Prisma.DepartmentUpdateOneWithoutEncountersNestedInput
   clinician?: Prisma.UserUpdateOneWithoutEncountersAsClinicianNestedInput
   vitalSigns?: Prisma.VitalSignUpdateManyWithoutEncounterNestedInput
-  diagnoses?: Prisma.DiagnosisUpdateManyWithoutEncounterNestedInput
+  diagnoses?: Prisma.DiagnosesUpdateManyWithoutEncounterNestedInput
   prescriptions?: Prisma.PrescriptionUpdateManyWithoutEncounterNestedInput
   radiologyOrders?: Prisma.RadiologyOrderUpdateManyWithoutEncounterNestedInput
   admission?: Prisma.AdmissionUpdateOneWithoutEncounterNestedInput
@@ -1759,17 +1907,20 @@ export type EncounterUncheckedUpdateWithoutLabOrdersInput = {
   departmentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   clinicianId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   type?: Prisma.EnumEncounterTypeFieldUpdateOperationsInput | $Enums.EncounterType
+  status?: Prisma.EnumEncounterStatusFieldUpdateOperationsInput | $Enums.EncounterStatus
   chiefComplaint?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   history?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  examinationNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   assessment?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   plan?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   followUpDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  status?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  startedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  endedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   vitalSigns?: Prisma.VitalSignUncheckedUpdateManyWithoutEncounterNestedInput
-  diagnoses?: Prisma.DiagnosisUncheckedUpdateManyWithoutEncounterNestedInput
+  diagnoses?: Prisma.DiagnosesUncheckedUpdateManyWithoutEncounterNestedInput
   prescriptions?: Prisma.PrescriptionUncheckedUpdateManyWithoutEncounterNestedInput
   radiologyOrders?: Prisma.RadiologyOrderUncheckedUpdateManyWithoutEncounterNestedInput
   admission?: Prisma.AdmissionUncheckedUpdateOneWithoutEncounterNestedInput
@@ -1778,12 +1929,15 @@ export type EncounterUncheckedUpdateWithoutLabOrdersInput = {
 export type EncounterCreateWithoutDepartmentInput = {
   id?: string
   type?: $Enums.EncounterType
+  status?: $Enums.EncounterStatus
   chiefComplaint?: string | null
   history?: string | null
+  examinationNotes?: string | null
   assessment?: string | null
   plan?: string | null
   followUpDate?: Date | string | null
-  status?: string | null
+  startedAt?: Date | string
+  endedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
@@ -1793,7 +1947,7 @@ export type EncounterCreateWithoutDepartmentInput = {
   location: Prisma.LocationCreateNestedOneWithoutEncountersInput
   clinician?: Prisma.UserCreateNestedOneWithoutEncountersAsClinicianInput
   vitalSigns?: Prisma.VitalSignCreateNestedManyWithoutEncounterInput
-  diagnoses?: Prisma.DiagnosisCreateNestedManyWithoutEncounterInput
+  diagnoses?: Prisma.DiagnosesCreateNestedManyWithoutEncounterInput
   prescriptions?: Prisma.PrescriptionCreateNestedManyWithoutEncounterInput
   labOrders?: Prisma.LabOrderCreateNestedManyWithoutEncounterInput
   radiologyOrders?: Prisma.RadiologyOrderCreateNestedManyWithoutEncounterInput
@@ -1808,17 +1962,20 @@ export type EncounterUncheckedCreateWithoutDepartmentInput = {
   locationId: string
   clinicianId?: string | null
   type?: $Enums.EncounterType
+  status?: $Enums.EncounterStatus
   chiefComplaint?: string | null
   history?: string | null
+  examinationNotes?: string | null
   assessment?: string | null
   plan?: string | null
   followUpDate?: Date | string | null
-  status?: string | null
+  startedAt?: Date | string
+  endedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
   vitalSigns?: Prisma.VitalSignUncheckedCreateNestedManyWithoutEncounterInput
-  diagnoses?: Prisma.DiagnosisUncheckedCreateNestedManyWithoutEncounterInput
+  diagnoses?: Prisma.DiagnosesUncheckedCreateNestedManyWithoutEncounterInput
   prescriptions?: Prisma.PrescriptionUncheckedCreateNestedManyWithoutEncounterInput
   labOrders?: Prisma.LabOrderUncheckedCreateNestedManyWithoutEncounterInput
   radiologyOrders?: Prisma.RadiologyOrderUncheckedCreateNestedManyWithoutEncounterInput
@@ -1854,12 +2011,15 @@ export type EncounterUpdateManyWithWhereWithoutDepartmentInput = {
 export type EncounterCreateWithoutLocationInput = {
   id?: string
   type?: $Enums.EncounterType
+  status?: $Enums.EncounterStatus
   chiefComplaint?: string | null
   history?: string | null
+  examinationNotes?: string | null
   assessment?: string | null
   plan?: string | null
   followUpDate?: Date | string | null
-  status?: string | null
+  startedAt?: Date | string
+  endedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
@@ -1869,7 +2029,7 @@ export type EncounterCreateWithoutLocationInput = {
   department?: Prisma.DepartmentCreateNestedOneWithoutEncountersInput
   clinician?: Prisma.UserCreateNestedOneWithoutEncountersAsClinicianInput
   vitalSigns?: Prisma.VitalSignCreateNestedManyWithoutEncounterInput
-  diagnoses?: Prisma.DiagnosisCreateNestedManyWithoutEncounterInput
+  diagnoses?: Prisma.DiagnosesCreateNestedManyWithoutEncounterInput
   prescriptions?: Prisma.PrescriptionCreateNestedManyWithoutEncounterInput
   labOrders?: Prisma.LabOrderCreateNestedManyWithoutEncounterInput
   radiologyOrders?: Prisma.RadiologyOrderCreateNestedManyWithoutEncounterInput
@@ -1884,17 +2044,20 @@ export type EncounterUncheckedCreateWithoutLocationInput = {
   departmentId?: string | null
   clinicianId?: string | null
   type?: $Enums.EncounterType
+  status?: $Enums.EncounterStatus
   chiefComplaint?: string | null
   history?: string | null
+  examinationNotes?: string | null
   assessment?: string | null
   plan?: string | null
   followUpDate?: Date | string | null
-  status?: string | null
+  startedAt?: Date | string
+  endedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
   vitalSigns?: Prisma.VitalSignUncheckedCreateNestedManyWithoutEncounterInput
-  diagnoses?: Prisma.DiagnosisUncheckedCreateNestedManyWithoutEncounterInput
+  diagnoses?: Prisma.DiagnosesUncheckedCreateNestedManyWithoutEncounterInput
   prescriptions?: Prisma.PrescriptionUncheckedCreateNestedManyWithoutEncounterInput
   labOrders?: Prisma.LabOrderUncheckedCreateNestedManyWithoutEncounterInput
   radiologyOrders?: Prisma.RadiologyOrderUncheckedCreateNestedManyWithoutEncounterInput
@@ -1930,12 +2093,15 @@ export type EncounterUpdateManyWithWhereWithoutLocationInput = {
 export type EncounterCreateWithoutPatientInput = {
   id?: string
   type?: $Enums.EncounterType
+  status?: $Enums.EncounterStatus
   chiefComplaint?: string | null
   history?: string | null
+  examinationNotes?: string | null
   assessment?: string | null
   plan?: string | null
   followUpDate?: Date | string | null
-  status?: string | null
+  startedAt?: Date | string
+  endedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
@@ -1945,7 +2111,7 @@ export type EncounterCreateWithoutPatientInput = {
   department?: Prisma.DepartmentCreateNestedOneWithoutEncountersInput
   clinician?: Prisma.UserCreateNestedOneWithoutEncountersAsClinicianInput
   vitalSigns?: Prisma.VitalSignCreateNestedManyWithoutEncounterInput
-  diagnoses?: Prisma.DiagnosisCreateNestedManyWithoutEncounterInput
+  diagnoses?: Prisma.DiagnosesCreateNestedManyWithoutEncounterInput
   prescriptions?: Prisma.PrescriptionCreateNestedManyWithoutEncounterInput
   labOrders?: Prisma.LabOrderCreateNestedManyWithoutEncounterInput
   radiologyOrders?: Prisma.RadiologyOrderCreateNestedManyWithoutEncounterInput
@@ -1960,17 +2126,20 @@ export type EncounterUncheckedCreateWithoutPatientInput = {
   departmentId?: string | null
   clinicianId?: string | null
   type?: $Enums.EncounterType
+  status?: $Enums.EncounterStatus
   chiefComplaint?: string | null
   history?: string | null
+  examinationNotes?: string | null
   assessment?: string | null
   plan?: string | null
   followUpDate?: Date | string | null
-  status?: string | null
+  startedAt?: Date | string
+  endedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
   vitalSigns?: Prisma.VitalSignUncheckedCreateNestedManyWithoutEncounterInput
-  diagnoses?: Prisma.DiagnosisUncheckedCreateNestedManyWithoutEncounterInput
+  diagnoses?: Prisma.DiagnosesUncheckedCreateNestedManyWithoutEncounterInput
   prescriptions?: Prisma.PrescriptionUncheckedCreateNestedManyWithoutEncounterInput
   labOrders?: Prisma.LabOrderUncheckedCreateNestedManyWithoutEncounterInput
   radiologyOrders?: Prisma.RadiologyOrderUncheckedCreateNestedManyWithoutEncounterInput
@@ -2006,12 +2175,15 @@ export type EncounterUpdateManyWithWhereWithoutPatientInput = {
 export type EncounterCreateWithoutRadiologyOrdersInput = {
   id?: string
   type?: $Enums.EncounterType
+  status?: $Enums.EncounterStatus
   chiefComplaint?: string | null
   history?: string | null
+  examinationNotes?: string | null
   assessment?: string | null
   plan?: string | null
   followUpDate?: Date | string | null
-  status?: string | null
+  startedAt?: Date | string
+  endedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
@@ -2022,7 +2194,7 @@ export type EncounterCreateWithoutRadiologyOrdersInput = {
   department?: Prisma.DepartmentCreateNestedOneWithoutEncountersInput
   clinician?: Prisma.UserCreateNestedOneWithoutEncountersAsClinicianInput
   vitalSigns?: Prisma.VitalSignCreateNestedManyWithoutEncounterInput
-  diagnoses?: Prisma.DiagnosisCreateNestedManyWithoutEncounterInput
+  diagnoses?: Prisma.DiagnosesCreateNestedManyWithoutEncounterInput
   prescriptions?: Prisma.PrescriptionCreateNestedManyWithoutEncounterInput
   labOrders?: Prisma.LabOrderCreateNestedManyWithoutEncounterInput
   admission?: Prisma.AdmissionCreateNestedOneWithoutEncounterInput
@@ -2037,17 +2209,20 @@ export type EncounterUncheckedCreateWithoutRadiologyOrdersInput = {
   departmentId?: string | null
   clinicianId?: string | null
   type?: $Enums.EncounterType
+  status?: $Enums.EncounterStatus
   chiefComplaint?: string | null
   history?: string | null
+  examinationNotes?: string | null
   assessment?: string | null
   plan?: string | null
   followUpDate?: Date | string | null
-  status?: string | null
+  startedAt?: Date | string
+  endedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
   vitalSigns?: Prisma.VitalSignUncheckedCreateNestedManyWithoutEncounterInput
-  diagnoses?: Prisma.DiagnosisUncheckedCreateNestedManyWithoutEncounterInput
+  diagnoses?: Prisma.DiagnosesUncheckedCreateNestedManyWithoutEncounterInput
   prescriptions?: Prisma.PrescriptionUncheckedCreateNestedManyWithoutEncounterInput
   labOrders?: Prisma.LabOrderUncheckedCreateNestedManyWithoutEncounterInput
   admission?: Prisma.AdmissionUncheckedCreateNestedOneWithoutEncounterInput
@@ -2072,12 +2247,15 @@ export type EncounterUpdateToOneWithWhereWithoutRadiologyOrdersInput = {
 export type EncounterUpdateWithoutRadiologyOrdersInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   type?: Prisma.EnumEncounterTypeFieldUpdateOperationsInput | $Enums.EncounterType
+  status?: Prisma.EnumEncounterStatusFieldUpdateOperationsInput | $Enums.EncounterStatus
   chiefComplaint?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   history?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  examinationNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   assessment?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   plan?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   followUpDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  status?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  startedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  endedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -2088,7 +2266,7 @@ export type EncounterUpdateWithoutRadiologyOrdersInput = {
   department?: Prisma.DepartmentUpdateOneWithoutEncountersNestedInput
   clinician?: Prisma.UserUpdateOneWithoutEncountersAsClinicianNestedInput
   vitalSigns?: Prisma.VitalSignUpdateManyWithoutEncounterNestedInput
-  diagnoses?: Prisma.DiagnosisUpdateManyWithoutEncounterNestedInput
+  diagnoses?: Prisma.DiagnosesUpdateManyWithoutEncounterNestedInput
   prescriptions?: Prisma.PrescriptionUpdateManyWithoutEncounterNestedInput
   labOrders?: Prisma.LabOrderUpdateManyWithoutEncounterNestedInput
   admission?: Prisma.AdmissionUpdateOneWithoutEncounterNestedInput
@@ -2103,17 +2281,20 @@ export type EncounterUncheckedUpdateWithoutRadiologyOrdersInput = {
   departmentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   clinicianId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   type?: Prisma.EnumEncounterTypeFieldUpdateOperationsInput | $Enums.EncounterType
+  status?: Prisma.EnumEncounterStatusFieldUpdateOperationsInput | $Enums.EncounterStatus
   chiefComplaint?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   history?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  examinationNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   assessment?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   plan?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   followUpDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  status?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  startedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  endedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   vitalSigns?: Prisma.VitalSignUncheckedUpdateManyWithoutEncounterNestedInput
-  diagnoses?: Prisma.DiagnosisUncheckedUpdateManyWithoutEncounterNestedInput
+  diagnoses?: Prisma.DiagnosesUncheckedUpdateManyWithoutEncounterNestedInput
   prescriptions?: Prisma.PrescriptionUncheckedUpdateManyWithoutEncounterNestedInput
   labOrders?: Prisma.LabOrderUncheckedUpdateManyWithoutEncounterNestedInput
   admission?: Prisma.AdmissionUncheckedUpdateOneWithoutEncounterNestedInput
@@ -2122,12 +2303,15 @@ export type EncounterUncheckedUpdateWithoutRadiologyOrdersInput = {
 export type EncounterCreateWithoutTenantInput = {
   id?: string
   type?: $Enums.EncounterType
+  status?: $Enums.EncounterStatus
   chiefComplaint?: string | null
   history?: string | null
+  examinationNotes?: string | null
   assessment?: string | null
   plan?: string | null
   followUpDate?: Date | string | null
-  status?: string | null
+  startedAt?: Date | string
+  endedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
@@ -2137,7 +2321,7 @@ export type EncounterCreateWithoutTenantInput = {
   department?: Prisma.DepartmentCreateNestedOneWithoutEncountersInput
   clinician?: Prisma.UserCreateNestedOneWithoutEncountersAsClinicianInput
   vitalSigns?: Prisma.VitalSignCreateNestedManyWithoutEncounterInput
-  diagnoses?: Prisma.DiagnosisCreateNestedManyWithoutEncounterInput
+  diagnoses?: Prisma.DiagnosesCreateNestedManyWithoutEncounterInput
   prescriptions?: Prisma.PrescriptionCreateNestedManyWithoutEncounterInput
   labOrders?: Prisma.LabOrderCreateNestedManyWithoutEncounterInput
   radiologyOrders?: Prisma.RadiologyOrderCreateNestedManyWithoutEncounterInput
@@ -2152,17 +2336,20 @@ export type EncounterUncheckedCreateWithoutTenantInput = {
   departmentId?: string | null
   clinicianId?: string | null
   type?: $Enums.EncounterType
+  status?: $Enums.EncounterStatus
   chiefComplaint?: string | null
   history?: string | null
+  examinationNotes?: string | null
   assessment?: string | null
   plan?: string | null
   followUpDate?: Date | string | null
-  status?: string | null
+  startedAt?: Date | string
+  endedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
   vitalSigns?: Prisma.VitalSignUncheckedCreateNestedManyWithoutEncounterInput
-  diagnoses?: Prisma.DiagnosisUncheckedCreateNestedManyWithoutEncounterInput
+  diagnoses?: Prisma.DiagnosesUncheckedCreateNestedManyWithoutEncounterInput
   prescriptions?: Prisma.PrescriptionUncheckedCreateNestedManyWithoutEncounterInput
   labOrders?: Prisma.LabOrderUncheckedCreateNestedManyWithoutEncounterInput
   radiologyOrders?: Prisma.RadiologyOrderUncheckedCreateNestedManyWithoutEncounterInput
@@ -2203,12 +2390,15 @@ export type EncounterCreateManyClinicianInput = {
   locationId: string
   departmentId?: string | null
   type?: $Enums.EncounterType
+  status?: $Enums.EncounterStatus
   chiefComplaint?: string | null
   history?: string | null
+  examinationNotes?: string | null
   assessment?: string | null
   plan?: string | null
   followUpDate?: Date | string | null
-  status?: string | null
+  startedAt?: Date | string
+  endedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
@@ -2217,12 +2407,15 @@ export type EncounterCreateManyClinicianInput = {
 export type EncounterUpdateWithoutClinicianInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   type?: Prisma.EnumEncounterTypeFieldUpdateOperationsInput | $Enums.EncounterType
+  status?: Prisma.EnumEncounterStatusFieldUpdateOperationsInput | $Enums.EncounterStatus
   chiefComplaint?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   history?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  examinationNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   assessment?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   plan?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   followUpDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  status?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  startedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  endedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -2232,7 +2425,7 @@ export type EncounterUpdateWithoutClinicianInput = {
   location?: Prisma.LocationUpdateOneRequiredWithoutEncountersNestedInput
   department?: Prisma.DepartmentUpdateOneWithoutEncountersNestedInput
   vitalSigns?: Prisma.VitalSignUpdateManyWithoutEncounterNestedInput
-  diagnoses?: Prisma.DiagnosisUpdateManyWithoutEncounterNestedInput
+  diagnoses?: Prisma.DiagnosesUpdateManyWithoutEncounterNestedInput
   prescriptions?: Prisma.PrescriptionUpdateManyWithoutEncounterNestedInput
   labOrders?: Prisma.LabOrderUpdateManyWithoutEncounterNestedInput
   radiologyOrders?: Prisma.RadiologyOrderUpdateManyWithoutEncounterNestedInput
@@ -2247,17 +2440,20 @@ export type EncounterUncheckedUpdateWithoutClinicianInput = {
   locationId?: Prisma.StringFieldUpdateOperationsInput | string
   departmentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   type?: Prisma.EnumEncounterTypeFieldUpdateOperationsInput | $Enums.EncounterType
+  status?: Prisma.EnumEncounterStatusFieldUpdateOperationsInput | $Enums.EncounterStatus
   chiefComplaint?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   history?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  examinationNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   assessment?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   plan?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   followUpDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  status?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  startedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  endedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   vitalSigns?: Prisma.VitalSignUncheckedUpdateManyWithoutEncounterNestedInput
-  diagnoses?: Prisma.DiagnosisUncheckedUpdateManyWithoutEncounterNestedInput
+  diagnoses?: Prisma.DiagnosesUncheckedUpdateManyWithoutEncounterNestedInput
   prescriptions?: Prisma.PrescriptionUncheckedUpdateManyWithoutEncounterNestedInput
   labOrders?: Prisma.LabOrderUncheckedUpdateManyWithoutEncounterNestedInput
   radiologyOrders?: Prisma.RadiologyOrderUncheckedUpdateManyWithoutEncounterNestedInput
@@ -2272,12 +2468,15 @@ export type EncounterUncheckedUpdateManyWithoutClinicianInput = {
   locationId?: Prisma.StringFieldUpdateOperationsInput | string
   departmentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   type?: Prisma.EnumEncounterTypeFieldUpdateOperationsInput | $Enums.EncounterType
+  status?: Prisma.EnumEncounterStatusFieldUpdateOperationsInput | $Enums.EncounterStatus
   chiefComplaint?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   history?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  examinationNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   assessment?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   plan?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   followUpDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  status?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  startedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  endedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -2291,12 +2490,15 @@ export type EncounterCreateManyDepartmentInput = {
   locationId: string
   clinicianId?: string | null
   type?: $Enums.EncounterType
+  status?: $Enums.EncounterStatus
   chiefComplaint?: string | null
   history?: string | null
+  examinationNotes?: string | null
   assessment?: string | null
   plan?: string | null
   followUpDate?: Date | string | null
-  status?: string | null
+  startedAt?: Date | string
+  endedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
@@ -2305,12 +2507,15 @@ export type EncounterCreateManyDepartmentInput = {
 export type EncounterUpdateWithoutDepartmentInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   type?: Prisma.EnumEncounterTypeFieldUpdateOperationsInput | $Enums.EncounterType
+  status?: Prisma.EnumEncounterStatusFieldUpdateOperationsInput | $Enums.EncounterStatus
   chiefComplaint?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   history?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  examinationNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   assessment?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   plan?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   followUpDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  status?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  startedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  endedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -2320,7 +2525,7 @@ export type EncounterUpdateWithoutDepartmentInput = {
   location?: Prisma.LocationUpdateOneRequiredWithoutEncountersNestedInput
   clinician?: Prisma.UserUpdateOneWithoutEncountersAsClinicianNestedInput
   vitalSigns?: Prisma.VitalSignUpdateManyWithoutEncounterNestedInput
-  diagnoses?: Prisma.DiagnosisUpdateManyWithoutEncounterNestedInput
+  diagnoses?: Prisma.DiagnosesUpdateManyWithoutEncounterNestedInput
   prescriptions?: Prisma.PrescriptionUpdateManyWithoutEncounterNestedInput
   labOrders?: Prisma.LabOrderUpdateManyWithoutEncounterNestedInput
   radiologyOrders?: Prisma.RadiologyOrderUpdateManyWithoutEncounterNestedInput
@@ -2335,17 +2540,20 @@ export type EncounterUncheckedUpdateWithoutDepartmentInput = {
   locationId?: Prisma.StringFieldUpdateOperationsInput | string
   clinicianId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   type?: Prisma.EnumEncounterTypeFieldUpdateOperationsInput | $Enums.EncounterType
+  status?: Prisma.EnumEncounterStatusFieldUpdateOperationsInput | $Enums.EncounterStatus
   chiefComplaint?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   history?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  examinationNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   assessment?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   plan?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   followUpDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  status?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  startedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  endedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   vitalSigns?: Prisma.VitalSignUncheckedUpdateManyWithoutEncounterNestedInput
-  diagnoses?: Prisma.DiagnosisUncheckedUpdateManyWithoutEncounterNestedInput
+  diagnoses?: Prisma.DiagnosesUncheckedUpdateManyWithoutEncounterNestedInput
   prescriptions?: Prisma.PrescriptionUncheckedUpdateManyWithoutEncounterNestedInput
   labOrders?: Prisma.LabOrderUncheckedUpdateManyWithoutEncounterNestedInput
   radiologyOrders?: Prisma.RadiologyOrderUncheckedUpdateManyWithoutEncounterNestedInput
@@ -2360,12 +2568,15 @@ export type EncounterUncheckedUpdateManyWithoutDepartmentInput = {
   locationId?: Prisma.StringFieldUpdateOperationsInput | string
   clinicianId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   type?: Prisma.EnumEncounterTypeFieldUpdateOperationsInput | $Enums.EncounterType
+  status?: Prisma.EnumEncounterStatusFieldUpdateOperationsInput | $Enums.EncounterStatus
   chiefComplaint?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   history?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  examinationNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   assessment?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   plan?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   followUpDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  status?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  startedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  endedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -2379,12 +2590,15 @@ export type EncounterCreateManyLocationInput = {
   departmentId?: string | null
   clinicianId?: string | null
   type?: $Enums.EncounterType
+  status?: $Enums.EncounterStatus
   chiefComplaint?: string | null
   history?: string | null
+  examinationNotes?: string | null
   assessment?: string | null
   plan?: string | null
   followUpDate?: Date | string | null
-  status?: string | null
+  startedAt?: Date | string
+  endedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
@@ -2393,12 +2607,15 @@ export type EncounterCreateManyLocationInput = {
 export type EncounterUpdateWithoutLocationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   type?: Prisma.EnumEncounterTypeFieldUpdateOperationsInput | $Enums.EncounterType
+  status?: Prisma.EnumEncounterStatusFieldUpdateOperationsInput | $Enums.EncounterStatus
   chiefComplaint?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   history?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  examinationNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   assessment?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   plan?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   followUpDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  status?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  startedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  endedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -2408,7 +2625,7 @@ export type EncounterUpdateWithoutLocationInput = {
   department?: Prisma.DepartmentUpdateOneWithoutEncountersNestedInput
   clinician?: Prisma.UserUpdateOneWithoutEncountersAsClinicianNestedInput
   vitalSigns?: Prisma.VitalSignUpdateManyWithoutEncounterNestedInput
-  diagnoses?: Prisma.DiagnosisUpdateManyWithoutEncounterNestedInput
+  diagnoses?: Prisma.DiagnosesUpdateManyWithoutEncounterNestedInput
   prescriptions?: Prisma.PrescriptionUpdateManyWithoutEncounterNestedInput
   labOrders?: Prisma.LabOrderUpdateManyWithoutEncounterNestedInput
   radiologyOrders?: Prisma.RadiologyOrderUpdateManyWithoutEncounterNestedInput
@@ -2423,17 +2640,20 @@ export type EncounterUncheckedUpdateWithoutLocationInput = {
   departmentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   clinicianId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   type?: Prisma.EnumEncounterTypeFieldUpdateOperationsInput | $Enums.EncounterType
+  status?: Prisma.EnumEncounterStatusFieldUpdateOperationsInput | $Enums.EncounterStatus
   chiefComplaint?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   history?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  examinationNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   assessment?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   plan?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   followUpDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  status?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  startedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  endedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   vitalSigns?: Prisma.VitalSignUncheckedUpdateManyWithoutEncounterNestedInput
-  diagnoses?: Prisma.DiagnosisUncheckedUpdateManyWithoutEncounterNestedInput
+  diagnoses?: Prisma.DiagnosesUncheckedUpdateManyWithoutEncounterNestedInput
   prescriptions?: Prisma.PrescriptionUncheckedUpdateManyWithoutEncounterNestedInput
   labOrders?: Prisma.LabOrderUncheckedUpdateManyWithoutEncounterNestedInput
   radiologyOrders?: Prisma.RadiologyOrderUncheckedUpdateManyWithoutEncounterNestedInput
@@ -2448,12 +2668,15 @@ export type EncounterUncheckedUpdateManyWithoutLocationInput = {
   departmentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   clinicianId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   type?: Prisma.EnumEncounterTypeFieldUpdateOperationsInput | $Enums.EncounterType
+  status?: Prisma.EnumEncounterStatusFieldUpdateOperationsInput | $Enums.EncounterStatus
   chiefComplaint?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   history?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  examinationNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   assessment?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   plan?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   followUpDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  status?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  startedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  endedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -2467,12 +2690,15 @@ export type EncounterCreateManyPatientInput = {
   departmentId?: string | null
   clinicianId?: string | null
   type?: $Enums.EncounterType
+  status?: $Enums.EncounterStatus
   chiefComplaint?: string | null
   history?: string | null
+  examinationNotes?: string | null
   assessment?: string | null
   plan?: string | null
   followUpDate?: Date | string | null
-  status?: string | null
+  startedAt?: Date | string
+  endedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
@@ -2481,12 +2707,15 @@ export type EncounterCreateManyPatientInput = {
 export type EncounterUpdateWithoutPatientInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   type?: Prisma.EnumEncounterTypeFieldUpdateOperationsInput | $Enums.EncounterType
+  status?: Prisma.EnumEncounterStatusFieldUpdateOperationsInput | $Enums.EncounterStatus
   chiefComplaint?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   history?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  examinationNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   assessment?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   plan?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   followUpDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  status?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  startedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  endedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -2496,7 +2725,7 @@ export type EncounterUpdateWithoutPatientInput = {
   department?: Prisma.DepartmentUpdateOneWithoutEncountersNestedInput
   clinician?: Prisma.UserUpdateOneWithoutEncountersAsClinicianNestedInput
   vitalSigns?: Prisma.VitalSignUpdateManyWithoutEncounterNestedInput
-  diagnoses?: Prisma.DiagnosisUpdateManyWithoutEncounterNestedInput
+  diagnoses?: Prisma.DiagnosesUpdateManyWithoutEncounterNestedInput
   prescriptions?: Prisma.PrescriptionUpdateManyWithoutEncounterNestedInput
   labOrders?: Prisma.LabOrderUpdateManyWithoutEncounterNestedInput
   radiologyOrders?: Prisma.RadiologyOrderUpdateManyWithoutEncounterNestedInput
@@ -2511,17 +2740,20 @@ export type EncounterUncheckedUpdateWithoutPatientInput = {
   departmentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   clinicianId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   type?: Prisma.EnumEncounterTypeFieldUpdateOperationsInput | $Enums.EncounterType
+  status?: Prisma.EnumEncounterStatusFieldUpdateOperationsInput | $Enums.EncounterStatus
   chiefComplaint?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   history?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  examinationNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   assessment?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   plan?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   followUpDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  status?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  startedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  endedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   vitalSigns?: Prisma.VitalSignUncheckedUpdateManyWithoutEncounterNestedInput
-  diagnoses?: Prisma.DiagnosisUncheckedUpdateManyWithoutEncounterNestedInput
+  diagnoses?: Prisma.DiagnosesUncheckedUpdateManyWithoutEncounterNestedInput
   prescriptions?: Prisma.PrescriptionUncheckedUpdateManyWithoutEncounterNestedInput
   labOrders?: Prisma.LabOrderUncheckedUpdateManyWithoutEncounterNestedInput
   radiologyOrders?: Prisma.RadiologyOrderUncheckedUpdateManyWithoutEncounterNestedInput
@@ -2536,12 +2768,15 @@ export type EncounterUncheckedUpdateManyWithoutPatientInput = {
   departmentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   clinicianId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   type?: Prisma.EnumEncounterTypeFieldUpdateOperationsInput | $Enums.EncounterType
+  status?: Prisma.EnumEncounterStatusFieldUpdateOperationsInput | $Enums.EncounterStatus
   chiefComplaint?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   history?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  examinationNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   assessment?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   plan?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   followUpDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  status?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  startedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  endedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -2555,12 +2790,15 @@ export type EncounterCreateManyTenantInput = {
   departmentId?: string | null
   clinicianId?: string | null
   type?: $Enums.EncounterType
+  status?: $Enums.EncounterStatus
   chiefComplaint?: string | null
   history?: string | null
+  examinationNotes?: string | null
   assessment?: string | null
   plan?: string | null
   followUpDate?: Date | string | null
-  status?: string | null
+  startedAt?: Date | string
+  endedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
@@ -2569,12 +2807,15 @@ export type EncounterCreateManyTenantInput = {
 export type EncounterUpdateWithoutTenantInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   type?: Prisma.EnumEncounterTypeFieldUpdateOperationsInput | $Enums.EncounterType
+  status?: Prisma.EnumEncounterStatusFieldUpdateOperationsInput | $Enums.EncounterStatus
   chiefComplaint?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   history?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  examinationNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   assessment?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   plan?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   followUpDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  status?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  startedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  endedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -2584,7 +2825,7 @@ export type EncounterUpdateWithoutTenantInput = {
   department?: Prisma.DepartmentUpdateOneWithoutEncountersNestedInput
   clinician?: Prisma.UserUpdateOneWithoutEncountersAsClinicianNestedInput
   vitalSigns?: Prisma.VitalSignUpdateManyWithoutEncounterNestedInput
-  diagnoses?: Prisma.DiagnosisUpdateManyWithoutEncounterNestedInput
+  diagnoses?: Prisma.DiagnosesUpdateManyWithoutEncounterNestedInput
   prescriptions?: Prisma.PrescriptionUpdateManyWithoutEncounterNestedInput
   labOrders?: Prisma.LabOrderUpdateManyWithoutEncounterNestedInput
   radiologyOrders?: Prisma.RadiologyOrderUpdateManyWithoutEncounterNestedInput
@@ -2599,17 +2840,20 @@ export type EncounterUncheckedUpdateWithoutTenantInput = {
   departmentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   clinicianId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   type?: Prisma.EnumEncounterTypeFieldUpdateOperationsInput | $Enums.EncounterType
+  status?: Prisma.EnumEncounterStatusFieldUpdateOperationsInput | $Enums.EncounterStatus
   chiefComplaint?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   history?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  examinationNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   assessment?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   plan?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   followUpDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  status?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  startedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  endedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   vitalSigns?: Prisma.VitalSignUncheckedUpdateManyWithoutEncounterNestedInput
-  diagnoses?: Prisma.DiagnosisUncheckedUpdateManyWithoutEncounterNestedInput
+  diagnoses?: Prisma.DiagnosesUncheckedUpdateManyWithoutEncounterNestedInput
   prescriptions?: Prisma.PrescriptionUncheckedUpdateManyWithoutEncounterNestedInput
   labOrders?: Prisma.LabOrderUncheckedUpdateManyWithoutEncounterNestedInput
   radiologyOrders?: Prisma.RadiologyOrderUncheckedUpdateManyWithoutEncounterNestedInput
@@ -2624,12 +2868,15 @@ export type EncounterUncheckedUpdateManyWithoutTenantInput = {
   departmentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   clinicianId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   type?: Prisma.EnumEncounterTypeFieldUpdateOperationsInput | $Enums.EncounterType
+  status?: Prisma.EnumEncounterStatusFieldUpdateOperationsInput | $Enums.EncounterStatus
   chiefComplaint?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   history?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  examinationNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   assessment?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   plan?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   followUpDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  status?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  startedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  endedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -2677,7 +2924,7 @@ export type EncounterCountOutputTypeCountVitalSignsArgs<ExtArgs extends runtime.
  * EncounterCountOutputType without action
  */
 export type EncounterCountOutputTypeCountDiagnosesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  where?: Prisma.DiagnosisWhereInput
+  where?: Prisma.DiagnosesWhereInput
 }
 
 /**
@@ -2711,12 +2958,15 @@ export type EncounterSelect<ExtArgs extends runtime.Types.Extensions.InternalArg
   departmentId?: boolean
   clinicianId?: boolean
   type?: boolean
+  status?: boolean
   chiefComplaint?: boolean
   history?: boolean
+  examinationNotes?: boolean
   assessment?: boolean
   plan?: boolean
   followUpDate?: boolean
-  status?: boolean
+  startedAt?: boolean
+  endedAt?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   deletedAt?: boolean
@@ -2746,18 +2996,21 @@ export type EncounterSelectScalar = {
   departmentId?: boolean
   clinicianId?: boolean
   type?: boolean
+  status?: boolean
   chiefComplaint?: boolean
   history?: boolean
+  examinationNotes?: boolean
   assessment?: boolean
   plan?: boolean
   followUpDate?: boolean
-  status?: boolean
+  startedAt?: boolean
+  endedAt?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   deletedAt?: boolean
 }
 
-export type EncounterOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "tenantId" | "patientId" | "appointmentId" | "locationId" | "departmentId" | "clinicianId" | "type" | "chiefComplaint" | "history" | "assessment" | "plan" | "followUpDate" | "status" | "createdAt" | "updatedAt" | "deletedAt", ExtArgs["result"]["encounter"]>
+export type EncounterOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "tenantId" | "patientId" | "appointmentId" | "locationId" | "departmentId" | "clinicianId" | "type" | "status" | "chiefComplaint" | "history" | "examinationNotes" | "assessment" | "plan" | "followUpDate" | "startedAt" | "endedAt" | "createdAt" | "updatedAt" | "deletedAt", ExtArgs["result"]["encounter"]>
 export type EncounterInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   tenant?: boolean | Prisma.TenantDefaultArgs<ExtArgs>
   patient?: boolean | Prisma.PatientDefaultArgs<ExtArgs>
@@ -2784,7 +3037,7 @@ export type $EncounterPayload<ExtArgs extends runtime.Types.Extensions.InternalA
     department: Prisma.$DepartmentPayload<ExtArgs> | null
     clinician: Prisma.$UserPayload<ExtArgs> | null
     vitalSigns: Prisma.$VitalSignPayload<ExtArgs>[]
-    diagnoses: Prisma.$DiagnosisPayload<ExtArgs>[]
+    diagnoses: Prisma.$DiagnosesPayload<ExtArgs>[]
     prescriptions: Prisma.$PrescriptionPayload<ExtArgs>[]
     labOrders: Prisma.$LabOrderPayload<ExtArgs>[]
     radiologyOrders: Prisma.$RadiologyOrderPayload<ExtArgs>[]
@@ -2799,12 +3052,15 @@ export type $EncounterPayload<ExtArgs extends runtime.Types.Extensions.InternalA
     departmentId: string | null
     clinicianId: string | null
     type: $Enums.EncounterType
+    status: $Enums.EncounterStatus
     chiefComplaint: string | null
     history: string | null
+    examinationNotes: string | null
     assessment: string | null
     plan: string | null
     followUpDate: Date | null
-    status: string | null
+    startedAt: Date
+    endedAt: Date | null
     createdAt: Date
     updatedAt: Date
     deletedAt: Date | null
@@ -3155,7 +3411,7 @@ export interface Prisma__EncounterClient<T, Null = never, ExtArgs extends runtim
   department<T extends Prisma.Encounter$departmentArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Encounter$departmentArgs<ExtArgs>>): Prisma.Prisma__DepartmentClient<runtime.Types.Result.GetResult<Prisma.$DepartmentPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   clinician<T extends Prisma.Encounter$clinicianArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Encounter$clinicianArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   vitalSigns<T extends Prisma.Encounter$vitalSignsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Encounter$vitalSignsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$VitalSignPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
-  diagnoses<T extends Prisma.Encounter$diagnosesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Encounter$diagnosesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$DiagnosisPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  diagnoses<T extends Prisma.Encounter$diagnosesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Encounter$diagnosesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$DiagnosesPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   prescriptions<T extends Prisma.Encounter$prescriptionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Encounter$prescriptionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PrescriptionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   labOrders<T extends Prisma.Encounter$labOrdersArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Encounter$labOrdersArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$LabOrderPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   radiologyOrders<T extends Prisma.Encounter$radiologyOrdersArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Encounter$radiologyOrdersArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$RadiologyOrderPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
@@ -3197,12 +3453,15 @@ export interface EncounterFieldRefs {
   readonly departmentId: Prisma.FieldRef<"Encounter", 'String'>
   readonly clinicianId: Prisma.FieldRef<"Encounter", 'String'>
   readonly type: Prisma.FieldRef<"Encounter", 'EncounterType'>
+  readonly status: Prisma.FieldRef<"Encounter", 'EncounterStatus'>
   readonly chiefComplaint: Prisma.FieldRef<"Encounter", 'String'>
   readonly history: Prisma.FieldRef<"Encounter", 'String'>
+  readonly examinationNotes: Prisma.FieldRef<"Encounter", 'String'>
   readonly assessment: Prisma.FieldRef<"Encounter", 'String'>
   readonly plan: Prisma.FieldRef<"Encounter", 'String'>
   readonly followUpDate: Prisma.FieldRef<"Encounter", 'DateTime'>
-  readonly status: Prisma.FieldRef<"Encounter", 'String'>
+  readonly startedAt: Prisma.FieldRef<"Encounter", 'DateTime'>
+  readonly endedAt: Prisma.FieldRef<"Encounter", 'DateTime'>
   readonly createdAt: Prisma.FieldRef<"Encounter", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"Encounter", 'DateTime'>
   readonly deletedAt: Prisma.FieldRef<"Encounter", 'DateTime'>
@@ -3639,23 +3898,23 @@ export type Encounter$vitalSignsArgs<ExtArgs extends runtime.Types.Extensions.In
  */
 export type Encounter$diagnosesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   /**
-   * Select specific fields to fetch from the Diagnosis
+   * Select specific fields to fetch from the Diagnoses
    */
-  select?: Prisma.DiagnosisSelect<ExtArgs> | null
+  select?: Prisma.DiagnosesSelect<ExtArgs> | null
   /**
-   * Omit specific fields from the Diagnosis
+   * Omit specific fields from the Diagnoses
    */
-  omit?: Prisma.DiagnosisOmit<ExtArgs> | null
+  omit?: Prisma.DiagnosesOmit<ExtArgs> | null
   /**
    * Choose, which related nodes to fetch as well
    */
-  include?: Prisma.DiagnosisInclude<ExtArgs> | null
-  where?: Prisma.DiagnosisWhereInput
-  orderBy?: Prisma.DiagnosisOrderByWithRelationInput | Prisma.DiagnosisOrderByWithRelationInput[]
-  cursor?: Prisma.DiagnosisWhereUniqueInput
+  include?: Prisma.DiagnosesInclude<ExtArgs> | null
+  where?: Prisma.DiagnosesWhereInput
+  orderBy?: Prisma.DiagnosesOrderByWithRelationInput | Prisma.DiagnosesOrderByWithRelationInput[]
+  cursor?: Prisma.DiagnosesWhereUniqueInput
   take?: number
   skip?: number
-  distinct?: Prisma.DiagnosisScalarFieldEnum | Prisma.DiagnosisScalarFieldEnum[]
+  distinct?: Prisma.DiagnosesScalarFieldEnum | Prisma.DiagnosesScalarFieldEnum[]
 }
 
 /**

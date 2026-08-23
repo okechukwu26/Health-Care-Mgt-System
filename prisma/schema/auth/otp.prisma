@@ -1,10 +1,10 @@
 model Otp {
-  id       String     @id @default(uuid())
-  userId   String     @unique
+  id     String @id @default(uuid())
+  userId String @unique
 
-  purpose  OtpPurpose
+  purpose OtpPurpose
 
-  codeHash    String  @unique
+  codeHash    String @unique
   attempts    Int    @default(0)
   maxAttempts Int    @default(5)
 

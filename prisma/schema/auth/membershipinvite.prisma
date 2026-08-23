@@ -13,13 +13,13 @@ model MembershipInvite {
   tenant Tenant @relation(fields: [tenantId], references: [id], onDelete: Cascade)
 
   // Linked once the invite is accepted and a Membership is created.
-  membershipId String?    @unique
+  membershipId String?     @unique
   membership   Membership? @relation(fields: [membershipId], references: [id], onDelete: SetNull)
 
   // Pre-filled profile info for the invitee.
-  firstName String
-  lastName  String
-  type     MembershipType
+  firstName           String
+  lastName            String
+  type                MembershipType
   // Where the invitee is being onboarded to.
   // Mirrors Membership.primaryLocationId / primaryDepartmentId.
   primaryLocationId   String?
@@ -55,7 +55,6 @@ model MembershipInvite {
   @@index([primaryLocationId])
   @@index([primaryDepartmentId])
 }
-
 
 model MembershipInviteRole {
   id String @id @default(uuid())

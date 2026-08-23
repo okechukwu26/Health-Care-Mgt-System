@@ -1,9 +1,9 @@
 model QueueSequence {
-  id        String   @id @default(uuid())
-  tenantId  String
+  id         String   @id @default(uuid())
+  tenantId   String
   locationId String
-  queueDate DateTime // normalized to midnight UTC for the day
-  lastValue Int      @default(0)
+  queueDate  DateTime // normalized to midnight UTC for the day
+  lastValue  Int      @default(0)
 
   tenant   Tenant   @relation(fields: [tenantId], references: [id], onDelete: Cascade)
   location Location @relation(fields: [locationId], references: [id], onDelete: Cascade)

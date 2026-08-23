@@ -3,9 +3,10 @@ enum UserStatus {
   SUSPENDED
   DEACTIVATED
 }
+
 enum SessionRevokedReason {
   LOGOUT
-  EVICTED_OLDEST       
+  EVICTED_OLDEST
   EXPIRED
   ADMIN_REVOKED
   PASSWORD_CHANGED
@@ -29,21 +30,14 @@ model User {
   primaryLocationId String?
   primaryLocation   Location? @relation("UserPrimaryLocation", fields: [primaryLocationId], references: [id], onDelete: SetNull)
 
-
   otp      Otp?
   sessions Session[]
 
-
   memberships Membership[]
-
 
   invitesSent     MembershipInvite[] @relation("InvitesSent")
   invitesAccepted MembershipInvite[] @relation("InvitesAccepted")
 
-
- 
-
-  
   appointmentsAsClinician Appointment[]
   encountersAsClinician   Encounter[]
   prescriptionsWritten    Prescription[]
@@ -53,11 +47,9 @@ model User {
   admissionsDischarged    Admission[]      @relation("AdmissionDischargedBy")
   dispenseRecordsHandled  DispenseRecord[]
 
-
   stockMovementsCreated StockMovement[]
   createdInvoices       Invoice[]       @relation("InvoiceCreatedBy")
   createdPayments       Payment[]       @relation("PaymentCreatedBy")
-
 
   auditLogs     AuditLog[]
   notifications Notification[]
@@ -81,11 +73,10 @@ model Session {
   user       User       @relation(fields: [userId], references: [id], onDelete: Cascade)
   membership Membership @relation(fields: [membershipId], references: [id], onDelete: Cascade)
 
-  
   locationId String?
   location   Location? @relation("SessionLocation", fields: [locationId], references: [id], onDelete: SetNull)
 
-  currentTokenHash String               @unique @db.VarChar(64)
+  currentTokenHash String                @unique @db.VarChar(64)
   userAgent        String?
   ipAddress        String?
   revokedAt        DateTime?
@@ -100,5 +91,3 @@ model Session {
   @@index([expiresAt])
   @@index([locationId])
 }
-
-

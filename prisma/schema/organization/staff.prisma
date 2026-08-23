@@ -1,25 +1,25 @@
 model StaffProfile {
   id           String @id @default(uuid())
   tenantId     String
-  membershipId String @unique   
+  membershipId String @unique
   employeeNo   String
 
   locationId   String?
   departmentId String?
 
-  tenant     Tenant      @relation(fields: [tenantId], references: [id], onDelete: Cascade)
-  membership Membership  @relation(fields: [membershipId], references: [id], onDelete: Cascade)
+  tenant     Tenant     @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  membership Membership @relation(fields: [membershipId], references: [id], onDelete: Cascade)
 
   location   Location?   @relation(fields: [locationId], references: [id], onDelete: SetNull)
   department Department? @relation(fields: [departmentId], references: [id], onDelete: SetNull)
 
-  jobTitle       String?
-  specialty      String?
-  licenseNumber  String?
-  employmentType String?
-  hireDate       DateTime?
+  jobTitle        String?
+  specialty       String?
+  licenseNumber   String?
+  employmentType  String?
+  hireDate        DateTime?
   terminationDate DateTime?
-  isActive       Boolean   @default(true)
+  isActive        Boolean   @default(true)
 
   assignments StaffAssignment[]
 
@@ -42,9 +42,9 @@ model StaffAssignment {
 
   tenant       Tenant       @relation(fields: [tenantId], references: [id], onDelete: Cascade)
   staffProfile StaffProfile @relation(fields: [staffProfileId], references: [id], onDelete: Cascade)
- 
-  location     Location     @relation(fields: [locationId], references: [id], onDelete: Restrict)
-  department   Department?  @relation(fields: [departmentId], references: [id], onDelete: SetNull)
+
+  location   Location    @relation(fields: [locationId], references: [id], onDelete: Restrict)
+  department Department? @relation(fields: [departmentId], references: [id], onDelete: SetNull)
 
   isPrimary Boolean   @default(false)
   isActive  Boolean   @default(true)

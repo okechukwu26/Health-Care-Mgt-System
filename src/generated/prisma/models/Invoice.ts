@@ -27,19 +27,19 @@ export type AggregateInvoice = {
 }
 
 export type InvoiceAvgAggregateOutputType = {
-  subTotal: runtime.Decimal | null
-  taxTotal: runtime.Decimal | null
-  discountTotal: runtime.Decimal | null
-  grandTotal: runtime.Decimal | null
-  balanceDue: runtime.Decimal | null
+  subTotal: number | null
+  taxTotal: number | null
+  discountTotal: number | null
+  grandTotal: number | null
+  balanceDue: number | null
 }
 
 export type InvoiceSumAggregateOutputType = {
-  subTotal: runtime.Decimal | null
-  taxTotal: runtime.Decimal | null
-  discountTotal: runtime.Decimal | null
-  grandTotal: runtime.Decimal | null
-  balanceDue: runtime.Decimal | null
+  subTotal: number | null
+  taxTotal: number | null
+  discountTotal: number | null
+  grandTotal: number | null
+  balanceDue: number | null
 }
 
 export type InvoiceMinAggregateOutputType = {
@@ -50,12 +50,12 @@ export type InvoiceMinAggregateOutputType = {
   subscriptionId: string | null
   invoiceNo: string | null
   status: $Enums.InvoiceStatus | null
-  currency: string | null
-  subTotal: runtime.Decimal | null
-  taxTotal: runtime.Decimal | null
-  discountTotal: runtime.Decimal | null
-  grandTotal: runtime.Decimal | null
-  balanceDue: runtime.Decimal | null
+  currency: $Enums.Currency | null
+  subTotal: number | null
+  taxTotal: number | null
+  discountTotal: number | null
+  grandTotal: number | null
+  balanceDue: number | null
   issuedAt: Date | null
   dueAt: Date | null
   notes: string | null
@@ -73,12 +73,12 @@ export type InvoiceMaxAggregateOutputType = {
   subscriptionId: string | null
   invoiceNo: string | null
   status: $Enums.InvoiceStatus | null
-  currency: string | null
-  subTotal: runtime.Decimal | null
-  taxTotal: runtime.Decimal | null
-  discountTotal: runtime.Decimal | null
-  grandTotal: runtime.Decimal | null
-  balanceDue: runtime.Decimal | null
+  currency: $Enums.Currency | null
+  subTotal: number | null
+  taxTotal: number | null
+  discountTotal: number | null
+  grandTotal: number | null
+  balanceDue: number | null
   issuedAt: Date | null
   dueAt: Date | null
   notes: string | null
@@ -293,12 +293,12 @@ export type InvoiceGroupByOutputType = {
   subscriptionId: string | null
   invoiceNo: string
   status: $Enums.InvoiceStatus
-  currency: string
-  subTotal: runtime.Decimal
-  taxTotal: runtime.Decimal
-  discountTotal: runtime.Decimal
-  grandTotal: runtime.Decimal
-  balanceDue: runtime.Decimal
+  currency: $Enums.Currency
+  subTotal: number
+  taxTotal: number
+  discountTotal: number
+  grandTotal: number
+  balanceDue: number
   issuedAt: Date
   dueAt: Date | null
   notes: string | null
@@ -339,12 +339,12 @@ export type InvoiceWhereInput = {
   subscriptionId?: Prisma.StringNullableFilter<"Invoice"> | string | null
   invoiceNo?: Prisma.StringFilter<"Invoice"> | string
   status?: Prisma.EnumInvoiceStatusFilter<"Invoice"> | $Enums.InvoiceStatus
-  currency?: Prisma.StringFilter<"Invoice"> | string
-  subTotal?: Prisma.DecimalFilter<"Invoice"> | runtime.Decimal | runtime.DecimalJsLike | number | string
-  taxTotal?: Prisma.DecimalFilter<"Invoice"> | runtime.Decimal | runtime.DecimalJsLike | number | string
-  discountTotal?: Prisma.DecimalFilter<"Invoice"> | runtime.Decimal | runtime.DecimalJsLike | number | string
-  grandTotal?: Prisma.DecimalFilter<"Invoice"> | runtime.Decimal | runtime.DecimalJsLike | number | string
-  balanceDue?: Prisma.DecimalFilter<"Invoice"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  currency?: Prisma.EnumCurrencyFilter<"Invoice"> | $Enums.Currency
+  subTotal?: Prisma.IntFilter<"Invoice"> | number
+  taxTotal?: Prisma.IntFilter<"Invoice"> | number
+  discountTotal?: Prisma.IntFilter<"Invoice"> | number
+  grandTotal?: Prisma.IntFilter<"Invoice"> | number
+  balanceDue?: Prisma.IntFilter<"Invoice"> | number
   issuedAt?: Prisma.DateTimeFilter<"Invoice"> | Date | string
   dueAt?: Prisma.DateTimeNullableFilter<"Invoice"> | Date | string | null
   notes?: Prisma.StringNullableFilter<"Invoice"> | string | null
@@ -355,7 +355,7 @@ export type InvoiceWhereInput = {
   tenant?: Prisma.XOR<Prisma.TenantScalarRelationFilter, Prisma.TenantWhereInput>
   patient?: Prisma.XOR<Prisma.PatientNullableScalarRelationFilter, Prisma.PatientWhereInput> | null
   location?: Prisma.XOR<Prisma.LocationNullableScalarRelationFilter, Prisma.LocationWhereInput> | null
-  subscription?: Prisma.XOR<Prisma.SubscriptionNullableScalarRelationFilter, Prisma.SubscriptionWhereInput> | null
+  subscription?: Prisma.XOR<Prisma.TenantSubscriptionNullableScalarRelationFilter, Prisma.TenantSubscriptionWhereInput> | null
   items?: Prisma.InvoiceItemListRelationFilter
   payments?: Prisma.PaymentListRelationFilter
   createdBy?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
@@ -385,7 +385,7 @@ export type InvoiceOrderByWithRelationInput = {
   tenant?: Prisma.TenantOrderByWithRelationInput
   patient?: Prisma.PatientOrderByWithRelationInput
   location?: Prisma.LocationOrderByWithRelationInput
-  subscription?: Prisma.SubscriptionOrderByWithRelationInput
+  subscription?: Prisma.TenantSubscriptionOrderByWithRelationInput
   items?: Prisma.InvoiceItemOrderByRelationAggregateInput
   payments?: Prisma.PaymentOrderByRelationAggregateInput
   createdBy?: Prisma.UserOrderByWithRelationInput
@@ -404,12 +404,12 @@ export type InvoiceWhereUniqueInput = Prisma.AtLeast<{
   subscriptionId?: Prisma.StringNullableFilter<"Invoice"> | string | null
   invoiceNo?: Prisma.StringFilter<"Invoice"> | string
   status?: Prisma.EnumInvoiceStatusFilter<"Invoice"> | $Enums.InvoiceStatus
-  currency?: Prisma.StringFilter<"Invoice"> | string
-  subTotal?: Prisma.DecimalFilter<"Invoice"> | runtime.Decimal | runtime.DecimalJsLike | number | string
-  taxTotal?: Prisma.DecimalFilter<"Invoice"> | runtime.Decimal | runtime.DecimalJsLike | number | string
-  discountTotal?: Prisma.DecimalFilter<"Invoice"> | runtime.Decimal | runtime.DecimalJsLike | number | string
-  grandTotal?: Prisma.DecimalFilter<"Invoice"> | runtime.Decimal | runtime.DecimalJsLike | number | string
-  balanceDue?: Prisma.DecimalFilter<"Invoice"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  currency?: Prisma.EnumCurrencyFilter<"Invoice"> | $Enums.Currency
+  subTotal?: Prisma.IntFilter<"Invoice"> | number
+  taxTotal?: Prisma.IntFilter<"Invoice"> | number
+  discountTotal?: Prisma.IntFilter<"Invoice"> | number
+  grandTotal?: Prisma.IntFilter<"Invoice"> | number
+  balanceDue?: Prisma.IntFilter<"Invoice"> | number
   issuedAt?: Prisma.DateTimeFilter<"Invoice"> | Date | string
   dueAt?: Prisma.DateTimeNullableFilter<"Invoice"> | Date | string | null
   notes?: Prisma.StringNullableFilter<"Invoice"> | string | null
@@ -420,7 +420,7 @@ export type InvoiceWhereUniqueInput = Prisma.AtLeast<{
   tenant?: Prisma.XOR<Prisma.TenantScalarRelationFilter, Prisma.TenantWhereInput>
   patient?: Prisma.XOR<Prisma.PatientNullableScalarRelationFilter, Prisma.PatientWhereInput> | null
   location?: Prisma.XOR<Prisma.LocationNullableScalarRelationFilter, Prisma.LocationWhereInput> | null
-  subscription?: Prisma.XOR<Prisma.SubscriptionNullableScalarRelationFilter, Prisma.SubscriptionWhereInput> | null
+  subscription?: Prisma.XOR<Prisma.TenantSubscriptionNullableScalarRelationFilter, Prisma.TenantSubscriptionWhereInput> | null
   items?: Prisma.InvoiceItemListRelationFilter
   payments?: Prisma.PaymentListRelationFilter
   createdBy?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
@@ -465,12 +465,12 @@ export type InvoiceScalarWhereWithAggregatesInput = {
   subscriptionId?: Prisma.StringNullableWithAggregatesFilter<"Invoice"> | string | null
   invoiceNo?: Prisma.StringWithAggregatesFilter<"Invoice"> | string
   status?: Prisma.EnumInvoiceStatusWithAggregatesFilter<"Invoice"> | $Enums.InvoiceStatus
-  currency?: Prisma.StringWithAggregatesFilter<"Invoice"> | string
-  subTotal?: Prisma.DecimalWithAggregatesFilter<"Invoice"> | runtime.Decimal | runtime.DecimalJsLike | number | string
-  taxTotal?: Prisma.DecimalWithAggregatesFilter<"Invoice"> | runtime.Decimal | runtime.DecimalJsLike | number | string
-  discountTotal?: Prisma.DecimalWithAggregatesFilter<"Invoice"> | runtime.Decimal | runtime.DecimalJsLike | number | string
-  grandTotal?: Prisma.DecimalWithAggregatesFilter<"Invoice"> | runtime.Decimal | runtime.DecimalJsLike | number | string
-  balanceDue?: Prisma.DecimalWithAggregatesFilter<"Invoice"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  currency?: Prisma.EnumCurrencyWithAggregatesFilter<"Invoice"> | $Enums.Currency
+  subTotal?: Prisma.IntWithAggregatesFilter<"Invoice"> | number
+  taxTotal?: Prisma.IntWithAggregatesFilter<"Invoice"> | number
+  discountTotal?: Prisma.IntWithAggregatesFilter<"Invoice"> | number
+  grandTotal?: Prisma.IntWithAggregatesFilter<"Invoice"> | number
+  balanceDue?: Prisma.IntWithAggregatesFilter<"Invoice"> | number
   issuedAt?: Prisma.DateTimeWithAggregatesFilter<"Invoice"> | Date | string
   dueAt?: Prisma.DateTimeNullableWithAggregatesFilter<"Invoice"> | Date | string | null
   notes?: Prisma.StringNullableWithAggregatesFilter<"Invoice"> | string | null
@@ -484,12 +484,12 @@ export type InvoiceCreateInput = {
   id?: string
   invoiceNo: string
   status?: $Enums.InvoiceStatus
-  currency?: string
-  subTotal?: runtime.Decimal | runtime.DecimalJsLike | number | string
-  taxTotal?: runtime.Decimal | runtime.DecimalJsLike | number | string
-  discountTotal?: runtime.Decimal | runtime.DecimalJsLike | number | string
-  grandTotal?: runtime.Decimal | runtime.DecimalJsLike | number | string
-  balanceDue?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  currency?: $Enums.Currency
+  subTotal?: number
+  taxTotal?: number
+  discountTotal?: number
+  grandTotal?: number
+  balanceDue?: number
   issuedAt?: Date | string
   dueAt?: Date | string | null
   notes?: string | null
@@ -499,7 +499,7 @@ export type InvoiceCreateInput = {
   tenant: Prisma.TenantCreateNestedOneWithoutInvoicesInput
   patient?: Prisma.PatientCreateNestedOneWithoutInvoicesInput
   location?: Prisma.LocationCreateNestedOneWithoutInvoicesInput
-  subscription?: Prisma.SubscriptionCreateNestedOneWithoutInvoicesInput
+  subscription?: Prisma.TenantSubscriptionCreateNestedOneWithoutInvoiceInput
   items?: Prisma.InvoiceItemCreateNestedManyWithoutInvoiceInput
   payments?: Prisma.PaymentCreateNestedManyWithoutInvoiceInput
   createdBy?: Prisma.UserCreateNestedOneWithoutCreatedInvoicesInput
@@ -513,12 +513,12 @@ export type InvoiceUncheckedCreateInput = {
   subscriptionId?: string | null
   invoiceNo: string
   status?: $Enums.InvoiceStatus
-  currency?: string
-  subTotal?: runtime.Decimal | runtime.DecimalJsLike | number | string
-  taxTotal?: runtime.Decimal | runtime.DecimalJsLike | number | string
-  discountTotal?: runtime.Decimal | runtime.DecimalJsLike | number | string
-  grandTotal?: runtime.Decimal | runtime.DecimalJsLike | number | string
-  balanceDue?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  currency?: $Enums.Currency
+  subTotal?: number
+  taxTotal?: number
+  discountTotal?: number
+  grandTotal?: number
+  balanceDue?: number
   issuedAt?: Date | string
   dueAt?: Date | string | null
   notes?: string | null
@@ -534,12 +534,12 @@ export type InvoiceUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   invoiceNo?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.EnumInvoiceStatusFieldUpdateOperationsInput | $Enums.InvoiceStatus
-  currency?: Prisma.StringFieldUpdateOperationsInput | string
-  subTotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  taxTotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  discountTotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  grandTotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  balanceDue?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  currency?: Prisma.EnumCurrencyFieldUpdateOperationsInput | $Enums.Currency
+  subTotal?: Prisma.IntFieldUpdateOperationsInput | number
+  taxTotal?: Prisma.IntFieldUpdateOperationsInput | number
+  discountTotal?: Prisma.IntFieldUpdateOperationsInput | number
+  grandTotal?: Prisma.IntFieldUpdateOperationsInput | number
+  balanceDue?: Prisma.IntFieldUpdateOperationsInput | number
   issuedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   dueAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -549,7 +549,7 @@ export type InvoiceUpdateInput = {
   tenant?: Prisma.TenantUpdateOneRequiredWithoutInvoicesNestedInput
   patient?: Prisma.PatientUpdateOneWithoutInvoicesNestedInput
   location?: Prisma.LocationUpdateOneWithoutInvoicesNestedInput
-  subscription?: Prisma.SubscriptionUpdateOneWithoutInvoicesNestedInput
+  subscription?: Prisma.TenantSubscriptionUpdateOneWithoutInvoiceNestedInput
   items?: Prisma.InvoiceItemUpdateManyWithoutInvoiceNestedInput
   payments?: Prisma.PaymentUpdateManyWithoutInvoiceNestedInput
   createdBy?: Prisma.UserUpdateOneWithoutCreatedInvoicesNestedInput
@@ -563,12 +563,12 @@ export type InvoiceUncheckedUpdateInput = {
   subscriptionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   invoiceNo?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.EnumInvoiceStatusFieldUpdateOperationsInput | $Enums.InvoiceStatus
-  currency?: Prisma.StringFieldUpdateOperationsInput | string
-  subTotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  taxTotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  discountTotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  grandTotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  balanceDue?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  currency?: Prisma.EnumCurrencyFieldUpdateOperationsInput | $Enums.Currency
+  subTotal?: Prisma.IntFieldUpdateOperationsInput | number
+  taxTotal?: Prisma.IntFieldUpdateOperationsInput | number
+  discountTotal?: Prisma.IntFieldUpdateOperationsInput | number
+  grandTotal?: Prisma.IntFieldUpdateOperationsInput | number
+  balanceDue?: Prisma.IntFieldUpdateOperationsInput | number
   issuedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   dueAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -588,12 +588,12 @@ export type InvoiceCreateManyInput = {
   subscriptionId?: string | null
   invoiceNo: string
   status?: $Enums.InvoiceStatus
-  currency?: string
-  subTotal?: runtime.Decimal | runtime.DecimalJsLike | number | string
-  taxTotal?: runtime.Decimal | runtime.DecimalJsLike | number | string
-  discountTotal?: runtime.Decimal | runtime.DecimalJsLike | number | string
-  grandTotal?: runtime.Decimal | runtime.DecimalJsLike | number | string
-  balanceDue?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  currency?: $Enums.Currency
+  subTotal?: number
+  taxTotal?: number
+  discountTotal?: number
+  grandTotal?: number
+  balanceDue?: number
   issuedAt?: Date | string
   dueAt?: Date | string | null
   notes?: string | null
@@ -607,12 +607,12 @@ export type InvoiceUpdateManyMutationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   invoiceNo?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.EnumInvoiceStatusFieldUpdateOperationsInput | $Enums.InvoiceStatus
-  currency?: Prisma.StringFieldUpdateOperationsInput | string
-  subTotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  taxTotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  discountTotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  grandTotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  balanceDue?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  currency?: Prisma.EnumCurrencyFieldUpdateOperationsInput | $Enums.Currency
+  subTotal?: Prisma.IntFieldUpdateOperationsInput | number
+  taxTotal?: Prisma.IntFieldUpdateOperationsInput | number
+  discountTotal?: Prisma.IntFieldUpdateOperationsInput | number
+  grandTotal?: Prisma.IntFieldUpdateOperationsInput | number
+  balanceDue?: Prisma.IntFieldUpdateOperationsInput | number
   issuedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   dueAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -629,12 +629,12 @@ export type InvoiceUncheckedUpdateManyInput = {
   subscriptionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   invoiceNo?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.EnumInvoiceStatusFieldUpdateOperationsInput | $Enums.InvoiceStatus
-  currency?: Prisma.StringFieldUpdateOperationsInput | string
-  subTotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  taxTotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  discountTotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  grandTotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  balanceDue?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  currency?: Prisma.EnumCurrencyFieldUpdateOperationsInput | $Enums.Currency
+  subTotal?: Prisma.IntFieldUpdateOperationsInput | number
+  taxTotal?: Prisma.IntFieldUpdateOperationsInput | number
+  discountTotal?: Prisma.IntFieldUpdateOperationsInput | number
+  grandTotal?: Prisma.IntFieldUpdateOperationsInput | number
+  balanceDue?: Prisma.IntFieldUpdateOperationsInput | number
   issuedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   dueAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -806,12 +806,8 @@ export type EnumInvoiceStatusFieldUpdateOperationsInput = {
   set?: $Enums.InvoiceStatus
 }
 
-export type DecimalFieldUpdateOperationsInput = {
-  set?: runtime.Decimal | runtime.DecimalJsLike | number | string
-  increment?: runtime.Decimal | runtime.DecimalJsLike | number | string
-  decrement?: runtime.Decimal | runtime.DecimalJsLike | number | string
-  multiply?: runtime.Decimal | runtime.DecimalJsLike | number | string
-  divide?: runtime.Decimal | runtime.DecimalJsLike | number | string
+export type EnumCurrencyFieldUpdateOperationsInput = {
+  set?: $Enums.Currency
 }
 
 export type InvoiceCreateNestedOneWithoutItemsInput = {
@@ -1016,12 +1012,12 @@ export type InvoiceCreateWithoutCreatedByInput = {
   id?: string
   invoiceNo: string
   status?: $Enums.InvoiceStatus
-  currency?: string
-  subTotal?: runtime.Decimal | runtime.DecimalJsLike | number | string
-  taxTotal?: runtime.Decimal | runtime.DecimalJsLike | number | string
-  discountTotal?: runtime.Decimal | runtime.DecimalJsLike | number | string
-  grandTotal?: runtime.Decimal | runtime.DecimalJsLike | number | string
-  balanceDue?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  currency?: $Enums.Currency
+  subTotal?: number
+  taxTotal?: number
+  discountTotal?: number
+  grandTotal?: number
+  balanceDue?: number
   issuedAt?: Date | string
   dueAt?: Date | string | null
   notes?: string | null
@@ -1031,7 +1027,7 @@ export type InvoiceCreateWithoutCreatedByInput = {
   tenant: Prisma.TenantCreateNestedOneWithoutInvoicesInput
   patient?: Prisma.PatientCreateNestedOneWithoutInvoicesInput
   location?: Prisma.LocationCreateNestedOneWithoutInvoicesInput
-  subscription?: Prisma.SubscriptionCreateNestedOneWithoutInvoicesInput
+  subscription?: Prisma.TenantSubscriptionCreateNestedOneWithoutInvoiceInput
   items?: Prisma.InvoiceItemCreateNestedManyWithoutInvoiceInput
   payments?: Prisma.PaymentCreateNestedManyWithoutInvoiceInput
 }
@@ -1044,12 +1040,12 @@ export type InvoiceUncheckedCreateWithoutCreatedByInput = {
   subscriptionId?: string | null
   invoiceNo: string
   status?: $Enums.InvoiceStatus
-  currency?: string
-  subTotal?: runtime.Decimal | runtime.DecimalJsLike | number | string
-  taxTotal?: runtime.Decimal | runtime.DecimalJsLike | number | string
-  discountTotal?: runtime.Decimal | runtime.DecimalJsLike | number | string
-  grandTotal?: runtime.Decimal | runtime.DecimalJsLike | number | string
-  balanceDue?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  currency?: $Enums.Currency
+  subTotal?: number
+  taxTotal?: number
+  discountTotal?: number
+  grandTotal?: number
+  balanceDue?: number
   issuedAt?: Date | string
   dueAt?: Date | string | null
   notes?: string | null
@@ -1097,12 +1093,12 @@ export type InvoiceScalarWhereInput = {
   subscriptionId?: Prisma.StringNullableFilter<"Invoice"> | string | null
   invoiceNo?: Prisma.StringFilter<"Invoice"> | string
   status?: Prisma.EnumInvoiceStatusFilter<"Invoice"> | $Enums.InvoiceStatus
-  currency?: Prisma.StringFilter<"Invoice"> | string
-  subTotal?: Prisma.DecimalFilter<"Invoice"> | runtime.Decimal | runtime.DecimalJsLike | number | string
-  taxTotal?: Prisma.DecimalFilter<"Invoice"> | runtime.Decimal | runtime.DecimalJsLike | number | string
-  discountTotal?: Prisma.DecimalFilter<"Invoice"> | runtime.Decimal | runtime.DecimalJsLike | number | string
-  grandTotal?: Prisma.DecimalFilter<"Invoice"> | runtime.Decimal | runtime.DecimalJsLike | number | string
-  balanceDue?: Prisma.DecimalFilter<"Invoice"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  currency?: Prisma.EnumCurrencyFilter<"Invoice"> | $Enums.Currency
+  subTotal?: Prisma.IntFilter<"Invoice"> | number
+  taxTotal?: Prisma.IntFilter<"Invoice"> | number
+  discountTotal?: Prisma.IntFilter<"Invoice"> | number
+  grandTotal?: Prisma.IntFilter<"Invoice"> | number
+  balanceDue?: Prisma.IntFilter<"Invoice"> | number
   issuedAt?: Prisma.DateTimeFilter<"Invoice"> | Date | string
   dueAt?: Prisma.DateTimeNullableFilter<"Invoice"> | Date | string | null
   notes?: Prisma.StringNullableFilter<"Invoice"> | string | null
@@ -1116,12 +1112,12 @@ export type InvoiceCreateWithoutItemsInput = {
   id?: string
   invoiceNo: string
   status?: $Enums.InvoiceStatus
-  currency?: string
-  subTotal?: runtime.Decimal | runtime.DecimalJsLike | number | string
-  taxTotal?: runtime.Decimal | runtime.DecimalJsLike | number | string
-  discountTotal?: runtime.Decimal | runtime.DecimalJsLike | number | string
-  grandTotal?: runtime.Decimal | runtime.DecimalJsLike | number | string
-  balanceDue?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  currency?: $Enums.Currency
+  subTotal?: number
+  taxTotal?: number
+  discountTotal?: number
+  grandTotal?: number
+  balanceDue?: number
   issuedAt?: Date | string
   dueAt?: Date | string | null
   notes?: string | null
@@ -1131,7 +1127,7 @@ export type InvoiceCreateWithoutItemsInput = {
   tenant: Prisma.TenantCreateNestedOneWithoutInvoicesInput
   patient?: Prisma.PatientCreateNestedOneWithoutInvoicesInput
   location?: Prisma.LocationCreateNestedOneWithoutInvoicesInput
-  subscription?: Prisma.SubscriptionCreateNestedOneWithoutInvoicesInput
+  subscription?: Prisma.TenantSubscriptionCreateNestedOneWithoutInvoiceInput
   payments?: Prisma.PaymentCreateNestedManyWithoutInvoiceInput
   createdBy?: Prisma.UserCreateNestedOneWithoutCreatedInvoicesInput
 }
@@ -1144,12 +1140,12 @@ export type InvoiceUncheckedCreateWithoutItemsInput = {
   subscriptionId?: string | null
   invoiceNo: string
   status?: $Enums.InvoiceStatus
-  currency?: string
-  subTotal?: runtime.Decimal | runtime.DecimalJsLike | number | string
-  taxTotal?: runtime.Decimal | runtime.DecimalJsLike | number | string
-  discountTotal?: runtime.Decimal | runtime.DecimalJsLike | number | string
-  grandTotal?: runtime.Decimal | runtime.DecimalJsLike | number | string
-  balanceDue?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  currency?: $Enums.Currency
+  subTotal?: number
+  taxTotal?: number
+  discountTotal?: number
+  grandTotal?: number
+  balanceDue?: number
   issuedAt?: Date | string
   dueAt?: Date | string | null
   notes?: string | null
@@ -1180,12 +1176,12 @@ export type InvoiceUpdateWithoutItemsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   invoiceNo?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.EnumInvoiceStatusFieldUpdateOperationsInput | $Enums.InvoiceStatus
-  currency?: Prisma.StringFieldUpdateOperationsInput | string
-  subTotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  taxTotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  discountTotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  grandTotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  balanceDue?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  currency?: Prisma.EnumCurrencyFieldUpdateOperationsInput | $Enums.Currency
+  subTotal?: Prisma.IntFieldUpdateOperationsInput | number
+  taxTotal?: Prisma.IntFieldUpdateOperationsInput | number
+  discountTotal?: Prisma.IntFieldUpdateOperationsInput | number
+  grandTotal?: Prisma.IntFieldUpdateOperationsInput | number
+  balanceDue?: Prisma.IntFieldUpdateOperationsInput | number
   issuedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   dueAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1195,7 +1191,7 @@ export type InvoiceUpdateWithoutItemsInput = {
   tenant?: Prisma.TenantUpdateOneRequiredWithoutInvoicesNestedInput
   patient?: Prisma.PatientUpdateOneWithoutInvoicesNestedInput
   location?: Prisma.LocationUpdateOneWithoutInvoicesNestedInput
-  subscription?: Prisma.SubscriptionUpdateOneWithoutInvoicesNestedInput
+  subscription?: Prisma.TenantSubscriptionUpdateOneWithoutInvoiceNestedInput
   payments?: Prisma.PaymentUpdateManyWithoutInvoiceNestedInput
   createdBy?: Prisma.UserUpdateOneWithoutCreatedInvoicesNestedInput
 }
@@ -1208,12 +1204,12 @@ export type InvoiceUncheckedUpdateWithoutItemsInput = {
   subscriptionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   invoiceNo?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.EnumInvoiceStatusFieldUpdateOperationsInput | $Enums.InvoiceStatus
-  currency?: Prisma.StringFieldUpdateOperationsInput | string
-  subTotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  taxTotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  discountTotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  grandTotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  balanceDue?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  currency?: Prisma.EnumCurrencyFieldUpdateOperationsInput | $Enums.Currency
+  subTotal?: Prisma.IntFieldUpdateOperationsInput | number
+  taxTotal?: Prisma.IntFieldUpdateOperationsInput | number
+  discountTotal?: Prisma.IntFieldUpdateOperationsInput | number
+  grandTotal?: Prisma.IntFieldUpdateOperationsInput | number
+  balanceDue?: Prisma.IntFieldUpdateOperationsInput | number
   issuedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   dueAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1228,12 +1224,12 @@ export type InvoiceCreateWithoutPaymentsInput = {
   id?: string
   invoiceNo: string
   status?: $Enums.InvoiceStatus
-  currency?: string
-  subTotal?: runtime.Decimal | runtime.DecimalJsLike | number | string
-  taxTotal?: runtime.Decimal | runtime.DecimalJsLike | number | string
-  discountTotal?: runtime.Decimal | runtime.DecimalJsLike | number | string
-  grandTotal?: runtime.Decimal | runtime.DecimalJsLike | number | string
-  balanceDue?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  currency?: $Enums.Currency
+  subTotal?: number
+  taxTotal?: number
+  discountTotal?: number
+  grandTotal?: number
+  balanceDue?: number
   issuedAt?: Date | string
   dueAt?: Date | string | null
   notes?: string | null
@@ -1243,7 +1239,7 @@ export type InvoiceCreateWithoutPaymentsInput = {
   tenant: Prisma.TenantCreateNestedOneWithoutInvoicesInput
   patient?: Prisma.PatientCreateNestedOneWithoutInvoicesInput
   location?: Prisma.LocationCreateNestedOneWithoutInvoicesInput
-  subscription?: Prisma.SubscriptionCreateNestedOneWithoutInvoicesInput
+  subscription?: Prisma.TenantSubscriptionCreateNestedOneWithoutInvoiceInput
   items?: Prisma.InvoiceItemCreateNestedManyWithoutInvoiceInput
   createdBy?: Prisma.UserCreateNestedOneWithoutCreatedInvoicesInput
 }
@@ -1256,12 +1252,12 @@ export type InvoiceUncheckedCreateWithoutPaymentsInput = {
   subscriptionId?: string | null
   invoiceNo: string
   status?: $Enums.InvoiceStatus
-  currency?: string
-  subTotal?: runtime.Decimal | runtime.DecimalJsLike | number | string
-  taxTotal?: runtime.Decimal | runtime.DecimalJsLike | number | string
-  discountTotal?: runtime.Decimal | runtime.DecimalJsLike | number | string
-  grandTotal?: runtime.Decimal | runtime.DecimalJsLike | number | string
-  balanceDue?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  currency?: $Enums.Currency
+  subTotal?: number
+  taxTotal?: number
+  discountTotal?: number
+  grandTotal?: number
+  balanceDue?: number
   issuedAt?: Date | string
   dueAt?: Date | string | null
   notes?: string | null
@@ -1292,12 +1288,12 @@ export type InvoiceUpdateWithoutPaymentsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   invoiceNo?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.EnumInvoiceStatusFieldUpdateOperationsInput | $Enums.InvoiceStatus
-  currency?: Prisma.StringFieldUpdateOperationsInput | string
-  subTotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  taxTotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  discountTotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  grandTotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  balanceDue?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  currency?: Prisma.EnumCurrencyFieldUpdateOperationsInput | $Enums.Currency
+  subTotal?: Prisma.IntFieldUpdateOperationsInput | number
+  taxTotal?: Prisma.IntFieldUpdateOperationsInput | number
+  discountTotal?: Prisma.IntFieldUpdateOperationsInput | number
+  grandTotal?: Prisma.IntFieldUpdateOperationsInput | number
+  balanceDue?: Prisma.IntFieldUpdateOperationsInput | number
   issuedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   dueAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1307,7 +1303,7 @@ export type InvoiceUpdateWithoutPaymentsInput = {
   tenant?: Prisma.TenantUpdateOneRequiredWithoutInvoicesNestedInput
   patient?: Prisma.PatientUpdateOneWithoutInvoicesNestedInput
   location?: Prisma.LocationUpdateOneWithoutInvoicesNestedInput
-  subscription?: Prisma.SubscriptionUpdateOneWithoutInvoicesNestedInput
+  subscription?: Prisma.TenantSubscriptionUpdateOneWithoutInvoiceNestedInput
   items?: Prisma.InvoiceItemUpdateManyWithoutInvoiceNestedInput
   createdBy?: Prisma.UserUpdateOneWithoutCreatedInvoicesNestedInput
 }
@@ -1320,12 +1316,12 @@ export type InvoiceUncheckedUpdateWithoutPaymentsInput = {
   subscriptionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   invoiceNo?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.EnumInvoiceStatusFieldUpdateOperationsInput | $Enums.InvoiceStatus
-  currency?: Prisma.StringFieldUpdateOperationsInput | string
-  subTotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  taxTotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  discountTotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  grandTotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  balanceDue?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  currency?: Prisma.EnumCurrencyFieldUpdateOperationsInput | $Enums.Currency
+  subTotal?: Prisma.IntFieldUpdateOperationsInput | number
+  taxTotal?: Prisma.IntFieldUpdateOperationsInput | number
+  discountTotal?: Prisma.IntFieldUpdateOperationsInput | number
+  grandTotal?: Prisma.IntFieldUpdateOperationsInput | number
+  balanceDue?: Prisma.IntFieldUpdateOperationsInput | number
   issuedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   dueAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1340,12 +1336,12 @@ export type InvoiceCreateWithoutLocationInput = {
   id?: string
   invoiceNo: string
   status?: $Enums.InvoiceStatus
-  currency?: string
-  subTotal?: runtime.Decimal | runtime.DecimalJsLike | number | string
-  taxTotal?: runtime.Decimal | runtime.DecimalJsLike | number | string
-  discountTotal?: runtime.Decimal | runtime.DecimalJsLike | number | string
-  grandTotal?: runtime.Decimal | runtime.DecimalJsLike | number | string
-  balanceDue?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  currency?: $Enums.Currency
+  subTotal?: number
+  taxTotal?: number
+  discountTotal?: number
+  grandTotal?: number
+  balanceDue?: number
   issuedAt?: Date | string
   dueAt?: Date | string | null
   notes?: string | null
@@ -1354,7 +1350,7 @@ export type InvoiceCreateWithoutLocationInput = {
   deletedAt?: Date | string | null
   tenant: Prisma.TenantCreateNestedOneWithoutInvoicesInput
   patient?: Prisma.PatientCreateNestedOneWithoutInvoicesInput
-  subscription?: Prisma.SubscriptionCreateNestedOneWithoutInvoicesInput
+  subscription?: Prisma.TenantSubscriptionCreateNestedOneWithoutInvoiceInput
   items?: Prisma.InvoiceItemCreateNestedManyWithoutInvoiceInput
   payments?: Prisma.PaymentCreateNestedManyWithoutInvoiceInput
   createdBy?: Prisma.UserCreateNestedOneWithoutCreatedInvoicesInput
@@ -1367,12 +1363,12 @@ export type InvoiceUncheckedCreateWithoutLocationInput = {
   subscriptionId?: string | null
   invoiceNo: string
   status?: $Enums.InvoiceStatus
-  currency?: string
-  subTotal?: runtime.Decimal | runtime.DecimalJsLike | number | string
-  taxTotal?: runtime.Decimal | runtime.DecimalJsLike | number | string
-  discountTotal?: runtime.Decimal | runtime.DecimalJsLike | number | string
-  grandTotal?: runtime.Decimal | runtime.DecimalJsLike | number | string
-  balanceDue?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  currency?: $Enums.Currency
+  subTotal?: number
+  taxTotal?: number
+  discountTotal?: number
+  grandTotal?: number
+  balanceDue?: number
   issuedAt?: Date | string
   dueAt?: Date | string | null
   notes?: string | null
@@ -1414,12 +1410,12 @@ export type InvoiceCreateWithoutPatientInput = {
   id?: string
   invoiceNo: string
   status?: $Enums.InvoiceStatus
-  currency?: string
-  subTotal?: runtime.Decimal | runtime.DecimalJsLike | number | string
-  taxTotal?: runtime.Decimal | runtime.DecimalJsLike | number | string
-  discountTotal?: runtime.Decimal | runtime.DecimalJsLike | number | string
-  grandTotal?: runtime.Decimal | runtime.DecimalJsLike | number | string
-  balanceDue?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  currency?: $Enums.Currency
+  subTotal?: number
+  taxTotal?: number
+  discountTotal?: number
+  grandTotal?: number
+  balanceDue?: number
   issuedAt?: Date | string
   dueAt?: Date | string | null
   notes?: string | null
@@ -1428,7 +1424,7 @@ export type InvoiceCreateWithoutPatientInput = {
   deletedAt?: Date | string | null
   tenant: Prisma.TenantCreateNestedOneWithoutInvoicesInput
   location?: Prisma.LocationCreateNestedOneWithoutInvoicesInput
-  subscription?: Prisma.SubscriptionCreateNestedOneWithoutInvoicesInput
+  subscription?: Prisma.TenantSubscriptionCreateNestedOneWithoutInvoiceInput
   items?: Prisma.InvoiceItemCreateNestedManyWithoutInvoiceInput
   payments?: Prisma.PaymentCreateNestedManyWithoutInvoiceInput
   createdBy?: Prisma.UserCreateNestedOneWithoutCreatedInvoicesInput
@@ -1441,12 +1437,12 @@ export type InvoiceUncheckedCreateWithoutPatientInput = {
   subscriptionId?: string | null
   invoiceNo: string
   status?: $Enums.InvoiceStatus
-  currency?: string
-  subTotal?: runtime.Decimal | runtime.DecimalJsLike | number | string
-  taxTotal?: runtime.Decimal | runtime.DecimalJsLike | number | string
-  discountTotal?: runtime.Decimal | runtime.DecimalJsLike | number | string
-  grandTotal?: runtime.Decimal | runtime.DecimalJsLike | number | string
-  balanceDue?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  currency?: $Enums.Currency
+  subTotal?: number
+  taxTotal?: number
+  discountTotal?: number
+  grandTotal?: number
+  balanceDue?: number
   issuedAt?: Date | string
   dueAt?: Date | string | null
   notes?: string | null
@@ -1488,12 +1484,12 @@ export type InvoiceCreateWithoutSubscriptionInput = {
   id?: string
   invoiceNo: string
   status?: $Enums.InvoiceStatus
-  currency?: string
-  subTotal?: runtime.Decimal | runtime.DecimalJsLike | number | string
-  taxTotal?: runtime.Decimal | runtime.DecimalJsLike | number | string
-  discountTotal?: runtime.Decimal | runtime.DecimalJsLike | number | string
-  grandTotal?: runtime.Decimal | runtime.DecimalJsLike | number | string
-  balanceDue?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  currency?: $Enums.Currency
+  subTotal?: number
+  taxTotal?: number
+  discountTotal?: number
+  grandTotal?: number
+  balanceDue?: number
   issuedAt?: Date | string
   dueAt?: Date | string | null
   notes?: string | null
@@ -1515,12 +1511,12 @@ export type InvoiceUncheckedCreateWithoutSubscriptionInput = {
   locationId?: string | null
   invoiceNo: string
   status?: $Enums.InvoiceStatus
-  currency?: string
-  subTotal?: runtime.Decimal | runtime.DecimalJsLike | number | string
-  taxTotal?: runtime.Decimal | runtime.DecimalJsLike | number | string
-  discountTotal?: runtime.Decimal | runtime.DecimalJsLike | number | string
-  grandTotal?: runtime.Decimal | runtime.DecimalJsLike | number | string
-  balanceDue?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  currency?: $Enums.Currency
+  subTotal?: number
+  taxTotal?: number
+  discountTotal?: number
+  grandTotal?: number
+  balanceDue?: number
   issuedAt?: Date | string
   dueAt?: Date | string | null
   notes?: string | null
@@ -1562,12 +1558,12 @@ export type InvoiceCreateWithoutTenantInput = {
   id?: string
   invoiceNo: string
   status?: $Enums.InvoiceStatus
-  currency?: string
-  subTotal?: runtime.Decimal | runtime.DecimalJsLike | number | string
-  taxTotal?: runtime.Decimal | runtime.DecimalJsLike | number | string
-  discountTotal?: runtime.Decimal | runtime.DecimalJsLike | number | string
-  grandTotal?: runtime.Decimal | runtime.DecimalJsLike | number | string
-  balanceDue?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  currency?: $Enums.Currency
+  subTotal?: number
+  taxTotal?: number
+  discountTotal?: number
+  grandTotal?: number
+  balanceDue?: number
   issuedAt?: Date | string
   dueAt?: Date | string | null
   notes?: string | null
@@ -1576,7 +1572,7 @@ export type InvoiceCreateWithoutTenantInput = {
   deletedAt?: Date | string | null
   patient?: Prisma.PatientCreateNestedOneWithoutInvoicesInput
   location?: Prisma.LocationCreateNestedOneWithoutInvoicesInput
-  subscription?: Prisma.SubscriptionCreateNestedOneWithoutInvoicesInput
+  subscription?: Prisma.TenantSubscriptionCreateNestedOneWithoutInvoiceInput
   items?: Prisma.InvoiceItemCreateNestedManyWithoutInvoiceInput
   payments?: Prisma.PaymentCreateNestedManyWithoutInvoiceInput
   createdBy?: Prisma.UserCreateNestedOneWithoutCreatedInvoicesInput
@@ -1589,12 +1585,12 @@ export type InvoiceUncheckedCreateWithoutTenantInput = {
   subscriptionId?: string | null
   invoiceNo: string
   status?: $Enums.InvoiceStatus
-  currency?: string
-  subTotal?: runtime.Decimal | runtime.DecimalJsLike | number | string
-  taxTotal?: runtime.Decimal | runtime.DecimalJsLike | number | string
-  discountTotal?: runtime.Decimal | runtime.DecimalJsLike | number | string
-  grandTotal?: runtime.Decimal | runtime.DecimalJsLike | number | string
-  balanceDue?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  currency?: $Enums.Currency
+  subTotal?: number
+  taxTotal?: number
+  discountTotal?: number
+  grandTotal?: number
+  balanceDue?: number
   issuedAt?: Date | string
   dueAt?: Date | string | null
   notes?: string | null
@@ -1640,12 +1636,12 @@ export type InvoiceCreateManyCreatedByInput = {
   subscriptionId?: string | null
   invoiceNo: string
   status?: $Enums.InvoiceStatus
-  currency?: string
-  subTotal?: runtime.Decimal | runtime.DecimalJsLike | number | string
-  taxTotal?: runtime.Decimal | runtime.DecimalJsLike | number | string
-  discountTotal?: runtime.Decimal | runtime.DecimalJsLike | number | string
-  grandTotal?: runtime.Decimal | runtime.DecimalJsLike | number | string
-  balanceDue?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  currency?: $Enums.Currency
+  subTotal?: number
+  taxTotal?: number
+  discountTotal?: number
+  grandTotal?: number
+  balanceDue?: number
   issuedAt?: Date | string
   dueAt?: Date | string | null
   notes?: string | null
@@ -1658,12 +1654,12 @@ export type InvoiceUpdateWithoutCreatedByInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   invoiceNo?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.EnumInvoiceStatusFieldUpdateOperationsInput | $Enums.InvoiceStatus
-  currency?: Prisma.StringFieldUpdateOperationsInput | string
-  subTotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  taxTotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  discountTotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  grandTotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  balanceDue?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  currency?: Prisma.EnumCurrencyFieldUpdateOperationsInput | $Enums.Currency
+  subTotal?: Prisma.IntFieldUpdateOperationsInput | number
+  taxTotal?: Prisma.IntFieldUpdateOperationsInput | number
+  discountTotal?: Prisma.IntFieldUpdateOperationsInput | number
+  grandTotal?: Prisma.IntFieldUpdateOperationsInput | number
+  balanceDue?: Prisma.IntFieldUpdateOperationsInput | number
   issuedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   dueAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1673,7 +1669,7 @@ export type InvoiceUpdateWithoutCreatedByInput = {
   tenant?: Prisma.TenantUpdateOneRequiredWithoutInvoicesNestedInput
   patient?: Prisma.PatientUpdateOneWithoutInvoicesNestedInput
   location?: Prisma.LocationUpdateOneWithoutInvoicesNestedInput
-  subscription?: Prisma.SubscriptionUpdateOneWithoutInvoicesNestedInput
+  subscription?: Prisma.TenantSubscriptionUpdateOneWithoutInvoiceNestedInput
   items?: Prisma.InvoiceItemUpdateManyWithoutInvoiceNestedInput
   payments?: Prisma.PaymentUpdateManyWithoutInvoiceNestedInput
 }
@@ -1686,12 +1682,12 @@ export type InvoiceUncheckedUpdateWithoutCreatedByInput = {
   subscriptionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   invoiceNo?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.EnumInvoiceStatusFieldUpdateOperationsInput | $Enums.InvoiceStatus
-  currency?: Prisma.StringFieldUpdateOperationsInput | string
-  subTotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  taxTotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  discountTotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  grandTotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  balanceDue?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  currency?: Prisma.EnumCurrencyFieldUpdateOperationsInput | $Enums.Currency
+  subTotal?: Prisma.IntFieldUpdateOperationsInput | number
+  taxTotal?: Prisma.IntFieldUpdateOperationsInput | number
+  discountTotal?: Prisma.IntFieldUpdateOperationsInput | number
+  grandTotal?: Prisma.IntFieldUpdateOperationsInput | number
+  balanceDue?: Prisma.IntFieldUpdateOperationsInput | number
   issuedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   dueAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1710,12 +1706,12 @@ export type InvoiceUncheckedUpdateManyWithoutCreatedByInput = {
   subscriptionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   invoiceNo?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.EnumInvoiceStatusFieldUpdateOperationsInput | $Enums.InvoiceStatus
-  currency?: Prisma.StringFieldUpdateOperationsInput | string
-  subTotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  taxTotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  discountTotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  grandTotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  balanceDue?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  currency?: Prisma.EnumCurrencyFieldUpdateOperationsInput | $Enums.Currency
+  subTotal?: Prisma.IntFieldUpdateOperationsInput | number
+  taxTotal?: Prisma.IntFieldUpdateOperationsInput | number
+  discountTotal?: Prisma.IntFieldUpdateOperationsInput | number
+  grandTotal?: Prisma.IntFieldUpdateOperationsInput | number
+  balanceDue?: Prisma.IntFieldUpdateOperationsInput | number
   issuedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   dueAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1731,12 +1727,12 @@ export type InvoiceCreateManyLocationInput = {
   subscriptionId?: string | null
   invoiceNo: string
   status?: $Enums.InvoiceStatus
-  currency?: string
-  subTotal?: runtime.Decimal | runtime.DecimalJsLike | number | string
-  taxTotal?: runtime.Decimal | runtime.DecimalJsLike | number | string
-  discountTotal?: runtime.Decimal | runtime.DecimalJsLike | number | string
-  grandTotal?: runtime.Decimal | runtime.DecimalJsLike | number | string
-  balanceDue?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  currency?: $Enums.Currency
+  subTotal?: number
+  taxTotal?: number
+  discountTotal?: number
+  grandTotal?: number
+  balanceDue?: number
   issuedAt?: Date | string
   dueAt?: Date | string | null
   notes?: string | null
@@ -1750,12 +1746,12 @@ export type InvoiceUpdateWithoutLocationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   invoiceNo?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.EnumInvoiceStatusFieldUpdateOperationsInput | $Enums.InvoiceStatus
-  currency?: Prisma.StringFieldUpdateOperationsInput | string
-  subTotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  taxTotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  discountTotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  grandTotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  balanceDue?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  currency?: Prisma.EnumCurrencyFieldUpdateOperationsInput | $Enums.Currency
+  subTotal?: Prisma.IntFieldUpdateOperationsInput | number
+  taxTotal?: Prisma.IntFieldUpdateOperationsInput | number
+  discountTotal?: Prisma.IntFieldUpdateOperationsInput | number
+  grandTotal?: Prisma.IntFieldUpdateOperationsInput | number
+  balanceDue?: Prisma.IntFieldUpdateOperationsInput | number
   issuedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   dueAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1764,7 +1760,7 @@ export type InvoiceUpdateWithoutLocationInput = {
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   tenant?: Prisma.TenantUpdateOneRequiredWithoutInvoicesNestedInput
   patient?: Prisma.PatientUpdateOneWithoutInvoicesNestedInput
-  subscription?: Prisma.SubscriptionUpdateOneWithoutInvoicesNestedInput
+  subscription?: Prisma.TenantSubscriptionUpdateOneWithoutInvoiceNestedInput
   items?: Prisma.InvoiceItemUpdateManyWithoutInvoiceNestedInput
   payments?: Prisma.PaymentUpdateManyWithoutInvoiceNestedInput
   createdBy?: Prisma.UserUpdateOneWithoutCreatedInvoicesNestedInput
@@ -1777,12 +1773,12 @@ export type InvoiceUncheckedUpdateWithoutLocationInput = {
   subscriptionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   invoiceNo?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.EnumInvoiceStatusFieldUpdateOperationsInput | $Enums.InvoiceStatus
-  currency?: Prisma.StringFieldUpdateOperationsInput | string
-  subTotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  taxTotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  discountTotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  grandTotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  balanceDue?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  currency?: Prisma.EnumCurrencyFieldUpdateOperationsInput | $Enums.Currency
+  subTotal?: Prisma.IntFieldUpdateOperationsInput | number
+  taxTotal?: Prisma.IntFieldUpdateOperationsInput | number
+  discountTotal?: Prisma.IntFieldUpdateOperationsInput | number
+  grandTotal?: Prisma.IntFieldUpdateOperationsInput | number
+  balanceDue?: Prisma.IntFieldUpdateOperationsInput | number
   issuedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   dueAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1801,12 +1797,12 @@ export type InvoiceUncheckedUpdateManyWithoutLocationInput = {
   subscriptionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   invoiceNo?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.EnumInvoiceStatusFieldUpdateOperationsInput | $Enums.InvoiceStatus
-  currency?: Prisma.StringFieldUpdateOperationsInput | string
-  subTotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  taxTotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  discountTotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  grandTotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  balanceDue?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  currency?: Prisma.EnumCurrencyFieldUpdateOperationsInput | $Enums.Currency
+  subTotal?: Prisma.IntFieldUpdateOperationsInput | number
+  taxTotal?: Prisma.IntFieldUpdateOperationsInput | number
+  discountTotal?: Prisma.IntFieldUpdateOperationsInput | number
+  grandTotal?: Prisma.IntFieldUpdateOperationsInput | number
+  balanceDue?: Prisma.IntFieldUpdateOperationsInput | number
   issuedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   dueAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1823,12 +1819,12 @@ export type InvoiceCreateManyPatientInput = {
   subscriptionId?: string | null
   invoiceNo: string
   status?: $Enums.InvoiceStatus
-  currency?: string
-  subTotal?: runtime.Decimal | runtime.DecimalJsLike | number | string
-  taxTotal?: runtime.Decimal | runtime.DecimalJsLike | number | string
-  discountTotal?: runtime.Decimal | runtime.DecimalJsLike | number | string
-  grandTotal?: runtime.Decimal | runtime.DecimalJsLike | number | string
-  balanceDue?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  currency?: $Enums.Currency
+  subTotal?: number
+  taxTotal?: number
+  discountTotal?: number
+  grandTotal?: number
+  balanceDue?: number
   issuedAt?: Date | string
   dueAt?: Date | string | null
   notes?: string | null
@@ -1842,12 +1838,12 @@ export type InvoiceUpdateWithoutPatientInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   invoiceNo?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.EnumInvoiceStatusFieldUpdateOperationsInput | $Enums.InvoiceStatus
-  currency?: Prisma.StringFieldUpdateOperationsInput | string
-  subTotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  taxTotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  discountTotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  grandTotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  balanceDue?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  currency?: Prisma.EnumCurrencyFieldUpdateOperationsInput | $Enums.Currency
+  subTotal?: Prisma.IntFieldUpdateOperationsInput | number
+  taxTotal?: Prisma.IntFieldUpdateOperationsInput | number
+  discountTotal?: Prisma.IntFieldUpdateOperationsInput | number
+  grandTotal?: Prisma.IntFieldUpdateOperationsInput | number
+  balanceDue?: Prisma.IntFieldUpdateOperationsInput | number
   issuedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   dueAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1856,7 +1852,7 @@ export type InvoiceUpdateWithoutPatientInput = {
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   tenant?: Prisma.TenantUpdateOneRequiredWithoutInvoicesNestedInput
   location?: Prisma.LocationUpdateOneWithoutInvoicesNestedInput
-  subscription?: Prisma.SubscriptionUpdateOneWithoutInvoicesNestedInput
+  subscription?: Prisma.TenantSubscriptionUpdateOneWithoutInvoiceNestedInput
   items?: Prisma.InvoiceItemUpdateManyWithoutInvoiceNestedInput
   payments?: Prisma.PaymentUpdateManyWithoutInvoiceNestedInput
   createdBy?: Prisma.UserUpdateOneWithoutCreatedInvoicesNestedInput
@@ -1869,12 +1865,12 @@ export type InvoiceUncheckedUpdateWithoutPatientInput = {
   subscriptionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   invoiceNo?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.EnumInvoiceStatusFieldUpdateOperationsInput | $Enums.InvoiceStatus
-  currency?: Prisma.StringFieldUpdateOperationsInput | string
-  subTotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  taxTotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  discountTotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  grandTotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  balanceDue?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  currency?: Prisma.EnumCurrencyFieldUpdateOperationsInput | $Enums.Currency
+  subTotal?: Prisma.IntFieldUpdateOperationsInput | number
+  taxTotal?: Prisma.IntFieldUpdateOperationsInput | number
+  discountTotal?: Prisma.IntFieldUpdateOperationsInput | number
+  grandTotal?: Prisma.IntFieldUpdateOperationsInput | number
+  balanceDue?: Prisma.IntFieldUpdateOperationsInput | number
   issuedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   dueAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1893,12 +1889,12 @@ export type InvoiceUncheckedUpdateManyWithoutPatientInput = {
   subscriptionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   invoiceNo?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.EnumInvoiceStatusFieldUpdateOperationsInput | $Enums.InvoiceStatus
-  currency?: Prisma.StringFieldUpdateOperationsInput | string
-  subTotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  taxTotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  discountTotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  grandTotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  balanceDue?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  currency?: Prisma.EnumCurrencyFieldUpdateOperationsInput | $Enums.Currency
+  subTotal?: Prisma.IntFieldUpdateOperationsInput | number
+  taxTotal?: Prisma.IntFieldUpdateOperationsInput | number
+  discountTotal?: Prisma.IntFieldUpdateOperationsInput | number
+  grandTotal?: Prisma.IntFieldUpdateOperationsInput | number
+  balanceDue?: Prisma.IntFieldUpdateOperationsInput | number
   issuedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   dueAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1915,12 +1911,12 @@ export type InvoiceCreateManySubscriptionInput = {
   locationId?: string | null
   invoiceNo: string
   status?: $Enums.InvoiceStatus
-  currency?: string
-  subTotal?: runtime.Decimal | runtime.DecimalJsLike | number | string
-  taxTotal?: runtime.Decimal | runtime.DecimalJsLike | number | string
-  discountTotal?: runtime.Decimal | runtime.DecimalJsLike | number | string
-  grandTotal?: runtime.Decimal | runtime.DecimalJsLike | number | string
-  balanceDue?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  currency?: $Enums.Currency
+  subTotal?: number
+  taxTotal?: number
+  discountTotal?: number
+  grandTotal?: number
+  balanceDue?: number
   issuedAt?: Date | string
   dueAt?: Date | string | null
   notes?: string | null
@@ -1934,12 +1930,12 @@ export type InvoiceUpdateWithoutSubscriptionInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   invoiceNo?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.EnumInvoiceStatusFieldUpdateOperationsInput | $Enums.InvoiceStatus
-  currency?: Prisma.StringFieldUpdateOperationsInput | string
-  subTotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  taxTotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  discountTotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  grandTotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  balanceDue?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  currency?: Prisma.EnumCurrencyFieldUpdateOperationsInput | $Enums.Currency
+  subTotal?: Prisma.IntFieldUpdateOperationsInput | number
+  taxTotal?: Prisma.IntFieldUpdateOperationsInput | number
+  discountTotal?: Prisma.IntFieldUpdateOperationsInput | number
+  grandTotal?: Prisma.IntFieldUpdateOperationsInput | number
+  balanceDue?: Prisma.IntFieldUpdateOperationsInput | number
   issuedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   dueAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1961,12 +1957,12 @@ export type InvoiceUncheckedUpdateWithoutSubscriptionInput = {
   locationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   invoiceNo?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.EnumInvoiceStatusFieldUpdateOperationsInput | $Enums.InvoiceStatus
-  currency?: Prisma.StringFieldUpdateOperationsInput | string
-  subTotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  taxTotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  discountTotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  grandTotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  balanceDue?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  currency?: Prisma.EnumCurrencyFieldUpdateOperationsInput | $Enums.Currency
+  subTotal?: Prisma.IntFieldUpdateOperationsInput | number
+  taxTotal?: Prisma.IntFieldUpdateOperationsInput | number
+  discountTotal?: Prisma.IntFieldUpdateOperationsInput | number
+  grandTotal?: Prisma.IntFieldUpdateOperationsInput | number
+  balanceDue?: Prisma.IntFieldUpdateOperationsInput | number
   issuedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   dueAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1985,12 +1981,12 @@ export type InvoiceUncheckedUpdateManyWithoutSubscriptionInput = {
   locationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   invoiceNo?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.EnumInvoiceStatusFieldUpdateOperationsInput | $Enums.InvoiceStatus
-  currency?: Prisma.StringFieldUpdateOperationsInput | string
-  subTotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  taxTotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  discountTotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  grandTotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  balanceDue?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  currency?: Prisma.EnumCurrencyFieldUpdateOperationsInput | $Enums.Currency
+  subTotal?: Prisma.IntFieldUpdateOperationsInput | number
+  taxTotal?: Prisma.IntFieldUpdateOperationsInput | number
+  discountTotal?: Prisma.IntFieldUpdateOperationsInput | number
+  grandTotal?: Prisma.IntFieldUpdateOperationsInput | number
+  balanceDue?: Prisma.IntFieldUpdateOperationsInput | number
   issuedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   dueAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -2007,12 +2003,12 @@ export type InvoiceCreateManyTenantInput = {
   subscriptionId?: string | null
   invoiceNo: string
   status?: $Enums.InvoiceStatus
-  currency?: string
-  subTotal?: runtime.Decimal | runtime.DecimalJsLike | number | string
-  taxTotal?: runtime.Decimal | runtime.DecimalJsLike | number | string
-  discountTotal?: runtime.Decimal | runtime.DecimalJsLike | number | string
-  grandTotal?: runtime.Decimal | runtime.DecimalJsLike | number | string
-  balanceDue?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  currency?: $Enums.Currency
+  subTotal?: number
+  taxTotal?: number
+  discountTotal?: number
+  grandTotal?: number
+  balanceDue?: number
   issuedAt?: Date | string
   dueAt?: Date | string | null
   notes?: string | null
@@ -2026,12 +2022,12 @@ export type InvoiceUpdateWithoutTenantInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   invoiceNo?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.EnumInvoiceStatusFieldUpdateOperationsInput | $Enums.InvoiceStatus
-  currency?: Prisma.StringFieldUpdateOperationsInput | string
-  subTotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  taxTotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  discountTotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  grandTotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  balanceDue?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  currency?: Prisma.EnumCurrencyFieldUpdateOperationsInput | $Enums.Currency
+  subTotal?: Prisma.IntFieldUpdateOperationsInput | number
+  taxTotal?: Prisma.IntFieldUpdateOperationsInput | number
+  discountTotal?: Prisma.IntFieldUpdateOperationsInput | number
+  grandTotal?: Prisma.IntFieldUpdateOperationsInput | number
+  balanceDue?: Prisma.IntFieldUpdateOperationsInput | number
   issuedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   dueAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -2040,7 +2036,7 @@ export type InvoiceUpdateWithoutTenantInput = {
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   patient?: Prisma.PatientUpdateOneWithoutInvoicesNestedInput
   location?: Prisma.LocationUpdateOneWithoutInvoicesNestedInput
-  subscription?: Prisma.SubscriptionUpdateOneWithoutInvoicesNestedInput
+  subscription?: Prisma.TenantSubscriptionUpdateOneWithoutInvoiceNestedInput
   items?: Prisma.InvoiceItemUpdateManyWithoutInvoiceNestedInput
   payments?: Prisma.PaymentUpdateManyWithoutInvoiceNestedInput
   createdBy?: Prisma.UserUpdateOneWithoutCreatedInvoicesNestedInput
@@ -2053,12 +2049,12 @@ export type InvoiceUncheckedUpdateWithoutTenantInput = {
   subscriptionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   invoiceNo?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.EnumInvoiceStatusFieldUpdateOperationsInput | $Enums.InvoiceStatus
-  currency?: Prisma.StringFieldUpdateOperationsInput | string
-  subTotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  taxTotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  discountTotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  grandTotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  balanceDue?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  currency?: Prisma.EnumCurrencyFieldUpdateOperationsInput | $Enums.Currency
+  subTotal?: Prisma.IntFieldUpdateOperationsInput | number
+  taxTotal?: Prisma.IntFieldUpdateOperationsInput | number
+  discountTotal?: Prisma.IntFieldUpdateOperationsInput | number
+  grandTotal?: Prisma.IntFieldUpdateOperationsInput | number
+  balanceDue?: Prisma.IntFieldUpdateOperationsInput | number
   issuedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   dueAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -2077,12 +2073,12 @@ export type InvoiceUncheckedUpdateManyWithoutTenantInput = {
   subscriptionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   invoiceNo?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.EnumInvoiceStatusFieldUpdateOperationsInput | $Enums.InvoiceStatus
-  currency?: Prisma.StringFieldUpdateOperationsInput | string
-  subTotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  taxTotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  discountTotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  grandTotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  balanceDue?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  currency?: Prisma.EnumCurrencyFieldUpdateOperationsInput | $Enums.Currency
+  subTotal?: Prisma.IntFieldUpdateOperationsInput | number
+  taxTotal?: Prisma.IntFieldUpdateOperationsInput | number
+  discountTotal?: Prisma.IntFieldUpdateOperationsInput | number
+  grandTotal?: Prisma.IntFieldUpdateOperationsInput | number
+  balanceDue?: Prisma.IntFieldUpdateOperationsInput | number
   issuedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   dueAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -2206,7 +2202,7 @@ export type $InvoicePayload<ExtArgs extends runtime.Types.Extensions.InternalArg
     tenant: Prisma.$TenantPayload<ExtArgs>
     patient: Prisma.$PatientPayload<ExtArgs> | null
     location: Prisma.$LocationPayload<ExtArgs> | null
-    subscription: Prisma.$SubscriptionPayload<ExtArgs> | null
+    subscription: Prisma.$TenantSubscriptionPayload<ExtArgs> | null
     items: Prisma.$InvoiceItemPayload<ExtArgs>[]
     payments: Prisma.$PaymentPayload<ExtArgs>[]
     createdBy: Prisma.$UserPayload<ExtArgs> | null
@@ -2219,12 +2215,12 @@ export type $InvoicePayload<ExtArgs extends runtime.Types.Extensions.InternalArg
     subscriptionId: string | null
     invoiceNo: string
     status: $Enums.InvoiceStatus
-    currency: string
-    subTotal: runtime.Decimal
-    taxTotal: runtime.Decimal
-    discountTotal: runtime.Decimal
-    grandTotal: runtime.Decimal
-    balanceDue: runtime.Decimal
+    currency: $Enums.Currency
+    subTotal: number
+    taxTotal: number
+    discountTotal: number
+    grandTotal: number
+    balanceDue: number
     issuedAt: Date
     dueAt: Date | null
     notes: string | null
@@ -2575,7 +2571,7 @@ export interface Prisma__InvoiceClient<T, Null = never, ExtArgs extends runtime.
   tenant<T extends Prisma.TenantDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.TenantDefaultArgs<ExtArgs>>): Prisma.Prisma__TenantClient<runtime.Types.Result.GetResult<Prisma.$TenantPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   patient<T extends Prisma.Invoice$patientArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Invoice$patientArgs<ExtArgs>>): Prisma.Prisma__PatientClient<runtime.Types.Result.GetResult<Prisma.$PatientPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   location<T extends Prisma.Invoice$locationArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Invoice$locationArgs<ExtArgs>>): Prisma.Prisma__LocationClient<runtime.Types.Result.GetResult<Prisma.$LocationPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
-  subscription<T extends Prisma.Invoice$subscriptionArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Invoice$subscriptionArgs<ExtArgs>>): Prisma.Prisma__SubscriptionClient<runtime.Types.Result.GetResult<Prisma.$SubscriptionPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  subscription<T extends Prisma.Invoice$subscriptionArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Invoice$subscriptionArgs<ExtArgs>>): Prisma.Prisma__TenantSubscriptionClient<runtime.Types.Result.GetResult<Prisma.$TenantSubscriptionPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   items<T extends Prisma.Invoice$itemsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Invoice$itemsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$InvoiceItemPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   payments<T extends Prisma.Invoice$paymentsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Invoice$paymentsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PaymentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   createdBy<T extends Prisma.Invoice$createdByArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Invoice$createdByArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
@@ -2615,12 +2611,12 @@ export interface InvoiceFieldRefs {
   readonly subscriptionId: Prisma.FieldRef<"Invoice", 'String'>
   readonly invoiceNo: Prisma.FieldRef<"Invoice", 'String'>
   readonly status: Prisma.FieldRef<"Invoice", 'InvoiceStatus'>
-  readonly currency: Prisma.FieldRef<"Invoice", 'String'>
-  readonly subTotal: Prisma.FieldRef<"Invoice", 'Decimal'>
-  readonly taxTotal: Prisma.FieldRef<"Invoice", 'Decimal'>
-  readonly discountTotal: Prisma.FieldRef<"Invoice", 'Decimal'>
-  readonly grandTotal: Prisma.FieldRef<"Invoice", 'Decimal'>
-  readonly balanceDue: Prisma.FieldRef<"Invoice", 'Decimal'>
+  readonly currency: Prisma.FieldRef<"Invoice", 'Currency'>
+  readonly subTotal: Prisma.FieldRef<"Invoice", 'Int'>
+  readonly taxTotal: Prisma.FieldRef<"Invoice", 'Int'>
+  readonly discountTotal: Prisma.FieldRef<"Invoice", 'Int'>
+  readonly grandTotal: Prisma.FieldRef<"Invoice", 'Int'>
+  readonly balanceDue: Prisma.FieldRef<"Invoice", 'Int'>
   readonly issuedAt: Prisma.FieldRef<"Invoice", 'DateTime'>
   readonly dueAt: Prisma.FieldRef<"Invoice", 'DateTime'>
   readonly notes: Prisma.FieldRef<"Invoice", 'String'>
@@ -3018,18 +3014,18 @@ export type Invoice$locationArgs<ExtArgs extends runtime.Types.Extensions.Intern
  */
 export type Invoice$subscriptionArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   /**
-   * Select specific fields to fetch from the Subscription
+   * Select specific fields to fetch from the TenantSubscription
    */
-  select?: Prisma.SubscriptionSelect<ExtArgs> | null
+  select?: Prisma.TenantSubscriptionSelect<ExtArgs> | null
   /**
-   * Omit specific fields from the Subscription
+   * Omit specific fields from the TenantSubscription
    */
-  omit?: Prisma.SubscriptionOmit<ExtArgs> | null
+  omit?: Prisma.TenantSubscriptionOmit<ExtArgs> | null
   /**
    * Choose, which related nodes to fetch as well
    */
-  include?: Prisma.SubscriptionInclude<ExtArgs> | null
-  where?: Prisma.SubscriptionWhereInput
+  include?: Prisma.TenantSubscriptionInclude<ExtArgs> | null
+  where?: Prisma.TenantSubscriptionWhereInput
 }
 
 /**

@@ -11,71 +11,67 @@ enum LocationType {
   ADMIN_OFFICE
   OTHER
 }
+
 enum LocationStatus {
-  ACTIVE     
-  INACTIVE     
-  SUSPENDED   
-  UNDER_MAINTENANCE 
-  PENDING   
-  CLOSED    
-  ARCHIVED     
+  ACTIVE
+  INACTIVE
+  SUSPENDED
+  UNDER_MAINTENANCE
+  PENDING
+  CLOSED
+  ARCHIVED
 }
 
 model Location {
   id       String @id @default(uuid())
   tenantId String
 
-  tenant Tenant @relation(fields: [tenantId], references: [id], onDelete: Cascade)
- status LocationStatus @default(ACTIVE)   
+  tenant            Tenant          @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  status            LocationStatus  @default(ACTIVE)
   // Self-referential hierarchy (e.g. hospital → ward → room)
-  parentLocationId String?
-  parentLocation   Location?  @relation("LocationHierarchy", fields: [parentLocationId], references: [id], onDelete: Restrict)
-  childLocations   Location[] @relation("LocationHierarchy")
-  patients Patient[]
-  code          String
-  name          String
-  type          LocationType
-  isOperational Boolean      @default(true)
-  queueSequence  QueueSequence[]
+  parentLocationId  String?
+  parentLocation    Location?       @relation("LocationHierarchy", fields: [parentLocationId], references: [id], onDelete: Restrict)
+  childLocations    Location[]      @relation("LocationHierarchy")
+  patients          Patient[]
+  code              String
+  name              String
+  type              LocationType
+  isOperational     Boolean         @default(true)
+  queueSequence     QueueSequence[]
   // Address
-  country       String
-  stateProvince String?
-  city          String?
-  addressLine1  String?
-  addressLine2  String?
-  postalCode    String?
-  timezone      String @default("UTC")
-  latitude      Float?
-  longitude     Float?
-  memberCreatedById      String
-  memberCreatedBy     Membership @relation(fields: [memberCreatedById], references: [id])
+  country           String
+  stateProvince     String?
+  city              String?
+  addressLine1      String?
+  addressLine2      String?
+  postalCode        String?
+  timezone          String          @default("UTC")
+  latitude          Float?
+  longitude         Float?
+  memberCreatedById String
+  memberCreatedBy   Membership      @relation(fields: [memberCreatedById], references: [id])
 
   phone String?
   email String?
 
-
   membershipRoles       MembershipRole[]       @relation("MembershipRoleLocation")
   membershipInviteRoles MembershipInviteRole[] @relation("MembershipInviteRoleLocation")
   sessions              Session[]              @relation("SessionLocation")
-
 
   departments      Department[]
   staffProfiles    StaffProfile[]
   staffAssignments StaffAssignment[]
   wards            Ward[]
 
-
   primaryUsers       User[]             @relation("UserPrimaryLocation")
   primaryMemberships Membership[]       @relation("MembershipPrimaryLocation")
   primaryInvites     MembershipInvite[] @relation("InvitePrimaryLocation")
-
 
   appointments    Appointment[]
   encounters      Encounter[]
   labOrders       LabOrder[]
   radiologyOrders RadiologyOrder[]
   dispenseRecords DispenseRecord[]
-
 
   invoices       Invoice[]
   payments       Payment[]

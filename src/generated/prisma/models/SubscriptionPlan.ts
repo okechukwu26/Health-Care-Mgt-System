@@ -14,8 +14,7 @@ import type * as Prisma from "../internal/prismaNamespace"
 
 /**
  * Model SubscriptionPlan
- * Global catalog — NOT tenant-scoped. Plans are the same across tenants;
- * individual tenant entitlements come from the Subscription row.
+ * 
  */
 export type SubscriptionPlanModel = runtime.Types.Result.DefaultSelection<Prisma.$SubscriptionPlanPayload>
 
@@ -28,80 +27,42 @@ export type AggregateSubscriptionPlan = {
 }
 
 export type SubscriptionPlanAvgAggregateOutputType = {
-  price: runtime.Decimal | null
-  maxUsers: number | null
-  maxLocations: number | null
-  maxPatients: number | null
-  storageLimitMb: number | null
+  sortOrder: number | null
 }
 
 export type SubscriptionPlanSumAggregateOutputType = {
-  price: runtime.Decimal | null
-  maxUsers: number | null
-  maxLocations: number | null
-  maxPatients: number | null
-  storageLimitMb: number | null
+  sortOrder: number | null
 }
 
 export type SubscriptionPlanMinAggregateOutputType = {
   id: string | null
-  code: string | null
+  tier: $Enums.PlanTier | null
   name: string | null
   description: string | null
-  price: runtime.Decimal | null
-  currency: string | null
-  billingInterval: $Enums.BillingInterval | null
-  maxUsers: number | null
-  maxLocations: number | null
-  maxPatients: number | null
-  storageLimitMb: number | null
-  apiAccess: boolean | null
-  whiteLabel: boolean | null
-  prioritySupport: boolean | null
   isActive: boolean | null
-  isCustom: boolean | null
+  sortOrder: number | null
   createdAt: Date | null
   updatedAt: Date | null
 }
 
 export type SubscriptionPlanMaxAggregateOutputType = {
   id: string | null
-  code: string | null
+  tier: $Enums.PlanTier | null
   name: string | null
   description: string | null
-  price: runtime.Decimal | null
-  currency: string | null
-  billingInterval: $Enums.BillingInterval | null
-  maxUsers: number | null
-  maxLocations: number | null
-  maxPatients: number | null
-  storageLimitMb: number | null
-  apiAccess: boolean | null
-  whiteLabel: boolean | null
-  prioritySupport: boolean | null
   isActive: boolean | null
-  isCustom: boolean | null
+  sortOrder: number | null
   createdAt: Date | null
   updatedAt: Date | null
 }
 
 export type SubscriptionPlanCountAggregateOutputType = {
   id: number
-  code: number
+  tier: number
   name: number
   description: number
-  price: number
-  currency: number
-  billingInterval: number
-  maxUsers: number
-  maxLocations: number
-  maxPatients: number
-  storageLimitMb: number
-  apiAccess: number
-  whiteLabel: number
-  prioritySupport: number
   isActive: number
-  isCustom: number
+  sortOrder: number
   createdAt: number
   updatedAt: number
   _all: number
@@ -109,80 +70,42 @@ export type SubscriptionPlanCountAggregateOutputType = {
 
 
 export type SubscriptionPlanAvgAggregateInputType = {
-  price?: true
-  maxUsers?: true
-  maxLocations?: true
-  maxPatients?: true
-  storageLimitMb?: true
+  sortOrder?: true
 }
 
 export type SubscriptionPlanSumAggregateInputType = {
-  price?: true
-  maxUsers?: true
-  maxLocations?: true
-  maxPatients?: true
-  storageLimitMb?: true
+  sortOrder?: true
 }
 
 export type SubscriptionPlanMinAggregateInputType = {
   id?: true
-  code?: true
+  tier?: true
   name?: true
   description?: true
-  price?: true
-  currency?: true
-  billingInterval?: true
-  maxUsers?: true
-  maxLocations?: true
-  maxPatients?: true
-  storageLimitMb?: true
-  apiAccess?: true
-  whiteLabel?: true
-  prioritySupport?: true
   isActive?: true
-  isCustom?: true
+  sortOrder?: true
   createdAt?: true
   updatedAt?: true
 }
 
 export type SubscriptionPlanMaxAggregateInputType = {
   id?: true
-  code?: true
+  tier?: true
   name?: true
   description?: true
-  price?: true
-  currency?: true
-  billingInterval?: true
-  maxUsers?: true
-  maxLocations?: true
-  maxPatients?: true
-  storageLimitMb?: true
-  apiAccess?: true
-  whiteLabel?: true
-  prioritySupport?: true
   isActive?: true
-  isCustom?: true
+  sortOrder?: true
   createdAt?: true
   updatedAt?: true
 }
 
 export type SubscriptionPlanCountAggregateInputType = {
   id?: true
-  code?: true
+  tier?: true
   name?: true
   description?: true
-  price?: true
-  currency?: true
-  billingInterval?: true
-  maxUsers?: true
-  maxLocations?: true
-  maxPatients?: true
-  storageLimitMb?: true
-  apiAccess?: true
-  whiteLabel?: true
-  prioritySupport?: true
   isActive?: true
-  isCustom?: true
+  sortOrder?: true
   createdAt?: true
   updatedAt?: true
   _all?: true
@@ -276,21 +199,11 @@ export type SubscriptionPlanGroupByArgs<ExtArgs extends runtime.Types.Extensions
 
 export type SubscriptionPlanGroupByOutputType = {
   id: string
-  code: string
+  tier: $Enums.PlanTier
   name: string
   description: string | null
-  price: runtime.Decimal
-  currency: string
-  billingInterval: $Enums.BillingInterval
-  maxUsers: number | null
-  maxLocations: number | null
-  maxPatients: number | null
-  storageLimitMb: number | null
-  apiAccess: boolean
-  whiteLabel: boolean
-  prioritySupport: boolean
   isActive: boolean
-  isCustom: boolean
+  sortOrder: number
   createdAt: Date
   updatedAt: Date
   _count: SubscriptionPlanCountAggregateOutputType | null
@@ -320,91 +233,60 @@ export type SubscriptionPlanWhereInput = {
   OR?: Prisma.SubscriptionPlanWhereInput[]
   NOT?: Prisma.SubscriptionPlanWhereInput | Prisma.SubscriptionPlanWhereInput[]
   id?: Prisma.StringFilter<"SubscriptionPlan"> | string
-  code?: Prisma.StringFilter<"SubscriptionPlan"> | string
+  tier?: Prisma.EnumPlanTierFilter<"SubscriptionPlan"> | $Enums.PlanTier
   name?: Prisma.StringFilter<"SubscriptionPlan"> | string
   description?: Prisma.StringNullableFilter<"SubscriptionPlan"> | string | null
-  price?: Prisma.DecimalFilter<"SubscriptionPlan"> | runtime.Decimal | runtime.DecimalJsLike | number | string
-  currency?: Prisma.StringFilter<"SubscriptionPlan"> | string
-  billingInterval?: Prisma.EnumBillingIntervalFilter<"SubscriptionPlan"> | $Enums.BillingInterval
-  maxUsers?: Prisma.IntNullableFilter<"SubscriptionPlan"> | number | null
-  maxLocations?: Prisma.IntNullableFilter<"SubscriptionPlan"> | number | null
-  maxPatients?: Prisma.IntNullableFilter<"SubscriptionPlan"> | number | null
-  storageLimitMb?: Prisma.IntNullableFilter<"SubscriptionPlan"> | number | null
-  apiAccess?: Prisma.BoolFilter<"SubscriptionPlan"> | boolean
-  whiteLabel?: Prisma.BoolFilter<"SubscriptionPlan"> | boolean
-  prioritySupport?: Prisma.BoolFilter<"SubscriptionPlan"> | boolean
   isActive?: Prisma.BoolFilter<"SubscriptionPlan"> | boolean
-  isCustom?: Prisma.BoolFilter<"SubscriptionPlan"> | boolean
+  sortOrder?: Prisma.IntFilter<"SubscriptionPlan"> | number
   createdAt?: Prisma.DateTimeFilter<"SubscriptionPlan"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"SubscriptionPlan"> | Date | string
-  subscriptions?: Prisma.SubscriptionListRelationFilter
+  prices?: Prisma.PlanPriceListRelationFilter
+  limits?: Prisma.PlanLimitListRelationFilter
+  features?: Prisma.PlanFeatureListRelationFilter
+  subscriptions?: Prisma.TenantSubscriptionListRelationFilter
 }
 
 export type SubscriptionPlanOrderByWithRelationInput = {
   id?: Prisma.SortOrder
-  code?: Prisma.SortOrder
+  tier?: Prisma.SortOrder
   name?: Prisma.SortOrder
   description?: Prisma.SortOrderInput | Prisma.SortOrder
-  price?: Prisma.SortOrder
-  currency?: Prisma.SortOrder
-  billingInterval?: Prisma.SortOrder
-  maxUsers?: Prisma.SortOrderInput | Prisma.SortOrder
-  maxLocations?: Prisma.SortOrderInput | Prisma.SortOrder
-  maxPatients?: Prisma.SortOrderInput | Prisma.SortOrder
-  storageLimitMb?: Prisma.SortOrderInput | Prisma.SortOrder
-  apiAccess?: Prisma.SortOrder
-  whiteLabel?: Prisma.SortOrder
-  prioritySupport?: Prisma.SortOrder
   isActive?: Prisma.SortOrder
-  isCustom?: Prisma.SortOrder
+  sortOrder?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
-  subscriptions?: Prisma.SubscriptionOrderByRelationAggregateInput
+  prices?: Prisma.PlanPriceOrderByRelationAggregateInput
+  limits?: Prisma.PlanLimitOrderByRelationAggregateInput
+  features?: Prisma.PlanFeatureOrderByRelationAggregateInput
+  subscriptions?: Prisma.TenantSubscriptionOrderByRelationAggregateInput
   _relevance?: Prisma.SubscriptionPlanOrderByRelevanceInput
 }
 
 export type SubscriptionPlanWhereUniqueInput = Prisma.AtLeast<{
   id?: string
-  code?: string
+  tier?: $Enums.PlanTier
   AND?: Prisma.SubscriptionPlanWhereInput | Prisma.SubscriptionPlanWhereInput[]
   OR?: Prisma.SubscriptionPlanWhereInput[]
   NOT?: Prisma.SubscriptionPlanWhereInput | Prisma.SubscriptionPlanWhereInput[]
   name?: Prisma.StringFilter<"SubscriptionPlan"> | string
   description?: Prisma.StringNullableFilter<"SubscriptionPlan"> | string | null
-  price?: Prisma.DecimalFilter<"SubscriptionPlan"> | runtime.Decimal | runtime.DecimalJsLike | number | string
-  currency?: Prisma.StringFilter<"SubscriptionPlan"> | string
-  billingInterval?: Prisma.EnumBillingIntervalFilter<"SubscriptionPlan"> | $Enums.BillingInterval
-  maxUsers?: Prisma.IntNullableFilter<"SubscriptionPlan"> | number | null
-  maxLocations?: Prisma.IntNullableFilter<"SubscriptionPlan"> | number | null
-  maxPatients?: Prisma.IntNullableFilter<"SubscriptionPlan"> | number | null
-  storageLimitMb?: Prisma.IntNullableFilter<"SubscriptionPlan"> | number | null
-  apiAccess?: Prisma.BoolFilter<"SubscriptionPlan"> | boolean
-  whiteLabel?: Prisma.BoolFilter<"SubscriptionPlan"> | boolean
-  prioritySupport?: Prisma.BoolFilter<"SubscriptionPlan"> | boolean
   isActive?: Prisma.BoolFilter<"SubscriptionPlan"> | boolean
-  isCustom?: Prisma.BoolFilter<"SubscriptionPlan"> | boolean
+  sortOrder?: Prisma.IntFilter<"SubscriptionPlan"> | number
   createdAt?: Prisma.DateTimeFilter<"SubscriptionPlan"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"SubscriptionPlan"> | Date | string
-  subscriptions?: Prisma.SubscriptionListRelationFilter
-}, "id" | "code">
+  prices?: Prisma.PlanPriceListRelationFilter
+  limits?: Prisma.PlanLimitListRelationFilter
+  features?: Prisma.PlanFeatureListRelationFilter
+  subscriptions?: Prisma.TenantSubscriptionListRelationFilter
+}, "id" | "tier">
 
 export type SubscriptionPlanOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
-  code?: Prisma.SortOrder
+  tier?: Prisma.SortOrder
   name?: Prisma.SortOrder
   description?: Prisma.SortOrderInput | Prisma.SortOrder
-  price?: Prisma.SortOrder
-  currency?: Prisma.SortOrder
-  billingInterval?: Prisma.SortOrder
-  maxUsers?: Prisma.SortOrderInput | Prisma.SortOrder
-  maxLocations?: Prisma.SortOrderInput | Prisma.SortOrder
-  maxPatients?: Prisma.SortOrderInput | Prisma.SortOrder
-  storageLimitMb?: Prisma.SortOrderInput | Prisma.SortOrder
-  apiAccess?: Prisma.SortOrder
-  whiteLabel?: Prisma.SortOrder
-  prioritySupport?: Prisma.SortOrder
   isActive?: Prisma.SortOrder
-  isCustom?: Prisma.SortOrder
+  sortOrder?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   _count?: Prisma.SubscriptionPlanCountOrderByAggregateInput
@@ -419,172 +301,104 @@ export type SubscriptionPlanScalarWhereWithAggregatesInput = {
   OR?: Prisma.SubscriptionPlanScalarWhereWithAggregatesInput[]
   NOT?: Prisma.SubscriptionPlanScalarWhereWithAggregatesInput | Prisma.SubscriptionPlanScalarWhereWithAggregatesInput[]
   id?: Prisma.StringWithAggregatesFilter<"SubscriptionPlan"> | string
-  code?: Prisma.StringWithAggregatesFilter<"SubscriptionPlan"> | string
+  tier?: Prisma.EnumPlanTierWithAggregatesFilter<"SubscriptionPlan"> | $Enums.PlanTier
   name?: Prisma.StringWithAggregatesFilter<"SubscriptionPlan"> | string
   description?: Prisma.StringNullableWithAggregatesFilter<"SubscriptionPlan"> | string | null
-  price?: Prisma.DecimalWithAggregatesFilter<"SubscriptionPlan"> | runtime.Decimal | runtime.DecimalJsLike | number | string
-  currency?: Prisma.StringWithAggregatesFilter<"SubscriptionPlan"> | string
-  billingInterval?: Prisma.EnumBillingIntervalWithAggregatesFilter<"SubscriptionPlan"> | $Enums.BillingInterval
-  maxUsers?: Prisma.IntNullableWithAggregatesFilter<"SubscriptionPlan"> | number | null
-  maxLocations?: Prisma.IntNullableWithAggregatesFilter<"SubscriptionPlan"> | number | null
-  maxPatients?: Prisma.IntNullableWithAggregatesFilter<"SubscriptionPlan"> | number | null
-  storageLimitMb?: Prisma.IntNullableWithAggregatesFilter<"SubscriptionPlan"> | number | null
-  apiAccess?: Prisma.BoolWithAggregatesFilter<"SubscriptionPlan"> | boolean
-  whiteLabel?: Prisma.BoolWithAggregatesFilter<"SubscriptionPlan"> | boolean
-  prioritySupport?: Prisma.BoolWithAggregatesFilter<"SubscriptionPlan"> | boolean
   isActive?: Prisma.BoolWithAggregatesFilter<"SubscriptionPlan"> | boolean
-  isCustom?: Prisma.BoolWithAggregatesFilter<"SubscriptionPlan"> | boolean
+  sortOrder?: Prisma.IntWithAggregatesFilter<"SubscriptionPlan"> | number
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"SubscriptionPlan"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"SubscriptionPlan"> | Date | string
 }
 
 export type SubscriptionPlanCreateInput = {
   id?: string
-  code: string
+  tier: $Enums.PlanTier
   name: string
   description?: string | null
-  price?: runtime.Decimal | runtime.DecimalJsLike | number | string
-  currency?: string
-  billingInterval?: $Enums.BillingInterval
-  maxUsers?: number | null
-  maxLocations?: number | null
-  maxPatients?: number | null
-  storageLimitMb?: number | null
-  apiAccess?: boolean
-  whiteLabel?: boolean
-  prioritySupport?: boolean
   isActive?: boolean
-  isCustom?: boolean
+  sortOrder?: number
   createdAt?: Date | string
   updatedAt?: Date | string
-  subscriptions?: Prisma.SubscriptionCreateNestedManyWithoutPlanInput
+  prices?: Prisma.PlanPriceCreateNestedManyWithoutPlanInput
+  limits?: Prisma.PlanLimitCreateNestedManyWithoutPlanInput
+  features?: Prisma.PlanFeatureCreateNestedManyWithoutPlanInput
+  subscriptions?: Prisma.TenantSubscriptionCreateNestedManyWithoutPlanInput
 }
 
 export type SubscriptionPlanUncheckedCreateInput = {
   id?: string
-  code: string
+  tier: $Enums.PlanTier
   name: string
   description?: string | null
-  price?: runtime.Decimal | runtime.DecimalJsLike | number | string
-  currency?: string
-  billingInterval?: $Enums.BillingInterval
-  maxUsers?: number | null
-  maxLocations?: number | null
-  maxPatients?: number | null
-  storageLimitMb?: number | null
-  apiAccess?: boolean
-  whiteLabel?: boolean
-  prioritySupport?: boolean
   isActive?: boolean
-  isCustom?: boolean
+  sortOrder?: number
   createdAt?: Date | string
   updatedAt?: Date | string
-  subscriptions?: Prisma.SubscriptionUncheckedCreateNestedManyWithoutPlanInput
+  prices?: Prisma.PlanPriceUncheckedCreateNestedManyWithoutPlanInput
+  limits?: Prisma.PlanLimitUncheckedCreateNestedManyWithoutPlanInput
+  features?: Prisma.PlanFeatureUncheckedCreateNestedManyWithoutPlanInput
+  subscriptions?: Prisma.TenantSubscriptionUncheckedCreateNestedManyWithoutPlanInput
 }
 
 export type SubscriptionPlanUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  code?: Prisma.StringFieldUpdateOperationsInput | string
+  tier?: Prisma.EnumPlanTierFieldUpdateOperationsInput | $Enums.PlanTier
   name?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  price?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  currency?: Prisma.StringFieldUpdateOperationsInput | string
-  billingInterval?: Prisma.EnumBillingIntervalFieldUpdateOperationsInput | $Enums.BillingInterval
-  maxUsers?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  maxLocations?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  maxPatients?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  storageLimitMb?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  apiAccess?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  whiteLabel?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  prioritySupport?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  isCustom?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  sortOrder?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  subscriptions?: Prisma.SubscriptionUpdateManyWithoutPlanNestedInput
+  prices?: Prisma.PlanPriceUpdateManyWithoutPlanNestedInput
+  limits?: Prisma.PlanLimitUpdateManyWithoutPlanNestedInput
+  features?: Prisma.PlanFeatureUpdateManyWithoutPlanNestedInput
+  subscriptions?: Prisma.TenantSubscriptionUpdateManyWithoutPlanNestedInput
 }
 
 export type SubscriptionPlanUncheckedUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  code?: Prisma.StringFieldUpdateOperationsInput | string
+  tier?: Prisma.EnumPlanTierFieldUpdateOperationsInput | $Enums.PlanTier
   name?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  price?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  currency?: Prisma.StringFieldUpdateOperationsInput | string
-  billingInterval?: Prisma.EnumBillingIntervalFieldUpdateOperationsInput | $Enums.BillingInterval
-  maxUsers?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  maxLocations?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  maxPatients?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  storageLimitMb?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  apiAccess?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  whiteLabel?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  prioritySupport?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  isCustom?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  sortOrder?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  subscriptions?: Prisma.SubscriptionUncheckedUpdateManyWithoutPlanNestedInput
+  prices?: Prisma.PlanPriceUncheckedUpdateManyWithoutPlanNestedInput
+  limits?: Prisma.PlanLimitUncheckedUpdateManyWithoutPlanNestedInput
+  features?: Prisma.PlanFeatureUncheckedUpdateManyWithoutPlanNestedInput
+  subscriptions?: Prisma.TenantSubscriptionUncheckedUpdateManyWithoutPlanNestedInput
 }
 
 export type SubscriptionPlanCreateManyInput = {
   id?: string
-  code: string
+  tier: $Enums.PlanTier
   name: string
   description?: string | null
-  price?: runtime.Decimal | runtime.DecimalJsLike | number | string
-  currency?: string
-  billingInterval?: $Enums.BillingInterval
-  maxUsers?: number | null
-  maxLocations?: number | null
-  maxPatients?: number | null
-  storageLimitMb?: number | null
-  apiAccess?: boolean
-  whiteLabel?: boolean
-  prioritySupport?: boolean
   isActive?: boolean
-  isCustom?: boolean
+  sortOrder?: number
   createdAt?: Date | string
   updatedAt?: Date | string
 }
 
 export type SubscriptionPlanUpdateManyMutationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  code?: Prisma.StringFieldUpdateOperationsInput | string
+  tier?: Prisma.EnumPlanTierFieldUpdateOperationsInput | $Enums.PlanTier
   name?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  price?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  currency?: Prisma.StringFieldUpdateOperationsInput | string
-  billingInterval?: Prisma.EnumBillingIntervalFieldUpdateOperationsInput | $Enums.BillingInterval
-  maxUsers?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  maxLocations?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  maxPatients?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  storageLimitMb?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  apiAccess?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  whiteLabel?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  prioritySupport?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  isCustom?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  sortOrder?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 export type SubscriptionPlanUncheckedUpdateManyInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  code?: Prisma.StringFieldUpdateOperationsInput | string
+  tier?: Prisma.EnumPlanTierFieldUpdateOperationsInput | $Enums.PlanTier
   name?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  price?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  currency?: Prisma.StringFieldUpdateOperationsInput | string
-  billingInterval?: Prisma.EnumBillingIntervalFieldUpdateOperationsInput | $Enums.BillingInterval
-  maxUsers?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  maxLocations?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  maxPatients?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  storageLimitMb?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  apiAccess?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  whiteLabel?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  prioritySupport?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  isCustom?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  sortOrder?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -597,81 +411,43 @@ export type SubscriptionPlanOrderByRelevanceInput = {
 
 export type SubscriptionPlanCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
-  code?: Prisma.SortOrder
+  tier?: Prisma.SortOrder
   name?: Prisma.SortOrder
   description?: Prisma.SortOrder
-  price?: Prisma.SortOrder
-  currency?: Prisma.SortOrder
-  billingInterval?: Prisma.SortOrder
-  maxUsers?: Prisma.SortOrder
-  maxLocations?: Prisma.SortOrder
-  maxPatients?: Prisma.SortOrder
-  storageLimitMb?: Prisma.SortOrder
-  apiAccess?: Prisma.SortOrder
-  whiteLabel?: Prisma.SortOrder
-  prioritySupport?: Prisma.SortOrder
   isActive?: Prisma.SortOrder
-  isCustom?: Prisma.SortOrder
+  sortOrder?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
 
 export type SubscriptionPlanAvgOrderByAggregateInput = {
-  price?: Prisma.SortOrder
-  maxUsers?: Prisma.SortOrder
-  maxLocations?: Prisma.SortOrder
-  maxPatients?: Prisma.SortOrder
-  storageLimitMb?: Prisma.SortOrder
+  sortOrder?: Prisma.SortOrder
 }
 
 export type SubscriptionPlanMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder
-  code?: Prisma.SortOrder
+  tier?: Prisma.SortOrder
   name?: Prisma.SortOrder
   description?: Prisma.SortOrder
-  price?: Prisma.SortOrder
-  currency?: Prisma.SortOrder
-  billingInterval?: Prisma.SortOrder
-  maxUsers?: Prisma.SortOrder
-  maxLocations?: Prisma.SortOrder
-  maxPatients?: Prisma.SortOrder
-  storageLimitMb?: Prisma.SortOrder
-  apiAccess?: Prisma.SortOrder
-  whiteLabel?: Prisma.SortOrder
-  prioritySupport?: Prisma.SortOrder
   isActive?: Prisma.SortOrder
-  isCustom?: Prisma.SortOrder
+  sortOrder?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
 
 export type SubscriptionPlanMinOrderByAggregateInput = {
   id?: Prisma.SortOrder
-  code?: Prisma.SortOrder
+  tier?: Prisma.SortOrder
   name?: Prisma.SortOrder
   description?: Prisma.SortOrder
-  price?: Prisma.SortOrder
-  currency?: Prisma.SortOrder
-  billingInterval?: Prisma.SortOrder
-  maxUsers?: Prisma.SortOrder
-  maxLocations?: Prisma.SortOrder
-  maxPatients?: Prisma.SortOrder
-  storageLimitMb?: Prisma.SortOrder
-  apiAccess?: Prisma.SortOrder
-  whiteLabel?: Prisma.SortOrder
-  prioritySupport?: Prisma.SortOrder
   isActive?: Prisma.SortOrder
-  isCustom?: Prisma.SortOrder
+  sortOrder?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
 
 export type SubscriptionPlanSumOrderByAggregateInput = {
-  price?: Prisma.SortOrder
-  maxUsers?: Prisma.SortOrder
-  maxLocations?: Prisma.SortOrder
-  maxPatients?: Prisma.SortOrder
-  storageLimitMb?: Prisma.SortOrder
+  sortOrder?: Prisma.SortOrder
 }
 
 export type SubscriptionPlanScalarRelationFilter = {
@@ -679,8 +455,50 @@ export type SubscriptionPlanScalarRelationFilter = {
   isNot?: Prisma.SubscriptionPlanWhereInput
 }
 
-export type EnumBillingIntervalFieldUpdateOperationsInput = {
-  set?: $Enums.BillingInterval
+export type EnumPlanTierFieldUpdateOperationsInput = {
+  set?: $Enums.PlanTier
+}
+
+export type SubscriptionPlanCreateNestedOneWithoutPricesInput = {
+  create?: Prisma.XOR<Prisma.SubscriptionPlanCreateWithoutPricesInput, Prisma.SubscriptionPlanUncheckedCreateWithoutPricesInput>
+  connectOrCreate?: Prisma.SubscriptionPlanCreateOrConnectWithoutPricesInput
+  connect?: Prisma.SubscriptionPlanWhereUniqueInput
+}
+
+export type SubscriptionPlanUpdateOneRequiredWithoutPricesNestedInput = {
+  create?: Prisma.XOR<Prisma.SubscriptionPlanCreateWithoutPricesInput, Prisma.SubscriptionPlanUncheckedCreateWithoutPricesInput>
+  connectOrCreate?: Prisma.SubscriptionPlanCreateOrConnectWithoutPricesInput
+  upsert?: Prisma.SubscriptionPlanUpsertWithoutPricesInput
+  connect?: Prisma.SubscriptionPlanWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.SubscriptionPlanUpdateToOneWithWhereWithoutPricesInput, Prisma.SubscriptionPlanUpdateWithoutPricesInput>, Prisma.SubscriptionPlanUncheckedUpdateWithoutPricesInput>
+}
+
+export type SubscriptionPlanCreateNestedOneWithoutLimitsInput = {
+  create?: Prisma.XOR<Prisma.SubscriptionPlanCreateWithoutLimitsInput, Prisma.SubscriptionPlanUncheckedCreateWithoutLimitsInput>
+  connectOrCreate?: Prisma.SubscriptionPlanCreateOrConnectWithoutLimitsInput
+  connect?: Prisma.SubscriptionPlanWhereUniqueInput
+}
+
+export type SubscriptionPlanUpdateOneRequiredWithoutLimitsNestedInput = {
+  create?: Prisma.XOR<Prisma.SubscriptionPlanCreateWithoutLimitsInput, Prisma.SubscriptionPlanUncheckedCreateWithoutLimitsInput>
+  connectOrCreate?: Prisma.SubscriptionPlanCreateOrConnectWithoutLimitsInput
+  upsert?: Prisma.SubscriptionPlanUpsertWithoutLimitsInput
+  connect?: Prisma.SubscriptionPlanWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.SubscriptionPlanUpdateToOneWithWhereWithoutLimitsInput, Prisma.SubscriptionPlanUpdateWithoutLimitsInput>, Prisma.SubscriptionPlanUncheckedUpdateWithoutLimitsInput>
+}
+
+export type SubscriptionPlanCreateNestedOneWithoutFeaturesInput = {
+  create?: Prisma.XOR<Prisma.SubscriptionPlanCreateWithoutFeaturesInput, Prisma.SubscriptionPlanUncheckedCreateWithoutFeaturesInput>
+  connectOrCreate?: Prisma.SubscriptionPlanCreateOrConnectWithoutFeaturesInput
+  connect?: Prisma.SubscriptionPlanWhereUniqueInput
+}
+
+export type SubscriptionPlanUpdateOneRequiredWithoutFeaturesNestedInput = {
+  create?: Prisma.XOR<Prisma.SubscriptionPlanCreateWithoutFeaturesInput, Prisma.SubscriptionPlanUncheckedCreateWithoutFeaturesInput>
+  connectOrCreate?: Prisma.SubscriptionPlanCreateOrConnectWithoutFeaturesInput
+  upsert?: Prisma.SubscriptionPlanUpsertWithoutFeaturesInput
+  connect?: Prisma.SubscriptionPlanWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.SubscriptionPlanUpdateToOneWithWhereWithoutFeaturesInput, Prisma.SubscriptionPlanUpdateWithoutFeaturesInput>, Prisma.SubscriptionPlanUncheckedUpdateWithoutFeaturesInput>
 }
 
 export type SubscriptionPlanCreateNestedOneWithoutSubscriptionsInput = {
@@ -697,46 +515,248 @@ export type SubscriptionPlanUpdateOneRequiredWithoutSubscriptionsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.SubscriptionPlanUpdateToOneWithWhereWithoutSubscriptionsInput, Prisma.SubscriptionPlanUpdateWithoutSubscriptionsInput>, Prisma.SubscriptionPlanUncheckedUpdateWithoutSubscriptionsInput>
 }
 
-export type SubscriptionPlanCreateWithoutSubscriptionsInput = {
+export type SubscriptionPlanCreateWithoutPricesInput = {
   id?: string
-  code: string
+  tier: $Enums.PlanTier
   name: string
   description?: string | null
-  price?: runtime.Decimal | runtime.DecimalJsLike | number | string
-  currency?: string
-  billingInterval?: $Enums.BillingInterval
-  maxUsers?: number | null
-  maxLocations?: number | null
-  maxPatients?: number | null
-  storageLimitMb?: number | null
-  apiAccess?: boolean
-  whiteLabel?: boolean
-  prioritySupport?: boolean
   isActive?: boolean
-  isCustom?: boolean
+  sortOrder?: number
   createdAt?: Date | string
   updatedAt?: Date | string
+  limits?: Prisma.PlanLimitCreateNestedManyWithoutPlanInput
+  features?: Prisma.PlanFeatureCreateNestedManyWithoutPlanInput
+  subscriptions?: Prisma.TenantSubscriptionCreateNestedManyWithoutPlanInput
+}
+
+export type SubscriptionPlanUncheckedCreateWithoutPricesInput = {
+  id?: string
+  tier: $Enums.PlanTier
+  name: string
+  description?: string | null
+  isActive?: boolean
+  sortOrder?: number
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  limits?: Prisma.PlanLimitUncheckedCreateNestedManyWithoutPlanInput
+  features?: Prisma.PlanFeatureUncheckedCreateNestedManyWithoutPlanInput
+  subscriptions?: Prisma.TenantSubscriptionUncheckedCreateNestedManyWithoutPlanInput
+}
+
+export type SubscriptionPlanCreateOrConnectWithoutPricesInput = {
+  where: Prisma.SubscriptionPlanWhereUniqueInput
+  create: Prisma.XOR<Prisma.SubscriptionPlanCreateWithoutPricesInput, Prisma.SubscriptionPlanUncheckedCreateWithoutPricesInput>
+}
+
+export type SubscriptionPlanUpsertWithoutPricesInput = {
+  update: Prisma.XOR<Prisma.SubscriptionPlanUpdateWithoutPricesInput, Prisma.SubscriptionPlanUncheckedUpdateWithoutPricesInput>
+  create: Prisma.XOR<Prisma.SubscriptionPlanCreateWithoutPricesInput, Prisma.SubscriptionPlanUncheckedCreateWithoutPricesInput>
+  where?: Prisma.SubscriptionPlanWhereInput
+}
+
+export type SubscriptionPlanUpdateToOneWithWhereWithoutPricesInput = {
+  where?: Prisma.SubscriptionPlanWhereInput
+  data: Prisma.XOR<Prisma.SubscriptionPlanUpdateWithoutPricesInput, Prisma.SubscriptionPlanUncheckedUpdateWithoutPricesInput>
+}
+
+export type SubscriptionPlanUpdateWithoutPricesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  tier?: Prisma.EnumPlanTierFieldUpdateOperationsInput | $Enums.PlanTier
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  sortOrder?: Prisma.IntFieldUpdateOperationsInput | number
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  limits?: Prisma.PlanLimitUpdateManyWithoutPlanNestedInput
+  features?: Prisma.PlanFeatureUpdateManyWithoutPlanNestedInput
+  subscriptions?: Prisma.TenantSubscriptionUpdateManyWithoutPlanNestedInput
+}
+
+export type SubscriptionPlanUncheckedUpdateWithoutPricesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  tier?: Prisma.EnumPlanTierFieldUpdateOperationsInput | $Enums.PlanTier
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  sortOrder?: Prisma.IntFieldUpdateOperationsInput | number
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  limits?: Prisma.PlanLimitUncheckedUpdateManyWithoutPlanNestedInput
+  features?: Prisma.PlanFeatureUncheckedUpdateManyWithoutPlanNestedInput
+  subscriptions?: Prisma.TenantSubscriptionUncheckedUpdateManyWithoutPlanNestedInput
+}
+
+export type SubscriptionPlanCreateWithoutLimitsInput = {
+  id?: string
+  tier: $Enums.PlanTier
+  name: string
+  description?: string | null
+  isActive?: boolean
+  sortOrder?: number
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  prices?: Prisma.PlanPriceCreateNestedManyWithoutPlanInput
+  features?: Prisma.PlanFeatureCreateNestedManyWithoutPlanInput
+  subscriptions?: Prisma.TenantSubscriptionCreateNestedManyWithoutPlanInput
+}
+
+export type SubscriptionPlanUncheckedCreateWithoutLimitsInput = {
+  id?: string
+  tier: $Enums.PlanTier
+  name: string
+  description?: string | null
+  isActive?: boolean
+  sortOrder?: number
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  prices?: Prisma.PlanPriceUncheckedCreateNestedManyWithoutPlanInput
+  features?: Prisma.PlanFeatureUncheckedCreateNestedManyWithoutPlanInput
+  subscriptions?: Prisma.TenantSubscriptionUncheckedCreateNestedManyWithoutPlanInput
+}
+
+export type SubscriptionPlanCreateOrConnectWithoutLimitsInput = {
+  where: Prisma.SubscriptionPlanWhereUniqueInput
+  create: Prisma.XOR<Prisma.SubscriptionPlanCreateWithoutLimitsInput, Prisma.SubscriptionPlanUncheckedCreateWithoutLimitsInput>
+}
+
+export type SubscriptionPlanUpsertWithoutLimitsInput = {
+  update: Prisma.XOR<Prisma.SubscriptionPlanUpdateWithoutLimitsInput, Prisma.SubscriptionPlanUncheckedUpdateWithoutLimitsInput>
+  create: Prisma.XOR<Prisma.SubscriptionPlanCreateWithoutLimitsInput, Prisma.SubscriptionPlanUncheckedCreateWithoutLimitsInput>
+  where?: Prisma.SubscriptionPlanWhereInput
+}
+
+export type SubscriptionPlanUpdateToOneWithWhereWithoutLimitsInput = {
+  where?: Prisma.SubscriptionPlanWhereInput
+  data: Prisma.XOR<Prisma.SubscriptionPlanUpdateWithoutLimitsInput, Prisma.SubscriptionPlanUncheckedUpdateWithoutLimitsInput>
+}
+
+export type SubscriptionPlanUpdateWithoutLimitsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  tier?: Prisma.EnumPlanTierFieldUpdateOperationsInput | $Enums.PlanTier
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  sortOrder?: Prisma.IntFieldUpdateOperationsInput | number
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  prices?: Prisma.PlanPriceUpdateManyWithoutPlanNestedInput
+  features?: Prisma.PlanFeatureUpdateManyWithoutPlanNestedInput
+  subscriptions?: Prisma.TenantSubscriptionUpdateManyWithoutPlanNestedInput
+}
+
+export type SubscriptionPlanUncheckedUpdateWithoutLimitsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  tier?: Prisma.EnumPlanTierFieldUpdateOperationsInput | $Enums.PlanTier
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  sortOrder?: Prisma.IntFieldUpdateOperationsInput | number
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  prices?: Prisma.PlanPriceUncheckedUpdateManyWithoutPlanNestedInput
+  features?: Prisma.PlanFeatureUncheckedUpdateManyWithoutPlanNestedInput
+  subscriptions?: Prisma.TenantSubscriptionUncheckedUpdateManyWithoutPlanNestedInput
+}
+
+export type SubscriptionPlanCreateWithoutFeaturesInput = {
+  id?: string
+  tier: $Enums.PlanTier
+  name: string
+  description?: string | null
+  isActive?: boolean
+  sortOrder?: number
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  prices?: Prisma.PlanPriceCreateNestedManyWithoutPlanInput
+  limits?: Prisma.PlanLimitCreateNestedManyWithoutPlanInput
+  subscriptions?: Prisma.TenantSubscriptionCreateNestedManyWithoutPlanInput
+}
+
+export type SubscriptionPlanUncheckedCreateWithoutFeaturesInput = {
+  id?: string
+  tier: $Enums.PlanTier
+  name: string
+  description?: string | null
+  isActive?: boolean
+  sortOrder?: number
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  prices?: Prisma.PlanPriceUncheckedCreateNestedManyWithoutPlanInput
+  limits?: Prisma.PlanLimitUncheckedCreateNestedManyWithoutPlanInput
+  subscriptions?: Prisma.TenantSubscriptionUncheckedCreateNestedManyWithoutPlanInput
+}
+
+export type SubscriptionPlanCreateOrConnectWithoutFeaturesInput = {
+  where: Prisma.SubscriptionPlanWhereUniqueInput
+  create: Prisma.XOR<Prisma.SubscriptionPlanCreateWithoutFeaturesInput, Prisma.SubscriptionPlanUncheckedCreateWithoutFeaturesInput>
+}
+
+export type SubscriptionPlanUpsertWithoutFeaturesInput = {
+  update: Prisma.XOR<Prisma.SubscriptionPlanUpdateWithoutFeaturesInput, Prisma.SubscriptionPlanUncheckedUpdateWithoutFeaturesInput>
+  create: Prisma.XOR<Prisma.SubscriptionPlanCreateWithoutFeaturesInput, Prisma.SubscriptionPlanUncheckedCreateWithoutFeaturesInput>
+  where?: Prisma.SubscriptionPlanWhereInput
+}
+
+export type SubscriptionPlanUpdateToOneWithWhereWithoutFeaturesInput = {
+  where?: Prisma.SubscriptionPlanWhereInput
+  data: Prisma.XOR<Prisma.SubscriptionPlanUpdateWithoutFeaturesInput, Prisma.SubscriptionPlanUncheckedUpdateWithoutFeaturesInput>
+}
+
+export type SubscriptionPlanUpdateWithoutFeaturesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  tier?: Prisma.EnumPlanTierFieldUpdateOperationsInput | $Enums.PlanTier
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  sortOrder?: Prisma.IntFieldUpdateOperationsInput | number
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  prices?: Prisma.PlanPriceUpdateManyWithoutPlanNestedInput
+  limits?: Prisma.PlanLimitUpdateManyWithoutPlanNestedInput
+  subscriptions?: Prisma.TenantSubscriptionUpdateManyWithoutPlanNestedInput
+}
+
+export type SubscriptionPlanUncheckedUpdateWithoutFeaturesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  tier?: Prisma.EnumPlanTierFieldUpdateOperationsInput | $Enums.PlanTier
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  sortOrder?: Prisma.IntFieldUpdateOperationsInput | number
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  prices?: Prisma.PlanPriceUncheckedUpdateManyWithoutPlanNestedInput
+  limits?: Prisma.PlanLimitUncheckedUpdateManyWithoutPlanNestedInput
+  subscriptions?: Prisma.TenantSubscriptionUncheckedUpdateManyWithoutPlanNestedInput
+}
+
+export type SubscriptionPlanCreateWithoutSubscriptionsInput = {
+  id?: string
+  tier: $Enums.PlanTier
+  name: string
+  description?: string | null
+  isActive?: boolean
+  sortOrder?: number
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  prices?: Prisma.PlanPriceCreateNestedManyWithoutPlanInput
+  limits?: Prisma.PlanLimitCreateNestedManyWithoutPlanInput
+  features?: Prisma.PlanFeatureCreateNestedManyWithoutPlanInput
 }
 
 export type SubscriptionPlanUncheckedCreateWithoutSubscriptionsInput = {
   id?: string
-  code: string
+  tier: $Enums.PlanTier
   name: string
   description?: string | null
-  price?: runtime.Decimal | runtime.DecimalJsLike | number | string
-  currency?: string
-  billingInterval?: $Enums.BillingInterval
-  maxUsers?: number | null
-  maxLocations?: number | null
-  maxPatients?: number | null
-  storageLimitMb?: number | null
-  apiAccess?: boolean
-  whiteLabel?: boolean
-  prioritySupport?: boolean
   isActive?: boolean
-  isCustom?: boolean
+  sortOrder?: number
   createdAt?: Date | string
   updatedAt?: Date | string
+  prices?: Prisma.PlanPriceUncheckedCreateNestedManyWithoutPlanInput
+  limits?: Prisma.PlanLimitUncheckedCreateNestedManyWithoutPlanInput
+  features?: Prisma.PlanFeatureUncheckedCreateNestedManyWithoutPlanInput
 }
 
 export type SubscriptionPlanCreateOrConnectWithoutSubscriptionsInput = {
@@ -757,44 +777,30 @@ export type SubscriptionPlanUpdateToOneWithWhereWithoutSubscriptionsInput = {
 
 export type SubscriptionPlanUpdateWithoutSubscriptionsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  code?: Prisma.StringFieldUpdateOperationsInput | string
+  tier?: Prisma.EnumPlanTierFieldUpdateOperationsInput | $Enums.PlanTier
   name?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  price?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  currency?: Prisma.StringFieldUpdateOperationsInput | string
-  billingInterval?: Prisma.EnumBillingIntervalFieldUpdateOperationsInput | $Enums.BillingInterval
-  maxUsers?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  maxLocations?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  maxPatients?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  storageLimitMb?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  apiAccess?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  whiteLabel?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  prioritySupport?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  isCustom?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  sortOrder?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  prices?: Prisma.PlanPriceUpdateManyWithoutPlanNestedInput
+  limits?: Prisma.PlanLimitUpdateManyWithoutPlanNestedInput
+  features?: Prisma.PlanFeatureUpdateManyWithoutPlanNestedInput
 }
 
 export type SubscriptionPlanUncheckedUpdateWithoutSubscriptionsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  code?: Prisma.StringFieldUpdateOperationsInput | string
+  tier?: Prisma.EnumPlanTierFieldUpdateOperationsInput | $Enums.PlanTier
   name?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  price?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  currency?: Prisma.StringFieldUpdateOperationsInput | string
-  billingInterval?: Prisma.EnumBillingIntervalFieldUpdateOperationsInput | $Enums.BillingInterval
-  maxUsers?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  maxLocations?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  maxPatients?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  storageLimitMb?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  apiAccess?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  whiteLabel?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  prioritySupport?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  isCustom?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  sortOrder?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  prices?: Prisma.PlanPriceUncheckedUpdateManyWithoutPlanNestedInput
+  limits?: Prisma.PlanLimitUncheckedUpdateManyWithoutPlanNestedInput
+  features?: Prisma.PlanFeatureUncheckedUpdateManyWithoutPlanNestedInput
 }
 
 
@@ -803,10 +809,16 @@ export type SubscriptionPlanUncheckedUpdateWithoutSubscriptionsInput = {
  */
 
 export type SubscriptionPlanCountOutputType = {
+  prices: number
+  limits: number
+  features: number
   subscriptions: number
 }
 
 export type SubscriptionPlanCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  prices?: boolean | SubscriptionPlanCountOutputTypeCountPricesArgs
+  limits?: boolean | SubscriptionPlanCountOutputTypeCountLimitsArgs
+  features?: boolean | SubscriptionPlanCountOutputTypeCountFeaturesArgs
   subscriptions?: boolean | SubscriptionPlanCountOutputTypeCountSubscriptionsArgs
 }
 
@@ -823,30 +835,44 @@ export type SubscriptionPlanCountOutputTypeDefaultArgs<ExtArgs extends runtime.T
 /**
  * SubscriptionPlanCountOutputType without action
  */
+export type SubscriptionPlanCountOutputTypeCountPricesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.PlanPriceWhereInput
+}
+
+/**
+ * SubscriptionPlanCountOutputType without action
+ */
+export type SubscriptionPlanCountOutputTypeCountLimitsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.PlanLimitWhereInput
+}
+
+/**
+ * SubscriptionPlanCountOutputType without action
+ */
+export type SubscriptionPlanCountOutputTypeCountFeaturesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.PlanFeatureWhereInput
+}
+
+/**
+ * SubscriptionPlanCountOutputType without action
+ */
 export type SubscriptionPlanCountOutputTypeCountSubscriptionsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  where?: Prisma.SubscriptionWhereInput
+  where?: Prisma.TenantSubscriptionWhereInput
 }
 
 
 export type SubscriptionPlanSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
-  code?: boolean
+  tier?: boolean
   name?: boolean
   description?: boolean
-  price?: boolean
-  currency?: boolean
-  billingInterval?: boolean
-  maxUsers?: boolean
-  maxLocations?: boolean
-  maxPatients?: boolean
-  storageLimitMb?: boolean
-  apiAccess?: boolean
-  whiteLabel?: boolean
-  prioritySupport?: boolean
   isActive?: boolean
-  isCustom?: boolean
+  sortOrder?: boolean
   createdAt?: boolean
   updatedAt?: boolean
+  prices?: boolean | Prisma.SubscriptionPlan$pricesArgs<ExtArgs>
+  limits?: boolean | Prisma.SubscriptionPlan$limitsArgs<ExtArgs>
+  features?: boolean | Prisma.SubscriptionPlan$featuresArgs<ExtArgs>
   subscriptions?: boolean | Prisma.SubscriptionPlan$subscriptionsArgs<ExtArgs>
   _count?: boolean | Prisma.SubscriptionPlanCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["subscriptionPlan"]>
@@ -855,27 +881,20 @@ export type SubscriptionPlanSelect<ExtArgs extends runtime.Types.Extensions.Inte
 
 export type SubscriptionPlanSelectScalar = {
   id?: boolean
-  code?: boolean
+  tier?: boolean
   name?: boolean
   description?: boolean
-  price?: boolean
-  currency?: boolean
-  billingInterval?: boolean
-  maxUsers?: boolean
-  maxLocations?: boolean
-  maxPatients?: boolean
-  storageLimitMb?: boolean
-  apiAccess?: boolean
-  whiteLabel?: boolean
-  prioritySupport?: boolean
   isActive?: boolean
-  isCustom?: boolean
+  sortOrder?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }
 
-export type SubscriptionPlanOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "code" | "name" | "description" | "price" | "currency" | "billingInterval" | "maxUsers" | "maxLocations" | "maxPatients" | "storageLimitMb" | "apiAccess" | "whiteLabel" | "prioritySupport" | "isActive" | "isCustom" | "createdAt" | "updatedAt", ExtArgs["result"]["subscriptionPlan"]>
+export type SubscriptionPlanOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "tier" | "name" | "description" | "isActive" | "sortOrder" | "createdAt" | "updatedAt", ExtArgs["result"]["subscriptionPlan"]>
 export type SubscriptionPlanInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  prices?: boolean | Prisma.SubscriptionPlan$pricesArgs<ExtArgs>
+  limits?: boolean | Prisma.SubscriptionPlan$limitsArgs<ExtArgs>
+  features?: boolean | Prisma.SubscriptionPlan$featuresArgs<ExtArgs>
   subscriptions?: boolean | Prisma.SubscriptionPlan$subscriptionsArgs<ExtArgs>
   _count?: boolean | Prisma.SubscriptionPlanCountOutputTypeDefaultArgs<ExtArgs>
 }
@@ -883,25 +902,18 @@ export type SubscriptionPlanInclude<ExtArgs extends runtime.Types.Extensions.Int
 export type $SubscriptionPlanPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "SubscriptionPlan"
   objects: {
-    subscriptions: Prisma.$SubscriptionPayload<ExtArgs>[]
+    prices: Prisma.$PlanPricePayload<ExtArgs>[]
+    limits: Prisma.$PlanLimitPayload<ExtArgs>[]
+    features: Prisma.$PlanFeaturePayload<ExtArgs>[]
+    subscriptions: Prisma.$TenantSubscriptionPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
-    code: string
+    tier: $Enums.PlanTier
     name: string
     description: string | null
-    price: runtime.Decimal
-    currency: string
-    billingInterval: $Enums.BillingInterval
-    maxUsers: number | null
-    maxLocations: number | null
-    maxPatients: number | null
-    storageLimitMb: number | null
-    apiAccess: boolean
-    whiteLabel: boolean
-    prioritySupport: boolean
     isActive: boolean
-    isCustom: boolean
+    sortOrder: number
     createdAt: Date
     updatedAt: Date
   }, ExtArgs["result"]["subscriptionPlan"]>
@@ -1244,7 +1256,10 @@ readonly fields: SubscriptionPlanFieldRefs;
  */
 export interface Prisma__SubscriptionPlanClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
-  subscriptions<T extends Prisma.SubscriptionPlan$subscriptionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.SubscriptionPlan$subscriptionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$SubscriptionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  prices<T extends Prisma.SubscriptionPlan$pricesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.SubscriptionPlan$pricesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PlanPricePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  limits<T extends Prisma.SubscriptionPlan$limitsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.SubscriptionPlan$limitsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PlanLimitPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  features<T extends Prisma.SubscriptionPlan$featuresArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.SubscriptionPlan$featuresArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PlanFeaturePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  subscriptions<T extends Prisma.SubscriptionPlan$subscriptionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.SubscriptionPlan$subscriptionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$TenantSubscriptionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1275,21 +1290,11 @@ export interface Prisma__SubscriptionPlanClient<T, Null = never, ExtArgs extends
  */
 export interface SubscriptionPlanFieldRefs {
   readonly id: Prisma.FieldRef<"SubscriptionPlan", 'String'>
-  readonly code: Prisma.FieldRef<"SubscriptionPlan", 'String'>
+  readonly tier: Prisma.FieldRef<"SubscriptionPlan", 'PlanTier'>
   readonly name: Prisma.FieldRef<"SubscriptionPlan", 'String'>
   readonly description: Prisma.FieldRef<"SubscriptionPlan", 'String'>
-  readonly price: Prisma.FieldRef<"SubscriptionPlan", 'Decimal'>
-  readonly currency: Prisma.FieldRef<"SubscriptionPlan", 'String'>
-  readonly billingInterval: Prisma.FieldRef<"SubscriptionPlan", 'BillingInterval'>
-  readonly maxUsers: Prisma.FieldRef<"SubscriptionPlan", 'Int'>
-  readonly maxLocations: Prisma.FieldRef<"SubscriptionPlan", 'Int'>
-  readonly maxPatients: Prisma.FieldRef<"SubscriptionPlan", 'Int'>
-  readonly storageLimitMb: Prisma.FieldRef<"SubscriptionPlan", 'Int'>
-  readonly apiAccess: Prisma.FieldRef<"SubscriptionPlan", 'Boolean'>
-  readonly whiteLabel: Prisma.FieldRef<"SubscriptionPlan", 'Boolean'>
-  readonly prioritySupport: Prisma.FieldRef<"SubscriptionPlan", 'Boolean'>
   readonly isActive: Prisma.FieldRef<"SubscriptionPlan", 'Boolean'>
-  readonly isCustom: Prisma.FieldRef<"SubscriptionPlan", 'Boolean'>
+  readonly sortOrder: Prisma.FieldRef<"SubscriptionPlan", 'Int'>
   readonly createdAt: Prisma.FieldRef<"SubscriptionPlan", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"SubscriptionPlan", 'DateTime'>
 }
@@ -1640,27 +1645,99 @@ export type SubscriptionPlanDeleteManyArgs<ExtArgs extends runtime.Types.Extensi
 }
 
 /**
+ * SubscriptionPlan.prices
+ */
+export type SubscriptionPlan$pricesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the PlanPrice
+   */
+  select?: Prisma.PlanPriceSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the PlanPrice
+   */
+  omit?: Prisma.PlanPriceOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.PlanPriceInclude<ExtArgs> | null
+  where?: Prisma.PlanPriceWhereInput
+  orderBy?: Prisma.PlanPriceOrderByWithRelationInput | Prisma.PlanPriceOrderByWithRelationInput[]
+  cursor?: Prisma.PlanPriceWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.PlanPriceScalarFieldEnum | Prisma.PlanPriceScalarFieldEnum[]
+}
+
+/**
+ * SubscriptionPlan.limits
+ */
+export type SubscriptionPlan$limitsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the PlanLimit
+   */
+  select?: Prisma.PlanLimitSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the PlanLimit
+   */
+  omit?: Prisma.PlanLimitOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.PlanLimitInclude<ExtArgs> | null
+  where?: Prisma.PlanLimitWhereInput
+  orderBy?: Prisma.PlanLimitOrderByWithRelationInput | Prisma.PlanLimitOrderByWithRelationInput[]
+  cursor?: Prisma.PlanLimitWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.PlanLimitScalarFieldEnum | Prisma.PlanLimitScalarFieldEnum[]
+}
+
+/**
+ * SubscriptionPlan.features
+ */
+export type SubscriptionPlan$featuresArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the PlanFeature
+   */
+  select?: Prisma.PlanFeatureSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the PlanFeature
+   */
+  omit?: Prisma.PlanFeatureOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.PlanFeatureInclude<ExtArgs> | null
+  where?: Prisma.PlanFeatureWhereInput
+  orderBy?: Prisma.PlanFeatureOrderByWithRelationInput | Prisma.PlanFeatureOrderByWithRelationInput[]
+  cursor?: Prisma.PlanFeatureWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.PlanFeatureScalarFieldEnum | Prisma.PlanFeatureScalarFieldEnum[]
+}
+
+/**
  * SubscriptionPlan.subscriptions
  */
 export type SubscriptionPlan$subscriptionsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   /**
-   * Select specific fields to fetch from the Subscription
+   * Select specific fields to fetch from the TenantSubscription
    */
-  select?: Prisma.SubscriptionSelect<ExtArgs> | null
+  select?: Prisma.TenantSubscriptionSelect<ExtArgs> | null
   /**
-   * Omit specific fields from the Subscription
+   * Omit specific fields from the TenantSubscription
    */
-  omit?: Prisma.SubscriptionOmit<ExtArgs> | null
+  omit?: Prisma.TenantSubscriptionOmit<ExtArgs> | null
   /**
    * Choose, which related nodes to fetch as well
    */
-  include?: Prisma.SubscriptionInclude<ExtArgs> | null
-  where?: Prisma.SubscriptionWhereInput
-  orderBy?: Prisma.SubscriptionOrderByWithRelationInput | Prisma.SubscriptionOrderByWithRelationInput[]
-  cursor?: Prisma.SubscriptionWhereUniqueInput
+  include?: Prisma.TenantSubscriptionInclude<ExtArgs> | null
+  where?: Prisma.TenantSubscriptionWhereInput
+  orderBy?: Prisma.TenantSubscriptionOrderByWithRelationInput | Prisma.TenantSubscriptionOrderByWithRelationInput[]
+  cursor?: Prisma.TenantSubscriptionWhereUniqueInput
   take?: number
   skip?: number
-  distinct?: Prisma.SubscriptionScalarFieldEnum | Prisma.SubscriptionScalarFieldEnum[]
+  distinct?: Prisma.TenantSubscriptionScalarFieldEnum | Prisma.TenantSubscriptionScalarFieldEnum[]
 }
 
 /**

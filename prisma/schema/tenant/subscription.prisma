@@ -1,81 +1,320 @@
+enum PlanTier {
+  BASIC
+  STANDARD
+  PROFESSIONAL
+  ENTERPRISE
+}
+
+enum BillingInterval {
+  MONTH
+  YEAR
+}
+
+enum Currency {
+  NGN
+  USD
+  EUR
+  GBP
+  CAD
+  AUD
+  ZAR
+  GHS
+  KES
+}
+
+enum PaymentProvider {
+  PAYSTACK
+  FLUTTERWAVE
+  STRIPE
+}
+
+enum PaymentProviderStatus {
+  ACTIVE
+  INACTIVE
+}
+
 enum SubscriptionStatus {
   TRIALING
   ACTIVE
   PAST_DUE
-  PAUSED
-  CANCELLED
-  EXPIRED
+  INCOMPLETE
+  CANCELED
+  DEACTIVATED
 }
 
-enum BillingInterval {
-  MONTHLY
-  QUARTERLY
-  YEARLY
-  CUSTOM
+enum WebhookStatus {
+  RECEIVED
+  PROCESSING
+  PROCESSED
+  FAILED
 }
 
-/// Global catalog — NOT tenant-scoped. Plans are the same across tenants;
-/// individual tenant entitlements come from the Subscription row.
+enum LimitKey {
+  MAX_STAFF
+  MAX_LOCATIONS
+  MAX_DEPARTMENTS
+  MAX_PATIENTS
+  MAX_APPOINTMENTS_PER_MONTH
+  MAX_STORAGE_GB
+  MAX_API_REQUESTS_PER_MONTH
+  MAX_EMAILS_PER_MONTH
+  MAX_SMS_PER_MONTH
+}
+
+enum FeatureKey {
+  APPOINTMENTS
+  QUEUE_MANAGEMENT
+  EMR
+  BILLING
+  MULTI_LOCATION
+  ADVANCED_REPORTS
+  API_ACCESS
+  PRIORITY_SUPPORT
+  CUSTOM_BRANDING
+}
+enum PendingChangeType {
+  NONE
+  RENEWAL
+  UPGRADE
+  DOWNGRADE
+}
+
 model SubscriptionPlan {
-  id              String          @id @default(uuid())
-  code            String          @unique // BASIC, PROFESSIONAL, ENTERPRISE
-  name            String
-  description     String?
-  price           Decimal         @default(0) @db.Decimal(12, 2)
-  currency        String          @default("USD")
-  billingInterval BillingInterval @default(MONTHLY)
+  id          String   @id @default(uuid())
+  tier        PlanTier @unique
+  name        String
+  description String?
+  isActive    Boolean  @default(true)
+  sortOrder   Int      @default(0)
 
-  maxUsers        Int?
-  maxLocations    Int?
-  maxPatients     Int?
-  storageLimitMb  Int?
-  apiAccess       Boolean @default(false)
-  whiteLabel      Boolean @default(false)
-  prioritySupport Boolean @default(false)
+  prices   PlanPrice[]
+  limits   PlanLimit[]
+  features PlanFeature[]
 
-  isActive Boolean @default(true)
-  isCustom Boolean @default(false)
-
-  subscriptions Subscription[]
+  subscriptions TenantSubscription[]
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
-  @@index([isActive])
+  @@index([isActive, sortOrder])
 }
 
-model Subscription {
-  id       String @id @default(uuid())
+model PlanPrice {
+  id String @id @default(uuid())
+
+  planId              String
+  plan                SubscriptionPlan     @relation(fields: [planId], references: [id], onDelete: Cascade)
+  tenantSubscriptions TenantSubscription[]
+
+  amount   Int
+  currency Currency
+
+  interval BillingInterval
+
+  isActive Boolean @default(true)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  providerPrices PlanPriceProvider[]
+
+  @@index([planId, currency, interval])
+  @@index([planId, isActive])
+}
+
+model PlanPriceProvider {
+  id String @id @default(uuid())
+
+  planPriceId String
+  planPrice   PlanPrice @relation(fields: [planPriceId], references: [id], onDelete: Cascade)
+
+  provider        PaymentProvider
+  providerPriceId String
+
+  status PaymentProviderStatus @default(ACTIVE)
+
+  metadata Json?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@unique([provider, providerPriceId])
+  @@unique([planPriceId, provider])
+  @@index([provider, status])
+}
+
+model PlanLimit {
+  id String @id @default(uuid())
+
+  planId String
+  plan   SubscriptionPlan @relation(fields: [planId], references: [id], onDelete: Cascade)
+
+  key   LimitKey
+  value Int?
+
+  /**
+   * null = unlimited
+   */
+
+  @@unique([planId, key])
+}
+
+model PlanFeature {
+  id String @id @default(uuid())
+
+  planId String
+  plan   SubscriptionPlan @relation(fields: [planId], references: [id], onDelete: Cascade)
+
+  key     FeatureKey
+  enabled Boolean    @default(true)
+
+  @@unique([planId, key])
+}
+
+model TenantSubscription {
+  id String @id @default(uuid())
+
   tenantId String
   planId   String
 
-  tenant Tenant           @relation(fields: [tenantId], references: [id])
-  plan   SubscriptionPlan @relation(fields: [planId], references: [id])
+  tenant           Tenant  @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  currentForTenant Tenant? @relation("TenantCurrentSubscription")
 
-  status          SubscriptionStatus @default(TRIALING)
-  billingInterval BillingInterval    @default(MONTHLY)
+  plan SubscriptionPlan @relation(fields: [planId], references: [id])
 
-  startsAt    DateTime
-  endsAt      DateTime?
+  /**
+   * The actual price selected by the tenant.
+   */
+  planPriceId String
+  planPrice   PlanPrice @relation(fields: [planPriceId], references: [id])
+
+  status  SubscriptionStatus @default(TRIALING)
+  invoice Invoice[]
+
+  startedAt   DateTime?
   trialEndsAt DateTime?
-  renewedAt   DateTime?
-  cancelledAt DateTime?
 
-  seatsUsed  Int   @default(0)
-  seatsLimit Int?
-  metadata   Json?
+  currentPeriodStart DateTime?
+  currentPeriodEnd   DateTime?
 
-  currentTenant Tenant? @relation("TenantCurrentSubscription")
+  cancelAtPeriodEnd Boolean   @default(false)
+  cancelAt          DateTime?
 
-  invoices Invoice[]
 
-  createdAt DateTime  @default(now())
-  updatedAt DateTime  @updatedAt
-  deletedAt DateTime?
+  gracePeriodEndsAt      DateTime?
 
-  // "this tenant's active subscription" is the hot path; status alone
-  // (e.g. sweeping PAST_DUE across all tenants for dunning) is the second.
+  renewalAttempts        Int       @default(0)
+
+  nextRenewalAttemptAt   DateTime?
+
+  canceledAt    DateTime?
+  deactivatedAt DateTime?
+  endedAt       DateTime?
+    pendingPlanId      String?
+  pendingPlanPriceId String?
+  pendingChangeType  PendingChangeType @default(NONE)
+  pendingEffectiveAt DateTime?
+
+  failedPaymentCount Int @default(0)
+
+  /**
+   * The provider currently responsible for
+   * recurring billing for this subscription.
+   */
+  paymentProvider PaymentProvider
+
+  providerSubscription SubscriptionProvider?
+
+  payments Payment[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([tenantId])
   @@index([tenantId, status])
   @@index([planId])
-  @@index([status, endsAt])
+  @@index([planPriceId])
+  @@index([paymentProvider])
+  @@index([currentPeriodEnd])
+}
+
+model SubscriptionProvider {
+  id String @id @default(uuid())
+
+  subscriptionId String             @unique
+  subscription   TenantSubscription @relation(fields: [subscriptionId], references: [id], onDelete: Cascade)
+  authorizationCode String?
+  provider PaymentProvider
+
+  /**
+   * Provider's subscription ID.
+   * Stripe:
+   * sub_xxx
+   * Paystack:
+   * subscription_code
+   * Flutterwave:
+   * subscription ID
+   */
+  providerSubscriptionId String
+  status                 PaymentProviderStatus @default(ACTIVE)
+
+  /**
+   * Provider customer identifier.
+   * Stripe:
+   * cus_xxx
+   * Paystack:
+   * customer_code
+   * Flutterwave:
+   * customer identifier
+   */
+  providerCustomerId String?
+
+  providerPriceId String?
+
+  /**
+   * Payment method display information only.
+   */
+  paymentMethodId String?
+  cardBrand       String?
+  cardLast4       String?
+
+  metadata Json?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@unique([provider, providerSubscriptionId])
+  @@index([provider, providerCustomerId])
+}
+
+model PaymentWebhookEvent {
+  id String @id @default(uuid())
+
+  provider PaymentProvider
+
+  /**
+   * Provider's unique event ID.
+   */
+  providerEventId String
+
+  eventType String
+  payment   Payment?
+
+  status WebhookStatus @default(RECEIVED)
+
+  errorMessage String?
+
+  providerCreatedAt DateTime?
+
+  processedAt DateTime?
+
+  payload Json?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@unique([provider, providerEventId])
+  @@index([provider, eventType])
+  @@index([provider, status])
+  @@index([createdAt])
 }

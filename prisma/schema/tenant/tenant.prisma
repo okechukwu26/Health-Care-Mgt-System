@@ -16,20 +16,21 @@ model Tenant {
   website   String?
   status    TenantStatus @default(PENDING)
 
-  defaultCurrency String @default("USD")
-  defaultTimezone String @default("UTC")
-  defaultLocale   String @default("en")
- queueSequence  QueueSequence[]
+  defaultCurrency       Currency             @default(USD)
+  defaultTimezone       String               @default("UTC")
+  defaultLocale         String               @default("en")
+  queueSequence         QueueSequence[]
   // ── subscription ────────────────────────────────────────────────────
-  currentSubscriptionId String?       @unique
-  currentSubscription   Subscription? @relation("TenantCurrentSubscription", fields: [currentSubscriptionId], references: [id])
-  subscriptions         Subscription[]
-  settings              TenantSetting[]
+  currentSubscriptionId String?              @unique
+  currentSubscription   TenantSubscription?  @relation("TenantCurrentSubscription", fields: [currentSubscriptionId], references: [id])
+  subscriptions         TenantSubscription[]
+
+  settings TenantSetting[]
 
   // ── identity / access ───────────────────────────────────────────────
-  memberships      Membership[]
+  memberships       Membership[]
   membershipInvites MembershipInvite[]
-  roles            Role[]
+  roles             Role[]
 
   // ── org structure ───────────────────────────────────────────────────
   locations        Location[]
@@ -51,7 +52,7 @@ model Tenant {
   encounters        Encounter[]
   admissions        Admission[]
   vitalSigns        VitalSign[]
-  diagnoses         Diagnosis[]
+  diagnoses         Diagnoses[]
   prescriptions     Prescription[]
   prescriptionItems PrescriptionItem[]
 
@@ -83,14 +84,15 @@ model Tenant {
   auditLogs     AuditLog[]
   notifications Notification[]
   files         FileAttachment[]
- mrnSequences    MrnSequence[]
-  createdAt DateTime  @default(now())
-  updatedAt DateTime  @updatedAt
-  deletedAt DateTime?
+  mrnSequences  MrnSequence[]
+  createdAt     DateTime         @default(now())
+  updatedAt     DateTime         @updatedAt
+  deletedAt     DateTime?
 
   @@index([status])
   @@index([slug])
 }
+
 model MrnSequence {
   tenantId  String @id
   lastValue Int    @default(0)

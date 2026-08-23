@@ -1,9 +1,21 @@
 enum PaymentStatus {
   PENDING
-  SUCCESS
+  PROCESSING
+  SUCCEEDED
   FAILED
+  CANCELED
   REFUNDED
-  PARTIAL_REFUND
+  PARTIALLY_REFUNDED
+}
+
+enum PaymentMethod {
+  CARD
+  BANK_TRANSFER
+  USSD
+  WALLET
+  MOBILE_MONEY
+  CASH
+  OTHER
 }
 
 model Payment {
@@ -13,18 +25,35 @@ model Payment {
   locationId String?
   patientId  String?
 
+  subscriptionId String?
+
   tenant   Tenant    @relation(fields: [tenantId], references: [id])
   invoice  Invoice?  @relation(fields: [invoiceId], references: [id])
   location Location? @relation(fields: [locationId], references: [id])
   patient  Patient?  @relation(fields: [patientId], references: [id])
 
-  paymentRef String
-  amount     Decimal       @default(0) @db.Decimal(12, 2)
-  currency   String        @default("USD")
-  status     PaymentStatus @default(PENDING)
-  method     String?
-  paidAt     DateTime?
-  metadata   Json?
+  subscription TenantSubscription? @relation(fields: [subscriptionId], references: [id], onDelete: SetNull)
+
+  internalRef String
+
+  providerTransactionRef String?
+
+  provider PaymentProvider?
+  amount   Int
+  currency Currency         @default(NGN)
+
+  status PaymentStatus  @default(PENDING)
+  method PaymentMethod?
+    renewalKey       String?
+
+  paidAt         DateTime?
+  metadata       Json?
+  refundedAmount Int?
+  refundReason   String?
+  refundedAt     DateTime?
+
+  webhookEventId String?              @unique
+  webhookEvent   PaymentWebhookEvent? @relation(fields: [webhookEventId], references: [id], onDelete: SetNull)
 
   createdById String?
   createdBy   User?   @relation("PaymentCreatedBy", fields: [createdById], references: [id])
@@ -33,10 +62,13 @@ model Payment {
   updatedAt DateTime  @updatedAt
   deletedAt DateTime?
 
-  @@unique([tenantId, paymentRef])
+  @@unique([tenantId, internalRef])
+  @@unique([provider, providerTransactionRef])
   @@index([tenantId, status])
   @@index([tenantId, invoiceId])
   @@index([tenantId, patientId])
-  // Daily reconciliation / cashier reports: successful payments by date.
+  @@index([tenantId, subscriptionId])
   @@index([tenantId, status, paidAt])
+
+    @@unique([subscriptionId, renewalKey])
 }

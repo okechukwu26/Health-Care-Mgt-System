@@ -14,9 +14,7 @@ import type * as Prisma from "../internal/prismaNamespace"
 
 /**
  * Model Admission
- * New — inpatient admission tracking. EncounterType.INPATIENT existed as
- * an enum value in the original schema with nothing behind it; this is
- * what actually links an inpatient encounter to a bed and a stay.
+ * 
  */
 export type AdmissionModel = runtime.Types.Result.DefaultSelection<Prisma.$AdmissionPayload>
 
@@ -515,11 +513,6 @@ export type AdmissionOrderByRelationAggregateInput = {
   _count?: Prisma.SortOrder
 }
 
-export type AdmissionNullableScalarRelationFilter = {
-  is?: Prisma.AdmissionWhereInput | null
-  isNot?: Prisma.AdmissionWhereInput | null
-}
-
 export type AdmissionOrderByRelevanceInput = {
   fields: Prisma.AdmissionOrderByRelevanceFieldEnum | Prisma.AdmissionOrderByRelevanceFieldEnum[]
   sort: Prisma.SortOrder
@@ -581,6 +574,11 @@ export type AdmissionMinOrderByAggregateInput = {
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   deletedAt?: Prisma.SortOrder
+}
+
+export type AdmissionNullableScalarRelationFilter = {
+  is?: Prisma.AdmissionWhereInput | null
+  isNot?: Prisma.AdmissionWhereInput | null
 }
 
 export type AdmissionCreateNestedManyWithoutAdmittedByInput = {
@@ -667,6 +665,10 @@ export type AdmissionUncheckedUpdateManyWithoutDischargedByNestedInput = {
   deleteMany?: Prisma.AdmissionScalarWhereInput | Prisma.AdmissionScalarWhereInput[]
 }
 
+export type EnumAdmissionStatusFieldUpdateOperationsInput = {
+  set?: $Enums.AdmissionStatus
+}
+
 export type AdmissionCreateNestedOneWithoutEncounterInput = {
   create?: Prisma.XOR<Prisma.AdmissionCreateWithoutEncounterInput, Prisma.AdmissionUncheckedCreateWithoutEncounterInput>
   connectOrCreate?: Prisma.AdmissionCreateOrConnectWithoutEncounterInput
@@ -697,10 +699,6 @@ export type AdmissionUncheckedUpdateOneWithoutEncounterNestedInput = {
   delete?: Prisma.AdmissionWhereInput | boolean
   connect?: Prisma.AdmissionWhereUniqueInput
   update?: Prisma.XOR<Prisma.XOR<Prisma.AdmissionUpdateToOneWithWhereWithoutEncounterInput, Prisma.AdmissionUpdateWithoutEncounterInput>, Prisma.AdmissionUncheckedUpdateWithoutEncounterInput>
-}
-
-export type EnumAdmissionStatusFieldUpdateOperationsInput = {
-  set?: $Enums.AdmissionStatus
 }
 
 export type AdmissionCreateNestedManyWithoutBedInput = {

@@ -1,0 +1,29 @@
+enum DiagnosesType {
+  PROVISIONAL
+  FINAL
+}
+
+model Diagnoses {
+  id          String @id @default(uuid())
+  tenantId    String
+  encounterId String
+  patientId   String // added — same reasoning as VitalSign.patientId, for "this patient's diagnosis history" without joining through every encounter
+
+  tenant    Tenant    @relation(fields: [tenantId], references: [id])
+  encounter Encounter @relation(fields: [encounterId], references: [id], onDelete: Cascade)
+  patient   Patient   @relation(fields: [patientId], references: [id])
+
+  code      String?
+  name      String
+  notes     String?
+  isPrimary Boolean       @default(false)
+  type      DiagnosesType @default(PROVISIONAL) // kept from my version alongside isPrimary — isPrimary answers "which one drives billing/plan", type answers "how confirmed is it"; they're orthogonal, not redundant
+
+  diagnosedAt DateTime  @default(now())
+  createdAt   DateTime  @default(now())
+  deletedAt   DateTime?
+
+  @@index([tenantId, encounterId])
+  @@index([tenantId, patientId, diagnosedAt])
+  @@index([tenantId, code])
+}
