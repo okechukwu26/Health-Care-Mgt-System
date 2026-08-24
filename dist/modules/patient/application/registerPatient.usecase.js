@@ -4,16 +4,23 @@
 // import { eventBus } from '../../../shared/kernel/eventBus';
 import { Patient } from "../domain/patient.entity";
 import { DuplicateMrnError } from "../domain/patient.errors";
+import { LimitKey, } from "../../../generated/prisma/enums";
 import { generateMrn } from "../domain/mrn.generator";
 import { BadRequestError } from "../../../errors";
 export class RegisterPatientUsecase {
     patientRepo;
     locationRepo;
-    constructor(patientRepo, locationRepo) {
+    subscriptionEntitlementServiceRepo;
+    constructor(patientRepo, locationRepo, subscriptionEntitlementServiceRepo) {
         this.patientRepo = patientRepo;
         this.locationRepo = locationRepo;
+        this.subscriptionEntitlementServiceRepo = subscriptionEntitlementServiceRepo;
     }
     async execute(input) {
+        await this.subscriptionEntitlementServiceRepo.check({
+            tenantId: input.tenantId,
+            limitKey: LimitKey.MAX_PATIENTS,
+        });
         const mrn = await generateMrn(input.tenantId);
         let possibleDuplicateEmail = false;
         if (input.email) {

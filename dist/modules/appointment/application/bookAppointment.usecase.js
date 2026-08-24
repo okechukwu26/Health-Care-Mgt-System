@@ -3,21 +3,29 @@ import { ClinicianDoubleBookedError } from "../domain/appointment.errors";
 import { runInTransaction } from "../../../shared/kernel/prisma";
 import { PatientNotFoundError } from "../../patient/domain/patient.errors";
 import { BadRequestError } from "../../../errors";
+import { FeatureKey, LimitKey } from "../../../generated/prisma/enums";
 export class BookAppointmentUsecase {
     appointmentRepo;
     userRepo;
     departmentRepo;
     locationRepo;
     patientRepo;
-    constructor(appointmentRepo, userRepo, departmentRepo, locationRepo, patientRepo) {
+    subscriptionEntitlementServiceRepo;
+    constructor(appointmentRepo, userRepo, departmentRepo, locationRepo, patientRepo, subscriptionEntitlementServiceRepo) {
         this.appointmentRepo = appointmentRepo;
         this.userRepo = userRepo;
         this.departmentRepo = departmentRepo;
         this.locationRepo = locationRepo;
         this.patientRepo = patientRepo;
+        this.subscriptionEntitlementServiceRepo = subscriptionEntitlementServiceRepo;
     }
     async execute(input) {
-        const { tenantId, patientId, locationId, departmentId, clinicianId, reason, scheduledAt, durationMinutes, notes, } = input;
+        await this.subscriptionEntitlementServiceRepo.check({
+            tenantId: input.tenantId,
+            feature: FeatureKey.APPOINTMENTS,
+            limitKey: LimitKey.MAX_APPOINTMENTS_PER_MONTH,
+        });
+        const { tenantId, patientId, locationId, departmentId, clinicianId } = input;
         const patient = await this.patientRepo.findById(patientId, tenantId);
         if (!patient) {
             throw new PatientNotFoundError();

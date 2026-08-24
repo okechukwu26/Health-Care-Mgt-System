@@ -1,3 +1,5 @@
+import { Prisma } from "../../../generated/prisma/client";
+import { PaginatedResult } from "../../../shared/pagination";
 import { TenantSubscription } from "./tenantSubscription.entity";
 
 export interface TenantSubscriptionRepository {

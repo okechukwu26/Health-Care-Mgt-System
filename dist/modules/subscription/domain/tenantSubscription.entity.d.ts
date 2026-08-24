@@ -1,4 +1,5 @@
 import { PaymentProvider, PendingChangeType, SubscriptionStatus } from "../../../generated/prisma/enums";
+import { PlanPrice, SubscriptionPlan } from "../../../generated/prisma/client";
 export interface TenantSubscriptionProps {
     id: string;
     tenantId: string;
@@ -25,6 +26,8 @@ export interface TenantSubscriptionProps {
     pendingPlanId: string | null;
     pendingPlanPriceId: string | null;
     pendingEffectiveAt: Date | null;
+    plan: SubscriptionPlan | null;
+    planPrice: PlanPrice | null;
 }
 export declare class TenantSubscription {
     private props;

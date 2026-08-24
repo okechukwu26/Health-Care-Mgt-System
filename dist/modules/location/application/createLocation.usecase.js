@@ -1,13 +1,21 @@
 import { BadRequestError } from "../../../errors";
+import { FeatureKey, LimitKey, } from "../../../generated/prisma/enums";
 import { locationEntity } from "../domain/location.entity";
 export class CreateLocationUseCase {
     tenantRepo;
     locationRepo;
-    constructor(tenantRepo, locationRepo) {
+    subscriptionEntitlementServiceRepo;
+    constructor(tenantRepo, locationRepo, subscriptionEntitlementServiceRepo) {
         this.tenantRepo = tenantRepo;
         this.locationRepo = locationRepo;
+        this.subscriptionEntitlementServiceRepo = subscriptionEntitlementServiceRepo;
     }
     async execute(input) {
+        await this.subscriptionEntitlementServiceRepo.check({
+            tenantId: input.tenantId,
+            feature: FeatureKey.MULTI_LOCATION,
+            limitKey: LimitKey.MAX_LOCATIONS,
+        });
         const tenant = await this.tenantRepo.findById(input.tenantId);
         if (!tenant) {
             throw new BadRequestError("Tenant not found");

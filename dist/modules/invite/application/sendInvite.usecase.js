@@ -1,5 +1,6 @@
 import { configs } from "../../../config/app.config";
 import { BadRequestError } from "../../../errors";
+import { LimitKey, } from "../../../generated/prisma/enums";
 import { eventBus } from "../../../shared/kernel/eventBus";
 import { generateInviteToken, hashToken, } from "../../../shared/kernel/hashToken";
 import { runInTransaction } from "../../../shared/kernel/prisma";
@@ -19,7 +20,8 @@ export class SendInviteUseCase {
     location;
     membershipInviteRole;
     departmentRepo;
-    constructor(users, invites, memberships, tenantRepo, membershipRole, location, membershipInviteRole, departmentRepo) {
+    subscriptionEntitlementServiceRepo;
+    constructor(users, invites, memberships, tenantRepo, membershipRole, location, membershipInviteRole, departmentRepo, subscriptionEntitlementServiceRepo) {
         this.users = users;
         this.invites = invites;
         this.memberships = memberships;
@@ -28,8 +30,13 @@ export class SendInviteUseCase {
         this.location = location;
         this.membershipInviteRole = membershipInviteRole;
         this.departmentRepo = departmentRepo;
+        this.subscriptionEntitlementServiceRepo = subscriptionEntitlementServiceRepo;
     }
     async execute(input) {
+        await this.subscriptionEntitlementServiceRepo.check({
+            tenantId: input.tenantId,
+            limitKey: LimitKey.MAX_STAFF,
+        });
         const existing = await this.invites.findPendingByEmailAndTenant(input.email, input.tenantId);
         if (existing)
             throw new DuplicatePendingInviteError(input.email);

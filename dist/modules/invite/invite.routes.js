@@ -1,5 +1,5 @@
 import { Router } from "express";
-import { departmentRepo, hasher, inviteRepo, locationRepo, membershipInviteRepo, membershipRepo, membershipRoleInviteRepo, memberShipRoleRepo, tenantRepo, userRepo, } from "../repo";
+import { departmentRepo, hasher, inviteRepo, locationRepo, membershipInviteRepo, membershipRepo, membershipRoleInviteRepo, memberShipRoleRepo, subscriptionEntitlementServiceRepo, tenantRepo, userRepo, } from "../repo";
 import { SendInviteUseCase } from "./application/sendInvite.usecase";
 import { successHandler } from "../../shared/middleware/successHandler";
 import { AcceptInviteUseCase } from "./application/acceptInvite.usecase";
@@ -10,7 +10,7 @@ import { Revokeinvite } from "./application/revokeinvite.usecase";
 import { validatePermission } from "../../shared/middleware/permission";
 import { PermissionCode } from "../role/permission.enum";
 const router = Router();
-const sendinvite = new SendInviteUseCase(userRepo, membershipInviteRepo, membershipRepo, tenantRepo, memberShipRoleRepo, locationRepo, membershipRoleInviteRepo, departmentRepo);
+const sendinvite = new SendInviteUseCase(userRepo, membershipInviteRepo, membershipRepo, tenantRepo, memberShipRoleRepo, locationRepo, membershipRoleInviteRepo, departmentRepo, subscriptionEntitlementServiceRepo);
 const acceptInvite = new AcceptInviteUseCase(inviteRepo, userRepo, membershipRepo, hasher, memberShipRoleRepo);
 const resendInvite = new ResendInviteUseCase(inviteRepo, membershipRoleInviteRepo, tenantRepo, userRepo);
 const revokeIvite = new Revokeinvite(inviteRepo);

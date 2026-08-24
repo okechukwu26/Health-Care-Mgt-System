@@ -24,6 +24,8 @@ import { PrismaEncounterRepository } from "./encounter/infrastructure/encounter.
 import { PrismaPaymentRepository } from "./payment/infrastructure/payment.repository.prisma";
 import { PrismaPaymentWebhookEventRepository } from "./payment/infrastructure/PrismaPaymentWebhookEventRepository";
 import { PrismaTenantSubscriptionRepository } from "./subscription/infrastructure/tenantSubscription.repository.prisma";
+import { SubscriptionEntitlementService } from "./subscription/domain/subscriptionEntitlement.service";
+import { PrismaTenantSubscriptionEventRepository } from "./subscription/infrastructure/tenantSubscriptionEvent.prisma-repository";
 declare const userRepo: PrismaUserRepository;
 declare const membershipRepo: PrismaMembershipRepository;
 declare const hasher: BcryptPasswordHasher;
@@ -51,5 +53,7 @@ declare const diagnosesRepo: PrismaDiagnosesRepository;
 declare const paymentRepo: PrismaPaymentRepository;
 declare const paymentWebhookEventRepo: PrismaPaymentWebhookEventRepository;
 declare const subscriptionRepo: PrismaTenantSubscriptionRepository;
-export { userRepo, membershipInviteRepo, membershipRepo, otpRepo, token, tenantMember, session, hasher, tenantRepo, inviteRepo, locationRepo, memberShipRoleRepo, membershipRoleInviteRepo, departmentRepo, roleRepo, staffAssignmentRepo, staffProfileRepo, patientRepo, emergencyContactRepo, allergyRepo, appointmentRepo, encounterRepo, vitalSignRepo, diagnosesRepo, paymentRepo, paymentWebhookEventRepo, subscriptionRepo, };
+declare const subscriptionEntitlementServiceRepo: SubscriptionEntitlementService;
+declare const tenantSubEventRepo: PrismaTenantSubscriptionEventRepository;
+export { userRepo, membershipInviteRepo, membershipRepo, otpRepo, token, tenantMember, session, hasher, tenantRepo, inviteRepo, locationRepo, memberShipRoleRepo, membershipRoleInviteRepo, departmentRepo, roleRepo, staffAssignmentRepo, staffProfileRepo, patientRepo, emergencyContactRepo, allergyRepo, appointmentRepo, encounterRepo, vitalSignRepo, diagnosesRepo, paymentRepo, paymentWebhookEventRepo, subscriptionRepo, subscriptionEntitlementServiceRepo, tenantSubEventRepo, };
 //# sourceMappingURL=repo.d.ts.map

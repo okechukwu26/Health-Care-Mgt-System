@@ -1,6 +1,12 @@
 import { BadRequestError } from "../../../errors";
-import { LocationStatus, LocationType } from "../../../generated/prisma/enums";
+import {
+  FeatureKey,
+  LimitKey,
+  LocationStatus,
+  LocationType,
+} from "../../../generated/prisma/enums";
 import { runInTransaction } from "../../../shared/kernel/prisma";
+import { SubscriptionEntitlementService } from "../../subscription/domain/subscriptionEntitlement.service";
 import { TenantRepository } from "../../tenant/domain/tenant.repository";
 import { locationEntity } from "../domain/location.entity";
 import { LocationRepository } from "../domain/location.repository";
@@ -43,9 +49,15 @@ export class CreateLocationUseCase {
   constructor(
     private tenantRepo: TenantRepository,
     private locationRepo: LocationRepository,
+    private subscriptionEntitlementServiceRepo: SubscriptionEntitlementService,
   ) {}
 
   async execute(input: CreateLocationInput) {
+    await this.subscriptionEntitlementServiceRepo.check({
+      tenantId: input.tenantId,
+      feature: FeatureKey.MULTI_LOCATION,
+      limitKey: LimitKey.MAX_LOCATIONS,
+    });
     const tenant = await this.tenantRepo.findById(input.tenantId);
 
     if (!tenant) {

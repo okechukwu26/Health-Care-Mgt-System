@@ -35,10 +35,15 @@
 import { PatientRepository } from "../domain/patient.repository";
 import { Patient } from "../domain/patient.entity";
 import { DuplicateMrnError } from "../domain/patient.errors";
-import { Gender, PatientStatus } from "../../../generated/prisma/enums";
+import {
+  Gender,
+  LimitKey,
+  PatientStatus,
+} from "../../../generated/prisma/enums";
 import { generateMrn } from "../domain/mrn.generator";
 import { LocationRepository } from "../../location/domain/location.repository";
 import { BadRequestError } from "../../../errors";
+import { SubscriptionEntitlementService } from "../../subscription/domain/subscriptionEntitlement.service";
 export interface RegisterPatientResult {
   patient: Patient;
   possibleDuplicateEmail: boolean;
@@ -47,6 +52,7 @@ export class RegisterPatientUsecase {
   constructor(
     private patientRepo: PatientRepository,
     private locationRepo: LocationRepository,
+    private subscriptionEntitlementServiceRepo: SubscriptionEntitlementService,
   ) {}
 
   async execute(input: {
@@ -74,6 +80,10 @@ export class RegisterPatientUsecase {
     registeredByMembershipId: string;
     status: PatientStatus;
   }): Promise<RegisterPatientResult> {
+    await this.subscriptionEntitlementServiceRepo.check({
+      tenantId: input.tenantId,
+      limitKey: LimitKey.MAX_PATIENTS,
+    });
     const mrn = await generateMrn(input.tenantId);
     let possibleDuplicateEmail = false;
     if (input.email) {

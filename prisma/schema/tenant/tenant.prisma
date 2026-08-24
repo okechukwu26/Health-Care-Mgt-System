@@ -79,7 +79,7 @@ model Tenant {
   invoices     Invoice[]
   invoiceItems InvoiceItem[]
   payments     Payment[]
-
+  tenantSubscriptionEvent TenantSubscriptionEvent[]
   // ── shared ──────────────────────────────────────────────────────────
   auditLogs     AuditLog[]
   notifications Notification[]
@@ -101,3 +101,4 @@ model MrnSequence {
 
   updatedAt DateTime @updatedAt
 }
+

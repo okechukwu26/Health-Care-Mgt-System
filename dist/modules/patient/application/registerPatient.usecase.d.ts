@@ -2,6 +2,7 @@ import { PatientRepository } from "../domain/patient.repository";
 import { Patient } from "../domain/patient.entity";
 import { Gender, PatientStatus } from "../../../generated/prisma/enums";
 import { LocationRepository } from "../../location/domain/location.repository";
+import { SubscriptionEntitlementService } from "../../subscription/domain/subscriptionEntitlement.service";
 export interface RegisterPatientResult {
     patient: Patient;
     possibleDuplicateEmail: boolean;
@@ -9,7 +10,8 @@ export interface RegisterPatientResult {
 export declare class RegisterPatientUsecase {
     private patientRepo;
     private locationRepo;
-    constructor(patientRepo: PatientRepository, locationRepo: LocationRepository);
+    private subscriptionEntitlementServiceRepo;
+    constructor(patientRepo: PatientRepository, locationRepo: LocationRepository, subscriptionEntitlementServiceRepo: SubscriptionEntitlementService);
     execute(input: {
         tenantId: string;
         medicalRecordNo: string;

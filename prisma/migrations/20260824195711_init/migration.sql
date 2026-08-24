@@ -451,6 +451,7 @@ CREATE TABLE `Payment` (
     `currency` ENUM('NGN', 'USD', 'EUR', 'GBP', 'CAD', 'AUD', 'ZAR', 'GHS', 'KES') NOT NULL DEFAULT 'NGN',
     `status` ENUM('PENDING', 'PROCESSING', 'SUCCEEDED', 'FAILED', 'CANCELED', 'REFUNDED', 'PARTIALLY_REFUNDED') NOT NULL DEFAULT 'PENDING',
     `method` ENUM('CARD', 'BANK_TRANSFER', 'USSD', 'WALLET', 'MOBILE_MONEY', 'CASH', 'OTHER') NULL,
+    `renewalKey` VARCHAR(191) NULL,
     `paidAt` DATETIME(3) NULL,
     `metadata` JSON NULL,
     `refundedAmount` INTEGER NULL,
@@ -468,9 +469,9 @@ CREATE TABLE `Payment` (
     INDEX `Payment_tenantId_patientId_idx`(`tenantId`, `patientId`),
     INDEX `Payment_tenantId_subscriptionId_idx`(`tenantId`, `subscriptionId`),
     INDEX `Payment_tenantId_status_paidAt_idx`(`tenantId`, `status`, `paidAt`),
-    INDEX `Payment_webhookEventId_idx`(`webhookEventId`),
     UNIQUE INDEX `Payment_tenantId_internalRef_key`(`tenantId`, `internalRef`),
     UNIQUE INDEX `Payment_provider_providerTransactionRef_key`(`provider`, `providerTransactionRef`),
+    UNIQUE INDEX `Payment_subscriptionId_renewalKey_key`(`subscriptionId`, `renewalKey`),
     PRIMARY KEY (`id`)
 ) DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 
@@ -1085,7 +1086,7 @@ CREATE TABLE `PlanPriceProvider` (
 CREATE TABLE `PlanLimit` (
     `id` VARCHAR(191) NOT NULL,
     `planId` VARCHAR(191) NOT NULL,
-    `key` ENUM('MAX_STAFF', 'MAX_LOCATIONS', 'MAX_DEPARTMENTS', 'MAX_PATIENTS', 'MAX_APPOINTMENTS_PER_MONTH', 'MAX_STORAGE_GB', 'MAX_API_REQUESTS_PER_MONTH', 'MAX_EMAILS_PER_MONTH', 'MAX_SMS_PER_MONTH') NOT NULL,
+    `key` ENUM('MAX_STAFF', 'MAX_LOCATIONS', 'MAX_DEPARTMENTS', 'MAX_PATIENTS', 'MAX_APPOINTMENTS_PER_MONTH', 'MAX_STORAGE_GB', 'MAX_API_REQUESTS_PER_MONTH', 'MAX_EMAILS_PER_MONTH', 'MAX_SMS_PER_MONTH', 'MAX_INVENTORY_ITEMS', 'MAX_LAB_TESTS_PER_MONTH', 'MAX_RADIOLOGY_ORDERS_PER_MONTH') NOT NULL,
     `value` INTEGER NULL,
 
     UNIQUE INDEX `PlanLimit_planId_key_key`(`planId`, `key`),
@@ -1096,7 +1097,7 @@ CREATE TABLE `PlanLimit` (
 CREATE TABLE `PlanFeature` (
     `id` VARCHAR(191) NOT NULL,
     `planId` VARCHAR(191) NOT NULL,
-    `key` ENUM('APPOINTMENTS', 'QUEUE_MANAGEMENT', 'EMR', 'BILLING', 'MULTI_LOCATION', 'ADVANCED_REPORTS', 'API_ACCESS', 'PRIORITY_SUPPORT', 'CUSTOM_BRANDING') NOT NULL,
+    `key` ENUM('APPOINTMENTS', 'QUEUE_MANAGEMENT', 'EMR', 'BILLING', 'MULTI_LOCATION', 'ADVANCED_REPORTS', 'API_ACCESS', 'PRIORITY_SUPPORT', 'CUSTOM_BRANDING', 'INVENTORY_MANAGEMENT', 'LABORATORY', 'RADIOLOGY') NOT NULL,
     `enabled` BOOLEAN NOT NULL DEFAULT true,
 
     UNIQUE INDEX `PlanFeature_planId_key_key`(`planId`, `key`),
@@ -1116,9 +1117,16 @@ CREATE TABLE `TenantSubscription` (
     `currentPeriodEnd` DATETIME(3) NULL,
     `cancelAtPeriodEnd` BOOLEAN NOT NULL DEFAULT false,
     `cancelAt` DATETIME(3) NULL,
+    `gracePeriodEndsAt` DATETIME(3) NULL,
+    `renewalAttempts` INTEGER NOT NULL DEFAULT 0,
+    `nextRenewalAttemptAt` DATETIME(3) NULL,
     `canceledAt` DATETIME(3) NULL,
     `deactivatedAt` DATETIME(3) NULL,
     `endedAt` DATETIME(3) NULL,
+    `pendingPlanId` VARCHAR(191) NULL,
+    `pendingPlanPriceId` VARCHAR(191) NULL,
+    `pendingChangeType` ENUM('NONE', 'RENEWAL', 'UPGRADE', 'DOWNGRADE') NOT NULL DEFAULT 'NONE',
+    `pendingEffectiveAt` DATETIME(3) NULL,
     `failedPaymentCount` INTEGER NOT NULL DEFAULT 0,
     `paymentProvider` ENUM('PAYSTACK', 'FLUTTERWAVE', 'STRIPE') NOT NULL,
     `createdAt` DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3),
@@ -1137,6 +1145,7 @@ CREATE TABLE `TenantSubscription` (
 CREATE TABLE `SubscriptionProvider` (
     `id` VARCHAR(191) NOT NULL,
     `subscriptionId` VARCHAR(191) NOT NULL,
+    `authorizationCode` VARCHAR(191) NULL,
     `provider` ENUM('PAYSTACK', 'FLUTTERWAVE', 'STRIPE') NOT NULL,
     `providerSubscriptionId` VARCHAR(191) NOT NULL,
     `status` ENUM('ACTIVE', 'INACTIVE') NOT NULL DEFAULT 'ACTIVE',
@@ -1173,6 +1182,29 @@ CREATE TABLE `PaymentWebhookEvent` (
     INDEX `PaymentWebhookEvent_provider_status_idx`(`provider`, `status`),
     INDEX `PaymentWebhookEvent_createdAt_idx`(`createdAt`),
     UNIQUE INDEX `PaymentWebhookEvent_provider_providerEventId_key`(`provider`, `providerEventId`),
+    PRIMARY KEY (`id`)
+) DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+
+-- CreateTable
+CREATE TABLE `TenantSubscriptionEvent` (
+    `id` VARCHAR(191) NOT NULL,
+    `subscriptionId` VARCHAR(191) NOT NULL,
+    `tenantId` VARCHAR(191) NOT NULL,
+    `eventType` ENUM('CREATED', 'RENEWED', 'UPGRADED', 'DOWNGRADED', 'PLAN_CHANGE_QUEUED', 'PLAN_CHANGE_CANCELED', 'CANCELED', 'REACTIVATED', 'PAST_DUE', 'DEACTIVATED', 'ENDED', 'TRIAL_PLAN_CHANGE') NOT NULL,
+    `fromPlanId` VARCHAR(191) NULL,
+    `toPlanId` VARCHAR(191) NULL,
+    `fromPlanPriceId` VARCHAR(191) NULL,
+    `toPlanPriceId` VARCHAR(191) NULL,
+    `fromStatus` ENUM('TRIALING', 'ACTIVE', 'PAST_DUE', 'INCOMPLETE', 'CANCELED', 'DEACTIVATED') NULL,
+    `toStatus` ENUM('TRIALING', 'ACTIVE', 'PAST_DUE', 'INCOMPLETE', 'CANCELED', 'DEACTIVATED') NULL,
+    `effectiveAt` DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3),
+    `triggeredBy` VARCHAR(191) NULL,
+    `reason` VARCHAR(191) NULL,
+    `metadata` JSON NULL,
+    `createdAt` DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3),
+
+    INDEX `TenantSubscriptionEvent_tenantId_effectiveAt_idx`(`tenantId`, `effectiveAt`),
+    INDEX `TenantSubscriptionEvent_subscriptionId_effectiveAt_idx`(`subscriptionId`, `effectiveAt`),
     PRIMARY KEY (`id`)
 ) DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 
@@ -1645,6 +1677,24 @@ ALTER TABLE `TenantSubscription` ADD CONSTRAINT `TenantSubscription_planPriceId_
 
 -- AddForeignKey
 ALTER TABLE `SubscriptionProvider` ADD CONSTRAINT `SubscriptionProvider_subscriptionId_fkey` FOREIGN KEY (`subscriptionId`) REFERENCES `TenantSubscription`(`id`) ON DELETE CASCADE ON UPDATE CASCADE;
+
+-- AddForeignKey
+ALTER TABLE `TenantSubscriptionEvent` ADD CONSTRAINT `TenantSubscriptionEvent_subscriptionId_fkey` FOREIGN KEY (`subscriptionId`) REFERENCES `TenantSubscription`(`id`) ON DELETE CASCADE ON UPDATE CASCADE;
+
+-- AddForeignKey
+ALTER TABLE `TenantSubscriptionEvent` ADD CONSTRAINT `TenantSubscriptionEvent_tenantId_fkey` FOREIGN KEY (`tenantId`) REFERENCES `Tenant`(`id`) ON DELETE CASCADE ON UPDATE CASCADE;
+
+-- AddForeignKey
+ALTER TABLE `TenantSubscriptionEvent` ADD CONSTRAINT `TenantSubscriptionEvent_fromPlanId_fkey` FOREIGN KEY (`fromPlanId`) REFERENCES `SubscriptionPlan`(`id`) ON DELETE SET NULL ON UPDATE CASCADE;
+
+-- AddForeignKey
+ALTER TABLE `TenantSubscriptionEvent` ADD CONSTRAINT `TenantSubscriptionEvent_toPlanId_fkey` FOREIGN KEY (`toPlanId`) REFERENCES `SubscriptionPlan`(`id`) ON DELETE SET NULL ON UPDATE CASCADE;
+
+-- AddForeignKey
+ALTER TABLE `TenantSubscriptionEvent` ADD CONSTRAINT `TenantSubscriptionEvent_fromPlanPriceId_fkey` FOREIGN KEY (`fromPlanPriceId`) REFERENCES `PlanPrice`(`id`) ON DELETE SET NULL ON UPDATE CASCADE;
+
+-- AddForeignKey
+ALTER TABLE `TenantSubscriptionEvent` ADD CONSTRAINT `TenantSubscriptionEvent_toPlanPriceId_fkey` FOREIGN KEY (`toPlanPriceId`) REFERENCES `PlanPrice`(`id`) ON DELETE SET NULL ON UPDATE CASCADE;
 
 -- AddForeignKey
 ALTER TABLE `Tenant` ADD CONSTRAINT `Tenant_currentSubscriptionId_fkey` FOREIGN KEY (`currentSubscriptionId`) REFERENCES `TenantSubscription`(`id`) ON DELETE SET NULL ON UPDATE CASCADE;

@@ -59,6 +59,9 @@ enum LimitKey {
   MAX_API_REQUESTS_PER_MONTH
   MAX_EMAILS_PER_MONTH
   MAX_SMS_PER_MONTH
+  MAX_INVENTORY_ITEMS         // capacity — distinct SKUs in stock
+  MAX_LAB_TESTS_PER_MONTH     // volume — mirrors MAX_APPOINTMENTS_PER_MONTH
+  MAX_RADIOLOGY_ORDERS_PER_MONTH // volume
 }
 
 enum FeatureKey {
@@ -71,6 +74,9 @@ enum FeatureKey {
   API_ACCESS
   PRIORITY_SUPPORT
   CUSTOM_BRANDING
+  INVENTORY_MANAGEMENT
+  LABORATORY
+  RADIOLOGY
 }
 enum PendingChangeType {
   NONE
@@ -90,7 +96,8 @@ model SubscriptionPlan {
   prices   PlanPrice[]
   limits   PlanLimit[]
   features PlanFeature[]
-
+  eventsFrom TenantSubscriptionEvent[] @relation("EventFromPlan")
+  eventsTo   TenantSubscriptionEvent[] @relation("EventToPlan")
   subscriptions TenantSubscription[]
 
   createdAt DateTime @default(now())
@@ -115,6 +122,8 @@ model PlanPrice {
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
+   eventsFrom TenantSubscriptionEvent[] @relation("EventFromPlanPrice")
+  eventsTo   TenantSubscriptionEvent[] @relation("EventToPlanPrice")
 
   providerPrices PlanPriceProvider[]
 
@@ -224,7 +233,7 @@ model TenantSubscription {
   paymentProvider PaymentProvider
 
   providerSubscription SubscriptionProvider?
-
+ tenantSubscriptionEvent TenantSubscriptionEvent[]
   payments Payment[]
 
   createdAt DateTime @default(now())
@@ -317,4 +326,52 @@ model PaymentWebhookEvent {
   @@index([provider, eventType])
   @@index([provider, status])
   @@index([createdAt])
+}
+
+enum SubscriptionEventType {
+  CREATED
+  RENEWED
+  UPGRADED
+  DOWNGRADED
+  PLAN_CHANGE_QUEUED
+  PLAN_CHANGE_CANCELED
+  CANCELED
+  REACTIVATED
+  PAST_DUE
+  DEACTIVATED
+  ENDED
+  TRIAL_PLAN_CHANGE
+}
+
+model TenantSubscriptionEvent {
+  id             String   @id @default(uuid())
+
+  subscriptionId String
+  subscription   TenantSubscription @relation(fields: [subscriptionId], references: [id], onDelete: Cascade)
+  tenantId       String
+  tenant   Tenant  @relation(fields: [tenantId], references: [id], onDelete:Cascade)
+  eventType SubscriptionEventType
+
+  fromPlanId String?
+  fromPlan   SubscriptionPlan? @relation("EventFromPlan", fields: [fromPlanId], references: [id])
+  toPlanId   String?
+  toPlan     SubscriptionPlan? @relation("EventToPlan", fields: [toPlanId], references: [id])
+
+  fromPlanPriceId String?
+  fromPlanPrice   PlanPrice? @relation("EventFromPlanPrice", fields: [fromPlanPriceId], references: [id])
+  toPlanPriceId   String?
+  toPlanPrice     PlanPrice? @relation("EventToPlanPrice", fields: [toPlanPriceId], references: [id])
+
+  fromStatus SubscriptionStatus?
+  toStatus   SubscriptionStatus?
+
+  effectiveAt DateTime @default(now())
+  triggeredBy String?
+  reason      String?
+  metadata    Json?
+
+  createdAt DateTime @default(now())
+
+  @@index([tenantId, effectiveAt])
+  @@index([subscriptionId, effectiveAt])
 }

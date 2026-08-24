@@ -64,6 +64,10 @@ export class PrismaTenantSubscriptionRepository {
         const row = await db().tenantSubscription.findFirst({
             where: { tenantId },
             orderBy: { createdAt: "desc" },
+            include: {
+                planPrice: true,
+                plan: true,
+            },
         });
         return row ? this.toDomain(row) : null;
     }
@@ -104,6 +108,8 @@ export class PrismaTenantSubscriptionRepository {
             gracePeriodEndsAt: row.gracePeriodEndsAt,
             renewalAttempts: row.renewalAttempts,
             nextRenewalAttemptAt: row.nextRenewalAttemptAt,
+            plan: row.plan,
+            planPrice: row.planPrice,
         };
         return TenantSubscription.reconstitute(props);
     }

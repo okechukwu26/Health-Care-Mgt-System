@@ -1,6 +1,6 @@
 import { Router } from "express";
 import { CreateDepartmentUsecase } from "./application/createDepartment.usecase";
-import { departmentRepo } from "../repo";
+import { departmentRepo, subscriptionEntitlementServiceRepo } from "../repo";
 import { successHandler } from "../../shared/middleware/successHandler";
 import { GetDepartmentUseCase } from "./application/getDepartment";
 import { validate } from "../../shared/middleware/validate";
@@ -8,7 +8,7 @@ import { createDepartmentSchema } from "./validation";
 import { validatePermission } from "../../shared/middleware/permission";
 import { PermissionCode } from "../role/permission.enum";
 const router = Router();
-const createDepartmentUsecase = new CreateDepartmentUsecase(departmentRepo);
+const createDepartmentUsecase = new CreateDepartmentUsecase(departmentRepo, subscriptionEntitlementServiceRepo);
 const getDepartmentUsecase = new GetDepartmentUseCase(departmentRepo);
 /**
  * @openapi

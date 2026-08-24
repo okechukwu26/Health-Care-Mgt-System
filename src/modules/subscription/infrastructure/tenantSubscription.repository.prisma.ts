@@ -1,4 +1,7 @@
+import { True } from "./../../../../dist/generated/prisma/internal/prismaNamespace.d";
+import { Prisma } from "../../../generated/prisma/client";
 import { db } from "../../../shared/kernel/prisma";
+import { paginate, PaginatedResult } from "../../../shared/pagination";
 import {
   TenantSubscription,
   TenantSubscriptionProps,
@@ -74,6 +77,10 @@ export class PrismaTenantSubscriptionRepository implements TenantSubscriptionRep
     const row = await db().tenantSubscription.findFirst({
       where: { tenantId },
       orderBy: { createdAt: "desc" },
+      include: {
+        planPrice: true,
+        plan: true,
+      },
     });
     return row ? this.toDomain(row) : null;
   }
@@ -116,6 +123,8 @@ export class PrismaTenantSubscriptionRepository implements TenantSubscriptionRep
       gracePeriodEndsAt: row.gracePeriodEndsAt,
       renewalAttempts: row.renewalAttempts,
       nextRenewalAttemptAt: row.nextRenewalAttemptAt,
+      plan: row.plan,
+      planPrice: row.planPrice,
     };
     return TenantSubscription.reconstitute(props);
   }

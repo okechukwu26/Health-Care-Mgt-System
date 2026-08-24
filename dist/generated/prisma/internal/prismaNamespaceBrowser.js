@@ -94,6 +94,7 @@ export const ModelName = {
     TenantSubscription: 'TenantSubscription',
     SubscriptionProvider: 'SubscriptionProvider',
     PaymentWebhookEvent: 'PaymentWebhookEvent',
+    TenantSubscriptionEvent: 'TenantSubscriptionEvent',
     Tenant: 'Tenant',
     MrnSequence: 'MrnSequence'
 };
@@ -887,6 +888,23 @@ export const PaymentWebhookEventScalarFieldEnum = {
     createdAt: 'createdAt',
     updatedAt: 'updatedAt'
 };
+export const TenantSubscriptionEventScalarFieldEnum = {
+    id: 'id',
+    subscriptionId: 'subscriptionId',
+    tenantId: 'tenantId',
+    eventType: 'eventType',
+    fromPlanId: 'fromPlanId',
+    toPlanId: 'toPlanId',
+    fromPlanPriceId: 'fromPlanPriceId',
+    toPlanPriceId: 'toPlanPriceId',
+    fromStatus: 'fromStatus',
+    toStatus: 'toStatus',
+    effectiveAt: 'effectiveAt',
+    triggeredBy: 'triggeredBy',
+    reason: 'reason',
+    metadata: 'metadata',
+    createdAt: 'createdAt'
+};
 export const TenantScalarFieldEnum = {
     id: 'id',
     name: 'name',
@@ -1413,6 +1431,17 @@ export const PaymentWebhookEventOrderByRelevanceFieldEnum = {
     providerEventId: 'providerEventId',
     eventType: 'eventType',
     errorMessage: 'errorMessage'
+};
+export const TenantSubscriptionEventOrderByRelevanceFieldEnum = {
+    id: 'id',
+    subscriptionId: 'subscriptionId',
+    tenantId: 'tenantId',
+    fromPlanId: 'fromPlanId',
+    toPlanId: 'toPlanId',
+    fromPlanPriceId: 'fromPlanPriceId',
+    toPlanPriceId: 'toPlanPriceId',
+    triggeredBy: 'triggeredBy',
+    reason: 'reason'
 };
 export const TenantOrderByRelevanceFieldEnum = {
     id: 'id',

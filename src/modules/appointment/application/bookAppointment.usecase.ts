@@ -8,6 +8,8 @@ import { LocationRepository } from "../../location/domain/location.repository";
 import { PatientRepository } from "../../patient/domain/patient.repository";
 import { PatientNotFoundError } from "../../patient/domain/patient.errors";
 import { BadRequestError } from "../../../errors";
+import { SubscriptionEntitlementService } from "../../subscription/domain/subscriptionEntitlement.service";
+import { FeatureKey, LimitKey } from "../../../generated/prisma/enums";
 
 export class BookAppointmentUsecase {
   constructor(
@@ -16,6 +18,7 @@ export class BookAppointmentUsecase {
     private departmentRepo: DepartmentRepository,
     private locationRepo: LocationRepository,
     private patientRepo: PatientRepository,
+    private subscriptionEntitlementServiceRepo: SubscriptionEntitlementService,
   ) {}
 
   async execute(input: {
@@ -29,17 +32,13 @@ export class BookAppointmentUsecase {
     durationMinutes?: number;
     notes?: string;
   }): Promise<Appointment> {
-    const {
-      tenantId,
-      patientId,
-      locationId,
-      departmentId,
-      clinicianId,
-      reason,
-      scheduledAt,
-      durationMinutes,
-      notes,
-    } = input;
+    await this.subscriptionEntitlementServiceRepo.check({
+      tenantId: input.tenantId,
+      feature: FeatureKey.APPOINTMENTS,
+      limitKey: LimitKey.MAX_APPOINTMENTS_PER_MONTH,
+    });
+    const { tenantId, patientId, locationId, departmentId, clinicianId } =
+      input;
     const patient = await this.patientRepo.findById(patientId, tenantId);
     if (!patient) {
       throw new PatientNotFoundError();

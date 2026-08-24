@@ -310,6 +310,11 @@ export type SubscriptionProvider = Prisma.SubscriptionProviderModel
  */
 export type PaymentWebhookEvent = Prisma.PaymentWebhookEventModel
 /**
+ * Model TenantSubscriptionEvent
+ * 
+ */
+export type TenantSubscriptionEvent = Prisma.TenantSubscriptionEventModel
+/**
  * Model Tenant
  * 
  */

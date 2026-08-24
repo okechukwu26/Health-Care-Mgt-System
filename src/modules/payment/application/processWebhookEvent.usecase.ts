@@ -11,8 +11,11 @@ import { BadRequestError } from "../../../errors";
 import {
   PaymentProvider,
   PendingChangeType,
+  SubscriptionEventType,
 } from "../../../generated/prisma/enums";
 import { getPaymentGateway } from "../adapter/paymentGateway.factory";
+import { ITenantSubscriptionEventRepository } from "../../subscription/domain/tenantSubscriptionEvent.repository";
+import { TenantSubscriptionEvent } from "../../subscription/domain/tenantSubscriptionEvent.entity";
 
 interface NormalizedEvent {
   reference: string;
@@ -29,6 +32,7 @@ export class ProcessWebhookEventUsecase {
     private webhookEventRepo: PaymentWebhookEventRepository,
     private subscriptionRepo: TenantSubscriptionRepository,
     private tenantRepo: TenantRepository,
+    private subscriptionEventRepo: ITenantSubscriptionEventRepository,
   ) {}
 
   async execute(webhookEventId: string): Promise<void> {
@@ -48,14 +52,9 @@ export class ProcessWebhookEventUsecase {
           event.eventType,
           payload,
         );
-        console.log({ metaData: payload.metaData }, payload, normalized);
 
-        if (!normalized) return; // event type we don't act on — still marked processed below
+        if (!normalized) return;
 
-        // Unscoped lookup — at this point we only know the provider's
-        // reference, not which tenant it belongs to. That's exactly what
-        // this lookup exists to resolve, so it can't require tenantId
-        // upfront. See PaymentRepository.findByInternalRefUnscoped.
         const payment = await this.paymentRepo.findByInternalRefUnscoped(
           normalized.reference,
         );
@@ -84,7 +83,7 @@ export class ProcessWebhookEventUsecase {
         webhookEventId,
         err instanceof Error ? err.message : "unknown error",
       );
-      throw err; // rethrow so BullMQ retries per its backoff policy
+      throw err;
     }
   }
 
@@ -159,6 +158,7 @@ export class ProcessWebhookEventUsecase {
     if (!tenant) throw new BadRequestError("tenant not found");
 
     const subProps = subscription.toProps();
+    const beforeProps = subscription.toProps();
     const targetPlanId = subProps.pendingPlanId ?? subProps.planId;
     const targetPlanPriceId =
       subProps.pendingPlanPriceId ?? subProps.planPriceId;
@@ -205,6 +205,28 @@ export class ProcessWebhookEventUsecase {
 
     subscription.confirmPendingChange(renewal.periodEnd);
     await this.subscriptionRepo.save(subscription);
+    await this.subscriptionEventRepo.record(
+      TenantSubscriptionEvent.create({
+        subscriptionId: subscription.id,
+        tenantId,
+        eventType:
+          beforeProps.pendingChangeType === PendingChangeType.UPGRADE
+            ? SubscriptionEventType.UPGRADED
+            : beforeProps.pendingChangeType === PendingChangeType.DOWNGRADE
+              ? SubscriptionEventType.DOWNGRADED
+              : SubscriptionEventType.RENEWED,
+        fromPlanId: beforeProps.planId,
+        toPlanId: beforeProps.pendingPlanId ?? beforeProps.planId,
+        fromPlanPriceId: beforeProps.planPriceId,
+        toPlanPriceId:
+          beforeProps.pendingPlanPriceId ?? beforeProps.planPriceId,
+        fromStatus: beforeProps.status,
+        toStatus: subscription.toProps().status,
+        triggeredBy: "webhook",
+        reason: "",
+        metadata: { paymentId: paymentProps.id },
+      }),
+    );
 
     tenant.updateSub(subscription.id);
     await this.tenantRepo.save(tenant);

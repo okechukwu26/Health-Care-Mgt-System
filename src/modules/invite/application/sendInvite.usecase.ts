@@ -1,6 +1,10 @@
 import { configs } from "../../../config/app.config";
 import { BadRequestError } from "../../../errors";
-import { MembershipType } from "../../../generated/prisma/enums";
+import {
+  FeatureKey,
+  LimitKey,
+  MembershipType,
+} from "../../../generated/prisma/enums";
 
 import { eventBus } from "../../../shared/kernel/eventBus";
 import {
@@ -24,6 +28,7 @@ import { LocationRepository } from "../../location/domain/location.repository";
 import { MembershipInviteRole } from "../domain/membershipInviteRole.entity";
 import { membershipInviteRoleRepository } from "../domain/membershipInviteRole.respository";
 import { DepartmentRepository } from "../../department/domain/department.repository";
+import { SubscriptionEntitlementService } from "../../subscription/domain/subscriptionEntitlement.service";
 
 export interface SendInviteInput {
   email: string;
@@ -48,9 +53,14 @@ export class SendInviteUseCase {
     private location: LocationRepository,
     private membershipInviteRole: membershipInviteRoleRepository,
     private departmentRepo: DepartmentRepository,
+    private subscriptionEntitlementServiceRepo: SubscriptionEntitlementService,
   ) {}
 
   async execute(input: SendInviteInput): Promise<void> {
+    await this.subscriptionEntitlementServiceRepo.check({
+      tenantId: input.tenantId,
+      limitKey: LimitKey.MAX_STAFF,
+    });
     const existing = await this.invites.findPendingByEmailAndTenant(
       input.email,
       input.tenantId,

@@ -26,6 +26,7 @@ import { AppointmentRouter } from "./modules/appointment/appointment.routes";
 import { EncounterRouter } from "./modules/encounter/encounter.routes";
 import { PaymentRouter } from "./modules/payment/payment.routes";
 import { PaystackWebhookRouter } from "./modules/subscription/subscription.webhook.router";
+import { TenantSubscriptionEventRouter } from "./modules/subscription/subscription.routes";
 
 const app = express();
 const server = http.createServer(app);
@@ -68,6 +69,7 @@ app.use("/api/v1/allergies", AllergyRouter);
 app.use("/api/v1/appointments", AppointmentRouter);
 app.use("/api/v1/encounters", EncounterRouter);
 app.use("/api/v1/payment", PaymentRouter);
+app.use("/api/v1/subscription-event", TenantSubscriptionEventRouter);
 app.get("/health", (_req, res) => res.json({ status: "ok" }));
 app.use(errorHandler as unknown as express.ErrorRequestHandler);
 export { server, app };

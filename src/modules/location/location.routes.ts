@@ -1,6 +1,10 @@
 import { NextFunction, Request, Response, Router } from "express";
 import { CreateLocationUseCase } from "./application/createLocation.usecase";
-import { locationRepo, tenantRepo } from "../repo";
+import {
+  locationRepo,
+  subscriptionEntitlementServiceRepo,
+  tenantRepo,
+} from "../repo";
 import { AuthContext } from "../../types/express";
 import { successHandler } from "../../shared/middleware/successHandler";
 import { GetAllLocationsUseCase } from "./application/getAllLocation.usecase";
@@ -22,6 +26,7 @@ const router = Router();
 const createLocationUseCase = new CreateLocationUseCase(
   tenantRepo,
   locationRepo,
+  subscriptionEntitlementServiceRepo,
 );
 const getAllPaginatedLocation = new GetAllLocationsUseCase(locationRepo);
 const getLocation = new GetLocationUseCase(locationRepo);

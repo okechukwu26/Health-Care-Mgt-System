@@ -1,10 +1,12 @@
 import { PaymentRepository } from "../../payment/domain/payment.repository";
 import { TenantSubscriptionRepository } from "../domain/tenantSubscription.repository";
 import { PaymentProvider } from "../../../generated/prisma/enums";
+import { ITenantSubscriptionEventRepository } from "../domain/tenantSubscriptionEvent.repository";
 export declare class InitializeTransactionUsecase {
     private paymentRepo;
     private subscriptionRepo;
-    constructor(paymentRepo: PaymentRepository, subscriptionRepo: TenantSubscriptionRepository);
+    private subscriptionEventRepo;
+    constructor(paymentRepo: PaymentRepository, subscriptionRepo: TenantSubscriptionRepository, subscriptionEventRepo: ITenantSubscriptionEventRepository);
     execute(input: {
         tenantId: string;
         planId: string;

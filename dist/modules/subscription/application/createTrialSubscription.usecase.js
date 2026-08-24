@@ -1,11 +1,12 @@
 import { db, runInTransaction } from "../../../shared/kernel/prisma";
 import { runWithTenantContext } from "../../../shared/kernel/tenantContext";
-import { PlanTier, PaymentProvider, BillingInterval, } from "../../../generated/prisma/enums";
+import { PlanTier, PaymentProvider, BillingInterval, SubscriptionStatus, } from "../../../generated/prisma/enums";
 import { TenantSubscription } from "../domain/tenantSubscription.entity";
 import { BadRequestError } from "../../../errors";
+import { TenantSubscriptionEvent } from "../domain/tenantSubscriptionEvent.entity";
 const TRIAL_DAYS = 14;
 const DEFAULT_PLAN_TIER = PlanTier.BASIC;
-export async function createTrialSubscription(payload, repo, tenantRepo) {
+export async function createTrialSubscription(payload, repo, tenantRepo, subscriptionEventRepo) {
     await runWithTenantContext({ tenantId: payload.tenantId }, async () => {
         // Idempotency guard — tenant.created firing twice (redelivery, retry)
         // must not create two trial subscriptions for the same tenant.
@@ -22,11 +23,6 @@ export async function createTrialSubscription(payload, repo, tenantRepo) {
             console.error(`[subscription] no "${DEFAULT_PLAN_TIER}" plan found — run the plan seeder`);
             return;
         }
-        // Trial needs a concrete price selected up front (even though no
-        // charge happens during the trial itself) since planPriceId is
-        // required on TenantSubscription. Defaulting to the monthly price —
-        // if the tenant later picks yearly, that's a plan-change flow, not
-        // something to guess here.
         const defaultPrice = plan.prices.find((p) => p.interval === BillingInterval.MONTH);
         if (!defaultPrice) {
             console.error(`[subscription] "${DEFAULT_PLAN_TIER}" plan has no active MONTH price — cannot start trial`);
@@ -44,9 +40,24 @@ export async function createTrialSubscription(payload, repo, tenantRepo) {
             throw new BadRequestError("tenant not found");
         }
         tenant.updateSub(subscription.id);
+        const subRecord = TenantSubscriptionEvent.create({
+            subscriptionId: subscription.toProps().id,
+            tenantId: payload.tenantId,
+            eventType: "CREATED",
+            fromPlanId: null,
+            toPlanId: plan.id,
+            fromPlanPriceId: null,
+            toPlanPriceId: defaultPrice.id,
+            fromStatus: null,
+            toStatus: SubscriptionStatus.TRIALING,
+            triggeredBy: "tenant",
+            reason: null,
+            metadata: null,
+        });
         await runInTransaction(async () => {
             await repo.save(subscription);
             await tenantRepo.save(tenant);
+            await subscriptionEventRepo.record(subRecord);
         });
     });
 }

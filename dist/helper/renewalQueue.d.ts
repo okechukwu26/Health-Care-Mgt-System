@@ -8,6 +8,7 @@ export declare const renewalQueue: Queue<RenewalSweepJobData, any, string, Renew
  * — upsertJobScheduler is idempotent by schedulerId, so re-registering
  * on restart updates the existing schedule rather than duplicating it.
  */
+export declare function scheduleRenewalSweep(): Promise<void>;
 /**
 
  * TEST ONLY:
@@ -15,5 +16,4 @@ export declare const renewalQueue: Queue<RenewalSweepJobData, any, string, Renew
  * Runs the renewal sweep every 10 seconds.
 
  */
-export declare function scheduleRenewalSweep(): Promise<void>;
 //# sourceMappingURL=renewalQueue.d.ts.map

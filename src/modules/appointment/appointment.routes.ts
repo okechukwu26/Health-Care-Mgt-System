@@ -6,6 +6,7 @@ import {
   departmentRepo,
   locationRepo,
   patientRepo,
+  subscriptionEntitlementServiceRepo,
   userRepo,
 } from "../repo";
 import { BookAppointmentUsecase } from "./application/bookAppointment.usecase";
@@ -35,6 +36,7 @@ const bookAppointmentUsecase = new BookAppointmentUsecase(
   departmentRepo,
   locationRepo,
   patientRepo,
+  subscriptionEntitlementServiceRepo,
 );
 const rescheduleAppointmentUsecase = new RescheduleAppointmentUsecase(
   appointmentRepo,

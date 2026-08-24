@@ -81,6 +81,7 @@ export declare const ModelName: {
     readonly TenantSubscription: 'TenantSubscription';
     readonly SubscriptionProvider: 'SubscriptionProvider';
     readonly PaymentWebhookEvent: 'PaymentWebhookEvent';
+    readonly TenantSubscriptionEvent: 'TenantSubscriptionEvent';
     readonly Tenant: 'Tenant';
     readonly MrnSequence: 'MrnSequence';
 };
@@ -928,6 +929,24 @@ export declare const PaymentWebhookEventScalarFieldEnum: {
     readonly updatedAt: 'updatedAt';
 };
 export type PaymentWebhookEventScalarFieldEnum = (typeof PaymentWebhookEventScalarFieldEnum)[keyof typeof PaymentWebhookEventScalarFieldEnum];
+export declare const TenantSubscriptionEventScalarFieldEnum: {
+    readonly id: 'id';
+    readonly subscriptionId: 'subscriptionId';
+    readonly tenantId: 'tenantId';
+    readonly eventType: 'eventType';
+    readonly fromPlanId: 'fromPlanId';
+    readonly toPlanId: 'toPlanId';
+    readonly fromPlanPriceId: 'fromPlanPriceId';
+    readonly toPlanPriceId: 'toPlanPriceId';
+    readonly fromStatus: 'fromStatus';
+    readonly toStatus: 'toStatus';
+    readonly effectiveAt: 'effectiveAt';
+    readonly triggeredBy: 'triggeredBy';
+    readonly reason: 'reason';
+    readonly metadata: 'metadata';
+    readonly createdAt: 'createdAt';
+};
+export type TenantSubscriptionEventScalarFieldEnum = (typeof TenantSubscriptionEventScalarFieldEnum)[keyof typeof TenantSubscriptionEventScalarFieldEnum];
 export declare const TenantScalarFieldEnum: {
     readonly id: 'id';
     readonly name: 'name';
@@ -1518,6 +1537,18 @@ export declare const PaymentWebhookEventOrderByRelevanceFieldEnum: {
     readonly errorMessage: 'errorMessage';
 };
 export type PaymentWebhookEventOrderByRelevanceFieldEnum = (typeof PaymentWebhookEventOrderByRelevanceFieldEnum)[keyof typeof PaymentWebhookEventOrderByRelevanceFieldEnum];
+export declare const TenantSubscriptionEventOrderByRelevanceFieldEnum: {
+    readonly id: 'id';
+    readonly subscriptionId: 'subscriptionId';
+    readonly tenantId: 'tenantId';
+    readonly fromPlanId: 'fromPlanId';
+    readonly toPlanId: 'toPlanId';
+    readonly fromPlanPriceId: 'fromPlanPriceId';
+    readonly toPlanPriceId: 'toPlanPriceId';
+    readonly triggeredBy: 'triggeredBy';
+    readonly reason: 'reason';
+};
+export type TenantSubscriptionEventOrderByRelevanceFieldEnum = (typeof TenantSubscriptionEventOrderByRelevanceFieldEnum)[keyof typeof TenantSubscriptionEventOrderByRelevanceFieldEnum];
 export declare const TenantOrderByRelevanceFieldEnum: {
     readonly id: 'id';
     readonly name: 'name';

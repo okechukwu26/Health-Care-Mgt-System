@@ -10,6 +10,7 @@ import {
   PendingChangeType,
   SubscriptionStatus,
 } from "../../../generated/prisma/enums";
+import { PlanPrice, SubscriptionPlan } from "../../../generated/prisma/client";
 
 const MAX_FAILED_PAYMENTS = 3;
 
@@ -39,6 +40,8 @@ export interface TenantSubscriptionProps {
   pendingPlanId: string | null;
   pendingPlanPriceId: string | null;
   pendingEffectiveAt: Date | null;
+  plan: SubscriptionPlan | null;
+  planPrice: PlanPrice | null;
 }
 
 const GRACE_PERIOD_MS = 3 * 24 * 60 * 60 * 1000; // 3 days
@@ -79,6 +82,8 @@ export class TenantSubscription {
       pendingEffectiveAt: null,
       pendingPlanId: null,
       pendingPlanPriceId: null,
+      planPrice: null,
+      plan: null,
     });
   }
 

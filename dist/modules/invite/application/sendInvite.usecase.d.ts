@@ -7,6 +7,7 @@ import { MembershipInviteRepository } from "../domain/membershipInvite.repositor
 import { LocationRepository } from "../../location/domain/location.repository";
 import { membershipInviteRoleRepository } from "../domain/membershipInviteRole.respository";
 import { DepartmentRepository } from "../../department/domain/department.repository";
+import { SubscriptionEntitlementService } from "../../subscription/domain/subscriptionEntitlement.service";
 export interface SendInviteInput {
     email: string;
     tenantId: string;
@@ -27,7 +28,8 @@ export declare class SendInviteUseCase {
     private location;
     private membershipInviteRole;
     private departmentRepo;
-    constructor(users: UserRepository, invites: MembershipInviteRepository, memberships: MembershipRepository, tenantRepo: TenantRepository, membershipRole: MembershipRoleRepository, location: LocationRepository, membershipInviteRole: membershipInviteRoleRepository, departmentRepo: DepartmentRepository);
+    private subscriptionEntitlementServiceRepo;
+    constructor(users: UserRepository, invites: MembershipInviteRepository, memberships: MembershipRepository, tenantRepo: TenantRepository, membershipRole: MembershipRoleRepository, location: LocationRepository, membershipInviteRole: membershipInviteRoleRepository, departmentRepo: DepartmentRepository, subscriptionEntitlementServiceRepo: SubscriptionEntitlementService);
     execute(input: SendInviteInput): Promise<void>;
 }
 //# sourceMappingURL=sendInvite.usecase.d.ts.map

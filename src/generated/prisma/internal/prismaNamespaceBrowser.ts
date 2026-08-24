@@ -106,6 +106,7 @@ export const ModelName = {
   TenantSubscription: 'TenantSubscription',
   SubscriptionProvider: 'SubscriptionProvider',
   PaymentWebhookEvent: 'PaymentWebhookEvent',
+  TenantSubscriptionEvent: 'TenantSubscriptionEvent',
   Tenant: 'Tenant',
   MrnSequence: 'MrnSequence'
 } as const
@@ -1127,6 +1128,27 @@ export const PaymentWebhookEventScalarFieldEnum = {
 export type PaymentWebhookEventScalarFieldEnum = (typeof PaymentWebhookEventScalarFieldEnum)[keyof typeof PaymentWebhookEventScalarFieldEnum]
 
 
+export const TenantSubscriptionEventScalarFieldEnum = {
+  id: 'id',
+  subscriptionId: 'subscriptionId',
+  tenantId: 'tenantId',
+  eventType: 'eventType',
+  fromPlanId: 'fromPlanId',
+  toPlanId: 'toPlanId',
+  fromPlanPriceId: 'fromPlanPriceId',
+  toPlanPriceId: 'toPlanPriceId',
+  fromStatus: 'fromStatus',
+  toStatus: 'toStatus',
+  effectiveAt: 'effectiveAt',
+  triggeredBy: 'triggeredBy',
+  reason: 'reason',
+  metadata: 'metadata',
+  createdAt: 'createdAt'
+} as const
+
+export type TenantSubscriptionEventScalarFieldEnum = (typeof TenantSubscriptionEventScalarFieldEnum)[keyof typeof TenantSubscriptionEventScalarFieldEnum]
+
+
 export const TenantScalarFieldEnum = {
   id: 'id',
   name: 'name',
@@ -1904,6 +1926,21 @@ export const PaymentWebhookEventOrderByRelevanceFieldEnum = {
 } as const
 
 export type PaymentWebhookEventOrderByRelevanceFieldEnum = (typeof PaymentWebhookEventOrderByRelevanceFieldEnum)[keyof typeof PaymentWebhookEventOrderByRelevanceFieldEnum]
+
+
+export const TenantSubscriptionEventOrderByRelevanceFieldEnum = {
+  id: 'id',
+  subscriptionId: 'subscriptionId',
+  tenantId: 'tenantId',
+  fromPlanId: 'fromPlanId',
+  toPlanId: 'toPlanId',
+  fromPlanPriceId: 'fromPlanPriceId',
+  toPlanPriceId: 'toPlanPriceId',
+  triggeredBy: 'triggeredBy',
+  reason: 'reason'
+} as const
+
+export type TenantSubscriptionEventOrderByRelevanceFieldEnum = (typeof TenantSubscriptionEventOrderByRelevanceFieldEnum)[keyof typeof TenantSubscriptionEventOrderByRelevanceFieldEnum]
 
 
 export const TenantOrderByRelevanceFieldEnum = {

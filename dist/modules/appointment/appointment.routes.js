@@ -1,6 +1,6 @@
 import { Router } from "express";
 import { successHandler } from "../../shared/middleware/successHandler";
-import { appointmentRepo, departmentRepo, locationRepo, patientRepo, userRepo, } from "../repo";
+import { appointmentRepo, departmentRepo, locationRepo, patientRepo, subscriptionEntitlementServiceRepo, userRepo, } from "../repo";
 import { BookAppointmentUsecase } from "./application/bookAppointment.usecase";
 import { RescheduleAppointmentUsecase } from "./application/rescheduleAppointment.usecase";
 import { UpdateAppointmentStatusUsecase } from "./application/updateAppointmentStatus.usecase";
@@ -12,7 +12,7 @@ import { PermissionCode } from "../role/permission.enum";
 import { GetQueueUsecase } from "./application/getQueue.usecase";
 import { WalkInUsecase } from "./application/walkIn.usecase";
 const router = Router();
-const bookAppointmentUsecase = new BookAppointmentUsecase(appointmentRepo, userRepo, departmentRepo, locationRepo, patientRepo);
+const bookAppointmentUsecase = new BookAppointmentUsecase(appointmentRepo, userRepo, departmentRepo, locationRepo, patientRepo, subscriptionEntitlementServiceRepo);
 const rescheduleAppointmentUsecase = new RescheduleAppointmentUsecase(appointmentRepo);
 const updateAppointmentStatusUsecase = new UpdateAppointmentStatusUsecase(appointmentRepo);
 const updateAppointmentDetailsUsecase = new UpdateAppointmentDetailsUsecase(appointmentRepo);

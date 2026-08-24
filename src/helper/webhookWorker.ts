@@ -7,6 +7,7 @@ import {
   paymentWebhookEventRepo,
   subscriptionRepo,
   tenantRepo,
+  tenantSubEventRepo,
 } from "../modules/repo";
 import { redisConnection } from "../shared/kernel/redis";
 
@@ -15,6 +16,7 @@ const processWebhookEventUsecase = new ProcessWebhookEventUsecase(
   paymentWebhookEventRepo,
   subscriptionRepo,
   tenantRepo,
+  tenantSubEventRepo,
 );
 
 export const webhookWorker = new Worker<WebhookJobData>(

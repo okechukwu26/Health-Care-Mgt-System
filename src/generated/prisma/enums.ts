@@ -376,7 +376,10 @@ export const LimitKey = {
   MAX_STORAGE_GB: 'MAX_STORAGE_GB',
   MAX_API_REQUESTS_PER_MONTH: 'MAX_API_REQUESTS_PER_MONTH',
   MAX_EMAILS_PER_MONTH: 'MAX_EMAILS_PER_MONTH',
-  MAX_SMS_PER_MONTH: 'MAX_SMS_PER_MONTH'
+  MAX_SMS_PER_MONTH: 'MAX_SMS_PER_MONTH',
+  MAX_INVENTORY_ITEMS: 'MAX_INVENTORY_ITEMS',
+  MAX_LAB_TESTS_PER_MONTH: 'MAX_LAB_TESTS_PER_MONTH',
+  MAX_RADIOLOGY_ORDERS_PER_MONTH: 'MAX_RADIOLOGY_ORDERS_PER_MONTH'
 } as const
 
 export type LimitKey = (typeof LimitKey)[keyof typeof LimitKey]
@@ -391,7 +394,10 @@ export const FeatureKey = {
   ADVANCED_REPORTS: 'ADVANCED_REPORTS',
   API_ACCESS: 'API_ACCESS',
   PRIORITY_SUPPORT: 'PRIORITY_SUPPORT',
-  CUSTOM_BRANDING: 'CUSTOM_BRANDING'
+  CUSTOM_BRANDING: 'CUSTOM_BRANDING',
+  INVENTORY_MANAGEMENT: 'INVENTORY_MANAGEMENT',
+  LABORATORY: 'LABORATORY',
+  RADIOLOGY: 'RADIOLOGY'
 } as const
 
 export type FeatureKey = (typeof FeatureKey)[keyof typeof FeatureKey]
@@ -405,6 +411,24 @@ export const PendingChangeType = {
 } as const
 
 export type PendingChangeType = (typeof PendingChangeType)[keyof typeof PendingChangeType]
+
+
+export const SubscriptionEventType = {
+  CREATED: 'CREATED',
+  RENEWED: 'RENEWED',
+  UPGRADED: 'UPGRADED',
+  DOWNGRADED: 'DOWNGRADED',
+  PLAN_CHANGE_QUEUED: 'PLAN_CHANGE_QUEUED',
+  PLAN_CHANGE_CANCELED: 'PLAN_CHANGE_CANCELED',
+  CANCELED: 'CANCELED',
+  REACTIVATED: 'REACTIVATED',
+  PAST_DUE: 'PAST_DUE',
+  DEACTIVATED: 'DEACTIVATED',
+  ENDED: 'ENDED',
+  TRIAL_PLAN_CHANGE: 'TRIAL_PLAN_CHANGE'
+} as const
+
+export type SubscriptionEventType = (typeof SubscriptionEventType)[keyof typeof SubscriptionEventType]
 
 
 export const TenantStatus = {

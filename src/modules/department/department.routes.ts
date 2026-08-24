@@ -1,7 +1,7 @@
 import { departmentProps } from "./domain/department.entity";
 import { NextFunction, Request, Response, Router } from "express";
 import { CreateDepartmentUsecase } from "./application/createDepartment.usecase";
-import { departmentRepo } from "../repo";
+import { departmentRepo, subscriptionEntitlementServiceRepo } from "../repo";
 import { AuthContext } from "../../types/express";
 import { successHandler } from "../../shared/middleware/successHandler";
 import { GetDepartmentUseCase } from "./application/getDepartment";
@@ -12,7 +12,10 @@ import { PermissionCode } from "../role/permission.enum";
 
 const router = Router();
 
-const createDepartmentUsecase = new CreateDepartmentUsecase(departmentRepo);
+const createDepartmentUsecase = new CreateDepartmentUsecase(
+  departmentRepo,
+  subscriptionEntitlementServiceRepo,
+);
 const getDepartmentUsecase = new GetDepartmentUseCase(departmentRepo);
 /**
  * @openapi

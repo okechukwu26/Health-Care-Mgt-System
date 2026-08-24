@@ -36,6 +36,8 @@ export class TenantSubscription {
             pendingEffectiveAt: null,
             pendingPlanId: null,
             pendingPlanPriceId: null,
+            planPrice: null,
+            plan: null,
         });
     }
     static reconstitute(props) {

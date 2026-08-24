@@ -9,6 +9,7 @@ import {
   membershipRepo,
   membershipRoleInviteRepo,
   memberShipRoleRepo,
+  subscriptionEntitlementServiceRepo,
   tenantRepo,
   userRepo,
 } from "../repo";
@@ -37,6 +38,7 @@ const sendinvite = new SendInviteUseCase(
   locationRepo,
   membershipRoleInviteRepo,
   departmentRepo,
+  subscriptionEntitlementServiceRepo,
 );
 const acceptInvite = new AcceptInviteUseCase(
   inviteRepo,

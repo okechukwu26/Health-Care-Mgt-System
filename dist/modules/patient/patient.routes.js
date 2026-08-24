@@ -1,7 +1,7 @@
 import { Router } from "express";
 import { GetPatientUseCase } from "./application/getPatient.usecase";
 import { RegisterPatientUsecase } from "./application/registerPatient.usecase";
-import { locationRepo, patientRepo } from "../repo";
+import { locationRepo, patientRepo, subscriptionEntitlementServiceRepo, } from "../repo";
 import { successHandler } from "../../shared/middleware/successHandler";
 import { validate } from "../../shared/middleware/validate";
 import { registerPatientSchema, updatePatientSchema } from "./validation";
@@ -10,7 +10,7 @@ import { ChangePatientStatusUsecase } from "./application/changePatientStatus.us
 import { validatePermission } from "../../shared/middleware/permission";
 import { PermissionCode } from "../role/permission.enum";
 const router = Router();
-const registerPatient = new RegisterPatientUsecase(patientRepo, locationRepo);
+const registerPatient = new RegisterPatientUsecase(patientRepo, locationRepo, subscriptionEntitlementServiceRepo);
 const getPatient = new GetPatientUseCase(patientRepo);
 const updatePatient = new UpdatePatientUsecase(patientRepo);
 const changePatientStatus = new ChangePatientStatusUsecase(patientRepo);

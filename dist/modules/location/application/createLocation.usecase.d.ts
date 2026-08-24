@@ -1,4 +1,5 @@
 import { LocationStatus, LocationType } from "../../../generated/prisma/enums";
+import { SubscriptionEntitlementService } from "../../subscription/domain/subscriptionEntitlement.service";
 import { TenantRepository } from "../../tenant/domain/tenant.repository";
 import { LocationRepository } from "../domain/location.repository";
 export interface CreateLocationInput {
@@ -25,7 +26,8 @@ export interface CreateLocationInput {
 export declare class CreateLocationUseCase {
     private tenantRepo;
     private locationRepo;
-    constructor(tenantRepo: TenantRepository, locationRepo: LocationRepository);
+    private subscriptionEntitlementServiceRepo;
+    constructor(tenantRepo: TenantRepository, locationRepo: LocationRepository, subscriptionEntitlementServiceRepo: SubscriptionEntitlementService);
     execute(input: CreateLocationInput): Promise<void>;
 }
 //# sourceMappingURL=createLocation.usecase.d.ts.map

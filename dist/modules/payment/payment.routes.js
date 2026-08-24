@@ -1,10 +1,10 @@
 import { Router } from "express";
 import { initializeTransactionSchema } from "./validation";
 import { InitializeTransactionUsecase } from "../subscription/application/initializeTransaction.usecase";
-import { paymentRepo, subscriptionRepo } from "../repo";
+import { paymentRepo, subscriptionRepo, tenantSubEventRepo } from "../repo";
 import { successHandler } from "../../shared/middleware/successHandler";
 const router = Router();
-const initializeTransactionUsecase = new InitializeTransactionUsecase(paymentRepo, subscriptionRepo);
+const initializeTransactionUsecase = new InitializeTransactionUsecase(paymentRepo, subscriptionRepo, tenantSubEventRepo);
 /**
  * @openapi
  * /api/v1/payment/subscriptions/initialize:

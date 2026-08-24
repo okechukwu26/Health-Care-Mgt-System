@@ -1,6 +1,6 @@
 import { Router } from "express";
 import { CreateLocationUseCase } from "./application/createLocation.usecase";
-import { locationRepo, tenantRepo } from "../repo";
+import { locationRepo, subscriptionEntitlementServiceRepo, tenantRepo, } from "../repo";
 import { successHandler } from "../../shared/middleware/successHandler";
 import { GetAllLocationsUseCase } from "./application/getAllLocation.usecase";
 import { GetLocationUseCase } from "./application/getLocation.usecase";
@@ -10,7 +10,7 @@ import { validate } from "../../shared/middleware/validate";
 import { validatePermission } from "../../shared/middleware/permission";
 import { PermissionCode } from "../role/permission.enum";
 const router = Router();
-const createLocationUseCase = new CreateLocationUseCase(tenantRepo, locationRepo);
+const createLocationUseCase = new CreateLocationUseCase(tenantRepo, locationRepo, subscriptionEntitlementServiceRepo);
 const getAllPaginatedLocation = new GetAllLocationsUseCase(locationRepo);
 const getLocation = new GetLocationUseCase(locationRepo);
 const locationUpdateCase = new LocationUpdateUsecase(locationRepo);
