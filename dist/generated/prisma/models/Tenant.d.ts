@@ -266,6 +266,7 @@ export type TenantWhereInput = {
     invoices?: Prisma.InvoiceListRelationFilter;
     invoiceItems?: Prisma.InvoiceItemListRelationFilter;
     payments?: Prisma.PaymentListRelationFilter;
+    tenantSubscriptionEvent?: Prisma.TenantSubscriptionEventListRelationFilter;
     auditLogs?: Prisma.AuditLogListRelationFilter;
     notifications?: Prisma.NotificationListRelationFilter;
     files?: Prisma.FileAttachmentListRelationFilter;
@@ -327,6 +328,7 @@ export type TenantOrderByWithRelationInput = {
     invoices?: Prisma.InvoiceOrderByRelationAggregateInput;
     invoiceItems?: Prisma.InvoiceItemOrderByRelationAggregateInput;
     payments?: Prisma.PaymentOrderByRelationAggregateInput;
+    tenantSubscriptionEvent?: Prisma.TenantSubscriptionEventOrderByRelationAggregateInput;
     auditLogs?: Prisma.AuditLogOrderByRelationAggregateInput;
     notifications?: Prisma.NotificationOrderByRelationAggregateInput;
     files?: Prisma.FileAttachmentOrderByRelationAggregateInput;
@@ -392,6 +394,7 @@ export type TenantWhereUniqueInput = Prisma.AtLeast<{
     invoices?: Prisma.InvoiceListRelationFilter;
     invoiceItems?: Prisma.InvoiceItemListRelationFilter;
     payments?: Prisma.PaymentListRelationFilter;
+    tenantSubscriptionEvent?: Prisma.TenantSubscriptionEventListRelationFilter;
     auditLogs?: Prisma.AuditLogListRelationFilter;
     notifications?: Prisma.NotificationListRelationFilter;
     files?: Prisma.FileAttachmentListRelationFilter;
@@ -494,6 +497,7 @@ export type TenantCreateInput = {
     invoices?: Prisma.InvoiceCreateNestedManyWithoutTenantInput;
     invoiceItems?: Prisma.InvoiceItemCreateNestedManyWithoutTenantInput;
     payments?: Prisma.PaymentCreateNestedManyWithoutTenantInput;
+    tenantSubscriptionEvent?: Prisma.TenantSubscriptionEventCreateNestedManyWithoutTenantInput;
     auditLogs?: Prisma.AuditLogCreateNestedManyWithoutTenantInput;
     notifications?: Prisma.NotificationCreateNestedManyWithoutTenantInput;
     files?: Prisma.FileAttachmentCreateNestedManyWithoutTenantInput;
@@ -554,6 +558,7 @@ export type TenantUncheckedCreateInput = {
     invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutTenantInput;
     invoiceItems?: Prisma.InvoiceItemUncheckedCreateNestedManyWithoutTenantInput;
     payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutTenantInput;
+    tenantSubscriptionEvent?: Prisma.TenantSubscriptionEventUncheckedCreateNestedManyWithoutTenantInput;
     auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutTenantInput;
     notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutTenantInput;
     files?: Prisma.FileAttachmentUncheckedCreateNestedManyWithoutTenantInput;
@@ -614,6 +619,7 @@ export type TenantUpdateInput = {
     invoices?: Prisma.InvoiceUpdateManyWithoutTenantNestedInput;
     invoiceItems?: Prisma.InvoiceItemUpdateManyWithoutTenantNestedInput;
     payments?: Prisma.PaymentUpdateManyWithoutTenantNestedInput;
+    tenantSubscriptionEvent?: Prisma.TenantSubscriptionEventUpdateManyWithoutTenantNestedInput;
     auditLogs?: Prisma.AuditLogUpdateManyWithoutTenantNestedInput;
     notifications?: Prisma.NotificationUpdateManyWithoutTenantNestedInput;
     files?: Prisma.FileAttachmentUpdateManyWithoutTenantNestedInput;
@@ -674,6 +680,7 @@ export type TenantUncheckedUpdateInput = {
     invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutTenantNestedInput;
     invoiceItems?: Prisma.InvoiceItemUncheckedUpdateManyWithoutTenantNestedInput;
     payments?: Prisma.PaymentUncheckedUpdateManyWithoutTenantNestedInput;
+    tenantSubscriptionEvent?: Prisma.TenantSubscriptionEventUncheckedUpdateManyWithoutTenantNestedInput;
     auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutTenantNestedInput;
     notifications?: Prisma.NotificationUncheckedUpdateManyWithoutTenantNestedInput;
     files?: Prisma.FileAttachmentUncheckedUpdateManyWithoutTenantNestedInput;
@@ -1319,6 +1326,18 @@ export type TenantUncheckedUpdateOneWithoutCurrentSubscriptionNestedInput = {
     connect?: Prisma.TenantWhereUniqueInput;
     update?: Prisma.XOR<Prisma.XOR<Prisma.TenantUpdateToOneWithWhereWithoutCurrentSubscriptionInput, Prisma.TenantUpdateWithoutCurrentSubscriptionInput>, Prisma.TenantUncheckedUpdateWithoutCurrentSubscriptionInput>;
 };
+export type TenantCreateNestedOneWithoutTenantSubscriptionEventInput = {
+    create?: Prisma.XOR<Prisma.TenantCreateWithoutTenantSubscriptionEventInput, Prisma.TenantUncheckedCreateWithoutTenantSubscriptionEventInput>;
+    connectOrCreate?: Prisma.TenantCreateOrConnectWithoutTenantSubscriptionEventInput;
+    connect?: Prisma.TenantWhereUniqueInput;
+};
+export type TenantUpdateOneRequiredWithoutTenantSubscriptionEventNestedInput = {
+    create?: Prisma.XOR<Prisma.TenantCreateWithoutTenantSubscriptionEventInput, Prisma.TenantUncheckedCreateWithoutTenantSubscriptionEventInput>;
+    connectOrCreate?: Prisma.TenantCreateOrConnectWithoutTenantSubscriptionEventInput;
+    upsert?: Prisma.TenantUpsertWithoutTenantSubscriptionEventInput;
+    connect?: Prisma.TenantWhereUniqueInput;
+    update?: Prisma.XOR<Prisma.XOR<Prisma.TenantUpdateToOneWithWhereWithoutTenantSubscriptionEventInput, Prisma.TenantUpdateWithoutTenantSubscriptionEventInput>, Prisma.TenantUncheckedUpdateWithoutTenantSubscriptionEventInput>;
+};
 export type EnumTenantStatusFieldUpdateOperationsInput = {
     set?: $Enums.TenantStatus;
 };
@@ -1388,6 +1407,7 @@ export type TenantCreateWithoutMembershipsInput = {
     invoices?: Prisma.InvoiceCreateNestedManyWithoutTenantInput;
     invoiceItems?: Prisma.InvoiceItemCreateNestedManyWithoutTenantInput;
     payments?: Prisma.PaymentCreateNestedManyWithoutTenantInput;
+    tenantSubscriptionEvent?: Prisma.TenantSubscriptionEventCreateNestedManyWithoutTenantInput;
     auditLogs?: Prisma.AuditLogCreateNestedManyWithoutTenantInput;
     notifications?: Prisma.NotificationCreateNestedManyWithoutTenantInput;
     files?: Prisma.FileAttachmentCreateNestedManyWithoutTenantInput;
@@ -1447,6 +1467,7 @@ export type TenantUncheckedCreateWithoutMembershipsInput = {
     invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutTenantInput;
     invoiceItems?: Prisma.InvoiceItemUncheckedCreateNestedManyWithoutTenantInput;
     payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutTenantInput;
+    tenantSubscriptionEvent?: Prisma.TenantSubscriptionEventUncheckedCreateNestedManyWithoutTenantInput;
     auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutTenantInput;
     notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutTenantInput;
     files?: Prisma.FileAttachmentUncheckedCreateNestedManyWithoutTenantInput;
@@ -1519,6 +1540,7 @@ export type TenantUpdateWithoutMembershipsInput = {
     invoices?: Prisma.InvoiceUpdateManyWithoutTenantNestedInput;
     invoiceItems?: Prisma.InvoiceItemUpdateManyWithoutTenantNestedInput;
     payments?: Prisma.PaymentUpdateManyWithoutTenantNestedInput;
+    tenantSubscriptionEvent?: Prisma.TenantSubscriptionEventUpdateManyWithoutTenantNestedInput;
     auditLogs?: Prisma.AuditLogUpdateManyWithoutTenantNestedInput;
     notifications?: Prisma.NotificationUpdateManyWithoutTenantNestedInput;
     files?: Prisma.FileAttachmentUpdateManyWithoutTenantNestedInput;
@@ -1578,6 +1600,7 @@ export type TenantUncheckedUpdateWithoutMembershipsInput = {
     invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutTenantNestedInput;
     invoiceItems?: Prisma.InvoiceItemUncheckedUpdateManyWithoutTenantNestedInput;
     payments?: Prisma.PaymentUncheckedUpdateManyWithoutTenantNestedInput;
+    tenantSubscriptionEvent?: Prisma.TenantSubscriptionEventUncheckedUpdateManyWithoutTenantNestedInput;
     auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutTenantNestedInput;
     notifications?: Prisma.NotificationUncheckedUpdateManyWithoutTenantNestedInput;
     files?: Prisma.FileAttachmentUncheckedUpdateManyWithoutTenantNestedInput;
@@ -1637,6 +1660,7 @@ export type TenantCreateWithoutMembershipInvitesInput = {
     invoices?: Prisma.InvoiceCreateNestedManyWithoutTenantInput;
     invoiceItems?: Prisma.InvoiceItemCreateNestedManyWithoutTenantInput;
     payments?: Prisma.PaymentCreateNestedManyWithoutTenantInput;
+    tenantSubscriptionEvent?: Prisma.TenantSubscriptionEventCreateNestedManyWithoutTenantInput;
     auditLogs?: Prisma.AuditLogCreateNestedManyWithoutTenantInput;
     notifications?: Prisma.NotificationCreateNestedManyWithoutTenantInput;
     files?: Prisma.FileAttachmentCreateNestedManyWithoutTenantInput;
@@ -1696,6 +1720,7 @@ export type TenantUncheckedCreateWithoutMembershipInvitesInput = {
     invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutTenantInput;
     invoiceItems?: Prisma.InvoiceItemUncheckedCreateNestedManyWithoutTenantInput;
     payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutTenantInput;
+    tenantSubscriptionEvent?: Prisma.TenantSubscriptionEventUncheckedCreateNestedManyWithoutTenantInput;
     auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutTenantInput;
     notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutTenantInput;
     files?: Prisma.FileAttachmentUncheckedCreateNestedManyWithoutTenantInput;
@@ -1768,6 +1793,7 @@ export type TenantUpdateWithoutMembershipInvitesInput = {
     invoices?: Prisma.InvoiceUpdateManyWithoutTenantNestedInput;
     invoiceItems?: Prisma.InvoiceItemUpdateManyWithoutTenantNestedInput;
     payments?: Prisma.PaymentUpdateManyWithoutTenantNestedInput;
+    tenantSubscriptionEvent?: Prisma.TenantSubscriptionEventUpdateManyWithoutTenantNestedInput;
     auditLogs?: Prisma.AuditLogUpdateManyWithoutTenantNestedInput;
     notifications?: Prisma.NotificationUpdateManyWithoutTenantNestedInput;
     files?: Prisma.FileAttachmentUpdateManyWithoutTenantNestedInput;
@@ -1827,6 +1853,7 @@ export type TenantUncheckedUpdateWithoutMembershipInvitesInput = {
     invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutTenantNestedInput;
     invoiceItems?: Prisma.InvoiceItemUncheckedUpdateManyWithoutTenantNestedInput;
     payments?: Prisma.PaymentUncheckedUpdateManyWithoutTenantNestedInput;
+    tenantSubscriptionEvent?: Prisma.TenantSubscriptionEventUncheckedUpdateManyWithoutTenantNestedInput;
     auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutTenantNestedInput;
     notifications?: Prisma.NotificationUncheckedUpdateManyWithoutTenantNestedInput;
     files?: Prisma.FileAttachmentUncheckedUpdateManyWithoutTenantNestedInput;
@@ -1886,6 +1913,7 @@ export type TenantCreateWithoutRolesInput = {
     invoices?: Prisma.InvoiceCreateNestedManyWithoutTenantInput;
     invoiceItems?: Prisma.InvoiceItemCreateNestedManyWithoutTenantInput;
     payments?: Prisma.PaymentCreateNestedManyWithoutTenantInput;
+    tenantSubscriptionEvent?: Prisma.TenantSubscriptionEventCreateNestedManyWithoutTenantInput;
     auditLogs?: Prisma.AuditLogCreateNestedManyWithoutTenantInput;
     notifications?: Prisma.NotificationCreateNestedManyWithoutTenantInput;
     files?: Prisma.FileAttachmentCreateNestedManyWithoutTenantInput;
@@ -1945,6 +1973,7 @@ export type TenantUncheckedCreateWithoutRolesInput = {
     invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutTenantInput;
     invoiceItems?: Prisma.InvoiceItemUncheckedCreateNestedManyWithoutTenantInput;
     payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutTenantInput;
+    tenantSubscriptionEvent?: Prisma.TenantSubscriptionEventUncheckedCreateNestedManyWithoutTenantInput;
     auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutTenantInput;
     notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutTenantInput;
     files?: Prisma.FileAttachmentUncheckedCreateNestedManyWithoutTenantInput;
@@ -2017,6 +2046,7 @@ export type TenantUpdateWithoutRolesInput = {
     invoices?: Prisma.InvoiceUpdateManyWithoutTenantNestedInput;
     invoiceItems?: Prisma.InvoiceItemUpdateManyWithoutTenantNestedInput;
     payments?: Prisma.PaymentUpdateManyWithoutTenantNestedInput;
+    tenantSubscriptionEvent?: Prisma.TenantSubscriptionEventUpdateManyWithoutTenantNestedInput;
     auditLogs?: Prisma.AuditLogUpdateManyWithoutTenantNestedInput;
     notifications?: Prisma.NotificationUpdateManyWithoutTenantNestedInput;
     files?: Prisma.FileAttachmentUpdateManyWithoutTenantNestedInput;
@@ -2076,6 +2106,7 @@ export type TenantUncheckedUpdateWithoutRolesInput = {
     invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutTenantNestedInput;
     invoiceItems?: Prisma.InvoiceItemUncheckedUpdateManyWithoutTenantNestedInput;
     payments?: Prisma.PaymentUncheckedUpdateManyWithoutTenantNestedInput;
+    tenantSubscriptionEvent?: Prisma.TenantSubscriptionEventUncheckedUpdateManyWithoutTenantNestedInput;
     auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutTenantNestedInput;
     notifications?: Prisma.NotificationUncheckedUpdateManyWithoutTenantNestedInput;
     files?: Prisma.FileAttachmentUncheckedUpdateManyWithoutTenantNestedInput;
@@ -2135,6 +2166,7 @@ export type TenantCreateWithoutAdmissionsInput = {
     invoices?: Prisma.InvoiceCreateNestedManyWithoutTenantInput;
     invoiceItems?: Prisma.InvoiceItemCreateNestedManyWithoutTenantInput;
     payments?: Prisma.PaymentCreateNestedManyWithoutTenantInput;
+    tenantSubscriptionEvent?: Prisma.TenantSubscriptionEventCreateNestedManyWithoutTenantInput;
     auditLogs?: Prisma.AuditLogCreateNestedManyWithoutTenantInput;
     notifications?: Prisma.NotificationCreateNestedManyWithoutTenantInput;
     files?: Prisma.FileAttachmentCreateNestedManyWithoutTenantInput;
@@ -2194,6 +2226,7 @@ export type TenantUncheckedCreateWithoutAdmissionsInput = {
     invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutTenantInput;
     invoiceItems?: Prisma.InvoiceItemUncheckedCreateNestedManyWithoutTenantInput;
     payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutTenantInput;
+    tenantSubscriptionEvent?: Prisma.TenantSubscriptionEventUncheckedCreateNestedManyWithoutTenantInput;
     auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutTenantInput;
     notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutTenantInput;
     files?: Prisma.FileAttachmentUncheckedCreateNestedManyWithoutTenantInput;
@@ -2266,6 +2299,7 @@ export type TenantUpdateWithoutAdmissionsInput = {
     invoices?: Prisma.InvoiceUpdateManyWithoutTenantNestedInput;
     invoiceItems?: Prisma.InvoiceItemUpdateManyWithoutTenantNestedInput;
     payments?: Prisma.PaymentUpdateManyWithoutTenantNestedInput;
+    tenantSubscriptionEvent?: Prisma.TenantSubscriptionEventUpdateManyWithoutTenantNestedInput;
     auditLogs?: Prisma.AuditLogUpdateManyWithoutTenantNestedInput;
     notifications?: Prisma.NotificationUpdateManyWithoutTenantNestedInput;
     files?: Prisma.FileAttachmentUpdateManyWithoutTenantNestedInput;
@@ -2325,6 +2359,7 @@ export type TenantUncheckedUpdateWithoutAdmissionsInput = {
     invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutTenantNestedInput;
     invoiceItems?: Prisma.InvoiceItemUncheckedUpdateManyWithoutTenantNestedInput;
     payments?: Prisma.PaymentUncheckedUpdateManyWithoutTenantNestedInput;
+    tenantSubscriptionEvent?: Prisma.TenantSubscriptionEventUncheckedUpdateManyWithoutTenantNestedInput;
     auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutTenantNestedInput;
     notifications?: Prisma.NotificationUncheckedUpdateManyWithoutTenantNestedInput;
     files?: Prisma.FileAttachmentUncheckedUpdateManyWithoutTenantNestedInput;
@@ -2384,6 +2419,7 @@ export type TenantCreateWithoutAppointmentsInput = {
     invoices?: Prisma.InvoiceCreateNestedManyWithoutTenantInput;
     invoiceItems?: Prisma.InvoiceItemCreateNestedManyWithoutTenantInput;
     payments?: Prisma.PaymentCreateNestedManyWithoutTenantInput;
+    tenantSubscriptionEvent?: Prisma.TenantSubscriptionEventCreateNestedManyWithoutTenantInput;
     auditLogs?: Prisma.AuditLogCreateNestedManyWithoutTenantInput;
     notifications?: Prisma.NotificationCreateNestedManyWithoutTenantInput;
     files?: Prisma.FileAttachmentCreateNestedManyWithoutTenantInput;
@@ -2443,6 +2479,7 @@ export type TenantUncheckedCreateWithoutAppointmentsInput = {
     invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutTenantInput;
     invoiceItems?: Prisma.InvoiceItemUncheckedCreateNestedManyWithoutTenantInput;
     payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutTenantInput;
+    tenantSubscriptionEvent?: Prisma.TenantSubscriptionEventUncheckedCreateNestedManyWithoutTenantInput;
     auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutTenantInput;
     notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutTenantInput;
     files?: Prisma.FileAttachmentUncheckedCreateNestedManyWithoutTenantInput;
@@ -2515,6 +2552,7 @@ export type TenantUpdateWithoutAppointmentsInput = {
     invoices?: Prisma.InvoiceUpdateManyWithoutTenantNestedInput;
     invoiceItems?: Prisma.InvoiceItemUpdateManyWithoutTenantNestedInput;
     payments?: Prisma.PaymentUpdateManyWithoutTenantNestedInput;
+    tenantSubscriptionEvent?: Prisma.TenantSubscriptionEventUpdateManyWithoutTenantNestedInput;
     auditLogs?: Prisma.AuditLogUpdateManyWithoutTenantNestedInput;
     notifications?: Prisma.NotificationUpdateManyWithoutTenantNestedInput;
     files?: Prisma.FileAttachmentUpdateManyWithoutTenantNestedInput;
@@ -2574,6 +2612,7 @@ export type TenantUncheckedUpdateWithoutAppointmentsInput = {
     invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutTenantNestedInput;
     invoiceItems?: Prisma.InvoiceItemUncheckedUpdateManyWithoutTenantNestedInput;
     payments?: Prisma.PaymentUncheckedUpdateManyWithoutTenantNestedInput;
+    tenantSubscriptionEvent?: Prisma.TenantSubscriptionEventUncheckedUpdateManyWithoutTenantNestedInput;
     auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutTenantNestedInput;
     notifications?: Prisma.NotificationUncheckedUpdateManyWithoutTenantNestedInput;
     files?: Prisma.FileAttachmentUncheckedUpdateManyWithoutTenantNestedInput;
@@ -2633,6 +2672,7 @@ export type TenantCreateWithoutDiagnosesInput = {
     invoices?: Prisma.InvoiceCreateNestedManyWithoutTenantInput;
     invoiceItems?: Prisma.InvoiceItemCreateNestedManyWithoutTenantInput;
     payments?: Prisma.PaymentCreateNestedManyWithoutTenantInput;
+    tenantSubscriptionEvent?: Prisma.TenantSubscriptionEventCreateNestedManyWithoutTenantInput;
     auditLogs?: Prisma.AuditLogCreateNestedManyWithoutTenantInput;
     notifications?: Prisma.NotificationCreateNestedManyWithoutTenantInput;
     files?: Prisma.FileAttachmentCreateNestedManyWithoutTenantInput;
@@ -2692,6 +2732,7 @@ export type TenantUncheckedCreateWithoutDiagnosesInput = {
     invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutTenantInput;
     invoiceItems?: Prisma.InvoiceItemUncheckedCreateNestedManyWithoutTenantInput;
     payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutTenantInput;
+    tenantSubscriptionEvent?: Prisma.TenantSubscriptionEventUncheckedCreateNestedManyWithoutTenantInput;
     auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutTenantInput;
     notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutTenantInput;
     files?: Prisma.FileAttachmentUncheckedCreateNestedManyWithoutTenantInput;
@@ -2764,6 +2805,7 @@ export type TenantUpdateWithoutDiagnosesInput = {
     invoices?: Prisma.InvoiceUpdateManyWithoutTenantNestedInput;
     invoiceItems?: Prisma.InvoiceItemUpdateManyWithoutTenantNestedInput;
     payments?: Prisma.PaymentUpdateManyWithoutTenantNestedInput;
+    tenantSubscriptionEvent?: Prisma.TenantSubscriptionEventUpdateManyWithoutTenantNestedInput;
     auditLogs?: Prisma.AuditLogUpdateManyWithoutTenantNestedInput;
     notifications?: Prisma.NotificationUpdateManyWithoutTenantNestedInput;
     files?: Prisma.FileAttachmentUpdateManyWithoutTenantNestedInput;
@@ -2823,6 +2865,7 @@ export type TenantUncheckedUpdateWithoutDiagnosesInput = {
     invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutTenantNestedInput;
     invoiceItems?: Prisma.InvoiceItemUncheckedUpdateManyWithoutTenantNestedInput;
     payments?: Prisma.PaymentUncheckedUpdateManyWithoutTenantNestedInput;
+    tenantSubscriptionEvent?: Prisma.TenantSubscriptionEventUncheckedUpdateManyWithoutTenantNestedInput;
     auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutTenantNestedInput;
     notifications?: Prisma.NotificationUncheckedUpdateManyWithoutTenantNestedInput;
     files?: Prisma.FileAttachmentUncheckedUpdateManyWithoutTenantNestedInput;
@@ -2882,6 +2925,7 @@ export type TenantCreateWithoutEncountersInput = {
     invoices?: Prisma.InvoiceCreateNestedManyWithoutTenantInput;
     invoiceItems?: Prisma.InvoiceItemCreateNestedManyWithoutTenantInput;
     payments?: Prisma.PaymentCreateNestedManyWithoutTenantInput;
+    tenantSubscriptionEvent?: Prisma.TenantSubscriptionEventCreateNestedManyWithoutTenantInput;
     auditLogs?: Prisma.AuditLogCreateNestedManyWithoutTenantInput;
     notifications?: Prisma.NotificationCreateNestedManyWithoutTenantInput;
     files?: Prisma.FileAttachmentCreateNestedManyWithoutTenantInput;
@@ -2941,6 +2985,7 @@ export type TenantUncheckedCreateWithoutEncountersInput = {
     invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutTenantInput;
     invoiceItems?: Prisma.InvoiceItemUncheckedCreateNestedManyWithoutTenantInput;
     payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutTenantInput;
+    tenantSubscriptionEvent?: Prisma.TenantSubscriptionEventUncheckedCreateNestedManyWithoutTenantInput;
     auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutTenantInput;
     notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutTenantInput;
     files?: Prisma.FileAttachmentUncheckedCreateNestedManyWithoutTenantInput;
@@ -3013,6 +3058,7 @@ export type TenantUpdateWithoutEncountersInput = {
     invoices?: Prisma.InvoiceUpdateManyWithoutTenantNestedInput;
     invoiceItems?: Prisma.InvoiceItemUpdateManyWithoutTenantNestedInput;
     payments?: Prisma.PaymentUpdateManyWithoutTenantNestedInput;
+    tenantSubscriptionEvent?: Prisma.TenantSubscriptionEventUpdateManyWithoutTenantNestedInput;
     auditLogs?: Prisma.AuditLogUpdateManyWithoutTenantNestedInput;
     notifications?: Prisma.NotificationUpdateManyWithoutTenantNestedInput;
     files?: Prisma.FileAttachmentUpdateManyWithoutTenantNestedInput;
@@ -3072,6 +3118,7 @@ export type TenantUncheckedUpdateWithoutEncountersInput = {
     invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutTenantNestedInput;
     invoiceItems?: Prisma.InvoiceItemUncheckedUpdateManyWithoutTenantNestedInput;
     payments?: Prisma.PaymentUncheckedUpdateManyWithoutTenantNestedInput;
+    tenantSubscriptionEvent?: Prisma.TenantSubscriptionEventUncheckedUpdateManyWithoutTenantNestedInput;
     auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutTenantNestedInput;
     notifications?: Prisma.NotificationUncheckedUpdateManyWithoutTenantNestedInput;
     files?: Prisma.FileAttachmentUncheckedUpdateManyWithoutTenantNestedInput;
@@ -3131,6 +3178,7 @@ export type TenantCreateWithoutPrescriptionsInput = {
     invoices?: Prisma.InvoiceCreateNestedManyWithoutTenantInput;
     invoiceItems?: Prisma.InvoiceItemCreateNestedManyWithoutTenantInput;
     payments?: Prisma.PaymentCreateNestedManyWithoutTenantInput;
+    tenantSubscriptionEvent?: Prisma.TenantSubscriptionEventCreateNestedManyWithoutTenantInput;
     auditLogs?: Prisma.AuditLogCreateNestedManyWithoutTenantInput;
     notifications?: Prisma.NotificationCreateNestedManyWithoutTenantInput;
     files?: Prisma.FileAttachmentCreateNestedManyWithoutTenantInput;
@@ -3190,6 +3238,7 @@ export type TenantUncheckedCreateWithoutPrescriptionsInput = {
     invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutTenantInput;
     invoiceItems?: Prisma.InvoiceItemUncheckedCreateNestedManyWithoutTenantInput;
     payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutTenantInput;
+    tenantSubscriptionEvent?: Prisma.TenantSubscriptionEventUncheckedCreateNestedManyWithoutTenantInput;
     auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutTenantInput;
     notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutTenantInput;
     files?: Prisma.FileAttachmentUncheckedCreateNestedManyWithoutTenantInput;
@@ -3262,6 +3311,7 @@ export type TenantUpdateWithoutPrescriptionsInput = {
     invoices?: Prisma.InvoiceUpdateManyWithoutTenantNestedInput;
     invoiceItems?: Prisma.InvoiceItemUpdateManyWithoutTenantNestedInput;
     payments?: Prisma.PaymentUpdateManyWithoutTenantNestedInput;
+    tenantSubscriptionEvent?: Prisma.TenantSubscriptionEventUpdateManyWithoutTenantNestedInput;
     auditLogs?: Prisma.AuditLogUpdateManyWithoutTenantNestedInput;
     notifications?: Prisma.NotificationUpdateManyWithoutTenantNestedInput;
     files?: Prisma.FileAttachmentUpdateManyWithoutTenantNestedInput;
@@ -3321,6 +3371,7 @@ export type TenantUncheckedUpdateWithoutPrescriptionsInput = {
     invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutTenantNestedInput;
     invoiceItems?: Prisma.InvoiceItemUncheckedUpdateManyWithoutTenantNestedInput;
     payments?: Prisma.PaymentUncheckedUpdateManyWithoutTenantNestedInput;
+    tenantSubscriptionEvent?: Prisma.TenantSubscriptionEventUncheckedUpdateManyWithoutTenantNestedInput;
     auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutTenantNestedInput;
     notifications?: Prisma.NotificationUncheckedUpdateManyWithoutTenantNestedInput;
     files?: Prisma.FileAttachmentUncheckedUpdateManyWithoutTenantNestedInput;
@@ -3380,6 +3431,7 @@ export type TenantCreateWithoutPrescriptionItemsInput = {
     invoices?: Prisma.InvoiceCreateNestedManyWithoutTenantInput;
     invoiceItems?: Prisma.InvoiceItemCreateNestedManyWithoutTenantInput;
     payments?: Prisma.PaymentCreateNestedManyWithoutTenantInput;
+    tenantSubscriptionEvent?: Prisma.TenantSubscriptionEventCreateNestedManyWithoutTenantInput;
     auditLogs?: Prisma.AuditLogCreateNestedManyWithoutTenantInput;
     notifications?: Prisma.NotificationCreateNestedManyWithoutTenantInput;
     files?: Prisma.FileAttachmentCreateNestedManyWithoutTenantInput;
@@ -3439,6 +3491,7 @@ export type TenantUncheckedCreateWithoutPrescriptionItemsInput = {
     invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutTenantInput;
     invoiceItems?: Prisma.InvoiceItemUncheckedCreateNestedManyWithoutTenantInput;
     payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutTenantInput;
+    tenantSubscriptionEvent?: Prisma.TenantSubscriptionEventUncheckedCreateNestedManyWithoutTenantInput;
     auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutTenantInput;
     notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutTenantInput;
     files?: Prisma.FileAttachmentUncheckedCreateNestedManyWithoutTenantInput;
@@ -3511,6 +3564,7 @@ export type TenantUpdateWithoutPrescriptionItemsInput = {
     invoices?: Prisma.InvoiceUpdateManyWithoutTenantNestedInput;
     invoiceItems?: Prisma.InvoiceItemUpdateManyWithoutTenantNestedInput;
     payments?: Prisma.PaymentUpdateManyWithoutTenantNestedInput;
+    tenantSubscriptionEvent?: Prisma.TenantSubscriptionEventUpdateManyWithoutTenantNestedInput;
     auditLogs?: Prisma.AuditLogUpdateManyWithoutTenantNestedInput;
     notifications?: Prisma.NotificationUpdateManyWithoutTenantNestedInput;
     files?: Prisma.FileAttachmentUpdateManyWithoutTenantNestedInput;
@@ -3570,6 +3624,7 @@ export type TenantUncheckedUpdateWithoutPrescriptionItemsInput = {
     invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutTenantNestedInput;
     invoiceItems?: Prisma.InvoiceItemUncheckedUpdateManyWithoutTenantNestedInput;
     payments?: Prisma.PaymentUncheckedUpdateManyWithoutTenantNestedInput;
+    tenantSubscriptionEvent?: Prisma.TenantSubscriptionEventUncheckedUpdateManyWithoutTenantNestedInput;
     auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutTenantNestedInput;
     notifications?: Prisma.NotificationUncheckedUpdateManyWithoutTenantNestedInput;
     files?: Prisma.FileAttachmentUncheckedUpdateManyWithoutTenantNestedInput;
@@ -3629,6 +3684,7 @@ export type TenantCreateWithoutQueueSequenceInput = {
     invoices?: Prisma.InvoiceCreateNestedManyWithoutTenantInput;
     invoiceItems?: Prisma.InvoiceItemCreateNestedManyWithoutTenantInput;
     payments?: Prisma.PaymentCreateNestedManyWithoutTenantInput;
+    tenantSubscriptionEvent?: Prisma.TenantSubscriptionEventCreateNestedManyWithoutTenantInput;
     auditLogs?: Prisma.AuditLogCreateNestedManyWithoutTenantInput;
     notifications?: Prisma.NotificationCreateNestedManyWithoutTenantInput;
     files?: Prisma.FileAttachmentCreateNestedManyWithoutTenantInput;
@@ -3688,6 +3744,7 @@ export type TenantUncheckedCreateWithoutQueueSequenceInput = {
     invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutTenantInput;
     invoiceItems?: Prisma.InvoiceItemUncheckedCreateNestedManyWithoutTenantInput;
     payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutTenantInput;
+    tenantSubscriptionEvent?: Prisma.TenantSubscriptionEventUncheckedCreateNestedManyWithoutTenantInput;
     auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutTenantInput;
     notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutTenantInput;
     files?: Prisma.FileAttachmentUncheckedCreateNestedManyWithoutTenantInput;
@@ -3760,6 +3817,7 @@ export type TenantUpdateWithoutQueueSequenceInput = {
     invoices?: Prisma.InvoiceUpdateManyWithoutTenantNestedInput;
     invoiceItems?: Prisma.InvoiceItemUpdateManyWithoutTenantNestedInput;
     payments?: Prisma.PaymentUpdateManyWithoutTenantNestedInput;
+    tenantSubscriptionEvent?: Prisma.TenantSubscriptionEventUpdateManyWithoutTenantNestedInput;
     auditLogs?: Prisma.AuditLogUpdateManyWithoutTenantNestedInput;
     notifications?: Prisma.NotificationUpdateManyWithoutTenantNestedInput;
     files?: Prisma.FileAttachmentUpdateManyWithoutTenantNestedInput;
@@ -3819,6 +3877,7 @@ export type TenantUncheckedUpdateWithoutQueueSequenceInput = {
     invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutTenantNestedInput;
     invoiceItems?: Prisma.InvoiceItemUncheckedUpdateManyWithoutTenantNestedInput;
     payments?: Prisma.PaymentUncheckedUpdateManyWithoutTenantNestedInput;
+    tenantSubscriptionEvent?: Prisma.TenantSubscriptionEventUncheckedUpdateManyWithoutTenantNestedInput;
     auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutTenantNestedInput;
     notifications?: Prisma.NotificationUncheckedUpdateManyWithoutTenantNestedInput;
     files?: Prisma.FileAttachmentUncheckedUpdateManyWithoutTenantNestedInput;
@@ -3878,6 +3937,7 @@ export type TenantCreateWithoutVitalSignsInput = {
     invoices?: Prisma.InvoiceCreateNestedManyWithoutTenantInput;
     invoiceItems?: Prisma.InvoiceItemCreateNestedManyWithoutTenantInput;
     payments?: Prisma.PaymentCreateNestedManyWithoutTenantInput;
+    tenantSubscriptionEvent?: Prisma.TenantSubscriptionEventCreateNestedManyWithoutTenantInput;
     auditLogs?: Prisma.AuditLogCreateNestedManyWithoutTenantInput;
     notifications?: Prisma.NotificationCreateNestedManyWithoutTenantInput;
     files?: Prisma.FileAttachmentCreateNestedManyWithoutTenantInput;
@@ -3937,6 +3997,7 @@ export type TenantUncheckedCreateWithoutVitalSignsInput = {
     invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutTenantInput;
     invoiceItems?: Prisma.InvoiceItemUncheckedCreateNestedManyWithoutTenantInput;
     payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutTenantInput;
+    tenantSubscriptionEvent?: Prisma.TenantSubscriptionEventUncheckedCreateNestedManyWithoutTenantInput;
     auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutTenantInput;
     notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutTenantInput;
     files?: Prisma.FileAttachmentUncheckedCreateNestedManyWithoutTenantInput;
@@ -4009,6 +4070,7 @@ export type TenantUpdateWithoutVitalSignsInput = {
     invoices?: Prisma.InvoiceUpdateManyWithoutTenantNestedInput;
     invoiceItems?: Prisma.InvoiceItemUpdateManyWithoutTenantNestedInput;
     payments?: Prisma.PaymentUpdateManyWithoutTenantNestedInput;
+    tenantSubscriptionEvent?: Prisma.TenantSubscriptionEventUpdateManyWithoutTenantNestedInput;
     auditLogs?: Prisma.AuditLogUpdateManyWithoutTenantNestedInput;
     notifications?: Prisma.NotificationUpdateManyWithoutTenantNestedInput;
     files?: Prisma.FileAttachmentUpdateManyWithoutTenantNestedInput;
@@ -4068,6 +4130,7 @@ export type TenantUncheckedUpdateWithoutVitalSignsInput = {
     invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutTenantNestedInput;
     invoiceItems?: Prisma.InvoiceItemUncheckedUpdateManyWithoutTenantNestedInput;
     payments?: Prisma.PaymentUncheckedUpdateManyWithoutTenantNestedInput;
+    tenantSubscriptionEvent?: Prisma.TenantSubscriptionEventUncheckedUpdateManyWithoutTenantNestedInput;
     auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutTenantNestedInput;
     notifications?: Prisma.NotificationUncheckedUpdateManyWithoutTenantNestedInput;
     files?: Prisma.FileAttachmentUncheckedUpdateManyWithoutTenantNestedInput;
@@ -4127,6 +4190,7 @@ export type TenantCreateWithoutInvoicesInput = {
     stockMovements?: Prisma.StockMovementCreateNestedManyWithoutTenantInput;
     invoiceItems?: Prisma.InvoiceItemCreateNestedManyWithoutTenantInput;
     payments?: Prisma.PaymentCreateNestedManyWithoutTenantInput;
+    tenantSubscriptionEvent?: Prisma.TenantSubscriptionEventCreateNestedManyWithoutTenantInput;
     auditLogs?: Prisma.AuditLogCreateNestedManyWithoutTenantInput;
     notifications?: Prisma.NotificationCreateNestedManyWithoutTenantInput;
     files?: Prisma.FileAttachmentCreateNestedManyWithoutTenantInput;
@@ -4186,6 +4250,7 @@ export type TenantUncheckedCreateWithoutInvoicesInput = {
     stockMovements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutTenantInput;
     invoiceItems?: Prisma.InvoiceItemUncheckedCreateNestedManyWithoutTenantInput;
     payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutTenantInput;
+    tenantSubscriptionEvent?: Prisma.TenantSubscriptionEventUncheckedCreateNestedManyWithoutTenantInput;
     auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutTenantInput;
     notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutTenantInput;
     files?: Prisma.FileAttachmentUncheckedCreateNestedManyWithoutTenantInput;
@@ -4258,6 +4323,7 @@ export type TenantUpdateWithoutInvoicesInput = {
     stockMovements?: Prisma.StockMovementUpdateManyWithoutTenantNestedInput;
     invoiceItems?: Prisma.InvoiceItemUpdateManyWithoutTenantNestedInput;
     payments?: Prisma.PaymentUpdateManyWithoutTenantNestedInput;
+    tenantSubscriptionEvent?: Prisma.TenantSubscriptionEventUpdateManyWithoutTenantNestedInput;
     auditLogs?: Prisma.AuditLogUpdateManyWithoutTenantNestedInput;
     notifications?: Prisma.NotificationUpdateManyWithoutTenantNestedInput;
     files?: Prisma.FileAttachmentUpdateManyWithoutTenantNestedInput;
@@ -4317,6 +4383,7 @@ export type TenantUncheckedUpdateWithoutInvoicesInput = {
     stockMovements?: Prisma.StockMovementUncheckedUpdateManyWithoutTenantNestedInput;
     invoiceItems?: Prisma.InvoiceItemUncheckedUpdateManyWithoutTenantNestedInput;
     payments?: Prisma.PaymentUncheckedUpdateManyWithoutTenantNestedInput;
+    tenantSubscriptionEvent?: Prisma.TenantSubscriptionEventUncheckedUpdateManyWithoutTenantNestedInput;
     auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutTenantNestedInput;
     notifications?: Prisma.NotificationUncheckedUpdateManyWithoutTenantNestedInput;
     files?: Prisma.FileAttachmentUncheckedUpdateManyWithoutTenantNestedInput;
@@ -4376,6 +4443,7 @@ export type TenantCreateWithoutInvoiceItemsInput = {
     stockMovements?: Prisma.StockMovementCreateNestedManyWithoutTenantInput;
     invoices?: Prisma.InvoiceCreateNestedManyWithoutTenantInput;
     payments?: Prisma.PaymentCreateNestedManyWithoutTenantInput;
+    tenantSubscriptionEvent?: Prisma.TenantSubscriptionEventCreateNestedManyWithoutTenantInput;
     auditLogs?: Prisma.AuditLogCreateNestedManyWithoutTenantInput;
     notifications?: Prisma.NotificationCreateNestedManyWithoutTenantInput;
     files?: Prisma.FileAttachmentCreateNestedManyWithoutTenantInput;
@@ -4435,6 +4503,7 @@ export type TenantUncheckedCreateWithoutInvoiceItemsInput = {
     stockMovements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutTenantInput;
     invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutTenantInput;
     payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutTenantInput;
+    tenantSubscriptionEvent?: Prisma.TenantSubscriptionEventUncheckedCreateNestedManyWithoutTenantInput;
     auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutTenantInput;
     notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutTenantInput;
     files?: Prisma.FileAttachmentUncheckedCreateNestedManyWithoutTenantInput;
@@ -4507,6 +4576,7 @@ export type TenantUpdateWithoutInvoiceItemsInput = {
     stockMovements?: Prisma.StockMovementUpdateManyWithoutTenantNestedInput;
     invoices?: Prisma.InvoiceUpdateManyWithoutTenantNestedInput;
     payments?: Prisma.PaymentUpdateManyWithoutTenantNestedInput;
+    tenantSubscriptionEvent?: Prisma.TenantSubscriptionEventUpdateManyWithoutTenantNestedInput;
     auditLogs?: Prisma.AuditLogUpdateManyWithoutTenantNestedInput;
     notifications?: Prisma.NotificationUpdateManyWithoutTenantNestedInput;
     files?: Prisma.FileAttachmentUpdateManyWithoutTenantNestedInput;
@@ -4566,6 +4636,7 @@ export type TenantUncheckedUpdateWithoutInvoiceItemsInput = {
     stockMovements?: Prisma.StockMovementUncheckedUpdateManyWithoutTenantNestedInput;
     invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutTenantNestedInput;
     payments?: Prisma.PaymentUncheckedUpdateManyWithoutTenantNestedInput;
+    tenantSubscriptionEvent?: Prisma.TenantSubscriptionEventUncheckedUpdateManyWithoutTenantNestedInput;
     auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutTenantNestedInput;
     notifications?: Prisma.NotificationUncheckedUpdateManyWithoutTenantNestedInput;
     files?: Prisma.FileAttachmentUncheckedUpdateManyWithoutTenantNestedInput;
@@ -4625,6 +4696,7 @@ export type TenantCreateWithoutPaymentsInput = {
     stockMovements?: Prisma.StockMovementCreateNestedManyWithoutTenantInput;
     invoices?: Prisma.InvoiceCreateNestedManyWithoutTenantInput;
     invoiceItems?: Prisma.InvoiceItemCreateNestedManyWithoutTenantInput;
+    tenantSubscriptionEvent?: Prisma.TenantSubscriptionEventCreateNestedManyWithoutTenantInput;
     auditLogs?: Prisma.AuditLogCreateNestedManyWithoutTenantInput;
     notifications?: Prisma.NotificationCreateNestedManyWithoutTenantInput;
     files?: Prisma.FileAttachmentCreateNestedManyWithoutTenantInput;
@@ -4684,6 +4756,7 @@ export type TenantUncheckedCreateWithoutPaymentsInput = {
     stockMovements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutTenantInput;
     invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutTenantInput;
     invoiceItems?: Prisma.InvoiceItemUncheckedCreateNestedManyWithoutTenantInput;
+    tenantSubscriptionEvent?: Prisma.TenantSubscriptionEventUncheckedCreateNestedManyWithoutTenantInput;
     auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutTenantInput;
     notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutTenantInput;
     files?: Prisma.FileAttachmentUncheckedCreateNestedManyWithoutTenantInput;
@@ -4756,6 +4829,7 @@ export type TenantUpdateWithoutPaymentsInput = {
     stockMovements?: Prisma.StockMovementUpdateManyWithoutTenantNestedInput;
     invoices?: Prisma.InvoiceUpdateManyWithoutTenantNestedInput;
     invoiceItems?: Prisma.InvoiceItemUpdateManyWithoutTenantNestedInput;
+    tenantSubscriptionEvent?: Prisma.TenantSubscriptionEventUpdateManyWithoutTenantNestedInput;
     auditLogs?: Prisma.AuditLogUpdateManyWithoutTenantNestedInput;
     notifications?: Prisma.NotificationUpdateManyWithoutTenantNestedInput;
     files?: Prisma.FileAttachmentUpdateManyWithoutTenantNestedInput;
@@ -4815,6 +4889,7 @@ export type TenantUncheckedUpdateWithoutPaymentsInput = {
     stockMovements?: Prisma.StockMovementUncheckedUpdateManyWithoutTenantNestedInput;
     invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutTenantNestedInput;
     invoiceItems?: Prisma.InvoiceItemUncheckedUpdateManyWithoutTenantNestedInput;
+    tenantSubscriptionEvent?: Prisma.TenantSubscriptionEventUncheckedUpdateManyWithoutTenantNestedInput;
     auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutTenantNestedInput;
     notifications?: Prisma.NotificationUncheckedUpdateManyWithoutTenantNestedInput;
     files?: Prisma.FileAttachmentUncheckedUpdateManyWithoutTenantNestedInput;
@@ -4874,6 +4949,7 @@ export type TenantCreateWithoutInventoryItemsInput = {
     invoices?: Prisma.InvoiceCreateNestedManyWithoutTenantInput;
     invoiceItems?: Prisma.InvoiceItemCreateNestedManyWithoutTenantInput;
     payments?: Prisma.PaymentCreateNestedManyWithoutTenantInput;
+    tenantSubscriptionEvent?: Prisma.TenantSubscriptionEventCreateNestedManyWithoutTenantInput;
     auditLogs?: Prisma.AuditLogCreateNestedManyWithoutTenantInput;
     notifications?: Prisma.NotificationCreateNestedManyWithoutTenantInput;
     files?: Prisma.FileAttachmentCreateNestedManyWithoutTenantInput;
@@ -4933,6 +5009,7 @@ export type TenantUncheckedCreateWithoutInventoryItemsInput = {
     invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutTenantInput;
     invoiceItems?: Prisma.InvoiceItemUncheckedCreateNestedManyWithoutTenantInput;
     payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutTenantInput;
+    tenantSubscriptionEvent?: Prisma.TenantSubscriptionEventUncheckedCreateNestedManyWithoutTenantInput;
     auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutTenantInput;
     notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutTenantInput;
     files?: Prisma.FileAttachmentUncheckedCreateNestedManyWithoutTenantInput;
@@ -5005,6 +5082,7 @@ export type TenantUpdateWithoutInventoryItemsInput = {
     invoices?: Prisma.InvoiceUpdateManyWithoutTenantNestedInput;
     invoiceItems?: Prisma.InvoiceItemUpdateManyWithoutTenantNestedInput;
     payments?: Prisma.PaymentUpdateManyWithoutTenantNestedInput;
+    tenantSubscriptionEvent?: Prisma.TenantSubscriptionEventUpdateManyWithoutTenantNestedInput;
     auditLogs?: Prisma.AuditLogUpdateManyWithoutTenantNestedInput;
     notifications?: Prisma.NotificationUpdateManyWithoutTenantNestedInput;
     files?: Prisma.FileAttachmentUpdateManyWithoutTenantNestedInput;
@@ -5064,6 +5142,7 @@ export type TenantUncheckedUpdateWithoutInventoryItemsInput = {
     invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutTenantNestedInput;
     invoiceItems?: Prisma.InvoiceItemUncheckedUpdateManyWithoutTenantNestedInput;
     payments?: Prisma.PaymentUncheckedUpdateManyWithoutTenantNestedInput;
+    tenantSubscriptionEvent?: Prisma.TenantSubscriptionEventUncheckedUpdateManyWithoutTenantNestedInput;
     auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutTenantNestedInput;
     notifications?: Prisma.NotificationUncheckedUpdateManyWithoutTenantNestedInput;
     files?: Prisma.FileAttachmentUncheckedUpdateManyWithoutTenantNestedInput;
@@ -5123,6 +5202,7 @@ export type TenantCreateWithoutStockMovementsInput = {
     invoices?: Prisma.InvoiceCreateNestedManyWithoutTenantInput;
     invoiceItems?: Prisma.InvoiceItemCreateNestedManyWithoutTenantInput;
     payments?: Prisma.PaymentCreateNestedManyWithoutTenantInput;
+    tenantSubscriptionEvent?: Prisma.TenantSubscriptionEventCreateNestedManyWithoutTenantInput;
     auditLogs?: Prisma.AuditLogCreateNestedManyWithoutTenantInput;
     notifications?: Prisma.NotificationCreateNestedManyWithoutTenantInput;
     files?: Prisma.FileAttachmentCreateNestedManyWithoutTenantInput;
@@ -5182,6 +5262,7 @@ export type TenantUncheckedCreateWithoutStockMovementsInput = {
     invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutTenantInput;
     invoiceItems?: Prisma.InvoiceItemUncheckedCreateNestedManyWithoutTenantInput;
     payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutTenantInput;
+    tenantSubscriptionEvent?: Prisma.TenantSubscriptionEventUncheckedCreateNestedManyWithoutTenantInput;
     auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutTenantInput;
     notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutTenantInput;
     files?: Prisma.FileAttachmentUncheckedCreateNestedManyWithoutTenantInput;
@@ -5254,6 +5335,7 @@ export type TenantUpdateWithoutStockMovementsInput = {
     invoices?: Prisma.InvoiceUpdateManyWithoutTenantNestedInput;
     invoiceItems?: Prisma.InvoiceItemUpdateManyWithoutTenantNestedInput;
     payments?: Prisma.PaymentUpdateManyWithoutTenantNestedInput;
+    tenantSubscriptionEvent?: Prisma.TenantSubscriptionEventUpdateManyWithoutTenantNestedInput;
     auditLogs?: Prisma.AuditLogUpdateManyWithoutTenantNestedInput;
     notifications?: Prisma.NotificationUpdateManyWithoutTenantNestedInput;
     files?: Prisma.FileAttachmentUpdateManyWithoutTenantNestedInput;
@@ -5313,6 +5395,7 @@ export type TenantUncheckedUpdateWithoutStockMovementsInput = {
     invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutTenantNestedInput;
     invoiceItems?: Prisma.InvoiceItemUncheckedUpdateManyWithoutTenantNestedInput;
     payments?: Prisma.PaymentUncheckedUpdateManyWithoutTenantNestedInput;
+    tenantSubscriptionEvent?: Prisma.TenantSubscriptionEventUncheckedUpdateManyWithoutTenantNestedInput;
     auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutTenantNestedInput;
     notifications?: Prisma.NotificationUncheckedUpdateManyWithoutTenantNestedInput;
     files?: Prisma.FileAttachmentUncheckedUpdateManyWithoutTenantNestedInput;
@@ -5372,6 +5455,7 @@ export type TenantCreateWithoutLabOrdersInput = {
     invoices?: Prisma.InvoiceCreateNestedManyWithoutTenantInput;
     invoiceItems?: Prisma.InvoiceItemCreateNestedManyWithoutTenantInput;
     payments?: Prisma.PaymentCreateNestedManyWithoutTenantInput;
+    tenantSubscriptionEvent?: Prisma.TenantSubscriptionEventCreateNestedManyWithoutTenantInput;
     auditLogs?: Prisma.AuditLogCreateNestedManyWithoutTenantInput;
     notifications?: Prisma.NotificationCreateNestedManyWithoutTenantInput;
     files?: Prisma.FileAttachmentCreateNestedManyWithoutTenantInput;
@@ -5431,6 +5515,7 @@ export type TenantUncheckedCreateWithoutLabOrdersInput = {
     invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutTenantInput;
     invoiceItems?: Prisma.InvoiceItemUncheckedCreateNestedManyWithoutTenantInput;
     payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutTenantInput;
+    tenantSubscriptionEvent?: Prisma.TenantSubscriptionEventUncheckedCreateNestedManyWithoutTenantInput;
     auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutTenantInput;
     notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutTenantInput;
     files?: Prisma.FileAttachmentUncheckedCreateNestedManyWithoutTenantInput;
@@ -5503,6 +5588,7 @@ export type TenantUpdateWithoutLabOrdersInput = {
     invoices?: Prisma.InvoiceUpdateManyWithoutTenantNestedInput;
     invoiceItems?: Prisma.InvoiceItemUpdateManyWithoutTenantNestedInput;
     payments?: Prisma.PaymentUpdateManyWithoutTenantNestedInput;
+    tenantSubscriptionEvent?: Prisma.TenantSubscriptionEventUpdateManyWithoutTenantNestedInput;
     auditLogs?: Prisma.AuditLogUpdateManyWithoutTenantNestedInput;
     notifications?: Prisma.NotificationUpdateManyWithoutTenantNestedInput;
     files?: Prisma.FileAttachmentUpdateManyWithoutTenantNestedInput;
@@ -5562,6 +5648,7 @@ export type TenantUncheckedUpdateWithoutLabOrdersInput = {
     invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutTenantNestedInput;
     invoiceItems?: Prisma.InvoiceItemUncheckedUpdateManyWithoutTenantNestedInput;
     payments?: Prisma.PaymentUncheckedUpdateManyWithoutTenantNestedInput;
+    tenantSubscriptionEvent?: Prisma.TenantSubscriptionEventUncheckedUpdateManyWithoutTenantNestedInput;
     auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutTenantNestedInput;
     notifications?: Prisma.NotificationUncheckedUpdateManyWithoutTenantNestedInput;
     files?: Prisma.FileAttachmentUncheckedUpdateManyWithoutTenantNestedInput;
@@ -5621,6 +5708,7 @@ export type TenantCreateWithoutLabOrderItemsInput = {
     invoices?: Prisma.InvoiceCreateNestedManyWithoutTenantInput;
     invoiceItems?: Prisma.InvoiceItemCreateNestedManyWithoutTenantInput;
     payments?: Prisma.PaymentCreateNestedManyWithoutTenantInput;
+    tenantSubscriptionEvent?: Prisma.TenantSubscriptionEventCreateNestedManyWithoutTenantInput;
     auditLogs?: Prisma.AuditLogCreateNestedManyWithoutTenantInput;
     notifications?: Prisma.NotificationCreateNestedManyWithoutTenantInput;
     files?: Prisma.FileAttachmentCreateNestedManyWithoutTenantInput;
@@ -5680,6 +5768,7 @@ export type TenantUncheckedCreateWithoutLabOrderItemsInput = {
     invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutTenantInput;
     invoiceItems?: Prisma.InvoiceItemUncheckedCreateNestedManyWithoutTenantInput;
     payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutTenantInput;
+    tenantSubscriptionEvent?: Prisma.TenantSubscriptionEventUncheckedCreateNestedManyWithoutTenantInput;
     auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutTenantInput;
     notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutTenantInput;
     files?: Prisma.FileAttachmentUncheckedCreateNestedManyWithoutTenantInput;
@@ -5752,6 +5841,7 @@ export type TenantUpdateWithoutLabOrderItemsInput = {
     invoices?: Prisma.InvoiceUpdateManyWithoutTenantNestedInput;
     invoiceItems?: Prisma.InvoiceItemUpdateManyWithoutTenantNestedInput;
     payments?: Prisma.PaymentUpdateManyWithoutTenantNestedInput;
+    tenantSubscriptionEvent?: Prisma.TenantSubscriptionEventUpdateManyWithoutTenantNestedInput;
     auditLogs?: Prisma.AuditLogUpdateManyWithoutTenantNestedInput;
     notifications?: Prisma.NotificationUpdateManyWithoutTenantNestedInput;
     files?: Prisma.FileAttachmentUpdateManyWithoutTenantNestedInput;
@@ -5811,6 +5901,7 @@ export type TenantUncheckedUpdateWithoutLabOrderItemsInput = {
     invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutTenantNestedInput;
     invoiceItems?: Prisma.InvoiceItemUncheckedUpdateManyWithoutTenantNestedInput;
     payments?: Prisma.PaymentUncheckedUpdateManyWithoutTenantNestedInput;
+    tenantSubscriptionEvent?: Prisma.TenantSubscriptionEventUncheckedUpdateManyWithoutTenantNestedInput;
     auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutTenantNestedInput;
     notifications?: Prisma.NotificationUncheckedUpdateManyWithoutTenantNestedInput;
     files?: Prisma.FileAttachmentUncheckedUpdateManyWithoutTenantNestedInput;
@@ -5870,6 +5961,7 @@ export type TenantCreateWithoutLabTestCatalogsInput = {
     invoices?: Prisma.InvoiceCreateNestedManyWithoutTenantInput;
     invoiceItems?: Prisma.InvoiceItemCreateNestedManyWithoutTenantInput;
     payments?: Prisma.PaymentCreateNestedManyWithoutTenantInput;
+    tenantSubscriptionEvent?: Prisma.TenantSubscriptionEventCreateNestedManyWithoutTenantInput;
     auditLogs?: Prisma.AuditLogCreateNestedManyWithoutTenantInput;
     notifications?: Prisma.NotificationCreateNestedManyWithoutTenantInput;
     files?: Prisma.FileAttachmentCreateNestedManyWithoutTenantInput;
@@ -5929,6 +6021,7 @@ export type TenantUncheckedCreateWithoutLabTestCatalogsInput = {
     invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutTenantInput;
     invoiceItems?: Prisma.InvoiceItemUncheckedCreateNestedManyWithoutTenantInput;
     payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutTenantInput;
+    tenantSubscriptionEvent?: Prisma.TenantSubscriptionEventUncheckedCreateNestedManyWithoutTenantInput;
     auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutTenantInput;
     notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutTenantInput;
     files?: Prisma.FileAttachmentUncheckedCreateNestedManyWithoutTenantInput;
@@ -6001,6 +6094,7 @@ export type TenantUpdateWithoutLabTestCatalogsInput = {
     invoices?: Prisma.InvoiceUpdateManyWithoutTenantNestedInput;
     invoiceItems?: Prisma.InvoiceItemUpdateManyWithoutTenantNestedInput;
     payments?: Prisma.PaymentUpdateManyWithoutTenantNestedInput;
+    tenantSubscriptionEvent?: Prisma.TenantSubscriptionEventUpdateManyWithoutTenantNestedInput;
     auditLogs?: Prisma.AuditLogUpdateManyWithoutTenantNestedInput;
     notifications?: Prisma.NotificationUpdateManyWithoutTenantNestedInput;
     files?: Prisma.FileAttachmentUpdateManyWithoutTenantNestedInput;
@@ -6060,6 +6154,7 @@ export type TenantUncheckedUpdateWithoutLabTestCatalogsInput = {
     invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutTenantNestedInput;
     invoiceItems?: Prisma.InvoiceItemUncheckedUpdateManyWithoutTenantNestedInput;
     payments?: Prisma.PaymentUncheckedUpdateManyWithoutTenantNestedInput;
+    tenantSubscriptionEvent?: Prisma.TenantSubscriptionEventUncheckedUpdateManyWithoutTenantNestedInput;
     auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutTenantNestedInput;
     notifications?: Prisma.NotificationUncheckedUpdateManyWithoutTenantNestedInput;
     files?: Prisma.FileAttachmentUncheckedUpdateManyWithoutTenantNestedInput;
@@ -6119,6 +6214,7 @@ export type TenantCreateWithoutDepartmentsInput = {
     invoices?: Prisma.InvoiceCreateNestedManyWithoutTenantInput;
     invoiceItems?: Prisma.InvoiceItemCreateNestedManyWithoutTenantInput;
     payments?: Prisma.PaymentCreateNestedManyWithoutTenantInput;
+    tenantSubscriptionEvent?: Prisma.TenantSubscriptionEventCreateNestedManyWithoutTenantInput;
     auditLogs?: Prisma.AuditLogCreateNestedManyWithoutTenantInput;
     notifications?: Prisma.NotificationCreateNestedManyWithoutTenantInput;
     files?: Prisma.FileAttachmentCreateNestedManyWithoutTenantInput;
@@ -6178,6 +6274,7 @@ export type TenantUncheckedCreateWithoutDepartmentsInput = {
     invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutTenantInput;
     invoiceItems?: Prisma.InvoiceItemUncheckedCreateNestedManyWithoutTenantInput;
     payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutTenantInput;
+    tenantSubscriptionEvent?: Prisma.TenantSubscriptionEventUncheckedCreateNestedManyWithoutTenantInput;
     auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutTenantInput;
     notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutTenantInput;
     files?: Prisma.FileAttachmentUncheckedCreateNestedManyWithoutTenantInput;
@@ -6250,6 +6347,7 @@ export type TenantUpdateWithoutDepartmentsInput = {
     invoices?: Prisma.InvoiceUpdateManyWithoutTenantNestedInput;
     invoiceItems?: Prisma.InvoiceItemUpdateManyWithoutTenantNestedInput;
     payments?: Prisma.PaymentUpdateManyWithoutTenantNestedInput;
+    tenantSubscriptionEvent?: Prisma.TenantSubscriptionEventUpdateManyWithoutTenantNestedInput;
     auditLogs?: Prisma.AuditLogUpdateManyWithoutTenantNestedInput;
     notifications?: Prisma.NotificationUpdateManyWithoutTenantNestedInput;
     files?: Prisma.FileAttachmentUpdateManyWithoutTenantNestedInput;
@@ -6309,6 +6407,7 @@ export type TenantUncheckedUpdateWithoutDepartmentsInput = {
     invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutTenantNestedInput;
     invoiceItems?: Prisma.InvoiceItemUncheckedUpdateManyWithoutTenantNestedInput;
     payments?: Prisma.PaymentUncheckedUpdateManyWithoutTenantNestedInput;
+    tenantSubscriptionEvent?: Prisma.TenantSubscriptionEventUncheckedUpdateManyWithoutTenantNestedInput;
     auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutTenantNestedInput;
     notifications?: Prisma.NotificationUncheckedUpdateManyWithoutTenantNestedInput;
     files?: Prisma.FileAttachmentUncheckedUpdateManyWithoutTenantNestedInput;
@@ -6368,6 +6467,7 @@ export type TenantCreateWithoutLocationsInput = {
     invoices?: Prisma.InvoiceCreateNestedManyWithoutTenantInput;
     invoiceItems?: Prisma.InvoiceItemCreateNestedManyWithoutTenantInput;
     payments?: Prisma.PaymentCreateNestedManyWithoutTenantInput;
+    tenantSubscriptionEvent?: Prisma.TenantSubscriptionEventCreateNestedManyWithoutTenantInput;
     auditLogs?: Prisma.AuditLogCreateNestedManyWithoutTenantInput;
     notifications?: Prisma.NotificationCreateNestedManyWithoutTenantInput;
     files?: Prisma.FileAttachmentCreateNestedManyWithoutTenantInput;
@@ -6427,6 +6527,7 @@ export type TenantUncheckedCreateWithoutLocationsInput = {
     invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutTenantInput;
     invoiceItems?: Prisma.InvoiceItemUncheckedCreateNestedManyWithoutTenantInput;
     payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutTenantInput;
+    tenantSubscriptionEvent?: Prisma.TenantSubscriptionEventUncheckedCreateNestedManyWithoutTenantInput;
     auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutTenantInput;
     notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutTenantInput;
     files?: Prisma.FileAttachmentUncheckedCreateNestedManyWithoutTenantInput;
@@ -6499,6 +6600,7 @@ export type TenantUpdateWithoutLocationsInput = {
     invoices?: Prisma.InvoiceUpdateManyWithoutTenantNestedInput;
     invoiceItems?: Prisma.InvoiceItemUpdateManyWithoutTenantNestedInput;
     payments?: Prisma.PaymentUpdateManyWithoutTenantNestedInput;
+    tenantSubscriptionEvent?: Prisma.TenantSubscriptionEventUpdateManyWithoutTenantNestedInput;
     auditLogs?: Prisma.AuditLogUpdateManyWithoutTenantNestedInput;
     notifications?: Prisma.NotificationUpdateManyWithoutTenantNestedInput;
     files?: Prisma.FileAttachmentUpdateManyWithoutTenantNestedInput;
@@ -6558,6 +6660,7 @@ export type TenantUncheckedUpdateWithoutLocationsInput = {
     invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutTenantNestedInput;
     invoiceItems?: Prisma.InvoiceItemUncheckedUpdateManyWithoutTenantNestedInput;
     payments?: Prisma.PaymentUncheckedUpdateManyWithoutTenantNestedInput;
+    tenantSubscriptionEvent?: Prisma.TenantSubscriptionEventUncheckedUpdateManyWithoutTenantNestedInput;
     auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutTenantNestedInput;
     notifications?: Prisma.NotificationUncheckedUpdateManyWithoutTenantNestedInput;
     files?: Prisma.FileAttachmentUncheckedUpdateManyWithoutTenantNestedInput;
@@ -6617,6 +6720,7 @@ export type TenantCreateWithoutRoomsInput = {
     invoices?: Prisma.InvoiceCreateNestedManyWithoutTenantInput;
     invoiceItems?: Prisma.InvoiceItemCreateNestedManyWithoutTenantInput;
     payments?: Prisma.PaymentCreateNestedManyWithoutTenantInput;
+    tenantSubscriptionEvent?: Prisma.TenantSubscriptionEventCreateNestedManyWithoutTenantInput;
     auditLogs?: Prisma.AuditLogCreateNestedManyWithoutTenantInput;
     notifications?: Prisma.NotificationCreateNestedManyWithoutTenantInput;
     files?: Prisma.FileAttachmentCreateNestedManyWithoutTenantInput;
@@ -6676,6 +6780,7 @@ export type TenantUncheckedCreateWithoutRoomsInput = {
     invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutTenantInput;
     invoiceItems?: Prisma.InvoiceItemUncheckedCreateNestedManyWithoutTenantInput;
     payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutTenantInput;
+    tenantSubscriptionEvent?: Prisma.TenantSubscriptionEventUncheckedCreateNestedManyWithoutTenantInput;
     auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutTenantInput;
     notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutTenantInput;
     files?: Prisma.FileAttachmentUncheckedCreateNestedManyWithoutTenantInput;
@@ -6748,6 +6853,7 @@ export type TenantUpdateWithoutRoomsInput = {
     invoices?: Prisma.InvoiceUpdateManyWithoutTenantNestedInput;
     invoiceItems?: Prisma.InvoiceItemUpdateManyWithoutTenantNestedInput;
     payments?: Prisma.PaymentUpdateManyWithoutTenantNestedInput;
+    tenantSubscriptionEvent?: Prisma.TenantSubscriptionEventUpdateManyWithoutTenantNestedInput;
     auditLogs?: Prisma.AuditLogUpdateManyWithoutTenantNestedInput;
     notifications?: Prisma.NotificationUpdateManyWithoutTenantNestedInput;
     files?: Prisma.FileAttachmentUpdateManyWithoutTenantNestedInput;
@@ -6807,6 +6913,7 @@ export type TenantUncheckedUpdateWithoutRoomsInput = {
     invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutTenantNestedInput;
     invoiceItems?: Prisma.InvoiceItemUncheckedUpdateManyWithoutTenantNestedInput;
     payments?: Prisma.PaymentUncheckedUpdateManyWithoutTenantNestedInput;
+    tenantSubscriptionEvent?: Prisma.TenantSubscriptionEventUncheckedUpdateManyWithoutTenantNestedInput;
     auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutTenantNestedInput;
     notifications?: Prisma.NotificationUncheckedUpdateManyWithoutTenantNestedInput;
     files?: Prisma.FileAttachmentUncheckedUpdateManyWithoutTenantNestedInput;
@@ -6866,6 +6973,7 @@ export type TenantCreateWithoutBedsInput = {
     invoices?: Prisma.InvoiceCreateNestedManyWithoutTenantInput;
     invoiceItems?: Prisma.InvoiceItemCreateNestedManyWithoutTenantInput;
     payments?: Prisma.PaymentCreateNestedManyWithoutTenantInput;
+    tenantSubscriptionEvent?: Prisma.TenantSubscriptionEventCreateNestedManyWithoutTenantInput;
     auditLogs?: Prisma.AuditLogCreateNestedManyWithoutTenantInput;
     notifications?: Prisma.NotificationCreateNestedManyWithoutTenantInput;
     files?: Prisma.FileAttachmentCreateNestedManyWithoutTenantInput;
@@ -6925,6 +7033,7 @@ export type TenantUncheckedCreateWithoutBedsInput = {
     invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutTenantInput;
     invoiceItems?: Prisma.InvoiceItemUncheckedCreateNestedManyWithoutTenantInput;
     payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutTenantInput;
+    tenantSubscriptionEvent?: Prisma.TenantSubscriptionEventUncheckedCreateNestedManyWithoutTenantInput;
     auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutTenantInput;
     notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutTenantInput;
     files?: Prisma.FileAttachmentUncheckedCreateNestedManyWithoutTenantInput;
@@ -6997,6 +7106,7 @@ export type TenantUpdateWithoutBedsInput = {
     invoices?: Prisma.InvoiceUpdateManyWithoutTenantNestedInput;
     invoiceItems?: Prisma.InvoiceItemUpdateManyWithoutTenantNestedInput;
     payments?: Prisma.PaymentUpdateManyWithoutTenantNestedInput;
+    tenantSubscriptionEvent?: Prisma.TenantSubscriptionEventUpdateManyWithoutTenantNestedInput;
     auditLogs?: Prisma.AuditLogUpdateManyWithoutTenantNestedInput;
     notifications?: Prisma.NotificationUpdateManyWithoutTenantNestedInput;
     files?: Prisma.FileAttachmentUpdateManyWithoutTenantNestedInput;
@@ -7056,6 +7166,7 @@ export type TenantUncheckedUpdateWithoutBedsInput = {
     invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutTenantNestedInput;
     invoiceItems?: Prisma.InvoiceItemUncheckedUpdateManyWithoutTenantNestedInput;
     payments?: Prisma.PaymentUncheckedUpdateManyWithoutTenantNestedInput;
+    tenantSubscriptionEvent?: Prisma.TenantSubscriptionEventUncheckedUpdateManyWithoutTenantNestedInput;
     auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutTenantNestedInput;
     notifications?: Prisma.NotificationUncheckedUpdateManyWithoutTenantNestedInput;
     files?: Prisma.FileAttachmentUncheckedUpdateManyWithoutTenantNestedInput;
@@ -7115,6 +7226,7 @@ export type TenantCreateWithoutStaffProfilesInput = {
     invoices?: Prisma.InvoiceCreateNestedManyWithoutTenantInput;
     invoiceItems?: Prisma.InvoiceItemCreateNestedManyWithoutTenantInput;
     payments?: Prisma.PaymentCreateNestedManyWithoutTenantInput;
+    tenantSubscriptionEvent?: Prisma.TenantSubscriptionEventCreateNestedManyWithoutTenantInput;
     auditLogs?: Prisma.AuditLogCreateNestedManyWithoutTenantInput;
     notifications?: Prisma.NotificationCreateNestedManyWithoutTenantInput;
     files?: Prisma.FileAttachmentCreateNestedManyWithoutTenantInput;
@@ -7174,6 +7286,7 @@ export type TenantUncheckedCreateWithoutStaffProfilesInput = {
     invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutTenantInput;
     invoiceItems?: Prisma.InvoiceItemUncheckedCreateNestedManyWithoutTenantInput;
     payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutTenantInput;
+    tenantSubscriptionEvent?: Prisma.TenantSubscriptionEventUncheckedCreateNestedManyWithoutTenantInput;
     auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutTenantInput;
     notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutTenantInput;
     files?: Prisma.FileAttachmentUncheckedCreateNestedManyWithoutTenantInput;
@@ -7246,6 +7359,7 @@ export type TenantUpdateWithoutStaffProfilesInput = {
     invoices?: Prisma.InvoiceUpdateManyWithoutTenantNestedInput;
     invoiceItems?: Prisma.InvoiceItemUpdateManyWithoutTenantNestedInput;
     payments?: Prisma.PaymentUpdateManyWithoutTenantNestedInput;
+    tenantSubscriptionEvent?: Prisma.TenantSubscriptionEventUpdateManyWithoutTenantNestedInput;
     auditLogs?: Prisma.AuditLogUpdateManyWithoutTenantNestedInput;
     notifications?: Prisma.NotificationUpdateManyWithoutTenantNestedInput;
     files?: Prisma.FileAttachmentUpdateManyWithoutTenantNestedInput;
@@ -7305,6 +7419,7 @@ export type TenantUncheckedUpdateWithoutStaffProfilesInput = {
     invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutTenantNestedInput;
     invoiceItems?: Prisma.InvoiceItemUncheckedUpdateManyWithoutTenantNestedInput;
     payments?: Prisma.PaymentUncheckedUpdateManyWithoutTenantNestedInput;
+    tenantSubscriptionEvent?: Prisma.TenantSubscriptionEventUncheckedUpdateManyWithoutTenantNestedInput;
     auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutTenantNestedInput;
     notifications?: Prisma.NotificationUncheckedUpdateManyWithoutTenantNestedInput;
     files?: Prisma.FileAttachmentUncheckedUpdateManyWithoutTenantNestedInput;
@@ -7364,6 +7479,7 @@ export type TenantCreateWithoutStaffAssignmentsInput = {
     invoices?: Prisma.InvoiceCreateNestedManyWithoutTenantInput;
     invoiceItems?: Prisma.InvoiceItemCreateNestedManyWithoutTenantInput;
     payments?: Prisma.PaymentCreateNestedManyWithoutTenantInput;
+    tenantSubscriptionEvent?: Prisma.TenantSubscriptionEventCreateNestedManyWithoutTenantInput;
     auditLogs?: Prisma.AuditLogCreateNestedManyWithoutTenantInput;
     notifications?: Prisma.NotificationCreateNestedManyWithoutTenantInput;
     files?: Prisma.FileAttachmentCreateNestedManyWithoutTenantInput;
@@ -7423,6 +7539,7 @@ export type TenantUncheckedCreateWithoutStaffAssignmentsInput = {
     invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutTenantInput;
     invoiceItems?: Prisma.InvoiceItemUncheckedCreateNestedManyWithoutTenantInput;
     payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutTenantInput;
+    tenantSubscriptionEvent?: Prisma.TenantSubscriptionEventUncheckedCreateNestedManyWithoutTenantInput;
     auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutTenantInput;
     notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutTenantInput;
     files?: Prisma.FileAttachmentUncheckedCreateNestedManyWithoutTenantInput;
@@ -7495,6 +7612,7 @@ export type TenantUpdateWithoutStaffAssignmentsInput = {
     invoices?: Prisma.InvoiceUpdateManyWithoutTenantNestedInput;
     invoiceItems?: Prisma.InvoiceItemUpdateManyWithoutTenantNestedInput;
     payments?: Prisma.PaymentUpdateManyWithoutTenantNestedInput;
+    tenantSubscriptionEvent?: Prisma.TenantSubscriptionEventUpdateManyWithoutTenantNestedInput;
     auditLogs?: Prisma.AuditLogUpdateManyWithoutTenantNestedInput;
     notifications?: Prisma.NotificationUpdateManyWithoutTenantNestedInput;
     files?: Prisma.FileAttachmentUpdateManyWithoutTenantNestedInput;
@@ -7554,6 +7672,7 @@ export type TenantUncheckedUpdateWithoutStaffAssignmentsInput = {
     invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutTenantNestedInput;
     invoiceItems?: Prisma.InvoiceItemUncheckedUpdateManyWithoutTenantNestedInput;
     payments?: Prisma.PaymentUncheckedUpdateManyWithoutTenantNestedInput;
+    tenantSubscriptionEvent?: Prisma.TenantSubscriptionEventUncheckedUpdateManyWithoutTenantNestedInput;
     auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutTenantNestedInput;
     notifications?: Prisma.NotificationUncheckedUpdateManyWithoutTenantNestedInput;
     files?: Prisma.FileAttachmentUncheckedUpdateManyWithoutTenantNestedInput;
@@ -7613,6 +7732,7 @@ export type TenantCreateWithoutWardsInput = {
     invoices?: Prisma.InvoiceCreateNestedManyWithoutTenantInput;
     invoiceItems?: Prisma.InvoiceItemCreateNestedManyWithoutTenantInput;
     payments?: Prisma.PaymentCreateNestedManyWithoutTenantInput;
+    tenantSubscriptionEvent?: Prisma.TenantSubscriptionEventCreateNestedManyWithoutTenantInput;
     auditLogs?: Prisma.AuditLogCreateNestedManyWithoutTenantInput;
     notifications?: Prisma.NotificationCreateNestedManyWithoutTenantInput;
     files?: Prisma.FileAttachmentCreateNestedManyWithoutTenantInput;
@@ -7672,6 +7792,7 @@ export type TenantUncheckedCreateWithoutWardsInput = {
     invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutTenantInput;
     invoiceItems?: Prisma.InvoiceItemUncheckedCreateNestedManyWithoutTenantInput;
     payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutTenantInput;
+    tenantSubscriptionEvent?: Prisma.TenantSubscriptionEventUncheckedCreateNestedManyWithoutTenantInput;
     auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutTenantInput;
     notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutTenantInput;
     files?: Prisma.FileAttachmentUncheckedCreateNestedManyWithoutTenantInput;
@@ -7744,6 +7865,7 @@ export type TenantUpdateWithoutWardsInput = {
     invoices?: Prisma.InvoiceUpdateManyWithoutTenantNestedInput;
     invoiceItems?: Prisma.InvoiceItemUpdateManyWithoutTenantNestedInput;
     payments?: Prisma.PaymentUpdateManyWithoutTenantNestedInput;
+    tenantSubscriptionEvent?: Prisma.TenantSubscriptionEventUpdateManyWithoutTenantNestedInput;
     auditLogs?: Prisma.AuditLogUpdateManyWithoutTenantNestedInput;
     notifications?: Prisma.NotificationUpdateManyWithoutTenantNestedInput;
     files?: Prisma.FileAttachmentUpdateManyWithoutTenantNestedInput;
@@ -7803,6 +7925,7 @@ export type TenantUncheckedUpdateWithoutWardsInput = {
     invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutTenantNestedInput;
     invoiceItems?: Prisma.InvoiceItemUncheckedUpdateManyWithoutTenantNestedInput;
     payments?: Prisma.PaymentUncheckedUpdateManyWithoutTenantNestedInput;
+    tenantSubscriptionEvent?: Prisma.TenantSubscriptionEventUncheckedUpdateManyWithoutTenantNestedInput;
     auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutTenantNestedInput;
     notifications?: Prisma.NotificationUncheckedUpdateManyWithoutTenantNestedInput;
     files?: Prisma.FileAttachmentUncheckedUpdateManyWithoutTenantNestedInput;
@@ -7862,6 +7985,7 @@ export type TenantCreateWithoutAllergiesInput = {
     invoices?: Prisma.InvoiceCreateNestedManyWithoutTenantInput;
     invoiceItems?: Prisma.InvoiceItemCreateNestedManyWithoutTenantInput;
     payments?: Prisma.PaymentCreateNestedManyWithoutTenantInput;
+    tenantSubscriptionEvent?: Prisma.TenantSubscriptionEventCreateNestedManyWithoutTenantInput;
     auditLogs?: Prisma.AuditLogCreateNestedManyWithoutTenantInput;
     notifications?: Prisma.NotificationCreateNestedManyWithoutTenantInput;
     files?: Prisma.FileAttachmentCreateNestedManyWithoutTenantInput;
@@ -7921,6 +8045,7 @@ export type TenantUncheckedCreateWithoutAllergiesInput = {
     invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutTenantInput;
     invoiceItems?: Prisma.InvoiceItemUncheckedCreateNestedManyWithoutTenantInput;
     payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutTenantInput;
+    tenantSubscriptionEvent?: Prisma.TenantSubscriptionEventUncheckedCreateNestedManyWithoutTenantInput;
     auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutTenantInput;
     notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutTenantInput;
     files?: Prisma.FileAttachmentUncheckedCreateNestedManyWithoutTenantInput;
@@ -7993,6 +8118,7 @@ export type TenantUpdateWithoutAllergiesInput = {
     invoices?: Prisma.InvoiceUpdateManyWithoutTenantNestedInput;
     invoiceItems?: Prisma.InvoiceItemUpdateManyWithoutTenantNestedInput;
     payments?: Prisma.PaymentUpdateManyWithoutTenantNestedInput;
+    tenantSubscriptionEvent?: Prisma.TenantSubscriptionEventUpdateManyWithoutTenantNestedInput;
     auditLogs?: Prisma.AuditLogUpdateManyWithoutTenantNestedInput;
     notifications?: Prisma.NotificationUpdateManyWithoutTenantNestedInput;
     files?: Prisma.FileAttachmentUpdateManyWithoutTenantNestedInput;
@@ -8052,6 +8178,7 @@ export type TenantUncheckedUpdateWithoutAllergiesInput = {
     invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutTenantNestedInput;
     invoiceItems?: Prisma.InvoiceItemUncheckedUpdateManyWithoutTenantNestedInput;
     payments?: Prisma.PaymentUncheckedUpdateManyWithoutTenantNestedInput;
+    tenantSubscriptionEvent?: Prisma.TenantSubscriptionEventUncheckedUpdateManyWithoutTenantNestedInput;
     auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutTenantNestedInput;
     notifications?: Prisma.NotificationUncheckedUpdateManyWithoutTenantNestedInput;
     files?: Prisma.FileAttachmentUncheckedUpdateManyWithoutTenantNestedInput;
@@ -8111,6 +8238,7 @@ export type TenantCreateWithoutEmergencyContactsInput = {
     invoices?: Prisma.InvoiceCreateNestedManyWithoutTenantInput;
     invoiceItems?: Prisma.InvoiceItemCreateNestedManyWithoutTenantInput;
     payments?: Prisma.PaymentCreateNestedManyWithoutTenantInput;
+    tenantSubscriptionEvent?: Prisma.TenantSubscriptionEventCreateNestedManyWithoutTenantInput;
     auditLogs?: Prisma.AuditLogCreateNestedManyWithoutTenantInput;
     notifications?: Prisma.NotificationCreateNestedManyWithoutTenantInput;
     files?: Prisma.FileAttachmentCreateNestedManyWithoutTenantInput;
@@ -8170,6 +8298,7 @@ export type TenantUncheckedCreateWithoutEmergencyContactsInput = {
     invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutTenantInput;
     invoiceItems?: Prisma.InvoiceItemUncheckedCreateNestedManyWithoutTenantInput;
     payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutTenantInput;
+    tenantSubscriptionEvent?: Prisma.TenantSubscriptionEventUncheckedCreateNestedManyWithoutTenantInput;
     auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutTenantInput;
     notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutTenantInput;
     files?: Prisma.FileAttachmentUncheckedCreateNestedManyWithoutTenantInput;
@@ -8242,6 +8371,7 @@ export type TenantUpdateWithoutEmergencyContactsInput = {
     invoices?: Prisma.InvoiceUpdateManyWithoutTenantNestedInput;
     invoiceItems?: Prisma.InvoiceItemUpdateManyWithoutTenantNestedInput;
     payments?: Prisma.PaymentUpdateManyWithoutTenantNestedInput;
+    tenantSubscriptionEvent?: Prisma.TenantSubscriptionEventUpdateManyWithoutTenantNestedInput;
     auditLogs?: Prisma.AuditLogUpdateManyWithoutTenantNestedInput;
     notifications?: Prisma.NotificationUpdateManyWithoutTenantNestedInput;
     files?: Prisma.FileAttachmentUpdateManyWithoutTenantNestedInput;
@@ -8301,6 +8431,7 @@ export type TenantUncheckedUpdateWithoutEmergencyContactsInput = {
     invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutTenantNestedInput;
     invoiceItems?: Prisma.InvoiceItemUncheckedUpdateManyWithoutTenantNestedInput;
     payments?: Prisma.PaymentUncheckedUpdateManyWithoutTenantNestedInput;
+    tenantSubscriptionEvent?: Prisma.TenantSubscriptionEventUncheckedUpdateManyWithoutTenantNestedInput;
     auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutTenantNestedInput;
     notifications?: Prisma.NotificationUncheckedUpdateManyWithoutTenantNestedInput;
     files?: Prisma.FileAttachmentUncheckedUpdateManyWithoutTenantNestedInput;
@@ -8360,6 +8491,7 @@ export type TenantCreateWithoutInsurancePoliciesInput = {
     invoices?: Prisma.InvoiceCreateNestedManyWithoutTenantInput;
     invoiceItems?: Prisma.InvoiceItemCreateNestedManyWithoutTenantInput;
     payments?: Prisma.PaymentCreateNestedManyWithoutTenantInput;
+    tenantSubscriptionEvent?: Prisma.TenantSubscriptionEventCreateNestedManyWithoutTenantInput;
     auditLogs?: Prisma.AuditLogCreateNestedManyWithoutTenantInput;
     notifications?: Prisma.NotificationCreateNestedManyWithoutTenantInput;
     files?: Prisma.FileAttachmentCreateNestedManyWithoutTenantInput;
@@ -8419,6 +8551,7 @@ export type TenantUncheckedCreateWithoutInsurancePoliciesInput = {
     invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutTenantInput;
     invoiceItems?: Prisma.InvoiceItemUncheckedCreateNestedManyWithoutTenantInput;
     payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutTenantInput;
+    tenantSubscriptionEvent?: Prisma.TenantSubscriptionEventUncheckedCreateNestedManyWithoutTenantInput;
     auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutTenantInput;
     notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutTenantInput;
     files?: Prisma.FileAttachmentUncheckedCreateNestedManyWithoutTenantInput;
@@ -8491,6 +8624,7 @@ export type TenantUpdateWithoutInsurancePoliciesInput = {
     invoices?: Prisma.InvoiceUpdateManyWithoutTenantNestedInput;
     invoiceItems?: Prisma.InvoiceItemUpdateManyWithoutTenantNestedInput;
     payments?: Prisma.PaymentUpdateManyWithoutTenantNestedInput;
+    tenantSubscriptionEvent?: Prisma.TenantSubscriptionEventUpdateManyWithoutTenantNestedInput;
     auditLogs?: Prisma.AuditLogUpdateManyWithoutTenantNestedInput;
     notifications?: Prisma.NotificationUpdateManyWithoutTenantNestedInput;
     files?: Prisma.FileAttachmentUpdateManyWithoutTenantNestedInput;
@@ -8550,6 +8684,7 @@ export type TenantUncheckedUpdateWithoutInsurancePoliciesInput = {
     invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutTenantNestedInput;
     invoiceItems?: Prisma.InvoiceItemUncheckedUpdateManyWithoutTenantNestedInput;
     payments?: Prisma.PaymentUncheckedUpdateManyWithoutTenantNestedInput;
+    tenantSubscriptionEvent?: Prisma.TenantSubscriptionEventUncheckedUpdateManyWithoutTenantNestedInput;
     auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutTenantNestedInput;
     notifications?: Prisma.NotificationUncheckedUpdateManyWithoutTenantNestedInput;
     files?: Prisma.FileAttachmentUncheckedUpdateManyWithoutTenantNestedInput;
@@ -8609,6 +8744,7 @@ export type TenantCreateWithoutPatientsInput = {
     invoices?: Prisma.InvoiceCreateNestedManyWithoutTenantInput;
     invoiceItems?: Prisma.InvoiceItemCreateNestedManyWithoutTenantInput;
     payments?: Prisma.PaymentCreateNestedManyWithoutTenantInput;
+    tenantSubscriptionEvent?: Prisma.TenantSubscriptionEventCreateNestedManyWithoutTenantInput;
     auditLogs?: Prisma.AuditLogCreateNestedManyWithoutTenantInput;
     notifications?: Prisma.NotificationCreateNestedManyWithoutTenantInput;
     files?: Prisma.FileAttachmentCreateNestedManyWithoutTenantInput;
@@ -8668,6 +8804,7 @@ export type TenantUncheckedCreateWithoutPatientsInput = {
     invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutTenantInput;
     invoiceItems?: Prisma.InvoiceItemUncheckedCreateNestedManyWithoutTenantInput;
     payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutTenantInput;
+    tenantSubscriptionEvent?: Prisma.TenantSubscriptionEventUncheckedCreateNestedManyWithoutTenantInput;
     auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutTenantInput;
     notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutTenantInput;
     files?: Prisma.FileAttachmentUncheckedCreateNestedManyWithoutTenantInput;
@@ -8740,6 +8877,7 @@ export type TenantUpdateWithoutPatientsInput = {
     invoices?: Prisma.InvoiceUpdateManyWithoutTenantNestedInput;
     invoiceItems?: Prisma.InvoiceItemUpdateManyWithoutTenantNestedInput;
     payments?: Prisma.PaymentUpdateManyWithoutTenantNestedInput;
+    tenantSubscriptionEvent?: Prisma.TenantSubscriptionEventUpdateManyWithoutTenantNestedInput;
     auditLogs?: Prisma.AuditLogUpdateManyWithoutTenantNestedInput;
     notifications?: Prisma.NotificationUpdateManyWithoutTenantNestedInput;
     files?: Prisma.FileAttachmentUpdateManyWithoutTenantNestedInput;
@@ -8799,6 +8937,7 @@ export type TenantUncheckedUpdateWithoutPatientsInput = {
     invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutTenantNestedInput;
     invoiceItems?: Prisma.InvoiceItemUncheckedUpdateManyWithoutTenantNestedInput;
     payments?: Prisma.PaymentUncheckedUpdateManyWithoutTenantNestedInput;
+    tenantSubscriptionEvent?: Prisma.TenantSubscriptionEventUncheckedUpdateManyWithoutTenantNestedInput;
     auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutTenantNestedInput;
     notifications?: Prisma.NotificationUncheckedUpdateManyWithoutTenantNestedInput;
     files?: Prisma.FileAttachmentUncheckedUpdateManyWithoutTenantNestedInput;
@@ -8858,6 +8997,7 @@ export type TenantCreateWithoutDispenseRecordsInput = {
     invoices?: Prisma.InvoiceCreateNestedManyWithoutTenantInput;
     invoiceItems?: Prisma.InvoiceItemCreateNestedManyWithoutTenantInput;
     payments?: Prisma.PaymentCreateNestedManyWithoutTenantInput;
+    tenantSubscriptionEvent?: Prisma.TenantSubscriptionEventCreateNestedManyWithoutTenantInput;
     auditLogs?: Prisma.AuditLogCreateNestedManyWithoutTenantInput;
     notifications?: Prisma.NotificationCreateNestedManyWithoutTenantInput;
     files?: Prisma.FileAttachmentCreateNestedManyWithoutTenantInput;
@@ -8917,6 +9057,7 @@ export type TenantUncheckedCreateWithoutDispenseRecordsInput = {
     invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutTenantInput;
     invoiceItems?: Prisma.InvoiceItemUncheckedCreateNestedManyWithoutTenantInput;
     payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutTenantInput;
+    tenantSubscriptionEvent?: Prisma.TenantSubscriptionEventUncheckedCreateNestedManyWithoutTenantInput;
     auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutTenantInput;
     notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutTenantInput;
     files?: Prisma.FileAttachmentUncheckedCreateNestedManyWithoutTenantInput;
@@ -8989,6 +9130,7 @@ export type TenantUpdateWithoutDispenseRecordsInput = {
     invoices?: Prisma.InvoiceUpdateManyWithoutTenantNestedInput;
     invoiceItems?: Prisma.InvoiceItemUpdateManyWithoutTenantNestedInput;
     payments?: Prisma.PaymentUpdateManyWithoutTenantNestedInput;
+    tenantSubscriptionEvent?: Prisma.TenantSubscriptionEventUpdateManyWithoutTenantNestedInput;
     auditLogs?: Prisma.AuditLogUpdateManyWithoutTenantNestedInput;
     notifications?: Prisma.NotificationUpdateManyWithoutTenantNestedInput;
     files?: Prisma.FileAttachmentUpdateManyWithoutTenantNestedInput;
@@ -9048,6 +9190,7 @@ export type TenantUncheckedUpdateWithoutDispenseRecordsInput = {
     invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutTenantNestedInput;
     invoiceItems?: Prisma.InvoiceItemUncheckedUpdateManyWithoutTenantNestedInput;
     payments?: Prisma.PaymentUncheckedUpdateManyWithoutTenantNestedInput;
+    tenantSubscriptionEvent?: Prisma.TenantSubscriptionEventUncheckedUpdateManyWithoutTenantNestedInput;
     auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutTenantNestedInput;
     notifications?: Prisma.NotificationUncheckedUpdateManyWithoutTenantNestedInput;
     files?: Prisma.FileAttachmentUncheckedUpdateManyWithoutTenantNestedInput;
@@ -9107,6 +9250,7 @@ export type TenantCreateWithoutDispenseItemsInput = {
     invoices?: Prisma.InvoiceCreateNestedManyWithoutTenantInput;
     invoiceItems?: Prisma.InvoiceItemCreateNestedManyWithoutTenantInput;
     payments?: Prisma.PaymentCreateNestedManyWithoutTenantInput;
+    tenantSubscriptionEvent?: Prisma.TenantSubscriptionEventCreateNestedManyWithoutTenantInput;
     auditLogs?: Prisma.AuditLogCreateNestedManyWithoutTenantInput;
     notifications?: Prisma.NotificationCreateNestedManyWithoutTenantInput;
     files?: Prisma.FileAttachmentCreateNestedManyWithoutTenantInput;
@@ -9166,6 +9310,7 @@ export type TenantUncheckedCreateWithoutDispenseItemsInput = {
     invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutTenantInput;
     invoiceItems?: Prisma.InvoiceItemUncheckedCreateNestedManyWithoutTenantInput;
     payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutTenantInput;
+    tenantSubscriptionEvent?: Prisma.TenantSubscriptionEventUncheckedCreateNestedManyWithoutTenantInput;
     auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutTenantInput;
     notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutTenantInput;
     files?: Prisma.FileAttachmentUncheckedCreateNestedManyWithoutTenantInput;
@@ -9238,6 +9383,7 @@ export type TenantUpdateWithoutDispenseItemsInput = {
     invoices?: Prisma.InvoiceUpdateManyWithoutTenantNestedInput;
     invoiceItems?: Prisma.InvoiceItemUpdateManyWithoutTenantNestedInput;
     payments?: Prisma.PaymentUpdateManyWithoutTenantNestedInput;
+    tenantSubscriptionEvent?: Prisma.TenantSubscriptionEventUpdateManyWithoutTenantNestedInput;
     auditLogs?: Prisma.AuditLogUpdateManyWithoutTenantNestedInput;
     notifications?: Prisma.NotificationUpdateManyWithoutTenantNestedInput;
     files?: Prisma.FileAttachmentUpdateManyWithoutTenantNestedInput;
@@ -9297,6 +9443,7 @@ export type TenantUncheckedUpdateWithoutDispenseItemsInput = {
     invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutTenantNestedInput;
     invoiceItems?: Prisma.InvoiceItemUncheckedUpdateManyWithoutTenantNestedInput;
     payments?: Prisma.PaymentUncheckedUpdateManyWithoutTenantNestedInput;
+    tenantSubscriptionEvent?: Prisma.TenantSubscriptionEventUncheckedUpdateManyWithoutTenantNestedInput;
     auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutTenantNestedInput;
     notifications?: Prisma.NotificationUncheckedUpdateManyWithoutTenantNestedInput;
     files?: Prisma.FileAttachmentUncheckedUpdateManyWithoutTenantNestedInput;
@@ -9356,6 +9503,7 @@ export type TenantCreateWithoutMedicationsInput = {
     invoices?: Prisma.InvoiceCreateNestedManyWithoutTenantInput;
     invoiceItems?: Prisma.InvoiceItemCreateNestedManyWithoutTenantInput;
     payments?: Prisma.PaymentCreateNestedManyWithoutTenantInput;
+    tenantSubscriptionEvent?: Prisma.TenantSubscriptionEventCreateNestedManyWithoutTenantInput;
     auditLogs?: Prisma.AuditLogCreateNestedManyWithoutTenantInput;
     notifications?: Prisma.NotificationCreateNestedManyWithoutTenantInput;
     files?: Prisma.FileAttachmentCreateNestedManyWithoutTenantInput;
@@ -9415,6 +9563,7 @@ export type TenantUncheckedCreateWithoutMedicationsInput = {
     invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutTenantInput;
     invoiceItems?: Prisma.InvoiceItemUncheckedCreateNestedManyWithoutTenantInput;
     payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutTenantInput;
+    tenantSubscriptionEvent?: Prisma.TenantSubscriptionEventUncheckedCreateNestedManyWithoutTenantInput;
     auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutTenantInput;
     notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutTenantInput;
     files?: Prisma.FileAttachmentUncheckedCreateNestedManyWithoutTenantInput;
@@ -9487,6 +9636,7 @@ export type TenantUpdateWithoutMedicationsInput = {
     invoices?: Prisma.InvoiceUpdateManyWithoutTenantNestedInput;
     invoiceItems?: Prisma.InvoiceItemUpdateManyWithoutTenantNestedInput;
     payments?: Prisma.PaymentUpdateManyWithoutTenantNestedInput;
+    tenantSubscriptionEvent?: Prisma.TenantSubscriptionEventUpdateManyWithoutTenantNestedInput;
     auditLogs?: Prisma.AuditLogUpdateManyWithoutTenantNestedInput;
     notifications?: Prisma.NotificationUpdateManyWithoutTenantNestedInput;
     files?: Prisma.FileAttachmentUpdateManyWithoutTenantNestedInput;
@@ -9546,6 +9696,7 @@ export type TenantUncheckedUpdateWithoutMedicationsInput = {
     invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutTenantNestedInput;
     invoiceItems?: Prisma.InvoiceItemUncheckedUpdateManyWithoutTenantNestedInput;
     payments?: Prisma.PaymentUncheckedUpdateManyWithoutTenantNestedInput;
+    tenantSubscriptionEvent?: Prisma.TenantSubscriptionEventUncheckedUpdateManyWithoutTenantNestedInput;
     auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutTenantNestedInput;
     notifications?: Prisma.NotificationUncheckedUpdateManyWithoutTenantNestedInput;
     files?: Prisma.FileAttachmentUncheckedUpdateManyWithoutTenantNestedInput;
@@ -9605,6 +9756,7 @@ export type TenantCreateWithoutRadiologyOrdersInput = {
     invoices?: Prisma.InvoiceCreateNestedManyWithoutTenantInput;
     invoiceItems?: Prisma.InvoiceItemCreateNestedManyWithoutTenantInput;
     payments?: Prisma.PaymentCreateNestedManyWithoutTenantInput;
+    tenantSubscriptionEvent?: Prisma.TenantSubscriptionEventCreateNestedManyWithoutTenantInput;
     auditLogs?: Prisma.AuditLogCreateNestedManyWithoutTenantInput;
     notifications?: Prisma.NotificationCreateNestedManyWithoutTenantInput;
     files?: Prisma.FileAttachmentCreateNestedManyWithoutTenantInput;
@@ -9664,6 +9816,7 @@ export type TenantUncheckedCreateWithoutRadiologyOrdersInput = {
     invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutTenantInput;
     invoiceItems?: Prisma.InvoiceItemUncheckedCreateNestedManyWithoutTenantInput;
     payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutTenantInput;
+    tenantSubscriptionEvent?: Prisma.TenantSubscriptionEventUncheckedCreateNestedManyWithoutTenantInput;
     auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutTenantInput;
     notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutTenantInput;
     files?: Prisma.FileAttachmentUncheckedCreateNestedManyWithoutTenantInput;
@@ -9736,6 +9889,7 @@ export type TenantUpdateWithoutRadiologyOrdersInput = {
     invoices?: Prisma.InvoiceUpdateManyWithoutTenantNestedInput;
     invoiceItems?: Prisma.InvoiceItemUpdateManyWithoutTenantNestedInput;
     payments?: Prisma.PaymentUpdateManyWithoutTenantNestedInput;
+    tenantSubscriptionEvent?: Prisma.TenantSubscriptionEventUpdateManyWithoutTenantNestedInput;
     auditLogs?: Prisma.AuditLogUpdateManyWithoutTenantNestedInput;
     notifications?: Prisma.NotificationUpdateManyWithoutTenantNestedInput;
     files?: Prisma.FileAttachmentUpdateManyWithoutTenantNestedInput;
@@ -9795,6 +9949,7 @@ export type TenantUncheckedUpdateWithoutRadiologyOrdersInput = {
     invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutTenantNestedInput;
     invoiceItems?: Prisma.InvoiceItemUncheckedUpdateManyWithoutTenantNestedInput;
     payments?: Prisma.PaymentUncheckedUpdateManyWithoutTenantNestedInput;
+    tenantSubscriptionEvent?: Prisma.TenantSubscriptionEventUncheckedUpdateManyWithoutTenantNestedInput;
     auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutTenantNestedInput;
     notifications?: Prisma.NotificationUncheckedUpdateManyWithoutTenantNestedInput;
     files?: Prisma.FileAttachmentUncheckedUpdateManyWithoutTenantNestedInput;
@@ -9854,6 +10009,7 @@ export type TenantCreateWithoutRadiologyOrderItemsInput = {
     invoices?: Prisma.InvoiceCreateNestedManyWithoutTenantInput;
     invoiceItems?: Prisma.InvoiceItemCreateNestedManyWithoutTenantInput;
     payments?: Prisma.PaymentCreateNestedManyWithoutTenantInput;
+    tenantSubscriptionEvent?: Prisma.TenantSubscriptionEventCreateNestedManyWithoutTenantInput;
     auditLogs?: Prisma.AuditLogCreateNestedManyWithoutTenantInput;
     notifications?: Prisma.NotificationCreateNestedManyWithoutTenantInput;
     files?: Prisma.FileAttachmentCreateNestedManyWithoutTenantInput;
@@ -9913,6 +10069,7 @@ export type TenantUncheckedCreateWithoutRadiologyOrderItemsInput = {
     invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutTenantInput;
     invoiceItems?: Prisma.InvoiceItemUncheckedCreateNestedManyWithoutTenantInput;
     payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutTenantInput;
+    tenantSubscriptionEvent?: Prisma.TenantSubscriptionEventUncheckedCreateNestedManyWithoutTenantInput;
     auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutTenantInput;
     notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutTenantInput;
     files?: Prisma.FileAttachmentUncheckedCreateNestedManyWithoutTenantInput;
@@ -9985,6 +10142,7 @@ export type TenantUpdateWithoutRadiologyOrderItemsInput = {
     invoices?: Prisma.InvoiceUpdateManyWithoutTenantNestedInput;
     invoiceItems?: Prisma.InvoiceItemUpdateManyWithoutTenantNestedInput;
     payments?: Prisma.PaymentUpdateManyWithoutTenantNestedInput;
+    tenantSubscriptionEvent?: Prisma.TenantSubscriptionEventUpdateManyWithoutTenantNestedInput;
     auditLogs?: Prisma.AuditLogUpdateManyWithoutTenantNestedInput;
     notifications?: Prisma.NotificationUpdateManyWithoutTenantNestedInput;
     files?: Prisma.FileAttachmentUpdateManyWithoutTenantNestedInput;
@@ -10044,6 +10202,7 @@ export type TenantUncheckedUpdateWithoutRadiologyOrderItemsInput = {
     invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutTenantNestedInput;
     invoiceItems?: Prisma.InvoiceItemUncheckedUpdateManyWithoutTenantNestedInput;
     payments?: Prisma.PaymentUncheckedUpdateManyWithoutTenantNestedInput;
+    tenantSubscriptionEvent?: Prisma.TenantSubscriptionEventUncheckedUpdateManyWithoutTenantNestedInput;
     auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutTenantNestedInput;
     notifications?: Prisma.NotificationUncheckedUpdateManyWithoutTenantNestedInput;
     files?: Prisma.FileAttachmentUncheckedUpdateManyWithoutTenantNestedInput;
@@ -10103,6 +10262,7 @@ export type TenantCreateWithoutRadiologyTestCatalogsInput = {
     invoices?: Prisma.InvoiceCreateNestedManyWithoutTenantInput;
     invoiceItems?: Prisma.InvoiceItemCreateNestedManyWithoutTenantInput;
     payments?: Prisma.PaymentCreateNestedManyWithoutTenantInput;
+    tenantSubscriptionEvent?: Prisma.TenantSubscriptionEventCreateNestedManyWithoutTenantInput;
     auditLogs?: Prisma.AuditLogCreateNestedManyWithoutTenantInput;
     notifications?: Prisma.NotificationCreateNestedManyWithoutTenantInput;
     files?: Prisma.FileAttachmentCreateNestedManyWithoutTenantInput;
@@ -10162,6 +10322,7 @@ export type TenantUncheckedCreateWithoutRadiologyTestCatalogsInput = {
     invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutTenantInput;
     invoiceItems?: Prisma.InvoiceItemUncheckedCreateNestedManyWithoutTenantInput;
     payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutTenantInput;
+    tenantSubscriptionEvent?: Prisma.TenantSubscriptionEventUncheckedCreateNestedManyWithoutTenantInput;
     auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutTenantInput;
     notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutTenantInput;
     files?: Prisma.FileAttachmentUncheckedCreateNestedManyWithoutTenantInput;
@@ -10234,6 +10395,7 @@ export type TenantUpdateWithoutRadiologyTestCatalogsInput = {
     invoices?: Prisma.InvoiceUpdateManyWithoutTenantNestedInput;
     invoiceItems?: Prisma.InvoiceItemUpdateManyWithoutTenantNestedInput;
     payments?: Prisma.PaymentUpdateManyWithoutTenantNestedInput;
+    tenantSubscriptionEvent?: Prisma.TenantSubscriptionEventUpdateManyWithoutTenantNestedInput;
     auditLogs?: Prisma.AuditLogUpdateManyWithoutTenantNestedInput;
     notifications?: Prisma.NotificationUpdateManyWithoutTenantNestedInput;
     files?: Prisma.FileAttachmentUpdateManyWithoutTenantNestedInput;
@@ -10293,6 +10455,7 @@ export type TenantUncheckedUpdateWithoutRadiologyTestCatalogsInput = {
     invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutTenantNestedInput;
     invoiceItems?: Prisma.InvoiceItemUncheckedUpdateManyWithoutTenantNestedInput;
     payments?: Prisma.PaymentUncheckedUpdateManyWithoutTenantNestedInput;
+    tenantSubscriptionEvent?: Prisma.TenantSubscriptionEventUncheckedUpdateManyWithoutTenantNestedInput;
     auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutTenantNestedInput;
     notifications?: Prisma.NotificationUncheckedUpdateManyWithoutTenantNestedInput;
     files?: Prisma.FileAttachmentUncheckedUpdateManyWithoutTenantNestedInput;
@@ -10353,6 +10516,7 @@ export type TenantCreateWithoutAuditLogsInput = {
     invoices?: Prisma.InvoiceCreateNestedManyWithoutTenantInput;
     invoiceItems?: Prisma.InvoiceItemCreateNestedManyWithoutTenantInput;
     payments?: Prisma.PaymentCreateNestedManyWithoutTenantInput;
+    tenantSubscriptionEvent?: Prisma.TenantSubscriptionEventCreateNestedManyWithoutTenantInput;
     notifications?: Prisma.NotificationCreateNestedManyWithoutTenantInput;
     files?: Prisma.FileAttachmentCreateNestedManyWithoutTenantInput;
     mrnSequences?: Prisma.MrnSequenceCreateNestedManyWithoutTenantInput;
@@ -10412,6 +10576,7 @@ export type TenantUncheckedCreateWithoutAuditLogsInput = {
     invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutTenantInput;
     invoiceItems?: Prisma.InvoiceItemUncheckedCreateNestedManyWithoutTenantInput;
     payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutTenantInput;
+    tenantSubscriptionEvent?: Prisma.TenantSubscriptionEventUncheckedCreateNestedManyWithoutTenantInput;
     notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutTenantInput;
     files?: Prisma.FileAttachmentUncheckedCreateNestedManyWithoutTenantInput;
     mrnSequences?: Prisma.MrnSequenceUncheckedCreateNestedManyWithoutTenantInput;
@@ -10484,6 +10649,7 @@ export type TenantUpdateWithoutAuditLogsInput = {
     invoices?: Prisma.InvoiceUpdateManyWithoutTenantNestedInput;
     invoiceItems?: Prisma.InvoiceItemUpdateManyWithoutTenantNestedInput;
     payments?: Prisma.PaymentUpdateManyWithoutTenantNestedInput;
+    tenantSubscriptionEvent?: Prisma.TenantSubscriptionEventUpdateManyWithoutTenantNestedInput;
     notifications?: Prisma.NotificationUpdateManyWithoutTenantNestedInput;
     files?: Prisma.FileAttachmentUpdateManyWithoutTenantNestedInput;
     mrnSequences?: Prisma.MrnSequenceUpdateManyWithoutTenantNestedInput;
@@ -10543,6 +10709,7 @@ export type TenantUncheckedUpdateWithoutAuditLogsInput = {
     invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutTenantNestedInput;
     invoiceItems?: Prisma.InvoiceItemUncheckedUpdateManyWithoutTenantNestedInput;
     payments?: Prisma.PaymentUncheckedUpdateManyWithoutTenantNestedInput;
+    tenantSubscriptionEvent?: Prisma.TenantSubscriptionEventUncheckedUpdateManyWithoutTenantNestedInput;
     notifications?: Prisma.NotificationUncheckedUpdateManyWithoutTenantNestedInput;
     files?: Prisma.FileAttachmentUncheckedUpdateManyWithoutTenantNestedInput;
     mrnSequences?: Prisma.MrnSequenceUncheckedUpdateManyWithoutTenantNestedInput;
@@ -10602,6 +10769,7 @@ export type TenantCreateWithoutNotificationsInput = {
     invoices?: Prisma.InvoiceCreateNestedManyWithoutTenantInput;
     invoiceItems?: Prisma.InvoiceItemCreateNestedManyWithoutTenantInput;
     payments?: Prisma.PaymentCreateNestedManyWithoutTenantInput;
+    tenantSubscriptionEvent?: Prisma.TenantSubscriptionEventCreateNestedManyWithoutTenantInput;
     auditLogs?: Prisma.AuditLogCreateNestedManyWithoutTenantInput;
     files?: Prisma.FileAttachmentCreateNestedManyWithoutTenantInput;
     mrnSequences?: Prisma.MrnSequenceCreateNestedManyWithoutTenantInput;
@@ -10661,6 +10829,7 @@ export type TenantUncheckedCreateWithoutNotificationsInput = {
     invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutTenantInput;
     invoiceItems?: Prisma.InvoiceItemUncheckedCreateNestedManyWithoutTenantInput;
     payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutTenantInput;
+    tenantSubscriptionEvent?: Prisma.TenantSubscriptionEventUncheckedCreateNestedManyWithoutTenantInput;
     auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutTenantInput;
     files?: Prisma.FileAttachmentUncheckedCreateNestedManyWithoutTenantInput;
     mrnSequences?: Prisma.MrnSequenceUncheckedCreateNestedManyWithoutTenantInput;
@@ -10733,6 +10902,7 @@ export type TenantUpdateWithoutNotificationsInput = {
     invoices?: Prisma.InvoiceUpdateManyWithoutTenantNestedInput;
     invoiceItems?: Prisma.InvoiceItemUpdateManyWithoutTenantNestedInput;
     payments?: Prisma.PaymentUpdateManyWithoutTenantNestedInput;
+    tenantSubscriptionEvent?: Prisma.TenantSubscriptionEventUpdateManyWithoutTenantNestedInput;
     auditLogs?: Prisma.AuditLogUpdateManyWithoutTenantNestedInput;
     files?: Prisma.FileAttachmentUpdateManyWithoutTenantNestedInput;
     mrnSequences?: Prisma.MrnSequenceUpdateManyWithoutTenantNestedInput;
@@ -10792,6 +10962,7 @@ export type TenantUncheckedUpdateWithoutNotificationsInput = {
     invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutTenantNestedInput;
     invoiceItems?: Prisma.InvoiceItemUncheckedUpdateManyWithoutTenantNestedInput;
     payments?: Prisma.PaymentUncheckedUpdateManyWithoutTenantNestedInput;
+    tenantSubscriptionEvent?: Prisma.TenantSubscriptionEventUncheckedUpdateManyWithoutTenantNestedInput;
     auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutTenantNestedInput;
     files?: Prisma.FileAttachmentUncheckedUpdateManyWithoutTenantNestedInput;
     mrnSequences?: Prisma.MrnSequenceUncheckedUpdateManyWithoutTenantNestedInput;
@@ -10851,6 +11022,7 @@ export type TenantCreateWithoutFilesInput = {
     invoices?: Prisma.InvoiceCreateNestedManyWithoutTenantInput;
     invoiceItems?: Prisma.InvoiceItemCreateNestedManyWithoutTenantInput;
     payments?: Prisma.PaymentCreateNestedManyWithoutTenantInput;
+    tenantSubscriptionEvent?: Prisma.TenantSubscriptionEventCreateNestedManyWithoutTenantInput;
     auditLogs?: Prisma.AuditLogCreateNestedManyWithoutTenantInput;
     notifications?: Prisma.NotificationCreateNestedManyWithoutTenantInput;
     mrnSequences?: Prisma.MrnSequenceCreateNestedManyWithoutTenantInput;
@@ -10910,6 +11082,7 @@ export type TenantUncheckedCreateWithoutFilesInput = {
     invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutTenantInput;
     invoiceItems?: Prisma.InvoiceItemUncheckedCreateNestedManyWithoutTenantInput;
     payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutTenantInput;
+    tenantSubscriptionEvent?: Prisma.TenantSubscriptionEventUncheckedCreateNestedManyWithoutTenantInput;
     auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutTenantInput;
     notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutTenantInput;
     mrnSequences?: Prisma.MrnSequenceUncheckedCreateNestedManyWithoutTenantInput;
@@ -10982,6 +11155,7 @@ export type TenantUpdateWithoutFilesInput = {
     invoices?: Prisma.InvoiceUpdateManyWithoutTenantNestedInput;
     invoiceItems?: Prisma.InvoiceItemUpdateManyWithoutTenantNestedInput;
     payments?: Prisma.PaymentUpdateManyWithoutTenantNestedInput;
+    tenantSubscriptionEvent?: Prisma.TenantSubscriptionEventUpdateManyWithoutTenantNestedInput;
     auditLogs?: Prisma.AuditLogUpdateManyWithoutTenantNestedInput;
     notifications?: Prisma.NotificationUpdateManyWithoutTenantNestedInput;
     mrnSequences?: Prisma.MrnSequenceUpdateManyWithoutTenantNestedInput;
@@ -11041,6 +11215,7 @@ export type TenantUncheckedUpdateWithoutFilesInput = {
     invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutTenantNestedInput;
     invoiceItems?: Prisma.InvoiceItemUncheckedUpdateManyWithoutTenantNestedInput;
     payments?: Prisma.PaymentUncheckedUpdateManyWithoutTenantNestedInput;
+    tenantSubscriptionEvent?: Prisma.TenantSubscriptionEventUncheckedUpdateManyWithoutTenantNestedInput;
     auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutTenantNestedInput;
     notifications?: Prisma.NotificationUncheckedUpdateManyWithoutTenantNestedInput;
     mrnSequences?: Prisma.MrnSequenceUncheckedUpdateManyWithoutTenantNestedInput;
@@ -11099,6 +11274,7 @@ export type TenantCreateWithoutSettingsInput = {
     invoices?: Prisma.InvoiceCreateNestedManyWithoutTenantInput;
     invoiceItems?: Prisma.InvoiceItemCreateNestedManyWithoutTenantInput;
     payments?: Prisma.PaymentCreateNestedManyWithoutTenantInput;
+    tenantSubscriptionEvent?: Prisma.TenantSubscriptionEventCreateNestedManyWithoutTenantInput;
     auditLogs?: Prisma.AuditLogCreateNestedManyWithoutTenantInput;
     notifications?: Prisma.NotificationCreateNestedManyWithoutTenantInput;
     files?: Prisma.FileAttachmentCreateNestedManyWithoutTenantInput;
@@ -11158,6 +11334,7 @@ export type TenantUncheckedCreateWithoutSettingsInput = {
     invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutTenantInput;
     invoiceItems?: Prisma.InvoiceItemUncheckedCreateNestedManyWithoutTenantInput;
     payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutTenantInput;
+    tenantSubscriptionEvent?: Prisma.TenantSubscriptionEventUncheckedCreateNestedManyWithoutTenantInput;
     auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutTenantInput;
     notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutTenantInput;
     files?: Prisma.FileAttachmentUncheckedCreateNestedManyWithoutTenantInput;
@@ -11230,6 +11407,7 @@ export type TenantUpdateWithoutSettingsInput = {
     invoices?: Prisma.InvoiceUpdateManyWithoutTenantNestedInput;
     invoiceItems?: Prisma.InvoiceItemUpdateManyWithoutTenantNestedInput;
     payments?: Prisma.PaymentUpdateManyWithoutTenantNestedInput;
+    tenantSubscriptionEvent?: Prisma.TenantSubscriptionEventUpdateManyWithoutTenantNestedInput;
     auditLogs?: Prisma.AuditLogUpdateManyWithoutTenantNestedInput;
     notifications?: Prisma.NotificationUpdateManyWithoutTenantNestedInput;
     files?: Prisma.FileAttachmentUpdateManyWithoutTenantNestedInput;
@@ -11289,6 +11467,7 @@ export type TenantUncheckedUpdateWithoutSettingsInput = {
     invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutTenantNestedInput;
     invoiceItems?: Prisma.InvoiceItemUncheckedUpdateManyWithoutTenantNestedInput;
     payments?: Prisma.PaymentUncheckedUpdateManyWithoutTenantNestedInput;
+    tenantSubscriptionEvent?: Prisma.TenantSubscriptionEventUncheckedUpdateManyWithoutTenantNestedInput;
     auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutTenantNestedInput;
     notifications?: Prisma.NotificationUncheckedUpdateManyWithoutTenantNestedInput;
     files?: Prisma.FileAttachmentUncheckedUpdateManyWithoutTenantNestedInput;
@@ -11348,6 +11527,7 @@ export type TenantCreateWithoutSubscriptionsInput = {
     invoices?: Prisma.InvoiceCreateNestedManyWithoutTenantInput;
     invoiceItems?: Prisma.InvoiceItemCreateNestedManyWithoutTenantInput;
     payments?: Prisma.PaymentCreateNestedManyWithoutTenantInput;
+    tenantSubscriptionEvent?: Prisma.TenantSubscriptionEventCreateNestedManyWithoutTenantInput;
     auditLogs?: Prisma.AuditLogCreateNestedManyWithoutTenantInput;
     notifications?: Prisma.NotificationCreateNestedManyWithoutTenantInput;
     files?: Prisma.FileAttachmentCreateNestedManyWithoutTenantInput;
@@ -11407,6 +11587,7 @@ export type TenantUncheckedCreateWithoutSubscriptionsInput = {
     invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutTenantInput;
     invoiceItems?: Prisma.InvoiceItemUncheckedCreateNestedManyWithoutTenantInput;
     payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutTenantInput;
+    tenantSubscriptionEvent?: Prisma.TenantSubscriptionEventUncheckedCreateNestedManyWithoutTenantInput;
     auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutTenantInput;
     notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutTenantInput;
     files?: Prisma.FileAttachmentUncheckedCreateNestedManyWithoutTenantInput;
@@ -11470,6 +11651,7 @@ export type TenantCreateWithoutCurrentSubscriptionInput = {
     invoices?: Prisma.InvoiceCreateNestedManyWithoutTenantInput;
     invoiceItems?: Prisma.InvoiceItemCreateNestedManyWithoutTenantInput;
     payments?: Prisma.PaymentCreateNestedManyWithoutTenantInput;
+    tenantSubscriptionEvent?: Prisma.TenantSubscriptionEventCreateNestedManyWithoutTenantInput;
     auditLogs?: Prisma.AuditLogCreateNestedManyWithoutTenantInput;
     notifications?: Prisma.NotificationCreateNestedManyWithoutTenantInput;
     files?: Prisma.FileAttachmentCreateNestedManyWithoutTenantInput;
@@ -11529,6 +11711,7 @@ export type TenantUncheckedCreateWithoutCurrentSubscriptionInput = {
     invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutTenantInput;
     invoiceItems?: Prisma.InvoiceItemUncheckedCreateNestedManyWithoutTenantInput;
     payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutTenantInput;
+    tenantSubscriptionEvent?: Prisma.TenantSubscriptionEventUncheckedCreateNestedManyWithoutTenantInput;
     auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutTenantInput;
     notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutTenantInput;
     files?: Prisma.FileAttachmentUncheckedCreateNestedManyWithoutTenantInput;
@@ -11601,6 +11784,7 @@ export type TenantUpdateWithoutSubscriptionsInput = {
     invoices?: Prisma.InvoiceUpdateManyWithoutTenantNestedInput;
     invoiceItems?: Prisma.InvoiceItemUpdateManyWithoutTenantNestedInput;
     payments?: Prisma.PaymentUpdateManyWithoutTenantNestedInput;
+    tenantSubscriptionEvent?: Prisma.TenantSubscriptionEventUpdateManyWithoutTenantNestedInput;
     auditLogs?: Prisma.AuditLogUpdateManyWithoutTenantNestedInput;
     notifications?: Prisma.NotificationUpdateManyWithoutTenantNestedInput;
     files?: Prisma.FileAttachmentUpdateManyWithoutTenantNestedInput;
@@ -11660,6 +11844,7 @@ export type TenantUncheckedUpdateWithoutSubscriptionsInput = {
     invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutTenantNestedInput;
     invoiceItems?: Prisma.InvoiceItemUncheckedUpdateManyWithoutTenantNestedInput;
     payments?: Prisma.PaymentUncheckedUpdateManyWithoutTenantNestedInput;
+    tenantSubscriptionEvent?: Prisma.TenantSubscriptionEventUncheckedUpdateManyWithoutTenantNestedInput;
     auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutTenantNestedInput;
     notifications?: Prisma.NotificationUncheckedUpdateManyWithoutTenantNestedInput;
     files?: Prisma.FileAttachmentUncheckedUpdateManyWithoutTenantNestedInput;
@@ -11728,6 +11913,7 @@ export type TenantUpdateWithoutCurrentSubscriptionInput = {
     invoices?: Prisma.InvoiceUpdateManyWithoutTenantNestedInput;
     invoiceItems?: Prisma.InvoiceItemUpdateManyWithoutTenantNestedInput;
     payments?: Prisma.PaymentUpdateManyWithoutTenantNestedInput;
+    tenantSubscriptionEvent?: Prisma.TenantSubscriptionEventUpdateManyWithoutTenantNestedInput;
     auditLogs?: Prisma.AuditLogUpdateManyWithoutTenantNestedInput;
     notifications?: Prisma.NotificationUpdateManyWithoutTenantNestedInput;
     files?: Prisma.FileAttachmentUpdateManyWithoutTenantNestedInput;
@@ -11746,6 +11932,260 @@ export type TenantUncheckedUpdateWithoutCurrentSubscriptionInput = {
     defaultCurrency?: Prisma.EnumCurrencyFieldUpdateOperationsInput | $Enums.Currency;
     defaultTimezone?: Prisma.StringFieldUpdateOperationsInput | string;
     defaultLocale?: Prisma.StringFieldUpdateOperationsInput | string;
+    createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+    updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+    deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null;
+    queueSequence?: Prisma.QueueSequenceUncheckedUpdateManyWithoutTenantNestedInput;
+    subscriptions?: Prisma.TenantSubscriptionUncheckedUpdateManyWithoutTenantNestedInput;
+    settings?: Prisma.TenantSettingUncheckedUpdateManyWithoutTenantNestedInput;
+    memberships?: Prisma.MembershipUncheckedUpdateManyWithoutTenantNestedInput;
+    membershipInvites?: Prisma.MembershipInviteUncheckedUpdateManyWithoutTenantNestedInput;
+    roles?: Prisma.RoleUncheckedUpdateManyWithoutTenantNestedInput;
+    locations?: Prisma.LocationUncheckedUpdateManyWithoutTenantNestedInput;
+    departments?: Prisma.DepartmentUncheckedUpdateManyWithoutTenantNestedInput;
+    staffProfiles?: Prisma.StaffProfileUncheckedUpdateManyWithoutTenantNestedInput;
+    staffAssignments?: Prisma.StaffAssignmentUncheckedUpdateManyWithoutTenantNestedInput;
+    wards?: Prisma.WardUncheckedUpdateManyWithoutTenantNestedInput;
+    rooms?: Prisma.RoomUncheckedUpdateManyWithoutTenantNestedInput;
+    beds?: Prisma.BedUncheckedUpdateManyWithoutTenantNestedInput;
+    patients?: Prisma.PatientUncheckedUpdateManyWithoutTenantNestedInput;
+    allergies?: Prisma.AllergyUncheckedUpdateManyWithoutTenantNestedInput;
+    insurancePolicies?: Prisma.InsurancePolicyUncheckedUpdateManyWithoutTenantNestedInput;
+    emergencyContacts?: Prisma.EmergencyContactUncheckedUpdateManyWithoutTenantNestedInput;
+    appointments?: Prisma.AppointmentUncheckedUpdateManyWithoutTenantNestedInput;
+    encounters?: Prisma.EncounterUncheckedUpdateManyWithoutTenantNestedInput;
+    admissions?: Prisma.AdmissionUncheckedUpdateManyWithoutTenantNestedInput;
+    vitalSigns?: Prisma.VitalSignUncheckedUpdateManyWithoutTenantNestedInput;
+    diagnoses?: Prisma.DiagnosesUncheckedUpdateManyWithoutTenantNestedInput;
+    prescriptions?: Prisma.PrescriptionUncheckedUpdateManyWithoutTenantNestedInput;
+    prescriptionItems?: Prisma.PrescriptionItemUncheckedUpdateManyWithoutTenantNestedInput;
+    medications?: Prisma.MedicationUncheckedUpdateManyWithoutTenantNestedInput;
+    dispenseRecords?: Prisma.DispenseRecordUncheckedUpdateManyWithoutTenantNestedInput;
+    dispenseItems?: Prisma.DispenseItemUncheckedUpdateManyWithoutTenantNestedInput;
+    labTestCatalogs?: Prisma.LabTestCatalogUncheckedUpdateManyWithoutTenantNestedInput;
+    labOrders?: Prisma.LabOrderUncheckedUpdateManyWithoutTenantNestedInput;
+    labOrderItems?: Prisma.LabOrderItemUncheckedUpdateManyWithoutTenantNestedInput;
+    radiologyTestCatalogs?: Prisma.RadiologyTestCatalogUncheckedUpdateManyWithoutTenantNestedInput;
+    radiologyOrders?: Prisma.RadiologyOrderUncheckedUpdateManyWithoutTenantNestedInput;
+    radiologyOrderItems?: Prisma.RadiologyOrderItemUncheckedUpdateManyWithoutTenantNestedInput;
+    inventoryItems?: Prisma.InventoryItemUncheckedUpdateManyWithoutTenantNestedInput;
+    stockMovements?: Prisma.StockMovementUncheckedUpdateManyWithoutTenantNestedInput;
+    invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutTenantNestedInput;
+    invoiceItems?: Prisma.InvoiceItemUncheckedUpdateManyWithoutTenantNestedInput;
+    payments?: Prisma.PaymentUncheckedUpdateManyWithoutTenantNestedInput;
+    tenantSubscriptionEvent?: Prisma.TenantSubscriptionEventUncheckedUpdateManyWithoutTenantNestedInput;
+    auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutTenantNestedInput;
+    notifications?: Prisma.NotificationUncheckedUpdateManyWithoutTenantNestedInput;
+    files?: Prisma.FileAttachmentUncheckedUpdateManyWithoutTenantNestedInput;
+    mrnSequences?: Prisma.MrnSequenceUncheckedUpdateManyWithoutTenantNestedInput;
+};
+export type TenantCreateWithoutTenantSubscriptionEventInput = {
+    id?: string;
+    name: string;
+    slug: string;
+    legalName?: string | null;
+    logoUrl?: string | null;
+    email?: string | null;
+    phone?: string | null;
+    website?: string | null;
+    status?: $Enums.TenantStatus;
+    defaultCurrency?: $Enums.Currency;
+    defaultTimezone?: string;
+    defaultLocale?: string;
+    createdAt?: Date | string;
+    updatedAt?: Date | string;
+    deletedAt?: Date | string | null;
+    queueSequence?: Prisma.QueueSequenceCreateNestedManyWithoutTenantInput;
+    currentSubscription?: Prisma.TenantSubscriptionCreateNestedOneWithoutCurrentForTenantInput;
+    subscriptions?: Prisma.TenantSubscriptionCreateNestedManyWithoutTenantInput;
+    settings?: Prisma.TenantSettingCreateNestedManyWithoutTenantInput;
+    memberships?: Prisma.MembershipCreateNestedManyWithoutTenantInput;
+    membershipInvites?: Prisma.MembershipInviteCreateNestedManyWithoutTenantInput;
+    roles?: Prisma.RoleCreateNestedManyWithoutTenantInput;
+    locations?: Prisma.LocationCreateNestedManyWithoutTenantInput;
+    departments?: Prisma.DepartmentCreateNestedManyWithoutTenantInput;
+    staffProfiles?: Prisma.StaffProfileCreateNestedManyWithoutTenantInput;
+    staffAssignments?: Prisma.StaffAssignmentCreateNestedManyWithoutTenantInput;
+    wards?: Prisma.WardCreateNestedManyWithoutTenantInput;
+    rooms?: Prisma.RoomCreateNestedManyWithoutTenantInput;
+    beds?: Prisma.BedCreateNestedManyWithoutTenantInput;
+    patients?: Prisma.PatientCreateNestedManyWithoutTenantInput;
+    allergies?: Prisma.AllergyCreateNestedManyWithoutTenantInput;
+    insurancePolicies?: Prisma.InsurancePolicyCreateNestedManyWithoutTenantInput;
+    emergencyContacts?: Prisma.EmergencyContactCreateNestedManyWithoutTenantInput;
+    appointments?: Prisma.AppointmentCreateNestedManyWithoutTenantInput;
+    encounters?: Prisma.EncounterCreateNestedManyWithoutTenantInput;
+    admissions?: Prisma.AdmissionCreateNestedManyWithoutTenantInput;
+    vitalSigns?: Prisma.VitalSignCreateNestedManyWithoutTenantInput;
+    diagnoses?: Prisma.DiagnosesCreateNestedManyWithoutTenantInput;
+    prescriptions?: Prisma.PrescriptionCreateNestedManyWithoutTenantInput;
+    prescriptionItems?: Prisma.PrescriptionItemCreateNestedManyWithoutTenantInput;
+    medications?: Prisma.MedicationCreateNestedManyWithoutTenantInput;
+    dispenseRecords?: Prisma.DispenseRecordCreateNestedManyWithoutTenantInput;
+    dispenseItems?: Prisma.DispenseItemCreateNestedManyWithoutTenantInput;
+    labTestCatalogs?: Prisma.LabTestCatalogCreateNestedManyWithoutTenantInput;
+    labOrders?: Prisma.LabOrderCreateNestedManyWithoutTenantInput;
+    labOrderItems?: Prisma.LabOrderItemCreateNestedManyWithoutTenantInput;
+    radiologyTestCatalogs?: Prisma.RadiologyTestCatalogCreateNestedManyWithoutTenantInput;
+    radiologyOrders?: Prisma.RadiologyOrderCreateNestedManyWithoutTenantInput;
+    radiologyOrderItems?: Prisma.RadiologyOrderItemCreateNestedManyWithoutTenantInput;
+    inventoryItems?: Prisma.InventoryItemCreateNestedManyWithoutTenantInput;
+    stockMovements?: Prisma.StockMovementCreateNestedManyWithoutTenantInput;
+    invoices?: Prisma.InvoiceCreateNestedManyWithoutTenantInput;
+    invoiceItems?: Prisma.InvoiceItemCreateNestedManyWithoutTenantInput;
+    payments?: Prisma.PaymentCreateNestedManyWithoutTenantInput;
+    auditLogs?: Prisma.AuditLogCreateNestedManyWithoutTenantInput;
+    notifications?: Prisma.NotificationCreateNestedManyWithoutTenantInput;
+    files?: Prisma.FileAttachmentCreateNestedManyWithoutTenantInput;
+    mrnSequences?: Prisma.MrnSequenceCreateNestedManyWithoutTenantInput;
+};
+export type TenantUncheckedCreateWithoutTenantSubscriptionEventInput = {
+    id?: string;
+    name: string;
+    slug: string;
+    legalName?: string | null;
+    logoUrl?: string | null;
+    email?: string | null;
+    phone?: string | null;
+    website?: string | null;
+    status?: $Enums.TenantStatus;
+    defaultCurrency?: $Enums.Currency;
+    defaultTimezone?: string;
+    defaultLocale?: string;
+    currentSubscriptionId?: string | null;
+    createdAt?: Date | string;
+    updatedAt?: Date | string;
+    deletedAt?: Date | string | null;
+    queueSequence?: Prisma.QueueSequenceUncheckedCreateNestedManyWithoutTenantInput;
+    subscriptions?: Prisma.TenantSubscriptionUncheckedCreateNestedManyWithoutTenantInput;
+    settings?: Prisma.TenantSettingUncheckedCreateNestedManyWithoutTenantInput;
+    memberships?: Prisma.MembershipUncheckedCreateNestedManyWithoutTenantInput;
+    membershipInvites?: Prisma.MembershipInviteUncheckedCreateNestedManyWithoutTenantInput;
+    roles?: Prisma.RoleUncheckedCreateNestedManyWithoutTenantInput;
+    locations?: Prisma.LocationUncheckedCreateNestedManyWithoutTenantInput;
+    departments?: Prisma.DepartmentUncheckedCreateNestedManyWithoutTenantInput;
+    staffProfiles?: Prisma.StaffProfileUncheckedCreateNestedManyWithoutTenantInput;
+    staffAssignments?: Prisma.StaffAssignmentUncheckedCreateNestedManyWithoutTenantInput;
+    wards?: Prisma.WardUncheckedCreateNestedManyWithoutTenantInput;
+    rooms?: Prisma.RoomUncheckedCreateNestedManyWithoutTenantInput;
+    beds?: Prisma.BedUncheckedCreateNestedManyWithoutTenantInput;
+    patients?: Prisma.PatientUncheckedCreateNestedManyWithoutTenantInput;
+    allergies?: Prisma.AllergyUncheckedCreateNestedManyWithoutTenantInput;
+    insurancePolicies?: Prisma.InsurancePolicyUncheckedCreateNestedManyWithoutTenantInput;
+    emergencyContacts?: Prisma.EmergencyContactUncheckedCreateNestedManyWithoutTenantInput;
+    appointments?: Prisma.AppointmentUncheckedCreateNestedManyWithoutTenantInput;
+    encounters?: Prisma.EncounterUncheckedCreateNestedManyWithoutTenantInput;
+    admissions?: Prisma.AdmissionUncheckedCreateNestedManyWithoutTenantInput;
+    vitalSigns?: Prisma.VitalSignUncheckedCreateNestedManyWithoutTenantInput;
+    diagnoses?: Prisma.DiagnosesUncheckedCreateNestedManyWithoutTenantInput;
+    prescriptions?: Prisma.PrescriptionUncheckedCreateNestedManyWithoutTenantInput;
+    prescriptionItems?: Prisma.PrescriptionItemUncheckedCreateNestedManyWithoutTenantInput;
+    medications?: Prisma.MedicationUncheckedCreateNestedManyWithoutTenantInput;
+    dispenseRecords?: Prisma.DispenseRecordUncheckedCreateNestedManyWithoutTenantInput;
+    dispenseItems?: Prisma.DispenseItemUncheckedCreateNestedManyWithoutTenantInput;
+    labTestCatalogs?: Prisma.LabTestCatalogUncheckedCreateNestedManyWithoutTenantInput;
+    labOrders?: Prisma.LabOrderUncheckedCreateNestedManyWithoutTenantInput;
+    labOrderItems?: Prisma.LabOrderItemUncheckedCreateNestedManyWithoutTenantInput;
+    radiologyTestCatalogs?: Prisma.RadiologyTestCatalogUncheckedCreateNestedManyWithoutTenantInput;
+    radiologyOrders?: Prisma.RadiologyOrderUncheckedCreateNestedManyWithoutTenantInput;
+    radiologyOrderItems?: Prisma.RadiologyOrderItemUncheckedCreateNestedManyWithoutTenantInput;
+    inventoryItems?: Prisma.InventoryItemUncheckedCreateNestedManyWithoutTenantInput;
+    stockMovements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutTenantInput;
+    invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutTenantInput;
+    invoiceItems?: Prisma.InvoiceItemUncheckedCreateNestedManyWithoutTenantInput;
+    payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutTenantInput;
+    auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutTenantInput;
+    notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutTenantInput;
+    files?: Prisma.FileAttachmentUncheckedCreateNestedManyWithoutTenantInput;
+    mrnSequences?: Prisma.MrnSequenceUncheckedCreateNestedManyWithoutTenantInput;
+};
+export type TenantCreateOrConnectWithoutTenantSubscriptionEventInput = {
+    where: Prisma.TenantWhereUniqueInput;
+    create: Prisma.XOR<Prisma.TenantCreateWithoutTenantSubscriptionEventInput, Prisma.TenantUncheckedCreateWithoutTenantSubscriptionEventInput>;
+};
+export type TenantUpsertWithoutTenantSubscriptionEventInput = {
+    update: Prisma.XOR<Prisma.TenantUpdateWithoutTenantSubscriptionEventInput, Prisma.TenantUncheckedUpdateWithoutTenantSubscriptionEventInput>;
+    create: Prisma.XOR<Prisma.TenantCreateWithoutTenantSubscriptionEventInput, Prisma.TenantUncheckedCreateWithoutTenantSubscriptionEventInput>;
+    where?: Prisma.TenantWhereInput;
+};
+export type TenantUpdateToOneWithWhereWithoutTenantSubscriptionEventInput = {
+    where?: Prisma.TenantWhereInput;
+    data: Prisma.XOR<Prisma.TenantUpdateWithoutTenantSubscriptionEventInput, Prisma.TenantUncheckedUpdateWithoutTenantSubscriptionEventInput>;
+};
+export type TenantUpdateWithoutTenantSubscriptionEventInput = {
+    id?: Prisma.StringFieldUpdateOperationsInput | string;
+    name?: Prisma.StringFieldUpdateOperationsInput | string;
+    slug?: Prisma.StringFieldUpdateOperationsInput | string;
+    legalName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+    logoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+    email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+    phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+    website?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+    status?: Prisma.EnumTenantStatusFieldUpdateOperationsInput | $Enums.TenantStatus;
+    defaultCurrency?: Prisma.EnumCurrencyFieldUpdateOperationsInput | $Enums.Currency;
+    defaultTimezone?: Prisma.StringFieldUpdateOperationsInput | string;
+    defaultLocale?: Prisma.StringFieldUpdateOperationsInput | string;
+    createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+    updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+    deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null;
+    queueSequence?: Prisma.QueueSequenceUpdateManyWithoutTenantNestedInput;
+    currentSubscription?: Prisma.TenantSubscriptionUpdateOneWithoutCurrentForTenantNestedInput;
+    subscriptions?: Prisma.TenantSubscriptionUpdateManyWithoutTenantNestedInput;
+    settings?: Prisma.TenantSettingUpdateManyWithoutTenantNestedInput;
+    memberships?: Prisma.MembershipUpdateManyWithoutTenantNestedInput;
+    membershipInvites?: Prisma.MembershipInviteUpdateManyWithoutTenantNestedInput;
+    roles?: Prisma.RoleUpdateManyWithoutTenantNestedInput;
+    locations?: Prisma.LocationUpdateManyWithoutTenantNestedInput;
+    departments?: Prisma.DepartmentUpdateManyWithoutTenantNestedInput;
+    staffProfiles?: Prisma.StaffProfileUpdateManyWithoutTenantNestedInput;
+    staffAssignments?: Prisma.StaffAssignmentUpdateManyWithoutTenantNestedInput;
+    wards?: Prisma.WardUpdateManyWithoutTenantNestedInput;
+    rooms?: Prisma.RoomUpdateManyWithoutTenantNestedInput;
+    beds?: Prisma.BedUpdateManyWithoutTenantNestedInput;
+    patients?: Prisma.PatientUpdateManyWithoutTenantNestedInput;
+    allergies?: Prisma.AllergyUpdateManyWithoutTenantNestedInput;
+    insurancePolicies?: Prisma.InsurancePolicyUpdateManyWithoutTenantNestedInput;
+    emergencyContacts?: Prisma.EmergencyContactUpdateManyWithoutTenantNestedInput;
+    appointments?: Prisma.AppointmentUpdateManyWithoutTenantNestedInput;
+    encounters?: Prisma.EncounterUpdateManyWithoutTenantNestedInput;
+    admissions?: Prisma.AdmissionUpdateManyWithoutTenantNestedInput;
+    vitalSigns?: Prisma.VitalSignUpdateManyWithoutTenantNestedInput;
+    diagnoses?: Prisma.DiagnosesUpdateManyWithoutTenantNestedInput;
+    prescriptions?: Prisma.PrescriptionUpdateManyWithoutTenantNestedInput;
+    prescriptionItems?: Prisma.PrescriptionItemUpdateManyWithoutTenantNestedInput;
+    medications?: Prisma.MedicationUpdateManyWithoutTenantNestedInput;
+    dispenseRecords?: Prisma.DispenseRecordUpdateManyWithoutTenantNestedInput;
+    dispenseItems?: Prisma.DispenseItemUpdateManyWithoutTenantNestedInput;
+    labTestCatalogs?: Prisma.LabTestCatalogUpdateManyWithoutTenantNestedInput;
+    labOrders?: Prisma.LabOrderUpdateManyWithoutTenantNestedInput;
+    labOrderItems?: Prisma.LabOrderItemUpdateManyWithoutTenantNestedInput;
+    radiologyTestCatalogs?: Prisma.RadiologyTestCatalogUpdateManyWithoutTenantNestedInput;
+    radiologyOrders?: Prisma.RadiologyOrderUpdateManyWithoutTenantNestedInput;
+    radiologyOrderItems?: Prisma.RadiologyOrderItemUpdateManyWithoutTenantNestedInput;
+    inventoryItems?: Prisma.InventoryItemUpdateManyWithoutTenantNestedInput;
+    stockMovements?: Prisma.StockMovementUpdateManyWithoutTenantNestedInput;
+    invoices?: Prisma.InvoiceUpdateManyWithoutTenantNestedInput;
+    invoiceItems?: Prisma.InvoiceItemUpdateManyWithoutTenantNestedInput;
+    payments?: Prisma.PaymentUpdateManyWithoutTenantNestedInput;
+    auditLogs?: Prisma.AuditLogUpdateManyWithoutTenantNestedInput;
+    notifications?: Prisma.NotificationUpdateManyWithoutTenantNestedInput;
+    files?: Prisma.FileAttachmentUpdateManyWithoutTenantNestedInput;
+    mrnSequences?: Prisma.MrnSequenceUpdateManyWithoutTenantNestedInput;
+};
+export type TenantUncheckedUpdateWithoutTenantSubscriptionEventInput = {
+    id?: Prisma.StringFieldUpdateOperationsInput | string;
+    name?: Prisma.StringFieldUpdateOperationsInput | string;
+    slug?: Prisma.StringFieldUpdateOperationsInput | string;
+    legalName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+    logoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+    email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+    phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+    website?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+    status?: Prisma.EnumTenantStatusFieldUpdateOperationsInput | $Enums.TenantStatus;
+    defaultCurrency?: Prisma.EnumCurrencyFieldUpdateOperationsInput | $Enums.Currency;
+    defaultTimezone?: Prisma.StringFieldUpdateOperationsInput | string;
+    defaultLocale?: Prisma.StringFieldUpdateOperationsInput | string;
+    currentSubscriptionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
     createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
     updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
     deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null;
@@ -11847,6 +12287,7 @@ export type TenantCreateWithoutMrnSequencesInput = {
     invoices?: Prisma.InvoiceCreateNestedManyWithoutTenantInput;
     invoiceItems?: Prisma.InvoiceItemCreateNestedManyWithoutTenantInput;
     payments?: Prisma.PaymentCreateNestedManyWithoutTenantInput;
+    tenantSubscriptionEvent?: Prisma.TenantSubscriptionEventCreateNestedManyWithoutTenantInput;
     auditLogs?: Prisma.AuditLogCreateNestedManyWithoutTenantInput;
     notifications?: Prisma.NotificationCreateNestedManyWithoutTenantInput;
     files?: Prisma.FileAttachmentCreateNestedManyWithoutTenantInput;
@@ -11906,6 +12347,7 @@ export type TenantUncheckedCreateWithoutMrnSequencesInput = {
     invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutTenantInput;
     invoiceItems?: Prisma.InvoiceItemUncheckedCreateNestedManyWithoutTenantInput;
     payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutTenantInput;
+    tenantSubscriptionEvent?: Prisma.TenantSubscriptionEventUncheckedCreateNestedManyWithoutTenantInput;
     auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutTenantInput;
     notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutTenantInput;
     files?: Prisma.FileAttachmentUncheckedCreateNestedManyWithoutTenantInput;
@@ -11978,6 +12420,7 @@ export type TenantUpdateWithoutMrnSequencesInput = {
     invoices?: Prisma.InvoiceUpdateManyWithoutTenantNestedInput;
     invoiceItems?: Prisma.InvoiceItemUpdateManyWithoutTenantNestedInput;
     payments?: Prisma.PaymentUpdateManyWithoutTenantNestedInput;
+    tenantSubscriptionEvent?: Prisma.TenantSubscriptionEventUpdateManyWithoutTenantNestedInput;
     auditLogs?: Prisma.AuditLogUpdateManyWithoutTenantNestedInput;
     notifications?: Prisma.NotificationUpdateManyWithoutTenantNestedInput;
     files?: Prisma.FileAttachmentUpdateManyWithoutTenantNestedInput;
@@ -12037,6 +12480,7 @@ export type TenantUncheckedUpdateWithoutMrnSequencesInput = {
     invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutTenantNestedInput;
     invoiceItems?: Prisma.InvoiceItemUncheckedUpdateManyWithoutTenantNestedInput;
     payments?: Prisma.PaymentUncheckedUpdateManyWithoutTenantNestedInput;
+    tenantSubscriptionEvent?: Prisma.TenantSubscriptionEventUncheckedUpdateManyWithoutTenantNestedInput;
     auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutTenantNestedInput;
     notifications?: Prisma.NotificationUncheckedUpdateManyWithoutTenantNestedInput;
     files?: Prisma.FileAttachmentUncheckedUpdateManyWithoutTenantNestedInput;
@@ -12083,6 +12527,7 @@ export type TenantCountOutputType = {
     invoices: number;
     invoiceItems: number;
     payments: number;
+    tenantSubscriptionEvent: number;
     auditLogs: number;
     notifications: number;
     files: number;
@@ -12127,6 +12572,7 @@ export type TenantCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions
     invoices?: boolean | TenantCountOutputTypeCountInvoicesArgs;
     invoiceItems?: boolean | TenantCountOutputTypeCountInvoiceItemsArgs;
     payments?: boolean | TenantCountOutputTypeCountPaymentsArgs;
+    tenantSubscriptionEvent?: boolean | TenantCountOutputTypeCountTenantSubscriptionEventArgs;
     auditLogs?: boolean | TenantCountOutputTypeCountAuditLogsArgs;
     notifications?: boolean | TenantCountOutputTypeCountNotificationsArgs;
     files?: boolean | TenantCountOutputTypeCountFilesArgs;
@@ -12372,6 +12818,12 @@ export type TenantCountOutputTypeCountPaymentsArgs<ExtArgs extends runtime.Types
 /**
  * TenantCountOutputType without action
  */
+export type TenantCountOutputTypeCountTenantSubscriptionEventArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+    where?: Prisma.TenantSubscriptionEventWhereInput;
+};
+/**
+ * TenantCountOutputType without action
+ */
 export type TenantCountOutputTypeCountAuditLogsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
     where?: Prisma.AuditLogWhereInput;
 };
@@ -12449,6 +12901,7 @@ export type TenantSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     invoices?: boolean | Prisma.Tenant$invoicesArgs<ExtArgs>;
     invoiceItems?: boolean | Prisma.Tenant$invoiceItemsArgs<ExtArgs>;
     payments?: boolean | Prisma.Tenant$paymentsArgs<ExtArgs>;
+    tenantSubscriptionEvent?: boolean | Prisma.Tenant$tenantSubscriptionEventArgs<ExtArgs>;
     auditLogs?: boolean | Prisma.Tenant$auditLogsArgs<ExtArgs>;
     notifications?: boolean | Prisma.Tenant$notificationsArgs<ExtArgs>;
     files?: boolean | Prisma.Tenant$filesArgs<ExtArgs>;
@@ -12514,6 +12967,7 @@ export type TenantInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs 
     invoices?: boolean | Prisma.Tenant$invoicesArgs<ExtArgs>;
     invoiceItems?: boolean | Prisma.Tenant$invoiceItemsArgs<ExtArgs>;
     payments?: boolean | Prisma.Tenant$paymentsArgs<ExtArgs>;
+    tenantSubscriptionEvent?: boolean | Prisma.Tenant$tenantSubscriptionEventArgs<ExtArgs>;
     auditLogs?: boolean | Prisma.Tenant$auditLogsArgs<ExtArgs>;
     notifications?: boolean | Prisma.Tenant$notificationsArgs<ExtArgs>;
     files?: boolean | Prisma.Tenant$filesArgs<ExtArgs>;
@@ -12562,6 +13016,7 @@ export type $TenantPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs
         invoices: Prisma.$InvoicePayload<ExtArgs>[];
         invoiceItems: Prisma.$InvoiceItemPayload<ExtArgs>[];
         payments: Prisma.$PaymentPayload<ExtArgs>[];
+        tenantSubscriptionEvent: Prisma.$TenantSubscriptionEventPayload<ExtArgs>[];
         auditLogs: Prisma.$AuditLogPayload<ExtArgs>[];
         notifications: Prisma.$NotificationPayload<ExtArgs>[];
         files: Prisma.$FileAttachmentPayload<ExtArgs>[];
@@ -12900,6 +13355,7 @@ export interface Prisma__TenantClient<T, Null = never, ExtArgs extends runtime.T
     invoices<T extends Prisma.Tenant$invoicesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Tenant$invoicesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$InvoicePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>;
     invoiceItems<T extends Prisma.Tenant$invoiceItemsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Tenant$invoiceItemsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$InvoiceItemPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>;
     payments<T extends Prisma.Tenant$paymentsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Tenant$paymentsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PaymentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>;
+    tenantSubscriptionEvent<T extends Prisma.Tenant$tenantSubscriptionEventArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Tenant$tenantSubscriptionEventArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$TenantSubscriptionEventPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>;
     auditLogs<T extends Prisma.Tenant$auditLogsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Tenant$auditLogsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AuditLogPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>;
     notifications<T extends Prisma.Tenant$notificationsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Tenant$notificationsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$NotificationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>;
     files<T extends Prisma.Tenant$filesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Tenant$filesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$FileAttachmentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>;
@@ -14168,6 +14624,29 @@ export type Tenant$paymentsArgs<ExtArgs extends runtime.Types.Extensions.Interna
     take?: number;
     skip?: number;
     distinct?: Prisma.PaymentScalarFieldEnum | Prisma.PaymentScalarFieldEnum[];
+};
+/**
+ * Tenant.tenantSubscriptionEvent
+ */
+export type Tenant$tenantSubscriptionEventArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TenantSubscriptionEvent
+     */
+    select?: Prisma.TenantSubscriptionEventSelect<ExtArgs> | null;
+    /**
+     * Omit specific fields from the TenantSubscriptionEvent
+     */
+    omit?: Prisma.TenantSubscriptionEventOmit<ExtArgs> | null;
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: Prisma.TenantSubscriptionEventInclude<ExtArgs> | null;
+    where?: Prisma.TenantSubscriptionEventWhereInput;
+    orderBy?: Prisma.TenantSubscriptionEventOrderByWithRelationInput | Prisma.TenantSubscriptionEventOrderByWithRelationInput[];
+    cursor?: Prisma.TenantSubscriptionEventWhereUniqueInput;
+    take?: number;
+    skip?: number;
+    distinct?: Prisma.TenantSubscriptionEventScalarFieldEnum | Prisma.TenantSubscriptionEventScalarFieldEnum[];
 };
 /**
  * Tenant.auditLogs

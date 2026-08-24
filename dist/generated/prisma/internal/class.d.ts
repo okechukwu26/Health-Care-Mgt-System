@@ -721,6 +721,17 @@ export interface PrismaClient<in LogOpts extends Prisma.LogLevel = never, in out
         omit: OmitOpts;
     }>;
     /**
+     * `prisma.tenantSubscriptionEvent`: Exposes CRUD operations for the **TenantSubscriptionEvent** model.
+      * Example usage:
+      * ```ts
+      * // Fetch zero or more TenantSubscriptionEvents
+      * const tenantSubscriptionEvents = await prisma.tenantSubscriptionEvent.findMany()
+      * ```
+      */
+    get tenantSubscriptionEvent(): Prisma.TenantSubscriptionEventDelegate<ExtArgs, {
+        omit: OmitOpts;
+    }>;
+    /**
      * `prisma.tenant`: Exposes CRUD operations for the **Tenant** model.
       * Example usage:
       * ```ts

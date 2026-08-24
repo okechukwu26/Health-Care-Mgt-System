@@ -267,6 +267,9 @@ export declare const LimitKey: {
     readonly MAX_API_REQUESTS_PER_MONTH: 'MAX_API_REQUESTS_PER_MONTH';
     readonly MAX_EMAILS_PER_MONTH: 'MAX_EMAILS_PER_MONTH';
     readonly MAX_SMS_PER_MONTH: 'MAX_SMS_PER_MONTH';
+    readonly MAX_INVENTORY_ITEMS: 'MAX_INVENTORY_ITEMS';
+    readonly MAX_LAB_TESTS_PER_MONTH: 'MAX_LAB_TESTS_PER_MONTH';
+    readonly MAX_RADIOLOGY_ORDERS_PER_MONTH: 'MAX_RADIOLOGY_ORDERS_PER_MONTH';
 };
 export type LimitKey = (typeof LimitKey)[keyof typeof LimitKey];
 export declare const FeatureKey: {
@@ -279,6 +282,9 @@ export declare const FeatureKey: {
     readonly API_ACCESS: 'API_ACCESS';
     readonly PRIORITY_SUPPORT: 'PRIORITY_SUPPORT';
     readonly CUSTOM_BRANDING: 'CUSTOM_BRANDING';
+    readonly INVENTORY_MANAGEMENT: 'INVENTORY_MANAGEMENT';
+    readonly LABORATORY: 'LABORATORY';
+    readonly RADIOLOGY: 'RADIOLOGY';
 };
 export type FeatureKey = (typeof FeatureKey)[keyof typeof FeatureKey];
 export declare const PendingChangeType: {
@@ -288,6 +294,21 @@ export declare const PendingChangeType: {
     readonly DOWNGRADE: 'DOWNGRADE';
 };
 export type PendingChangeType = (typeof PendingChangeType)[keyof typeof PendingChangeType];
+export declare const SubscriptionEventType: {
+    readonly CREATED: 'CREATED';
+    readonly RENEWED: 'RENEWED';
+    readonly UPGRADED: 'UPGRADED';
+    readonly DOWNGRADED: 'DOWNGRADED';
+    readonly PLAN_CHANGE_QUEUED: 'PLAN_CHANGE_QUEUED';
+    readonly PLAN_CHANGE_CANCELED: 'PLAN_CHANGE_CANCELED';
+    readonly CANCELED: 'CANCELED';
+    readonly REACTIVATED: 'REACTIVATED';
+    readonly PAST_DUE: 'PAST_DUE';
+    readonly DEACTIVATED: 'DEACTIVATED';
+    readonly ENDED: 'ENDED';
+    readonly TRIAL_PLAN_CHANGE: 'TRIAL_PLAN_CHANGE';
+};
+export type SubscriptionEventType = (typeof SubscriptionEventType)[keyof typeof SubscriptionEventType];
 export declare const TenantStatus: {
     readonly ACTIVE: 'ACTIVE';
     readonly SUSPENDED: 'SUSPENDED';

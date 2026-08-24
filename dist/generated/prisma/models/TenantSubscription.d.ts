@@ -339,6 +339,7 @@ export type TenantSubscriptionWhereInput = {
     planPrice?: Prisma.XOR<Prisma.PlanPriceScalarRelationFilter, Prisma.PlanPriceWhereInput>;
     invoice?: Prisma.InvoiceListRelationFilter;
     providerSubscription?: Prisma.XOR<Prisma.SubscriptionProviderNullableScalarRelationFilter, Prisma.SubscriptionProviderWhereInput> | null;
+    tenantSubscriptionEvent?: Prisma.TenantSubscriptionEventListRelationFilter;
     payments?: Prisma.PaymentListRelationFilter;
 };
 export type TenantSubscriptionOrderByWithRelationInput = {
@@ -373,6 +374,7 @@ export type TenantSubscriptionOrderByWithRelationInput = {
     planPrice?: Prisma.PlanPriceOrderByWithRelationInput;
     invoice?: Prisma.InvoiceOrderByRelationAggregateInput;
     providerSubscription?: Prisma.SubscriptionProviderOrderByWithRelationInput;
+    tenantSubscriptionEvent?: Prisma.TenantSubscriptionEventOrderByRelationAggregateInput;
     payments?: Prisma.PaymentOrderByRelationAggregateInput;
     _relevance?: Prisma.TenantSubscriptionOrderByRelevanceInput;
 };
@@ -411,6 +413,7 @@ export type TenantSubscriptionWhereUniqueInput = Prisma.AtLeast<{
     planPrice?: Prisma.XOR<Prisma.PlanPriceScalarRelationFilter, Prisma.PlanPriceWhereInput>;
     invoice?: Prisma.InvoiceListRelationFilter;
     providerSubscription?: Prisma.XOR<Prisma.SubscriptionProviderNullableScalarRelationFilter, Prisma.SubscriptionProviderWhereInput> | null;
+    tenantSubscriptionEvent?: Prisma.TenantSubscriptionEventListRelationFilter;
     payments?: Prisma.PaymentListRelationFilter;
 }, "id">;
 export type TenantSubscriptionOrderByWithAggregationInput = {
@@ -504,6 +507,7 @@ export type TenantSubscriptionCreateInput = {
     planPrice: Prisma.PlanPriceCreateNestedOneWithoutTenantSubscriptionsInput;
     invoice?: Prisma.InvoiceCreateNestedManyWithoutSubscriptionInput;
     providerSubscription?: Prisma.SubscriptionProviderCreateNestedOneWithoutSubscriptionInput;
+    tenantSubscriptionEvent?: Prisma.TenantSubscriptionEventCreateNestedManyWithoutSubscriptionInput;
     payments?: Prisma.PaymentCreateNestedManyWithoutSubscriptionInput;
 };
 export type TenantSubscriptionUncheckedCreateInput = {
@@ -535,6 +539,7 @@ export type TenantSubscriptionUncheckedCreateInput = {
     currentForTenant?: Prisma.TenantUncheckedCreateNestedOneWithoutCurrentSubscriptionInput;
     invoice?: Prisma.InvoiceUncheckedCreateNestedManyWithoutSubscriptionInput;
     providerSubscription?: Prisma.SubscriptionProviderUncheckedCreateNestedOneWithoutSubscriptionInput;
+    tenantSubscriptionEvent?: Prisma.TenantSubscriptionEventUncheckedCreateNestedManyWithoutSubscriptionInput;
     payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutSubscriptionInput;
 };
 export type TenantSubscriptionUpdateInput = {
@@ -566,6 +571,7 @@ export type TenantSubscriptionUpdateInput = {
     planPrice?: Prisma.PlanPriceUpdateOneRequiredWithoutTenantSubscriptionsNestedInput;
     invoice?: Prisma.InvoiceUpdateManyWithoutSubscriptionNestedInput;
     providerSubscription?: Prisma.SubscriptionProviderUpdateOneWithoutSubscriptionNestedInput;
+    tenantSubscriptionEvent?: Prisma.TenantSubscriptionEventUpdateManyWithoutSubscriptionNestedInput;
     payments?: Prisma.PaymentUpdateManyWithoutSubscriptionNestedInput;
 };
 export type TenantSubscriptionUncheckedUpdateInput = {
@@ -597,6 +603,7 @@ export type TenantSubscriptionUncheckedUpdateInput = {
     currentForTenant?: Prisma.TenantUncheckedUpdateOneWithoutCurrentSubscriptionNestedInput;
     invoice?: Prisma.InvoiceUncheckedUpdateManyWithoutSubscriptionNestedInput;
     providerSubscription?: Prisma.SubscriptionProviderUncheckedUpdateOneWithoutSubscriptionNestedInput;
+    tenantSubscriptionEvent?: Prisma.TenantSubscriptionEventUncheckedUpdateManyWithoutSubscriptionNestedInput;
     payments?: Prisma.PaymentUncheckedUpdateManyWithoutSubscriptionNestedInput;
 };
 export type TenantSubscriptionCreateManyInput = {
@@ -909,6 +916,18 @@ export type TenantSubscriptionUpdateOneRequiredWithoutProviderSubscriptionNested
     connect?: Prisma.TenantSubscriptionWhereUniqueInput;
     update?: Prisma.XOR<Prisma.XOR<Prisma.TenantSubscriptionUpdateToOneWithWhereWithoutProviderSubscriptionInput, Prisma.TenantSubscriptionUpdateWithoutProviderSubscriptionInput>, Prisma.TenantSubscriptionUncheckedUpdateWithoutProviderSubscriptionInput>;
 };
+export type TenantSubscriptionCreateNestedOneWithoutTenantSubscriptionEventInput = {
+    create?: Prisma.XOR<Prisma.TenantSubscriptionCreateWithoutTenantSubscriptionEventInput, Prisma.TenantSubscriptionUncheckedCreateWithoutTenantSubscriptionEventInput>;
+    connectOrCreate?: Prisma.TenantSubscriptionCreateOrConnectWithoutTenantSubscriptionEventInput;
+    connect?: Prisma.TenantSubscriptionWhereUniqueInput;
+};
+export type TenantSubscriptionUpdateOneRequiredWithoutTenantSubscriptionEventNestedInput = {
+    create?: Prisma.XOR<Prisma.TenantSubscriptionCreateWithoutTenantSubscriptionEventInput, Prisma.TenantSubscriptionUncheckedCreateWithoutTenantSubscriptionEventInput>;
+    connectOrCreate?: Prisma.TenantSubscriptionCreateOrConnectWithoutTenantSubscriptionEventInput;
+    upsert?: Prisma.TenantSubscriptionUpsertWithoutTenantSubscriptionEventInput;
+    connect?: Prisma.TenantSubscriptionWhereUniqueInput;
+    update?: Prisma.XOR<Prisma.XOR<Prisma.TenantSubscriptionUpdateToOneWithWhereWithoutTenantSubscriptionEventInput, Prisma.TenantSubscriptionUpdateWithoutTenantSubscriptionEventInput>, Prisma.TenantSubscriptionUncheckedUpdateWithoutTenantSubscriptionEventInput>;
+};
 export type TenantSubscriptionCreateNestedOneWithoutCurrentForTenantInput = {
     create?: Prisma.XOR<Prisma.TenantSubscriptionCreateWithoutCurrentForTenantInput, Prisma.TenantSubscriptionUncheckedCreateWithoutCurrentForTenantInput>;
     connectOrCreate?: Prisma.TenantSubscriptionCreateOrConnectWithoutCurrentForTenantInput;
@@ -989,6 +1008,7 @@ export type TenantSubscriptionCreateWithoutInvoiceInput = {
     plan: Prisma.SubscriptionPlanCreateNestedOneWithoutSubscriptionsInput;
     planPrice: Prisma.PlanPriceCreateNestedOneWithoutTenantSubscriptionsInput;
     providerSubscription?: Prisma.SubscriptionProviderCreateNestedOneWithoutSubscriptionInput;
+    tenantSubscriptionEvent?: Prisma.TenantSubscriptionEventCreateNestedManyWithoutSubscriptionInput;
     payments?: Prisma.PaymentCreateNestedManyWithoutSubscriptionInput;
 };
 export type TenantSubscriptionUncheckedCreateWithoutInvoiceInput = {
@@ -1019,6 +1039,7 @@ export type TenantSubscriptionUncheckedCreateWithoutInvoiceInput = {
     updatedAt?: Date | string;
     currentForTenant?: Prisma.TenantUncheckedCreateNestedOneWithoutCurrentSubscriptionInput;
     providerSubscription?: Prisma.SubscriptionProviderUncheckedCreateNestedOneWithoutSubscriptionInput;
+    tenantSubscriptionEvent?: Prisma.TenantSubscriptionEventUncheckedCreateNestedManyWithoutSubscriptionInput;
     payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutSubscriptionInput;
 };
 export type TenantSubscriptionCreateOrConnectWithoutInvoiceInput = {
@@ -1062,6 +1083,7 @@ export type TenantSubscriptionUpdateWithoutInvoiceInput = {
     plan?: Prisma.SubscriptionPlanUpdateOneRequiredWithoutSubscriptionsNestedInput;
     planPrice?: Prisma.PlanPriceUpdateOneRequiredWithoutTenantSubscriptionsNestedInput;
     providerSubscription?: Prisma.SubscriptionProviderUpdateOneWithoutSubscriptionNestedInput;
+    tenantSubscriptionEvent?: Prisma.TenantSubscriptionEventUpdateManyWithoutSubscriptionNestedInput;
     payments?: Prisma.PaymentUpdateManyWithoutSubscriptionNestedInput;
 };
 export type TenantSubscriptionUncheckedUpdateWithoutInvoiceInput = {
@@ -1092,6 +1114,7 @@ export type TenantSubscriptionUncheckedUpdateWithoutInvoiceInput = {
     updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
     currentForTenant?: Prisma.TenantUncheckedUpdateOneWithoutCurrentSubscriptionNestedInput;
     providerSubscription?: Prisma.SubscriptionProviderUncheckedUpdateOneWithoutSubscriptionNestedInput;
+    tenantSubscriptionEvent?: Prisma.TenantSubscriptionEventUncheckedUpdateManyWithoutSubscriptionNestedInput;
     payments?: Prisma.PaymentUncheckedUpdateManyWithoutSubscriptionNestedInput;
 };
 export type TenantSubscriptionCreateWithoutPaymentsInput = {
@@ -1123,6 +1146,7 @@ export type TenantSubscriptionCreateWithoutPaymentsInput = {
     planPrice: Prisma.PlanPriceCreateNestedOneWithoutTenantSubscriptionsInput;
     invoice?: Prisma.InvoiceCreateNestedManyWithoutSubscriptionInput;
     providerSubscription?: Prisma.SubscriptionProviderCreateNestedOneWithoutSubscriptionInput;
+    tenantSubscriptionEvent?: Prisma.TenantSubscriptionEventCreateNestedManyWithoutSubscriptionInput;
 };
 export type TenantSubscriptionUncheckedCreateWithoutPaymentsInput = {
     id?: string;
@@ -1153,6 +1177,7 @@ export type TenantSubscriptionUncheckedCreateWithoutPaymentsInput = {
     currentForTenant?: Prisma.TenantUncheckedCreateNestedOneWithoutCurrentSubscriptionInput;
     invoice?: Prisma.InvoiceUncheckedCreateNestedManyWithoutSubscriptionInput;
     providerSubscription?: Prisma.SubscriptionProviderUncheckedCreateNestedOneWithoutSubscriptionInput;
+    tenantSubscriptionEvent?: Prisma.TenantSubscriptionEventUncheckedCreateNestedManyWithoutSubscriptionInput;
 };
 export type TenantSubscriptionCreateOrConnectWithoutPaymentsInput = {
     where: Prisma.TenantSubscriptionWhereUniqueInput;
@@ -1196,6 +1221,7 @@ export type TenantSubscriptionUpdateWithoutPaymentsInput = {
     planPrice?: Prisma.PlanPriceUpdateOneRequiredWithoutTenantSubscriptionsNestedInput;
     invoice?: Prisma.InvoiceUpdateManyWithoutSubscriptionNestedInput;
     providerSubscription?: Prisma.SubscriptionProviderUpdateOneWithoutSubscriptionNestedInput;
+    tenantSubscriptionEvent?: Prisma.TenantSubscriptionEventUpdateManyWithoutSubscriptionNestedInput;
 };
 export type TenantSubscriptionUncheckedUpdateWithoutPaymentsInput = {
     id?: Prisma.StringFieldUpdateOperationsInput | string;
@@ -1226,6 +1252,7 @@ export type TenantSubscriptionUncheckedUpdateWithoutPaymentsInput = {
     currentForTenant?: Prisma.TenantUncheckedUpdateOneWithoutCurrentSubscriptionNestedInput;
     invoice?: Prisma.InvoiceUncheckedUpdateManyWithoutSubscriptionNestedInput;
     providerSubscription?: Prisma.SubscriptionProviderUncheckedUpdateOneWithoutSubscriptionNestedInput;
+    tenantSubscriptionEvent?: Prisma.TenantSubscriptionEventUncheckedUpdateManyWithoutSubscriptionNestedInput;
 };
 export type TenantSubscriptionCreateWithoutPlanInput = {
     id?: string;
@@ -1255,6 +1282,7 @@ export type TenantSubscriptionCreateWithoutPlanInput = {
     planPrice: Prisma.PlanPriceCreateNestedOneWithoutTenantSubscriptionsInput;
     invoice?: Prisma.InvoiceCreateNestedManyWithoutSubscriptionInput;
     providerSubscription?: Prisma.SubscriptionProviderCreateNestedOneWithoutSubscriptionInput;
+    tenantSubscriptionEvent?: Prisma.TenantSubscriptionEventCreateNestedManyWithoutSubscriptionInput;
     payments?: Prisma.PaymentCreateNestedManyWithoutSubscriptionInput;
 };
 export type TenantSubscriptionUncheckedCreateWithoutPlanInput = {
@@ -1285,6 +1313,7 @@ export type TenantSubscriptionUncheckedCreateWithoutPlanInput = {
     currentForTenant?: Prisma.TenantUncheckedCreateNestedOneWithoutCurrentSubscriptionInput;
     invoice?: Prisma.InvoiceUncheckedCreateNestedManyWithoutSubscriptionInput;
     providerSubscription?: Prisma.SubscriptionProviderUncheckedCreateNestedOneWithoutSubscriptionInput;
+    tenantSubscriptionEvent?: Prisma.TenantSubscriptionEventUncheckedCreateNestedManyWithoutSubscriptionInput;
     payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutSubscriptionInput;
 };
 export type TenantSubscriptionCreateOrConnectWithoutPlanInput = {
@@ -1366,6 +1395,7 @@ export type TenantSubscriptionCreateWithoutPlanPriceInput = {
     plan: Prisma.SubscriptionPlanCreateNestedOneWithoutSubscriptionsInput;
     invoice?: Prisma.InvoiceCreateNestedManyWithoutSubscriptionInput;
     providerSubscription?: Prisma.SubscriptionProviderCreateNestedOneWithoutSubscriptionInput;
+    tenantSubscriptionEvent?: Prisma.TenantSubscriptionEventCreateNestedManyWithoutSubscriptionInput;
     payments?: Prisma.PaymentCreateNestedManyWithoutSubscriptionInput;
 };
 export type TenantSubscriptionUncheckedCreateWithoutPlanPriceInput = {
@@ -1396,6 +1426,7 @@ export type TenantSubscriptionUncheckedCreateWithoutPlanPriceInput = {
     currentForTenant?: Prisma.TenantUncheckedCreateNestedOneWithoutCurrentSubscriptionInput;
     invoice?: Prisma.InvoiceUncheckedCreateNestedManyWithoutSubscriptionInput;
     providerSubscription?: Prisma.SubscriptionProviderUncheckedCreateNestedOneWithoutSubscriptionInput;
+    tenantSubscriptionEvent?: Prisma.TenantSubscriptionEventUncheckedCreateNestedManyWithoutSubscriptionInput;
     payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutSubscriptionInput;
 };
 export type TenantSubscriptionCreateOrConnectWithoutPlanPriceInput = {
@@ -1447,6 +1478,7 @@ export type TenantSubscriptionCreateWithoutProviderSubscriptionInput = {
     plan: Prisma.SubscriptionPlanCreateNestedOneWithoutSubscriptionsInput;
     planPrice: Prisma.PlanPriceCreateNestedOneWithoutTenantSubscriptionsInput;
     invoice?: Prisma.InvoiceCreateNestedManyWithoutSubscriptionInput;
+    tenantSubscriptionEvent?: Prisma.TenantSubscriptionEventCreateNestedManyWithoutSubscriptionInput;
     payments?: Prisma.PaymentCreateNestedManyWithoutSubscriptionInput;
 };
 export type TenantSubscriptionUncheckedCreateWithoutProviderSubscriptionInput = {
@@ -1477,6 +1509,7 @@ export type TenantSubscriptionUncheckedCreateWithoutProviderSubscriptionInput = 
     updatedAt?: Date | string;
     currentForTenant?: Prisma.TenantUncheckedCreateNestedOneWithoutCurrentSubscriptionInput;
     invoice?: Prisma.InvoiceUncheckedCreateNestedManyWithoutSubscriptionInput;
+    tenantSubscriptionEvent?: Prisma.TenantSubscriptionEventUncheckedCreateNestedManyWithoutSubscriptionInput;
     payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutSubscriptionInput;
 };
 export type TenantSubscriptionCreateOrConnectWithoutProviderSubscriptionInput = {
@@ -1520,6 +1553,7 @@ export type TenantSubscriptionUpdateWithoutProviderSubscriptionInput = {
     plan?: Prisma.SubscriptionPlanUpdateOneRequiredWithoutSubscriptionsNestedInput;
     planPrice?: Prisma.PlanPriceUpdateOneRequiredWithoutTenantSubscriptionsNestedInput;
     invoice?: Prisma.InvoiceUpdateManyWithoutSubscriptionNestedInput;
+    tenantSubscriptionEvent?: Prisma.TenantSubscriptionEventUpdateManyWithoutSubscriptionNestedInput;
     payments?: Prisma.PaymentUpdateManyWithoutSubscriptionNestedInput;
 };
 export type TenantSubscriptionUncheckedUpdateWithoutProviderSubscriptionInput = {
@@ -1550,6 +1584,144 @@ export type TenantSubscriptionUncheckedUpdateWithoutProviderSubscriptionInput = 
     updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
     currentForTenant?: Prisma.TenantUncheckedUpdateOneWithoutCurrentSubscriptionNestedInput;
     invoice?: Prisma.InvoiceUncheckedUpdateManyWithoutSubscriptionNestedInput;
+    tenantSubscriptionEvent?: Prisma.TenantSubscriptionEventUncheckedUpdateManyWithoutSubscriptionNestedInput;
+    payments?: Prisma.PaymentUncheckedUpdateManyWithoutSubscriptionNestedInput;
+};
+export type TenantSubscriptionCreateWithoutTenantSubscriptionEventInput = {
+    id?: string;
+    status?: $Enums.SubscriptionStatus;
+    startedAt?: Date | string | null;
+    trialEndsAt?: Date | string | null;
+    currentPeriodStart?: Date | string | null;
+    currentPeriodEnd?: Date | string | null;
+    cancelAtPeriodEnd?: boolean;
+    cancelAt?: Date | string | null;
+    gracePeriodEndsAt?: Date | string | null;
+    renewalAttempts?: number;
+    nextRenewalAttemptAt?: Date | string | null;
+    canceledAt?: Date | string | null;
+    deactivatedAt?: Date | string | null;
+    endedAt?: Date | string | null;
+    pendingPlanId?: string | null;
+    pendingPlanPriceId?: string | null;
+    pendingChangeType?: $Enums.PendingChangeType;
+    pendingEffectiveAt?: Date | string | null;
+    failedPaymentCount?: number;
+    paymentProvider: $Enums.PaymentProvider;
+    createdAt?: Date | string;
+    updatedAt?: Date | string;
+    tenant: Prisma.TenantCreateNestedOneWithoutSubscriptionsInput;
+    currentForTenant?: Prisma.TenantCreateNestedOneWithoutCurrentSubscriptionInput;
+    plan: Prisma.SubscriptionPlanCreateNestedOneWithoutSubscriptionsInput;
+    planPrice: Prisma.PlanPriceCreateNestedOneWithoutTenantSubscriptionsInput;
+    invoice?: Prisma.InvoiceCreateNestedManyWithoutSubscriptionInput;
+    providerSubscription?: Prisma.SubscriptionProviderCreateNestedOneWithoutSubscriptionInput;
+    payments?: Prisma.PaymentCreateNestedManyWithoutSubscriptionInput;
+};
+export type TenantSubscriptionUncheckedCreateWithoutTenantSubscriptionEventInput = {
+    id?: string;
+    tenantId: string;
+    planId: string;
+    planPriceId: string;
+    status?: $Enums.SubscriptionStatus;
+    startedAt?: Date | string | null;
+    trialEndsAt?: Date | string | null;
+    currentPeriodStart?: Date | string | null;
+    currentPeriodEnd?: Date | string | null;
+    cancelAtPeriodEnd?: boolean;
+    cancelAt?: Date | string | null;
+    gracePeriodEndsAt?: Date | string | null;
+    renewalAttempts?: number;
+    nextRenewalAttemptAt?: Date | string | null;
+    canceledAt?: Date | string | null;
+    deactivatedAt?: Date | string | null;
+    endedAt?: Date | string | null;
+    pendingPlanId?: string | null;
+    pendingPlanPriceId?: string | null;
+    pendingChangeType?: $Enums.PendingChangeType;
+    pendingEffectiveAt?: Date | string | null;
+    failedPaymentCount?: number;
+    paymentProvider: $Enums.PaymentProvider;
+    createdAt?: Date | string;
+    updatedAt?: Date | string;
+    currentForTenant?: Prisma.TenantUncheckedCreateNestedOneWithoutCurrentSubscriptionInput;
+    invoice?: Prisma.InvoiceUncheckedCreateNestedManyWithoutSubscriptionInput;
+    providerSubscription?: Prisma.SubscriptionProviderUncheckedCreateNestedOneWithoutSubscriptionInput;
+    payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutSubscriptionInput;
+};
+export type TenantSubscriptionCreateOrConnectWithoutTenantSubscriptionEventInput = {
+    where: Prisma.TenantSubscriptionWhereUniqueInput;
+    create: Prisma.XOR<Prisma.TenantSubscriptionCreateWithoutTenantSubscriptionEventInput, Prisma.TenantSubscriptionUncheckedCreateWithoutTenantSubscriptionEventInput>;
+};
+export type TenantSubscriptionUpsertWithoutTenantSubscriptionEventInput = {
+    update: Prisma.XOR<Prisma.TenantSubscriptionUpdateWithoutTenantSubscriptionEventInput, Prisma.TenantSubscriptionUncheckedUpdateWithoutTenantSubscriptionEventInput>;
+    create: Prisma.XOR<Prisma.TenantSubscriptionCreateWithoutTenantSubscriptionEventInput, Prisma.TenantSubscriptionUncheckedCreateWithoutTenantSubscriptionEventInput>;
+    where?: Prisma.TenantSubscriptionWhereInput;
+};
+export type TenantSubscriptionUpdateToOneWithWhereWithoutTenantSubscriptionEventInput = {
+    where?: Prisma.TenantSubscriptionWhereInput;
+    data: Prisma.XOR<Prisma.TenantSubscriptionUpdateWithoutTenantSubscriptionEventInput, Prisma.TenantSubscriptionUncheckedUpdateWithoutTenantSubscriptionEventInput>;
+};
+export type TenantSubscriptionUpdateWithoutTenantSubscriptionEventInput = {
+    id?: Prisma.StringFieldUpdateOperationsInput | string;
+    status?: Prisma.EnumSubscriptionStatusFieldUpdateOperationsInput | $Enums.SubscriptionStatus;
+    startedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null;
+    trialEndsAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null;
+    currentPeriodStart?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null;
+    currentPeriodEnd?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null;
+    cancelAtPeriodEnd?: Prisma.BoolFieldUpdateOperationsInput | boolean;
+    cancelAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null;
+    gracePeriodEndsAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null;
+    renewalAttempts?: Prisma.IntFieldUpdateOperationsInput | number;
+    nextRenewalAttemptAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null;
+    canceledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null;
+    deactivatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null;
+    endedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null;
+    pendingPlanId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+    pendingPlanPriceId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+    pendingChangeType?: Prisma.EnumPendingChangeTypeFieldUpdateOperationsInput | $Enums.PendingChangeType;
+    pendingEffectiveAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null;
+    failedPaymentCount?: Prisma.IntFieldUpdateOperationsInput | number;
+    paymentProvider?: Prisma.EnumPaymentProviderFieldUpdateOperationsInput | $Enums.PaymentProvider;
+    createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+    updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+    tenant?: Prisma.TenantUpdateOneRequiredWithoutSubscriptionsNestedInput;
+    currentForTenant?: Prisma.TenantUpdateOneWithoutCurrentSubscriptionNestedInput;
+    plan?: Prisma.SubscriptionPlanUpdateOneRequiredWithoutSubscriptionsNestedInput;
+    planPrice?: Prisma.PlanPriceUpdateOneRequiredWithoutTenantSubscriptionsNestedInput;
+    invoice?: Prisma.InvoiceUpdateManyWithoutSubscriptionNestedInput;
+    providerSubscription?: Prisma.SubscriptionProviderUpdateOneWithoutSubscriptionNestedInput;
+    payments?: Prisma.PaymentUpdateManyWithoutSubscriptionNestedInput;
+};
+export type TenantSubscriptionUncheckedUpdateWithoutTenantSubscriptionEventInput = {
+    id?: Prisma.StringFieldUpdateOperationsInput | string;
+    tenantId?: Prisma.StringFieldUpdateOperationsInput | string;
+    planId?: Prisma.StringFieldUpdateOperationsInput | string;
+    planPriceId?: Prisma.StringFieldUpdateOperationsInput | string;
+    status?: Prisma.EnumSubscriptionStatusFieldUpdateOperationsInput | $Enums.SubscriptionStatus;
+    startedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null;
+    trialEndsAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null;
+    currentPeriodStart?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null;
+    currentPeriodEnd?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null;
+    cancelAtPeriodEnd?: Prisma.BoolFieldUpdateOperationsInput | boolean;
+    cancelAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null;
+    gracePeriodEndsAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null;
+    renewalAttempts?: Prisma.IntFieldUpdateOperationsInput | number;
+    nextRenewalAttemptAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null;
+    canceledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null;
+    deactivatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null;
+    endedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null;
+    pendingPlanId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+    pendingPlanPriceId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+    pendingChangeType?: Prisma.EnumPendingChangeTypeFieldUpdateOperationsInput | $Enums.PendingChangeType;
+    pendingEffectiveAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null;
+    failedPaymentCount?: Prisma.IntFieldUpdateOperationsInput | number;
+    paymentProvider?: Prisma.EnumPaymentProviderFieldUpdateOperationsInput | $Enums.PaymentProvider;
+    createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+    updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+    currentForTenant?: Prisma.TenantUncheckedUpdateOneWithoutCurrentSubscriptionNestedInput;
+    invoice?: Prisma.InvoiceUncheckedUpdateManyWithoutSubscriptionNestedInput;
+    providerSubscription?: Prisma.SubscriptionProviderUncheckedUpdateOneWithoutSubscriptionNestedInput;
     payments?: Prisma.PaymentUncheckedUpdateManyWithoutSubscriptionNestedInput;
 };
 export type TenantSubscriptionCreateWithoutCurrentForTenantInput = {
@@ -1580,6 +1752,7 @@ export type TenantSubscriptionCreateWithoutCurrentForTenantInput = {
     planPrice: Prisma.PlanPriceCreateNestedOneWithoutTenantSubscriptionsInput;
     invoice?: Prisma.InvoiceCreateNestedManyWithoutSubscriptionInput;
     providerSubscription?: Prisma.SubscriptionProviderCreateNestedOneWithoutSubscriptionInput;
+    tenantSubscriptionEvent?: Prisma.TenantSubscriptionEventCreateNestedManyWithoutSubscriptionInput;
     payments?: Prisma.PaymentCreateNestedManyWithoutSubscriptionInput;
 };
 export type TenantSubscriptionUncheckedCreateWithoutCurrentForTenantInput = {
@@ -1610,6 +1783,7 @@ export type TenantSubscriptionUncheckedCreateWithoutCurrentForTenantInput = {
     updatedAt?: Date | string;
     invoice?: Prisma.InvoiceUncheckedCreateNestedManyWithoutSubscriptionInput;
     providerSubscription?: Prisma.SubscriptionProviderUncheckedCreateNestedOneWithoutSubscriptionInput;
+    tenantSubscriptionEvent?: Prisma.TenantSubscriptionEventUncheckedCreateNestedManyWithoutSubscriptionInput;
     payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutSubscriptionInput;
 };
 export type TenantSubscriptionCreateOrConnectWithoutCurrentForTenantInput = {
@@ -1644,6 +1818,7 @@ export type TenantSubscriptionCreateWithoutTenantInput = {
     planPrice: Prisma.PlanPriceCreateNestedOneWithoutTenantSubscriptionsInput;
     invoice?: Prisma.InvoiceCreateNestedManyWithoutSubscriptionInput;
     providerSubscription?: Prisma.SubscriptionProviderCreateNestedOneWithoutSubscriptionInput;
+    tenantSubscriptionEvent?: Prisma.TenantSubscriptionEventCreateNestedManyWithoutSubscriptionInput;
     payments?: Prisma.PaymentCreateNestedManyWithoutSubscriptionInput;
 };
 export type TenantSubscriptionUncheckedCreateWithoutTenantInput = {
@@ -1674,6 +1849,7 @@ export type TenantSubscriptionUncheckedCreateWithoutTenantInput = {
     currentForTenant?: Prisma.TenantUncheckedCreateNestedOneWithoutCurrentSubscriptionInput;
     invoice?: Prisma.InvoiceUncheckedCreateNestedManyWithoutSubscriptionInput;
     providerSubscription?: Prisma.SubscriptionProviderUncheckedCreateNestedOneWithoutSubscriptionInput;
+    tenantSubscriptionEvent?: Prisma.TenantSubscriptionEventUncheckedCreateNestedManyWithoutSubscriptionInput;
     payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutSubscriptionInput;
 };
 export type TenantSubscriptionCreateOrConnectWithoutTenantInput = {
@@ -1721,6 +1897,7 @@ export type TenantSubscriptionUpdateWithoutCurrentForTenantInput = {
     planPrice?: Prisma.PlanPriceUpdateOneRequiredWithoutTenantSubscriptionsNestedInput;
     invoice?: Prisma.InvoiceUpdateManyWithoutSubscriptionNestedInput;
     providerSubscription?: Prisma.SubscriptionProviderUpdateOneWithoutSubscriptionNestedInput;
+    tenantSubscriptionEvent?: Prisma.TenantSubscriptionEventUpdateManyWithoutSubscriptionNestedInput;
     payments?: Prisma.PaymentUpdateManyWithoutSubscriptionNestedInput;
 };
 export type TenantSubscriptionUncheckedUpdateWithoutCurrentForTenantInput = {
@@ -1751,6 +1928,7 @@ export type TenantSubscriptionUncheckedUpdateWithoutCurrentForTenantInput = {
     updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
     invoice?: Prisma.InvoiceUncheckedUpdateManyWithoutSubscriptionNestedInput;
     providerSubscription?: Prisma.SubscriptionProviderUncheckedUpdateOneWithoutSubscriptionNestedInput;
+    tenantSubscriptionEvent?: Prisma.TenantSubscriptionEventUncheckedUpdateManyWithoutSubscriptionNestedInput;
     payments?: Prisma.PaymentUncheckedUpdateManyWithoutSubscriptionNestedInput;
 };
 export type TenantSubscriptionUpsertWithWhereUniqueWithoutTenantInput = {
@@ -1820,6 +1998,7 @@ export type TenantSubscriptionUpdateWithoutPlanInput = {
     planPrice?: Prisma.PlanPriceUpdateOneRequiredWithoutTenantSubscriptionsNestedInput;
     invoice?: Prisma.InvoiceUpdateManyWithoutSubscriptionNestedInput;
     providerSubscription?: Prisma.SubscriptionProviderUpdateOneWithoutSubscriptionNestedInput;
+    tenantSubscriptionEvent?: Prisma.TenantSubscriptionEventUpdateManyWithoutSubscriptionNestedInput;
     payments?: Prisma.PaymentUpdateManyWithoutSubscriptionNestedInput;
 };
 export type TenantSubscriptionUncheckedUpdateWithoutPlanInput = {
@@ -1850,6 +2029,7 @@ export type TenantSubscriptionUncheckedUpdateWithoutPlanInput = {
     currentForTenant?: Prisma.TenantUncheckedUpdateOneWithoutCurrentSubscriptionNestedInput;
     invoice?: Prisma.InvoiceUncheckedUpdateManyWithoutSubscriptionNestedInput;
     providerSubscription?: Prisma.SubscriptionProviderUncheckedUpdateOneWithoutSubscriptionNestedInput;
+    tenantSubscriptionEvent?: Prisma.TenantSubscriptionEventUncheckedUpdateManyWithoutSubscriptionNestedInput;
     payments?: Prisma.PaymentUncheckedUpdateManyWithoutSubscriptionNestedInput;
 };
 export type TenantSubscriptionUncheckedUpdateManyWithoutPlanInput = {
@@ -1932,6 +2112,7 @@ export type TenantSubscriptionUpdateWithoutPlanPriceInput = {
     plan?: Prisma.SubscriptionPlanUpdateOneRequiredWithoutSubscriptionsNestedInput;
     invoice?: Prisma.InvoiceUpdateManyWithoutSubscriptionNestedInput;
     providerSubscription?: Prisma.SubscriptionProviderUpdateOneWithoutSubscriptionNestedInput;
+    tenantSubscriptionEvent?: Prisma.TenantSubscriptionEventUpdateManyWithoutSubscriptionNestedInput;
     payments?: Prisma.PaymentUpdateManyWithoutSubscriptionNestedInput;
 };
 export type TenantSubscriptionUncheckedUpdateWithoutPlanPriceInput = {
@@ -1962,6 +2143,7 @@ export type TenantSubscriptionUncheckedUpdateWithoutPlanPriceInput = {
     currentForTenant?: Prisma.TenantUncheckedUpdateOneWithoutCurrentSubscriptionNestedInput;
     invoice?: Prisma.InvoiceUncheckedUpdateManyWithoutSubscriptionNestedInput;
     providerSubscription?: Prisma.SubscriptionProviderUncheckedUpdateOneWithoutSubscriptionNestedInput;
+    tenantSubscriptionEvent?: Prisma.TenantSubscriptionEventUncheckedUpdateManyWithoutSubscriptionNestedInput;
     payments?: Prisma.PaymentUncheckedUpdateManyWithoutSubscriptionNestedInput;
 };
 export type TenantSubscriptionUncheckedUpdateManyWithoutPlanPriceInput = {
@@ -2044,6 +2226,7 @@ export type TenantSubscriptionUpdateWithoutTenantInput = {
     planPrice?: Prisma.PlanPriceUpdateOneRequiredWithoutTenantSubscriptionsNestedInput;
     invoice?: Prisma.InvoiceUpdateManyWithoutSubscriptionNestedInput;
     providerSubscription?: Prisma.SubscriptionProviderUpdateOneWithoutSubscriptionNestedInput;
+    tenantSubscriptionEvent?: Prisma.TenantSubscriptionEventUpdateManyWithoutSubscriptionNestedInput;
     payments?: Prisma.PaymentUpdateManyWithoutSubscriptionNestedInput;
 };
 export type TenantSubscriptionUncheckedUpdateWithoutTenantInput = {
@@ -2074,6 +2257,7 @@ export type TenantSubscriptionUncheckedUpdateWithoutTenantInput = {
     currentForTenant?: Prisma.TenantUncheckedUpdateOneWithoutCurrentSubscriptionNestedInput;
     invoice?: Prisma.InvoiceUncheckedUpdateManyWithoutSubscriptionNestedInput;
     providerSubscription?: Prisma.SubscriptionProviderUncheckedUpdateOneWithoutSubscriptionNestedInput;
+    tenantSubscriptionEvent?: Prisma.TenantSubscriptionEventUncheckedUpdateManyWithoutSubscriptionNestedInput;
     payments?: Prisma.PaymentUncheckedUpdateManyWithoutSubscriptionNestedInput;
 };
 export type TenantSubscriptionUncheckedUpdateManyWithoutTenantInput = {
@@ -2107,10 +2291,12 @@ export type TenantSubscriptionUncheckedUpdateManyWithoutTenantInput = {
  */
 export type TenantSubscriptionCountOutputType = {
     invoice: number;
+    tenantSubscriptionEvent: number;
     payments: number;
 };
 export type TenantSubscriptionCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
     invoice?: boolean | TenantSubscriptionCountOutputTypeCountInvoiceArgs;
+    tenantSubscriptionEvent?: boolean | TenantSubscriptionCountOutputTypeCountTenantSubscriptionEventArgs;
     payments?: boolean | TenantSubscriptionCountOutputTypeCountPaymentsArgs;
 };
 /**
@@ -2127,6 +2313,12 @@ export type TenantSubscriptionCountOutputTypeDefaultArgs<ExtArgs extends runtime
  */
 export type TenantSubscriptionCountOutputTypeCountInvoiceArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
     where?: Prisma.InvoiceWhereInput;
+};
+/**
+ * TenantSubscriptionCountOutputType without action
+ */
+export type TenantSubscriptionCountOutputTypeCountTenantSubscriptionEventArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+    where?: Prisma.TenantSubscriptionEventWhereInput;
 };
 /**
  * TenantSubscriptionCountOutputType without action
@@ -2166,6 +2358,7 @@ export type TenantSubscriptionSelect<ExtArgs extends runtime.Types.Extensions.In
     planPrice?: boolean | Prisma.PlanPriceDefaultArgs<ExtArgs>;
     invoice?: boolean | Prisma.TenantSubscription$invoiceArgs<ExtArgs>;
     providerSubscription?: boolean | Prisma.TenantSubscription$providerSubscriptionArgs<ExtArgs>;
+    tenantSubscriptionEvent?: boolean | Prisma.TenantSubscription$tenantSubscriptionEventArgs<ExtArgs>;
     payments?: boolean | Prisma.TenantSubscription$paymentsArgs<ExtArgs>;
     _count?: boolean | Prisma.TenantSubscriptionCountOutputTypeDefaultArgs<ExtArgs>;
 }, ExtArgs["result"]["tenantSubscription"]>;
@@ -2204,6 +2397,7 @@ export type TenantSubscriptionInclude<ExtArgs extends runtime.Types.Extensions.I
     planPrice?: boolean | Prisma.PlanPriceDefaultArgs<ExtArgs>;
     invoice?: boolean | Prisma.TenantSubscription$invoiceArgs<ExtArgs>;
     providerSubscription?: boolean | Prisma.TenantSubscription$providerSubscriptionArgs<ExtArgs>;
+    tenantSubscriptionEvent?: boolean | Prisma.TenantSubscription$tenantSubscriptionEventArgs<ExtArgs>;
     payments?: boolean | Prisma.TenantSubscription$paymentsArgs<ExtArgs>;
     _count?: boolean | Prisma.TenantSubscriptionCountOutputTypeDefaultArgs<ExtArgs>;
 };
@@ -2216,6 +2410,7 @@ export type $TenantSubscriptionPayload<ExtArgs extends runtime.Types.Extensions.
         planPrice: Prisma.$PlanPricePayload<ExtArgs>;
         invoice: Prisma.$InvoicePayload<ExtArgs>[];
         providerSubscription: Prisma.$SubscriptionProviderPayload<ExtArgs> | null;
+        tenantSubscriptionEvent: Prisma.$TenantSubscriptionEventPayload<ExtArgs>[];
         payments: Prisma.$PaymentPayload<ExtArgs>[];
     };
     scalars: runtime.Types.Extensions.GetPayloadResult<{
@@ -2536,6 +2731,7 @@ export interface Prisma__TenantSubscriptionClient<T, Null = never, ExtArgs exten
     planPrice<T extends Prisma.PlanPriceDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.PlanPriceDefaultArgs<ExtArgs>>): Prisma.Prisma__PlanPriceClient<runtime.Types.Result.GetResult<Prisma.$PlanPricePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>;
     invoice<T extends Prisma.TenantSubscription$invoiceArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.TenantSubscription$invoiceArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$InvoicePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>;
     providerSubscription<T extends Prisma.TenantSubscription$providerSubscriptionArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.TenantSubscription$providerSubscriptionArgs<ExtArgs>>): Prisma.Prisma__SubscriptionProviderClient<runtime.Types.Result.GetResult<Prisma.$SubscriptionProviderPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>;
+    tenantSubscriptionEvent<T extends Prisma.TenantSubscription$tenantSubscriptionEventArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.TenantSubscription$tenantSubscriptionEventArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$TenantSubscriptionEventPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>;
     payments<T extends Prisma.TenantSubscription$paymentsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.TenantSubscription$paymentsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PaymentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>;
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
@@ -2977,6 +3173,29 @@ export type TenantSubscription$providerSubscriptionArgs<ExtArgs extends runtime.
      */
     include?: Prisma.SubscriptionProviderInclude<ExtArgs> | null;
     where?: Prisma.SubscriptionProviderWhereInput;
+};
+/**
+ * TenantSubscription.tenantSubscriptionEvent
+ */
+export type TenantSubscription$tenantSubscriptionEventArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TenantSubscriptionEvent
+     */
+    select?: Prisma.TenantSubscriptionEventSelect<ExtArgs> | null;
+    /**
+     * Omit specific fields from the TenantSubscriptionEvent
+     */
+    omit?: Prisma.TenantSubscriptionEventOmit<ExtArgs> | null;
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: Prisma.TenantSubscriptionEventInclude<ExtArgs> | null;
+    where?: Prisma.TenantSubscriptionEventWhereInput;
+    orderBy?: Prisma.TenantSubscriptionEventOrderByWithRelationInput | Prisma.TenantSubscriptionEventOrderByWithRelationInput[];
+    cursor?: Prisma.TenantSubscriptionEventWhereUniqueInput;
+    take?: number;
+    skip?: number;
+    distinct?: Prisma.TenantSubscriptionEventScalarFieldEnum | Prisma.TenantSubscriptionEventScalarFieldEnum[];
 };
 /**
  * TenantSubscription.payments

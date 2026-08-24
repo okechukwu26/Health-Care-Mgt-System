@@ -878,6 +878,36 @@ export type EnumWebhookStatusWithAggregatesFilter<$PrismaModel = never> = {
     _min?: Prisma.NestedEnumWebhookStatusFilter<$PrismaModel>;
     _max?: Prisma.NestedEnumWebhookStatusFilter<$PrismaModel>;
 };
+export type EnumSubscriptionEventTypeFilter<$PrismaModel = never> = {
+    equals?: $Enums.SubscriptionEventType | Prisma.EnumSubscriptionEventTypeFieldRefInput<$PrismaModel>;
+    in?: $Enums.SubscriptionEventType[];
+    notIn?: $Enums.SubscriptionEventType[];
+    not?: Prisma.NestedEnumSubscriptionEventTypeFilter<$PrismaModel> | $Enums.SubscriptionEventType;
+};
+export type EnumSubscriptionStatusNullableFilter<$PrismaModel = never> = {
+    equals?: $Enums.SubscriptionStatus | Prisma.EnumSubscriptionStatusFieldRefInput<$PrismaModel> | null;
+    in?: $Enums.SubscriptionStatus[] | null;
+    notIn?: $Enums.SubscriptionStatus[] | null;
+    not?: Prisma.NestedEnumSubscriptionStatusNullableFilter<$PrismaModel> | $Enums.SubscriptionStatus | null;
+};
+export type EnumSubscriptionEventTypeWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.SubscriptionEventType | Prisma.EnumSubscriptionEventTypeFieldRefInput<$PrismaModel>;
+    in?: $Enums.SubscriptionEventType[];
+    notIn?: $Enums.SubscriptionEventType[];
+    not?: Prisma.NestedEnumSubscriptionEventTypeWithAggregatesFilter<$PrismaModel> | $Enums.SubscriptionEventType;
+    _count?: Prisma.NestedIntFilter<$PrismaModel>;
+    _min?: Prisma.NestedEnumSubscriptionEventTypeFilter<$PrismaModel>;
+    _max?: Prisma.NestedEnumSubscriptionEventTypeFilter<$PrismaModel>;
+};
+export type EnumSubscriptionStatusNullableWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.SubscriptionStatus | Prisma.EnumSubscriptionStatusFieldRefInput<$PrismaModel> | null;
+    in?: $Enums.SubscriptionStatus[] | null;
+    notIn?: $Enums.SubscriptionStatus[] | null;
+    not?: Prisma.NestedEnumSubscriptionStatusNullableWithAggregatesFilter<$PrismaModel> | $Enums.SubscriptionStatus | null;
+    _count?: Prisma.NestedIntNullableFilter<$PrismaModel>;
+    _min?: Prisma.NestedEnumSubscriptionStatusNullableFilter<$PrismaModel>;
+    _max?: Prisma.NestedEnumSubscriptionStatusNullableFilter<$PrismaModel>;
+};
 export type EnumTenantStatusFilter<$PrismaModel = never> = {
     equals?: $Enums.TenantStatus | Prisma.EnumTenantStatusFieldRefInput<$PrismaModel>;
     in?: $Enums.TenantStatus[];
@@ -1735,6 +1765,36 @@ export type NestedEnumWebhookStatusWithAggregatesFilter<$PrismaModel = never> = 
     _count?: Prisma.NestedIntFilter<$PrismaModel>;
     _min?: Prisma.NestedEnumWebhookStatusFilter<$PrismaModel>;
     _max?: Prisma.NestedEnumWebhookStatusFilter<$PrismaModel>;
+};
+export type NestedEnumSubscriptionEventTypeFilter<$PrismaModel = never> = {
+    equals?: $Enums.SubscriptionEventType | Prisma.EnumSubscriptionEventTypeFieldRefInput<$PrismaModel>;
+    in?: $Enums.SubscriptionEventType[];
+    notIn?: $Enums.SubscriptionEventType[];
+    not?: Prisma.NestedEnumSubscriptionEventTypeFilter<$PrismaModel> | $Enums.SubscriptionEventType;
+};
+export type NestedEnumSubscriptionStatusNullableFilter<$PrismaModel = never> = {
+    equals?: $Enums.SubscriptionStatus | Prisma.EnumSubscriptionStatusFieldRefInput<$PrismaModel> | null;
+    in?: $Enums.SubscriptionStatus[] | null;
+    notIn?: $Enums.SubscriptionStatus[] | null;
+    not?: Prisma.NestedEnumSubscriptionStatusNullableFilter<$PrismaModel> | $Enums.SubscriptionStatus | null;
+};
+export type NestedEnumSubscriptionEventTypeWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.SubscriptionEventType | Prisma.EnumSubscriptionEventTypeFieldRefInput<$PrismaModel>;
+    in?: $Enums.SubscriptionEventType[];
+    notIn?: $Enums.SubscriptionEventType[];
+    not?: Prisma.NestedEnumSubscriptionEventTypeWithAggregatesFilter<$PrismaModel> | $Enums.SubscriptionEventType;
+    _count?: Prisma.NestedIntFilter<$PrismaModel>;
+    _min?: Prisma.NestedEnumSubscriptionEventTypeFilter<$PrismaModel>;
+    _max?: Prisma.NestedEnumSubscriptionEventTypeFilter<$PrismaModel>;
+};
+export type NestedEnumSubscriptionStatusNullableWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.SubscriptionStatus | Prisma.EnumSubscriptionStatusFieldRefInput<$PrismaModel> | null;
+    in?: $Enums.SubscriptionStatus[] | null;
+    notIn?: $Enums.SubscriptionStatus[] | null;
+    not?: Prisma.NestedEnumSubscriptionStatusNullableWithAggregatesFilter<$PrismaModel> | $Enums.SubscriptionStatus | null;
+    _count?: Prisma.NestedIntNullableFilter<$PrismaModel>;
+    _min?: Prisma.NestedEnumSubscriptionStatusNullableFilter<$PrismaModel>;
+    _max?: Prisma.NestedEnumSubscriptionStatusNullableFilter<$PrismaModel>;
 };
 export type NestedEnumTenantStatusFilter<$PrismaModel = never> = {
     equals?: $Enums.TenantStatus | Prisma.EnumTenantStatusFieldRefInput<$PrismaModel>;

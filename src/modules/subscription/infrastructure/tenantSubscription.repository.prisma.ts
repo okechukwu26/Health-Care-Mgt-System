@@ -1,7 +1,5 @@
-import { True } from "./../../../../dist/generated/prisma/internal/prismaNamespace.d";
-import { Prisma } from "../../../generated/prisma/client";
 import { db } from "../../../shared/kernel/prisma";
-import { paginate, PaginatedResult } from "../../../shared/pagination";
+
 import {
   TenantSubscription,
   TenantSubscriptionProps,

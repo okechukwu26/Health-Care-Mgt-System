@@ -286,6 +286,7 @@ export declare const ModelName: {
     readonly TenantSubscription: 'TenantSubscription';
     readonly SubscriptionProvider: 'SubscriptionProvider';
     readonly PaymentWebhookEvent: 'PaymentWebhookEvent';
+    readonly TenantSubscriptionEvent: 'TenantSubscriptionEvent';
     readonly Tenant: 'Tenant';
     readonly MrnSequence: 'MrnSequence';
 };
@@ -300,7 +301,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         omit: GlobalOmitOptions;
     };
     meta: {
-        modelProps: "membership" | "membershipRole" | "membershipInvite" | "membershipInviteRole" | "otp" | "rolePermission" | "permission" | "role" | "user" | "session" | "admission" | "appointment" | "diagnoses" | "encounter" | "prescription" | "prescriptionItem" | "queueSequence" | "vitalSign" | "invoice" | "invoiceItem" | "payment" | "inventoryItem" | "stockMovement" | "labOrder" | "labOrderItem" | "labTestCatalog" | "department" | "location" | "room" | "bed" | "staffProfile" | "staffAssignment" | "ward" | "allergy" | "emergencyContact" | "insurancePolicy" | "patient" | "dispenseRecord" | "dispenseItem" | "medication" | "radiologyOrder" | "radiologyOrderItem" | "radiologyTestCatalog" | "auditLog" | "notification" | "fileAttachment" | "tenantSetting" | "subscriptionPlan" | "planPrice" | "planPriceProvider" | "planLimit" | "planFeature" | "tenantSubscription" | "subscriptionProvider" | "paymentWebhookEvent" | "tenant" | "mrnSequence";
+        modelProps: "membership" | "membershipRole" | "membershipInvite" | "membershipInviteRole" | "otp" | "rolePermission" | "permission" | "role" | "user" | "session" | "admission" | "appointment" | "diagnoses" | "encounter" | "prescription" | "prescriptionItem" | "queueSequence" | "vitalSign" | "invoice" | "invoiceItem" | "payment" | "inventoryItem" | "stockMovement" | "labOrder" | "labOrderItem" | "labTestCatalog" | "department" | "location" | "room" | "bed" | "staffProfile" | "staffAssignment" | "ward" | "allergy" | "emergencyContact" | "insurancePolicy" | "patient" | "dispenseRecord" | "dispenseItem" | "medication" | "radiologyOrder" | "radiologyOrderItem" | "radiologyTestCatalog" | "auditLog" | "notification" | "fileAttachment" | "tenantSetting" | "subscriptionPlan" | "planPrice" | "planPriceProvider" | "planLimit" | "planFeature" | "tenantSubscription" | "subscriptionProvider" | "paymentWebhookEvent" | "tenantSubscriptionEvent" | "tenant" | "mrnSequence";
         txIsolationLevel: TransactionIsolationLevel;
     };
     model: {
@@ -3934,6 +3935,72 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
                 };
             };
         };
+        TenantSubscriptionEvent: {
+            payload: Prisma.$TenantSubscriptionEventPayload<ExtArgs>;
+            fields: Prisma.TenantSubscriptionEventFieldRefs;
+            operations: {
+                findUnique: {
+                    args: Prisma.TenantSubscriptionEventFindUniqueArgs<ExtArgs>;
+                    result: runtime.Types.Utils.PayloadToResult<Prisma.$TenantSubscriptionEventPayload> | null;
+                };
+                findUniqueOrThrow: {
+                    args: Prisma.TenantSubscriptionEventFindUniqueOrThrowArgs<ExtArgs>;
+                    result: runtime.Types.Utils.PayloadToResult<Prisma.$TenantSubscriptionEventPayload>;
+                };
+                findFirst: {
+                    args: Prisma.TenantSubscriptionEventFindFirstArgs<ExtArgs>;
+                    result: runtime.Types.Utils.PayloadToResult<Prisma.$TenantSubscriptionEventPayload> | null;
+                };
+                findFirstOrThrow: {
+                    args: Prisma.TenantSubscriptionEventFindFirstOrThrowArgs<ExtArgs>;
+                    result: runtime.Types.Utils.PayloadToResult<Prisma.$TenantSubscriptionEventPayload>;
+                };
+                findMany: {
+                    args: Prisma.TenantSubscriptionEventFindManyArgs<ExtArgs>;
+                    result: runtime.Types.Utils.PayloadToResult<Prisma.$TenantSubscriptionEventPayload>[];
+                };
+                create: {
+                    args: Prisma.TenantSubscriptionEventCreateArgs<ExtArgs>;
+                    result: runtime.Types.Utils.PayloadToResult<Prisma.$TenantSubscriptionEventPayload>;
+                };
+                createMany: {
+                    args: Prisma.TenantSubscriptionEventCreateManyArgs<ExtArgs>;
+                    result: BatchPayload;
+                };
+                delete: {
+                    args: Prisma.TenantSubscriptionEventDeleteArgs<ExtArgs>;
+                    result: runtime.Types.Utils.PayloadToResult<Prisma.$TenantSubscriptionEventPayload>;
+                };
+                update: {
+                    args: Prisma.TenantSubscriptionEventUpdateArgs<ExtArgs>;
+                    result: runtime.Types.Utils.PayloadToResult<Prisma.$TenantSubscriptionEventPayload>;
+                };
+                deleteMany: {
+                    args: Prisma.TenantSubscriptionEventDeleteManyArgs<ExtArgs>;
+                    result: BatchPayload;
+                };
+                updateMany: {
+                    args: Prisma.TenantSubscriptionEventUpdateManyArgs<ExtArgs>;
+                    result: BatchPayload;
+                };
+                upsert: {
+                    args: Prisma.TenantSubscriptionEventUpsertArgs<ExtArgs>;
+                    result: runtime.Types.Utils.PayloadToResult<Prisma.$TenantSubscriptionEventPayload>;
+                };
+                aggregate: {
+                    args: Prisma.TenantSubscriptionEventAggregateArgs<ExtArgs>;
+                    result: runtime.Types.Utils.Optional<Prisma.AggregateTenantSubscriptionEvent>;
+                };
+                groupBy: {
+                    args: Prisma.TenantSubscriptionEventGroupByArgs<ExtArgs>;
+                    result: runtime.Types.Utils.Optional<Prisma.TenantSubscriptionEventGroupByOutputType>[];
+                };
+                count: {
+                    args: Prisma.TenantSubscriptionEventCountArgs<ExtArgs>;
+                    result: runtime.Types.Utils.Optional<Prisma.TenantSubscriptionEventCountAggregateOutputType> | number;
+                };
+            };
+        };
         Tenant: {
             payload: Prisma.$TenantPayload<ExtArgs>;
             fields: Prisma.TenantFieldRefs;
@@ -4936,6 +5003,24 @@ export declare const PaymentWebhookEventScalarFieldEnum: {
     readonly updatedAt: 'updatedAt';
 };
 export type PaymentWebhookEventScalarFieldEnum = (typeof PaymentWebhookEventScalarFieldEnum)[keyof typeof PaymentWebhookEventScalarFieldEnum];
+export declare const TenantSubscriptionEventScalarFieldEnum: {
+    readonly id: 'id';
+    readonly subscriptionId: 'subscriptionId';
+    readonly tenantId: 'tenantId';
+    readonly eventType: 'eventType';
+    readonly fromPlanId: 'fromPlanId';
+    readonly toPlanId: 'toPlanId';
+    readonly fromPlanPriceId: 'fromPlanPriceId';
+    readonly toPlanPriceId: 'toPlanPriceId';
+    readonly fromStatus: 'fromStatus';
+    readonly toStatus: 'toStatus';
+    readonly effectiveAt: 'effectiveAt';
+    readonly triggeredBy: 'triggeredBy';
+    readonly reason: 'reason';
+    readonly metadata: 'metadata';
+    readonly createdAt: 'createdAt';
+};
+export type TenantSubscriptionEventScalarFieldEnum = (typeof TenantSubscriptionEventScalarFieldEnum)[keyof typeof TenantSubscriptionEventScalarFieldEnum];
 export declare const TenantScalarFieldEnum: {
     readonly id: 'id';
     readonly name: 'name';
@@ -5526,6 +5611,18 @@ export declare const PaymentWebhookEventOrderByRelevanceFieldEnum: {
     readonly errorMessage: 'errorMessage';
 };
 export type PaymentWebhookEventOrderByRelevanceFieldEnum = (typeof PaymentWebhookEventOrderByRelevanceFieldEnum)[keyof typeof PaymentWebhookEventOrderByRelevanceFieldEnum];
+export declare const TenantSubscriptionEventOrderByRelevanceFieldEnum: {
+    readonly id: 'id';
+    readonly subscriptionId: 'subscriptionId';
+    readonly tenantId: 'tenantId';
+    readonly fromPlanId: 'fromPlanId';
+    readonly toPlanId: 'toPlanId';
+    readonly fromPlanPriceId: 'fromPlanPriceId';
+    readonly toPlanPriceId: 'toPlanPriceId';
+    readonly triggeredBy: 'triggeredBy';
+    readonly reason: 'reason';
+};
+export type TenantSubscriptionEventOrderByRelevanceFieldEnum = (typeof TenantSubscriptionEventOrderByRelevanceFieldEnum)[keyof typeof TenantSubscriptionEventOrderByRelevanceFieldEnum];
 export declare const TenantOrderByRelevanceFieldEnum: {
     readonly id: 'id';
     readonly name: 'name';
@@ -5724,6 +5821,10 @@ export type EnumPendingChangeTypeFieldRefInput<$PrismaModel> = FieldRefInputType
  */
 export type EnumWebhookStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'WebhookStatus'>;
 /**
+ * Reference to a field of type 'SubscriptionEventType'
+ */
+export type EnumSubscriptionEventTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'SubscriptionEventType'>;
+/**
  * Reference to a field of type 'TenantStatus'
  */
 export type EnumTenantStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'TenantStatus'>;
@@ -5876,6 +5977,7 @@ export type GlobalOmitConfig = {
     tenantSubscription?: Prisma.TenantSubscriptionOmit;
     subscriptionProvider?: Prisma.SubscriptionProviderOmit;
     paymentWebhookEvent?: Prisma.PaymentWebhookEventOmit;
+    tenantSubscriptionEvent?: Prisma.TenantSubscriptionEventOmit;
     tenant?: Prisma.TenantOmit;
     mrnSequence?: Prisma.MrnSequenceOmit;
 };
