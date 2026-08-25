@@ -1,1 +1,0 @@
-{"version":3,"file":"revokeinvite.usecase.d.ts","sourceRoot":"","sources":["../../../../src/modules/invite/application/revokeinvite.usecase.ts"],"names":[],"mappings":"AACA,OAAO,EAAE,0BAA0B,EAAE,MAAM,uCAAuC,CAAC;AAEnF,qBAAa,YAAY;IACX,OAAO,CAAC,OAAO;IAA3B,YAAoB,OAAO,EAAE,0BAA0B,EAAI;IAErD,OAAO,CAAC,QAAQ,EAAE,MAAM,EAAE,QAAQ,EAAE,MAAM,iBAO/C;CACF"}

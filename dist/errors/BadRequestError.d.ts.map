@@ -1,1 +1,0 @@
-{"version":3,"file":"BadRequestError.d.ts","sourceRoot":"","sources":["../../src/errors/BadRequestError.ts"],"names":[],"mappings":"AAAA,OAAO,EAAE,SAAS,EAAE,MAAM,aAAa,CAAC;AAExC,qBAAa,eAAgB,SAAQ,SAAS;IAC5C,YAAY,OAAO,GAAE,MAA4B,EAEhD;CACF"}

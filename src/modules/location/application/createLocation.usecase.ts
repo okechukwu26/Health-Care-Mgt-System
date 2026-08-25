@@ -14,7 +14,7 @@ import { v7 as uuidv7 } from "uuid";
 export interface CreateLocationInput {
   tenantId: string;
   membershipId: string;
-  code: string;
+
   parentLocationId: string;
   name: string;
   status: LocationStatus;
@@ -44,6 +44,39 @@ export interface CreateLocationInput {
 
   email?: string;
 }
+const LOCATION_TYPE_PREFIX: Record<LocationType, string> = {
+  HEADQUARTERS: "HQ",
+  WAREHOUSE: "WRH",
+  PHARMACY: "PHM",
+  CLINIC: "CLN",
+  REGIONAL_OFFICE: "RGO",
+  HOSPITAL: "HSP",
+  SPECIALIST_CENTER: "SPC",
+  DIAGNOSTIC_CENTER: "DGC",
+  LABORATORY: "LAB",
+  ADMIN_OFFICE: "ADM",
+  OTHER: "OTH",
+
+  // add more as your enum grows
+};
+
+function generateLocationCode(name: string, type: LocationType): string {
+  const typePrefix =
+    LOCATION_TYPE_PREFIX[type] ?? type.slice(0, 3).toUpperCase();
+
+  const nameSlug = name
+    .toUpperCase()
+    .replace(/[^A-Z0-9\s]/g, "") // strip special chars
+    .trim()
+    .split(/\s+/) // split into words
+    .map((word) => word.slice(0, 4)) // take up to 4 chars per word
+    .slice(0, 2) // max 2 words
+    .join("-");
+
+  const suffix = Math.random().toString(36).substring(2, 6).toUpperCase();
+
+  return `${typePrefix}-${nameSlug}-${suffix}`;
+}
 
 export class CreateLocationUseCase {
   constructor(
@@ -53,6 +86,7 @@ export class CreateLocationUseCase {
   ) {}
 
   async execute(input: CreateLocationInput) {
+    console.log(input);
     await this.subscriptionEntitlementServiceRepo.check({
       tenantId: input.tenantId,
       feature: FeatureKey.MULTI_LOCATION,
@@ -72,10 +106,15 @@ export class CreateLocationUseCase {
         throw new BadRequestError("parent location not found");
       }
     }
+    const code = await this.generateUniqueCode(
+      input.name,
+      input.tenantId,
+      input.type,
+    );
     const location = locationEntity.create({
       tenantId: input.tenantId,
       memberCreatedById: input.membershipId,
-      code: input.code,
+      code,
       status: input.status,
       name: input.name,
 
@@ -129,5 +168,22 @@ export class CreateLocationUseCase {
       }),
     });
     await this.locationRepo.save(location);
+  }
+  private async generateUniqueCode(
+    name: string,
+    tenantId: string,
+    type: LocationType,
+  ): Promise<string> {
+    const MAX_ATTEMPTS = 5;
+
+    for (let attempt = 0; attempt < MAX_ATTEMPTS; attempt++) {
+      const code = generateLocationCode(name, type);
+      const existing = await this.locationRepo.findByCode(code, tenantId);
+      if (!existing) return code;
+    }
+
+    throw new BadRequestError(
+      "Failed to generate a unique location code. Please try again.",
+    );
   }
 }

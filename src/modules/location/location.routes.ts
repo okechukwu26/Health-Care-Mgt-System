@@ -55,6 +55,7 @@ const locationUpdateCase = new LocationUpdateUsecase(locationRepo);
  *               - parentLocationId
  *               - name
  *               - type
+ *               - status
  *               - isOperational
  *               - country
  *             properties:
@@ -83,6 +84,10 @@ const locationUpdateCase = new LocationUpdateUsecase(locationRepo);
  *                 type: boolean
  *                 example: true
  *                 description: Indicates whether the location is operational.
+ *               status:
+ *                 type: string
+ *                 enum:
+ *                   - ACTIVE
  *               country:
  *                 type: string
  *                 example: Nigeria

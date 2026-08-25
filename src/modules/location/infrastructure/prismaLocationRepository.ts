@@ -20,6 +20,16 @@ export class PrismaLocationRepository implements LocationRepository {
 
     return data.map((item) => this.toDomain(item).toProps());
   }
+  async findByCode(code: string, tenantId: string) {
+    const row = await db().location.findFirst({
+      where: {
+        code,
+        tenantId,
+      },
+    });
+
+    return row ? this.toDomain(row) : null;
+  }
   async getAllPaginatedLocationByTenantId(
     page: number,
     limit: number,

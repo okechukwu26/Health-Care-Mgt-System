@@ -1,1 +1,0 @@
-{"version":3,"file":"BaseError.d.ts","sourceRoot":"","sources":["../../src/errors/BaseError.ts"],"names":[],"mappings":"AAAA,qBAAa,SAAU,SAAQ,KAAK;IAC3B,OAAO,EAAE,MAAM,CAAM;IACrB,MAAM,EAAE,MAAM,CAAkB;IAChC,UAAU,EAAE,MAAM,CAAO;IAEhC,YAAY,OAAO,EAAE,MAAM,EAAE,MAAM,CAAC,EAAE,MAAM,EAAE,UAAU,CAAC,EAAE,MAAM,EAOhE;CACF"}

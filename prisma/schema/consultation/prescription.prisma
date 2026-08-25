@@ -1,3 +1,9 @@
+
+enum PrescriptionStatus {
+  ACTIVE
+  COMPLETED
+  CANCELLED
+}
 model Prescription {
   id             String  @id @default(uuid())
   tenantId       String
@@ -9,7 +15,7 @@ model Prescription {
   prescribedBy User?     @relation(fields: [prescribedById], references: [id])
 
   notes  String?
-  status String  @default("ACTIVE")
+  status PrescriptionStatus  @default(ACTIVE)
 
   items           PrescriptionItem[]
   dispenseRecords DispenseRecord[]

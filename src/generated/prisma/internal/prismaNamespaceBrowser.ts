@@ -529,6 +529,7 @@ export const InventoryItemScalarFieldEnum = {
   currentStock: 'currentStock',
   unitCost: 'unitCost',
   isActive: 'isActive',
+  medicationId: 'medicationId',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt',
   deletedAt: 'deletedAt'
@@ -1412,8 +1413,7 @@ export const PrescriptionOrderByRelevanceFieldEnum = {
   tenantId: 'tenantId',
   encounterId: 'encounterId',
   prescribedById: 'prescribedById',
-  notes: 'notes',
-  status: 'status'
+  notes: 'notes'
 } as const
 
 export type PrescriptionOrderByRelevanceFieldEnum = (typeof PrescriptionOrderByRelevanceFieldEnum)[keyof typeof PrescriptionOrderByRelevanceFieldEnum]
@@ -1502,7 +1502,8 @@ export const InventoryItemOrderByRelevanceFieldEnum = {
   code: 'code',
   name: 'name',
   description: 'description',
-  unitOfMeasure: 'unitOfMeasure'
+  unitOfMeasure: 'unitOfMeasure',
+  medicationId: 'medicationId'
 } as const
 
 export type InventoryItemOrderByRelevanceFieldEnum = (typeof InventoryItemOrderByRelevanceFieldEnum)[keyof typeof InventoryItemOrderByRelevanceFieldEnum]
@@ -1753,7 +1754,6 @@ export const MedicationOrderByRelevanceFieldEnum = {
   code: 'code',
   name: 'name',
   genericName: 'genericName',
-  form: 'form',
   strength: 'strength',
   unit: 'unit'
 } as const

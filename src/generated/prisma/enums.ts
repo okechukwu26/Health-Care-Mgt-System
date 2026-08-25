@@ -117,6 +117,15 @@ export const EncounterStatus = {
 export type EncounterStatus = (typeof EncounterStatus)[keyof typeof EncounterStatus]
 
 
+export const PrescriptionStatus = {
+  ACTIVE: 'ACTIVE',
+  COMPLETED: 'COMPLETED',
+  CANCELLED: 'CANCELLED'
+} as const
+
+export type PrescriptionStatus = (typeof PrescriptionStatus)[keyof typeof PrescriptionStatus]
+
+
 export const InvoiceStatus = {
   DRAFT: 'DRAFT',
   PENDING: 'PENDING',
@@ -267,6 +276,23 @@ export const DispenseStatus = {
 } as const
 
 export type DispenseStatus = (typeof DispenseStatus)[keyof typeof DispenseStatus]
+
+
+export const MedicationForm = {
+  TABLET: 'TABLET',
+  CAPSULE: 'CAPSULE',
+  SYRUP: 'SYRUP',
+  INJECTION: 'INJECTION',
+  CREAM: 'CREAM',
+  OINTMENT: 'OINTMENT',
+  DROPS: 'DROPS',
+  INHALER: 'INHALER',
+  SUPPOSITORY: 'SUPPOSITORY',
+  PATCH: 'PATCH',
+  OTHER: 'OTHER'
+} as const
+
+export type MedicationForm = (typeof MedicationForm)[keyof typeof MedicationForm]
 
 
 export const AuditAction = {

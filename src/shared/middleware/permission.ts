@@ -9,6 +9,7 @@ export const validatePermission =
   async (req: Request, res: Response, next: NextFunction) => {
     try {
       const { membershipId, tenantId } = req.auth as AuthContext;
+      console.log(membershipId, tenantId);
 
       const roles = await db().role.findMany({
         where: {

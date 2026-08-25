@@ -27,6 +27,8 @@ import { PrismaPaymentWebhookEventRepository } from "./payment/infrastructure/Pr
 import { PrismaTenantSubscriptionRepository } from "./subscription/infrastructure/tenantSubscription.repository.prisma";
 import { SubscriptionEntitlementService } from "./subscription/domain/subscriptionEntitlement.service";
 import { PrismaTenantSubscriptionEventRepository } from "./subscription/infrastructure/tenantSubscriptionEvent.prisma-repository";
+import { PrismaPrescriptionRepository } from "./prescription/infrastructure/prisma-prescription.repository";
+import { PrismaMedicationRepository } from "./medication/infrastructure/prisma-medication.repository";
 
 const userRepo = new PrismaUserRepository();
 const membershipRepo = new PrismaMembershipRepository();
@@ -57,6 +59,8 @@ const paymentWebhookEventRepo = new PrismaPaymentWebhookEventRepository();
 const subscriptionRepo = new PrismaTenantSubscriptionRepository();
 const subscriptionEntitlementServiceRepo = new SubscriptionEntitlementService();
 const tenantSubEventRepo = new PrismaTenantSubscriptionEventRepository();
+const prescriptionRepo = new PrismaPrescriptionRepository();
+const medicationRepo = new PrismaMedicationRepository();
 export {
   userRepo,
   membershipInviteRepo,
@@ -87,4 +91,6 @@ export {
   subscriptionRepo,
   subscriptionEntitlementServiceRepo,
   tenantSubEventRepo,
+  prescriptionRepo,
+  medicationRepo,
 };

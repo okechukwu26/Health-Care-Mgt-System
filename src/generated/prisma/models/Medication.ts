@@ -14,11 +14,7 @@ import type * as Prisma from "../internal/prismaNamespace"
 
 /**
  * Model Medication
- * Tenant-scoped formulary (hospitals commonly manage their own approved
- * drug list and pricing) rather than a single global catalog. If you
- * later want a shared base catalog that tenants customize from, add a
- * separate global GlobalMedicationCatalog and seed Medication from it —
- * don't try to retrofit that distinction into this table later.
+ * 
  */
 export type MedicationModel = runtime.Types.Result.DefaultSelection<Prisma.$MedicationPayload>
 
@@ -34,7 +30,7 @@ export type MedicationMinAggregateOutputType = {
   code: string | null
   name: string | null
   genericName: string | null
-  form: string | null
+  form: $Enums.MedicationForm | null
   strength: string | null
   unit: string | null
   controlledSubstance: boolean | null
@@ -50,7 +46,7 @@ export type MedicationMaxAggregateOutputType = {
   code: string | null
   name: string | null
   genericName: string | null
-  form: string | null
+  form: $Enums.MedicationForm | null
   strength: string | null
   unit: string | null
   controlledSubstance: boolean | null
@@ -207,7 +203,7 @@ export type MedicationGroupByOutputType = {
   code: string
   name: string
   genericName: string | null
-  form: string | null
+  form: $Enums.MedicationForm | null
   strength: string | null
   unit: string | null
   controlledSubstance: boolean
@@ -245,7 +241,7 @@ export type MedicationWhereInput = {
   code?: Prisma.StringFilter<"Medication"> | string
   name?: Prisma.StringFilter<"Medication"> | string
   genericName?: Prisma.StringNullableFilter<"Medication"> | string | null
-  form?: Prisma.StringNullableFilter<"Medication"> | string | null
+  form?: Prisma.EnumMedicationFormNullableFilter<"Medication"> | $Enums.MedicationForm | null
   strength?: Prisma.StringNullableFilter<"Medication"> | string | null
   unit?: Prisma.StringNullableFilter<"Medication"> | string | null
   controlledSubstance?: Prisma.BoolFilter<"Medication"> | boolean
@@ -257,6 +253,7 @@ export type MedicationWhereInput = {
   tenant?: Prisma.XOR<Prisma.TenantScalarRelationFilter, Prisma.TenantWhereInput>
   prescriptionItems?: Prisma.PrescriptionItemListRelationFilter
   dispenseItems?: Prisma.DispenseItemListRelationFilter
+  inventoryItems?: Prisma.InventoryItemListRelationFilter
 }
 
 export type MedicationOrderByWithRelationInput = {
@@ -277,6 +274,7 @@ export type MedicationOrderByWithRelationInput = {
   tenant?: Prisma.TenantOrderByWithRelationInput
   prescriptionItems?: Prisma.PrescriptionItemOrderByRelationAggregateInput
   dispenseItems?: Prisma.DispenseItemOrderByRelationAggregateInput
+  inventoryItems?: Prisma.InventoryItemOrderByRelationAggregateInput
   _relevance?: Prisma.MedicationOrderByRelevanceInput
 }
 
@@ -290,7 +288,7 @@ export type MedicationWhereUniqueInput = Prisma.AtLeast<{
   code?: Prisma.StringFilter<"Medication"> | string
   name?: Prisma.StringFilter<"Medication"> | string
   genericName?: Prisma.StringNullableFilter<"Medication"> | string | null
-  form?: Prisma.StringNullableFilter<"Medication"> | string | null
+  form?: Prisma.EnumMedicationFormNullableFilter<"Medication"> | $Enums.MedicationForm | null
   strength?: Prisma.StringNullableFilter<"Medication"> | string | null
   unit?: Prisma.StringNullableFilter<"Medication"> | string | null
   controlledSubstance?: Prisma.BoolFilter<"Medication"> | boolean
@@ -302,6 +300,7 @@ export type MedicationWhereUniqueInput = Prisma.AtLeast<{
   tenant?: Prisma.XOR<Prisma.TenantScalarRelationFilter, Prisma.TenantWhereInput>
   prescriptionItems?: Prisma.PrescriptionItemListRelationFilter
   dispenseItems?: Prisma.DispenseItemListRelationFilter
+  inventoryItems?: Prisma.InventoryItemListRelationFilter
 }, "id" | "tenantId_code">
 
 export type MedicationOrderByWithAggregationInput = {
@@ -333,7 +332,7 @@ export type MedicationScalarWhereWithAggregatesInput = {
   code?: Prisma.StringWithAggregatesFilter<"Medication"> | string
   name?: Prisma.StringWithAggregatesFilter<"Medication"> | string
   genericName?: Prisma.StringNullableWithAggregatesFilter<"Medication"> | string | null
-  form?: Prisma.StringNullableWithAggregatesFilter<"Medication"> | string | null
+  form?: Prisma.EnumMedicationFormNullableWithAggregatesFilter<"Medication"> | $Enums.MedicationForm | null
   strength?: Prisma.StringNullableWithAggregatesFilter<"Medication"> | string | null
   unit?: Prisma.StringNullableWithAggregatesFilter<"Medication"> | string | null
   controlledSubstance?: Prisma.BoolWithAggregatesFilter<"Medication"> | boolean
@@ -349,7 +348,7 @@ export type MedicationCreateInput = {
   code: string
   name: string
   genericName?: string | null
-  form?: string | null
+  form?: $Enums.MedicationForm | null
   strength?: string | null
   unit?: string | null
   controlledSubstance?: boolean
@@ -361,6 +360,7 @@ export type MedicationCreateInput = {
   tenant: Prisma.TenantCreateNestedOneWithoutMedicationsInput
   prescriptionItems?: Prisma.PrescriptionItemCreateNestedManyWithoutMedicationInput
   dispenseItems?: Prisma.DispenseItemCreateNestedManyWithoutMedicationInput
+  inventoryItems?: Prisma.InventoryItemCreateNestedManyWithoutMedicationInput
 }
 
 export type MedicationUncheckedCreateInput = {
@@ -369,7 +369,7 @@ export type MedicationUncheckedCreateInput = {
   code: string
   name: string
   genericName?: string | null
-  form?: string | null
+  form?: $Enums.MedicationForm | null
   strength?: string | null
   unit?: string | null
   controlledSubstance?: boolean
@@ -380,6 +380,7 @@ export type MedicationUncheckedCreateInput = {
   deletedAt?: Date | string | null
   prescriptionItems?: Prisma.PrescriptionItemUncheckedCreateNestedManyWithoutMedicationInput
   dispenseItems?: Prisma.DispenseItemUncheckedCreateNestedManyWithoutMedicationInput
+  inventoryItems?: Prisma.InventoryItemUncheckedCreateNestedManyWithoutMedicationInput
 }
 
 export type MedicationUpdateInput = {
@@ -387,7 +388,7 @@ export type MedicationUpdateInput = {
   code?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   genericName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  form?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  form?: Prisma.NullableEnumMedicationFormFieldUpdateOperationsInput | $Enums.MedicationForm | null
   strength?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   unit?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   controlledSubstance?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -399,6 +400,7 @@ export type MedicationUpdateInput = {
   tenant?: Prisma.TenantUpdateOneRequiredWithoutMedicationsNestedInput
   prescriptionItems?: Prisma.PrescriptionItemUpdateManyWithoutMedicationNestedInput
   dispenseItems?: Prisma.DispenseItemUpdateManyWithoutMedicationNestedInput
+  inventoryItems?: Prisma.InventoryItemUpdateManyWithoutMedicationNestedInput
 }
 
 export type MedicationUncheckedUpdateInput = {
@@ -407,7 +409,7 @@ export type MedicationUncheckedUpdateInput = {
   code?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   genericName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  form?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  form?: Prisma.NullableEnumMedicationFormFieldUpdateOperationsInput | $Enums.MedicationForm | null
   strength?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   unit?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   controlledSubstance?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -418,6 +420,7 @@ export type MedicationUncheckedUpdateInput = {
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   prescriptionItems?: Prisma.PrescriptionItemUncheckedUpdateManyWithoutMedicationNestedInput
   dispenseItems?: Prisma.DispenseItemUncheckedUpdateManyWithoutMedicationNestedInput
+  inventoryItems?: Prisma.InventoryItemUncheckedUpdateManyWithoutMedicationNestedInput
 }
 
 export type MedicationCreateManyInput = {
@@ -426,7 +429,7 @@ export type MedicationCreateManyInput = {
   code: string
   name: string
   genericName?: string | null
-  form?: string | null
+  form?: $Enums.MedicationForm | null
   strength?: string | null
   unit?: string | null
   controlledSubstance?: boolean
@@ -442,7 +445,7 @@ export type MedicationUpdateManyMutationInput = {
   code?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   genericName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  form?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  form?: Prisma.NullableEnumMedicationFormFieldUpdateOperationsInput | $Enums.MedicationForm | null
   strength?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   unit?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   controlledSubstance?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -459,7 +462,7 @@ export type MedicationUncheckedUpdateManyInput = {
   code?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   genericName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  form?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  form?: Prisma.NullableEnumMedicationFormFieldUpdateOperationsInput | $Enums.MedicationForm | null
   strength?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   unit?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   controlledSubstance?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -566,6 +569,22 @@ export type MedicationUpdateOneWithoutPrescriptionItemsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.MedicationUpdateToOneWithWhereWithoutPrescriptionItemsInput, Prisma.MedicationUpdateWithoutPrescriptionItemsInput>, Prisma.MedicationUncheckedUpdateWithoutPrescriptionItemsInput>
 }
 
+export type MedicationCreateNestedOneWithoutInventoryItemsInput = {
+  create?: Prisma.XOR<Prisma.MedicationCreateWithoutInventoryItemsInput, Prisma.MedicationUncheckedCreateWithoutInventoryItemsInput>
+  connectOrCreate?: Prisma.MedicationCreateOrConnectWithoutInventoryItemsInput
+  connect?: Prisma.MedicationWhereUniqueInput
+}
+
+export type MedicationUpdateOneWithoutInventoryItemsNestedInput = {
+  create?: Prisma.XOR<Prisma.MedicationCreateWithoutInventoryItemsInput, Prisma.MedicationUncheckedCreateWithoutInventoryItemsInput>
+  connectOrCreate?: Prisma.MedicationCreateOrConnectWithoutInventoryItemsInput
+  upsert?: Prisma.MedicationUpsertWithoutInventoryItemsInput
+  disconnect?: Prisma.MedicationWhereInput | boolean
+  delete?: Prisma.MedicationWhereInput | boolean
+  connect?: Prisma.MedicationWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.MedicationUpdateToOneWithWhereWithoutInventoryItemsInput, Prisma.MedicationUpdateWithoutInventoryItemsInput>, Prisma.MedicationUncheckedUpdateWithoutInventoryItemsInput>
+}
+
 export type MedicationCreateNestedOneWithoutDispenseItemsInput = {
   create?: Prisma.XOR<Prisma.MedicationCreateWithoutDispenseItemsInput, Prisma.MedicationUncheckedCreateWithoutDispenseItemsInput>
   connectOrCreate?: Prisma.MedicationCreateOrConnectWithoutDispenseItemsInput
@@ -578,6 +597,10 @@ export type MedicationUpdateOneRequiredWithoutDispenseItemsNestedInput = {
   upsert?: Prisma.MedicationUpsertWithoutDispenseItemsInput
   connect?: Prisma.MedicationWhereUniqueInput
   update?: Prisma.XOR<Prisma.XOR<Prisma.MedicationUpdateToOneWithWhereWithoutDispenseItemsInput, Prisma.MedicationUpdateWithoutDispenseItemsInput>, Prisma.MedicationUncheckedUpdateWithoutDispenseItemsInput>
+}
+
+export type NullableEnumMedicationFormFieldUpdateOperationsInput = {
+  set?: $Enums.MedicationForm | null
 }
 
 export type MedicationCreateNestedManyWithoutTenantInput = {
@@ -627,7 +650,7 @@ export type MedicationCreateWithoutPrescriptionItemsInput = {
   code: string
   name: string
   genericName?: string | null
-  form?: string | null
+  form?: $Enums.MedicationForm | null
   strength?: string | null
   unit?: string | null
   controlledSubstance?: boolean
@@ -638,6 +661,7 @@ export type MedicationCreateWithoutPrescriptionItemsInput = {
   deletedAt?: Date | string | null
   tenant: Prisma.TenantCreateNestedOneWithoutMedicationsInput
   dispenseItems?: Prisma.DispenseItemCreateNestedManyWithoutMedicationInput
+  inventoryItems?: Prisma.InventoryItemCreateNestedManyWithoutMedicationInput
 }
 
 export type MedicationUncheckedCreateWithoutPrescriptionItemsInput = {
@@ -646,7 +670,7 @@ export type MedicationUncheckedCreateWithoutPrescriptionItemsInput = {
   code: string
   name: string
   genericName?: string | null
-  form?: string | null
+  form?: $Enums.MedicationForm | null
   strength?: string | null
   unit?: string | null
   controlledSubstance?: boolean
@@ -656,6 +680,7 @@ export type MedicationUncheckedCreateWithoutPrescriptionItemsInput = {
   updatedAt?: Date | string
   deletedAt?: Date | string | null
   dispenseItems?: Prisma.DispenseItemUncheckedCreateNestedManyWithoutMedicationInput
+  inventoryItems?: Prisma.InventoryItemUncheckedCreateNestedManyWithoutMedicationInput
 }
 
 export type MedicationCreateOrConnectWithoutPrescriptionItemsInput = {
@@ -679,7 +704,7 @@ export type MedicationUpdateWithoutPrescriptionItemsInput = {
   code?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   genericName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  form?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  form?: Prisma.NullableEnumMedicationFormFieldUpdateOperationsInput | $Enums.MedicationForm | null
   strength?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   unit?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   controlledSubstance?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -690,6 +715,7 @@ export type MedicationUpdateWithoutPrescriptionItemsInput = {
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   tenant?: Prisma.TenantUpdateOneRequiredWithoutMedicationsNestedInput
   dispenseItems?: Prisma.DispenseItemUpdateManyWithoutMedicationNestedInput
+  inventoryItems?: Prisma.InventoryItemUpdateManyWithoutMedicationNestedInput
 }
 
 export type MedicationUncheckedUpdateWithoutPrescriptionItemsInput = {
@@ -698,7 +724,7 @@ export type MedicationUncheckedUpdateWithoutPrescriptionItemsInput = {
   code?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   genericName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  form?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  form?: Prisma.NullableEnumMedicationFormFieldUpdateOperationsInput | $Enums.MedicationForm | null
   strength?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   unit?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   controlledSubstance?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -708,14 +734,15 @@ export type MedicationUncheckedUpdateWithoutPrescriptionItemsInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   dispenseItems?: Prisma.DispenseItemUncheckedUpdateManyWithoutMedicationNestedInput
+  inventoryItems?: Prisma.InventoryItemUncheckedUpdateManyWithoutMedicationNestedInput
 }
 
-export type MedicationCreateWithoutDispenseItemsInput = {
+export type MedicationCreateWithoutInventoryItemsInput = {
   id?: string
   code: string
   name: string
   genericName?: string | null
-  form?: string | null
+  form?: $Enums.MedicationForm | null
   strength?: string | null
   unit?: string | null
   controlledSubstance?: boolean
@@ -726,15 +753,16 @@ export type MedicationCreateWithoutDispenseItemsInput = {
   deletedAt?: Date | string | null
   tenant: Prisma.TenantCreateNestedOneWithoutMedicationsInput
   prescriptionItems?: Prisma.PrescriptionItemCreateNestedManyWithoutMedicationInput
+  dispenseItems?: Prisma.DispenseItemCreateNestedManyWithoutMedicationInput
 }
 
-export type MedicationUncheckedCreateWithoutDispenseItemsInput = {
+export type MedicationUncheckedCreateWithoutInventoryItemsInput = {
   id?: string
   tenantId: string
   code: string
   name: string
   genericName?: string | null
-  form?: string | null
+  form?: $Enums.MedicationForm | null
   strength?: string | null
   unit?: string | null
   controlledSubstance?: boolean
@@ -744,6 +772,99 @@ export type MedicationUncheckedCreateWithoutDispenseItemsInput = {
   updatedAt?: Date | string
   deletedAt?: Date | string | null
   prescriptionItems?: Prisma.PrescriptionItemUncheckedCreateNestedManyWithoutMedicationInput
+  dispenseItems?: Prisma.DispenseItemUncheckedCreateNestedManyWithoutMedicationInput
+}
+
+export type MedicationCreateOrConnectWithoutInventoryItemsInput = {
+  where: Prisma.MedicationWhereUniqueInput
+  create: Prisma.XOR<Prisma.MedicationCreateWithoutInventoryItemsInput, Prisma.MedicationUncheckedCreateWithoutInventoryItemsInput>
+}
+
+export type MedicationUpsertWithoutInventoryItemsInput = {
+  update: Prisma.XOR<Prisma.MedicationUpdateWithoutInventoryItemsInput, Prisma.MedicationUncheckedUpdateWithoutInventoryItemsInput>
+  create: Prisma.XOR<Prisma.MedicationCreateWithoutInventoryItemsInput, Prisma.MedicationUncheckedCreateWithoutInventoryItemsInput>
+  where?: Prisma.MedicationWhereInput
+}
+
+export type MedicationUpdateToOneWithWhereWithoutInventoryItemsInput = {
+  where?: Prisma.MedicationWhereInput
+  data: Prisma.XOR<Prisma.MedicationUpdateWithoutInventoryItemsInput, Prisma.MedicationUncheckedUpdateWithoutInventoryItemsInput>
+}
+
+export type MedicationUpdateWithoutInventoryItemsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  code?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  genericName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  form?: Prisma.NullableEnumMedicationFormFieldUpdateOperationsInput | $Enums.MedicationForm | null
+  strength?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  unit?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  controlledSubstance?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  interactionTags?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  tenant?: Prisma.TenantUpdateOneRequiredWithoutMedicationsNestedInput
+  prescriptionItems?: Prisma.PrescriptionItemUpdateManyWithoutMedicationNestedInput
+  dispenseItems?: Prisma.DispenseItemUpdateManyWithoutMedicationNestedInput
+}
+
+export type MedicationUncheckedUpdateWithoutInventoryItemsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  tenantId?: Prisma.StringFieldUpdateOperationsInput | string
+  code?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  genericName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  form?: Prisma.NullableEnumMedicationFormFieldUpdateOperationsInput | $Enums.MedicationForm | null
+  strength?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  unit?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  controlledSubstance?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  interactionTags?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  prescriptionItems?: Prisma.PrescriptionItemUncheckedUpdateManyWithoutMedicationNestedInput
+  dispenseItems?: Prisma.DispenseItemUncheckedUpdateManyWithoutMedicationNestedInput
+}
+
+export type MedicationCreateWithoutDispenseItemsInput = {
+  id?: string
+  code: string
+  name: string
+  genericName?: string | null
+  form?: $Enums.MedicationForm | null
+  strength?: string | null
+  unit?: string | null
+  controlledSubstance?: boolean
+  interactionTags?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  deletedAt?: Date | string | null
+  tenant: Prisma.TenantCreateNestedOneWithoutMedicationsInput
+  prescriptionItems?: Prisma.PrescriptionItemCreateNestedManyWithoutMedicationInput
+  inventoryItems?: Prisma.InventoryItemCreateNestedManyWithoutMedicationInput
+}
+
+export type MedicationUncheckedCreateWithoutDispenseItemsInput = {
+  id?: string
+  tenantId: string
+  code: string
+  name: string
+  genericName?: string | null
+  form?: $Enums.MedicationForm | null
+  strength?: string | null
+  unit?: string | null
+  controlledSubstance?: boolean
+  interactionTags?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  deletedAt?: Date | string | null
+  prescriptionItems?: Prisma.PrescriptionItemUncheckedCreateNestedManyWithoutMedicationInput
+  inventoryItems?: Prisma.InventoryItemUncheckedCreateNestedManyWithoutMedicationInput
 }
 
 export type MedicationCreateOrConnectWithoutDispenseItemsInput = {
@@ -767,7 +888,7 @@ export type MedicationUpdateWithoutDispenseItemsInput = {
   code?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   genericName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  form?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  form?: Prisma.NullableEnumMedicationFormFieldUpdateOperationsInput | $Enums.MedicationForm | null
   strength?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   unit?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   controlledSubstance?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -778,6 +899,7 @@ export type MedicationUpdateWithoutDispenseItemsInput = {
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   tenant?: Prisma.TenantUpdateOneRequiredWithoutMedicationsNestedInput
   prescriptionItems?: Prisma.PrescriptionItemUpdateManyWithoutMedicationNestedInput
+  inventoryItems?: Prisma.InventoryItemUpdateManyWithoutMedicationNestedInput
 }
 
 export type MedicationUncheckedUpdateWithoutDispenseItemsInput = {
@@ -786,7 +908,7 @@ export type MedicationUncheckedUpdateWithoutDispenseItemsInput = {
   code?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   genericName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  form?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  form?: Prisma.NullableEnumMedicationFormFieldUpdateOperationsInput | $Enums.MedicationForm | null
   strength?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   unit?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   controlledSubstance?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -796,6 +918,7 @@ export type MedicationUncheckedUpdateWithoutDispenseItemsInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   prescriptionItems?: Prisma.PrescriptionItemUncheckedUpdateManyWithoutMedicationNestedInput
+  inventoryItems?: Prisma.InventoryItemUncheckedUpdateManyWithoutMedicationNestedInput
 }
 
 export type MedicationCreateWithoutTenantInput = {
@@ -803,7 +926,7 @@ export type MedicationCreateWithoutTenantInput = {
   code: string
   name: string
   genericName?: string | null
-  form?: string | null
+  form?: $Enums.MedicationForm | null
   strength?: string | null
   unit?: string | null
   controlledSubstance?: boolean
@@ -814,6 +937,7 @@ export type MedicationCreateWithoutTenantInput = {
   deletedAt?: Date | string | null
   prescriptionItems?: Prisma.PrescriptionItemCreateNestedManyWithoutMedicationInput
   dispenseItems?: Prisma.DispenseItemCreateNestedManyWithoutMedicationInput
+  inventoryItems?: Prisma.InventoryItemCreateNestedManyWithoutMedicationInput
 }
 
 export type MedicationUncheckedCreateWithoutTenantInput = {
@@ -821,7 +945,7 @@ export type MedicationUncheckedCreateWithoutTenantInput = {
   code: string
   name: string
   genericName?: string | null
-  form?: string | null
+  form?: $Enums.MedicationForm | null
   strength?: string | null
   unit?: string | null
   controlledSubstance?: boolean
@@ -832,6 +956,7 @@ export type MedicationUncheckedCreateWithoutTenantInput = {
   deletedAt?: Date | string | null
   prescriptionItems?: Prisma.PrescriptionItemUncheckedCreateNestedManyWithoutMedicationInput
   dispenseItems?: Prisma.DispenseItemUncheckedCreateNestedManyWithoutMedicationInput
+  inventoryItems?: Prisma.InventoryItemUncheckedCreateNestedManyWithoutMedicationInput
 }
 
 export type MedicationCreateOrConnectWithoutTenantInput = {
@@ -869,7 +994,7 @@ export type MedicationScalarWhereInput = {
   code?: Prisma.StringFilter<"Medication"> | string
   name?: Prisma.StringFilter<"Medication"> | string
   genericName?: Prisma.StringNullableFilter<"Medication"> | string | null
-  form?: Prisma.StringNullableFilter<"Medication"> | string | null
+  form?: Prisma.EnumMedicationFormNullableFilter<"Medication"> | $Enums.MedicationForm | null
   strength?: Prisma.StringNullableFilter<"Medication"> | string | null
   unit?: Prisma.StringNullableFilter<"Medication"> | string | null
   controlledSubstance?: Prisma.BoolFilter<"Medication"> | boolean
@@ -885,7 +1010,7 @@ export type MedicationCreateManyTenantInput = {
   code: string
   name: string
   genericName?: string | null
-  form?: string | null
+  form?: $Enums.MedicationForm | null
   strength?: string | null
   unit?: string | null
   controlledSubstance?: boolean
@@ -901,7 +1026,7 @@ export type MedicationUpdateWithoutTenantInput = {
   code?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   genericName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  form?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  form?: Prisma.NullableEnumMedicationFormFieldUpdateOperationsInput | $Enums.MedicationForm | null
   strength?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   unit?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   controlledSubstance?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -912,6 +1037,7 @@ export type MedicationUpdateWithoutTenantInput = {
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   prescriptionItems?: Prisma.PrescriptionItemUpdateManyWithoutMedicationNestedInput
   dispenseItems?: Prisma.DispenseItemUpdateManyWithoutMedicationNestedInput
+  inventoryItems?: Prisma.InventoryItemUpdateManyWithoutMedicationNestedInput
 }
 
 export type MedicationUncheckedUpdateWithoutTenantInput = {
@@ -919,7 +1045,7 @@ export type MedicationUncheckedUpdateWithoutTenantInput = {
   code?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   genericName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  form?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  form?: Prisma.NullableEnumMedicationFormFieldUpdateOperationsInput | $Enums.MedicationForm | null
   strength?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   unit?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   controlledSubstance?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -930,6 +1056,7 @@ export type MedicationUncheckedUpdateWithoutTenantInput = {
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   prescriptionItems?: Prisma.PrescriptionItemUncheckedUpdateManyWithoutMedicationNestedInput
   dispenseItems?: Prisma.DispenseItemUncheckedUpdateManyWithoutMedicationNestedInput
+  inventoryItems?: Prisma.InventoryItemUncheckedUpdateManyWithoutMedicationNestedInput
 }
 
 export type MedicationUncheckedUpdateManyWithoutTenantInput = {
@@ -937,7 +1064,7 @@ export type MedicationUncheckedUpdateManyWithoutTenantInput = {
   code?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   genericName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  form?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  form?: Prisma.NullableEnumMedicationFormFieldUpdateOperationsInput | $Enums.MedicationForm | null
   strength?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   unit?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   controlledSubstance?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -956,11 +1083,13 @@ export type MedicationUncheckedUpdateManyWithoutTenantInput = {
 export type MedicationCountOutputType = {
   prescriptionItems: number
   dispenseItems: number
+  inventoryItems: number
 }
 
 export type MedicationCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   prescriptionItems?: boolean | MedicationCountOutputTypeCountPrescriptionItemsArgs
   dispenseItems?: boolean | MedicationCountOutputTypeCountDispenseItemsArgs
+  inventoryItems?: boolean | MedicationCountOutputTypeCountInventoryItemsArgs
 }
 
 /**
@@ -987,6 +1116,13 @@ export type MedicationCountOutputTypeCountDispenseItemsArgs<ExtArgs extends runt
   where?: Prisma.DispenseItemWhereInput
 }
 
+/**
+ * MedicationCountOutputType without action
+ */
+export type MedicationCountOutputTypeCountInventoryItemsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.InventoryItemWhereInput
+}
+
 
 export type MedicationSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -1006,6 +1142,7 @@ export type MedicationSelect<ExtArgs extends runtime.Types.Extensions.InternalAr
   tenant?: boolean | Prisma.TenantDefaultArgs<ExtArgs>
   prescriptionItems?: boolean | Prisma.Medication$prescriptionItemsArgs<ExtArgs>
   dispenseItems?: boolean | Prisma.Medication$dispenseItemsArgs<ExtArgs>
+  inventoryItems?: boolean | Prisma.Medication$inventoryItemsArgs<ExtArgs>
   _count?: boolean | Prisma.MedicationCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["medication"]>
 
@@ -1033,6 +1170,7 @@ export type MedicationInclude<ExtArgs extends runtime.Types.Extensions.InternalA
   tenant?: boolean | Prisma.TenantDefaultArgs<ExtArgs>
   prescriptionItems?: boolean | Prisma.Medication$prescriptionItemsArgs<ExtArgs>
   dispenseItems?: boolean | Prisma.Medication$dispenseItemsArgs<ExtArgs>
+  inventoryItems?: boolean | Prisma.Medication$inventoryItemsArgs<ExtArgs>
   _count?: boolean | Prisma.MedicationCountOutputTypeDefaultArgs<ExtArgs>
 }
 
@@ -1042,6 +1180,7 @@ export type $MedicationPayload<ExtArgs extends runtime.Types.Extensions.Internal
     tenant: Prisma.$TenantPayload<ExtArgs>
     prescriptionItems: Prisma.$PrescriptionItemPayload<ExtArgs>[]
     dispenseItems: Prisma.$DispenseItemPayload<ExtArgs>[]
+    inventoryItems: Prisma.$InventoryItemPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -1049,7 +1188,7 @@ export type $MedicationPayload<ExtArgs extends runtime.Types.Extensions.Internal
     code: string
     name: string
     genericName: string | null
-    form: string | null
+    form: $Enums.MedicationForm | null
     strength: string | null
     unit: string | null
     controlledSubstance: boolean
@@ -1401,6 +1540,7 @@ export interface Prisma__MedicationClient<T, Null = never, ExtArgs extends runti
   tenant<T extends Prisma.TenantDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.TenantDefaultArgs<ExtArgs>>): Prisma.Prisma__TenantClient<runtime.Types.Result.GetResult<Prisma.$TenantPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   prescriptionItems<T extends Prisma.Medication$prescriptionItemsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Medication$prescriptionItemsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PrescriptionItemPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   dispenseItems<T extends Prisma.Medication$dispenseItemsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Medication$dispenseItemsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$DispenseItemPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  inventoryItems<T extends Prisma.Medication$inventoryItemsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Medication$inventoryItemsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$InventoryItemPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1435,7 +1575,7 @@ export interface MedicationFieldRefs {
   readonly code: Prisma.FieldRef<"Medication", 'String'>
   readonly name: Prisma.FieldRef<"Medication", 'String'>
   readonly genericName: Prisma.FieldRef<"Medication", 'String'>
-  readonly form: Prisma.FieldRef<"Medication", 'String'>
+  readonly form: Prisma.FieldRef<"Medication", 'MedicationForm'>
   readonly strength: Prisma.FieldRef<"Medication", 'String'>
   readonly unit: Prisma.FieldRef<"Medication", 'String'>
   readonly controlledSubstance: Prisma.FieldRef<"Medication", 'Boolean'>
@@ -1837,6 +1977,30 @@ export type Medication$dispenseItemsArgs<ExtArgs extends runtime.Types.Extension
   take?: number
   skip?: number
   distinct?: Prisma.DispenseItemScalarFieldEnum | Prisma.DispenseItemScalarFieldEnum[]
+}
+
+/**
+ * Medication.inventoryItems
+ */
+export type Medication$inventoryItemsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the InventoryItem
+   */
+  select?: Prisma.InventoryItemSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the InventoryItem
+   */
+  omit?: Prisma.InventoryItemOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.InventoryItemInclude<ExtArgs> | null
+  where?: Prisma.InventoryItemWhereInput
+  orderBy?: Prisma.InventoryItemOrderByWithRelationInput | Prisma.InventoryItemOrderByWithRelationInput[]
+  cursor?: Prisma.InventoryItemWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.InventoryItemScalarFieldEnum | Prisma.InventoryItemScalarFieldEnum[]
 }
 
 /**

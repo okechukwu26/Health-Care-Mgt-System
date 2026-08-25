@@ -27,10 +27,14 @@ model InventoryItem {
 
   stockMovements StockMovement[]
   dispenseItems  DispenseItem[]
+    medicationId String?
+  medication   Medication? @relation(fields: [medicationId], references: [id])
 
   createdAt DateTime  @default(now())
   updatedAt DateTime  @updatedAt
   deletedAt DateTime?
+
+  @@index([tenantId, medicationId])
 
   @@unique([tenantId, code])
   @@index([tenantId, type])

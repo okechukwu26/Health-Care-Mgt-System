@@ -2,21 +2,18 @@ import z from "zod";
 import { LocationStatus, LocationType } from "../../generated/prisma/enums";
 
 export const createLocationSchema = z.object({
-  tenantId: z.string({ error: "is required" }).min(1, "cannot be empty"),
-
-  membershipId: z.string({ error: "is required" }).min(1, "cannot be empty"),
-
-  code: z.string({ error: "is required" }).min(1, "cannot be empty").trim(),
-
   parentLocationId: z
     .string({ error: "is required" })
-    .min(1, "cannot be empty"),
+    .min(1, "cannot be empty")
+    .optional(),
 
   name: z.string({ error: "is required" }).min(1, "cannot be empty").trim(),
 
-  status: z.enum(LocationStatus, {
-    error: "is required or invalid",
-  }),
+  status: z
+    .enum(LocationStatus, {
+      error: "is required or invalid",
+    })
+    .optional(),
 
   type: z.enum(LocationType, {
     error: "is required or invalid",

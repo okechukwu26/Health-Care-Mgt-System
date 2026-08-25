@@ -1,1 +1,0 @@
-{"version":3,"file":"PaymentRequiredError.d.ts","sourceRoot":"","sources":["../../src/errors/PaymentRequiredError.ts"],"names":[],"mappings":"AAAA,OAAO,EAAE,SAAS,EAAE,MAAM,aAAa,CAAC;AAExC,qBAAa,oBAAqB,SAAQ,SAAS;IACjD,YAAY,OAAO,SAAqB,EAEvC;CACF"}

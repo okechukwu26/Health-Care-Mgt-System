@@ -1,1 +1,0 @@
-{"version":3,"file":"domainError.d.ts","sourceRoot":"","sources":["../../../src/shared/kernel/domainError.ts"],"names":[],"mappings":"AAAA;;;;GAIG;AACH,8BAAsB,WAAY,SAAQ,KAAK;IAC7C,QAAQ,CAAC,QAAQ,CAAC,UAAU,EAAE,MAAM,CAAC;IACrC,QAAQ,CAAC,QAAQ,CAAC,IAAI,EAAE,MAAM,CAAC;IAE/B,YAAY,OAAO,EAAE,MAAM,EAG1B;CACF"}

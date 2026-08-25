@@ -1,8 +1,16 @@
-/// Tenant-scoped formulary (hospitals commonly manage their own approved
-/// drug list and pricing) rather than a single global catalog. If you
-/// later want a shared base catalog that tenants customize from, add a
-/// separate global GlobalMedicationCatalog and seed Medication from it —
-/// don't try to retrofit that distinction into this table later.
+enum MedicationForm {
+  TABLET
+  CAPSULE
+  SYRUP
+  INJECTION
+  CREAM
+  OINTMENT
+  DROPS
+  INHALER
+  SUPPOSITORY
+  PATCH
+  OTHER
+}
 model Medication {
   id       String @id @default(uuid())
   tenantId String
@@ -11,7 +19,7 @@ model Medication {
   code                String
   name                String
   genericName         String?
-  form                String? // TABLET, SYRUP, INJECTION, etc.
+  form                MedicationForm? // TABLET, SYRUP, INJECTION, etc.
   strength            String? // e.g. "500mg"
   unit                String?
   controlledSubstance Boolean @default(false)
@@ -27,6 +35,7 @@ model Medication {
 
   prescriptionItems PrescriptionItem[]
   dispenseItems     DispenseItem[]
+    inventoryItems InventoryItem[]
 
   createdAt DateTime  @default(now())
   updatedAt DateTime  @updatedAt

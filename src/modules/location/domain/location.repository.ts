@@ -24,4 +24,5 @@ export interface LocationRepository {
   find(locationId: string, tenantId: string): Promise<locationEntity | null>;
   save(location: locationEntity): Promise<locationEntity>;
   update(id: string, data: LocationUpdateInput): Promise<void>;
+  findByCode(code: string, tenantId: string): Promise<locationEntity | null>;
 }

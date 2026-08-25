@@ -246,11 +246,7 @@ export type DispenseRecord = Prisma.DispenseRecordModel
 export type DispenseItem = Prisma.DispenseItemModel
 /**
  * Model Medication
- * Tenant-scoped formulary (hospitals commonly manage their own approved
- * drug list and pricing) rather than a single global catalog. If you
- * later want a shared base catalog that tenants customize from, add a
- * separate global GlobalMedicationCatalog and seed Medication from it —
- * don't try to retrofit that distinction into this table later.
+ * 
  */
 export type Medication = Prisma.MedicationModel
 /**

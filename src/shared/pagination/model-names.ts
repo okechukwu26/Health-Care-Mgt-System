@@ -18,7 +18,9 @@ export type ModelName =
   | "encounter"
   | "vitalSign"
   | "diagnoses"
-  | "tenantSubscriptionEvent";
+  | "tenantSubscriptionEvent"
+  | "prescription"
+  | "medication";
 
 export type IncludeArgs =
   | Prisma.TenantInclude
@@ -38,7 +40,9 @@ export type IncludeArgs =
   | Prisma.EncounterInclude
   | Prisma.VitalSignInclude
   | Prisma.DiagnosesInclude
-  | Prisma.TenantSubscriptionEventInclude;
+  | Prisma.TenantSubscriptionEventInclude
+  | Prisma.PrescriptionInclude
+  | Prisma.MedicationInclude;
 export type SelectArgs =
   | Prisma.TenantSelect
   | Prisma.MembershipSelect
@@ -57,7 +61,9 @@ export type SelectArgs =
   | Prisma.EncounterSelect
   | Prisma.VitalSignSelect
   | Prisma.DiagnosesSelect
-  | Prisma.TenantSubscriptionEventSelect;
+  | Prisma.TenantSubscriptionEventSelect
+  | Prisma.PrescriptionSelect
+  | Prisma.MedicationSelect;
 export type WhereInputArgs =
   | Prisma.TenantWhereInput
   | Prisma.MembershipWhereInput
@@ -76,4 +82,6 @@ export type WhereInputArgs =
   | Prisma.EncounterWhereInput
   | Prisma.VitalSignWhereInput
   | Prisma.DiagnosesWhereInput
-  | Prisma.TenantSubscriptionEventWhereInput;
+  | Prisma.TenantSubscriptionEventWhereInput
+  | Prisma.PrescriptionWhereInput
+  | Prisma.MedicationWhereInput;

@@ -135,10 +135,14 @@ export async function authenticate(
       );
     }
 
-    if (subscription.status === SubscriptionStatus.DEACTIVATED) {
+    if (
+      !isSubscriptionInitializationRoute &&
+      subscription.status === SubscriptionStatus.DEACTIVATED
+    ) {
       throw new ForbiddenError("your tenant subscription has been deactivated");
     }
     if (
+      !isSubscriptionInitializationRoute &&
       subscription.status === SubscriptionStatus.PAST_DUE &&
       subscription.gracePeriodEndsAt &&
       subscription.gracePeriodEndsAt <= new Date()

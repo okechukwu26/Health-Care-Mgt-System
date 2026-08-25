@@ -4730,6 +4730,7 @@ export const InventoryItemScalarFieldEnum = {
   currentStock: 'currentStock',
   unitCost: 'unitCost',
   isActive: 'isActive',
+  medicationId: 'medicationId',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt',
   deletedAt: 'deletedAt'
@@ -5613,8 +5614,7 @@ export const PrescriptionOrderByRelevanceFieldEnum = {
   tenantId: 'tenantId',
   encounterId: 'encounterId',
   prescribedById: 'prescribedById',
-  notes: 'notes',
-  status: 'status'
+  notes: 'notes'
 } as const
 
 export type PrescriptionOrderByRelevanceFieldEnum = (typeof PrescriptionOrderByRelevanceFieldEnum)[keyof typeof PrescriptionOrderByRelevanceFieldEnum]
@@ -5703,7 +5703,8 @@ export const InventoryItemOrderByRelevanceFieldEnum = {
   code: 'code',
   name: 'name',
   description: 'description',
-  unitOfMeasure: 'unitOfMeasure'
+  unitOfMeasure: 'unitOfMeasure',
+  medicationId: 'medicationId'
 } as const
 
 export type InventoryItemOrderByRelevanceFieldEnum = (typeof InventoryItemOrderByRelevanceFieldEnum)[keyof typeof InventoryItemOrderByRelevanceFieldEnum]
@@ -5954,7 +5955,6 @@ export const MedicationOrderByRelevanceFieldEnum = {
   code: 'code',
   name: 'name',
   genericName: 'genericName',
-  form: 'form',
   strength: 'strength',
   unit: 'unit'
 } as const
@@ -6294,6 +6294,13 @@ export type EnumEncounterStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$
 
 
 /**
+ * Reference to a field of type 'PrescriptionStatus'
+ */
+export type EnumPrescriptionStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'PrescriptionStatus'>
+    
+
+
+/**
  * Reference to a field of type 'Decimal'
  */
 export type DecimalFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Decimal'>
@@ -6409,6 +6416,13 @@ export type EnumPatientStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$Pr
  * Reference to a field of type 'DispenseStatus'
  */
 export type EnumDispenseStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'DispenseStatus'>
+    
+
+
+/**
+ * Reference to a field of type 'MedicationForm'
+ */
+export type EnumMedicationFormFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'MedicationForm'>
     
 
 

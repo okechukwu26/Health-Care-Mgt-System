@@ -1,1 +1,0 @@
-{"version":3,"file":"appointment.errors.d.ts","sourceRoot":"","sources":["../../../../src/modules/appointment/domain/appointment.errors.ts"],"names":[],"mappings":"AAAA,qBAAa,wBAAyB,SAAQ,KAAK;IACjD,cAGC;CACF;AAED,qBAAa,0BAA2B,SAAQ,KAAK;IACnD,cAGC;CACF;AAED,qBAAa,uCAAwC,SAAQ,KAAK;IAChE,YAAY,IAAI,EAAE,MAAM,EAAE,EAAE,EAAE,MAAM,EAGnC;CACF;AAED,qBAAa,mCAAoC,SAAQ,KAAK;IAC5D,cAGC;CACF"}

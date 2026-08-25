@@ -1,1 +1,0 @@
-{"version":3,"file":"getAllergies.usecase.d.ts","sourceRoot":"","sources":["../../../../src/modules/patient/application/getAllergies.usecase.ts"],"names":[],"mappings":"AAAA,OAAO,EAAE,iBAAiB,EAAE,MAAM,8BAA8B,CAAC;AAEjE,qBAAa,mBAAmB;IAClB,OAAO,CAAC,WAAW;IAA/B,YAAoB,WAAW,EAAE,iBAAiB,EAAI;IAEhD,mBAAmB,CAAC,SAAS,EAAE,MAAM,EAAE,QAAQ,EAAE,MAAM,yDAE5D;CACF"}

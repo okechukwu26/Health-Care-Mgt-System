@@ -30,7 +30,7 @@ export type PrescriptionMinAggregateOutputType = {
   encounterId: string | null
   prescribedById: string | null
   notes: string | null
-  status: string | null
+  status: $Enums.PrescriptionStatus | null
   createdAt: Date | null
   updatedAt: Date | null
   deletedAt: Date | null
@@ -42,7 +42,7 @@ export type PrescriptionMaxAggregateOutputType = {
   encounterId: string | null
   prescribedById: string | null
   notes: string | null
-  status: string | null
+  status: $Enums.PrescriptionStatus | null
   createdAt: Date | null
   updatedAt: Date | null
   deletedAt: Date | null
@@ -177,7 +177,7 @@ export type PrescriptionGroupByOutputType = {
   encounterId: string
   prescribedById: string | null
   notes: string | null
-  status: string
+  status: $Enums.PrescriptionStatus
   createdAt: Date
   updatedAt: Date
   deletedAt: Date | null
@@ -210,7 +210,7 @@ export type PrescriptionWhereInput = {
   encounterId?: Prisma.StringFilter<"Prescription"> | string
   prescribedById?: Prisma.StringNullableFilter<"Prescription"> | string | null
   notes?: Prisma.StringNullableFilter<"Prescription"> | string | null
-  status?: Prisma.StringFilter<"Prescription"> | string
+  status?: Prisma.EnumPrescriptionStatusFilter<"Prescription"> | $Enums.PrescriptionStatus
   createdAt?: Prisma.DateTimeFilter<"Prescription"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Prescription"> | Date | string
   deletedAt?: Prisma.DateTimeNullableFilter<"Prescription"> | Date | string | null
@@ -248,7 +248,7 @@ export type PrescriptionWhereUniqueInput = Prisma.AtLeast<{
   encounterId?: Prisma.StringFilter<"Prescription"> | string
   prescribedById?: Prisma.StringNullableFilter<"Prescription"> | string | null
   notes?: Prisma.StringNullableFilter<"Prescription"> | string | null
-  status?: Prisma.StringFilter<"Prescription"> | string
+  status?: Prisma.EnumPrescriptionStatusFilter<"Prescription"> | $Enums.PrescriptionStatus
   createdAt?: Prisma.DateTimeFilter<"Prescription"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Prescription"> | Date | string
   deletedAt?: Prisma.DateTimeNullableFilter<"Prescription"> | Date | string | null
@@ -283,7 +283,7 @@ export type PrescriptionScalarWhereWithAggregatesInput = {
   encounterId?: Prisma.StringWithAggregatesFilter<"Prescription"> | string
   prescribedById?: Prisma.StringNullableWithAggregatesFilter<"Prescription"> | string | null
   notes?: Prisma.StringNullableWithAggregatesFilter<"Prescription"> | string | null
-  status?: Prisma.StringWithAggregatesFilter<"Prescription"> | string
+  status?: Prisma.EnumPrescriptionStatusWithAggregatesFilter<"Prescription"> | $Enums.PrescriptionStatus
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"Prescription"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"Prescription"> | Date | string
   deletedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"Prescription"> | Date | string | null
@@ -292,7 +292,7 @@ export type PrescriptionScalarWhereWithAggregatesInput = {
 export type PrescriptionCreateInput = {
   id?: string
   notes?: string | null
-  status?: string
+  status?: $Enums.PrescriptionStatus
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
@@ -309,7 +309,7 @@ export type PrescriptionUncheckedCreateInput = {
   encounterId: string
   prescribedById?: string | null
   notes?: string | null
-  status?: string
+  status?: $Enums.PrescriptionStatus
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
@@ -320,7 +320,7 @@ export type PrescriptionUncheckedCreateInput = {
 export type PrescriptionUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  status?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumPrescriptionStatusFieldUpdateOperationsInput | $Enums.PrescriptionStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -337,7 +337,7 @@ export type PrescriptionUncheckedUpdateInput = {
   encounterId?: Prisma.StringFieldUpdateOperationsInput | string
   prescribedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  status?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumPrescriptionStatusFieldUpdateOperationsInput | $Enums.PrescriptionStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -351,7 +351,7 @@ export type PrescriptionCreateManyInput = {
   encounterId: string
   prescribedById?: string | null
   notes?: string | null
-  status?: string
+  status?: $Enums.PrescriptionStatus
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
@@ -360,7 +360,7 @@ export type PrescriptionCreateManyInput = {
 export type PrescriptionUpdateManyMutationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  status?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumPrescriptionStatusFieldUpdateOperationsInput | $Enums.PrescriptionStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -372,7 +372,7 @@ export type PrescriptionUncheckedUpdateManyInput = {
   encounterId?: Prisma.StringFieldUpdateOperationsInput | string
   prescribedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  status?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumPrescriptionStatusFieldUpdateOperationsInput | $Enums.PrescriptionStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -519,6 +519,10 @@ export type PrescriptionUncheckedUpdateManyWithoutEncounterNestedInput = {
   deleteMany?: Prisma.PrescriptionScalarWhereInput | Prisma.PrescriptionScalarWhereInput[]
 }
 
+export type EnumPrescriptionStatusFieldUpdateOperationsInput = {
+  set?: $Enums.PrescriptionStatus
+}
+
 export type PrescriptionCreateNestedOneWithoutItemsInput = {
   create?: Prisma.XOR<Prisma.PrescriptionCreateWithoutItemsInput, Prisma.PrescriptionUncheckedCreateWithoutItemsInput>
   connectOrCreate?: Prisma.PrescriptionCreateOrConnectWithoutItemsInput
@@ -592,7 +596,7 @@ export type PrescriptionUncheckedUpdateManyWithoutTenantNestedInput = {
 export type PrescriptionCreateWithoutPrescribedByInput = {
   id?: string
   notes?: string | null
-  status?: string
+  status?: $Enums.PrescriptionStatus
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
@@ -607,7 +611,7 @@ export type PrescriptionUncheckedCreateWithoutPrescribedByInput = {
   tenantId: string
   encounterId: string
   notes?: string | null
-  status?: string
+  status?: $Enums.PrescriptionStatus
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
@@ -650,7 +654,7 @@ export type PrescriptionScalarWhereInput = {
   encounterId?: Prisma.StringFilter<"Prescription"> | string
   prescribedById?: Prisma.StringNullableFilter<"Prescription"> | string | null
   notes?: Prisma.StringNullableFilter<"Prescription"> | string | null
-  status?: Prisma.StringFilter<"Prescription"> | string
+  status?: Prisma.EnumPrescriptionStatusFilter<"Prescription"> | $Enums.PrescriptionStatus
   createdAt?: Prisma.DateTimeFilter<"Prescription"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Prescription"> | Date | string
   deletedAt?: Prisma.DateTimeNullableFilter<"Prescription"> | Date | string | null
@@ -659,7 +663,7 @@ export type PrescriptionScalarWhereInput = {
 export type PrescriptionCreateWithoutEncounterInput = {
   id?: string
   notes?: string | null
-  status?: string
+  status?: $Enums.PrescriptionStatus
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
@@ -674,7 +678,7 @@ export type PrescriptionUncheckedCreateWithoutEncounterInput = {
   tenantId: string
   prescribedById?: string | null
   notes?: string | null
-  status?: string
+  status?: $Enums.PrescriptionStatus
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
@@ -711,7 +715,7 @@ export type PrescriptionUpdateManyWithWhereWithoutEncounterInput = {
 export type PrescriptionCreateWithoutItemsInput = {
   id?: string
   notes?: string | null
-  status?: string
+  status?: $Enums.PrescriptionStatus
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
@@ -727,7 +731,7 @@ export type PrescriptionUncheckedCreateWithoutItemsInput = {
   encounterId: string
   prescribedById?: string | null
   notes?: string | null
-  status?: string
+  status?: $Enums.PrescriptionStatus
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
@@ -753,7 +757,7 @@ export type PrescriptionUpdateToOneWithWhereWithoutItemsInput = {
 export type PrescriptionUpdateWithoutItemsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  status?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumPrescriptionStatusFieldUpdateOperationsInput | $Enums.PrescriptionStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -769,7 +773,7 @@ export type PrescriptionUncheckedUpdateWithoutItemsInput = {
   encounterId?: Prisma.StringFieldUpdateOperationsInput | string
   prescribedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  status?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumPrescriptionStatusFieldUpdateOperationsInput | $Enums.PrescriptionStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -779,7 +783,7 @@ export type PrescriptionUncheckedUpdateWithoutItemsInput = {
 export type PrescriptionCreateWithoutDispenseRecordsInput = {
   id?: string
   notes?: string | null
-  status?: string
+  status?: $Enums.PrescriptionStatus
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
@@ -795,7 +799,7 @@ export type PrescriptionUncheckedCreateWithoutDispenseRecordsInput = {
   encounterId: string
   prescribedById?: string | null
   notes?: string | null
-  status?: string
+  status?: $Enums.PrescriptionStatus
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
@@ -821,7 +825,7 @@ export type PrescriptionUpdateToOneWithWhereWithoutDispenseRecordsInput = {
 export type PrescriptionUpdateWithoutDispenseRecordsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  status?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumPrescriptionStatusFieldUpdateOperationsInput | $Enums.PrescriptionStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -837,7 +841,7 @@ export type PrescriptionUncheckedUpdateWithoutDispenseRecordsInput = {
   encounterId?: Prisma.StringFieldUpdateOperationsInput | string
   prescribedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  status?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumPrescriptionStatusFieldUpdateOperationsInput | $Enums.PrescriptionStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -847,7 +851,7 @@ export type PrescriptionUncheckedUpdateWithoutDispenseRecordsInput = {
 export type PrescriptionCreateWithoutTenantInput = {
   id?: string
   notes?: string | null
-  status?: string
+  status?: $Enums.PrescriptionStatus
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
@@ -862,7 +866,7 @@ export type PrescriptionUncheckedCreateWithoutTenantInput = {
   encounterId: string
   prescribedById?: string | null
   notes?: string | null
-  status?: string
+  status?: $Enums.PrescriptionStatus
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
@@ -901,7 +905,7 @@ export type PrescriptionCreateManyPrescribedByInput = {
   tenantId: string
   encounterId: string
   notes?: string | null
-  status?: string
+  status?: $Enums.PrescriptionStatus
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
@@ -910,7 +914,7 @@ export type PrescriptionCreateManyPrescribedByInput = {
 export type PrescriptionUpdateWithoutPrescribedByInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  status?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumPrescriptionStatusFieldUpdateOperationsInput | $Enums.PrescriptionStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -925,7 +929,7 @@ export type PrescriptionUncheckedUpdateWithoutPrescribedByInput = {
   tenantId?: Prisma.StringFieldUpdateOperationsInput | string
   encounterId?: Prisma.StringFieldUpdateOperationsInput | string
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  status?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumPrescriptionStatusFieldUpdateOperationsInput | $Enums.PrescriptionStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -938,7 +942,7 @@ export type PrescriptionUncheckedUpdateManyWithoutPrescribedByInput = {
   tenantId?: Prisma.StringFieldUpdateOperationsInput | string
   encounterId?: Prisma.StringFieldUpdateOperationsInput | string
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  status?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumPrescriptionStatusFieldUpdateOperationsInput | $Enums.PrescriptionStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -949,7 +953,7 @@ export type PrescriptionCreateManyEncounterInput = {
   tenantId: string
   prescribedById?: string | null
   notes?: string | null
-  status?: string
+  status?: $Enums.PrescriptionStatus
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
@@ -958,7 +962,7 @@ export type PrescriptionCreateManyEncounterInput = {
 export type PrescriptionUpdateWithoutEncounterInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  status?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumPrescriptionStatusFieldUpdateOperationsInput | $Enums.PrescriptionStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -973,7 +977,7 @@ export type PrescriptionUncheckedUpdateWithoutEncounterInput = {
   tenantId?: Prisma.StringFieldUpdateOperationsInput | string
   prescribedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  status?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumPrescriptionStatusFieldUpdateOperationsInput | $Enums.PrescriptionStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -986,7 +990,7 @@ export type PrescriptionUncheckedUpdateManyWithoutEncounterInput = {
   tenantId?: Prisma.StringFieldUpdateOperationsInput | string
   prescribedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  status?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumPrescriptionStatusFieldUpdateOperationsInput | $Enums.PrescriptionStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -997,7 +1001,7 @@ export type PrescriptionCreateManyTenantInput = {
   encounterId: string
   prescribedById?: string | null
   notes?: string | null
-  status?: string
+  status?: $Enums.PrescriptionStatus
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
@@ -1006,7 +1010,7 @@ export type PrescriptionCreateManyTenantInput = {
 export type PrescriptionUpdateWithoutTenantInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  status?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumPrescriptionStatusFieldUpdateOperationsInput | $Enums.PrescriptionStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1021,7 +1025,7 @@ export type PrescriptionUncheckedUpdateWithoutTenantInput = {
   encounterId?: Prisma.StringFieldUpdateOperationsInput | string
   prescribedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  status?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumPrescriptionStatusFieldUpdateOperationsInput | $Enums.PrescriptionStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1034,7 +1038,7 @@ export type PrescriptionUncheckedUpdateManyWithoutTenantInput = {
   encounterId?: Prisma.StringFieldUpdateOperationsInput | string
   prescribedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  status?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumPrescriptionStatusFieldUpdateOperationsInput | $Enums.PrescriptionStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1137,7 +1141,7 @@ export type $PrescriptionPayload<ExtArgs extends runtime.Types.Extensions.Intern
     encounterId: string
     prescribedById: string | null
     notes: string | null
-    status: string
+    status: $Enums.PrescriptionStatus
     createdAt: Date
     updatedAt: Date
     deletedAt: Date | null
@@ -1520,7 +1524,7 @@ export interface PrescriptionFieldRefs {
   readonly encounterId: Prisma.FieldRef<"Prescription", 'String'>
   readonly prescribedById: Prisma.FieldRef<"Prescription", 'String'>
   readonly notes: Prisma.FieldRef<"Prescription", 'String'>
-  readonly status: Prisma.FieldRef<"Prescription", 'String'>
+  readonly status: Prisma.FieldRef<"Prescription", 'PrescriptionStatus'>
   readonly createdAt: Prisma.FieldRef<"Prescription", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"Prescription", 'DateTime'>
   readonly deletedAt: Prisma.FieldRef<"Prescription", 'DateTime'>
