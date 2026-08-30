@@ -45,7 +45,7 @@ model Patient {
   nationality String?
   language    String?
   religion    String?
-
+  patientImage  String?
   emergencyContacts        EmergencyContact[]
   insurancePolicies        InsurancePolicy[]
   allergies                Allergy[]
@@ -60,7 +60,7 @@ model Patient {
   registeredByMembership   Membership?        @relation("PatientRegisteredBy", fields: [registeredByMembershipId], references: [id], onDelete: SetNull)
   primaryLocationId        String?
   primaryLocation          Location?          @relation(fields: [primaryLocationId], references: [id], onDelete: SetNull)
-
+   patientAccount PatientAccount?
   createdAt DateTime  @default(now())
   updatedAt DateTime  @updatedAt
   deletedAt DateTime?
@@ -69,4 +69,61 @@ model Patient {
   @@index([tenantId, lastName, firstName])
   @@index([tenantId, phone])
   @@index([tenantId, dateOfBirth])
+}
+
+enum PatientAccountStatus {
+  PENDING
+  ACTIVE
+  LOCKED
+  SUSPENDED
+  DISABLED
+}
+
+model PatientAccount {
+  id        String  @id @default(uuid())
+  patientId String  @unique
+  tenantId  String
+  hasChangePassword    Boolean @default(false)
+  patient Patient @relation( fields: [patientId],references: [id],onDelete: Cascade)
+
+  tenant Tenant @relation(fields: [tenantId],references: [id], onDelete: Cascade )
+
+  email         String?
+  passwordHash  String?
+  status        PatientAccountStatus @default(PENDING)
+
+  emailVerifiedAt DateTime?
+  lastLoginAt     DateTime?
+  failedLoginAttempts Int @default(0)
+  lockedUntil     DateTime?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  deletedAt DateTime?
+
+  sessions PatientSession[]
+
+  @@unique([tenantId, email])
+  @@index([tenantId, status])
+}
+
+model PatientSession {
+  id               String @id @default(uuid())
+  jti              String @unique
+  patientAccountId String
+
+  patientAccount PatientAccount @relation(fields: [patientAccountId], references: [id], onDelete: Cascade)
+
+  currentTokenHash String                @unique @db.VarChar(64)
+  userAgent        String?
+  ipAddress        String?
+  revokedAt        DateTime?
+  revokedReason    SessionRevokedReason?
+
+  createdAt  DateTime @default(now())
+  lastUsedAt DateTime @default(now())
+  expiresAt  DateTime
+
+  @@index([patientAccountId, revokedAt])
+  @@index([expiresAt])
 }

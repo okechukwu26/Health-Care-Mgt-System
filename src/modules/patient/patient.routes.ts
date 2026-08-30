@@ -214,7 +214,7 @@ const changePatientStatus = new ChangePatientStatusUsecase(patientRepo);
  */
 router.post(
   "/",
-  validatePermission(PermissionCode.PatientWrite),
+  validatePermission(PermissionCode.PatientRegister),
   validate({ body: registerPatientSchema }),
   async (req: Request, res: Response, next: NextFunction) => {
     try {
@@ -649,7 +649,7 @@ router.get(
  */
 router.patch(
   "/:id",
-  validatePermission(PermissionCode.PatientWrite),
+
   validate({ body: updatePatientSchema }),
   async (req: Request, res: Response, next: NextFunction) => {
     try {
@@ -718,7 +718,7 @@ router.patch(
  */
 router.patch(
   "/:id/mark-active",
-  validatePermission(PermissionCode.PatientWrite),
+  validatePermission(PermissionCode.PatientPortalReactivate),
   async (req: Request, res: Response, next: NextFunction) => {
     try {
       const { id } = req.params as { id: string };
@@ -787,7 +787,7 @@ router.patch(
  */
 router.patch(
   "/:id/mark-inactive",
-  validatePermission(PermissionCode.PatientWrite),
+  validatePermission(PermissionCode.PatientDeactivate),
   async (req: Request, res: Response, next: NextFunction) => {
     try {
       const { id } = req.params as { id: string };

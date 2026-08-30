@@ -43,7 +43,13 @@ const SLUG_PATTERN = /^[a-z0-9]+(-[a-z0-9]+)*$/;
 export class Tenant {
   private constructor(private props: TenantProps) {}
 
-  static create(input: { name: string; slug: string }): Tenant {
+  static create(input: {
+    name: string;
+    slug: string;
+    defaultCurrency?: Currency;
+    defaultTimezone?: string;
+    defaultLocale?: string;
+  }): Tenant {
     if (!input.name.trim()) {
       throw new InvalidTenantDataError("name is required");
     }
@@ -59,9 +65,9 @@ export class Tenant {
       name: input.name,
       slug: input.slug,
       status: "PENDING",
-      defaultCurrency: "USD",
-      defaultTimezone: "UTC",
-      defaultLocale: "en",
+      defaultCurrency: input.defaultCurrency || "USD",
+      defaultTimezone: input.defaultTimezone || "UTC",
+      defaultLocale: input.defaultLocale || "en",
       createdAt: now,
       updatedAt: now,
       legalName: "",

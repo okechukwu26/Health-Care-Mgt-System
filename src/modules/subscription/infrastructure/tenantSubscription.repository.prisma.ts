@@ -1,3 +1,4 @@
+import { SubscriptionPlan } from "../../../generated/prisma/client";
 import { db } from "../../../shared/kernel/prisma";
 
 import {
@@ -92,6 +93,21 @@ export class PrismaTenantSubscriptionRepository implements TenantSubscriptionRep
       },
     });
     return rows.map((row) => this.toDomain(row));
+  }
+  async findAllSubscription(): Promise<SubscriptionPlan[]> {
+    const rows = await db().subscriptionPlan.findMany({
+      where: { isActive: true },
+      include: {
+        prices: {
+          where: { isActive: true },
+        },
+        limits: true,
+        features: true,
+      },
+      orderBy: { sortOrder: "asc" },
+    });
+    return rows
+
   }
 
   private toDomain(row: any): TenantSubscription {

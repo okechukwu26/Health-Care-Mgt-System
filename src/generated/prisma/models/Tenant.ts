@@ -270,6 +270,7 @@ export type TenantWhereInput = {
   createdAt?: Prisma.DateTimeFilter<"Tenant"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Tenant"> | Date | string
   deletedAt?: Prisma.DateTimeNullableFilter<"Tenant"> | Date | string | null
+  patientAccount?: Prisma.PatientAccountListRelationFilter
   queueSequence?: Prisma.QueueSequenceListRelationFilter
   currentSubscription?: Prisma.XOR<Prisma.TenantSubscriptionNullableScalarRelationFilter, Prisma.TenantSubscriptionWhereInput> | null
   subscriptions?: Prisma.TenantSubscriptionListRelationFilter
@@ -333,6 +334,7 @@ export type TenantOrderByWithRelationInput = {
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   deletedAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  patientAccount?: Prisma.PatientAccountOrderByRelationAggregateInput
   queueSequence?: Prisma.QueueSequenceOrderByRelationAggregateInput
   currentSubscription?: Prisma.TenantSubscriptionOrderByWithRelationInput
   subscriptions?: Prisma.TenantSubscriptionOrderByRelationAggregateInput
@@ -400,6 +402,7 @@ export type TenantWhereUniqueInput = Prisma.AtLeast<{
   createdAt?: Prisma.DateTimeFilter<"Tenant"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Tenant"> | Date | string
   deletedAt?: Prisma.DateTimeNullableFilter<"Tenant"> | Date | string | null
+  patientAccount?: Prisma.PatientAccountListRelationFilter
   queueSequence?: Prisma.QueueSequenceListRelationFilter
   currentSubscription?: Prisma.XOR<Prisma.TenantSubscriptionNullableScalarRelationFilter, Prisma.TenantSubscriptionWhereInput> | null
   subscriptions?: Prisma.TenantSubscriptionListRelationFilter
@@ -506,6 +509,7 @@ export type TenantCreateInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
+  patientAccount?: Prisma.PatientAccountCreateNestedManyWithoutTenantInput
   queueSequence?: Prisma.QueueSequenceCreateNestedManyWithoutTenantInput
   currentSubscription?: Prisma.TenantSubscriptionCreateNestedOneWithoutCurrentForTenantInput
   subscriptions?: Prisma.TenantSubscriptionCreateNestedManyWithoutTenantInput
@@ -569,6 +573,7 @@ export type TenantUncheckedCreateInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
+  patientAccount?: Prisma.PatientAccountUncheckedCreateNestedManyWithoutTenantInput
   queueSequence?: Prisma.QueueSequenceUncheckedCreateNestedManyWithoutTenantInput
   subscriptions?: Prisma.TenantSubscriptionUncheckedCreateNestedManyWithoutTenantInput
   settings?: Prisma.TenantSettingUncheckedCreateNestedManyWithoutTenantInput
@@ -630,6 +635,7 @@ export type TenantUpdateInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  patientAccount?: Prisma.PatientAccountUpdateManyWithoutTenantNestedInput
   queueSequence?: Prisma.QueueSequenceUpdateManyWithoutTenantNestedInput
   currentSubscription?: Prisma.TenantSubscriptionUpdateOneWithoutCurrentForTenantNestedInput
   subscriptions?: Prisma.TenantSubscriptionUpdateManyWithoutTenantNestedInput
@@ -693,6 +699,7 @@ export type TenantUncheckedUpdateInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  patientAccount?: Prisma.PatientAccountUncheckedUpdateManyWithoutTenantNestedInput
   queueSequence?: Prisma.QueueSequenceUncheckedUpdateManyWithoutTenantNestedInput
   subscriptions?: Prisma.TenantSubscriptionUncheckedUpdateManyWithoutTenantNestedInput
   settings?: Prisma.TenantSettingUncheckedUpdateManyWithoutTenantNestedInput
@@ -1287,6 +1294,20 @@ export type TenantUpdateOneRequiredWithoutPatientsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.TenantUpdateToOneWithWhereWithoutPatientsInput, Prisma.TenantUpdateWithoutPatientsInput>, Prisma.TenantUncheckedUpdateWithoutPatientsInput>
 }
 
+export type TenantCreateNestedOneWithoutPatientAccountInput = {
+  create?: Prisma.XOR<Prisma.TenantCreateWithoutPatientAccountInput, Prisma.TenantUncheckedCreateWithoutPatientAccountInput>
+  connectOrCreate?: Prisma.TenantCreateOrConnectWithoutPatientAccountInput
+  connect?: Prisma.TenantWhereUniqueInput
+}
+
+export type TenantUpdateOneRequiredWithoutPatientAccountNestedInput = {
+  create?: Prisma.XOR<Prisma.TenantCreateWithoutPatientAccountInput, Prisma.TenantUncheckedCreateWithoutPatientAccountInput>
+  connectOrCreate?: Prisma.TenantCreateOrConnectWithoutPatientAccountInput
+  upsert?: Prisma.TenantUpsertWithoutPatientAccountInput
+  connect?: Prisma.TenantWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.TenantUpdateToOneWithWhereWithoutPatientAccountInput, Prisma.TenantUpdateWithoutPatientAccountInput>, Prisma.TenantUncheckedUpdateWithoutPatientAccountInput>
+}
+
 export type TenantCreateNestedOneWithoutDispenseRecordsInput = {
   create?: Prisma.XOR<Prisma.TenantCreateWithoutDispenseRecordsInput, Prisma.TenantUncheckedCreateWithoutDispenseRecordsInput>
   connectOrCreate?: Prisma.TenantCreateOrConnectWithoutDispenseRecordsInput
@@ -1521,6 +1542,7 @@ export type TenantCreateWithoutMembershipsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
+  patientAccount?: Prisma.PatientAccountCreateNestedManyWithoutTenantInput
   queueSequence?: Prisma.QueueSequenceCreateNestedManyWithoutTenantInput
   currentSubscription?: Prisma.TenantSubscriptionCreateNestedOneWithoutCurrentForTenantInput
   subscriptions?: Prisma.TenantSubscriptionCreateNestedManyWithoutTenantInput
@@ -1583,6 +1605,7 @@ export type TenantUncheckedCreateWithoutMembershipsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
+  patientAccount?: Prisma.PatientAccountUncheckedCreateNestedManyWithoutTenantInput
   queueSequence?: Prisma.QueueSequenceUncheckedCreateNestedManyWithoutTenantInput
   subscriptions?: Prisma.TenantSubscriptionUncheckedCreateNestedManyWithoutTenantInput
   settings?: Prisma.TenantSettingUncheckedCreateNestedManyWithoutTenantInput
@@ -1659,6 +1682,7 @@ export type TenantUpdateWithoutMembershipsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  patientAccount?: Prisma.PatientAccountUpdateManyWithoutTenantNestedInput
   queueSequence?: Prisma.QueueSequenceUpdateManyWithoutTenantNestedInput
   currentSubscription?: Prisma.TenantSubscriptionUpdateOneWithoutCurrentForTenantNestedInput
   subscriptions?: Prisma.TenantSubscriptionUpdateManyWithoutTenantNestedInput
@@ -1721,6 +1745,7 @@ export type TenantUncheckedUpdateWithoutMembershipsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  patientAccount?: Prisma.PatientAccountUncheckedUpdateManyWithoutTenantNestedInput
   queueSequence?: Prisma.QueueSequenceUncheckedUpdateManyWithoutTenantNestedInput
   subscriptions?: Prisma.TenantSubscriptionUncheckedUpdateManyWithoutTenantNestedInput
   settings?: Prisma.TenantSettingUncheckedUpdateManyWithoutTenantNestedInput
@@ -1781,6 +1806,7 @@ export type TenantCreateWithoutMembershipInvitesInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
+  patientAccount?: Prisma.PatientAccountCreateNestedManyWithoutTenantInput
   queueSequence?: Prisma.QueueSequenceCreateNestedManyWithoutTenantInput
   currentSubscription?: Prisma.TenantSubscriptionCreateNestedOneWithoutCurrentForTenantInput
   subscriptions?: Prisma.TenantSubscriptionCreateNestedManyWithoutTenantInput
@@ -1843,6 +1869,7 @@ export type TenantUncheckedCreateWithoutMembershipInvitesInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
+  patientAccount?: Prisma.PatientAccountUncheckedCreateNestedManyWithoutTenantInput
   queueSequence?: Prisma.QueueSequenceUncheckedCreateNestedManyWithoutTenantInput
   subscriptions?: Prisma.TenantSubscriptionUncheckedCreateNestedManyWithoutTenantInput
   settings?: Prisma.TenantSettingUncheckedCreateNestedManyWithoutTenantInput
@@ -1919,6 +1946,7 @@ export type TenantUpdateWithoutMembershipInvitesInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  patientAccount?: Prisma.PatientAccountUpdateManyWithoutTenantNestedInput
   queueSequence?: Prisma.QueueSequenceUpdateManyWithoutTenantNestedInput
   currentSubscription?: Prisma.TenantSubscriptionUpdateOneWithoutCurrentForTenantNestedInput
   subscriptions?: Prisma.TenantSubscriptionUpdateManyWithoutTenantNestedInput
@@ -1981,6 +2009,7 @@ export type TenantUncheckedUpdateWithoutMembershipInvitesInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  patientAccount?: Prisma.PatientAccountUncheckedUpdateManyWithoutTenantNestedInput
   queueSequence?: Prisma.QueueSequenceUncheckedUpdateManyWithoutTenantNestedInput
   subscriptions?: Prisma.TenantSubscriptionUncheckedUpdateManyWithoutTenantNestedInput
   settings?: Prisma.TenantSettingUncheckedUpdateManyWithoutTenantNestedInput
@@ -2041,6 +2070,7 @@ export type TenantCreateWithoutRolesInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
+  patientAccount?: Prisma.PatientAccountCreateNestedManyWithoutTenantInput
   queueSequence?: Prisma.QueueSequenceCreateNestedManyWithoutTenantInput
   currentSubscription?: Prisma.TenantSubscriptionCreateNestedOneWithoutCurrentForTenantInput
   subscriptions?: Prisma.TenantSubscriptionCreateNestedManyWithoutTenantInput
@@ -2103,6 +2133,7 @@ export type TenantUncheckedCreateWithoutRolesInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
+  patientAccount?: Prisma.PatientAccountUncheckedCreateNestedManyWithoutTenantInput
   queueSequence?: Prisma.QueueSequenceUncheckedCreateNestedManyWithoutTenantInput
   subscriptions?: Prisma.TenantSubscriptionUncheckedCreateNestedManyWithoutTenantInput
   settings?: Prisma.TenantSettingUncheckedCreateNestedManyWithoutTenantInput
@@ -2179,6 +2210,7 @@ export type TenantUpdateWithoutRolesInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  patientAccount?: Prisma.PatientAccountUpdateManyWithoutTenantNestedInput
   queueSequence?: Prisma.QueueSequenceUpdateManyWithoutTenantNestedInput
   currentSubscription?: Prisma.TenantSubscriptionUpdateOneWithoutCurrentForTenantNestedInput
   subscriptions?: Prisma.TenantSubscriptionUpdateManyWithoutTenantNestedInput
@@ -2241,6 +2273,7 @@ export type TenantUncheckedUpdateWithoutRolesInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  patientAccount?: Prisma.PatientAccountUncheckedUpdateManyWithoutTenantNestedInput
   queueSequence?: Prisma.QueueSequenceUncheckedUpdateManyWithoutTenantNestedInput
   subscriptions?: Prisma.TenantSubscriptionUncheckedUpdateManyWithoutTenantNestedInput
   settings?: Prisma.TenantSettingUncheckedUpdateManyWithoutTenantNestedInput
@@ -2301,6 +2334,7 @@ export type TenantCreateWithoutAdmissionsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
+  patientAccount?: Prisma.PatientAccountCreateNestedManyWithoutTenantInput
   queueSequence?: Prisma.QueueSequenceCreateNestedManyWithoutTenantInput
   currentSubscription?: Prisma.TenantSubscriptionCreateNestedOneWithoutCurrentForTenantInput
   subscriptions?: Prisma.TenantSubscriptionCreateNestedManyWithoutTenantInput
@@ -2363,6 +2397,7 @@ export type TenantUncheckedCreateWithoutAdmissionsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
+  patientAccount?: Prisma.PatientAccountUncheckedCreateNestedManyWithoutTenantInput
   queueSequence?: Prisma.QueueSequenceUncheckedCreateNestedManyWithoutTenantInput
   subscriptions?: Prisma.TenantSubscriptionUncheckedCreateNestedManyWithoutTenantInput
   settings?: Prisma.TenantSettingUncheckedCreateNestedManyWithoutTenantInput
@@ -2439,6 +2474,7 @@ export type TenantUpdateWithoutAdmissionsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  patientAccount?: Prisma.PatientAccountUpdateManyWithoutTenantNestedInput
   queueSequence?: Prisma.QueueSequenceUpdateManyWithoutTenantNestedInput
   currentSubscription?: Prisma.TenantSubscriptionUpdateOneWithoutCurrentForTenantNestedInput
   subscriptions?: Prisma.TenantSubscriptionUpdateManyWithoutTenantNestedInput
@@ -2501,6 +2537,7 @@ export type TenantUncheckedUpdateWithoutAdmissionsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  patientAccount?: Prisma.PatientAccountUncheckedUpdateManyWithoutTenantNestedInput
   queueSequence?: Prisma.QueueSequenceUncheckedUpdateManyWithoutTenantNestedInput
   subscriptions?: Prisma.TenantSubscriptionUncheckedUpdateManyWithoutTenantNestedInput
   settings?: Prisma.TenantSettingUncheckedUpdateManyWithoutTenantNestedInput
@@ -2561,6 +2598,7 @@ export type TenantCreateWithoutAppointmentsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
+  patientAccount?: Prisma.PatientAccountCreateNestedManyWithoutTenantInput
   queueSequence?: Prisma.QueueSequenceCreateNestedManyWithoutTenantInput
   currentSubscription?: Prisma.TenantSubscriptionCreateNestedOneWithoutCurrentForTenantInput
   subscriptions?: Prisma.TenantSubscriptionCreateNestedManyWithoutTenantInput
@@ -2623,6 +2661,7 @@ export type TenantUncheckedCreateWithoutAppointmentsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
+  patientAccount?: Prisma.PatientAccountUncheckedCreateNestedManyWithoutTenantInput
   queueSequence?: Prisma.QueueSequenceUncheckedCreateNestedManyWithoutTenantInput
   subscriptions?: Prisma.TenantSubscriptionUncheckedCreateNestedManyWithoutTenantInput
   settings?: Prisma.TenantSettingUncheckedCreateNestedManyWithoutTenantInput
@@ -2699,6 +2738,7 @@ export type TenantUpdateWithoutAppointmentsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  patientAccount?: Prisma.PatientAccountUpdateManyWithoutTenantNestedInput
   queueSequence?: Prisma.QueueSequenceUpdateManyWithoutTenantNestedInput
   currentSubscription?: Prisma.TenantSubscriptionUpdateOneWithoutCurrentForTenantNestedInput
   subscriptions?: Prisma.TenantSubscriptionUpdateManyWithoutTenantNestedInput
@@ -2761,6 +2801,7 @@ export type TenantUncheckedUpdateWithoutAppointmentsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  patientAccount?: Prisma.PatientAccountUncheckedUpdateManyWithoutTenantNestedInput
   queueSequence?: Prisma.QueueSequenceUncheckedUpdateManyWithoutTenantNestedInput
   subscriptions?: Prisma.TenantSubscriptionUncheckedUpdateManyWithoutTenantNestedInput
   settings?: Prisma.TenantSettingUncheckedUpdateManyWithoutTenantNestedInput
@@ -2821,6 +2862,7 @@ export type TenantCreateWithoutDiagnosesInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
+  patientAccount?: Prisma.PatientAccountCreateNestedManyWithoutTenantInput
   queueSequence?: Prisma.QueueSequenceCreateNestedManyWithoutTenantInput
   currentSubscription?: Prisma.TenantSubscriptionCreateNestedOneWithoutCurrentForTenantInput
   subscriptions?: Prisma.TenantSubscriptionCreateNestedManyWithoutTenantInput
@@ -2883,6 +2925,7 @@ export type TenantUncheckedCreateWithoutDiagnosesInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
+  patientAccount?: Prisma.PatientAccountUncheckedCreateNestedManyWithoutTenantInput
   queueSequence?: Prisma.QueueSequenceUncheckedCreateNestedManyWithoutTenantInput
   subscriptions?: Prisma.TenantSubscriptionUncheckedCreateNestedManyWithoutTenantInput
   settings?: Prisma.TenantSettingUncheckedCreateNestedManyWithoutTenantInput
@@ -2959,6 +3002,7 @@ export type TenantUpdateWithoutDiagnosesInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  patientAccount?: Prisma.PatientAccountUpdateManyWithoutTenantNestedInput
   queueSequence?: Prisma.QueueSequenceUpdateManyWithoutTenantNestedInput
   currentSubscription?: Prisma.TenantSubscriptionUpdateOneWithoutCurrentForTenantNestedInput
   subscriptions?: Prisma.TenantSubscriptionUpdateManyWithoutTenantNestedInput
@@ -3021,6 +3065,7 @@ export type TenantUncheckedUpdateWithoutDiagnosesInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  patientAccount?: Prisma.PatientAccountUncheckedUpdateManyWithoutTenantNestedInput
   queueSequence?: Prisma.QueueSequenceUncheckedUpdateManyWithoutTenantNestedInput
   subscriptions?: Prisma.TenantSubscriptionUncheckedUpdateManyWithoutTenantNestedInput
   settings?: Prisma.TenantSettingUncheckedUpdateManyWithoutTenantNestedInput
@@ -3081,6 +3126,7 @@ export type TenantCreateWithoutEncountersInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
+  patientAccount?: Prisma.PatientAccountCreateNestedManyWithoutTenantInput
   queueSequence?: Prisma.QueueSequenceCreateNestedManyWithoutTenantInput
   currentSubscription?: Prisma.TenantSubscriptionCreateNestedOneWithoutCurrentForTenantInput
   subscriptions?: Prisma.TenantSubscriptionCreateNestedManyWithoutTenantInput
@@ -3143,6 +3189,7 @@ export type TenantUncheckedCreateWithoutEncountersInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
+  patientAccount?: Prisma.PatientAccountUncheckedCreateNestedManyWithoutTenantInput
   queueSequence?: Prisma.QueueSequenceUncheckedCreateNestedManyWithoutTenantInput
   subscriptions?: Prisma.TenantSubscriptionUncheckedCreateNestedManyWithoutTenantInput
   settings?: Prisma.TenantSettingUncheckedCreateNestedManyWithoutTenantInput
@@ -3219,6 +3266,7 @@ export type TenantUpdateWithoutEncountersInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  patientAccount?: Prisma.PatientAccountUpdateManyWithoutTenantNestedInput
   queueSequence?: Prisma.QueueSequenceUpdateManyWithoutTenantNestedInput
   currentSubscription?: Prisma.TenantSubscriptionUpdateOneWithoutCurrentForTenantNestedInput
   subscriptions?: Prisma.TenantSubscriptionUpdateManyWithoutTenantNestedInput
@@ -3281,6 +3329,7 @@ export type TenantUncheckedUpdateWithoutEncountersInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  patientAccount?: Prisma.PatientAccountUncheckedUpdateManyWithoutTenantNestedInput
   queueSequence?: Prisma.QueueSequenceUncheckedUpdateManyWithoutTenantNestedInput
   subscriptions?: Prisma.TenantSubscriptionUncheckedUpdateManyWithoutTenantNestedInput
   settings?: Prisma.TenantSettingUncheckedUpdateManyWithoutTenantNestedInput
@@ -3341,6 +3390,7 @@ export type TenantCreateWithoutPrescriptionsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
+  patientAccount?: Prisma.PatientAccountCreateNestedManyWithoutTenantInput
   queueSequence?: Prisma.QueueSequenceCreateNestedManyWithoutTenantInput
   currentSubscription?: Prisma.TenantSubscriptionCreateNestedOneWithoutCurrentForTenantInput
   subscriptions?: Prisma.TenantSubscriptionCreateNestedManyWithoutTenantInput
@@ -3403,6 +3453,7 @@ export type TenantUncheckedCreateWithoutPrescriptionsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
+  patientAccount?: Prisma.PatientAccountUncheckedCreateNestedManyWithoutTenantInput
   queueSequence?: Prisma.QueueSequenceUncheckedCreateNestedManyWithoutTenantInput
   subscriptions?: Prisma.TenantSubscriptionUncheckedCreateNestedManyWithoutTenantInput
   settings?: Prisma.TenantSettingUncheckedCreateNestedManyWithoutTenantInput
@@ -3479,6 +3530,7 @@ export type TenantUpdateWithoutPrescriptionsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  patientAccount?: Prisma.PatientAccountUpdateManyWithoutTenantNestedInput
   queueSequence?: Prisma.QueueSequenceUpdateManyWithoutTenantNestedInput
   currentSubscription?: Prisma.TenantSubscriptionUpdateOneWithoutCurrentForTenantNestedInput
   subscriptions?: Prisma.TenantSubscriptionUpdateManyWithoutTenantNestedInput
@@ -3541,6 +3593,7 @@ export type TenantUncheckedUpdateWithoutPrescriptionsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  patientAccount?: Prisma.PatientAccountUncheckedUpdateManyWithoutTenantNestedInput
   queueSequence?: Prisma.QueueSequenceUncheckedUpdateManyWithoutTenantNestedInput
   subscriptions?: Prisma.TenantSubscriptionUncheckedUpdateManyWithoutTenantNestedInput
   settings?: Prisma.TenantSettingUncheckedUpdateManyWithoutTenantNestedInput
@@ -3601,6 +3654,7 @@ export type TenantCreateWithoutPrescriptionItemsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
+  patientAccount?: Prisma.PatientAccountCreateNestedManyWithoutTenantInput
   queueSequence?: Prisma.QueueSequenceCreateNestedManyWithoutTenantInput
   currentSubscription?: Prisma.TenantSubscriptionCreateNestedOneWithoutCurrentForTenantInput
   subscriptions?: Prisma.TenantSubscriptionCreateNestedManyWithoutTenantInput
@@ -3663,6 +3717,7 @@ export type TenantUncheckedCreateWithoutPrescriptionItemsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
+  patientAccount?: Prisma.PatientAccountUncheckedCreateNestedManyWithoutTenantInput
   queueSequence?: Prisma.QueueSequenceUncheckedCreateNestedManyWithoutTenantInput
   subscriptions?: Prisma.TenantSubscriptionUncheckedCreateNestedManyWithoutTenantInput
   settings?: Prisma.TenantSettingUncheckedCreateNestedManyWithoutTenantInput
@@ -3739,6 +3794,7 @@ export type TenantUpdateWithoutPrescriptionItemsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  patientAccount?: Prisma.PatientAccountUpdateManyWithoutTenantNestedInput
   queueSequence?: Prisma.QueueSequenceUpdateManyWithoutTenantNestedInput
   currentSubscription?: Prisma.TenantSubscriptionUpdateOneWithoutCurrentForTenantNestedInput
   subscriptions?: Prisma.TenantSubscriptionUpdateManyWithoutTenantNestedInput
@@ -3801,6 +3857,7 @@ export type TenantUncheckedUpdateWithoutPrescriptionItemsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  patientAccount?: Prisma.PatientAccountUncheckedUpdateManyWithoutTenantNestedInput
   queueSequence?: Prisma.QueueSequenceUncheckedUpdateManyWithoutTenantNestedInput
   subscriptions?: Prisma.TenantSubscriptionUncheckedUpdateManyWithoutTenantNestedInput
   settings?: Prisma.TenantSettingUncheckedUpdateManyWithoutTenantNestedInput
@@ -3861,6 +3918,7 @@ export type TenantCreateWithoutQueueSequenceInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
+  patientAccount?: Prisma.PatientAccountCreateNestedManyWithoutTenantInput
   currentSubscription?: Prisma.TenantSubscriptionCreateNestedOneWithoutCurrentForTenantInput
   subscriptions?: Prisma.TenantSubscriptionCreateNestedManyWithoutTenantInput
   settings?: Prisma.TenantSettingCreateNestedManyWithoutTenantInput
@@ -3923,6 +3981,7 @@ export type TenantUncheckedCreateWithoutQueueSequenceInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
+  patientAccount?: Prisma.PatientAccountUncheckedCreateNestedManyWithoutTenantInput
   subscriptions?: Prisma.TenantSubscriptionUncheckedCreateNestedManyWithoutTenantInput
   settings?: Prisma.TenantSettingUncheckedCreateNestedManyWithoutTenantInput
   memberships?: Prisma.MembershipUncheckedCreateNestedManyWithoutTenantInput
@@ -3999,6 +4058,7 @@ export type TenantUpdateWithoutQueueSequenceInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  patientAccount?: Prisma.PatientAccountUpdateManyWithoutTenantNestedInput
   currentSubscription?: Prisma.TenantSubscriptionUpdateOneWithoutCurrentForTenantNestedInput
   subscriptions?: Prisma.TenantSubscriptionUpdateManyWithoutTenantNestedInput
   settings?: Prisma.TenantSettingUpdateManyWithoutTenantNestedInput
@@ -4061,6 +4121,7 @@ export type TenantUncheckedUpdateWithoutQueueSequenceInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  patientAccount?: Prisma.PatientAccountUncheckedUpdateManyWithoutTenantNestedInput
   subscriptions?: Prisma.TenantSubscriptionUncheckedUpdateManyWithoutTenantNestedInput
   settings?: Prisma.TenantSettingUncheckedUpdateManyWithoutTenantNestedInput
   memberships?: Prisma.MembershipUncheckedUpdateManyWithoutTenantNestedInput
@@ -4121,6 +4182,7 @@ export type TenantCreateWithoutVitalSignsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
+  patientAccount?: Prisma.PatientAccountCreateNestedManyWithoutTenantInput
   queueSequence?: Prisma.QueueSequenceCreateNestedManyWithoutTenantInput
   currentSubscription?: Prisma.TenantSubscriptionCreateNestedOneWithoutCurrentForTenantInput
   subscriptions?: Prisma.TenantSubscriptionCreateNestedManyWithoutTenantInput
@@ -4183,6 +4245,7 @@ export type TenantUncheckedCreateWithoutVitalSignsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
+  patientAccount?: Prisma.PatientAccountUncheckedCreateNestedManyWithoutTenantInput
   queueSequence?: Prisma.QueueSequenceUncheckedCreateNestedManyWithoutTenantInput
   subscriptions?: Prisma.TenantSubscriptionUncheckedCreateNestedManyWithoutTenantInput
   settings?: Prisma.TenantSettingUncheckedCreateNestedManyWithoutTenantInput
@@ -4259,6 +4322,7 @@ export type TenantUpdateWithoutVitalSignsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  patientAccount?: Prisma.PatientAccountUpdateManyWithoutTenantNestedInput
   queueSequence?: Prisma.QueueSequenceUpdateManyWithoutTenantNestedInput
   currentSubscription?: Prisma.TenantSubscriptionUpdateOneWithoutCurrentForTenantNestedInput
   subscriptions?: Prisma.TenantSubscriptionUpdateManyWithoutTenantNestedInput
@@ -4321,6 +4385,7 @@ export type TenantUncheckedUpdateWithoutVitalSignsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  patientAccount?: Prisma.PatientAccountUncheckedUpdateManyWithoutTenantNestedInput
   queueSequence?: Prisma.QueueSequenceUncheckedUpdateManyWithoutTenantNestedInput
   subscriptions?: Prisma.TenantSubscriptionUncheckedUpdateManyWithoutTenantNestedInput
   settings?: Prisma.TenantSettingUncheckedUpdateManyWithoutTenantNestedInput
@@ -4381,6 +4446,7 @@ export type TenantCreateWithoutInvoicesInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
+  patientAccount?: Prisma.PatientAccountCreateNestedManyWithoutTenantInput
   queueSequence?: Prisma.QueueSequenceCreateNestedManyWithoutTenantInput
   currentSubscription?: Prisma.TenantSubscriptionCreateNestedOneWithoutCurrentForTenantInput
   subscriptions?: Prisma.TenantSubscriptionCreateNestedManyWithoutTenantInput
@@ -4443,6 +4509,7 @@ export type TenantUncheckedCreateWithoutInvoicesInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
+  patientAccount?: Prisma.PatientAccountUncheckedCreateNestedManyWithoutTenantInput
   queueSequence?: Prisma.QueueSequenceUncheckedCreateNestedManyWithoutTenantInput
   subscriptions?: Prisma.TenantSubscriptionUncheckedCreateNestedManyWithoutTenantInput
   settings?: Prisma.TenantSettingUncheckedCreateNestedManyWithoutTenantInput
@@ -4519,6 +4586,7 @@ export type TenantUpdateWithoutInvoicesInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  patientAccount?: Prisma.PatientAccountUpdateManyWithoutTenantNestedInput
   queueSequence?: Prisma.QueueSequenceUpdateManyWithoutTenantNestedInput
   currentSubscription?: Prisma.TenantSubscriptionUpdateOneWithoutCurrentForTenantNestedInput
   subscriptions?: Prisma.TenantSubscriptionUpdateManyWithoutTenantNestedInput
@@ -4581,6 +4649,7 @@ export type TenantUncheckedUpdateWithoutInvoicesInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  patientAccount?: Prisma.PatientAccountUncheckedUpdateManyWithoutTenantNestedInput
   queueSequence?: Prisma.QueueSequenceUncheckedUpdateManyWithoutTenantNestedInput
   subscriptions?: Prisma.TenantSubscriptionUncheckedUpdateManyWithoutTenantNestedInput
   settings?: Prisma.TenantSettingUncheckedUpdateManyWithoutTenantNestedInput
@@ -4641,6 +4710,7 @@ export type TenantCreateWithoutInvoiceItemsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
+  patientAccount?: Prisma.PatientAccountCreateNestedManyWithoutTenantInput
   queueSequence?: Prisma.QueueSequenceCreateNestedManyWithoutTenantInput
   currentSubscription?: Prisma.TenantSubscriptionCreateNestedOneWithoutCurrentForTenantInput
   subscriptions?: Prisma.TenantSubscriptionCreateNestedManyWithoutTenantInput
@@ -4703,6 +4773,7 @@ export type TenantUncheckedCreateWithoutInvoiceItemsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
+  patientAccount?: Prisma.PatientAccountUncheckedCreateNestedManyWithoutTenantInput
   queueSequence?: Prisma.QueueSequenceUncheckedCreateNestedManyWithoutTenantInput
   subscriptions?: Prisma.TenantSubscriptionUncheckedCreateNestedManyWithoutTenantInput
   settings?: Prisma.TenantSettingUncheckedCreateNestedManyWithoutTenantInput
@@ -4779,6 +4850,7 @@ export type TenantUpdateWithoutInvoiceItemsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  patientAccount?: Prisma.PatientAccountUpdateManyWithoutTenantNestedInput
   queueSequence?: Prisma.QueueSequenceUpdateManyWithoutTenantNestedInput
   currentSubscription?: Prisma.TenantSubscriptionUpdateOneWithoutCurrentForTenantNestedInput
   subscriptions?: Prisma.TenantSubscriptionUpdateManyWithoutTenantNestedInput
@@ -4841,6 +4913,7 @@ export type TenantUncheckedUpdateWithoutInvoiceItemsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  patientAccount?: Prisma.PatientAccountUncheckedUpdateManyWithoutTenantNestedInput
   queueSequence?: Prisma.QueueSequenceUncheckedUpdateManyWithoutTenantNestedInput
   subscriptions?: Prisma.TenantSubscriptionUncheckedUpdateManyWithoutTenantNestedInput
   settings?: Prisma.TenantSettingUncheckedUpdateManyWithoutTenantNestedInput
@@ -4901,6 +4974,7 @@ export type TenantCreateWithoutPaymentsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
+  patientAccount?: Prisma.PatientAccountCreateNestedManyWithoutTenantInput
   queueSequence?: Prisma.QueueSequenceCreateNestedManyWithoutTenantInput
   currentSubscription?: Prisma.TenantSubscriptionCreateNestedOneWithoutCurrentForTenantInput
   subscriptions?: Prisma.TenantSubscriptionCreateNestedManyWithoutTenantInput
@@ -4963,6 +5037,7 @@ export type TenantUncheckedCreateWithoutPaymentsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
+  patientAccount?: Prisma.PatientAccountUncheckedCreateNestedManyWithoutTenantInput
   queueSequence?: Prisma.QueueSequenceUncheckedCreateNestedManyWithoutTenantInput
   subscriptions?: Prisma.TenantSubscriptionUncheckedCreateNestedManyWithoutTenantInput
   settings?: Prisma.TenantSettingUncheckedCreateNestedManyWithoutTenantInput
@@ -5039,6 +5114,7 @@ export type TenantUpdateWithoutPaymentsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  patientAccount?: Prisma.PatientAccountUpdateManyWithoutTenantNestedInput
   queueSequence?: Prisma.QueueSequenceUpdateManyWithoutTenantNestedInput
   currentSubscription?: Prisma.TenantSubscriptionUpdateOneWithoutCurrentForTenantNestedInput
   subscriptions?: Prisma.TenantSubscriptionUpdateManyWithoutTenantNestedInput
@@ -5101,6 +5177,7 @@ export type TenantUncheckedUpdateWithoutPaymentsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  patientAccount?: Prisma.PatientAccountUncheckedUpdateManyWithoutTenantNestedInput
   queueSequence?: Prisma.QueueSequenceUncheckedUpdateManyWithoutTenantNestedInput
   subscriptions?: Prisma.TenantSubscriptionUncheckedUpdateManyWithoutTenantNestedInput
   settings?: Prisma.TenantSettingUncheckedUpdateManyWithoutTenantNestedInput
@@ -5161,6 +5238,7 @@ export type TenantCreateWithoutInventoryItemsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
+  patientAccount?: Prisma.PatientAccountCreateNestedManyWithoutTenantInput
   queueSequence?: Prisma.QueueSequenceCreateNestedManyWithoutTenantInput
   currentSubscription?: Prisma.TenantSubscriptionCreateNestedOneWithoutCurrentForTenantInput
   subscriptions?: Prisma.TenantSubscriptionCreateNestedManyWithoutTenantInput
@@ -5223,6 +5301,7 @@ export type TenantUncheckedCreateWithoutInventoryItemsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
+  patientAccount?: Prisma.PatientAccountUncheckedCreateNestedManyWithoutTenantInput
   queueSequence?: Prisma.QueueSequenceUncheckedCreateNestedManyWithoutTenantInput
   subscriptions?: Prisma.TenantSubscriptionUncheckedCreateNestedManyWithoutTenantInput
   settings?: Prisma.TenantSettingUncheckedCreateNestedManyWithoutTenantInput
@@ -5299,6 +5378,7 @@ export type TenantUpdateWithoutInventoryItemsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  patientAccount?: Prisma.PatientAccountUpdateManyWithoutTenantNestedInput
   queueSequence?: Prisma.QueueSequenceUpdateManyWithoutTenantNestedInput
   currentSubscription?: Prisma.TenantSubscriptionUpdateOneWithoutCurrentForTenantNestedInput
   subscriptions?: Prisma.TenantSubscriptionUpdateManyWithoutTenantNestedInput
@@ -5361,6 +5441,7 @@ export type TenantUncheckedUpdateWithoutInventoryItemsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  patientAccount?: Prisma.PatientAccountUncheckedUpdateManyWithoutTenantNestedInput
   queueSequence?: Prisma.QueueSequenceUncheckedUpdateManyWithoutTenantNestedInput
   subscriptions?: Prisma.TenantSubscriptionUncheckedUpdateManyWithoutTenantNestedInput
   settings?: Prisma.TenantSettingUncheckedUpdateManyWithoutTenantNestedInput
@@ -5421,6 +5502,7 @@ export type TenantCreateWithoutStockMovementsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
+  patientAccount?: Prisma.PatientAccountCreateNestedManyWithoutTenantInput
   queueSequence?: Prisma.QueueSequenceCreateNestedManyWithoutTenantInput
   currentSubscription?: Prisma.TenantSubscriptionCreateNestedOneWithoutCurrentForTenantInput
   subscriptions?: Prisma.TenantSubscriptionCreateNestedManyWithoutTenantInput
@@ -5483,6 +5565,7 @@ export type TenantUncheckedCreateWithoutStockMovementsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
+  patientAccount?: Prisma.PatientAccountUncheckedCreateNestedManyWithoutTenantInput
   queueSequence?: Prisma.QueueSequenceUncheckedCreateNestedManyWithoutTenantInput
   subscriptions?: Prisma.TenantSubscriptionUncheckedCreateNestedManyWithoutTenantInput
   settings?: Prisma.TenantSettingUncheckedCreateNestedManyWithoutTenantInput
@@ -5559,6 +5642,7 @@ export type TenantUpdateWithoutStockMovementsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  patientAccount?: Prisma.PatientAccountUpdateManyWithoutTenantNestedInput
   queueSequence?: Prisma.QueueSequenceUpdateManyWithoutTenantNestedInput
   currentSubscription?: Prisma.TenantSubscriptionUpdateOneWithoutCurrentForTenantNestedInput
   subscriptions?: Prisma.TenantSubscriptionUpdateManyWithoutTenantNestedInput
@@ -5621,6 +5705,7 @@ export type TenantUncheckedUpdateWithoutStockMovementsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  patientAccount?: Prisma.PatientAccountUncheckedUpdateManyWithoutTenantNestedInput
   queueSequence?: Prisma.QueueSequenceUncheckedUpdateManyWithoutTenantNestedInput
   subscriptions?: Prisma.TenantSubscriptionUncheckedUpdateManyWithoutTenantNestedInput
   settings?: Prisma.TenantSettingUncheckedUpdateManyWithoutTenantNestedInput
@@ -5681,6 +5766,7 @@ export type TenantCreateWithoutLabOrdersInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
+  patientAccount?: Prisma.PatientAccountCreateNestedManyWithoutTenantInput
   queueSequence?: Prisma.QueueSequenceCreateNestedManyWithoutTenantInput
   currentSubscription?: Prisma.TenantSubscriptionCreateNestedOneWithoutCurrentForTenantInput
   subscriptions?: Prisma.TenantSubscriptionCreateNestedManyWithoutTenantInput
@@ -5743,6 +5829,7 @@ export type TenantUncheckedCreateWithoutLabOrdersInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
+  patientAccount?: Prisma.PatientAccountUncheckedCreateNestedManyWithoutTenantInput
   queueSequence?: Prisma.QueueSequenceUncheckedCreateNestedManyWithoutTenantInput
   subscriptions?: Prisma.TenantSubscriptionUncheckedCreateNestedManyWithoutTenantInput
   settings?: Prisma.TenantSettingUncheckedCreateNestedManyWithoutTenantInput
@@ -5819,6 +5906,7 @@ export type TenantUpdateWithoutLabOrdersInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  patientAccount?: Prisma.PatientAccountUpdateManyWithoutTenantNestedInput
   queueSequence?: Prisma.QueueSequenceUpdateManyWithoutTenantNestedInput
   currentSubscription?: Prisma.TenantSubscriptionUpdateOneWithoutCurrentForTenantNestedInput
   subscriptions?: Prisma.TenantSubscriptionUpdateManyWithoutTenantNestedInput
@@ -5881,6 +5969,7 @@ export type TenantUncheckedUpdateWithoutLabOrdersInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  patientAccount?: Prisma.PatientAccountUncheckedUpdateManyWithoutTenantNestedInput
   queueSequence?: Prisma.QueueSequenceUncheckedUpdateManyWithoutTenantNestedInput
   subscriptions?: Prisma.TenantSubscriptionUncheckedUpdateManyWithoutTenantNestedInput
   settings?: Prisma.TenantSettingUncheckedUpdateManyWithoutTenantNestedInput
@@ -5941,6 +6030,7 @@ export type TenantCreateWithoutLabOrderItemsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
+  patientAccount?: Prisma.PatientAccountCreateNestedManyWithoutTenantInput
   queueSequence?: Prisma.QueueSequenceCreateNestedManyWithoutTenantInput
   currentSubscription?: Prisma.TenantSubscriptionCreateNestedOneWithoutCurrentForTenantInput
   subscriptions?: Prisma.TenantSubscriptionCreateNestedManyWithoutTenantInput
@@ -6003,6 +6093,7 @@ export type TenantUncheckedCreateWithoutLabOrderItemsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
+  patientAccount?: Prisma.PatientAccountUncheckedCreateNestedManyWithoutTenantInput
   queueSequence?: Prisma.QueueSequenceUncheckedCreateNestedManyWithoutTenantInput
   subscriptions?: Prisma.TenantSubscriptionUncheckedCreateNestedManyWithoutTenantInput
   settings?: Prisma.TenantSettingUncheckedCreateNestedManyWithoutTenantInput
@@ -6079,6 +6170,7 @@ export type TenantUpdateWithoutLabOrderItemsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  patientAccount?: Prisma.PatientAccountUpdateManyWithoutTenantNestedInput
   queueSequence?: Prisma.QueueSequenceUpdateManyWithoutTenantNestedInput
   currentSubscription?: Prisma.TenantSubscriptionUpdateOneWithoutCurrentForTenantNestedInput
   subscriptions?: Prisma.TenantSubscriptionUpdateManyWithoutTenantNestedInput
@@ -6141,6 +6233,7 @@ export type TenantUncheckedUpdateWithoutLabOrderItemsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  patientAccount?: Prisma.PatientAccountUncheckedUpdateManyWithoutTenantNestedInput
   queueSequence?: Prisma.QueueSequenceUncheckedUpdateManyWithoutTenantNestedInput
   subscriptions?: Prisma.TenantSubscriptionUncheckedUpdateManyWithoutTenantNestedInput
   settings?: Prisma.TenantSettingUncheckedUpdateManyWithoutTenantNestedInput
@@ -6201,6 +6294,7 @@ export type TenantCreateWithoutLabTestCatalogsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
+  patientAccount?: Prisma.PatientAccountCreateNestedManyWithoutTenantInput
   queueSequence?: Prisma.QueueSequenceCreateNestedManyWithoutTenantInput
   currentSubscription?: Prisma.TenantSubscriptionCreateNestedOneWithoutCurrentForTenantInput
   subscriptions?: Prisma.TenantSubscriptionCreateNestedManyWithoutTenantInput
@@ -6263,6 +6357,7 @@ export type TenantUncheckedCreateWithoutLabTestCatalogsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
+  patientAccount?: Prisma.PatientAccountUncheckedCreateNestedManyWithoutTenantInput
   queueSequence?: Prisma.QueueSequenceUncheckedCreateNestedManyWithoutTenantInput
   subscriptions?: Prisma.TenantSubscriptionUncheckedCreateNestedManyWithoutTenantInput
   settings?: Prisma.TenantSettingUncheckedCreateNestedManyWithoutTenantInput
@@ -6339,6 +6434,7 @@ export type TenantUpdateWithoutLabTestCatalogsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  patientAccount?: Prisma.PatientAccountUpdateManyWithoutTenantNestedInput
   queueSequence?: Prisma.QueueSequenceUpdateManyWithoutTenantNestedInput
   currentSubscription?: Prisma.TenantSubscriptionUpdateOneWithoutCurrentForTenantNestedInput
   subscriptions?: Prisma.TenantSubscriptionUpdateManyWithoutTenantNestedInput
@@ -6401,6 +6497,7 @@ export type TenantUncheckedUpdateWithoutLabTestCatalogsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  patientAccount?: Prisma.PatientAccountUncheckedUpdateManyWithoutTenantNestedInput
   queueSequence?: Prisma.QueueSequenceUncheckedUpdateManyWithoutTenantNestedInput
   subscriptions?: Prisma.TenantSubscriptionUncheckedUpdateManyWithoutTenantNestedInput
   settings?: Prisma.TenantSettingUncheckedUpdateManyWithoutTenantNestedInput
@@ -6461,6 +6558,7 @@ export type TenantCreateWithoutDepartmentsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
+  patientAccount?: Prisma.PatientAccountCreateNestedManyWithoutTenantInput
   queueSequence?: Prisma.QueueSequenceCreateNestedManyWithoutTenantInput
   currentSubscription?: Prisma.TenantSubscriptionCreateNestedOneWithoutCurrentForTenantInput
   subscriptions?: Prisma.TenantSubscriptionCreateNestedManyWithoutTenantInput
@@ -6523,6 +6621,7 @@ export type TenantUncheckedCreateWithoutDepartmentsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
+  patientAccount?: Prisma.PatientAccountUncheckedCreateNestedManyWithoutTenantInput
   queueSequence?: Prisma.QueueSequenceUncheckedCreateNestedManyWithoutTenantInput
   subscriptions?: Prisma.TenantSubscriptionUncheckedCreateNestedManyWithoutTenantInput
   settings?: Prisma.TenantSettingUncheckedCreateNestedManyWithoutTenantInput
@@ -6599,6 +6698,7 @@ export type TenantUpdateWithoutDepartmentsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  patientAccount?: Prisma.PatientAccountUpdateManyWithoutTenantNestedInput
   queueSequence?: Prisma.QueueSequenceUpdateManyWithoutTenantNestedInput
   currentSubscription?: Prisma.TenantSubscriptionUpdateOneWithoutCurrentForTenantNestedInput
   subscriptions?: Prisma.TenantSubscriptionUpdateManyWithoutTenantNestedInput
@@ -6661,6 +6761,7 @@ export type TenantUncheckedUpdateWithoutDepartmentsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  patientAccount?: Prisma.PatientAccountUncheckedUpdateManyWithoutTenantNestedInput
   queueSequence?: Prisma.QueueSequenceUncheckedUpdateManyWithoutTenantNestedInput
   subscriptions?: Prisma.TenantSubscriptionUncheckedUpdateManyWithoutTenantNestedInput
   settings?: Prisma.TenantSettingUncheckedUpdateManyWithoutTenantNestedInput
@@ -6721,6 +6822,7 @@ export type TenantCreateWithoutLocationsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
+  patientAccount?: Prisma.PatientAccountCreateNestedManyWithoutTenantInput
   queueSequence?: Prisma.QueueSequenceCreateNestedManyWithoutTenantInput
   currentSubscription?: Prisma.TenantSubscriptionCreateNestedOneWithoutCurrentForTenantInput
   subscriptions?: Prisma.TenantSubscriptionCreateNestedManyWithoutTenantInput
@@ -6783,6 +6885,7 @@ export type TenantUncheckedCreateWithoutLocationsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
+  patientAccount?: Prisma.PatientAccountUncheckedCreateNestedManyWithoutTenantInput
   queueSequence?: Prisma.QueueSequenceUncheckedCreateNestedManyWithoutTenantInput
   subscriptions?: Prisma.TenantSubscriptionUncheckedCreateNestedManyWithoutTenantInput
   settings?: Prisma.TenantSettingUncheckedCreateNestedManyWithoutTenantInput
@@ -6859,6 +6962,7 @@ export type TenantUpdateWithoutLocationsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  patientAccount?: Prisma.PatientAccountUpdateManyWithoutTenantNestedInput
   queueSequence?: Prisma.QueueSequenceUpdateManyWithoutTenantNestedInput
   currentSubscription?: Prisma.TenantSubscriptionUpdateOneWithoutCurrentForTenantNestedInput
   subscriptions?: Prisma.TenantSubscriptionUpdateManyWithoutTenantNestedInput
@@ -6921,6 +7025,7 @@ export type TenantUncheckedUpdateWithoutLocationsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  patientAccount?: Prisma.PatientAccountUncheckedUpdateManyWithoutTenantNestedInput
   queueSequence?: Prisma.QueueSequenceUncheckedUpdateManyWithoutTenantNestedInput
   subscriptions?: Prisma.TenantSubscriptionUncheckedUpdateManyWithoutTenantNestedInput
   settings?: Prisma.TenantSettingUncheckedUpdateManyWithoutTenantNestedInput
@@ -6981,6 +7086,7 @@ export type TenantCreateWithoutRoomsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
+  patientAccount?: Prisma.PatientAccountCreateNestedManyWithoutTenantInput
   queueSequence?: Prisma.QueueSequenceCreateNestedManyWithoutTenantInput
   currentSubscription?: Prisma.TenantSubscriptionCreateNestedOneWithoutCurrentForTenantInput
   subscriptions?: Prisma.TenantSubscriptionCreateNestedManyWithoutTenantInput
@@ -7043,6 +7149,7 @@ export type TenantUncheckedCreateWithoutRoomsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
+  patientAccount?: Prisma.PatientAccountUncheckedCreateNestedManyWithoutTenantInput
   queueSequence?: Prisma.QueueSequenceUncheckedCreateNestedManyWithoutTenantInput
   subscriptions?: Prisma.TenantSubscriptionUncheckedCreateNestedManyWithoutTenantInput
   settings?: Prisma.TenantSettingUncheckedCreateNestedManyWithoutTenantInput
@@ -7119,6 +7226,7 @@ export type TenantUpdateWithoutRoomsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  patientAccount?: Prisma.PatientAccountUpdateManyWithoutTenantNestedInput
   queueSequence?: Prisma.QueueSequenceUpdateManyWithoutTenantNestedInput
   currentSubscription?: Prisma.TenantSubscriptionUpdateOneWithoutCurrentForTenantNestedInput
   subscriptions?: Prisma.TenantSubscriptionUpdateManyWithoutTenantNestedInput
@@ -7181,6 +7289,7 @@ export type TenantUncheckedUpdateWithoutRoomsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  patientAccount?: Prisma.PatientAccountUncheckedUpdateManyWithoutTenantNestedInput
   queueSequence?: Prisma.QueueSequenceUncheckedUpdateManyWithoutTenantNestedInput
   subscriptions?: Prisma.TenantSubscriptionUncheckedUpdateManyWithoutTenantNestedInput
   settings?: Prisma.TenantSettingUncheckedUpdateManyWithoutTenantNestedInput
@@ -7241,6 +7350,7 @@ export type TenantCreateWithoutBedsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
+  patientAccount?: Prisma.PatientAccountCreateNestedManyWithoutTenantInput
   queueSequence?: Prisma.QueueSequenceCreateNestedManyWithoutTenantInput
   currentSubscription?: Prisma.TenantSubscriptionCreateNestedOneWithoutCurrentForTenantInput
   subscriptions?: Prisma.TenantSubscriptionCreateNestedManyWithoutTenantInput
@@ -7303,6 +7413,7 @@ export type TenantUncheckedCreateWithoutBedsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
+  patientAccount?: Prisma.PatientAccountUncheckedCreateNestedManyWithoutTenantInput
   queueSequence?: Prisma.QueueSequenceUncheckedCreateNestedManyWithoutTenantInput
   subscriptions?: Prisma.TenantSubscriptionUncheckedCreateNestedManyWithoutTenantInput
   settings?: Prisma.TenantSettingUncheckedCreateNestedManyWithoutTenantInput
@@ -7379,6 +7490,7 @@ export type TenantUpdateWithoutBedsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  patientAccount?: Prisma.PatientAccountUpdateManyWithoutTenantNestedInput
   queueSequence?: Prisma.QueueSequenceUpdateManyWithoutTenantNestedInput
   currentSubscription?: Prisma.TenantSubscriptionUpdateOneWithoutCurrentForTenantNestedInput
   subscriptions?: Prisma.TenantSubscriptionUpdateManyWithoutTenantNestedInput
@@ -7441,6 +7553,7 @@ export type TenantUncheckedUpdateWithoutBedsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  patientAccount?: Prisma.PatientAccountUncheckedUpdateManyWithoutTenantNestedInput
   queueSequence?: Prisma.QueueSequenceUncheckedUpdateManyWithoutTenantNestedInput
   subscriptions?: Prisma.TenantSubscriptionUncheckedUpdateManyWithoutTenantNestedInput
   settings?: Prisma.TenantSettingUncheckedUpdateManyWithoutTenantNestedInput
@@ -7501,6 +7614,7 @@ export type TenantCreateWithoutStaffProfilesInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
+  patientAccount?: Prisma.PatientAccountCreateNestedManyWithoutTenantInput
   queueSequence?: Prisma.QueueSequenceCreateNestedManyWithoutTenantInput
   currentSubscription?: Prisma.TenantSubscriptionCreateNestedOneWithoutCurrentForTenantInput
   subscriptions?: Prisma.TenantSubscriptionCreateNestedManyWithoutTenantInput
@@ -7563,6 +7677,7 @@ export type TenantUncheckedCreateWithoutStaffProfilesInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
+  patientAccount?: Prisma.PatientAccountUncheckedCreateNestedManyWithoutTenantInput
   queueSequence?: Prisma.QueueSequenceUncheckedCreateNestedManyWithoutTenantInput
   subscriptions?: Prisma.TenantSubscriptionUncheckedCreateNestedManyWithoutTenantInput
   settings?: Prisma.TenantSettingUncheckedCreateNestedManyWithoutTenantInput
@@ -7639,6 +7754,7 @@ export type TenantUpdateWithoutStaffProfilesInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  patientAccount?: Prisma.PatientAccountUpdateManyWithoutTenantNestedInput
   queueSequence?: Prisma.QueueSequenceUpdateManyWithoutTenantNestedInput
   currentSubscription?: Prisma.TenantSubscriptionUpdateOneWithoutCurrentForTenantNestedInput
   subscriptions?: Prisma.TenantSubscriptionUpdateManyWithoutTenantNestedInput
@@ -7701,6 +7817,7 @@ export type TenantUncheckedUpdateWithoutStaffProfilesInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  patientAccount?: Prisma.PatientAccountUncheckedUpdateManyWithoutTenantNestedInput
   queueSequence?: Prisma.QueueSequenceUncheckedUpdateManyWithoutTenantNestedInput
   subscriptions?: Prisma.TenantSubscriptionUncheckedUpdateManyWithoutTenantNestedInput
   settings?: Prisma.TenantSettingUncheckedUpdateManyWithoutTenantNestedInput
@@ -7761,6 +7878,7 @@ export type TenantCreateWithoutStaffAssignmentsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
+  patientAccount?: Prisma.PatientAccountCreateNestedManyWithoutTenantInput
   queueSequence?: Prisma.QueueSequenceCreateNestedManyWithoutTenantInput
   currentSubscription?: Prisma.TenantSubscriptionCreateNestedOneWithoutCurrentForTenantInput
   subscriptions?: Prisma.TenantSubscriptionCreateNestedManyWithoutTenantInput
@@ -7823,6 +7941,7 @@ export type TenantUncheckedCreateWithoutStaffAssignmentsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
+  patientAccount?: Prisma.PatientAccountUncheckedCreateNestedManyWithoutTenantInput
   queueSequence?: Prisma.QueueSequenceUncheckedCreateNestedManyWithoutTenantInput
   subscriptions?: Prisma.TenantSubscriptionUncheckedCreateNestedManyWithoutTenantInput
   settings?: Prisma.TenantSettingUncheckedCreateNestedManyWithoutTenantInput
@@ -7899,6 +8018,7 @@ export type TenantUpdateWithoutStaffAssignmentsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  patientAccount?: Prisma.PatientAccountUpdateManyWithoutTenantNestedInput
   queueSequence?: Prisma.QueueSequenceUpdateManyWithoutTenantNestedInput
   currentSubscription?: Prisma.TenantSubscriptionUpdateOneWithoutCurrentForTenantNestedInput
   subscriptions?: Prisma.TenantSubscriptionUpdateManyWithoutTenantNestedInput
@@ -7961,6 +8081,7 @@ export type TenantUncheckedUpdateWithoutStaffAssignmentsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  patientAccount?: Prisma.PatientAccountUncheckedUpdateManyWithoutTenantNestedInput
   queueSequence?: Prisma.QueueSequenceUncheckedUpdateManyWithoutTenantNestedInput
   subscriptions?: Prisma.TenantSubscriptionUncheckedUpdateManyWithoutTenantNestedInput
   settings?: Prisma.TenantSettingUncheckedUpdateManyWithoutTenantNestedInput
@@ -8021,6 +8142,7 @@ export type TenantCreateWithoutWardsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
+  patientAccount?: Prisma.PatientAccountCreateNestedManyWithoutTenantInput
   queueSequence?: Prisma.QueueSequenceCreateNestedManyWithoutTenantInput
   currentSubscription?: Prisma.TenantSubscriptionCreateNestedOneWithoutCurrentForTenantInput
   subscriptions?: Prisma.TenantSubscriptionCreateNestedManyWithoutTenantInput
@@ -8083,6 +8205,7 @@ export type TenantUncheckedCreateWithoutWardsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
+  patientAccount?: Prisma.PatientAccountUncheckedCreateNestedManyWithoutTenantInput
   queueSequence?: Prisma.QueueSequenceUncheckedCreateNestedManyWithoutTenantInput
   subscriptions?: Prisma.TenantSubscriptionUncheckedCreateNestedManyWithoutTenantInput
   settings?: Prisma.TenantSettingUncheckedCreateNestedManyWithoutTenantInput
@@ -8159,6 +8282,7 @@ export type TenantUpdateWithoutWardsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  patientAccount?: Prisma.PatientAccountUpdateManyWithoutTenantNestedInput
   queueSequence?: Prisma.QueueSequenceUpdateManyWithoutTenantNestedInput
   currentSubscription?: Prisma.TenantSubscriptionUpdateOneWithoutCurrentForTenantNestedInput
   subscriptions?: Prisma.TenantSubscriptionUpdateManyWithoutTenantNestedInput
@@ -8221,6 +8345,7 @@ export type TenantUncheckedUpdateWithoutWardsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  patientAccount?: Prisma.PatientAccountUncheckedUpdateManyWithoutTenantNestedInput
   queueSequence?: Prisma.QueueSequenceUncheckedUpdateManyWithoutTenantNestedInput
   subscriptions?: Prisma.TenantSubscriptionUncheckedUpdateManyWithoutTenantNestedInput
   settings?: Prisma.TenantSettingUncheckedUpdateManyWithoutTenantNestedInput
@@ -8281,6 +8406,7 @@ export type TenantCreateWithoutAllergiesInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
+  patientAccount?: Prisma.PatientAccountCreateNestedManyWithoutTenantInput
   queueSequence?: Prisma.QueueSequenceCreateNestedManyWithoutTenantInput
   currentSubscription?: Prisma.TenantSubscriptionCreateNestedOneWithoutCurrentForTenantInput
   subscriptions?: Prisma.TenantSubscriptionCreateNestedManyWithoutTenantInput
@@ -8343,6 +8469,7 @@ export type TenantUncheckedCreateWithoutAllergiesInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
+  patientAccount?: Prisma.PatientAccountUncheckedCreateNestedManyWithoutTenantInput
   queueSequence?: Prisma.QueueSequenceUncheckedCreateNestedManyWithoutTenantInput
   subscriptions?: Prisma.TenantSubscriptionUncheckedCreateNestedManyWithoutTenantInput
   settings?: Prisma.TenantSettingUncheckedCreateNestedManyWithoutTenantInput
@@ -8419,6 +8546,7 @@ export type TenantUpdateWithoutAllergiesInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  patientAccount?: Prisma.PatientAccountUpdateManyWithoutTenantNestedInput
   queueSequence?: Prisma.QueueSequenceUpdateManyWithoutTenantNestedInput
   currentSubscription?: Prisma.TenantSubscriptionUpdateOneWithoutCurrentForTenantNestedInput
   subscriptions?: Prisma.TenantSubscriptionUpdateManyWithoutTenantNestedInput
@@ -8481,6 +8609,7 @@ export type TenantUncheckedUpdateWithoutAllergiesInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  patientAccount?: Prisma.PatientAccountUncheckedUpdateManyWithoutTenantNestedInput
   queueSequence?: Prisma.QueueSequenceUncheckedUpdateManyWithoutTenantNestedInput
   subscriptions?: Prisma.TenantSubscriptionUncheckedUpdateManyWithoutTenantNestedInput
   settings?: Prisma.TenantSettingUncheckedUpdateManyWithoutTenantNestedInput
@@ -8541,6 +8670,7 @@ export type TenantCreateWithoutEmergencyContactsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
+  patientAccount?: Prisma.PatientAccountCreateNestedManyWithoutTenantInput
   queueSequence?: Prisma.QueueSequenceCreateNestedManyWithoutTenantInput
   currentSubscription?: Prisma.TenantSubscriptionCreateNestedOneWithoutCurrentForTenantInput
   subscriptions?: Prisma.TenantSubscriptionCreateNestedManyWithoutTenantInput
@@ -8603,6 +8733,7 @@ export type TenantUncheckedCreateWithoutEmergencyContactsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
+  patientAccount?: Prisma.PatientAccountUncheckedCreateNestedManyWithoutTenantInput
   queueSequence?: Prisma.QueueSequenceUncheckedCreateNestedManyWithoutTenantInput
   subscriptions?: Prisma.TenantSubscriptionUncheckedCreateNestedManyWithoutTenantInput
   settings?: Prisma.TenantSettingUncheckedCreateNestedManyWithoutTenantInput
@@ -8679,6 +8810,7 @@ export type TenantUpdateWithoutEmergencyContactsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  patientAccount?: Prisma.PatientAccountUpdateManyWithoutTenantNestedInput
   queueSequence?: Prisma.QueueSequenceUpdateManyWithoutTenantNestedInput
   currentSubscription?: Prisma.TenantSubscriptionUpdateOneWithoutCurrentForTenantNestedInput
   subscriptions?: Prisma.TenantSubscriptionUpdateManyWithoutTenantNestedInput
@@ -8741,6 +8873,7 @@ export type TenantUncheckedUpdateWithoutEmergencyContactsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  patientAccount?: Prisma.PatientAccountUncheckedUpdateManyWithoutTenantNestedInput
   queueSequence?: Prisma.QueueSequenceUncheckedUpdateManyWithoutTenantNestedInput
   subscriptions?: Prisma.TenantSubscriptionUncheckedUpdateManyWithoutTenantNestedInput
   settings?: Prisma.TenantSettingUncheckedUpdateManyWithoutTenantNestedInput
@@ -8801,6 +8934,7 @@ export type TenantCreateWithoutInsurancePoliciesInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
+  patientAccount?: Prisma.PatientAccountCreateNestedManyWithoutTenantInput
   queueSequence?: Prisma.QueueSequenceCreateNestedManyWithoutTenantInput
   currentSubscription?: Prisma.TenantSubscriptionCreateNestedOneWithoutCurrentForTenantInput
   subscriptions?: Prisma.TenantSubscriptionCreateNestedManyWithoutTenantInput
@@ -8863,6 +8997,7 @@ export type TenantUncheckedCreateWithoutInsurancePoliciesInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
+  patientAccount?: Prisma.PatientAccountUncheckedCreateNestedManyWithoutTenantInput
   queueSequence?: Prisma.QueueSequenceUncheckedCreateNestedManyWithoutTenantInput
   subscriptions?: Prisma.TenantSubscriptionUncheckedCreateNestedManyWithoutTenantInput
   settings?: Prisma.TenantSettingUncheckedCreateNestedManyWithoutTenantInput
@@ -8939,6 +9074,7 @@ export type TenantUpdateWithoutInsurancePoliciesInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  patientAccount?: Prisma.PatientAccountUpdateManyWithoutTenantNestedInput
   queueSequence?: Prisma.QueueSequenceUpdateManyWithoutTenantNestedInput
   currentSubscription?: Prisma.TenantSubscriptionUpdateOneWithoutCurrentForTenantNestedInput
   subscriptions?: Prisma.TenantSubscriptionUpdateManyWithoutTenantNestedInput
@@ -9001,6 +9137,7 @@ export type TenantUncheckedUpdateWithoutInsurancePoliciesInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  patientAccount?: Prisma.PatientAccountUncheckedUpdateManyWithoutTenantNestedInput
   queueSequence?: Prisma.QueueSequenceUncheckedUpdateManyWithoutTenantNestedInput
   subscriptions?: Prisma.TenantSubscriptionUncheckedUpdateManyWithoutTenantNestedInput
   settings?: Prisma.TenantSettingUncheckedUpdateManyWithoutTenantNestedInput
@@ -9061,6 +9198,7 @@ export type TenantCreateWithoutPatientsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
+  patientAccount?: Prisma.PatientAccountCreateNestedManyWithoutTenantInput
   queueSequence?: Prisma.QueueSequenceCreateNestedManyWithoutTenantInput
   currentSubscription?: Prisma.TenantSubscriptionCreateNestedOneWithoutCurrentForTenantInput
   subscriptions?: Prisma.TenantSubscriptionCreateNestedManyWithoutTenantInput
@@ -9123,6 +9261,7 @@ export type TenantUncheckedCreateWithoutPatientsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
+  patientAccount?: Prisma.PatientAccountUncheckedCreateNestedManyWithoutTenantInput
   queueSequence?: Prisma.QueueSequenceUncheckedCreateNestedManyWithoutTenantInput
   subscriptions?: Prisma.TenantSubscriptionUncheckedCreateNestedManyWithoutTenantInput
   settings?: Prisma.TenantSettingUncheckedCreateNestedManyWithoutTenantInput
@@ -9199,6 +9338,7 @@ export type TenantUpdateWithoutPatientsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  patientAccount?: Prisma.PatientAccountUpdateManyWithoutTenantNestedInput
   queueSequence?: Prisma.QueueSequenceUpdateManyWithoutTenantNestedInput
   currentSubscription?: Prisma.TenantSubscriptionUpdateOneWithoutCurrentForTenantNestedInput
   subscriptions?: Prisma.TenantSubscriptionUpdateManyWithoutTenantNestedInput
@@ -9261,6 +9401,7 @@ export type TenantUncheckedUpdateWithoutPatientsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  patientAccount?: Prisma.PatientAccountUncheckedUpdateManyWithoutTenantNestedInput
   queueSequence?: Prisma.QueueSequenceUncheckedUpdateManyWithoutTenantNestedInput
   subscriptions?: Prisma.TenantSubscriptionUncheckedUpdateManyWithoutTenantNestedInput
   settings?: Prisma.TenantSettingUncheckedUpdateManyWithoutTenantNestedInput
@@ -9274,6 +9415,270 @@ export type TenantUncheckedUpdateWithoutPatientsInput = {
   wards?: Prisma.WardUncheckedUpdateManyWithoutTenantNestedInput
   rooms?: Prisma.RoomUncheckedUpdateManyWithoutTenantNestedInput
   beds?: Prisma.BedUncheckedUpdateManyWithoutTenantNestedInput
+  allergies?: Prisma.AllergyUncheckedUpdateManyWithoutTenantNestedInput
+  insurancePolicies?: Prisma.InsurancePolicyUncheckedUpdateManyWithoutTenantNestedInput
+  emergencyContacts?: Prisma.EmergencyContactUncheckedUpdateManyWithoutTenantNestedInput
+  appointments?: Prisma.AppointmentUncheckedUpdateManyWithoutTenantNestedInput
+  encounters?: Prisma.EncounterUncheckedUpdateManyWithoutTenantNestedInput
+  admissions?: Prisma.AdmissionUncheckedUpdateManyWithoutTenantNestedInput
+  vitalSigns?: Prisma.VitalSignUncheckedUpdateManyWithoutTenantNestedInput
+  diagnoses?: Prisma.DiagnosesUncheckedUpdateManyWithoutTenantNestedInput
+  prescriptions?: Prisma.PrescriptionUncheckedUpdateManyWithoutTenantNestedInput
+  prescriptionItems?: Prisma.PrescriptionItemUncheckedUpdateManyWithoutTenantNestedInput
+  medications?: Prisma.MedicationUncheckedUpdateManyWithoutTenantNestedInput
+  dispenseRecords?: Prisma.DispenseRecordUncheckedUpdateManyWithoutTenantNestedInput
+  dispenseItems?: Prisma.DispenseItemUncheckedUpdateManyWithoutTenantNestedInput
+  labTestCatalogs?: Prisma.LabTestCatalogUncheckedUpdateManyWithoutTenantNestedInput
+  labOrders?: Prisma.LabOrderUncheckedUpdateManyWithoutTenantNestedInput
+  labOrderItems?: Prisma.LabOrderItemUncheckedUpdateManyWithoutTenantNestedInput
+  radiologyTestCatalogs?: Prisma.RadiologyTestCatalogUncheckedUpdateManyWithoutTenantNestedInput
+  radiologyOrders?: Prisma.RadiologyOrderUncheckedUpdateManyWithoutTenantNestedInput
+  radiologyOrderItems?: Prisma.RadiologyOrderItemUncheckedUpdateManyWithoutTenantNestedInput
+  inventoryItems?: Prisma.InventoryItemUncheckedUpdateManyWithoutTenantNestedInput
+  stockMovements?: Prisma.StockMovementUncheckedUpdateManyWithoutTenantNestedInput
+  invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutTenantNestedInput
+  invoiceItems?: Prisma.InvoiceItemUncheckedUpdateManyWithoutTenantNestedInput
+  payments?: Prisma.PaymentUncheckedUpdateManyWithoutTenantNestedInput
+  tenantSubscriptionEvent?: Prisma.TenantSubscriptionEventUncheckedUpdateManyWithoutTenantNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutTenantNestedInput
+  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutTenantNestedInput
+  files?: Prisma.FileAttachmentUncheckedUpdateManyWithoutTenantNestedInput
+  mrnSequences?: Prisma.MrnSequenceUncheckedUpdateManyWithoutTenantNestedInput
+}
+
+export type TenantCreateWithoutPatientAccountInput = {
+  id?: string
+  name: string
+  slug: string
+  legalName?: string | null
+  logoUrl?: string | null
+  email?: string | null
+  phone?: string | null
+  website?: string | null
+  status?: $Enums.TenantStatus
+  defaultCurrency?: $Enums.Currency
+  defaultTimezone?: string
+  defaultLocale?: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  deletedAt?: Date | string | null
+  queueSequence?: Prisma.QueueSequenceCreateNestedManyWithoutTenantInput
+  currentSubscription?: Prisma.TenantSubscriptionCreateNestedOneWithoutCurrentForTenantInput
+  subscriptions?: Prisma.TenantSubscriptionCreateNestedManyWithoutTenantInput
+  settings?: Prisma.TenantSettingCreateNestedManyWithoutTenantInput
+  memberships?: Prisma.MembershipCreateNestedManyWithoutTenantInput
+  membershipInvites?: Prisma.MembershipInviteCreateNestedManyWithoutTenantInput
+  roles?: Prisma.RoleCreateNestedManyWithoutTenantInput
+  locations?: Prisma.LocationCreateNestedManyWithoutTenantInput
+  departments?: Prisma.DepartmentCreateNestedManyWithoutTenantInput
+  staffProfiles?: Prisma.StaffProfileCreateNestedManyWithoutTenantInput
+  staffAssignments?: Prisma.StaffAssignmentCreateNestedManyWithoutTenantInput
+  wards?: Prisma.WardCreateNestedManyWithoutTenantInput
+  rooms?: Prisma.RoomCreateNestedManyWithoutTenantInput
+  beds?: Prisma.BedCreateNestedManyWithoutTenantInput
+  patients?: Prisma.PatientCreateNestedManyWithoutTenantInput
+  allergies?: Prisma.AllergyCreateNestedManyWithoutTenantInput
+  insurancePolicies?: Prisma.InsurancePolicyCreateNestedManyWithoutTenantInput
+  emergencyContacts?: Prisma.EmergencyContactCreateNestedManyWithoutTenantInput
+  appointments?: Prisma.AppointmentCreateNestedManyWithoutTenantInput
+  encounters?: Prisma.EncounterCreateNestedManyWithoutTenantInput
+  admissions?: Prisma.AdmissionCreateNestedManyWithoutTenantInput
+  vitalSigns?: Prisma.VitalSignCreateNestedManyWithoutTenantInput
+  diagnoses?: Prisma.DiagnosesCreateNestedManyWithoutTenantInput
+  prescriptions?: Prisma.PrescriptionCreateNestedManyWithoutTenantInput
+  prescriptionItems?: Prisma.PrescriptionItemCreateNestedManyWithoutTenantInput
+  medications?: Prisma.MedicationCreateNestedManyWithoutTenantInput
+  dispenseRecords?: Prisma.DispenseRecordCreateNestedManyWithoutTenantInput
+  dispenseItems?: Prisma.DispenseItemCreateNestedManyWithoutTenantInput
+  labTestCatalogs?: Prisma.LabTestCatalogCreateNestedManyWithoutTenantInput
+  labOrders?: Prisma.LabOrderCreateNestedManyWithoutTenantInput
+  labOrderItems?: Prisma.LabOrderItemCreateNestedManyWithoutTenantInput
+  radiologyTestCatalogs?: Prisma.RadiologyTestCatalogCreateNestedManyWithoutTenantInput
+  radiologyOrders?: Prisma.RadiologyOrderCreateNestedManyWithoutTenantInput
+  radiologyOrderItems?: Prisma.RadiologyOrderItemCreateNestedManyWithoutTenantInput
+  inventoryItems?: Prisma.InventoryItemCreateNestedManyWithoutTenantInput
+  stockMovements?: Prisma.StockMovementCreateNestedManyWithoutTenantInput
+  invoices?: Prisma.InvoiceCreateNestedManyWithoutTenantInput
+  invoiceItems?: Prisma.InvoiceItemCreateNestedManyWithoutTenantInput
+  payments?: Prisma.PaymentCreateNestedManyWithoutTenantInput
+  tenantSubscriptionEvent?: Prisma.TenantSubscriptionEventCreateNestedManyWithoutTenantInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutTenantInput
+  notifications?: Prisma.NotificationCreateNestedManyWithoutTenantInput
+  files?: Prisma.FileAttachmentCreateNestedManyWithoutTenantInput
+  mrnSequences?: Prisma.MrnSequenceCreateNestedManyWithoutTenantInput
+}
+
+export type TenantUncheckedCreateWithoutPatientAccountInput = {
+  id?: string
+  name: string
+  slug: string
+  legalName?: string | null
+  logoUrl?: string | null
+  email?: string | null
+  phone?: string | null
+  website?: string | null
+  status?: $Enums.TenantStatus
+  defaultCurrency?: $Enums.Currency
+  defaultTimezone?: string
+  defaultLocale?: string
+  currentSubscriptionId?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  deletedAt?: Date | string | null
+  queueSequence?: Prisma.QueueSequenceUncheckedCreateNestedManyWithoutTenantInput
+  subscriptions?: Prisma.TenantSubscriptionUncheckedCreateNestedManyWithoutTenantInput
+  settings?: Prisma.TenantSettingUncheckedCreateNestedManyWithoutTenantInput
+  memberships?: Prisma.MembershipUncheckedCreateNestedManyWithoutTenantInput
+  membershipInvites?: Prisma.MembershipInviteUncheckedCreateNestedManyWithoutTenantInput
+  roles?: Prisma.RoleUncheckedCreateNestedManyWithoutTenantInput
+  locations?: Prisma.LocationUncheckedCreateNestedManyWithoutTenantInput
+  departments?: Prisma.DepartmentUncheckedCreateNestedManyWithoutTenantInput
+  staffProfiles?: Prisma.StaffProfileUncheckedCreateNestedManyWithoutTenantInput
+  staffAssignments?: Prisma.StaffAssignmentUncheckedCreateNestedManyWithoutTenantInput
+  wards?: Prisma.WardUncheckedCreateNestedManyWithoutTenantInput
+  rooms?: Prisma.RoomUncheckedCreateNestedManyWithoutTenantInput
+  beds?: Prisma.BedUncheckedCreateNestedManyWithoutTenantInput
+  patients?: Prisma.PatientUncheckedCreateNestedManyWithoutTenantInput
+  allergies?: Prisma.AllergyUncheckedCreateNestedManyWithoutTenantInput
+  insurancePolicies?: Prisma.InsurancePolicyUncheckedCreateNestedManyWithoutTenantInput
+  emergencyContacts?: Prisma.EmergencyContactUncheckedCreateNestedManyWithoutTenantInput
+  appointments?: Prisma.AppointmentUncheckedCreateNestedManyWithoutTenantInput
+  encounters?: Prisma.EncounterUncheckedCreateNestedManyWithoutTenantInput
+  admissions?: Prisma.AdmissionUncheckedCreateNestedManyWithoutTenantInput
+  vitalSigns?: Prisma.VitalSignUncheckedCreateNestedManyWithoutTenantInput
+  diagnoses?: Prisma.DiagnosesUncheckedCreateNestedManyWithoutTenantInput
+  prescriptions?: Prisma.PrescriptionUncheckedCreateNestedManyWithoutTenantInput
+  prescriptionItems?: Prisma.PrescriptionItemUncheckedCreateNestedManyWithoutTenantInput
+  medications?: Prisma.MedicationUncheckedCreateNestedManyWithoutTenantInput
+  dispenseRecords?: Prisma.DispenseRecordUncheckedCreateNestedManyWithoutTenantInput
+  dispenseItems?: Prisma.DispenseItemUncheckedCreateNestedManyWithoutTenantInput
+  labTestCatalogs?: Prisma.LabTestCatalogUncheckedCreateNestedManyWithoutTenantInput
+  labOrders?: Prisma.LabOrderUncheckedCreateNestedManyWithoutTenantInput
+  labOrderItems?: Prisma.LabOrderItemUncheckedCreateNestedManyWithoutTenantInput
+  radiologyTestCatalogs?: Prisma.RadiologyTestCatalogUncheckedCreateNestedManyWithoutTenantInput
+  radiologyOrders?: Prisma.RadiologyOrderUncheckedCreateNestedManyWithoutTenantInput
+  radiologyOrderItems?: Prisma.RadiologyOrderItemUncheckedCreateNestedManyWithoutTenantInput
+  inventoryItems?: Prisma.InventoryItemUncheckedCreateNestedManyWithoutTenantInput
+  stockMovements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutTenantInput
+  invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutTenantInput
+  invoiceItems?: Prisma.InvoiceItemUncheckedCreateNestedManyWithoutTenantInput
+  payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutTenantInput
+  tenantSubscriptionEvent?: Prisma.TenantSubscriptionEventUncheckedCreateNestedManyWithoutTenantInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutTenantInput
+  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutTenantInput
+  files?: Prisma.FileAttachmentUncheckedCreateNestedManyWithoutTenantInput
+  mrnSequences?: Prisma.MrnSequenceUncheckedCreateNestedManyWithoutTenantInput
+}
+
+export type TenantCreateOrConnectWithoutPatientAccountInput = {
+  where: Prisma.TenantWhereUniqueInput
+  create: Prisma.XOR<Prisma.TenantCreateWithoutPatientAccountInput, Prisma.TenantUncheckedCreateWithoutPatientAccountInput>
+}
+
+export type TenantUpsertWithoutPatientAccountInput = {
+  update: Prisma.XOR<Prisma.TenantUpdateWithoutPatientAccountInput, Prisma.TenantUncheckedUpdateWithoutPatientAccountInput>
+  create: Prisma.XOR<Prisma.TenantCreateWithoutPatientAccountInput, Prisma.TenantUncheckedCreateWithoutPatientAccountInput>
+  where?: Prisma.TenantWhereInput
+}
+
+export type TenantUpdateToOneWithWhereWithoutPatientAccountInput = {
+  where?: Prisma.TenantWhereInput
+  data: Prisma.XOR<Prisma.TenantUpdateWithoutPatientAccountInput, Prisma.TenantUncheckedUpdateWithoutPatientAccountInput>
+}
+
+export type TenantUpdateWithoutPatientAccountInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  legalName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  logoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  website?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumTenantStatusFieldUpdateOperationsInput | $Enums.TenantStatus
+  defaultCurrency?: Prisma.EnumCurrencyFieldUpdateOperationsInput | $Enums.Currency
+  defaultTimezone?: Prisma.StringFieldUpdateOperationsInput | string
+  defaultLocale?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  queueSequence?: Prisma.QueueSequenceUpdateManyWithoutTenantNestedInput
+  currentSubscription?: Prisma.TenantSubscriptionUpdateOneWithoutCurrentForTenantNestedInput
+  subscriptions?: Prisma.TenantSubscriptionUpdateManyWithoutTenantNestedInput
+  settings?: Prisma.TenantSettingUpdateManyWithoutTenantNestedInput
+  memberships?: Prisma.MembershipUpdateManyWithoutTenantNestedInput
+  membershipInvites?: Prisma.MembershipInviteUpdateManyWithoutTenantNestedInput
+  roles?: Prisma.RoleUpdateManyWithoutTenantNestedInput
+  locations?: Prisma.LocationUpdateManyWithoutTenantNestedInput
+  departments?: Prisma.DepartmentUpdateManyWithoutTenantNestedInput
+  staffProfiles?: Prisma.StaffProfileUpdateManyWithoutTenantNestedInput
+  staffAssignments?: Prisma.StaffAssignmentUpdateManyWithoutTenantNestedInput
+  wards?: Prisma.WardUpdateManyWithoutTenantNestedInput
+  rooms?: Prisma.RoomUpdateManyWithoutTenantNestedInput
+  beds?: Prisma.BedUpdateManyWithoutTenantNestedInput
+  patients?: Prisma.PatientUpdateManyWithoutTenantNestedInput
+  allergies?: Prisma.AllergyUpdateManyWithoutTenantNestedInput
+  insurancePolicies?: Prisma.InsurancePolicyUpdateManyWithoutTenantNestedInput
+  emergencyContacts?: Prisma.EmergencyContactUpdateManyWithoutTenantNestedInput
+  appointments?: Prisma.AppointmentUpdateManyWithoutTenantNestedInput
+  encounters?: Prisma.EncounterUpdateManyWithoutTenantNestedInput
+  admissions?: Prisma.AdmissionUpdateManyWithoutTenantNestedInput
+  vitalSigns?: Prisma.VitalSignUpdateManyWithoutTenantNestedInput
+  diagnoses?: Prisma.DiagnosesUpdateManyWithoutTenantNestedInput
+  prescriptions?: Prisma.PrescriptionUpdateManyWithoutTenantNestedInput
+  prescriptionItems?: Prisma.PrescriptionItemUpdateManyWithoutTenantNestedInput
+  medications?: Prisma.MedicationUpdateManyWithoutTenantNestedInput
+  dispenseRecords?: Prisma.DispenseRecordUpdateManyWithoutTenantNestedInput
+  dispenseItems?: Prisma.DispenseItemUpdateManyWithoutTenantNestedInput
+  labTestCatalogs?: Prisma.LabTestCatalogUpdateManyWithoutTenantNestedInput
+  labOrders?: Prisma.LabOrderUpdateManyWithoutTenantNestedInput
+  labOrderItems?: Prisma.LabOrderItemUpdateManyWithoutTenantNestedInput
+  radiologyTestCatalogs?: Prisma.RadiologyTestCatalogUpdateManyWithoutTenantNestedInput
+  radiologyOrders?: Prisma.RadiologyOrderUpdateManyWithoutTenantNestedInput
+  radiologyOrderItems?: Prisma.RadiologyOrderItemUpdateManyWithoutTenantNestedInput
+  inventoryItems?: Prisma.InventoryItemUpdateManyWithoutTenantNestedInput
+  stockMovements?: Prisma.StockMovementUpdateManyWithoutTenantNestedInput
+  invoices?: Prisma.InvoiceUpdateManyWithoutTenantNestedInput
+  invoiceItems?: Prisma.InvoiceItemUpdateManyWithoutTenantNestedInput
+  payments?: Prisma.PaymentUpdateManyWithoutTenantNestedInput
+  tenantSubscriptionEvent?: Prisma.TenantSubscriptionEventUpdateManyWithoutTenantNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutTenantNestedInput
+  notifications?: Prisma.NotificationUpdateManyWithoutTenantNestedInput
+  files?: Prisma.FileAttachmentUpdateManyWithoutTenantNestedInput
+  mrnSequences?: Prisma.MrnSequenceUpdateManyWithoutTenantNestedInput
+}
+
+export type TenantUncheckedUpdateWithoutPatientAccountInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  legalName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  logoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  website?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumTenantStatusFieldUpdateOperationsInput | $Enums.TenantStatus
+  defaultCurrency?: Prisma.EnumCurrencyFieldUpdateOperationsInput | $Enums.Currency
+  defaultTimezone?: Prisma.StringFieldUpdateOperationsInput | string
+  defaultLocale?: Prisma.StringFieldUpdateOperationsInput | string
+  currentSubscriptionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  queueSequence?: Prisma.QueueSequenceUncheckedUpdateManyWithoutTenantNestedInput
+  subscriptions?: Prisma.TenantSubscriptionUncheckedUpdateManyWithoutTenantNestedInput
+  settings?: Prisma.TenantSettingUncheckedUpdateManyWithoutTenantNestedInput
+  memberships?: Prisma.MembershipUncheckedUpdateManyWithoutTenantNestedInput
+  membershipInvites?: Prisma.MembershipInviteUncheckedUpdateManyWithoutTenantNestedInput
+  roles?: Prisma.RoleUncheckedUpdateManyWithoutTenantNestedInput
+  locations?: Prisma.LocationUncheckedUpdateManyWithoutTenantNestedInput
+  departments?: Prisma.DepartmentUncheckedUpdateManyWithoutTenantNestedInput
+  staffProfiles?: Prisma.StaffProfileUncheckedUpdateManyWithoutTenantNestedInput
+  staffAssignments?: Prisma.StaffAssignmentUncheckedUpdateManyWithoutTenantNestedInput
+  wards?: Prisma.WardUncheckedUpdateManyWithoutTenantNestedInput
+  rooms?: Prisma.RoomUncheckedUpdateManyWithoutTenantNestedInput
+  beds?: Prisma.BedUncheckedUpdateManyWithoutTenantNestedInput
+  patients?: Prisma.PatientUncheckedUpdateManyWithoutTenantNestedInput
   allergies?: Prisma.AllergyUncheckedUpdateManyWithoutTenantNestedInput
   insurancePolicies?: Prisma.InsurancePolicyUncheckedUpdateManyWithoutTenantNestedInput
   emergencyContacts?: Prisma.EmergencyContactUncheckedUpdateManyWithoutTenantNestedInput
@@ -9321,6 +9726,7 @@ export type TenantCreateWithoutDispenseRecordsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
+  patientAccount?: Prisma.PatientAccountCreateNestedManyWithoutTenantInput
   queueSequence?: Prisma.QueueSequenceCreateNestedManyWithoutTenantInput
   currentSubscription?: Prisma.TenantSubscriptionCreateNestedOneWithoutCurrentForTenantInput
   subscriptions?: Prisma.TenantSubscriptionCreateNestedManyWithoutTenantInput
@@ -9383,6 +9789,7 @@ export type TenantUncheckedCreateWithoutDispenseRecordsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
+  patientAccount?: Prisma.PatientAccountUncheckedCreateNestedManyWithoutTenantInput
   queueSequence?: Prisma.QueueSequenceUncheckedCreateNestedManyWithoutTenantInput
   subscriptions?: Prisma.TenantSubscriptionUncheckedCreateNestedManyWithoutTenantInput
   settings?: Prisma.TenantSettingUncheckedCreateNestedManyWithoutTenantInput
@@ -9459,6 +9866,7 @@ export type TenantUpdateWithoutDispenseRecordsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  patientAccount?: Prisma.PatientAccountUpdateManyWithoutTenantNestedInput
   queueSequence?: Prisma.QueueSequenceUpdateManyWithoutTenantNestedInput
   currentSubscription?: Prisma.TenantSubscriptionUpdateOneWithoutCurrentForTenantNestedInput
   subscriptions?: Prisma.TenantSubscriptionUpdateManyWithoutTenantNestedInput
@@ -9521,6 +9929,7 @@ export type TenantUncheckedUpdateWithoutDispenseRecordsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  patientAccount?: Prisma.PatientAccountUncheckedUpdateManyWithoutTenantNestedInput
   queueSequence?: Prisma.QueueSequenceUncheckedUpdateManyWithoutTenantNestedInput
   subscriptions?: Prisma.TenantSubscriptionUncheckedUpdateManyWithoutTenantNestedInput
   settings?: Prisma.TenantSettingUncheckedUpdateManyWithoutTenantNestedInput
@@ -9581,6 +9990,7 @@ export type TenantCreateWithoutDispenseItemsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
+  patientAccount?: Prisma.PatientAccountCreateNestedManyWithoutTenantInput
   queueSequence?: Prisma.QueueSequenceCreateNestedManyWithoutTenantInput
   currentSubscription?: Prisma.TenantSubscriptionCreateNestedOneWithoutCurrentForTenantInput
   subscriptions?: Prisma.TenantSubscriptionCreateNestedManyWithoutTenantInput
@@ -9643,6 +10053,7 @@ export type TenantUncheckedCreateWithoutDispenseItemsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
+  patientAccount?: Prisma.PatientAccountUncheckedCreateNestedManyWithoutTenantInput
   queueSequence?: Prisma.QueueSequenceUncheckedCreateNestedManyWithoutTenantInput
   subscriptions?: Prisma.TenantSubscriptionUncheckedCreateNestedManyWithoutTenantInput
   settings?: Prisma.TenantSettingUncheckedCreateNestedManyWithoutTenantInput
@@ -9719,6 +10130,7 @@ export type TenantUpdateWithoutDispenseItemsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  patientAccount?: Prisma.PatientAccountUpdateManyWithoutTenantNestedInput
   queueSequence?: Prisma.QueueSequenceUpdateManyWithoutTenantNestedInput
   currentSubscription?: Prisma.TenantSubscriptionUpdateOneWithoutCurrentForTenantNestedInput
   subscriptions?: Prisma.TenantSubscriptionUpdateManyWithoutTenantNestedInput
@@ -9781,6 +10193,7 @@ export type TenantUncheckedUpdateWithoutDispenseItemsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  patientAccount?: Prisma.PatientAccountUncheckedUpdateManyWithoutTenantNestedInput
   queueSequence?: Prisma.QueueSequenceUncheckedUpdateManyWithoutTenantNestedInput
   subscriptions?: Prisma.TenantSubscriptionUncheckedUpdateManyWithoutTenantNestedInput
   settings?: Prisma.TenantSettingUncheckedUpdateManyWithoutTenantNestedInput
@@ -9841,6 +10254,7 @@ export type TenantCreateWithoutMedicationsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
+  patientAccount?: Prisma.PatientAccountCreateNestedManyWithoutTenantInput
   queueSequence?: Prisma.QueueSequenceCreateNestedManyWithoutTenantInput
   currentSubscription?: Prisma.TenantSubscriptionCreateNestedOneWithoutCurrentForTenantInput
   subscriptions?: Prisma.TenantSubscriptionCreateNestedManyWithoutTenantInput
@@ -9903,6 +10317,7 @@ export type TenantUncheckedCreateWithoutMedicationsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
+  patientAccount?: Prisma.PatientAccountUncheckedCreateNestedManyWithoutTenantInput
   queueSequence?: Prisma.QueueSequenceUncheckedCreateNestedManyWithoutTenantInput
   subscriptions?: Prisma.TenantSubscriptionUncheckedCreateNestedManyWithoutTenantInput
   settings?: Prisma.TenantSettingUncheckedCreateNestedManyWithoutTenantInput
@@ -9979,6 +10394,7 @@ export type TenantUpdateWithoutMedicationsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  patientAccount?: Prisma.PatientAccountUpdateManyWithoutTenantNestedInput
   queueSequence?: Prisma.QueueSequenceUpdateManyWithoutTenantNestedInput
   currentSubscription?: Prisma.TenantSubscriptionUpdateOneWithoutCurrentForTenantNestedInput
   subscriptions?: Prisma.TenantSubscriptionUpdateManyWithoutTenantNestedInput
@@ -10041,6 +10457,7 @@ export type TenantUncheckedUpdateWithoutMedicationsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  patientAccount?: Prisma.PatientAccountUncheckedUpdateManyWithoutTenantNestedInput
   queueSequence?: Prisma.QueueSequenceUncheckedUpdateManyWithoutTenantNestedInput
   subscriptions?: Prisma.TenantSubscriptionUncheckedUpdateManyWithoutTenantNestedInput
   settings?: Prisma.TenantSettingUncheckedUpdateManyWithoutTenantNestedInput
@@ -10101,6 +10518,7 @@ export type TenantCreateWithoutRadiologyOrdersInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
+  patientAccount?: Prisma.PatientAccountCreateNestedManyWithoutTenantInput
   queueSequence?: Prisma.QueueSequenceCreateNestedManyWithoutTenantInput
   currentSubscription?: Prisma.TenantSubscriptionCreateNestedOneWithoutCurrentForTenantInput
   subscriptions?: Prisma.TenantSubscriptionCreateNestedManyWithoutTenantInput
@@ -10163,6 +10581,7 @@ export type TenantUncheckedCreateWithoutRadiologyOrdersInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
+  patientAccount?: Prisma.PatientAccountUncheckedCreateNestedManyWithoutTenantInput
   queueSequence?: Prisma.QueueSequenceUncheckedCreateNestedManyWithoutTenantInput
   subscriptions?: Prisma.TenantSubscriptionUncheckedCreateNestedManyWithoutTenantInput
   settings?: Prisma.TenantSettingUncheckedCreateNestedManyWithoutTenantInput
@@ -10239,6 +10658,7 @@ export type TenantUpdateWithoutRadiologyOrdersInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  patientAccount?: Prisma.PatientAccountUpdateManyWithoutTenantNestedInput
   queueSequence?: Prisma.QueueSequenceUpdateManyWithoutTenantNestedInput
   currentSubscription?: Prisma.TenantSubscriptionUpdateOneWithoutCurrentForTenantNestedInput
   subscriptions?: Prisma.TenantSubscriptionUpdateManyWithoutTenantNestedInput
@@ -10301,6 +10721,7 @@ export type TenantUncheckedUpdateWithoutRadiologyOrdersInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  patientAccount?: Prisma.PatientAccountUncheckedUpdateManyWithoutTenantNestedInput
   queueSequence?: Prisma.QueueSequenceUncheckedUpdateManyWithoutTenantNestedInput
   subscriptions?: Prisma.TenantSubscriptionUncheckedUpdateManyWithoutTenantNestedInput
   settings?: Prisma.TenantSettingUncheckedUpdateManyWithoutTenantNestedInput
@@ -10361,6 +10782,7 @@ export type TenantCreateWithoutRadiologyOrderItemsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
+  patientAccount?: Prisma.PatientAccountCreateNestedManyWithoutTenantInput
   queueSequence?: Prisma.QueueSequenceCreateNestedManyWithoutTenantInput
   currentSubscription?: Prisma.TenantSubscriptionCreateNestedOneWithoutCurrentForTenantInput
   subscriptions?: Prisma.TenantSubscriptionCreateNestedManyWithoutTenantInput
@@ -10423,6 +10845,7 @@ export type TenantUncheckedCreateWithoutRadiologyOrderItemsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
+  patientAccount?: Prisma.PatientAccountUncheckedCreateNestedManyWithoutTenantInput
   queueSequence?: Prisma.QueueSequenceUncheckedCreateNestedManyWithoutTenantInput
   subscriptions?: Prisma.TenantSubscriptionUncheckedCreateNestedManyWithoutTenantInput
   settings?: Prisma.TenantSettingUncheckedCreateNestedManyWithoutTenantInput
@@ -10499,6 +10922,7 @@ export type TenantUpdateWithoutRadiologyOrderItemsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  patientAccount?: Prisma.PatientAccountUpdateManyWithoutTenantNestedInput
   queueSequence?: Prisma.QueueSequenceUpdateManyWithoutTenantNestedInput
   currentSubscription?: Prisma.TenantSubscriptionUpdateOneWithoutCurrentForTenantNestedInput
   subscriptions?: Prisma.TenantSubscriptionUpdateManyWithoutTenantNestedInput
@@ -10561,6 +10985,7 @@ export type TenantUncheckedUpdateWithoutRadiologyOrderItemsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  patientAccount?: Prisma.PatientAccountUncheckedUpdateManyWithoutTenantNestedInput
   queueSequence?: Prisma.QueueSequenceUncheckedUpdateManyWithoutTenantNestedInput
   subscriptions?: Prisma.TenantSubscriptionUncheckedUpdateManyWithoutTenantNestedInput
   settings?: Prisma.TenantSettingUncheckedUpdateManyWithoutTenantNestedInput
@@ -10621,6 +11046,7 @@ export type TenantCreateWithoutRadiologyTestCatalogsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
+  patientAccount?: Prisma.PatientAccountCreateNestedManyWithoutTenantInput
   queueSequence?: Prisma.QueueSequenceCreateNestedManyWithoutTenantInput
   currentSubscription?: Prisma.TenantSubscriptionCreateNestedOneWithoutCurrentForTenantInput
   subscriptions?: Prisma.TenantSubscriptionCreateNestedManyWithoutTenantInput
@@ -10683,6 +11109,7 @@ export type TenantUncheckedCreateWithoutRadiologyTestCatalogsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
+  patientAccount?: Prisma.PatientAccountUncheckedCreateNestedManyWithoutTenantInput
   queueSequence?: Prisma.QueueSequenceUncheckedCreateNestedManyWithoutTenantInput
   subscriptions?: Prisma.TenantSubscriptionUncheckedCreateNestedManyWithoutTenantInput
   settings?: Prisma.TenantSettingUncheckedCreateNestedManyWithoutTenantInput
@@ -10759,6 +11186,7 @@ export type TenantUpdateWithoutRadiologyTestCatalogsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  patientAccount?: Prisma.PatientAccountUpdateManyWithoutTenantNestedInput
   queueSequence?: Prisma.QueueSequenceUpdateManyWithoutTenantNestedInput
   currentSubscription?: Prisma.TenantSubscriptionUpdateOneWithoutCurrentForTenantNestedInput
   subscriptions?: Prisma.TenantSubscriptionUpdateManyWithoutTenantNestedInput
@@ -10821,6 +11249,7 @@ export type TenantUncheckedUpdateWithoutRadiologyTestCatalogsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  patientAccount?: Prisma.PatientAccountUncheckedUpdateManyWithoutTenantNestedInput
   queueSequence?: Prisma.QueueSequenceUncheckedUpdateManyWithoutTenantNestedInput
   subscriptions?: Prisma.TenantSubscriptionUncheckedUpdateManyWithoutTenantNestedInput
   settings?: Prisma.TenantSettingUncheckedUpdateManyWithoutTenantNestedInput
@@ -10881,6 +11310,7 @@ export type TenantCreateWithoutAuditLogsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
+  patientAccount?: Prisma.PatientAccountCreateNestedManyWithoutTenantInput
   queueSequence?: Prisma.QueueSequenceCreateNestedManyWithoutTenantInput
   currentSubscription?: Prisma.TenantSubscriptionCreateNestedOneWithoutCurrentForTenantInput
   subscriptions?: Prisma.TenantSubscriptionCreateNestedManyWithoutTenantInput
@@ -10943,6 +11373,7 @@ export type TenantUncheckedCreateWithoutAuditLogsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
+  patientAccount?: Prisma.PatientAccountUncheckedCreateNestedManyWithoutTenantInput
   queueSequence?: Prisma.QueueSequenceUncheckedCreateNestedManyWithoutTenantInput
   subscriptions?: Prisma.TenantSubscriptionUncheckedCreateNestedManyWithoutTenantInput
   settings?: Prisma.TenantSettingUncheckedCreateNestedManyWithoutTenantInput
@@ -11019,6 +11450,7 @@ export type TenantUpdateWithoutAuditLogsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  patientAccount?: Prisma.PatientAccountUpdateManyWithoutTenantNestedInput
   queueSequence?: Prisma.QueueSequenceUpdateManyWithoutTenantNestedInput
   currentSubscription?: Prisma.TenantSubscriptionUpdateOneWithoutCurrentForTenantNestedInput
   subscriptions?: Prisma.TenantSubscriptionUpdateManyWithoutTenantNestedInput
@@ -11081,6 +11513,7 @@ export type TenantUncheckedUpdateWithoutAuditLogsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  patientAccount?: Prisma.PatientAccountUncheckedUpdateManyWithoutTenantNestedInput
   queueSequence?: Prisma.QueueSequenceUncheckedUpdateManyWithoutTenantNestedInput
   subscriptions?: Prisma.TenantSubscriptionUncheckedUpdateManyWithoutTenantNestedInput
   settings?: Prisma.TenantSettingUncheckedUpdateManyWithoutTenantNestedInput
@@ -11141,6 +11574,7 @@ export type TenantCreateWithoutNotificationsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
+  patientAccount?: Prisma.PatientAccountCreateNestedManyWithoutTenantInput
   queueSequence?: Prisma.QueueSequenceCreateNestedManyWithoutTenantInput
   currentSubscription?: Prisma.TenantSubscriptionCreateNestedOneWithoutCurrentForTenantInput
   subscriptions?: Prisma.TenantSubscriptionCreateNestedManyWithoutTenantInput
@@ -11203,6 +11637,7 @@ export type TenantUncheckedCreateWithoutNotificationsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
+  patientAccount?: Prisma.PatientAccountUncheckedCreateNestedManyWithoutTenantInput
   queueSequence?: Prisma.QueueSequenceUncheckedCreateNestedManyWithoutTenantInput
   subscriptions?: Prisma.TenantSubscriptionUncheckedCreateNestedManyWithoutTenantInput
   settings?: Prisma.TenantSettingUncheckedCreateNestedManyWithoutTenantInput
@@ -11279,6 +11714,7 @@ export type TenantUpdateWithoutNotificationsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  patientAccount?: Prisma.PatientAccountUpdateManyWithoutTenantNestedInput
   queueSequence?: Prisma.QueueSequenceUpdateManyWithoutTenantNestedInput
   currentSubscription?: Prisma.TenantSubscriptionUpdateOneWithoutCurrentForTenantNestedInput
   subscriptions?: Prisma.TenantSubscriptionUpdateManyWithoutTenantNestedInput
@@ -11341,6 +11777,7 @@ export type TenantUncheckedUpdateWithoutNotificationsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  patientAccount?: Prisma.PatientAccountUncheckedUpdateManyWithoutTenantNestedInput
   queueSequence?: Prisma.QueueSequenceUncheckedUpdateManyWithoutTenantNestedInput
   subscriptions?: Prisma.TenantSubscriptionUncheckedUpdateManyWithoutTenantNestedInput
   settings?: Prisma.TenantSettingUncheckedUpdateManyWithoutTenantNestedInput
@@ -11401,6 +11838,7 @@ export type TenantCreateWithoutFilesInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
+  patientAccount?: Prisma.PatientAccountCreateNestedManyWithoutTenantInput
   queueSequence?: Prisma.QueueSequenceCreateNestedManyWithoutTenantInput
   currentSubscription?: Prisma.TenantSubscriptionCreateNestedOneWithoutCurrentForTenantInput
   subscriptions?: Prisma.TenantSubscriptionCreateNestedManyWithoutTenantInput
@@ -11463,6 +11901,7 @@ export type TenantUncheckedCreateWithoutFilesInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
+  patientAccount?: Prisma.PatientAccountUncheckedCreateNestedManyWithoutTenantInput
   queueSequence?: Prisma.QueueSequenceUncheckedCreateNestedManyWithoutTenantInput
   subscriptions?: Prisma.TenantSubscriptionUncheckedCreateNestedManyWithoutTenantInput
   settings?: Prisma.TenantSettingUncheckedCreateNestedManyWithoutTenantInput
@@ -11539,6 +11978,7 @@ export type TenantUpdateWithoutFilesInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  patientAccount?: Prisma.PatientAccountUpdateManyWithoutTenantNestedInput
   queueSequence?: Prisma.QueueSequenceUpdateManyWithoutTenantNestedInput
   currentSubscription?: Prisma.TenantSubscriptionUpdateOneWithoutCurrentForTenantNestedInput
   subscriptions?: Prisma.TenantSubscriptionUpdateManyWithoutTenantNestedInput
@@ -11601,6 +12041,7 @@ export type TenantUncheckedUpdateWithoutFilesInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  patientAccount?: Prisma.PatientAccountUncheckedUpdateManyWithoutTenantNestedInput
   queueSequence?: Prisma.QueueSequenceUncheckedUpdateManyWithoutTenantNestedInput
   subscriptions?: Prisma.TenantSubscriptionUncheckedUpdateManyWithoutTenantNestedInput
   settings?: Prisma.TenantSettingUncheckedUpdateManyWithoutTenantNestedInput
@@ -11661,6 +12102,7 @@ export type TenantCreateWithoutSettingsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
+  patientAccount?: Prisma.PatientAccountCreateNestedManyWithoutTenantInput
   queueSequence?: Prisma.QueueSequenceCreateNestedManyWithoutTenantInput
   currentSubscription?: Prisma.TenantSubscriptionCreateNestedOneWithoutCurrentForTenantInput
   subscriptions?: Prisma.TenantSubscriptionCreateNestedManyWithoutTenantInput
@@ -11723,6 +12165,7 @@ export type TenantUncheckedCreateWithoutSettingsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
+  patientAccount?: Prisma.PatientAccountUncheckedCreateNestedManyWithoutTenantInput
   queueSequence?: Prisma.QueueSequenceUncheckedCreateNestedManyWithoutTenantInput
   subscriptions?: Prisma.TenantSubscriptionUncheckedCreateNestedManyWithoutTenantInput
   memberships?: Prisma.MembershipUncheckedCreateNestedManyWithoutTenantInput
@@ -11799,6 +12242,7 @@ export type TenantUpdateWithoutSettingsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  patientAccount?: Prisma.PatientAccountUpdateManyWithoutTenantNestedInput
   queueSequence?: Prisma.QueueSequenceUpdateManyWithoutTenantNestedInput
   currentSubscription?: Prisma.TenantSubscriptionUpdateOneWithoutCurrentForTenantNestedInput
   subscriptions?: Prisma.TenantSubscriptionUpdateManyWithoutTenantNestedInput
@@ -11861,6 +12305,7 @@ export type TenantUncheckedUpdateWithoutSettingsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  patientAccount?: Prisma.PatientAccountUncheckedUpdateManyWithoutTenantNestedInput
   queueSequence?: Prisma.QueueSequenceUncheckedUpdateManyWithoutTenantNestedInput
   subscriptions?: Prisma.TenantSubscriptionUncheckedUpdateManyWithoutTenantNestedInput
   memberships?: Prisma.MembershipUncheckedUpdateManyWithoutTenantNestedInput
@@ -11921,6 +12366,7 @@ export type TenantCreateWithoutSubscriptionsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
+  patientAccount?: Prisma.PatientAccountCreateNestedManyWithoutTenantInput
   queueSequence?: Prisma.QueueSequenceCreateNestedManyWithoutTenantInput
   currentSubscription?: Prisma.TenantSubscriptionCreateNestedOneWithoutCurrentForTenantInput
   settings?: Prisma.TenantSettingCreateNestedManyWithoutTenantInput
@@ -11983,6 +12429,7 @@ export type TenantUncheckedCreateWithoutSubscriptionsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
+  patientAccount?: Prisma.PatientAccountUncheckedCreateNestedManyWithoutTenantInput
   queueSequence?: Prisma.QueueSequenceUncheckedCreateNestedManyWithoutTenantInput
   settings?: Prisma.TenantSettingUncheckedCreateNestedManyWithoutTenantInput
   memberships?: Prisma.MembershipUncheckedCreateNestedManyWithoutTenantInput
@@ -12048,6 +12495,7 @@ export type TenantCreateWithoutCurrentSubscriptionInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
+  patientAccount?: Prisma.PatientAccountCreateNestedManyWithoutTenantInput
   queueSequence?: Prisma.QueueSequenceCreateNestedManyWithoutTenantInput
   subscriptions?: Prisma.TenantSubscriptionCreateNestedManyWithoutTenantInput
   settings?: Prisma.TenantSettingCreateNestedManyWithoutTenantInput
@@ -12109,6 +12557,7 @@ export type TenantUncheckedCreateWithoutCurrentSubscriptionInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
+  patientAccount?: Prisma.PatientAccountUncheckedCreateNestedManyWithoutTenantInput
   queueSequence?: Prisma.QueueSequenceUncheckedCreateNestedManyWithoutTenantInput
   subscriptions?: Prisma.TenantSubscriptionUncheckedCreateNestedManyWithoutTenantInput
   settings?: Prisma.TenantSettingUncheckedCreateNestedManyWithoutTenantInput
@@ -12186,6 +12635,7 @@ export type TenantUpdateWithoutSubscriptionsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  patientAccount?: Prisma.PatientAccountUpdateManyWithoutTenantNestedInput
   queueSequence?: Prisma.QueueSequenceUpdateManyWithoutTenantNestedInput
   currentSubscription?: Prisma.TenantSubscriptionUpdateOneWithoutCurrentForTenantNestedInput
   settings?: Prisma.TenantSettingUpdateManyWithoutTenantNestedInput
@@ -12248,6 +12698,7 @@ export type TenantUncheckedUpdateWithoutSubscriptionsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  patientAccount?: Prisma.PatientAccountUncheckedUpdateManyWithoutTenantNestedInput
   queueSequence?: Prisma.QueueSequenceUncheckedUpdateManyWithoutTenantNestedInput
   settings?: Prisma.TenantSettingUncheckedUpdateManyWithoutTenantNestedInput
   memberships?: Prisma.MembershipUncheckedUpdateManyWithoutTenantNestedInput
@@ -12319,6 +12770,7 @@ export type TenantUpdateWithoutCurrentSubscriptionInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  patientAccount?: Prisma.PatientAccountUpdateManyWithoutTenantNestedInput
   queueSequence?: Prisma.QueueSequenceUpdateManyWithoutTenantNestedInput
   subscriptions?: Prisma.TenantSubscriptionUpdateManyWithoutTenantNestedInput
   settings?: Prisma.TenantSettingUpdateManyWithoutTenantNestedInput
@@ -12380,6 +12832,7 @@ export type TenantUncheckedUpdateWithoutCurrentSubscriptionInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  patientAccount?: Prisma.PatientAccountUncheckedUpdateManyWithoutTenantNestedInput
   queueSequence?: Prisma.QueueSequenceUncheckedUpdateManyWithoutTenantNestedInput
   subscriptions?: Prisma.TenantSubscriptionUncheckedUpdateManyWithoutTenantNestedInput
   settings?: Prisma.TenantSettingUncheckedUpdateManyWithoutTenantNestedInput
@@ -12441,6 +12894,7 @@ export type TenantCreateWithoutTenantSubscriptionEventInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
+  patientAccount?: Prisma.PatientAccountCreateNestedManyWithoutTenantInput
   queueSequence?: Prisma.QueueSequenceCreateNestedManyWithoutTenantInput
   currentSubscription?: Prisma.TenantSubscriptionCreateNestedOneWithoutCurrentForTenantInput
   subscriptions?: Prisma.TenantSubscriptionCreateNestedManyWithoutTenantInput
@@ -12503,6 +12957,7 @@ export type TenantUncheckedCreateWithoutTenantSubscriptionEventInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
+  patientAccount?: Prisma.PatientAccountUncheckedCreateNestedManyWithoutTenantInput
   queueSequence?: Prisma.QueueSequenceUncheckedCreateNestedManyWithoutTenantInput
   subscriptions?: Prisma.TenantSubscriptionUncheckedCreateNestedManyWithoutTenantInput
   settings?: Prisma.TenantSettingUncheckedCreateNestedManyWithoutTenantInput
@@ -12579,6 +13034,7 @@ export type TenantUpdateWithoutTenantSubscriptionEventInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  patientAccount?: Prisma.PatientAccountUpdateManyWithoutTenantNestedInput
   queueSequence?: Prisma.QueueSequenceUpdateManyWithoutTenantNestedInput
   currentSubscription?: Prisma.TenantSubscriptionUpdateOneWithoutCurrentForTenantNestedInput
   subscriptions?: Prisma.TenantSubscriptionUpdateManyWithoutTenantNestedInput
@@ -12641,6 +13097,7 @@ export type TenantUncheckedUpdateWithoutTenantSubscriptionEventInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  patientAccount?: Prisma.PatientAccountUncheckedUpdateManyWithoutTenantNestedInput
   queueSequence?: Prisma.QueueSequenceUncheckedUpdateManyWithoutTenantNestedInput
   subscriptions?: Prisma.TenantSubscriptionUncheckedUpdateManyWithoutTenantNestedInput
   settings?: Prisma.TenantSettingUncheckedUpdateManyWithoutTenantNestedInput
@@ -12701,6 +13158,7 @@ export type TenantCreateWithoutMrnSequencesInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
+  patientAccount?: Prisma.PatientAccountCreateNestedManyWithoutTenantInput
   queueSequence?: Prisma.QueueSequenceCreateNestedManyWithoutTenantInput
   currentSubscription?: Prisma.TenantSubscriptionCreateNestedOneWithoutCurrentForTenantInput
   subscriptions?: Prisma.TenantSubscriptionCreateNestedManyWithoutTenantInput
@@ -12763,6 +13221,7 @@ export type TenantUncheckedCreateWithoutMrnSequencesInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
+  patientAccount?: Prisma.PatientAccountUncheckedCreateNestedManyWithoutTenantInput
   queueSequence?: Prisma.QueueSequenceUncheckedCreateNestedManyWithoutTenantInput
   subscriptions?: Prisma.TenantSubscriptionUncheckedCreateNestedManyWithoutTenantInput
   settings?: Prisma.TenantSettingUncheckedCreateNestedManyWithoutTenantInput
@@ -12839,6 +13298,7 @@ export type TenantUpdateWithoutMrnSequencesInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  patientAccount?: Prisma.PatientAccountUpdateManyWithoutTenantNestedInput
   queueSequence?: Prisma.QueueSequenceUpdateManyWithoutTenantNestedInput
   currentSubscription?: Prisma.TenantSubscriptionUpdateOneWithoutCurrentForTenantNestedInput
   subscriptions?: Prisma.TenantSubscriptionUpdateManyWithoutTenantNestedInput
@@ -12901,6 +13361,7 @@ export type TenantUncheckedUpdateWithoutMrnSequencesInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  patientAccount?: Prisma.PatientAccountUncheckedUpdateManyWithoutTenantNestedInput
   queueSequence?: Prisma.QueueSequenceUncheckedUpdateManyWithoutTenantNestedInput
   subscriptions?: Prisma.TenantSubscriptionUncheckedUpdateManyWithoutTenantNestedInput
   settings?: Prisma.TenantSettingUncheckedUpdateManyWithoutTenantNestedInput
@@ -12951,6 +13412,7 @@ export type TenantUncheckedUpdateWithoutMrnSequencesInput = {
  */
 
 export type TenantCountOutputType = {
+  patientAccount: number
   queueSequence: number
   subscriptions: number
   settings: number
@@ -12997,6 +13459,7 @@ export type TenantCountOutputType = {
 }
 
 export type TenantCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  patientAccount?: boolean | TenantCountOutputTypeCountPatientAccountArgs
   queueSequence?: boolean | TenantCountOutputTypeCountQueueSequenceArgs
   subscriptions?: boolean | TenantCountOutputTypeCountSubscriptionsArgs
   settings?: boolean | TenantCountOutputTypeCountSettingsArgs
@@ -13050,6 +13513,13 @@ export type TenantCountOutputTypeDefaultArgs<ExtArgs extends runtime.Types.Exten
    * Select specific fields to fetch from the TenantCountOutputType
    */
   select?: Prisma.TenantCountOutputTypeSelect<ExtArgs> | null
+}
+
+/**
+ * TenantCountOutputType without action
+ */
+export type TenantCountOutputTypeCountPatientAccountArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.PatientAccountWhereInput
 }
 
 /**
@@ -13371,6 +13841,7 @@ export type TenantSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs =
   createdAt?: boolean
   updatedAt?: boolean
   deletedAt?: boolean
+  patientAccount?: boolean | Prisma.Tenant$patientAccountArgs<ExtArgs>
   queueSequence?: boolean | Prisma.Tenant$queueSequenceArgs<ExtArgs>
   currentSubscription?: boolean | Prisma.Tenant$currentSubscriptionArgs<ExtArgs>
   subscriptions?: boolean | Prisma.Tenant$subscriptionsArgs<ExtArgs>
@@ -13441,6 +13912,7 @@ export type TenantSelectScalar = {
 
 export type TenantOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "slug" | "legalName" | "logoUrl" | "email" | "phone" | "website" | "status" | "defaultCurrency" | "defaultTimezone" | "defaultLocale" | "currentSubscriptionId" | "createdAt" | "updatedAt" | "deletedAt", ExtArgs["result"]["tenant"]>
 export type TenantInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  patientAccount?: boolean | Prisma.Tenant$patientAccountArgs<ExtArgs>
   queueSequence?: boolean | Prisma.Tenant$queueSequenceArgs<ExtArgs>
   currentSubscription?: boolean | Prisma.Tenant$currentSubscriptionArgs<ExtArgs>
   subscriptions?: boolean | Prisma.Tenant$subscriptionsArgs<ExtArgs>
@@ -13491,6 +13963,7 @@ export type TenantInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs 
 export type $TenantPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "Tenant"
   objects: {
+    patientAccount: Prisma.$PatientAccountPayload<ExtArgs>[]
     queueSequence: Prisma.$QueueSequencePayload<ExtArgs>[]
     currentSubscription: Prisma.$TenantSubscriptionPayload<ExtArgs> | null
     subscriptions: Prisma.$TenantSubscriptionPayload<ExtArgs>[]
@@ -13893,6 +14366,7 @@ readonly fields: TenantFieldRefs;
  */
 export interface Prisma__TenantClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
+  patientAccount<T extends Prisma.Tenant$patientAccountArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Tenant$patientAccountArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PatientAccountPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   queueSequence<T extends Prisma.Tenant$queueSequenceArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Tenant$queueSequenceArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$QueueSequencePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   currentSubscription<T extends Prisma.Tenant$currentSubscriptionArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Tenant$currentSubscriptionArgs<ExtArgs>>): Prisma.Prisma__TenantSubscriptionClient<runtime.Types.Result.GetResult<Prisma.$TenantSubscriptionPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   subscriptions<T extends Prisma.Tenant$subscriptionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Tenant$subscriptionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$TenantSubscriptionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
@@ -14327,6 +14801,30 @@ export type TenantDeleteManyArgs<ExtArgs extends runtime.Types.Extensions.Intern
    * Limit how many Tenants to delete.
    */
   limit?: number
+}
+
+/**
+ * Tenant.patientAccount
+ */
+export type Tenant$patientAccountArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the PatientAccount
+   */
+  select?: Prisma.PatientAccountSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the PatientAccount
+   */
+  omit?: Prisma.PatientAccountOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.PatientAccountInclude<ExtArgs> | null
+  where?: Prisma.PatientAccountWhereInput
+  orderBy?: Prisma.PatientAccountOrderByWithRelationInput | Prisma.PatientAccountOrderByWithRelationInput[]
+  cursor?: Prisma.PatientAccountWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.PatientAccountScalarFieldEnum | Prisma.PatientAccountScalarFieldEnum[]
 }
 
 /**

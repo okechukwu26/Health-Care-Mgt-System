@@ -7,7 +7,7 @@ export const configs = {
 
 export const checkConfigs = () => {
   for (const [key, value] of Object.entries(configs)) {
-    if (!value) {
+    if (value === undefined || value === null || value === "") {
       throw new BaseError(`Environment variable: ${key} missing.`);
     }
   }

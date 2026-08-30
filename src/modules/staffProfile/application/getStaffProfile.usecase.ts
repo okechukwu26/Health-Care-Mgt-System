@@ -1,3 +1,4 @@
+import { isPrimary } from "node:cluster";
 import { Prisma } from "../../../generated/prisma/client";
 import { StaffProfileRepository } from "../domain/staffProfile.repository";
 import { StaffProfileNotFoundError } from "../domain/staffProfile.errors";
@@ -35,6 +36,7 @@ export class GetStaffProfileUsecase {
     }
     const select: Prisma.StaffProfileSelect = {
       id: true,
+
       department: true,
       membership: {
         select: {

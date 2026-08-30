@@ -45,9 +45,9 @@ export type LocationMinAggregateOutputType = {
   name: string | null
   type: $Enums.LocationType | null
   isOperational: boolean | null
-  country: string | null
-  stateProvince: string | null
-  city: string | null
+  countryId: string | null
+  stateId: string | null
+  cityId: string | null
   addressLine1: string | null
   addressLine2: string | null
   postalCode: string | null
@@ -71,9 +71,9 @@ export type LocationMaxAggregateOutputType = {
   name: string | null
   type: $Enums.LocationType | null
   isOperational: boolean | null
-  country: string | null
-  stateProvince: string | null
-  city: string | null
+  countryId: string | null
+  stateId: string | null
+  cityId: string | null
   addressLine1: string | null
   addressLine2: string | null
   postalCode: string | null
@@ -97,9 +97,9 @@ export type LocationCountAggregateOutputType = {
   name: number
   type: number
   isOperational: number
-  country: number
-  stateProvince: number
-  city: number
+  countryId: number
+  stateId: number
+  cityId: number
   addressLine1: number
   addressLine2: number
   postalCode: number
@@ -135,9 +135,9 @@ export type LocationMinAggregateInputType = {
   name?: true
   type?: true
   isOperational?: true
-  country?: true
-  stateProvince?: true
-  city?: true
+  countryId?: true
+  stateId?: true
+  cityId?: true
   addressLine1?: true
   addressLine2?: true
   postalCode?: true
@@ -161,9 +161,9 @@ export type LocationMaxAggregateInputType = {
   name?: true
   type?: true
   isOperational?: true
-  country?: true
-  stateProvince?: true
-  city?: true
+  countryId?: true
+  stateId?: true
+  cityId?: true
   addressLine1?: true
   addressLine2?: true
   postalCode?: true
@@ -187,9 +187,9 @@ export type LocationCountAggregateInputType = {
   name?: true
   type?: true
   isOperational?: true
-  country?: true
-  stateProvince?: true
-  city?: true
+  countryId?: true
+  stateId?: true
+  cityId?: true
   addressLine1?: true
   addressLine2?: true
   postalCode?: true
@@ -300,9 +300,9 @@ export type LocationGroupByOutputType = {
   name: string
   type: $Enums.LocationType
   isOperational: boolean
-  country: string
-  stateProvince: string | null
-  city: string | null
+  countryId: string
+  stateId: string | null
+  cityId: string | null
   addressLine1: string | null
   addressLine2: string | null
   postalCode: string | null
@@ -349,9 +349,9 @@ export type LocationWhereInput = {
   name?: Prisma.StringFilter<"Location"> | string
   type?: Prisma.EnumLocationTypeFilter<"Location"> | $Enums.LocationType
   isOperational?: Prisma.BoolFilter<"Location"> | boolean
-  country?: Prisma.StringFilter<"Location"> | string
-  stateProvince?: Prisma.StringNullableFilter<"Location"> | string | null
-  city?: Prisma.StringNullableFilter<"Location"> | string | null
+  countryId?: Prisma.StringFilter<"Location"> | string
+  stateId?: Prisma.StringNullableFilter<"Location"> | string | null
+  cityId?: Prisma.StringNullableFilter<"Location"> | string | null
   addressLine1?: Prisma.StringNullableFilter<"Location"> | string | null
   addressLine2?: Prisma.StringNullableFilter<"Location"> | string | null
   postalCode?: Prisma.StringNullableFilter<"Location"> | string | null
@@ -369,6 +369,9 @@ export type LocationWhereInput = {
   childLocations?: Prisma.LocationListRelationFilter
   patients?: Prisma.PatientListRelationFilter
   queueSequence?: Prisma.QueueSequenceListRelationFilter
+  country?: Prisma.XOR<Prisma.CountryScalarRelationFilter, Prisma.CountryWhereInput>
+  state?: Prisma.XOR<Prisma.StateNullableScalarRelationFilter, Prisma.StateWhereInput> | null
+  city?: Prisma.XOR<Prisma.CityNullableScalarRelationFilter, Prisma.CityWhereInput> | null
   memberCreatedBy?: Prisma.XOR<Prisma.MembershipScalarRelationFilter, Prisma.MembershipWhereInput>
   membershipRoles?: Prisma.MembershipRoleListRelationFilter
   membershipInviteRoles?: Prisma.MembershipInviteRoleListRelationFilter
@@ -389,6 +392,7 @@ export type LocationWhereInput = {
   payments?: Prisma.PaymentListRelationFilter
   inventoryItems?: Prisma.InventoryItemListRelationFilter
   stockMovements?: Prisma.StockMovementListRelationFilter
+  locationImages?: Prisma.LocationImageListRelationFilter
 }
 
 export type LocationOrderByWithRelationInput = {
@@ -400,9 +404,9 @@ export type LocationOrderByWithRelationInput = {
   name?: Prisma.SortOrder
   type?: Prisma.SortOrder
   isOperational?: Prisma.SortOrder
-  country?: Prisma.SortOrder
-  stateProvince?: Prisma.SortOrderInput | Prisma.SortOrder
-  city?: Prisma.SortOrderInput | Prisma.SortOrder
+  countryId?: Prisma.SortOrder
+  stateId?: Prisma.SortOrderInput | Prisma.SortOrder
+  cityId?: Prisma.SortOrderInput | Prisma.SortOrder
   addressLine1?: Prisma.SortOrderInput | Prisma.SortOrder
   addressLine2?: Prisma.SortOrderInput | Prisma.SortOrder
   postalCode?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -420,6 +424,9 @@ export type LocationOrderByWithRelationInput = {
   childLocations?: Prisma.LocationOrderByRelationAggregateInput
   patients?: Prisma.PatientOrderByRelationAggregateInput
   queueSequence?: Prisma.QueueSequenceOrderByRelationAggregateInput
+  country?: Prisma.CountryOrderByWithRelationInput
+  state?: Prisma.StateOrderByWithRelationInput
+  city?: Prisma.CityOrderByWithRelationInput
   memberCreatedBy?: Prisma.MembershipOrderByWithRelationInput
   membershipRoles?: Prisma.MembershipRoleOrderByRelationAggregateInput
   membershipInviteRoles?: Prisma.MembershipInviteRoleOrderByRelationAggregateInput
@@ -440,6 +447,7 @@ export type LocationOrderByWithRelationInput = {
   payments?: Prisma.PaymentOrderByRelationAggregateInput
   inventoryItems?: Prisma.InventoryItemOrderByRelationAggregateInput
   stockMovements?: Prisma.StockMovementOrderByRelationAggregateInput
+  locationImages?: Prisma.LocationImageOrderByRelationAggregateInput
   _relevance?: Prisma.LocationOrderByRelevanceInput
 }
 
@@ -456,9 +464,9 @@ export type LocationWhereUniqueInput = Prisma.AtLeast<{
   name?: Prisma.StringFilter<"Location"> | string
   type?: Prisma.EnumLocationTypeFilter<"Location"> | $Enums.LocationType
   isOperational?: Prisma.BoolFilter<"Location"> | boolean
-  country?: Prisma.StringFilter<"Location"> | string
-  stateProvince?: Prisma.StringNullableFilter<"Location"> | string | null
-  city?: Prisma.StringNullableFilter<"Location"> | string | null
+  countryId?: Prisma.StringFilter<"Location"> | string
+  stateId?: Prisma.StringNullableFilter<"Location"> | string | null
+  cityId?: Prisma.StringNullableFilter<"Location"> | string | null
   addressLine1?: Prisma.StringNullableFilter<"Location"> | string | null
   addressLine2?: Prisma.StringNullableFilter<"Location"> | string | null
   postalCode?: Prisma.StringNullableFilter<"Location"> | string | null
@@ -476,6 +484,9 @@ export type LocationWhereUniqueInput = Prisma.AtLeast<{
   childLocations?: Prisma.LocationListRelationFilter
   patients?: Prisma.PatientListRelationFilter
   queueSequence?: Prisma.QueueSequenceListRelationFilter
+  country?: Prisma.XOR<Prisma.CountryScalarRelationFilter, Prisma.CountryWhereInput>
+  state?: Prisma.XOR<Prisma.StateNullableScalarRelationFilter, Prisma.StateWhereInput> | null
+  city?: Prisma.XOR<Prisma.CityNullableScalarRelationFilter, Prisma.CityWhereInput> | null
   memberCreatedBy?: Prisma.XOR<Prisma.MembershipScalarRelationFilter, Prisma.MembershipWhereInput>
   membershipRoles?: Prisma.MembershipRoleListRelationFilter
   membershipInviteRoles?: Prisma.MembershipInviteRoleListRelationFilter
@@ -496,6 +507,7 @@ export type LocationWhereUniqueInput = Prisma.AtLeast<{
   payments?: Prisma.PaymentListRelationFilter
   inventoryItems?: Prisma.InventoryItemListRelationFilter
   stockMovements?: Prisma.StockMovementListRelationFilter
+  locationImages?: Prisma.LocationImageListRelationFilter
 }, "id" | "tenantId_code">
 
 export type LocationOrderByWithAggregationInput = {
@@ -507,9 +519,9 @@ export type LocationOrderByWithAggregationInput = {
   name?: Prisma.SortOrder
   type?: Prisma.SortOrder
   isOperational?: Prisma.SortOrder
-  country?: Prisma.SortOrder
-  stateProvince?: Prisma.SortOrderInput | Prisma.SortOrder
-  city?: Prisma.SortOrderInput | Prisma.SortOrder
+  countryId?: Prisma.SortOrder
+  stateId?: Prisma.SortOrderInput | Prisma.SortOrder
+  cityId?: Prisma.SortOrderInput | Prisma.SortOrder
   addressLine1?: Prisma.SortOrderInput | Prisma.SortOrder
   addressLine2?: Prisma.SortOrderInput | Prisma.SortOrder
   postalCode?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -541,9 +553,9 @@ export type LocationScalarWhereWithAggregatesInput = {
   name?: Prisma.StringWithAggregatesFilter<"Location"> | string
   type?: Prisma.EnumLocationTypeWithAggregatesFilter<"Location"> | $Enums.LocationType
   isOperational?: Prisma.BoolWithAggregatesFilter<"Location"> | boolean
-  country?: Prisma.StringWithAggregatesFilter<"Location"> | string
-  stateProvince?: Prisma.StringNullableWithAggregatesFilter<"Location"> | string | null
-  city?: Prisma.StringNullableWithAggregatesFilter<"Location"> | string | null
+  countryId?: Prisma.StringWithAggregatesFilter<"Location"> | string
+  stateId?: Prisma.StringNullableWithAggregatesFilter<"Location"> | string | null
+  cityId?: Prisma.StringNullableWithAggregatesFilter<"Location"> | string | null
   addressLine1?: Prisma.StringNullableWithAggregatesFilter<"Location"> | string | null
   addressLine2?: Prisma.StringNullableWithAggregatesFilter<"Location"> | string | null
   postalCode?: Prisma.StringNullableWithAggregatesFilter<"Location"> | string | null
@@ -565,9 +577,6 @@ export type LocationCreateInput = {
   name: string
   type: $Enums.LocationType
   isOperational?: boolean
-  country: string
-  stateProvince?: string | null
-  city?: string | null
   addressLine1?: string | null
   addressLine2?: string | null
   postalCode?: string | null
@@ -584,6 +593,9 @@ export type LocationCreateInput = {
   childLocations?: Prisma.LocationCreateNestedManyWithoutParentLocationInput
   patients?: Prisma.PatientCreateNestedManyWithoutPrimaryLocationInput
   queueSequence?: Prisma.QueueSequenceCreateNestedManyWithoutLocationInput
+  country: Prisma.CountryCreateNestedOneWithoutLocationsInput
+  state?: Prisma.StateCreateNestedOneWithoutLocationsInput
+  city?: Prisma.CityCreateNestedOneWithoutLocationsInput
   memberCreatedBy: Prisma.MembershipCreateNestedOneWithoutCreatedLocationInput
   membershipRoles?: Prisma.MembershipRoleCreateNestedManyWithoutLocationInput
   membershipInviteRoles?: Prisma.MembershipInviteRoleCreateNestedManyWithoutLocationInput
@@ -604,6 +616,7 @@ export type LocationCreateInput = {
   payments?: Prisma.PaymentCreateNestedManyWithoutLocationInput
   inventoryItems?: Prisma.InventoryItemCreateNestedManyWithoutLocationInput
   stockMovements?: Prisma.StockMovementCreateNestedManyWithoutLocationInput
+  locationImages?: Prisma.LocationImageCreateNestedManyWithoutLocationInput
 }
 
 export type LocationUncheckedCreateInput = {
@@ -615,9 +628,9 @@ export type LocationUncheckedCreateInput = {
   name: string
   type: $Enums.LocationType
   isOperational?: boolean
-  country: string
-  stateProvince?: string | null
-  city?: string | null
+  countryId: string
+  stateId?: string | null
+  cityId?: string | null
   addressLine1?: string | null
   addressLine2?: string | null
   postalCode?: string | null
@@ -652,6 +665,7 @@ export type LocationUncheckedCreateInput = {
   payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutLocationInput
   inventoryItems?: Prisma.InventoryItemUncheckedCreateNestedManyWithoutLocationInput
   stockMovements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutLocationInput
+  locationImages?: Prisma.LocationImageUncheckedCreateNestedManyWithoutLocationInput
 }
 
 export type LocationUpdateInput = {
@@ -661,9 +675,6 @@ export type LocationUpdateInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   type?: Prisma.EnumLocationTypeFieldUpdateOperationsInput | $Enums.LocationType
   isOperational?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  country?: Prisma.StringFieldUpdateOperationsInput | string
-  stateProvince?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   addressLine1?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   addressLine2?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   postalCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -680,6 +691,9 @@ export type LocationUpdateInput = {
   childLocations?: Prisma.LocationUpdateManyWithoutParentLocationNestedInput
   patients?: Prisma.PatientUpdateManyWithoutPrimaryLocationNestedInput
   queueSequence?: Prisma.QueueSequenceUpdateManyWithoutLocationNestedInput
+  country?: Prisma.CountryUpdateOneRequiredWithoutLocationsNestedInput
+  state?: Prisma.StateUpdateOneWithoutLocationsNestedInput
+  city?: Prisma.CityUpdateOneWithoutLocationsNestedInput
   memberCreatedBy?: Prisma.MembershipUpdateOneRequiredWithoutCreatedLocationNestedInput
   membershipRoles?: Prisma.MembershipRoleUpdateManyWithoutLocationNestedInput
   membershipInviteRoles?: Prisma.MembershipInviteRoleUpdateManyWithoutLocationNestedInput
@@ -700,6 +714,7 @@ export type LocationUpdateInput = {
   payments?: Prisma.PaymentUpdateManyWithoutLocationNestedInput
   inventoryItems?: Prisma.InventoryItemUpdateManyWithoutLocationNestedInput
   stockMovements?: Prisma.StockMovementUpdateManyWithoutLocationNestedInput
+  locationImages?: Prisma.LocationImageUpdateManyWithoutLocationNestedInput
 }
 
 export type LocationUncheckedUpdateInput = {
@@ -711,9 +726,9 @@ export type LocationUncheckedUpdateInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   type?: Prisma.EnumLocationTypeFieldUpdateOperationsInput | $Enums.LocationType
   isOperational?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  country?: Prisma.StringFieldUpdateOperationsInput | string
-  stateProvince?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  countryId?: Prisma.StringFieldUpdateOperationsInput | string
+  stateId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  cityId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   addressLine1?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   addressLine2?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   postalCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -748,6 +763,7 @@ export type LocationUncheckedUpdateInput = {
   payments?: Prisma.PaymentUncheckedUpdateManyWithoutLocationNestedInput
   inventoryItems?: Prisma.InventoryItemUncheckedUpdateManyWithoutLocationNestedInput
   stockMovements?: Prisma.StockMovementUncheckedUpdateManyWithoutLocationNestedInput
+  locationImages?: Prisma.LocationImageUncheckedUpdateManyWithoutLocationNestedInput
 }
 
 export type LocationCreateManyInput = {
@@ -759,9 +775,9 @@ export type LocationCreateManyInput = {
   name: string
   type: $Enums.LocationType
   isOperational?: boolean
-  country: string
-  stateProvince?: string | null
-  city?: string | null
+  countryId: string
+  stateId?: string | null
+  cityId?: string | null
   addressLine1?: string | null
   addressLine2?: string | null
   postalCode?: string | null
@@ -783,9 +799,6 @@ export type LocationUpdateManyMutationInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   type?: Prisma.EnumLocationTypeFieldUpdateOperationsInput | $Enums.LocationType
   isOperational?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  country?: Prisma.StringFieldUpdateOperationsInput | string
-  stateProvince?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   addressLine1?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   addressLine2?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   postalCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -808,9 +821,9 @@ export type LocationUncheckedUpdateManyInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   type?: Prisma.EnumLocationTypeFieldUpdateOperationsInput | $Enums.LocationType
   isOperational?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  country?: Prisma.StringFieldUpdateOperationsInput | string
-  stateProvince?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  countryId?: Prisma.StringFieldUpdateOperationsInput | string
+  stateId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  cityId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   addressLine1?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   addressLine2?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   postalCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -865,9 +878,9 @@ export type LocationCountOrderByAggregateInput = {
   name?: Prisma.SortOrder
   type?: Prisma.SortOrder
   isOperational?: Prisma.SortOrder
-  country?: Prisma.SortOrder
-  stateProvince?: Prisma.SortOrder
-  city?: Prisma.SortOrder
+  countryId?: Prisma.SortOrder
+  stateId?: Prisma.SortOrder
+  cityId?: Prisma.SortOrder
   addressLine1?: Prisma.SortOrder
   addressLine2?: Prisma.SortOrder
   postalCode?: Prisma.SortOrder
@@ -896,9 +909,9 @@ export type LocationMaxOrderByAggregateInput = {
   name?: Prisma.SortOrder
   type?: Prisma.SortOrder
   isOperational?: Prisma.SortOrder
-  country?: Prisma.SortOrder
-  stateProvince?: Prisma.SortOrder
-  city?: Prisma.SortOrder
+  countryId?: Prisma.SortOrder
+  stateId?: Prisma.SortOrder
+  cityId?: Prisma.SortOrder
   addressLine1?: Prisma.SortOrder
   addressLine2?: Prisma.SortOrder
   postalCode?: Prisma.SortOrder
@@ -922,9 +935,9 @@ export type LocationMinOrderByAggregateInput = {
   name?: Prisma.SortOrder
   type?: Prisma.SortOrder
   isOperational?: Prisma.SortOrder
-  country?: Prisma.SortOrder
-  stateProvince?: Prisma.SortOrder
-  city?: Prisma.SortOrder
+  countryId?: Prisma.SortOrder
+  stateId?: Prisma.SortOrder
+  cityId?: Prisma.SortOrder
   addressLine1?: Prisma.SortOrder
   addressLine2?: Prisma.SortOrder
   postalCode?: Prisma.SortOrder
@@ -1292,6 +1305,20 @@ export type LocationUncheckedUpdateManyWithoutParentLocationNestedInput = {
   deleteMany?: Prisma.LocationScalarWhereInput | Prisma.LocationScalarWhereInput[]
 }
 
+export type LocationCreateNestedOneWithoutLocationImagesInput = {
+  create?: Prisma.XOR<Prisma.LocationCreateWithoutLocationImagesInput, Prisma.LocationUncheckedCreateWithoutLocationImagesInput>
+  connectOrCreate?: Prisma.LocationCreateOrConnectWithoutLocationImagesInput
+  connect?: Prisma.LocationWhereUniqueInput
+}
+
+export type LocationUpdateOneRequiredWithoutLocationImagesNestedInput = {
+  create?: Prisma.XOR<Prisma.LocationCreateWithoutLocationImagesInput, Prisma.LocationUncheckedCreateWithoutLocationImagesInput>
+  connectOrCreate?: Prisma.LocationCreateOrConnectWithoutLocationImagesInput
+  upsert?: Prisma.LocationUpsertWithoutLocationImagesInput
+  connect?: Prisma.LocationWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.LocationUpdateToOneWithWhereWithoutLocationImagesInput, Prisma.LocationUpdateWithoutLocationImagesInput>, Prisma.LocationUncheckedUpdateWithoutLocationImagesInput>
+}
+
 export type LocationCreateNestedOneWithoutStaffProfilesInput = {
   create?: Prisma.XOR<Prisma.LocationCreateWithoutStaffProfilesInput, Prisma.LocationUncheckedCreateWithoutStaffProfilesInput>
   connectOrCreate?: Prisma.LocationCreateOrConnectWithoutStaffProfilesInput
@@ -1380,6 +1407,132 @@ export type LocationUpdateOneRequiredWithoutRadiologyOrdersNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.LocationUpdateToOneWithWhereWithoutRadiologyOrdersInput, Prisma.LocationUpdateWithoutRadiologyOrdersInput>, Prisma.LocationUncheckedUpdateWithoutRadiologyOrdersInput>
 }
 
+export type LocationCreateNestedManyWithoutCountryInput = {
+  create?: Prisma.XOR<Prisma.LocationCreateWithoutCountryInput, Prisma.LocationUncheckedCreateWithoutCountryInput> | Prisma.LocationCreateWithoutCountryInput[] | Prisma.LocationUncheckedCreateWithoutCountryInput[]
+  connectOrCreate?: Prisma.LocationCreateOrConnectWithoutCountryInput | Prisma.LocationCreateOrConnectWithoutCountryInput[]
+  createMany?: Prisma.LocationCreateManyCountryInputEnvelope
+  connect?: Prisma.LocationWhereUniqueInput | Prisma.LocationWhereUniqueInput[]
+}
+
+export type LocationUncheckedCreateNestedManyWithoutCountryInput = {
+  create?: Prisma.XOR<Prisma.LocationCreateWithoutCountryInput, Prisma.LocationUncheckedCreateWithoutCountryInput> | Prisma.LocationCreateWithoutCountryInput[] | Prisma.LocationUncheckedCreateWithoutCountryInput[]
+  connectOrCreate?: Prisma.LocationCreateOrConnectWithoutCountryInput | Prisma.LocationCreateOrConnectWithoutCountryInput[]
+  createMany?: Prisma.LocationCreateManyCountryInputEnvelope
+  connect?: Prisma.LocationWhereUniqueInput | Prisma.LocationWhereUniqueInput[]
+}
+
+export type LocationUpdateManyWithoutCountryNestedInput = {
+  create?: Prisma.XOR<Prisma.LocationCreateWithoutCountryInput, Prisma.LocationUncheckedCreateWithoutCountryInput> | Prisma.LocationCreateWithoutCountryInput[] | Prisma.LocationUncheckedCreateWithoutCountryInput[]
+  connectOrCreate?: Prisma.LocationCreateOrConnectWithoutCountryInput | Prisma.LocationCreateOrConnectWithoutCountryInput[]
+  upsert?: Prisma.LocationUpsertWithWhereUniqueWithoutCountryInput | Prisma.LocationUpsertWithWhereUniqueWithoutCountryInput[]
+  createMany?: Prisma.LocationCreateManyCountryInputEnvelope
+  set?: Prisma.LocationWhereUniqueInput | Prisma.LocationWhereUniqueInput[]
+  disconnect?: Prisma.LocationWhereUniqueInput | Prisma.LocationWhereUniqueInput[]
+  delete?: Prisma.LocationWhereUniqueInput | Prisma.LocationWhereUniqueInput[]
+  connect?: Prisma.LocationWhereUniqueInput | Prisma.LocationWhereUniqueInput[]
+  update?: Prisma.LocationUpdateWithWhereUniqueWithoutCountryInput | Prisma.LocationUpdateWithWhereUniqueWithoutCountryInput[]
+  updateMany?: Prisma.LocationUpdateManyWithWhereWithoutCountryInput | Prisma.LocationUpdateManyWithWhereWithoutCountryInput[]
+  deleteMany?: Prisma.LocationScalarWhereInput | Prisma.LocationScalarWhereInput[]
+}
+
+export type LocationUncheckedUpdateManyWithoutCountryNestedInput = {
+  create?: Prisma.XOR<Prisma.LocationCreateWithoutCountryInput, Prisma.LocationUncheckedCreateWithoutCountryInput> | Prisma.LocationCreateWithoutCountryInput[] | Prisma.LocationUncheckedCreateWithoutCountryInput[]
+  connectOrCreate?: Prisma.LocationCreateOrConnectWithoutCountryInput | Prisma.LocationCreateOrConnectWithoutCountryInput[]
+  upsert?: Prisma.LocationUpsertWithWhereUniqueWithoutCountryInput | Prisma.LocationUpsertWithWhereUniqueWithoutCountryInput[]
+  createMany?: Prisma.LocationCreateManyCountryInputEnvelope
+  set?: Prisma.LocationWhereUniqueInput | Prisma.LocationWhereUniqueInput[]
+  disconnect?: Prisma.LocationWhereUniqueInput | Prisma.LocationWhereUniqueInput[]
+  delete?: Prisma.LocationWhereUniqueInput | Prisma.LocationWhereUniqueInput[]
+  connect?: Prisma.LocationWhereUniqueInput | Prisma.LocationWhereUniqueInput[]
+  update?: Prisma.LocationUpdateWithWhereUniqueWithoutCountryInput | Prisma.LocationUpdateWithWhereUniqueWithoutCountryInput[]
+  updateMany?: Prisma.LocationUpdateManyWithWhereWithoutCountryInput | Prisma.LocationUpdateManyWithWhereWithoutCountryInput[]
+  deleteMany?: Prisma.LocationScalarWhereInput | Prisma.LocationScalarWhereInput[]
+}
+
+export type LocationCreateNestedManyWithoutStateInput = {
+  create?: Prisma.XOR<Prisma.LocationCreateWithoutStateInput, Prisma.LocationUncheckedCreateWithoutStateInput> | Prisma.LocationCreateWithoutStateInput[] | Prisma.LocationUncheckedCreateWithoutStateInput[]
+  connectOrCreate?: Prisma.LocationCreateOrConnectWithoutStateInput | Prisma.LocationCreateOrConnectWithoutStateInput[]
+  createMany?: Prisma.LocationCreateManyStateInputEnvelope
+  connect?: Prisma.LocationWhereUniqueInput | Prisma.LocationWhereUniqueInput[]
+}
+
+export type LocationUncheckedCreateNestedManyWithoutStateInput = {
+  create?: Prisma.XOR<Prisma.LocationCreateWithoutStateInput, Prisma.LocationUncheckedCreateWithoutStateInput> | Prisma.LocationCreateWithoutStateInput[] | Prisma.LocationUncheckedCreateWithoutStateInput[]
+  connectOrCreate?: Prisma.LocationCreateOrConnectWithoutStateInput | Prisma.LocationCreateOrConnectWithoutStateInput[]
+  createMany?: Prisma.LocationCreateManyStateInputEnvelope
+  connect?: Prisma.LocationWhereUniqueInput | Prisma.LocationWhereUniqueInput[]
+}
+
+export type LocationUpdateManyWithoutStateNestedInput = {
+  create?: Prisma.XOR<Prisma.LocationCreateWithoutStateInput, Prisma.LocationUncheckedCreateWithoutStateInput> | Prisma.LocationCreateWithoutStateInput[] | Prisma.LocationUncheckedCreateWithoutStateInput[]
+  connectOrCreate?: Prisma.LocationCreateOrConnectWithoutStateInput | Prisma.LocationCreateOrConnectWithoutStateInput[]
+  upsert?: Prisma.LocationUpsertWithWhereUniqueWithoutStateInput | Prisma.LocationUpsertWithWhereUniqueWithoutStateInput[]
+  createMany?: Prisma.LocationCreateManyStateInputEnvelope
+  set?: Prisma.LocationWhereUniqueInput | Prisma.LocationWhereUniqueInput[]
+  disconnect?: Prisma.LocationWhereUniqueInput | Prisma.LocationWhereUniqueInput[]
+  delete?: Prisma.LocationWhereUniqueInput | Prisma.LocationWhereUniqueInput[]
+  connect?: Prisma.LocationWhereUniqueInput | Prisma.LocationWhereUniqueInput[]
+  update?: Prisma.LocationUpdateWithWhereUniqueWithoutStateInput | Prisma.LocationUpdateWithWhereUniqueWithoutStateInput[]
+  updateMany?: Prisma.LocationUpdateManyWithWhereWithoutStateInput | Prisma.LocationUpdateManyWithWhereWithoutStateInput[]
+  deleteMany?: Prisma.LocationScalarWhereInput | Prisma.LocationScalarWhereInput[]
+}
+
+export type LocationUncheckedUpdateManyWithoutStateNestedInput = {
+  create?: Prisma.XOR<Prisma.LocationCreateWithoutStateInput, Prisma.LocationUncheckedCreateWithoutStateInput> | Prisma.LocationCreateWithoutStateInput[] | Prisma.LocationUncheckedCreateWithoutStateInput[]
+  connectOrCreate?: Prisma.LocationCreateOrConnectWithoutStateInput | Prisma.LocationCreateOrConnectWithoutStateInput[]
+  upsert?: Prisma.LocationUpsertWithWhereUniqueWithoutStateInput | Prisma.LocationUpsertWithWhereUniqueWithoutStateInput[]
+  createMany?: Prisma.LocationCreateManyStateInputEnvelope
+  set?: Prisma.LocationWhereUniqueInput | Prisma.LocationWhereUniqueInput[]
+  disconnect?: Prisma.LocationWhereUniqueInput | Prisma.LocationWhereUniqueInput[]
+  delete?: Prisma.LocationWhereUniqueInput | Prisma.LocationWhereUniqueInput[]
+  connect?: Prisma.LocationWhereUniqueInput | Prisma.LocationWhereUniqueInput[]
+  update?: Prisma.LocationUpdateWithWhereUniqueWithoutStateInput | Prisma.LocationUpdateWithWhereUniqueWithoutStateInput[]
+  updateMany?: Prisma.LocationUpdateManyWithWhereWithoutStateInput | Prisma.LocationUpdateManyWithWhereWithoutStateInput[]
+  deleteMany?: Prisma.LocationScalarWhereInput | Prisma.LocationScalarWhereInput[]
+}
+
+export type LocationCreateNestedManyWithoutCityInput = {
+  create?: Prisma.XOR<Prisma.LocationCreateWithoutCityInput, Prisma.LocationUncheckedCreateWithoutCityInput> | Prisma.LocationCreateWithoutCityInput[] | Prisma.LocationUncheckedCreateWithoutCityInput[]
+  connectOrCreate?: Prisma.LocationCreateOrConnectWithoutCityInput | Prisma.LocationCreateOrConnectWithoutCityInput[]
+  createMany?: Prisma.LocationCreateManyCityInputEnvelope
+  connect?: Prisma.LocationWhereUniqueInput | Prisma.LocationWhereUniqueInput[]
+}
+
+export type LocationUncheckedCreateNestedManyWithoutCityInput = {
+  create?: Prisma.XOR<Prisma.LocationCreateWithoutCityInput, Prisma.LocationUncheckedCreateWithoutCityInput> | Prisma.LocationCreateWithoutCityInput[] | Prisma.LocationUncheckedCreateWithoutCityInput[]
+  connectOrCreate?: Prisma.LocationCreateOrConnectWithoutCityInput | Prisma.LocationCreateOrConnectWithoutCityInput[]
+  createMany?: Prisma.LocationCreateManyCityInputEnvelope
+  connect?: Prisma.LocationWhereUniqueInput | Prisma.LocationWhereUniqueInput[]
+}
+
+export type LocationUpdateManyWithoutCityNestedInput = {
+  create?: Prisma.XOR<Prisma.LocationCreateWithoutCityInput, Prisma.LocationUncheckedCreateWithoutCityInput> | Prisma.LocationCreateWithoutCityInput[] | Prisma.LocationUncheckedCreateWithoutCityInput[]
+  connectOrCreate?: Prisma.LocationCreateOrConnectWithoutCityInput | Prisma.LocationCreateOrConnectWithoutCityInput[]
+  upsert?: Prisma.LocationUpsertWithWhereUniqueWithoutCityInput | Prisma.LocationUpsertWithWhereUniqueWithoutCityInput[]
+  createMany?: Prisma.LocationCreateManyCityInputEnvelope
+  set?: Prisma.LocationWhereUniqueInput | Prisma.LocationWhereUniqueInput[]
+  disconnect?: Prisma.LocationWhereUniqueInput | Prisma.LocationWhereUniqueInput[]
+  delete?: Prisma.LocationWhereUniqueInput | Prisma.LocationWhereUniqueInput[]
+  connect?: Prisma.LocationWhereUniqueInput | Prisma.LocationWhereUniqueInput[]
+  update?: Prisma.LocationUpdateWithWhereUniqueWithoutCityInput | Prisma.LocationUpdateWithWhereUniqueWithoutCityInput[]
+  updateMany?: Prisma.LocationUpdateManyWithWhereWithoutCityInput | Prisma.LocationUpdateManyWithWhereWithoutCityInput[]
+  deleteMany?: Prisma.LocationScalarWhereInput | Prisma.LocationScalarWhereInput[]
+}
+
+export type LocationUncheckedUpdateManyWithoutCityNestedInput = {
+  create?: Prisma.XOR<Prisma.LocationCreateWithoutCityInput, Prisma.LocationUncheckedCreateWithoutCityInput> | Prisma.LocationCreateWithoutCityInput[] | Prisma.LocationUncheckedCreateWithoutCityInput[]
+  connectOrCreate?: Prisma.LocationCreateOrConnectWithoutCityInput | Prisma.LocationCreateOrConnectWithoutCityInput[]
+  upsert?: Prisma.LocationUpsertWithWhereUniqueWithoutCityInput | Prisma.LocationUpsertWithWhereUniqueWithoutCityInput[]
+  createMany?: Prisma.LocationCreateManyCityInputEnvelope
+  set?: Prisma.LocationWhereUniqueInput | Prisma.LocationWhereUniqueInput[]
+  disconnect?: Prisma.LocationWhereUniqueInput | Prisma.LocationWhereUniqueInput[]
+  delete?: Prisma.LocationWhereUniqueInput | Prisma.LocationWhereUniqueInput[]
+  connect?: Prisma.LocationWhereUniqueInput | Prisma.LocationWhereUniqueInput[]
+  update?: Prisma.LocationUpdateWithWhereUniqueWithoutCityInput | Prisma.LocationUpdateWithWhereUniqueWithoutCityInput[]
+  updateMany?: Prisma.LocationUpdateManyWithWhereWithoutCityInput | Prisma.LocationUpdateManyWithWhereWithoutCityInput[]
+  deleteMany?: Prisma.LocationScalarWhereInput | Prisma.LocationScalarWhereInput[]
+}
+
 export type LocationCreateNestedManyWithoutTenantInput = {
   create?: Prisma.XOR<Prisma.LocationCreateWithoutTenantInput, Prisma.LocationUncheckedCreateWithoutTenantInput> | Prisma.LocationCreateWithoutTenantInput[] | Prisma.LocationUncheckedCreateWithoutTenantInput[]
   connectOrCreate?: Prisma.LocationCreateOrConnectWithoutTenantInput | Prisma.LocationCreateOrConnectWithoutTenantInput[]
@@ -1429,9 +1582,6 @@ export type LocationCreateWithoutMemberCreatedByInput = {
   name: string
   type: $Enums.LocationType
   isOperational?: boolean
-  country: string
-  stateProvince?: string | null
-  city?: string | null
   addressLine1?: string | null
   addressLine2?: string | null
   postalCode?: string | null
@@ -1448,6 +1598,9 @@ export type LocationCreateWithoutMemberCreatedByInput = {
   childLocations?: Prisma.LocationCreateNestedManyWithoutParentLocationInput
   patients?: Prisma.PatientCreateNestedManyWithoutPrimaryLocationInput
   queueSequence?: Prisma.QueueSequenceCreateNestedManyWithoutLocationInput
+  country: Prisma.CountryCreateNestedOneWithoutLocationsInput
+  state?: Prisma.StateCreateNestedOneWithoutLocationsInput
+  city?: Prisma.CityCreateNestedOneWithoutLocationsInput
   membershipRoles?: Prisma.MembershipRoleCreateNestedManyWithoutLocationInput
   membershipInviteRoles?: Prisma.MembershipInviteRoleCreateNestedManyWithoutLocationInput
   sessions?: Prisma.SessionCreateNestedManyWithoutLocationInput
@@ -1467,6 +1620,7 @@ export type LocationCreateWithoutMemberCreatedByInput = {
   payments?: Prisma.PaymentCreateNestedManyWithoutLocationInput
   inventoryItems?: Prisma.InventoryItemCreateNestedManyWithoutLocationInput
   stockMovements?: Prisma.StockMovementCreateNestedManyWithoutLocationInput
+  locationImages?: Prisma.LocationImageCreateNestedManyWithoutLocationInput
 }
 
 export type LocationUncheckedCreateWithoutMemberCreatedByInput = {
@@ -1478,9 +1632,9 @@ export type LocationUncheckedCreateWithoutMemberCreatedByInput = {
   name: string
   type: $Enums.LocationType
   isOperational?: boolean
-  country: string
-  stateProvince?: string | null
-  city?: string | null
+  countryId: string
+  stateId?: string | null
+  cityId?: string | null
   addressLine1?: string | null
   addressLine2?: string | null
   postalCode?: string | null
@@ -1514,6 +1668,7 @@ export type LocationUncheckedCreateWithoutMemberCreatedByInput = {
   payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutLocationInput
   inventoryItems?: Prisma.InventoryItemUncheckedCreateNestedManyWithoutLocationInput
   stockMovements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutLocationInput
+  locationImages?: Prisma.LocationImageUncheckedCreateNestedManyWithoutLocationInput
 }
 
 export type LocationCreateOrConnectWithoutMemberCreatedByInput = {
@@ -1533,9 +1688,6 @@ export type LocationCreateWithoutPrimaryMembershipsInput = {
   name: string
   type: $Enums.LocationType
   isOperational?: boolean
-  country: string
-  stateProvince?: string | null
-  city?: string | null
   addressLine1?: string | null
   addressLine2?: string | null
   postalCode?: string | null
@@ -1552,6 +1704,9 @@ export type LocationCreateWithoutPrimaryMembershipsInput = {
   childLocations?: Prisma.LocationCreateNestedManyWithoutParentLocationInput
   patients?: Prisma.PatientCreateNestedManyWithoutPrimaryLocationInput
   queueSequence?: Prisma.QueueSequenceCreateNestedManyWithoutLocationInput
+  country: Prisma.CountryCreateNestedOneWithoutLocationsInput
+  state?: Prisma.StateCreateNestedOneWithoutLocationsInput
+  city?: Prisma.CityCreateNestedOneWithoutLocationsInput
   memberCreatedBy: Prisma.MembershipCreateNestedOneWithoutCreatedLocationInput
   membershipRoles?: Prisma.MembershipRoleCreateNestedManyWithoutLocationInput
   membershipInviteRoles?: Prisma.MembershipInviteRoleCreateNestedManyWithoutLocationInput
@@ -1571,6 +1726,7 @@ export type LocationCreateWithoutPrimaryMembershipsInput = {
   payments?: Prisma.PaymentCreateNestedManyWithoutLocationInput
   inventoryItems?: Prisma.InventoryItemCreateNestedManyWithoutLocationInput
   stockMovements?: Prisma.StockMovementCreateNestedManyWithoutLocationInput
+  locationImages?: Prisma.LocationImageCreateNestedManyWithoutLocationInput
 }
 
 export type LocationUncheckedCreateWithoutPrimaryMembershipsInput = {
@@ -1582,9 +1738,9 @@ export type LocationUncheckedCreateWithoutPrimaryMembershipsInput = {
   name: string
   type: $Enums.LocationType
   isOperational?: boolean
-  country: string
-  stateProvince?: string | null
-  city?: string | null
+  countryId: string
+  stateId?: string | null
+  cityId?: string | null
   addressLine1?: string | null
   addressLine2?: string | null
   postalCode?: string | null
@@ -1618,6 +1774,7 @@ export type LocationUncheckedCreateWithoutPrimaryMembershipsInput = {
   payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutLocationInput
   inventoryItems?: Prisma.InventoryItemUncheckedCreateNestedManyWithoutLocationInput
   stockMovements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutLocationInput
+  locationImages?: Prisma.LocationImageUncheckedCreateNestedManyWithoutLocationInput
 }
 
 export type LocationCreateOrConnectWithoutPrimaryMembershipsInput = {
@@ -1653,9 +1810,9 @@ export type LocationScalarWhereInput = {
   name?: Prisma.StringFilter<"Location"> | string
   type?: Prisma.EnumLocationTypeFilter<"Location"> | $Enums.LocationType
   isOperational?: Prisma.BoolFilter<"Location"> | boolean
-  country?: Prisma.StringFilter<"Location"> | string
-  stateProvince?: Prisma.StringNullableFilter<"Location"> | string | null
-  city?: Prisma.StringNullableFilter<"Location"> | string | null
+  countryId?: Prisma.StringFilter<"Location"> | string
+  stateId?: Prisma.StringNullableFilter<"Location"> | string | null
+  cityId?: Prisma.StringNullableFilter<"Location"> | string | null
   addressLine1?: Prisma.StringNullableFilter<"Location"> | string | null
   addressLine2?: Prisma.StringNullableFilter<"Location"> | string | null
   postalCode?: Prisma.StringNullableFilter<"Location"> | string | null
@@ -1688,9 +1845,6 @@ export type LocationUpdateWithoutPrimaryMembershipsInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   type?: Prisma.EnumLocationTypeFieldUpdateOperationsInput | $Enums.LocationType
   isOperational?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  country?: Prisma.StringFieldUpdateOperationsInput | string
-  stateProvince?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   addressLine1?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   addressLine2?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   postalCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1707,6 +1861,9 @@ export type LocationUpdateWithoutPrimaryMembershipsInput = {
   childLocations?: Prisma.LocationUpdateManyWithoutParentLocationNestedInput
   patients?: Prisma.PatientUpdateManyWithoutPrimaryLocationNestedInput
   queueSequence?: Prisma.QueueSequenceUpdateManyWithoutLocationNestedInput
+  country?: Prisma.CountryUpdateOneRequiredWithoutLocationsNestedInput
+  state?: Prisma.StateUpdateOneWithoutLocationsNestedInput
+  city?: Prisma.CityUpdateOneWithoutLocationsNestedInput
   memberCreatedBy?: Prisma.MembershipUpdateOneRequiredWithoutCreatedLocationNestedInput
   membershipRoles?: Prisma.MembershipRoleUpdateManyWithoutLocationNestedInput
   membershipInviteRoles?: Prisma.MembershipInviteRoleUpdateManyWithoutLocationNestedInput
@@ -1726,6 +1883,7 @@ export type LocationUpdateWithoutPrimaryMembershipsInput = {
   payments?: Prisma.PaymentUpdateManyWithoutLocationNestedInput
   inventoryItems?: Prisma.InventoryItemUpdateManyWithoutLocationNestedInput
   stockMovements?: Prisma.StockMovementUpdateManyWithoutLocationNestedInput
+  locationImages?: Prisma.LocationImageUpdateManyWithoutLocationNestedInput
 }
 
 export type LocationUncheckedUpdateWithoutPrimaryMembershipsInput = {
@@ -1737,9 +1895,9 @@ export type LocationUncheckedUpdateWithoutPrimaryMembershipsInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   type?: Prisma.EnumLocationTypeFieldUpdateOperationsInput | $Enums.LocationType
   isOperational?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  country?: Prisma.StringFieldUpdateOperationsInput | string
-  stateProvince?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  countryId?: Prisma.StringFieldUpdateOperationsInput | string
+  stateId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  cityId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   addressLine1?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   addressLine2?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   postalCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1773,6 +1931,7 @@ export type LocationUncheckedUpdateWithoutPrimaryMembershipsInput = {
   payments?: Prisma.PaymentUncheckedUpdateManyWithoutLocationNestedInput
   inventoryItems?: Prisma.InventoryItemUncheckedUpdateManyWithoutLocationNestedInput
   stockMovements?: Prisma.StockMovementUncheckedUpdateManyWithoutLocationNestedInput
+  locationImages?: Prisma.LocationImageUncheckedUpdateManyWithoutLocationNestedInput
 }
 
 export type LocationCreateWithoutMembershipRolesInput = {
@@ -1782,9 +1941,6 @@ export type LocationCreateWithoutMembershipRolesInput = {
   name: string
   type: $Enums.LocationType
   isOperational?: boolean
-  country: string
-  stateProvince?: string | null
-  city?: string | null
   addressLine1?: string | null
   addressLine2?: string | null
   postalCode?: string | null
@@ -1801,6 +1957,9 @@ export type LocationCreateWithoutMembershipRolesInput = {
   childLocations?: Prisma.LocationCreateNestedManyWithoutParentLocationInput
   patients?: Prisma.PatientCreateNestedManyWithoutPrimaryLocationInput
   queueSequence?: Prisma.QueueSequenceCreateNestedManyWithoutLocationInput
+  country: Prisma.CountryCreateNestedOneWithoutLocationsInput
+  state?: Prisma.StateCreateNestedOneWithoutLocationsInput
+  city?: Prisma.CityCreateNestedOneWithoutLocationsInput
   memberCreatedBy: Prisma.MembershipCreateNestedOneWithoutCreatedLocationInput
   membershipInviteRoles?: Prisma.MembershipInviteRoleCreateNestedManyWithoutLocationInput
   sessions?: Prisma.SessionCreateNestedManyWithoutLocationInput
@@ -1820,6 +1979,7 @@ export type LocationCreateWithoutMembershipRolesInput = {
   payments?: Prisma.PaymentCreateNestedManyWithoutLocationInput
   inventoryItems?: Prisma.InventoryItemCreateNestedManyWithoutLocationInput
   stockMovements?: Prisma.StockMovementCreateNestedManyWithoutLocationInput
+  locationImages?: Prisma.LocationImageCreateNestedManyWithoutLocationInput
 }
 
 export type LocationUncheckedCreateWithoutMembershipRolesInput = {
@@ -1831,9 +1991,9 @@ export type LocationUncheckedCreateWithoutMembershipRolesInput = {
   name: string
   type: $Enums.LocationType
   isOperational?: boolean
-  country: string
-  stateProvince?: string | null
-  city?: string | null
+  countryId: string
+  stateId?: string | null
+  cityId?: string | null
   addressLine1?: string | null
   addressLine2?: string | null
   postalCode?: string | null
@@ -1867,6 +2027,7 @@ export type LocationUncheckedCreateWithoutMembershipRolesInput = {
   payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutLocationInput
   inventoryItems?: Prisma.InventoryItemUncheckedCreateNestedManyWithoutLocationInput
   stockMovements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutLocationInput
+  locationImages?: Prisma.LocationImageUncheckedCreateNestedManyWithoutLocationInput
 }
 
 export type LocationCreateOrConnectWithoutMembershipRolesInput = {
@@ -1892,9 +2053,6 @@ export type LocationUpdateWithoutMembershipRolesInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   type?: Prisma.EnumLocationTypeFieldUpdateOperationsInput | $Enums.LocationType
   isOperational?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  country?: Prisma.StringFieldUpdateOperationsInput | string
-  stateProvince?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   addressLine1?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   addressLine2?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   postalCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1911,6 +2069,9 @@ export type LocationUpdateWithoutMembershipRolesInput = {
   childLocations?: Prisma.LocationUpdateManyWithoutParentLocationNestedInput
   patients?: Prisma.PatientUpdateManyWithoutPrimaryLocationNestedInput
   queueSequence?: Prisma.QueueSequenceUpdateManyWithoutLocationNestedInput
+  country?: Prisma.CountryUpdateOneRequiredWithoutLocationsNestedInput
+  state?: Prisma.StateUpdateOneWithoutLocationsNestedInput
+  city?: Prisma.CityUpdateOneWithoutLocationsNestedInput
   memberCreatedBy?: Prisma.MembershipUpdateOneRequiredWithoutCreatedLocationNestedInput
   membershipInviteRoles?: Prisma.MembershipInviteRoleUpdateManyWithoutLocationNestedInput
   sessions?: Prisma.SessionUpdateManyWithoutLocationNestedInput
@@ -1930,6 +2091,7 @@ export type LocationUpdateWithoutMembershipRolesInput = {
   payments?: Prisma.PaymentUpdateManyWithoutLocationNestedInput
   inventoryItems?: Prisma.InventoryItemUpdateManyWithoutLocationNestedInput
   stockMovements?: Prisma.StockMovementUpdateManyWithoutLocationNestedInput
+  locationImages?: Prisma.LocationImageUpdateManyWithoutLocationNestedInput
 }
 
 export type LocationUncheckedUpdateWithoutMembershipRolesInput = {
@@ -1941,9 +2103,9 @@ export type LocationUncheckedUpdateWithoutMembershipRolesInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   type?: Prisma.EnumLocationTypeFieldUpdateOperationsInput | $Enums.LocationType
   isOperational?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  country?: Prisma.StringFieldUpdateOperationsInput | string
-  stateProvince?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  countryId?: Prisma.StringFieldUpdateOperationsInput | string
+  stateId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  cityId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   addressLine1?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   addressLine2?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   postalCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1977,6 +2139,7 @@ export type LocationUncheckedUpdateWithoutMembershipRolesInput = {
   payments?: Prisma.PaymentUncheckedUpdateManyWithoutLocationNestedInput
   inventoryItems?: Prisma.InventoryItemUncheckedUpdateManyWithoutLocationNestedInput
   stockMovements?: Prisma.StockMovementUncheckedUpdateManyWithoutLocationNestedInput
+  locationImages?: Prisma.LocationImageUncheckedUpdateManyWithoutLocationNestedInput
 }
 
 export type LocationCreateWithoutPrimaryInvitesInput = {
@@ -1986,9 +2149,6 @@ export type LocationCreateWithoutPrimaryInvitesInput = {
   name: string
   type: $Enums.LocationType
   isOperational?: boolean
-  country: string
-  stateProvince?: string | null
-  city?: string | null
   addressLine1?: string | null
   addressLine2?: string | null
   postalCode?: string | null
@@ -2005,6 +2165,9 @@ export type LocationCreateWithoutPrimaryInvitesInput = {
   childLocations?: Prisma.LocationCreateNestedManyWithoutParentLocationInput
   patients?: Prisma.PatientCreateNestedManyWithoutPrimaryLocationInput
   queueSequence?: Prisma.QueueSequenceCreateNestedManyWithoutLocationInput
+  country: Prisma.CountryCreateNestedOneWithoutLocationsInput
+  state?: Prisma.StateCreateNestedOneWithoutLocationsInput
+  city?: Prisma.CityCreateNestedOneWithoutLocationsInput
   memberCreatedBy: Prisma.MembershipCreateNestedOneWithoutCreatedLocationInput
   membershipRoles?: Prisma.MembershipRoleCreateNestedManyWithoutLocationInput
   membershipInviteRoles?: Prisma.MembershipInviteRoleCreateNestedManyWithoutLocationInput
@@ -2024,6 +2187,7 @@ export type LocationCreateWithoutPrimaryInvitesInput = {
   payments?: Prisma.PaymentCreateNestedManyWithoutLocationInput
   inventoryItems?: Prisma.InventoryItemCreateNestedManyWithoutLocationInput
   stockMovements?: Prisma.StockMovementCreateNestedManyWithoutLocationInput
+  locationImages?: Prisma.LocationImageCreateNestedManyWithoutLocationInput
 }
 
 export type LocationUncheckedCreateWithoutPrimaryInvitesInput = {
@@ -2035,9 +2199,9 @@ export type LocationUncheckedCreateWithoutPrimaryInvitesInput = {
   name: string
   type: $Enums.LocationType
   isOperational?: boolean
-  country: string
-  stateProvince?: string | null
-  city?: string | null
+  countryId: string
+  stateId?: string | null
+  cityId?: string | null
   addressLine1?: string | null
   addressLine2?: string | null
   postalCode?: string | null
@@ -2071,6 +2235,7 @@ export type LocationUncheckedCreateWithoutPrimaryInvitesInput = {
   payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutLocationInput
   inventoryItems?: Prisma.InventoryItemUncheckedCreateNestedManyWithoutLocationInput
   stockMovements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutLocationInput
+  locationImages?: Prisma.LocationImageUncheckedCreateNestedManyWithoutLocationInput
 }
 
 export type LocationCreateOrConnectWithoutPrimaryInvitesInput = {
@@ -2096,9 +2261,6 @@ export type LocationUpdateWithoutPrimaryInvitesInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   type?: Prisma.EnumLocationTypeFieldUpdateOperationsInput | $Enums.LocationType
   isOperational?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  country?: Prisma.StringFieldUpdateOperationsInput | string
-  stateProvince?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   addressLine1?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   addressLine2?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   postalCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -2115,6 +2277,9 @@ export type LocationUpdateWithoutPrimaryInvitesInput = {
   childLocations?: Prisma.LocationUpdateManyWithoutParentLocationNestedInput
   patients?: Prisma.PatientUpdateManyWithoutPrimaryLocationNestedInput
   queueSequence?: Prisma.QueueSequenceUpdateManyWithoutLocationNestedInput
+  country?: Prisma.CountryUpdateOneRequiredWithoutLocationsNestedInput
+  state?: Prisma.StateUpdateOneWithoutLocationsNestedInput
+  city?: Prisma.CityUpdateOneWithoutLocationsNestedInput
   memberCreatedBy?: Prisma.MembershipUpdateOneRequiredWithoutCreatedLocationNestedInput
   membershipRoles?: Prisma.MembershipRoleUpdateManyWithoutLocationNestedInput
   membershipInviteRoles?: Prisma.MembershipInviteRoleUpdateManyWithoutLocationNestedInput
@@ -2134,6 +2299,7 @@ export type LocationUpdateWithoutPrimaryInvitesInput = {
   payments?: Prisma.PaymentUpdateManyWithoutLocationNestedInput
   inventoryItems?: Prisma.InventoryItemUpdateManyWithoutLocationNestedInput
   stockMovements?: Prisma.StockMovementUpdateManyWithoutLocationNestedInput
+  locationImages?: Prisma.LocationImageUpdateManyWithoutLocationNestedInput
 }
 
 export type LocationUncheckedUpdateWithoutPrimaryInvitesInput = {
@@ -2145,9 +2311,9 @@ export type LocationUncheckedUpdateWithoutPrimaryInvitesInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   type?: Prisma.EnumLocationTypeFieldUpdateOperationsInput | $Enums.LocationType
   isOperational?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  country?: Prisma.StringFieldUpdateOperationsInput | string
-  stateProvince?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  countryId?: Prisma.StringFieldUpdateOperationsInput | string
+  stateId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  cityId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   addressLine1?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   addressLine2?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   postalCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -2181,6 +2347,7 @@ export type LocationUncheckedUpdateWithoutPrimaryInvitesInput = {
   payments?: Prisma.PaymentUncheckedUpdateManyWithoutLocationNestedInput
   inventoryItems?: Prisma.InventoryItemUncheckedUpdateManyWithoutLocationNestedInput
   stockMovements?: Prisma.StockMovementUncheckedUpdateManyWithoutLocationNestedInput
+  locationImages?: Prisma.LocationImageUncheckedUpdateManyWithoutLocationNestedInput
 }
 
 export type LocationCreateWithoutMembershipInviteRolesInput = {
@@ -2190,9 +2357,6 @@ export type LocationCreateWithoutMembershipInviteRolesInput = {
   name: string
   type: $Enums.LocationType
   isOperational?: boolean
-  country: string
-  stateProvince?: string | null
-  city?: string | null
   addressLine1?: string | null
   addressLine2?: string | null
   postalCode?: string | null
@@ -2209,6 +2373,9 @@ export type LocationCreateWithoutMembershipInviteRolesInput = {
   childLocations?: Prisma.LocationCreateNestedManyWithoutParentLocationInput
   patients?: Prisma.PatientCreateNestedManyWithoutPrimaryLocationInput
   queueSequence?: Prisma.QueueSequenceCreateNestedManyWithoutLocationInput
+  country: Prisma.CountryCreateNestedOneWithoutLocationsInput
+  state?: Prisma.StateCreateNestedOneWithoutLocationsInput
+  city?: Prisma.CityCreateNestedOneWithoutLocationsInput
   memberCreatedBy: Prisma.MembershipCreateNestedOneWithoutCreatedLocationInput
   membershipRoles?: Prisma.MembershipRoleCreateNestedManyWithoutLocationInput
   sessions?: Prisma.SessionCreateNestedManyWithoutLocationInput
@@ -2228,6 +2395,7 @@ export type LocationCreateWithoutMembershipInviteRolesInput = {
   payments?: Prisma.PaymentCreateNestedManyWithoutLocationInput
   inventoryItems?: Prisma.InventoryItemCreateNestedManyWithoutLocationInput
   stockMovements?: Prisma.StockMovementCreateNestedManyWithoutLocationInput
+  locationImages?: Prisma.LocationImageCreateNestedManyWithoutLocationInput
 }
 
 export type LocationUncheckedCreateWithoutMembershipInviteRolesInput = {
@@ -2239,9 +2407,9 @@ export type LocationUncheckedCreateWithoutMembershipInviteRolesInput = {
   name: string
   type: $Enums.LocationType
   isOperational?: boolean
-  country: string
-  stateProvince?: string | null
-  city?: string | null
+  countryId: string
+  stateId?: string | null
+  cityId?: string | null
   addressLine1?: string | null
   addressLine2?: string | null
   postalCode?: string | null
@@ -2275,6 +2443,7 @@ export type LocationUncheckedCreateWithoutMembershipInviteRolesInput = {
   payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutLocationInput
   inventoryItems?: Prisma.InventoryItemUncheckedCreateNestedManyWithoutLocationInput
   stockMovements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutLocationInput
+  locationImages?: Prisma.LocationImageUncheckedCreateNestedManyWithoutLocationInput
 }
 
 export type LocationCreateOrConnectWithoutMembershipInviteRolesInput = {
@@ -2300,9 +2469,6 @@ export type LocationUpdateWithoutMembershipInviteRolesInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   type?: Prisma.EnumLocationTypeFieldUpdateOperationsInput | $Enums.LocationType
   isOperational?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  country?: Prisma.StringFieldUpdateOperationsInput | string
-  stateProvince?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   addressLine1?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   addressLine2?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   postalCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -2319,6 +2485,9 @@ export type LocationUpdateWithoutMembershipInviteRolesInput = {
   childLocations?: Prisma.LocationUpdateManyWithoutParentLocationNestedInput
   patients?: Prisma.PatientUpdateManyWithoutPrimaryLocationNestedInput
   queueSequence?: Prisma.QueueSequenceUpdateManyWithoutLocationNestedInput
+  country?: Prisma.CountryUpdateOneRequiredWithoutLocationsNestedInput
+  state?: Prisma.StateUpdateOneWithoutLocationsNestedInput
+  city?: Prisma.CityUpdateOneWithoutLocationsNestedInput
   memberCreatedBy?: Prisma.MembershipUpdateOneRequiredWithoutCreatedLocationNestedInput
   membershipRoles?: Prisma.MembershipRoleUpdateManyWithoutLocationNestedInput
   sessions?: Prisma.SessionUpdateManyWithoutLocationNestedInput
@@ -2338,6 +2507,7 @@ export type LocationUpdateWithoutMembershipInviteRolesInput = {
   payments?: Prisma.PaymentUpdateManyWithoutLocationNestedInput
   inventoryItems?: Prisma.InventoryItemUpdateManyWithoutLocationNestedInput
   stockMovements?: Prisma.StockMovementUpdateManyWithoutLocationNestedInput
+  locationImages?: Prisma.LocationImageUpdateManyWithoutLocationNestedInput
 }
 
 export type LocationUncheckedUpdateWithoutMembershipInviteRolesInput = {
@@ -2349,9 +2519,9 @@ export type LocationUncheckedUpdateWithoutMembershipInviteRolesInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   type?: Prisma.EnumLocationTypeFieldUpdateOperationsInput | $Enums.LocationType
   isOperational?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  country?: Prisma.StringFieldUpdateOperationsInput | string
-  stateProvince?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  countryId?: Prisma.StringFieldUpdateOperationsInput | string
+  stateId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  cityId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   addressLine1?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   addressLine2?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   postalCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -2385,6 +2555,7 @@ export type LocationUncheckedUpdateWithoutMembershipInviteRolesInput = {
   payments?: Prisma.PaymentUncheckedUpdateManyWithoutLocationNestedInput
   inventoryItems?: Prisma.InventoryItemUncheckedUpdateManyWithoutLocationNestedInput
   stockMovements?: Prisma.StockMovementUncheckedUpdateManyWithoutLocationNestedInput
+  locationImages?: Prisma.LocationImageUncheckedUpdateManyWithoutLocationNestedInput
 }
 
 export type LocationCreateWithoutPrimaryUsersInput = {
@@ -2394,9 +2565,6 @@ export type LocationCreateWithoutPrimaryUsersInput = {
   name: string
   type: $Enums.LocationType
   isOperational?: boolean
-  country: string
-  stateProvince?: string | null
-  city?: string | null
   addressLine1?: string | null
   addressLine2?: string | null
   postalCode?: string | null
@@ -2413,6 +2581,9 @@ export type LocationCreateWithoutPrimaryUsersInput = {
   childLocations?: Prisma.LocationCreateNestedManyWithoutParentLocationInput
   patients?: Prisma.PatientCreateNestedManyWithoutPrimaryLocationInput
   queueSequence?: Prisma.QueueSequenceCreateNestedManyWithoutLocationInput
+  country: Prisma.CountryCreateNestedOneWithoutLocationsInput
+  state?: Prisma.StateCreateNestedOneWithoutLocationsInput
+  city?: Prisma.CityCreateNestedOneWithoutLocationsInput
   memberCreatedBy: Prisma.MembershipCreateNestedOneWithoutCreatedLocationInput
   membershipRoles?: Prisma.MembershipRoleCreateNestedManyWithoutLocationInput
   membershipInviteRoles?: Prisma.MembershipInviteRoleCreateNestedManyWithoutLocationInput
@@ -2432,6 +2603,7 @@ export type LocationCreateWithoutPrimaryUsersInput = {
   payments?: Prisma.PaymentCreateNestedManyWithoutLocationInput
   inventoryItems?: Prisma.InventoryItemCreateNestedManyWithoutLocationInput
   stockMovements?: Prisma.StockMovementCreateNestedManyWithoutLocationInput
+  locationImages?: Prisma.LocationImageCreateNestedManyWithoutLocationInput
 }
 
 export type LocationUncheckedCreateWithoutPrimaryUsersInput = {
@@ -2443,9 +2615,9 @@ export type LocationUncheckedCreateWithoutPrimaryUsersInput = {
   name: string
   type: $Enums.LocationType
   isOperational?: boolean
-  country: string
-  stateProvince?: string | null
-  city?: string | null
+  countryId: string
+  stateId?: string | null
+  cityId?: string | null
   addressLine1?: string | null
   addressLine2?: string | null
   postalCode?: string | null
@@ -2479,6 +2651,7 @@ export type LocationUncheckedCreateWithoutPrimaryUsersInput = {
   payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutLocationInput
   inventoryItems?: Prisma.InventoryItemUncheckedCreateNestedManyWithoutLocationInput
   stockMovements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutLocationInput
+  locationImages?: Prisma.LocationImageUncheckedCreateNestedManyWithoutLocationInput
 }
 
 export type LocationCreateOrConnectWithoutPrimaryUsersInput = {
@@ -2504,9 +2677,6 @@ export type LocationUpdateWithoutPrimaryUsersInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   type?: Prisma.EnumLocationTypeFieldUpdateOperationsInput | $Enums.LocationType
   isOperational?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  country?: Prisma.StringFieldUpdateOperationsInput | string
-  stateProvince?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   addressLine1?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   addressLine2?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   postalCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -2523,6 +2693,9 @@ export type LocationUpdateWithoutPrimaryUsersInput = {
   childLocations?: Prisma.LocationUpdateManyWithoutParentLocationNestedInput
   patients?: Prisma.PatientUpdateManyWithoutPrimaryLocationNestedInput
   queueSequence?: Prisma.QueueSequenceUpdateManyWithoutLocationNestedInput
+  country?: Prisma.CountryUpdateOneRequiredWithoutLocationsNestedInput
+  state?: Prisma.StateUpdateOneWithoutLocationsNestedInput
+  city?: Prisma.CityUpdateOneWithoutLocationsNestedInput
   memberCreatedBy?: Prisma.MembershipUpdateOneRequiredWithoutCreatedLocationNestedInput
   membershipRoles?: Prisma.MembershipRoleUpdateManyWithoutLocationNestedInput
   membershipInviteRoles?: Prisma.MembershipInviteRoleUpdateManyWithoutLocationNestedInput
@@ -2542,6 +2715,7 @@ export type LocationUpdateWithoutPrimaryUsersInput = {
   payments?: Prisma.PaymentUpdateManyWithoutLocationNestedInput
   inventoryItems?: Prisma.InventoryItemUpdateManyWithoutLocationNestedInput
   stockMovements?: Prisma.StockMovementUpdateManyWithoutLocationNestedInput
+  locationImages?: Prisma.LocationImageUpdateManyWithoutLocationNestedInput
 }
 
 export type LocationUncheckedUpdateWithoutPrimaryUsersInput = {
@@ -2553,9 +2727,9 @@ export type LocationUncheckedUpdateWithoutPrimaryUsersInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   type?: Prisma.EnumLocationTypeFieldUpdateOperationsInput | $Enums.LocationType
   isOperational?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  country?: Prisma.StringFieldUpdateOperationsInput | string
-  stateProvince?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  countryId?: Prisma.StringFieldUpdateOperationsInput | string
+  stateId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  cityId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   addressLine1?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   addressLine2?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   postalCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -2589,6 +2763,7 @@ export type LocationUncheckedUpdateWithoutPrimaryUsersInput = {
   payments?: Prisma.PaymentUncheckedUpdateManyWithoutLocationNestedInput
   inventoryItems?: Prisma.InventoryItemUncheckedUpdateManyWithoutLocationNestedInput
   stockMovements?: Prisma.StockMovementUncheckedUpdateManyWithoutLocationNestedInput
+  locationImages?: Prisma.LocationImageUncheckedUpdateManyWithoutLocationNestedInput
 }
 
 export type LocationCreateWithoutSessionsInput = {
@@ -2598,9 +2773,6 @@ export type LocationCreateWithoutSessionsInput = {
   name: string
   type: $Enums.LocationType
   isOperational?: boolean
-  country: string
-  stateProvince?: string | null
-  city?: string | null
   addressLine1?: string | null
   addressLine2?: string | null
   postalCode?: string | null
@@ -2617,6 +2789,9 @@ export type LocationCreateWithoutSessionsInput = {
   childLocations?: Prisma.LocationCreateNestedManyWithoutParentLocationInput
   patients?: Prisma.PatientCreateNestedManyWithoutPrimaryLocationInput
   queueSequence?: Prisma.QueueSequenceCreateNestedManyWithoutLocationInput
+  country: Prisma.CountryCreateNestedOneWithoutLocationsInput
+  state?: Prisma.StateCreateNestedOneWithoutLocationsInput
+  city?: Prisma.CityCreateNestedOneWithoutLocationsInput
   memberCreatedBy: Prisma.MembershipCreateNestedOneWithoutCreatedLocationInput
   membershipRoles?: Prisma.MembershipRoleCreateNestedManyWithoutLocationInput
   membershipInviteRoles?: Prisma.MembershipInviteRoleCreateNestedManyWithoutLocationInput
@@ -2636,6 +2811,7 @@ export type LocationCreateWithoutSessionsInput = {
   payments?: Prisma.PaymentCreateNestedManyWithoutLocationInput
   inventoryItems?: Prisma.InventoryItemCreateNestedManyWithoutLocationInput
   stockMovements?: Prisma.StockMovementCreateNestedManyWithoutLocationInput
+  locationImages?: Prisma.LocationImageCreateNestedManyWithoutLocationInput
 }
 
 export type LocationUncheckedCreateWithoutSessionsInput = {
@@ -2647,9 +2823,9 @@ export type LocationUncheckedCreateWithoutSessionsInput = {
   name: string
   type: $Enums.LocationType
   isOperational?: boolean
-  country: string
-  stateProvince?: string | null
-  city?: string | null
+  countryId: string
+  stateId?: string | null
+  cityId?: string | null
   addressLine1?: string | null
   addressLine2?: string | null
   postalCode?: string | null
@@ -2683,6 +2859,7 @@ export type LocationUncheckedCreateWithoutSessionsInput = {
   payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutLocationInput
   inventoryItems?: Prisma.InventoryItemUncheckedCreateNestedManyWithoutLocationInput
   stockMovements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutLocationInput
+  locationImages?: Prisma.LocationImageUncheckedCreateNestedManyWithoutLocationInput
 }
 
 export type LocationCreateOrConnectWithoutSessionsInput = {
@@ -2708,9 +2885,6 @@ export type LocationUpdateWithoutSessionsInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   type?: Prisma.EnumLocationTypeFieldUpdateOperationsInput | $Enums.LocationType
   isOperational?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  country?: Prisma.StringFieldUpdateOperationsInput | string
-  stateProvince?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   addressLine1?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   addressLine2?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   postalCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -2727,6 +2901,9 @@ export type LocationUpdateWithoutSessionsInput = {
   childLocations?: Prisma.LocationUpdateManyWithoutParentLocationNestedInput
   patients?: Prisma.PatientUpdateManyWithoutPrimaryLocationNestedInput
   queueSequence?: Prisma.QueueSequenceUpdateManyWithoutLocationNestedInput
+  country?: Prisma.CountryUpdateOneRequiredWithoutLocationsNestedInput
+  state?: Prisma.StateUpdateOneWithoutLocationsNestedInput
+  city?: Prisma.CityUpdateOneWithoutLocationsNestedInput
   memberCreatedBy?: Prisma.MembershipUpdateOneRequiredWithoutCreatedLocationNestedInput
   membershipRoles?: Prisma.MembershipRoleUpdateManyWithoutLocationNestedInput
   membershipInviteRoles?: Prisma.MembershipInviteRoleUpdateManyWithoutLocationNestedInput
@@ -2746,6 +2923,7 @@ export type LocationUpdateWithoutSessionsInput = {
   payments?: Prisma.PaymentUpdateManyWithoutLocationNestedInput
   inventoryItems?: Prisma.InventoryItemUpdateManyWithoutLocationNestedInput
   stockMovements?: Prisma.StockMovementUpdateManyWithoutLocationNestedInput
+  locationImages?: Prisma.LocationImageUpdateManyWithoutLocationNestedInput
 }
 
 export type LocationUncheckedUpdateWithoutSessionsInput = {
@@ -2757,9 +2935,9 @@ export type LocationUncheckedUpdateWithoutSessionsInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   type?: Prisma.EnumLocationTypeFieldUpdateOperationsInput | $Enums.LocationType
   isOperational?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  country?: Prisma.StringFieldUpdateOperationsInput | string
-  stateProvince?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  countryId?: Prisma.StringFieldUpdateOperationsInput | string
+  stateId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  cityId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   addressLine1?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   addressLine2?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   postalCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -2793,6 +2971,7 @@ export type LocationUncheckedUpdateWithoutSessionsInput = {
   payments?: Prisma.PaymentUncheckedUpdateManyWithoutLocationNestedInput
   inventoryItems?: Prisma.InventoryItemUncheckedUpdateManyWithoutLocationNestedInput
   stockMovements?: Prisma.StockMovementUncheckedUpdateManyWithoutLocationNestedInput
+  locationImages?: Prisma.LocationImageUncheckedUpdateManyWithoutLocationNestedInput
 }
 
 export type LocationCreateWithoutAppointmentsInput = {
@@ -2802,9 +2981,6 @@ export type LocationCreateWithoutAppointmentsInput = {
   name: string
   type: $Enums.LocationType
   isOperational?: boolean
-  country: string
-  stateProvince?: string | null
-  city?: string | null
   addressLine1?: string | null
   addressLine2?: string | null
   postalCode?: string | null
@@ -2821,6 +2997,9 @@ export type LocationCreateWithoutAppointmentsInput = {
   childLocations?: Prisma.LocationCreateNestedManyWithoutParentLocationInput
   patients?: Prisma.PatientCreateNestedManyWithoutPrimaryLocationInput
   queueSequence?: Prisma.QueueSequenceCreateNestedManyWithoutLocationInput
+  country: Prisma.CountryCreateNestedOneWithoutLocationsInput
+  state?: Prisma.StateCreateNestedOneWithoutLocationsInput
+  city?: Prisma.CityCreateNestedOneWithoutLocationsInput
   memberCreatedBy: Prisma.MembershipCreateNestedOneWithoutCreatedLocationInput
   membershipRoles?: Prisma.MembershipRoleCreateNestedManyWithoutLocationInput
   membershipInviteRoles?: Prisma.MembershipInviteRoleCreateNestedManyWithoutLocationInput
@@ -2840,6 +3019,7 @@ export type LocationCreateWithoutAppointmentsInput = {
   payments?: Prisma.PaymentCreateNestedManyWithoutLocationInput
   inventoryItems?: Prisma.InventoryItemCreateNestedManyWithoutLocationInput
   stockMovements?: Prisma.StockMovementCreateNestedManyWithoutLocationInput
+  locationImages?: Prisma.LocationImageCreateNestedManyWithoutLocationInput
 }
 
 export type LocationUncheckedCreateWithoutAppointmentsInput = {
@@ -2851,9 +3031,9 @@ export type LocationUncheckedCreateWithoutAppointmentsInput = {
   name: string
   type: $Enums.LocationType
   isOperational?: boolean
-  country: string
-  stateProvince?: string | null
-  city?: string | null
+  countryId: string
+  stateId?: string | null
+  cityId?: string | null
   addressLine1?: string | null
   addressLine2?: string | null
   postalCode?: string | null
@@ -2887,6 +3067,7 @@ export type LocationUncheckedCreateWithoutAppointmentsInput = {
   payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutLocationInput
   inventoryItems?: Prisma.InventoryItemUncheckedCreateNestedManyWithoutLocationInput
   stockMovements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutLocationInput
+  locationImages?: Prisma.LocationImageUncheckedCreateNestedManyWithoutLocationInput
 }
 
 export type LocationCreateOrConnectWithoutAppointmentsInput = {
@@ -2912,9 +3093,6 @@ export type LocationUpdateWithoutAppointmentsInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   type?: Prisma.EnumLocationTypeFieldUpdateOperationsInput | $Enums.LocationType
   isOperational?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  country?: Prisma.StringFieldUpdateOperationsInput | string
-  stateProvince?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   addressLine1?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   addressLine2?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   postalCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -2931,6 +3109,9 @@ export type LocationUpdateWithoutAppointmentsInput = {
   childLocations?: Prisma.LocationUpdateManyWithoutParentLocationNestedInput
   patients?: Prisma.PatientUpdateManyWithoutPrimaryLocationNestedInput
   queueSequence?: Prisma.QueueSequenceUpdateManyWithoutLocationNestedInput
+  country?: Prisma.CountryUpdateOneRequiredWithoutLocationsNestedInput
+  state?: Prisma.StateUpdateOneWithoutLocationsNestedInput
+  city?: Prisma.CityUpdateOneWithoutLocationsNestedInput
   memberCreatedBy?: Prisma.MembershipUpdateOneRequiredWithoutCreatedLocationNestedInput
   membershipRoles?: Prisma.MembershipRoleUpdateManyWithoutLocationNestedInput
   membershipInviteRoles?: Prisma.MembershipInviteRoleUpdateManyWithoutLocationNestedInput
@@ -2950,6 +3131,7 @@ export type LocationUpdateWithoutAppointmentsInput = {
   payments?: Prisma.PaymentUpdateManyWithoutLocationNestedInput
   inventoryItems?: Prisma.InventoryItemUpdateManyWithoutLocationNestedInput
   stockMovements?: Prisma.StockMovementUpdateManyWithoutLocationNestedInput
+  locationImages?: Prisma.LocationImageUpdateManyWithoutLocationNestedInput
 }
 
 export type LocationUncheckedUpdateWithoutAppointmentsInput = {
@@ -2961,9 +3143,9 @@ export type LocationUncheckedUpdateWithoutAppointmentsInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   type?: Prisma.EnumLocationTypeFieldUpdateOperationsInput | $Enums.LocationType
   isOperational?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  country?: Prisma.StringFieldUpdateOperationsInput | string
-  stateProvince?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  countryId?: Prisma.StringFieldUpdateOperationsInput | string
+  stateId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  cityId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   addressLine1?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   addressLine2?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   postalCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -2997,6 +3179,7 @@ export type LocationUncheckedUpdateWithoutAppointmentsInput = {
   payments?: Prisma.PaymentUncheckedUpdateManyWithoutLocationNestedInput
   inventoryItems?: Prisma.InventoryItemUncheckedUpdateManyWithoutLocationNestedInput
   stockMovements?: Prisma.StockMovementUncheckedUpdateManyWithoutLocationNestedInput
+  locationImages?: Prisma.LocationImageUncheckedUpdateManyWithoutLocationNestedInput
 }
 
 export type LocationCreateWithoutEncountersInput = {
@@ -3006,9 +3189,6 @@ export type LocationCreateWithoutEncountersInput = {
   name: string
   type: $Enums.LocationType
   isOperational?: boolean
-  country: string
-  stateProvince?: string | null
-  city?: string | null
   addressLine1?: string | null
   addressLine2?: string | null
   postalCode?: string | null
@@ -3025,6 +3205,9 @@ export type LocationCreateWithoutEncountersInput = {
   childLocations?: Prisma.LocationCreateNestedManyWithoutParentLocationInput
   patients?: Prisma.PatientCreateNestedManyWithoutPrimaryLocationInput
   queueSequence?: Prisma.QueueSequenceCreateNestedManyWithoutLocationInput
+  country: Prisma.CountryCreateNestedOneWithoutLocationsInput
+  state?: Prisma.StateCreateNestedOneWithoutLocationsInput
+  city?: Prisma.CityCreateNestedOneWithoutLocationsInput
   memberCreatedBy: Prisma.MembershipCreateNestedOneWithoutCreatedLocationInput
   membershipRoles?: Prisma.MembershipRoleCreateNestedManyWithoutLocationInput
   membershipInviteRoles?: Prisma.MembershipInviteRoleCreateNestedManyWithoutLocationInput
@@ -3044,6 +3227,7 @@ export type LocationCreateWithoutEncountersInput = {
   payments?: Prisma.PaymentCreateNestedManyWithoutLocationInput
   inventoryItems?: Prisma.InventoryItemCreateNestedManyWithoutLocationInput
   stockMovements?: Prisma.StockMovementCreateNestedManyWithoutLocationInput
+  locationImages?: Prisma.LocationImageCreateNestedManyWithoutLocationInput
 }
 
 export type LocationUncheckedCreateWithoutEncountersInput = {
@@ -3055,9 +3239,9 @@ export type LocationUncheckedCreateWithoutEncountersInput = {
   name: string
   type: $Enums.LocationType
   isOperational?: boolean
-  country: string
-  stateProvince?: string | null
-  city?: string | null
+  countryId: string
+  stateId?: string | null
+  cityId?: string | null
   addressLine1?: string | null
   addressLine2?: string | null
   postalCode?: string | null
@@ -3091,6 +3275,7 @@ export type LocationUncheckedCreateWithoutEncountersInput = {
   payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutLocationInput
   inventoryItems?: Prisma.InventoryItemUncheckedCreateNestedManyWithoutLocationInput
   stockMovements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutLocationInput
+  locationImages?: Prisma.LocationImageUncheckedCreateNestedManyWithoutLocationInput
 }
 
 export type LocationCreateOrConnectWithoutEncountersInput = {
@@ -3116,9 +3301,6 @@ export type LocationUpdateWithoutEncountersInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   type?: Prisma.EnumLocationTypeFieldUpdateOperationsInput | $Enums.LocationType
   isOperational?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  country?: Prisma.StringFieldUpdateOperationsInput | string
-  stateProvince?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   addressLine1?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   addressLine2?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   postalCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -3135,6 +3317,9 @@ export type LocationUpdateWithoutEncountersInput = {
   childLocations?: Prisma.LocationUpdateManyWithoutParentLocationNestedInput
   patients?: Prisma.PatientUpdateManyWithoutPrimaryLocationNestedInput
   queueSequence?: Prisma.QueueSequenceUpdateManyWithoutLocationNestedInput
+  country?: Prisma.CountryUpdateOneRequiredWithoutLocationsNestedInput
+  state?: Prisma.StateUpdateOneWithoutLocationsNestedInput
+  city?: Prisma.CityUpdateOneWithoutLocationsNestedInput
   memberCreatedBy?: Prisma.MembershipUpdateOneRequiredWithoutCreatedLocationNestedInput
   membershipRoles?: Prisma.MembershipRoleUpdateManyWithoutLocationNestedInput
   membershipInviteRoles?: Prisma.MembershipInviteRoleUpdateManyWithoutLocationNestedInput
@@ -3154,6 +3339,7 @@ export type LocationUpdateWithoutEncountersInput = {
   payments?: Prisma.PaymentUpdateManyWithoutLocationNestedInput
   inventoryItems?: Prisma.InventoryItemUpdateManyWithoutLocationNestedInput
   stockMovements?: Prisma.StockMovementUpdateManyWithoutLocationNestedInput
+  locationImages?: Prisma.LocationImageUpdateManyWithoutLocationNestedInput
 }
 
 export type LocationUncheckedUpdateWithoutEncountersInput = {
@@ -3165,9 +3351,9 @@ export type LocationUncheckedUpdateWithoutEncountersInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   type?: Prisma.EnumLocationTypeFieldUpdateOperationsInput | $Enums.LocationType
   isOperational?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  country?: Prisma.StringFieldUpdateOperationsInput | string
-  stateProvince?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  countryId?: Prisma.StringFieldUpdateOperationsInput | string
+  stateId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  cityId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   addressLine1?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   addressLine2?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   postalCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -3201,6 +3387,7 @@ export type LocationUncheckedUpdateWithoutEncountersInput = {
   payments?: Prisma.PaymentUncheckedUpdateManyWithoutLocationNestedInput
   inventoryItems?: Prisma.InventoryItemUncheckedUpdateManyWithoutLocationNestedInput
   stockMovements?: Prisma.StockMovementUncheckedUpdateManyWithoutLocationNestedInput
+  locationImages?: Prisma.LocationImageUncheckedUpdateManyWithoutLocationNestedInput
 }
 
 export type LocationCreateWithoutQueueSequenceInput = {
@@ -3210,9 +3397,6 @@ export type LocationCreateWithoutQueueSequenceInput = {
   name: string
   type: $Enums.LocationType
   isOperational?: boolean
-  country: string
-  stateProvince?: string | null
-  city?: string | null
   addressLine1?: string | null
   addressLine2?: string | null
   postalCode?: string | null
@@ -3228,6 +3412,9 @@ export type LocationCreateWithoutQueueSequenceInput = {
   parentLocation?: Prisma.LocationCreateNestedOneWithoutChildLocationsInput
   childLocations?: Prisma.LocationCreateNestedManyWithoutParentLocationInput
   patients?: Prisma.PatientCreateNestedManyWithoutPrimaryLocationInput
+  country: Prisma.CountryCreateNestedOneWithoutLocationsInput
+  state?: Prisma.StateCreateNestedOneWithoutLocationsInput
+  city?: Prisma.CityCreateNestedOneWithoutLocationsInput
   memberCreatedBy: Prisma.MembershipCreateNestedOneWithoutCreatedLocationInput
   membershipRoles?: Prisma.MembershipRoleCreateNestedManyWithoutLocationInput
   membershipInviteRoles?: Prisma.MembershipInviteRoleCreateNestedManyWithoutLocationInput
@@ -3248,6 +3435,7 @@ export type LocationCreateWithoutQueueSequenceInput = {
   payments?: Prisma.PaymentCreateNestedManyWithoutLocationInput
   inventoryItems?: Prisma.InventoryItemCreateNestedManyWithoutLocationInput
   stockMovements?: Prisma.StockMovementCreateNestedManyWithoutLocationInput
+  locationImages?: Prisma.LocationImageCreateNestedManyWithoutLocationInput
 }
 
 export type LocationUncheckedCreateWithoutQueueSequenceInput = {
@@ -3259,9 +3447,9 @@ export type LocationUncheckedCreateWithoutQueueSequenceInput = {
   name: string
   type: $Enums.LocationType
   isOperational?: boolean
-  country: string
-  stateProvince?: string | null
-  city?: string | null
+  countryId: string
+  stateId?: string | null
+  cityId?: string | null
   addressLine1?: string | null
   addressLine2?: string | null
   postalCode?: string | null
@@ -3295,6 +3483,7 @@ export type LocationUncheckedCreateWithoutQueueSequenceInput = {
   payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutLocationInput
   inventoryItems?: Prisma.InventoryItemUncheckedCreateNestedManyWithoutLocationInput
   stockMovements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutLocationInput
+  locationImages?: Prisma.LocationImageUncheckedCreateNestedManyWithoutLocationInput
 }
 
 export type LocationCreateOrConnectWithoutQueueSequenceInput = {
@@ -3320,9 +3509,6 @@ export type LocationUpdateWithoutQueueSequenceInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   type?: Prisma.EnumLocationTypeFieldUpdateOperationsInput | $Enums.LocationType
   isOperational?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  country?: Prisma.StringFieldUpdateOperationsInput | string
-  stateProvince?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   addressLine1?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   addressLine2?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   postalCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -3338,6 +3524,9 @@ export type LocationUpdateWithoutQueueSequenceInput = {
   parentLocation?: Prisma.LocationUpdateOneWithoutChildLocationsNestedInput
   childLocations?: Prisma.LocationUpdateManyWithoutParentLocationNestedInput
   patients?: Prisma.PatientUpdateManyWithoutPrimaryLocationNestedInput
+  country?: Prisma.CountryUpdateOneRequiredWithoutLocationsNestedInput
+  state?: Prisma.StateUpdateOneWithoutLocationsNestedInput
+  city?: Prisma.CityUpdateOneWithoutLocationsNestedInput
   memberCreatedBy?: Prisma.MembershipUpdateOneRequiredWithoutCreatedLocationNestedInput
   membershipRoles?: Prisma.MembershipRoleUpdateManyWithoutLocationNestedInput
   membershipInviteRoles?: Prisma.MembershipInviteRoleUpdateManyWithoutLocationNestedInput
@@ -3358,6 +3547,7 @@ export type LocationUpdateWithoutQueueSequenceInput = {
   payments?: Prisma.PaymentUpdateManyWithoutLocationNestedInput
   inventoryItems?: Prisma.InventoryItemUpdateManyWithoutLocationNestedInput
   stockMovements?: Prisma.StockMovementUpdateManyWithoutLocationNestedInput
+  locationImages?: Prisma.LocationImageUpdateManyWithoutLocationNestedInput
 }
 
 export type LocationUncheckedUpdateWithoutQueueSequenceInput = {
@@ -3369,9 +3559,9 @@ export type LocationUncheckedUpdateWithoutQueueSequenceInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   type?: Prisma.EnumLocationTypeFieldUpdateOperationsInput | $Enums.LocationType
   isOperational?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  country?: Prisma.StringFieldUpdateOperationsInput | string
-  stateProvince?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  countryId?: Prisma.StringFieldUpdateOperationsInput | string
+  stateId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  cityId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   addressLine1?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   addressLine2?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   postalCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -3405,6 +3595,7 @@ export type LocationUncheckedUpdateWithoutQueueSequenceInput = {
   payments?: Prisma.PaymentUncheckedUpdateManyWithoutLocationNestedInput
   inventoryItems?: Prisma.InventoryItemUncheckedUpdateManyWithoutLocationNestedInput
   stockMovements?: Prisma.StockMovementUncheckedUpdateManyWithoutLocationNestedInput
+  locationImages?: Prisma.LocationImageUncheckedUpdateManyWithoutLocationNestedInput
 }
 
 export type LocationCreateWithoutInvoicesInput = {
@@ -3414,9 +3605,6 @@ export type LocationCreateWithoutInvoicesInput = {
   name: string
   type: $Enums.LocationType
   isOperational?: boolean
-  country: string
-  stateProvince?: string | null
-  city?: string | null
   addressLine1?: string | null
   addressLine2?: string | null
   postalCode?: string | null
@@ -3433,6 +3621,9 @@ export type LocationCreateWithoutInvoicesInput = {
   childLocations?: Prisma.LocationCreateNestedManyWithoutParentLocationInput
   patients?: Prisma.PatientCreateNestedManyWithoutPrimaryLocationInput
   queueSequence?: Prisma.QueueSequenceCreateNestedManyWithoutLocationInput
+  country: Prisma.CountryCreateNestedOneWithoutLocationsInput
+  state?: Prisma.StateCreateNestedOneWithoutLocationsInput
+  city?: Prisma.CityCreateNestedOneWithoutLocationsInput
   memberCreatedBy: Prisma.MembershipCreateNestedOneWithoutCreatedLocationInput
   membershipRoles?: Prisma.MembershipRoleCreateNestedManyWithoutLocationInput
   membershipInviteRoles?: Prisma.MembershipInviteRoleCreateNestedManyWithoutLocationInput
@@ -3452,6 +3643,7 @@ export type LocationCreateWithoutInvoicesInput = {
   payments?: Prisma.PaymentCreateNestedManyWithoutLocationInput
   inventoryItems?: Prisma.InventoryItemCreateNestedManyWithoutLocationInput
   stockMovements?: Prisma.StockMovementCreateNestedManyWithoutLocationInput
+  locationImages?: Prisma.LocationImageCreateNestedManyWithoutLocationInput
 }
 
 export type LocationUncheckedCreateWithoutInvoicesInput = {
@@ -3463,9 +3655,9 @@ export type LocationUncheckedCreateWithoutInvoicesInput = {
   name: string
   type: $Enums.LocationType
   isOperational?: boolean
-  country: string
-  stateProvince?: string | null
-  city?: string | null
+  countryId: string
+  stateId?: string | null
+  cityId?: string | null
   addressLine1?: string | null
   addressLine2?: string | null
   postalCode?: string | null
@@ -3499,6 +3691,7 @@ export type LocationUncheckedCreateWithoutInvoicesInput = {
   payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutLocationInput
   inventoryItems?: Prisma.InventoryItemUncheckedCreateNestedManyWithoutLocationInput
   stockMovements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutLocationInput
+  locationImages?: Prisma.LocationImageUncheckedCreateNestedManyWithoutLocationInput
 }
 
 export type LocationCreateOrConnectWithoutInvoicesInput = {
@@ -3524,9 +3717,6 @@ export type LocationUpdateWithoutInvoicesInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   type?: Prisma.EnumLocationTypeFieldUpdateOperationsInput | $Enums.LocationType
   isOperational?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  country?: Prisma.StringFieldUpdateOperationsInput | string
-  stateProvince?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   addressLine1?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   addressLine2?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   postalCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -3543,6 +3733,9 @@ export type LocationUpdateWithoutInvoicesInput = {
   childLocations?: Prisma.LocationUpdateManyWithoutParentLocationNestedInput
   patients?: Prisma.PatientUpdateManyWithoutPrimaryLocationNestedInput
   queueSequence?: Prisma.QueueSequenceUpdateManyWithoutLocationNestedInput
+  country?: Prisma.CountryUpdateOneRequiredWithoutLocationsNestedInput
+  state?: Prisma.StateUpdateOneWithoutLocationsNestedInput
+  city?: Prisma.CityUpdateOneWithoutLocationsNestedInput
   memberCreatedBy?: Prisma.MembershipUpdateOneRequiredWithoutCreatedLocationNestedInput
   membershipRoles?: Prisma.MembershipRoleUpdateManyWithoutLocationNestedInput
   membershipInviteRoles?: Prisma.MembershipInviteRoleUpdateManyWithoutLocationNestedInput
@@ -3562,6 +3755,7 @@ export type LocationUpdateWithoutInvoicesInput = {
   payments?: Prisma.PaymentUpdateManyWithoutLocationNestedInput
   inventoryItems?: Prisma.InventoryItemUpdateManyWithoutLocationNestedInput
   stockMovements?: Prisma.StockMovementUpdateManyWithoutLocationNestedInput
+  locationImages?: Prisma.LocationImageUpdateManyWithoutLocationNestedInput
 }
 
 export type LocationUncheckedUpdateWithoutInvoicesInput = {
@@ -3573,9 +3767,9 @@ export type LocationUncheckedUpdateWithoutInvoicesInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   type?: Prisma.EnumLocationTypeFieldUpdateOperationsInput | $Enums.LocationType
   isOperational?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  country?: Prisma.StringFieldUpdateOperationsInput | string
-  stateProvince?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  countryId?: Prisma.StringFieldUpdateOperationsInput | string
+  stateId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  cityId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   addressLine1?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   addressLine2?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   postalCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -3609,6 +3803,7 @@ export type LocationUncheckedUpdateWithoutInvoicesInput = {
   payments?: Prisma.PaymentUncheckedUpdateManyWithoutLocationNestedInput
   inventoryItems?: Prisma.InventoryItemUncheckedUpdateManyWithoutLocationNestedInput
   stockMovements?: Prisma.StockMovementUncheckedUpdateManyWithoutLocationNestedInput
+  locationImages?: Prisma.LocationImageUncheckedUpdateManyWithoutLocationNestedInput
 }
 
 export type LocationCreateWithoutPaymentsInput = {
@@ -3618,9 +3813,6 @@ export type LocationCreateWithoutPaymentsInput = {
   name: string
   type: $Enums.LocationType
   isOperational?: boolean
-  country: string
-  stateProvince?: string | null
-  city?: string | null
   addressLine1?: string | null
   addressLine2?: string | null
   postalCode?: string | null
@@ -3637,6 +3829,9 @@ export type LocationCreateWithoutPaymentsInput = {
   childLocations?: Prisma.LocationCreateNestedManyWithoutParentLocationInput
   patients?: Prisma.PatientCreateNestedManyWithoutPrimaryLocationInput
   queueSequence?: Prisma.QueueSequenceCreateNestedManyWithoutLocationInput
+  country: Prisma.CountryCreateNestedOneWithoutLocationsInput
+  state?: Prisma.StateCreateNestedOneWithoutLocationsInput
+  city?: Prisma.CityCreateNestedOneWithoutLocationsInput
   memberCreatedBy: Prisma.MembershipCreateNestedOneWithoutCreatedLocationInput
   membershipRoles?: Prisma.MembershipRoleCreateNestedManyWithoutLocationInput
   membershipInviteRoles?: Prisma.MembershipInviteRoleCreateNestedManyWithoutLocationInput
@@ -3656,6 +3851,7 @@ export type LocationCreateWithoutPaymentsInput = {
   invoices?: Prisma.InvoiceCreateNestedManyWithoutLocationInput
   inventoryItems?: Prisma.InventoryItemCreateNestedManyWithoutLocationInput
   stockMovements?: Prisma.StockMovementCreateNestedManyWithoutLocationInput
+  locationImages?: Prisma.LocationImageCreateNestedManyWithoutLocationInput
 }
 
 export type LocationUncheckedCreateWithoutPaymentsInput = {
@@ -3667,9 +3863,9 @@ export type LocationUncheckedCreateWithoutPaymentsInput = {
   name: string
   type: $Enums.LocationType
   isOperational?: boolean
-  country: string
-  stateProvince?: string | null
-  city?: string | null
+  countryId: string
+  stateId?: string | null
+  cityId?: string | null
   addressLine1?: string | null
   addressLine2?: string | null
   postalCode?: string | null
@@ -3703,6 +3899,7 @@ export type LocationUncheckedCreateWithoutPaymentsInput = {
   invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutLocationInput
   inventoryItems?: Prisma.InventoryItemUncheckedCreateNestedManyWithoutLocationInput
   stockMovements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutLocationInput
+  locationImages?: Prisma.LocationImageUncheckedCreateNestedManyWithoutLocationInput
 }
 
 export type LocationCreateOrConnectWithoutPaymentsInput = {
@@ -3728,9 +3925,6 @@ export type LocationUpdateWithoutPaymentsInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   type?: Prisma.EnumLocationTypeFieldUpdateOperationsInput | $Enums.LocationType
   isOperational?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  country?: Prisma.StringFieldUpdateOperationsInput | string
-  stateProvince?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   addressLine1?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   addressLine2?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   postalCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -3747,6 +3941,9 @@ export type LocationUpdateWithoutPaymentsInput = {
   childLocations?: Prisma.LocationUpdateManyWithoutParentLocationNestedInput
   patients?: Prisma.PatientUpdateManyWithoutPrimaryLocationNestedInput
   queueSequence?: Prisma.QueueSequenceUpdateManyWithoutLocationNestedInput
+  country?: Prisma.CountryUpdateOneRequiredWithoutLocationsNestedInput
+  state?: Prisma.StateUpdateOneWithoutLocationsNestedInput
+  city?: Prisma.CityUpdateOneWithoutLocationsNestedInput
   memberCreatedBy?: Prisma.MembershipUpdateOneRequiredWithoutCreatedLocationNestedInput
   membershipRoles?: Prisma.MembershipRoleUpdateManyWithoutLocationNestedInput
   membershipInviteRoles?: Prisma.MembershipInviteRoleUpdateManyWithoutLocationNestedInput
@@ -3766,6 +3963,7 @@ export type LocationUpdateWithoutPaymentsInput = {
   invoices?: Prisma.InvoiceUpdateManyWithoutLocationNestedInput
   inventoryItems?: Prisma.InventoryItemUpdateManyWithoutLocationNestedInput
   stockMovements?: Prisma.StockMovementUpdateManyWithoutLocationNestedInput
+  locationImages?: Prisma.LocationImageUpdateManyWithoutLocationNestedInput
 }
 
 export type LocationUncheckedUpdateWithoutPaymentsInput = {
@@ -3777,9 +3975,9 @@ export type LocationUncheckedUpdateWithoutPaymentsInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   type?: Prisma.EnumLocationTypeFieldUpdateOperationsInput | $Enums.LocationType
   isOperational?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  country?: Prisma.StringFieldUpdateOperationsInput | string
-  stateProvince?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  countryId?: Prisma.StringFieldUpdateOperationsInput | string
+  stateId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  cityId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   addressLine1?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   addressLine2?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   postalCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -3813,6 +4011,7 @@ export type LocationUncheckedUpdateWithoutPaymentsInput = {
   invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutLocationNestedInput
   inventoryItems?: Prisma.InventoryItemUncheckedUpdateManyWithoutLocationNestedInput
   stockMovements?: Prisma.StockMovementUncheckedUpdateManyWithoutLocationNestedInput
+  locationImages?: Prisma.LocationImageUncheckedUpdateManyWithoutLocationNestedInput
 }
 
 export type LocationCreateWithoutInventoryItemsInput = {
@@ -3822,9 +4021,6 @@ export type LocationCreateWithoutInventoryItemsInput = {
   name: string
   type: $Enums.LocationType
   isOperational?: boolean
-  country: string
-  stateProvince?: string | null
-  city?: string | null
   addressLine1?: string | null
   addressLine2?: string | null
   postalCode?: string | null
@@ -3841,6 +4037,9 @@ export type LocationCreateWithoutInventoryItemsInput = {
   childLocations?: Prisma.LocationCreateNestedManyWithoutParentLocationInput
   patients?: Prisma.PatientCreateNestedManyWithoutPrimaryLocationInput
   queueSequence?: Prisma.QueueSequenceCreateNestedManyWithoutLocationInput
+  country: Prisma.CountryCreateNestedOneWithoutLocationsInput
+  state?: Prisma.StateCreateNestedOneWithoutLocationsInput
+  city?: Prisma.CityCreateNestedOneWithoutLocationsInput
   memberCreatedBy: Prisma.MembershipCreateNestedOneWithoutCreatedLocationInput
   membershipRoles?: Prisma.MembershipRoleCreateNestedManyWithoutLocationInput
   membershipInviteRoles?: Prisma.MembershipInviteRoleCreateNestedManyWithoutLocationInput
@@ -3860,6 +4059,7 @@ export type LocationCreateWithoutInventoryItemsInput = {
   invoices?: Prisma.InvoiceCreateNestedManyWithoutLocationInput
   payments?: Prisma.PaymentCreateNestedManyWithoutLocationInput
   stockMovements?: Prisma.StockMovementCreateNestedManyWithoutLocationInput
+  locationImages?: Prisma.LocationImageCreateNestedManyWithoutLocationInput
 }
 
 export type LocationUncheckedCreateWithoutInventoryItemsInput = {
@@ -3871,9 +4071,9 @@ export type LocationUncheckedCreateWithoutInventoryItemsInput = {
   name: string
   type: $Enums.LocationType
   isOperational?: boolean
-  country: string
-  stateProvince?: string | null
-  city?: string | null
+  countryId: string
+  stateId?: string | null
+  cityId?: string | null
   addressLine1?: string | null
   addressLine2?: string | null
   postalCode?: string | null
@@ -3907,6 +4107,7 @@ export type LocationUncheckedCreateWithoutInventoryItemsInput = {
   invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutLocationInput
   payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutLocationInput
   stockMovements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutLocationInput
+  locationImages?: Prisma.LocationImageUncheckedCreateNestedManyWithoutLocationInput
 }
 
 export type LocationCreateOrConnectWithoutInventoryItemsInput = {
@@ -3932,9 +4133,6 @@ export type LocationUpdateWithoutInventoryItemsInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   type?: Prisma.EnumLocationTypeFieldUpdateOperationsInput | $Enums.LocationType
   isOperational?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  country?: Prisma.StringFieldUpdateOperationsInput | string
-  stateProvince?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   addressLine1?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   addressLine2?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   postalCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -3951,6 +4149,9 @@ export type LocationUpdateWithoutInventoryItemsInput = {
   childLocations?: Prisma.LocationUpdateManyWithoutParentLocationNestedInput
   patients?: Prisma.PatientUpdateManyWithoutPrimaryLocationNestedInput
   queueSequence?: Prisma.QueueSequenceUpdateManyWithoutLocationNestedInput
+  country?: Prisma.CountryUpdateOneRequiredWithoutLocationsNestedInput
+  state?: Prisma.StateUpdateOneWithoutLocationsNestedInput
+  city?: Prisma.CityUpdateOneWithoutLocationsNestedInput
   memberCreatedBy?: Prisma.MembershipUpdateOneRequiredWithoutCreatedLocationNestedInput
   membershipRoles?: Prisma.MembershipRoleUpdateManyWithoutLocationNestedInput
   membershipInviteRoles?: Prisma.MembershipInviteRoleUpdateManyWithoutLocationNestedInput
@@ -3970,6 +4171,7 @@ export type LocationUpdateWithoutInventoryItemsInput = {
   invoices?: Prisma.InvoiceUpdateManyWithoutLocationNestedInput
   payments?: Prisma.PaymentUpdateManyWithoutLocationNestedInput
   stockMovements?: Prisma.StockMovementUpdateManyWithoutLocationNestedInput
+  locationImages?: Prisma.LocationImageUpdateManyWithoutLocationNestedInput
 }
 
 export type LocationUncheckedUpdateWithoutInventoryItemsInput = {
@@ -3981,9 +4183,9 @@ export type LocationUncheckedUpdateWithoutInventoryItemsInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   type?: Prisma.EnumLocationTypeFieldUpdateOperationsInput | $Enums.LocationType
   isOperational?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  country?: Prisma.StringFieldUpdateOperationsInput | string
-  stateProvince?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  countryId?: Prisma.StringFieldUpdateOperationsInput | string
+  stateId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  cityId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   addressLine1?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   addressLine2?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   postalCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -4017,6 +4219,7 @@ export type LocationUncheckedUpdateWithoutInventoryItemsInput = {
   invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutLocationNestedInput
   payments?: Prisma.PaymentUncheckedUpdateManyWithoutLocationNestedInput
   stockMovements?: Prisma.StockMovementUncheckedUpdateManyWithoutLocationNestedInput
+  locationImages?: Prisma.LocationImageUncheckedUpdateManyWithoutLocationNestedInput
 }
 
 export type LocationCreateWithoutStockMovementsInput = {
@@ -4026,9 +4229,6 @@ export type LocationCreateWithoutStockMovementsInput = {
   name: string
   type: $Enums.LocationType
   isOperational?: boolean
-  country: string
-  stateProvince?: string | null
-  city?: string | null
   addressLine1?: string | null
   addressLine2?: string | null
   postalCode?: string | null
@@ -4045,6 +4245,9 @@ export type LocationCreateWithoutStockMovementsInput = {
   childLocations?: Prisma.LocationCreateNestedManyWithoutParentLocationInput
   patients?: Prisma.PatientCreateNestedManyWithoutPrimaryLocationInput
   queueSequence?: Prisma.QueueSequenceCreateNestedManyWithoutLocationInput
+  country: Prisma.CountryCreateNestedOneWithoutLocationsInput
+  state?: Prisma.StateCreateNestedOneWithoutLocationsInput
+  city?: Prisma.CityCreateNestedOneWithoutLocationsInput
   memberCreatedBy: Prisma.MembershipCreateNestedOneWithoutCreatedLocationInput
   membershipRoles?: Prisma.MembershipRoleCreateNestedManyWithoutLocationInput
   membershipInviteRoles?: Prisma.MembershipInviteRoleCreateNestedManyWithoutLocationInput
@@ -4064,6 +4267,7 @@ export type LocationCreateWithoutStockMovementsInput = {
   invoices?: Prisma.InvoiceCreateNestedManyWithoutLocationInput
   payments?: Prisma.PaymentCreateNestedManyWithoutLocationInput
   inventoryItems?: Prisma.InventoryItemCreateNestedManyWithoutLocationInput
+  locationImages?: Prisma.LocationImageCreateNestedManyWithoutLocationInput
 }
 
 export type LocationUncheckedCreateWithoutStockMovementsInput = {
@@ -4075,9 +4279,9 @@ export type LocationUncheckedCreateWithoutStockMovementsInput = {
   name: string
   type: $Enums.LocationType
   isOperational?: boolean
-  country: string
-  stateProvince?: string | null
-  city?: string | null
+  countryId: string
+  stateId?: string | null
+  cityId?: string | null
   addressLine1?: string | null
   addressLine2?: string | null
   postalCode?: string | null
@@ -4111,6 +4315,7 @@ export type LocationUncheckedCreateWithoutStockMovementsInput = {
   invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutLocationInput
   payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutLocationInput
   inventoryItems?: Prisma.InventoryItemUncheckedCreateNestedManyWithoutLocationInput
+  locationImages?: Prisma.LocationImageUncheckedCreateNestedManyWithoutLocationInput
 }
 
 export type LocationCreateOrConnectWithoutStockMovementsInput = {
@@ -4136,9 +4341,6 @@ export type LocationUpdateWithoutStockMovementsInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   type?: Prisma.EnumLocationTypeFieldUpdateOperationsInput | $Enums.LocationType
   isOperational?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  country?: Prisma.StringFieldUpdateOperationsInput | string
-  stateProvince?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   addressLine1?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   addressLine2?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   postalCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -4155,6 +4357,9 @@ export type LocationUpdateWithoutStockMovementsInput = {
   childLocations?: Prisma.LocationUpdateManyWithoutParentLocationNestedInput
   patients?: Prisma.PatientUpdateManyWithoutPrimaryLocationNestedInput
   queueSequence?: Prisma.QueueSequenceUpdateManyWithoutLocationNestedInput
+  country?: Prisma.CountryUpdateOneRequiredWithoutLocationsNestedInput
+  state?: Prisma.StateUpdateOneWithoutLocationsNestedInput
+  city?: Prisma.CityUpdateOneWithoutLocationsNestedInput
   memberCreatedBy?: Prisma.MembershipUpdateOneRequiredWithoutCreatedLocationNestedInput
   membershipRoles?: Prisma.MembershipRoleUpdateManyWithoutLocationNestedInput
   membershipInviteRoles?: Prisma.MembershipInviteRoleUpdateManyWithoutLocationNestedInput
@@ -4174,6 +4379,7 @@ export type LocationUpdateWithoutStockMovementsInput = {
   invoices?: Prisma.InvoiceUpdateManyWithoutLocationNestedInput
   payments?: Prisma.PaymentUpdateManyWithoutLocationNestedInput
   inventoryItems?: Prisma.InventoryItemUpdateManyWithoutLocationNestedInput
+  locationImages?: Prisma.LocationImageUpdateManyWithoutLocationNestedInput
 }
 
 export type LocationUncheckedUpdateWithoutStockMovementsInput = {
@@ -4185,9 +4391,9 @@ export type LocationUncheckedUpdateWithoutStockMovementsInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   type?: Prisma.EnumLocationTypeFieldUpdateOperationsInput | $Enums.LocationType
   isOperational?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  country?: Prisma.StringFieldUpdateOperationsInput | string
-  stateProvince?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  countryId?: Prisma.StringFieldUpdateOperationsInput | string
+  stateId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  cityId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   addressLine1?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   addressLine2?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   postalCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -4221,6 +4427,7 @@ export type LocationUncheckedUpdateWithoutStockMovementsInput = {
   invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutLocationNestedInput
   payments?: Prisma.PaymentUncheckedUpdateManyWithoutLocationNestedInput
   inventoryItems?: Prisma.InventoryItemUncheckedUpdateManyWithoutLocationNestedInput
+  locationImages?: Prisma.LocationImageUncheckedUpdateManyWithoutLocationNestedInput
 }
 
 export type LocationCreateWithoutLabOrdersInput = {
@@ -4230,9 +4437,6 @@ export type LocationCreateWithoutLabOrdersInput = {
   name: string
   type: $Enums.LocationType
   isOperational?: boolean
-  country: string
-  stateProvince?: string | null
-  city?: string | null
   addressLine1?: string | null
   addressLine2?: string | null
   postalCode?: string | null
@@ -4249,6 +4453,9 @@ export type LocationCreateWithoutLabOrdersInput = {
   childLocations?: Prisma.LocationCreateNestedManyWithoutParentLocationInput
   patients?: Prisma.PatientCreateNestedManyWithoutPrimaryLocationInput
   queueSequence?: Prisma.QueueSequenceCreateNestedManyWithoutLocationInput
+  country: Prisma.CountryCreateNestedOneWithoutLocationsInput
+  state?: Prisma.StateCreateNestedOneWithoutLocationsInput
+  city?: Prisma.CityCreateNestedOneWithoutLocationsInput
   memberCreatedBy: Prisma.MembershipCreateNestedOneWithoutCreatedLocationInput
   membershipRoles?: Prisma.MembershipRoleCreateNestedManyWithoutLocationInput
   membershipInviteRoles?: Prisma.MembershipInviteRoleCreateNestedManyWithoutLocationInput
@@ -4268,6 +4475,7 @@ export type LocationCreateWithoutLabOrdersInput = {
   payments?: Prisma.PaymentCreateNestedManyWithoutLocationInput
   inventoryItems?: Prisma.InventoryItemCreateNestedManyWithoutLocationInput
   stockMovements?: Prisma.StockMovementCreateNestedManyWithoutLocationInput
+  locationImages?: Prisma.LocationImageCreateNestedManyWithoutLocationInput
 }
 
 export type LocationUncheckedCreateWithoutLabOrdersInput = {
@@ -4279,9 +4487,9 @@ export type LocationUncheckedCreateWithoutLabOrdersInput = {
   name: string
   type: $Enums.LocationType
   isOperational?: boolean
-  country: string
-  stateProvince?: string | null
-  city?: string | null
+  countryId: string
+  stateId?: string | null
+  cityId?: string | null
   addressLine1?: string | null
   addressLine2?: string | null
   postalCode?: string | null
@@ -4315,6 +4523,7 @@ export type LocationUncheckedCreateWithoutLabOrdersInput = {
   payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutLocationInput
   inventoryItems?: Prisma.InventoryItemUncheckedCreateNestedManyWithoutLocationInput
   stockMovements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutLocationInput
+  locationImages?: Prisma.LocationImageUncheckedCreateNestedManyWithoutLocationInput
 }
 
 export type LocationCreateOrConnectWithoutLabOrdersInput = {
@@ -4340,9 +4549,6 @@ export type LocationUpdateWithoutLabOrdersInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   type?: Prisma.EnumLocationTypeFieldUpdateOperationsInput | $Enums.LocationType
   isOperational?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  country?: Prisma.StringFieldUpdateOperationsInput | string
-  stateProvince?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   addressLine1?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   addressLine2?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   postalCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -4359,6 +4565,9 @@ export type LocationUpdateWithoutLabOrdersInput = {
   childLocations?: Prisma.LocationUpdateManyWithoutParentLocationNestedInput
   patients?: Prisma.PatientUpdateManyWithoutPrimaryLocationNestedInput
   queueSequence?: Prisma.QueueSequenceUpdateManyWithoutLocationNestedInput
+  country?: Prisma.CountryUpdateOneRequiredWithoutLocationsNestedInput
+  state?: Prisma.StateUpdateOneWithoutLocationsNestedInput
+  city?: Prisma.CityUpdateOneWithoutLocationsNestedInput
   memberCreatedBy?: Prisma.MembershipUpdateOneRequiredWithoutCreatedLocationNestedInput
   membershipRoles?: Prisma.MembershipRoleUpdateManyWithoutLocationNestedInput
   membershipInviteRoles?: Prisma.MembershipInviteRoleUpdateManyWithoutLocationNestedInput
@@ -4378,6 +4587,7 @@ export type LocationUpdateWithoutLabOrdersInput = {
   payments?: Prisma.PaymentUpdateManyWithoutLocationNestedInput
   inventoryItems?: Prisma.InventoryItemUpdateManyWithoutLocationNestedInput
   stockMovements?: Prisma.StockMovementUpdateManyWithoutLocationNestedInput
+  locationImages?: Prisma.LocationImageUpdateManyWithoutLocationNestedInput
 }
 
 export type LocationUncheckedUpdateWithoutLabOrdersInput = {
@@ -4389,9 +4599,9 @@ export type LocationUncheckedUpdateWithoutLabOrdersInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   type?: Prisma.EnumLocationTypeFieldUpdateOperationsInput | $Enums.LocationType
   isOperational?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  country?: Prisma.StringFieldUpdateOperationsInput | string
-  stateProvince?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  countryId?: Prisma.StringFieldUpdateOperationsInput | string
+  stateId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  cityId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   addressLine1?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   addressLine2?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   postalCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -4425,6 +4635,7 @@ export type LocationUncheckedUpdateWithoutLabOrdersInput = {
   payments?: Prisma.PaymentUncheckedUpdateManyWithoutLocationNestedInput
   inventoryItems?: Prisma.InventoryItemUncheckedUpdateManyWithoutLocationNestedInput
   stockMovements?: Prisma.StockMovementUncheckedUpdateManyWithoutLocationNestedInput
+  locationImages?: Prisma.LocationImageUncheckedUpdateManyWithoutLocationNestedInput
 }
 
 export type LocationCreateWithoutDepartmentsInput = {
@@ -4434,9 +4645,6 @@ export type LocationCreateWithoutDepartmentsInput = {
   name: string
   type: $Enums.LocationType
   isOperational?: boolean
-  country: string
-  stateProvince?: string | null
-  city?: string | null
   addressLine1?: string | null
   addressLine2?: string | null
   postalCode?: string | null
@@ -4453,6 +4661,9 @@ export type LocationCreateWithoutDepartmentsInput = {
   childLocations?: Prisma.LocationCreateNestedManyWithoutParentLocationInput
   patients?: Prisma.PatientCreateNestedManyWithoutPrimaryLocationInput
   queueSequence?: Prisma.QueueSequenceCreateNestedManyWithoutLocationInput
+  country: Prisma.CountryCreateNestedOneWithoutLocationsInput
+  state?: Prisma.StateCreateNestedOneWithoutLocationsInput
+  city?: Prisma.CityCreateNestedOneWithoutLocationsInput
   memberCreatedBy: Prisma.MembershipCreateNestedOneWithoutCreatedLocationInput
   membershipRoles?: Prisma.MembershipRoleCreateNestedManyWithoutLocationInput
   membershipInviteRoles?: Prisma.MembershipInviteRoleCreateNestedManyWithoutLocationInput
@@ -4472,6 +4683,7 @@ export type LocationCreateWithoutDepartmentsInput = {
   payments?: Prisma.PaymentCreateNestedManyWithoutLocationInput
   inventoryItems?: Prisma.InventoryItemCreateNestedManyWithoutLocationInput
   stockMovements?: Prisma.StockMovementCreateNestedManyWithoutLocationInput
+  locationImages?: Prisma.LocationImageCreateNestedManyWithoutLocationInput
 }
 
 export type LocationUncheckedCreateWithoutDepartmentsInput = {
@@ -4483,9 +4695,9 @@ export type LocationUncheckedCreateWithoutDepartmentsInput = {
   name: string
   type: $Enums.LocationType
   isOperational?: boolean
-  country: string
-  stateProvince?: string | null
-  city?: string | null
+  countryId: string
+  stateId?: string | null
+  cityId?: string | null
   addressLine1?: string | null
   addressLine2?: string | null
   postalCode?: string | null
@@ -4519,6 +4731,7 @@ export type LocationUncheckedCreateWithoutDepartmentsInput = {
   payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutLocationInput
   inventoryItems?: Prisma.InventoryItemUncheckedCreateNestedManyWithoutLocationInput
   stockMovements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutLocationInput
+  locationImages?: Prisma.LocationImageUncheckedCreateNestedManyWithoutLocationInput
 }
 
 export type LocationCreateOrConnectWithoutDepartmentsInput = {
@@ -4544,9 +4757,6 @@ export type LocationUpdateWithoutDepartmentsInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   type?: Prisma.EnumLocationTypeFieldUpdateOperationsInput | $Enums.LocationType
   isOperational?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  country?: Prisma.StringFieldUpdateOperationsInput | string
-  stateProvince?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   addressLine1?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   addressLine2?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   postalCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -4563,6 +4773,9 @@ export type LocationUpdateWithoutDepartmentsInput = {
   childLocations?: Prisma.LocationUpdateManyWithoutParentLocationNestedInput
   patients?: Prisma.PatientUpdateManyWithoutPrimaryLocationNestedInput
   queueSequence?: Prisma.QueueSequenceUpdateManyWithoutLocationNestedInput
+  country?: Prisma.CountryUpdateOneRequiredWithoutLocationsNestedInput
+  state?: Prisma.StateUpdateOneWithoutLocationsNestedInput
+  city?: Prisma.CityUpdateOneWithoutLocationsNestedInput
   memberCreatedBy?: Prisma.MembershipUpdateOneRequiredWithoutCreatedLocationNestedInput
   membershipRoles?: Prisma.MembershipRoleUpdateManyWithoutLocationNestedInput
   membershipInviteRoles?: Prisma.MembershipInviteRoleUpdateManyWithoutLocationNestedInput
@@ -4582,6 +4795,7 @@ export type LocationUpdateWithoutDepartmentsInput = {
   payments?: Prisma.PaymentUpdateManyWithoutLocationNestedInput
   inventoryItems?: Prisma.InventoryItemUpdateManyWithoutLocationNestedInput
   stockMovements?: Prisma.StockMovementUpdateManyWithoutLocationNestedInput
+  locationImages?: Prisma.LocationImageUpdateManyWithoutLocationNestedInput
 }
 
 export type LocationUncheckedUpdateWithoutDepartmentsInput = {
@@ -4593,9 +4807,9 @@ export type LocationUncheckedUpdateWithoutDepartmentsInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   type?: Prisma.EnumLocationTypeFieldUpdateOperationsInput | $Enums.LocationType
   isOperational?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  country?: Prisma.StringFieldUpdateOperationsInput | string
-  stateProvince?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  countryId?: Prisma.StringFieldUpdateOperationsInput | string
+  stateId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  cityId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   addressLine1?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   addressLine2?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   postalCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -4629,6 +4843,7 @@ export type LocationUncheckedUpdateWithoutDepartmentsInput = {
   payments?: Prisma.PaymentUncheckedUpdateManyWithoutLocationNestedInput
   inventoryItems?: Prisma.InventoryItemUncheckedUpdateManyWithoutLocationNestedInput
   stockMovements?: Prisma.StockMovementUncheckedUpdateManyWithoutLocationNestedInput
+  locationImages?: Prisma.LocationImageUncheckedUpdateManyWithoutLocationNestedInput
 }
 
 export type LocationCreateWithoutChildLocationsInput = {
@@ -4638,9 +4853,6 @@ export type LocationCreateWithoutChildLocationsInput = {
   name: string
   type: $Enums.LocationType
   isOperational?: boolean
-  country: string
-  stateProvince?: string | null
-  city?: string | null
   addressLine1?: string | null
   addressLine2?: string | null
   postalCode?: string | null
@@ -4656,6 +4868,9 @@ export type LocationCreateWithoutChildLocationsInput = {
   parentLocation?: Prisma.LocationCreateNestedOneWithoutChildLocationsInput
   patients?: Prisma.PatientCreateNestedManyWithoutPrimaryLocationInput
   queueSequence?: Prisma.QueueSequenceCreateNestedManyWithoutLocationInput
+  country: Prisma.CountryCreateNestedOneWithoutLocationsInput
+  state?: Prisma.StateCreateNestedOneWithoutLocationsInput
+  city?: Prisma.CityCreateNestedOneWithoutLocationsInput
   memberCreatedBy: Prisma.MembershipCreateNestedOneWithoutCreatedLocationInput
   membershipRoles?: Prisma.MembershipRoleCreateNestedManyWithoutLocationInput
   membershipInviteRoles?: Prisma.MembershipInviteRoleCreateNestedManyWithoutLocationInput
@@ -4676,6 +4891,7 @@ export type LocationCreateWithoutChildLocationsInput = {
   payments?: Prisma.PaymentCreateNestedManyWithoutLocationInput
   inventoryItems?: Prisma.InventoryItemCreateNestedManyWithoutLocationInput
   stockMovements?: Prisma.StockMovementCreateNestedManyWithoutLocationInput
+  locationImages?: Prisma.LocationImageCreateNestedManyWithoutLocationInput
 }
 
 export type LocationUncheckedCreateWithoutChildLocationsInput = {
@@ -4687,9 +4903,9 @@ export type LocationUncheckedCreateWithoutChildLocationsInput = {
   name: string
   type: $Enums.LocationType
   isOperational?: boolean
-  country: string
-  stateProvince?: string | null
-  city?: string | null
+  countryId: string
+  stateId?: string | null
+  cityId?: string | null
   addressLine1?: string | null
   addressLine2?: string | null
   postalCode?: string | null
@@ -4723,6 +4939,7 @@ export type LocationUncheckedCreateWithoutChildLocationsInput = {
   payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutLocationInput
   inventoryItems?: Prisma.InventoryItemUncheckedCreateNestedManyWithoutLocationInput
   stockMovements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutLocationInput
+  locationImages?: Prisma.LocationImageUncheckedCreateNestedManyWithoutLocationInput
 }
 
 export type LocationCreateOrConnectWithoutChildLocationsInput = {
@@ -4737,9 +4954,6 @@ export type LocationCreateWithoutParentLocationInput = {
   name: string
   type: $Enums.LocationType
   isOperational?: boolean
-  country: string
-  stateProvince?: string | null
-  city?: string | null
   addressLine1?: string | null
   addressLine2?: string | null
   postalCode?: string | null
@@ -4755,6 +4969,9 @@ export type LocationCreateWithoutParentLocationInput = {
   childLocations?: Prisma.LocationCreateNestedManyWithoutParentLocationInput
   patients?: Prisma.PatientCreateNestedManyWithoutPrimaryLocationInput
   queueSequence?: Prisma.QueueSequenceCreateNestedManyWithoutLocationInput
+  country: Prisma.CountryCreateNestedOneWithoutLocationsInput
+  state?: Prisma.StateCreateNestedOneWithoutLocationsInput
+  city?: Prisma.CityCreateNestedOneWithoutLocationsInput
   memberCreatedBy: Prisma.MembershipCreateNestedOneWithoutCreatedLocationInput
   membershipRoles?: Prisma.MembershipRoleCreateNestedManyWithoutLocationInput
   membershipInviteRoles?: Prisma.MembershipInviteRoleCreateNestedManyWithoutLocationInput
@@ -4775,6 +4992,7 @@ export type LocationCreateWithoutParentLocationInput = {
   payments?: Prisma.PaymentCreateNestedManyWithoutLocationInput
   inventoryItems?: Prisma.InventoryItemCreateNestedManyWithoutLocationInput
   stockMovements?: Prisma.StockMovementCreateNestedManyWithoutLocationInput
+  locationImages?: Prisma.LocationImageCreateNestedManyWithoutLocationInput
 }
 
 export type LocationUncheckedCreateWithoutParentLocationInput = {
@@ -4785,9 +5003,9 @@ export type LocationUncheckedCreateWithoutParentLocationInput = {
   name: string
   type: $Enums.LocationType
   isOperational?: boolean
-  country: string
-  stateProvince?: string | null
-  city?: string | null
+  countryId: string
+  stateId?: string | null
+  cityId?: string | null
   addressLine1?: string | null
   addressLine2?: string | null
   postalCode?: string | null
@@ -4822,6 +5040,7 @@ export type LocationUncheckedCreateWithoutParentLocationInput = {
   payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutLocationInput
   inventoryItems?: Prisma.InventoryItemUncheckedCreateNestedManyWithoutLocationInput
   stockMovements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutLocationInput
+  locationImages?: Prisma.LocationImageUncheckedCreateNestedManyWithoutLocationInput
 }
 
 export type LocationCreateOrConnectWithoutParentLocationInput = {
@@ -4852,9 +5071,6 @@ export type LocationUpdateWithoutChildLocationsInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   type?: Prisma.EnumLocationTypeFieldUpdateOperationsInput | $Enums.LocationType
   isOperational?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  country?: Prisma.StringFieldUpdateOperationsInput | string
-  stateProvince?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   addressLine1?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   addressLine2?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   postalCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -4870,6 +5086,9 @@ export type LocationUpdateWithoutChildLocationsInput = {
   parentLocation?: Prisma.LocationUpdateOneWithoutChildLocationsNestedInput
   patients?: Prisma.PatientUpdateManyWithoutPrimaryLocationNestedInput
   queueSequence?: Prisma.QueueSequenceUpdateManyWithoutLocationNestedInput
+  country?: Prisma.CountryUpdateOneRequiredWithoutLocationsNestedInput
+  state?: Prisma.StateUpdateOneWithoutLocationsNestedInput
+  city?: Prisma.CityUpdateOneWithoutLocationsNestedInput
   memberCreatedBy?: Prisma.MembershipUpdateOneRequiredWithoutCreatedLocationNestedInput
   membershipRoles?: Prisma.MembershipRoleUpdateManyWithoutLocationNestedInput
   membershipInviteRoles?: Prisma.MembershipInviteRoleUpdateManyWithoutLocationNestedInput
@@ -4890,6 +5109,7 @@ export type LocationUpdateWithoutChildLocationsInput = {
   payments?: Prisma.PaymentUpdateManyWithoutLocationNestedInput
   inventoryItems?: Prisma.InventoryItemUpdateManyWithoutLocationNestedInput
   stockMovements?: Prisma.StockMovementUpdateManyWithoutLocationNestedInput
+  locationImages?: Prisma.LocationImageUpdateManyWithoutLocationNestedInput
 }
 
 export type LocationUncheckedUpdateWithoutChildLocationsInput = {
@@ -4901,9 +5121,9 @@ export type LocationUncheckedUpdateWithoutChildLocationsInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   type?: Prisma.EnumLocationTypeFieldUpdateOperationsInput | $Enums.LocationType
   isOperational?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  country?: Prisma.StringFieldUpdateOperationsInput | string
-  stateProvince?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  countryId?: Prisma.StringFieldUpdateOperationsInput | string
+  stateId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  cityId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   addressLine1?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   addressLine2?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   postalCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -4937,6 +5157,7 @@ export type LocationUncheckedUpdateWithoutChildLocationsInput = {
   payments?: Prisma.PaymentUncheckedUpdateManyWithoutLocationNestedInput
   inventoryItems?: Prisma.InventoryItemUncheckedUpdateManyWithoutLocationNestedInput
   stockMovements?: Prisma.StockMovementUncheckedUpdateManyWithoutLocationNestedInput
+  locationImages?: Prisma.LocationImageUncheckedUpdateManyWithoutLocationNestedInput
 }
 
 export type LocationUpsertWithWhereUniqueWithoutParentLocationInput = {
@@ -4955,16 +5176,13 @@ export type LocationUpdateManyWithWhereWithoutParentLocationInput = {
   data: Prisma.XOR<Prisma.LocationUpdateManyMutationInput, Prisma.LocationUncheckedUpdateManyWithoutParentLocationInput>
 }
 
-export type LocationCreateWithoutStaffProfilesInput = {
+export type LocationCreateWithoutLocationImagesInput = {
   id?: string
   status?: $Enums.LocationStatus
   code: string
   name: string
   type: $Enums.LocationType
   isOperational?: boolean
-  country: string
-  stateProvince?: string | null
-  city?: string | null
   addressLine1?: string | null
   addressLine2?: string | null
   postalCode?: string | null
@@ -4981,6 +5199,217 @@ export type LocationCreateWithoutStaffProfilesInput = {
   childLocations?: Prisma.LocationCreateNestedManyWithoutParentLocationInput
   patients?: Prisma.PatientCreateNestedManyWithoutPrimaryLocationInput
   queueSequence?: Prisma.QueueSequenceCreateNestedManyWithoutLocationInput
+  country: Prisma.CountryCreateNestedOneWithoutLocationsInput
+  state?: Prisma.StateCreateNestedOneWithoutLocationsInput
+  city?: Prisma.CityCreateNestedOneWithoutLocationsInput
+  memberCreatedBy: Prisma.MembershipCreateNestedOneWithoutCreatedLocationInput
+  membershipRoles?: Prisma.MembershipRoleCreateNestedManyWithoutLocationInput
+  membershipInviteRoles?: Prisma.MembershipInviteRoleCreateNestedManyWithoutLocationInput
+  sessions?: Prisma.SessionCreateNestedManyWithoutLocationInput
+  departments?: Prisma.DepartmentCreateNestedManyWithoutLocationInput
+  staffProfiles?: Prisma.StaffProfileCreateNestedManyWithoutLocationInput
+  staffAssignments?: Prisma.StaffAssignmentCreateNestedManyWithoutLocationInput
+  wards?: Prisma.WardCreateNestedManyWithoutLocationInput
+  primaryUsers?: Prisma.UserCreateNestedManyWithoutPrimaryLocationInput
+  primaryMemberships?: Prisma.MembershipCreateNestedManyWithoutPrimaryLocationInput
+  primaryInvites?: Prisma.MembershipInviteCreateNestedManyWithoutPrimaryLocationInput
+  appointments?: Prisma.AppointmentCreateNestedManyWithoutLocationInput
+  encounters?: Prisma.EncounterCreateNestedManyWithoutLocationInput
+  labOrders?: Prisma.LabOrderCreateNestedManyWithoutLocationInput
+  radiologyOrders?: Prisma.RadiologyOrderCreateNestedManyWithoutLocationInput
+  dispenseRecords?: Prisma.DispenseRecordCreateNestedManyWithoutLocationInput
+  invoices?: Prisma.InvoiceCreateNestedManyWithoutLocationInput
+  payments?: Prisma.PaymentCreateNestedManyWithoutLocationInput
+  inventoryItems?: Prisma.InventoryItemCreateNestedManyWithoutLocationInput
+  stockMovements?: Prisma.StockMovementCreateNestedManyWithoutLocationInput
+}
+
+export type LocationUncheckedCreateWithoutLocationImagesInput = {
+  id?: string
+  tenantId: string
+  status?: $Enums.LocationStatus
+  parentLocationId?: string | null
+  code: string
+  name: string
+  type: $Enums.LocationType
+  isOperational?: boolean
+  countryId: string
+  stateId?: string | null
+  cityId?: string | null
+  addressLine1?: string | null
+  addressLine2?: string | null
+  postalCode?: string | null
+  timezone?: string
+  latitude?: number | null
+  longitude?: number | null
+  memberCreatedById: string
+  phone?: string | null
+  email?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  deletedAt?: Date | string | null
+  childLocations?: Prisma.LocationUncheckedCreateNestedManyWithoutParentLocationInput
+  patients?: Prisma.PatientUncheckedCreateNestedManyWithoutPrimaryLocationInput
+  queueSequence?: Prisma.QueueSequenceUncheckedCreateNestedManyWithoutLocationInput
+  membershipRoles?: Prisma.MembershipRoleUncheckedCreateNestedManyWithoutLocationInput
+  membershipInviteRoles?: Prisma.MembershipInviteRoleUncheckedCreateNestedManyWithoutLocationInput
+  sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutLocationInput
+  departments?: Prisma.DepartmentUncheckedCreateNestedManyWithoutLocationInput
+  staffProfiles?: Prisma.StaffProfileUncheckedCreateNestedManyWithoutLocationInput
+  staffAssignments?: Prisma.StaffAssignmentUncheckedCreateNestedManyWithoutLocationInput
+  wards?: Prisma.WardUncheckedCreateNestedManyWithoutLocationInput
+  primaryUsers?: Prisma.UserUncheckedCreateNestedManyWithoutPrimaryLocationInput
+  primaryMemberships?: Prisma.MembershipUncheckedCreateNestedManyWithoutPrimaryLocationInput
+  primaryInvites?: Prisma.MembershipInviteUncheckedCreateNestedManyWithoutPrimaryLocationInput
+  appointments?: Prisma.AppointmentUncheckedCreateNestedManyWithoutLocationInput
+  encounters?: Prisma.EncounterUncheckedCreateNestedManyWithoutLocationInput
+  labOrders?: Prisma.LabOrderUncheckedCreateNestedManyWithoutLocationInput
+  radiologyOrders?: Prisma.RadiologyOrderUncheckedCreateNestedManyWithoutLocationInput
+  dispenseRecords?: Prisma.DispenseRecordUncheckedCreateNestedManyWithoutLocationInput
+  invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutLocationInput
+  payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutLocationInput
+  inventoryItems?: Prisma.InventoryItemUncheckedCreateNestedManyWithoutLocationInput
+  stockMovements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutLocationInput
+}
+
+export type LocationCreateOrConnectWithoutLocationImagesInput = {
+  where: Prisma.LocationWhereUniqueInput
+  create: Prisma.XOR<Prisma.LocationCreateWithoutLocationImagesInput, Prisma.LocationUncheckedCreateWithoutLocationImagesInput>
+}
+
+export type LocationUpsertWithoutLocationImagesInput = {
+  update: Prisma.XOR<Prisma.LocationUpdateWithoutLocationImagesInput, Prisma.LocationUncheckedUpdateWithoutLocationImagesInput>
+  create: Prisma.XOR<Prisma.LocationCreateWithoutLocationImagesInput, Prisma.LocationUncheckedCreateWithoutLocationImagesInput>
+  where?: Prisma.LocationWhereInput
+}
+
+export type LocationUpdateToOneWithWhereWithoutLocationImagesInput = {
+  where?: Prisma.LocationWhereInput
+  data: Prisma.XOR<Prisma.LocationUpdateWithoutLocationImagesInput, Prisma.LocationUncheckedUpdateWithoutLocationImagesInput>
+}
+
+export type LocationUpdateWithoutLocationImagesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumLocationStatusFieldUpdateOperationsInput | $Enums.LocationStatus
+  code?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  type?: Prisma.EnumLocationTypeFieldUpdateOperationsInput | $Enums.LocationType
+  isOperational?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  addressLine1?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  addressLine2?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  postalCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  timezone?: Prisma.StringFieldUpdateOperationsInput | string
+  latitude?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  longitude?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  tenant?: Prisma.TenantUpdateOneRequiredWithoutLocationsNestedInput
+  parentLocation?: Prisma.LocationUpdateOneWithoutChildLocationsNestedInput
+  childLocations?: Prisma.LocationUpdateManyWithoutParentLocationNestedInput
+  patients?: Prisma.PatientUpdateManyWithoutPrimaryLocationNestedInput
+  queueSequence?: Prisma.QueueSequenceUpdateManyWithoutLocationNestedInput
+  country?: Prisma.CountryUpdateOneRequiredWithoutLocationsNestedInput
+  state?: Prisma.StateUpdateOneWithoutLocationsNestedInput
+  city?: Prisma.CityUpdateOneWithoutLocationsNestedInput
+  memberCreatedBy?: Prisma.MembershipUpdateOneRequiredWithoutCreatedLocationNestedInput
+  membershipRoles?: Prisma.MembershipRoleUpdateManyWithoutLocationNestedInput
+  membershipInviteRoles?: Prisma.MembershipInviteRoleUpdateManyWithoutLocationNestedInput
+  sessions?: Prisma.SessionUpdateManyWithoutLocationNestedInput
+  departments?: Prisma.DepartmentUpdateManyWithoutLocationNestedInput
+  staffProfiles?: Prisma.StaffProfileUpdateManyWithoutLocationNestedInput
+  staffAssignments?: Prisma.StaffAssignmentUpdateManyWithoutLocationNestedInput
+  wards?: Prisma.WardUpdateManyWithoutLocationNestedInput
+  primaryUsers?: Prisma.UserUpdateManyWithoutPrimaryLocationNestedInput
+  primaryMemberships?: Prisma.MembershipUpdateManyWithoutPrimaryLocationNestedInput
+  primaryInvites?: Prisma.MembershipInviteUpdateManyWithoutPrimaryLocationNestedInput
+  appointments?: Prisma.AppointmentUpdateManyWithoutLocationNestedInput
+  encounters?: Prisma.EncounterUpdateManyWithoutLocationNestedInput
+  labOrders?: Prisma.LabOrderUpdateManyWithoutLocationNestedInput
+  radiologyOrders?: Prisma.RadiologyOrderUpdateManyWithoutLocationNestedInput
+  dispenseRecords?: Prisma.DispenseRecordUpdateManyWithoutLocationNestedInput
+  invoices?: Prisma.InvoiceUpdateManyWithoutLocationNestedInput
+  payments?: Prisma.PaymentUpdateManyWithoutLocationNestedInput
+  inventoryItems?: Prisma.InventoryItemUpdateManyWithoutLocationNestedInput
+  stockMovements?: Prisma.StockMovementUpdateManyWithoutLocationNestedInput
+}
+
+export type LocationUncheckedUpdateWithoutLocationImagesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  tenantId?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumLocationStatusFieldUpdateOperationsInput | $Enums.LocationStatus
+  parentLocationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  code?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  type?: Prisma.EnumLocationTypeFieldUpdateOperationsInput | $Enums.LocationType
+  isOperational?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  countryId?: Prisma.StringFieldUpdateOperationsInput | string
+  stateId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  cityId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  addressLine1?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  addressLine2?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  postalCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  timezone?: Prisma.StringFieldUpdateOperationsInput | string
+  latitude?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  longitude?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  memberCreatedById?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  childLocations?: Prisma.LocationUncheckedUpdateManyWithoutParentLocationNestedInput
+  patients?: Prisma.PatientUncheckedUpdateManyWithoutPrimaryLocationNestedInput
+  queueSequence?: Prisma.QueueSequenceUncheckedUpdateManyWithoutLocationNestedInput
+  membershipRoles?: Prisma.MembershipRoleUncheckedUpdateManyWithoutLocationNestedInput
+  membershipInviteRoles?: Prisma.MembershipInviteRoleUncheckedUpdateManyWithoutLocationNestedInput
+  sessions?: Prisma.SessionUncheckedUpdateManyWithoutLocationNestedInput
+  departments?: Prisma.DepartmentUncheckedUpdateManyWithoutLocationNestedInput
+  staffProfiles?: Prisma.StaffProfileUncheckedUpdateManyWithoutLocationNestedInput
+  staffAssignments?: Prisma.StaffAssignmentUncheckedUpdateManyWithoutLocationNestedInput
+  wards?: Prisma.WardUncheckedUpdateManyWithoutLocationNestedInput
+  primaryUsers?: Prisma.UserUncheckedUpdateManyWithoutPrimaryLocationNestedInput
+  primaryMemberships?: Prisma.MembershipUncheckedUpdateManyWithoutPrimaryLocationNestedInput
+  primaryInvites?: Prisma.MembershipInviteUncheckedUpdateManyWithoutPrimaryLocationNestedInput
+  appointments?: Prisma.AppointmentUncheckedUpdateManyWithoutLocationNestedInput
+  encounters?: Prisma.EncounterUncheckedUpdateManyWithoutLocationNestedInput
+  labOrders?: Prisma.LabOrderUncheckedUpdateManyWithoutLocationNestedInput
+  radiologyOrders?: Prisma.RadiologyOrderUncheckedUpdateManyWithoutLocationNestedInput
+  dispenseRecords?: Prisma.DispenseRecordUncheckedUpdateManyWithoutLocationNestedInput
+  invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutLocationNestedInput
+  payments?: Prisma.PaymentUncheckedUpdateManyWithoutLocationNestedInput
+  inventoryItems?: Prisma.InventoryItemUncheckedUpdateManyWithoutLocationNestedInput
+  stockMovements?: Prisma.StockMovementUncheckedUpdateManyWithoutLocationNestedInput
+}
+
+export type LocationCreateWithoutStaffProfilesInput = {
+  id?: string
+  status?: $Enums.LocationStatus
+  code: string
+  name: string
+  type: $Enums.LocationType
+  isOperational?: boolean
+  addressLine1?: string | null
+  addressLine2?: string | null
+  postalCode?: string | null
+  timezone?: string
+  latitude?: number | null
+  longitude?: number | null
+  phone?: string | null
+  email?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  deletedAt?: Date | string | null
+  tenant: Prisma.TenantCreateNestedOneWithoutLocationsInput
+  parentLocation?: Prisma.LocationCreateNestedOneWithoutChildLocationsInput
+  childLocations?: Prisma.LocationCreateNestedManyWithoutParentLocationInput
+  patients?: Prisma.PatientCreateNestedManyWithoutPrimaryLocationInput
+  queueSequence?: Prisma.QueueSequenceCreateNestedManyWithoutLocationInput
+  country: Prisma.CountryCreateNestedOneWithoutLocationsInput
+  state?: Prisma.StateCreateNestedOneWithoutLocationsInput
+  city?: Prisma.CityCreateNestedOneWithoutLocationsInput
   memberCreatedBy: Prisma.MembershipCreateNestedOneWithoutCreatedLocationInput
   membershipRoles?: Prisma.MembershipRoleCreateNestedManyWithoutLocationInput
   membershipInviteRoles?: Prisma.MembershipInviteRoleCreateNestedManyWithoutLocationInput
@@ -5000,6 +5429,7 @@ export type LocationCreateWithoutStaffProfilesInput = {
   payments?: Prisma.PaymentCreateNestedManyWithoutLocationInput
   inventoryItems?: Prisma.InventoryItemCreateNestedManyWithoutLocationInput
   stockMovements?: Prisma.StockMovementCreateNestedManyWithoutLocationInput
+  locationImages?: Prisma.LocationImageCreateNestedManyWithoutLocationInput
 }
 
 export type LocationUncheckedCreateWithoutStaffProfilesInput = {
@@ -5011,9 +5441,9 @@ export type LocationUncheckedCreateWithoutStaffProfilesInput = {
   name: string
   type: $Enums.LocationType
   isOperational?: boolean
-  country: string
-  stateProvince?: string | null
-  city?: string | null
+  countryId: string
+  stateId?: string | null
+  cityId?: string | null
   addressLine1?: string | null
   addressLine2?: string | null
   postalCode?: string | null
@@ -5047,6 +5477,7 @@ export type LocationUncheckedCreateWithoutStaffProfilesInput = {
   payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutLocationInput
   inventoryItems?: Prisma.InventoryItemUncheckedCreateNestedManyWithoutLocationInput
   stockMovements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutLocationInput
+  locationImages?: Prisma.LocationImageUncheckedCreateNestedManyWithoutLocationInput
 }
 
 export type LocationCreateOrConnectWithoutStaffProfilesInput = {
@@ -5072,9 +5503,6 @@ export type LocationUpdateWithoutStaffProfilesInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   type?: Prisma.EnumLocationTypeFieldUpdateOperationsInput | $Enums.LocationType
   isOperational?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  country?: Prisma.StringFieldUpdateOperationsInput | string
-  stateProvince?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   addressLine1?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   addressLine2?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   postalCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -5091,6 +5519,9 @@ export type LocationUpdateWithoutStaffProfilesInput = {
   childLocations?: Prisma.LocationUpdateManyWithoutParentLocationNestedInput
   patients?: Prisma.PatientUpdateManyWithoutPrimaryLocationNestedInput
   queueSequence?: Prisma.QueueSequenceUpdateManyWithoutLocationNestedInput
+  country?: Prisma.CountryUpdateOneRequiredWithoutLocationsNestedInput
+  state?: Prisma.StateUpdateOneWithoutLocationsNestedInput
+  city?: Prisma.CityUpdateOneWithoutLocationsNestedInput
   memberCreatedBy?: Prisma.MembershipUpdateOneRequiredWithoutCreatedLocationNestedInput
   membershipRoles?: Prisma.MembershipRoleUpdateManyWithoutLocationNestedInput
   membershipInviteRoles?: Prisma.MembershipInviteRoleUpdateManyWithoutLocationNestedInput
@@ -5110,6 +5541,7 @@ export type LocationUpdateWithoutStaffProfilesInput = {
   payments?: Prisma.PaymentUpdateManyWithoutLocationNestedInput
   inventoryItems?: Prisma.InventoryItemUpdateManyWithoutLocationNestedInput
   stockMovements?: Prisma.StockMovementUpdateManyWithoutLocationNestedInput
+  locationImages?: Prisma.LocationImageUpdateManyWithoutLocationNestedInput
 }
 
 export type LocationUncheckedUpdateWithoutStaffProfilesInput = {
@@ -5121,9 +5553,9 @@ export type LocationUncheckedUpdateWithoutStaffProfilesInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   type?: Prisma.EnumLocationTypeFieldUpdateOperationsInput | $Enums.LocationType
   isOperational?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  country?: Prisma.StringFieldUpdateOperationsInput | string
-  stateProvince?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  countryId?: Prisma.StringFieldUpdateOperationsInput | string
+  stateId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  cityId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   addressLine1?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   addressLine2?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   postalCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -5157,6 +5589,7 @@ export type LocationUncheckedUpdateWithoutStaffProfilesInput = {
   payments?: Prisma.PaymentUncheckedUpdateManyWithoutLocationNestedInput
   inventoryItems?: Prisma.InventoryItemUncheckedUpdateManyWithoutLocationNestedInput
   stockMovements?: Prisma.StockMovementUncheckedUpdateManyWithoutLocationNestedInput
+  locationImages?: Prisma.LocationImageUncheckedUpdateManyWithoutLocationNestedInput
 }
 
 export type LocationCreateWithoutStaffAssignmentsInput = {
@@ -5166,9 +5599,6 @@ export type LocationCreateWithoutStaffAssignmentsInput = {
   name: string
   type: $Enums.LocationType
   isOperational?: boolean
-  country: string
-  stateProvince?: string | null
-  city?: string | null
   addressLine1?: string | null
   addressLine2?: string | null
   postalCode?: string | null
@@ -5185,6 +5615,9 @@ export type LocationCreateWithoutStaffAssignmentsInput = {
   childLocations?: Prisma.LocationCreateNestedManyWithoutParentLocationInput
   patients?: Prisma.PatientCreateNestedManyWithoutPrimaryLocationInput
   queueSequence?: Prisma.QueueSequenceCreateNestedManyWithoutLocationInput
+  country: Prisma.CountryCreateNestedOneWithoutLocationsInput
+  state?: Prisma.StateCreateNestedOneWithoutLocationsInput
+  city?: Prisma.CityCreateNestedOneWithoutLocationsInput
   memberCreatedBy: Prisma.MembershipCreateNestedOneWithoutCreatedLocationInput
   membershipRoles?: Prisma.MembershipRoleCreateNestedManyWithoutLocationInput
   membershipInviteRoles?: Prisma.MembershipInviteRoleCreateNestedManyWithoutLocationInput
@@ -5204,6 +5637,7 @@ export type LocationCreateWithoutStaffAssignmentsInput = {
   payments?: Prisma.PaymentCreateNestedManyWithoutLocationInput
   inventoryItems?: Prisma.InventoryItemCreateNestedManyWithoutLocationInput
   stockMovements?: Prisma.StockMovementCreateNestedManyWithoutLocationInput
+  locationImages?: Prisma.LocationImageCreateNestedManyWithoutLocationInput
 }
 
 export type LocationUncheckedCreateWithoutStaffAssignmentsInput = {
@@ -5215,9 +5649,9 @@ export type LocationUncheckedCreateWithoutStaffAssignmentsInput = {
   name: string
   type: $Enums.LocationType
   isOperational?: boolean
-  country: string
-  stateProvince?: string | null
-  city?: string | null
+  countryId: string
+  stateId?: string | null
+  cityId?: string | null
   addressLine1?: string | null
   addressLine2?: string | null
   postalCode?: string | null
@@ -5251,6 +5685,7 @@ export type LocationUncheckedCreateWithoutStaffAssignmentsInput = {
   payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutLocationInput
   inventoryItems?: Prisma.InventoryItemUncheckedCreateNestedManyWithoutLocationInput
   stockMovements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutLocationInput
+  locationImages?: Prisma.LocationImageUncheckedCreateNestedManyWithoutLocationInput
 }
 
 export type LocationCreateOrConnectWithoutStaffAssignmentsInput = {
@@ -5276,9 +5711,6 @@ export type LocationUpdateWithoutStaffAssignmentsInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   type?: Prisma.EnumLocationTypeFieldUpdateOperationsInput | $Enums.LocationType
   isOperational?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  country?: Prisma.StringFieldUpdateOperationsInput | string
-  stateProvince?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   addressLine1?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   addressLine2?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   postalCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -5295,6 +5727,9 @@ export type LocationUpdateWithoutStaffAssignmentsInput = {
   childLocations?: Prisma.LocationUpdateManyWithoutParentLocationNestedInput
   patients?: Prisma.PatientUpdateManyWithoutPrimaryLocationNestedInput
   queueSequence?: Prisma.QueueSequenceUpdateManyWithoutLocationNestedInput
+  country?: Prisma.CountryUpdateOneRequiredWithoutLocationsNestedInput
+  state?: Prisma.StateUpdateOneWithoutLocationsNestedInput
+  city?: Prisma.CityUpdateOneWithoutLocationsNestedInput
   memberCreatedBy?: Prisma.MembershipUpdateOneRequiredWithoutCreatedLocationNestedInput
   membershipRoles?: Prisma.MembershipRoleUpdateManyWithoutLocationNestedInput
   membershipInviteRoles?: Prisma.MembershipInviteRoleUpdateManyWithoutLocationNestedInput
@@ -5314,6 +5749,7 @@ export type LocationUpdateWithoutStaffAssignmentsInput = {
   payments?: Prisma.PaymentUpdateManyWithoutLocationNestedInput
   inventoryItems?: Prisma.InventoryItemUpdateManyWithoutLocationNestedInput
   stockMovements?: Prisma.StockMovementUpdateManyWithoutLocationNestedInput
+  locationImages?: Prisma.LocationImageUpdateManyWithoutLocationNestedInput
 }
 
 export type LocationUncheckedUpdateWithoutStaffAssignmentsInput = {
@@ -5325,9 +5761,9 @@ export type LocationUncheckedUpdateWithoutStaffAssignmentsInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   type?: Prisma.EnumLocationTypeFieldUpdateOperationsInput | $Enums.LocationType
   isOperational?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  country?: Prisma.StringFieldUpdateOperationsInput | string
-  stateProvince?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  countryId?: Prisma.StringFieldUpdateOperationsInput | string
+  stateId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  cityId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   addressLine1?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   addressLine2?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   postalCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -5361,6 +5797,7 @@ export type LocationUncheckedUpdateWithoutStaffAssignmentsInput = {
   payments?: Prisma.PaymentUncheckedUpdateManyWithoutLocationNestedInput
   inventoryItems?: Prisma.InventoryItemUncheckedUpdateManyWithoutLocationNestedInput
   stockMovements?: Prisma.StockMovementUncheckedUpdateManyWithoutLocationNestedInput
+  locationImages?: Prisma.LocationImageUncheckedUpdateManyWithoutLocationNestedInput
 }
 
 export type LocationCreateWithoutWardsInput = {
@@ -5370,9 +5807,6 @@ export type LocationCreateWithoutWardsInput = {
   name: string
   type: $Enums.LocationType
   isOperational?: boolean
-  country: string
-  stateProvince?: string | null
-  city?: string | null
   addressLine1?: string | null
   addressLine2?: string | null
   postalCode?: string | null
@@ -5389,6 +5823,9 @@ export type LocationCreateWithoutWardsInput = {
   childLocations?: Prisma.LocationCreateNestedManyWithoutParentLocationInput
   patients?: Prisma.PatientCreateNestedManyWithoutPrimaryLocationInput
   queueSequence?: Prisma.QueueSequenceCreateNestedManyWithoutLocationInput
+  country: Prisma.CountryCreateNestedOneWithoutLocationsInput
+  state?: Prisma.StateCreateNestedOneWithoutLocationsInput
+  city?: Prisma.CityCreateNestedOneWithoutLocationsInput
   memberCreatedBy: Prisma.MembershipCreateNestedOneWithoutCreatedLocationInput
   membershipRoles?: Prisma.MembershipRoleCreateNestedManyWithoutLocationInput
   membershipInviteRoles?: Prisma.MembershipInviteRoleCreateNestedManyWithoutLocationInput
@@ -5408,6 +5845,7 @@ export type LocationCreateWithoutWardsInput = {
   payments?: Prisma.PaymentCreateNestedManyWithoutLocationInput
   inventoryItems?: Prisma.InventoryItemCreateNestedManyWithoutLocationInput
   stockMovements?: Prisma.StockMovementCreateNestedManyWithoutLocationInput
+  locationImages?: Prisma.LocationImageCreateNestedManyWithoutLocationInput
 }
 
 export type LocationUncheckedCreateWithoutWardsInput = {
@@ -5419,9 +5857,9 @@ export type LocationUncheckedCreateWithoutWardsInput = {
   name: string
   type: $Enums.LocationType
   isOperational?: boolean
-  country: string
-  stateProvince?: string | null
-  city?: string | null
+  countryId: string
+  stateId?: string | null
+  cityId?: string | null
   addressLine1?: string | null
   addressLine2?: string | null
   postalCode?: string | null
@@ -5455,6 +5893,7 @@ export type LocationUncheckedCreateWithoutWardsInput = {
   payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutLocationInput
   inventoryItems?: Prisma.InventoryItemUncheckedCreateNestedManyWithoutLocationInput
   stockMovements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutLocationInput
+  locationImages?: Prisma.LocationImageUncheckedCreateNestedManyWithoutLocationInput
 }
 
 export type LocationCreateOrConnectWithoutWardsInput = {
@@ -5480,9 +5919,6 @@ export type LocationUpdateWithoutWardsInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   type?: Prisma.EnumLocationTypeFieldUpdateOperationsInput | $Enums.LocationType
   isOperational?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  country?: Prisma.StringFieldUpdateOperationsInput | string
-  stateProvince?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   addressLine1?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   addressLine2?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   postalCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -5499,6 +5935,9 @@ export type LocationUpdateWithoutWardsInput = {
   childLocations?: Prisma.LocationUpdateManyWithoutParentLocationNestedInput
   patients?: Prisma.PatientUpdateManyWithoutPrimaryLocationNestedInput
   queueSequence?: Prisma.QueueSequenceUpdateManyWithoutLocationNestedInput
+  country?: Prisma.CountryUpdateOneRequiredWithoutLocationsNestedInput
+  state?: Prisma.StateUpdateOneWithoutLocationsNestedInput
+  city?: Prisma.CityUpdateOneWithoutLocationsNestedInput
   memberCreatedBy?: Prisma.MembershipUpdateOneRequiredWithoutCreatedLocationNestedInput
   membershipRoles?: Prisma.MembershipRoleUpdateManyWithoutLocationNestedInput
   membershipInviteRoles?: Prisma.MembershipInviteRoleUpdateManyWithoutLocationNestedInput
@@ -5518,6 +5957,7 @@ export type LocationUpdateWithoutWardsInput = {
   payments?: Prisma.PaymentUpdateManyWithoutLocationNestedInput
   inventoryItems?: Prisma.InventoryItemUpdateManyWithoutLocationNestedInput
   stockMovements?: Prisma.StockMovementUpdateManyWithoutLocationNestedInput
+  locationImages?: Prisma.LocationImageUpdateManyWithoutLocationNestedInput
 }
 
 export type LocationUncheckedUpdateWithoutWardsInput = {
@@ -5529,9 +5969,9 @@ export type LocationUncheckedUpdateWithoutWardsInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   type?: Prisma.EnumLocationTypeFieldUpdateOperationsInput | $Enums.LocationType
   isOperational?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  country?: Prisma.StringFieldUpdateOperationsInput | string
-  stateProvince?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  countryId?: Prisma.StringFieldUpdateOperationsInput | string
+  stateId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  cityId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   addressLine1?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   addressLine2?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   postalCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -5565,6 +6005,7 @@ export type LocationUncheckedUpdateWithoutWardsInput = {
   payments?: Prisma.PaymentUncheckedUpdateManyWithoutLocationNestedInput
   inventoryItems?: Prisma.InventoryItemUncheckedUpdateManyWithoutLocationNestedInput
   stockMovements?: Prisma.StockMovementUncheckedUpdateManyWithoutLocationNestedInput
+  locationImages?: Prisma.LocationImageUncheckedUpdateManyWithoutLocationNestedInput
 }
 
 export type LocationCreateWithoutPatientsInput = {
@@ -5574,9 +6015,6 @@ export type LocationCreateWithoutPatientsInput = {
   name: string
   type: $Enums.LocationType
   isOperational?: boolean
-  country: string
-  stateProvince?: string | null
-  city?: string | null
   addressLine1?: string | null
   addressLine2?: string | null
   postalCode?: string | null
@@ -5592,6 +6030,9 @@ export type LocationCreateWithoutPatientsInput = {
   parentLocation?: Prisma.LocationCreateNestedOneWithoutChildLocationsInput
   childLocations?: Prisma.LocationCreateNestedManyWithoutParentLocationInput
   queueSequence?: Prisma.QueueSequenceCreateNestedManyWithoutLocationInput
+  country: Prisma.CountryCreateNestedOneWithoutLocationsInput
+  state?: Prisma.StateCreateNestedOneWithoutLocationsInput
+  city?: Prisma.CityCreateNestedOneWithoutLocationsInput
   memberCreatedBy: Prisma.MembershipCreateNestedOneWithoutCreatedLocationInput
   membershipRoles?: Prisma.MembershipRoleCreateNestedManyWithoutLocationInput
   membershipInviteRoles?: Prisma.MembershipInviteRoleCreateNestedManyWithoutLocationInput
@@ -5612,6 +6053,7 @@ export type LocationCreateWithoutPatientsInput = {
   payments?: Prisma.PaymentCreateNestedManyWithoutLocationInput
   inventoryItems?: Prisma.InventoryItemCreateNestedManyWithoutLocationInput
   stockMovements?: Prisma.StockMovementCreateNestedManyWithoutLocationInput
+  locationImages?: Prisma.LocationImageCreateNestedManyWithoutLocationInput
 }
 
 export type LocationUncheckedCreateWithoutPatientsInput = {
@@ -5623,9 +6065,9 @@ export type LocationUncheckedCreateWithoutPatientsInput = {
   name: string
   type: $Enums.LocationType
   isOperational?: boolean
-  country: string
-  stateProvince?: string | null
-  city?: string | null
+  countryId: string
+  stateId?: string | null
+  cityId?: string | null
   addressLine1?: string | null
   addressLine2?: string | null
   postalCode?: string | null
@@ -5659,6 +6101,7 @@ export type LocationUncheckedCreateWithoutPatientsInput = {
   payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutLocationInput
   inventoryItems?: Prisma.InventoryItemUncheckedCreateNestedManyWithoutLocationInput
   stockMovements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutLocationInput
+  locationImages?: Prisma.LocationImageUncheckedCreateNestedManyWithoutLocationInput
 }
 
 export type LocationCreateOrConnectWithoutPatientsInput = {
@@ -5684,9 +6127,6 @@ export type LocationUpdateWithoutPatientsInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   type?: Prisma.EnumLocationTypeFieldUpdateOperationsInput | $Enums.LocationType
   isOperational?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  country?: Prisma.StringFieldUpdateOperationsInput | string
-  stateProvince?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   addressLine1?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   addressLine2?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   postalCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -5702,6 +6142,9 @@ export type LocationUpdateWithoutPatientsInput = {
   parentLocation?: Prisma.LocationUpdateOneWithoutChildLocationsNestedInput
   childLocations?: Prisma.LocationUpdateManyWithoutParentLocationNestedInput
   queueSequence?: Prisma.QueueSequenceUpdateManyWithoutLocationNestedInput
+  country?: Prisma.CountryUpdateOneRequiredWithoutLocationsNestedInput
+  state?: Prisma.StateUpdateOneWithoutLocationsNestedInput
+  city?: Prisma.CityUpdateOneWithoutLocationsNestedInput
   memberCreatedBy?: Prisma.MembershipUpdateOneRequiredWithoutCreatedLocationNestedInput
   membershipRoles?: Prisma.MembershipRoleUpdateManyWithoutLocationNestedInput
   membershipInviteRoles?: Prisma.MembershipInviteRoleUpdateManyWithoutLocationNestedInput
@@ -5722,6 +6165,7 @@ export type LocationUpdateWithoutPatientsInput = {
   payments?: Prisma.PaymentUpdateManyWithoutLocationNestedInput
   inventoryItems?: Prisma.InventoryItemUpdateManyWithoutLocationNestedInput
   stockMovements?: Prisma.StockMovementUpdateManyWithoutLocationNestedInput
+  locationImages?: Prisma.LocationImageUpdateManyWithoutLocationNestedInput
 }
 
 export type LocationUncheckedUpdateWithoutPatientsInput = {
@@ -5733,9 +6177,9 @@ export type LocationUncheckedUpdateWithoutPatientsInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   type?: Prisma.EnumLocationTypeFieldUpdateOperationsInput | $Enums.LocationType
   isOperational?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  country?: Prisma.StringFieldUpdateOperationsInput | string
-  stateProvince?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  countryId?: Prisma.StringFieldUpdateOperationsInput | string
+  stateId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  cityId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   addressLine1?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   addressLine2?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   postalCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -5769,6 +6213,7 @@ export type LocationUncheckedUpdateWithoutPatientsInput = {
   payments?: Prisma.PaymentUncheckedUpdateManyWithoutLocationNestedInput
   inventoryItems?: Prisma.InventoryItemUncheckedUpdateManyWithoutLocationNestedInput
   stockMovements?: Prisma.StockMovementUncheckedUpdateManyWithoutLocationNestedInput
+  locationImages?: Prisma.LocationImageUncheckedUpdateManyWithoutLocationNestedInput
 }
 
 export type LocationCreateWithoutDispenseRecordsInput = {
@@ -5778,9 +6223,6 @@ export type LocationCreateWithoutDispenseRecordsInput = {
   name: string
   type: $Enums.LocationType
   isOperational?: boolean
-  country: string
-  stateProvince?: string | null
-  city?: string | null
   addressLine1?: string | null
   addressLine2?: string | null
   postalCode?: string | null
@@ -5797,6 +6239,9 @@ export type LocationCreateWithoutDispenseRecordsInput = {
   childLocations?: Prisma.LocationCreateNestedManyWithoutParentLocationInput
   patients?: Prisma.PatientCreateNestedManyWithoutPrimaryLocationInput
   queueSequence?: Prisma.QueueSequenceCreateNestedManyWithoutLocationInput
+  country: Prisma.CountryCreateNestedOneWithoutLocationsInput
+  state?: Prisma.StateCreateNestedOneWithoutLocationsInput
+  city?: Prisma.CityCreateNestedOneWithoutLocationsInput
   memberCreatedBy: Prisma.MembershipCreateNestedOneWithoutCreatedLocationInput
   membershipRoles?: Prisma.MembershipRoleCreateNestedManyWithoutLocationInput
   membershipInviteRoles?: Prisma.MembershipInviteRoleCreateNestedManyWithoutLocationInput
@@ -5816,6 +6261,7 @@ export type LocationCreateWithoutDispenseRecordsInput = {
   payments?: Prisma.PaymentCreateNestedManyWithoutLocationInput
   inventoryItems?: Prisma.InventoryItemCreateNestedManyWithoutLocationInput
   stockMovements?: Prisma.StockMovementCreateNestedManyWithoutLocationInput
+  locationImages?: Prisma.LocationImageCreateNestedManyWithoutLocationInput
 }
 
 export type LocationUncheckedCreateWithoutDispenseRecordsInput = {
@@ -5827,9 +6273,9 @@ export type LocationUncheckedCreateWithoutDispenseRecordsInput = {
   name: string
   type: $Enums.LocationType
   isOperational?: boolean
-  country: string
-  stateProvince?: string | null
-  city?: string | null
+  countryId: string
+  stateId?: string | null
+  cityId?: string | null
   addressLine1?: string | null
   addressLine2?: string | null
   postalCode?: string | null
@@ -5863,6 +6309,7 @@ export type LocationUncheckedCreateWithoutDispenseRecordsInput = {
   payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutLocationInput
   inventoryItems?: Prisma.InventoryItemUncheckedCreateNestedManyWithoutLocationInput
   stockMovements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutLocationInput
+  locationImages?: Prisma.LocationImageUncheckedCreateNestedManyWithoutLocationInput
 }
 
 export type LocationCreateOrConnectWithoutDispenseRecordsInput = {
@@ -5888,9 +6335,6 @@ export type LocationUpdateWithoutDispenseRecordsInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   type?: Prisma.EnumLocationTypeFieldUpdateOperationsInput | $Enums.LocationType
   isOperational?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  country?: Prisma.StringFieldUpdateOperationsInput | string
-  stateProvince?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   addressLine1?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   addressLine2?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   postalCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -5907,6 +6351,9 @@ export type LocationUpdateWithoutDispenseRecordsInput = {
   childLocations?: Prisma.LocationUpdateManyWithoutParentLocationNestedInput
   patients?: Prisma.PatientUpdateManyWithoutPrimaryLocationNestedInput
   queueSequence?: Prisma.QueueSequenceUpdateManyWithoutLocationNestedInput
+  country?: Prisma.CountryUpdateOneRequiredWithoutLocationsNestedInput
+  state?: Prisma.StateUpdateOneWithoutLocationsNestedInput
+  city?: Prisma.CityUpdateOneWithoutLocationsNestedInput
   memberCreatedBy?: Prisma.MembershipUpdateOneRequiredWithoutCreatedLocationNestedInput
   membershipRoles?: Prisma.MembershipRoleUpdateManyWithoutLocationNestedInput
   membershipInviteRoles?: Prisma.MembershipInviteRoleUpdateManyWithoutLocationNestedInput
@@ -5926,6 +6373,7 @@ export type LocationUpdateWithoutDispenseRecordsInput = {
   payments?: Prisma.PaymentUpdateManyWithoutLocationNestedInput
   inventoryItems?: Prisma.InventoryItemUpdateManyWithoutLocationNestedInput
   stockMovements?: Prisma.StockMovementUpdateManyWithoutLocationNestedInput
+  locationImages?: Prisma.LocationImageUpdateManyWithoutLocationNestedInput
 }
 
 export type LocationUncheckedUpdateWithoutDispenseRecordsInput = {
@@ -5937,9 +6385,9 @@ export type LocationUncheckedUpdateWithoutDispenseRecordsInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   type?: Prisma.EnumLocationTypeFieldUpdateOperationsInput | $Enums.LocationType
   isOperational?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  country?: Prisma.StringFieldUpdateOperationsInput | string
-  stateProvince?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  countryId?: Prisma.StringFieldUpdateOperationsInput | string
+  stateId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  cityId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   addressLine1?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   addressLine2?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   postalCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -5973,6 +6421,7 @@ export type LocationUncheckedUpdateWithoutDispenseRecordsInput = {
   payments?: Prisma.PaymentUncheckedUpdateManyWithoutLocationNestedInput
   inventoryItems?: Prisma.InventoryItemUncheckedUpdateManyWithoutLocationNestedInput
   stockMovements?: Prisma.StockMovementUncheckedUpdateManyWithoutLocationNestedInput
+  locationImages?: Prisma.LocationImageUncheckedUpdateManyWithoutLocationNestedInput
 }
 
 export type LocationCreateWithoutRadiologyOrdersInput = {
@@ -5982,9 +6431,6 @@ export type LocationCreateWithoutRadiologyOrdersInput = {
   name: string
   type: $Enums.LocationType
   isOperational?: boolean
-  country: string
-  stateProvince?: string | null
-  city?: string | null
   addressLine1?: string | null
   addressLine2?: string | null
   postalCode?: string | null
@@ -6001,6 +6447,9 @@ export type LocationCreateWithoutRadiologyOrdersInput = {
   childLocations?: Prisma.LocationCreateNestedManyWithoutParentLocationInput
   patients?: Prisma.PatientCreateNestedManyWithoutPrimaryLocationInput
   queueSequence?: Prisma.QueueSequenceCreateNestedManyWithoutLocationInput
+  country: Prisma.CountryCreateNestedOneWithoutLocationsInput
+  state?: Prisma.StateCreateNestedOneWithoutLocationsInput
+  city?: Prisma.CityCreateNestedOneWithoutLocationsInput
   memberCreatedBy: Prisma.MembershipCreateNestedOneWithoutCreatedLocationInput
   membershipRoles?: Prisma.MembershipRoleCreateNestedManyWithoutLocationInput
   membershipInviteRoles?: Prisma.MembershipInviteRoleCreateNestedManyWithoutLocationInput
@@ -6020,6 +6469,7 @@ export type LocationCreateWithoutRadiologyOrdersInput = {
   payments?: Prisma.PaymentCreateNestedManyWithoutLocationInput
   inventoryItems?: Prisma.InventoryItemCreateNestedManyWithoutLocationInput
   stockMovements?: Prisma.StockMovementCreateNestedManyWithoutLocationInput
+  locationImages?: Prisma.LocationImageCreateNestedManyWithoutLocationInput
 }
 
 export type LocationUncheckedCreateWithoutRadiologyOrdersInput = {
@@ -6031,9 +6481,9 @@ export type LocationUncheckedCreateWithoutRadiologyOrdersInput = {
   name: string
   type: $Enums.LocationType
   isOperational?: boolean
-  country: string
-  stateProvince?: string | null
-  city?: string | null
+  countryId: string
+  stateId?: string | null
+  cityId?: string | null
   addressLine1?: string | null
   addressLine2?: string | null
   postalCode?: string | null
@@ -6067,6 +6517,7 @@ export type LocationUncheckedCreateWithoutRadiologyOrdersInput = {
   payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutLocationInput
   inventoryItems?: Prisma.InventoryItemUncheckedCreateNestedManyWithoutLocationInput
   stockMovements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutLocationInput
+  locationImages?: Prisma.LocationImageUncheckedCreateNestedManyWithoutLocationInput
 }
 
 export type LocationCreateOrConnectWithoutRadiologyOrdersInput = {
@@ -6092,9 +6543,6 @@ export type LocationUpdateWithoutRadiologyOrdersInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   type?: Prisma.EnumLocationTypeFieldUpdateOperationsInput | $Enums.LocationType
   isOperational?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  country?: Prisma.StringFieldUpdateOperationsInput | string
-  stateProvince?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   addressLine1?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   addressLine2?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   postalCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -6111,6 +6559,9 @@ export type LocationUpdateWithoutRadiologyOrdersInput = {
   childLocations?: Prisma.LocationUpdateManyWithoutParentLocationNestedInput
   patients?: Prisma.PatientUpdateManyWithoutPrimaryLocationNestedInput
   queueSequence?: Prisma.QueueSequenceUpdateManyWithoutLocationNestedInput
+  country?: Prisma.CountryUpdateOneRequiredWithoutLocationsNestedInput
+  state?: Prisma.StateUpdateOneWithoutLocationsNestedInput
+  city?: Prisma.CityUpdateOneWithoutLocationsNestedInput
   memberCreatedBy?: Prisma.MembershipUpdateOneRequiredWithoutCreatedLocationNestedInput
   membershipRoles?: Prisma.MembershipRoleUpdateManyWithoutLocationNestedInput
   membershipInviteRoles?: Prisma.MembershipInviteRoleUpdateManyWithoutLocationNestedInput
@@ -6130,6 +6581,7 @@ export type LocationUpdateWithoutRadiologyOrdersInput = {
   payments?: Prisma.PaymentUpdateManyWithoutLocationNestedInput
   inventoryItems?: Prisma.InventoryItemUpdateManyWithoutLocationNestedInput
   stockMovements?: Prisma.StockMovementUpdateManyWithoutLocationNestedInput
+  locationImages?: Prisma.LocationImageUpdateManyWithoutLocationNestedInput
 }
 
 export type LocationUncheckedUpdateWithoutRadiologyOrdersInput = {
@@ -6141,9 +6593,9 @@ export type LocationUncheckedUpdateWithoutRadiologyOrdersInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   type?: Prisma.EnumLocationTypeFieldUpdateOperationsInput | $Enums.LocationType
   isOperational?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  country?: Prisma.StringFieldUpdateOperationsInput | string
-  stateProvince?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  countryId?: Prisma.StringFieldUpdateOperationsInput | string
+  stateId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  cityId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   addressLine1?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   addressLine2?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   postalCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -6177,18 +6629,16 @@ export type LocationUncheckedUpdateWithoutRadiologyOrdersInput = {
   payments?: Prisma.PaymentUncheckedUpdateManyWithoutLocationNestedInput
   inventoryItems?: Prisma.InventoryItemUncheckedUpdateManyWithoutLocationNestedInput
   stockMovements?: Prisma.StockMovementUncheckedUpdateManyWithoutLocationNestedInput
+  locationImages?: Prisma.LocationImageUncheckedUpdateManyWithoutLocationNestedInput
 }
 
-export type LocationCreateWithoutTenantInput = {
+export type LocationCreateWithoutCountryInput = {
   id?: string
   status?: $Enums.LocationStatus
   code: string
   name: string
   type: $Enums.LocationType
   isOperational?: boolean
-  country: string
-  stateProvince?: string | null
-  city?: string | null
   addressLine1?: string | null
   addressLine2?: string | null
   postalCode?: string | null
@@ -6200,10 +6650,13 @@ export type LocationCreateWithoutTenantInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
+  tenant: Prisma.TenantCreateNestedOneWithoutLocationsInput
   parentLocation?: Prisma.LocationCreateNestedOneWithoutChildLocationsInput
   childLocations?: Prisma.LocationCreateNestedManyWithoutParentLocationInput
   patients?: Prisma.PatientCreateNestedManyWithoutPrimaryLocationInput
   queueSequence?: Prisma.QueueSequenceCreateNestedManyWithoutLocationInput
+  state?: Prisma.StateCreateNestedOneWithoutLocationsInput
+  city?: Prisma.CityCreateNestedOneWithoutLocationsInput
   memberCreatedBy: Prisma.MembershipCreateNestedOneWithoutCreatedLocationInput
   membershipRoles?: Prisma.MembershipRoleCreateNestedManyWithoutLocationInput
   membershipInviteRoles?: Prisma.MembershipInviteRoleCreateNestedManyWithoutLocationInput
@@ -6224,19 +6677,20 @@ export type LocationCreateWithoutTenantInput = {
   payments?: Prisma.PaymentCreateNestedManyWithoutLocationInput
   inventoryItems?: Prisma.InventoryItemCreateNestedManyWithoutLocationInput
   stockMovements?: Prisma.StockMovementCreateNestedManyWithoutLocationInput
+  locationImages?: Prisma.LocationImageCreateNestedManyWithoutLocationInput
 }
 
-export type LocationUncheckedCreateWithoutTenantInput = {
+export type LocationUncheckedCreateWithoutCountryInput = {
   id?: string
+  tenantId: string
   status?: $Enums.LocationStatus
   parentLocationId?: string | null
   code: string
   name: string
   type: $Enums.LocationType
   isOperational?: boolean
-  country: string
-  stateProvince?: string | null
-  city?: string | null
+  stateId?: string | null
+  cityId?: string | null
   addressLine1?: string | null
   addressLine2?: string | null
   postalCode?: string | null
@@ -6271,6 +6725,373 @@ export type LocationUncheckedCreateWithoutTenantInput = {
   payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutLocationInput
   inventoryItems?: Prisma.InventoryItemUncheckedCreateNestedManyWithoutLocationInput
   stockMovements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutLocationInput
+  locationImages?: Prisma.LocationImageUncheckedCreateNestedManyWithoutLocationInput
+}
+
+export type LocationCreateOrConnectWithoutCountryInput = {
+  where: Prisma.LocationWhereUniqueInput
+  create: Prisma.XOR<Prisma.LocationCreateWithoutCountryInput, Prisma.LocationUncheckedCreateWithoutCountryInput>
+}
+
+export type LocationCreateManyCountryInputEnvelope = {
+  data: Prisma.LocationCreateManyCountryInput | Prisma.LocationCreateManyCountryInput[]
+  skipDuplicates?: boolean
+}
+
+export type LocationUpsertWithWhereUniqueWithoutCountryInput = {
+  where: Prisma.LocationWhereUniqueInput
+  update: Prisma.XOR<Prisma.LocationUpdateWithoutCountryInput, Prisma.LocationUncheckedUpdateWithoutCountryInput>
+  create: Prisma.XOR<Prisma.LocationCreateWithoutCountryInput, Prisma.LocationUncheckedCreateWithoutCountryInput>
+}
+
+export type LocationUpdateWithWhereUniqueWithoutCountryInput = {
+  where: Prisma.LocationWhereUniqueInput
+  data: Prisma.XOR<Prisma.LocationUpdateWithoutCountryInput, Prisma.LocationUncheckedUpdateWithoutCountryInput>
+}
+
+export type LocationUpdateManyWithWhereWithoutCountryInput = {
+  where: Prisma.LocationScalarWhereInput
+  data: Prisma.XOR<Prisma.LocationUpdateManyMutationInput, Prisma.LocationUncheckedUpdateManyWithoutCountryInput>
+}
+
+export type LocationCreateWithoutStateInput = {
+  id?: string
+  status?: $Enums.LocationStatus
+  code: string
+  name: string
+  type: $Enums.LocationType
+  isOperational?: boolean
+  addressLine1?: string | null
+  addressLine2?: string | null
+  postalCode?: string | null
+  timezone?: string
+  latitude?: number | null
+  longitude?: number | null
+  phone?: string | null
+  email?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  deletedAt?: Date | string | null
+  tenant: Prisma.TenantCreateNestedOneWithoutLocationsInput
+  parentLocation?: Prisma.LocationCreateNestedOneWithoutChildLocationsInput
+  childLocations?: Prisma.LocationCreateNestedManyWithoutParentLocationInput
+  patients?: Prisma.PatientCreateNestedManyWithoutPrimaryLocationInput
+  queueSequence?: Prisma.QueueSequenceCreateNestedManyWithoutLocationInput
+  country: Prisma.CountryCreateNestedOneWithoutLocationsInput
+  city?: Prisma.CityCreateNestedOneWithoutLocationsInput
+  memberCreatedBy: Prisma.MembershipCreateNestedOneWithoutCreatedLocationInput
+  membershipRoles?: Prisma.MembershipRoleCreateNestedManyWithoutLocationInput
+  membershipInviteRoles?: Prisma.MembershipInviteRoleCreateNestedManyWithoutLocationInput
+  sessions?: Prisma.SessionCreateNestedManyWithoutLocationInput
+  departments?: Prisma.DepartmentCreateNestedManyWithoutLocationInput
+  staffProfiles?: Prisma.StaffProfileCreateNestedManyWithoutLocationInput
+  staffAssignments?: Prisma.StaffAssignmentCreateNestedManyWithoutLocationInput
+  wards?: Prisma.WardCreateNestedManyWithoutLocationInput
+  primaryUsers?: Prisma.UserCreateNestedManyWithoutPrimaryLocationInput
+  primaryMemberships?: Prisma.MembershipCreateNestedManyWithoutPrimaryLocationInput
+  primaryInvites?: Prisma.MembershipInviteCreateNestedManyWithoutPrimaryLocationInput
+  appointments?: Prisma.AppointmentCreateNestedManyWithoutLocationInput
+  encounters?: Prisma.EncounterCreateNestedManyWithoutLocationInput
+  labOrders?: Prisma.LabOrderCreateNestedManyWithoutLocationInput
+  radiologyOrders?: Prisma.RadiologyOrderCreateNestedManyWithoutLocationInput
+  dispenseRecords?: Prisma.DispenseRecordCreateNestedManyWithoutLocationInput
+  invoices?: Prisma.InvoiceCreateNestedManyWithoutLocationInput
+  payments?: Prisma.PaymentCreateNestedManyWithoutLocationInput
+  inventoryItems?: Prisma.InventoryItemCreateNestedManyWithoutLocationInput
+  stockMovements?: Prisma.StockMovementCreateNestedManyWithoutLocationInput
+  locationImages?: Prisma.LocationImageCreateNestedManyWithoutLocationInput
+}
+
+export type LocationUncheckedCreateWithoutStateInput = {
+  id?: string
+  tenantId: string
+  status?: $Enums.LocationStatus
+  parentLocationId?: string | null
+  code: string
+  name: string
+  type: $Enums.LocationType
+  isOperational?: boolean
+  countryId: string
+  cityId?: string | null
+  addressLine1?: string | null
+  addressLine2?: string | null
+  postalCode?: string | null
+  timezone?: string
+  latitude?: number | null
+  longitude?: number | null
+  memberCreatedById: string
+  phone?: string | null
+  email?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  deletedAt?: Date | string | null
+  childLocations?: Prisma.LocationUncheckedCreateNestedManyWithoutParentLocationInput
+  patients?: Prisma.PatientUncheckedCreateNestedManyWithoutPrimaryLocationInput
+  queueSequence?: Prisma.QueueSequenceUncheckedCreateNestedManyWithoutLocationInput
+  membershipRoles?: Prisma.MembershipRoleUncheckedCreateNestedManyWithoutLocationInput
+  membershipInviteRoles?: Prisma.MembershipInviteRoleUncheckedCreateNestedManyWithoutLocationInput
+  sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutLocationInput
+  departments?: Prisma.DepartmentUncheckedCreateNestedManyWithoutLocationInput
+  staffProfiles?: Prisma.StaffProfileUncheckedCreateNestedManyWithoutLocationInput
+  staffAssignments?: Prisma.StaffAssignmentUncheckedCreateNestedManyWithoutLocationInput
+  wards?: Prisma.WardUncheckedCreateNestedManyWithoutLocationInput
+  primaryUsers?: Prisma.UserUncheckedCreateNestedManyWithoutPrimaryLocationInput
+  primaryMemberships?: Prisma.MembershipUncheckedCreateNestedManyWithoutPrimaryLocationInput
+  primaryInvites?: Prisma.MembershipInviteUncheckedCreateNestedManyWithoutPrimaryLocationInput
+  appointments?: Prisma.AppointmentUncheckedCreateNestedManyWithoutLocationInput
+  encounters?: Prisma.EncounterUncheckedCreateNestedManyWithoutLocationInput
+  labOrders?: Prisma.LabOrderUncheckedCreateNestedManyWithoutLocationInput
+  radiologyOrders?: Prisma.RadiologyOrderUncheckedCreateNestedManyWithoutLocationInput
+  dispenseRecords?: Prisma.DispenseRecordUncheckedCreateNestedManyWithoutLocationInput
+  invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutLocationInput
+  payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutLocationInput
+  inventoryItems?: Prisma.InventoryItemUncheckedCreateNestedManyWithoutLocationInput
+  stockMovements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutLocationInput
+  locationImages?: Prisma.LocationImageUncheckedCreateNestedManyWithoutLocationInput
+}
+
+export type LocationCreateOrConnectWithoutStateInput = {
+  where: Prisma.LocationWhereUniqueInput
+  create: Prisma.XOR<Prisma.LocationCreateWithoutStateInput, Prisma.LocationUncheckedCreateWithoutStateInput>
+}
+
+export type LocationCreateManyStateInputEnvelope = {
+  data: Prisma.LocationCreateManyStateInput | Prisma.LocationCreateManyStateInput[]
+  skipDuplicates?: boolean
+}
+
+export type LocationUpsertWithWhereUniqueWithoutStateInput = {
+  where: Prisma.LocationWhereUniqueInput
+  update: Prisma.XOR<Prisma.LocationUpdateWithoutStateInput, Prisma.LocationUncheckedUpdateWithoutStateInput>
+  create: Prisma.XOR<Prisma.LocationCreateWithoutStateInput, Prisma.LocationUncheckedCreateWithoutStateInput>
+}
+
+export type LocationUpdateWithWhereUniqueWithoutStateInput = {
+  where: Prisma.LocationWhereUniqueInput
+  data: Prisma.XOR<Prisma.LocationUpdateWithoutStateInput, Prisma.LocationUncheckedUpdateWithoutStateInput>
+}
+
+export type LocationUpdateManyWithWhereWithoutStateInput = {
+  where: Prisma.LocationScalarWhereInput
+  data: Prisma.XOR<Prisma.LocationUpdateManyMutationInput, Prisma.LocationUncheckedUpdateManyWithoutStateInput>
+}
+
+export type LocationCreateWithoutCityInput = {
+  id?: string
+  status?: $Enums.LocationStatus
+  code: string
+  name: string
+  type: $Enums.LocationType
+  isOperational?: boolean
+  addressLine1?: string | null
+  addressLine2?: string | null
+  postalCode?: string | null
+  timezone?: string
+  latitude?: number | null
+  longitude?: number | null
+  phone?: string | null
+  email?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  deletedAt?: Date | string | null
+  tenant: Prisma.TenantCreateNestedOneWithoutLocationsInput
+  parentLocation?: Prisma.LocationCreateNestedOneWithoutChildLocationsInput
+  childLocations?: Prisma.LocationCreateNestedManyWithoutParentLocationInput
+  patients?: Prisma.PatientCreateNestedManyWithoutPrimaryLocationInput
+  queueSequence?: Prisma.QueueSequenceCreateNestedManyWithoutLocationInput
+  country: Prisma.CountryCreateNestedOneWithoutLocationsInput
+  state?: Prisma.StateCreateNestedOneWithoutLocationsInput
+  memberCreatedBy: Prisma.MembershipCreateNestedOneWithoutCreatedLocationInput
+  membershipRoles?: Prisma.MembershipRoleCreateNestedManyWithoutLocationInput
+  membershipInviteRoles?: Prisma.MembershipInviteRoleCreateNestedManyWithoutLocationInput
+  sessions?: Prisma.SessionCreateNestedManyWithoutLocationInput
+  departments?: Prisma.DepartmentCreateNestedManyWithoutLocationInput
+  staffProfiles?: Prisma.StaffProfileCreateNestedManyWithoutLocationInput
+  staffAssignments?: Prisma.StaffAssignmentCreateNestedManyWithoutLocationInput
+  wards?: Prisma.WardCreateNestedManyWithoutLocationInput
+  primaryUsers?: Prisma.UserCreateNestedManyWithoutPrimaryLocationInput
+  primaryMemberships?: Prisma.MembershipCreateNestedManyWithoutPrimaryLocationInput
+  primaryInvites?: Prisma.MembershipInviteCreateNestedManyWithoutPrimaryLocationInput
+  appointments?: Prisma.AppointmentCreateNestedManyWithoutLocationInput
+  encounters?: Prisma.EncounterCreateNestedManyWithoutLocationInput
+  labOrders?: Prisma.LabOrderCreateNestedManyWithoutLocationInput
+  radiologyOrders?: Prisma.RadiologyOrderCreateNestedManyWithoutLocationInput
+  dispenseRecords?: Prisma.DispenseRecordCreateNestedManyWithoutLocationInput
+  invoices?: Prisma.InvoiceCreateNestedManyWithoutLocationInput
+  payments?: Prisma.PaymentCreateNestedManyWithoutLocationInput
+  inventoryItems?: Prisma.InventoryItemCreateNestedManyWithoutLocationInput
+  stockMovements?: Prisma.StockMovementCreateNestedManyWithoutLocationInput
+  locationImages?: Prisma.LocationImageCreateNestedManyWithoutLocationInput
+}
+
+export type LocationUncheckedCreateWithoutCityInput = {
+  id?: string
+  tenantId: string
+  status?: $Enums.LocationStatus
+  parentLocationId?: string | null
+  code: string
+  name: string
+  type: $Enums.LocationType
+  isOperational?: boolean
+  countryId: string
+  stateId?: string | null
+  addressLine1?: string | null
+  addressLine2?: string | null
+  postalCode?: string | null
+  timezone?: string
+  latitude?: number | null
+  longitude?: number | null
+  memberCreatedById: string
+  phone?: string | null
+  email?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  deletedAt?: Date | string | null
+  childLocations?: Prisma.LocationUncheckedCreateNestedManyWithoutParentLocationInput
+  patients?: Prisma.PatientUncheckedCreateNestedManyWithoutPrimaryLocationInput
+  queueSequence?: Prisma.QueueSequenceUncheckedCreateNestedManyWithoutLocationInput
+  membershipRoles?: Prisma.MembershipRoleUncheckedCreateNestedManyWithoutLocationInput
+  membershipInviteRoles?: Prisma.MembershipInviteRoleUncheckedCreateNestedManyWithoutLocationInput
+  sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutLocationInput
+  departments?: Prisma.DepartmentUncheckedCreateNestedManyWithoutLocationInput
+  staffProfiles?: Prisma.StaffProfileUncheckedCreateNestedManyWithoutLocationInput
+  staffAssignments?: Prisma.StaffAssignmentUncheckedCreateNestedManyWithoutLocationInput
+  wards?: Prisma.WardUncheckedCreateNestedManyWithoutLocationInput
+  primaryUsers?: Prisma.UserUncheckedCreateNestedManyWithoutPrimaryLocationInput
+  primaryMemberships?: Prisma.MembershipUncheckedCreateNestedManyWithoutPrimaryLocationInput
+  primaryInvites?: Prisma.MembershipInviteUncheckedCreateNestedManyWithoutPrimaryLocationInput
+  appointments?: Prisma.AppointmentUncheckedCreateNestedManyWithoutLocationInput
+  encounters?: Prisma.EncounterUncheckedCreateNestedManyWithoutLocationInput
+  labOrders?: Prisma.LabOrderUncheckedCreateNestedManyWithoutLocationInput
+  radiologyOrders?: Prisma.RadiologyOrderUncheckedCreateNestedManyWithoutLocationInput
+  dispenseRecords?: Prisma.DispenseRecordUncheckedCreateNestedManyWithoutLocationInput
+  invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutLocationInput
+  payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutLocationInput
+  inventoryItems?: Prisma.InventoryItemUncheckedCreateNestedManyWithoutLocationInput
+  stockMovements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutLocationInput
+  locationImages?: Prisma.LocationImageUncheckedCreateNestedManyWithoutLocationInput
+}
+
+export type LocationCreateOrConnectWithoutCityInput = {
+  where: Prisma.LocationWhereUniqueInput
+  create: Prisma.XOR<Prisma.LocationCreateWithoutCityInput, Prisma.LocationUncheckedCreateWithoutCityInput>
+}
+
+export type LocationCreateManyCityInputEnvelope = {
+  data: Prisma.LocationCreateManyCityInput | Prisma.LocationCreateManyCityInput[]
+  skipDuplicates?: boolean
+}
+
+export type LocationUpsertWithWhereUniqueWithoutCityInput = {
+  where: Prisma.LocationWhereUniqueInput
+  update: Prisma.XOR<Prisma.LocationUpdateWithoutCityInput, Prisma.LocationUncheckedUpdateWithoutCityInput>
+  create: Prisma.XOR<Prisma.LocationCreateWithoutCityInput, Prisma.LocationUncheckedCreateWithoutCityInput>
+}
+
+export type LocationUpdateWithWhereUniqueWithoutCityInput = {
+  where: Prisma.LocationWhereUniqueInput
+  data: Prisma.XOR<Prisma.LocationUpdateWithoutCityInput, Prisma.LocationUncheckedUpdateWithoutCityInput>
+}
+
+export type LocationUpdateManyWithWhereWithoutCityInput = {
+  where: Prisma.LocationScalarWhereInput
+  data: Prisma.XOR<Prisma.LocationUpdateManyMutationInput, Prisma.LocationUncheckedUpdateManyWithoutCityInput>
+}
+
+export type LocationCreateWithoutTenantInput = {
+  id?: string
+  status?: $Enums.LocationStatus
+  code: string
+  name: string
+  type: $Enums.LocationType
+  isOperational?: boolean
+  addressLine1?: string | null
+  addressLine2?: string | null
+  postalCode?: string | null
+  timezone?: string
+  latitude?: number | null
+  longitude?: number | null
+  phone?: string | null
+  email?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  deletedAt?: Date | string | null
+  parentLocation?: Prisma.LocationCreateNestedOneWithoutChildLocationsInput
+  childLocations?: Prisma.LocationCreateNestedManyWithoutParentLocationInput
+  patients?: Prisma.PatientCreateNestedManyWithoutPrimaryLocationInput
+  queueSequence?: Prisma.QueueSequenceCreateNestedManyWithoutLocationInput
+  country: Prisma.CountryCreateNestedOneWithoutLocationsInput
+  state?: Prisma.StateCreateNestedOneWithoutLocationsInput
+  city?: Prisma.CityCreateNestedOneWithoutLocationsInput
+  memberCreatedBy: Prisma.MembershipCreateNestedOneWithoutCreatedLocationInput
+  membershipRoles?: Prisma.MembershipRoleCreateNestedManyWithoutLocationInput
+  membershipInviteRoles?: Prisma.MembershipInviteRoleCreateNestedManyWithoutLocationInput
+  sessions?: Prisma.SessionCreateNestedManyWithoutLocationInput
+  departments?: Prisma.DepartmentCreateNestedManyWithoutLocationInput
+  staffProfiles?: Prisma.StaffProfileCreateNestedManyWithoutLocationInput
+  staffAssignments?: Prisma.StaffAssignmentCreateNestedManyWithoutLocationInput
+  wards?: Prisma.WardCreateNestedManyWithoutLocationInput
+  primaryUsers?: Prisma.UserCreateNestedManyWithoutPrimaryLocationInput
+  primaryMemberships?: Prisma.MembershipCreateNestedManyWithoutPrimaryLocationInput
+  primaryInvites?: Prisma.MembershipInviteCreateNestedManyWithoutPrimaryLocationInput
+  appointments?: Prisma.AppointmentCreateNestedManyWithoutLocationInput
+  encounters?: Prisma.EncounterCreateNestedManyWithoutLocationInput
+  labOrders?: Prisma.LabOrderCreateNestedManyWithoutLocationInput
+  radiologyOrders?: Prisma.RadiologyOrderCreateNestedManyWithoutLocationInput
+  dispenseRecords?: Prisma.DispenseRecordCreateNestedManyWithoutLocationInput
+  invoices?: Prisma.InvoiceCreateNestedManyWithoutLocationInput
+  payments?: Prisma.PaymentCreateNestedManyWithoutLocationInput
+  inventoryItems?: Prisma.InventoryItemCreateNestedManyWithoutLocationInput
+  stockMovements?: Prisma.StockMovementCreateNestedManyWithoutLocationInput
+  locationImages?: Prisma.LocationImageCreateNestedManyWithoutLocationInput
+}
+
+export type LocationUncheckedCreateWithoutTenantInput = {
+  id?: string
+  status?: $Enums.LocationStatus
+  parentLocationId?: string | null
+  code: string
+  name: string
+  type: $Enums.LocationType
+  isOperational?: boolean
+  countryId: string
+  stateId?: string | null
+  cityId?: string | null
+  addressLine1?: string | null
+  addressLine2?: string | null
+  postalCode?: string | null
+  timezone?: string
+  latitude?: number | null
+  longitude?: number | null
+  memberCreatedById: string
+  phone?: string | null
+  email?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  deletedAt?: Date | string | null
+  childLocations?: Prisma.LocationUncheckedCreateNestedManyWithoutParentLocationInput
+  patients?: Prisma.PatientUncheckedCreateNestedManyWithoutPrimaryLocationInput
+  queueSequence?: Prisma.QueueSequenceUncheckedCreateNestedManyWithoutLocationInput
+  membershipRoles?: Prisma.MembershipRoleUncheckedCreateNestedManyWithoutLocationInput
+  membershipInviteRoles?: Prisma.MembershipInviteRoleUncheckedCreateNestedManyWithoutLocationInput
+  sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutLocationInput
+  departments?: Prisma.DepartmentUncheckedCreateNestedManyWithoutLocationInput
+  staffProfiles?: Prisma.StaffProfileUncheckedCreateNestedManyWithoutLocationInput
+  staffAssignments?: Prisma.StaffAssignmentUncheckedCreateNestedManyWithoutLocationInput
+  wards?: Prisma.WardUncheckedCreateNestedManyWithoutLocationInput
+  primaryUsers?: Prisma.UserUncheckedCreateNestedManyWithoutPrimaryLocationInput
+  primaryMemberships?: Prisma.MembershipUncheckedCreateNestedManyWithoutPrimaryLocationInput
+  primaryInvites?: Prisma.MembershipInviteUncheckedCreateNestedManyWithoutPrimaryLocationInput
+  appointments?: Prisma.AppointmentUncheckedCreateNestedManyWithoutLocationInput
+  encounters?: Prisma.EncounterUncheckedCreateNestedManyWithoutLocationInput
+  labOrders?: Prisma.LabOrderUncheckedCreateNestedManyWithoutLocationInput
+  radiologyOrders?: Prisma.RadiologyOrderUncheckedCreateNestedManyWithoutLocationInput
+  dispenseRecords?: Prisma.DispenseRecordUncheckedCreateNestedManyWithoutLocationInput
+  invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutLocationInput
+  payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutLocationInput
+  inventoryItems?: Prisma.InventoryItemUncheckedCreateNestedManyWithoutLocationInput
+  stockMovements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutLocationInput
+  locationImages?: Prisma.LocationImageUncheckedCreateNestedManyWithoutLocationInput
 }
 
 export type LocationCreateOrConnectWithoutTenantInput = {
@@ -6308,9 +7129,9 @@ export type LocationCreateManyMemberCreatedByInput = {
   name: string
   type: $Enums.LocationType
   isOperational?: boolean
-  country: string
-  stateProvince?: string | null
-  city?: string | null
+  countryId: string
+  stateId?: string | null
+  cityId?: string | null
   addressLine1?: string | null
   addressLine2?: string | null
   postalCode?: string | null
@@ -6331,9 +7152,6 @@ export type LocationUpdateWithoutMemberCreatedByInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   type?: Prisma.EnumLocationTypeFieldUpdateOperationsInput | $Enums.LocationType
   isOperational?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  country?: Prisma.StringFieldUpdateOperationsInput | string
-  stateProvince?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   addressLine1?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   addressLine2?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   postalCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -6350,6 +7168,9 @@ export type LocationUpdateWithoutMemberCreatedByInput = {
   childLocations?: Prisma.LocationUpdateManyWithoutParentLocationNestedInput
   patients?: Prisma.PatientUpdateManyWithoutPrimaryLocationNestedInput
   queueSequence?: Prisma.QueueSequenceUpdateManyWithoutLocationNestedInput
+  country?: Prisma.CountryUpdateOneRequiredWithoutLocationsNestedInput
+  state?: Prisma.StateUpdateOneWithoutLocationsNestedInput
+  city?: Prisma.CityUpdateOneWithoutLocationsNestedInput
   membershipRoles?: Prisma.MembershipRoleUpdateManyWithoutLocationNestedInput
   membershipInviteRoles?: Prisma.MembershipInviteRoleUpdateManyWithoutLocationNestedInput
   sessions?: Prisma.SessionUpdateManyWithoutLocationNestedInput
@@ -6369,6 +7190,7 @@ export type LocationUpdateWithoutMemberCreatedByInput = {
   payments?: Prisma.PaymentUpdateManyWithoutLocationNestedInput
   inventoryItems?: Prisma.InventoryItemUpdateManyWithoutLocationNestedInput
   stockMovements?: Prisma.StockMovementUpdateManyWithoutLocationNestedInput
+  locationImages?: Prisma.LocationImageUpdateManyWithoutLocationNestedInput
 }
 
 export type LocationUncheckedUpdateWithoutMemberCreatedByInput = {
@@ -6380,9 +7202,9 @@ export type LocationUncheckedUpdateWithoutMemberCreatedByInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   type?: Prisma.EnumLocationTypeFieldUpdateOperationsInput | $Enums.LocationType
   isOperational?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  country?: Prisma.StringFieldUpdateOperationsInput | string
-  stateProvince?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  countryId?: Prisma.StringFieldUpdateOperationsInput | string
+  stateId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  cityId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   addressLine1?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   addressLine2?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   postalCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -6416,6 +7238,7 @@ export type LocationUncheckedUpdateWithoutMemberCreatedByInput = {
   payments?: Prisma.PaymentUncheckedUpdateManyWithoutLocationNestedInput
   inventoryItems?: Prisma.InventoryItemUncheckedUpdateManyWithoutLocationNestedInput
   stockMovements?: Prisma.StockMovementUncheckedUpdateManyWithoutLocationNestedInput
+  locationImages?: Prisma.LocationImageUncheckedUpdateManyWithoutLocationNestedInput
 }
 
 export type LocationUncheckedUpdateManyWithoutMemberCreatedByInput = {
@@ -6427,9 +7250,9 @@ export type LocationUncheckedUpdateManyWithoutMemberCreatedByInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   type?: Prisma.EnumLocationTypeFieldUpdateOperationsInput | $Enums.LocationType
   isOperational?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  country?: Prisma.StringFieldUpdateOperationsInput | string
-  stateProvince?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  countryId?: Prisma.StringFieldUpdateOperationsInput | string
+  stateId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  cityId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   addressLine1?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   addressLine2?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   postalCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -6451,9 +7274,9 @@ export type LocationCreateManyParentLocationInput = {
   name: string
   type: $Enums.LocationType
   isOperational?: boolean
-  country: string
-  stateProvince?: string | null
-  city?: string | null
+  countryId: string
+  stateId?: string | null
+  cityId?: string | null
   addressLine1?: string | null
   addressLine2?: string | null
   postalCode?: string | null
@@ -6475,9 +7298,6 @@ export type LocationUpdateWithoutParentLocationInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   type?: Prisma.EnumLocationTypeFieldUpdateOperationsInput | $Enums.LocationType
   isOperational?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  country?: Prisma.StringFieldUpdateOperationsInput | string
-  stateProvince?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   addressLine1?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   addressLine2?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   postalCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -6493,6 +7313,9 @@ export type LocationUpdateWithoutParentLocationInput = {
   childLocations?: Prisma.LocationUpdateManyWithoutParentLocationNestedInput
   patients?: Prisma.PatientUpdateManyWithoutPrimaryLocationNestedInput
   queueSequence?: Prisma.QueueSequenceUpdateManyWithoutLocationNestedInput
+  country?: Prisma.CountryUpdateOneRequiredWithoutLocationsNestedInput
+  state?: Prisma.StateUpdateOneWithoutLocationsNestedInput
+  city?: Prisma.CityUpdateOneWithoutLocationsNestedInput
   memberCreatedBy?: Prisma.MembershipUpdateOneRequiredWithoutCreatedLocationNestedInput
   membershipRoles?: Prisma.MembershipRoleUpdateManyWithoutLocationNestedInput
   membershipInviteRoles?: Prisma.MembershipInviteRoleUpdateManyWithoutLocationNestedInput
@@ -6513,6 +7336,7 @@ export type LocationUpdateWithoutParentLocationInput = {
   payments?: Prisma.PaymentUpdateManyWithoutLocationNestedInput
   inventoryItems?: Prisma.InventoryItemUpdateManyWithoutLocationNestedInput
   stockMovements?: Prisma.StockMovementUpdateManyWithoutLocationNestedInput
+  locationImages?: Prisma.LocationImageUpdateManyWithoutLocationNestedInput
 }
 
 export type LocationUncheckedUpdateWithoutParentLocationInput = {
@@ -6523,9 +7347,9 @@ export type LocationUncheckedUpdateWithoutParentLocationInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   type?: Prisma.EnumLocationTypeFieldUpdateOperationsInput | $Enums.LocationType
   isOperational?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  country?: Prisma.StringFieldUpdateOperationsInput | string
-  stateProvince?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  countryId?: Prisma.StringFieldUpdateOperationsInput | string
+  stateId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  cityId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   addressLine1?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   addressLine2?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   postalCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -6560,6 +7384,7 @@ export type LocationUncheckedUpdateWithoutParentLocationInput = {
   payments?: Prisma.PaymentUncheckedUpdateManyWithoutLocationNestedInput
   inventoryItems?: Prisma.InventoryItemUncheckedUpdateManyWithoutLocationNestedInput
   stockMovements?: Prisma.StockMovementUncheckedUpdateManyWithoutLocationNestedInput
+  locationImages?: Prisma.LocationImageUncheckedUpdateManyWithoutLocationNestedInput
 }
 
 export type LocationUncheckedUpdateManyWithoutParentLocationInput = {
@@ -6570,9 +7395,447 @@ export type LocationUncheckedUpdateManyWithoutParentLocationInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   type?: Prisma.EnumLocationTypeFieldUpdateOperationsInput | $Enums.LocationType
   isOperational?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  country?: Prisma.StringFieldUpdateOperationsInput | string
-  stateProvince?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  countryId?: Prisma.StringFieldUpdateOperationsInput | string
+  stateId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  cityId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  addressLine1?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  addressLine2?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  postalCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  timezone?: Prisma.StringFieldUpdateOperationsInput | string
+  latitude?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  longitude?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  memberCreatedById?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+}
+
+export type LocationCreateManyCountryInput = {
+  id?: string
+  tenantId: string
+  status?: $Enums.LocationStatus
+  parentLocationId?: string | null
+  code: string
+  name: string
+  type: $Enums.LocationType
+  isOperational?: boolean
+  stateId?: string | null
+  cityId?: string | null
+  addressLine1?: string | null
+  addressLine2?: string | null
+  postalCode?: string | null
+  timezone?: string
+  latitude?: number | null
+  longitude?: number | null
+  memberCreatedById: string
+  phone?: string | null
+  email?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  deletedAt?: Date | string | null
+}
+
+export type LocationUpdateWithoutCountryInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumLocationStatusFieldUpdateOperationsInput | $Enums.LocationStatus
+  code?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  type?: Prisma.EnumLocationTypeFieldUpdateOperationsInput | $Enums.LocationType
+  isOperational?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  addressLine1?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  addressLine2?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  postalCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  timezone?: Prisma.StringFieldUpdateOperationsInput | string
+  latitude?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  longitude?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  tenant?: Prisma.TenantUpdateOneRequiredWithoutLocationsNestedInput
+  parentLocation?: Prisma.LocationUpdateOneWithoutChildLocationsNestedInput
+  childLocations?: Prisma.LocationUpdateManyWithoutParentLocationNestedInput
+  patients?: Prisma.PatientUpdateManyWithoutPrimaryLocationNestedInput
+  queueSequence?: Prisma.QueueSequenceUpdateManyWithoutLocationNestedInput
+  state?: Prisma.StateUpdateOneWithoutLocationsNestedInput
+  city?: Prisma.CityUpdateOneWithoutLocationsNestedInput
+  memberCreatedBy?: Prisma.MembershipUpdateOneRequiredWithoutCreatedLocationNestedInput
+  membershipRoles?: Prisma.MembershipRoleUpdateManyWithoutLocationNestedInput
+  membershipInviteRoles?: Prisma.MembershipInviteRoleUpdateManyWithoutLocationNestedInput
+  sessions?: Prisma.SessionUpdateManyWithoutLocationNestedInput
+  departments?: Prisma.DepartmentUpdateManyWithoutLocationNestedInput
+  staffProfiles?: Prisma.StaffProfileUpdateManyWithoutLocationNestedInput
+  staffAssignments?: Prisma.StaffAssignmentUpdateManyWithoutLocationNestedInput
+  wards?: Prisma.WardUpdateManyWithoutLocationNestedInput
+  primaryUsers?: Prisma.UserUpdateManyWithoutPrimaryLocationNestedInput
+  primaryMemberships?: Prisma.MembershipUpdateManyWithoutPrimaryLocationNestedInput
+  primaryInvites?: Prisma.MembershipInviteUpdateManyWithoutPrimaryLocationNestedInput
+  appointments?: Prisma.AppointmentUpdateManyWithoutLocationNestedInput
+  encounters?: Prisma.EncounterUpdateManyWithoutLocationNestedInput
+  labOrders?: Prisma.LabOrderUpdateManyWithoutLocationNestedInput
+  radiologyOrders?: Prisma.RadiologyOrderUpdateManyWithoutLocationNestedInput
+  dispenseRecords?: Prisma.DispenseRecordUpdateManyWithoutLocationNestedInput
+  invoices?: Prisma.InvoiceUpdateManyWithoutLocationNestedInput
+  payments?: Prisma.PaymentUpdateManyWithoutLocationNestedInput
+  inventoryItems?: Prisma.InventoryItemUpdateManyWithoutLocationNestedInput
+  stockMovements?: Prisma.StockMovementUpdateManyWithoutLocationNestedInput
+  locationImages?: Prisma.LocationImageUpdateManyWithoutLocationNestedInput
+}
+
+export type LocationUncheckedUpdateWithoutCountryInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  tenantId?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumLocationStatusFieldUpdateOperationsInput | $Enums.LocationStatus
+  parentLocationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  code?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  type?: Prisma.EnumLocationTypeFieldUpdateOperationsInput | $Enums.LocationType
+  isOperational?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  stateId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  cityId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  addressLine1?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  addressLine2?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  postalCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  timezone?: Prisma.StringFieldUpdateOperationsInput | string
+  latitude?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  longitude?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  memberCreatedById?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  childLocations?: Prisma.LocationUncheckedUpdateManyWithoutParentLocationNestedInput
+  patients?: Prisma.PatientUncheckedUpdateManyWithoutPrimaryLocationNestedInput
+  queueSequence?: Prisma.QueueSequenceUncheckedUpdateManyWithoutLocationNestedInput
+  membershipRoles?: Prisma.MembershipRoleUncheckedUpdateManyWithoutLocationNestedInput
+  membershipInviteRoles?: Prisma.MembershipInviteRoleUncheckedUpdateManyWithoutLocationNestedInput
+  sessions?: Prisma.SessionUncheckedUpdateManyWithoutLocationNestedInput
+  departments?: Prisma.DepartmentUncheckedUpdateManyWithoutLocationNestedInput
+  staffProfiles?: Prisma.StaffProfileUncheckedUpdateManyWithoutLocationNestedInput
+  staffAssignments?: Prisma.StaffAssignmentUncheckedUpdateManyWithoutLocationNestedInput
+  wards?: Prisma.WardUncheckedUpdateManyWithoutLocationNestedInput
+  primaryUsers?: Prisma.UserUncheckedUpdateManyWithoutPrimaryLocationNestedInput
+  primaryMemberships?: Prisma.MembershipUncheckedUpdateManyWithoutPrimaryLocationNestedInput
+  primaryInvites?: Prisma.MembershipInviteUncheckedUpdateManyWithoutPrimaryLocationNestedInput
+  appointments?: Prisma.AppointmentUncheckedUpdateManyWithoutLocationNestedInput
+  encounters?: Prisma.EncounterUncheckedUpdateManyWithoutLocationNestedInput
+  labOrders?: Prisma.LabOrderUncheckedUpdateManyWithoutLocationNestedInput
+  radiologyOrders?: Prisma.RadiologyOrderUncheckedUpdateManyWithoutLocationNestedInput
+  dispenseRecords?: Prisma.DispenseRecordUncheckedUpdateManyWithoutLocationNestedInput
+  invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutLocationNestedInput
+  payments?: Prisma.PaymentUncheckedUpdateManyWithoutLocationNestedInput
+  inventoryItems?: Prisma.InventoryItemUncheckedUpdateManyWithoutLocationNestedInput
+  stockMovements?: Prisma.StockMovementUncheckedUpdateManyWithoutLocationNestedInput
+  locationImages?: Prisma.LocationImageUncheckedUpdateManyWithoutLocationNestedInput
+}
+
+export type LocationUncheckedUpdateManyWithoutCountryInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  tenantId?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumLocationStatusFieldUpdateOperationsInput | $Enums.LocationStatus
+  parentLocationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  code?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  type?: Prisma.EnumLocationTypeFieldUpdateOperationsInput | $Enums.LocationType
+  isOperational?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  stateId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  cityId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  addressLine1?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  addressLine2?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  postalCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  timezone?: Prisma.StringFieldUpdateOperationsInput | string
+  latitude?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  longitude?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  memberCreatedById?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+}
+
+export type LocationCreateManyStateInput = {
+  id?: string
+  tenantId: string
+  status?: $Enums.LocationStatus
+  parentLocationId?: string | null
+  code: string
+  name: string
+  type: $Enums.LocationType
+  isOperational?: boolean
+  countryId: string
+  cityId?: string | null
+  addressLine1?: string | null
+  addressLine2?: string | null
+  postalCode?: string | null
+  timezone?: string
+  latitude?: number | null
+  longitude?: number | null
+  memberCreatedById: string
+  phone?: string | null
+  email?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  deletedAt?: Date | string | null
+}
+
+export type LocationUpdateWithoutStateInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumLocationStatusFieldUpdateOperationsInput | $Enums.LocationStatus
+  code?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  type?: Prisma.EnumLocationTypeFieldUpdateOperationsInput | $Enums.LocationType
+  isOperational?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  addressLine1?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  addressLine2?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  postalCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  timezone?: Prisma.StringFieldUpdateOperationsInput | string
+  latitude?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  longitude?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  tenant?: Prisma.TenantUpdateOneRequiredWithoutLocationsNestedInput
+  parentLocation?: Prisma.LocationUpdateOneWithoutChildLocationsNestedInput
+  childLocations?: Prisma.LocationUpdateManyWithoutParentLocationNestedInput
+  patients?: Prisma.PatientUpdateManyWithoutPrimaryLocationNestedInput
+  queueSequence?: Prisma.QueueSequenceUpdateManyWithoutLocationNestedInput
+  country?: Prisma.CountryUpdateOneRequiredWithoutLocationsNestedInput
+  city?: Prisma.CityUpdateOneWithoutLocationsNestedInput
+  memberCreatedBy?: Prisma.MembershipUpdateOneRequiredWithoutCreatedLocationNestedInput
+  membershipRoles?: Prisma.MembershipRoleUpdateManyWithoutLocationNestedInput
+  membershipInviteRoles?: Prisma.MembershipInviteRoleUpdateManyWithoutLocationNestedInput
+  sessions?: Prisma.SessionUpdateManyWithoutLocationNestedInput
+  departments?: Prisma.DepartmentUpdateManyWithoutLocationNestedInput
+  staffProfiles?: Prisma.StaffProfileUpdateManyWithoutLocationNestedInput
+  staffAssignments?: Prisma.StaffAssignmentUpdateManyWithoutLocationNestedInput
+  wards?: Prisma.WardUpdateManyWithoutLocationNestedInput
+  primaryUsers?: Prisma.UserUpdateManyWithoutPrimaryLocationNestedInput
+  primaryMemberships?: Prisma.MembershipUpdateManyWithoutPrimaryLocationNestedInput
+  primaryInvites?: Prisma.MembershipInviteUpdateManyWithoutPrimaryLocationNestedInput
+  appointments?: Prisma.AppointmentUpdateManyWithoutLocationNestedInput
+  encounters?: Prisma.EncounterUpdateManyWithoutLocationNestedInput
+  labOrders?: Prisma.LabOrderUpdateManyWithoutLocationNestedInput
+  radiologyOrders?: Prisma.RadiologyOrderUpdateManyWithoutLocationNestedInput
+  dispenseRecords?: Prisma.DispenseRecordUpdateManyWithoutLocationNestedInput
+  invoices?: Prisma.InvoiceUpdateManyWithoutLocationNestedInput
+  payments?: Prisma.PaymentUpdateManyWithoutLocationNestedInput
+  inventoryItems?: Prisma.InventoryItemUpdateManyWithoutLocationNestedInput
+  stockMovements?: Prisma.StockMovementUpdateManyWithoutLocationNestedInput
+  locationImages?: Prisma.LocationImageUpdateManyWithoutLocationNestedInput
+}
+
+export type LocationUncheckedUpdateWithoutStateInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  tenantId?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumLocationStatusFieldUpdateOperationsInput | $Enums.LocationStatus
+  parentLocationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  code?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  type?: Prisma.EnumLocationTypeFieldUpdateOperationsInput | $Enums.LocationType
+  isOperational?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  countryId?: Prisma.StringFieldUpdateOperationsInput | string
+  cityId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  addressLine1?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  addressLine2?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  postalCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  timezone?: Prisma.StringFieldUpdateOperationsInput | string
+  latitude?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  longitude?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  memberCreatedById?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  childLocations?: Prisma.LocationUncheckedUpdateManyWithoutParentLocationNestedInput
+  patients?: Prisma.PatientUncheckedUpdateManyWithoutPrimaryLocationNestedInput
+  queueSequence?: Prisma.QueueSequenceUncheckedUpdateManyWithoutLocationNestedInput
+  membershipRoles?: Prisma.MembershipRoleUncheckedUpdateManyWithoutLocationNestedInput
+  membershipInviteRoles?: Prisma.MembershipInviteRoleUncheckedUpdateManyWithoutLocationNestedInput
+  sessions?: Prisma.SessionUncheckedUpdateManyWithoutLocationNestedInput
+  departments?: Prisma.DepartmentUncheckedUpdateManyWithoutLocationNestedInput
+  staffProfiles?: Prisma.StaffProfileUncheckedUpdateManyWithoutLocationNestedInput
+  staffAssignments?: Prisma.StaffAssignmentUncheckedUpdateManyWithoutLocationNestedInput
+  wards?: Prisma.WardUncheckedUpdateManyWithoutLocationNestedInput
+  primaryUsers?: Prisma.UserUncheckedUpdateManyWithoutPrimaryLocationNestedInput
+  primaryMemberships?: Prisma.MembershipUncheckedUpdateManyWithoutPrimaryLocationNestedInput
+  primaryInvites?: Prisma.MembershipInviteUncheckedUpdateManyWithoutPrimaryLocationNestedInput
+  appointments?: Prisma.AppointmentUncheckedUpdateManyWithoutLocationNestedInput
+  encounters?: Prisma.EncounterUncheckedUpdateManyWithoutLocationNestedInput
+  labOrders?: Prisma.LabOrderUncheckedUpdateManyWithoutLocationNestedInput
+  radiologyOrders?: Prisma.RadiologyOrderUncheckedUpdateManyWithoutLocationNestedInput
+  dispenseRecords?: Prisma.DispenseRecordUncheckedUpdateManyWithoutLocationNestedInput
+  invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutLocationNestedInput
+  payments?: Prisma.PaymentUncheckedUpdateManyWithoutLocationNestedInput
+  inventoryItems?: Prisma.InventoryItemUncheckedUpdateManyWithoutLocationNestedInput
+  stockMovements?: Prisma.StockMovementUncheckedUpdateManyWithoutLocationNestedInput
+  locationImages?: Prisma.LocationImageUncheckedUpdateManyWithoutLocationNestedInput
+}
+
+export type LocationUncheckedUpdateManyWithoutStateInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  tenantId?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumLocationStatusFieldUpdateOperationsInput | $Enums.LocationStatus
+  parentLocationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  code?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  type?: Prisma.EnumLocationTypeFieldUpdateOperationsInput | $Enums.LocationType
+  isOperational?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  countryId?: Prisma.StringFieldUpdateOperationsInput | string
+  cityId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  addressLine1?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  addressLine2?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  postalCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  timezone?: Prisma.StringFieldUpdateOperationsInput | string
+  latitude?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  longitude?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  memberCreatedById?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+}
+
+export type LocationCreateManyCityInput = {
+  id?: string
+  tenantId: string
+  status?: $Enums.LocationStatus
+  parentLocationId?: string | null
+  code: string
+  name: string
+  type: $Enums.LocationType
+  isOperational?: boolean
+  countryId: string
+  stateId?: string | null
+  addressLine1?: string | null
+  addressLine2?: string | null
+  postalCode?: string | null
+  timezone?: string
+  latitude?: number | null
+  longitude?: number | null
+  memberCreatedById: string
+  phone?: string | null
+  email?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  deletedAt?: Date | string | null
+}
+
+export type LocationUpdateWithoutCityInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumLocationStatusFieldUpdateOperationsInput | $Enums.LocationStatus
+  code?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  type?: Prisma.EnumLocationTypeFieldUpdateOperationsInput | $Enums.LocationType
+  isOperational?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  addressLine1?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  addressLine2?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  postalCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  timezone?: Prisma.StringFieldUpdateOperationsInput | string
+  latitude?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  longitude?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  tenant?: Prisma.TenantUpdateOneRequiredWithoutLocationsNestedInput
+  parentLocation?: Prisma.LocationUpdateOneWithoutChildLocationsNestedInput
+  childLocations?: Prisma.LocationUpdateManyWithoutParentLocationNestedInput
+  patients?: Prisma.PatientUpdateManyWithoutPrimaryLocationNestedInput
+  queueSequence?: Prisma.QueueSequenceUpdateManyWithoutLocationNestedInput
+  country?: Prisma.CountryUpdateOneRequiredWithoutLocationsNestedInput
+  state?: Prisma.StateUpdateOneWithoutLocationsNestedInput
+  memberCreatedBy?: Prisma.MembershipUpdateOneRequiredWithoutCreatedLocationNestedInput
+  membershipRoles?: Prisma.MembershipRoleUpdateManyWithoutLocationNestedInput
+  membershipInviteRoles?: Prisma.MembershipInviteRoleUpdateManyWithoutLocationNestedInput
+  sessions?: Prisma.SessionUpdateManyWithoutLocationNestedInput
+  departments?: Prisma.DepartmentUpdateManyWithoutLocationNestedInput
+  staffProfiles?: Prisma.StaffProfileUpdateManyWithoutLocationNestedInput
+  staffAssignments?: Prisma.StaffAssignmentUpdateManyWithoutLocationNestedInput
+  wards?: Prisma.WardUpdateManyWithoutLocationNestedInput
+  primaryUsers?: Prisma.UserUpdateManyWithoutPrimaryLocationNestedInput
+  primaryMemberships?: Prisma.MembershipUpdateManyWithoutPrimaryLocationNestedInput
+  primaryInvites?: Prisma.MembershipInviteUpdateManyWithoutPrimaryLocationNestedInput
+  appointments?: Prisma.AppointmentUpdateManyWithoutLocationNestedInput
+  encounters?: Prisma.EncounterUpdateManyWithoutLocationNestedInput
+  labOrders?: Prisma.LabOrderUpdateManyWithoutLocationNestedInput
+  radiologyOrders?: Prisma.RadiologyOrderUpdateManyWithoutLocationNestedInput
+  dispenseRecords?: Prisma.DispenseRecordUpdateManyWithoutLocationNestedInput
+  invoices?: Prisma.InvoiceUpdateManyWithoutLocationNestedInput
+  payments?: Prisma.PaymentUpdateManyWithoutLocationNestedInput
+  inventoryItems?: Prisma.InventoryItemUpdateManyWithoutLocationNestedInput
+  stockMovements?: Prisma.StockMovementUpdateManyWithoutLocationNestedInput
+  locationImages?: Prisma.LocationImageUpdateManyWithoutLocationNestedInput
+}
+
+export type LocationUncheckedUpdateWithoutCityInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  tenantId?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumLocationStatusFieldUpdateOperationsInput | $Enums.LocationStatus
+  parentLocationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  code?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  type?: Prisma.EnumLocationTypeFieldUpdateOperationsInput | $Enums.LocationType
+  isOperational?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  countryId?: Prisma.StringFieldUpdateOperationsInput | string
+  stateId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  addressLine1?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  addressLine2?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  postalCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  timezone?: Prisma.StringFieldUpdateOperationsInput | string
+  latitude?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  longitude?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  memberCreatedById?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  childLocations?: Prisma.LocationUncheckedUpdateManyWithoutParentLocationNestedInput
+  patients?: Prisma.PatientUncheckedUpdateManyWithoutPrimaryLocationNestedInput
+  queueSequence?: Prisma.QueueSequenceUncheckedUpdateManyWithoutLocationNestedInput
+  membershipRoles?: Prisma.MembershipRoleUncheckedUpdateManyWithoutLocationNestedInput
+  membershipInviteRoles?: Prisma.MembershipInviteRoleUncheckedUpdateManyWithoutLocationNestedInput
+  sessions?: Prisma.SessionUncheckedUpdateManyWithoutLocationNestedInput
+  departments?: Prisma.DepartmentUncheckedUpdateManyWithoutLocationNestedInput
+  staffProfiles?: Prisma.StaffProfileUncheckedUpdateManyWithoutLocationNestedInput
+  staffAssignments?: Prisma.StaffAssignmentUncheckedUpdateManyWithoutLocationNestedInput
+  wards?: Prisma.WardUncheckedUpdateManyWithoutLocationNestedInput
+  primaryUsers?: Prisma.UserUncheckedUpdateManyWithoutPrimaryLocationNestedInput
+  primaryMemberships?: Prisma.MembershipUncheckedUpdateManyWithoutPrimaryLocationNestedInput
+  primaryInvites?: Prisma.MembershipInviteUncheckedUpdateManyWithoutPrimaryLocationNestedInput
+  appointments?: Prisma.AppointmentUncheckedUpdateManyWithoutLocationNestedInput
+  encounters?: Prisma.EncounterUncheckedUpdateManyWithoutLocationNestedInput
+  labOrders?: Prisma.LabOrderUncheckedUpdateManyWithoutLocationNestedInput
+  radiologyOrders?: Prisma.RadiologyOrderUncheckedUpdateManyWithoutLocationNestedInput
+  dispenseRecords?: Prisma.DispenseRecordUncheckedUpdateManyWithoutLocationNestedInput
+  invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutLocationNestedInput
+  payments?: Prisma.PaymentUncheckedUpdateManyWithoutLocationNestedInput
+  inventoryItems?: Prisma.InventoryItemUncheckedUpdateManyWithoutLocationNestedInput
+  stockMovements?: Prisma.StockMovementUncheckedUpdateManyWithoutLocationNestedInput
+  locationImages?: Prisma.LocationImageUncheckedUpdateManyWithoutLocationNestedInput
+}
+
+export type LocationUncheckedUpdateManyWithoutCityInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  tenantId?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumLocationStatusFieldUpdateOperationsInput | $Enums.LocationStatus
+  parentLocationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  code?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  type?: Prisma.EnumLocationTypeFieldUpdateOperationsInput | $Enums.LocationType
+  isOperational?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  countryId?: Prisma.StringFieldUpdateOperationsInput | string
+  stateId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   addressLine1?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   addressLine2?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   postalCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -6595,9 +7858,9 @@ export type LocationCreateManyTenantInput = {
   name: string
   type: $Enums.LocationType
   isOperational?: boolean
-  country: string
-  stateProvince?: string | null
-  city?: string | null
+  countryId: string
+  stateId?: string | null
+  cityId?: string | null
   addressLine1?: string | null
   addressLine2?: string | null
   postalCode?: string | null
@@ -6619,9 +7882,6 @@ export type LocationUpdateWithoutTenantInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   type?: Prisma.EnumLocationTypeFieldUpdateOperationsInput | $Enums.LocationType
   isOperational?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  country?: Prisma.StringFieldUpdateOperationsInput | string
-  stateProvince?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   addressLine1?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   addressLine2?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   postalCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -6637,6 +7897,9 @@ export type LocationUpdateWithoutTenantInput = {
   childLocations?: Prisma.LocationUpdateManyWithoutParentLocationNestedInput
   patients?: Prisma.PatientUpdateManyWithoutPrimaryLocationNestedInput
   queueSequence?: Prisma.QueueSequenceUpdateManyWithoutLocationNestedInput
+  country?: Prisma.CountryUpdateOneRequiredWithoutLocationsNestedInput
+  state?: Prisma.StateUpdateOneWithoutLocationsNestedInput
+  city?: Prisma.CityUpdateOneWithoutLocationsNestedInput
   memberCreatedBy?: Prisma.MembershipUpdateOneRequiredWithoutCreatedLocationNestedInput
   membershipRoles?: Prisma.MembershipRoleUpdateManyWithoutLocationNestedInput
   membershipInviteRoles?: Prisma.MembershipInviteRoleUpdateManyWithoutLocationNestedInput
@@ -6657,6 +7920,7 @@ export type LocationUpdateWithoutTenantInput = {
   payments?: Prisma.PaymentUpdateManyWithoutLocationNestedInput
   inventoryItems?: Prisma.InventoryItemUpdateManyWithoutLocationNestedInput
   stockMovements?: Prisma.StockMovementUpdateManyWithoutLocationNestedInput
+  locationImages?: Prisma.LocationImageUpdateManyWithoutLocationNestedInput
 }
 
 export type LocationUncheckedUpdateWithoutTenantInput = {
@@ -6667,9 +7931,9 @@ export type LocationUncheckedUpdateWithoutTenantInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   type?: Prisma.EnumLocationTypeFieldUpdateOperationsInput | $Enums.LocationType
   isOperational?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  country?: Prisma.StringFieldUpdateOperationsInput | string
-  stateProvince?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  countryId?: Prisma.StringFieldUpdateOperationsInput | string
+  stateId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  cityId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   addressLine1?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   addressLine2?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   postalCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -6704,6 +7968,7 @@ export type LocationUncheckedUpdateWithoutTenantInput = {
   payments?: Prisma.PaymentUncheckedUpdateManyWithoutLocationNestedInput
   inventoryItems?: Prisma.InventoryItemUncheckedUpdateManyWithoutLocationNestedInput
   stockMovements?: Prisma.StockMovementUncheckedUpdateManyWithoutLocationNestedInput
+  locationImages?: Prisma.LocationImageUncheckedUpdateManyWithoutLocationNestedInput
 }
 
 export type LocationUncheckedUpdateManyWithoutTenantInput = {
@@ -6714,9 +7979,9 @@ export type LocationUncheckedUpdateManyWithoutTenantInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   type?: Prisma.EnumLocationTypeFieldUpdateOperationsInput | $Enums.LocationType
   isOperational?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  country?: Prisma.StringFieldUpdateOperationsInput | string
-  stateProvince?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  countryId?: Prisma.StringFieldUpdateOperationsInput | string
+  stateId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  cityId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   addressLine1?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   addressLine2?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   postalCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -6759,6 +8024,7 @@ export type LocationCountOutputType = {
   payments: number
   inventoryItems: number
   stockMovements: number
+  locationImages: number
 }
 
 export type LocationCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -6784,6 +8050,7 @@ export type LocationCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensio
   payments?: boolean | LocationCountOutputTypeCountPaymentsArgs
   inventoryItems?: boolean | LocationCountOutputTypeCountInventoryItemsArgs
   stockMovements?: boolean | LocationCountOutputTypeCountStockMovementsArgs
+  locationImages?: boolean | LocationCountOutputTypeCountLocationImagesArgs
 }
 
 /**
@@ -6950,6 +8217,13 @@ export type LocationCountOutputTypeCountStockMovementsArgs<ExtArgs extends runti
   where?: Prisma.StockMovementWhereInput
 }
 
+/**
+ * LocationCountOutputType without action
+ */
+export type LocationCountOutputTypeCountLocationImagesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.LocationImageWhereInput
+}
+
 
 export type LocationSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -6960,9 +8234,9 @@ export type LocationSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs
   name?: boolean
   type?: boolean
   isOperational?: boolean
-  country?: boolean
-  stateProvince?: boolean
-  city?: boolean
+  countryId?: boolean
+  stateId?: boolean
+  cityId?: boolean
   addressLine1?: boolean
   addressLine2?: boolean
   postalCode?: boolean
@@ -6980,6 +8254,9 @@ export type LocationSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs
   childLocations?: boolean | Prisma.Location$childLocationsArgs<ExtArgs>
   patients?: boolean | Prisma.Location$patientsArgs<ExtArgs>
   queueSequence?: boolean | Prisma.Location$queueSequenceArgs<ExtArgs>
+  country?: boolean | Prisma.CountryDefaultArgs<ExtArgs>
+  state?: boolean | Prisma.Location$stateArgs<ExtArgs>
+  city?: boolean | Prisma.Location$cityArgs<ExtArgs>
   memberCreatedBy?: boolean | Prisma.MembershipDefaultArgs<ExtArgs>
   membershipRoles?: boolean | Prisma.Location$membershipRolesArgs<ExtArgs>
   membershipInviteRoles?: boolean | Prisma.Location$membershipInviteRolesArgs<ExtArgs>
@@ -7000,6 +8277,7 @@ export type LocationSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs
   payments?: boolean | Prisma.Location$paymentsArgs<ExtArgs>
   inventoryItems?: boolean | Prisma.Location$inventoryItemsArgs<ExtArgs>
   stockMovements?: boolean | Prisma.Location$stockMovementsArgs<ExtArgs>
+  locationImages?: boolean | Prisma.Location$locationImagesArgs<ExtArgs>
   _count?: boolean | Prisma.LocationCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["location"]>
 
@@ -7014,9 +8292,9 @@ export type LocationSelectScalar = {
   name?: boolean
   type?: boolean
   isOperational?: boolean
-  country?: boolean
-  stateProvince?: boolean
-  city?: boolean
+  countryId?: boolean
+  stateId?: boolean
+  cityId?: boolean
   addressLine1?: boolean
   addressLine2?: boolean
   postalCode?: boolean
@@ -7031,13 +8309,16 @@ export type LocationSelectScalar = {
   deletedAt?: boolean
 }
 
-export type LocationOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "tenantId" | "status" | "parentLocationId" | "code" | "name" | "type" | "isOperational" | "country" | "stateProvince" | "city" | "addressLine1" | "addressLine2" | "postalCode" | "timezone" | "latitude" | "longitude" | "memberCreatedById" | "phone" | "email" | "createdAt" | "updatedAt" | "deletedAt", ExtArgs["result"]["location"]>
+export type LocationOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "tenantId" | "status" | "parentLocationId" | "code" | "name" | "type" | "isOperational" | "countryId" | "stateId" | "cityId" | "addressLine1" | "addressLine2" | "postalCode" | "timezone" | "latitude" | "longitude" | "memberCreatedById" | "phone" | "email" | "createdAt" | "updatedAt" | "deletedAt", ExtArgs["result"]["location"]>
 export type LocationInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   tenant?: boolean | Prisma.TenantDefaultArgs<ExtArgs>
   parentLocation?: boolean | Prisma.Location$parentLocationArgs<ExtArgs>
   childLocations?: boolean | Prisma.Location$childLocationsArgs<ExtArgs>
   patients?: boolean | Prisma.Location$patientsArgs<ExtArgs>
   queueSequence?: boolean | Prisma.Location$queueSequenceArgs<ExtArgs>
+  country?: boolean | Prisma.CountryDefaultArgs<ExtArgs>
+  state?: boolean | Prisma.Location$stateArgs<ExtArgs>
+  city?: boolean | Prisma.Location$cityArgs<ExtArgs>
   memberCreatedBy?: boolean | Prisma.MembershipDefaultArgs<ExtArgs>
   membershipRoles?: boolean | Prisma.Location$membershipRolesArgs<ExtArgs>
   membershipInviteRoles?: boolean | Prisma.Location$membershipInviteRolesArgs<ExtArgs>
@@ -7058,6 +8339,7 @@ export type LocationInclude<ExtArgs extends runtime.Types.Extensions.InternalArg
   payments?: boolean | Prisma.Location$paymentsArgs<ExtArgs>
   inventoryItems?: boolean | Prisma.Location$inventoryItemsArgs<ExtArgs>
   stockMovements?: boolean | Prisma.Location$stockMovementsArgs<ExtArgs>
+  locationImages?: boolean | Prisma.Location$locationImagesArgs<ExtArgs>
   _count?: boolean | Prisma.LocationCountOutputTypeDefaultArgs<ExtArgs>
 }
 
@@ -7069,6 +8351,9 @@ export type $LocationPayload<ExtArgs extends runtime.Types.Extensions.InternalAr
     childLocations: Prisma.$LocationPayload<ExtArgs>[]
     patients: Prisma.$PatientPayload<ExtArgs>[]
     queueSequence: Prisma.$QueueSequencePayload<ExtArgs>[]
+    country: Prisma.$CountryPayload<ExtArgs>
+    state: Prisma.$StatePayload<ExtArgs> | null
+    city: Prisma.$CityPayload<ExtArgs> | null
     memberCreatedBy: Prisma.$MembershipPayload<ExtArgs>
     membershipRoles: Prisma.$MembershipRolePayload<ExtArgs>[]
     membershipInviteRoles: Prisma.$MembershipInviteRolePayload<ExtArgs>[]
@@ -7089,6 +8374,7 @@ export type $LocationPayload<ExtArgs extends runtime.Types.Extensions.InternalAr
     payments: Prisma.$PaymentPayload<ExtArgs>[]
     inventoryItems: Prisma.$InventoryItemPayload<ExtArgs>[]
     stockMovements: Prisma.$StockMovementPayload<ExtArgs>[]
+    locationImages: Prisma.$LocationImagePayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -7099,9 +8385,9 @@ export type $LocationPayload<ExtArgs extends runtime.Types.Extensions.InternalAr
     name: string
     type: $Enums.LocationType
     isOperational: boolean
-    country: string
-    stateProvince: string | null
-    city: string | null
+    countryId: string
+    stateId: string | null
+    cityId: string | null
     addressLine1: string | null
     addressLine2: string | null
     postalCode: string | null
@@ -7459,6 +8745,9 @@ export interface Prisma__LocationClient<T, Null = never, ExtArgs extends runtime
   childLocations<T extends Prisma.Location$childLocationsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Location$childLocationsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$LocationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   patients<T extends Prisma.Location$patientsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Location$patientsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PatientPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   queueSequence<T extends Prisma.Location$queueSequenceArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Location$queueSequenceArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$QueueSequencePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  country<T extends Prisma.CountryDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.CountryDefaultArgs<ExtArgs>>): Prisma.Prisma__CountryClient<runtime.Types.Result.GetResult<Prisma.$CountryPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+  state<T extends Prisma.Location$stateArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Location$stateArgs<ExtArgs>>): Prisma.Prisma__StateClient<runtime.Types.Result.GetResult<Prisma.$StatePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  city<T extends Prisma.Location$cityArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Location$cityArgs<ExtArgs>>): Prisma.Prisma__CityClient<runtime.Types.Result.GetResult<Prisma.$CityPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   memberCreatedBy<T extends Prisma.MembershipDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.MembershipDefaultArgs<ExtArgs>>): Prisma.Prisma__MembershipClient<runtime.Types.Result.GetResult<Prisma.$MembershipPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   membershipRoles<T extends Prisma.Location$membershipRolesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Location$membershipRolesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$MembershipRolePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   membershipInviteRoles<T extends Prisma.Location$membershipInviteRolesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Location$membershipInviteRolesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$MembershipInviteRolePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
@@ -7479,6 +8768,7 @@ export interface Prisma__LocationClient<T, Null = never, ExtArgs extends runtime
   payments<T extends Prisma.Location$paymentsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Location$paymentsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PaymentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   inventoryItems<T extends Prisma.Location$inventoryItemsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Location$inventoryItemsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$InventoryItemPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   stockMovements<T extends Prisma.Location$stockMovementsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Location$stockMovementsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$StockMovementPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  locationImages<T extends Prisma.Location$locationImagesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Location$locationImagesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$LocationImagePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -7516,9 +8806,9 @@ export interface LocationFieldRefs {
   readonly name: Prisma.FieldRef<"Location", 'String'>
   readonly type: Prisma.FieldRef<"Location", 'LocationType'>
   readonly isOperational: Prisma.FieldRef<"Location", 'Boolean'>
-  readonly country: Prisma.FieldRef<"Location", 'String'>
-  readonly stateProvince: Prisma.FieldRef<"Location", 'String'>
-  readonly city: Prisma.FieldRef<"Location", 'String'>
+  readonly countryId: Prisma.FieldRef<"Location", 'String'>
+  readonly stateId: Prisma.FieldRef<"Location", 'String'>
+  readonly cityId: Prisma.FieldRef<"Location", 'String'>
   readonly addressLine1: Prisma.FieldRef<"Location", 'String'>
   readonly addressLine2: Prisma.FieldRef<"Location", 'String'>
   readonly postalCode: Prisma.FieldRef<"Location", 'String'>
@@ -7967,6 +9257,44 @@ export type Location$queueSequenceArgs<ExtArgs extends runtime.Types.Extensions.
   take?: number
   skip?: number
   distinct?: Prisma.QueueSequenceScalarFieldEnum | Prisma.QueueSequenceScalarFieldEnum[]
+}
+
+/**
+ * Location.state
+ */
+export type Location$stateArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the State
+   */
+  select?: Prisma.StateSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the State
+   */
+  omit?: Prisma.StateOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.StateInclude<ExtArgs> | null
+  where?: Prisma.StateWhereInput
+}
+
+/**
+ * Location.city
+ */
+export type Location$cityArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the City
+   */
+  select?: Prisma.CitySelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the City
+   */
+  omit?: Prisma.CityOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.CityInclude<ExtArgs> | null
+  where?: Prisma.CityWhereInput
 }
 
 /**
@@ -8423,6 +9751,30 @@ export type Location$stockMovementsArgs<ExtArgs extends runtime.Types.Extensions
   take?: number
   skip?: number
   distinct?: Prisma.StockMovementScalarFieldEnum | Prisma.StockMovementScalarFieldEnum[]
+}
+
+/**
+ * Location.locationImages
+ */
+export type Location$locationImagesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the LocationImage
+   */
+  select?: Prisma.LocationImageSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the LocationImage
+   */
+  omit?: Prisma.LocationImageOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.LocationImageInclude<ExtArgs> | null
+  where?: Prisma.LocationImageWhereInput
+  orderBy?: Prisma.LocationImageOrderByWithRelationInput | Prisma.LocationImageOrderByWithRelationInput[]
+  cursor?: Prisma.LocationImageWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.LocationImageScalarFieldEnum | Prisma.LocationImageScalarFieldEnum[]
 }
 
 /**

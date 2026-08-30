@@ -24,14 +24,14 @@ export const renewalQueue = new Queue<RenewalSweepJobData>(
  * on restart updates the existing schedule rather than duplicating it.
  */
 export async function scheduleRenewalSweep(): Promise<void> {
-  // await renewalQueue.upsertJobScheduler(
-  //   "renewal-sweep-daily",
-  //   { pattern: "0 1 * * *" }, // daily at 1am — offset from the downgrade sweep's midnight run to avoid both hammering the DB at the same instant
-  //   {
-  //     name: "sweep",
-  //     data: { triggeredAt: new Date().toISOString() },
-  //   },
-  // );
+  await renewalQueue.upsertJobScheduler(
+    "renewal-sweep-daily",
+    { pattern: "0 1 * * *" }, // daily at 1am — offset from the downgrade sweep's midnight run to avoid both hammering the DB at the same instant
+    {
+      name: "sweep",
+      data: { triggeredAt: new Date().toISOString() },
+    },
+  );
 }
 /**
 

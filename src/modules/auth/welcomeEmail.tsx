@@ -6,6 +6,7 @@ import { TenantRepository } from "../tenant/domain/tenant.repository";
 import WelcomeEmail from "../../notification/emails/WelcomeEmail";
 import { currentTenantId } from "../../shared/kernel/tenantContext";
 import React from "react";
+import { sendMail, verifyMailerConnection } from "../../shared/kernel/mailer";
 const resend = new Resend(configs.RESEND_API_KEY);
 
 const WELCOME_SUBJECT = "Welcome aboard!";
@@ -44,8 +45,7 @@ async function createWelcomeEmail(
     return;
   }
 
-  const { error } = await resend.emails.send({
-    from: configs.FROM,
+  const { error, messageId } = await sendMail({
     to: email,
     subject: WELCOME_SUBJECT,
     react: (
@@ -59,6 +59,7 @@ async function createWelcomeEmail(
       />
     ),
   });
+  console.log("messageId");
 
   if (error) {
     console.error(`[welcome-email] failed to send for user ${userId}`, error);

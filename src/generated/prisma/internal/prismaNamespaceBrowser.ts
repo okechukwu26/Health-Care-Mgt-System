@@ -73,12 +73,15 @@ export const ModelName = {
   InvoiceItem: 'InvoiceItem',
   Payment: 'Payment',
   InventoryItem: 'InventoryItem',
+  StockImage: 'StockImage',
   StockMovement: 'StockMovement',
   LabOrder: 'LabOrder',
   LabOrderItem: 'LabOrderItem',
   LabTestCatalog: 'LabTestCatalog',
   Department: 'Department',
+  DepartmentImage: 'DepartmentImage',
   Location: 'Location',
+  LocationImage: 'LocationImage',
   Room: 'Room',
   Bed: 'Bed',
   StaffProfile: 'StaffProfile',
@@ -88,12 +91,17 @@ export const ModelName = {
   EmergencyContact: 'EmergencyContact',
   InsurancePolicy: 'InsurancePolicy',
   Patient: 'Patient',
+  PatientAccount: 'PatientAccount',
+  PatientSession: 'PatientSession',
   DispenseRecord: 'DispenseRecord',
   DispenseItem: 'DispenseItem',
   Medication: 'Medication',
   RadiologyOrder: 'RadiologyOrder',
   RadiologyOrderItem: 'RadiologyOrderItem',
   RadiologyTestCatalog: 'RadiologyTestCatalog',
+  Country: 'Country',
+  State: 'State',
+  City: 'City',
   AuditLog: 'AuditLog',
   Notification: 'Notification',
   FileAttachment: 'FileAttachment',
@@ -260,6 +268,7 @@ export const UserScalarFieldEnum = {
   status: 'status',
   lastLoginAt: 'lastLoginAt',
   primaryLocationId: 'primaryLocationId',
+  profileUrl: 'profileUrl',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt',
   deletedAt: 'deletedAt'
@@ -538,6 +547,23 @@ export const InventoryItemScalarFieldEnum = {
 export type InventoryItemScalarFieldEnum = (typeof InventoryItemScalarFieldEnum)[keyof typeof InventoryItemScalarFieldEnum]
 
 
+export const StockImageScalarFieldEnum = {
+  id: 'id',
+  inventoryId: 'inventoryId',
+  url: 'url',
+  fileName: 'fileName',
+  mimeType: 'mimeType',
+  size: 'size',
+  sortOrder: 'sortOrder',
+  isPrimary: 'isPrimary',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+  deletedAt: 'deletedAt'
+} as const
+
+export type StockImageScalarFieldEnum = (typeof StockImageScalarFieldEnum)[keyof typeof StockImageScalarFieldEnum]
+
+
 export const StockMovementScalarFieldEnum = {
   id: 'id',
   tenantId: 'tenantId',
@@ -616,12 +642,30 @@ export const DepartmentScalarFieldEnum = {
   name: 'name',
   description: 'description',
   isActive: 'isActive',
+  memberCreatedById: 'memberCreatedById',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt',
   deletedAt: 'deletedAt'
 } as const
 
 export type DepartmentScalarFieldEnum = (typeof DepartmentScalarFieldEnum)[keyof typeof DepartmentScalarFieldEnum]
+
+
+export const DepartmentImageScalarFieldEnum = {
+  id: 'id',
+  departmentId: 'departmentId',
+  url: 'url',
+  fileName: 'fileName',
+  mimeType: 'mimeType',
+  size: 'size',
+  sortOrder: 'sortOrder',
+  isPrimary: 'isPrimary',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+  deletedAt: 'deletedAt'
+} as const
+
+export type DepartmentImageScalarFieldEnum = (typeof DepartmentImageScalarFieldEnum)[keyof typeof DepartmentImageScalarFieldEnum]
 
 
 export const LocationScalarFieldEnum = {
@@ -633,9 +677,9 @@ export const LocationScalarFieldEnum = {
   name: 'name',
   type: 'type',
   isOperational: 'isOperational',
-  country: 'country',
-  stateProvince: 'stateProvince',
-  city: 'city',
+  countryId: 'countryId',
+  stateId: 'stateId',
+  cityId: 'cityId',
   addressLine1: 'addressLine1',
   addressLine2: 'addressLine2',
   postalCode: 'postalCode',
@@ -651,6 +695,23 @@ export const LocationScalarFieldEnum = {
 } as const
 
 export type LocationScalarFieldEnum = (typeof LocationScalarFieldEnum)[keyof typeof LocationScalarFieldEnum]
+
+
+export const LocationImageScalarFieldEnum = {
+  id: 'id',
+  locationId: 'locationId',
+  url: 'url',
+  fileName: 'fileName',
+  mimeType: 'mimeType',
+  size: 'size',
+  sortOrder: 'sortOrder',
+  isPrimary: 'isPrimary',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+  deletedAt: 'deletedAt'
+} as const
+
+export type LocationImageScalarFieldEnum = (typeof LocationImageScalarFieldEnum)[keyof typeof LocationImageScalarFieldEnum]
 
 
 export const RoomScalarFieldEnum = {
@@ -820,6 +881,7 @@ export const PatientScalarFieldEnum = {
   nationality: 'nationality',
   language: 'language',
   religion: 'religion',
+  patientImage: 'patientImage',
   registeredByMembershipId: 'registeredByMembershipId',
   primaryLocationId: 'primaryLocationId',
   createdAt: 'createdAt',
@@ -828,6 +890,43 @@ export const PatientScalarFieldEnum = {
 } as const
 
 export type PatientScalarFieldEnum = (typeof PatientScalarFieldEnum)[keyof typeof PatientScalarFieldEnum]
+
+
+export const PatientAccountScalarFieldEnum = {
+  id: 'id',
+  patientId: 'patientId',
+  tenantId: 'tenantId',
+  hasChangePassword: 'hasChangePassword',
+  email: 'email',
+  passwordHash: 'passwordHash',
+  status: 'status',
+  emailVerifiedAt: 'emailVerifiedAt',
+  lastLoginAt: 'lastLoginAt',
+  failedLoginAttempts: 'failedLoginAttempts',
+  lockedUntil: 'lockedUntil',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+  deletedAt: 'deletedAt'
+} as const
+
+export type PatientAccountScalarFieldEnum = (typeof PatientAccountScalarFieldEnum)[keyof typeof PatientAccountScalarFieldEnum]
+
+
+export const PatientSessionScalarFieldEnum = {
+  id: 'id',
+  jti: 'jti',
+  patientAccountId: 'patientAccountId',
+  currentTokenHash: 'currentTokenHash',
+  userAgent: 'userAgent',
+  ipAddress: 'ipAddress',
+  revokedAt: 'revokedAt',
+  revokedReason: 'revokedReason',
+  createdAt: 'createdAt',
+  lastUsedAt: 'lastUsedAt',
+  expiresAt: 'expiresAt'
+} as const
+
+export type PatientSessionScalarFieldEnum = (typeof PatientSessionScalarFieldEnum)[keyof typeof PatientSessionScalarFieldEnum]
 
 
 export const DispenseRecordScalarFieldEnum = {
@@ -932,6 +1031,40 @@ export const RadiologyTestCatalogScalarFieldEnum = {
 } as const
 
 export type RadiologyTestCatalogScalarFieldEnum = (typeof RadiologyTestCatalogScalarFieldEnum)[keyof typeof RadiologyTestCatalogScalarFieldEnum]
+
+
+export const CountryScalarFieldEnum = {
+  id: 'id',
+  name: 'name',
+  normalizedName: 'normalizedName',
+  isoCode: 'isoCode',
+  createdAt: 'createdAt'
+} as const
+
+export type CountryScalarFieldEnum = (typeof CountryScalarFieldEnum)[keyof typeof CountryScalarFieldEnum]
+
+
+export const StateScalarFieldEnum = {
+  id: 'id',
+  countryId: 'countryId',
+  name: 'name',
+  normalizedName: 'normalizedName',
+  isoCode: 'isoCode',
+  createdAt: 'createdAt'
+} as const
+
+export type StateScalarFieldEnum = (typeof StateScalarFieldEnum)[keyof typeof StateScalarFieldEnum]
+
+
+export const CityScalarFieldEnum = {
+  id: 'id',
+  stateId: 'stateId',
+  name: 'name',
+  normalizedName: 'normalizedName',
+  createdAt: 'createdAt'
+} as const
+
+export type CityScalarFieldEnum = (typeof CityScalarFieldEnum)[keyof typeof CityScalarFieldEnum]
 
 
 export const AuditLogScalarFieldEnum = {
@@ -1311,7 +1444,8 @@ export const UserOrderByRelevanceFieldEnum = {
   email: 'email',
   phone: 'phone',
   passwordHash: 'passwordHash',
-  primaryLocationId: 'primaryLocationId'
+  primaryLocationId: 'primaryLocationId',
+  profileUrl: 'profileUrl'
 } as const
 
 export type UserOrderByRelevanceFieldEnum = (typeof UserOrderByRelevanceFieldEnum)[keyof typeof UserOrderByRelevanceFieldEnum]
@@ -1509,6 +1643,17 @@ export const InventoryItemOrderByRelevanceFieldEnum = {
 export type InventoryItemOrderByRelevanceFieldEnum = (typeof InventoryItemOrderByRelevanceFieldEnum)[keyof typeof InventoryItemOrderByRelevanceFieldEnum]
 
 
+export const StockImageOrderByRelevanceFieldEnum = {
+  id: 'id',
+  inventoryId: 'inventoryId',
+  url: 'url',
+  fileName: 'fileName',
+  mimeType: 'mimeType'
+} as const
+
+export type StockImageOrderByRelevanceFieldEnum = (typeof StockImageOrderByRelevanceFieldEnum)[keyof typeof StockImageOrderByRelevanceFieldEnum]
+
+
 export const StockMovementOrderByRelevanceFieldEnum = {
   id: 'id',
   tenantId: 'tenantId',
@@ -1568,10 +1713,22 @@ export const DepartmentOrderByRelevanceFieldEnum = {
   locationId: 'locationId',
   code: 'code',
   name: 'name',
-  description: 'description'
+  description: 'description',
+  memberCreatedById: 'memberCreatedById'
 } as const
 
 export type DepartmentOrderByRelevanceFieldEnum = (typeof DepartmentOrderByRelevanceFieldEnum)[keyof typeof DepartmentOrderByRelevanceFieldEnum]
+
+
+export const DepartmentImageOrderByRelevanceFieldEnum = {
+  id: 'id',
+  departmentId: 'departmentId',
+  url: 'url',
+  fileName: 'fileName',
+  mimeType: 'mimeType'
+} as const
+
+export type DepartmentImageOrderByRelevanceFieldEnum = (typeof DepartmentImageOrderByRelevanceFieldEnum)[keyof typeof DepartmentImageOrderByRelevanceFieldEnum]
 
 
 export const LocationOrderByRelevanceFieldEnum = {
@@ -1580,9 +1737,9 @@ export const LocationOrderByRelevanceFieldEnum = {
   parentLocationId: 'parentLocationId',
   code: 'code',
   name: 'name',
-  country: 'country',
-  stateProvince: 'stateProvince',
-  city: 'city',
+  countryId: 'countryId',
+  stateId: 'stateId',
+  cityId: 'cityId',
   addressLine1: 'addressLine1',
   addressLine2: 'addressLine2',
   postalCode: 'postalCode',
@@ -1593,6 +1750,17 @@ export const LocationOrderByRelevanceFieldEnum = {
 } as const
 
 export type LocationOrderByRelevanceFieldEnum = (typeof LocationOrderByRelevanceFieldEnum)[keyof typeof LocationOrderByRelevanceFieldEnum]
+
+
+export const LocationImageOrderByRelevanceFieldEnum = {
+  id: 'id',
+  locationId: 'locationId',
+  url: 'url',
+  fileName: 'fileName',
+  mimeType: 'mimeType'
+} as const
+
+export type LocationImageOrderByRelevanceFieldEnum = (typeof LocationImageOrderByRelevanceFieldEnum)[keyof typeof LocationImageOrderByRelevanceFieldEnum]
 
 
 export const RoomOrderByRelevanceFieldEnum = {
@@ -1715,11 +1883,35 @@ export const PatientOrderByRelevanceFieldEnum = {
   nationality: 'nationality',
   language: 'language',
   religion: 'religion',
+  patientImage: 'patientImage',
   registeredByMembershipId: 'registeredByMembershipId',
   primaryLocationId: 'primaryLocationId'
 } as const
 
 export type PatientOrderByRelevanceFieldEnum = (typeof PatientOrderByRelevanceFieldEnum)[keyof typeof PatientOrderByRelevanceFieldEnum]
+
+
+export const PatientAccountOrderByRelevanceFieldEnum = {
+  id: 'id',
+  patientId: 'patientId',
+  tenantId: 'tenantId',
+  email: 'email',
+  passwordHash: 'passwordHash'
+} as const
+
+export type PatientAccountOrderByRelevanceFieldEnum = (typeof PatientAccountOrderByRelevanceFieldEnum)[keyof typeof PatientAccountOrderByRelevanceFieldEnum]
+
+
+export const PatientSessionOrderByRelevanceFieldEnum = {
+  id: 'id',
+  jti: 'jti',
+  patientAccountId: 'patientAccountId',
+  currentTokenHash: 'currentTokenHash',
+  userAgent: 'userAgent',
+  ipAddress: 'ipAddress'
+} as const
+
+export type PatientSessionOrderByRelevanceFieldEnum = (typeof PatientSessionOrderByRelevanceFieldEnum)[keyof typeof PatientSessionOrderByRelevanceFieldEnum]
 
 
 export const DispenseRecordOrderByRelevanceFieldEnum = {
@@ -1797,6 +1989,37 @@ export const RadiologyTestCatalogOrderByRelevanceFieldEnum = {
 } as const
 
 export type RadiologyTestCatalogOrderByRelevanceFieldEnum = (typeof RadiologyTestCatalogOrderByRelevanceFieldEnum)[keyof typeof RadiologyTestCatalogOrderByRelevanceFieldEnum]
+
+
+export const CountryOrderByRelevanceFieldEnum = {
+  id: 'id',
+  name: 'name',
+  normalizedName: 'normalizedName',
+  isoCode: 'isoCode'
+} as const
+
+export type CountryOrderByRelevanceFieldEnum = (typeof CountryOrderByRelevanceFieldEnum)[keyof typeof CountryOrderByRelevanceFieldEnum]
+
+
+export const StateOrderByRelevanceFieldEnum = {
+  id: 'id',
+  countryId: 'countryId',
+  name: 'name',
+  normalizedName: 'normalizedName',
+  isoCode: 'isoCode'
+} as const
+
+export type StateOrderByRelevanceFieldEnum = (typeof StateOrderByRelevanceFieldEnum)[keyof typeof StateOrderByRelevanceFieldEnum]
+
+
+export const CityOrderByRelevanceFieldEnum = {
+  id: 'id',
+  stateId: 'stateId',
+  name: 'name',
+  normalizedName: 'normalizedName'
+} as const
+
+export type CityOrderByRelevanceFieldEnum = (typeof CityOrderByRelevanceFieldEnum)[keyof typeof CityOrderByRelevanceFieldEnum]
 
 
 export const AuditLogOrderByRelevanceFieldEnum = {

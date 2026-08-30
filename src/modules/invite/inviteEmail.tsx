@@ -9,6 +9,7 @@ import {
   InviteEmail,
   InviteEmailProps,
 } from "../../notification/emails/inviteEmail";
+import { sendMail } from "../../shared/kernel/mailer";
 
 const resend = new Resend(configs.RESEND_API_KEY);
 
@@ -46,7 +47,7 @@ async function createInviteEmail(
     return;
   }
 
-  const { error } = await resend.emails.send({
+  const { error } = await sendMail({
     from: configs.FROM,
     to: email,
     subject: WELCOME_SUBJECT,

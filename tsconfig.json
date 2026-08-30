@@ -33,7 +33,8 @@
     "src/modules/auth/otp.requested.tsx",
     "src/modules/invite/inviteEmail.tsx",
     "src/modules/auth/welcomeEmail.tsx",
-    "src/notification/emails/inviteEmail.tsx"
+    "src/notification/emails/inviteEmail.tsx",
+    "src/modules/patientAccount/index.tsx"
   ],
   "exclude": ["node_modules", "dist"]
 }

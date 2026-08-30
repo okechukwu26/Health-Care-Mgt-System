@@ -1,6 +1,13 @@
 import { Prisma } from "../../../generated/prisma/client";
 import { PaginatedResult } from "../../../shared/pagination";
 import { Patient, PatientProps } from "./patient.entity";
+export interface PatientIdentiers {
+  id: string;
+  tenant: {
+    id: string;
+    name: string;
+  };
+}
 
 export interface PatientRepository {
   save(patient: Patient): Promise<Patient>;
@@ -18,4 +25,5 @@ export interface PatientRepository {
     include: Prisma.PatientInclude,
   ): Promise<PatientProps[] | []>;
   findByEmail(email: string, tenantId: string): Promise<Patient | null>;
+  findAllPatientByEmail(email: string): Promise<PatientIdentiers[] | []>;
 }

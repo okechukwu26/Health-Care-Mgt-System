@@ -8,6 +8,7 @@ export interface AuthContext {
   membershipId: string;
 
   role: MembershipRole;
+  tenantName: string;
 
   sessionId: string;
   currentSubscription: {
@@ -16,10 +17,19 @@ export interface AuthContext {
     status: SubscriptionStatus;
   };
 }
+
+export interface PatientAuthContext {
+  patientAccountId: string;
+  patientId: string;
+  tenantId: string;
+  sessionId: string;
+}
+
 declare global {
   namespace Express {
     interface Request {
       auth: AuthContext;
+      patientAuth?: PatientAuthContext;
     }
   }
 }

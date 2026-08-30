@@ -1,0 +1,40 @@
+model Country {
+  id             String  @id @default(uuid())
+  name           String
+  normalizedName String  @unique
+  isoCode        String  @unique // e.g. "NG"
+
+  states    State[]
+  locations Location[]
+
+  createdAt DateTime @default(now())
+}
+model State {
+  id             String  @id @default(uuid())
+  countryId      String
+  country        Country @relation(fields: [countryId], references: [id], onDelete: Cascade)
+  name           String
+  normalizedName String
+  isoCode        String? // e.g. "LA" for Lagos
+
+  cities    City[]
+  locations Location[]
+
+  createdAt DateTime @default(now())
+
+  @@unique([countryId, normalizedName])
+}
+
+model City {
+  id             String @id @default(uuid())
+  stateId        String
+  state          State  @relation(fields: [stateId], references: [id], onDelete: Cascade)
+  name           String
+  normalizedName String
+
+  locations Location[]
+
+  createdAt DateTime @default(now())
+
+  @@unique([stateId, normalizedName])
+}

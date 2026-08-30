@@ -51,6 +51,8 @@ export class GetDepartmentUseCase {
       tenant: true,
       tenantId: true,
       isActive: true,
+      departmentImages: true,
+      memberCreatedBy: true,
     };
 
     if (!page || !limit) {

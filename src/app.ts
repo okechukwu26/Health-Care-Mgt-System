@@ -1,4 +1,4 @@
-import express from "express";
+import express, { NextFunction, Request, Response } from "express";
 import http from "http";
 import helmet from "helmet";
 import cors from "cors";
@@ -27,8 +27,20 @@ import { EncounterRouter } from "./modules/encounter/encounter.routes";
 import { PaymentRouter } from "./modules/payment/payment.routes";
 import { PaystackWebhookRouter } from "./modules/subscription/subscription.webhook.router";
 import { TenantSubscriptionEventRouter } from "./modules/subscription/subscription.routes";
+import { PlanPublicRouter } from "./modules/subscription/plan.public.routes";
 import { PrescriptionRouter } from "./modules/prescription/prescription.routes";
 import { MedicationRouter } from "./modules/medication/medication.routes";
+import { UploadRouter } from "./modules/image/upload.routes";
+import { NotFoundError } from "./errors";
+import { InventoryRouter } from "./modules/inventory/inventory.routes";
+import { PatientAccountRouter } from "./modules/patientAccount/patientAccount.routes";
+import {
+  PatientAuthRouter,
+  PatientProtectedRouter,
+} from "./modules/patientAccount/patientAuth.routes";
+import { authenticatePatient } from "./shared/middleware/patientAuth.middleware";
+import { DashboardRouter } from "./modules/dashboard/dashboard.routes";
+import { RegionRouter } from "./modules/region/region.routes";
 
 const app = express();
 const server = http.createServer(app);
@@ -54,9 +66,13 @@ app.use(
 app.use(express.urlencoded({ extended: true }));
 app.use(express.json());
 app.use("/api/v1/auth", authPublicRoutes);
+app.use("/api/v1/plans", PlanPublicRouter);
+app.use("/api/v1/patient-auth", PatientAuthRouter);
+app.use("/api/v1/patient-portal", authenticatePatient, PatientProtectedRouter);
 app.use("/api/v1/tenant", tenantRoutes);
 app.use("/api/v1/invite", PublicInviteRouter);
 app.use(authenticate, tenantScope);
+app.use("/api/v1/patient-accounts", PatientAccountRouter);
 app.use("/api/v1", authProtectedRoutes);
 app.use("/api/v1/locations", LocationRouter);
 app.use("/api/v1/invite", InviteRouter);
@@ -74,6 +90,16 @@ app.use("/api/v1/payment", PaymentRouter);
 app.use("/api/v1/subscription-event", TenantSubscriptionEventRouter);
 app.use("/api/v1/prescriptions", PrescriptionRouter);
 app.use("/api/v1/medications", MedicationRouter);
+app.use("/api/v1/upload", UploadRouter);
+app.use("/api/v1/inventory", InventoryRouter);
+app.use("/api/v1/dashboard", DashboardRouter);
+app.use("/api/v1/region", RegionRouter);
 app.get("/health", (_req, res) => res.json({ status: "ok" }));
+app.all(
+  "/{*splat}",
+  async (req: Request, res: Response, next: NextFunction) => {
+    next(new NotFoundError("Route not found"));
+  },
+);
 app.use(errorHandler as unknown as express.ErrorRequestHandler);
 export { server, app };

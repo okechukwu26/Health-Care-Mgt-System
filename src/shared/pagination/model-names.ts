@@ -20,7 +20,9 @@ export type ModelName =
   | "diagnoses"
   | "tenantSubscriptionEvent"
   | "prescription"
-  | "medication";
+  | "medication"
+  | "inventoryItem"
+  | "stockMovement";
 
 export type IncludeArgs =
   | Prisma.TenantInclude
@@ -42,7 +44,9 @@ export type IncludeArgs =
   | Prisma.DiagnosesInclude
   | Prisma.TenantSubscriptionEventInclude
   | Prisma.PrescriptionInclude
-  | Prisma.MedicationInclude;
+  | Prisma.MedicationInclude
+  | Prisma.InventoryItemInclude
+  | Prisma.StockMovementInclude;
 export type SelectArgs =
   | Prisma.TenantSelect
   | Prisma.MembershipSelect
@@ -63,7 +67,9 @@ export type SelectArgs =
   | Prisma.DiagnosesSelect
   | Prisma.TenantSubscriptionEventSelect
   | Prisma.PrescriptionSelect
-  | Prisma.MedicationSelect;
+  | Prisma.MedicationSelect
+  | Prisma.InventoryItemSelect
+  | Prisma.StockMovementSelect;
 export type WhereInputArgs =
   | Prisma.TenantWhereInput
   | Prisma.MembershipWhereInput
@@ -84,4 +90,6 @@ export type WhereInputArgs =
   | Prisma.DiagnosesWhereInput
   | Prisma.TenantSubscriptionEventWhereInput
   | Prisma.PrescriptionWhereInput
-  | Prisma.MedicationWhereInput;
+  | Prisma.MedicationWhereInput
+  | Prisma.InventoryItemWhereInput
+  | Prisma.StockMovementWhereInput;

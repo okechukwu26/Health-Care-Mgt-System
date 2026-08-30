@@ -268,6 +268,17 @@ export const PatientStatus = {
 export type PatientStatus = (typeof PatientStatus)[keyof typeof PatientStatus]
 
 
+export const PatientAccountStatus = {
+  PENDING: 'PENDING',
+  ACTIVE: 'ACTIVE',
+  LOCKED: 'LOCKED',
+  SUSPENDED: 'SUSPENDED',
+  DISABLED: 'DISABLED'
+} as const
+
+export type PatientAccountStatus = (typeof PatientAccountStatus)[keyof typeof PatientAccountStatus]
+
+
 export const DispenseStatus = {
   PENDING: 'PENDING',
   PARTIAL: 'PARTIAL',

@@ -776,6 +776,23 @@ export type EnumPatientStatusWithAggregatesFilter<$PrismaModel = never> = {
   _max?: Prisma.NestedEnumPatientStatusFilter<$PrismaModel>
 }
 
+export type EnumPatientAccountStatusFilter<$PrismaModel = never> = {
+  equals?: $Enums.PatientAccountStatus | Prisma.EnumPatientAccountStatusFieldRefInput<$PrismaModel>
+  in?: $Enums.PatientAccountStatus[]
+  notIn?: $Enums.PatientAccountStatus[]
+  not?: Prisma.NestedEnumPatientAccountStatusFilter<$PrismaModel> | $Enums.PatientAccountStatus
+}
+
+export type EnumPatientAccountStatusWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.PatientAccountStatus | Prisma.EnumPatientAccountStatusFieldRefInput<$PrismaModel>
+  in?: $Enums.PatientAccountStatus[]
+  notIn?: $Enums.PatientAccountStatus[]
+  not?: Prisma.NestedEnumPatientAccountStatusWithAggregatesFilter<$PrismaModel> | $Enums.PatientAccountStatus
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumPatientAccountStatusFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumPatientAccountStatusFilter<$PrismaModel>
+}
+
 export type EnumDispenseStatusFilter<$PrismaModel = never> = {
   equals?: $Enums.DispenseStatus | Prisma.EnumDispenseStatusFieldRefInput<$PrismaModel>
   in?: $Enums.DispenseStatus[]
@@ -1838,6 +1855,23 @@ export type NestedEnumPatientStatusWithAggregatesFilter<$PrismaModel = never> = 
   _count?: Prisma.NestedIntFilter<$PrismaModel>
   _min?: Prisma.NestedEnumPatientStatusFilter<$PrismaModel>
   _max?: Prisma.NestedEnumPatientStatusFilter<$PrismaModel>
+}
+
+export type NestedEnumPatientAccountStatusFilter<$PrismaModel = never> = {
+  equals?: $Enums.PatientAccountStatus | Prisma.EnumPatientAccountStatusFieldRefInput<$PrismaModel>
+  in?: $Enums.PatientAccountStatus[]
+  notIn?: $Enums.PatientAccountStatus[]
+  not?: Prisma.NestedEnumPatientAccountStatusFilter<$PrismaModel> | $Enums.PatientAccountStatus
+}
+
+export type NestedEnumPatientAccountStatusWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.PatientAccountStatus | Prisma.EnumPatientAccountStatusFieldRefInput<$PrismaModel>
+  in?: $Enums.PatientAccountStatus[]
+  notIn?: $Enums.PatientAccountStatus[]
+  not?: Prisma.NestedEnumPatientAccountStatusWithAggregatesFilter<$PrismaModel> | $Enums.PatientAccountStatus
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumPatientAccountStatusFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumPatientAccountStatusFilter<$PrismaModel>
 }
 
 export type NestedEnumDispenseStatusFilter<$PrismaModel = never> = {

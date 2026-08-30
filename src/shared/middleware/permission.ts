@@ -9,7 +9,6 @@ export const validatePermission =
   async (req: Request, res: Response, next: NextFunction) => {
     try {
       const { membershipId, tenantId } = req.auth as AuthContext;
-      console.log(membershipId, tenantId);
 
       const roles = await db().role.findMany({
         where: {
@@ -34,15 +33,14 @@ export const validatePermission =
         .flatMap((r) => r.rolePermissions)
         .some((rp) => rp.permission.code === permission);
 
-      const permissions = roles
-        .flatMap((item) => item.rolePermissions)
-        .flatMap((item) => item.permission);
       if (!hasPermission) {
-        const permissionName = permissions.find(
-          (p) => p.code === permission,
-        )?.name;
+        const required = await db().permission.findUnique({
+          where: { code: permission },
+          select: { name: true },
+        });
+
         throw new ForbiddenError(
-          `You do not have permission to ${permissionName ?? permission}`,
+          `You do not have permission to ${required?.name ?? permission}`,
         );
       }
 

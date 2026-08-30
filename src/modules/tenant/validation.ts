@@ -34,11 +34,15 @@ const passwordSchema = z
 
 export const signupTenantSchema = z.object({
   tenantName: nameSchema,
-  slug: slugSchema,
   ownerFirstName: nameSchema,
   ownerLastName: nameSchema,
   ownerEmail: emailSchema,
   ownerPassword: passwordSchema,
+  currency: z
+    .enum(["NGN", "USD", "EUR", "GBP", "CAD", "AUD", "ZAR", "GHS", "KES"])
+    .optional(),
+  country: z.string().optional(),
+  timezone: z.string().optional(),
 });
 
 export type SignupTenantInputSchema = z.infer<typeof signupTenantSchema>;

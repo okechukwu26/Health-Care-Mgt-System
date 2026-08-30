@@ -154,6 +154,11 @@ export type Payment = Prisma.PaymentModel
  */
 export type InventoryItem = Prisma.InventoryItemModel
 /**
+ * Model StockImage
+ * 
+ */
+export type StockImage = Prisma.StockImageModel
+/**
  * Model StockMovement
  * 
  */
@@ -179,10 +184,20 @@ export type LabTestCatalog = Prisma.LabTestCatalogModel
  */
 export type Department = Prisma.DepartmentModel
 /**
+ * Model DepartmentImage
+ * 
+ */
+export type DepartmentImage = Prisma.DepartmentImageModel
+/**
  * Model Location
  * 
  */
 export type Location = Prisma.LocationModel
+/**
+ * Model LocationImage
+ * 
+ */
+export type LocationImage = Prisma.LocationImageModel
 /**
  * Model Room
  * 
@@ -232,6 +247,16 @@ export type InsurancePolicy = Prisma.InsurancePolicyModel
  */
 export type Patient = Prisma.PatientModel
 /**
+ * Model PatientAccount
+ * 
+ */
+export type PatientAccount = Prisma.PatientAccountModel
+/**
+ * Model PatientSession
+ * 
+ */
+export type PatientSession = Prisma.PatientSessionModel
+/**
  * Model DispenseRecord
  * One dispensing event against a Prescription — a pharmacist handing over
  * some or all of the prescribed items. Kept separate from Prescription
@@ -264,6 +289,21 @@ export type RadiologyOrderItem = Prisma.RadiologyOrderItemModel
  * 
  */
 export type RadiologyTestCatalog = Prisma.RadiologyTestCatalogModel
+/**
+ * Model Country
+ * 
+ */
+export type Country = Prisma.CountryModel
+/**
+ * Model State
+ * 
+ */
+export type State = Prisma.StateModel
+/**
+ * Model City
+ * 
+ */
+export type City = Prisma.CityModel
 /**
  * Model AuditLog
  * Append-only. Never soft-delete or mutate rows here — that defeats the

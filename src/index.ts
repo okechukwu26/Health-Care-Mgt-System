@@ -6,6 +6,7 @@ import { scheduleDowngradeSweep } from "./helper/downgradeQueue";
 import { downgradeWorker } from "./helper/downgradeWorker";
 import { scheduleRenewalSweep } from "./helper/renewalQueue";
 import { renewalWorker } from "./helper/renewalWorker";
+import { verifyMailerConnection } from "./shared/kernel/mailer";
 
 const port = process.env.PORT || 8081;
 const startApplication = async () => {

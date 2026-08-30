@@ -3,11 +3,13 @@ import { prisma } from "./shared/kernel/prisma";
 import { PERMISSIONS } from "./constants/permission";
 import { v7 as uuid7 } from "uuid";
 import { seedPlans } from "./sub";
+import { RegionSeeder } from "./location";
 
 async function main() {
   try {
     await seedPlans();
     await createPermissions();
+    await RegionSeeder();
     console.log("seeder successfuly");
   } catch (error) {
     console.log(error);

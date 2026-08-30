@@ -406,12 +406,15 @@ export const ModelName = {
   InvoiceItem: 'InvoiceItem',
   Payment: 'Payment',
   InventoryItem: 'InventoryItem',
+  StockImage: 'StockImage',
   StockMovement: 'StockMovement',
   LabOrder: 'LabOrder',
   LabOrderItem: 'LabOrderItem',
   LabTestCatalog: 'LabTestCatalog',
   Department: 'Department',
+  DepartmentImage: 'DepartmentImage',
   Location: 'Location',
+  LocationImage: 'LocationImage',
   Room: 'Room',
   Bed: 'Bed',
   StaffProfile: 'StaffProfile',
@@ -421,12 +424,17 @@ export const ModelName = {
   EmergencyContact: 'EmergencyContact',
   InsurancePolicy: 'InsurancePolicy',
   Patient: 'Patient',
+  PatientAccount: 'PatientAccount',
+  PatientSession: 'PatientSession',
   DispenseRecord: 'DispenseRecord',
   DispenseItem: 'DispenseItem',
   Medication: 'Medication',
   RadiologyOrder: 'RadiologyOrder',
   RadiologyOrderItem: 'RadiologyOrderItem',
   RadiologyTestCatalog: 'RadiologyTestCatalog',
+  Country: 'Country',
+  State: 'State',
+  City: 'City',
   AuditLog: 'AuditLog',
   Notification: 'Notification',
   FileAttachment: 'FileAttachment',
@@ -457,7 +465,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "membership" | "membershipRole" | "membershipInvite" | "membershipInviteRole" | "otp" | "rolePermission" | "permission" | "role" | "user" | "session" | "admission" | "appointment" | "diagnoses" | "encounter" | "prescription" | "prescriptionItem" | "queueSequence" | "vitalSign" | "invoice" | "invoiceItem" | "payment" | "inventoryItem" | "stockMovement" | "labOrder" | "labOrderItem" | "labTestCatalog" | "department" | "location" | "room" | "bed" | "staffProfile" | "staffAssignment" | "ward" | "allergy" | "emergencyContact" | "insurancePolicy" | "patient" | "dispenseRecord" | "dispenseItem" | "medication" | "radiologyOrder" | "radiologyOrderItem" | "radiologyTestCatalog" | "auditLog" | "notification" | "fileAttachment" | "tenantSetting" | "subscriptionPlan" | "planPrice" | "planPriceProvider" | "planLimit" | "planFeature" | "tenantSubscription" | "subscriptionProvider" | "paymentWebhookEvent" | "tenantSubscriptionEvent" | "tenant" | "mrnSequence"
+    modelProps: "membership" | "membershipRole" | "membershipInvite" | "membershipInviteRole" | "otp" | "rolePermission" | "permission" | "role" | "user" | "session" | "admission" | "appointment" | "diagnoses" | "encounter" | "prescription" | "prescriptionItem" | "queueSequence" | "vitalSign" | "invoice" | "invoiceItem" | "payment" | "inventoryItem" | "stockImage" | "stockMovement" | "labOrder" | "labOrderItem" | "labTestCatalog" | "department" | "departmentImage" | "location" | "locationImage" | "room" | "bed" | "staffProfile" | "staffAssignment" | "ward" | "allergy" | "emergencyContact" | "insurancePolicy" | "patient" | "patientAccount" | "patientSession" | "dispenseRecord" | "dispenseItem" | "medication" | "radiologyOrder" | "radiologyOrderItem" | "radiologyTestCatalog" | "country" | "state" | "city" | "auditLog" | "notification" | "fileAttachment" | "tenantSetting" | "subscriptionPlan" | "planPrice" | "planPriceProvider" | "planLimit" | "planFeature" | "tenantSubscription" | "subscriptionProvider" | "paymentWebhookEvent" | "tenantSubscriptionEvent" | "tenant" | "mrnSequence"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -1913,6 +1921,72 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    StockImage: {
+      payload: Prisma.$StockImagePayload<ExtArgs>
+      fields: Prisma.StockImageFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.StockImageFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$StockImagePayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.StockImageFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$StockImagePayload>
+        }
+        findFirst: {
+          args: Prisma.StockImageFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$StockImagePayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.StockImageFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$StockImagePayload>
+        }
+        findMany: {
+          args: Prisma.StockImageFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$StockImagePayload>[]
+        }
+        create: {
+          args: Prisma.StockImageCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$StockImagePayload>
+        }
+        createMany: {
+          args: Prisma.StockImageCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        delete: {
+          args: Prisma.StockImageDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$StockImagePayload>
+        }
+        update: {
+          args: Prisma.StockImageUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$StockImagePayload>
+        }
+        deleteMany: {
+          args: Prisma.StockImageDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.StockImageUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        upsert: {
+          args: Prisma.StockImageUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$StockImagePayload>
+        }
+        aggregate: {
+          args: Prisma.StockImageAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateStockImage>
+        }
+        groupBy: {
+          args: Prisma.StockImageGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.StockImageGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.StockImageCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.StockImageCountAggregateOutputType> | number
+        }
+      }
+    }
     StockMovement: {
       payload: Prisma.$StockMovementPayload<ExtArgs>
       fields: Prisma.StockMovementFieldRefs
@@ -2243,6 +2317,72 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    DepartmentImage: {
+      payload: Prisma.$DepartmentImagePayload<ExtArgs>
+      fields: Prisma.DepartmentImageFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.DepartmentImageFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DepartmentImagePayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.DepartmentImageFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DepartmentImagePayload>
+        }
+        findFirst: {
+          args: Prisma.DepartmentImageFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DepartmentImagePayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.DepartmentImageFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DepartmentImagePayload>
+        }
+        findMany: {
+          args: Prisma.DepartmentImageFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DepartmentImagePayload>[]
+        }
+        create: {
+          args: Prisma.DepartmentImageCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DepartmentImagePayload>
+        }
+        createMany: {
+          args: Prisma.DepartmentImageCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        delete: {
+          args: Prisma.DepartmentImageDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DepartmentImagePayload>
+        }
+        update: {
+          args: Prisma.DepartmentImageUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DepartmentImagePayload>
+        }
+        deleteMany: {
+          args: Prisma.DepartmentImageDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.DepartmentImageUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        upsert: {
+          args: Prisma.DepartmentImageUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DepartmentImagePayload>
+        }
+        aggregate: {
+          args: Prisma.DepartmentImageAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateDepartmentImage>
+        }
+        groupBy: {
+          args: Prisma.DepartmentImageGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.DepartmentImageGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.DepartmentImageCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.DepartmentImageCountAggregateOutputType> | number
+        }
+      }
+    }
     Location: {
       payload: Prisma.$LocationPayload<ExtArgs>
       fields: Prisma.LocationFieldRefs
@@ -2306,6 +2446,72 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         count: {
           args: Prisma.LocationCountArgs<ExtArgs>
           result: runtime.Types.Utils.Optional<Prisma.LocationCountAggregateOutputType> | number
+        }
+      }
+    }
+    LocationImage: {
+      payload: Prisma.$LocationImagePayload<ExtArgs>
+      fields: Prisma.LocationImageFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.LocationImageFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LocationImagePayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.LocationImageFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LocationImagePayload>
+        }
+        findFirst: {
+          args: Prisma.LocationImageFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LocationImagePayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.LocationImageFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LocationImagePayload>
+        }
+        findMany: {
+          args: Prisma.LocationImageFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LocationImagePayload>[]
+        }
+        create: {
+          args: Prisma.LocationImageCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LocationImagePayload>
+        }
+        createMany: {
+          args: Prisma.LocationImageCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        delete: {
+          args: Prisma.LocationImageDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LocationImagePayload>
+        }
+        update: {
+          args: Prisma.LocationImageUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LocationImagePayload>
+        }
+        deleteMany: {
+          args: Prisma.LocationImageDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.LocationImageUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        upsert: {
+          args: Prisma.LocationImageUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LocationImagePayload>
+        }
+        aggregate: {
+          args: Prisma.LocationImageAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateLocationImage>
+        }
+        groupBy: {
+          args: Prisma.LocationImageGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.LocationImageGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.LocationImageCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.LocationImageCountAggregateOutputType> | number
         }
       }
     }
@@ -2903,6 +3109,138 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    PatientAccount: {
+      payload: Prisma.$PatientAccountPayload<ExtArgs>
+      fields: Prisma.PatientAccountFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.PatientAccountFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PatientAccountPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.PatientAccountFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PatientAccountPayload>
+        }
+        findFirst: {
+          args: Prisma.PatientAccountFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PatientAccountPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.PatientAccountFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PatientAccountPayload>
+        }
+        findMany: {
+          args: Prisma.PatientAccountFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PatientAccountPayload>[]
+        }
+        create: {
+          args: Prisma.PatientAccountCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PatientAccountPayload>
+        }
+        createMany: {
+          args: Prisma.PatientAccountCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        delete: {
+          args: Prisma.PatientAccountDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PatientAccountPayload>
+        }
+        update: {
+          args: Prisma.PatientAccountUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PatientAccountPayload>
+        }
+        deleteMany: {
+          args: Prisma.PatientAccountDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.PatientAccountUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        upsert: {
+          args: Prisma.PatientAccountUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PatientAccountPayload>
+        }
+        aggregate: {
+          args: Prisma.PatientAccountAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregatePatientAccount>
+        }
+        groupBy: {
+          args: Prisma.PatientAccountGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.PatientAccountGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.PatientAccountCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.PatientAccountCountAggregateOutputType> | number
+        }
+      }
+    }
+    PatientSession: {
+      payload: Prisma.$PatientSessionPayload<ExtArgs>
+      fields: Prisma.PatientSessionFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.PatientSessionFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PatientSessionPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.PatientSessionFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PatientSessionPayload>
+        }
+        findFirst: {
+          args: Prisma.PatientSessionFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PatientSessionPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.PatientSessionFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PatientSessionPayload>
+        }
+        findMany: {
+          args: Prisma.PatientSessionFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PatientSessionPayload>[]
+        }
+        create: {
+          args: Prisma.PatientSessionCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PatientSessionPayload>
+        }
+        createMany: {
+          args: Prisma.PatientSessionCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        delete: {
+          args: Prisma.PatientSessionDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PatientSessionPayload>
+        }
+        update: {
+          args: Prisma.PatientSessionUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PatientSessionPayload>
+        }
+        deleteMany: {
+          args: Prisma.PatientSessionDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.PatientSessionUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        upsert: {
+          args: Prisma.PatientSessionUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PatientSessionPayload>
+        }
+        aggregate: {
+          args: Prisma.PatientSessionAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregatePatientSession>
+        }
+        groupBy: {
+          args: Prisma.PatientSessionGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.PatientSessionGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.PatientSessionCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.PatientSessionCountAggregateOutputType> | number
+        }
+      }
+    }
     DispenseRecord: {
       payload: Prisma.$DispenseRecordPayload<ExtArgs>
       fields: Prisma.DispenseRecordFieldRefs
@@ -3296,6 +3634,204 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         count: {
           args: Prisma.RadiologyTestCatalogCountArgs<ExtArgs>
           result: runtime.Types.Utils.Optional<Prisma.RadiologyTestCatalogCountAggregateOutputType> | number
+        }
+      }
+    }
+    Country: {
+      payload: Prisma.$CountryPayload<ExtArgs>
+      fields: Prisma.CountryFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.CountryFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CountryPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.CountryFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CountryPayload>
+        }
+        findFirst: {
+          args: Prisma.CountryFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CountryPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.CountryFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CountryPayload>
+        }
+        findMany: {
+          args: Prisma.CountryFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CountryPayload>[]
+        }
+        create: {
+          args: Prisma.CountryCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CountryPayload>
+        }
+        createMany: {
+          args: Prisma.CountryCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        delete: {
+          args: Prisma.CountryDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CountryPayload>
+        }
+        update: {
+          args: Prisma.CountryUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CountryPayload>
+        }
+        deleteMany: {
+          args: Prisma.CountryDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.CountryUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        upsert: {
+          args: Prisma.CountryUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CountryPayload>
+        }
+        aggregate: {
+          args: Prisma.CountryAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateCountry>
+        }
+        groupBy: {
+          args: Prisma.CountryGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.CountryGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.CountryCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.CountryCountAggregateOutputType> | number
+        }
+      }
+    }
+    State: {
+      payload: Prisma.$StatePayload<ExtArgs>
+      fields: Prisma.StateFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.StateFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$StatePayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.StateFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$StatePayload>
+        }
+        findFirst: {
+          args: Prisma.StateFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$StatePayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.StateFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$StatePayload>
+        }
+        findMany: {
+          args: Prisma.StateFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$StatePayload>[]
+        }
+        create: {
+          args: Prisma.StateCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$StatePayload>
+        }
+        createMany: {
+          args: Prisma.StateCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        delete: {
+          args: Prisma.StateDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$StatePayload>
+        }
+        update: {
+          args: Prisma.StateUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$StatePayload>
+        }
+        deleteMany: {
+          args: Prisma.StateDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.StateUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        upsert: {
+          args: Prisma.StateUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$StatePayload>
+        }
+        aggregate: {
+          args: Prisma.StateAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateState>
+        }
+        groupBy: {
+          args: Prisma.StateGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.StateGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.StateCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.StateCountAggregateOutputType> | number
+        }
+      }
+    }
+    City: {
+      payload: Prisma.$CityPayload<ExtArgs>
+      fields: Prisma.CityFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.CityFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CityPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.CityFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CityPayload>
+        }
+        findFirst: {
+          args: Prisma.CityFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CityPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.CityFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CityPayload>
+        }
+        findMany: {
+          args: Prisma.CityFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CityPayload>[]
+        }
+        create: {
+          args: Prisma.CityCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CityPayload>
+        }
+        createMany: {
+          args: Prisma.CityCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        delete: {
+          args: Prisma.CityDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CityPayload>
+        }
+        update: {
+          args: Prisma.CityUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CityPayload>
+        }
+        deleteMany: {
+          args: Prisma.CityDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.CityUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        upsert: {
+          args: Prisma.CityUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CityPayload>
+        }
+        aggregate: {
+          args: Prisma.CityAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateCity>
+        }
+        groupBy: {
+          args: Prisma.CityGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.CityGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.CityCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.CityCountAggregateOutputType> | number
         }
       }
     }
@@ -4461,6 +4997,7 @@ export const UserScalarFieldEnum = {
   status: 'status',
   lastLoginAt: 'lastLoginAt',
   primaryLocationId: 'primaryLocationId',
+  profileUrl: 'profileUrl',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt',
   deletedAt: 'deletedAt'
@@ -4739,6 +5276,23 @@ export const InventoryItemScalarFieldEnum = {
 export type InventoryItemScalarFieldEnum = (typeof InventoryItemScalarFieldEnum)[keyof typeof InventoryItemScalarFieldEnum]
 
 
+export const StockImageScalarFieldEnum = {
+  id: 'id',
+  inventoryId: 'inventoryId',
+  url: 'url',
+  fileName: 'fileName',
+  mimeType: 'mimeType',
+  size: 'size',
+  sortOrder: 'sortOrder',
+  isPrimary: 'isPrimary',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+  deletedAt: 'deletedAt'
+} as const
+
+export type StockImageScalarFieldEnum = (typeof StockImageScalarFieldEnum)[keyof typeof StockImageScalarFieldEnum]
+
+
 export const StockMovementScalarFieldEnum = {
   id: 'id',
   tenantId: 'tenantId',
@@ -4817,12 +5371,30 @@ export const DepartmentScalarFieldEnum = {
   name: 'name',
   description: 'description',
   isActive: 'isActive',
+  memberCreatedById: 'memberCreatedById',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt',
   deletedAt: 'deletedAt'
 } as const
 
 export type DepartmentScalarFieldEnum = (typeof DepartmentScalarFieldEnum)[keyof typeof DepartmentScalarFieldEnum]
+
+
+export const DepartmentImageScalarFieldEnum = {
+  id: 'id',
+  departmentId: 'departmentId',
+  url: 'url',
+  fileName: 'fileName',
+  mimeType: 'mimeType',
+  size: 'size',
+  sortOrder: 'sortOrder',
+  isPrimary: 'isPrimary',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+  deletedAt: 'deletedAt'
+} as const
+
+export type DepartmentImageScalarFieldEnum = (typeof DepartmentImageScalarFieldEnum)[keyof typeof DepartmentImageScalarFieldEnum]
 
 
 export const LocationScalarFieldEnum = {
@@ -4834,9 +5406,9 @@ export const LocationScalarFieldEnum = {
   name: 'name',
   type: 'type',
   isOperational: 'isOperational',
-  country: 'country',
-  stateProvince: 'stateProvince',
-  city: 'city',
+  countryId: 'countryId',
+  stateId: 'stateId',
+  cityId: 'cityId',
   addressLine1: 'addressLine1',
   addressLine2: 'addressLine2',
   postalCode: 'postalCode',
@@ -4852,6 +5424,23 @@ export const LocationScalarFieldEnum = {
 } as const
 
 export type LocationScalarFieldEnum = (typeof LocationScalarFieldEnum)[keyof typeof LocationScalarFieldEnum]
+
+
+export const LocationImageScalarFieldEnum = {
+  id: 'id',
+  locationId: 'locationId',
+  url: 'url',
+  fileName: 'fileName',
+  mimeType: 'mimeType',
+  size: 'size',
+  sortOrder: 'sortOrder',
+  isPrimary: 'isPrimary',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+  deletedAt: 'deletedAt'
+} as const
+
+export type LocationImageScalarFieldEnum = (typeof LocationImageScalarFieldEnum)[keyof typeof LocationImageScalarFieldEnum]
 
 
 export const RoomScalarFieldEnum = {
@@ -5021,6 +5610,7 @@ export const PatientScalarFieldEnum = {
   nationality: 'nationality',
   language: 'language',
   religion: 'religion',
+  patientImage: 'patientImage',
   registeredByMembershipId: 'registeredByMembershipId',
   primaryLocationId: 'primaryLocationId',
   createdAt: 'createdAt',
@@ -5029,6 +5619,43 @@ export const PatientScalarFieldEnum = {
 } as const
 
 export type PatientScalarFieldEnum = (typeof PatientScalarFieldEnum)[keyof typeof PatientScalarFieldEnum]
+
+
+export const PatientAccountScalarFieldEnum = {
+  id: 'id',
+  patientId: 'patientId',
+  tenantId: 'tenantId',
+  hasChangePassword: 'hasChangePassword',
+  email: 'email',
+  passwordHash: 'passwordHash',
+  status: 'status',
+  emailVerifiedAt: 'emailVerifiedAt',
+  lastLoginAt: 'lastLoginAt',
+  failedLoginAttempts: 'failedLoginAttempts',
+  lockedUntil: 'lockedUntil',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+  deletedAt: 'deletedAt'
+} as const
+
+export type PatientAccountScalarFieldEnum = (typeof PatientAccountScalarFieldEnum)[keyof typeof PatientAccountScalarFieldEnum]
+
+
+export const PatientSessionScalarFieldEnum = {
+  id: 'id',
+  jti: 'jti',
+  patientAccountId: 'patientAccountId',
+  currentTokenHash: 'currentTokenHash',
+  userAgent: 'userAgent',
+  ipAddress: 'ipAddress',
+  revokedAt: 'revokedAt',
+  revokedReason: 'revokedReason',
+  createdAt: 'createdAt',
+  lastUsedAt: 'lastUsedAt',
+  expiresAt: 'expiresAt'
+} as const
+
+export type PatientSessionScalarFieldEnum = (typeof PatientSessionScalarFieldEnum)[keyof typeof PatientSessionScalarFieldEnum]
 
 
 export const DispenseRecordScalarFieldEnum = {
@@ -5133,6 +5760,40 @@ export const RadiologyTestCatalogScalarFieldEnum = {
 } as const
 
 export type RadiologyTestCatalogScalarFieldEnum = (typeof RadiologyTestCatalogScalarFieldEnum)[keyof typeof RadiologyTestCatalogScalarFieldEnum]
+
+
+export const CountryScalarFieldEnum = {
+  id: 'id',
+  name: 'name',
+  normalizedName: 'normalizedName',
+  isoCode: 'isoCode',
+  createdAt: 'createdAt'
+} as const
+
+export type CountryScalarFieldEnum = (typeof CountryScalarFieldEnum)[keyof typeof CountryScalarFieldEnum]
+
+
+export const StateScalarFieldEnum = {
+  id: 'id',
+  countryId: 'countryId',
+  name: 'name',
+  normalizedName: 'normalizedName',
+  isoCode: 'isoCode',
+  createdAt: 'createdAt'
+} as const
+
+export type StateScalarFieldEnum = (typeof StateScalarFieldEnum)[keyof typeof StateScalarFieldEnum]
+
+
+export const CityScalarFieldEnum = {
+  id: 'id',
+  stateId: 'stateId',
+  name: 'name',
+  normalizedName: 'normalizedName',
+  createdAt: 'createdAt'
+} as const
+
+export type CityScalarFieldEnum = (typeof CityScalarFieldEnum)[keyof typeof CityScalarFieldEnum]
 
 
 export const AuditLogScalarFieldEnum = {
@@ -5512,7 +6173,8 @@ export const UserOrderByRelevanceFieldEnum = {
   email: 'email',
   phone: 'phone',
   passwordHash: 'passwordHash',
-  primaryLocationId: 'primaryLocationId'
+  primaryLocationId: 'primaryLocationId',
+  profileUrl: 'profileUrl'
 } as const
 
 export type UserOrderByRelevanceFieldEnum = (typeof UserOrderByRelevanceFieldEnum)[keyof typeof UserOrderByRelevanceFieldEnum]
@@ -5710,6 +6372,17 @@ export const InventoryItemOrderByRelevanceFieldEnum = {
 export type InventoryItemOrderByRelevanceFieldEnum = (typeof InventoryItemOrderByRelevanceFieldEnum)[keyof typeof InventoryItemOrderByRelevanceFieldEnum]
 
 
+export const StockImageOrderByRelevanceFieldEnum = {
+  id: 'id',
+  inventoryId: 'inventoryId',
+  url: 'url',
+  fileName: 'fileName',
+  mimeType: 'mimeType'
+} as const
+
+export type StockImageOrderByRelevanceFieldEnum = (typeof StockImageOrderByRelevanceFieldEnum)[keyof typeof StockImageOrderByRelevanceFieldEnum]
+
+
 export const StockMovementOrderByRelevanceFieldEnum = {
   id: 'id',
   tenantId: 'tenantId',
@@ -5769,10 +6442,22 @@ export const DepartmentOrderByRelevanceFieldEnum = {
   locationId: 'locationId',
   code: 'code',
   name: 'name',
-  description: 'description'
+  description: 'description',
+  memberCreatedById: 'memberCreatedById'
 } as const
 
 export type DepartmentOrderByRelevanceFieldEnum = (typeof DepartmentOrderByRelevanceFieldEnum)[keyof typeof DepartmentOrderByRelevanceFieldEnum]
+
+
+export const DepartmentImageOrderByRelevanceFieldEnum = {
+  id: 'id',
+  departmentId: 'departmentId',
+  url: 'url',
+  fileName: 'fileName',
+  mimeType: 'mimeType'
+} as const
+
+export type DepartmentImageOrderByRelevanceFieldEnum = (typeof DepartmentImageOrderByRelevanceFieldEnum)[keyof typeof DepartmentImageOrderByRelevanceFieldEnum]
 
 
 export const LocationOrderByRelevanceFieldEnum = {
@@ -5781,9 +6466,9 @@ export const LocationOrderByRelevanceFieldEnum = {
   parentLocationId: 'parentLocationId',
   code: 'code',
   name: 'name',
-  country: 'country',
-  stateProvince: 'stateProvince',
-  city: 'city',
+  countryId: 'countryId',
+  stateId: 'stateId',
+  cityId: 'cityId',
   addressLine1: 'addressLine1',
   addressLine2: 'addressLine2',
   postalCode: 'postalCode',
@@ -5794,6 +6479,17 @@ export const LocationOrderByRelevanceFieldEnum = {
 } as const
 
 export type LocationOrderByRelevanceFieldEnum = (typeof LocationOrderByRelevanceFieldEnum)[keyof typeof LocationOrderByRelevanceFieldEnum]
+
+
+export const LocationImageOrderByRelevanceFieldEnum = {
+  id: 'id',
+  locationId: 'locationId',
+  url: 'url',
+  fileName: 'fileName',
+  mimeType: 'mimeType'
+} as const
+
+export type LocationImageOrderByRelevanceFieldEnum = (typeof LocationImageOrderByRelevanceFieldEnum)[keyof typeof LocationImageOrderByRelevanceFieldEnum]
 
 
 export const RoomOrderByRelevanceFieldEnum = {
@@ -5916,11 +6612,35 @@ export const PatientOrderByRelevanceFieldEnum = {
   nationality: 'nationality',
   language: 'language',
   religion: 'religion',
+  patientImage: 'patientImage',
   registeredByMembershipId: 'registeredByMembershipId',
   primaryLocationId: 'primaryLocationId'
 } as const
 
 export type PatientOrderByRelevanceFieldEnum = (typeof PatientOrderByRelevanceFieldEnum)[keyof typeof PatientOrderByRelevanceFieldEnum]
+
+
+export const PatientAccountOrderByRelevanceFieldEnum = {
+  id: 'id',
+  patientId: 'patientId',
+  tenantId: 'tenantId',
+  email: 'email',
+  passwordHash: 'passwordHash'
+} as const
+
+export type PatientAccountOrderByRelevanceFieldEnum = (typeof PatientAccountOrderByRelevanceFieldEnum)[keyof typeof PatientAccountOrderByRelevanceFieldEnum]
+
+
+export const PatientSessionOrderByRelevanceFieldEnum = {
+  id: 'id',
+  jti: 'jti',
+  patientAccountId: 'patientAccountId',
+  currentTokenHash: 'currentTokenHash',
+  userAgent: 'userAgent',
+  ipAddress: 'ipAddress'
+} as const
+
+export type PatientSessionOrderByRelevanceFieldEnum = (typeof PatientSessionOrderByRelevanceFieldEnum)[keyof typeof PatientSessionOrderByRelevanceFieldEnum]
 
 
 export const DispenseRecordOrderByRelevanceFieldEnum = {
@@ -5998,6 +6718,37 @@ export const RadiologyTestCatalogOrderByRelevanceFieldEnum = {
 } as const
 
 export type RadiologyTestCatalogOrderByRelevanceFieldEnum = (typeof RadiologyTestCatalogOrderByRelevanceFieldEnum)[keyof typeof RadiologyTestCatalogOrderByRelevanceFieldEnum]
+
+
+export const CountryOrderByRelevanceFieldEnum = {
+  id: 'id',
+  name: 'name',
+  normalizedName: 'normalizedName',
+  isoCode: 'isoCode'
+} as const
+
+export type CountryOrderByRelevanceFieldEnum = (typeof CountryOrderByRelevanceFieldEnum)[keyof typeof CountryOrderByRelevanceFieldEnum]
+
+
+export const StateOrderByRelevanceFieldEnum = {
+  id: 'id',
+  countryId: 'countryId',
+  name: 'name',
+  normalizedName: 'normalizedName',
+  isoCode: 'isoCode'
+} as const
+
+export type StateOrderByRelevanceFieldEnum = (typeof StateOrderByRelevanceFieldEnum)[keyof typeof StateOrderByRelevanceFieldEnum]
+
+
+export const CityOrderByRelevanceFieldEnum = {
+  id: 'id',
+  stateId: 'stateId',
+  name: 'name',
+  normalizedName: 'normalizedName'
+} as const
+
+export type CityOrderByRelevanceFieldEnum = (typeof CityOrderByRelevanceFieldEnum)[keyof typeof CityOrderByRelevanceFieldEnum]
 
 
 export const AuditLogOrderByRelevanceFieldEnum = {
@@ -6413,6 +7164,13 @@ export type EnumPatientStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$Pr
 
 
 /**
+ * Reference to a field of type 'PatientAccountStatus'
+ */
+export type EnumPatientAccountStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'PatientAccountStatus'>
+    
+
+
+/**
  * Reference to a field of type 'DispenseStatus'
  */
 export type EnumDispenseStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'DispenseStatus'>
@@ -6626,12 +7384,15 @@ export type GlobalOmitConfig = {
   invoiceItem?: Prisma.InvoiceItemOmit
   payment?: Prisma.PaymentOmit
   inventoryItem?: Prisma.InventoryItemOmit
+  stockImage?: Prisma.StockImageOmit
   stockMovement?: Prisma.StockMovementOmit
   labOrder?: Prisma.LabOrderOmit
   labOrderItem?: Prisma.LabOrderItemOmit
   labTestCatalog?: Prisma.LabTestCatalogOmit
   department?: Prisma.DepartmentOmit
+  departmentImage?: Prisma.DepartmentImageOmit
   location?: Prisma.LocationOmit
+  locationImage?: Prisma.LocationImageOmit
   room?: Prisma.RoomOmit
   bed?: Prisma.BedOmit
   staffProfile?: Prisma.StaffProfileOmit
@@ -6641,12 +7402,17 @@ export type GlobalOmitConfig = {
   emergencyContact?: Prisma.EmergencyContactOmit
   insurancePolicy?: Prisma.InsurancePolicyOmit
   patient?: Prisma.PatientOmit
+  patientAccount?: Prisma.PatientAccountOmit
+  patientSession?: Prisma.PatientSessionOmit
   dispenseRecord?: Prisma.DispenseRecordOmit
   dispenseItem?: Prisma.DispenseItemOmit
   medication?: Prisma.MedicationOmit
   radiologyOrder?: Prisma.RadiologyOrderOmit
   radiologyOrderItem?: Prisma.RadiologyOrderItemOmit
   radiologyTestCatalog?: Prisma.RadiologyTestCatalogOmit
+  country?: Prisma.CountryOmit
+  state?: Prisma.StateOmit
+  city?: Prisma.CityOmit
   auditLog?: Prisma.AuditLogOmit
   notification?: Prisma.NotificationOmit
   fileAttachment?: Prisma.FileAttachmentOmit

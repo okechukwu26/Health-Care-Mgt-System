@@ -42,7 +42,7 @@ export class GetAllLocationsUseCase {
       city: true,
       code: true,
       isOperational: true,
-      stateProvince: true,
+      state: true,
       tenant: {
         select: {
           name: true,
@@ -53,6 +53,10 @@ export class GetAllLocationsUseCase {
       country: true,
       postalCode: true,
       timezone: true,
+      locationImages: true,
+      type: true,
+      phone: true,
+      email: true,
       parentLocation: {
         select: {
           id: true,
@@ -74,6 +78,12 @@ export class GetAllLocationsUseCase {
               id: true,
             },
           },
+        },
+      },
+      _count: {
+        select: {
+          departments: true,
+          staffProfiles: true,
         },
       },
     };

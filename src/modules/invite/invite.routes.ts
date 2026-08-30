@@ -407,7 +407,7 @@ router.post(
  */
 router.put(
   "/revoke/:inviteId",
-  validatePermission(PermissionCode.UserInvite),
+  validatePermission(PermissionCode.UserDeactivate),
   async (req: Request, res: Response, next: NextFunction) => {
     try {
       const { inviteId } = req.params as unknown as { inviteId: string };

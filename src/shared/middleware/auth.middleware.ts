@@ -88,6 +88,7 @@ export async function authenticate(
           status: true,
           tenant: {
             select: {
+              name: true,
               currentSubscription: {
                 select: {
                   id: true,
@@ -168,6 +169,7 @@ export async function authenticate(
       role: membership.roles,
       sessionId: session.id,
       currentSubscription: membership.tenant.currentSubscription,
+      tenantName: membership.tenant.name,
     } as AuthContext;
 
     next();

@@ -3,8 +3,8 @@ import { LocationStatus, LocationType } from "../../generated/prisma/enums";
 
 export const createLocationSchema = z.object({
   parentLocationId: z
-    .string({ error: "is required" })
-    .min(1, "cannot be empty")
+    .string()
+
     .optional(),
 
   name: z.string({ error: "is required" }).min(1, "cannot be empty").trim(),
@@ -21,12 +21,17 @@ export const createLocationSchema = z.object({
 
   isOperational: z.boolean({ error: "is required" }),
 
-  country: z.string({ error: "is required" }).min(1, "cannot be empty").trim(),
+  countryId: z
+    .string({ error: "is required" })
+    .min(1, "cannot be empty")
+    .trim(),
 
-  stateProvince: z.string().trim().optional(),
+  stateId: z.string().trim().optional(),
 
-  city: z.string().trim().optional(),
-
+  cityId: z.string().trim().optional(),
+  countryName: z.string().optional(),
+  stateName: z.string().optional(),
+  cityName: z.string().optional(),
   addressLine1: z.string().trim().optional(),
 
   addressLine2: z.string().trim().optional(),

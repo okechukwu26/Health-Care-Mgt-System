@@ -21,6 +21,7 @@ model Membership {
   userId          String
   tenantId        String
   createdLocation Location[]
+  createdDepartment   Department[]
   user            User       @relation(fields: [userId], references: [id], onDelete: Cascade)
   tenant          Tenant     @relation(fields: [tenantId], references: [id], onDelete: Cascade)
 

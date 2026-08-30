@@ -9,15 +9,18 @@ import {
 } from "../auth";
 import { GetTenantUseCase } from "./application/getTenant.usecase";
 import { successHandler } from "../../shared/middleware/successHandler";
+import { db } from "../../shared/kernel/prisma";
 import {
   hasher,
   membershipRepo,
   memberShipRoleRepo,
+  staffProfileRepo,
   tenantRepo,
 } from "../repo";
 import { CloneSystemRolesService } from "../auth/application/cloneSystemRoles.service";
 import { validate } from "../../shared/middleware/validate";
 import { signupTenantSchema } from "./validation";
+import { EmployeeNoService } from "../staffProfile/domain/staffProfile.employeeNo.service";
 
 const router = Router();
 const signupTenant = new SignupTenantUseCase(
@@ -27,6 +30,8 @@ const signupTenant = new SignupTenantUseCase(
   membershipRepo,
   clonseSystemService,
   memberShipRoleRepo,
+  staffProfileRepo,
+  new EmployeeNoService(staffProfileRepo),
 );
 const getTenant = new GetTenantUseCase(tenantRepo);
 /**
@@ -67,7 +72,6 @@ const getTenant = new GetTenantUseCase(tenantRepo);
  *       type: object
  *       required:
  *         - tenantName
- *         - slug
  *         - ownerFirstName
  *         - ownerLastName
  *         - ownerEmail
@@ -76,10 +80,6 @@ const getTenant = new GetTenantUseCase(tenantRepo);
  *         tenantName:
  *           type: string
  *           example: Acme Hospital
- *         slug:
- *           type: string
- *           description: Unique identifier for the tenant.
- *           example: acme-hospital
  *         ownerFirstName:
  *           type: string
  *           example: John
@@ -145,6 +145,9 @@ router.post(
         ownerLastName: req.body.ownerLastName,
         ownerEmail: req.body.ownerEmail,
         ownerPassword: req.body.ownerPassword,
+        currency: req.body.currency,
+        country: req.body.country,
+        timezone: req.body.timezone,
       });
       res.status(201).json(result);
     } catch (err) {
@@ -152,6 +155,49 @@ router.post(
     }
   },
 );
+/**
+ * @openapi
+ * /api/v1/tenant/public:
+ *   get:
+ *     tags:
+ *       - Tenant
+ *     summary: List all active tenants
+ *     description: Returns a public list of active healthcare organizations/tenants for patient selection during login and registration.
+ *     responses:
+ *       "200":
+ *         description: List of active tenants returned successfully.
+ */
+router.get(
+  "/public",
+  async (_req: Request, res: Response, next: NextFunction) => {
+    try {
+      const tenants = await db().tenant.findMany({
+        where: {
+          status: { in: ["ACTIVE", "PENDING"] },
+          deletedAt: null,
+        },
+        select: {
+          id: true,
+          name: true,
+          slug: true,
+          logoUrl: true,
+          defaultCurrency: true,
+          status: true,
+        },
+        orderBy: { name: "asc" },
+      });
+
+      successHandler(res, {
+        data: tenants,
+        message: "public tenants returned",
+        statusCode: 200,
+      });
+    } catch (error) {
+      next(error);
+    }
+  },
+);
+
 /**
  * @openapi
  * /api/v1/tenant/{identifier}:

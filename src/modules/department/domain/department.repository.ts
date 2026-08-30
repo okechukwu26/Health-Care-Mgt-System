@@ -25,4 +25,5 @@ export interface DepartmentRepository {
     where: Prisma.DepartmentWhereInput,
     select: Prisma.DepartmentSelect,
   ): Promise<departmentProps[] | []>;
+  findByCode(code: string, tenantId: string): Promise<DepartmentEntity | null>;
 }

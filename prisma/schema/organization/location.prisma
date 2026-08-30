@@ -39,9 +39,12 @@ model Location {
   isOperational     Boolean         @default(true)
   queueSequence     QueueSequence[]
   // Address
-  country           String
-  stateProvince     String?
-  city              String?
+  countryId String
+  country   Country @relation(fields: [countryId], references: [id])
+  stateId   String?
+  state     State?  @relation(fields: [stateId], references: [id])
+  cityId    String?
+  city      City?   @relation(fields: [cityId], references: [id])
   addressLine1      String?
   addressLine2      String?
   postalCode        String?
@@ -77,7 +80,7 @@ model Location {
   payments       Payment[]
   inventoryItems InventoryItem[]
   stockMovements StockMovement[]
-
+  locationImages LocationImage[]
   createdAt DateTime  @default(now())
   updatedAt DateTime  @updatedAt
   deletedAt DateTime?
@@ -85,6 +88,31 @@ model Location {
   @@unique([tenantId, code])
   @@index([tenantId, type])
   @@index([tenantId, isOperational])
-  @@index([tenantId, country, stateProvince, city])
+   @@index([countryId])
+  @@index([stateId])
+  @@index([cityId])
+  @@index([tenantId, countryId, stateId, cityId])
   @@index([parentLocationId])
+}
+
+model LocationImage {
+  id         String   @id @default(uuid())
+  locationId String
+
+  location Location @relation( fields: [locationId], references: [id],onDelete: Cascade)
+
+  url       String
+  fileName  String?
+  mimeType  String?
+  size      Int?
+  sortOrder Int     @default(0)
+  isPrimary Boolean @default(false)
+
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+  deletedAt DateTime?
+
+  @@index([locationId])
+  @@index([locationId, isPrimary])
+  @@index([locationId, sortOrder])
 }

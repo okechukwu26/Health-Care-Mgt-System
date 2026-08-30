@@ -21,9 +21,12 @@ import { MembershipProps } from "../../member/domain/membership.entity";
 import { MembershipNotFoundError } from "../../member/domain/membership.errors";
 import { MembershipRepository } from "../../member/domain/membership.repository";
 import { MembershipRoleRepository } from "../../role/domain/membershipRole.repository";
+import { BadRequestError } from "../../../errors";
+import { StaffProfileRepository } from "../../staffProfile/domain/staffProfile.repository";
+import { StaffProfileProps } from "../../staffProfile/domain/staffProfile.entity";
 
 export interface LoginInput {
-  tenantSlug: string;
+  id: string;
   email: string;
   password: string;
 }
@@ -36,7 +39,9 @@ export interface LoginResult {
   refreshToken: string;
   member: MembershipProps;
   role: MembershipRoleProps[];
+  staffProfile: StaffProfileProps | undefined;
 }
+
 export class LoginUserUseCase {
   constructor(
     private users: UserRepository,
@@ -46,11 +51,12 @@ export class LoginUserUseCase {
     private tokens: TokenService,
     private session: SessionRepository,
     private membershipRole: MembershipRoleRepository,
+    private staffProfileRepo: StaffProfileRepository,
   ) {}
 
   async execute(input: LoginInput): Promise<LoginResult> {
-    const tenant = await this.tenants.findBySlug(input.tenantSlug);
-    if (!tenant) throw new TenantNotFoundError(input.tenantSlug);
+    const tenant = await this.tenants.findById(input.id);
+    if (!tenant) throw new InvalidCredentialsError();
     const user = await this.users.findByEmail(input.email);
 
     if (!user) throw new InvalidCredentialsError();
@@ -73,6 +79,10 @@ export class LoginUserUseCase {
     user.noPassword();
     user.recordLogin(new Date());
     await this.users.save(user);
+    const staff = await this.staffProfileRepo.findByMembershipId(
+      membership.id,
+      membership.tenantId,
+    );
 
     const newJti = crypto.randomUUID();
     const token = this.tokens.signAccess({
@@ -107,6 +117,7 @@ export class LoginUserUseCase {
       tenant: tenant.toProps(),
       member: membership.toProps(),
       role: membershipRole.map((mr: MembershipRole) => mr.toProps()),
+      staffProfile: staff?.toProps(),
     };
   }
 }

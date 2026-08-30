@@ -5,45 +5,45 @@ import {
   LocationStatus,
   LocationType,
 } from "../../../generated/prisma/enums";
-import { runInTransaction } from "../../../shared/kernel/prisma";
 import { SubscriptionEntitlementService } from "../../subscription/domain/subscriptionEntitlement.service";
 import { TenantRepository } from "../../tenant/domain/tenant.repository";
 import { locationEntity } from "../domain/location.entity";
 import { LocationRepository } from "../domain/location.repository";
-import { v7 as uuidv7 } from "uuid";
+
+interface LocationImageInput {
+  url: string;
+  fileName?: string;
+  mimeType?: string;
+  size?: number;
+}
+
 export interface CreateLocationInput {
   tenantId: string;
-  membershipId: string;
-
-  parentLocationId: string;
+  memberCreatedById: string;
+  parentLocationId?: string;
   name: string;
   status: LocationStatus;
   type: LocationType;
-
   isOperational: boolean;
-
-  country: string;
-
-  stateProvince?: string;
-
-  city?: string;
+  cityId?: string;
+  stateId?: string;
+  countryId?: string;
+  countryName?: string;
+  stateName?: string;
+  cityName?: string;
 
   addressLine1?: string;
-
   addressLine2?: string;
-
   postalCode?: string;
-
   timezone?: string;
-
   phone?: string;
-
   latitude?: number;
-
   longitude?: number;
-
   email?: string;
+
+  images?: LocationImageInput[];
 }
+
 const LOCATION_TYPE_PREFIX: Record<LocationType, string> = {
   HEADQUARTERS: "HQ",
   WAREHOUSE: "WRH",
@@ -56,8 +56,6 @@ const LOCATION_TYPE_PREFIX: Record<LocationType, string> = {
   LABORATORY: "LAB",
   ADMIN_OFFICE: "ADM",
   OTHER: "OTH",
-
-  // add more as your enum grows
 };
 
 function generateLocationCode(name: string, type: LocationType): string {
@@ -66,11 +64,11 @@ function generateLocationCode(name: string, type: LocationType): string {
 
   const nameSlug = name
     .toUpperCase()
-    .replace(/[^A-Z0-9\s]/g, "") // strip special chars
+    .replace(/[^A-Z0-9\s]/g, "")
     .trim()
-    .split(/\s+/) // split into words
-    .map((word) => word.slice(0, 4)) // take up to 4 chars per word
-    .slice(0, 2) // max 2 words
+    .split(/\s+/)
+    .map((word) => word.slice(0, 4))
+    .slice(0, 2)
     .join("-");
 
   const suffix = Math.random().toString(36).substring(2, 6).toUpperCase();
@@ -86,17 +84,17 @@ export class CreateLocationUseCase {
   ) {}
 
   async execute(input: CreateLocationInput) {
-    console.log(input);
     await this.subscriptionEntitlementServiceRepo.check({
       tenantId: input.tenantId,
-      feature: FeatureKey.MULTI_LOCATION,
+
       limitKey: LimitKey.MAX_LOCATIONS,
     });
-    const tenant = await this.tenantRepo.findById(input.tenantId);
 
+    const tenant = await this.tenantRepo.findById(input.tenantId);
     if (!tenant) {
       throw new BadRequestError("Tenant not found");
     }
+
     if (input.parentLocationId) {
       const location = await this.locationRepo.findLocationById(
         input.parentLocationId,
@@ -106,69 +104,84 @@ export class CreateLocationUseCase {
         throw new BadRequestError("parent location not found");
       }
     }
+
     const code = await this.generateUniqueCode(
       input.name,
       input.tenantId,
       input.type,
     );
-    const location = locationEntity.create({
+    return this.locationRepo.create({
       tenantId: input.tenantId,
-      memberCreatedById: input.membershipId,
+      memberCreatedById: input.memberCreatedById,
       code,
       status: input.status,
       name: input.name,
-
       locationType: input.type,
-
       isOperational: input.isOperational,
-
-      country: input.country,
+      ...(input.countryName && {
+        countryName: input.countryName,
+      }),
+      ...(input.countryId && {
+        countryId: input.countryId,
+      }),
+      ...(input.stateId && {
+        stateId: input.stateId,
+      }),
+      ...(input.cityId && {
+        cityId: input.cityId,
+      }),
+      ...(input.stateName && {
+        stateName: input.stateName,
+      }),
+      ...(input.cityName && {
+        cityName: input.cityName,
+      }),
       ...(input.parentLocationId && {
         parentLocationId: input.parentLocationId,
       }),
-
-      ...(input.stateProvince !== undefined && {
-        stateProvince: input.stateProvince,
-      }),
-
-      ...(input.city !== undefined && {
-        city: input.city,
-      }),
-
-      ...(input.addressLine1 !== undefined && {
+      ...(input.addressLine1 && {
         addressLine1: input.addressLine1,
       }),
-
-      ...(input.addressLine2 !== undefined && {
+      ...(input.addressLine2 && {
         addressLine2: input.addressLine2,
       }),
-
-      ...(input.postalCode !== undefined && {
+      ...(input.postalCode && {
         postalCode: input.postalCode,
       }),
-
-      ...(input.timezone !== undefined && {
+      ...(input.timezone && {
         timezone: input.timezone,
       }),
-
-      ...(input.phone !== undefined && {
+      ...(input.phone && {
         phone: input.phone,
       }),
-
-      ...(input.latitude !== undefined && {
+      ...(input.latitude && {
         latitude: input.latitude,
       }),
-
-      ...(input.longitude !== undefined && {
+      ...(input.longitude && {
         longitude: input.longitude,
       }),
-
-      ...(input.email !== undefined && {
+      ...(input.email && {
         email: input.email,
       }),
+      ...(input.images?.length && {
+        locationImages: input.images.map((img, index) => ({
+          url: img.url,
+          ...(img.fileName && {
+            fileName: img.fileName,
+          }),
+          ...(img.mimeType && {
+            mimeType: img.mimeType,
+          }),
+          ...(img.size && {
+            size: img.size,
+          }),
+          sortOrder: index,
+          isPrimary: index === 0,
+        })),
+      }),
     });
-    await this.locationRepo.save(location);
   }
+
   private async generateUniqueCode(
     name: string,
     tenantId: string,

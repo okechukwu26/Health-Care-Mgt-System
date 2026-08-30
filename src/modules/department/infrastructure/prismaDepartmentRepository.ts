@@ -1,11 +1,18 @@
 import { Prisma } from "../../../generated/prisma/client";
 import { db } from "../../../shared/kernel/prisma";
 import { paginate, PaginatedResult } from "../../../shared/pagination";
-import { DepartmentEntity, departmentProps } from "../domain/department.entity";
+import {
+  DepartmentEntity,
+  departmentProps,
+  DepartmentImageProps,
+} from "../domain/department.entity";
 import { DepartmentRepository } from "../domain/department.repository";
 
 export class PrismaDepartmentRepository implements DepartmentRepository {
   async save(payload: DepartmentEntity) {
+    const images = payload.departmentImages;
+    console.log({ payload });
+
     await db().department.upsert({
       where: {
         id: payload.id,
@@ -15,19 +22,45 @@ export class PrismaDepartmentRepository implements DepartmentRepository {
         code: payload.code,
         name: payload.name,
         description: payload.description ?? null,
+        memberCreatedById: payload.memberCreatedById,
         isActive: payload.isActive,
         tenantId: payload.tenantId,
         ...(payload.locationId && {
           locationId: payload.locationId,
         }),
+        ...(images?.length && {
+          departmentImages: {
+            create: images.map((img: any) => ({
+              url: img.url,
+              fileName: img.fileName,
+              mimeType: img.mimeType,
+              size: img.size,
+              sortOrder: img.sortOrder ?? 0,
+              isPrimary: img.isPrimary ?? false,
+            })),
+          },
+        }),
       },
       update: {
         code: payload.code,
-        name: payload.code,
+        name: payload.name, // fixed — was payload.code
         description: payload.description ?? null,
         isActive: payload.isActive,
         ...(payload.locationId && {
           locationId: payload.locationId,
+        }),
+
+        ...(images?.length && {
+          departmentImages: {
+            create: images.map((img: any) => ({
+              url: img.url,
+              fileName: img.fileName,
+              mimeType: img.mimeType,
+              size: img.size,
+              sortOrder: img.sortOrder ?? 0,
+              isPrimary: img.isPrimary ?? false,
+            })),
+          },
         }),
       },
     });
@@ -44,9 +77,26 @@ export class PrismaDepartmentRepository implements DepartmentRepository {
       include: {
         tenant: true,
         location: true,
+        departmentImages: {
+          where: { deletedAt: null },
+          orderBy: { sortOrder: "asc" },
+        },
       },
     });
     return row ? this.toDomain(row) : null;
+  }
+  async findByCode(
+    code: string,
+    tenantId: string,
+  ): Promise<DepartmentEntity | null> {
+    const department = await db().department.findFirst({
+      where: {
+        code,
+        tenantId,
+      },
+    });
+
+    return department ? this.toDomain(department) : null;
   }
   async findByLocation(id: string, locationId: string, tenantId: string) {
     const row = await db().department.findUnique({
@@ -72,6 +122,10 @@ export class PrismaDepartmentRepository implements DepartmentRepository {
       include: {
         tenant: true,
         location: true,
+        departmentImages: {
+          where: { deletedAt: null },
+          orderBy: { sortOrder: "asc" },
+        },
       },
     });
     return row ? this.toDomain(row) : null;
@@ -119,7 +173,20 @@ export class PrismaDepartmentRepository implements DepartmentRepository {
       code: row.code,
       name: row.name,
       description: row.description,
-      deleteAt: row.deleteAt,
+      memberCreatedById: row.memberCreatedById,
+      memberCreatedBy: row.memberCreatedBy,
+      deleteAt: row.deletedAt, // fixed — was row.deleteAt (undefined)
+      departmentImages: row.departmentImages
+        ? row.departmentImages.map((img: any) => ({
+            id: img.id,
+            url: img.url,
+            fileName: img.fileName ?? undefined,
+            mimeType: img.mimeType ?? undefined,
+            size: img.size ?? undefined,
+            sortOrder: img.sortOrder,
+            isPrimary: img.isPrimary,
+          }))
+        : undefined,
     };
 
     return DepartmentEntity.reconstitute(props);

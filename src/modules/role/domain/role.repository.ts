@@ -1,13 +1,13 @@
 import { Prisma } from "../../../generated/prisma/client";
 import { PaginatedResult } from "../../../shared/pagination";
-import { Role } from "./role.entity";
+import { Role, RoleProps } from "./role.entity";
 
 export interface RoleRepository {
   save(role: Role): Promise<void>;
   getTenantRoles(
     where: Prisma.RoleWhereInput,
     select: Prisma.RoleSelect,
-  ): Promise<Role[] | []>;
+  ): Promise<RoleProps[] | []>;
   getTenantRole(id: string, tenantId: string): Promise<Role | null>;
   getPaginatedTenantRoles(
     page: number,

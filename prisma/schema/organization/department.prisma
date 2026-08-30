@@ -11,12 +11,13 @@ model Department {
   name        String
   description String?
   isActive    Boolean @default(true)
-
+   memberCreatedById String
+  memberCreatedBy   Membership      @relation(fields: [memberCreatedById], references: [id])
   staffProfiles    StaffProfile[]
   staffAssignments StaffAssignment[]
   appointments     Appointment[]
   encounters       Encounter[]
-
+  departmentImages DepartmentImage[]
   // ── membership primary department back-relations ────────────────────
   primaryMemberships Membership[]       @relation("MembershipPrimaryDepartment")
   primaryInvites     MembershipInvite[] @relation("InvitePrimaryDepartment")
@@ -28,4 +29,26 @@ model Department {
   @@unique([tenantId, code])
   @@index([tenantId, isActive])
   @@index([locationId])
+}
+
+model DepartmentImage {
+  id           String     @id @default(uuid())
+  departmentId String
+
+  department Department @relation(fields: [departmentId],references: [id], onDelete: Cascade)
+
+  url       String
+  fileName  String?
+  mimeType  String?
+  size      Int?
+  sortOrder Int     @default(0)
+  isPrimary Boolean @default(false)
+
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+  deletedAt DateTime?
+
+  @@index([departmentId])
+  @@index([departmentId, isPrimary])
+  @@index([departmentId, sortOrder])
 }

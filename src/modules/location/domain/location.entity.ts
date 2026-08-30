@@ -3,6 +3,20 @@ import { Membership } from "../../../generated/prisma/client";
 import { LocationStatus, LocationType } from "../../../generated/prisma/enums";
 import { v7 as uuidv7 } from "uuid";
 
+export interface LocationImageProps {
+  id?: string;
+  url: string;
+  fileName?: string;
+  mimeType?: string;
+  size?: number;
+  sortOrder?: number;
+  isPrimary?: boolean;
+}
+export interface GeographyRef {
+  id: string;
+  name: string;
+}
+
 export interface LocationProps {
   id: string;
   tenantId: string;
@@ -10,10 +24,18 @@ export interface LocationProps {
   name: string;
   type: LocationType;
   isOperational: boolean;
-  country: string;
+
   stateProvince?: string;
   memberCreatedById: string;
-  city?: string;
+  countryId: string;
+  stateId?: string;
+  cityId?: string;
+
+  // Denormalized display data — populated from relations on read,
+  // never written directly. Absent on a freshly-created entity.
+  country?: GeographyRef | null;
+  state?: GeographyRef | null;
+  city?: GeographyRef | null;
   addressLine1?: string;
   addressLine2?: string;
   postalCode?: string;
@@ -36,6 +58,8 @@ export interface LocationProps {
       id: string;
     };
   } | null;
+
+  locationImages?: LocationImageProps[];
 }
 
 export type LocationUpdateInput = Partial<
@@ -43,7 +67,6 @@ export type LocationUpdateInput = Partial<
     LocationProps,
     | "addressLine1"
     | "addressLine2"
-    | "city"
     | "code"
     | "latitude"
     | "longitude"
@@ -51,8 +74,9 @@ export type LocationUpdateInput = Partial<
     | "phone"
     | "postalCode"
     | "timezone"
-    | "stateProvince"
-    | "country"
+    | "countryId"
+    | "stateId"
+    | "cityId"
     | "status"
   >
 >;
@@ -65,10 +89,9 @@ export class locationEntity {
     code: string;
     name: string;
     isOperational: boolean;
-    country: string;
+
     locationType: LocationType;
-    stateProvince?: string;
-    city?: string;
+
     addressLine1?: string;
     addressLine2?: string;
     postalCode?: string;
@@ -79,7 +102,11 @@ export class locationEntity {
     email?: string;
     parentLocationId?: string;
     memberCreatedById: string;
+    countryId: string;
+    stateId?: string;
+    cityId?: string;
     status: LocationStatus;
+    locationImages?: LocationImageProps[];
   }) {
     return new locationEntity({
       id: uuidv7(),
@@ -87,8 +114,14 @@ export class locationEntity {
       code: input.code,
       name: input.name,
       type: input.locationType,
+      countryId: input.countryId,
+      country: null,
+      city: null,
+      state: null,
+      ...(input.stateId !== undefined && { stateId: input.stateId }),
+      ...(input.cityId !== undefined && { cityId: input.cityId }),
       isOperational: input.isOperational,
-      country: input.country,
+
       parentLocation: null,
       memberCreatedBy: null,
       status: input.status,
@@ -96,14 +129,6 @@ export class locationEntity {
         parentLocationId: input.parentLocationId,
       }),
       memberCreatedById: input.memberCreatedById,
-
-      ...(input.stateProvince !== undefined && {
-        stateProvince: input.stateProvince,
-      }),
-
-      ...(input.city !== undefined && {
-        city: input.city,
-      }),
 
       ...(input.addressLine1 !== undefined && {
         addressLine1: input.addressLine1,
@@ -135,6 +160,10 @@ export class locationEntity {
 
       ...(input.email !== undefined && {
         email: input.email,
+      }),
+
+      ...(input.locationImages?.length && {
+        locationImages: input.locationImages,
       }),
     });
   }
@@ -176,7 +205,7 @@ export class locationEntity {
     return this.props.isOperational;
   }
 
-  get country(): string {
+  get country(): GeographyRef | undefined | null {
     return this.props.country;
   }
   get parentLocationId(): string | undefined {
@@ -186,11 +215,20 @@ export class locationEntity {
     return this.props.memberCreatedById;
   }
 
-  get stateProvince(): string | undefined {
-    return this.props.stateProvince;
+  get state(): GeographyRef | undefined | null {
+    return this.props.state;
+  }
+  get countryId(): string {
+    return this.props.countryId;
+  }
+  get stateId(): string | undefined {
+    return this.props.stateId;
+  }
+  get cityId(): string | undefined {
+    return this.props.cityId;
   }
 
-  get city(): string | undefined {
+  get city(): GeographyRef | undefined | null {
     return this.props.city;
   }
 
@@ -225,6 +263,11 @@ export class locationEntity {
   get email(): string | undefined {
     return this.props.email;
   }
+
+  get locationImages(): LocationImageProps[] | undefined {
+    return this.props.locationImages;
+  }
+
   toProps(): Readonly<LocationProps> {
     return this.props;
   }

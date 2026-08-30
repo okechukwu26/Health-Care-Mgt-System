@@ -106,6 +106,23 @@ export class PrismaPatientRepository implements PatientRepository {
     });
     return row ? this.toDomain(row).toProps() : null;
   }
+  async findAllPatientByEmail(email: string) {
+    const row = await db().patient.findMany({
+      where: {
+        email,
+      },
+      select: {
+        id: true,
+        tenant: {
+          select: {
+            id: true,
+            name: true,
+          },
+        },
+      },
+    });
+    return row;
+  }
 
   async findByMedicalRecordNo(
     mrn: string,

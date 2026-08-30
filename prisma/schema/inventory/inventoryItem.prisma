@@ -24,7 +24,7 @@ model InventoryItem {
   currentStock  Decimal           @default(0) @db.Decimal(12, 3)
   unitCost      Decimal           @default(0) @db.Decimal(12, 2)
   isActive      Boolean           @default(true)
-
+   stockImages   StockImage[]
   stockMovements StockMovement[]
   dispenseItems  DispenseItem[]
     medicationId String?
@@ -42,4 +42,25 @@ model InventoryItem {
   // Low-stock / reorder dashboards filter active items and compare
   // currentStock to reorderLevel — this index covers the active-item scan.
   @@index([tenantId, isActive])
+}
+
+model StockImage {
+  id          String        @id @default(uuid())
+  inventoryId String
+  inventory   InventoryItem @relation(fields: [inventoryId],references: [id],onDelete: Cascade)
+
+  url         String
+  fileName    String?
+  mimeType    String?
+  size        Int?
+  sortOrder   Int           @default(0)
+  isPrimary   Boolean       @default(false)
+
+  createdAt   DateTime      @default(now())
+  updatedAt   DateTime      @updatedAt
+  deletedAt   DateTime?
+
+  @@index([inventoryId])
+  @@index([inventoryId, isPrimary])
+  @@index([inventoryId, sortOrder])
 }

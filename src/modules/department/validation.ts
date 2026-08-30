@@ -6,15 +6,7 @@ export const createDepartmentSchema = z.object({
     .trim()
     .min(1, "is required")
     .max(100, "must be at most 100 characters"),
-  code: z
-    .string({ error: "is required" })
-    .trim()
-    .min(1, "is required")
-    .max(20, "code must be at most 20 characters")
-    .regex(
-      /^[A-Z0-9_-]+$/i,
-      "code must contain only letters, numbers, hyphens, and underscores",
-    ),
+
   description: z
     .string()
     .trim()

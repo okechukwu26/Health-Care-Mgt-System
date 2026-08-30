@@ -314,6 +314,7 @@ export type InventoryItemWhereInput = {
   deletedAt?: Prisma.DateTimeNullableFilter<"InventoryItem"> | Date | string | null
   tenant?: Prisma.XOR<Prisma.TenantScalarRelationFilter, Prisma.TenantWhereInput>
   location?: Prisma.XOR<Prisma.LocationNullableScalarRelationFilter, Prisma.LocationWhereInput> | null
+  stockImages?: Prisma.StockImageListRelationFilter
   stockMovements?: Prisma.StockMovementListRelationFilter
   dispenseItems?: Prisma.DispenseItemListRelationFilter
   medication?: Prisma.XOR<Prisma.MedicationNullableScalarRelationFilter, Prisma.MedicationWhereInput> | null
@@ -338,6 +339,7 @@ export type InventoryItemOrderByWithRelationInput = {
   deletedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   tenant?: Prisma.TenantOrderByWithRelationInput
   location?: Prisma.LocationOrderByWithRelationInput
+  stockImages?: Prisma.StockImageOrderByRelationAggregateInput
   stockMovements?: Prisma.StockMovementOrderByRelationAggregateInput
   dispenseItems?: Prisma.DispenseItemOrderByRelationAggregateInput
   medication?: Prisma.MedicationOrderByWithRelationInput
@@ -367,6 +369,7 @@ export type InventoryItemWhereUniqueInput = Prisma.AtLeast<{
   deletedAt?: Prisma.DateTimeNullableFilter<"InventoryItem"> | Date | string | null
   tenant?: Prisma.XOR<Prisma.TenantScalarRelationFilter, Prisma.TenantWhereInput>
   location?: Prisma.XOR<Prisma.LocationNullableScalarRelationFilter, Prisma.LocationWhereInput> | null
+  stockImages?: Prisma.StockImageListRelationFilter
   stockMovements?: Prisma.StockMovementListRelationFilter
   dispenseItems?: Prisma.DispenseItemListRelationFilter
   medication?: Prisma.XOR<Prisma.MedicationNullableScalarRelationFilter, Prisma.MedicationWhereInput> | null
@@ -434,6 +437,7 @@ export type InventoryItemCreateInput = {
   deletedAt?: Date | string | null
   tenant: Prisma.TenantCreateNestedOneWithoutInventoryItemsInput
   location?: Prisma.LocationCreateNestedOneWithoutInventoryItemsInput
+  stockImages?: Prisma.StockImageCreateNestedManyWithoutInventoryInput
   stockMovements?: Prisma.StockMovementCreateNestedManyWithoutInventoryItemInput
   dispenseItems?: Prisma.DispenseItemCreateNestedManyWithoutInventoryItemInput
   medication?: Prisma.MedicationCreateNestedOneWithoutInventoryItemsInput
@@ -456,6 +460,7 @@ export type InventoryItemUncheckedCreateInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
+  stockImages?: Prisma.StockImageUncheckedCreateNestedManyWithoutInventoryInput
   stockMovements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutInventoryItemInput
   dispenseItems?: Prisma.DispenseItemUncheckedCreateNestedManyWithoutInventoryItemInput
 }
@@ -476,6 +481,7 @@ export type InventoryItemUpdateInput = {
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   tenant?: Prisma.TenantUpdateOneRequiredWithoutInventoryItemsNestedInput
   location?: Prisma.LocationUpdateOneWithoutInventoryItemsNestedInput
+  stockImages?: Prisma.StockImageUpdateManyWithoutInventoryNestedInput
   stockMovements?: Prisma.StockMovementUpdateManyWithoutInventoryItemNestedInput
   dispenseItems?: Prisma.DispenseItemUpdateManyWithoutInventoryItemNestedInput
   medication?: Prisma.MedicationUpdateOneWithoutInventoryItemsNestedInput
@@ -498,6 +504,7 @@ export type InventoryItemUncheckedUpdateInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  stockImages?: Prisma.StockImageUncheckedUpdateManyWithoutInventoryNestedInput
   stockMovements?: Prisma.StockMovementUncheckedUpdateManyWithoutInventoryItemNestedInput
   dispenseItems?: Prisma.DispenseItemUncheckedUpdateManyWithoutInventoryItemNestedInput
 }
@@ -660,6 +667,20 @@ export type EnumInventoryItemTypeFieldUpdateOperationsInput = {
   set?: $Enums.InventoryItemType
 }
 
+export type InventoryItemCreateNestedOneWithoutStockImagesInput = {
+  create?: Prisma.XOR<Prisma.InventoryItemCreateWithoutStockImagesInput, Prisma.InventoryItemUncheckedCreateWithoutStockImagesInput>
+  connectOrCreate?: Prisma.InventoryItemCreateOrConnectWithoutStockImagesInput
+  connect?: Prisma.InventoryItemWhereUniqueInput
+}
+
+export type InventoryItemUpdateOneRequiredWithoutStockImagesNestedInput = {
+  create?: Prisma.XOR<Prisma.InventoryItemCreateWithoutStockImagesInput, Prisma.InventoryItemUncheckedCreateWithoutStockImagesInput>
+  connectOrCreate?: Prisma.InventoryItemCreateOrConnectWithoutStockImagesInput
+  upsert?: Prisma.InventoryItemUpsertWithoutStockImagesInput
+  connect?: Prisma.InventoryItemWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.InventoryItemUpdateToOneWithWhereWithoutStockImagesInput, Prisma.InventoryItemUpdateWithoutStockImagesInput>, Prisma.InventoryItemUncheckedUpdateWithoutStockImagesInput>
+}
+
 export type InventoryItemCreateNestedOneWithoutStockMovementsInput = {
   create?: Prisma.XOR<Prisma.InventoryItemCreateWithoutStockMovementsInput, Prisma.InventoryItemUncheckedCreateWithoutStockMovementsInput>
   connectOrCreate?: Prisma.InventoryItemCreateOrConnectWithoutStockMovementsInput
@@ -816,6 +837,106 @@ export type InventoryItemUncheckedUpdateManyWithoutTenantNestedInput = {
   deleteMany?: Prisma.InventoryItemScalarWhereInput | Prisma.InventoryItemScalarWhereInput[]
 }
 
+export type InventoryItemCreateWithoutStockImagesInput = {
+  id?: string
+  code: string
+  name: string
+  type?: $Enums.InventoryItemType
+  description?: string | null
+  unitOfMeasure?: string | null
+  reorderLevel?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  currentStock?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  unitCost?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  deletedAt?: Date | string | null
+  tenant: Prisma.TenantCreateNestedOneWithoutInventoryItemsInput
+  location?: Prisma.LocationCreateNestedOneWithoutInventoryItemsInput
+  stockMovements?: Prisma.StockMovementCreateNestedManyWithoutInventoryItemInput
+  dispenseItems?: Prisma.DispenseItemCreateNestedManyWithoutInventoryItemInput
+  medication?: Prisma.MedicationCreateNestedOneWithoutInventoryItemsInput
+}
+
+export type InventoryItemUncheckedCreateWithoutStockImagesInput = {
+  id?: string
+  tenantId: string
+  locationId?: string | null
+  code: string
+  name: string
+  type?: $Enums.InventoryItemType
+  description?: string | null
+  unitOfMeasure?: string | null
+  reorderLevel?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  currentStock?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  unitCost?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  isActive?: boolean
+  medicationId?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  deletedAt?: Date | string | null
+  stockMovements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutInventoryItemInput
+  dispenseItems?: Prisma.DispenseItemUncheckedCreateNestedManyWithoutInventoryItemInput
+}
+
+export type InventoryItemCreateOrConnectWithoutStockImagesInput = {
+  where: Prisma.InventoryItemWhereUniqueInput
+  create: Prisma.XOR<Prisma.InventoryItemCreateWithoutStockImagesInput, Prisma.InventoryItemUncheckedCreateWithoutStockImagesInput>
+}
+
+export type InventoryItemUpsertWithoutStockImagesInput = {
+  update: Prisma.XOR<Prisma.InventoryItemUpdateWithoutStockImagesInput, Prisma.InventoryItemUncheckedUpdateWithoutStockImagesInput>
+  create: Prisma.XOR<Prisma.InventoryItemCreateWithoutStockImagesInput, Prisma.InventoryItemUncheckedCreateWithoutStockImagesInput>
+  where?: Prisma.InventoryItemWhereInput
+}
+
+export type InventoryItemUpdateToOneWithWhereWithoutStockImagesInput = {
+  where?: Prisma.InventoryItemWhereInput
+  data: Prisma.XOR<Prisma.InventoryItemUpdateWithoutStockImagesInput, Prisma.InventoryItemUncheckedUpdateWithoutStockImagesInput>
+}
+
+export type InventoryItemUpdateWithoutStockImagesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  code?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  type?: Prisma.EnumInventoryItemTypeFieldUpdateOperationsInput | $Enums.InventoryItemType
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  unitOfMeasure?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reorderLevel?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  currentStock?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  unitCost?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  tenant?: Prisma.TenantUpdateOneRequiredWithoutInventoryItemsNestedInput
+  location?: Prisma.LocationUpdateOneWithoutInventoryItemsNestedInput
+  stockMovements?: Prisma.StockMovementUpdateManyWithoutInventoryItemNestedInput
+  dispenseItems?: Prisma.DispenseItemUpdateManyWithoutInventoryItemNestedInput
+  medication?: Prisma.MedicationUpdateOneWithoutInventoryItemsNestedInput
+}
+
+export type InventoryItemUncheckedUpdateWithoutStockImagesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  tenantId?: Prisma.StringFieldUpdateOperationsInput | string
+  locationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  code?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  type?: Prisma.EnumInventoryItemTypeFieldUpdateOperationsInput | $Enums.InventoryItemType
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  unitOfMeasure?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reorderLevel?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  currentStock?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  unitCost?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  medicationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  stockMovements?: Prisma.StockMovementUncheckedUpdateManyWithoutInventoryItemNestedInput
+  dispenseItems?: Prisma.DispenseItemUncheckedUpdateManyWithoutInventoryItemNestedInput
+}
+
 export type InventoryItemCreateWithoutStockMovementsInput = {
   id?: string
   code: string
@@ -832,6 +953,7 @@ export type InventoryItemCreateWithoutStockMovementsInput = {
   deletedAt?: Date | string | null
   tenant: Prisma.TenantCreateNestedOneWithoutInventoryItemsInput
   location?: Prisma.LocationCreateNestedOneWithoutInventoryItemsInput
+  stockImages?: Prisma.StockImageCreateNestedManyWithoutInventoryInput
   dispenseItems?: Prisma.DispenseItemCreateNestedManyWithoutInventoryItemInput
   medication?: Prisma.MedicationCreateNestedOneWithoutInventoryItemsInput
 }
@@ -853,6 +975,7 @@ export type InventoryItemUncheckedCreateWithoutStockMovementsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
+  stockImages?: Prisma.StockImageUncheckedCreateNestedManyWithoutInventoryInput
   dispenseItems?: Prisma.DispenseItemUncheckedCreateNestedManyWithoutInventoryItemInput
 }
 
@@ -888,6 +1011,7 @@ export type InventoryItemUpdateWithoutStockMovementsInput = {
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   tenant?: Prisma.TenantUpdateOneRequiredWithoutInventoryItemsNestedInput
   location?: Prisma.LocationUpdateOneWithoutInventoryItemsNestedInput
+  stockImages?: Prisma.StockImageUpdateManyWithoutInventoryNestedInput
   dispenseItems?: Prisma.DispenseItemUpdateManyWithoutInventoryItemNestedInput
   medication?: Prisma.MedicationUpdateOneWithoutInventoryItemsNestedInput
 }
@@ -909,6 +1033,7 @@ export type InventoryItemUncheckedUpdateWithoutStockMovementsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  stockImages?: Prisma.StockImageUncheckedUpdateManyWithoutInventoryNestedInput
   dispenseItems?: Prisma.DispenseItemUncheckedUpdateManyWithoutInventoryItemNestedInput
 }
 
@@ -927,6 +1052,7 @@ export type InventoryItemCreateWithoutLocationInput = {
   updatedAt?: Date | string
   deletedAt?: Date | string | null
   tenant: Prisma.TenantCreateNestedOneWithoutInventoryItemsInput
+  stockImages?: Prisma.StockImageCreateNestedManyWithoutInventoryInput
   stockMovements?: Prisma.StockMovementCreateNestedManyWithoutInventoryItemInput
   dispenseItems?: Prisma.DispenseItemCreateNestedManyWithoutInventoryItemInput
   medication?: Prisma.MedicationCreateNestedOneWithoutInventoryItemsInput
@@ -948,6 +1074,7 @@ export type InventoryItemUncheckedCreateWithoutLocationInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
+  stockImages?: Prisma.StockImageUncheckedCreateNestedManyWithoutInventoryInput
   stockMovements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutInventoryItemInput
   dispenseItems?: Prisma.DispenseItemUncheckedCreateNestedManyWithoutInventoryItemInput
 }
@@ -1016,6 +1143,7 @@ export type InventoryItemCreateWithoutDispenseItemsInput = {
   deletedAt?: Date | string | null
   tenant: Prisma.TenantCreateNestedOneWithoutInventoryItemsInput
   location?: Prisma.LocationCreateNestedOneWithoutInventoryItemsInput
+  stockImages?: Prisma.StockImageCreateNestedManyWithoutInventoryInput
   stockMovements?: Prisma.StockMovementCreateNestedManyWithoutInventoryItemInput
   medication?: Prisma.MedicationCreateNestedOneWithoutInventoryItemsInput
 }
@@ -1037,6 +1165,7 @@ export type InventoryItemUncheckedCreateWithoutDispenseItemsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
+  stockImages?: Prisma.StockImageUncheckedCreateNestedManyWithoutInventoryInput
   stockMovements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutInventoryItemInput
 }
 
@@ -1072,6 +1201,7 @@ export type InventoryItemUpdateWithoutDispenseItemsInput = {
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   tenant?: Prisma.TenantUpdateOneRequiredWithoutInventoryItemsNestedInput
   location?: Prisma.LocationUpdateOneWithoutInventoryItemsNestedInput
+  stockImages?: Prisma.StockImageUpdateManyWithoutInventoryNestedInput
   stockMovements?: Prisma.StockMovementUpdateManyWithoutInventoryItemNestedInput
   medication?: Prisma.MedicationUpdateOneWithoutInventoryItemsNestedInput
 }
@@ -1093,6 +1223,7 @@ export type InventoryItemUncheckedUpdateWithoutDispenseItemsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  stockImages?: Prisma.StockImageUncheckedUpdateManyWithoutInventoryNestedInput
   stockMovements?: Prisma.StockMovementUncheckedUpdateManyWithoutInventoryItemNestedInput
 }
 
@@ -1112,6 +1243,7 @@ export type InventoryItemCreateWithoutMedicationInput = {
   deletedAt?: Date | string | null
   tenant: Prisma.TenantCreateNestedOneWithoutInventoryItemsInput
   location?: Prisma.LocationCreateNestedOneWithoutInventoryItemsInput
+  stockImages?: Prisma.StockImageCreateNestedManyWithoutInventoryInput
   stockMovements?: Prisma.StockMovementCreateNestedManyWithoutInventoryItemInput
   dispenseItems?: Prisma.DispenseItemCreateNestedManyWithoutInventoryItemInput
 }
@@ -1132,6 +1264,7 @@ export type InventoryItemUncheckedCreateWithoutMedicationInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
+  stockImages?: Prisma.StockImageUncheckedCreateNestedManyWithoutInventoryInput
   stockMovements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutInventoryItemInput
   dispenseItems?: Prisma.DispenseItemUncheckedCreateNestedManyWithoutInventoryItemInput
 }
@@ -1177,6 +1310,7 @@ export type InventoryItemCreateWithoutTenantInput = {
   updatedAt?: Date | string
   deletedAt?: Date | string | null
   location?: Prisma.LocationCreateNestedOneWithoutInventoryItemsInput
+  stockImages?: Prisma.StockImageCreateNestedManyWithoutInventoryInput
   stockMovements?: Prisma.StockMovementCreateNestedManyWithoutInventoryItemInput
   dispenseItems?: Prisma.DispenseItemCreateNestedManyWithoutInventoryItemInput
   medication?: Prisma.MedicationCreateNestedOneWithoutInventoryItemsInput
@@ -1198,6 +1332,7 @@ export type InventoryItemUncheckedCreateWithoutTenantInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
+  stockImages?: Prisma.StockImageUncheckedCreateNestedManyWithoutInventoryInput
   stockMovements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutInventoryItemInput
   dispenseItems?: Prisma.DispenseItemUncheckedCreateNestedManyWithoutInventoryItemInput
 }
@@ -1261,6 +1396,7 @@ export type InventoryItemUpdateWithoutLocationInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   tenant?: Prisma.TenantUpdateOneRequiredWithoutInventoryItemsNestedInput
+  stockImages?: Prisma.StockImageUpdateManyWithoutInventoryNestedInput
   stockMovements?: Prisma.StockMovementUpdateManyWithoutInventoryItemNestedInput
   dispenseItems?: Prisma.DispenseItemUpdateManyWithoutInventoryItemNestedInput
   medication?: Prisma.MedicationUpdateOneWithoutInventoryItemsNestedInput
@@ -1282,6 +1418,7 @@ export type InventoryItemUncheckedUpdateWithoutLocationInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  stockImages?: Prisma.StockImageUncheckedUpdateManyWithoutInventoryNestedInput
   stockMovements?: Prisma.StockMovementUncheckedUpdateManyWithoutInventoryItemNestedInput
   dispenseItems?: Prisma.DispenseItemUncheckedUpdateManyWithoutInventoryItemNestedInput
 }
@@ -1338,6 +1475,7 @@ export type InventoryItemUpdateWithoutMedicationInput = {
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   tenant?: Prisma.TenantUpdateOneRequiredWithoutInventoryItemsNestedInput
   location?: Prisma.LocationUpdateOneWithoutInventoryItemsNestedInput
+  stockImages?: Prisma.StockImageUpdateManyWithoutInventoryNestedInput
   stockMovements?: Prisma.StockMovementUpdateManyWithoutInventoryItemNestedInput
   dispenseItems?: Prisma.DispenseItemUpdateManyWithoutInventoryItemNestedInput
 }
@@ -1358,6 +1496,7 @@ export type InventoryItemUncheckedUpdateWithoutMedicationInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  stockImages?: Prisma.StockImageUncheckedUpdateManyWithoutInventoryNestedInput
   stockMovements?: Prisma.StockMovementUncheckedUpdateManyWithoutInventoryItemNestedInput
   dispenseItems?: Prisma.DispenseItemUncheckedUpdateManyWithoutInventoryItemNestedInput
 }
@@ -1413,6 +1552,7 @@ export type InventoryItemUpdateWithoutTenantInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   location?: Prisma.LocationUpdateOneWithoutInventoryItemsNestedInput
+  stockImages?: Prisma.StockImageUpdateManyWithoutInventoryNestedInput
   stockMovements?: Prisma.StockMovementUpdateManyWithoutInventoryItemNestedInput
   dispenseItems?: Prisma.DispenseItemUpdateManyWithoutInventoryItemNestedInput
   medication?: Prisma.MedicationUpdateOneWithoutInventoryItemsNestedInput
@@ -1434,6 +1574,7 @@ export type InventoryItemUncheckedUpdateWithoutTenantInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  stockImages?: Prisma.StockImageUncheckedUpdateManyWithoutInventoryNestedInput
   stockMovements?: Prisma.StockMovementUncheckedUpdateManyWithoutInventoryItemNestedInput
   dispenseItems?: Prisma.DispenseItemUncheckedUpdateManyWithoutInventoryItemNestedInput
 }
@@ -1462,11 +1603,13 @@ export type InventoryItemUncheckedUpdateManyWithoutTenantInput = {
  */
 
 export type InventoryItemCountOutputType = {
+  stockImages: number
   stockMovements: number
   dispenseItems: number
 }
 
 export type InventoryItemCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  stockImages?: boolean | InventoryItemCountOutputTypeCountStockImagesArgs
   stockMovements?: boolean | InventoryItemCountOutputTypeCountStockMovementsArgs
   dispenseItems?: boolean | InventoryItemCountOutputTypeCountDispenseItemsArgs
 }
@@ -1479,6 +1622,13 @@ export type InventoryItemCountOutputTypeDefaultArgs<ExtArgs extends runtime.Type
    * Select specific fields to fetch from the InventoryItemCountOutputType
    */
   select?: Prisma.InventoryItemCountOutputTypeSelect<ExtArgs> | null
+}
+
+/**
+ * InventoryItemCountOutputType without action
+ */
+export type InventoryItemCountOutputTypeCountStockImagesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.StockImageWhereInput
 }
 
 /**
@@ -1515,6 +1665,7 @@ export type InventoryItemSelect<ExtArgs extends runtime.Types.Extensions.Interna
   deletedAt?: boolean
   tenant?: boolean | Prisma.TenantDefaultArgs<ExtArgs>
   location?: boolean | Prisma.InventoryItem$locationArgs<ExtArgs>
+  stockImages?: boolean | Prisma.InventoryItem$stockImagesArgs<ExtArgs>
   stockMovements?: boolean | Prisma.InventoryItem$stockMovementsArgs<ExtArgs>
   dispenseItems?: boolean | Prisma.InventoryItem$dispenseItemsArgs<ExtArgs>
   medication?: boolean | Prisma.InventoryItem$medicationArgs<ExtArgs>
@@ -1546,6 +1697,7 @@ export type InventoryItemOmit<ExtArgs extends runtime.Types.Extensions.InternalA
 export type InventoryItemInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   tenant?: boolean | Prisma.TenantDefaultArgs<ExtArgs>
   location?: boolean | Prisma.InventoryItem$locationArgs<ExtArgs>
+  stockImages?: boolean | Prisma.InventoryItem$stockImagesArgs<ExtArgs>
   stockMovements?: boolean | Prisma.InventoryItem$stockMovementsArgs<ExtArgs>
   dispenseItems?: boolean | Prisma.InventoryItem$dispenseItemsArgs<ExtArgs>
   medication?: boolean | Prisma.InventoryItem$medicationArgs<ExtArgs>
@@ -1557,6 +1709,7 @@ export type $InventoryItemPayload<ExtArgs extends runtime.Types.Extensions.Inter
   objects: {
     tenant: Prisma.$TenantPayload<ExtArgs>
     location: Prisma.$LocationPayload<ExtArgs> | null
+    stockImages: Prisma.$StockImagePayload<ExtArgs>[]
     stockMovements: Prisma.$StockMovementPayload<ExtArgs>[]
     dispenseItems: Prisma.$DispenseItemPayload<ExtArgs>[]
     medication: Prisma.$MedicationPayload<ExtArgs> | null
@@ -1920,6 +2073,7 @@ export interface Prisma__InventoryItemClient<T, Null = never, ExtArgs extends ru
   readonly [Symbol.toStringTag]: "PrismaPromise"
   tenant<T extends Prisma.TenantDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.TenantDefaultArgs<ExtArgs>>): Prisma.Prisma__TenantClient<runtime.Types.Result.GetResult<Prisma.$TenantPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   location<T extends Prisma.InventoryItem$locationArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.InventoryItem$locationArgs<ExtArgs>>): Prisma.Prisma__LocationClient<runtime.Types.Result.GetResult<Prisma.$LocationPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  stockImages<T extends Prisma.InventoryItem$stockImagesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.InventoryItem$stockImagesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$StockImagePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   stockMovements<T extends Prisma.InventoryItem$stockMovementsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.InventoryItem$stockMovementsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$StockMovementPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   dispenseItems<T extends Prisma.InventoryItem$dispenseItemsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.InventoryItem$dispenseItemsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$DispenseItemPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   medication<T extends Prisma.InventoryItem$medicationArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.InventoryItem$medicationArgs<ExtArgs>>): Prisma.Prisma__MedicationClient<runtime.Types.Result.GetResult<Prisma.$MedicationPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
@@ -2332,6 +2486,30 @@ export type InventoryItem$locationArgs<ExtArgs extends runtime.Types.Extensions.
    */
   include?: Prisma.LocationInclude<ExtArgs> | null
   where?: Prisma.LocationWhereInput
+}
+
+/**
+ * InventoryItem.stockImages
+ */
+export type InventoryItem$stockImagesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the StockImage
+   */
+  select?: Prisma.StockImageSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the StockImage
+   */
+  omit?: Prisma.StockImageOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.StockImageInclude<ExtArgs> | null
+  where?: Prisma.StockImageWhereInput
+  orderBy?: Prisma.StockImageOrderByWithRelationInput | Prisma.StockImageOrderByWithRelationInput[]
+  cursor?: Prisma.StockImageWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.StockImageScalarFieldEnum | Prisma.StockImageScalarFieldEnum[]
 }
 
 /**

@@ -32,7 +32,7 @@ model User {
 
   otp      Otp?
   sessions Session[]
-
+  profileUrl   String?
   memberships Membership[]
 
   invitesSent     MembershipInvite[] @relation("InvitesSent")

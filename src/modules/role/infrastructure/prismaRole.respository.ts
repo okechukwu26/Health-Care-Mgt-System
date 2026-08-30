@@ -39,13 +39,13 @@ export class PrismaRoleRepository implements RoleRepository {
   async getTenantRoles(
     where: Prisma.RoleWhereInput,
     select: Prisma.RoleSelect,
-  ): Promise<Role[] | []> {
+  ): Promise<RoleProps[] | []> {
     const rows = await db().role.findMany({
       where,
       select,
     });
 
-    return rows.length ? rows.map((row) => this.toDomain(row)) : [];
+    return rows.length ? rows.map((row) => this.toDomain(row).toProps()) : [];
   }
 
   async getPaginatedTenantRoles(

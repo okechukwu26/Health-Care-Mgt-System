@@ -29,6 +29,13 @@ import { SubscriptionEntitlementService } from "./subscription/domain/subscripti
 import { PrismaTenantSubscriptionEventRepository } from "./subscription/infrastructure/tenantSubscriptionEvent.prisma-repository";
 import { PrismaPrescriptionRepository } from "./prescription/infrastructure/prisma-prescription.repository";
 import { PrismaMedicationRepository } from "./medication/infrastructure/prisma-medication.repository";
+import { PrismaInventoryItemRepository } from "./inventory/infrastructure/prismaInventoryItemRepository";
+import { PrismaPatientAccountRepository } from "./patientAccount/infrastructure/prismaPatientAccount.repository";
+import { PrismaPatientSessionRepository } from "./patientAccount/infrastructure/prismaPatientSession.repository";
+import { JwtPatientTokenService } from "./patientAccount/infrastructure/jwtPatientTokenService";
+import { PrismaDashboardAnalyticsRepository } from "./dashboard/infrastructure/Prismadashboardanalyticsrepository";
+import { CachedDashboardAnalyticsRepository } from "./dashboard/domain/Cacheddashboardanalyticsrepository";
+import { PrismaRegionRepository } from "./region/infrastructure/prismaRegionRepository";
 
 const userRepo = new PrismaUserRepository();
 const membershipRepo = new PrismaMembershipRepository();
@@ -61,7 +68,16 @@ const subscriptionEntitlementServiceRepo = new SubscriptionEntitlementService();
 const tenantSubEventRepo = new PrismaTenantSubscriptionEventRepository();
 const prescriptionRepo = new PrismaPrescriptionRepository();
 const medicationRepo = new PrismaMedicationRepository();
+const inventoryItemRepo = new PrismaInventoryItemRepository();
+const patientAccountRepo = new PrismaPatientAccountRepository();
+const patientSessionRepo = new PrismaPatientSessionRepository();
+const patientToken = new JwtPatientTokenService();
+const dashboardAnalyticRepo = new PrismaDashboardAnalyticsRepository();
+const regionRepo = new PrismaRegionRepository();
+
 export {
+  regionRepo,
+  dashboardAnalyticRepo,
   userRepo,
   membershipInviteRepo,
   membershipRepo,
@@ -93,4 +109,8 @@ export {
   tenantSubEventRepo,
   prescriptionRepo,
   medicationRepo,
+  inventoryItemRepo,
+  patientAccountRepo,
+  patientSessionRepo,
+  patientToken,
 };

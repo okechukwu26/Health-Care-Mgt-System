@@ -167,6 +167,7 @@ CREATE TABLE `User` (
     `status` ENUM('ACTIVE', 'SUSPENDED', 'DEACTIVATED') NOT NULL DEFAULT 'ACTIVE',
     `lastLoginAt` DATETIME(3) NULL,
     `primaryLocationId` VARCHAR(191) NULL,
+    `profileUrl` VARCHAR(191) NULL,
     `createdAt` DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3),
     `updatedAt` DATETIME(3) NOT NULL,
     `deletedAt` DATETIME(3) NULL,
@@ -320,7 +321,7 @@ CREATE TABLE `Prescription` (
     `encounterId` VARCHAR(191) NOT NULL,
     `prescribedById` VARCHAR(191) NULL,
     `notes` VARCHAR(191) NULL,
-    `status` VARCHAR(191) NOT NULL DEFAULT 'ACTIVE',
+    `status` ENUM('ACTIVE', 'COMPLETED', 'CANCELLED') NOT NULL DEFAULT 'ACTIVE',
     `createdAt` DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3),
     `updatedAt` DATETIME(3) NOT NULL,
     `deletedAt` DATETIME(3) NULL,
@@ -489,14 +490,36 @@ CREATE TABLE `InventoryItem` (
     `currentStock` DECIMAL(12, 3) NOT NULL DEFAULT 0,
     `unitCost` DECIMAL(12, 2) NOT NULL DEFAULT 0,
     `isActive` BOOLEAN NOT NULL DEFAULT true,
+    `medicationId` VARCHAR(191) NULL,
     `createdAt` DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3),
     `updatedAt` DATETIME(3) NOT NULL,
     `deletedAt` DATETIME(3) NULL,
 
+    INDEX `InventoryItem_tenantId_medicationId_idx`(`tenantId`, `medicationId`),
     INDEX `InventoryItem_tenantId_type_idx`(`tenantId`, `type`),
     INDEX `InventoryItem_tenantId_locationId_idx`(`tenantId`, `locationId`),
     INDEX `InventoryItem_tenantId_isActive_idx`(`tenantId`, `isActive`),
     UNIQUE INDEX `InventoryItem_tenantId_code_key`(`tenantId`, `code`),
+    PRIMARY KEY (`id`)
+) DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+
+-- CreateTable
+CREATE TABLE `StockImage` (
+    `id` VARCHAR(191) NOT NULL,
+    `inventoryId` VARCHAR(191) NOT NULL,
+    `url` VARCHAR(191) NOT NULL,
+    `fileName` VARCHAR(191) NULL,
+    `mimeType` VARCHAR(191) NULL,
+    `size` INTEGER NULL,
+    `sortOrder` INTEGER NOT NULL DEFAULT 0,
+    `isPrimary` BOOLEAN NOT NULL DEFAULT false,
+    `createdAt` DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3),
+    `updatedAt` DATETIME(3) NOT NULL,
+    `deletedAt` DATETIME(3) NULL,
+
+    INDEX `StockImage_inventoryId_idx`(`inventoryId`),
+    INDEX `StockImage_inventoryId_isPrimary_idx`(`inventoryId`, `isPrimary`),
+    INDEX `StockImage_inventoryId_sortOrder_idx`(`inventoryId`, `sortOrder`),
     PRIMARY KEY (`id`)
 ) DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 
@@ -591,6 +614,7 @@ CREATE TABLE `Department` (
     `name` VARCHAR(191) NOT NULL,
     `description` VARCHAR(191) NULL,
     `isActive` BOOLEAN NOT NULL DEFAULT true,
+    `memberCreatedById` VARCHAR(191) NOT NULL,
     `createdAt` DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3),
     `updatedAt` DATETIME(3) NOT NULL,
     `deletedAt` DATETIME(3) NULL,
@@ -598,6 +622,26 @@ CREATE TABLE `Department` (
     INDEX `Department_tenantId_isActive_idx`(`tenantId`, `isActive`),
     INDEX `Department_locationId_idx`(`locationId`),
     UNIQUE INDEX `Department_tenantId_code_key`(`tenantId`, `code`),
+    PRIMARY KEY (`id`)
+) DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+
+-- CreateTable
+CREATE TABLE `DepartmentImage` (
+    `id` VARCHAR(191) NOT NULL,
+    `departmentId` VARCHAR(191) NOT NULL,
+    `url` VARCHAR(191) NOT NULL,
+    `fileName` VARCHAR(191) NULL,
+    `mimeType` VARCHAR(191) NULL,
+    `size` INTEGER NULL,
+    `sortOrder` INTEGER NOT NULL DEFAULT 0,
+    `isPrimary` BOOLEAN NOT NULL DEFAULT false,
+    `createdAt` DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3),
+    `updatedAt` DATETIME(3) NOT NULL,
+    `deletedAt` DATETIME(3) NULL,
+
+    INDEX `DepartmentImage_departmentId_idx`(`departmentId`),
+    INDEX `DepartmentImage_departmentId_isPrimary_idx`(`departmentId`, `isPrimary`),
+    INDEX `DepartmentImage_departmentId_sortOrder_idx`(`departmentId`, `sortOrder`),
     PRIMARY KEY (`id`)
 ) DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 
@@ -611,9 +655,9 @@ CREATE TABLE `Location` (
     `name` VARCHAR(191) NOT NULL,
     `type` ENUM('HEADQUARTERS', 'REGIONAL_OFFICE', 'HOSPITAL', 'CLINIC', 'SPECIALIST_CENTER', 'DIAGNOSTIC_CENTER', 'LABORATORY', 'PHARMACY', 'WAREHOUSE', 'ADMIN_OFFICE', 'OTHER') NOT NULL,
     `isOperational` BOOLEAN NOT NULL DEFAULT true,
-    `country` VARCHAR(191) NOT NULL,
-    `stateProvince` VARCHAR(191) NULL,
-    `city` VARCHAR(191) NULL,
+    `countryId` VARCHAR(191) NOT NULL,
+    `stateId` VARCHAR(191) NULL,
+    `cityId` VARCHAR(191) NULL,
     `addressLine1` VARCHAR(191) NULL,
     `addressLine2` VARCHAR(191) NULL,
     `postalCode` VARCHAR(191) NULL,
@@ -629,9 +673,32 @@ CREATE TABLE `Location` (
 
     INDEX `Location_tenantId_type_idx`(`tenantId`, `type`),
     INDEX `Location_tenantId_isOperational_idx`(`tenantId`, `isOperational`),
-    INDEX `Location_tenantId_country_stateProvince_city_idx`(`tenantId`, `country`, `stateProvince`, `city`),
+    INDEX `Location_countryId_idx`(`countryId`),
+    INDEX `Location_stateId_idx`(`stateId`),
+    INDEX `Location_cityId_idx`(`cityId`),
+    INDEX `Location_tenantId_countryId_stateId_cityId_idx`(`tenantId`, `countryId`, `stateId`, `cityId`),
     INDEX `Location_parentLocationId_idx`(`parentLocationId`),
     UNIQUE INDEX `Location_tenantId_code_key`(`tenantId`, `code`),
+    PRIMARY KEY (`id`)
+) DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+
+-- CreateTable
+CREATE TABLE `LocationImage` (
+    `id` VARCHAR(191) NOT NULL,
+    `locationId` VARCHAR(191) NOT NULL,
+    `url` VARCHAR(191) NOT NULL,
+    `fileName` VARCHAR(191) NULL,
+    `mimeType` VARCHAR(191) NULL,
+    `size` INTEGER NULL,
+    `sortOrder` INTEGER NOT NULL DEFAULT 0,
+    `isPrimary` BOOLEAN NOT NULL DEFAULT false,
+    `createdAt` DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3),
+    `updatedAt` DATETIME(3) NOT NULL,
+    `deletedAt` DATETIME(3) NULL,
+
+    INDEX `LocationImage_locationId_idx`(`locationId`),
+    INDEX `LocationImage_locationId_isPrimary_idx`(`locationId`, `isPrimary`),
+    INDEX `LocationImage_locationId_sortOrder_idx`(`locationId`, `sortOrder`),
     PRIMARY KEY (`id`)
 ) DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 
@@ -825,6 +892,7 @@ CREATE TABLE `Patient` (
     `nationality` VARCHAR(191) NULL,
     `language` VARCHAR(191) NULL,
     `religion` VARCHAR(191) NULL,
+    `patientImage` VARCHAR(191) NULL,
     `registeredByMembershipId` VARCHAR(191) NULL,
     `primaryLocationId` VARCHAR(191) NULL,
     `createdAt` DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3),
@@ -835,6 +903,50 @@ CREATE TABLE `Patient` (
     INDEX `Patient_tenantId_phone_idx`(`tenantId`, `phone`),
     INDEX `Patient_tenantId_dateOfBirth_idx`(`tenantId`, `dateOfBirth`),
     UNIQUE INDEX `Patient_tenantId_medicalRecordNo_key`(`tenantId`, `medicalRecordNo`),
+    PRIMARY KEY (`id`)
+) DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+
+-- CreateTable
+CREATE TABLE `PatientAccount` (
+    `id` VARCHAR(191) NOT NULL,
+    `patientId` VARCHAR(191) NOT NULL,
+    `tenantId` VARCHAR(191) NOT NULL,
+    `hasChangePassword` BOOLEAN NOT NULL DEFAULT false,
+    `email` VARCHAR(191) NULL,
+    `passwordHash` VARCHAR(191) NULL,
+    `status` ENUM('PENDING', 'ACTIVE', 'LOCKED', 'SUSPENDED', 'DISABLED') NOT NULL DEFAULT 'PENDING',
+    `emailVerifiedAt` DATETIME(3) NULL,
+    `lastLoginAt` DATETIME(3) NULL,
+    `failedLoginAttempts` INTEGER NOT NULL DEFAULT 0,
+    `lockedUntil` DATETIME(3) NULL,
+    `createdAt` DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3),
+    `updatedAt` DATETIME(3) NOT NULL,
+    `deletedAt` DATETIME(3) NULL,
+
+    UNIQUE INDEX `PatientAccount_patientId_key`(`patientId`),
+    INDEX `PatientAccount_tenantId_status_idx`(`tenantId`, `status`),
+    UNIQUE INDEX `PatientAccount_tenantId_email_key`(`tenantId`, `email`),
+    PRIMARY KEY (`id`)
+) DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+
+-- CreateTable
+CREATE TABLE `PatientSession` (
+    `id` VARCHAR(191) NOT NULL,
+    `jti` VARCHAR(191) NOT NULL,
+    `patientAccountId` VARCHAR(191) NOT NULL,
+    `currentTokenHash` VARCHAR(64) NOT NULL,
+    `userAgent` VARCHAR(191) NULL,
+    `ipAddress` VARCHAR(191) NULL,
+    `revokedAt` DATETIME(3) NULL,
+    `revokedReason` ENUM('LOGOUT', 'EVICTED_OLDEST', 'EXPIRED', 'ADMIN_REVOKED', 'PASSWORD_CHANGED', 'TOKEN_REUSE_DETECTED', 'SUSPENDED') NULL,
+    `createdAt` DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3),
+    `lastUsedAt` DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3),
+    `expiresAt` DATETIME(3) NOT NULL,
+
+    UNIQUE INDEX `PatientSession_jti_key`(`jti`),
+    UNIQUE INDEX `PatientSession_currentTokenHash_key`(`currentTokenHash`),
+    INDEX `PatientSession_patientAccountId_revokedAt_idx`(`patientAccountId`, `revokedAt`),
+    INDEX `PatientSession_expiresAt_idx`(`expiresAt`),
     PRIMARY KEY (`id`)
 ) DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 
@@ -886,7 +998,7 @@ CREATE TABLE `Medication` (
     `code` VARCHAR(191) NOT NULL,
     `name` VARCHAR(191) NOT NULL,
     `genericName` VARCHAR(191) NULL,
-    `form` VARCHAR(191) NULL,
+    `form` ENUM('TABLET', 'CAPSULE', 'SYRUP', 'INJECTION', 'CREAM', 'OINTMENT', 'DROPS', 'INHALER', 'SUPPOSITORY', 'PATCH', 'OTHER') NULL,
     `strength` VARCHAR(191) NULL,
     `unit` VARCHAR(191) NULL,
     `controlledSubstance` BOOLEAN NOT NULL DEFAULT false,
@@ -957,6 +1069,44 @@ CREATE TABLE `RadiologyTestCatalog` (
     INDEX `RadiologyTestCatalog_tenantId_isActive_idx`(`tenantId`, `isActive`),
     INDEX `RadiologyTestCatalog_tenantId_modality_idx`(`tenantId`, `modality`),
     UNIQUE INDEX `RadiologyTestCatalog_tenantId_code_key`(`tenantId`, `code`),
+    PRIMARY KEY (`id`)
+) DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+
+-- CreateTable
+CREATE TABLE `Country` (
+    `id` VARCHAR(191) NOT NULL,
+    `name` VARCHAR(191) NOT NULL,
+    `normalizedName` VARCHAR(191) NOT NULL,
+    `isoCode` VARCHAR(191) NOT NULL,
+    `createdAt` DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3),
+
+    UNIQUE INDEX `Country_normalizedName_key`(`normalizedName`),
+    UNIQUE INDEX `Country_isoCode_key`(`isoCode`),
+    PRIMARY KEY (`id`)
+) DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+
+-- CreateTable
+CREATE TABLE `State` (
+    `id` VARCHAR(191) NOT NULL,
+    `countryId` VARCHAR(191) NOT NULL,
+    `name` VARCHAR(191) NOT NULL,
+    `normalizedName` VARCHAR(191) NOT NULL,
+    `isoCode` VARCHAR(191) NULL,
+    `createdAt` DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3),
+
+    UNIQUE INDEX `State_countryId_normalizedName_key`(`countryId`, `normalizedName`),
+    PRIMARY KEY (`id`)
+) DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+
+-- CreateTable
+CREATE TABLE `City` (
+    `id` VARCHAR(191) NOT NULL,
+    `stateId` VARCHAR(191) NOT NULL,
+    `name` VARCHAR(191) NOT NULL,
+    `normalizedName` VARCHAR(191) NOT NULL,
+    `createdAt` DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3),
+
+    UNIQUE INDEX `City_stateId_normalizedName_key`(`stateId`, `normalizedName`),
     PRIMARY KEY (`id`)
 ) DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 
@@ -1457,6 +1607,12 @@ ALTER TABLE `InventoryItem` ADD CONSTRAINT `InventoryItem_tenantId_fkey` FOREIGN
 ALTER TABLE `InventoryItem` ADD CONSTRAINT `InventoryItem_locationId_fkey` FOREIGN KEY (`locationId`) REFERENCES `Location`(`id`) ON DELETE SET NULL ON UPDATE CASCADE;
 
 -- AddForeignKey
+ALTER TABLE `InventoryItem` ADD CONSTRAINT `InventoryItem_medicationId_fkey` FOREIGN KEY (`medicationId`) REFERENCES `Medication`(`id`) ON DELETE SET NULL ON UPDATE CASCADE;
+
+-- AddForeignKey
+ALTER TABLE `StockImage` ADD CONSTRAINT `StockImage_inventoryId_fkey` FOREIGN KEY (`inventoryId`) REFERENCES `InventoryItem`(`id`) ON DELETE CASCADE ON UPDATE CASCADE;
+
+-- AddForeignKey
 ALTER TABLE `StockMovement` ADD CONSTRAINT `StockMovement_tenantId_fkey` FOREIGN KEY (`tenantId`) REFERENCES `Tenant`(`id`) ON DELETE RESTRICT ON UPDATE CASCADE;
 
 -- AddForeignKey
@@ -1499,13 +1655,31 @@ ALTER TABLE `Department` ADD CONSTRAINT `Department_tenantId_fkey` FOREIGN KEY (
 ALTER TABLE `Department` ADD CONSTRAINT `Department_locationId_fkey` FOREIGN KEY (`locationId`) REFERENCES `Location`(`id`) ON DELETE SET NULL ON UPDATE CASCADE;
 
 -- AddForeignKey
+ALTER TABLE `Department` ADD CONSTRAINT `Department_memberCreatedById_fkey` FOREIGN KEY (`memberCreatedById`) REFERENCES `Membership`(`id`) ON DELETE RESTRICT ON UPDATE CASCADE;
+
+-- AddForeignKey
+ALTER TABLE `DepartmentImage` ADD CONSTRAINT `DepartmentImage_departmentId_fkey` FOREIGN KEY (`departmentId`) REFERENCES `Department`(`id`) ON DELETE CASCADE ON UPDATE CASCADE;
+
+-- AddForeignKey
 ALTER TABLE `Location` ADD CONSTRAINT `Location_tenantId_fkey` FOREIGN KEY (`tenantId`) REFERENCES `Tenant`(`id`) ON DELETE CASCADE ON UPDATE CASCADE;
 
 -- AddForeignKey
 ALTER TABLE `Location` ADD CONSTRAINT `Location_parentLocationId_fkey` FOREIGN KEY (`parentLocationId`) REFERENCES `Location`(`id`) ON DELETE RESTRICT ON UPDATE CASCADE;
 
 -- AddForeignKey
+ALTER TABLE `Location` ADD CONSTRAINT `Location_countryId_fkey` FOREIGN KEY (`countryId`) REFERENCES `Country`(`id`) ON DELETE RESTRICT ON UPDATE CASCADE;
+
+-- AddForeignKey
+ALTER TABLE `Location` ADD CONSTRAINT `Location_stateId_fkey` FOREIGN KEY (`stateId`) REFERENCES `State`(`id`) ON DELETE SET NULL ON UPDATE CASCADE;
+
+-- AddForeignKey
+ALTER TABLE `Location` ADD CONSTRAINT `Location_cityId_fkey` FOREIGN KEY (`cityId`) REFERENCES `City`(`id`) ON DELETE SET NULL ON UPDATE CASCADE;
+
+-- AddForeignKey
 ALTER TABLE `Location` ADD CONSTRAINT `Location_memberCreatedById_fkey` FOREIGN KEY (`memberCreatedById`) REFERENCES `Membership`(`id`) ON DELETE RESTRICT ON UPDATE CASCADE;
+
+-- AddForeignKey
+ALTER TABLE `LocationImage` ADD CONSTRAINT `LocationImage_locationId_fkey` FOREIGN KEY (`locationId`) REFERENCES `Location`(`id`) ON DELETE CASCADE ON UPDATE CASCADE;
 
 -- AddForeignKey
 ALTER TABLE `Room` ADD CONSTRAINT `Room_tenantId_fkey` FOREIGN KEY (`tenantId`) REFERENCES `Tenant`(`id`) ON DELETE RESTRICT ON UPDATE CASCADE;
@@ -1577,6 +1751,15 @@ ALTER TABLE `Patient` ADD CONSTRAINT `Patient_registeredByMembershipId_fkey` FOR
 ALTER TABLE `Patient` ADD CONSTRAINT `Patient_primaryLocationId_fkey` FOREIGN KEY (`primaryLocationId`) REFERENCES `Location`(`id`) ON DELETE SET NULL ON UPDATE CASCADE;
 
 -- AddForeignKey
+ALTER TABLE `PatientAccount` ADD CONSTRAINT `PatientAccount_patientId_fkey` FOREIGN KEY (`patientId`) REFERENCES `Patient`(`id`) ON DELETE CASCADE ON UPDATE CASCADE;
+
+-- AddForeignKey
+ALTER TABLE `PatientAccount` ADD CONSTRAINT `PatientAccount_tenantId_fkey` FOREIGN KEY (`tenantId`) REFERENCES `Tenant`(`id`) ON DELETE CASCADE ON UPDATE CASCADE;
+
+-- AddForeignKey
+ALTER TABLE `PatientSession` ADD CONSTRAINT `PatientSession_patientAccountId_fkey` FOREIGN KEY (`patientAccountId`) REFERENCES `PatientAccount`(`id`) ON DELETE CASCADE ON UPDATE CASCADE;
+
+-- AddForeignKey
 ALTER TABLE `DispenseRecord` ADD CONSTRAINT `DispenseRecord_tenantId_fkey` FOREIGN KEY (`tenantId`) REFERENCES `Tenant`(`id`) ON DELETE RESTRICT ON UPDATE CASCADE;
 
 -- AddForeignKey
@@ -1632,6 +1815,12 @@ ALTER TABLE `RadiologyOrderItem` ADD CONSTRAINT `RadiologyOrderItem_radiologyTes
 
 -- AddForeignKey
 ALTER TABLE `RadiologyTestCatalog` ADD CONSTRAINT `RadiologyTestCatalog_tenantId_fkey` FOREIGN KEY (`tenantId`) REFERENCES `Tenant`(`id`) ON DELETE RESTRICT ON UPDATE CASCADE;
+
+-- AddForeignKey
+ALTER TABLE `State` ADD CONSTRAINT `State_countryId_fkey` FOREIGN KEY (`countryId`) REFERENCES `Country`(`id`) ON DELETE CASCADE ON UPDATE CASCADE;
+
+-- AddForeignKey
+ALTER TABLE `City` ADD CONSTRAINT `City_stateId_fkey` FOREIGN KEY (`stateId`) REFERENCES `State`(`id`) ON DELETE CASCADE ON UPDATE CASCADE;
 
 -- AddForeignKey
 ALTER TABLE `AuditLog` ADD CONSTRAINT `AuditLog_tenantId_fkey` FOREIGN KEY (`tenantId`) REFERENCES `Tenant`(`id`) ON DELETE RESTRICT ON UPDATE CASCADE;

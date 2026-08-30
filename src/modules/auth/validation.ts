@@ -1,7 +1,7 @@
 import { z } from "zod";
 
 export const loginSchema = z.object({
-  tenantSlug: z.string({ error: "is required" }).trim(),
+  tenantId: z.string({ error: "is required" }).trim(),
   email: z
     .string({ error: "is required" })
     .trim()

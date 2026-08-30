@@ -22,7 +22,7 @@ export class AssignUsecase {
     );
     if (!role) throw new RoleNotFoundError();
 
-    role.assertEditable();
+    // role.assertEditable();
 
     const uniqueIds = [...new Set(input.permissionIds)];
     const toAssign = role.filterUnassigned(uniqueIds);

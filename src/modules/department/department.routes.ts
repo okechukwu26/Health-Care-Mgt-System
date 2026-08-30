@@ -9,6 +9,8 @@ import { validate } from "../../shared/middleware/validate";
 import { createDepartmentSchema } from "./validation";
 import { validatePermission } from "../../shared/middleware/permission";
 import { PermissionCode } from "../role/permission.enum";
+import { extractFileUrl, getUploader } from "../../config/upload";
+import { parseFormDataBody } from "../../shared/middleware/parseFormDataBody";
 
 const router = Router();
 
@@ -25,45 +27,45 @@ const getDepartmentUsecase = new GetDepartmentUseCase(departmentRepo);
  *       - Department
  *     summary: Create a department
  *     description: >
- *       Creates a new department for the authenticated tenant.
- *       The tenant ID is obtained from the authenticated user's access token
- *       and does not need to be provided in the request body.
+ *       Creates a new department for the authenticated tenant, with optional
+ *       image uploads. The tenant ID is obtained from the authenticated
+ *       user's access token and does not need to be provided in the request
+ *       body.
  *     operationId: createDepartment
  *     security:
  *       - bearerAuth: []
  *     requestBody:
  *       required: true
  *       content:
- *         application/json:
+ *         multipart/form-data:
  *           schema:
  *             type: object
  *             required:
  *               - name
- *               - code
  *               - isActive
  *             properties:
  *               name:
  *                 type: string
  *                 example: Cardiology
- *                 description: The name of the department.
- *               code:
- *                 type: string
- *                 example: CARD
- *                 description: A unique code identifying the department within the tenant.
  *               description:
  *                 type: string
  *                 nullable: true
  *                 example: Department responsible for cardiovascular care.
- *                 description: An optional description of the department.
  *               isActive:
- *                 type: boolean
- *                 example: true
- *                 description: Indicates whether the department is currently active.
+ *                 type: string
+ *                 enum: ["true", "false"]
+ *                 description: Sent as a string field in multipart form data
+ *                 example: "true"
  *               locationId:
  *                 type: string
  *                 nullable: true
  *                 example: clx123456789
- *                 description: Optional ID of the location associated with the department.
+ *               images:
+ *                 type: array
+ *                 items:
+ *                   type: string
+ *                   format: binary
+ *                 description: Optional department images (max 5, 5MB each)
  *     responses:
  *       201:
  *         description: Department created successfully.
@@ -96,15 +98,27 @@ const getDepartmentUsecase = new GetDepartmentUseCase(departmentRepo);
  */
 router.post(
   "/",
-  validatePermission(PermissionCode.OrgDepartmentManage),
+  validatePermission(PermissionCode.OrgDepartmentCreate),
+  getUploader().array("images", 5),
+  parseFormDataBody,
   validate({ body: createDepartmentSchema }),
   async (req: Request, res: Response, next: NextFunction) => {
     try {
-      const { tenantId } = req.auth as AuthContext;
+      const { tenantId, membershipId } = req.auth as AuthContext;
+      const files = (req.files as Express.Multer.File[]) ?? [];
+
       const payload = {
         ...req.body,
         tenantId,
+        memberCreatedById: membershipId,
+        departmentImages: files.map((file) => ({
+          url: extractFileUrl(file),
+          fileName: file.originalname,
+          mimeType: file.mimetype,
+          size: file.size,
+        })),
       };
+
       const data = await createDepartmentUsecase.execute(payload);
       successHandler(res, {
         data,
@@ -240,7 +254,7 @@ router.post(
 
 router.get(
   "/",
-  validatePermission(PermissionCode.OrgDepartmentManage),
+  validatePermission(PermissionCode.OrgDepartmentRead),
   async (req: Request, res: Response, next: NextFunction) => {
     try {
       const { page, limit, search, locationId, active } =
@@ -366,7 +380,7 @@ router.get(
 
 router.get(
   "/:departmentId",
-  validatePermission(PermissionCode.OrgDepartmentManage),
+  validatePermission(PermissionCode.OrgDepartmentRead),
   async (req: Request, res: Response, next: NextFunction) => {
     try {
       const { tenantId } = req.auth as AuthContext;

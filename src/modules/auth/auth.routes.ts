@@ -13,6 +13,7 @@ import {
   memberShipRoleRepo,
   otpRepo,
   session,
+  staffProfileRepo,
   tenantMember,
   tenantRepo,
   token,
@@ -42,6 +43,7 @@ const loginUser = new LoginUserUseCase(
   token,
   session,
   memberShipRoleRepo,
+  staffProfileRepo,
 );
 const resetPasswordUseCase = new ResetPasswordUseCase(
   otpRepo,
@@ -78,11 +80,11 @@ const changePasswordUseCase = new ChangePasswordUseCase(userRepo, hasher);
  *           schema:
  *             type: object
  *             required:
- *               - tenantSlug
+ *               - tenantId
  *               - email
  *               - password
  *             properties:
- *               tenantSlug:
+ *               tenantId:
  *                 type: string
  *                 example: acme-hospital
  *               email:
@@ -116,7 +118,7 @@ publicRouter.post(
   async (req: Request, res: Response, next: NextFunction) => {
     try {
       const data = await loginUser.execute({
-        tenantSlug: req.body.tenantSlug,
+        id: req.body.tenantId,
         email: req.body.email,
         password: req.body.password,
       });

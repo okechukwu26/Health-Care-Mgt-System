@@ -75,7 +75,7 @@ const getStaffAssignmentsUsecase = new GetStaffAssignmentsUsecase(
  */
 router.post(
   "/",
-  validatePermission(PermissionCode.OrgStaffManage),
+  validatePermission(PermissionCode.StaffAssignmentCreate),
   validate({ body: assignStaffSchema }),
   async (req: Request, res: Response, next: NextFunction) => {
     try {
@@ -148,7 +148,7 @@ router.post(
  */
 router.get(
   "/",
-  validatePermission(PermissionCode.OrgStaffManage),
+  validatePermission(PermissionCode.StaffAssignmentRead),
 
   async (req: Request, res: Response, next: NextFunction) => {
     try {
@@ -264,7 +264,7 @@ router.get(
  */
 router.patch(
   "/:id/end",
-  validatePermission(PermissionCode.OrgStaffManage),
+  validatePermission(PermissionCode.StaffAssignmentUpdate),
   async (req: Request, res: Response, next: NextFunction) => {
     try {
       const { id } = req.params as { id: string };
@@ -358,6 +358,7 @@ router.patch(
  */
 router.patch(
   "/make/primary/:staffAssignmentId",
+  validatePermission(PermissionCode.StaffAssignmentUpdate),
   async (req: Request, res: Response, next: NextFunction) => {
     try {
       const { staffAssignmentId } = req.params as unknown as {
@@ -451,6 +452,7 @@ router.patch(
  */
 router.patch(
   "/make/secondary/:staffAssignmentId",
+  validatePermission(PermissionCode.StaffAssignmentUpdate),
   async (req: Request, res: Response, next: NextFunction) => {
     try {
       const { staffAssignmentId } = req.params as unknown as {

@@ -96,7 +96,7 @@ const getStaffProfileUsecase = new GetStaffProfileUsecase(staffProfileRepo);
  */
 router.post(
   "/",
-  validatePermission(PermissionCode.OrgStaffManage),
+  validatePermission(PermissionCode.StaffProfileCreate),
   validate({ body: createStaffProfileSchema }),
   async (req: Request, res: Response, next: NextFunction) => {
     try {
@@ -165,7 +165,7 @@ router.post(
  */
 router.get(
   "/",
-  validatePermission(PermissionCode.OrgStaffManage),
+  validatePermission(PermissionCode.StaffProfileRead),
   async (req: Request, res: Response, next: NextFunction) => {
     try {
       const parsed = getStaffQuerySchema.parse(req.query);
@@ -290,7 +290,7 @@ router.get("/:id", async (req: Request, res: Response, next: NextFunction) => {
  */
 router.patch(
   "/:id",
-  validatePermission(PermissionCode.OrgStaffManage),
+  validatePermission(PermissionCode.StaffProfileUpdate),
   validate({ body: updateStaffProfileSchema }),
   async (req: Request, res: Response, next: NextFunction) => {
     try {
@@ -354,7 +354,7 @@ router.patch(
  */
 router.patch(
   "/:id/terminate",
-  validatePermission(PermissionCode.OrgStaffManage),
+  validatePermission(PermissionCode.StaffProfileUpdate),
   async (req: Request, res: Response, next: NextFunction) => {
     try {
       const { id } = req.params as { id: string };

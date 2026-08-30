@@ -32,6 +32,7 @@ export type DepartmentMinAggregateOutputType = {
   name: string | null
   description: string | null
   isActive: boolean | null
+  memberCreatedById: string | null
   createdAt: Date | null
   updatedAt: Date | null
   deletedAt: Date | null
@@ -45,6 +46,7 @@ export type DepartmentMaxAggregateOutputType = {
   name: string | null
   description: string | null
   isActive: boolean | null
+  memberCreatedById: string | null
   createdAt: Date | null
   updatedAt: Date | null
   deletedAt: Date | null
@@ -58,6 +60,7 @@ export type DepartmentCountAggregateOutputType = {
   name: number
   description: number
   isActive: number
+  memberCreatedById: number
   createdAt: number
   updatedAt: number
   deletedAt: number
@@ -73,6 +76,7 @@ export type DepartmentMinAggregateInputType = {
   name?: true
   description?: true
   isActive?: true
+  memberCreatedById?: true
   createdAt?: true
   updatedAt?: true
   deletedAt?: true
@@ -86,6 +90,7 @@ export type DepartmentMaxAggregateInputType = {
   name?: true
   description?: true
   isActive?: true
+  memberCreatedById?: true
   createdAt?: true
   updatedAt?: true
   deletedAt?: true
@@ -99,6 +104,7 @@ export type DepartmentCountAggregateInputType = {
   name?: true
   description?: true
   isActive?: true
+  memberCreatedById?: true
   createdAt?: true
   updatedAt?: true
   deletedAt?: true
@@ -185,6 +191,7 @@ export type DepartmentGroupByOutputType = {
   name: string
   description: string | null
   isActive: boolean
+  memberCreatedById: string
   createdAt: Date
   updatedAt: Date
   deletedAt: Date | null
@@ -219,15 +226,18 @@ export type DepartmentWhereInput = {
   name?: Prisma.StringFilter<"Department"> | string
   description?: Prisma.StringNullableFilter<"Department"> | string | null
   isActive?: Prisma.BoolFilter<"Department"> | boolean
+  memberCreatedById?: Prisma.StringFilter<"Department"> | string
   createdAt?: Prisma.DateTimeFilter<"Department"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Department"> | Date | string
   deletedAt?: Prisma.DateTimeNullableFilter<"Department"> | Date | string | null
   tenant?: Prisma.XOR<Prisma.TenantScalarRelationFilter, Prisma.TenantWhereInput>
   location?: Prisma.XOR<Prisma.LocationNullableScalarRelationFilter, Prisma.LocationWhereInput> | null
+  memberCreatedBy?: Prisma.XOR<Prisma.MembershipScalarRelationFilter, Prisma.MembershipWhereInput>
   staffProfiles?: Prisma.StaffProfileListRelationFilter
   staffAssignments?: Prisma.StaffAssignmentListRelationFilter
   appointments?: Prisma.AppointmentListRelationFilter
   encounters?: Prisma.EncounterListRelationFilter
+  departmentImages?: Prisma.DepartmentImageListRelationFilter
   primaryMemberships?: Prisma.MembershipListRelationFilter
   primaryInvites?: Prisma.MembershipInviteListRelationFilter
 }
@@ -240,15 +250,18 @@ export type DepartmentOrderByWithRelationInput = {
   name?: Prisma.SortOrder
   description?: Prisma.SortOrderInput | Prisma.SortOrder
   isActive?: Prisma.SortOrder
+  memberCreatedById?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   deletedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   tenant?: Prisma.TenantOrderByWithRelationInput
   location?: Prisma.LocationOrderByWithRelationInput
+  memberCreatedBy?: Prisma.MembershipOrderByWithRelationInput
   staffProfiles?: Prisma.StaffProfileOrderByRelationAggregateInput
   staffAssignments?: Prisma.StaffAssignmentOrderByRelationAggregateInput
   appointments?: Prisma.AppointmentOrderByRelationAggregateInput
   encounters?: Prisma.EncounterOrderByRelationAggregateInput
+  departmentImages?: Prisma.DepartmentImageOrderByRelationAggregateInput
   primaryMemberships?: Prisma.MembershipOrderByRelationAggregateInput
   primaryInvites?: Prisma.MembershipInviteOrderByRelationAggregateInput
   _relevance?: Prisma.DepartmentOrderByRelevanceInput
@@ -266,15 +279,18 @@ export type DepartmentWhereUniqueInput = Prisma.AtLeast<{
   name?: Prisma.StringFilter<"Department"> | string
   description?: Prisma.StringNullableFilter<"Department"> | string | null
   isActive?: Prisma.BoolFilter<"Department"> | boolean
+  memberCreatedById?: Prisma.StringFilter<"Department"> | string
   createdAt?: Prisma.DateTimeFilter<"Department"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Department"> | Date | string
   deletedAt?: Prisma.DateTimeNullableFilter<"Department"> | Date | string | null
   tenant?: Prisma.XOR<Prisma.TenantScalarRelationFilter, Prisma.TenantWhereInput>
   location?: Prisma.XOR<Prisma.LocationNullableScalarRelationFilter, Prisma.LocationWhereInput> | null
+  memberCreatedBy?: Prisma.XOR<Prisma.MembershipScalarRelationFilter, Prisma.MembershipWhereInput>
   staffProfiles?: Prisma.StaffProfileListRelationFilter
   staffAssignments?: Prisma.StaffAssignmentListRelationFilter
   appointments?: Prisma.AppointmentListRelationFilter
   encounters?: Prisma.EncounterListRelationFilter
+  departmentImages?: Prisma.DepartmentImageListRelationFilter
   primaryMemberships?: Prisma.MembershipListRelationFilter
   primaryInvites?: Prisma.MembershipInviteListRelationFilter
 }, "id" | "tenantId_code">
@@ -287,6 +303,7 @@ export type DepartmentOrderByWithAggregationInput = {
   name?: Prisma.SortOrder
   description?: Prisma.SortOrderInput | Prisma.SortOrder
   isActive?: Prisma.SortOrder
+  memberCreatedById?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   deletedAt?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -306,6 +323,7 @@ export type DepartmentScalarWhereWithAggregatesInput = {
   name?: Prisma.StringWithAggregatesFilter<"Department"> | string
   description?: Prisma.StringNullableWithAggregatesFilter<"Department"> | string | null
   isActive?: Prisma.BoolWithAggregatesFilter<"Department"> | boolean
+  memberCreatedById?: Prisma.StringWithAggregatesFilter<"Department"> | string
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"Department"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"Department"> | Date | string
   deletedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"Department"> | Date | string | null
@@ -322,10 +340,12 @@ export type DepartmentCreateInput = {
   deletedAt?: Date | string | null
   tenant: Prisma.TenantCreateNestedOneWithoutDepartmentsInput
   location?: Prisma.LocationCreateNestedOneWithoutDepartmentsInput
+  memberCreatedBy: Prisma.MembershipCreateNestedOneWithoutCreatedDepartmentInput
   staffProfiles?: Prisma.StaffProfileCreateNestedManyWithoutDepartmentInput
   staffAssignments?: Prisma.StaffAssignmentCreateNestedManyWithoutDepartmentInput
   appointments?: Prisma.AppointmentCreateNestedManyWithoutDepartmentInput
   encounters?: Prisma.EncounterCreateNestedManyWithoutDepartmentInput
+  departmentImages?: Prisma.DepartmentImageCreateNestedManyWithoutDepartmentInput
   primaryMemberships?: Prisma.MembershipCreateNestedManyWithoutPrimaryDepartmentInput
   primaryInvites?: Prisma.MembershipInviteCreateNestedManyWithoutPrimaryDepartmentInput
 }
@@ -338,6 +358,7 @@ export type DepartmentUncheckedCreateInput = {
   name: string
   description?: string | null
   isActive?: boolean
+  memberCreatedById: string
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
@@ -345,6 +366,7 @@ export type DepartmentUncheckedCreateInput = {
   staffAssignments?: Prisma.StaffAssignmentUncheckedCreateNestedManyWithoutDepartmentInput
   appointments?: Prisma.AppointmentUncheckedCreateNestedManyWithoutDepartmentInput
   encounters?: Prisma.EncounterUncheckedCreateNestedManyWithoutDepartmentInput
+  departmentImages?: Prisma.DepartmentImageUncheckedCreateNestedManyWithoutDepartmentInput
   primaryMemberships?: Prisma.MembershipUncheckedCreateNestedManyWithoutPrimaryDepartmentInput
   primaryInvites?: Prisma.MembershipInviteUncheckedCreateNestedManyWithoutPrimaryDepartmentInput
 }
@@ -360,10 +382,12 @@ export type DepartmentUpdateInput = {
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   tenant?: Prisma.TenantUpdateOneRequiredWithoutDepartmentsNestedInput
   location?: Prisma.LocationUpdateOneWithoutDepartmentsNestedInput
+  memberCreatedBy?: Prisma.MembershipUpdateOneRequiredWithoutCreatedDepartmentNestedInput
   staffProfiles?: Prisma.StaffProfileUpdateManyWithoutDepartmentNestedInput
   staffAssignments?: Prisma.StaffAssignmentUpdateManyWithoutDepartmentNestedInput
   appointments?: Prisma.AppointmentUpdateManyWithoutDepartmentNestedInput
   encounters?: Prisma.EncounterUpdateManyWithoutDepartmentNestedInput
+  departmentImages?: Prisma.DepartmentImageUpdateManyWithoutDepartmentNestedInput
   primaryMemberships?: Prisma.MembershipUpdateManyWithoutPrimaryDepartmentNestedInput
   primaryInvites?: Prisma.MembershipInviteUpdateManyWithoutPrimaryDepartmentNestedInput
 }
@@ -376,6 +400,7 @@ export type DepartmentUncheckedUpdateInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  memberCreatedById?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -383,6 +408,7 @@ export type DepartmentUncheckedUpdateInput = {
   staffAssignments?: Prisma.StaffAssignmentUncheckedUpdateManyWithoutDepartmentNestedInput
   appointments?: Prisma.AppointmentUncheckedUpdateManyWithoutDepartmentNestedInput
   encounters?: Prisma.EncounterUncheckedUpdateManyWithoutDepartmentNestedInput
+  departmentImages?: Prisma.DepartmentImageUncheckedUpdateManyWithoutDepartmentNestedInput
   primaryMemberships?: Prisma.MembershipUncheckedUpdateManyWithoutPrimaryDepartmentNestedInput
   primaryInvites?: Prisma.MembershipInviteUncheckedUpdateManyWithoutPrimaryDepartmentNestedInput
 }
@@ -395,6 +421,7 @@ export type DepartmentCreateManyInput = {
   name: string
   description?: string | null
   isActive?: boolean
+  memberCreatedById: string
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
@@ -419,14 +446,25 @@ export type DepartmentUncheckedUpdateManyInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  memberCreatedById?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
 
+export type DepartmentListRelationFilter = {
+  every?: Prisma.DepartmentWhereInput
+  some?: Prisma.DepartmentWhereInput
+  none?: Prisma.DepartmentWhereInput
+}
+
 export type DepartmentNullableScalarRelationFilter = {
   is?: Prisma.DepartmentWhereInput | null
   isNot?: Prisma.DepartmentWhereInput | null
+}
+
+export type DepartmentOrderByRelationAggregateInput = {
+  _count?: Prisma.SortOrder
 }
 
 export type DepartmentOrderByRelevanceInput = {
@@ -448,6 +486,7 @@ export type DepartmentCountOrderByAggregateInput = {
   name?: Prisma.SortOrder
   description?: Prisma.SortOrder
   isActive?: Prisma.SortOrder
+  memberCreatedById?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   deletedAt?: Prisma.SortOrder
@@ -461,6 +500,7 @@ export type DepartmentMaxOrderByAggregateInput = {
   name?: Prisma.SortOrder
   description?: Prisma.SortOrder
   isActive?: Prisma.SortOrder
+  memberCreatedById?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   deletedAt?: Prisma.SortOrder
@@ -474,25 +514,49 @@ export type DepartmentMinOrderByAggregateInput = {
   name?: Prisma.SortOrder
   description?: Prisma.SortOrder
   isActive?: Prisma.SortOrder
+  memberCreatedById?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   deletedAt?: Prisma.SortOrder
 }
 
-export type DepartmentListRelationFilter = {
-  every?: Prisma.DepartmentWhereInput
-  some?: Prisma.DepartmentWhereInput
-  none?: Prisma.DepartmentWhereInput
+export type DepartmentScalarRelationFilter = {
+  is?: Prisma.DepartmentWhereInput
+  isNot?: Prisma.DepartmentWhereInput
 }
 
-export type DepartmentOrderByRelationAggregateInput = {
-  _count?: Prisma.SortOrder
+export type DepartmentCreateNestedManyWithoutMemberCreatedByInput = {
+  create?: Prisma.XOR<Prisma.DepartmentCreateWithoutMemberCreatedByInput, Prisma.DepartmentUncheckedCreateWithoutMemberCreatedByInput> | Prisma.DepartmentCreateWithoutMemberCreatedByInput[] | Prisma.DepartmentUncheckedCreateWithoutMemberCreatedByInput[]
+  connectOrCreate?: Prisma.DepartmentCreateOrConnectWithoutMemberCreatedByInput | Prisma.DepartmentCreateOrConnectWithoutMemberCreatedByInput[]
+  createMany?: Prisma.DepartmentCreateManyMemberCreatedByInputEnvelope
+  connect?: Prisma.DepartmentWhereUniqueInput | Prisma.DepartmentWhereUniqueInput[]
 }
 
 export type DepartmentCreateNestedOneWithoutPrimaryMembershipsInput = {
   create?: Prisma.XOR<Prisma.DepartmentCreateWithoutPrimaryMembershipsInput, Prisma.DepartmentUncheckedCreateWithoutPrimaryMembershipsInput>
   connectOrCreate?: Prisma.DepartmentCreateOrConnectWithoutPrimaryMembershipsInput
   connect?: Prisma.DepartmentWhereUniqueInput
+}
+
+export type DepartmentUncheckedCreateNestedManyWithoutMemberCreatedByInput = {
+  create?: Prisma.XOR<Prisma.DepartmentCreateWithoutMemberCreatedByInput, Prisma.DepartmentUncheckedCreateWithoutMemberCreatedByInput> | Prisma.DepartmentCreateWithoutMemberCreatedByInput[] | Prisma.DepartmentUncheckedCreateWithoutMemberCreatedByInput[]
+  connectOrCreate?: Prisma.DepartmentCreateOrConnectWithoutMemberCreatedByInput | Prisma.DepartmentCreateOrConnectWithoutMemberCreatedByInput[]
+  createMany?: Prisma.DepartmentCreateManyMemberCreatedByInputEnvelope
+  connect?: Prisma.DepartmentWhereUniqueInput | Prisma.DepartmentWhereUniqueInput[]
+}
+
+export type DepartmentUpdateManyWithoutMemberCreatedByNestedInput = {
+  create?: Prisma.XOR<Prisma.DepartmentCreateWithoutMemberCreatedByInput, Prisma.DepartmentUncheckedCreateWithoutMemberCreatedByInput> | Prisma.DepartmentCreateWithoutMemberCreatedByInput[] | Prisma.DepartmentUncheckedCreateWithoutMemberCreatedByInput[]
+  connectOrCreate?: Prisma.DepartmentCreateOrConnectWithoutMemberCreatedByInput | Prisma.DepartmentCreateOrConnectWithoutMemberCreatedByInput[]
+  upsert?: Prisma.DepartmentUpsertWithWhereUniqueWithoutMemberCreatedByInput | Prisma.DepartmentUpsertWithWhereUniqueWithoutMemberCreatedByInput[]
+  createMany?: Prisma.DepartmentCreateManyMemberCreatedByInputEnvelope
+  set?: Prisma.DepartmentWhereUniqueInput | Prisma.DepartmentWhereUniqueInput[]
+  disconnect?: Prisma.DepartmentWhereUniqueInput | Prisma.DepartmentWhereUniqueInput[]
+  delete?: Prisma.DepartmentWhereUniqueInput | Prisma.DepartmentWhereUniqueInput[]
+  connect?: Prisma.DepartmentWhereUniqueInput | Prisma.DepartmentWhereUniqueInput[]
+  update?: Prisma.DepartmentUpdateWithWhereUniqueWithoutMemberCreatedByInput | Prisma.DepartmentUpdateWithWhereUniqueWithoutMemberCreatedByInput[]
+  updateMany?: Prisma.DepartmentUpdateManyWithWhereWithoutMemberCreatedByInput | Prisma.DepartmentUpdateManyWithWhereWithoutMemberCreatedByInput[]
+  deleteMany?: Prisma.DepartmentScalarWhereInput | Prisma.DepartmentScalarWhereInput[]
 }
 
 export type DepartmentUpdateOneWithoutPrimaryMembershipsNestedInput = {
@@ -503,6 +567,20 @@ export type DepartmentUpdateOneWithoutPrimaryMembershipsNestedInput = {
   delete?: Prisma.DepartmentWhereInput | boolean
   connect?: Prisma.DepartmentWhereUniqueInput
   update?: Prisma.XOR<Prisma.XOR<Prisma.DepartmentUpdateToOneWithWhereWithoutPrimaryMembershipsInput, Prisma.DepartmentUpdateWithoutPrimaryMembershipsInput>, Prisma.DepartmentUncheckedUpdateWithoutPrimaryMembershipsInput>
+}
+
+export type DepartmentUncheckedUpdateManyWithoutMemberCreatedByNestedInput = {
+  create?: Prisma.XOR<Prisma.DepartmentCreateWithoutMemberCreatedByInput, Prisma.DepartmentUncheckedCreateWithoutMemberCreatedByInput> | Prisma.DepartmentCreateWithoutMemberCreatedByInput[] | Prisma.DepartmentUncheckedCreateWithoutMemberCreatedByInput[]
+  connectOrCreate?: Prisma.DepartmentCreateOrConnectWithoutMemberCreatedByInput | Prisma.DepartmentCreateOrConnectWithoutMemberCreatedByInput[]
+  upsert?: Prisma.DepartmentUpsertWithWhereUniqueWithoutMemberCreatedByInput | Prisma.DepartmentUpsertWithWhereUniqueWithoutMemberCreatedByInput[]
+  createMany?: Prisma.DepartmentCreateManyMemberCreatedByInputEnvelope
+  set?: Prisma.DepartmentWhereUniqueInput | Prisma.DepartmentWhereUniqueInput[]
+  disconnect?: Prisma.DepartmentWhereUniqueInput | Prisma.DepartmentWhereUniqueInput[]
+  delete?: Prisma.DepartmentWhereUniqueInput | Prisma.DepartmentWhereUniqueInput[]
+  connect?: Prisma.DepartmentWhereUniqueInput | Prisma.DepartmentWhereUniqueInput[]
+  update?: Prisma.DepartmentUpdateWithWhereUniqueWithoutMemberCreatedByInput | Prisma.DepartmentUpdateWithWhereUniqueWithoutMemberCreatedByInput[]
+  updateMany?: Prisma.DepartmentUpdateManyWithWhereWithoutMemberCreatedByInput | Prisma.DepartmentUpdateManyWithWhereWithoutMemberCreatedByInput[]
+  deleteMany?: Prisma.DepartmentScalarWhereInput | Prisma.DepartmentScalarWhereInput[]
 }
 
 export type DepartmentCreateNestedOneWithoutPrimaryInvitesInput = {
@@ -551,6 +629,20 @@ export type DepartmentUpdateOneWithoutEncountersNestedInput = {
   delete?: Prisma.DepartmentWhereInput | boolean
   connect?: Prisma.DepartmentWhereUniqueInput
   update?: Prisma.XOR<Prisma.XOR<Prisma.DepartmentUpdateToOneWithWhereWithoutEncountersInput, Prisma.DepartmentUpdateWithoutEncountersInput>, Prisma.DepartmentUncheckedUpdateWithoutEncountersInput>
+}
+
+export type DepartmentCreateNestedOneWithoutDepartmentImagesInput = {
+  create?: Prisma.XOR<Prisma.DepartmentCreateWithoutDepartmentImagesInput, Prisma.DepartmentUncheckedCreateWithoutDepartmentImagesInput>
+  connectOrCreate?: Prisma.DepartmentCreateOrConnectWithoutDepartmentImagesInput
+  connect?: Prisma.DepartmentWhereUniqueInput
+}
+
+export type DepartmentUpdateOneRequiredWithoutDepartmentImagesNestedInput = {
+  create?: Prisma.XOR<Prisma.DepartmentCreateWithoutDepartmentImagesInput, Prisma.DepartmentUncheckedCreateWithoutDepartmentImagesInput>
+  connectOrCreate?: Prisma.DepartmentCreateOrConnectWithoutDepartmentImagesInput
+  upsert?: Prisma.DepartmentUpsertWithoutDepartmentImagesInput
+  connect?: Prisma.DepartmentWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.DepartmentUpdateToOneWithWhereWithoutDepartmentImagesInput, Prisma.DepartmentUpdateWithoutDepartmentImagesInput>, Prisma.DepartmentUncheckedUpdateWithoutDepartmentImagesInput>
 }
 
 export type DepartmentCreateNestedManyWithoutLocationInput = {
@@ -669,7 +761,7 @@ export type DepartmentUncheckedUpdateManyWithoutTenantNestedInput = {
   deleteMany?: Prisma.DepartmentScalarWhereInput | Prisma.DepartmentScalarWhereInput[]
 }
 
-export type DepartmentCreateWithoutPrimaryMembershipsInput = {
+export type DepartmentCreateWithoutMemberCreatedByInput = {
   id?: string
   code: string
   name: string
@@ -684,10 +776,12 @@ export type DepartmentCreateWithoutPrimaryMembershipsInput = {
   staffAssignments?: Prisma.StaffAssignmentCreateNestedManyWithoutDepartmentInput
   appointments?: Prisma.AppointmentCreateNestedManyWithoutDepartmentInput
   encounters?: Prisma.EncounterCreateNestedManyWithoutDepartmentInput
+  departmentImages?: Prisma.DepartmentImageCreateNestedManyWithoutDepartmentInput
+  primaryMemberships?: Prisma.MembershipCreateNestedManyWithoutPrimaryDepartmentInput
   primaryInvites?: Prisma.MembershipInviteCreateNestedManyWithoutPrimaryDepartmentInput
 }
 
-export type DepartmentUncheckedCreateWithoutPrimaryMembershipsInput = {
+export type DepartmentUncheckedCreateWithoutMemberCreatedByInput = {
   id?: string
   tenantId: string
   locationId?: string | null
@@ -702,12 +796,97 @@ export type DepartmentUncheckedCreateWithoutPrimaryMembershipsInput = {
   staffAssignments?: Prisma.StaffAssignmentUncheckedCreateNestedManyWithoutDepartmentInput
   appointments?: Prisma.AppointmentUncheckedCreateNestedManyWithoutDepartmentInput
   encounters?: Prisma.EncounterUncheckedCreateNestedManyWithoutDepartmentInput
+  departmentImages?: Prisma.DepartmentImageUncheckedCreateNestedManyWithoutDepartmentInput
+  primaryMemberships?: Prisma.MembershipUncheckedCreateNestedManyWithoutPrimaryDepartmentInput
+  primaryInvites?: Prisma.MembershipInviteUncheckedCreateNestedManyWithoutPrimaryDepartmentInput
+}
+
+export type DepartmentCreateOrConnectWithoutMemberCreatedByInput = {
+  where: Prisma.DepartmentWhereUniqueInput
+  create: Prisma.XOR<Prisma.DepartmentCreateWithoutMemberCreatedByInput, Prisma.DepartmentUncheckedCreateWithoutMemberCreatedByInput>
+}
+
+export type DepartmentCreateManyMemberCreatedByInputEnvelope = {
+  data: Prisma.DepartmentCreateManyMemberCreatedByInput | Prisma.DepartmentCreateManyMemberCreatedByInput[]
+  skipDuplicates?: boolean
+}
+
+export type DepartmentCreateWithoutPrimaryMembershipsInput = {
+  id?: string
+  code: string
+  name: string
+  description?: string | null
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  deletedAt?: Date | string | null
+  tenant: Prisma.TenantCreateNestedOneWithoutDepartmentsInput
+  location?: Prisma.LocationCreateNestedOneWithoutDepartmentsInput
+  memberCreatedBy: Prisma.MembershipCreateNestedOneWithoutCreatedDepartmentInput
+  staffProfiles?: Prisma.StaffProfileCreateNestedManyWithoutDepartmentInput
+  staffAssignments?: Prisma.StaffAssignmentCreateNestedManyWithoutDepartmentInput
+  appointments?: Prisma.AppointmentCreateNestedManyWithoutDepartmentInput
+  encounters?: Prisma.EncounterCreateNestedManyWithoutDepartmentInput
+  departmentImages?: Prisma.DepartmentImageCreateNestedManyWithoutDepartmentInput
+  primaryInvites?: Prisma.MembershipInviteCreateNestedManyWithoutPrimaryDepartmentInput
+}
+
+export type DepartmentUncheckedCreateWithoutPrimaryMembershipsInput = {
+  id?: string
+  tenantId: string
+  locationId?: string | null
+  code: string
+  name: string
+  description?: string | null
+  isActive?: boolean
+  memberCreatedById: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  deletedAt?: Date | string | null
+  staffProfiles?: Prisma.StaffProfileUncheckedCreateNestedManyWithoutDepartmentInput
+  staffAssignments?: Prisma.StaffAssignmentUncheckedCreateNestedManyWithoutDepartmentInput
+  appointments?: Prisma.AppointmentUncheckedCreateNestedManyWithoutDepartmentInput
+  encounters?: Prisma.EncounterUncheckedCreateNestedManyWithoutDepartmentInput
+  departmentImages?: Prisma.DepartmentImageUncheckedCreateNestedManyWithoutDepartmentInput
   primaryInvites?: Prisma.MembershipInviteUncheckedCreateNestedManyWithoutPrimaryDepartmentInput
 }
 
 export type DepartmentCreateOrConnectWithoutPrimaryMembershipsInput = {
   where: Prisma.DepartmentWhereUniqueInput
   create: Prisma.XOR<Prisma.DepartmentCreateWithoutPrimaryMembershipsInput, Prisma.DepartmentUncheckedCreateWithoutPrimaryMembershipsInput>
+}
+
+export type DepartmentUpsertWithWhereUniqueWithoutMemberCreatedByInput = {
+  where: Prisma.DepartmentWhereUniqueInput
+  update: Prisma.XOR<Prisma.DepartmentUpdateWithoutMemberCreatedByInput, Prisma.DepartmentUncheckedUpdateWithoutMemberCreatedByInput>
+  create: Prisma.XOR<Prisma.DepartmentCreateWithoutMemberCreatedByInput, Prisma.DepartmentUncheckedCreateWithoutMemberCreatedByInput>
+}
+
+export type DepartmentUpdateWithWhereUniqueWithoutMemberCreatedByInput = {
+  where: Prisma.DepartmentWhereUniqueInput
+  data: Prisma.XOR<Prisma.DepartmentUpdateWithoutMemberCreatedByInput, Prisma.DepartmentUncheckedUpdateWithoutMemberCreatedByInput>
+}
+
+export type DepartmentUpdateManyWithWhereWithoutMemberCreatedByInput = {
+  where: Prisma.DepartmentScalarWhereInput
+  data: Prisma.XOR<Prisma.DepartmentUpdateManyMutationInput, Prisma.DepartmentUncheckedUpdateManyWithoutMemberCreatedByInput>
+}
+
+export type DepartmentScalarWhereInput = {
+  AND?: Prisma.DepartmentScalarWhereInput | Prisma.DepartmentScalarWhereInput[]
+  OR?: Prisma.DepartmentScalarWhereInput[]
+  NOT?: Prisma.DepartmentScalarWhereInput | Prisma.DepartmentScalarWhereInput[]
+  id?: Prisma.StringFilter<"Department"> | string
+  tenantId?: Prisma.StringFilter<"Department"> | string
+  locationId?: Prisma.StringNullableFilter<"Department"> | string | null
+  code?: Prisma.StringFilter<"Department"> | string
+  name?: Prisma.StringFilter<"Department"> | string
+  description?: Prisma.StringNullableFilter<"Department"> | string | null
+  isActive?: Prisma.BoolFilter<"Department"> | boolean
+  memberCreatedById?: Prisma.StringFilter<"Department"> | string
+  createdAt?: Prisma.DateTimeFilter<"Department"> | Date | string
+  updatedAt?: Prisma.DateTimeFilter<"Department"> | Date | string
+  deletedAt?: Prisma.DateTimeNullableFilter<"Department"> | Date | string | null
 }
 
 export type DepartmentUpsertWithoutPrimaryMembershipsInput = {
@@ -732,10 +911,12 @@ export type DepartmentUpdateWithoutPrimaryMembershipsInput = {
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   tenant?: Prisma.TenantUpdateOneRequiredWithoutDepartmentsNestedInput
   location?: Prisma.LocationUpdateOneWithoutDepartmentsNestedInput
+  memberCreatedBy?: Prisma.MembershipUpdateOneRequiredWithoutCreatedDepartmentNestedInput
   staffProfiles?: Prisma.StaffProfileUpdateManyWithoutDepartmentNestedInput
   staffAssignments?: Prisma.StaffAssignmentUpdateManyWithoutDepartmentNestedInput
   appointments?: Prisma.AppointmentUpdateManyWithoutDepartmentNestedInput
   encounters?: Prisma.EncounterUpdateManyWithoutDepartmentNestedInput
+  departmentImages?: Prisma.DepartmentImageUpdateManyWithoutDepartmentNestedInput
   primaryInvites?: Prisma.MembershipInviteUpdateManyWithoutPrimaryDepartmentNestedInput
 }
 
@@ -747,6 +928,7 @@ export type DepartmentUncheckedUpdateWithoutPrimaryMembershipsInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  memberCreatedById?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -754,6 +936,7 @@ export type DepartmentUncheckedUpdateWithoutPrimaryMembershipsInput = {
   staffAssignments?: Prisma.StaffAssignmentUncheckedUpdateManyWithoutDepartmentNestedInput
   appointments?: Prisma.AppointmentUncheckedUpdateManyWithoutDepartmentNestedInput
   encounters?: Prisma.EncounterUncheckedUpdateManyWithoutDepartmentNestedInput
+  departmentImages?: Prisma.DepartmentImageUncheckedUpdateManyWithoutDepartmentNestedInput
   primaryInvites?: Prisma.MembershipInviteUncheckedUpdateManyWithoutPrimaryDepartmentNestedInput
 }
 
@@ -768,10 +951,12 @@ export type DepartmentCreateWithoutPrimaryInvitesInput = {
   deletedAt?: Date | string | null
   tenant: Prisma.TenantCreateNestedOneWithoutDepartmentsInput
   location?: Prisma.LocationCreateNestedOneWithoutDepartmentsInput
+  memberCreatedBy: Prisma.MembershipCreateNestedOneWithoutCreatedDepartmentInput
   staffProfiles?: Prisma.StaffProfileCreateNestedManyWithoutDepartmentInput
   staffAssignments?: Prisma.StaffAssignmentCreateNestedManyWithoutDepartmentInput
   appointments?: Prisma.AppointmentCreateNestedManyWithoutDepartmentInput
   encounters?: Prisma.EncounterCreateNestedManyWithoutDepartmentInput
+  departmentImages?: Prisma.DepartmentImageCreateNestedManyWithoutDepartmentInput
   primaryMemberships?: Prisma.MembershipCreateNestedManyWithoutPrimaryDepartmentInput
 }
 
@@ -783,6 +968,7 @@ export type DepartmentUncheckedCreateWithoutPrimaryInvitesInput = {
   name: string
   description?: string | null
   isActive?: boolean
+  memberCreatedById: string
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
@@ -790,6 +976,7 @@ export type DepartmentUncheckedCreateWithoutPrimaryInvitesInput = {
   staffAssignments?: Prisma.StaffAssignmentUncheckedCreateNestedManyWithoutDepartmentInput
   appointments?: Prisma.AppointmentUncheckedCreateNestedManyWithoutDepartmentInput
   encounters?: Prisma.EncounterUncheckedCreateNestedManyWithoutDepartmentInput
+  departmentImages?: Prisma.DepartmentImageUncheckedCreateNestedManyWithoutDepartmentInput
   primaryMemberships?: Prisma.MembershipUncheckedCreateNestedManyWithoutPrimaryDepartmentInput
 }
 
@@ -820,10 +1007,12 @@ export type DepartmentUpdateWithoutPrimaryInvitesInput = {
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   tenant?: Prisma.TenantUpdateOneRequiredWithoutDepartmentsNestedInput
   location?: Prisma.LocationUpdateOneWithoutDepartmentsNestedInput
+  memberCreatedBy?: Prisma.MembershipUpdateOneRequiredWithoutCreatedDepartmentNestedInput
   staffProfiles?: Prisma.StaffProfileUpdateManyWithoutDepartmentNestedInput
   staffAssignments?: Prisma.StaffAssignmentUpdateManyWithoutDepartmentNestedInput
   appointments?: Prisma.AppointmentUpdateManyWithoutDepartmentNestedInput
   encounters?: Prisma.EncounterUpdateManyWithoutDepartmentNestedInput
+  departmentImages?: Prisma.DepartmentImageUpdateManyWithoutDepartmentNestedInput
   primaryMemberships?: Prisma.MembershipUpdateManyWithoutPrimaryDepartmentNestedInput
 }
 
@@ -835,6 +1024,7 @@ export type DepartmentUncheckedUpdateWithoutPrimaryInvitesInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  memberCreatedById?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -842,6 +1032,7 @@ export type DepartmentUncheckedUpdateWithoutPrimaryInvitesInput = {
   staffAssignments?: Prisma.StaffAssignmentUncheckedUpdateManyWithoutDepartmentNestedInput
   appointments?: Prisma.AppointmentUncheckedUpdateManyWithoutDepartmentNestedInput
   encounters?: Prisma.EncounterUncheckedUpdateManyWithoutDepartmentNestedInput
+  departmentImages?: Prisma.DepartmentImageUncheckedUpdateManyWithoutDepartmentNestedInput
   primaryMemberships?: Prisma.MembershipUncheckedUpdateManyWithoutPrimaryDepartmentNestedInput
 }
 
@@ -856,9 +1047,11 @@ export type DepartmentCreateWithoutAppointmentsInput = {
   deletedAt?: Date | string | null
   tenant: Prisma.TenantCreateNestedOneWithoutDepartmentsInput
   location?: Prisma.LocationCreateNestedOneWithoutDepartmentsInput
+  memberCreatedBy: Prisma.MembershipCreateNestedOneWithoutCreatedDepartmentInput
   staffProfiles?: Prisma.StaffProfileCreateNestedManyWithoutDepartmentInput
   staffAssignments?: Prisma.StaffAssignmentCreateNestedManyWithoutDepartmentInput
   encounters?: Prisma.EncounterCreateNestedManyWithoutDepartmentInput
+  departmentImages?: Prisma.DepartmentImageCreateNestedManyWithoutDepartmentInput
   primaryMemberships?: Prisma.MembershipCreateNestedManyWithoutPrimaryDepartmentInput
   primaryInvites?: Prisma.MembershipInviteCreateNestedManyWithoutPrimaryDepartmentInput
 }
@@ -871,12 +1064,14 @@ export type DepartmentUncheckedCreateWithoutAppointmentsInput = {
   name: string
   description?: string | null
   isActive?: boolean
+  memberCreatedById: string
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
   staffProfiles?: Prisma.StaffProfileUncheckedCreateNestedManyWithoutDepartmentInput
   staffAssignments?: Prisma.StaffAssignmentUncheckedCreateNestedManyWithoutDepartmentInput
   encounters?: Prisma.EncounterUncheckedCreateNestedManyWithoutDepartmentInput
+  departmentImages?: Prisma.DepartmentImageUncheckedCreateNestedManyWithoutDepartmentInput
   primaryMemberships?: Prisma.MembershipUncheckedCreateNestedManyWithoutPrimaryDepartmentInput
   primaryInvites?: Prisma.MembershipInviteUncheckedCreateNestedManyWithoutPrimaryDepartmentInput
 }
@@ -908,9 +1103,11 @@ export type DepartmentUpdateWithoutAppointmentsInput = {
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   tenant?: Prisma.TenantUpdateOneRequiredWithoutDepartmentsNestedInput
   location?: Prisma.LocationUpdateOneWithoutDepartmentsNestedInput
+  memberCreatedBy?: Prisma.MembershipUpdateOneRequiredWithoutCreatedDepartmentNestedInput
   staffProfiles?: Prisma.StaffProfileUpdateManyWithoutDepartmentNestedInput
   staffAssignments?: Prisma.StaffAssignmentUpdateManyWithoutDepartmentNestedInput
   encounters?: Prisma.EncounterUpdateManyWithoutDepartmentNestedInput
+  departmentImages?: Prisma.DepartmentImageUpdateManyWithoutDepartmentNestedInput
   primaryMemberships?: Prisma.MembershipUpdateManyWithoutPrimaryDepartmentNestedInput
   primaryInvites?: Prisma.MembershipInviteUpdateManyWithoutPrimaryDepartmentNestedInput
 }
@@ -923,12 +1120,14 @@ export type DepartmentUncheckedUpdateWithoutAppointmentsInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  memberCreatedById?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   staffProfiles?: Prisma.StaffProfileUncheckedUpdateManyWithoutDepartmentNestedInput
   staffAssignments?: Prisma.StaffAssignmentUncheckedUpdateManyWithoutDepartmentNestedInput
   encounters?: Prisma.EncounterUncheckedUpdateManyWithoutDepartmentNestedInput
+  departmentImages?: Prisma.DepartmentImageUncheckedUpdateManyWithoutDepartmentNestedInput
   primaryMemberships?: Prisma.MembershipUncheckedUpdateManyWithoutPrimaryDepartmentNestedInput
   primaryInvites?: Prisma.MembershipInviteUncheckedUpdateManyWithoutPrimaryDepartmentNestedInput
 }
@@ -944,9 +1143,11 @@ export type DepartmentCreateWithoutEncountersInput = {
   deletedAt?: Date | string | null
   tenant: Prisma.TenantCreateNestedOneWithoutDepartmentsInput
   location?: Prisma.LocationCreateNestedOneWithoutDepartmentsInput
+  memberCreatedBy: Prisma.MembershipCreateNestedOneWithoutCreatedDepartmentInput
   staffProfiles?: Prisma.StaffProfileCreateNestedManyWithoutDepartmentInput
   staffAssignments?: Prisma.StaffAssignmentCreateNestedManyWithoutDepartmentInput
   appointments?: Prisma.AppointmentCreateNestedManyWithoutDepartmentInput
+  departmentImages?: Prisma.DepartmentImageCreateNestedManyWithoutDepartmentInput
   primaryMemberships?: Prisma.MembershipCreateNestedManyWithoutPrimaryDepartmentInput
   primaryInvites?: Prisma.MembershipInviteCreateNestedManyWithoutPrimaryDepartmentInput
 }
@@ -959,12 +1160,14 @@ export type DepartmentUncheckedCreateWithoutEncountersInput = {
   name: string
   description?: string | null
   isActive?: boolean
+  memberCreatedById: string
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
   staffProfiles?: Prisma.StaffProfileUncheckedCreateNestedManyWithoutDepartmentInput
   staffAssignments?: Prisma.StaffAssignmentUncheckedCreateNestedManyWithoutDepartmentInput
   appointments?: Prisma.AppointmentUncheckedCreateNestedManyWithoutDepartmentInput
+  departmentImages?: Prisma.DepartmentImageUncheckedCreateNestedManyWithoutDepartmentInput
   primaryMemberships?: Prisma.MembershipUncheckedCreateNestedManyWithoutPrimaryDepartmentInput
   primaryInvites?: Prisma.MembershipInviteUncheckedCreateNestedManyWithoutPrimaryDepartmentInput
 }
@@ -996,9 +1199,11 @@ export type DepartmentUpdateWithoutEncountersInput = {
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   tenant?: Prisma.TenantUpdateOneRequiredWithoutDepartmentsNestedInput
   location?: Prisma.LocationUpdateOneWithoutDepartmentsNestedInput
+  memberCreatedBy?: Prisma.MembershipUpdateOneRequiredWithoutCreatedDepartmentNestedInput
   staffProfiles?: Prisma.StaffProfileUpdateManyWithoutDepartmentNestedInput
   staffAssignments?: Prisma.StaffAssignmentUpdateManyWithoutDepartmentNestedInput
   appointments?: Prisma.AppointmentUpdateManyWithoutDepartmentNestedInput
+  departmentImages?: Prisma.DepartmentImageUpdateManyWithoutDepartmentNestedInput
   primaryMemberships?: Prisma.MembershipUpdateManyWithoutPrimaryDepartmentNestedInput
   primaryInvites?: Prisma.MembershipInviteUpdateManyWithoutPrimaryDepartmentNestedInput
 }
@@ -1011,12 +1216,110 @@ export type DepartmentUncheckedUpdateWithoutEncountersInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  memberCreatedById?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   staffProfiles?: Prisma.StaffProfileUncheckedUpdateManyWithoutDepartmentNestedInput
   staffAssignments?: Prisma.StaffAssignmentUncheckedUpdateManyWithoutDepartmentNestedInput
   appointments?: Prisma.AppointmentUncheckedUpdateManyWithoutDepartmentNestedInput
+  departmentImages?: Prisma.DepartmentImageUncheckedUpdateManyWithoutDepartmentNestedInput
+  primaryMemberships?: Prisma.MembershipUncheckedUpdateManyWithoutPrimaryDepartmentNestedInput
+  primaryInvites?: Prisma.MembershipInviteUncheckedUpdateManyWithoutPrimaryDepartmentNestedInput
+}
+
+export type DepartmentCreateWithoutDepartmentImagesInput = {
+  id?: string
+  code: string
+  name: string
+  description?: string | null
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  deletedAt?: Date | string | null
+  tenant: Prisma.TenantCreateNestedOneWithoutDepartmentsInput
+  location?: Prisma.LocationCreateNestedOneWithoutDepartmentsInput
+  memberCreatedBy: Prisma.MembershipCreateNestedOneWithoutCreatedDepartmentInput
+  staffProfiles?: Prisma.StaffProfileCreateNestedManyWithoutDepartmentInput
+  staffAssignments?: Prisma.StaffAssignmentCreateNestedManyWithoutDepartmentInput
+  appointments?: Prisma.AppointmentCreateNestedManyWithoutDepartmentInput
+  encounters?: Prisma.EncounterCreateNestedManyWithoutDepartmentInput
+  primaryMemberships?: Prisma.MembershipCreateNestedManyWithoutPrimaryDepartmentInput
+  primaryInvites?: Prisma.MembershipInviteCreateNestedManyWithoutPrimaryDepartmentInput
+}
+
+export type DepartmentUncheckedCreateWithoutDepartmentImagesInput = {
+  id?: string
+  tenantId: string
+  locationId?: string | null
+  code: string
+  name: string
+  description?: string | null
+  isActive?: boolean
+  memberCreatedById: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  deletedAt?: Date | string | null
+  staffProfiles?: Prisma.StaffProfileUncheckedCreateNestedManyWithoutDepartmentInput
+  staffAssignments?: Prisma.StaffAssignmentUncheckedCreateNestedManyWithoutDepartmentInput
+  appointments?: Prisma.AppointmentUncheckedCreateNestedManyWithoutDepartmentInput
+  encounters?: Prisma.EncounterUncheckedCreateNestedManyWithoutDepartmentInput
+  primaryMemberships?: Prisma.MembershipUncheckedCreateNestedManyWithoutPrimaryDepartmentInput
+  primaryInvites?: Prisma.MembershipInviteUncheckedCreateNestedManyWithoutPrimaryDepartmentInput
+}
+
+export type DepartmentCreateOrConnectWithoutDepartmentImagesInput = {
+  where: Prisma.DepartmentWhereUniqueInput
+  create: Prisma.XOR<Prisma.DepartmentCreateWithoutDepartmentImagesInput, Prisma.DepartmentUncheckedCreateWithoutDepartmentImagesInput>
+}
+
+export type DepartmentUpsertWithoutDepartmentImagesInput = {
+  update: Prisma.XOR<Prisma.DepartmentUpdateWithoutDepartmentImagesInput, Prisma.DepartmentUncheckedUpdateWithoutDepartmentImagesInput>
+  create: Prisma.XOR<Prisma.DepartmentCreateWithoutDepartmentImagesInput, Prisma.DepartmentUncheckedCreateWithoutDepartmentImagesInput>
+  where?: Prisma.DepartmentWhereInput
+}
+
+export type DepartmentUpdateToOneWithWhereWithoutDepartmentImagesInput = {
+  where?: Prisma.DepartmentWhereInput
+  data: Prisma.XOR<Prisma.DepartmentUpdateWithoutDepartmentImagesInput, Prisma.DepartmentUncheckedUpdateWithoutDepartmentImagesInput>
+}
+
+export type DepartmentUpdateWithoutDepartmentImagesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  code?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  tenant?: Prisma.TenantUpdateOneRequiredWithoutDepartmentsNestedInput
+  location?: Prisma.LocationUpdateOneWithoutDepartmentsNestedInput
+  memberCreatedBy?: Prisma.MembershipUpdateOneRequiredWithoutCreatedDepartmentNestedInput
+  staffProfiles?: Prisma.StaffProfileUpdateManyWithoutDepartmentNestedInput
+  staffAssignments?: Prisma.StaffAssignmentUpdateManyWithoutDepartmentNestedInput
+  appointments?: Prisma.AppointmentUpdateManyWithoutDepartmentNestedInput
+  encounters?: Prisma.EncounterUpdateManyWithoutDepartmentNestedInput
+  primaryMemberships?: Prisma.MembershipUpdateManyWithoutPrimaryDepartmentNestedInput
+  primaryInvites?: Prisma.MembershipInviteUpdateManyWithoutPrimaryDepartmentNestedInput
+}
+
+export type DepartmentUncheckedUpdateWithoutDepartmentImagesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  tenantId?: Prisma.StringFieldUpdateOperationsInput | string
+  locationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  code?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  memberCreatedById?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  staffProfiles?: Prisma.StaffProfileUncheckedUpdateManyWithoutDepartmentNestedInput
+  staffAssignments?: Prisma.StaffAssignmentUncheckedUpdateManyWithoutDepartmentNestedInput
+  appointments?: Prisma.AppointmentUncheckedUpdateManyWithoutDepartmentNestedInput
+  encounters?: Prisma.EncounterUncheckedUpdateManyWithoutDepartmentNestedInput
   primaryMemberships?: Prisma.MembershipUncheckedUpdateManyWithoutPrimaryDepartmentNestedInput
   primaryInvites?: Prisma.MembershipInviteUncheckedUpdateManyWithoutPrimaryDepartmentNestedInput
 }
@@ -1031,10 +1334,12 @@ export type DepartmentCreateWithoutLocationInput = {
   updatedAt?: Date | string
   deletedAt?: Date | string | null
   tenant: Prisma.TenantCreateNestedOneWithoutDepartmentsInput
+  memberCreatedBy: Prisma.MembershipCreateNestedOneWithoutCreatedDepartmentInput
   staffProfiles?: Prisma.StaffProfileCreateNestedManyWithoutDepartmentInput
   staffAssignments?: Prisma.StaffAssignmentCreateNestedManyWithoutDepartmentInput
   appointments?: Prisma.AppointmentCreateNestedManyWithoutDepartmentInput
   encounters?: Prisma.EncounterCreateNestedManyWithoutDepartmentInput
+  departmentImages?: Prisma.DepartmentImageCreateNestedManyWithoutDepartmentInput
   primaryMemberships?: Prisma.MembershipCreateNestedManyWithoutPrimaryDepartmentInput
   primaryInvites?: Prisma.MembershipInviteCreateNestedManyWithoutPrimaryDepartmentInput
 }
@@ -1046,6 +1351,7 @@ export type DepartmentUncheckedCreateWithoutLocationInput = {
   name: string
   description?: string | null
   isActive?: boolean
+  memberCreatedById: string
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
@@ -1053,6 +1359,7 @@ export type DepartmentUncheckedCreateWithoutLocationInput = {
   staffAssignments?: Prisma.StaffAssignmentUncheckedCreateNestedManyWithoutDepartmentInput
   appointments?: Prisma.AppointmentUncheckedCreateNestedManyWithoutDepartmentInput
   encounters?: Prisma.EncounterUncheckedCreateNestedManyWithoutDepartmentInput
+  departmentImages?: Prisma.DepartmentImageUncheckedCreateNestedManyWithoutDepartmentInput
   primaryMemberships?: Prisma.MembershipUncheckedCreateNestedManyWithoutPrimaryDepartmentInput
   primaryInvites?: Prisma.MembershipInviteUncheckedCreateNestedManyWithoutPrimaryDepartmentInput
 }
@@ -1083,22 +1390,6 @@ export type DepartmentUpdateManyWithWhereWithoutLocationInput = {
   data: Prisma.XOR<Prisma.DepartmentUpdateManyMutationInput, Prisma.DepartmentUncheckedUpdateManyWithoutLocationInput>
 }
 
-export type DepartmentScalarWhereInput = {
-  AND?: Prisma.DepartmentScalarWhereInput | Prisma.DepartmentScalarWhereInput[]
-  OR?: Prisma.DepartmentScalarWhereInput[]
-  NOT?: Prisma.DepartmentScalarWhereInput | Prisma.DepartmentScalarWhereInput[]
-  id?: Prisma.StringFilter<"Department"> | string
-  tenantId?: Prisma.StringFilter<"Department"> | string
-  locationId?: Prisma.StringNullableFilter<"Department"> | string | null
-  code?: Prisma.StringFilter<"Department"> | string
-  name?: Prisma.StringFilter<"Department"> | string
-  description?: Prisma.StringNullableFilter<"Department"> | string | null
-  isActive?: Prisma.BoolFilter<"Department"> | boolean
-  createdAt?: Prisma.DateTimeFilter<"Department"> | Date | string
-  updatedAt?: Prisma.DateTimeFilter<"Department"> | Date | string
-  deletedAt?: Prisma.DateTimeNullableFilter<"Department"> | Date | string | null
-}
-
 export type DepartmentCreateWithoutStaffProfilesInput = {
   id?: string
   code: string
@@ -1110,9 +1401,11 @@ export type DepartmentCreateWithoutStaffProfilesInput = {
   deletedAt?: Date | string | null
   tenant: Prisma.TenantCreateNestedOneWithoutDepartmentsInput
   location?: Prisma.LocationCreateNestedOneWithoutDepartmentsInput
+  memberCreatedBy: Prisma.MembershipCreateNestedOneWithoutCreatedDepartmentInput
   staffAssignments?: Prisma.StaffAssignmentCreateNestedManyWithoutDepartmentInput
   appointments?: Prisma.AppointmentCreateNestedManyWithoutDepartmentInput
   encounters?: Prisma.EncounterCreateNestedManyWithoutDepartmentInput
+  departmentImages?: Prisma.DepartmentImageCreateNestedManyWithoutDepartmentInput
   primaryMemberships?: Prisma.MembershipCreateNestedManyWithoutPrimaryDepartmentInput
   primaryInvites?: Prisma.MembershipInviteCreateNestedManyWithoutPrimaryDepartmentInput
 }
@@ -1125,12 +1418,14 @@ export type DepartmentUncheckedCreateWithoutStaffProfilesInput = {
   name: string
   description?: string | null
   isActive?: boolean
+  memberCreatedById: string
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
   staffAssignments?: Prisma.StaffAssignmentUncheckedCreateNestedManyWithoutDepartmentInput
   appointments?: Prisma.AppointmentUncheckedCreateNestedManyWithoutDepartmentInput
   encounters?: Prisma.EncounterUncheckedCreateNestedManyWithoutDepartmentInput
+  departmentImages?: Prisma.DepartmentImageUncheckedCreateNestedManyWithoutDepartmentInput
   primaryMemberships?: Prisma.MembershipUncheckedCreateNestedManyWithoutPrimaryDepartmentInput
   primaryInvites?: Prisma.MembershipInviteUncheckedCreateNestedManyWithoutPrimaryDepartmentInput
 }
@@ -1162,9 +1457,11 @@ export type DepartmentUpdateWithoutStaffProfilesInput = {
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   tenant?: Prisma.TenantUpdateOneRequiredWithoutDepartmentsNestedInput
   location?: Prisma.LocationUpdateOneWithoutDepartmentsNestedInput
+  memberCreatedBy?: Prisma.MembershipUpdateOneRequiredWithoutCreatedDepartmentNestedInput
   staffAssignments?: Prisma.StaffAssignmentUpdateManyWithoutDepartmentNestedInput
   appointments?: Prisma.AppointmentUpdateManyWithoutDepartmentNestedInput
   encounters?: Prisma.EncounterUpdateManyWithoutDepartmentNestedInput
+  departmentImages?: Prisma.DepartmentImageUpdateManyWithoutDepartmentNestedInput
   primaryMemberships?: Prisma.MembershipUpdateManyWithoutPrimaryDepartmentNestedInput
   primaryInvites?: Prisma.MembershipInviteUpdateManyWithoutPrimaryDepartmentNestedInput
 }
@@ -1177,12 +1474,14 @@ export type DepartmentUncheckedUpdateWithoutStaffProfilesInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  memberCreatedById?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   staffAssignments?: Prisma.StaffAssignmentUncheckedUpdateManyWithoutDepartmentNestedInput
   appointments?: Prisma.AppointmentUncheckedUpdateManyWithoutDepartmentNestedInput
   encounters?: Prisma.EncounterUncheckedUpdateManyWithoutDepartmentNestedInput
+  departmentImages?: Prisma.DepartmentImageUncheckedUpdateManyWithoutDepartmentNestedInput
   primaryMemberships?: Prisma.MembershipUncheckedUpdateManyWithoutPrimaryDepartmentNestedInput
   primaryInvites?: Prisma.MembershipInviteUncheckedUpdateManyWithoutPrimaryDepartmentNestedInput
 }
@@ -1198,9 +1497,11 @@ export type DepartmentCreateWithoutStaffAssignmentsInput = {
   deletedAt?: Date | string | null
   tenant: Prisma.TenantCreateNestedOneWithoutDepartmentsInput
   location?: Prisma.LocationCreateNestedOneWithoutDepartmentsInput
+  memberCreatedBy: Prisma.MembershipCreateNestedOneWithoutCreatedDepartmentInput
   staffProfiles?: Prisma.StaffProfileCreateNestedManyWithoutDepartmentInput
   appointments?: Prisma.AppointmentCreateNestedManyWithoutDepartmentInput
   encounters?: Prisma.EncounterCreateNestedManyWithoutDepartmentInput
+  departmentImages?: Prisma.DepartmentImageCreateNestedManyWithoutDepartmentInput
   primaryMemberships?: Prisma.MembershipCreateNestedManyWithoutPrimaryDepartmentInput
   primaryInvites?: Prisma.MembershipInviteCreateNestedManyWithoutPrimaryDepartmentInput
 }
@@ -1213,12 +1514,14 @@ export type DepartmentUncheckedCreateWithoutStaffAssignmentsInput = {
   name: string
   description?: string | null
   isActive?: boolean
+  memberCreatedById: string
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
   staffProfiles?: Prisma.StaffProfileUncheckedCreateNestedManyWithoutDepartmentInput
   appointments?: Prisma.AppointmentUncheckedCreateNestedManyWithoutDepartmentInput
   encounters?: Prisma.EncounterUncheckedCreateNestedManyWithoutDepartmentInput
+  departmentImages?: Prisma.DepartmentImageUncheckedCreateNestedManyWithoutDepartmentInput
   primaryMemberships?: Prisma.MembershipUncheckedCreateNestedManyWithoutPrimaryDepartmentInput
   primaryInvites?: Prisma.MembershipInviteUncheckedCreateNestedManyWithoutPrimaryDepartmentInput
 }
@@ -1250,9 +1553,11 @@ export type DepartmentUpdateWithoutStaffAssignmentsInput = {
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   tenant?: Prisma.TenantUpdateOneRequiredWithoutDepartmentsNestedInput
   location?: Prisma.LocationUpdateOneWithoutDepartmentsNestedInput
+  memberCreatedBy?: Prisma.MembershipUpdateOneRequiredWithoutCreatedDepartmentNestedInput
   staffProfiles?: Prisma.StaffProfileUpdateManyWithoutDepartmentNestedInput
   appointments?: Prisma.AppointmentUpdateManyWithoutDepartmentNestedInput
   encounters?: Prisma.EncounterUpdateManyWithoutDepartmentNestedInput
+  departmentImages?: Prisma.DepartmentImageUpdateManyWithoutDepartmentNestedInput
   primaryMemberships?: Prisma.MembershipUpdateManyWithoutPrimaryDepartmentNestedInput
   primaryInvites?: Prisma.MembershipInviteUpdateManyWithoutPrimaryDepartmentNestedInput
 }
@@ -1265,12 +1570,14 @@ export type DepartmentUncheckedUpdateWithoutStaffAssignmentsInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  memberCreatedById?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   staffProfiles?: Prisma.StaffProfileUncheckedUpdateManyWithoutDepartmentNestedInput
   appointments?: Prisma.AppointmentUncheckedUpdateManyWithoutDepartmentNestedInput
   encounters?: Prisma.EncounterUncheckedUpdateManyWithoutDepartmentNestedInput
+  departmentImages?: Prisma.DepartmentImageUncheckedUpdateManyWithoutDepartmentNestedInput
   primaryMemberships?: Prisma.MembershipUncheckedUpdateManyWithoutPrimaryDepartmentNestedInput
   primaryInvites?: Prisma.MembershipInviteUncheckedUpdateManyWithoutPrimaryDepartmentNestedInput
 }
@@ -1285,10 +1592,12 @@ export type DepartmentCreateWithoutTenantInput = {
   updatedAt?: Date | string
   deletedAt?: Date | string | null
   location?: Prisma.LocationCreateNestedOneWithoutDepartmentsInput
+  memberCreatedBy: Prisma.MembershipCreateNestedOneWithoutCreatedDepartmentInput
   staffProfiles?: Prisma.StaffProfileCreateNestedManyWithoutDepartmentInput
   staffAssignments?: Prisma.StaffAssignmentCreateNestedManyWithoutDepartmentInput
   appointments?: Prisma.AppointmentCreateNestedManyWithoutDepartmentInput
   encounters?: Prisma.EncounterCreateNestedManyWithoutDepartmentInput
+  departmentImages?: Prisma.DepartmentImageCreateNestedManyWithoutDepartmentInput
   primaryMemberships?: Prisma.MembershipCreateNestedManyWithoutPrimaryDepartmentInput
   primaryInvites?: Prisma.MembershipInviteCreateNestedManyWithoutPrimaryDepartmentInput
 }
@@ -1300,6 +1609,7 @@ export type DepartmentUncheckedCreateWithoutTenantInput = {
   name: string
   description?: string | null
   isActive?: boolean
+  memberCreatedById: string
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
@@ -1307,6 +1617,7 @@ export type DepartmentUncheckedCreateWithoutTenantInput = {
   staffAssignments?: Prisma.StaffAssignmentUncheckedCreateNestedManyWithoutDepartmentInput
   appointments?: Prisma.AppointmentUncheckedCreateNestedManyWithoutDepartmentInput
   encounters?: Prisma.EncounterUncheckedCreateNestedManyWithoutDepartmentInput
+  departmentImages?: Prisma.DepartmentImageUncheckedCreateNestedManyWithoutDepartmentInput
   primaryMemberships?: Prisma.MembershipUncheckedCreateNestedManyWithoutPrimaryDepartmentInput
   primaryInvites?: Prisma.MembershipInviteUncheckedCreateNestedManyWithoutPrimaryDepartmentInput
 }
@@ -1337,6 +1648,72 @@ export type DepartmentUpdateManyWithWhereWithoutTenantInput = {
   data: Prisma.XOR<Prisma.DepartmentUpdateManyMutationInput, Prisma.DepartmentUncheckedUpdateManyWithoutTenantInput>
 }
 
+export type DepartmentCreateManyMemberCreatedByInput = {
+  id?: string
+  tenantId: string
+  locationId?: string | null
+  code: string
+  name: string
+  description?: string | null
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  deletedAt?: Date | string | null
+}
+
+export type DepartmentUpdateWithoutMemberCreatedByInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  code?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  tenant?: Prisma.TenantUpdateOneRequiredWithoutDepartmentsNestedInput
+  location?: Prisma.LocationUpdateOneWithoutDepartmentsNestedInput
+  staffProfiles?: Prisma.StaffProfileUpdateManyWithoutDepartmentNestedInput
+  staffAssignments?: Prisma.StaffAssignmentUpdateManyWithoutDepartmentNestedInput
+  appointments?: Prisma.AppointmentUpdateManyWithoutDepartmentNestedInput
+  encounters?: Prisma.EncounterUpdateManyWithoutDepartmentNestedInput
+  departmentImages?: Prisma.DepartmentImageUpdateManyWithoutDepartmentNestedInput
+  primaryMemberships?: Prisma.MembershipUpdateManyWithoutPrimaryDepartmentNestedInput
+  primaryInvites?: Prisma.MembershipInviteUpdateManyWithoutPrimaryDepartmentNestedInput
+}
+
+export type DepartmentUncheckedUpdateWithoutMemberCreatedByInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  tenantId?: Prisma.StringFieldUpdateOperationsInput | string
+  locationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  code?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  staffProfiles?: Prisma.StaffProfileUncheckedUpdateManyWithoutDepartmentNestedInput
+  staffAssignments?: Prisma.StaffAssignmentUncheckedUpdateManyWithoutDepartmentNestedInput
+  appointments?: Prisma.AppointmentUncheckedUpdateManyWithoutDepartmentNestedInput
+  encounters?: Prisma.EncounterUncheckedUpdateManyWithoutDepartmentNestedInput
+  departmentImages?: Prisma.DepartmentImageUncheckedUpdateManyWithoutDepartmentNestedInput
+  primaryMemberships?: Prisma.MembershipUncheckedUpdateManyWithoutPrimaryDepartmentNestedInput
+  primaryInvites?: Prisma.MembershipInviteUncheckedUpdateManyWithoutPrimaryDepartmentNestedInput
+}
+
+export type DepartmentUncheckedUpdateManyWithoutMemberCreatedByInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  tenantId?: Prisma.StringFieldUpdateOperationsInput | string
+  locationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  code?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+}
+
 export type DepartmentCreateManyLocationInput = {
   id?: string
   tenantId: string
@@ -1344,6 +1721,7 @@ export type DepartmentCreateManyLocationInput = {
   name: string
   description?: string | null
   isActive?: boolean
+  memberCreatedById: string
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
@@ -1359,10 +1737,12 @@ export type DepartmentUpdateWithoutLocationInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   tenant?: Prisma.TenantUpdateOneRequiredWithoutDepartmentsNestedInput
+  memberCreatedBy?: Prisma.MembershipUpdateOneRequiredWithoutCreatedDepartmentNestedInput
   staffProfiles?: Prisma.StaffProfileUpdateManyWithoutDepartmentNestedInput
   staffAssignments?: Prisma.StaffAssignmentUpdateManyWithoutDepartmentNestedInput
   appointments?: Prisma.AppointmentUpdateManyWithoutDepartmentNestedInput
   encounters?: Prisma.EncounterUpdateManyWithoutDepartmentNestedInput
+  departmentImages?: Prisma.DepartmentImageUpdateManyWithoutDepartmentNestedInput
   primaryMemberships?: Prisma.MembershipUpdateManyWithoutPrimaryDepartmentNestedInput
   primaryInvites?: Prisma.MembershipInviteUpdateManyWithoutPrimaryDepartmentNestedInput
 }
@@ -1374,6 +1754,7 @@ export type DepartmentUncheckedUpdateWithoutLocationInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  memberCreatedById?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1381,6 +1762,7 @@ export type DepartmentUncheckedUpdateWithoutLocationInput = {
   staffAssignments?: Prisma.StaffAssignmentUncheckedUpdateManyWithoutDepartmentNestedInput
   appointments?: Prisma.AppointmentUncheckedUpdateManyWithoutDepartmentNestedInput
   encounters?: Prisma.EncounterUncheckedUpdateManyWithoutDepartmentNestedInput
+  departmentImages?: Prisma.DepartmentImageUncheckedUpdateManyWithoutDepartmentNestedInput
   primaryMemberships?: Prisma.MembershipUncheckedUpdateManyWithoutPrimaryDepartmentNestedInput
   primaryInvites?: Prisma.MembershipInviteUncheckedUpdateManyWithoutPrimaryDepartmentNestedInput
 }
@@ -1392,6 +1774,7 @@ export type DepartmentUncheckedUpdateManyWithoutLocationInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  memberCreatedById?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1404,6 +1787,7 @@ export type DepartmentCreateManyTenantInput = {
   name: string
   description?: string | null
   isActive?: boolean
+  memberCreatedById: string
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
@@ -1419,10 +1803,12 @@ export type DepartmentUpdateWithoutTenantInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   location?: Prisma.LocationUpdateOneWithoutDepartmentsNestedInput
+  memberCreatedBy?: Prisma.MembershipUpdateOneRequiredWithoutCreatedDepartmentNestedInput
   staffProfiles?: Prisma.StaffProfileUpdateManyWithoutDepartmentNestedInput
   staffAssignments?: Prisma.StaffAssignmentUpdateManyWithoutDepartmentNestedInput
   appointments?: Prisma.AppointmentUpdateManyWithoutDepartmentNestedInput
   encounters?: Prisma.EncounterUpdateManyWithoutDepartmentNestedInput
+  departmentImages?: Prisma.DepartmentImageUpdateManyWithoutDepartmentNestedInput
   primaryMemberships?: Prisma.MembershipUpdateManyWithoutPrimaryDepartmentNestedInput
   primaryInvites?: Prisma.MembershipInviteUpdateManyWithoutPrimaryDepartmentNestedInput
 }
@@ -1434,6 +1820,7 @@ export type DepartmentUncheckedUpdateWithoutTenantInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  memberCreatedById?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1441,6 +1828,7 @@ export type DepartmentUncheckedUpdateWithoutTenantInput = {
   staffAssignments?: Prisma.StaffAssignmentUncheckedUpdateManyWithoutDepartmentNestedInput
   appointments?: Prisma.AppointmentUncheckedUpdateManyWithoutDepartmentNestedInput
   encounters?: Prisma.EncounterUncheckedUpdateManyWithoutDepartmentNestedInput
+  departmentImages?: Prisma.DepartmentImageUncheckedUpdateManyWithoutDepartmentNestedInput
   primaryMemberships?: Prisma.MembershipUncheckedUpdateManyWithoutPrimaryDepartmentNestedInput
   primaryInvites?: Prisma.MembershipInviteUncheckedUpdateManyWithoutPrimaryDepartmentNestedInput
 }
@@ -1452,6 +1840,7 @@ export type DepartmentUncheckedUpdateManyWithoutTenantInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  memberCreatedById?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1467,6 +1856,7 @@ export type DepartmentCountOutputType = {
   staffAssignments: number
   appointments: number
   encounters: number
+  departmentImages: number
   primaryMemberships: number
   primaryInvites: number
 }
@@ -1476,6 +1866,7 @@ export type DepartmentCountOutputTypeSelect<ExtArgs extends runtime.Types.Extens
   staffAssignments?: boolean | DepartmentCountOutputTypeCountStaffAssignmentsArgs
   appointments?: boolean | DepartmentCountOutputTypeCountAppointmentsArgs
   encounters?: boolean | DepartmentCountOutputTypeCountEncountersArgs
+  departmentImages?: boolean | DepartmentCountOutputTypeCountDepartmentImagesArgs
   primaryMemberships?: boolean | DepartmentCountOutputTypeCountPrimaryMembershipsArgs
   primaryInvites?: boolean | DepartmentCountOutputTypeCountPrimaryInvitesArgs
 }
@@ -1521,6 +1912,13 @@ export type DepartmentCountOutputTypeCountEncountersArgs<ExtArgs extends runtime
 /**
  * DepartmentCountOutputType without action
  */
+export type DepartmentCountOutputTypeCountDepartmentImagesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.DepartmentImageWhereInput
+}
+
+/**
+ * DepartmentCountOutputType without action
+ */
 export type DepartmentCountOutputTypeCountPrimaryMembershipsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   where?: Prisma.MembershipWhereInput
 }
@@ -1541,15 +1939,18 @@ export type DepartmentSelect<ExtArgs extends runtime.Types.Extensions.InternalAr
   name?: boolean
   description?: boolean
   isActive?: boolean
+  memberCreatedById?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   deletedAt?: boolean
   tenant?: boolean | Prisma.TenantDefaultArgs<ExtArgs>
   location?: boolean | Prisma.Department$locationArgs<ExtArgs>
+  memberCreatedBy?: boolean | Prisma.MembershipDefaultArgs<ExtArgs>
   staffProfiles?: boolean | Prisma.Department$staffProfilesArgs<ExtArgs>
   staffAssignments?: boolean | Prisma.Department$staffAssignmentsArgs<ExtArgs>
   appointments?: boolean | Prisma.Department$appointmentsArgs<ExtArgs>
   encounters?: boolean | Prisma.Department$encountersArgs<ExtArgs>
+  departmentImages?: boolean | Prisma.Department$departmentImagesArgs<ExtArgs>
   primaryMemberships?: boolean | Prisma.Department$primaryMembershipsArgs<ExtArgs>
   primaryInvites?: boolean | Prisma.Department$primaryInvitesArgs<ExtArgs>
   _count?: boolean | Prisma.DepartmentCountOutputTypeDefaultArgs<ExtArgs>
@@ -1565,19 +1966,22 @@ export type DepartmentSelectScalar = {
   name?: boolean
   description?: boolean
   isActive?: boolean
+  memberCreatedById?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   deletedAt?: boolean
 }
 
-export type DepartmentOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "tenantId" | "locationId" | "code" | "name" | "description" | "isActive" | "createdAt" | "updatedAt" | "deletedAt", ExtArgs["result"]["department"]>
+export type DepartmentOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "tenantId" | "locationId" | "code" | "name" | "description" | "isActive" | "memberCreatedById" | "createdAt" | "updatedAt" | "deletedAt", ExtArgs["result"]["department"]>
 export type DepartmentInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   tenant?: boolean | Prisma.TenantDefaultArgs<ExtArgs>
   location?: boolean | Prisma.Department$locationArgs<ExtArgs>
+  memberCreatedBy?: boolean | Prisma.MembershipDefaultArgs<ExtArgs>
   staffProfiles?: boolean | Prisma.Department$staffProfilesArgs<ExtArgs>
   staffAssignments?: boolean | Prisma.Department$staffAssignmentsArgs<ExtArgs>
   appointments?: boolean | Prisma.Department$appointmentsArgs<ExtArgs>
   encounters?: boolean | Prisma.Department$encountersArgs<ExtArgs>
+  departmentImages?: boolean | Prisma.Department$departmentImagesArgs<ExtArgs>
   primaryMemberships?: boolean | Prisma.Department$primaryMembershipsArgs<ExtArgs>
   primaryInvites?: boolean | Prisma.Department$primaryInvitesArgs<ExtArgs>
   _count?: boolean | Prisma.DepartmentCountOutputTypeDefaultArgs<ExtArgs>
@@ -1588,10 +1992,12 @@ export type $DepartmentPayload<ExtArgs extends runtime.Types.Extensions.Internal
   objects: {
     tenant: Prisma.$TenantPayload<ExtArgs>
     location: Prisma.$LocationPayload<ExtArgs> | null
+    memberCreatedBy: Prisma.$MembershipPayload<ExtArgs>
     staffProfiles: Prisma.$StaffProfilePayload<ExtArgs>[]
     staffAssignments: Prisma.$StaffAssignmentPayload<ExtArgs>[]
     appointments: Prisma.$AppointmentPayload<ExtArgs>[]
     encounters: Prisma.$EncounterPayload<ExtArgs>[]
+    departmentImages: Prisma.$DepartmentImagePayload<ExtArgs>[]
     primaryMemberships: Prisma.$MembershipPayload<ExtArgs>[]
     primaryInvites: Prisma.$MembershipInvitePayload<ExtArgs>[]
   }
@@ -1603,6 +2009,7 @@ export type $DepartmentPayload<ExtArgs extends runtime.Types.Extensions.Internal
     name: string
     description: string | null
     isActive: boolean
+    memberCreatedById: string
     createdAt: Date
     updatedAt: Date
     deletedAt: Date | null
@@ -1948,10 +2355,12 @@ export interface Prisma__DepartmentClient<T, Null = never, ExtArgs extends runti
   readonly [Symbol.toStringTag]: "PrismaPromise"
   tenant<T extends Prisma.TenantDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.TenantDefaultArgs<ExtArgs>>): Prisma.Prisma__TenantClient<runtime.Types.Result.GetResult<Prisma.$TenantPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   location<T extends Prisma.Department$locationArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Department$locationArgs<ExtArgs>>): Prisma.Prisma__LocationClient<runtime.Types.Result.GetResult<Prisma.$LocationPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  memberCreatedBy<T extends Prisma.MembershipDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.MembershipDefaultArgs<ExtArgs>>): Prisma.Prisma__MembershipClient<runtime.Types.Result.GetResult<Prisma.$MembershipPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   staffProfiles<T extends Prisma.Department$staffProfilesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Department$staffProfilesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$StaffProfilePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   staffAssignments<T extends Prisma.Department$staffAssignmentsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Department$staffAssignmentsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$StaffAssignmentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   appointments<T extends Prisma.Department$appointmentsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Department$appointmentsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AppointmentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   encounters<T extends Prisma.Department$encountersArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Department$encountersArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$EncounterPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  departmentImages<T extends Prisma.Department$departmentImagesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Department$departmentImagesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$DepartmentImagePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   primaryMemberships<T extends Prisma.Department$primaryMembershipsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Department$primaryMembershipsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$MembershipPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   primaryInvites<T extends Prisma.Department$primaryInvitesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Department$primaryInvitesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$MembershipInvitePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
@@ -1990,6 +2399,7 @@ export interface DepartmentFieldRefs {
   readonly name: Prisma.FieldRef<"Department", 'String'>
   readonly description: Prisma.FieldRef<"Department", 'String'>
   readonly isActive: Prisma.FieldRef<"Department", 'Boolean'>
+  readonly memberCreatedById: Prisma.FieldRef<"Department", 'String'>
   readonly createdAt: Prisma.FieldRef<"Department", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"Department", 'DateTime'>
   readonly deletedAt: Prisma.FieldRef<"Department", 'DateTime'>
@@ -2453,6 +2863,30 @@ export type Department$encountersArgs<ExtArgs extends runtime.Types.Extensions.I
   take?: number
   skip?: number
   distinct?: Prisma.EncounterScalarFieldEnum | Prisma.EncounterScalarFieldEnum[]
+}
+
+/**
+ * Department.departmentImages
+ */
+export type Department$departmentImagesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the DepartmentImage
+   */
+  select?: Prisma.DepartmentImageSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the DepartmentImage
+   */
+  omit?: Prisma.DepartmentImageOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.DepartmentImageInclude<ExtArgs> | null
+  where?: Prisma.DepartmentImageWhereInput
+  orderBy?: Prisma.DepartmentImageOrderByWithRelationInput | Prisma.DepartmentImageOrderByWithRelationInput[]
+  cursor?: Prisma.DepartmentImageWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.DepartmentImageScalarFieldEnum | Prisma.DepartmentImageScalarFieldEnum[]
 }
 
 /**

@@ -15,24 +15,19 @@ model Tenant {
   phone     String?
   website   String?
   status    TenantStatus @default(PENDING)
-
+patientAccount PatientAccount[]
   defaultCurrency       Currency             @default(USD)
   defaultTimezone       String               @default("UTC")
   defaultLocale         String               @default("en")
   queueSequence         QueueSequence[]
-  // ── subscription ────────────────────────────────────────────────────
+
   currentSubscriptionId String?              @unique
   currentSubscription   TenantSubscription?  @relation("TenantCurrentSubscription", fields: [currentSubscriptionId], references: [id])
   subscriptions         TenantSubscription[]
-
   settings TenantSetting[]
-
-  // ── identity / access ───────────────────────────────────────────────
   memberships       Membership[]
   membershipInvites MembershipInvite[]
   roles             Role[]
-
-  // ── org structure ───────────────────────────────────────────────────
   locations        Location[]
   departments      Department[]
   staffProfiles    StaffProfile[]
@@ -40,14 +35,10 @@ model Tenant {
   wards            Ward[]
   rooms            Room[]
   beds             Bed[]
-
-  // ── patient ─────────────────────────────────────────────────────────
   patients          Patient[]
   allergies         Allergy[]
   insurancePolicies InsurancePolicy[]
   emergencyContacts EmergencyContact[]
-
-  // ── consultation ────────────────────────────────────────────────────
   appointments      Appointment[]
   encounters        Encounter[]
   admissions        Admission[]
@@ -55,32 +46,23 @@ model Tenant {
   diagnoses         Diagnoses[]
   prescriptions     Prescription[]
   prescriptionItems PrescriptionItem[]
-
-  // ── pharmacy ────────────────────────────────────────────────────────
   medications     Medication[]
   dispenseRecords DispenseRecord[]
   dispenseItems   DispenseItem[]
 
-  // ── laboratory ──────────────────────────────────────────────────────
+
   labTestCatalogs LabTestCatalog[]
   labOrders       LabOrder[]
   labOrderItems   LabOrderItem[]
-
-  // ── radiology ───────────────────────────────────────────────────────
   radiologyTestCatalogs RadiologyTestCatalog[]
   radiologyOrders       RadiologyOrder[]
   radiologyOrderItems   RadiologyOrderItem[]
-
-  // ── inventory ───────────────────────────────────────────────────────
   inventoryItems InventoryItem[]
   stockMovements StockMovement[]
-
-  // ── finance ─────────────────────────────────────────────────────────
   invoices     Invoice[]
   invoiceItems InvoiceItem[]
   payments     Payment[]
   tenantSubscriptionEvent TenantSubscriptionEvent[]
-  // ── shared ──────────────────────────────────────────────────────────
   auditLogs     AuditLog[]
   notifications Notification[]
   files         FileAttachment[]

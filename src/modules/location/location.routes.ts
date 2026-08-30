@@ -20,6 +20,8 @@ import {
 import { validate } from "../../shared/middleware/validate";
 import { validatePermission } from "../../shared/middleware/permission";
 import { PermissionCode } from "../role/permission.enum";
+import { extractFileUrl, getUploader } from "../../config/upload";
+import { parseFormDataBody } from "../../shared/middleware/parseFormDataBody";
 
 const router = Router();
 
@@ -39,102 +41,84 @@ const locationUpdateCase = new LocationUpdateUsecase(locationRepo);
  *       - Location
  *     summary: Create a location
  *     description: >
- *       Creates a new location for the authenticated tenant.
- *       The tenant ID and membership ID are obtained from the authenticated
- *       user's access token and do not need to be provided in the request body.
+ *       Creates a new location for the authenticated tenant, with optional
+ *       image uploads. The tenant ID and membership ID are obtained from the
+ *       authenticated user's access token and do not need to be provided in
+ *       the request body.
  *     security:
  *       - bearerAuth: []
  *     requestBody:
  *       required: true
  *       content:
- *         application/json:
+ *         multipart/form-data:
  *           schema:
  *             type: object
  *             required:
- *               - code
- *               - parentLocationId
  *               - name
  *               - type
  *               - status
  *               - isOperational
  *               - country
  *             properties:
- *               code:
- *                 type: string
- *                 example: LAG-HQ
- *                 description: Unique code identifying the location.
  *               parentLocationId:
  *                 type: string
  *                 example: cmj8x9k2a0001abc123def456
- *                 description: ID of the parent location.
  *               name:
  *                 type: string
  *                 example: Lagos Headquarters
- *                 description: Name of the location.
  *               type:
  *                 type: string
- *                 enum:
- *                   - OFFICE
- *                   - WAREHOUSE
- *                   - SITE
- *                   - BRANCH
- *                 example: OFFICE
- *                 description: Type of the location.
- *               isOperational:
- *                 type: boolean
- *                 example: true
- *                 description: Indicates whether the location is operational.
+ *                 enum: [HEADQUARTERS, REGIONAL_OFFICE, HOSPITAL, CLINIC, SPECIALIST_CENTER, DIAGNOSTIC_CENTER, LABORATORY, PHARMACY, WAREHOUSE, ADMIN_OFFICE, OTHER]
+ *                 example: HOSPITAL
  *               status:
  *                 type: string
- *                 enum:
- *                   - ACTIVE
+ *                 enum: [ACTIVE, INACTIVE, SUSPENDED, UNDER_MAINTENANCE, PENDING, CLOSED, ARCHIVED]
+ *                 example: ACTIVE
+ *               isOperational:
+ *                 type: string
+ *                 enum: ["true", "false"]
+ *                 description: Sent as a string field in multipart form data
+ *                 example: "true"
  *               country:
  *                 type: string
  *                 example: Nigeria
- *                 description: Country where the location is located.
  *               stateProvince:
  *                 type: string
  *                 example: Lagos
- *                 description: State or province where the location is located.
  *               city:
  *                 type: string
  *                 example: Ikeja
- *                 description: City where the location is located.
  *               addressLine1:
  *                 type: string
  *                 example: 15 Allen Avenue
- *                 description: Primary address line.
  *               addressLine2:
  *                 type: string
  *                 example: Ikeja GRA
- *                 description: Secondary address line.
  *               postalCode:
  *                 type: string
- *                 example: 100271
- *                 description: Postal or ZIP code.
+ *                 example: "100271"
  *               timezone:
  *                 type: string
  *                 example: Africa/Lagos
- *                 description: IANA timezone of the location.
  *               phone:
  *                 type: string
  *                 example: "+2348012345678"
- *                 description: Contact phone number.
  *               latitude:
- *                 type: number
- *                 format: double
- *                 example: 6.6018
- *                 description: Geographical latitude of the location.
+ *                 type: string
+ *                 example: "6.6018"
  *               longitude:
- *                 type: number
- *                 format: double
- *                 example: 3.3515
- *                 description: Geographical longitude of the location.
+ *                 type: string
+ *                 example: "3.3515"
  *               email:
  *                 type: string
  *                 format: email
  *                 example: location@example.com
- *                 description: Contact email address for the location.
+ *               images:
+ *                 type: array
+ *                 items:
+ *                   type: string
+ *                   format: binary
+ *                 description: Optional location images (max 5, 5MB each)
  *     responses:
  *       201:
  *         description: Location created successfully.
@@ -164,17 +148,27 @@ const locationUpdateCase = new LocationUpdateUsecase(locationRepo);
 
 router.post(
   "/",
-  validatePermission(PermissionCode.OrgLocationManage),
+  validatePermission(PermissionCode.OrgLocationCreate),
+  getUploader().array("images", 5),
+  parseFormDataBody,
   validate({ body: createLocationSchema }),
   async (req: Request, res: Response, next: NextFunction) => {
     try {
       const { tenantId, membershipId } = req.auth as AuthContext;
+      const files = (req.files as Express.Multer.File[]) ?? [];
 
       const payload = {
         ...req.body,
         tenantId,
-        membershipId,
+        memberCreatedById: membershipId,
+        images: files.map((file) => ({
+          url: extractFileUrl(file),
+          fileName: file.originalname,
+          mimeType: file.mimetype,
+          size: file.size,
+        })),
       };
+
       const data = await createLocationUseCase.execute(payload);
       successHandler(res, {
         data,
@@ -327,7 +321,7 @@ router.post(
  */
 router.get(
   "/",
-  validatePermission(PermissionCode.OrgLocationManage),
+  validatePermission(PermissionCode.OrgLocationRead),
   async (req: Request, res: Response, next: NextFunction) => {
     try {
       const { page, limit, search, status } = req.query as unknown as {
@@ -461,7 +455,7 @@ router.get(
  */
 router.get(
   "/:locationId",
-  validatePermission(PermissionCode.OrgLocationManage),
+  validatePermission(PermissionCode.OrgLocationRead),
   async (req: Request, res: Response, next: NextFunction) => {
     try {
       const { tenantId } = req.auth as AuthContext;
@@ -821,7 +815,7 @@ router.get(
 
 router.patch(
   "/edit/:locationId",
-  validatePermission(PermissionCode.OrgLocationManage),
+  validatePermission(PermissionCode.OrgLocationUpdate),
   validate({ body: updateLocationSchema }),
   async (req: Request, res: Response, next: NextFunction) => {
     try {
@@ -845,7 +839,7 @@ router.patch(
 );
 router.patch(
   "/edit/status/:locationId",
-  validatePermission(PermissionCode.OrgLocationManage),
+  validatePermission(PermissionCode.OrgLocationUpdate),
   validate({ body: updateLocationStatusSchema }),
   async (req: Request, res: Response, next: NextFunction) => {
     try {

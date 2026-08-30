@@ -2,7 +2,14 @@ import { InviteEmailProps } from "./../../notification/emails/inviteEmail";
 import { EventEmitter } from "node:events";
 import { currentTenantId } from "./tenantContext";
 import { OtpPurpose } from "../../generated/prisma/enums";
-
+export interface PatientAccountEmail {
+  email: string;
+  firstName: string;
+  lastName: string;
+  temporaryPassword: string;
+  tenantName: string;
+  loginUrl: string;
+}
 /**
  * Domain events that cross module boundaries.
  * Add to this map as new cross-module flows appear — it's the contract
@@ -45,6 +52,7 @@ export interface DomainEvents {
   "create.role.tenant": {
     tenantId: string;
   };
+  "patientAccount.created": PatientAccountEmail;
 }
 
 class TypedEventBus {

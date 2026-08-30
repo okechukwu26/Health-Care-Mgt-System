@@ -4,10 +4,12 @@ import { registerOtpEmailListener } from "../../modules/auth/otp.requested";
 import { registerWelcomeEmailListener } from "../../modules/auth/welcomeEmail";
 import { registerSubscriptionEventHandlers } from "../../modules/subscription";
 import { registerInviteEmailListener } from "../../modules/invite/inviteEmail";
+import { PatientAccountRegister } from "../../modules/patientAccount";
 
 export function registerEventHandlers(): void {
   registerSubscriptionEventHandlers();
   registerOtpEmailListener();
   registerWelcomeEmailListener();
   registerInviteEmailListener();
+  PatientAccountRegister();
 }
