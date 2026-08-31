@@ -20,8 +20,16 @@ import {
 import { validate } from "../../shared/middleware/validate";
 import { validatePermission } from "../../shared/middleware/permission";
 import { PermissionCode } from "../role/permission.enum";
-import { extractFileUrl, getUploader } from "../../config/upload";
+import {
+  extractFileKey,
+  extractFileUrl,
+  getUploader,
+  UploadProvider,
+} from "../../config/upload";
 import { parseFormDataBody } from "../../shared/middleware/parseFormDataBody";
+import { LocationStatsUsecase } from "./application/locationStats.usecase";
+import { uploadFilesToCloudinary } from "../../config/upload/cloudinaryUpload";
+import { configs } from "../../config/app.config";
 
 const router = Router();
 
@@ -33,6 +41,7 @@ const createLocationUseCase = new CreateLocationUseCase(
 const getAllPaginatedLocation = new GetAllLocationsUseCase(locationRepo);
 const getLocation = new GetLocationUseCase(locationRepo);
 const locationUpdateCase = new LocationUpdateUsecase(locationRepo);
+const locationStats = new LocationStatsUsecase(locationRepo);
 /**
  * @openapi
  * /api/v1/locations:
@@ -156,17 +165,33 @@ router.post(
     try {
       const { tenantId, membershipId } = req.auth as AuthContext;
       const files = (req.files as Express.Multer.File[]) ?? [];
+      const provider = (configs.UPLOAD_PROVIDER as UploadProvider) || "s3";
+      const images = await (async () => {
+        if (provider === "cloudinary") {
+          // Files are memory-buffered — push to Cloudinary now
+          const uploaded = await uploadFilesToCloudinary(files);
+          return uploaded.map((f) => ({
+            url: f.url,
+            fileName: f.originalName,
+            mimeType: f.mimeType,
+            size: f.size,
+          }));
+        }
+
+        // S3: multer-s3 has already uploaded, files have `location` + `key`
+        return files.map((file) => ({
+          url: extractFileUrl(file),
+          fileName: file.originalname,
+          mimeType: file.mimetype,
+          size: file.size,
+        }));
+      })();
 
       const payload = {
         ...req.body,
         tenantId,
         memberCreatedById: membershipId,
-        images: files.map((file) => ({
-          url: extractFileUrl(file),
-          fileName: file.originalname,
-          mimeType: file.mimetype,
-          size: file.size,
-        })),
+        images,
       };
 
       const data = await createLocationUseCase.execute(payload);
@@ -816,17 +841,28 @@ router.get(
 router.patch(
   "/edit/:locationId",
   validatePermission(PermissionCode.OrgLocationUpdate),
+  getUploader().array("images", 5),
+  // parseFormDataBody,
   validate({ body: updateLocationSchema }),
   async (req: Request, res: Response, next: NextFunction) => {
     try {
       const { locationId } = req.params as { locationId: string };
       const { tenantId } = req.auth as AuthContext;
+      const files = (req.files as Express.Multer.File[]) ?? [];
+      const payload = files.map((img) => ({
+        url: extractFileUrl(img),
+        fileName: img.originalname,
+        mimeType: img.mimetype,
+        size: img.size,
+      }));
 
       const data = await locationUpdateCase.updateLocation(
         locationId,
         tenantId,
         req.body,
+        payload,
       );
+
       successHandler(res, {
         data,
         message: "location updated successfully",
@@ -854,6 +890,49 @@ router.patch(
         data,
         message: "location updated successfully",
         statusCode: 201,
+      });
+    } catch (error) {
+      next(error);
+    }
+  },
+);
+router.get(
+  "/all/stats",
+  async (req: Request, res: Response, next: NextFunction) => {
+    try {
+      const { tenantId } = req.auth as AuthContext;
+      const data = await locationStats.execute(tenantId);
+      successHandler(res, {
+        data,
+        message: "okay",
+        statusCode: 200,
+      });
+    } catch (error) {
+      next(error);
+    }
+  },
+);
+router.delete(
+  "/:locationId/images/:imageId",
+  validatePermission(PermissionCode.OrgLocationUpdate),
+  async (req: Request, res: Response, next: NextFunction) => {
+    try {
+      const { locationId, imageId } = req.params as {
+        locationId: string;
+        imageId: string;
+      };
+      const { tenantId } = req.auth as AuthContext;
+
+      await locationUpdateCase.deleteLocationImage(
+        locationId,
+        imageId,
+        tenantId,
+      );
+
+      successHandler(res, {
+        data: null,
+        message: "location image deleted successfully",
+        statusCode: 200,
       });
     } catch (error) {
       next(error);

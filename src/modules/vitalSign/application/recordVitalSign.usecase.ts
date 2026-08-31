@@ -34,7 +34,7 @@ export class RecordVitalSignUsecase {
       ...input,
       patientId: encounter.patientId,
     });
-    console.log({ vitalSign });
+
     return this.vitalSignRepo.create(vitalSign);
   }
   async getPatientVitals(input: {

@@ -255,9 +255,6 @@ export class ProcessWebhookEventUsecase {
     await this.subscriptionRepo.save(subscription);
 
     if (deactivated) {
-      console.log(
-        `Subscription ${subscription.toProps().id} deactivated after 3 failed payments`,
-      );
       const providerSub = await db().subscriptionProvider.findUnique({
         where: { subscriptionId: subscription.toProps().id },
       });

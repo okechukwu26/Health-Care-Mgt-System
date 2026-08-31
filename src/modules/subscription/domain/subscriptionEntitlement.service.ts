@@ -53,7 +53,6 @@ export class SubscriptionEntitlementService {
     }
 
     this.assertEntitled(subscription);
-    console.log(input.feature, subscription.plan.features);
 
     if (input.feature) {
       const feature = subscription.plan.features.find(

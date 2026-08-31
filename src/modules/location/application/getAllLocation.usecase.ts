@@ -31,8 +31,10 @@ export class GetAllLocationsUseCase {
         },
       ];
     }
-    if (status) {
-      where.status = status;
+    if (status && status !== LocationStatus.ACTIVE) {
+      where.status = {
+        not: LocationStatus.ACTIVE,
+      };
     }
     const select: Prisma.LocationSelect = {
       id: true,

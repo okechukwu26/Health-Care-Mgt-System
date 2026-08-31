@@ -1,3 +1,4 @@
+import { BadRequestError } from "../../../errors";
 import { LocationProps } from "../../location/domain/location.entity";
 import { TenantProps } from "../../tenant/domain/tenant.entity";
 import { v7 as uuidv7 } from "uuid";
@@ -18,7 +19,7 @@ export interface departmentProps {
   locationId: string;
   code: string;
   name: string;
-  description?: string;
+  description?: string | undefined;
   isActive: boolean;
   tenant: TenantProps | null;
   location: LocationProps | null;
@@ -44,11 +45,17 @@ export interface createDepartmentInput {
   departmentImages?: DepartmentImageProps[];
   memberCreatedById: string;
 }
+export interface updateDepartmentInput {
+  name?: string;
+
+  description?: string | null;
+  locationId?: string;
+  isActive?: boolean;
+}
 
 export class DepartmentEntity {
   constructor(private props: departmentProps) {}
   static create(input: createDepartmentInput) {
-    console.log(input);
     return new DepartmentEntity({
       id: uuidv7(),
       name: input.name,
@@ -74,15 +81,59 @@ export class DepartmentEntity {
   static reconstitute(props: departmentProps): DepartmentEntity {
     return new DepartmentEntity(props);
   }
+
+  update(input: updateDepartmentInput): void {
+    if (this.props.deleteAt) {
+      throw new BadRequestError("Cannot update a deleted department.");
+    }
+
+    if (input.name !== undefined) {
+      DepartmentEntity.assertValidName(input.name);
+      this.props.name = input.name.trim();
+    }
+
+    if (input.description !== undefined) {
+      this.props.description = input.description ?? undefined;
+    }
+
+    if (input.locationId !== undefined) {
+      this.props.locationId = input.locationId;
+    }
+  }
+  private static assertValidName(name: string): void {
+    if (!name || name.trim().length < 2) {
+      throw new BadRequestError(
+        "Department name must be at least 2 characters.",
+      );
+    }
+  }
+
   deleteDepartment(): void {
+    if (this.props.deleteAt) {
+      throw new BadRequestError("Department is already deleted.");
+    }
     this.props.isActive = false;
     this.props.deleteAt = new Date();
   }
-  activate(): void {
-    this.props.isActive = true;
-    this.props.deleteAt = null;
+
+  deactivate(): void {
+    if (!this.props.isActive) {
+      throw new BadRequestError("Department is already inactive.");
+    }
+    this.props.isActive = false;
   }
 
+  reactivate(): void {
+    if (this.props.isActive) {
+      throw new BadRequestError("Department is already active.");
+    }
+    if (this.props.deleteAt) {
+      throw new BadRequestError(
+        "Cannot reactivate a deleted department. Restore it first.",
+      );
+    }
+    this.props.isActive = true;
+  }
   get id(): string {
     return this.props.id;
   }

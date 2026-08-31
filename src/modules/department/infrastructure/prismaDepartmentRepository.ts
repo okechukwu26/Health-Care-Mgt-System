@@ -11,7 +11,6 @@ import { DepartmentRepository } from "../domain/department.repository";
 export class PrismaDepartmentRepository implements DepartmentRepository {
   async save(payload: DepartmentEntity) {
     const images = payload.departmentImages;
-    console.log({ payload });
 
     await db().department.upsert({
       where: {
@@ -42,7 +41,6 @@ export class PrismaDepartmentRepository implements DepartmentRepository {
         }),
       },
       update: {
-        code: payload.code,
         name: payload.name, // fixed — was payload.code
         description: payload.description ?? null,
         isActive: payload.isActive,

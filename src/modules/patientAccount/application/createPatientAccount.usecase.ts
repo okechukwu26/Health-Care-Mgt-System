@@ -68,7 +68,6 @@ export class CreatePatientAccountUsecase {
 
     await this.accountRepo.save(account);
     await runWithTenantContext({ tenantId: input.tenantId }, async () => {
-      console.log("event started");
       eventBus.emit("patientAccount.created", {
         firstName: patient.firstName,
         lastName: patient.lastName,

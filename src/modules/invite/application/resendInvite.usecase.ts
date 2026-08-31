@@ -40,7 +40,7 @@ export class ResendInviteUseCase {
 
     const INVITE_TTL_HOURS = 24;
     const rawToken = generateInviteToken();
-    console.log({ rawToken });
+
     const tokenHash = hashToken(rawToken);
 
     invite.resend(tokenHash, INVITE_TTL_HOURS); // throws if not PENDING

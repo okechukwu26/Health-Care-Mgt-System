@@ -78,8 +78,15 @@ export type LocationUpdateInput = Partial<
     | "stateId"
     | "cityId"
     | "status"
+    | "type"
+    | "countryId"
+    | "stateId"
+    | "cityId"
   >
->;
+> & {
+  cityName?: string;
+  isOperational?: string;
+};
 
 export class locationEntity {
   private constructor(private props: LocationProps) {}
@@ -226,6 +233,9 @@ export class locationEntity {
   }
   get cityId(): string | undefined {
     return this.props.cityId;
+  }
+  get status(): LocationStatus | undefined {
+    return this.props.status;
   }
 
   get city(): GeographyRef | undefined | null {

@@ -66,7 +66,7 @@ export class GetStaffProfileUsecase {
     if (!input.page || !input.limit) {
       return this.staffProfileRepo.getTenantStaff(where, select);
     }
-    console.log("got here", input);
+
     return this.staffProfileRepo.getPaginatedTenantStaff(
       input.page,
       input.limit,

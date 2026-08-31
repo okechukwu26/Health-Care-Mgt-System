@@ -10,7 +10,7 @@ import { TenantRepository } from "../../tenant/domain/tenant.repository";
 import { locationEntity } from "../domain/location.entity";
 import { LocationRepository } from "../domain/location.repository";
 
-interface LocationImageInput {
+export interface LocationImageInput {
   url: string;
   fileName?: string;
   mimeType?: string;

@@ -1,3 +1,5 @@
+import { isPrimary } from "node:cluster";
+import { BadRequestError } from "../../../errors";
 import { LocationStatus, Prisma } from "../../../generated/prisma/client";
 import { db } from "../../../shared/kernel/prisma";
 import { paginate, PaginatedResult } from "../../../shared/pagination";
@@ -15,6 +17,7 @@ import {
   GeographyResolver,
   LocationGeographyInput,
 } from "../infra/geography.resolver";
+import { UpdateLocation } from "../application/updateLocation.usecase";
 const LOCATION_SELECT = {
   id: true,
   addressLine1: true,
@@ -187,6 +190,22 @@ export class PrismaLocationRepository implements LocationRepository {
 
     return this.toDomain(row).toProps();
   }
+  async getLocationForUpdate(
+    locationId: string,
+    tenantId: string,
+  ): Promise<locationEntity | null> {
+    const row = await db().location.findUnique({
+      where: {
+        id: locationId,
+        tenantId,
+      },
+    });
+    if (!row) {
+      return null;
+    }
+
+    return this.toDomain(row);
+  }
   async find(
     locationId: string,
     tenantId: string,
@@ -267,7 +286,6 @@ export class PrismaLocationRepository implements LocationRepository {
     return this.toDomain(row);
   }
   async create(input: CreateLocationRepoInput): Promise<locationEntity> {
-    console.log(input);
     return db().$transaction(
       async (tx) => {
         const { countryId, stateId, cityId } = await this.geography.resolve(
@@ -407,222 +425,165 @@ export class PrismaLocationRepository implements LocationRepository {
     return this.toDomain(row);
   }
 
-  // async save(location: locationEntity): Promise<locationEntity> {
-  //   const images = location.locationImages;
-  //   console.log(images);
-  //   console.log({ location });
-
-  //   const row = await db().location.upsert({
-  //     where: {
-  //       id: location.id,
-  //     },
-
-  //     create: {
-  //       id: location.id,
-  //       tenantId: location.tenantId,
-  //       code: location.code,
-  //       name: location.name,
-  //       type: location.type,
-  //       memberCreatedById: location.membershipId,
-  //       isOperational: location.isOperational,
-  //       country: location.country,
-  //       ...(location.parentLocationId && {
-  //         parentLocationId: location.parentLocationId,
-  //       }),
-  //       ...(location.stateProvince !== undefined && {
-  //         stateProvince: location.stateProvince,
-  //       }),
-
-  //       ...(location.city !== undefined && {
-  //         city: location.city,
-  //       }),
-
-  //       ...(location.addressLine1 !== undefined && {
-  //         addressLine1: location.addressLine1,
-  //       }),
-
-  //       ...(location.addressLine2 !== undefined && {
-  //         addressLine2: location.addressLine2,
-  //       }),
-
-  //       ...(location.postalCode !== undefined && {
-  //         postalCode: location.postalCode,
-  //       }),
-
-  //       ...(location.timezone !== undefined && {
-  //         timezone: location.timezone,
-  //       }),
-
-  //       ...(location.phone !== undefined && {
-  //         phone: location.phone,
-  //       }),
-
-  //       ...(location.latitude !== undefined && {
-  //         latitude: location.latitude,
-  //       }),
-
-  //       ...(location.longitude !== undefined && {
-  //         longitude: location.longitude,
-  //       }),
-
-  //       ...(location.email !== undefined && {
-  //         email: location.email,
-  //       }),
-
-  //       ...(images?.length && {
-  //         locationImages: {
-  //           create: images.map((img) => ({
-  //             url: img.url,
-  //             fileName: img.fileName ?? null,
-  //             mimeType: img.mimeType ?? null,
-  //             size: img.size ?? null,
-  //             sortOrder: img.sortOrder ?? 0,
-  //             isPrimary: img.isPrimary ?? false,
-  //           })),
-  //         },
-  //       }),
-  //     },
-
-  //     update: {
-  //       tenantId: location.tenantId,
-  //       code: location.code,
-  //       name: location.name,
-  //       type: location.type,
-  //       isOperational: location.isOperational,
-  //       country: location.country,
-
-  //       ...(location.stateProvince !== undefined && {
-  //         stateProvince: location.stateProvince,
-  //       }),
-
-  //       ...(location.city !== undefined && {
-  //         city: location.city,
-  //       }),
-
-  //       ...(location.addressLine1 !== undefined && {
-  //         addressLine1: location.addressLine1,
-  //       }),
-
-  //       ...(location.addressLine2 !== undefined && {
-  //         addressLine2: location.addressLine2,
-  //       }),
-
-  //       ...(location.postalCode !== undefined && {
-  //         postalCode: location.postalCode,
-  //       }),
-
-  //       ...(location.timezone !== undefined && {
-  //         timezone: location.timezone,
-  //       }),
-
-  //       ...(location.phone !== undefined && {
-  //         phone: location.phone,
-  //       }),
-
-  //       ...(location.latitude !== undefined && {
-  //         latitude: location.latitude,
-  //       }),
-
-  //       ...(location.longitude !== undefined && {
-  //         longitude: location.longitude,
-  //       }),
-
-  //       ...(location.email !== undefined && {
-  //         email: location.email,
-  //       }),
-
-  //       // New images passed on update are appended, not replaced.
-  //       // If you need "replace all images" semantics instead, this
-  //       // needs a deleteMany + create pair inside a transaction.
-  //       ...(images?.length && {
-  //         locationImages: {
-  //           create: images.map((img) => ({
-  //             url: img.url,
-  //             fileName: img.fileName ?? null,
-  //             mimeType: img.mimeType ?? null,
-  //             size: img.size ?? null,
-  //             sortOrder: img.sortOrder ?? 0,
-  //             isPrimary: img.isPrimary ?? false,
-  //           })),
-  //         },
-  //       }),
-  //     },
-  //   });
-
-  //   return this.toDomain(row);
-  // }
   async update(
     id: string,
-    payload: LocationUpdateInput & Partial<LocationGeographyInput>,
+    payload: UpdateLocation & Partial<LocationGeographyInput>,
+    newImageFiles: LocationImageProps[] | [],
+  ): Promise<void> {
+    await db().$transaction(
+      async (tx) => {
+        let countryId: string | undefined;
+        let stateId: string | undefined;
+        let cityId: string | undefined;
+        const touchesGeography =
+          payload.countryId ||
+          payload.countryName ||
+          payload.stateId ||
+          payload.stateName ||
+          payload.cityId ||
+          payload.cityName;
+
+        if (touchesGeography) {
+          const existing =
+            payload.countryId || payload.countryName
+              ? undefined
+              : await tx.location.findUniqueOrThrow({
+                  where: { id },
+                  select: { countryId: true },
+                });
+
+          const resolved = await this.geography.resolve(tx, {
+            ...payload,
+            countryId: payload.countryId! ?? existing?.countryId!,
+          });
+
+          countryId = resolved.countryId;
+          stateId = resolved.stateId;
+          cityId = resolved.cityId;
+        }
+
+        const {
+          addressLine1,
+          addressLine2,
+          name,
+          phone,
+          postalCode,
+          timezone,
+          status,
+          isOperational,
+          type,
+        } = payload;
+
+        const data: Prisma.LocationUncheckedUpdateInput = {};
+
+        if (addressLine1 !== undefined) data.addressLine1 = addressLine1;
+        if (addressLine2 !== undefined) data.addressLine2 = addressLine2;
+        if (isOperational !== undefined)
+          data.isOperational = isOperational === "true";
+        if (type !== undefined) data.type = type;
+        if (name !== undefined) data.name = name;
+        if (phone !== undefined) data.phone = phone;
+        if (postalCode !== undefined) data.postalCode = postalCode;
+        if (timezone !== undefined) data.timezone = timezone;
+        if (countryId !== undefined) data.countryId = countryId;
+        if (stateId !== undefined) data.stateId = stateId;
+        if (cityId !== undefined) data.cityId = cityId;
+        if (status !== undefined) data.status = status;
+
+        if (status === LocationStatus.ACTIVE) {
+          data.deletedAt = null;
+        }
+        if (
+          status === LocationStatus.ARCHIVED ||
+          status === LocationStatus.SUSPENDED
+        ) {
+          data.deletedAt = new Date();
+          data.isOperational = false;
+        }
+
+        await tx.location.update({ where: { id }, data });
+
+        if (newImageFiles && newImageFiles.length > 0) {
+          const existingCount = await tx.locationImage.count({
+            where: { locationId: id },
+          });
+          await tx.locationImage.createMany({
+            data: newImageFiles.map((img, index) => ({
+              locationId: id,
+              url: img.url,
+              size: img.size ?? null,
+              mimeType: img.mimeType ?? null,
+              isPrimary: existingCount === 0 && index === 0,
+            })),
+          });
+        }
+      },
+      { timeout: 60000 },
+    );
+  }
+  async getLocationStats(tenantId: string) {
+    const [active, inActive] = await Promise.all([
+      db().location.count({
+        where: {
+          tenantId,
+          status: LocationStatus.ACTIVE,
+        },
+      }),
+      db().location.count({
+        where: {
+          tenantId,
+          status: {
+            not: LocationStatus.ACTIVE,
+          },
+        },
+      }),
+    ]);
+    return { active, inActive };
+  }
+  async deleteImage(
+    locationId: string,
+    imageId: string,
+    tenantId: string,
+    isPrimary: boolean,
   ): Promise<void> {
     await db().$transaction(async (tx) => {
-      let countryId: string | undefined;
-      let stateId: string | undefined;
-      let cityId: string | undefined;
-      const touchesGeography =
-        payload.countryId ||
-        payload.countryName ||
-        payload.stateId ||
-        payload.stateName ||
-        payload.cityId ||
-        payload.cityName;
+      await tx.locationImage.delete({ where: { id: imageId } });
 
-      if (touchesGeography) {
-        const existing =
-          payload.countryId || payload.countryName
-            ? undefined
-            : await tx.location.findUniqueOrThrow({
-                where: { id },
-                select: { countryId: true },
-              });
-
-        const resolved = await this.geography.resolve(tx, {
-          ...payload,
-          countryId: payload.countryId! ?? existing?.countryId!,
+      if (isPrimary) {
+        const nextPrimary = await tx.locationImage.findFirst({
+          where: { locationId },
+          orderBy: { createdAt: "asc" },
         });
-
-        countryId = resolved.countryId;
-        stateId = resolved.stateId;
-        cityId = resolved.cityId;
+        if (nextPrimary) {
+          await tx.locationImage.update({
+            where: { id: nextPrimary.id },
+            data: { isPrimary: true },
+          });
+        }
       }
-
-      const {
-        addressLine1,
-        addressLine2,
-        code,
-        latitude,
-        longitude,
-        name,
-        phone,
-        postalCode,
-        timezone,
-        status,
-      } = payload;
-
-      await tx.location.update({
-        where: { id },
-        data: {
-          ...(addressLine1 !== undefined && { addressLine1 }),
-          ...(addressLine2 !== undefined && { addressLine2 }),
-          ...(code !== undefined && { code }),
-          ...(latitude !== undefined && { latitude }),
-          ...(longitude !== undefined && { longitude }),
-          ...(name !== undefined && { name }),
-          ...(phone !== undefined && { phone }),
-          ...(postalCode !== undefined && { postalCode }),
-          ...(timezone !== undefined && { timezone }),
-          ...(countryId !== undefined && { countryId }),
-          ...(stateId !== undefined && { stateId }),
-          ...(cityId !== undefined && { cityId }),
-          ...(status !== undefined && { status }),
-          ...(status === LocationStatus.ACTIVE && { deletedAt: null }),
-          ...((status === LocationStatus.ARCHIVED ||
-            status === LocationStatus.SUSPENDED) && {
-            deletedAt: new Date(),
-          }),
-        },
-      });
     });
+  }
+  async getLocationImage(
+    id: string,
+    locationId: string,
+  ): Promise<LocationImageProps | null> {
+    const row = await db().locationImage.findUnique({
+      where: {
+        id,
+        locationId,
+      },
+    });
+    return row
+      ? {
+          id: row.id,
+          url: row.url,
+          fileName: row.fileName!,
+          mimeType: row.mimeType!,
+          size: row.size!,
+          sortOrder: row.sortOrder,
+          isPrimary: row.isPrimary,
+        }
+      : null;
   }
 
   private toDomain(row: any): locationEntity {

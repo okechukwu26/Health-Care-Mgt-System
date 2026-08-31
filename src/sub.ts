@@ -29,24 +29,96 @@ const PLAN_DEFS: PlanSeedDef[] = [
       "Get started with core patient care. Ideal for small clinics or single-doctor practices digitizing their records for the first time.",
     sortOrder: 1,
     prices: [
-      { interval: BillingInterval.MONTH, currency: Currency.NGN, amount: 1_500_000 },
-      { interval: BillingInterval.YEAR, currency: Currency.NGN, amount: 15_000_000 },
-      { interval: BillingInterval.MONTH, currency: Currency.USD, amount: 1_900 },
-      { interval: BillingInterval.YEAR, currency: Currency.USD, amount: 19_000 },
-      { interval: BillingInterval.MONTH, currency: Currency.GBP, amount: 1_500 },
-      { interval: BillingInterval.YEAR, currency: Currency.GBP, amount: 15_000 },
-      { interval: BillingInterval.MONTH, currency: Currency.EUR, amount: 1_800 },
-      { interval: BillingInterval.YEAR, currency: Currency.EUR, amount: 18_000 },
-      { interval: BillingInterval.MONTH, currency: Currency.CAD, amount: 2_500 },
-      { interval: BillingInterval.YEAR, currency: Currency.CAD, amount: 25_000 },
-      { interval: BillingInterval.MONTH, currency: Currency.AUD, amount: 2_900 },
-      { interval: BillingInterval.YEAR, currency: Currency.AUD, amount: 29_000 },
-      { interval: BillingInterval.MONTH, currency: Currency.ZAR, amount: 35_000 },
-      { interval: BillingInterval.YEAR, currency: Currency.ZAR, amount: 350_000 },
-      { interval: BillingInterval.MONTH, currency: Currency.GHS, amount: 25_000 },
-      { interval: BillingInterval.YEAR, currency: Currency.GHS, amount: 250_000 },
-      { interval: BillingInterval.MONTH, currency: Currency.KES, amount: 250_000 },
-      { interval: BillingInterval.YEAR, currency: Currency.KES, amount: 2_500_000 },
+      {
+        interval: BillingInterval.MONTH,
+        currency: Currency.NGN,
+        amount: 1_500_000,
+      },
+      {
+        interval: BillingInterval.YEAR,
+        currency: Currency.NGN,
+        amount: 15_000_000,
+      },
+      {
+        interval: BillingInterval.MONTH,
+        currency: Currency.USD,
+        amount: 1_900,
+      },
+      {
+        interval: BillingInterval.YEAR,
+        currency: Currency.USD,
+        amount: 19_000,
+      },
+      {
+        interval: BillingInterval.MONTH,
+        currency: Currency.GBP,
+        amount: 1_500,
+      },
+      {
+        interval: BillingInterval.YEAR,
+        currency: Currency.GBP,
+        amount: 15_000,
+      },
+      {
+        interval: BillingInterval.MONTH,
+        currency: Currency.EUR,
+        amount: 1_800,
+      },
+      {
+        interval: BillingInterval.YEAR,
+        currency: Currency.EUR,
+        amount: 18_000,
+      },
+      {
+        interval: BillingInterval.MONTH,
+        currency: Currency.CAD,
+        amount: 2_500,
+      },
+      {
+        interval: BillingInterval.YEAR,
+        currency: Currency.CAD,
+        amount: 25_000,
+      },
+      {
+        interval: BillingInterval.MONTH,
+        currency: Currency.AUD,
+        amount: 2_900,
+      },
+      {
+        interval: BillingInterval.YEAR,
+        currency: Currency.AUD,
+        amount: 29_000,
+      },
+      {
+        interval: BillingInterval.MONTH,
+        currency: Currency.ZAR,
+        amount: 35_000,
+      },
+      {
+        interval: BillingInterval.YEAR,
+        currency: Currency.ZAR,
+        amount: 350_000,
+      },
+      {
+        interval: BillingInterval.MONTH,
+        currency: Currency.GHS,
+        amount: 25_000,
+      },
+      {
+        interval: BillingInterval.YEAR,
+        currency: Currency.GHS,
+        amount: 250_000,
+      },
+      {
+        interval: BillingInterval.MONTH,
+        currency: Currency.KES,
+        amount: 250_000,
+      },
+      {
+        interval: BillingInterval.YEAR,
+        currency: Currency.KES,
+        amount: 2_500_000,
+      },
     ],
     limits: {
       [LimitKey.MAX_STAFF]: 5,
@@ -81,24 +153,96 @@ const PLAN_DEFS: PlanSeedDef[] = [
       "Run a growing clinic with confidence. Built for clinics with multiple departments actively managing patient flow, billing, and staff scheduling.",
     sortOrder: 2,
     prices: [
-      { interval: BillingInterval.MONTH, currency: Currency.NGN, amount: 4_500_000 },
-      { interval: BillingInterval.YEAR, currency: Currency.NGN, amount: 45_000_000 },
-      { interval: BillingInterval.MONTH, currency: Currency.USD, amount: 4_900 },
-      { interval: BillingInterval.YEAR, currency: Currency.USD, amount: 49_000 },
-      { interval: BillingInterval.MONTH, currency: Currency.GBP, amount: 3_900 },
-      { interval: BillingInterval.YEAR, currency: Currency.GBP, amount: 39_000 },
-      { interval: BillingInterval.MONTH, currency: Currency.EUR, amount: 4_500 },
-      { interval: BillingInterval.YEAR, currency: Currency.EUR, amount: 45_000 },
-      { interval: BillingInterval.MONTH, currency: Currency.CAD, amount: 6_500 },
-      { interval: BillingInterval.YEAR, currency: Currency.CAD, amount: 65_000 },
-      { interval: BillingInterval.MONTH, currency: Currency.AUD, amount: 7_500 },
-      { interval: BillingInterval.YEAR, currency: Currency.AUD, amount: 75_000 },
-      { interval: BillingInterval.MONTH, currency: Currency.ZAR, amount: 90_000 },
-      { interval: BillingInterval.YEAR, currency: Currency.ZAR, amount: 900_000 },
-      { interval: BillingInterval.MONTH, currency: Currency.GHS, amount: 65_000 },
-      { interval: BillingInterval.YEAR, currency: Currency.GHS, amount: 650_000 },
-      { interval: BillingInterval.MONTH, currency: Currency.KES, amount: 650_000 },
-      { interval: BillingInterval.YEAR, currency: Currency.KES, amount: 6_500_000 },
+      {
+        interval: BillingInterval.MONTH,
+        currency: Currency.NGN,
+        amount: 4_500_000,
+      },
+      {
+        interval: BillingInterval.YEAR,
+        currency: Currency.NGN,
+        amount: 45_000_000,
+      },
+      {
+        interval: BillingInterval.MONTH,
+        currency: Currency.USD,
+        amount: 4_900,
+      },
+      {
+        interval: BillingInterval.YEAR,
+        currency: Currency.USD,
+        amount: 49_000,
+      },
+      {
+        interval: BillingInterval.MONTH,
+        currency: Currency.GBP,
+        amount: 3_900,
+      },
+      {
+        interval: BillingInterval.YEAR,
+        currency: Currency.GBP,
+        amount: 39_000,
+      },
+      {
+        interval: BillingInterval.MONTH,
+        currency: Currency.EUR,
+        amount: 4_500,
+      },
+      {
+        interval: BillingInterval.YEAR,
+        currency: Currency.EUR,
+        amount: 45_000,
+      },
+      {
+        interval: BillingInterval.MONTH,
+        currency: Currency.CAD,
+        amount: 6_500,
+      },
+      {
+        interval: BillingInterval.YEAR,
+        currency: Currency.CAD,
+        amount: 65_000,
+      },
+      {
+        interval: BillingInterval.MONTH,
+        currency: Currency.AUD,
+        amount: 7_500,
+      },
+      {
+        interval: BillingInterval.YEAR,
+        currency: Currency.AUD,
+        amount: 75_000,
+      },
+      {
+        interval: BillingInterval.MONTH,
+        currency: Currency.ZAR,
+        amount: 90_000,
+      },
+      {
+        interval: BillingInterval.YEAR,
+        currency: Currency.ZAR,
+        amount: 900_000,
+      },
+      {
+        interval: BillingInterval.MONTH,
+        currency: Currency.GHS,
+        amount: 65_000,
+      },
+      {
+        interval: BillingInterval.YEAR,
+        currency: Currency.GHS,
+        amount: 650_000,
+      },
+      {
+        interval: BillingInterval.MONTH,
+        currency: Currency.KES,
+        amount: 650_000,
+      },
+      {
+        interval: BillingInterval.YEAR,
+        currency: Currency.KES,
+        amount: 6_500_000,
+      },
     ],
     limits: {
       [LimitKey.MAX_STAFF]: 25,
@@ -133,24 +277,96 @@ const PLAN_DEFS: PlanSeedDef[] = [
       "Scale across multiple facilities. Designed for hospitals and multi-branch operations that need advanced reporting and API integration.",
     sortOrder: 3,
     prices: [
-      { interval: BillingInterval.MONTH, currency: Currency.NGN, amount: 9_000_000 },
-      { interval: BillingInterval.YEAR, currency: Currency.NGN, amount: 90_000_000 },
-      { interval: BillingInterval.MONTH, currency: Currency.USD, amount: 9_900 },
-      { interval: BillingInterval.YEAR, currency: Currency.USD, amount: 99_000 },
-      { interval: BillingInterval.MONTH, currency: Currency.GBP, amount: 7_900 },
-      { interval: BillingInterval.YEAR, currency: Currency.GBP, amount: 79_000 },
-      { interval: BillingInterval.MONTH, currency: Currency.EUR, amount: 8_900 },
-      { interval: BillingInterval.YEAR, currency: Currency.EUR, amount: 89_000 },
-      { interval: BillingInterval.MONTH, currency: Currency.CAD, amount: 13_500 },
-      { interval: BillingInterval.YEAR, currency: Currency.CAD, amount: 135_000 },
-      { interval: BillingInterval.MONTH, currency: Currency.AUD, amount: 14_900 },
-      { interval: BillingInterval.YEAR, currency: Currency.AUD, amount: 149_000 },
-      { interval: BillingInterval.MONTH, currency: Currency.ZAR, amount: 180_000 },
-      { interval: BillingInterval.YEAR, currency: Currency.ZAR, amount: 1_800_000 },
-      { interval: BillingInterval.MONTH, currency: Currency.GHS, amount: 130_000 },
-      { interval: BillingInterval.YEAR, currency: Currency.GHS, amount: 1_300_000 },
-      { interval: BillingInterval.MONTH, currency: Currency.KES, amount: 1_300_000 },
-      { interval: BillingInterval.YEAR, currency: Currency.KES, amount: 13_000_000 },
+      {
+        interval: BillingInterval.MONTH,
+        currency: Currency.NGN,
+        amount: 9_000_000,
+      },
+      {
+        interval: BillingInterval.YEAR,
+        currency: Currency.NGN,
+        amount: 90_000_000,
+      },
+      {
+        interval: BillingInterval.MONTH,
+        currency: Currency.USD,
+        amount: 9_900,
+      },
+      {
+        interval: BillingInterval.YEAR,
+        currency: Currency.USD,
+        amount: 99_000,
+      },
+      {
+        interval: BillingInterval.MONTH,
+        currency: Currency.GBP,
+        amount: 7_900,
+      },
+      {
+        interval: BillingInterval.YEAR,
+        currency: Currency.GBP,
+        amount: 79_000,
+      },
+      {
+        interval: BillingInterval.MONTH,
+        currency: Currency.EUR,
+        amount: 8_900,
+      },
+      {
+        interval: BillingInterval.YEAR,
+        currency: Currency.EUR,
+        amount: 89_000,
+      },
+      {
+        interval: BillingInterval.MONTH,
+        currency: Currency.CAD,
+        amount: 13_500,
+      },
+      {
+        interval: BillingInterval.YEAR,
+        currency: Currency.CAD,
+        amount: 135_000,
+      },
+      {
+        interval: BillingInterval.MONTH,
+        currency: Currency.AUD,
+        amount: 14_900,
+      },
+      {
+        interval: BillingInterval.YEAR,
+        currency: Currency.AUD,
+        amount: 149_000,
+      },
+      {
+        interval: BillingInterval.MONTH,
+        currency: Currency.ZAR,
+        amount: 180_000,
+      },
+      {
+        interval: BillingInterval.YEAR,
+        currency: Currency.ZAR,
+        amount: 1_800_000,
+      },
+      {
+        interval: BillingInterval.MONTH,
+        currency: Currency.GHS,
+        amount: 130_000,
+      },
+      {
+        interval: BillingInterval.YEAR,
+        currency: Currency.GHS,
+        amount: 1_300_000,
+      },
+      {
+        interval: BillingInterval.MONTH,
+        currency: Currency.KES,
+        amount: 1_300_000,
+      },
+      {
+        interval: BillingInterval.YEAR,
+        currency: Currency.KES,
+        amount: 13_000_000,
+      },
     ],
     limits: {
       [LimitKey.MAX_STAFF]: 100,
@@ -229,8 +445,6 @@ export async function seedPlans() {
         sortOrder: def.sortOrder,
       },
     });
-
-    console.log(`Plan: ${plan.name} (${plan.tier})`);
 
     // Prices
     for (const priceDef of def.prices) {

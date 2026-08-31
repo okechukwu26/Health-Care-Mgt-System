@@ -73,7 +73,6 @@ export class CreateDepartmentUsecase {
         })),
       }),
     });
-    console.log(department);
 
     return this.depertmentRepo.save(department);
   }

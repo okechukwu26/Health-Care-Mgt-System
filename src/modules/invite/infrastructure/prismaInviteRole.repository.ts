@@ -38,7 +38,6 @@ export class PrismaMembershipInviteRole implements membershipInviteRoleRepositor
         role: true,
       },
     });
-    console.log(row);
 
     return row ? row.map((item) => this.toDomain(item).toProps()) : null;
   }

@@ -59,7 +59,6 @@ async function createWelcomeEmail(
       />
     ),
   });
-  console.log("messageId");
 
   if (error) {
     console.error(`[welcome-email] failed to send for user ${userId}`, error);

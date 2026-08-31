@@ -50,10 +50,28 @@ export interface LocationRepository {
     tenantId: string,
   ): Promise<LocationProps | null>;
   find(locationId: string, tenantId: string): Promise<locationEntity | null>;
+  getLocationForUpdate(
+    locationId: string,
+    tenantId: string,
+  ): Promise<locationEntity | null>;
   create(input: CreateLocationRepoInput): Promise<locationEntity>;
   update(
     id: string,
     data: LocationUpdateInput & Partial<LocationGeographyInput>,
+    images?: LocationImageProps[] | [],
   ): Promise<void>;
   findByCode(code: string, tenantId: string): Promise<locationEntity | null>;
+  getLocationStats(
+    tenantId: string,
+  ): Promise<{ active: number; inActive: number }>;
+  deleteImage(
+    locationId: string,
+    imageId: string,
+    tenantId: string,
+    isPrimary: boolean,
+  ): Promise<void>;
+  getLocationImage(
+    id: string,
+    tenantId: string,
+  ): Promise<LocationImageProps | null>;
 }

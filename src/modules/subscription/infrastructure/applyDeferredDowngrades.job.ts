@@ -10,8 +10,6 @@ export async function applyDeferredDowngrades(): Promise<void> {
     },
   });
 
-  console.log(`Found ${due.length} subscription(s) due for deferred downgrade`);
-
   for (const row of due) {
     try {
       const subscription = TenantSubscription.reconstitute(row as any);

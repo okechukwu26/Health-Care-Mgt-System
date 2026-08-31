@@ -18,3 +18,10 @@ export const createDepartmentSchema = z.object({
 });
 
 export type CreateDepartmentInput = z.infer<typeof createDepartmentSchema>;
+export const updateDepartmentSchema = z.object({
+  name: z.string().trim().min(2).optional(),
+  description: z.string().trim().nullable().optional(),
+  locationId: z.string().uuid().nullable().optional(),
+  isActive: z.boolean().optional(),
+});
+export type UpdateDepartmentBody = z.infer<typeof updateDepartmentSchema>;

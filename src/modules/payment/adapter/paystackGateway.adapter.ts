@@ -65,7 +65,6 @@ export class PaystackGateway implements PaymentGateway {
     });
     const json = await res.json();
     if (!json.status) throw new Error(`Paystack init failed: ${json.message}`);
-    console.log(json.data);
 
     return {
       authorizationUrl: json.data.authorization_url,

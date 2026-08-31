@@ -46,7 +46,28 @@ export class GetDepartmentUseCase {
       code: true,
       name: true,
       description: true,
-      location: true,
+      createdAt: true,
+      location: {
+        select: {
+          name: true,
+          type: true,
+          country: {
+            select: {
+              name: true,
+            },
+          },
+          state: {
+            select: {
+              name: true,
+            },
+          },
+          city: {
+            select: {
+              name: true,
+            },
+          },
+        },
+      },
       locationId: true,
       tenant: true,
       tenantId: true,

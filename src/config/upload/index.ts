@@ -14,11 +14,13 @@ export const getUploader = (
 
 // Normalizes the uploaded file object into a consistent shape regardless of provider
 export const extractFileUrl = (file: Express.Multer.File): string => {
-  // multer-s3 attaches `location`
-  if ("location" in file) return (file as any).location;
-  // multer-storage-cloudinary attaches `path` (secure_url)
-  if ("path" in file) return (file as any).path;
-  throw new Error("Could not extract file URL from upload result");
+  if ("location" in file) return (file as any).location; // multer-s3
+  if ("path" in file) return (file as any).path; // multer-storage-cloudinary
+  throw new Error(
+    `Could not extract file URL from upload result. ` +
+      `Provider may be misconfigured or file was buffered in memory. ` +
+      `Available keys: ${Object.keys(file).join(", ")}`,
+  );
 };
 
 export const extractFileKey = (file: Express.Multer.File): string => {

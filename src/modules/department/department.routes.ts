@@ -6,11 +6,12 @@ import { AuthContext } from "../../types/express";
 import { successHandler } from "../../shared/middleware/successHandler";
 import { GetDepartmentUseCase } from "./application/getDepartment";
 import { validate } from "../../shared/middleware/validate";
-import { createDepartmentSchema } from "./validation";
+import { createDepartmentSchema, updateDepartmentSchema } from "./validation";
 import { validatePermission } from "../../shared/middleware/permission";
 import { PermissionCode } from "../role/permission.enum";
 import { extractFileUrl, getUploader } from "../../config/upload";
 import { parseFormDataBody } from "../../shared/middleware/parseFormDataBody";
+import { UpdateDepartmentUseCase } from "./application/updateLocation";
 
 const router = Router();
 
@@ -19,6 +20,7 @@ const createDepartmentUsecase = new CreateDepartmentUsecase(
   subscriptionEntitlementServiceRepo,
 );
 const getDepartmentUsecase = new GetDepartmentUseCase(departmentRepo);
+const updateDepartment = new UpdateDepartmentUseCase(departmentRepo);
 /**
  * @openapi
  * /api/v1/departments:
@@ -392,6 +394,54 @@ router.get(
         data,
         message: "department return",
         statusCode: 200,
+      });
+    } catch (error) {
+      next(error);
+    }
+  },
+);
+/**
+ * @openapi
+ * /api/v1/departments/edit/{id}:
+ *   patch:
+ *     summary: Update a department
+ *     tags: [Departments]
+ *     parameters:
+ *       - in: path
+ *         name: id
+ *         required: true
+ *         schema: { type: string, format: uuid }
+ *     requestBody:
+ *       required: true
+ *       content:
+ *         application/json:
+ *           schema:
+ *             $ref: '#/components/schemas/UpdateDepartmentBody'
+ *     responses:
+ *       200:
+ *         description: Department updated
+ *       404:
+ *         description: Department not found
+ *       409:
+ *         description: Department code already in use
+ */
+router.patch(
+  "/edit/:id",
+  validate({ body: updateDepartmentSchema }),
+  async (req: Request, res: Response, next: NextFunction) => {
+    try {
+      const { tenantId } = req.auth as AuthContext;
+
+      const { id } = req.params as { id: string };
+      const data = await updateDepartment.execute({
+        tenantId,
+        departmentId: id,
+        ...req.body,
+      });
+      successHandler(res, {
+        data,
+        message: "department update",
+        statusCode: 201,
       });
     } catch (error) {
       next(error);
