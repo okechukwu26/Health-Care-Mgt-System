@@ -7,7 +7,7 @@ interface departmentQuery {
   page?: number;
   limit?: number;
   search: string;
-  active?: string;
+  status?: string;
   locationId?: string;
   tenantId: string;
 }
@@ -15,11 +15,12 @@ export class GetDepartmentUseCase {
   constructor(private departmentRepo: DepartmentRepository) {}
 
   async getAllDepartments(payload: departmentQuery) {
-    const { tenantId, page, limit, search, locationId, active } = payload;
-    const isActive = Boolean(active && active === "true");
+    const { tenantId, page, limit, search, locationId, status } = payload;
+    const isActive = Boolean(status && status === "true");
 
     const where: Prisma.DepartmentWhereInput = {
       tenantId,
+      isActive: isActive,
     };
     if (search) {
       where.OR = [
@@ -35,9 +36,7 @@ export class GetDepartmentUseCase {
         },
       ];
     }
-    if (active) {
-      where.isActive = isActive;
-    }
+
     if (locationId) {
       where.locationId = locationId;
     }
@@ -93,5 +92,8 @@ export class GetDepartmentUseCase {
       throw new BadRequestError("department not found");
     }
     return department.toProps();
+  }
+  async getDepartmentStats(tenantId: string) {
+    return this.departmentRepo.getDepartmentStats(tenantId);
   }
 }

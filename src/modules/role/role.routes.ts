@@ -373,8 +373,8 @@ router.post(
 
 /**
  * @openapi
- * /api/v1/role/{roleId}/permissions:
- *   delete:
+ * /api/v1/role/{roleId}/remove/permissions:
+ *   post:
  *     tags:
  *       - Roles
  *     summary: Remove one or more permissions from a role
@@ -446,8 +446,8 @@ router.post(
  *       "404":
  *         description: Role not found
  */
-router.delete(
-  "/:roleId/permissions",
+router.post(
+  "/:roleId/remove/permissions",
   validatePermission(PermissionCode.RoleAssign),
   validate({ body: permissionIdsSchema }),
   async (req: Request, res: Response, next: NextFunction) => {
@@ -575,6 +575,22 @@ router.patch(
       successHandler(res, {
         data,
         message: "role updated successfully",
+        statusCode: 200,
+      });
+    } catch (error) {
+      next(error);
+    }
+  },
+);
+router.get(
+  "/permission",
+  async (req: Request, res: Response, next: NextFunction) => {
+    try {
+      const { search } = req.query as { search: string };
+      const data = await getRoleUsecase.getPermission(search);
+      successHandler(res, {
+        data,
+        message: "permission returned",
         statusCode: 200,
       });
     } catch (error) {

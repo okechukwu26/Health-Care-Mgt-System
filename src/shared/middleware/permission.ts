@@ -3,14 +3,22 @@ import { PermissionCode } from "../../modules/role/permission.enum";
 import { AuthContext } from "../../types/express";
 import { db } from "../kernel/prisma";
 import { ForbiddenError } from "../../errors";
+import { RoleCode } from "../../modules/role/roleEnum";
 
 export const validatePermission =
   (permission: PermissionCode) =>
   async (req: Request, res: Response, next: NextFunction) => {
     try {
-      const { membershipId, tenantId } = req.auth as AuthContext;
+      const { membershipId, tenantId, roles } = req.auth as AuthContext;
 
-      const roles = await db().role.findMany({
+      const flatRole = roles.flatMap((item) => item.code);
+
+      if (flatRole.includes(RoleCode.SUPER_ADMIN)) {
+        next();
+        return;
+      }
+
+      const dbRole = await db().role.findMany({
         where: {
           tenantId,
           membershipRoles: {
@@ -29,7 +37,7 @@ export const validatePermission =
         },
       });
 
-      const hasPermission = roles
+      const hasPermission = dbRole
         .flatMap((r) => r.rolePermissions)
         .some((rp) => rp.permission.code === permission);
 

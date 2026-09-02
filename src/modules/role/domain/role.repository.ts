@@ -1,6 +1,6 @@
 import { Prisma } from "../../../generated/prisma/client";
 import { PaginatedResult } from "../../../shared/pagination";
-import { Role, RoleProps } from "./role.entity";
+import { Permission, Role, RoleProps } from "./role.entity";
 
 export interface RoleRepository {
   save(role: Role): Promise<void>;
@@ -20,6 +20,9 @@ export interface RoleRepository {
     role: { name: string; description: string },
   ): Promise<void>;
   findByCode(code: string, tenantId: string): Promise<Role | null>;
+  findByName(name: string, tenantId: string): Promise<Role | null>;
   assignPermissions(roleId: string, permissionIds: string[]): Promise<void>;
   removePermissions(roleId: string, permissionIds: string[]): Promise<void>;
+  getAllPermission(search: string): Promise<any>;
+  findPermissionByIds(ids: string[]): Promise<Permission[] | []>;
 }

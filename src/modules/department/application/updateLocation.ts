@@ -1,6 +1,7 @@
 // application/department/updateDepartment.usecase.ts
 
 import { NotFoundError } from "../../../errors";
+import { DepartmentImageProps } from "../domain/department.entity";
 import { DepartmentRepository } from "../domain/department.repository";
 
 export interface UpdateDepartmentInput {
@@ -11,6 +12,7 @@ export interface UpdateDepartmentInput {
   description?: string | null;
   locationId?: string;
   isActive?: boolean;
+  newImages?: DepartmentImageProps[];
 }
 
 export class UpdateDepartmentUseCase {
@@ -32,6 +34,7 @@ export class UpdateDepartmentUseCase {
       description: input.description!,
       locationId: input.locationId!,
       isActive: input.isActive!,
+      newImages: input.newImages || [],
     });
 
     await this.departmentRepo.save(department);

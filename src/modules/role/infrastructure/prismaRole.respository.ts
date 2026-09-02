@@ -1,7 +1,7 @@
 import { Prisma } from "../../../generated/prisma/client";
 import { db } from "../../../shared/kernel/prisma";
 import { paginate, PaginatedResult } from "../../../shared/pagination";
-import { Role, RoleProps } from "../domain/role.entity";
+import { Permission, Role, RoleProps } from "../domain/role.entity";
 import { RoleRepository } from "../domain/role.repository";
 
 export class PrismaRoleRepository implements RoleRepository {
@@ -64,6 +64,31 @@ export class PrismaRoleRepository implements RoleRepository {
       },
     });
   }
+  async getAllPermission(search: string) {
+    return db().permission.findMany({
+      where: {
+        ...(search && {
+          OR: [
+            {
+              code: {
+                contains: search,
+              },
+            },
+            {
+              name: {
+                contains: search,
+              },
+            },
+            {
+              module: {
+                contains: search,
+              },
+            },
+          ],
+        }),
+      },
+    });
+  }
 
   async getTenantRole(id: string, tenantId: string): Promise<Role | null> {
     const row = await db().role.findUnique({
@@ -82,11 +107,47 @@ export class PrismaRoleRepository implements RoleRepository {
 
     return row ? this.toDomain(row) : null;
   }
+  async findPermissionByIds(ids: string[]): Promise<Permission[] | []> {
+    const rows = await db().permission.findMany({
+      where: {
+        id: {
+          in: ids,
+        },
+      },
+      select: {
+        id: true,
+        module: true,
+        action: true,
+        code: true,
+        name: true,
+        group: true,
+      },
+    });
+    return rows?.length > 0
+      ? rows.map((item) => ({
+          id: item.id!,
+          code: item.code!,
+          module: item.module!,
+          name: item.name!,
+          group: item.group!,
+          action: item.action!,
+        }))
+      : [];
+  }
 
   async findByCode(code: string, tenantId: string): Promise<Role | null> {
     const row = await db().role.findFirst({
       where: {
         code,
+        tenantId,
+      },
+    });
+    return row ? this.toDomain(row) : null;
+  }
+  async findByName(name: string, tenantId: string): Promise<Role | null> {
+    const row = await db().role.findFirst({
+      where: {
+        name,
         tenantId,
       },
     });

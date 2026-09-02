@@ -45,12 +45,14 @@ export interface createDepartmentInput {
   departmentImages?: DepartmentImageProps[];
   memberCreatedById: string;
 }
+
 export interface updateDepartmentInput {
   name?: string;
-
   description?: string | null;
   locationId?: string;
   isActive?: boolean;
+
+  newImages?: DepartmentImageProps[];
 }
 
 export class DepartmentEntity {
@@ -99,7 +101,39 @@ export class DepartmentEntity {
     if (input.locationId !== undefined) {
       this.props.locationId = input.locationId;
     }
+
+    if (input.isActive !== undefined) {
+      this.props.isActive = input.isActive;
+    }
+
+    if (input.newImages?.length) {
+      this.updateImages(input.newImages ?? []);
+    }
   }
+  private updateImages(newImages: DepartmentImageProps[]): void {
+    const current = this.props.departmentImages ?? [];
+
+    const additions: DepartmentImageProps[] = newImages.map((img, idx) => ({
+      id: img.id ?? uuidv7(),
+      url: img.url,
+      fileName: img.fileName!,
+      mimeType: img.mimeType!,
+      size: img.size!,
+      sortOrder: current.length + idx,
+      isPrimary: false,
+    }));
+
+    const merged = [...current, ...additions];
+
+    if (merged.length > 0 && !merged.some((img) => img.isPrimary)) {
+      let image = merged[0] as DepartmentImageProps;
+      image.isPrimary = true;
+      merged[0] = image;
+    }
+
+    this.props.departmentImages = merged;
+  }
+
   private static assertValidName(name: string): void {
     if (!name || name.trim().length < 2) {
       throw new BadRequestError(

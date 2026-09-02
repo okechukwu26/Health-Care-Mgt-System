@@ -82,6 +82,9 @@ export class GetRoles {
       name: true,
       code: true,
       description: true,
+      isSystem: true,
+      isEditable: true,
+      isDeletable: true,
       rolePermissions: {
         select: {
           id: true,
@@ -90,6 +93,7 @@ export class GetRoles {
               id: true,
               action: true,
               group: true,
+              code: true,
               description: true,
               name: true,
               resource: true,
@@ -109,5 +113,8 @@ export class GetRoles {
       where,
       select,
     );
+  }
+  async getPermission(search: string) {
+    return (this, this.roleRepo.getAllPermission(search));
   }
 }

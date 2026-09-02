@@ -84,7 +84,17 @@ export async function authenticate(
         select: {
           id: true,
           tenantId: true,
-          roles: true,
+          roles: {
+            select: {
+              role: {
+                select: {
+                  id: true,
+                  code: true,
+                  name: true,
+                },
+              },
+            },
+          },
           status: true,
           tenant: {
             select: {
@@ -162,11 +172,13 @@ export async function authenticate(
       console.error("[authenticate] touchLastUsed failed", err);
     });
 
+    const roles = membership.roles.flatMap((item) => item.role);
+
     req.auth = {
       userId: user.id,
       tenantId: membership.tenantId,
       membershipId: membership.id,
-      role: membership.roles,
+      roles: roles,
       sessionId: session.id,
       currentSubscription: membership.tenant.currentSubscription,
       tenantName: membership.tenant.name,

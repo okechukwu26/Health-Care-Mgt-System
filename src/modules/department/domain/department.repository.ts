@@ -26,4 +26,5 @@ export interface DepartmentRepository {
     select: Prisma.DepartmentSelect,
   ): Promise<departmentProps[] | []>;
   findByCode(code: string, tenantId: string): Promise<DepartmentEntity | null>;
+  getDepartmentStats(id: string): Promise<{ active: number; inActive: number }>;
 }

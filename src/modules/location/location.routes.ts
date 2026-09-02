@@ -849,18 +849,39 @@ router.patch(
       const { locationId } = req.params as { locationId: string };
       const { tenantId } = req.auth as AuthContext;
       const files = (req.files as Express.Multer.File[]) ?? [];
-      const payload = files.map((img) => ({
-        url: extractFileUrl(img),
-        fileName: img.originalname,
-        mimeType: img.mimetype,
-        size: img.size,
-      }));
+      const provider = (configs.UPLOAD_PROVIDER as UploadProvider) || "s3";
+      const images = await (async () => {
+        if (provider === "cloudinary") {
+          // Files are memory-buffered — push to Cloudinary now
+          const uploaded = await uploadFilesToCloudinary(files);
+          return uploaded.map((f) => ({
+            url: f.url,
+            fileName: f.originalName,
+            mimeType: f.mimeType,
+            size: f.size,
+          }));
+        }
+
+        // S3: multer-s3 has already uploaded, files have `location` + `key`
+        return files.map((file) => ({
+          url: extractFileUrl(file),
+          fileName: file.originalname,
+          mimeType: file.mimetype,
+          size: file.size,
+        }));
+      })();
+      // const payload = files.map((img) => ({
+      //   url: extractFileUrl(img),
+      //   fileName: img.originalname,
+      //   mimeType: img.mimetype,
+      //   size: img.size,
+      // }));
 
       const data = await locationUpdateCase.updateLocation(
         locationId,
         tenantId,
         req.body,
-        payload,
+        images,
       );
 
       successHandler(res, {

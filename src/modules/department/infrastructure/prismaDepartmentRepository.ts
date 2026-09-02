@@ -83,6 +83,23 @@ export class PrismaDepartmentRepository implements DepartmentRepository {
     });
     return row ? this.toDomain(row) : null;
   }
+  async getDepartmentStats(tenantId: string) {
+    const [active, inActive] = await Promise.all([
+      db().department.count({
+        where: {
+          tenantId,
+          isActive: true,
+        },
+      }),
+      db().department.count({
+        where: {
+          tenantId,
+          isActive: false,
+        },
+      }),
+    ]);
+    return { active, inActive };
+  }
   async findByCode(
     code: string,
     tenantId: string,

@@ -7,7 +7,7 @@ export interface AuthContext {
 
   membershipId: string;
 
-  role: MembershipRole;
+  roles: Roles[];
   tenantName: string;
 
   sessionId: string;
@@ -16,6 +16,11 @@ export interface AuthContext {
     trialEndsAt: Date;
     status: SubscriptionStatus;
   };
+}
+export interface Roles {
+  id: string;
+  name: string;
+  code: string;
 }
 
 export interface PatientAuthContext {

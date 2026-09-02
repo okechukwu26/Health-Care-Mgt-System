@@ -9,9 +9,15 @@ import { validate } from "../../shared/middleware/validate";
 import { createDepartmentSchema, updateDepartmentSchema } from "./validation";
 import { validatePermission } from "../../shared/middleware/permission";
 import { PermissionCode } from "../role/permission.enum";
-import { extractFileUrl, getUploader } from "../../config/upload";
+import {
+  extractFileUrl,
+  getUploader,
+  UploadProvider,
+} from "../../config/upload";
 import { parseFormDataBody } from "../../shared/middleware/parseFormDataBody";
 import { UpdateDepartmentUseCase } from "./application/updateLocation";
+import { uploadFilesToCloudinary } from "../../config/upload/cloudinaryUpload";
+import { configs } from "../../config/app.config";
 
 const router = Router();
 
@@ -108,17 +114,33 @@ router.post(
     try {
       const { tenantId, membershipId } = req.auth as AuthContext;
       const files = (req.files as Express.Multer.File[]) ?? [];
+      const provider = (configs.UPLOAD_PROVIDER as UploadProvider) || "s3";
+      const images = await (async () => {
+        if (provider === "cloudinary") {
+          // Files are memory-buffered — push to Cloudinary now
+          const uploaded = await uploadFilesToCloudinary(files);
+          return uploaded.map((f) => ({
+            url: f.url,
+            fileName: f.originalName,
+            mimeType: f.mimeType,
+            size: f.size,
+          }));
+        }
+
+        // S3: multer-s3 has already uploaded, files have `location` + `key`
+        return files.map((file) => ({
+          url: extractFileUrl(file),
+          fileName: file.originalname,
+          mimeType: file.mimetype,
+          size: file.size,
+        }));
+      })();
 
       const payload = {
         ...req.body,
         tenantId,
         memberCreatedById: membershipId,
-        departmentImages: files.map((file) => ({
-          url: extractFileUrl(file),
-          fileName: file.originalname,
-          mimeType: file.mimetype,
-          size: file.size,
-        })),
+        departmentImages: images,
       };
 
       const data = await createDepartmentUsecase.execute(payload);
@@ -259,13 +281,13 @@ router.get(
   validatePermission(PermissionCode.OrgDepartmentRead),
   async (req: Request, res: Response, next: NextFunction) => {
     try {
-      const { page, limit, search, locationId, active } =
+      const { page, limit, search, locationId, status } =
         req.query as unknown as {
           page: number;
           limit: number;
           search: string;
           locationId: string;
-          active: string;
+          status: string;
         };
       const { tenantId } = req.auth as AuthContext;
 
@@ -275,7 +297,7 @@ router.get(
         tenantId,
         locationId,
         search,
-        active,
+        status,
       };
       const data = await getDepartmentUsecase.getAllDepartments(payload);
       successHandler(res, {
@@ -427,21 +449,62 @@ router.get(
  */
 router.patch(
   "/edit/:id",
+  getUploader().array("images", 5),
+  parseFormDataBody,
   validate({ body: updateDepartmentSchema }),
   async (req: Request, res: Response, next: NextFunction) => {
     try {
       const { tenantId } = req.auth as AuthContext;
+      const files = (req.files as Express.Multer.File[]) ?? [];
+      const provider = (configs.UPLOAD_PROVIDER as UploadProvider) || "s3";
+      const images = await (async () => {
+        if (provider === "cloudinary") {
+          // Files are memory-buffered — push to Cloudinary now
+          const uploaded = await uploadFilesToCloudinary(files);
+          return uploaded.map((f) => ({
+            url: f.url,
+            fileName: f.originalName,
+            mimeType: f.mimeType,
+            size: f.size,
+          }));
+        }
+
+        // S3: multer-s3 has already uploaded, files have `location` + `key`
+        return files.map((file) => ({
+          url: extractFileUrl(file),
+          fileName: file.originalname,
+          mimeType: file.mimetype,
+          size: file.size,
+        }));
+      })();
 
       const { id } = req.params as { id: string };
       const data = await updateDepartment.execute({
         tenantId,
         departmentId: id,
         ...req.body,
+        newImages: images,
       });
       successHandler(res, {
         data,
         message: "department update",
         statusCode: 201,
+      });
+    } catch (error) {
+      next(error);
+    }
+  },
+);
+router.get(
+  "/all/stats",
+  async (req: Request, res: Response, next: NextFunction) => {
+    try {
+      const { tenantId } = req.auth as AuthContext;
+      const data = await getDepartmentUsecase.getDepartmentStats(tenantId);
+      successHandler(res, {
+        data,
+        message: "okay",
+        statusCode: 200,
       });
     } catch (error) {
       next(error);
