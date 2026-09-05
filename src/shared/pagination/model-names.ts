@@ -73,7 +73,7 @@ export type SelectArgs =
 export type WhereInputArgs =
   | Prisma.TenantWhereInput
   | Prisma.MembershipWhereInput
-  | Prisma.MembershipWhereInput
+  | Prisma.MembershipInviteWhereInput
   | Prisma.MembershipRoleWhereInput
   | Prisma.MembershipInviteRoleWhereInput
   | Prisma.RoleWhereInput

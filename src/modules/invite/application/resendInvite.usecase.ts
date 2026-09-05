@@ -49,7 +49,7 @@ export class ResendInviteUseCase {
     const tenant = await this.tenantRepo.findById(input.tenantId);
     const requester = await this.users.findById(input.requestedById);
 
-    const inviteLink = `${configs.APP_URL}/invite/accept?token=${rawToken}`;
+    const inviteLink = `${configs.APP_URL}/invite?token=${rawToken}`;
 
     await runWithTenantContext({ tenantId: input.tenantId }, async () => {
       eventBus.emit("invite.email", {

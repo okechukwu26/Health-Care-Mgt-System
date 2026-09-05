@@ -960,5 +960,22 @@ router.delete(
     }
   },
 );
+router.get(
+  "/all/locations",
+  async (req: Request, res: Response, next: NextFunction) => {
+    try {
+      const { tenantId } = req.auth as AuthContext;
+
+      const data = await getAllPaginatedLocation.getLocations(tenantId);
+      successHandler(res, {
+        data,
+        message: "okay",
+        statusCode: 200,
+      });
+    } catch (error) {
+      next(error);
+    }
+  },
+);
 
 export { router as LocationRouter };

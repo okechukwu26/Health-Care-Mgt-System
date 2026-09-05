@@ -176,6 +176,22 @@ export class PrismaDepartmentRepository implements DepartmentRepository {
       },
     });
   }
+  async findDepartmentByLocationId(
+    locationId: string,
+    tenantId: string,
+  ): Promise<departmentProps[] | []> {
+    const row = await db().department.findMany({
+      where: {
+        tenantId,
+        locationId,
+      },
+      select: {
+        id: true,
+        name: true,
+      },
+    });
+    return row.map((item) => this.toDomain(item).toProps());
+  }
 
   private toDomain(row: any): DepartmentEntity {
     const props: departmentProps = {

@@ -39,6 +39,8 @@ export type MembershipInviteMinAggregateOutputType = {
   invitedById: string | null
   acceptedAt: Date | null
   acceptedById: string | null
+  revokedById: string | null
+  rejectedAt: Date | null
   expiresAt: Date | null
   createdAt: Date | null
   updatedAt: Date | null
@@ -60,6 +62,8 @@ export type MembershipInviteMaxAggregateOutputType = {
   invitedById: string | null
   acceptedAt: Date | null
   acceptedById: string | null
+  revokedById: string | null
+  rejectedAt: Date | null
   expiresAt: Date | null
   createdAt: Date | null
   updatedAt: Date | null
@@ -81,6 +85,8 @@ export type MembershipInviteCountAggregateOutputType = {
   invitedById: number
   acceptedAt: number
   acceptedById: number
+  revokedById: number
+  rejectedAt: number
   expiresAt: number
   createdAt: number
   updatedAt: number
@@ -104,6 +110,8 @@ export type MembershipInviteMinAggregateInputType = {
   invitedById?: true
   acceptedAt?: true
   acceptedById?: true
+  revokedById?: true
+  rejectedAt?: true
   expiresAt?: true
   createdAt?: true
   updatedAt?: true
@@ -125,6 +133,8 @@ export type MembershipInviteMaxAggregateInputType = {
   invitedById?: true
   acceptedAt?: true
   acceptedById?: true
+  revokedById?: true
+  rejectedAt?: true
   expiresAt?: true
   createdAt?: true
   updatedAt?: true
@@ -146,6 +156,8 @@ export type MembershipInviteCountAggregateInputType = {
   invitedById?: true
   acceptedAt?: true
   acceptedById?: true
+  revokedById?: true
+  rejectedAt?: true
   expiresAt?: true
   createdAt?: true
   updatedAt?: true
@@ -240,6 +252,8 @@ export type MembershipInviteGroupByOutputType = {
   invitedById: string
   acceptedAt: Date | null
   acceptedById: string | null
+  revokedById: string | null
+  rejectedAt: Date | null
   expiresAt: Date
   createdAt: Date
   updatedAt: Date
@@ -282,6 +296,8 @@ export type MembershipInviteWhereInput = {
   invitedById?: Prisma.StringFilter<"MembershipInvite"> | string
   acceptedAt?: Prisma.DateTimeNullableFilter<"MembershipInvite"> | Date | string | null
   acceptedById?: Prisma.StringNullableFilter<"MembershipInvite"> | string | null
+  revokedById?: Prisma.StringNullableFilter<"MembershipInvite"> | string | null
+  rejectedAt?: Prisma.DateTimeNullableFilter<"MembershipInvite"> | Date | string | null
   expiresAt?: Prisma.DateTimeFilter<"MembershipInvite"> | Date | string
   createdAt?: Prisma.DateTimeFilter<"MembershipInvite"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"MembershipInvite"> | Date | string
@@ -293,6 +309,7 @@ export type MembershipInviteWhereInput = {
   roles?: Prisma.MembershipInviteRoleListRelationFilter
   invitedBy?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
   acceptedBy?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
+  revokedBy?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
 }
 
 export type MembershipInviteOrderByWithRelationInput = {
@@ -310,6 +327,8 @@ export type MembershipInviteOrderByWithRelationInput = {
   invitedById?: Prisma.SortOrder
   acceptedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   acceptedById?: Prisma.SortOrderInput | Prisma.SortOrder
+  revokedById?: Prisma.SortOrderInput | Prisma.SortOrder
+  rejectedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   expiresAt?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -321,6 +340,7 @@ export type MembershipInviteOrderByWithRelationInput = {
   roles?: Prisma.MembershipInviteRoleOrderByRelationAggregateInput
   invitedBy?: Prisma.UserOrderByWithRelationInput
   acceptedBy?: Prisma.UserOrderByWithRelationInput
+  revokedBy?: Prisma.UserOrderByWithRelationInput
   _relevance?: Prisma.MembershipInviteOrderByRelevanceInput
 }
 
@@ -343,6 +363,8 @@ export type MembershipInviteWhereUniqueInput = Prisma.AtLeast<{
   invitedById?: Prisma.StringFilter<"MembershipInvite"> | string
   acceptedAt?: Prisma.DateTimeNullableFilter<"MembershipInvite"> | Date | string | null
   acceptedById?: Prisma.StringNullableFilter<"MembershipInvite"> | string | null
+  revokedById?: Prisma.StringNullableFilter<"MembershipInvite"> | string | null
+  rejectedAt?: Prisma.DateTimeNullableFilter<"MembershipInvite"> | Date | string | null
   expiresAt?: Prisma.DateTimeFilter<"MembershipInvite"> | Date | string
   createdAt?: Prisma.DateTimeFilter<"MembershipInvite"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"MembershipInvite"> | Date | string
@@ -354,6 +376,7 @@ export type MembershipInviteWhereUniqueInput = Prisma.AtLeast<{
   roles?: Prisma.MembershipInviteRoleListRelationFilter
   invitedBy?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
   acceptedBy?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
+  revokedBy?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
 }, "id" | "membershipId" | "tokenHash" | "tenantId_email_status">
 
 export type MembershipInviteOrderByWithAggregationInput = {
@@ -371,6 +394,8 @@ export type MembershipInviteOrderByWithAggregationInput = {
   invitedById?: Prisma.SortOrder
   acceptedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   acceptedById?: Prisma.SortOrderInput | Prisma.SortOrder
+  revokedById?: Prisma.SortOrderInput | Prisma.SortOrder
+  rejectedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   expiresAt?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -398,6 +423,8 @@ export type MembershipInviteScalarWhereWithAggregatesInput = {
   invitedById?: Prisma.StringWithAggregatesFilter<"MembershipInvite"> | string
   acceptedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"MembershipInvite"> | Date | string | null
   acceptedById?: Prisma.StringNullableWithAggregatesFilter<"MembershipInvite"> | string | null
+  revokedById?: Prisma.StringNullableWithAggregatesFilter<"MembershipInvite"> | string | null
+  rejectedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"MembershipInvite"> | Date | string | null
   expiresAt?: Prisma.DateTimeWithAggregatesFilter<"MembershipInvite"> | Date | string
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"MembershipInvite"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"MembershipInvite"> | Date | string
@@ -413,6 +440,7 @@ export type MembershipInviteCreateInput = {
   status?: $Enums.InviteStatus
   tokenHash: string
   acceptedAt?: Date | string | null
+  rejectedAt?: Date | string | null
   expiresAt: Date | string
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -424,6 +452,7 @@ export type MembershipInviteCreateInput = {
   roles?: Prisma.MembershipInviteRoleCreateNestedManyWithoutMembershipInviteInput
   invitedBy: Prisma.UserCreateNestedOneWithoutInvitesSentInput
   acceptedBy?: Prisma.UserCreateNestedOneWithoutInvitesAcceptedInput
+  revokedBy?: Prisma.UserCreateNestedOneWithoutInviteRevokedInput
 }
 
 export type MembershipInviteUncheckedCreateInput = {
@@ -441,6 +470,8 @@ export type MembershipInviteUncheckedCreateInput = {
   invitedById: string
   acceptedAt?: Date | string | null
   acceptedById?: string | null
+  revokedById?: string | null
+  rejectedAt?: Date | string | null
   expiresAt: Date | string
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -457,6 +488,7 @@ export type MembershipInviteUpdateInput = {
   status?: Prisma.EnumInviteStatusFieldUpdateOperationsInput | $Enums.InviteStatus
   tokenHash?: Prisma.StringFieldUpdateOperationsInput | string
   acceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  rejectedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   expiresAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -468,6 +500,7 @@ export type MembershipInviteUpdateInput = {
   roles?: Prisma.MembershipInviteRoleUpdateManyWithoutMembershipInviteNestedInput
   invitedBy?: Prisma.UserUpdateOneRequiredWithoutInvitesSentNestedInput
   acceptedBy?: Prisma.UserUpdateOneWithoutInvitesAcceptedNestedInput
+  revokedBy?: Prisma.UserUpdateOneWithoutInviteRevokedNestedInput
 }
 
 export type MembershipInviteUncheckedUpdateInput = {
@@ -485,6 +518,8 @@ export type MembershipInviteUncheckedUpdateInput = {
   invitedById?: Prisma.StringFieldUpdateOperationsInput | string
   acceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   acceptedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  revokedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  rejectedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   expiresAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -507,6 +542,8 @@ export type MembershipInviteCreateManyInput = {
   invitedById: string
   acceptedAt?: Date | string | null
   acceptedById?: string | null
+  revokedById?: string | null
+  rejectedAt?: Date | string | null
   expiresAt: Date | string
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -522,6 +559,7 @@ export type MembershipInviteUpdateManyMutationInput = {
   status?: Prisma.EnumInviteStatusFieldUpdateOperationsInput | $Enums.InviteStatus
   tokenHash?: Prisma.StringFieldUpdateOperationsInput | string
   acceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  rejectedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   expiresAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -543,6 +581,8 @@ export type MembershipInviteUncheckedUpdateManyInput = {
   invitedById?: Prisma.StringFieldUpdateOperationsInput | string
   acceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   acceptedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  revokedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  rejectedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   expiresAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -581,6 +621,8 @@ export type MembershipInviteCountOrderByAggregateInput = {
   invitedById?: Prisma.SortOrder
   acceptedAt?: Prisma.SortOrder
   acceptedById?: Prisma.SortOrder
+  revokedById?: Prisma.SortOrder
+  rejectedAt?: Prisma.SortOrder
   expiresAt?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -602,6 +644,8 @@ export type MembershipInviteMaxOrderByAggregateInput = {
   invitedById?: Prisma.SortOrder
   acceptedAt?: Prisma.SortOrder
   acceptedById?: Prisma.SortOrder
+  revokedById?: Prisma.SortOrder
+  rejectedAt?: Prisma.SortOrder
   expiresAt?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -623,6 +667,8 @@ export type MembershipInviteMinOrderByAggregateInput = {
   invitedById?: Prisma.SortOrder
   acceptedAt?: Prisma.SortOrder
   acceptedById?: Prisma.SortOrder
+  revokedById?: Prisma.SortOrder
+  rejectedAt?: Prisma.SortOrder
   expiresAt?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -708,6 +754,13 @@ export type MembershipInviteCreateNestedManyWithoutAcceptedByInput = {
   connect?: Prisma.MembershipInviteWhereUniqueInput | Prisma.MembershipInviteWhereUniqueInput[]
 }
 
+export type MembershipInviteCreateNestedManyWithoutRevokedByInput = {
+  create?: Prisma.XOR<Prisma.MembershipInviteCreateWithoutRevokedByInput, Prisma.MembershipInviteUncheckedCreateWithoutRevokedByInput> | Prisma.MembershipInviteCreateWithoutRevokedByInput[] | Prisma.MembershipInviteUncheckedCreateWithoutRevokedByInput[]
+  connectOrCreate?: Prisma.MembershipInviteCreateOrConnectWithoutRevokedByInput | Prisma.MembershipInviteCreateOrConnectWithoutRevokedByInput[]
+  createMany?: Prisma.MembershipInviteCreateManyRevokedByInputEnvelope
+  connect?: Prisma.MembershipInviteWhereUniqueInput | Prisma.MembershipInviteWhereUniqueInput[]
+}
+
 export type MembershipInviteUncheckedCreateNestedManyWithoutInvitedByInput = {
   create?: Prisma.XOR<Prisma.MembershipInviteCreateWithoutInvitedByInput, Prisma.MembershipInviteUncheckedCreateWithoutInvitedByInput> | Prisma.MembershipInviteCreateWithoutInvitedByInput[] | Prisma.MembershipInviteUncheckedCreateWithoutInvitedByInput[]
   connectOrCreate?: Prisma.MembershipInviteCreateOrConnectWithoutInvitedByInput | Prisma.MembershipInviteCreateOrConnectWithoutInvitedByInput[]
@@ -719,6 +772,13 @@ export type MembershipInviteUncheckedCreateNestedManyWithoutAcceptedByInput = {
   create?: Prisma.XOR<Prisma.MembershipInviteCreateWithoutAcceptedByInput, Prisma.MembershipInviteUncheckedCreateWithoutAcceptedByInput> | Prisma.MembershipInviteCreateWithoutAcceptedByInput[] | Prisma.MembershipInviteUncheckedCreateWithoutAcceptedByInput[]
   connectOrCreate?: Prisma.MembershipInviteCreateOrConnectWithoutAcceptedByInput | Prisma.MembershipInviteCreateOrConnectWithoutAcceptedByInput[]
   createMany?: Prisma.MembershipInviteCreateManyAcceptedByInputEnvelope
+  connect?: Prisma.MembershipInviteWhereUniqueInput | Prisma.MembershipInviteWhereUniqueInput[]
+}
+
+export type MembershipInviteUncheckedCreateNestedManyWithoutRevokedByInput = {
+  create?: Prisma.XOR<Prisma.MembershipInviteCreateWithoutRevokedByInput, Prisma.MembershipInviteUncheckedCreateWithoutRevokedByInput> | Prisma.MembershipInviteCreateWithoutRevokedByInput[] | Prisma.MembershipInviteUncheckedCreateWithoutRevokedByInput[]
+  connectOrCreate?: Prisma.MembershipInviteCreateOrConnectWithoutRevokedByInput | Prisma.MembershipInviteCreateOrConnectWithoutRevokedByInput[]
+  createMany?: Prisma.MembershipInviteCreateManyRevokedByInputEnvelope
   connect?: Prisma.MembershipInviteWhereUniqueInput | Prisma.MembershipInviteWhereUniqueInput[]
 }
 
@@ -750,6 +810,20 @@ export type MembershipInviteUpdateManyWithoutAcceptedByNestedInput = {
   deleteMany?: Prisma.MembershipInviteScalarWhereInput | Prisma.MembershipInviteScalarWhereInput[]
 }
 
+export type MembershipInviteUpdateManyWithoutRevokedByNestedInput = {
+  create?: Prisma.XOR<Prisma.MembershipInviteCreateWithoutRevokedByInput, Prisma.MembershipInviteUncheckedCreateWithoutRevokedByInput> | Prisma.MembershipInviteCreateWithoutRevokedByInput[] | Prisma.MembershipInviteUncheckedCreateWithoutRevokedByInput[]
+  connectOrCreate?: Prisma.MembershipInviteCreateOrConnectWithoutRevokedByInput | Prisma.MembershipInviteCreateOrConnectWithoutRevokedByInput[]
+  upsert?: Prisma.MembershipInviteUpsertWithWhereUniqueWithoutRevokedByInput | Prisma.MembershipInviteUpsertWithWhereUniqueWithoutRevokedByInput[]
+  createMany?: Prisma.MembershipInviteCreateManyRevokedByInputEnvelope
+  set?: Prisma.MembershipInviteWhereUniqueInput | Prisma.MembershipInviteWhereUniqueInput[]
+  disconnect?: Prisma.MembershipInviteWhereUniqueInput | Prisma.MembershipInviteWhereUniqueInput[]
+  delete?: Prisma.MembershipInviteWhereUniqueInput | Prisma.MembershipInviteWhereUniqueInput[]
+  connect?: Prisma.MembershipInviteWhereUniqueInput | Prisma.MembershipInviteWhereUniqueInput[]
+  update?: Prisma.MembershipInviteUpdateWithWhereUniqueWithoutRevokedByInput | Prisma.MembershipInviteUpdateWithWhereUniqueWithoutRevokedByInput[]
+  updateMany?: Prisma.MembershipInviteUpdateManyWithWhereWithoutRevokedByInput | Prisma.MembershipInviteUpdateManyWithWhereWithoutRevokedByInput[]
+  deleteMany?: Prisma.MembershipInviteScalarWhereInput | Prisma.MembershipInviteScalarWhereInput[]
+}
+
 export type MembershipInviteUncheckedUpdateManyWithoutInvitedByNestedInput = {
   create?: Prisma.XOR<Prisma.MembershipInviteCreateWithoutInvitedByInput, Prisma.MembershipInviteUncheckedCreateWithoutInvitedByInput> | Prisma.MembershipInviteCreateWithoutInvitedByInput[] | Prisma.MembershipInviteUncheckedCreateWithoutInvitedByInput[]
   connectOrCreate?: Prisma.MembershipInviteCreateOrConnectWithoutInvitedByInput | Prisma.MembershipInviteCreateOrConnectWithoutInvitedByInput[]
@@ -775,6 +849,20 @@ export type MembershipInviteUncheckedUpdateManyWithoutAcceptedByNestedInput = {
   connect?: Prisma.MembershipInviteWhereUniqueInput | Prisma.MembershipInviteWhereUniqueInput[]
   update?: Prisma.MembershipInviteUpdateWithWhereUniqueWithoutAcceptedByInput | Prisma.MembershipInviteUpdateWithWhereUniqueWithoutAcceptedByInput[]
   updateMany?: Prisma.MembershipInviteUpdateManyWithWhereWithoutAcceptedByInput | Prisma.MembershipInviteUpdateManyWithWhereWithoutAcceptedByInput[]
+  deleteMany?: Prisma.MembershipInviteScalarWhereInput | Prisma.MembershipInviteScalarWhereInput[]
+}
+
+export type MembershipInviteUncheckedUpdateManyWithoutRevokedByNestedInput = {
+  create?: Prisma.XOR<Prisma.MembershipInviteCreateWithoutRevokedByInput, Prisma.MembershipInviteUncheckedCreateWithoutRevokedByInput> | Prisma.MembershipInviteCreateWithoutRevokedByInput[] | Prisma.MembershipInviteUncheckedCreateWithoutRevokedByInput[]
+  connectOrCreate?: Prisma.MembershipInviteCreateOrConnectWithoutRevokedByInput | Prisma.MembershipInviteCreateOrConnectWithoutRevokedByInput[]
+  upsert?: Prisma.MembershipInviteUpsertWithWhereUniqueWithoutRevokedByInput | Prisma.MembershipInviteUpsertWithWhereUniqueWithoutRevokedByInput[]
+  createMany?: Prisma.MembershipInviteCreateManyRevokedByInputEnvelope
+  set?: Prisma.MembershipInviteWhereUniqueInput | Prisma.MembershipInviteWhereUniqueInput[]
+  disconnect?: Prisma.MembershipInviteWhereUniqueInput | Prisma.MembershipInviteWhereUniqueInput[]
+  delete?: Prisma.MembershipInviteWhereUniqueInput | Prisma.MembershipInviteWhereUniqueInput[]
+  connect?: Prisma.MembershipInviteWhereUniqueInput | Prisma.MembershipInviteWhereUniqueInput[]
+  update?: Prisma.MembershipInviteUpdateWithWhereUniqueWithoutRevokedByInput | Prisma.MembershipInviteUpdateWithWhereUniqueWithoutRevokedByInput[]
+  updateMany?: Prisma.MembershipInviteUpdateManyWithWhereWithoutRevokedByInput | Prisma.MembershipInviteUpdateManyWithWhereWithoutRevokedByInput[]
   deleteMany?: Prisma.MembershipInviteScalarWhereInput | Prisma.MembershipInviteScalarWhereInput[]
 }
 
@@ -913,6 +1001,7 @@ export type MembershipInviteCreateWithoutMembershipInput = {
   status?: $Enums.InviteStatus
   tokenHash: string
   acceptedAt?: Date | string | null
+  rejectedAt?: Date | string | null
   expiresAt: Date | string
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -923,6 +1012,7 @@ export type MembershipInviteCreateWithoutMembershipInput = {
   roles?: Prisma.MembershipInviteRoleCreateNestedManyWithoutMembershipInviteInput
   invitedBy: Prisma.UserCreateNestedOneWithoutInvitesSentInput
   acceptedBy?: Prisma.UserCreateNestedOneWithoutInvitesAcceptedInput
+  revokedBy?: Prisma.UserCreateNestedOneWithoutInviteRevokedInput
 }
 
 export type MembershipInviteUncheckedCreateWithoutMembershipInput = {
@@ -939,6 +1029,8 @@ export type MembershipInviteUncheckedCreateWithoutMembershipInput = {
   invitedById: string
   acceptedAt?: Date | string | null
   acceptedById?: string | null
+  revokedById?: string | null
+  rejectedAt?: Date | string | null
   expiresAt: Date | string
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -971,6 +1063,7 @@ export type MembershipInviteUpdateWithoutMembershipInput = {
   status?: Prisma.EnumInviteStatusFieldUpdateOperationsInput | $Enums.InviteStatus
   tokenHash?: Prisma.StringFieldUpdateOperationsInput | string
   acceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  rejectedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   expiresAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -981,6 +1074,7 @@ export type MembershipInviteUpdateWithoutMembershipInput = {
   roles?: Prisma.MembershipInviteRoleUpdateManyWithoutMembershipInviteNestedInput
   invitedBy?: Prisma.UserUpdateOneRequiredWithoutInvitesSentNestedInput
   acceptedBy?: Prisma.UserUpdateOneWithoutInvitesAcceptedNestedInput
+  revokedBy?: Prisma.UserUpdateOneWithoutInviteRevokedNestedInput
 }
 
 export type MembershipInviteUncheckedUpdateWithoutMembershipInput = {
@@ -997,6 +1091,8 @@ export type MembershipInviteUncheckedUpdateWithoutMembershipInput = {
   invitedById?: Prisma.StringFieldUpdateOperationsInput | string
   acceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   acceptedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  revokedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  rejectedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   expiresAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1013,6 +1109,7 @@ export type MembershipInviteCreateWithoutRolesInput = {
   status?: $Enums.InviteStatus
   tokenHash: string
   acceptedAt?: Date | string | null
+  rejectedAt?: Date | string | null
   expiresAt: Date | string
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -1023,6 +1120,7 @@ export type MembershipInviteCreateWithoutRolesInput = {
   primaryDepartment?: Prisma.DepartmentCreateNestedOneWithoutPrimaryInvitesInput
   invitedBy: Prisma.UserCreateNestedOneWithoutInvitesSentInput
   acceptedBy?: Prisma.UserCreateNestedOneWithoutInvitesAcceptedInput
+  revokedBy?: Prisma.UserCreateNestedOneWithoutInviteRevokedInput
 }
 
 export type MembershipInviteUncheckedCreateWithoutRolesInput = {
@@ -1040,6 +1138,8 @@ export type MembershipInviteUncheckedCreateWithoutRolesInput = {
   invitedById: string
   acceptedAt?: Date | string | null
   acceptedById?: string | null
+  revokedById?: string | null
+  rejectedAt?: Date | string | null
   expiresAt: Date | string
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -1071,6 +1171,7 @@ export type MembershipInviteUpdateWithoutRolesInput = {
   status?: Prisma.EnumInviteStatusFieldUpdateOperationsInput | $Enums.InviteStatus
   tokenHash?: Prisma.StringFieldUpdateOperationsInput | string
   acceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  rejectedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   expiresAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1081,6 +1182,7 @@ export type MembershipInviteUpdateWithoutRolesInput = {
   primaryDepartment?: Prisma.DepartmentUpdateOneWithoutPrimaryInvitesNestedInput
   invitedBy?: Prisma.UserUpdateOneRequiredWithoutInvitesSentNestedInput
   acceptedBy?: Prisma.UserUpdateOneWithoutInvitesAcceptedNestedInput
+  revokedBy?: Prisma.UserUpdateOneWithoutInviteRevokedNestedInput
 }
 
 export type MembershipInviteUncheckedUpdateWithoutRolesInput = {
@@ -1098,6 +1200,8 @@ export type MembershipInviteUncheckedUpdateWithoutRolesInput = {
   invitedById?: Prisma.StringFieldUpdateOperationsInput | string
   acceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   acceptedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  revokedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  rejectedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   expiresAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1113,6 +1217,7 @@ export type MembershipInviteCreateWithoutInvitedByInput = {
   status?: $Enums.InviteStatus
   tokenHash: string
   acceptedAt?: Date | string | null
+  rejectedAt?: Date | string | null
   expiresAt: Date | string
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -1123,6 +1228,7 @@ export type MembershipInviteCreateWithoutInvitedByInput = {
   primaryDepartment?: Prisma.DepartmentCreateNestedOneWithoutPrimaryInvitesInput
   roles?: Prisma.MembershipInviteRoleCreateNestedManyWithoutMembershipInviteInput
   acceptedBy?: Prisma.UserCreateNestedOneWithoutInvitesAcceptedInput
+  revokedBy?: Prisma.UserCreateNestedOneWithoutInviteRevokedInput
 }
 
 export type MembershipInviteUncheckedCreateWithoutInvitedByInput = {
@@ -1139,6 +1245,8 @@ export type MembershipInviteUncheckedCreateWithoutInvitedByInput = {
   tokenHash: string
   acceptedAt?: Date | string | null
   acceptedById?: string | null
+  revokedById?: string | null
+  rejectedAt?: Date | string | null
   expiresAt: Date | string
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -1165,6 +1273,7 @@ export type MembershipInviteCreateWithoutAcceptedByInput = {
   status?: $Enums.InviteStatus
   tokenHash: string
   acceptedAt?: Date | string | null
+  rejectedAt?: Date | string | null
   expiresAt: Date | string
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -1175,6 +1284,7 @@ export type MembershipInviteCreateWithoutAcceptedByInput = {
   primaryDepartment?: Prisma.DepartmentCreateNestedOneWithoutPrimaryInvitesInput
   roles?: Prisma.MembershipInviteRoleCreateNestedManyWithoutMembershipInviteInput
   invitedBy: Prisma.UserCreateNestedOneWithoutInvitesSentInput
+  revokedBy?: Prisma.UserCreateNestedOneWithoutInviteRevokedInput
 }
 
 export type MembershipInviteUncheckedCreateWithoutAcceptedByInput = {
@@ -1191,6 +1301,8 @@ export type MembershipInviteUncheckedCreateWithoutAcceptedByInput = {
   tokenHash: string
   invitedById: string
   acceptedAt?: Date | string | null
+  revokedById?: string | null
+  rejectedAt?: Date | string | null
   expiresAt: Date | string
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -1205,6 +1317,62 @@ export type MembershipInviteCreateOrConnectWithoutAcceptedByInput = {
 
 export type MembershipInviteCreateManyAcceptedByInputEnvelope = {
   data: Prisma.MembershipInviteCreateManyAcceptedByInput | Prisma.MembershipInviteCreateManyAcceptedByInput[]
+  skipDuplicates?: boolean
+}
+
+export type MembershipInviteCreateWithoutRevokedByInput = {
+  id?: string
+  email: string
+  firstName: string
+  lastName: string
+  type: $Enums.MembershipType
+  status?: $Enums.InviteStatus
+  tokenHash: string
+  acceptedAt?: Date | string | null
+  rejectedAt?: Date | string | null
+  expiresAt: Date | string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  deletedAt?: Date | string | null
+  tenant: Prisma.TenantCreateNestedOneWithoutMembershipInvitesInput
+  membership?: Prisma.MembershipCreateNestedOneWithoutInviteInput
+  primaryLocation?: Prisma.LocationCreateNestedOneWithoutPrimaryInvitesInput
+  primaryDepartment?: Prisma.DepartmentCreateNestedOneWithoutPrimaryInvitesInput
+  roles?: Prisma.MembershipInviteRoleCreateNestedManyWithoutMembershipInviteInput
+  invitedBy: Prisma.UserCreateNestedOneWithoutInvitesSentInput
+  acceptedBy?: Prisma.UserCreateNestedOneWithoutInvitesAcceptedInput
+}
+
+export type MembershipInviteUncheckedCreateWithoutRevokedByInput = {
+  id?: string
+  tenantId: string
+  email: string
+  membershipId?: string | null
+  firstName: string
+  lastName: string
+  type: $Enums.MembershipType
+  primaryLocationId?: string | null
+  primaryDepartmentId?: string | null
+  status?: $Enums.InviteStatus
+  tokenHash: string
+  invitedById: string
+  acceptedAt?: Date | string | null
+  acceptedById?: string | null
+  rejectedAt?: Date | string | null
+  expiresAt: Date | string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  deletedAt?: Date | string | null
+  roles?: Prisma.MembershipInviteRoleUncheckedCreateNestedManyWithoutMembershipInviteInput
+}
+
+export type MembershipInviteCreateOrConnectWithoutRevokedByInput = {
+  where: Prisma.MembershipInviteWhereUniqueInput
+  create: Prisma.XOR<Prisma.MembershipInviteCreateWithoutRevokedByInput, Prisma.MembershipInviteUncheckedCreateWithoutRevokedByInput>
+}
+
+export type MembershipInviteCreateManyRevokedByInputEnvelope = {
+  data: Prisma.MembershipInviteCreateManyRevokedByInput | Prisma.MembershipInviteCreateManyRevokedByInput[]
   skipDuplicates?: boolean
 }
 
@@ -1242,6 +1410,8 @@ export type MembershipInviteScalarWhereInput = {
   invitedById?: Prisma.StringFilter<"MembershipInvite"> | string
   acceptedAt?: Prisma.DateTimeNullableFilter<"MembershipInvite"> | Date | string | null
   acceptedById?: Prisma.StringNullableFilter<"MembershipInvite"> | string | null
+  revokedById?: Prisma.StringNullableFilter<"MembershipInvite"> | string | null
+  rejectedAt?: Prisma.DateTimeNullableFilter<"MembershipInvite"> | Date | string | null
   expiresAt?: Prisma.DateTimeFilter<"MembershipInvite"> | Date | string
   createdAt?: Prisma.DateTimeFilter<"MembershipInvite"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"MembershipInvite"> | Date | string
@@ -1264,6 +1434,22 @@ export type MembershipInviteUpdateManyWithWhereWithoutAcceptedByInput = {
   data: Prisma.XOR<Prisma.MembershipInviteUpdateManyMutationInput, Prisma.MembershipInviteUncheckedUpdateManyWithoutAcceptedByInput>
 }
 
+export type MembershipInviteUpsertWithWhereUniqueWithoutRevokedByInput = {
+  where: Prisma.MembershipInviteWhereUniqueInput
+  update: Prisma.XOR<Prisma.MembershipInviteUpdateWithoutRevokedByInput, Prisma.MembershipInviteUncheckedUpdateWithoutRevokedByInput>
+  create: Prisma.XOR<Prisma.MembershipInviteCreateWithoutRevokedByInput, Prisma.MembershipInviteUncheckedCreateWithoutRevokedByInput>
+}
+
+export type MembershipInviteUpdateWithWhereUniqueWithoutRevokedByInput = {
+  where: Prisma.MembershipInviteWhereUniqueInput
+  data: Prisma.XOR<Prisma.MembershipInviteUpdateWithoutRevokedByInput, Prisma.MembershipInviteUncheckedUpdateWithoutRevokedByInput>
+}
+
+export type MembershipInviteUpdateManyWithWhereWithoutRevokedByInput = {
+  where: Prisma.MembershipInviteScalarWhereInput
+  data: Prisma.XOR<Prisma.MembershipInviteUpdateManyMutationInput, Prisma.MembershipInviteUncheckedUpdateManyWithoutRevokedByInput>
+}
+
 export type MembershipInviteCreateWithoutPrimaryDepartmentInput = {
   id?: string
   email: string
@@ -1273,6 +1459,7 @@ export type MembershipInviteCreateWithoutPrimaryDepartmentInput = {
   status?: $Enums.InviteStatus
   tokenHash: string
   acceptedAt?: Date | string | null
+  rejectedAt?: Date | string | null
   expiresAt: Date | string
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -1283,6 +1470,7 @@ export type MembershipInviteCreateWithoutPrimaryDepartmentInput = {
   roles?: Prisma.MembershipInviteRoleCreateNestedManyWithoutMembershipInviteInput
   invitedBy: Prisma.UserCreateNestedOneWithoutInvitesSentInput
   acceptedBy?: Prisma.UserCreateNestedOneWithoutInvitesAcceptedInput
+  revokedBy?: Prisma.UserCreateNestedOneWithoutInviteRevokedInput
 }
 
 export type MembershipInviteUncheckedCreateWithoutPrimaryDepartmentInput = {
@@ -1299,6 +1487,8 @@ export type MembershipInviteUncheckedCreateWithoutPrimaryDepartmentInput = {
   invitedById: string
   acceptedAt?: Date | string | null
   acceptedById?: string | null
+  revokedById?: string | null
+  rejectedAt?: Date | string | null
   expiresAt: Date | string
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -1341,6 +1531,7 @@ export type MembershipInviteCreateWithoutPrimaryLocationInput = {
   status?: $Enums.InviteStatus
   tokenHash: string
   acceptedAt?: Date | string | null
+  rejectedAt?: Date | string | null
   expiresAt: Date | string
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -1351,6 +1542,7 @@ export type MembershipInviteCreateWithoutPrimaryLocationInput = {
   roles?: Prisma.MembershipInviteRoleCreateNestedManyWithoutMembershipInviteInput
   invitedBy: Prisma.UserCreateNestedOneWithoutInvitesSentInput
   acceptedBy?: Prisma.UserCreateNestedOneWithoutInvitesAcceptedInput
+  revokedBy?: Prisma.UserCreateNestedOneWithoutInviteRevokedInput
 }
 
 export type MembershipInviteUncheckedCreateWithoutPrimaryLocationInput = {
@@ -1367,6 +1559,8 @@ export type MembershipInviteUncheckedCreateWithoutPrimaryLocationInput = {
   invitedById: string
   acceptedAt?: Date | string | null
   acceptedById?: string | null
+  revokedById?: string | null
+  rejectedAt?: Date | string | null
   expiresAt: Date | string
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -1409,6 +1603,7 @@ export type MembershipInviteCreateWithoutTenantInput = {
   status?: $Enums.InviteStatus
   tokenHash: string
   acceptedAt?: Date | string | null
+  rejectedAt?: Date | string | null
   expiresAt: Date | string
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -1419,6 +1614,7 @@ export type MembershipInviteCreateWithoutTenantInput = {
   roles?: Prisma.MembershipInviteRoleCreateNestedManyWithoutMembershipInviteInput
   invitedBy: Prisma.UserCreateNestedOneWithoutInvitesSentInput
   acceptedBy?: Prisma.UserCreateNestedOneWithoutInvitesAcceptedInput
+  revokedBy?: Prisma.UserCreateNestedOneWithoutInviteRevokedInput
 }
 
 export type MembershipInviteUncheckedCreateWithoutTenantInput = {
@@ -1435,6 +1631,8 @@ export type MembershipInviteUncheckedCreateWithoutTenantInput = {
   invitedById: string
   acceptedAt?: Date | string | null
   acceptedById?: string | null
+  revokedById?: string | null
+  rejectedAt?: Date | string | null
   expiresAt: Date | string
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -1482,6 +1680,8 @@ export type MembershipInviteCreateManyInvitedByInput = {
   tokenHash: string
   acceptedAt?: Date | string | null
   acceptedById?: string | null
+  revokedById?: string | null
+  rejectedAt?: Date | string | null
   expiresAt: Date | string
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -1502,6 +1702,30 @@ export type MembershipInviteCreateManyAcceptedByInput = {
   tokenHash: string
   invitedById: string
   acceptedAt?: Date | string | null
+  revokedById?: string | null
+  rejectedAt?: Date | string | null
+  expiresAt: Date | string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  deletedAt?: Date | string | null
+}
+
+export type MembershipInviteCreateManyRevokedByInput = {
+  id?: string
+  tenantId: string
+  email: string
+  membershipId?: string | null
+  firstName: string
+  lastName: string
+  type: $Enums.MembershipType
+  primaryLocationId?: string | null
+  primaryDepartmentId?: string | null
+  status?: $Enums.InviteStatus
+  tokenHash: string
+  invitedById: string
+  acceptedAt?: Date | string | null
+  acceptedById?: string | null
+  rejectedAt?: Date | string | null
   expiresAt: Date | string
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -1517,6 +1741,7 @@ export type MembershipInviteUpdateWithoutInvitedByInput = {
   status?: Prisma.EnumInviteStatusFieldUpdateOperationsInput | $Enums.InviteStatus
   tokenHash?: Prisma.StringFieldUpdateOperationsInput | string
   acceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  rejectedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   expiresAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1527,6 +1752,7 @@ export type MembershipInviteUpdateWithoutInvitedByInput = {
   primaryDepartment?: Prisma.DepartmentUpdateOneWithoutPrimaryInvitesNestedInput
   roles?: Prisma.MembershipInviteRoleUpdateManyWithoutMembershipInviteNestedInput
   acceptedBy?: Prisma.UserUpdateOneWithoutInvitesAcceptedNestedInput
+  revokedBy?: Prisma.UserUpdateOneWithoutInviteRevokedNestedInput
 }
 
 export type MembershipInviteUncheckedUpdateWithoutInvitedByInput = {
@@ -1543,6 +1769,8 @@ export type MembershipInviteUncheckedUpdateWithoutInvitedByInput = {
   tokenHash?: Prisma.StringFieldUpdateOperationsInput | string
   acceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   acceptedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  revokedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  rejectedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   expiresAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1564,6 +1792,8 @@ export type MembershipInviteUncheckedUpdateManyWithoutInvitedByInput = {
   tokenHash?: Prisma.StringFieldUpdateOperationsInput | string
   acceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   acceptedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  revokedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  rejectedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   expiresAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1579,6 +1809,7 @@ export type MembershipInviteUpdateWithoutAcceptedByInput = {
   status?: Prisma.EnumInviteStatusFieldUpdateOperationsInput | $Enums.InviteStatus
   tokenHash?: Prisma.StringFieldUpdateOperationsInput | string
   acceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  rejectedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   expiresAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1589,6 +1820,7 @@ export type MembershipInviteUpdateWithoutAcceptedByInput = {
   primaryDepartment?: Prisma.DepartmentUpdateOneWithoutPrimaryInvitesNestedInput
   roles?: Prisma.MembershipInviteRoleUpdateManyWithoutMembershipInviteNestedInput
   invitedBy?: Prisma.UserUpdateOneRequiredWithoutInvitesSentNestedInput
+  revokedBy?: Prisma.UserUpdateOneWithoutInviteRevokedNestedInput
 }
 
 export type MembershipInviteUncheckedUpdateWithoutAcceptedByInput = {
@@ -1605,6 +1837,8 @@ export type MembershipInviteUncheckedUpdateWithoutAcceptedByInput = {
   tokenHash?: Prisma.StringFieldUpdateOperationsInput | string
   invitedById?: Prisma.StringFieldUpdateOperationsInput | string
   acceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  revokedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  rejectedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   expiresAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1626,6 +1860,76 @@ export type MembershipInviteUncheckedUpdateManyWithoutAcceptedByInput = {
   tokenHash?: Prisma.StringFieldUpdateOperationsInput | string
   invitedById?: Prisma.StringFieldUpdateOperationsInput | string
   acceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  revokedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  rejectedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  expiresAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+}
+
+export type MembershipInviteUpdateWithoutRevokedByInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  firstName?: Prisma.StringFieldUpdateOperationsInput | string
+  lastName?: Prisma.StringFieldUpdateOperationsInput | string
+  type?: Prisma.EnumMembershipTypeFieldUpdateOperationsInput | $Enums.MembershipType
+  status?: Prisma.EnumInviteStatusFieldUpdateOperationsInput | $Enums.InviteStatus
+  tokenHash?: Prisma.StringFieldUpdateOperationsInput | string
+  acceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  rejectedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  expiresAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  tenant?: Prisma.TenantUpdateOneRequiredWithoutMembershipInvitesNestedInput
+  membership?: Prisma.MembershipUpdateOneWithoutInviteNestedInput
+  primaryLocation?: Prisma.LocationUpdateOneWithoutPrimaryInvitesNestedInput
+  primaryDepartment?: Prisma.DepartmentUpdateOneWithoutPrimaryInvitesNestedInput
+  roles?: Prisma.MembershipInviteRoleUpdateManyWithoutMembershipInviteNestedInput
+  invitedBy?: Prisma.UserUpdateOneRequiredWithoutInvitesSentNestedInput
+  acceptedBy?: Prisma.UserUpdateOneWithoutInvitesAcceptedNestedInput
+}
+
+export type MembershipInviteUncheckedUpdateWithoutRevokedByInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  tenantId?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  membershipId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  firstName?: Prisma.StringFieldUpdateOperationsInput | string
+  lastName?: Prisma.StringFieldUpdateOperationsInput | string
+  type?: Prisma.EnumMembershipTypeFieldUpdateOperationsInput | $Enums.MembershipType
+  primaryLocationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  primaryDepartmentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumInviteStatusFieldUpdateOperationsInput | $Enums.InviteStatus
+  tokenHash?: Prisma.StringFieldUpdateOperationsInput | string
+  invitedById?: Prisma.StringFieldUpdateOperationsInput | string
+  acceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  acceptedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  rejectedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  expiresAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  roles?: Prisma.MembershipInviteRoleUncheckedUpdateManyWithoutMembershipInviteNestedInput
+}
+
+export type MembershipInviteUncheckedUpdateManyWithoutRevokedByInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  tenantId?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  membershipId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  firstName?: Prisma.StringFieldUpdateOperationsInput | string
+  lastName?: Prisma.StringFieldUpdateOperationsInput | string
+  type?: Prisma.EnumMembershipTypeFieldUpdateOperationsInput | $Enums.MembershipType
+  primaryLocationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  primaryDepartmentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumInviteStatusFieldUpdateOperationsInput | $Enums.InviteStatus
+  tokenHash?: Prisma.StringFieldUpdateOperationsInput | string
+  invitedById?: Prisma.StringFieldUpdateOperationsInput | string
+  acceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  acceptedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  rejectedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   expiresAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1646,6 +1950,8 @@ export type MembershipInviteCreateManyPrimaryDepartmentInput = {
   invitedById: string
   acceptedAt?: Date | string | null
   acceptedById?: string | null
+  revokedById?: string | null
+  rejectedAt?: Date | string | null
   expiresAt: Date | string
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -1661,6 +1967,7 @@ export type MembershipInviteUpdateWithoutPrimaryDepartmentInput = {
   status?: Prisma.EnumInviteStatusFieldUpdateOperationsInput | $Enums.InviteStatus
   tokenHash?: Prisma.StringFieldUpdateOperationsInput | string
   acceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  rejectedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   expiresAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1671,6 +1978,7 @@ export type MembershipInviteUpdateWithoutPrimaryDepartmentInput = {
   roles?: Prisma.MembershipInviteRoleUpdateManyWithoutMembershipInviteNestedInput
   invitedBy?: Prisma.UserUpdateOneRequiredWithoutInvitesSentNestedInput
   acceptedBy?: Prisma.UserUpdateOneWithoutInvitesAcceptedNestedInput
+  revokedBy?: Prisma.UserUpdateOneWithoutInviteRevokedNestedInput
 }
 
 export type MembershipInviteUncheckedUpdateWithoutPrimaryDepartmentInput = {
@@ -1687,6 +1995,8 @@ export type MembershipInviteUncheckedUpdateWithoutPrimaryDepartmentInput = {
   invitedById?: Prisma.StringFieldUpdateOperationsInput | string
   acceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   acceptedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  revokedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  rejectedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   expiresAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1708,6 +2018,8 @@ export type MembershipInviteUncheckedUpdateManyWithoutPrimaryDepartmentInput = {
   invitedById?: Prisma.StringFieldUpdateOperationsInput | string
   acceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   acceptedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  revokedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  rejectedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   expiresAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1728,6 +2040,8 @@ export type MembershipInviteCreateManyPrimaryLocationInput = {
   invitedById: string
   acceptedAt?: Date | string | null
   acceptedById?: string | null
+  revokedById?: string | null
+  rejectedAt?: Date | string | null
   expiresAt: Date | string
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -1743,6 +2057,7 @@ export type MembershipInviteUpdateWithoutPrimaryLocationInput = {
   status?: Prisma.EnumInviteStatusFieldUpdateOperationsInput | $Enums.InviteStatus
   tokenHash?: Prisma.StringFieldUpdateOperationsInput | string
   acceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  rejectedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   expiresAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1753,6 +2068,7 @@ export type MembershipInviteUpdateWithoutPrimaryLocationInput = {
   roles?: Prisma.MembershipInviteRoleUpdateManyWithoutMembershipInviteNestedInput
   invitedBy?: Prisma.UserUpdateOneRequiredWithoutInvitesSentNestedInput
   acceptedBy?: Prisma.UserUpdateOneWithoutInvitesAcceptedNestedInput
+  revokedBy?: Prisma.UserUpdateOneWithoutInviteRevokedNestedInput
 }
 
 export type MembershipInviteUncheckedUpdateWithoutPrimaryLocationInput = {
@@ -1769,6 +2085,8 @@ export type MembershipInviteUncheckedUpdateWithoutPrimaryLocationInput = {
   invitedById?: Prisma.StringFieldUpdateOperationsInput | string
   acceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   acceptedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  revokedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  rejectedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   expiresAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1790,6 +2108,8 @@ export type MembershipInviteUncheckedUpdateManyWithoutPrimaryLocationInput = {
   invitedById?: Prisma.StringFieldUpdateOperationsInput | string
   acceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   acceptedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  revokedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  rejectedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   expiresAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1810,6 +2130,8 @@ export type MembershipInviteCreateManyTenantInput = {
   invitedById: string
   acceptedAt?: Date | string | null
   acceptedById?: string | null
+  revokedById?: string | null
+  rejectedAt?: Date | string | null
   expiresAt: Date | string
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -1825,6 +2147,7 @@ export type MembershipInviteUpdateWithoutTenantInput = {
   status?: Prisma.EnumInviteStatusFieldUpdateOperationsInput | $Enums.InviteStatus
   tokenHash?: Prisma.StringFieldUpdateOperationsInput | string
   acceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  rejectedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   expiresAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1835,6 +2158,7 @@ export type MembershipInviteUpdateWithoutTenantInput = {
   roles?: Prisma.MembershipInviteRoleUpdateManyWithoutMembershipInviteNestedInput
   invitedBy?: Prisma.UserUpdateOneRequiredWithoutInvitesSentNestedInput
   acceptedBy?: Prisma.UserUpdateOneWithoutInvitesAcceptedNestedInput
+  revokedBy?: Prisma.UserUpdateOneWithoutInviteRevokedNestedInput
 }
 
 export type MembershipInviteUncheckedUpdateWithoutTenantInput = {
@@ -1851,6 +2175,8 @@ export type MembershipInviteUncheckedUpdateWithoutTenantInput = {
   invitedById?: Prisma.StringFieldUpdateOperationsInput | string
   acceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   acceptedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  revokedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  rejectedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   expiresAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1872,6 +2198,8 @@ export type MembershipInviteUncheckedUpdateManyWithoutTenantInput = {
   invitedById?: Prisma.StringFieldUpdateOperationsInput | string
   acceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   acceptedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  revokedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  rejectedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   expiresAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1924,6 +2252,8 @@ export type MembershipInviteSelect<ExtArgs extends runtime.Types.Extensions.Inte
   invitedById?: boolean
   acceptedAt?: boolean
   acceptedById?: boolean
+  revokedById?: boolean
+  rejectedAt?: boolean
   expiresAt?: boolean
   createdAt?: boolean
   updatedAt?: boolean
@@ -1935,6 +2265,7 @@ export type MembershipInviteSelect<ExtArgs extends runtime.Types.Extensions.Inte
   roles?: boolean | Prisma.MembershipInvite$rolesArgs<ExtArgs>
   invitedBy?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   acceptedBy?: boolean | Prisma.MembershipInvite$acceptedByArgs<ExtArgs>
+  revokedBy?: boolean | Prisma.MembershipInvite$revokedByArgs<ExtArgs>
   _count?: boolean | Prisma.MembershipInviteCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["membershipInvite"]>
 
@@ -1955,13 +2286,15 @@ export type MembershipInviteSelectScalar = {
   invitedById?: boolean
   acceptedAt?: boolean
   acceptedById?: boolean
+  revokedById?: boolean
+  rejectedAt?: boolean
   expiresAt?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   deletedAt?: boolean
 }
 
-export type MembershipInviteOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "tenantId" | "email" | "membershipId" | "firstName" | "lastName" | "type" | "primaryLocationId" | "primaryDepartmentId" | "status" | "tokenHash" | "invitedById" | "acceptedAt" | "acceptedById" | "expiresAt" | "createdAt" | "updatedAt" | "deletedAt", ExtArgs["result"]["membershipInvite"]>
+export type MembershipInviteOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "tenantId" | "email" | "membershipId" | "firstName" | "lastName" | "type" | "primaryLocationId" | "primaryDepartmentId" | "status" | "tokenHash" | "invitedById" | "acceptedAt" | "acceptedById" | "revokedById" | "rejectedAt" | "expiresAt" | "createdAt" | "updatedAt" | "deletedAt", ExtArgs["result"]["membershipInvite"]>
 export type MembershipInviteInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   tenant?: boolean | Prisma.TenantDefaultArgs<ExtArgs>
   membership?: boolean | Prisma.MembershipInvite$membershipArgs<ExtArgs>
@@ -1970,6 +2303,7 @@ export type MembershipInviteInclude<ExtArgs extends runtime.Types.Extensions.Int
   roles?: boolean | Prisma.MembershipInvite$rolesArgs<ExtArgs>
   invitedBy?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   acceptedBy?: boolean | Prisma.MembershipInvite$acceptedByArgs<ExtArgs>
+  revokedBy?: boolean | Prisma.MembershipInvite$revokedByArgs<ExtArgs>
   _count?: boolean | Prisma.MembershipInviteCountOutputTypeDefaultArgs<ExtArgs>
 }
 
@@ -1983,6 +2317,7 @@ export type $MembershipInvitePayload<ExtArgs extends runtime.Types.Extensions.In
     roles: Prisma.$MembershipInviteRolePayload<ExtArgs>[]
     invitedBy: Prisma.$UserPayload<ExtArgs>
     acceptedBy: Prisma.$UserPayload<ExtArgs> | null
+    revokedBy: Prisma.$UserPayload<ExtArgs> | null
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -1999,6 +2334,8 @@ export type $MembershipInvitePayload<ExtArgs extends runtime.Types.Extensions.In
     invitedById: string
     acceptedAt: Date | null
     acceptedById: string | null
+    revokedById: string | null
+    rejectedAt: Date | null
     expiresAt: Date
     createdAt: Date
     updatedAt: Date
@@ -2350,6 +2687,7 @@ export interface Prisma__MembershipInviteClient<T, Null = never, ExtArgs extends
   roles<T extends Prisma.MembershipInvite$rolesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.MembershipInvite$rolesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$MembershipInviteRolePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   invitedBy<T extends Prisma.UserDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.UserDefaultArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   acceptedBy<T extends Prisma.MembershipInvite$acceptedByArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.MembershipInvite$acceptedByArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  revokedBy<T extends Prisma.MembershipInvite$revokedByArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.MembershipInvite$revokedByArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -2393,6 +2731,8 @@ export interface MembershipInviteFieldRefs {
   readonly invitedById: Prisma.FieldRef<"MembershipInvite", 'String'>
   readonly acceptedAt: Prisma.FieldRef<"MembershipInvite", 'DateTime'>
   readonly acceptedById: Prisma.FieldRef<"MembershipInvite", 'String'>
+  readonly revokedById: Prisma.FieldRef<"MembershipInvite", 'String'>
+  readonly rejectedAt: Prisma.FieldRef<"MembershipInvite", 'DateTime'>
   readonly expiresAt: Prisma.FieldRef<"MembershipInvite", 'DateTime'>
   readonly createdAt: Prisma.FieldRef<"MembershipInvite", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"MembershipInvite", 'DateTime'>
@@ -2829,6 +3169,25 @@ export type MembershipInvite$rolesArgs<ExtArgs extends runtime.Types.Extensions.
  * MembershipInvite.acceptedBy
  */
 export type MembershipInvite$acceptedByArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the User
+   */
+  select?: Prisma.UserSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the User
+   */
+  omit?: Prisma.UserOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.UserInclude<ExtArgs> | null
+  where?: Prisma.UserWhereInput
+}
+
+/**
+ * MembershipInvite.revokedBy
+ */
+export type MembershipInvite$revokedByArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   /**
    * Select specific fields to fetch from the User
    */

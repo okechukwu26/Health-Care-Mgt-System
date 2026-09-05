@@ -177,6 +177,8 @@ export const MembershipInviteScalarFieldEnum = {
   invitedById: 'invitedById',
   acceptedAt: 'acceptedAt',
   acceptedById: 'acceptedById',
+  revokedById: 'revokedById',
+  rejectedAt: 'rejectedAt',
   expiresAt: 'expiresAt',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt',
@@ -1377,7 +1379,8 @@ export const MembershipInviteOrderByRelevanceFieldEnum = {
   primaryDepartmentId: 'primaryDepartmentId',
   tokenHash: 'tokenHash',
   invitedById: 'invitedById',
-  acceptedById: 'acceptedById'
+  acceptedById: 'acceptedById',
+  revokedById: 'revokedById'
 } as const
 
 export type MembershipInviteOrderByRelevanceFieldEnum = (typeof MembershipInviteOrderByRelevanceFieldEnum)[keyof typeof MembershipInviteOrderByRelevanceFieldEnum]

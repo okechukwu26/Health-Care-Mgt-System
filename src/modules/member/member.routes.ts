@@ -126,11 +126,12 @@ const membershipUsecase = new MembershipUsecase(membershipRepo);
 
 router.get("/", async (req: Request, res: Response, next: NextFunction) => {
   try {
-    const { page, limit, search, status } = req.query as unknown as {
+    const { page, limit, search, status, roleId } = req.query as unknown as {
       page: number;
       limit: number;
       search: string;
       status: MembershipStatus;
+      roleId: string;
     };
     const { tenantId } = req.auth as AuthContext;
 
@@ -140,6 +141,7 @@ router.get("/", async (req: Request, res: Response, next: NextFunction) => {
       search,
       status,
       tenantId,
+      roleId,
     });
     successHandler(res, {
       data,

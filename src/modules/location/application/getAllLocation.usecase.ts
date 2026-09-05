@@ -100,4 +100,8 @@ export class GetAllLocationsUseCase {
       select,
     );
   }
+
+  getLocations = async (id: string) => {
+    return this.locationRepo.findLocations(id);
+  };
 }

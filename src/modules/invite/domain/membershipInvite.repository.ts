@@ -1,4 +1,9 @@
-import { MembershipInvite } from "./membershipInvite.entity";
+import { Prisma } from "../../../generated/prisma/client";
+import { PaginatedResult } from "../../../shared/pagination";
+import {
+  MembershipInvite,
+  MembershipInviteProps,
+} from "./membershipInvite.entity";
 
 export interface MembershipInviteRepository {
   findByTokenHash(tokenHash: string): Promise<MembershipInvite | null>;
@@ -10,9 +15,15 @@ export interface MembershipInviteRepository {
   findById(id: string, tenantId: string): Promise<MembershipInvite | null>;
 
   findAllByTenant(
-    tenantId: string,
-    status?: "PENDING" | "ACCEPTED" | "EXPIRED" | "REVOKED",
-  ): Promise<MembershipInvite[]>;
+    where: Prisma.MembershipInviteWhereInput,
+    select: Prisma.MembershipInviteSelect,
+  ): Promise<MembershipInviteProps[] | []>;
+  getPaginatedMemberInvite(
+    page: number,
+    limit: number,
+    where: Prisma.MembershipInviteWhereInput,
+    select: Prisma.MembershipInviteSelect,
+  ): Promise<PaginatedResult<MembershipInvite[] | []>>;
   findPendingByEmail(email: string): Promise<MembershipInvite[]>;
 
   save(invite: MembershipInvite): Promise<MembershipInvite>;

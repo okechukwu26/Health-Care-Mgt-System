@@ -27,6 +27,8 @@ import {
 import { Revokeinvite } from "./application/revokeinvite.usecase";
 import { validatePermission } from "../../shared/middleware/permission";
 import { PermissionCode } from "../role/permission.enum";
+import { GetInviteUsecase } from "./application/getInvite.usecase";
+import { InviteStatus } from "../../generated/prisma/enums";
 const router = Router();
 
 const sendinvite = new SendInviteUseCase(
@@ -53,6 +55,7 @@ const resendInvite = new ResendInviteUseCase(
   tenantRepo,
   userRepo,
 );
+const getInviteUsecase = new GetInviteUsecase(inviteRepo);
 const revokeIvite = new Revokeinvite(inviteRepo);
 /**
  * @openapi
@@ -411,8 +414,8 @@ router.put(
   async (req: Request, res: Response, next: NextFunction) => {
     try {
       const { inviteId } = req.params as unknown as { inviteId: string };
-      const { tenantId } = req.auth as AuthContext;
-      const data = await revokeIvite.execute(inviteId, tenantId);
+      const { tenantId, userId } = req.auth as AuthContext;
+      const data = await revokeIvite.execute(inviteId, tenantId, userId);
       successHandler(res, {
         data,
         message: "invite revoked",
@@ -499,5 +502,321 @@ publicRouter.get(
     }
   },
 );
+publicRouter.patch(
+  "/:token",
+  async (req: Request, res: Response, next: NextFunction) => {
+    try {
+      const { token } = req.params as unknown as { token: string };
+
+      const data = await revokeIvite.rejectInvite(token);
+      successHandler(res, {
+        data,
+        message: "invite rejected",
+        statusCode: 200,
+      });
+    } catch (error) {
+      next(error);
+    }
+  },
+);
+/**
+
+ * @openapi
+
+ * /api/v1/invite/all:
+
+ *   get:
+
+ *     tags:
+
+ *       - Invite
+
+ *     summary: Get all invites
+
+ *     description: >
+
+ *       Retrieves a paginated list of invitations belonging to the
+
+ *       authenticated tenant. Supports filtering by search term and invite
+
+ *       status.
+
+ *     operationId: getAllInvites
+
+ *     security:
+
+ *       - bearerAuth: []
+
+ *     parameters:
+
+ *       - in: query
+
+ *         name: page
+
+ *         required: false
+
+ *         schema:
+
+ *           type: integer
+
+ *           minimum: 1
+
+ *           default: 1
+
+ *         description: Page number for pagination.
+
+ *         example: 1
+
+ *
+
+ *       - in: query
+
+ *         name: limit
+
+ *         required: false
+
+ *         schema:
+
+ *           type: integer
+
+ *           minimum: 1
+
+ *           maximum: 100
+
+ *           default: 10
+
+ *         description: Number of invites to return per page.
+
+ *         example: 10
+
+ *
+
+ *       - in: query
+
+ *         name: search
+
+ *         required: false
+
+ *         schema:
+
+ *           type: string
+
+ *         description: Search invites by email or other supported invite fields.
+
+ *         example: john@example.com
+
+ *
+
+ *       - in: query
+
+ *         name: status
+
+ *         required: false
+
+ *         schema:
+
+ *           type: string
+
+ *           enum:
+
+ *             - PENDING
+
+ *             - ACCEPTED
+
+ *             - EXPIRED
+
+ *             - REVOKED
+
+ *         description: Filter invites by their current status.
+
+ *         example: PENDING
+
+ *
+
+ *     responses:
+
+ *       "200":
+
+ *         description: Invites retrieved successfully
+
+ *         content:
+
+ *           application/json:
+
+ *             schema:
+
+ *               type: object
+
+ *               properties:
+
+ *                 message:
+
+ *                   type: string
+
+ *                   example: okay
+
+ *                 data:
+
+ *                   type: object
+
+ *                   properties:
+
+ *                     data:
+
+ *                       type: array
+
+ *                       items:
+
+ *                         type: object
+
+ *                         properties:
+
+ *                           id:
+
+ *                             type: string
+
+ *                             format: uuid
+
+ *                             example: 8f3a1c2e-4b5d-6a7f-9e0c-1b2a3d4e5f6a
+
+ *                           email:
+
+ *                             type: string
+
+ *                             format: email
+
+ *                             example: john@example.com
+
+ *                           tenantId:
+
+ *                             type: string
+
+ *                             format: uuid
+
+ *                             example: 123e4567-e89b-12d3-a456-426614174000
+
+ *                           roleId:
+
+ *                             type: string
+
+ *                             format: uuid
+
+ *                             example: 987e6543-e21b-12d3-a456-426614174000
+
+ *                           status:
+
+ *                             type: string
+
+ *                             enum:
+
+ *                               - PENDING
+
+ *                               - ACCEPTED
+
+ *                               - EXPIRED
+
+ *                               - REVOKED
+
+ *                             example: PENDING
+
+ *                           expiresAt:
+
+ *                             type: string
+
+ *                             format: date-time
+
+ *                             example: 2026-09-10T12:00:00.000Z
+
+ *                           createdAt:
+
+ *                             type: string
+
+ *                             format: date-time
+
+ *                             example: 2026-09-03T12:00:00.000Z
+
+ *                           updatedAt:
+
+ *                             type: string
+
+ *                             format: date-time
+
+ *                             example: 2026-09-03T12:00:00.000Z
+
+ *                     total:
+
+ *                       type: integer
+
+ *                       example: 45
+
+ *                     page:
+
+ *                       type: integer
+
+ *                       example: 1
+
+ *                     limit:
+
+ *                       type: integer
+
+ *                       example: 10
+
+ *                     totalPages:
+
+ *                       type: integer
+
+ *                       example: 5
+
+ *
+
+ *       "400":
+
+ *         description: Invalid pagination parameters or query parameters
+
+ *
+
+ *       "401":
+
+ *         description: Unauthorized. Authentication is required.
+
+ *
+
+ *       "403":
+
+ *         description: Forbidden. The authenticated user does not have permission to access invites.
+
+ *
+
+ *       "404":
+
+ *         description: Tenant not found.
+
+ */
+router.get("", async (req: Request, res: Response, next: NextFunction) => {
+  try {
+    const { tenantId } = req.auth as AuthContext;
+    const { page, limit, search, status } = req.query as unknown as {
+      page: number;
+      limit: number;
+      search: string;
+      status: InviteStatus;
+    };
+    const payload = {
+      tenantId,
+      page,
+      limit,
+      search,
+      status,
+    };
+    const data = await getInviteUsecase.getAllInvite(payload);
+    successHandler(res, {
+      data,
+      message: "okay",
+      statusCode: 200,
+    });
+  } catch (error) {
+    next(error);
+  }
+});
 
 export { router as InviteRouter, publicRouter as PublicInviteRouter };

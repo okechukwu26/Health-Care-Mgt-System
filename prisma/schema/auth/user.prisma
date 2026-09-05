@@ -37,6 +37,7 @@ model User {
 
   invitesSent     MembershipInvite[] @relation("InvitesSent")
   invitesAccepted MembershipInvite[] @relation("InvitesAccepted")
+  inviteRevoked MembershipInvite[] @relation("InvitesRevoked")
 
   appointmentsAsClinician Appointment[]
   encountersAsClinician   Encounter[]

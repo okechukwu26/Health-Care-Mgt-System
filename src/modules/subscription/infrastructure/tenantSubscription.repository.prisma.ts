@@ -69,7 +69,9 @@ export class PrismaTenantSubscriptionRepository implements TenantSubscriptionRep
     return row ? this.toDomain(row) : null;
   }
 
-  async findByTenantId(tenantId: string): Promise<TenantSubscription | null> {
+  async findByTenantId(
+    tenantId: string,
+  ): Promise<TenantSubscriptionProps | null> {
     // Most-recent-wins, per the (A) assumption flagged above — revisit
     // if the tenant->subscription cardinality is meant to be many-active,
     // not one-current-plus-history.
@@ -78,10 +80,21 @@ export class PrismaTenantSubscriptionRepository implements TenantSubscriptionRep
       orderBy: { createdAt: "desc" },
       include: {
         planPrice: true,
-        plan: true,
+        plan: {
+          select: {
+            tier: true,
+            name: true,
+            limits: {
+              select: { key: true, value: true },
+            },
+            features: {
+              select: { key: true, enabled: true },
+            },
+          },
+        },
       },
     });
-    return row ? this.toDomain(row) : null;
+    return row ? this.toDomain(row).toProps() : null;
   }
 
   async findDueForRenewal(before: Date): Promise<TenantSubscription[]> {
@@ -106,8 +119,7 @@ export class PrismaTenantSubscriptionRepository implements TenantSubscriptionRep
       },
       orderBy: { sortOrder: "asc" },
     });
-    return rows
-
+    return rows;
   }
 
   private toDomain(row: any): TenantSubscription {

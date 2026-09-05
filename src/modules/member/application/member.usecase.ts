@@ -9,13 +9,15 @@ export interface MemberQuery {
   search: string;
   status: MembershipStatus;
   tenantId: string;
+  roleId: string;
 }
 export class MembershipUsecase {
   constructor(private membership: MembershipRepository) {}
   async getAllPaginatedMembership(payload: MemberQuery) {
-    const { tenantId, page, limit, search, status } = payload;
+    const { tenantId, page, limit, search, status, roleId } = payload;
     const where: Prisma.MembershipWhereInput = {
       tenantId: tenantId,
+      status: MembershipStatus.ACTIVE,
       OR: [
         {
           user: {
@@ -44,8 +46,23 @@ export class MembershipUsecase {
         },
       ],
     };
+    if (status && status !== MembershipStatus.ACTIVE) {
+      where.status = {
+        not: MembershipStatus.ACTIVE,
+      };
+    }
+    console.log(roleId);
+    if (roleId) {
+      where.roles = {
+        some: {
+          roleId,
+        },
+      };
+    }
     const select: Prisma.MembershipSelect = {
       id: true,
+      createdAt: true,
+      status: true,
       user: {
         select: {
           firstName: true,

@@ -1,3 +1,4 @@
+import { UserProps } from "./../../auth/domain/user.entity";
 import { v7 as uuidv7 } from "uuid";
 import {
   InviteExpiredError,
@@ -5,11 +6,13 @@ import {
   InviteRevokedError,
   InviteNotPendingError,
   InviteNotResendableError,
+  InviteRejectedError,
 } from "./membershipInvite.errors";
 
 import { InviteStatus, MembershipType } from "../../../generated/prisma/enums";
 import { LocationProps } from "../../location/domain/location.entity";
 import { departmentProps } from "../../department/domain/department.entity";
+import { TenantProps } from "../../tenant/domain/tenant.entity";
 
 export interface MembershipInviteProps {
   id: string;
@@ -29,23 +32,32 @@ export interface MembershipInviteProps {
 
   acceptedAt: Date | null;
   acceptedById: string | null;
+  revokedById: string | null;
+  revokedBy: UserProps | null;
 
   membershipId: string | null;
-
+  invitedBy: UserProps | null;
   createdAt: Date;
   updatedAt: Date;
   deletedAt: Date | null;
+  rejectedAt: Date | null;
   roles: MembershipInviteRoles[] | null;
   primaryLocationId?: string;
   primaryDepartmentId?: string;
   primaryLocation?: LocationProps | null;
   primaryDepartment?: departmentProps | null;
+  tenant: TenantProps | null;
 }
 export interface MembershipInviteRoles {
   id: string;
   membershipInviteId: string;
   locationId?: string;
   roleId: string;
+  role: {
+    name: true;
+    id: true;
+    code: true;
+  };
 }
 
 const INVITE_TTL_HOURS = 24;
@@ -80,10 +92,15 @@ export class MembershipInvite {
       acceptedAt: null,
       acceptedById: null,
       membershipId: null,
+      invitedBy: null,
       createdAt: now,
       updatedAt: now,
       deletedAt: null,
+      revokedById: null,
+      revokedBy: null,
+      rejectedAt: null,
       roles: null,
+      tenant: null,
       ...(input.primaryLocationId && {
         primaryLocationId: input.primaryLocationId,
       }),
@@ -98,21 +115,44 @@ export class MembershipInvite {
   }
 
   assertRedeemable(now: Date): void {
-    if (this.props.status === "ACCEPTED")
+    if (this.props.status === InviteStatus.ACCEPTED)
       throw new InviteAlreadyAcceptedError();
-    if (this.props.status === "REVOKED") throw new InviteRevokedError();
-    if (this.props.status === "EXPIRED" || this.props.expiresAt < now) {
-      this.props.status = "EXPIRED";
+    if (this.props.status === InviteStatus.REVOKED)
+      throw new InviteRevokedError();
+    if (
+      this.props.status === InviteStatus.EXPIRED ||
+      this.props.expiresAt < now
+    ) {
+      this.props.status = InviteStatus.EXPIRED;
       throw new InviteExpiredError();
     }
   }
+  rejectInvite(now: Date): void {
+    if (this.props.status === InviteStatus.ACCEPTED)
+      throw new InviteAlreadyAcceptedError();
+    if (this.props.status === InviteStatus.REVOKED)
+      throw new InviteRevokedError();
+    if (this.props.status === InviteStatus.REJECTED)
+      throw new InviteRejectedError();
+    if (
+      this.props.status === InviteStatus.EXPIRED ||
+      this.props.expiresAt < now
+    ) {
+      this.props.status = InviteStatus.EXPIRED;
+      throw new InviteExpiredError();
+    }
+    this.props.status = InviteStatus.REJECTED;
+    this.props.rejectedAt = now;
+  }
   resend(newTokenHash: string, ttlHours: number): void {
-    if (this.props.status !== "PENDING") {
+    if (this.props.status === InviteStatus.ACCEPTED) {
       throw new InviteNotResendableError(this.props.status);
     }
     this.props.tokenHash = newTokenHash;
     this.props.expiresAt = new Date(Date.now() + ttlHours * 60 * 60 * 1000);
     this.props.updatedAt = new Date();
+    this.props.status = InviteStatus.PENDING;
+    this.props.deletedAt = null;
   }
 
   accept(acceptedById: string, membershipId: string, now: Date): void {
@@ -124,13 +164,14 @@ export class MembershipInvite {
     this.props.updatedAt = now;
   }
 
-  revoke(now: Date): void {
+  revoke(now: Date, revokedId: string): void {
     if (this.props.status !== "PENDING") {
       throw new InviteNotPendingError(this.props.status);
     }
     this.props.status = "REVOKED";
     this.props.updatedAt = now;
     this.props.deletedAt = now;
+    this.props.revokedById = revokedId;
   }
 
   expireIfDue(now: Date): void {
@@ -169,6 +210,18 @@ export class MembershipInvite {
   }
   get expiresAt(): Date {
     return this.props.expiresAt;
+  }
+  get revokedById(): string | null {
+    return this.props.revokedById;
+  }
+  get revokedBy(): UserProps | null {
+    return this.props.revokedBy;
+  }
+  get invitedBy(): UserProps | null {
+    return this.props.invitedBy;
+  }
+  get tenant(): TenantProps | null {
+    return this.props.tenant;
   }
   get membershipId(): string | null {
     return this.props.membershipId;

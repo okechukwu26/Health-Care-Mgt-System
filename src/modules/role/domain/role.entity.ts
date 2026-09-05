@@ -1,5 +1,6 @@
 import { v7 as uuidv7 } from "uuid";
-import { RoleNotEditableError } from "./role.errors";
+import { ConflictException, RoleNotEditableError } from "./role.errors";
+import { MembershipRoleProps } from "./membershipRole.entity";
 
 export interface RoleProps {
   id: string;
@@ -10,6 +11,7 @@ export interface RoleProps {
   isEditable: boolean;
   description: string | null;
   rolePermission: rolePermission[] | null;
+  membershipRole: MembershipRoleProps[] | undefined;
 }
 
 export interface rolePermission {
@@ -45,6 +47,7 @@ export class Role {
       isEditable: true,
       description: input.description!,
       rolePermission: null,
+      membershipRole: [],
     });
   }
 
@@ -67,7 +70,9 @@ export class Role {
   get name(): string {
     return this.props.name;
   }
-
+  get membershipRole(): MembershipRoleProps[] | undefined {
+    return this.membershipRole;
+  }
   get isSystem(): boolean {
     return this.props.isSystem;
   }
@@ -87,6 +92,11 @@ export class Role {
   assertEditable(): void {
     if (!this.props.isEditable || this.props.isSystem) {
       throw new RoleNotEditableError();
+    }
+  }
+  checkForMember() {
+    if (this.props.membershipRole && this.props.membershipRole.length > 0) {
+      throw new ConflictException(this.props.membershipRole.length);
     }
   }
 

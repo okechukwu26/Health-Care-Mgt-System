@@ -96,4 +96,7 @@ export class GetDepartmentUseCase {
   async getDepartmentStats(tenantId: string) {
     return this.departmentRepo.getDepartmentStats(tenantId);
   }
+  async getDepartmentByLocationId(locationId: string, tenantId: string) {
+    return this.departmentRepo.findDepartmentByLocationId(locationId, tenantId);
+  }
 }

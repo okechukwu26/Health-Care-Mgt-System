@@ -1,4 +1,3 @@
-import { Prisma } from "@prisma/client";
 import { db } from "../../../shared/kernel/prisma";
 import {
   MembershipInvite,
@@ -8,15 +7,37 @@ import {
 import { DuplicatePendingInviteError } from "../domain/membershipInvite.errors";
 
 import { InviteStatus } from "../../../generated/prisma/enums";
-import { MembershipRole } from "../../../generated/prisma/client";
+import { MembershipRole, Prisma } from "../../../generated/prisma/client";
 import { MembershipInviteRepository } from "../domain/membershipInvite.repository";
+import { paginate, PaginatedResult } from "../../../shared/pagination";
 
 export class PrismaMembershipInviteRepository implements MembershipInviteRepository {
   async findByTokenHash(tokenHash: string): Promise<MembershipInvite | null> {
     const row = await db().membershipInvite.findUnique({
       where: { tokenHash },
       include: {
-        roles: true,
+        roles: {
+          select: {
+            roleId: true,
+            id: true,
+            role: {
+              select: {
+                id: true,
+              },
+            },
+          },
+        },
+        invitedBy: {
+          select: {
+            firstName: true,
+            lastName: true,
+          },
+        },
+        tenant: {
+          select: {
+            name: true,
+          },
+        },
       },
     });
     return row ? this.toDomain(row) : null;
@@ -48,20 +69,33 @@ export class PrismaMembershipInviteRepository implements MembershipInviteReposit
     });
     return row ? this.toDomain(row) : null;
   }
+  async getPaginatedMemberInvite(
+    page: number,
+    limit: number,
+    where: Prisma.MembershipInviteWhereInput,
+    select: Prisma.MembershipInviteSelect,
+  ): Promise<PaginatedResult<MembershipInvite[] | []>> {
+    return paginate("membershipInvite", {
+      page,
+      limit,
+      where,
+      select,
+      orderBy: {
+        createdAt: "desc",
+      },
+    });
+  }
 
   async findAllByTenant(
-    tenantId: string,
-    status?: InviteStatus,
-  ): Promise<MembershipInvite[]> {
+    where: Prisma.MembershipInviteWhereInput,
+    select: Prisma.MembershipInviteSelect,
+  ): Promise<MembershipInviteProps[] | []> {
     const rows = await db().membershipInvite.findMany({
-      where: {
-        tenantId,
-        deletedAt: null,
-        ...(status ? { status } : {}),
-      },
+      where,
+      select,
       orderBy: { createdAt: "desc" },
     });
-    return rows.map((row: any) => this.toDomain(row));
+    return rows.map((row: any) => this.toDomain(row).toProps());
   }
 
   async findPendingByEmail(email: string): Promise<MembershipInvite[]> {
@@ -78,6 +112,7 @@ export class PrismaMembershipInviteRepository implements MembershipInviteReposit
 
   async save(invite: MembershipInvite): Promise<MembershipInvite> {
     const props = invite.toProps();
+    console.log({ props });
     try {
       const row = await db().membershipInvite.upsert({
         where: { id: props.id },
@@ -107,6 +142,9 @@ export class PrismaMembershipInviteRepository implements MembershipInviteReposit
           updatedAt: props.updatedAt ?? null,
           tokenHash: props.tokenHash,
           deletedAt: props.deletedAt ?? null,
+          revokedById: props.revokedById ?? null,
+          expiresAt: props.expiresAt ?? null,
+          rejectedAt: props.rejectedAt ?? null,
           primaryDepartmentId: props.primaryDepartmentId ?? null,
           primaryLocationId: props.primaryLocationId ?? null,
         },
@@ -141,12 +179,17 @@ export class PrismaMembershipInviteRepository implements MembershipInviteReposit
       invitedById: row.invitedById,
       expiresAt: row.expiresAt,
       acceptedAt: row.acceptedAt,
+      rejectedAt: row.rejectedAt,
       acceptedById: row.acceptedById,
       membershipId: row.membershipId,
       createdAt: row.createdAt,
       updatedAt: row.updatedAt,
       deletedAt: row.deletedAt,
       primaryLocation: row.primaryLocation,
+      invitedBy: row.invitedBy,
+      tenant: row.tenant,
+      revokedBy: row.revokedBy,
+      revokedById: row.revokedById,
     };
     return MembershipInvite.reconstitute(props);
   }

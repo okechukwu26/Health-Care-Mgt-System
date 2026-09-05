@@ -14,12 +14,14 @@ import {
 } from "./validation";
 import { validatePermission } from "../../shared/middleware/permission";
 import { PermissionCode } from "./permission.enum";
+import { DeleteRoleUsecase } from "./application/delete.usecase";
 
 const router = Router();
 const createRoleUseCase = new createRoleUsecase(roleRepo);
 const getRoleUsecase = new GetRoles(roleRepo);
 const assignUsecase = new AssignUsecase(roleRepo);
 const updateRoleUsecase = new UpdateRoleUsecase(roleRepo);
+const deleteUsecase = new DeleteRoleUsecase(roleRepo);
 
 /**
  * @openapi
@@ -592,6 +594,23 @@ router.get(
         data,
         message: "permission returned",
         statusCode: 200,
+      });
+    } catch (error) {
+      next(error);
+    }
+  },
+);
+router.delete(
+  "/:roleId",
+  async (req: Request, res: Response, next: NextFunction) => {
+    try {
+      const { roleId } = req.params as { roleId: string };
+      const { tenantId } = req.auth as AuthContext;
+      const data = await deleteUsecase.execute(roleId, tenantId);
+      successHandler(res, {
+        data,
+        message: "role deleted",
+        statusCode: 201,
       });
     } catch (error) {
       next(error);

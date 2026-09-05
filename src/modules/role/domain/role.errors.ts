@@ -18,6 +18,14 @@ export class NoPermissionsProvidedError extends Error {
     this.name = "NoPermissionsProvidedError";
   }
 }
+export class ConflictException extends Error {
+  constructor(assignedUsers: number) {
+    super(
+      `Role has ${assignedUsers} assigned user(s). Reassign or remove them first.`,
+    );
+    this.name = "ConflictException";
+  }
+}
 
 export class PermissionAlreadyAssignedError extends Error {
   constructor() {

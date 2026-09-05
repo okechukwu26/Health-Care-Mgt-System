@@ -4,7 +4,7 @@ export class DuplicateMembershipError extends DomainError {
   readonly statusCode = 409;
   readonly code = "DUPLICATE_MEMBERSHIP";
   constructor() {
-    super("This user already has a membership at this tenant");
+    super("This email or user already has a membership at this tenant");
   }
 }
 

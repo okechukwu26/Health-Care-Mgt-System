@@ -52,6 +52,13 @@ export class InviteRevokedError extends DomainError {
     super("This invite has been revoked");
   }
 }
+export class InviteRejectedError extends DomainError {
+  readonly statusCode = 410;
+  readonly code = "INVITE_REJECTED";
+  constructor() {
+    super("This invite has been rejected");
+  }
+}
 
 export class DuplicatePendingInviteError extends DomainError {
   readonly statusCode = 409;

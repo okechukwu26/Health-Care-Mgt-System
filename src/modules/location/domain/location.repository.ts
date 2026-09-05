@@ -74,4 +74,5 @@ export interface LocationRepository {
     id: string,
     tenantId: string,
   ): Promise<LocationImageProps | null>;
+  findLocations(tenantId: string): Promise<LocationProps[] | []>;
 }

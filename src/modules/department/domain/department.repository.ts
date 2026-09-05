@@ -27,4 +27,8 @@ export interface DepartmentRepository {
   ): Promise<departmentProps[] | []>;
   findByCode(code: string, tenantId: string): Promise<DepartmentEntity | null>;
   getDepartmentStats(id: string): Promise<{ active: number; inActive: number }>;
+  findDepartmentByLocationId: (
+    locationId: string,
+    tenantId: string,
+  ) => Promise<departmentProps[] | []>;
 }

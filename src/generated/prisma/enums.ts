@@ -31,7 +31,8 @@ export const InviteStatus = {
   PENDING: 'PENDING',
   ACCEPTED: 'ACCEPTED',
   EXPIRED: 'EXPIRED',
-  REVOKED: 'REVOKED'
+  REVOKED: 'REVOKED',
+  REJECTED: 'REJECTED'
 } as const
 
 export type InviteStatus = (typeof InviteStatus)[keyof typeof InviteStatus]

@@ -511,5 +511,25 @@ router.get(
     }
   },
 );
+router.get(
+  "/:locationId/all",
+  async (req: Request, res: Response, next: NextFunction) => {
+    try {
+      const { locationId } = req.params as { locationId: string };
+      const { tenantId } = req.auth as AuthContext;
+      const data = await getDepartmentUsecase.getDepartmentByLocationId(
+        locationId,
+        tenantId,
+      );
+      successHandler(res, {
+        data,
+        message: "okay",
+        statusCode: 200,
+      });
+    } catch (error) {
+      next(error);
+    }
+  },
+);
 
 export { router as DepartmentRouter };

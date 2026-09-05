@@ -84,6 +84,18 @@ export class PrismaLocationRepository implements LocationRepository {
 
     return data.map((item) => this.toDomain(item).toProps());
   }
+  async findLocations(tenantId: string): Promise<LocationProps[] | []> {
+    const data = await db().location.findMany({
+      where: {
+        tenantId,
+      },
+      select: {
+        id: true,
+        name: true,
+      },
+    });
+    return data.map((item) => this.toDomain(item).toProps());
+  }
   async findByCode(code: string, tenantId: string) {
     const row = await db().location.findFirst({
       where: {
@@ -131,7 +143,7 @@ export class PrismaLocationRepository implements LocationRepository {
         city: true,
         code: true,
         isOperational: true,
-        stateProvince: true,
+
         tenant: {
           select: {
             name: true,

@@ -3,6 +3,7 @@ enum InviteStatus {
   ACCEPTED
   EXPIRED
   REVOKED
+  REJECTED
 }
 
 model MembershipInvite {
@@ -39,7 +40,9 @@ model MembershipInvite {
   acceptedAt   DateTime?
   acceptedById String?
   acceptedBy   User?     @relation("InvitesAccepted", fields: [acceptedById], references: [id], onDelete: SetNull)
-
+  revokedById String?
+  revokedBy   User?     @relation("InvitesRevoked", fields: [revokedById], references: [id], onDelete: SetNull)
+  rejectedAt  DateTime?
   expiresAt DateTime
 
   createdAt DateTime  @default(now())

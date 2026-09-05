@@ -21,8 +21,11 @@ export interface RoleRepository {
   ): Promise<void>;
   findByCode(code: string, tenantId: string): Promise<Role | null>;
   findByName(name: string, tenantId: string): Promise<Role | null>;
+  findById(id: string, tenantId: string): Promise<Role | null>;
   assignPermissions(roleId: string, permissionIds: string[]): Promise<void>;
   removePermissions(roleId: string, permissionIds: string[]): Promise<void>;
   getAllPermission(search: string): Promise<any>;
   findPermissionByIds(ids: string[]): Promise<Permission[] | []>;
+  deleteRolePermission(id: string): Promise<void>;
+  deleteRole(id: string, tenantId: string): Promise<void>;
 }

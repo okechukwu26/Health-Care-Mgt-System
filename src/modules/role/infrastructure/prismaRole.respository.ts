@@ -153,6 +153,18 @@ export class PrismaRoleRepository implements RoleRepository {
     });
     return row ? this.toDomain(row) : null;
   }
+  async findById(id: string, tenantId: string): Promise<Role | null> {
+    const row = await db().role.findUnique({
+      where: {
+        id,
+        tenantId,
+      },
+      include: {
+        membershipRoles: true,
+      },
+    });
+    return row ? this.toDomain(row) : null;
+  }
 
   async update(
     id: string,
@@ -163,6 +175,21 @@ export class PrismaRoleRepository implements RoleRepository {
       data: {
         name: role.name,
         description: role.description,
+      },
+    });
+  }
+  async deleteRole(roleId: string, tenantId: string) {
+    await db().role.delete({
+      where: {
+        id: roleId,
+        tenantId,
+      },
+    });
+  }
+  async deleteRolePermission(roleId: string) {
+    await db().rolePermission.deleteMany({
+      where: {
+        roleId,
       },
     });
   }
@@ -205,6 +232,7 @@ export class PrismaRoleRepository implements RoleRepository {
       isSystem: row.isSystem,
       isEditable: row.isEditable,
       description: row.description,
+      membershipRole: row.membershipRole,
       rolePermission: row.rolePermissions?.length
         ? row.rolePermissions.map((rp: any) => ({
             roleId: rp.roleId,
