@@ -7,6 +7,7 @@ import { RegionSeeder } from "./location";
 
 async function main() {
   try {
+    console.log("Seed");
     await seedPlans();
     await createPermissions();
     await RegionSeeder();
@@ -17,25 +18,35 @@ async function main() {
 }
 
 const createPermissions = async () => {
-  await prisma.$transaction(
-    async (tx) => {
-      for (const perm of PERMISSIONS) {
-        await tx.permission.upsert({
-          where: { code: perm.code },
-          create: perm,
-          update: {
-            name: perm.name,
-            description: perm.description,
-            module: perm.module,
-            resource: perm.resource,
-            action: perm.action,
-            group: perm.group,
-          },
-        });
-      }
-    },
-    { timeout: 60000 },
-  );
+  const existing = await prisma.permission.findMany({
+    where: { code: { in: PERMISSIONS.map((p) => p.code) } },
+    select: { code: true },
+  });
+  const existingCodes = new Set(existing.map((e) => e.code));
+
+  const toCreate = PERMISSIONS.filter((p) => !existingCodes.has(p.code));
+  const toUpdate = PERMISSIONS.filter((p) => existingCodes.has(p.code));
+
+  if (toCreate.length) {
+    await prisma.permission.createMany({ data: toCreate });
+  }
+
+  // updateMany can't vary values per row, so updates still need a loop —
+  // but now it's plain sequential queries outside a transaction, not
+  // gated by a single shared 60s clock.
+  for (const perm of toUpdate) {
+    await prisma.permission.update({
+      where: { code: perm.code },
+      data: {
+        name: perm.name,
+        description: perm.description,
+        module: perm.module,
+        resource: perm.resource,
+        action: perm.action,
+        group: perm.group,
+      },
+    });
+  }
 };
 
 main()

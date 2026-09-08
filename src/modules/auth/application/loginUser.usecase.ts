@@ -99,7 +99,7 @@ export class LoginUserUseCase {
     });
 
     const SESSION_TTL_DAYS = 30;
-    const currentTokenHash = hashToken(token);
+    const currentTokenHash = hashToken(newRefreshToken);
 
     await this.session.createWithEviction({
       jti: newJti,

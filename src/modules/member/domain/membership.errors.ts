@@ -26,3 +26,10 @@ export class MembershipSuspendedError extends DomainError {
     super("Access to this tenant has been suspended");
   }
 }
+export class MembershipDeactivatedError extends DomainError {
+  readonly statusCode = 403;
+  readonly code = "MEMBERSHIP_DEACTIVATED";
+  constructor() {
+    super("Access to this tenant has been deactivated");
+  }
+}

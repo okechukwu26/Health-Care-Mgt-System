@@ -1,3 +1,4 @@
+import { randomUUID } from "crypto";
 import {
   DASHBOARD_OVERVIEW_TTL_SECONDS,
   dashboardOverviewCacheKey,
@@ -7,13 +8,10 @@ import {
   DashboardOverviewMetrics,
   IDashboardAnalyticsRepository,
 } from "./dashboard.repository";
+const LOCK_TTL_SECONDS = 10; // must exceed how long getOverview() realistically takes
+const LOCK_POLL_INTERVAL_MS = 100;
+const LOCK_POLL_MAX_ATTEMPTS = 30;
 
-/**
- * Decorator pattern: wraps the real (Prisma) repository with cache-aside
- * behavior. The use case depends only on IDashboardAnalyticsRepository and
- * has no idea caching is happening — swap this out in tests with the plain
- * PrismaDashboardAnalyticsRepository.
- */
 export class CachedDashboardAnalyticsRepository implements IDashboardAnalyticsRepository {
   constructor(
     private readonly inner: IDashboardAnalyticsRepository,
@@ -27,7 +25,39 @@ export class CachedDashboardAnalyticsRepository implements IDashboardAnalyticsRe
     if (cached) return cached;
 
     const fresh = await this.inner.getOverview(tenantId);
-    await this.cache.set(key, fresh, DASHBOARD_OVERVIEW_TTL_SECONDS);
-    return fresh;
+    return this.getOverviewWithLock(tenantId, key);
+  }
+  private async getOverviewWithLock(
+    tenantId: string,
+    key: string,
+  ): Promise<DashboardOverviewMetrics> {
+    const lockKey = `lock:${key}`;
+    const lockToken = randomUUID();
+    const gotLock = await this.cache.setNX(
+      lockKey,
+      lockToken,
+      LOCK_TTL_SECONDS,
+    );
+
+    if (gotLock) {
+      try {
+        const fresh = await this.inner.getOverview(tenantId);
+        await this.cache.set(key, fresh, DASHBOARD_OVERVIEW_TTL_SECONDS);
+        return fresh;
+      } finally {
+        await this.cache.delIfMatch(lockKey, lockToken);
+      }
+    }
+
+    for (let attempt = 0; attempt < LOCK_POLL_MAX_ATTEMPTS; attempt++) {
+      await this.sleep(LOCK_POLL_INTERVAL_MS);
+      const cached = await this.cache.get<DashboardOverviewMetrics>(key);
+      if (cached) return cached;
+    }
+
+    return this.inner.getOverview(tenantId);
+  }
+  sleep(ms: number): Promise<void> {
+    return new Promise((resolve) => setTimeout(resolve, ms));
   }
 }

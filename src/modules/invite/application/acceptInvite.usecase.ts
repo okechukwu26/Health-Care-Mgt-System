@@ -11,6 +11,9 @@ import { Membership } from "../../member/domain/membership.entity";
 import { MembershipRole } from "../../role/domain/membershipRole.entity";
 import { MembershipRoleRepository } from "../../role/domain/membershipRole.repository";
 import { BadRequestError } from "../../../errors";
+import { StaffProfileRepository } from "../../staffProfile/domain/staffProfile.repository";
+import { EmployeeNoService } from "../../staffProfile/domain/staffProfile.employeeNo.service";
+import { StaffProfile } from "../../staffProfile/domain/staffProfile.entity";
 
 export interface AcceptInviteInput {
   rawToken: string;
@@ -25,6 +28,8 @@ export class AcceptInviteUseCase {
     private memberships: MembershipRepository,
     private hasher: PasswordHasher,
     private membershipRole: MembershipRoleRepository,
+    private staffProfileRepo: StaffProfileRepository,
+    private readonly employeeNoService: EmployeeNoService,
   ) {}
 
   async execute(input: AcceptInviteInput): Promise<AcceptInviteResult> {
@@ -53,6 +58,19 @@ export class AcceptInviteUseCase {
         });
         await this.users.save(user);
       }
+      const existingMembership = await this.memberships.findByUserAndTenant(
+        user.id,
+        invite.tenantId,
+      );
+      if (existingMembership && existingMembership.status !== "DEACTIVATED") {
+        throw new BadRequestError(
+          "User already has an active membership at this tenant",
+        );
+      }
+      const previousMembershipId =
+        existingMembership?.status === "DEACTIVATED"
+          ? existingMembership.id
+          : undefined;
 
       const membership = Membership.create({
         userId: user.id,
@@ -62,6 +80,9 @@ export class AcceptInviteUseCase {
         ...(invite.primaryDepartmentId && {
           primaryDepartmentId: invite.primaryDepartmentId,
         }),
+
+        ...(previousMembershipId && { previousMembershipId }),
+
         ...(invite.primaryLocationId && {
           primaryLocationId: invite.primaryDepartmentId,
         }),
@@ -70,18 +91,33 @@ export class AcceptInviteUseCase {
 
       invite.accept(user.id, membership.id, new Date());
       await this.invites.save(invite);
-      const invitesRoles = invite?.roles?.[0]?.roleId!;
-
-      const roleExist = await this.membershipRole.findRoleById(invitesRoles);
-      if (!roleExist) {
-        throw new BadRequestError("role not found");
+      const inviteRoleIds = invite?.roles?.map((r) => r.roleId) ?? [];
+      if (inviteRoleIds.length === 0) {
+        throw new BadRequestError("invite has no roles attached");
       }
-      const membershipRole = MembershipRole.create({
+
+      for (const roleId of inviteRoleIds) {
+        const roleExist = await this.membershipRole.findRoleById(roleId);
+        if (!roleExist) {
+          throw new BadRequestError("role not found");
+        }
+      }
+      for (const roleId of inviteRoleIds) {
+        const membershipRole = MembershipRole.create({
+          membershipId: membership.id,
+          roleId,
+        });
+        await this.membershipRole.assign(membershipRole);
+      }
+
+      const employeeNo = await this.employeeNoService.generate(invite.tenantId);
+      const staffProfile = StaffProfile.create({
+        tenantId: invite.tenantId,
         membershipId: membership.id,
-        roleId: invitesRoles,
+        employeeNo,
       });
 
-      await this.membershipRole.assign(membershipRole);
+      await this.staffProfileRepo.save(staffProfile);
 
       return { user: user.toProps(), membership: membership.toProps() };
     });

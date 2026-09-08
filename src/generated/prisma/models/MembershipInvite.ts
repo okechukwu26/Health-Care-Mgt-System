@@ -34,6 +34,7 @@ export type MembershipInviteMinAggregateOutputType = {
   type: $Enums.MembershipType | null
   primaryLocationId: string | null
   primaryDepartmentId: string | null
+  previousMembershipId: string | null
   status: $Enums.InviteStatus | null
   tokenHash: string | null
   invitedById: string | null
@@ -57,6 +58,7 @@ export type MembershipInviteMaxAggregateOutputType = {
   type: $Enums.MembershipType | null
   primaryLocationId: string | null
   primaryDepartmentId: string | null
+  previousMembershipId: string | null
   status: $Enums.InviteStatus | null
   tokenHash: string | null
   invitedById: string | null
@@ -80,6 +82,7 @@ export type MembershipInviteCountAggregateOutputType = {
   type: number
   primaryLocationId: number
   primaryDepartmentId: number
+  previousMembershipId: number
   status: number
   tokenHash: number
   invitedById: number
@@ -105,6 +108,7 @@ export type MembershipInviteMinAggregateInputType = {
   type?: true
   primaryLocationId?: true
   primaryDepartmentId?: true
+  previousMembershipId?: true
   status?: true
   tokenHash?: true
   invitedById?: true
@@ -128,6 +132,7 @@ export type MembershipInviteMaxAggregateInputType = {
   type?: true
   primaryLocationId?: true
   primaryDepartmentId?: true
+  previousMembershipId?: true
   status?: true
   tokenHash?: true
   invitedById?: true
@@ -151,6 +156,7 @@ export type MembershipInviteCountAggregateInputType = {
   type?: true
   primaryLocationId?: true
   primaryDepartmentId?: true
+  previousMembershipId?: true
   status?: true
   tokenHash?: true
   invitedById?: true
@@ -247,6 +253,7 @@ export type MembershipInviteGroupByOutputType = {
   type: $Enums.MembershipType
   primaryLocationId: string | null
   primaryDepartmentId: string | null
+  previousMembershipId: string | null
   status: $Enums.InviteStatus
   tokenHash: string
   invitedById: string
@@ -291,6 +298,7 @@ export type MembershipInviteWhereInput = {
   type?: Prisma.EnumMembershipTypeFilter<"MembershipInvite"> | $Enums.MembershipType
   primaryLocationId?: Prisma.StringNullableFilter<"MembershipInvite"> | string | null
   primaryDepartmentId?: Prisma.StringNullableFilter<"MembershipInvite"> | string | null
+  previousMembershipId?: Prisma.StringNullableFilter<"MembershipInvite"> | string | null
   status?: Prisma.EnumInviteStatusFilter<"MembershipInvite"> | $Enums.InviteStatus
   tokenHash?: Prisma.StringFilter<"MembershipInvite"> | string
   invitedById?: Prisma.StringFilter<"MembershipInvite"> | string
@@ -306,6 +314,7 @@ export type MembershipInviteWhereInput = {
   membership?: Prisma.XOR<Prisma.MembershipNullableScalarRelationFilter, Prisma.MembershipWhereInput> | null
   primaryLocation?: Prisma.XOR<Prisma.LocationNullableScalarRelationFilter, Prisma.LocationWhereInput> | null
   primaryDepartment?: Prisma.XOR<Prisma.DepartmentNullableScalarRelationFilter, Prisma.DepartmentWhereInput> | null
+  previousMembership?: Prisma.XOR<Prisma.MembershipNullableScalarRelationFilter, Prisma.MembershipWhereInput> | null
   roles?: Prisma.MembershipInviteRoleListRelationFilter
   invitedBy?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
   acceptedBy?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
@@ -322,6 +331,7 @@ export type MembershipInviteOrderByWithRelationInput = {
   type?: Prisma.SortOrder
   primaryLocationId?: Prisma.SortOrderInput | Prisma.SortOrder
   primaryDepartmentId?: Prisma.SortOrderInput | Prisma.SortOrder
+  previousMembershipId?: Prisma.SortOrderInput | Prisma.SortOrder
   status?: Prisma.SortOrder
   tokenHash?: Prisma.SortOrder
   invitedById?: Prisma.SortOrder
@@ -337,6 +347,7 @@ export type MembershipInviteOrderByWithRelationInput = {
   membership?: Prisma.MembershipOrderByWithRelationInput
   primaryLocation?: Prisma.LocationOrderByWithRelationInput
   primaryDepartment?: Prisma.DepartmentOrderByWithRelationInput
+  previousMembership?: Prisma.MembershipOrderByWithRelationInput
   roles?: Prisma.MembershipInviteRoleOrderByRelationAggregateInput
   invitedBy?: Prisma.UserOrderByWithRelationInput
   acceptedBy?: Prisma.UserOrderByWithRelationInput
@@ -347,8 +358,8 @@ export type MembershipInviteOrderByWithRelationInput = {
 export type MembershipInviteWhereUniqueInput = Prisma.AtLeast<{
   id?: string
   membershipId?: string
+  previousMembershipId?: string
   tokenHash?: string
-  tenantId_email_status?: Prisma.MembershipInviteTenantIdEmailStatusCompoundUniqueInput
   AND?: Prisma.MembershipInviteWhereInput | Prisma.MembershipInviteWhereInput[]
   OR?: Prisma.MembershipInviteWhereInput[]
   NOT?: Prisma.MembershipInviteWhereInput | Prisma.MembershipInviteWhereInput[]
@@ -373,11 +384,12 @@ export type MembershipInviteWhereUniqueInput = Prisma.AtLeast<{
   membership?: Prisma.XOR<Prisma.MembershipNullableScalarRelationFilter, Prisma.MembershipWhereInput> | null
   primaryLocation?: Prisma.XOR<Prisma.LocationNullableScalarRelationFilter, Prisma.LocationWhereInput> | null
   primaryDepartment?: Prisma.XOR<Prisma.DepartmentNullableScalarRelationFilter, Prisma.DepartmentWhereInput> | null
+  previousMembership?: Prisma.XOR<Prisma.MembershipNullableScalarRelationFilter, Prisma.MembershipWhereInput> | null
   roles?: Prisma.MembershipInviteRoleListRelationFilter
   invitedBy?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
   acceptedBy?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
   revokedBy?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
-}, "id" | "membershipId" | "tokenHash" | "tenantId_email_status">
+}, "id" | "membershipId" | "previousMembershipId" | "tokenHash">
 
 export type MembershipInviteOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
@@ -389,6 +401,7 @@ export type MembershipInviteOrderByWithAggregationInput = {
   type?: Prisma.SortOrder
   primaryLocationId?: Prisma.SortOrderInput | Prisma.SortOrder
   primaryDepartmentId?: Prisma.SortOrderInput | Prisma.SortOrder
+  previousMembershipId?: Prisma.SortOrderInput | Prisma.SortOrder
   status?: Prisma.SortOrder
   tokenHash?: Prisma.SortOrder
   invitedById?: Prisma.SortOrder
@@ -418,6 +431,7 @@ export type MembershipInviteScalarWhereWithAggregatesInput = {
   type?: Prisma.EnumMembershipTypeWithAggregatesFilter<"MembershipInvite"> | $Enums.MembershipType
   primaryLocationId?: Prisma.StringNullableWithAggregatesFilter<"MembershipInvite"> | string | null
   primaryDepartmentId?: Prisma.StringNullableWithAggregatesFilter<"MembershipInvite"> | string | null
+  previousMembershipId?: Prisma.StringNullableWithAggregatesFilter<"MembershipInvite"> | string | null
   status?: Prisma.EnumInviteStatusWithAggregatesFilter<"MembershipInvite"> | $Enums.InviteStatus
   tokenHash?: Prisma.StringWithAggregatesFilter<"MembershipInvite"> | string
   invitedById?: Prisma.StringWithAggregatesFilter<"MembershipInvite"> | string
@@ -449,6 +463,7 @@ export type MembershipInviteCreateInput = {
   membership?: Prisma.MembershipCreateNestedOneWithoutInviteInput
   primaryLocation?: Prisma.LocationCreateNestedOneWithoutPrimaryInvitesInput
   primaryDepartment?: Prisma.DepartmentCreateNestedOneWithoutPrimaryInvitesInput
+  previousMembership?: Prisma.MembershipCreateNestedOneWithoutRehireInviteInput
   roles?: Prisma.MembershipInviteRoleCreateNestedManyWithoutMembershipInviteInput
   invitedBy: Prisma.UserCreateNestedOneWithoutInvitesSentInput
   acceptedBy?: Prisma.UserCreateNestedOneWithoutInvitesAcceptedInput
@@ -465,6 +480,7 @@ export type MembershipInviteUncheckedCreateInput = {
   type: $Enums.MembershipType
   primaryLocationId?: string | null
   primaryDepartmentId?: string | null
+  previousMembershipId?: string | null
   status?: $Enums.InviteStatus
   tokenHash: string
   invitedById: string
@@ -497,6 +513,7 @@ export type MembershipInviteUpdateInput = {
   membership?: Prisma.MembershipUpdateOneWithoutInviteNestedInput
   primaryLocation?: Prisma.LocationUpdateOneWithoutPrimaryInvitesNestedInput
   primaryDepartment?: Prisma.DepartmentUpdateOneWithoutPrimaryInvitesNestedInput
+  previousMembership?: Prisma.MembershipUpdateOneWithoutRehireInviteNestedInput
   roles?: Prisma.MembershipInviteRoleUpdateManyWithoutMembershipInviteNestedInput
   invitedBy?: Prisma.UserUpdateOneRequiredWithoutInvitesSentNestedInput
   acceptedBy?: Prisma.UserUpdateOneWithoutInvitesAcceptedNestedInput
@@ -513,6 +530,7 @@ export type MembershipInviteUncheckedUpdateInput = {
   type?: Prisma.EnumMembershipTypeFieldUpdateOperationsInput | $Enums.MembershipType
   primaryLocationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   primaryDepartmentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  previousMembershipId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumInviteStatusFieldUpdateOperationsInput | $Enums.InviteStatus
   tokenHash?: Prisma.StringFieldUpdateOperationsInput | string
   invitedById?: Prisma.StringFieldUpdateOperationsInput | string
@@ -537,6 +555,7 @@ export type MembershipInviteCreateManyInput = {
   type: $Enums.MembershipType
   primaryLocationId?: string | null
   primaryDepartmentId?: string | null
+  previousMembershipId?: string | null
   status?: $Enums.InviteStatus
   tokenHash: string
   invitedById: string
@@ -576,6 +595,7 @@ export type MembershipInviteUncheckedUpdateManyInput = {
   type?: Prisma.EnumMembershipTypeFieldUpdateOperationsInput | $Enums.MembershipType
   primaryLocationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   primaryDepartmentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  previousMembershipId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumInviteStatusFieldUpdateOperationsInput | $Enums.InviteStatus
   tokenHash?: Prisma.StringFieldUpdateOperationsInput | string
   invitedById?: Prisma.StringFieldUpdateOperationsInput | string
@@ -600,12 +620,6 @@ export type MembershipInviteOrderByRelevanceInput = {
   search: string
 }
 
-export type MembershipInviteTenantIdEmailStatusCompoundUniqueInput = {
-  tenantId: string
-  email: string
-  status: $Enums.InviteStatus
-}
-
 export type MembershipInviteCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
   tenantId?: Prisma.SortOrder
@@ -616,6 +630,7 @@ export type MembershipInviteCountOrderByAggregateInput = {
   type?: Prisma.SortOrder
   primaryLocationId?: Prisma.SortOrder
   primaryDepartmentId?: Prisma.SortOrder
+  previousMembershipId?: Prisma.SortOrder
   status?: Prisma.SortOrder
   tokenHash?: Prisma.SortOrder
   invitedById?: Prisma.SortOrder
@@ -639,6 +654,7 @@ export type MembershipInviteMaxOrderByAggregateInput = {
   type?: Prisma.SortOrder
   primaryLocationId?: Prisma.SortOrder
   primaryDepartmentId?: Prisma.SortOrder
+  previousMembershipId?: Prisma.SortOrder
   status?: Prisma.SortOrder
   tokenHash?: Prisma.SortOrder
   invitedById?: Prisma.SortOrder
@@ -662,6 +678,7 @@ export type MembershipInviteMinOrderByAggregateInput = {
   type?: Prisma.SortOrder
   primaryLocationId?: Prisma.SortOrder
   primaryDepartmentId?: Prisma.SortOrder
+  previousMembershipId?: Prisma.SortOrder
   status?: Prisma.SortOrder
   tokenHash?: Prisma.SortOrder
   invitedById?: Prisma.SortOrder
@@ -690,9 +707,21 @@ export type MembershipInviteOrderByRelationAggregateInput = {
   _count?: Prisma.SortOrder
 }
 
+export type MembershipInviteCreateNestedOneWithoutPreviousMembershipInput = {
+  create?: Prisma.XOR<Prisma.MembershipInviteCreateWithoutPreviousMembershipInput, Prisma.MembershipInviteUncheckedCreateWithoutPreviousMembershipInput>
+  connectOrCreate?: Prisma.MembershipInviteCreateOrConnectWithoutPreviousMembershipInput
+  connect?: Prisma.MembershipInviteWhereUniqueInput
+}
+
 export type MembershipInviteCreateNestedOneWithoutMembershipInput = {
   create?: Prisma.XOR<Prisma.MembershipInviteCreateWithoutMembershipInput, Prisma.MembershipInviteUncheckedCreateWithoutMembershipInput>
   connectOrCreate?: Prisma.MembershipInviteCreateOrConnectWithoutMembershipInput
+  connect?: Prisma.MembershipInviteWhereUniqueInput
+}
+
+export type MembershipInviteUncheckedCreateNestedOneWithoutPreviousMembershipInput = {
+  create?: Prisma.XOR<Prisma.MembershipInviteCreateWithoutPreviousMembershipInput, Prisma.MembershipInviteUncheckedCreateWithoutPreviousMembershipInput>
+  connectOrCreate?: Prisma.MembershipInviteCreateOrConnectWithoutPreviousMembershipInput
   connect?: Prisma.MembershipInviteWhereUniqueInput
 }
 
@@ -700,6 +729,16 @@ export type MembershipInviteUncheckedCreateNestedOneWithoutMembershipInput = {
   create?: Prisma.XOR<Prisma.MembershipInviteCreateWithoutMembershipInput, Prisma.MembershipInviteUncheckedCreateWithoutMembershipInput>
   connectOrCreate?: Prisma.MembershipInviteCreateOrConnectWithoutMembershipInput
   connect?: Prisma.MembershipInviteWhereUniqueInput
+}
+
+export type MembershipInviteUpdateOneWithoutPreviousMembershipNestedInput = {
+  create?: Prisma.XOR<Prisma.MembershipInviteCreateWithoutPreviousMembershipInput, Prisma.MembershipInviteUncheckedCreateWithoutPreviousMembershipInput>
+  connectOrCreate?: Prisma.MembershipInviteCreateOrConnectWithoutPreviousMembershipInput
+  upsert?: Prisma.MembershipInviteUpsertWithoutPreviousMembershipInput
+  disconnect?: Prisma.MembershipInviteWhereInput | boolean
+  delete?: Prisma.MembershipInviteWhereInput | boolean
+  connect?: Prisma.MembershipInviteWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.MembershipInviteUpdateToOneWithWhereWithoutPreviousMembershipInput, Prisma.MembershipInviteUpdateWithoutPreviousMembershipInput>, Prisma.MembershipInviteUncheckedUpdateWithoutPreviousMembershipInput>
 }
 
 export type MembershipInviteUpdateOneWithoutMembershipNestedInput = {
@@ -710,6 +749,16 @@ export type MembershipInviteUpdateOneWithoutMembershipNestedInput = {
   delete?: Prisma.MembershipInviteWhereInput | boolean
   connect?: Prisma.MembershipInviteWhereUniqueInput
   update?: Prisma.XOR<Prisma.XOR<Prisma.MembershipInviteUpdateToOneWithWhereWithoutMembershipInput, Prisma.MembershipInviteUpdateWithoutMembershipInput>, Prisma.MembershipInviteUncheckedUpdateWithoutMembershipInput>
+}
+
+export type MembershipInviteUncheckedUpdateOneWithoutPreviousMembershipNestedInput = {
+  create?: Prisma.XOR<Prisma.MembershipInviteCreateWithoutPreviousMembershipInput, Prisma.MembershipInviteUncheckedCreateWithoutPreviousMembershipInput>
+  connectOrCreate?: Prisma.MembershipInviteCreateOrConnectWithoutPreviousMembershipInput
+  upsert?: Prisma.MembershipInviteUpsertWithoutPreviousMembershipInput
+  disconnect?: Prisma.MembershipInviteWhereInput | boolean
+  delete?: Prisma.MembershipInviteWhereInput | boolean
+  connect?: Prisma.MembershipInviteWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.MembershipInviteUpdateToOneWithWhereWithoutPreviousMembershipInput, Prisma.MembershipInviteUpdateWithoutPreviousMembershipInput>, Prisma.MembershipInviteUncheckedUpdateWithoutPreviousMembershipInput>
 }
 
 export type MembershipInviteUncheckedUpdateOneWithoutMembershipNestedInput = {
@@ -992,7 +1041,7 @@ export type MembershipInviteUncheckedUpdateManyWithoutTenantNestedInput = {
   deleteMany?: Prisma.MembershipInviteScalarWhereInput | Prisma.MembershipInviteScalarWhereInput[]
 }
 
-export type MembershipInviteCreateWithoutMembershipInput = {
+export type MembershipInviteCreateWithoutPreviousMembershipInput = {
   id?: string
   email: string
   firstName: string
@@ -1007,6 +1056,7 @@ export type MembershipInviteCreateWithoutMembershipInput = {
   updatedAt?: Date | string
   deletedAt?: Date | string | null
   tenant: Prisma.TenantCreateNestedOneWithoutMembershipInvitesInput
+  membership?: Prisma.MembershipCreateNestedOneWithoutInviteInput
   primaryLocation?: Prisma.LocationCreateNestedOneWithoutPrimaryInvitesInput
   primaryDepartment?: Prisma.DepartmentCreateNestedOneWithoutPrimaryInvitesInput
   roles?: Prisma.MembershipInviteRoleCreateNestedManyWithoutMembershipInviteInput
@@ -1015,10 +1065,11 @@ export type MembershipInviteCreateWithoutMembershipInput = {
   revokedBy?: Prisma.UserCreateNestedOneWithoutInviteRevokedInput
 }
 
-export type MembershipInviteUncheckedCreateWithoutMembershipInput = {
+export type MembershipInviteUncheckedCreateWithoutPreviousMembershipInput = {
   id?: string
   tenantId: string
   email: string
+  membershipId?: string | null
   firstName: string
   lastName: string
   type: $Enums.MembershipType
@@ -1038,9 +1089,121 @@ export type MembershipInviteUncheckedCreateWithoutMembershipInput = {
   roles?: Prisma.MembershipInviteRoleUncheckedCreateNestedManyWithoutMembershipInviteInput
 }
 
+export type MembershipInviteCreateOrConnectWithoutPreviousMembershipInput = {
+  where: Prisma.MembershipInviteWhereUniqueInput
+  create: Prisma.XOR<Prisma.MembershipInviteCreateWithoutPreviousMembershipInput, Prisma.MembershipInviteUncheckedCreateWithoutPreviousMembershipInput>
+}
+
+export type MembershipInviteCreateWithoutMembershipInput = {
+  id?: string
+  email: string
+  firstName: string
+  lastName: string
+  type: $Enums.MembershipType
+  status?: $Enums.InviteStatus
+  tokenHash: string
+  acceptedAt?: Date | string | null
+  rejectedAt?: Date | string | null
+  expiresAt: Date | string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  deletedAt?: Date | string | null
+  tenant: Prisma.TenantCreateNestedOneWithoutMembershipInvitesInput
+  primaryLocation?: Prisma.LocationCreateNestedOneWithoutPrimaryInvitesInput
+  primaryDepartment?: Prisma.DepartmentCreateNestedOneWithoutPrimaryInvitesInput
+  previousMembership?: Prisma.MembershipCreateNestedOneWithoutRehireInviteInput
+  roles?: Prisma.MembershipInviteRoleCreateNestedManyWithoutMembershipInviteInput
+  invitedBy: Prisma.UserCreateNestedOneWithoutInvitesSentInput
+  acceptedBy?: Prisma.UserCreateNestedOneWithoutInvitesAcceptedInput
+  revokedBy?: Prisma.UserCreateNestedOneWithoutInviteRevokedInput
+}
+
+export type MembershipInviteUncheckedCreateWithoutMembershipInput = {
+  id?: string
+  tenantId: string
+  email: string
+  firstName: string
+  lastName: string
+  type: $Enums.MembershipType
+  primaryLocationId?: string | null
+  primaryDepartmentId?: string | null
+  previousMembershipId?: string | null
+  status?: $Enums.InviteStatus
+  tokenHash: string
+  invitedById: string
+  acceptedAt?: Date | string | null
+  acceptedById?: string | null
+  revokedById?: string | null
+  rejectedAt?: Date | string | null
+  expiresAt: Date | string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  deletedAt?: Date | string | null
+  roles?: Prisma.MembershipInviteRoleUncheckedCreateNestedManyWithoutMembershipInviteInput
+}
+
 export type MembershipInviteCreateOrConnectWithoutMembershipInput = {
   where: Prisma.MembershipInviteWhereUniqueInput
   create: Prisma.XOR<Prisma.MembershipInviteCreateWithoutMembershipInput, Prisma.MembershipInviteUncheckedCreateWithoutMembershipInput>
+}
+
+export type MembershipInviteUpsertWithoutPreviousMembershipInput = {
+  update: Prisma.XOR<Prisma.MembershipInviteUpdateWithoutPreviousMembershipInput, Prisma.MembershipInviteUncheckedUpdateWithoutPreviousMembershipInput>
+  create: Prisma.XOR<Prisma.MembershipInviteCreateWithoutPreviousMembershipInput, Prisma.MembershipInviteUncheckedCreateWithoutPreviousMembershipInput>
+  where?: Prisma.MembershipInviteWhereInput
+}
+
+export type MembershipInviteUpdateToOneWithWhereWithoutPreviousMembershipInput = {
+  where?: Prisma.MembershipInviteWhereInput
+  data: Prisma.XOR<Prisma.MembershipInviteUpdateWithoutPreviousMembershipInput, Prisma.MembershipInviteUncheckedUpdateWithoutPreviousMembershipInput>
+}
+
+export type MembershipInviteUpdateWithoutPreviousMembershipInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  firstName?: Prisma.StringFieldUpdateOperationsInput | string
+  lastName?: Prisma.StringFieldUpdateOperationsInput | string
+  type?: Prisma.EnumMembershipTypeFieldUpdateOperationsInput | $Enums.MembershipType
+  status?: Prisma.EnumInviteStatusFieldUpdateOperationsInput | $Enums.InviteStatus
+  tokenHash?: Prisma.StringFieldUpdateOperationsInput | string
+  acceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  rejectedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  expiresAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  tenant?: Prisma.TenantUpdateOneRequiredWithoutMembershipInvitesNestedInput
+  membership?: Prisma.MembershipUpdateOneWithoutInviteNestedInput
+  primaryLocation?: Prisma.LocationUpdateOneWithoutPrimaryInvitesNestedInput
+  primaryDepartment?: Prisma.DepartmentUpdateOneWithoutPrimaryInvitesNestedInput
+  roles?: Prisma.MembershipInviteRoleUpdateManyWithoutMembershipInviteNestedInput
+  invitedBy?: Prisma.UserUpdateOneRequiredWithoutInvitesSentNestedInput
+  acceptedBy?: Prisma.UserUpdateOneWithoutInvitesAcceptedNestedInput
+  revokedBy?: Prisma.UserUpdateOneWithoutInviteRevokedNestedInput
+}
+
+export type MembershipInviteUncheckedUpdateWithoutPreviousMembershipInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  tenantId?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  membershipId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  firstName?: Prisma.StringFieldUpdateOperationsInput | string
+  lastName?: Prisma.StringFieldUpdateOperationsInput | string
+  type?: Prisma.EnumMembershipTypeFieldUpdateOperationsInput | $Enums.MembershipType
+  primaryLocationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  primaryDepartmentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumInviteStatusFieldUpdateOperationsInput | $Enums.InviteStatus
+  tokenHash?: Prisma.StringFieldUpdateOperationsInput | string
+  invitedById?: Prisma.StringFieldUpdateOperationsInput | string
+  acceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  acceptedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  revokedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  rejectedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  expiresAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  roles?: Prisma.MembershipInviteRoleUncheckedUpdateManyWithoutMembershipInviteNestedInput
 }
 
 export type MembershipInviteUpsertWithoutMembershipInput = {
@@ -1071,6 +1234,7 @@ export type MembershipInviteUpdateWithoutMembershipInput = {
   tenant?: Prisma.TenantUpdateOneRequiredWithoutMembershipInvitesNestedInput
   primaryLocation?: Prisma.LocationUpdateOneWithoutPrimaryInvitesNestedInput
   primaryDepartment?: Prisma.DepartmentUpdateOneWithoutPrimaryInvitesNestedInput
+  previousMembership?: Prisma.MembershipUpdateOneWithoutRehireInviteNestedInput
   roles?: Prisma.MembershipInviteRoleUpdateManyWithoutMembershipInviteNestedInput
   invitedBy?: Prisma.UserUpdateOneRequiredWithoutInvitesSentNestedInput
   acceptedBy?: Prisma.UserUpdateOneWithoutInvitesAcceptedNestedInput
@@ -1086,6 +1250,7 @@ export type MembershipInviteUncheckedUpdateWithoutMembershipInput = {
   type?: Prisma.EnumMembershipTypeFieldUpdateOperationsInput | $Enums.MembershipType
   primaryLocationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   primaryDepartmentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  previousMembershipId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumInviteStatusFieldUpdateOperationsInput | $Enums.InviteStatus
   tokenHash?: Prisma.StringFieldUpdateOperationsInput | string
   invitedById?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1118,6 +1283,7 @@ export type MembershipInviteCreateWithoutRolesInput = {
   membership?: Prisma.MembershipCreateNestedOneWithoutInviteInput
   primaryLocation?: Prisma.LocationCreateNestedOneWithoutPrimaryInvitesInput
   primaryDepartment?: Prisma.DepartmentCreateNestedOneWithoutPrimaryInvitesInput
+  previousMembership?: Prisma.MembershipCreateNestedOneWithoutRehireInviteInput
   invitedBy: Prisma.UserCreateNestedOneWithoutInvitesSentInput
   acceptedBy?: Prisma.UserCreateNestedOneWithoutInvitesAcceptedInput
   revokedBy?: Prisma.UserCreateNestedOneWithoutInviteRevokedInput
@@ -1133,6 +1299,7 @@ export type MembershipInviteUncheckedCreateWithoutRolesInput = {
   type: $Enums.MembershipType
   primaryLocationId?: string | null
   primaryDepartmentId?: string | null
+  previousMembershipId?: string | null
   status?: $Enums.InviteStatus
   tokenHash: string
   invitedById: string
@@ -1180,6 +1347,7 @@ export type MembershipInviteUpdateWithoutRolesInput = {
   membership?: Prisma.MembershipUpdateOneWithoutInviteNestedInput
   primaryLocation?: Prisma.LocationUpdateOneWithoutPrimaryInvitesNestedInput
   primaryDepartment?: Prisma.DepartmentUpdateOneWithoutPrimaryInvitesNestedInput
+  previousMembership?: Prisma.MembershipUpdateOneWithoutRehireInviteNestedInput
   invitedBy?: Prisma.UserUpdateOneRequiredWithoutInvitesSentNestedInput
   acceptedBy?: Prisma.UserUpdateOneWithoutInvitesAcceptedNestedInput
   revokedBy?: Prisma.UserUpdateOneWithoutInviteRevokedNestedInput
@@ -1195,6 +1363,7 @@ export type MembershipInviteUncheckedUpdateWithoutRolesInput = {
   type?: Prisma.EnumMembershipTypeFieldUpdateOperationsInput | $Enums.MembershipType
   primaryLocationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   primaryDepartmentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  previousMembershipId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumInviteStatusFieldUpdateOperationsInput | $Enums.InviteStatus
   tokenHash?: Prisma.StringFieldUpdateOperationsInput | string
   invitedById?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1226,6 +1395,7 @@ export type MembershipInviteCreateWithoutInvitedByInput = {
   membership?: Prisma.MembershipCreateNestedOneWithoutInviteInput
   primaryLocation?: Prisma.LocationCreateNestedOneWithoutPrimaryInvitesInput
   primaryDepartment?: Prisma.DepartmentCreateNestedOneWithoutPrimaryInvitesInput
+  previousMembership?: Prisma.MembershipCreateNestedOneWithoutRehireInviteInput
   roles?: Prisma.MembershipInviteRoleCreateNestedManyWithoutMembershipInviteInput
   acceptedBy?: Prisma.UserCreateNestedOneWithoutInvitesAcceptedInput
   revokedBy?: Prisma.UserCreateNestedOneWithoutInviteRevokedInput
@@ -1241,6 +1411,7 @@ export type MembershipInviteUncheckedCreateWithoutInvitedByInput = {
   type: $Enums.MembershipType
   primaryLocationId?: string | null
   primaryDepartmentId?: string | null
+  previousMembershipId?: string | null
   status?: $Enums.InviteStatus
   tokenHash: string
   acceptedAt?: Date | string | null
@@ -1282,6 +1453,7 @@ export type MembershipInviteCreateWithoutAcceptedByInput = {
   membership?: Prisma.MembershipCreateNestedOneWithoutInviteInput
   primaryLocation?: Prisma.LocationCreateNestedOneWithoutPrimaryInvitesInput
   primaryDepartment?: Prisma.DepartmentCreateNestedOneWithoutPrimaryInvitesInput
+  previousMembership?: Prisma.MembershipCreateNestedOneWithoutRehireInviteInput
   roles?: Prisma.MembershipInviteRoleCreateNestedManyWithoutMembershipInviteInput
   invitedBy: Prisma.UserCreateNestedOneWithoutInvitesSentInput
   revokedBy?: Prisma.UserCreateNestedOneWithoutInviteRevokedInput
@@ -1297,6 +1469,7 @@ export type MembershipInviteUncheckedCreateWithoutAcceptedByInput = {
   type: $Enums.MembershipType
   primaryLocationId?: string | null
   primaryDepartmentId?: string | null
+  previousMembershipId?: string | null
   status?: $Enums.InviteStatus
   tokenHash: string
   invitedById: string
@@ -1338,6 +1511,7 @@ export type MembershipInviteCreateWithoutRevokedByInput = {
   membership?: Prisma.MembershipCreateNestedOneWithoutInviteInput
   primaryLocation?: Prisma.LocationCreateNestedOneWithoutPrimaryInvitesInput
   primaryDepartment?: Prisma.DepartmentCreateNestedOneWithoutPrimaryInvitesInput
+  previousMembership?: Prisma.MembershipCreateNestedOneWithoutRehireInviteInput
   roles?: Prisma.MembershipInviteRoleCreateNestedManyWithoutMembershipInviteInput
   invitedBy: Prisma.UserCreateNestedOneWithoutInvitesSentInput
   acceptedBy?: Prisma.UserCreateNestedOneWithoutInvitesAcceptedInput
@@ -1353,6 +1527,7 @@ export type MembershipInviteUncheckedCreateWithoutRevokedByInput = {
   type: $Enums.MembershipType
   primaryLocationId?: string | null
   primaryDepartmentId?: string | null
+  previousMembershipId?: string | null
   status?: $Enums.InviteStatus
   tokenHash: string
   invitedById: string
@@ -1405,6 +1580,7 @@ export type MembershipInviteScalarWhereInput = {
   type?: Prisma.EnumMembershipTypeFilter<"MembershipInvite"> | $Enums.MembershipType
   primaryLocationId?: Prisma.StringNullableFilter<"MembershipInvite"> | string | null
   primaryDepartmentId?: Prisma.StringNullableFilter<"MembershipInvite"> | string | null
+  previousMembershipId?: Prisma.StringNullableFilter<"MembershipInvite"> | string | null
   status?: Prisma.EnumInviteStatusFilter<"MembershipInvite"> | $Enums.InviteStatus
   tokenHash?: Prisma.StringFilter<"MembershipInvite"> | string
   invitedById?: Prisma.StringFilter<"MembershipInvite"> | string
@@ -1467,6 +1643,7 @@ export type MembershipInviteCreateWithoutPrimaryDepartmentInput = {
   tenant: Prisma.TenantCreateNestedOneWithoutMembershipInvitesInput
   membership?: Prisma.MembershipCreateNestedOneWithoutInviteInput
   primaryLocation?: Prisma.LocationCreateNestedOneWithoutPrimaryInvitesInput
+  previousMembership?: Prisma.MembershipCreateNestedOneWithoutRehireInviteInput
   roles?: Prisma.MembershipInviteRoleCreateNestedManyWithoutMembershipInviteInput
   invitedBy: Prisma.UserCreateNestedOneWithoutInvitesSentInput
   acceptedBy?: Prisma.UserCreateNestedOneWithoutInvitesAcceptedInput
@@ -1482,6 +1659,7 @@ export type MembershipInviteUncheckedCreateWithoutPrimaryDepartmentInput = {
   lastName: string
   type: $Enums.MembershipType
   primaryLocationId?: string | null
+  previousMembershipId?: string | null
   status?: $Enums.InviteStatus
   tokenHash: string
   invitedById: string
@@ -1539,6 +1717,7 @@ export type MembershipInviteCreateWithoutPrimaryLocationInput = {
   tenant: Prisma.TenantCreateNestedOneWithoutMembershipInvitesInput
   membership?: Prisma.MembershipCreateNestedOneWithoutInviteInput
   primaryDepartment?: Prisma.DepartmentCreateNestedOneWithoutPrimaryInvitesInput
+  previousMembership?: Prisma.MembershipCreateNestedOneWithoutRehireInviteInput
   roles?: Prisma.MembershipInviteRoleCreateNestedManyWithoutMembershipInviteInput
   invitedBy: Prisma.UserCreateNestedOneWithoutInvitesSentInput
   acceptedBy?: Prisma.UserCreateNestedOneWithoutInvitesAcceptedInput
@@ -1554,6 +1733,7 @@ export type MembershipInviteUncheckedCreateWithoutPrimaryLocationInput = {
   lastName: string
   type: $Enums.MembershipType
   primaryDepartmentId?: string | null
+  previousMembershipId?: string | null
   status?: $Enums.InviteStatus
   tokenHash: string
   invitedById: string
@@ -1611,6 +1791,7 @@ export type MembershipInviteCreateWithoutTenantInput = {
   membership?: Prisma.MembershipCreateNestedOneWithoutInviteInput
   primaryLocation?: Prisma.LocationCreateNestedOneWithoutPrimaryInvitesInput
   primaryDepartment?: Prisma.DepartmentCreateNestedOneWithoutPrimaryInvitesInput
+  previousMembership?: Prisma.MembershipCreateNestedOneWithoutRehireInviteInput
   roles?: Prisma.MembershipInviteRoleCreateNestedManyWithoutMembershipInviteInput
   invitedBy: Prisma.UserCreateNestedOneWithoutInvitesSentInput
   acceptedBy?: Prisma.UserCreateNestedOneWithoutInvitesAcceptedInput
@@ -1626,6 +1807,7 @@ export type MembershipInviteUncheckedCreateWithoutTenantInput = {
   type: $Enums.MembershipType
   primaryLocationId?: string | null
   primaryDepartmentId?: string | null
+  previousMembershipId?: string | null
   status?: $Enums.InviteStatus
   tokenHash: string
   invitedById: string
@@ -1676,6 +1858,7 @@ export type MembershipInviteCreateManyInvitedByInput = {
   type: $Enums.MembershipType
   primaryLocationId?: string | null
   primaryDepartmentId?: string | null
+  previousMembershipId?: string | null
   status?: $Enums.InviteStatus
   tokenHash: string
   acceptedAt?: Date | string | null
@@ -1698,6 +1881,7 @@ export type MembershipInviteCreateManyAcceptedByInput = {
   type: $Enums.MembershipType
   primaryLocationId?: string | null
   primaryDepartmentId?: string | null
+  previousMembershipId?: string | null
   status?: $Enums.InviteStatus
   tokenHash: string
   invitedById: string
@@ -1720,6 +1904,7 @@ export type MembershipInviteCreateManyRevokedByInput = {
   type: $Enums.MembershipType
   primaryLocationId?: string | null
   primaryDepartmentId?: string | null
+  previousMembershipId?: string | null
   status?: $Enums.InviteStatus
   tokenHash: string
   invitedById: string
@@ -1750,6 +1935,7 @@ export type MembershipInviteUpdateWithoutInvitedByInput = {
   membership?: Prisma.MembershipUpdateOneWithoutInviteNestedInput
   primaryLocation?: Prisma.LocationUpdateOneWithoutPrimaryInvitesNestedInput
   primaryDepartment?: Prisma.DepartmentUpdateOneWithoutPrimaryInvitesNestedInput
+  previousMembership?: Prisma.MembershipUpdateOneWithoutRehireInviteNestedInput
   roles?: Prisma.MembershipInviteRoleUpdateManyWithoutMembershipInviteNestedInput
   acceptedBy?: Prisma.UserUpdateOneWithoutInvitesAcceptedNestedInput
   revokedBy?: Prisma.UserUpdateOneWithoutInviteRevokedNestedInput
@@ -1765,6 +1951,7 @@ export type MembershipInviteUncheckedUpdateWithoutInvitedByInput = {
   type?: Prisma.EnumMembershipTypeFieldUpdateOperationsInput | $Enums.MembershipType
   primaryLocationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   primaryDepartmentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  previousMembershipId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumInviteStatusFieldUpdateOperationsInput | $Enums.InviteStatus
   tokenHash?: Prisma.StringFieldUpdateOperationsInput | string
   acceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1788,6 +1975,7 @@ export type MembershipInviteUncheckedUpdateManyWithoutInvitedByInput = {
   type?: Prisma.EnumMembershipTypeFieldUpdateOperationsInput | $Enums.MembershipType
   primaryLocationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   primaryDepartmentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  previousMembershipId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumInviteStatusFieldUpdateOperationsInput | $Enums.InviteStatus
   tokenHash?: Prisma.StringFieldUpdateOperationsInput | string
   acceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1818,6 +2006,7 @@ export type MembershipInviteUpdateWithoutAcceptedByInput = {
   membership?: Prisma.MembershipUpdateOneWithoutInviteNestedInput
   primaryLocation?: Prisma.LocationUpdateOneWithoutPrimaryInvitesNestedInput
   primaryDepartment?: Prisma.DepartmentUpdateOneWithoutPrimaryInvitesNestedInput
+  previousMembership?: Prisma.MembershipUpdateOneWithoutRehireInviteNestedInput
   roles?: Prisma.MembershipInviteRoleUpdateManyWithoutMembershipInviteNestedInput
   invitedBy?: Prisma.UserUpdateOneRequiredWithoutInvitesSentNestedInput
   revokedBy?: Prisma.UserUpdateOneWithoutInviteRevokedNestedInput
@@ -1833,6 +2022,7 @@ export type MembershipInviteUncheckedUpdateWithoutAcceptedByInput = {
   type?: Prisma.EnumMembershipTypeFieldUpdateOperationsInput | $Enums.MembershipType
   primaryLocationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   primaryDepartmentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  previousMembershipId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumInviteStatusFieldUpdateOperationsInput | $Enums.InviteStatus
   tokenHash?: Prisma.StringFieldUpdateOperationsInput | string
   invitedById?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1856,6 +2046,7 @@ export type MembershipInviteUncheckedUpdateManyWithoutAcceptedByInput = {
   type?: Prisma.EnumMembershipTypeFieldUpdateOperationsInput | $Enums.MembershipType
   primaryLocationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   primaryDepartmentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  previousMembershipId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumInviteStatusFieldUpdateOperationsInput | $Enums.InviteStatus
   tokenHash?: Prisma.StringFieldUpdateOperationsInput | string
   invitedById?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1886,6 +2077,7 @@ export type MembershipInviteUpdateWithoutRevokedByInput = {
   membership?: Prisma.MembershipUpdateOneWithoutInviteNestedInput
   primaryLocation?: Prisma.LocationUpdateOneWithoutPrimaryInvitesNestedInput
   primaryDepartment?: Prisma.DepartmentUpdateOneWithoutPrimaryInvitesNestedInput
+  previousMembership?: Prisma.MembershipUpdateOneWithoutRehireInviteNestedInput
   roles?: Prisma.MembershipInviteRoleUpdateManyWithoutMembershipInviteNestedInput
   invitedBy?: Prisma.UserUpdateOneRequiredWithoutInvitesSentNestedInput
   acceptedBy?: Prisma.UserUpdateOneWithoutInvitesAcceptedNestedInput
@@ -1901,6 +2093,7 @@ export type MembershipInviteUncheckedUpdateWithoutRevokedByInput = {
   type?: Prisma.EnumMembershipTypeFieldUpdateOperationsInput | $Enums.MembershipType
   primaryLocationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   primaryDepartmentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  previousMembershipId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumInviteStatusFieldUpdateOperationsInput | $Enums.InviteStatus
   tokenHash?: Prisma.StringFieldUpdateOperationsInput | string
   invitedById?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1924,6 +2117,7 @@ export type MembershipInviteUncheckedUpdateManyWithoutRevokedByInput = {
   type?: Prisma.EnumMembershipTypeFieldUpdateOperationsInput | $Enums.MembershipType
   primaryLocationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   primaryDepartmentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  previousMembershipId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumInviteStatusFieldUpdateOperationsInput | $Enums.InviteStatus
   tokenHash?: Prisma.StringFieldUpdateOperationsInput | string
   invitedById?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1945,6 +2139,7 @@ export type MembershipInviteCreateManyPrimaryDepartmentInput = {
   lastName: string
   type: $Enums.MembershipType
   primaryLocationId?: string | null
+  previousMembershipId?: string | null
   status?: $Enums.InviteStatus
   tokenHash: string
   invitedById: string
@@ -1975,6 +2170,7 @@ export type MembershipInviteUpdateWithoutPrimaryDepartmentInput = {
   tenant?: Prisma.TenantUpdateOneRequiredWithoutMembershipInvitesNestedInput
   membership?: Prisma.MembershipUpdateOneWithoutInviteNestedInput
   primaryLocation?: Prisma.LocationUpdateOneWithoutPrimaryInvitesNestedInput
+  previousMembership?: Prisma.MembershipUpdateOneWithoutRehireInviteNestedInput
   roles?: Prisma.MembershipInviteRoleUpdateManyWithoutMembershipInviteNestedInput
   invitedBy?: Prisma.UserUpdateOneRequiredWithoutInvitesSentNestedInput
   acceptedBy?: Prisma.UserUpdateOneWithoutInvitesAcceptedNestedInput
@@ -1990,6 +2186,7 @@ export type MembershipInviteUncheckedUpdateWithoutPrimaryDepartmentInput = {
   lastName?: Prisma.StringFieldUpdateOperationsInput | string
   type?: Prisma.EnumMembershipTypeFieldUpdateOperationsInput | $Enums.MembershipType
   primaryLocationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  previousMembershipId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumInviteStatusFieldUpdateOperationsInput | $Enums.InviteStatus
   tokenHash?: Prisma.StringFieldUpdateOperationsInput | string
   invitedById?: Prisma.StringFieldUpdateOperationsInput | string
@@ -2013,6 +2210,7 @@ export type MembershipInviteUncheckedUpdateManyWithoutPrimaryDepartmentInput = {
   lastName?: Prisma.StringFieldUpdateOperationsInput | string
   type?: Prisma.EnumMembershipTypeFieldUpdateOperationsInput | $Enums.MembershipType
   primaryLocationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  previousMembershipId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumInviteStatusFieldUpdateOperationsInput | $Enums.InviteStatus
   tokenHash?: Prisma.StringFieldUpdateOperationsInput | string
   invitedById?: Prisma.StringFieldUpdateOperationsInput | string
@@ -2035,6 +2233,7 @@ export type MembershipInviteCreateManyPrimaryLocationInput = {
   lastName: string
   type: $Enums.MembershipType
   primaryDepartmentId?: string | null
+  previousMembershipId?: string | null
   status?: $Enums.InviteStatus
   tokenHash: string
   invitedById: string
@@ -2065,6 +2264,7 @@ export type MembershipInviteUpdateWithoutPrimaryLocationInput = {
   tenant?: Prisma.TenantUpdateOneRequiredWithoutMembershipInvitesNestedInput
   membership?: Prisma.MembershipUpdateOneWithoutInviteNestedInput
   primaryDepartment?: Prisma.DepartmentUpdateOneWithoutPrimaryInvitesNestedInput
+  previousMembership?: Prisma.MembershipUpdateOneWithoutRehireInviteNestedInput
   roles?: Prisma.MembershipInviteRoleUpdateManyWithoutMembershipInviteNestedInput
   invitedBy?: Prisma.UserUpdateOneRequiredWithoutInvitesSentNestedInput
   acceptedBy?: Prisma.UserUpdateOneWithoutInvitesAcceptedNestedInput
@@ -2080,6 +2280,7 @@ export type MembershipInviteUncheckedUpdateWithoutPrimaryLocationInput = {
   lastName?: Prisma.StringFieldUpdateOperationsInput | string
   type?: Prisma.EnumMembershipTypeFieldUpdateOperationsInput | $Enums.MembershipType
   primaryDepartmentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  previousMembershipId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumInviteStatusFieldUpdateOperationsInput | $Enums.InviteStatus
   tokenHash?: Prisma.StringFieldUpdateOperationsInput | string
   invitedById?: Prisma.StringFieldUpdateOperationsInput | string
@@ -2103,6 +2304,7 @@ export type MembershipInviteUncheckedUpdateManyWithoutPrimaryLocationInput = {
   lastName?: Prisma.StringFieldUpdateOperationsInput | string
   type?: Prisma.EnumMembershipTypeFieldUpdateOperationsInput | $Enums.MembershipType
   primaryDepartmentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  previousMembershipId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumInviteStatusFieldUpdateOperationsInput | $Enums.InviteStatus
   tokenHash?: Prisma.StringFieldUpdateOperationsInput | string
   invitedById?: Prisma.StringFieldUpdateOperationsInput | string
@@ -2125,6 +2327,7 @@ export type MembershipInviteCreateManyTenantInput = {
   type: $Enums.MembershipType
   primaryLocationId?: string | null
   primaryDepartmentId?: string | null
+  previousMembershipId?: string | null
   status?: $Enums.InviteStatus
   tokenHash: string
   invitedById: string
@@ -2155,6 +2358,7 @@ export type MembershipInviteUpdateWithoutTenantInput = {
   membership?: Prisma.MembershipUpdateOneWithoutInviteNestedInput
   primaryLocation?: Prisma.LocationUpdateOneWithoutPrimaryInvitesNestedInput
   primaryDepartment?: Prisma.DepartmentUpdateOneWithoutPrimaryInvitesNestedInput
+  previousMembership?: Prisma.MembershipUpdateOneWithoutRehireInviteNestedInput
   roles?: Prisma.MembershipInviteRoleUpdateManyWithoutMembershipInviteNestedInput
   invitedBy?: Prisma.UserUpdateOneRequiredWithoutInvitesSentNestedInput
   acceptedBy?: Prisma.UserUpdateOneWithoutInvitesAcceptedNestedInput
@@ -2170,6 +2374,7 @@ export type MembershipInviteUncheckedUpdateWithoutTenantInput = {
   type?: Prisma.EnumMembershipTypeFieldUpdateOperationsInput | $Enums.MembershipType
   primaryLocationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   primaryDepartmentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  previousMembershipId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumInviteStatusFieldUpdateOperationsInput | $Enums.InviteStatus
   tokenHash?: Prisma.StringFieldUpdateOperationsInput | string
   invitedById?: Prisma.StringFieldUpdateOperationsInput | string
@@ -2193,6 +2398,7 @@ export type MembershipInviteUncheckedUpdateManyWithoutTenantInput = {
   type?: Prisma.EnumMembershipTypeFieldUpdateOperationsInput | $Enums.MembershipType
   primaryLocationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   primaryDepartmentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  previousMembershipId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumInviteStatusFieldUpdateOperationsInput | $Enums.InviteStatus
   tokenHash?: Prisma.StringFieldUpdateOperationsInput | string
   invitedById?: Prisma.StringFieldUpdateOperationsInput | string
@@ -2247,6 +2453,7 @@ export type MembershipInviteSelect<ExtArgs extends runtime.Types.Extensions.Inte
   type?: boolean
   primaryLocationId?: boolean
   primaryDepartmentId?: boolean
+  previousMembershipId?: boolean
   status?: boolean
   tokenHash?: boolean
   invitedById?: boolean
@@ -2262,6 +2469,7 @@ export type MembershipInviteSelect<ExtArgs extends runtime.Types.Extensions.Inte
   membership?: boolean | Prisma.MembershipInvite$membershipArgs<ExtArgs>
   primaryLocation?: boolean | Prisma.MembershipInvite$primaryLocationArgs<ExtArgs>
   primaryDepartment?: boolean | Prisma.MembershipInvite$primaryDepartmentArgs<ExtArgs>
+  previousMembership?: boolean | Prisma.MembershipInvite$previousMembershipArgs<ExtArgs>
   roles?: boolean | Prisma.MembershipInvite$rolesArgs<ExtArgs>
   invitedBy?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   acceptedBy?: boolean | Prisma.MembershipInvite$acceptedByArgs<ExtArgs>
@@ -2281,6 +2489,7 @@ export type MembershipInviteSelectScalar = {
   type?: boolean
   primaryLocationId?: boolean
   primaryDepartmentId?: boolean
+  previousMembershipId?: boolean
   status?: boolean
   tokenHash?: boolean
   invitedById?: boolean
@@ -2294,12 +2503,13 @@ export type MembershipInviteSelectScalar = {
   deletedAt?: boolean
 }
 
-export type MembershipInviteOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "tenantId" | "email" | "membershipId" | "firstName" | "lastName" | "type" | "primaryLocationId" | "primaryDepartmentId" | "status" | "tokenHash" | "invitedById" | "acceptedAt" | "acceptedById" | "revokedById" | "rejectedAt" | "expiresAt" | "createdAt" | "updatedAt" | "deletedAt", ExtArgs["result"]["membershipInvite"]>
+export type MembershipInviteOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "tenantId" | "email" | "membershipId" | "firstName" | "lastName" | "type" | "primaryLocationId" | "primaryDepartmentId" | "previousMembershipId" | "status" | "tokenHash" | "invitedById" | "acceptedAt" | "acceptedById" | "revokedById" | "rejectedAt" | "expiresAt" | "createdAt" | "updatedAt" | "deletedAt", ExtArgs["result"]["membershipInvite"]>
 export type MembershipInviteInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   tenant?: boolean | Prisma.TenantDefaultArgs<ExtArgs>
   membership?: boolean | Prisma.MembershipInvite$membershipArgs<ExtArgs>
   primaryLocation?: boolean | Prisma.MembershipInvite$primaryLocationArgs<ExtArgs>
   primaryDepartment?: boolean | Prisma.MembershipInvite$primaryDepartmentArgs<ExtArgs>
+  previousMembership?: boolean | Prisma.MembershipInvite$previousMembershipArgs<ExtArgs>
   roles?: boolean | Prisma.MembershipInvite$rolesArgs<ExtArgs>
   invitedBy?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   acceptedBy?: boolean | Prisma.MembershipInvite$acceptedByArgs<ExtArgs>
@@ -2314,6 +2524,7 @@ export type $MembershipInvitePayload<ExtArgs extends runtime.Types.Extensions.In
     membership: Prisma.$MembershipPayload<ExtArgs> | null
     primaryLocation: Prisma.$LocationPayload<ExtArgs> | null
     primaryDepartment: Prisma.$DepartmentPayload<ExtArgs> | null
+    previousMembership: Prisma.$MembershipPayload<ExtArgs> | null
     roles: Prisma.$MembershipInviteRolePayload<ExtArgs>[]
     invitedBy: Prisma.$UserPayload<ExtArgs>
     acceptedBy: Prisma.$UserPayload<ExtArgs> | null
@@ -2329,6 +2540,7 @@ export type $MembershipInvitePayload<ExtArgs extends runtime.Types.Extensions.In
     type: $Enums.MembershipType
     primaryLocationId: string | null
     primaryDepartmentId: string | null
+    previousMembershipId: string | null
     status: $Enums.InviteStatus
     tokenHash: string
     invitedById: string
@@ -2684,6 +2896,7 @@ export interface Prisma__MembershipInviteClient<T, Null = never, ExtArgs extends
   membership<T extends Prisma.MembershipInvite$membershipArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.MembershipInvite$membershipArgs<ExtArgs>>): Prisma.Prisma__MembershipClient<runtime.Types.Result.GetResult<Prisma.$MembershipPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   primaryLocation<T extends Prisma.MembershipInvite$primaryLocationArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.MembershipInvite$primaryLocationArgs<ExtArgs>>): Prisma.Prisma__LocationClient<runtime.Types.Result.GetResult<Prisma.$LocationPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   primaryDepartment<T extends Prisma.MembershipInvite$primaryDepartmentArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.MembershipInvite$primaryDepartmentArgs<ExtArgs>>): Prisma.Prisma__DepartmentClient<runtime.Types.Result.GetResult<Prisma.$DepartmentPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  previousMembership<T extends Prisma.MembershipInvite$previousMembershipArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.MembershipInvite$previousMembershipArgs<ExtArgs>>): Prisma.Prisma__MembershipClient<runtime.Types.Result.GetResult<Prisma.$MembershipPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   roles<T extends Prisma.MembershipInvite$rolesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.MembershipInvite$rolesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$MembershipInviteRolePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   invitedBy<T extends Prisma.UserDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.UserDefaultArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   acceptedBy<T extends Prisma.MembershipInvite$acceptedByArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.MembershipInvite$acceptedByArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
@@ -2726,6 +2939,7 @@ export interface MembershipInviteFieldRefs {
   readonly type: Prisma.FieldRef<"MembershipInvite", 'MembershipType'>
   readonly primaryLocationId: Prisma.FieldRef<"MembershipInvite", 'String'>
   readonly primaryDepartmentId: Prisma.FieldRef<"MembershipInvite", 'String'>
+  readonly previousMembershipId: Prisma.FieldRef<"MembershipInvite", 'String'>
   readonly status: Prisma.FieldRef<"MembershipInvite", 'InviteStatus'>
   readonly tokenHash: Prisma.FieldRef<"MembershipInvite", 'String'>
   readonly invitedById: Prisma.FieldRef<"MembershipInvite", 'String'>
@@ -3139,6 +3353,25 @@ export type MembershipInvite$primaryDepartmentArgs<ExtArgs extends runtime.Types
    */
   include?: Prisma.DepartmentInclude<ExtArgs> | null
   where?: Prisma.DepartmentWhereInput
+}
+
+/**
+ * MembershipInvite.previousMembership
+ */
+export type MembershipInvite$previousMembershipArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Membership
+   */
+  select?: Prisma.MembershipSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Membership
+   */
+  omit?: Prisma.MembershipOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.MembershipInclude<ExtArgs> | null
+  where?: Prisma.MembershipWhereInput
 }
 
 /**

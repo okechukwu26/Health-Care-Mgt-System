@@ -109,4 +109,11 @@ export class PrismaMembershipRoleRepository implements MembershipRoleRepository 
       }),
     );
   }
+  async deleteAllForMembership(id: string) {
+    await db().membershipRole.deleteMany({
+      where: {
+        membershipId: id,
+      },
+    });
+  }
 }

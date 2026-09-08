@@ -14,6 +14,7 @@ export class PrismaTenantMembershipRepository implements TenantMemberShipReposit
         status: { not: "SUSPENDED" },
         tenant: { deletedAt: null, status: "ACTIVE" },
       },
+      distinct: ["tenantId"],
       include: {
         tenant: {
           select: { id: true, name: true, slug: true },

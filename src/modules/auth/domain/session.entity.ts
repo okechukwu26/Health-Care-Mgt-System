@@ -1,5 +1,6 @@
 import { SessionRevokedReason } from "../../../generated/prisma/enums";
 import { v7 as uuidv7 } from "uuid";
+import { hashToken } from "../../../shared/kernel/hashToken";
 export interface SessionProps {
   id: string;
   jti: string;
@@ -26,6 +27,7 @@ export class Session {
     return !this.props.revokedAt && this.props.expiresAt > now;
   }
   matchesTokenHash(hash: string): boolean {
+    console.log(hash, this.props.currentTokenHash);
     return this.props.currentTokenHash === hash;
   }
 

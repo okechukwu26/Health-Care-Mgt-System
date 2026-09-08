@@ -89,7 +89,7 @@ export class SignupTenantUseCase {
         tenantId: tenant.id,
         firstName: input.ownerFirstName,
         lastName: input.ownerLastName,
-        email: input.ownerEmail,
+        email: input.ownerEmail.toLowerCase(),
         passwordHash,
       });
       const membership = Membership.create({

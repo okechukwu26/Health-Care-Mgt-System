@@ -7,9 +7,10 @@ import {
 import { DuplicatePendingInviteError } from "../domain/membershipInvite.errors";
 
 import { InviteStatus } from "../../../generated/prisma/enums";
-import { MembershipRole, Prisma } from "../../../generated/prisma/client";
+import { MembershipRole, Prisma, User } from "../../../generated/prisma/client";
 import { MembershipInviteRepository } from "../domain/membershipInvite.repository";
 import { paginate, PaginatedResult } from "../../../shared/pagination";
+import { UserProps } from "../../auth/domain/user.entity";
 
 export class PrismaMembershipInviteRepository implements MembershipInviteRepository {
   async findByTokenHash(tokenHash: string): Promise<MembershipInvite | null> {
@@ -53,6 +54,12 @@ export class PrismaMembershipInviteRepository implements MembershipInviteReposit
       },
     });
     return row ? this.toDomain(row) : null;
+  }
+  async findByEmail(email: string) {
+    const row = await db().user.findFirst({
+      where: { email: email.toLowerCase() },
+    });
+    return row;
   }
 
   async findPendingByEmailAndTenant(
@@ -112,7 +119,7 @@ export class PrismaMembershipInviteRepository implements MembershipInviteReposit
 
   async save(invite: MembershipInvite): Promise<MembershipInvite> {
     const props = invite.toProps();
-    console.log({ props });
+
     try {
       const row = await db().membershipInvite.upsert({
         where: { id: props.id },
@@ -133,6 +140,7 @@ export class PrismaMembershipInviteRepository implements MembershipInviteReposit
           membershipId: props.membershipId ?? null,
           primaryDepartmentId: props.primaryDepartmentId ?? null,
           primaryLocationId: props.primaryLocationId ?? null,
+          previousMembershipId: props.previousMembershipId ?? null,
         },
         update: {
           status: props.status,
@@ -190,6 +198,8 @@ export class PrismaMembershipInviteRepository implements MembershipInviteReposit
       tenant: row.tenant,
       revokedBy: row.revokedBy,
       revokedById: row.revokedById,
+      previousMembershipId: row.previousMembershipId,
+      previousMembership: row.previousMembership,
     };
     return MembershipInvite.reconstitute(props);
   }

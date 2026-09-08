@@ -41,6 +41,7 @@ import {
 import { authenticatePatient } from "./shared/middleware/patientAuth.middleware";
 import { DashboardRouter } from "./modules/dashboard/dashboard.routes";
 import { RegionRouter } from "./modules/region/region.routes";
+import { MembershipRoleRouter } from "./modules/memberRole/memberRole.routes";
 
 const app = express();
 const server = http.createServer(app);
@@ -77,6 +78,7 @@ app.use("/api/v1", authProtectedRoutes);
 app.use("/api/v1/locations", LocationRouter);
 app.use("/api/v1/invite", InviteRouter);
 app.use("/api/v1/membership", MembershipRouter);
+app.use("/api/v1/membershipRole", MembershipRoleRouter);
 app.use("/api/v1/departments", DepartmentRouter);
 app.use("/api/v1/role", RoleRouter);
 app.use("/api/v1/staff-assignment", StaffAssignmentRouter);

@@ -1,13 +1,22 @@
 import { NextFunction, Request, Response, Router } from "express";
 import { MembershipUsecase } from "./application/member.usecase";
-import { membershipRepo } from "../repo";
+import { membershipRepo, memberShipRoleRepo } from "../repo";
 import { MembershipStatus } from "../../generated/prisma/enums";
 import { AuthContext } from "../../types/express";
 import { successHandler } from "../../shared/middleware/successHandler";
+import { SuspendUsecase } from "./application/suspend.usecase";
+import { DeactivateMemberUsecase } from "./application/deactivate.usecase";
+import { ReactivateMemberUsecase } from "./application/reactivate.usecase";
 
 const router = Router();
 
 const membershipUsecase = new MembershipUsecase(membershipRepo);
+const suspendUsecase = new SuspendUsecase(membershipRepo);
+const deactivateUsecase = new DeactivateMemberUsecase(
+  membershipRepo,
+  memberShipRoleRepo,
+);
+const reactivateUsecase = new ReactivateMemberUsecase(membershipRepo);
 
 /**
  * @openapi
@@ -361,6 +370,78 @@ router.get(
       successHandler(res, {
         data,
         message: "member return successfully",
+        statusCode: 200,
+      });
+    } catch (error) {
+      next(error);
+    }
+  },
+);
+router.patch(
+  "/suspend/:membershipId",
+  async (req: Request, res: Response, next: NextFunction) => {
+    try {
+      const { tenantId } = req.auth as AuthContext;
+      const { membershipId } = req.params as { membershipId: string };
+      const data = await suspendUsecase.execute(membershipId, tenantId);
+      successHandler(res, {
+        data,
+        message: "member suspended",
+        statusCode: 200,
+      });
+    } catch (error) {
+      next(error);
+    }
+  },
+);
+router.delete(
+  "/deactivate/:membershipId",
+  async (req: Request, res: Response, next: NextFunction) => {
+    try {
+      const { membershipId } = req.params as { membershipId: string };
+      const { tenantId, userId } = req.auth as AuthContext;
+      const data = await deactivateUsecase.execute(
+        membershipId,
+        tenantId,
+        userId,
+      );
+      successHandler(res, {
+        data,
+        message: "user deactivated",
+        statusCode: 201,
+      });
+    } catch (error) {
+      next(error);
+    }
+  },
+);
+router.patch(
+  "/reactivate/:membershipId",
+  async (req: Request, res: Response, next: NextFunction) => {
+    try {
+      const { membershipId } = req.params as { membershipId: string };
+      const { tenantId } = req.auth as AuthContext;
+      const data = await reactivateUsecase.execute(membershipId, tenantId);
+      successHandler(res, {
+        data,
+        message: "user reactivated",
+        statusCode: 201,
+      });
+    } catch (error) {
+      next(error);
+    }
+  },
+);
+router.get(
+  "/active/seat",
+  async (req: Request, res: Response, next: NextFunction) => {
+    try {
+      const { tenantId } = req.auth as AuthContext;
+
+      const data = await membershipUsecase.getActiveSeat(tenantId);
+      successHandler(res, {
+        data,
+        message: "okay",
         statusCode: 200,
       });
     } catch (error) {

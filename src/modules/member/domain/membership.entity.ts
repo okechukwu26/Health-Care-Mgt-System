@@ -1,16 +1,23 @@
-import { MembershipType } from "../../../generated/prisma/enums";
+import {
+  MembershipStatus,
+  MembershipType,
+} from "../../../generated/prisma/enums";
 
 import { v7 as uuidv7 } from "uuid";
-import { MembershipSuspendedError } from "./membership.errors";
+import {
+  MembershipDeactivatedError,
+  MembershipSuspendedError,
+} from "./membership.errors";
 import { departmentProps } from "../../department/domain/department.entity";
 import { LocationProps } from "../../location/domain/location.entity";
-export type MembershipStatus = "ACTIVE" | "INVITED" | "SUSPENDED";
+import { MembershipRoleProps } from "../../role/domain/membershipRole.entity";
+import { UserProps } from "../../auth/domain/user.entity";
 
 export interface MembershipProps {
   id: string;
   userId: string;
   tenantId: string;
-
+  deletedAt: Date | null;
   status: MembershipStatus;
   createdAt: Date;
   updatedAt: Date;
@@ -20,6 +27,13 @@ export interface MembershipProps {
   primaryLocation?: LocationProps;
   primaryLocationId?: string;
   primaryDepartmentId?: string;
+  roles: MembershipRoleProps[] | null;
+  deactivatedAt: Date | null;
+  deactivatedById: string | null;
+  deactivatedBy: UserProps | null;
+  lastKnownRoles: any | null;
+  previousMembership?: MembershipProps | null;
+  previousMembershipId?: string | null;
 }
 
 export class Membership {
@@ -34,6 +48,7 @@ export class Membership {
     type: MembershipType;
     primaryLocationId?: string | undefined;
     primaryDepartmentId?: string | undefined;
+    previousMembershipId?: string | undefined;
   }): Membership {
     const now = new Date();
     return new Membership({
@@ -43,10 +58,19 @@ export class Membership {
       ...(input.primaryDepartmentId && {
         primaryDepartmentId: input.primaryDepartmentId,
       }),
+      ...(input.previousMembershipId && {
+        previousMembershipId: input.previousMembershipId,
+      }),
+      previousMembership: null,
       ...(input.primaryLocationId && {
         primaryLocationId: input.primaryLocationId,
       }),
-
+      deletedAt: null,
+      lastKnownRoles: null,
+      deactivatedById: null,
+      deactivatedAt: null,
+      deactivatedBy: null,
+      roles: null,
       status: input.status ?? "ACTIVE",
       type: input.type,
       createdAt: now,
@@ -65,6 +89,9 @@ export class Membership {
     if (this.props.status === "SUSPENDED") {
       throw new MembershipSuspendedError();
     }
+    if (this.props.status === "DEACTIVATED") {
+      throw new MembershipDeactivatedError();
+    }
   }
 
   activate(): void {
@@ -76,9 +103,23 @@ export class Membership {
     this.props.status = "SUSPENDED";
     this.props.updatedAt = new Date();
   }
+  deactivate(deactivatedById: string): void {
+    if (this.props.status === MembershipStatus.DEACTIVATED) {
+      throw new Error("Membership is already deactivated");
+    }
+    this.props.status = MembershipStatus.DEACTIVATED;
+    this.props.deactivatedAt = new Date();
+    this.props.deactivatedById = deactivatedById;
+  }
+  setLastKnownRoles(roles: string[]): void {
+    this.props.lastKnownRoles = roles;
+  }
 
   get id(): string {
     return this.props.id;
+  }
+  get lastKnownRoles(): any {
+    return this.props.lastKnownRoles;
   }
   get userId(): string {
     return this.props.userId;
@@ -89,7 +130,12 @@ export class Membership {
   get inviteId(): string | undefined {
     return this.props.inviteId;
   }
-
+  get roles(): MembershipRoleProps[] | null {
+    return this.props.roles;
+  }
+  get deletedAt(): Date | null {
+    return this.props.deletedAt;
+  }
   get type(): MembershipType {
     return this.props.type;
   }
@@ -101,6 +147,15 @@ export class Membership {
   }
   get primaryDepartment(): departmentProps | undefined {
     return this.props.primaryDepartment;
+  }
+  get deactivatedAt(): Date | null {
+    return this.props.deactivatedAt;
+  }
+  get deactivedById(): string | null {
+    return this.props.deactivatedById;
+  }
+  get deactivedBy(): UserProps | null {
+    return this.props.deactivatedBy;
   }
   get primaryLocationId(): string | undefined {
     return this.props.primaryLocationId;

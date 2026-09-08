@@ -1,7 +1,20 @@
+import { DATABASE_URL } from "./../../config/environment-variables";
 import { PrismaClient, Prisma } from "../../generated/prisma/client.js";
 import { PrismaMariaDb } from "@prisma/adapter-mariadb";
 import { AsyncLocalStorage } from "node:async_hooks";
+const dbUrl = new URL(process.env.DATABASE_URL!);
 
+console.log(dbUrl);
+
+// const adapter = new PrismaMariaDb({
+//   host: dbUrl.hostname,
+//   port: Number(dbUrl.port) || 3306,
+//   user: decodeURIComponent(dbUrl.username),
+//   password: decodeURIComponent(dbUrl.password),
+//   database: dbUrl.pathname.replace(/^\//, ""),
+//   connectTimeout: 20000, // ms — default of 1000ms is too short for a remote/cloud DB
+//   connectionLimit: 10,
+// });
 const adapter = new PrismaMariaDb(process.env.DATABASE_URL!);
 
 export const prisma = new PrismaClient({

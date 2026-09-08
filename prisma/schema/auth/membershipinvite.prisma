@@ -15,7 +15,7 @@ model MembershipInvite {
 
   // Linked once the invite is accepted and a Membership is created.
   membershipId String?     @unique
-  membership   Membership? @relation(fields: [membershipId], references: [id], onDelete: SetNull)
+  membership   Membership? @relation( "MembershipToInvite", fields: [membershipId], references: [id], onDelete: SetNull)
 
   // Pre-filled profile info for the invitee.
   firstName           String
@@ -28,7 +28,9 @@ model MembershipInvite {
 
   primaryLocation   Location?   @relation("InvitePrimaryLocation", fields: [primaryLocationId], references: [id], onDelete: SetNull)
   primaryDepartment Department? @relation("InvitePrimaryDepartment", fields: [primaryDepartmentId], references: [id], onDelete: SetNull)
-
+ previousMembershipId String? @unique
+  previousMembership    Membership? @relation("InvitePreviousMembership", fields: [previousMembershipId], references: [id], onDelete: SetNull)
+ 
   roles MembershipInviteRole[]
 
   status    InviteStatus @default(PENDING)
@@ -49,9 +51,7 @@ model MembershipInvite {
   updatedAt DateTime  @updatedAt
   deletedAt DateTime?
 
-  // A person can only have one PENDING invite per tenant at a time.
-  // Other statuses (ACCEPTED, EXPIRED, REVOKED) are historical and can repeat.
-  @@unique([tenantId, email, status])
+
   @@index([tenantId, status])
   @@index([email])
   @@index([expiresAt])

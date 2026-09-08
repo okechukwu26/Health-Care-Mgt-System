@@ -35,4 +35,26 @@ export class RedisCacheService implements ICacheService {
 
     if (queued) await pipeline.exec();
   }
+  async setNX(
+    key: string,
+    value: string,
+    ttlSeconds: number,
+  ): Promise<boolean> {
+    const result = await redis.set(key, value, "EX", ttlSeconds, "NX");
+    return result === "OK";
+  }
+
+  async delIfMatch(key: string, expectedValue: string): Promise<void> {
+    const script = `
+      if redis.call("GET", KEYS[1]) == ARGV[1] then
+        return redis.call("DEL", KEYS[1])
+      else
+        return 0
+      end
+    `;
+    await redis.eval(script, 1, key, expectedValue);
+  }
+  async del(key: string): Promise<void> {
+    await redis.del(key);
+  }
 }

@@ -17,7 +17,7 @@ export class MembershipUsecase {
     const { tenantId, page, limit, search, status, roleId } = payload;
     const where: Prisma.MembershipWhereInput = {
       tenantId: tenantId,
-      status: MembershipStatus.ACTIVE,
+      // status: MembershipStatus.ACTIVE,
       OR: [
         {
           user: {
@@ -46,12 +46,11 @@ export class MembershipUsecase {
         },
       ],
     };
-    if (status && status !== MembershipStatus.ACTIVE) {
-      where.status = {
-        not: MembershipStatus.ACTIVE,
-      };
+
+    if (status) {
+      where.status = status;
     }
-    console.log(roleId);
+
     if (roleId) {
       where.roles = {
         some: {
@@ -63,6 +62,7 @@ export class MembershipUsecase {
       id: true,
       createdAt: true,
       status: true,
+      type: true,
       user: {
         select: {
           firstName: true,
@@ -70,6 +70,13 @@ export class MembershipUsecase {
           email: true,
         },
       },
+      deactivatedBy: {
+        select: {
+          firstName: true,
+          lastName: true,
+        },
+      },
+      deactivatedAt: true,
       primaryLocation: {
         select: {
           id: true,
@@ -94,6 +101,7 @@ export class MembershipUsecase {
           id: true,
           role: {
             select: {
+              id: true,
               name: true,
               code: true,
               isSystem: true,
@@ -144,5 +152,8 @@ export class MembershipUsecase {
   }
   async getAllMyMembers(userId: string) {
     return await this.membership.getAllMyMembers(userId);
+  }
+  getActiveSeat(tenantId: string) {
+    return this.membership.getActiveSeat(tenantId);
   }
 }

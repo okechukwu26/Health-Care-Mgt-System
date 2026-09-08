@@ -201,7 +201,7 @@ export type MembershipRoleOrderByWithRelationInput = {
 
 export type MembershipRoleWhereUniqueInput = Prisma.AtLeast<{
   id?: string
-  membershipId_roleId_locationId?: Prisma.MembershipRoleMembershipIdRoleIdLocationIdCompoundUniqueInput
+  membershipId_roleId?: Prisma.MembershipRoleMembershipIdRoleIdCompoundUniqueInput
   AND?: Prisma.MembershipRoleWhereInput | Prisma.MembershipRoleWhereInput[]
   OR?: Prisma.MembershipRoleWhereInput[]
   NOT?: Prisma.MembershipRoleWhereInput | Prisma.MembershipRoleWhereInput[]
@@ -212,7 +212,7 @@ export type MembershipRoleWhereUniqueInput = Prisma.AtLeast<{
   membership?: Prisma.XOR<Prisma.MembershipScalarRelationFilter, Prisma.MembershipWhereInput>
   role?: Prisma.XOR<Prisma.RoleScalarRelationFilter, Prisma.RoleWhereInput>
   location?: Prisma.XOR<Prisma.LocationNullableScalarRelationFilter, Prisma.LocationWhereInput> | null
-}, "id" | "membershipId_roleId_locationId">
+}, "id" | "membershipId_roleId">
 
 export type MembershipRoleOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
@@ -305,10 +305,9 @@ export type MembershipRoleOrderByRelevanceInput = {
   search: string
 }
 
-export type MembershipRoleMembershipIdRoleIdLocationIdCompoundUniqueInput = {
+export type MembershipRoleMembershipIdRoleIdCompoundUniqueInput = {
   membershipId: string
   roleId: string
-  locationId: string
 }
 
 export type MembershipRoleCountOrderByAggregateInput = {

@@ -4,7 +4,12 @@ import { db } from "../../../shared/kernel/prisma";
 import { Membership, MembershipProps } from "../domain/membership.entity";
 import { MembershipRepository } from "../domain/membership.repository";
 import { DuplicateMembershipError } from "../domain/membership.errors";
-import { PrismaClient, Prisma } from "../../../generated/prisma/client";
+import {
+  PrismaClient,
+  Prisma,
+  MembershipStatus,
+  InviteStatus,
+} from "../../../generated/prisma/client";
 import { paginate, PaginatedResult } from "../../../shared/pagination";
 
 export class PrismaMembershipRepository implements MembershipRepository {
@@ -39,11 +44,24 @@ export class PrismaMembershipRepository implements MembershipRepository {
             staffAssignments: true,
           },
         },
+        roles: {
+          select: {
+            id: true,
+            name: true,
+          },
+        },
         primaryLocation: true,
       },
     });
 
     return row ? this.toDomain(row).toProps() : null;
+  }
+  async findById(id: string, tenantId: string) {
+    const row = await db().membership.findUnique({
+      where: { id, tenantId, deletedAt: null },
+    });
+
+    return row ? this.toDomain(row) : null;
   }
   async findUserById(id: string) {
     const row = await db().membership.findUnique({
@@ -83,12 +101,19 @@ export class PrismaMembershipRepository implements MembershipRepository {
         create: {
           id: props.id,
           userId: props.userId,
+          type: props.type,
           tenantId: props.tenantId,
           ...(props.primaryDepartmentId && {
             primaryDepartmentId: props.primaryDepartmentId,
           }),
+          ...(props.deactivatedById && {
+            deactivatedById: props.deactivatedById,
+          }),
           ...(props.primaryLocationId && {
             primaryLocationId: props.primaryLocationId,
+          }),
+          ...(props.previousMembershipId && {
+            previousMembershipId: props.previousMembershipId,
           }),
           status: props.status,
           ...(membership.inviteId && {
@@ -102,6 +127,9 @@ export class PrismaMembershipRepository implements MembershipRepository {
         update: {
           status: props.status,
           updatedAt: props.updatedAt,
+          lastKnownRoles: props.lastKnownRoles,
+          deactivatedAt: props.deactivatedAt,
+          deactivatedById: props.deactivatedById,
         },
       });
       return this.toDomain(member);
@@ -114,6 +142,14 @@ export class PrismaMembershipRepository implements MembershipRepository {
       }
       throw err;
     }
+  }
+  async deleteMemberRole(id: string, membershipId: string) {
+    await db().membershipRole.delete({
+      where: {
+        id,
+        membershipId,
+      },
+    });
   }
   async findAllPaginationMembers(
     page: number,
@@ -132,6 +168,34 @@ export class PrismaMembershipRepository implements MembershipRepository {
     });
     return data;
   }
+  async createMemberRole(payload: { roleId: string; membershipId: string }) {
+    await db().membershipRole.create({
+      data: {
+        roleId: payload.roleId,
+        membershipId: payload.membershipId,
+      },
+    });
+  }
+  async getActiveSeat(tenantId: string) {
+    const member = await db().membership.count({
+      where: {
+        tenantId,
+        status: {
+          not: MembershipStatus.DEACTIVATED,
+        },
+      },
+    });
+    const invite = await db().membershipInvite.count({
+      where: {
+        tenantId,
+        status: {
+          in: [InviteStatus.PENDING],
+        },
+      },
+    });
+
+    return member + invite;
+  }
 
   private toDomain(row: any): Membership {
     const props: MembershipProps = {
@@ -142,8 +206,14 @@ export class PrismaMembershipRepository implements MembershipRepository {
       status: row.status,
       createdAt: row.createdAt,
       updatedAt: row.updatedAt,
+      deletedAt: row.deletedAt,
       primaryDepartment: row.primaryDepartment,
       primaryLocation: row.primaryLocation,
+      lastKnownRoles: row.lastKnownRoles,
+      roles: row.roles,
+      deactivatedAt: row.deactivatedAt,
+      deactivatedBy: row.deactivatedBy,
+      deactivatedById: row.deactivatedById,
     };
     return Membership.reconstitute(props);
   }

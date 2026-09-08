@@ -139,8 +139,12 @@ export const MembershipScalarFieldEnum = {
   id: 'id',
   userId: 'userId',
   tenantId: 'tenantId',
+  lastKnownRoles: 'lastKnownRoles',
   type: 'type',
   status: 'status',
+  deactivatedAt: 'deactivatedAt',
+  deactivatedById: 'deactivatedById',
+  previousMembershipId: 'previousMembershipId',
   primaryLocationId: 'primaryLocationId',
   primaryDepartmentId: 'primaryDepartmentId',
   createdAt: 'createdAt',
@@ -172,6 +176,7 @@ export const MembershipInviteScalarFieldEnum = {
   type: 'type',
   primaryLocationId: 'primaryLocationId',
   primaryDepartmentId: 'primaryDepartmentId',
+  previousMembershipId: 'previousMembershipId',
   status: 'status',
   tokenHash: 'tokenHash',
   invitedById: 'invitedById',
@@ -1339,6 +1344,23 @@ export const JsonNullValueInput = {
 export type JsonNullValueInput = (typeof JsonNullValueInput)[keyof typeof JsonNullValueInput]
 
 
+export const JsonNullValueFilter = {
+  DbNull: DbNull,
+  JsonNull: JsonNull,
+  AnyNull: AnyNull
+} as const
+
+export type JsonNullValueFilter = (typeof JsonNullValueFilter)[keyof typeof JsonNullValueFilter]
+
+
+export const QueryMode = {
+  default: 'default',
+  insensitive: 'insensitive'
+} as const
+
+export type QueryMode = (typeof QueryMode)[keyof typeof QueryMode]
+
+
 export const NullsOrder = {
   first: 'first',
   last: 'last'
@@ -1351,6 +1373,8 @@ export const MembershipOrderByRelevanceFieldEnum = {
   id: 'id',
   userId: 'userId',
   tenantId: 'tenantId',
+  deactivatedById: 'deactivatedById',
+  previousMembershipId: 'previousMembershipId',
   primaryLocationId: 'primaryLocationId',
   primaryDepartmentId: 'primaryDepartmentId'
 } as const
@@ -1377,6 +1401,7 @@ export const MembershipInviteOrderByRelevanceFieldEnum = {
   lastName: 'lastName',
   primaryLocationId: 'primaryLocationId',
   primaryDepartmentId: 'primaryDepartmentId',
+  previousMembershipId: 'previousMembershipId',
   tokenHash: 'tokenHash',
   invitedById: 'invitedById',
   acceptedById: 'acceptedById',
@@ -1481,23 +1506,6 @@ export const AdmissionOrderByRelevanceFieldEnum = {
 } as const
 
 export type AdmissionOrderByRelevanceFieldEnum = (typeof AdmissionOrderByRelevanceFieldEnum)[keyof typeof AdmissionOrderByRelevanceFieldEnum]
-
-
-export const JsonNullValueFilter = {
-  DbNull: DbNull,
-  JsonNull: JsonNull,
-  AnyNull: AnyNull
-} as const
-
-export type JsonNullValueFilter = (typeof JsonNullValueFilter)[keyof typeof JsonNullValueFilter]
-
-
-export const QueryMode = {
-  default: 'default',
-  insensitive: 'insensitive'
-} as const
-
-export type QueryMode = (typeof QueryMode)[keyof typeof QueryMode]
 
 
 export const AppointmentOrderByRelevanceFieldEnum = {

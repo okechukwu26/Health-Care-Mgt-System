@@ -1,4 +1,4 @@
-import { SubscriptionPlan } from "../../../generated/prisma/client";
+import { Currency, SubscriptionPlan } from "../../../generated/prisma/client";
 import { db } from "../../../shared/kernel/prisma";
 
 import {
@@ -120,6 +120,14 @@ export class PrismaTenantSubscriptionRepository implements TenantSubscriptionRep
       orderBy: { sortOrder: "asc" },
     });
     return rows;
+  }
+  async findPlanPriceByCurrency(currency: Currency) {
+    const row = await db().planPrice.findFirst({
+      where: {
+        currency,
+      },
+    });
+    return row;
   }
 
   private toDomain(row: any): TenantSubscription {

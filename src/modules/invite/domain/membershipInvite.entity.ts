@@ -13,6 +13,7 @@ import { InviteStatus, MembershipType } from "../../../generated/prisma/enums";
 import { LocationProps } from "../../location/domain/location.entity";
 import { departmentProps } from "../../department/domain/department.entity";
 import { TenantProps } from "../../tenant/domain/tenant.entity";
+import { MembershipProps } from "../../member/domain/membership.entity";
 
 export interface MembershipInviteProps {
   id: string;
@@ -47,6 +48,8 @@ export interface MembershipInviteProps {
   primaryLocation?: LocationProps | null;
   primaryDepartment?: departmentProps | null;
   tenant: TenantProps | null;
+  previousMembershipId?: string | null | undefined;
+  previousMembership: MembershipProps | null;
 }
 export interface MembershipInviteRoles {
   id: string;
@@ -75,6 +78,7 @@ export class MembershipInvite {
     ttlHours?: number;
     primaryLocationId?: string;
     departmentId?: string;
+    previousMembershipId?: string;
   }): MembershipInvite {
     const now = new Date();
     const ttl = input.ttlHours ?? INVITE_TTL_HOURS;
@@ -87,6 +91,10 @@ export class MembershipInvite {
       tokenHash: input.tokenHash,
       firstName: input.firstName,
       lastName: input.lastName,
+      previousMembership: null,
+      ...(input.previousMembershipId && {
+        previousMembershipId: input.previousMembershipId,
+      }),
       invitedById: input.invitedById,
       expiresAt: new Date(now.getTime() + ttl * 60 * 60 * 1000),
       acceptedAt: null,

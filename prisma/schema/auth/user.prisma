@@ -29,7 +29,7 @@ model User {
 
   primaryLocationId String?
   primaryLocation   Location? @relation("UserPrimaryLocation", fields: [primaryLocationId], references: [id], onDelete: SetNull)
-
+  deactivatedMember    Membership[]  @relation("deactivatedBy")
   otp      Otp?
   sessions Session[]
   profileUrl   String?

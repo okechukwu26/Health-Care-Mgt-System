@@ -3,19 +3,24 @@ CREATE TABLE `Membership` (
     `id` VARCHAR(191) NOT NULL,
     `userId` VARCHAR(191) NOT NULL,
     `tenantId` VARCHAR(191) NOT NULL,
+    `lastKnownRoles` JSON NULL,
     `type` ENUM('OWNER', 'STANDARD') NOT NULL DEFAULT 'STANDARD',
     `status` ENUM('INVITED', 'ACTIVE', 'SUSPENDED', 'DEACTIVATED') NOT NULL DEFAULT 'INVITED',
+    `deactivatedAt` DATETIME(3) NULL,
+    `deactivatedById` VARCHAR(191) NULL,
+    `previousMembershipId` VARCHAR(191) NULL,
     `primaryLocationId` VARCHAR(191) NULL,
     `primaryDepartmentId` VARCHAR(191) NULL,
     `createdAt` DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3),
     `updatedAt` DATETIME(3) NOT NULL,
     `deletedAt` DATETIME(3) NULL,
 
+    UNIQUE INDEX `Membership_previousMembershipId_key`(`previousMembershipId`),
     INDEX `Membership_tenantId_status_idx`(`tenantId`, `status`),
     INDEX `Membership_userId_idx`(`userId`),
     INDEX `Membership_primaryLocationId_idx`(`primaryLocationId`),
     INDEX `Membership_primaryDepartmentId_idx`(`primaryDepartmentId`),
-    UNIQUE INDEX `Membership_userId_tenantId_key`(`userId`, `tenantId`),
+    INDEX `Membership_previousMembershipId_idx`(`previousMembershipId`),
     PRIMARY KEY (`id`)
 ) DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 
@@ -30,7 +35,7 @@ CREATE TABLE `MembershipRole` (
     INDEX `MembershipRole_membershipId_idx`(`membershipId`),
     INDEX `MembershipRole_roleId_idx`(`roleId`),
     INDEX `MembershipRole_locationId_idx`(`locationId`),
-    UNIQUE INDEX `MembershipRole_membershipId_roleId_locationId_key`(`membershipId`, `roleId`, `locationId`),
+    UNIQUE INDEX `MembershipRole_membershipId_roleId_key`(`membershipId`, `roleId`),
     PRIMARY KEY (`id`)
 ) DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 
@@ -45,24 +50,27 @@ CREATE TABLE `MembershipInvite` (
     `type` ENUM('OWNER', 'STANDARD') NOT NULL,
     `primaryLocationId` VARCHAR(191) NULL,
     `primaryDepartmentId` VARCHAR(191) NULL,
-    `status` ENUM('PENDING', 'ACCEPTED', 'EXPIRED', 'REVOKED') NOT NULL DEFAULT 'PENDING',
+    `previousMembershipId` VARCHAR(191) NULL,
+    `status` ENUM('PENDING', 'ACCEPTED', 'EXPIRED', 'REVOKED', 'REJECTED') NOT NULL DEFAULT 'PENDING',
     `tokenHash` VARCHAR(191) NOT NULL,
     `invitedById` VARCHAR(191) NOT NULL,
     `acceptedAt` DATETIME(3) NULL,
     `acceptedById` VARCHAR(191) NULL,
+    `revokedById` VARCHAR(191) NULL,
+    `rejectedAt` DATETIME(3) NULL,
     `expiresAt` DATETIME(3) NOT NULL,
     `createdAt` DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3),
     `updatedAt` DATETIME(3) NOT NULL,
     `deletedAt` DATETIME(3) NULL,
 
     UNIQUE INDEX `MembershipInvite_membershipId_key`(`membershipId`),
+    UNIQUE INDEX `MembershipInvite_previousMembershipId_key`(`previousMembershipId`),
     UNIQUE INDEX `MembershipInvite_tokenHash_key`(`tokenHash`),
     INDEX `MembershipInvite_tenantId_status_idx`(`tenantId`, `status`),
     INDEX `MembershipInvite_email_idx`(`email`),
     INDEX `MembershipInvite_expiresAt_idx`(`expiresAt`),
     INDEX `MembershipInvite_primaryLocationId_idx`(`primaryLocationId`),
     INDEX `MembershipInvite_primaryDepartmentId_idx`(`primaryDepartmentId`),
-    UNIQUE INDEX `MembershipInvite_tenantId_email_status_key`(`tenantId`, `email`, `status`),
     PRIMARY KEY (`id`)
 ) DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 
@@ -1400,6 +1408,12 @@ ALTER TABLE `Membership` ADD CONSTRAINT `Membership_userId_fkey` FOREIGN KEY (`u
 ALTER TABLE `Membership` ADD CONSTRAINT `Membership_tenantId_fkey` FOREIGN KEY (`tenantId`) REFERENCES `Tenant`(`id`) ON DELETE CASCADE ON UPDATE CASCADE;
 
 -- AddForeignKey
+ALTER TABLE `Membership` ADD CONSTRAINT `Membership_deactivatedById_fkey` FOREIGN KEY (`deactivatedById`) REFERENCES `User`(`id`) ON DELETE SET NULL ON UPDATE CASCADE;
+
+-- AddForeignKey
+ALTER TABLE `Membership` ADD CONSTRAINT `Membership_previousMembershipId_fkey` FOREIGN KEY (`previousMembershipId`) REFERENCES `Membership`(`id`) ON DELETE SET NULL ON UPDATE CASCADE;
+
+-- AddForeignKey
 ALTER TABLE `Membership` ADD CONSTRAINT `Membership_primaryLocationId_fkey` FOREIGN KEY (`primaryLocationId`) REFERENCES `Location`(`id`) ON DELETE SET NULL ON UPDATE CASCADE;
 
 -- AddForeignKey
@@ -1427,10 +1441,16 @@ ALTER TABLE `MembershipInvite` ADD CONSTRAINT `MembershipInvite_primaryLocationI
 ALTER TABLE `MembershipInvite` ADD CONSTRAINT `MembershipInvite_primaryDepartmentId_fkey` FOREIGN KEY (`primaryDepartmentId`) REFERENCES `Department`(`id`) ON DELETE SET NULL ON UPDATE CASCADE;
 
 -- AddForeignKey
+ALTER TABLE `MembershipInvite` ADD CONSTRAINT `MembershipInvite_previousMembershipId_fkey` FOREIGN KEY (`previousMembershipId`) REFERENCES `Membership`(`id`) ON DELETE SET NULL ON UPDATE CASCADE;
+
+-- AddForeignKey
 ALTER TABLE `MembershipInvite` ADD CONSTRAINT `MembershipInvite_invitedById_fkey` FOREIGN KEY (`invitedById`) REFERENCES `User`(`id`) ON DELETE RESTRICT ON UPDATE CASCADE;
 
 -- AddForeignKey
 ALTER TABLE `MembershipInvite` ADD CONSTRAINT `MembershipInvite_acceptedById_fkey` FOREIGN KEY (`acceptedById`) REFERENCES `User`(`id`) ON DELETE SET NULL ON UPDATE CASCADE;
+
+-- AddForeignKey
+ALTER TABLE `MembershipInvite` ADD CONSTRAINT `MembershipInvite_revokedById_fkey` FOREIGN KEY (`revokedById`) REFERENCES `User`(`id`) ON DELETE SET NULL ON UPDATE CASCADE;
 
 -- AddForeignKey
 ALTER TABLE `MembershipInviteRole` ADD CONSTRAINT `MembershipInviteRole_membershipInviteId_fkey` FOREIGN KEY (`membershipInviteId`) REFERENCES `MembershipInvite`(`id`) ON DELETE CASCADE ON UPDATE CASCADE;

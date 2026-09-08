@@ -5,11 +5,13 @@ import { PrismaSessionRepository } from "../../modules/auth/infrastructure/prism
 import { db } from "../kernel/prisma";
 import { DomainError } from "../kernel/domainError";
 import {
+  MembershipStatus,
   SessionRevokedReason,
   SubscriptionStatus,
 } from "../../generated/prisma/enums";
 import { RefreshTokenPayload } from "../../modules/auth/domain/tokenService";
 import { AuthContext } from "../../types/express";
+import { hashToken } from "../kernel/hashToken";
 
 const tokenService = new JwtTokenService();
 const sessionRepo = new PrismaSessionRepository();
@@ -40,9 +42,9 @@ class ForbiddenError extends DomainError {
   readonly code = "FORBIDDEN";
 }
 
-function sha256(value: string): string {
-  return crypto.createHash("sha256").update(value).digest("hex");
-}
+// function sha256(value: string): string {
+//   return crypto.createHash("sha256").update(value).digest("hex");
+// }
 
 export async function authenticate(
   req: Request,
@@ -56,25 +58,19 @@ export async function authenticate(
     if (!rawToken) throw new UnauthorizedError("Missing bearer token");
 
     const payload = tokenService.verify(rawToken);
+
     const { jti, tenantId, userId } = payload as RefreshTokenPayload;
     if (!jti) throw new UnauthorizedError("Token missing jti claim");
 
     const session = await sessionRepo.findByJti(jti);
     if (!session) throw new UnauthorizedError("Session not found");
 
-    // ── 4. Check session is still valid (not revoked, not expired) ───────────
     const now = new Date();
     if (!session.isValid(now)) {
       throw new UnauthorizedError(
         session.revokedReason === SessionRevokedReason.SUSPENDED
           ? "Your access to this workspace has been suspended"
           : "Session expired or revoked — please log in again",
-      );
-    }
-
-    if (!session.matchesTokenHash(sha256(rawToken))) {
-      throw new UnauthorizedError(
-        "Token has been rotated — please log in again",
       );
     }
 
@@ -120,6 +116,11 @@ export async function authenticate(
     if (membership.status === "SUSPENDED") {
       throw new ForbiddenError(
         "Your access to this workspace has been suspended",
+      );
+    }
+    if (membership.status === MembershipStatus.DEACTIVATED) {
+      throw new ForbiddenError(
+        "Your access to this workspace has been deactivated",
       );
     }
     if (membership.tenantId !== tenantId) {

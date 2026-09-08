@@ -7,4 +7,5 @@ export interface MembershipRoleRepository {
   unassign(membershipId: string, roleId: string): Promise<void>;
   findByMembershipWithAccess(membershipId: string): Promise<MembershipRole[]>;
   findRoleById(id: string): Promise<RoleWithPermissions>;
+  deleteAllForMembership(id: string): Promise<void>;
 }

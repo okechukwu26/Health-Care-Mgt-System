@@ -3,6 +3,7 @@ import { BadRequestError } from "../../../errors";
 import {
   FeatureKey,
   LimitKey,
+  MembershipStatus,
   MembershipType,
 } from "../../../generated/prisma/enums";
 
@@ -29,6 +30,7 @@ import { MembershipInviteRole } from "../domain/membershipInviteRole.entity";
 import { membershipInviteRoleRepository } from "../domain/membershipInviteRole.respository";
 import { DepartmentRepository } from "../../department/domain/department.repository";
 import { SubscriptionEntitlementService } from "../../subscription/domain/subscriptionEntitlement.service";
+import { Membership } from "../../member/domain/membership.entity";
 
 export interface SendInviteInput {
   email: string;
@@ -65,6 +67,7 @@ export class SendInviteUseCase {
       input.email,
       input.tenantId,
     );
+    console.log({ existing });
     if (existing) throw new DuplicatePendingInviteError(input.email);
     const tenant = await this.tenantRepo.findById(input.tenantId);
     if (!tenant) {
@@ -76,12 +79,18 @@ export class SendInviteUseCase {
     }
 
     const existingUser = await this.users.findByEmail(input.email);
+    let previousMembership: Membership | null = null;
     if (existingUser) {
       const existingMembership = await this.memberships.findByUserAndTenant(
         existingUser.id,
         input.tenantId,
       );
-      if (existingMembership) throw new DuplicateMembershipError();
+      if (existingMembership) {
+        if (existingMembership.status !== MembershipStatus.DEACTIVATED) {
+          throw new DuplicateMembershipError();
+        }
+        previousMembership = existingMembership;
+      }
     }
     const INVITE_TTL_HOURS = 24;
     const role = await this.membershipRole.findRoleById(input.roleId);
@@ -116,6 +125,9 @@ export class SendInviteUseCase {
         email: input.email,
         type: input.type,
         tokenHash,
+        // ...(previousMembership && {
+        //   previousMembershipId: previousMembership?.id!,
+        // }),
         invitedById: input.invitedById,
         firstName: input.firstName,
         lastName: input.lastName,

@@ -17,12 +17,21 @@ export interface MembershipRepository {
     id: string,
     tenantId: string,
   ): Promise<MembershipProps | null>;
+  findById(id: string, tenantId: string): Promise<Membership | null>;
   getAllMyMembers(id: string): Promise<MembershipProps[] | []>;
+  getActiveSeat(id: string): Promise<number>;
   findAllPaginationMembers(
     page: number,
     limit: number,
     where: Prisma.MembershipWhereInput,
     select: Prisma.MembershipSelect,
   ): Promise<PaginatedResult<Membership[] | []>>;
+  createMemberRole(payload: {
+    roleId: string;
+    membershipId: string;
+  }): Promise<void>;
+
+  deleteMemberRole(id: string, membershipId: string): Promise<void>;
+
   // findTenantsByEmail(email: string): Promise<UserTenant[]>;
 }

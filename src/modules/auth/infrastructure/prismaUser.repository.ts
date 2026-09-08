@@ -43,7 +43,7 @@ export class PrismaUserRepository implements UserRepository {
 
   async findByEmail(email: string): Promise<User | null> {
     const row = await db().user.findFirst({
-      where: { email: email.toLowerCase(), deletedAt: null },
+      where: { email: email.toLowerCase() },
     });
     return row ? this.toDomain(row) : null;
   }

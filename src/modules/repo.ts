@@ -36,9 +36,11 @@ import { JwtPatientTokenService } from "./patientAccount/infrastructure/jwtPatie
 import { PrismaDashboardAnalyticsRepository } from "./dashboard/infrastructure/Prismadashboardanalyticsrepository";
 import { CachedDashboardAnalyticsRepository } from "./dashboard/domain/Cacheddashboardanalyticsrepository";
 import { PrismaRegionRepository } from "./region/infrastructure/prismaRegionRepository";
+import { PrismaMemberRoleRepository } from "./memberRole/infrastructure/prismaMembershipRole.repository";
 
 const userRepo = new PrismaUserRepository();
 const membershipRepo = new PrismaMembershipRepository();
+const membershipRoleRepo = new PrismaMemberRoleRepository();
 const hasher = new BcryptPasswordHasher();
 const session = new PrismaSessionRepository();
 const token = new JwtTokenService();
@@ -113,4 +115,5 @@ export {
   patientAccountRepo,
   patientSessionRepo,
   patientToken,
+  membershipRoleRepo,
 };

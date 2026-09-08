@@ -9,6 +9,7 @@ import {
   membershipRepo,
   membershipRoleInviteRepo,
   memberShipRoleRepo,
+  staffProfileRepo,
   subscriptionEntitlementServiceRepo,
   tenantRepo,
   userRepo,
@@ -29,6 +30,7 @@ import { validatePermission } from "../../shared/middleware/permission";
 import { PermissionCode } from "../role/permission.enum";
 import { GetInviteUsecase } from "./application/getInvite.usecase";
 import { InviteStatus } from "../../generated/prisma/enums";
+import { EmployeeNoService } from "../staffProfile/domain/staffProfile.employeeNo.service";
 const router = Router();
 
 const sendinvite = new SendInviteUseCase(
@@ -48,6 +50,8 @@ const acceptInvite = new AcceptInviteUseCase(
   membershipRepo,
   hasher,
   memberShipRoleRepo,
+  staffProfileRepo,
+  new EmployeeNoService(staffProfileRepo),
 );
 const resendInvite = new ResendInviteUseCase(
   inviteRepo,

@@ -1,4 +1,8 @@
-import { Prisma, SubscriptionPlan } from "../../../generated/prisma/client";
+import {
+  Currency,
+  Prisma,
+  SubscriptionPlan,
+} from "../../../generated/prisma/client";
 import { PaginatedResult } from "../../../shared/pagination";
 import {
   TenantSubscription,
@@ -11,4 +15,5 @@ export interface TenantSubscriptionRepository {
   findByTenantId(tenantId: string): Promise<TenantSubscriptionProps | null>;
   findDueForRenewal(before: Date): Promise<TenantSubscription[]>;
   findAllSubscription(): Promise<SubscriptionPlan[]>;
+  findPlanPriceByCurrency(currency: Currency): Promise<any>;
 }
