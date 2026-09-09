@@ -10,14 +10,14 @@ import { runInTransaction } from "../../../shared/kernel/prisma";
 import { Currency, MembershipType } from "../../../generated/prisma/enums";
 import { CloneSystemRolesService } from "../../auth/application/cloneSystemRoles.service";
 import { RoleCode } from "../../role/roleEnum";
-import { MembershipRole } from "../../role/domain/membershipRole.entity";
-import { MembershipRoleRepository } from "../../role/domain/membershipRole.repository";
 import { MembershipRepository } from "../../member/domain/membership.repository";
 import { Membership } from "../../member/domain/membership.entity";
 import { BadRequestError } from "../../../errors";
 import { StaffProfileRepository } from "../../staffProfile/domain/staffProfile.repository";
 import { StaffProfile } from "../../staffProfile/domain/staffProfile.entity";
 import { EmployeeNoService } from "../../staffProfile/domain/staffProfile.employeeNo.service";
+import { MembershipRoleRepository } from "../../memberRole/domain/membershipRole.repository";
+import { MembershipRole } from "../../memberRole/domain/membershipRole.entity";
 
 export interface SignupTenantInput {
   tenantName: string;
@@ -122,7 +122,7 @@ export class SignupTenantUseCase {
 
       await this.staffProfileRepo.save(staffProfile);
 
-      await this.membershipRole.assign(membershipRole);
+      await this.membershipRole.assign(membership.id, superAdminRoleId);
       tenant.activate();
       await this.tenants.save(tenant);
 

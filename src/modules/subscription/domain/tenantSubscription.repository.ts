@@ -12,7 +12,7 @@ import {
 export interface TenantSubscriptionRepository {
   save(subscription: TenantSubscription): Promise<TenantSubscription>;
   findById(id: string, tenantId: string): Promise<TenantSubscription | null>;
-  findByTenantId(tenantId: string): Promise<TenantSubscriptionProps | null>;
+  findByTenantId(tenantId: string): Promise<TenantSubscription | null>;
   findDueForRenewal(before: Date): Promise<TenantSubscription[]>;
   findAllSubscription(): Promise<SubscriptionPlan[]>;
   findPlanPriceByCurrency(currency: Currency): Promise<any>;

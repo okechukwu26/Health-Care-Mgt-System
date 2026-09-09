@@ -15,7 +15,7 @@ export class GetCurrentTenantSubscription {
     if (!sub) {
       throw new SubscriptionNotFoundError();
     }
-    return sub;
+    return sub.toProps();
   }
 
   async getTenantTransactionHistory(input: {

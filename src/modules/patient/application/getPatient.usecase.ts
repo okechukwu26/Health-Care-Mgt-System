@@ -159,7 +159,7 @@ export class GetPatientUseCase {
           code: true,
           country: true,
           city: true,
-          stateProvince: true,
+          state: true,
           addressLine1: true,
           addressLine2: true,
           email: true,

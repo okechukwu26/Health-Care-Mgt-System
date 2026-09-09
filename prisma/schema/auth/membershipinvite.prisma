@@ -28,9 +28,9 @@ model MembershipInvite {
 
   primaryLocation   Location?   @relation("InvitePrimaryLocation", fields: [primaryLocationId], references: [id], onDelete: SetNull)
   primaryDepartment Department? @relation("InvitePrimaryDepartment", fields: [primaryDepartmentId], references: [id], onDelete: SetNull)
- previousMembershipId String? @unique
+ previousMembershipId String? 
   previousMembership    Membership? @relation("InvitePreviousMembership", fields: [previousMembershipId], references: [id], onDelete: SetNull)
- 
+   pendingPreviousMembershipId String? @db.VarChar(191)
   roles MembershipInviteRole[]
 
   status    InviteStatus @default(PENDING)
@@ -52,11 +52,13 @@ model MembershipInvite {
   deletedAt DateTime?
 
 
+@@unique([pendingPreviousMembershipId])
   @@index([tenantId, status])
   @@index([email])
   @@index([expiresAt])
   @@index([primaryLocationId])
   @@index([primaryDepartmentId])
+  @@index([previousMembershipId])
 }
 
 model MembershipInviteRole {

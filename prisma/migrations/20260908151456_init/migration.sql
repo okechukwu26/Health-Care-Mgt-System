@@ -51,6 +51,7 @@ CREATE TABLE `MembershipInvite` (
     `primaryLocationId` VARCHAR(191) NULL,
     `primaryDepartmentId` VARCHAR(191) NULL,
     `previousMembershipId` VARCHAR(191) NULL,
+    `pendingPreviousMembershipId` VARCHAR(191) NULL,
     `status` ENUM('PENDING', 'ACCEPTED', 'EXPIRED', 'REVOKED', 'REJECTED') NOT NULL DEFAULT 'PENDING',
     `tokenHash` VARCHAR(191) NOT NULL,
     `invitedById` VARCHAR(191) NOT NULL,
@@ -64,7 +65,6 @@ CREATE TABLE `MembershipInvite` (
     `deletedAt` DATETIME(3) NULL,
 
     UNIQUE INDEX `MembershipInvite_membershipId_key`(`membershipId`),
-    UNIQUE INDEX `MembershipInvite_previousMembershipId_key`(`previousMembershipId`),
     UNIQUE INDEX `MembershipInvite_tokenHash_key`(`tokenHash`),
     INDEX `MembershipInvite_tenantId_status_idx`(`tenantId`, `status`),
     INDEX `MembershipInvite_email_idx`(`email`),

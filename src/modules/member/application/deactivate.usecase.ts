@@ -1,10 +1,8 @@
-
 import { runInTransaction } from "../../../shared/kernel/prisma";
-import { MembershipRoleRepository } from "../../role/domain/membershipRole.repository";
+import { MembershipRoleRepository } from "../../memberRole/domain/membershipRole.repository";
 
 import { MembershipNotFoundError } from "../domain/membership.errors";
-import { MembershipRepository } from '../domain/membership.repository';
-
+import { MembershipRepository } from "../domain/membership.repository";
 
 export class DeactivateMemberUsecase {
   constructor(

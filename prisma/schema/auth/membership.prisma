@@ -44,7 +44,7 @@ model Membership {
   // if any. One deactivated membership can only be the "previous" target
   // of at most one invite at a time (an invite is either pending, or
   // resolved into ACCEPTED/EXPIRED/etc history).
-  rehireInvite MembershipInvite? @relation("InvitePreviousMembership")
+  rehireInvite MembershipInvite[] @relation("InvitePreviousMembership")
 
   // Where this member is primarily based within the tenant.
   // This is informational / UI convenience. Access scope lives on MembershipRole.

@@ -14,8 +14,8 @@ import {
   generateInviteToken,
   hashToken,
 } from "../../../shared/kernel/hashToken";
-import { MembershipRole } from "../../role/domain/membershipRole.entity";
 import { Membership } from "../../member/domain/membership.entity";
+import { MembershipRole } from "../../memberRole/domain/membershipRole.entity";
 
 export interface RegisterUserInput {
   tenantId: string;

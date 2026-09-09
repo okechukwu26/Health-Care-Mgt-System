@@ -10,7 +10,7 @@ import {
   inviteRepo,
   membershipInviteRepo,
   membershipRepo,
-  memberShipRoleRepo,
+  membershipRoleRepo,
   otpRepo,
   session,
   staffProfileRepo,
@@ -42,7 +42,7 @@ const loginUser = new LoginUserUseCase(
   hasher,
   token,
   session,
-  memberShipRoleRepo,
+  membershipRoleRepo,
   staffProfileRepo,
 );
 const resetPasswordUseCase = new ResetPasswordUseCase(

@@ -13,7 +13,7 @@ import { db } from "../../shared/kernel/prisma";
 import {
   hasher,
   membershipRepo,
-  memberShipRoleRepo,
+  membershipRoleRepo,
   staffProfileRepo,
   tenantRepo,
 } from "../repo";
@@ -29,7 +29,7 @@ const signupTenant = new SignupTenantUseCase(
   hasher,
   membershipRepo,
   clonseSystemService,
-  memberShipRoleRepo,
+  membershipRoleRepo,
   staffProfileRepo,
   new EmployeeNoService(staffProfileRepo),
 );

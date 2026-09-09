@@ -63,7 +63,7 @@ export class GetStaffAssignmentsUsecase {
           city: true,
           code: true,
           country: true,
-          stateProvince: true,
+          state: true,
         },
       },
       department: {

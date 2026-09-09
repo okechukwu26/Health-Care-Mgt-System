@@ -18,8 +18,6 @@ import { DuplicateMembershipError } from "../../member/domain/membership.errors"
 import { MembershipRepository } from "../../member/domain/membership.repository";
 import { MembershipInvite } from "../domain/membershipInvite.entity";
 import { DuplicatePendingInviteError } from "../domain/membershipInvite.errors";
-import { MembershipRole } from "../../role/domain/membershipRole.entity";
-import { MembershipRoleRepository } from "../../role/domain/membershipRole.repository";
 import { TenantNotFoundError } from "../../tenant/domain/tenant.errors";
 import { TenantRepository } from "../../tenant/domain/tenant.repository";
 
@@ -31,6 +29,7 @@ import { membershipInviteRoleRepository } from "../domain/membershipInviteRole.r
 import { DepartmentRepository } from "../../department/domain/department.repository";
 import { SubscriptionEntitlementService } from "../../subscription/domain/subscriptionEntitlement.service";
 import { Membership } from "../../member/domain/membership.entity";
+import { MembershipRoleRepository } from "../../memberRole/domain/membershipRole.repository";
 
 export interface SendInviteInput {
   email: string;

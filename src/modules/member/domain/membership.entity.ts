@@ -10,8 +10,8 @@ import {
 } from "./membership.errors";
 import { departmentProps } from "../../department/domain/department.entity";
 import { LocationProps } from "../../location/domain/location.entity";
-import { MembershipRoleProps } from "../../role/domain/membershipRole.entity";
 import { UserProps } from "../../auth/domain/user.entity";
+import { MembershipRoleProps } from "../../memberRole/domain/membershipRole.entity";
 
 export interface MembershipProps {
   id: string;

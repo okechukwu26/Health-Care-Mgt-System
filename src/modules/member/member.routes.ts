@@ -1,6 +1,6 @@
 import { NextFunction, Request, Response, Router } from "express";
 import { MembershipUsecase } from "./application/member.usecase";
-import { membershipRepo, memberShipRoleRepo } from "../repo";
+import { membershipRepo, membershipRoleRepo } from "../repo";
 import { MembershipStatus } from "../../generated/prisma/enums";
 import { AuthContext } from "../../types/express";
 import { successHandler } from "../../shared/middleware/successHandler";
@@ -14,7 +14,7 @@ const membershipUsecase = new MembershipUsecase(membershipRepo);
 const suspendUsecase = new SuspendUsecase(membershipRepo);
 const deactivateUsecase = new DeactivateMemberUsecase(
   membershipRepo,
-  memberShipRoleRepo,
+  membershipRoleRepo,
 );
 const reactivateUsecase = new ReactivateMemberUsecase(membershipRepo);
 

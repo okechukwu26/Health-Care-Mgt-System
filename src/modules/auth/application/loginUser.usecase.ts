@@ -13,17 +13,17 @@ import { User, UserProps } from "../domain/user.entity";
 
 import { TenantProps } from "../../tenant/domain/tenant.entity";
 
-import {
-  MembershipRole,
-  MembershipRoleProps,
-} from "../../role/domain/membershipRole.entity";
 import { MembershipProps } from "../../member/domain/membership.entity";
 import { MembershipNotFoundError } from "../../member/domain/membership.errors";
 import { MembershipRepository } from "../../member/domain/membership.repository";
-import { MembershipRoleRepository } from "../../role/domain/membershipRole.repository";
 import { BadRequestError } from "../../../errors";
 import { StaffProfileRepository } from "../../staffProfile/domain/staffProfile.repository";
 import { StaffProfileProps } from "../../staffProfile/domain/staffProfile.entity";
+import {
+  MembershipRole,
+  MembershipRoleProps,
+} from "../../memberRole/domain/membershipRole.entity";
+import { MembershipRoleRepository } from "../../memberRole/domain/membershipRole.repository";
 
 export interface LoginInput {
   id: string;

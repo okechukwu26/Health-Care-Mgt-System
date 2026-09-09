@@ -8,7 +8,7 @@ import {
   membershipInviteRepo,
   membershipRepo,
   membershipRoleInviteRepo,
-  memberShipRoleRepo,
+  membershipRoleRepo,
   staffProfileRepo,
   subscriptionEntitlementServiceRepo,
   tenantRepo,
@@ -31,6 +31,8 @@ import { PermissionCode } from "../role/permission.enum";
 import { GetInviteUsecase } from "./application/getInvite.usecase";
 import { InviteStatus } from "../../generated/prisma/enums";
 import { EmployeeNoService } from "../staffProfile/domain/staffProfile.employeeNo.service";
+import { BulkSendInviteUseCase } from "./application/bulkInvite";
+import { BadRequestError } from "../../errors";
 const router = Router();
 
 const sendinvite = new SendInviteUseCase(
@@ -38,7 +40,7 @@ const sendinvite = new SendInviteUseCase(
   membershipInviteRepo,
   membershipRepo,
   tenantRepo,
-  memberShipRoleRepo,
+  membershipRoleRepo,
   locationRepo,
   membershipRoleInviteRepo,
   departmentRepo,
@@ -49,9 +51,14 @@ const acceptInvite = new AcceptInviteUseCase(
   userRepo,
   membershipRepo,
   hasher,
-  memberShipRoleRepo,
+  membershipRoleRepo,
   staffProfileRepo,
   new EmployeeNoService(staffProfileRepo),
+);
+
+const bulkInvite = new BulkSendInviteUseCase(
+  sendinvite,
+  subscriptionEntitlementServiceRepo,
 );
 const resendInvite = new ResendInviteUseCase(
   inviteRepo,
@@ -822,5 +829,28 @@ router.get("", async (req: Request, res: Response, next: NextFunction) => {
     next(error);
   }
 });
+router.post(
+  "/bulk",
+  async (req: Request, res: Response, next: NextFunction) => {
+    try {
+      const invites = req.body;
+      if (!Array.isArray(invites)) {
+        throw new BadRequestError("invites array is required");
+      }
+      const { tenantId, userId } = req.auth as AuthContext;
 
+      const data = await bulkInvite.execute(invites, {
+        tenantId,
+        invitedById: userId,
+      });
+      successHandler(res, {
+        data,
+        message: "bulk invites created",
+        statusCode: 201,
+      });
+    } catch (error) {
+      next(error);
+    }
+  },
+);
 export { router as InviteRouter, publicRouter as PublicInviteRouter };

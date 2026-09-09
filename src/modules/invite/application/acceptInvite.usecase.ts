@@ -8,12 +8,12 @@ import { User } from "../../auth/domain/user.entity";
 import { UserRepository } from "../../auth/domain/user.repository";
 import { MembershipRepository } from "../../member/domain/membership.repository";
 import { Membership } from "../../member/domain/membership.entity";
-import { MembershipRole } from "../../role/domain/membershipRole.entity";
-import { MembershipRoleRepository } from "../../role/domain/membershipRole.repository";
 import { BadRequestError } from "../../../errors";
 import { StaffProfileRepository } from "../../staffProfile/domain/staffProfile.repository";
 import { EmployeeNoService } from "../../staffProfile/domain/staffProfile.employeeNo.service";
 import { StaffProfile } from "../../staffProfile/domain/staffProfile.entity";
+import { MembershipRoleRepository } from "../../memberRole/domain/membershipRole.repository";
+import { MembershipRole } from "../../memberRole/domain/membershipRole.entity";
 
 export interface AcceptInviteInput {
   rawToken: string;
@@ -107,7 +107,7 @@ export class AcceptInviteUseCase {
           membershipId: membership.id,
           roleId,
         });
-        await this.membershipRole.assign(membershipRole);
+        await this.membershipRole.assign(membership.id, roleId);
       }
 
       const employeeNo = await this.employeeNoService.generate(invite.tenantId);

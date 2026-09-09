@@ -1,6 +1,6 @@
 import { v7 as uuidv7 } from "uuid";
 import { ConflictException, RoleNotEditableError } from "./role.errors";
-import { MembershipRoleProps } from "./membershipRole.entity";
+import { MembershipRoleProps } from "../../memberRole/domain/membershipRole.entity";
 
 export interface RoleProps {
   id: string;
