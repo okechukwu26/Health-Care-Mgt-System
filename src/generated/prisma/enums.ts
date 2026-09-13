@@ -190,6 +190,16 @@ export const StockMovementType = {
 export type StockMovementType = (typeof StockMovementType)[keyof typeof StockMovementType]
 
 
+export const BedOccupancyStatus = {
+  OCCUPIED: 'OCCUPIED',
+  CHECKED_OUT: 'CHECKED_OUT',
+  TRANSFERRED: 'TRANSFERRED',
+  CANCELLED: 'CANCELLED'
+} as const
+
+export type BedOccupancyStatus = (typeof BedOccupancyStatus)[keyof typeof BedOccupancyStatus]
+
+
 export const LocationType = {
   HEADQUARTERS: 'HEADQUARTERS',
   REGIONAL_OFFICE: 'REGIONAL_OFFICE',

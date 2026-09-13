@@ -78,6 +78,7 @@ export const ModelName = {
   LabOrder: 'LabOrder',
   LabOrderItem: 'LabOrderItem',
   LabTestCatalog: 'LabTestCatalog',
+  BedOccupancy: 'BedOccupancy',
   Department: 'Department',
   DepartmentImage: 'DepartmentImage',
   Location: 'Location',
@@ -177,6 +178,7 @@ export const MembershipInviteScalarFieldEnum = {
   primaryLocationId: 'primaryLocationId',
   primaryDepartmentId: 'primaryDepartmentId',
   previousMembershipId: 'previousMembershipId',
+  pendingPreviousMembershipId: 'pendingPreviousMembershipId',
   status: 'status',
   tokenHash: 'tokenHash',
   invitedById: 'invitedById',
@@ -641,6 +643,30 @@ export const LabTestCatalogScalarFieldEnum = {
 export type LabTestCatalogScalarFieldEnum = (typeof LabTestCatalogScalarFieldEnum)[keyof typeof LabTestCatalogScalarFieldEnum]
 
 
+export const BedOccupancyScalarFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  bedId: 'bedId',
+  patientId: 'patientId',
+  admissionId: 'admissionId',
+  encounterId: 'encounterId',
+  checkedInById: 'checkedInById',
+  checkedOutById: 'checkedOutById',
+  checkInAt: 'checkInAt',
+  expectedCheckOutAt: 'expectedCheckOutAt',
+  checkOutAt: 'checkOutAt',
+  status: 'status',
+  notes: 'notes',
+  transferReason: 'transferReason',
+  dischargeNote: 'dischargeNote',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+  deletedAt: 'deletedAt'
+} as const
+
+export type BedOccupancyScalarFieldEnum = (typeof BedOccupancyScalarFieldEnum)[keyof typeof BedOccupancyScalarFieldEnum]
+
+
 export const DepartmentScalarFieldEnum = {
   id: 'id',
   tenantId: 'tenantId',
@@ -742,6 +768,8 @@ export const BedScalarFieldEnum = {
   tenantId: 'tenantId',
   roomId: 'roomId',
   code: 'code',
+  name: 'name',
+  bedType: 'bedType',
   status: 'status',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt',
@@ -1402,6 +1430,7 @@ export const MembershipInviteOrderByRelevanceFieldEnum = {
   primaryLocationId: 'primaryLocationId',
   primaryDepartmentId: 'primaryDepartmentId',
   previousMembershipId: 'previousMembershipId',
+  pendingPreviousMembershipId: 'pendingPreviousMembershipId',
   tokenHash: 'tokenHash',
   invitedById: 'invitedById',
   acceptedById: 'acceptedById',
@@ -1718,6 +1747,23 @@ export const LabTestCatalogOrderByRelevanceFieldEnum = {
 export type LabTestCatalogOrderByRelevanceFieldEnum = (typeof LabTestCatalogOrderByRelevanceFieldEnum)[keyof typeof LabTestCatalogOrderByRelevanceFieldEnum]
 
 
+export const BedOccupancyOrderByRelevanceFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  bedId: 'bedId',
+  patientId: 'patientId',
+  admissionId: 'admissionId',
+  encounterId: 'encounterId',
+  checkedInById: 'checkedInById',
+  checkedOutById: 'checkedOutById',
+  notes: 'notes',
+  transferReason: 'transferReason',
+  dischargeNote: 'dischargeNote'
+} as const
+
+export type BedOccupancyOrderByRelevanceFieldEnum = (typeof BedOccupancyOrderByRelevanceFieldEnum)[keyof typeof BedOccupancyOrderByRelevanceFieldEnum]
+
+
 export const DepartmentOrderByRelevanceFieldEnum = {
   id: 'id',
   tenantId: 'tenantId',
@@ -1790,7 +1836,9 @@ export const BedOrderByRelevanceFieldEnum = {
   id: 'id',
   tenantId: 'tenantId',
   roomId: 'roomId',
-  code: 'code'
+  code: 'code',
+  name: 'name',
+  bedType: 'bedType'
 } as const
 
 export type BedOrderByRelevanceFieldEnum = (typeof BedOrderByRelevanceFieldEnum)[keyof typeof BedOrderByRelevanceFieldEnum]

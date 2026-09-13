@@ -36,6 +36,9 @@ import { PrismaDashboardAnalyticsRepository } from "./dashboard/infrastructure/P
 import { CachedDashboardAnalyticsRepository } from "./dashboard/domain/Cacheddashboardanalyticsrepository";
 import { PrismaRegionRepository } from "./region/infrastructure/prismaRegionRepository";
 import { PrismaMemberRoleRepository } from "./memberRole/infrastructure/prismaMembershipRole.repository";
+import { PrismaBedOccupancyRepository } from "./bedOccupancy/infrastructure/prismaBedOccupancy.repository";
+import { PrismaAdmissionRepository } from "./admission/infrastructure/prismaAdmission.repository";
+import { PrismaInvoiceRepository } from "./invoice/infrastructure/prismaInvoice.repository";
 
 const userRepo = new PrismaUserRepository();
 const membershipRepo = new PrismaMembershipRepository();
@@ -75,6 +78,9 @@ const patientSessionRepo = new PrismaPatientSessionRepository();
 const patientToken = new JwtPatientTokenService();
 const dashboardAnalyticRepo = new PrismaDashboardAnalyticsRepository();
 const regionRepo = new PrismaRegionRepository();
+const bedOccupancyRepo = new PrismaBedOccupancyRepository();
+const admissionRepo = new PrismaAdmissionRepository();
+const invoiceRepo = new PrismaInvoiceRepository();
 
 export {
   regionRepo,
@@ -114,4 +120,7 @@ export {
   patientSessionRepo,
   patientToken,
   membershipRoleRepo,
+  bedOccupancyRepo,
+  admissionRepo,
+  invoiceRepo,
 };

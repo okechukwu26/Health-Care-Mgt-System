@@ -285,6 +285,7 @@ export type TenantWhereInput = {
   wards?: Prisma.WardListRelationFilter
   rooms?: Prisma.RoomListRelationFilter
   beds?: Prisma.BedListRelationFilter
+  bedOccupancies?: Prisma.BedOccupancyListRelationFilter
   patients?: Prisma.PatientListRelationFilter
   allergies?: Prisma.AllergyListRelationFilter
   insurancePolicies?: Prisma.InsurancePolicyListRelationFilter
@@ -349,6 +350,7 @@ export type TenantOrderByWithRelationInput = {
   wards?: Prisma.WardOrderByRelationAggregateInput
   rooms?: Prisma.RoomOrderByRelationAggregateInput
   beds?: Prisma.BedOrderByRelationAggregateInput
+  bedOccupancies?: Prisma.BedOccupancyOrderByRelationAggregateInput
   patients?: Prisma.PatientOrderByRelationAggregateInput
   allergies?: Prisma.AllergyOrderByRelationAggregateInput
   insurancePolicies?: Prisma.InsurancePolicyOrderByRelationAggregateInput
@@ -417,6 +419,7 @@ export type TenantWhereUniqueInput = Prisma.AtLeast<{
   wards?: Prisma.WardListRelationFilter
   rooms?: Prisma.RoomListRelationFilter
   beds?: Prisma.BedListRelationFilter
+  bedOccupancies?: Prisma.BedOccupancyListRelationFilter
   patients?: Prisma.PatientListRelationFilter
   allergies?: Prisma.AllergyListRelationFilter
   insurancePolicies?: Prisma.InsurancePolicyListRelationFilter
@@ -524,6 +527,7 @@ export type TenantCreateInput = {
   wards?: Prisma.WardCreateNestedManyWithoutTenantInput
   rooms?: Prisma.RoomCreateNestedManyWithoutTenantInput
   beds?: Prisma.BedCreateNestedManyWithoutTenantInput
+  bedOccupancies?: Prisma.BedOccupancyCreateNestedManyWithoutTenantInput
   patients?: Prisma.PatientCreateNestedManyWithoutTenantInput
   allergies?: Prisma.AllergyCreateNestedManyWithoutTenantInput
   insurancePolicies?: Prisma.InsurancePolicyCreateNestedManyWithoutTenantInput
@@ -587,6 +591,7 @@ export type TenantUncheckedCreateInput = {
   wards?: Prisma.WardUncheckedCreateNestedManyWithoutTenantInput
   rooms?: Prisma.RoomUncheckedCreateNestedManyWithoutTenantInput
   beds?: Prisma.BedUncheckedCreateNestedManyWithoutTenantInput
+  bedOccupancies?: Prisma.BedOccupancyUncheckedCreateNestedManyWithoutTenantInput
   patients?: Prisma.PatientUncheckedCreateNestedManyWithoutTenantInput
   allergies?: Prisma.AllergyUncheckedCreateNestedManyWithoutTenantInput
   insurancePolicies?: Prisma.InsurancePolicyUncheckedCreateNestedManyWithoutTenantInput
@@ -650,6 +655,7 @@ export type TenantUpdateInput = {
   wards?: Prisma.WardUpdateManyWithoutTenantNestedInput
   rooms?: Prisma.RoomUpdateManyWithoutTenantNestedInput
   beds?: Prisma.BedUpdateManyWithoutTenantNestedInput
+  bedOccupancies?: Prisma.BedOccupancyUpdateManyWithoutTenantNestedInput
   patients?: Prisma.PatientUpdateManyWithoutTenantNestedInput
   allergies?: Prisma.AllergyUpdateManyWithoutTenantNestedInput
   insurancePolicies?: Prisma.InsurancePolicyUpdateManyWithoutTenantNestedInput
@@ -713,6 +719,7 @@ export type TenantUncheckedUpdateInput = {
   wards?: Prisma.WardUncheckedUpdateManyWithoutTenantNestedInput
   rooms?: Prisma.RoomUncheckedUpdateManyWithoutTenantNestedInput
   beds?: Prisma.BedUncheckedUpdateManyWithoutTenantNestedInput
+  bedOccupancies?: Prisma.BedOccupancyUncheckedUpdateManyWithoutTenantNestedInput
   patients?: Prisma.PatientUncheckedUpdateManyWithoutTenantNestedInput
   allergies?: Prisma.AllergyUncheckedUpdateManyWithoutTenantNestedInput
   insurancePolicies?: Prisma.InsurancePolicyUncheckedUpdateManyWithoutTenantNestedInput
@@ -1140,6 +1147,20 @@ export type TenantUpdateOneRequiredWithoutLabTestCatalogsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.TenantUpdateToOneWithWhereWithoutLabTestCatalogsInput, Prisma.TenantUpdateWithoutLabTestCatalogsInput>, Prisma.TenantUncheckedUpdateWithoutLabTestCatalogsInput>
 }
 
+export type TenantCreateNestedOneWithoutBedOccupanciesInput = {
+  create?: Prisma.XOR<Prisma.TenantCreateWithoutBedOccupanciesInput, Prisma.TenantUncheckedCreateWithoutBedOccupanciesInput>
+  connectOrCreate?: Prisma.TenantCreateOrConnectWithoutBedOccupanciesInput
+  connect?: Prisma.TenantWhereUniqueInput
+}
+
+export type TenantUpdateOneRequiredWithoutBedOccupanciesNestedInput = {
+  create?: Prisma.XOR<Prisma.TenantCreateWithoutBedOccupanciesInput, Prisma.TenantUncheckedCreateWithoutBedOccupanciesInput>
+  connectOrCreate?: Prisma.TenantCreateOrConnectWithoutBedOccupanciesInput
+  upsert?: Prisma.TenantUpsertWithoutBedOccupanciesInput
+  connect?: Prisma.TenantWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.TenantUpdateToOneWithWhereWithoutBedOccupanciesInput, Prisma.TenantUpdateWithoutBedOccupanciesInput>, Prisma.TenantUncheckedUpdateWithoutBedOccupanciesInput>
+}
+
 export type TenantCreateNestedOneWithoutDepartmentsInput = {
   create?: Prisma.XOR<Prisma.TenantCreateWithoutDepartmentsInput, Prisma.TenantUncheckedCreateWithoutDepartmentsInput>
   connectOrCreate?: Prisma.TenantCreateOrConnectWithoutDepartmentsInput
@@ -1556,6 +1577,7 @@ export type TenantCreateWithoutMembershipsInput = {
   wards?: Prisma.WardCreateNestedManyWithoutTenantInput
   rooms?: Prisma.RoomCreateNestedManyWithoutTenantInput
   beds?: Prisma.BedCreateNestedManyWithoutTenantInput
+  bedOccupancies?: Prisma.BedOccupancyCreateNestedManyWithoutTenantInput
   patients?: Prisma.PatientCreateNestedManyWithoutTenantInput
   allergies?: Prisma.AllergyCreateNestedManyWithoutTenantInput
   insurancePolicies?: Prisma.InsurancePolicyCreateNestedManyWithoutTenantInput
@@ -1618,6 +1640,7 @@ export type TenantUncheckedCreateWithoutMembershipsInput = {
   wards?: Prisma.WardUncheckedCreateNestedManyWithoutTenantInput
   rooms?: Prisma.RoomUncheckedCreateNestedManyWithoutTenantInput
   beds?: Prisma.BedUncheckedCreateNestedManyWithoutTenantInput
+  bedOccupancies?: Prisma.BedOccupancyUncheckedCreateNestedManyWithoutTenantInput
   patients?: Prisma.PatientUncheckedCreateNestedManyWithoutTenantInput
   allergies?: Prisma.AllergyUncheckedCreateNestedManyWithoutTenantInput
   insurancePolicies?: Prisma.InsurancePolicyUncheckedCreateNestedManyWithoutTenantInput
@@ -1696,6 +1719,7 @@ export type TenantUpdateWithoutMembershipsInput = {
   wards?: Prisma.WardUpdateManyWithoutTenantNestedInput
   rooms?: Prisma.RoomUpdateManyWithoutTenantNestedInput
   beds?: Prisma.BedUpdateManyWithoutTenantNestedInput
+  bedOccupancies?: Prisma.BedOccupancyUpdateManyWithoutTenantNestedInput
   patients?: Prisma.PatientUpdateManyWithoutTenantNestedInput
   allergies?: Prisma.AllergyUpdateManyWithoutTenantNestedInput
   insurancePolicies?: Prisma.InsurancePolicyUpdateManyWithoutTenantNestedInput
@@ -1758,6 +1782,7 @@ export type TenantUncheckedUpdateWithoutMembershipsInput = {
   wards?: Prisma.WardUncheckedUpdateManyWithoutTenantNestedInput
   rooms?: Prisma.RoomUncheckedUpdateManyWithoutTenantNestedInput
   beds?: Prisma.BedUncheckedUpdateManyWithoutTenantNestedInput
+  bedOccupancies?: Prisma.BedOccupancyUncheckedUpdateManyWithoutTenantNestedInput
   patients?: Prisma.PatientUncheckedUpdateManyWithoutTenantNestedInput
   allergies?: Prisma.AllergyUncheckedUpdateManyWithoutTenantNestedInput
   insurancePolicies?: Prisma.InsurancePolicyUncheckedUpdateManyWithoutTenantNestedInput
@@ -1820,6 +1845,7 @@ export type TenantCreateWithoutMembershipInvitesInput = {
   wards?: Prisma.WardCreateNestedManyWithoutTenantInput
   rooms?: Prisma.RoomCreateNestedManyWithoutTenantInput
   beds?: Prisma.BedCreateNestedManyWithoutTenantInput
+  bedOccupancies?: Prisma.BedOccupancyCreateNestedManyWithoutTenantInput
   patients?: Prisma.PatientCreateNestedManyWithoutTenantInput
   allergies?: Prisma.AllergyCreateNestedManyWithoutTenantInput
   insurancePolicies?: Prisma.InsurancePolicyCreateNestedManyWithoutTenantInput
@@ -1882,6 +1908,7 @@ export type TenantUncheckedCreateWithoutMembershipInvitesInput = {
   wards?: Prisma.WardUncheckedCreateNestedManyWithoutTenantInput
   rooms?: Prisma.RoomUncheckedCreateNestedManyWithoutTenantInput
   beds?: Prisma.BedUncheckedCreateNestedManyWithoutTenantInput
+  bedOccupancies?: Prisma.BedOccupancyUncheckedCreateNestedManyWithoutTenantInput
   patients?: Prisma.PatientUncheckedCreateNestedManyWithoutTenantInput
   allergies?: Prisma.AllergyUncheckedCreateNestedManyWithoutTenantInput
   insurancePolicies?: Prisma.InsurancePolicyUncheckedCreateNestedManyWithoutTenantInput
@@ -1960,6 +1987,7 @@ export type TenantUpdateWithoutMembershipInvitesInput = {
   wards?: Prisma.WardUpdateManyWithoutTenantNestedInput
   rooms?: Prisma.RoomUpdateManyWithoutTenantNestedInput
   beds?: Prisma.BedUpdateManyWithoutTenantNestedInput
+  bedOccupancies?: Prisma.BedOccupancyUpdateManyWithoutTenantNestedInput
   patients?: Prisma.PatientUpdateManyWithoutTenantNestedInput
   allergies?: Prisma.AllergyUpdateManyWithoutTenantNestedInput
   insurancePolicies?: Prisma.InsurancePolicyUpdateManyWithoutTenantNestedInput
@@ -2022,6 +2050,7 @@ export type TenantUncheckedUpdateWithoutMembershipInvitesInput = {
   wards?: Prisma.WardUncheckedUpdateManyWithoutTenantNestedInput
   rooms?: Prisma.RoomUncheckedUpdateManyWithoutTenantNestedInput
   beds?: Prisma.BedUncheckedUpdateManyWithoutTenantNestedInput
+  bedOccupancies?: Prisma.BedOccupancyUncheckedUpdateManyWithoutTenantNestedInput
   patients?: Prisma.PatientUncheckedUpdateManyWithoutTenantNestedInput
   allergies?: Prisma.AllergyUncheckedUpdateManyWithoutTenantNestedInput
   insurancePolicies?: Prisma.InsurancePolicyUncheckedUpdateManyWithoutTenantNestedInput
@@ -2084,6 +2113,7 @@ export type TenantCreateWithoutRolesInput = {
   wards?: Prisma.WardCreateNestedManyWithoutTenantInput
   rooms?: Prisma.RoomCreateNestedManyWithoutTenantInput
   beds?: Prisma.BedCreateNestedManyWithoutTenantInput
+  bedOccupancies?: Prisma.BedOccupancyCreateNestedManyWithoutTenantInput
   patients?: Prisma.PatientCreateNestedManyWithoutTenantInput
   allergies?: Prisma.AllergyCreateNestedManyWithoutTenantInput
   insurancePolicies?: Prisma.InsurancePolicyCreateNestedManyWithoutTenantInput
@@ -2146,6 +2176,7 @@ export type TenantUncheckedCreateWithoutRolesInput = {
   wards?: Prisma.WardUncheckedCreateNestedManyWithoutTenantInput
   rooms?: Prisma.RoomUncheckedCreateNestedManyWithoutTenantInput
   beds?: Prisma.BedUncheckedCreateNestedManyWithoutTenantInput
+  bedOccupancies?: Prisma.BedOccupancyUncheckedCreateNestedManyWithoutTenantInput
   patients?: Prisma.PatientUncheckedCreateNestedManyWithoutTenantInput
   allergies?: Prisma.AllergyUncheckedCreateNestedManyWithoutTenantInput
   insurancePolicies?: Prisma.InsurancePolicyUncheckedCreateNestedManyWithoutTenantInput
@@ -2224,6 +2255,7 @@ export type TenantUpdateWithoutRolesInput = {
   wards?: Prisma.WardUpdateManyWithoutTenantNestedInput
   rooms?: Prisma.RoomUpdateManyWithoutTenantNestedInput
   beds?: Prisma.BedUpdateManyWithoutTenantNestedInput
+  bedOccupancies?: Prisma.BedOccupancyUpdateManyWithoutTenantNestedInput
   patients?: Prisma.PatientUpdateManyWithoutTenantNestedInput
   allergies?: Prisma.AllergyUpdateManyWithoutTenantNestedInput
   insurancePolicies?: Prisma.InsurancePolicyUpdateManyWithoutTenantNestedInput
@@ -2286,6 +2318,7 @@ export type TenantUncheckedUpdateWithoutRolesInput = {
   wards?: Prisma.WardUncheckedUpdateManyWithoutTenantNestedInput
   rooms?: Prisma.RoomUncheckedUpdateManyWithoutTenantNestedInput
   beds?: Prisma.BedUncheckedUpdateManyWithoutTenantNestedInput
+  bedOccupancies?: Prisma.BedOccupancyUncheckedUpdateManyWithoutTenantNestedInput
   patients?: Prisma.PatientUncheckedUpdateManyWithoutTenantNestedInput
   allergies?: Prisma.AllergyUncheckedUpdateManyWithoutTenantNestedInput
   insurancePolicies?: Prisma.InsurancePolicyUncheckedUpdateManyWithoutTenantNestedInput
@@ -2349,6 +2382,7 @@ export type TenantCreateWithoutAdmissionsInput = {
   wards?: Prisma.WardCreateNestedManyWithoutTenantInput
   rooms?: Prisma.RoomCreateNestedManyWithoutTenantInput
   beds?: Prisma.BedCreateNestedManyWithoutTenantInput
+  bedOccupancies?: Prisma.BedOccupancyCreateNestedManyWithoutTenantInput
   patients?: Prisma.PatientCreateNestedManyWithoutTenantInput
   allergies?: Prisma.AllergyCreateNestedManyWithoutTenantInput
   insurancePolicies?: Prisma.InsurancePolicyCreateNestedManyWithoutTenantInput
@@ -2411,6 +2445,7 @@ export type TenantUncheckedCreateWithoutAdmissionsInput = {
   wards?: Prisma.WardUncheckedCreateNestedManyWithoutTenantInput
   rooms?: Prisma.RoomUncheckedCreateNestedManyWithoutTenantInput
   beds?: Prisma.BedUncheckedCreateNestedManyWithoutTenantInput
+  bedOccupancies?: Prisma.BedOccupancyUncheckedCreateNestedManyWithoutTenantInput
   patients?: Prisma.PatientUncheckedCreateNestedManyWithoutTenantInput
   allergies?: Prisma.AllergyUncheckedCreateNestedManyWithoutTenantInput
   insurancePolicies?: Prisma.InsurancePolicyUncheckedCreateNestedManyWithoutTenantInput
@@ -2489,6 +2524,7 @@ export type TenantUpdateWithoutAdmissionsInput = {
   wards?: Prisma.WardUpdateManyWithoutTenantNestedInput
   rooms?: Prisma.RoomUpdateManyWithoutTenantNestedInput
   beds?: Prisma.BedUpdateManyWithoutTenantNestedInput
+  bedOccupancies?: Prisma.BedOccupancyUpdateManyWithoutTenantNestedInput
   patients?: Prisma.PatientUpdateManyWithoutTenantNestedInput
   allergies?: Prisma.AllergyUpdateManyWithoutTenantNestedInput
   insurancePolicies?: Prisma.InsurancePolicyUpdateManyWithoutTenantNestedInput
@@ -2551,6 +2587,7 @@ export type TenantUncheckedUpdateWithoutAdmissionsInput = {
   wards?: Prisma.WardUncheckedUpdateManyWithoutTenantNestedInput
   rooms?: Prisma.RoomUncheckedUpdateManyWithoutTenantNestedInput
   beds?: Prisma.BedUncheckedUpdateManyWithoutTenantNestedInput
+  bedOccupancies?: Prisma.BedOccupancyUncheckedUpdateManyWithoutTenantNestedInput
   patients?: Prisma.PatientUncheckedUpdateManyWithoutTenantNestedInput
   allergies?: Prisma.AllergyUncheckedUpdateManyWithoutTenantNestedInput
   insurancePolicies?: Prisma.InsurancePolicyUncheckedUpdateManyWithoutTenantNestedInput
@@ -2613,6 +2650,7 @@ export type TenantCreateWithoutAppointmentsInput = {
   wards?: Prisma.WardCreateNestedManyWithoutTenantInput
   rooms?: Prisma.RoomCreateNestedManyWithoutTenantInput
   beds?: Prisma.BedCreateNestedManyWithoutTenantInput
+  bedOccupancies?: Prisma.BedOccupancyCreateNestedManyWithoutTenantInput
   patients?: Prisma.PatientCreateNestedManyWithoutTenantInput
   allergies?: Prisma.AllergyCreateNestedManyWithoutTenantInput
   insurancePolicies?: Prisma.InsurancePolicyCreateNestedManyWithoutTenantInput
@@ -2675,6 +2713,7 @@ export type TenantUncheckedCreateWithoutAppointmentsInput = {
   wards?: Prisma.WardUncheckedCreateNestedManyWithoutTenantInput
   rooms?: Prisma.RoomUncheckedCreateNestedManyWithoutTenantInput
   beds?: Prisma.BedUncheckedCreateNestedManyWithoutTenantInput
+  bedOccupancies?: Prisma.BedOccupancyUncheckedCreateNestedManyWithoutTenantInput
   patients?: Prisma.PatientUncheckedCreateNestedManyWithoutTenantInput
   allergies?: Prisma.AllergyUncheckedCreateNestedManyWithoutTenantInput
   insurancePolicies?: Prisma.InsurancePolicyUncheckedCreateNestedManyWithoutTenantInput
@@ -2753,6 +2792,7 @@ export type TenantUpdateWithoutAppointmentsInput = {
   wards?: Prisma.WardUpdateManyWithoutTenantNestedInput
   rooms?: Prisma.RoomUpdateManyWithoutTenantNestedInput
   beds?: Prisma.BedUpdateManyWithoutTenantNestedInput
+  bedOccupancies?: Prisma.BedOccupancyUpdateManyWithoutTenantNestedInput
   patients?: Prisma.PatientUpdateManyWithoutTenantNestedInput
   allergies?: Prisma.AllergyUpdateManyWithoutTenantNestedInput
   insurancePolicies?: Prisma.InsurancePolicyUpdateManyWithoutTenantNestedInput
@@ -2815,6 +2855,7 @@ export type TenantUncheckedUpdateWithoutAppointmentsInput = {
   wards?: Prisma.WardUncheckedUpdateManyWithoutTenantNestedInput
   rooms?: Prisma.RoomUncheckedUpdateManyWithoutTenantNestedInput
   beds?: Prisma.BedUncheckedUpdateManyWithoutTenantNestedInput
+  bedOccupancies?: Prisma.BedOccupancyUncheckedUpdateManyWithoutTenantNestedInput
   patients?: Prisma.PatientUncheckedUpdateManyWithoutTenantNestedInput
   allergies?: Prisma.AllergyUncheckedUpdateManyWithoutTenantNestedInput
   insurancePolicies?: Prisma.InsurancePolicyUncheckedUpdateManyWithoutTenantNestedInput
@@ -2877,6 +2918,7 @@ export type TenantCreateWithoutDiagnosesInput = {
   wards?: Prisma.WardCreateNestedManyWithoutTenantInput
   rooms?: Prisma.RoomCreateNestedManyWithoutTenantInput
   beds?: Prisma.BedCreateNestedManyWithoutTenantInput
+  bedOccupancies?: Prisma.BedOccupancyCreateNestedManyWithoutTenantInput
   patients?: Prisma.PatientCreateNestedManyWithoutTenantInput
   allergies?: Prisma.AllergyCreateNestedManyWithoutTenantInput
   insurancePolicies?: Prisma.InsurancePolicyCreateNestedManyWithoutTenantInput
@@ -2939,6 +2981,7 @@ export type TenantUncheckedCreateWithoutDiagnosesInput = {
   wards?: Prisma.WardUncheckedCreateNestedManyWithoutTenantInput
   rooms?: Prisma.RoomUncheckedCreateNestedManyWithoutTenantInput
   beds?: Prisma.BedUncheckedCreateNestedManyWithoutTenantInput
+  bedOccupancies?: Prisma.BedOccupancyUncheckedCreateNestedManyWithoutTenantInput
   patients?: Prisma.PatientUncheckedCreateNestedManyWithoutTenantInput
   allergies?: Prisma.AllergyUncheckedCreateNestedManyWithoutTenantInput
   insurancePolicies?: Prisma.InsurancePolicyUncheckedCreateNestedManyWithoutTenantInput
@@ -3017,6 +3060,7 @@ export type TenantUpdateWithoutDiagnosesInput = {
   wards?: Prisma.WardUpdateManyWithoutTenantNestedInput
   rooms?: Prisma.RoomUpdateManyWithoutTenantNestedInput
   beds?: Prisma.BedUpdateManyWithoutTenantNestedInput
+  bedOccupancies?: Prisma.BedOccupancyUpdateManyWithoutTenantNestedInput
   patients?: Prisma.PatientUpdateManyWithoutTenantNestedInput
   allergies?: Prisma.AllergyUpdateManyWithoutTenantNestedInput
   insurancePolicies?: Prisma.InsurancePolicyUpdateManyWithoutTenantNestedInput
@@ -3079,6 +3123,7 @@ export type TenantUncheckedUpdateWithoutDiagnosesInput = {
   wards?: Prisma.WardUncheckedUpdateManyWithoutTenantNestedInput
   rooms?: Prisma.RoomUncheckedUpdateManyWithoutTenantNestedInput
   beds?: Prisma.BedUncheckedUpdateManyWithoutTenantNestedInput
+  bedOccupancies?: Prisma.BedOccupancyUncheckedUpdateManyWithoutTenantNestedInput
   patients?: Prisma.PatientUncheckedUpdateManyWithoutTenantNestedInput
   allergies?: Prisma.AllergyUncheckedUpdateManyWithoutTenantNestedInput
   insurancePolicies?: Prisma.InsurancePolicyUncheckedUpdateManyWithoutTenantNestedInput
@@ -3141,6 +3186,7 @@ export type TenantCreateWithoutEncountersInput = {
   wards?: Prisma.WardCreateNestedManyWithoutTenantInput
   rooms?: Prisma.RoomCreateNestedManyWithoutTenantInput
   beds?: Prisma.BedCreateNestedManyWithoutTenantInput
+  bedOccupancies?: Prisma.BedOccupancyCreateNestedManyWithoutTenantInput
   patients?: Prisma.PatientCreateNestedManyWithoutTenantInput
   allergies?: Prisma.AllergyCreateNestedManyWithoutTenantInput
   insurancePolicies?: Prisma.InsurancePolicyCreateNestedManyWithoutTenantInput
@@ -3203,6 +3249,7 @@ export type TenantUncheckedCreateWithoutEncountersInput = {
   wards?: Prisma.WardUncheckedCreateNestedManyWithoutTenantInput
   rooms?: Prisma.RoomUncheckedCreateNestedManyWithoutTenantInput
   beds?: Prisma.BedUncheckedCreateNestedManyWithoutTenantInput
+  bedOccupancies?: Prisma.BedOccupancyUncheckedCreateNestedManyWithoutTenantInput
   patients?: Prisma.PatientUncheckedCreateNestedManyWithoutTenantInput
   allergies?: Prisma.AllergyUncheckedCreateNestedManyWithoutTenantInput
   insurancePolicies?: Prisma.InsurancePolicyUncheckedCreateNestedManyWithoutTenantInput
@@ -3281,6 +3328,7 @@ export type TenantUpdateWithoutEncountersInput = {
   wards?: Prisma.WardUpdateManyWithoutTenantNestedInput
   rooms?: Prisma.RoomUpdateManyWithoutTenantNestedInput
   beds?: Prisma.BedUpdateManyWithoutTenantNestedInput
+  bedOccupancies?: Prisma.BedOccupancyUpdateManyWithoutTenantNestedInput
   patients?: Prisma.PatientUpdateManyWithoutTenantNestedInput
   allergies?: Prisma.AllergyUpdateManyWithoutTenantNestedInput
   insurancePolicies?: Prisma.InsurancePolicyUpdateManyWithoutTenantNestedInput
@@ -3343,6 +3391,7 @@ export type TenantUncheckedUpdateWithoutEncountersInput = {
   wards?: Prisma.WardUncheckedUpdateManyWithoutTenantNestedInput
   rooms?: Prisma.RoomUncheckedUpdateManyWithoutTenantNestedInput
   beds?: Prisma.BedUncheckedUpdateManyWithoutTenantNestedInput
+  bedOccupancies?: Prisma.BedOccupancyUncheckedUpdateManyWithoutTenantNestedInput
   patients?: Prisma.PatientUncheckedUpdateManyWithoutTenantNestedInput
   allergies?: Prisma.AllergyUncheckedUpdateManyWithoutTenantNestedInput
   insurancePolicies?: Prisma.InsurancePolicyUncheckedUpdateManyWithoutTenantNestedInput
@@ -3405,6 +3454,7 @@ export type TenantCreateWithoutPrescriptionsInput = {
   wards?: Prisma.WardCreateNestedManyWithoutTenantInput
   rooms?: Prisma.RoomCreateNestedManyWithoutTenantInput
   beds?: Prisma.BedCreateNestedManyWithoutTenantInput
+  bedOccupancies?: Prisma.BedOccupancyCreateNestedManyWithoutTenantInput
   patients?: Prisma.PatientCreateNestedManyWithoutTenantInput
   allergies?: Prisma.AllergyCreateNestedManyWithoutTenantInput
   insurancePolicies?: Prisma.InsurancePolicyCreateNestedManyWithoutTenantInput
@@ -3467,6 +3517,7 @@ export type TenantUncheckedCreateWithoutPrescriptionsInput = {
   wards?: Prisma.WardUncheckedCreateNestedManyWithoutTenantInput
   rooms?: Prisma.RoomUncheckedCreateNestedManyWithoutTenantInput
   beds?: Prisma.BedUncheckedCreateNestedManyWithoutTenantInput
+  bedOccupancies?: Prisma.BedOccupancyUncheckedCreateNestedManyWithoutTenantInput
   patients?: Prisma.PatientUncheckedCreateNestedManyWithoutTenantInput
   allergies?: Prisma.AllergyUncheckedCreateNestedManyWithoutTenantInput
   insurancePolicies?: Prisma.InsurancePolicyUncheckedCreateNestedManyWithoutTenantInput
@@ -3545,6 +3596,7 @@ export type TenantUpdateWithoutPrescriptionsInput = {
   wards?: Prisma.WardUpdateManyWithoutTenantNestedInput
   rooms?: Prisma.RoomUpdateManyWithoutTenantNestedInput
   beds?: Prisma.BedUpdateManyWithoutTenantNestedInput
+  bedOccupancies?: Prisma.BedOccupancyUpdateManyWithoutTenantNestedInput
   patients?: Prisma.PatientUpdateManyWithoutTenantNestedInput
   allergies?: Prisma.AllergyUpdateManyWithoutTenantNestedInput
   insurancePolicies?: Prisma.InsurancePolicyUpdateManyWithoutTenantNestedInput
@@ -3607,6 +3659,7 @@ export type TenantUncheckedUpdateWithoutPrescriptionsInput = {
   wards?: Prisma.WardUncheckedUpdateManyWithoutTenantNestedInput
   rooms?: Prisma.RoomUncheckedUpdateManyWithoutTenantNestedInput
   beds?: Prisma.BedUncheckedUpdateManyWithoutTenantNestedInput
+  bedOccupancies?: Prisma.BedOccupancyUncheckedUpdateManyWithoutTenantNestedInput
   patients?: Prisma.PatientUncheckedUpdateManyWithoutTenantNestedInput
   allergies?: Prisma.AllergyUncheckedUpdateManyWithoutTenantNestedInput
   insurancePolicies?: Prisma.InsurancePolicyUncheckedUpdateManyWithoutTenantNestedInput
@@ -3669,6 +3722,7 @@ export type TenantCreateWithoutPrescriptionItemsInput = {
   wards?: Prisma.WardCreateNestedManyWithoutTenantInput
   rooms?: Prisma.RoomCreateNestedManyWithoutTenantInput
   beds?: Prisma.BedCreateNestedManyWithoutTenantInput
+  bedOccupancies?: Prisma.BedOccupancyCreateNestedManyWithoutTenantInput
   patients?: Prisma.PatientCreateNestedManyWithoutTenantInput
   allergies?: Prisma.AllergyCreateNestedManyWithoutTenantInput
   insurancePolicies?: Prisma.InsurancePolicyCreateNestedManyWithoutTenantInput
@@ -3731,6 +3785,7 @@ export type TenantUncheckedCreateWithoutPrescriptionItemsInput = {
   wards?: Prisma.WardUncheckedCreateNestedManyWithoutTenantInput
   rooms?: Prisma.RoomUncheckedCreateNestedManyWithoutTenantInput
   beds?: Prisma.BedUncheckedCreateNestedManyWithoutTenantInput
+  bedOccupancies?: Prisma.BedOccupancyUncheckedCreateNestedManyWithoutTenantInput
   patients?: Prisma.PatientUncheckedCreateNestedManyWithoutTenantInput
   allergies?: Prisma.AllergyUncheckedCreateNestedManyWithoutTenantInput
   insurancePolicies?: Prisma.InsurancePolicyUncheckedCreateNestedManyWithoutTenantInput
@@ -3809,6 +3864,7 @@ export type TenantUpdateWithoutPrescriptionItemsInput = {
   wards?: Prisma.WardUpdateManyWithoutTenantNestedInput
   rooms?: Prisma.RoomUpdateManyWithoutTenantNestedInput
   beds?: Prisma.BedUpdateManyWithoutTenantNestedInput
+  bedOccupancies?: Prisma.BedOccupancyUpdateManyWithoutTenantNestedInput
   patients?: Prisma.PatientUpdateManyWithoutTenantNestedInput
   allergies?: Prisma.AllergyUpdateManyWithoutTenantNestedInput
   insurancePolicies?: Prisma.InsurancePolicyUpdateManyWithoutTenantNestedInput
@@ -3871,6 +3927,7 @@ export type TenantUncheckedUpdateWithoutPrescriptionItemsInput = {
   wards?: Prisma.WardUncheckedUpdateManyWithoutTenantNestedInput
   rooms?: Prisma.RoomUncheckedUpdateManyWithoutTenantNestedInput
   beds?: Prisma.BedUncheckedUpdateManyWithoutTenantNestedInput
+  bedOccupancies?: Prisma.BedOccupancyUncheckedUpdateManyWithoutTenantNestedInput
   patients?: Prisma.PatientUncheckedUpdateManyWithoutTenantNestedInput
   allergies?: Prisma.AllergyUncheckedUpdateManyWithoutTenantNestedInput
   insurancePolicies?: Prisma.InsurancePolicyUncheckedUpdateManyWithoutTenantNestedInput
@@ -3932,6 +3989,7 @@ export type TenantCreateWithoutQueueSequenceInput = {
   wards?: Prisma.WardCreateNestedManyWithoutTenantInput
   rooms?: Prisma.RoomCreateNestedManyWithoutTenantInput
   beds?: Prisma.BedCreateNestedManyWithoutTenantInput
+  bedOccupancies?: Prisma.BedOccupancyCreateNestedManyWithoutTenantInput
   patients?: Prisma.PatientCreateNestedManyWithoutTenantInput
   allergies?: Prisma.AllergyCreateNestedManyWithoutTenantInput
   insurancePolicies?: Prisma.InsurancePolicyCreateNestedManyWithoutTenantInput
@@ -3994,6 +4052,7 @@ export type TenantUncheckedCreateWithoutQueueSequenceInput = {
   wards?: Prisma.WardUncheckedCreateNestedManyWithoutTenantInput
   rooms?: Prisma.RoomUncheckedCreateNestedManyWithoutTenantInput
   beds?: Prisma.BedUncheckedCreateNestedManyWithoutTenantInput
+  bedOccupancies?: Prisma.BedOccupancyUncheckedCreateNestedManyWithoutTenantInput
   patients?: Prisma.PatientUncheckedCreateNestedManyWithoutTenantInput
   allergies?: Prisma.AllergyUncheckedCreateNestedManyWithoutTenantInput
   insurancePolicies?: Prisma.InsurancePolicyUncheckedCreateNestedManyWithoutTenantInput
@@ -4072,6 +4131,7 @@ export type TenantUpdateWithoutQueueSequenceInput = {
   wards?: Prisma.WardUpdateManyWithoutTenantNestedInput
   rooms?: Prisma.RoomUpdateManyWithoutTenantNestedInput
   beds?: Prisma.BedUpdateManyWithoutTenantNestedInput
+  bedOccupancies?: Prisma.BedOccupancyUpdateManyWithoutTenantNestedInput
   patients?: Prisma.PatientUpdateManyWithoutTenantNestedInput
   allergies?: Prisma.AllergyUpdateManyWithoutTenantNestedInput
   insurancePolicies?: Prisma.InsurancePolicyUpdateManyWithoutTenantNestedInput
@@ -4134,6 +4194,7 @@ export type TenantUncheckedUpdateWithoutQueueSequenceInput = {
   wards?: Prisma.WardUncheckedUpdateManyWithoutTenantNestedInput
   rooms?: Prisma.RoomUncheckedUpdateManyWithoutTenantNestedInput
   beds?: Prisma.BedUncheckedUpdateManyWithoutTenantNestedInput
+  bedOccupancies?: Prisma.BedOccupancyUncheckedUpdateManyWithoutTenantNestedInput
   patients?: Prisma.PatientUncheckedUpdateManyWithoutTenantNestedInput
   allergies?: Prisma.AllergyUncheckedUpdateManyWithoutTenantNestedInput
   insurancePolicies?: Prisma.InsurancePolicyUncheckedUpdateManyWithoutTenantNestedInput
@@ -4197,6 +4258,7 @@ export type TenantCreateWithoutVitalSignsInput = {
   wards?: Prisma.WardCreateNestedManyWithoutTenantInput
   rooms?: Prisma.RoomCreateNestedManyWithoutTenantInput
   beds?: Prisma.BedCreateNestedManyWithoutTenantInput
+  bedOccupancies?: Prisma.BedOccupancyCreateNestedManyWithoutTenantInput
   patients?: Prisma.PatientCreateNestedManyWithoutTenantInput
   allergies?: Prisma.AllergyCreateNestedManyWithoutTenantInput
   insurancePolicies?: Prisma.InsurancePolicyCreateNestedManyWithoutTenantInput
@@ -4259,6 +4321,7 @@ export type TenantUncheckedCreateWithoutVitalSignsInput = {
   wards?: Prisma.WardUncheckedCreateNestedManyWithoutTenantInput
   rooms?: Prisma.RoomUncheckedCreateNestedManyWithoutTenantInput
   beds?: Prisma.BedUncheckedCreateNestedManyWithoutTenantInput
+  bedOccupancies?: Prisma.BedOccupancyUncheckedCreateNestedManyWithoutTenantInput
   patients?: Prisma.PatientUncheckedCreateNestedManyWithoutTenantInput
   allergies?: Prisma.AllergyUncheckedCreateNestedManyWithoutTenantInput
   insurancePolicies?: Prisma.InsurancePolicyUncheckedCreateNestedManyWithoutTenantInput
@@ -4337,6 +4400,7 @@ export type TenantUpdateWithoutVitalSignsInput = {
   wards?: Prisma.WardUpdateManyWithoutTenantNestedInput
   rooms?: Prisma.RoomUpdateManyWithoutTenantNestedInput
   beds?: Prisma.BedUpdateManyWithoutTenantNestedInput
+  bedOccupancies?: Prisma.BedOccupancyUpdateManyWithoutTenantNestedInput
   patients?: Prisma.PatientUpdateManyWithoutTenantNestedInput
   allergies?: Prisma.AllergyUpdateManyWithoutTenantNestedInput
   insurancePolicies?: Prisma.InsurancePolicyUpdateManyWithoutTenantNestedInput
@@ -4399,6 +4463,7 @@ export type TenantUncheckedUpdateWithoutVitalSignsInput = {
   wards?: Prisma.WardUncheckedUpdateManyWithoutTenantNestedInput
   rooms?: Prisma.RoomUncheckedUpdateManyWithoutTenantNestedInput
   beds?: Prisma.BedUncheckedUpdateManyWithoutTenantNestedInput
+  bedOccupancies?: Prisma.BedOccupancyUncheckedUpdateManyWithoutTenantNestedInput
   patients?: Prisma.PatientUncheckedUpdateManyWithoutTenantNestedInput
   allergies?: Prisma.AllergyUncheckedUpdateManyWithoutTenantNestedInput
   insurancePolicies?: Prisma.InsurancePolicyUncheckedUpdateManyWithoutTenantNestedInput
@@ -4461,6 +4526,7 @@ export type TenantCreateWithoutInvoicesInput = {
   wards?: Prisma.WardCreateNestedManyWithoutTenantInput
   rooms?: Prisma.RoomCreateNestedManyWithoutTenantInput
   beds?: Prisma.BedCreateNestedManyWithoutTenantInput
+  bedOccupancies?: Prisma.BedOccupancyCreateNestedManyWithoutTenantInput
   patients?: Prisma.PatientCreateNestedManyWithoutTenantInput
   allergies?: Prisma.AllergyCreateNestedManyWithoutTenantInput
   insurancePolicies?: Prisma.InsurancePolicyCreateNestedManyWithoutTenantInput
@@ -4523,6 +4589,7 @@ export type TenantUncheckedCreateWithoutInvoicesInput = {
   wards?: Prisma.WardUncheckedCreateNestedManyWithoutTenantInput
   rooms?: Prisma.RoomUncheckedCreateNestedManyWithoutTenantInput
   beds?: Prisma.BedUncheckedCreateNestedManyWithoutTenantInput
+  bedOccupancies?: Prisma.BedOccupancyUncheckedCreateNestedManyWithoutTenantInput
   patients?: Prisma.PatientUncheckedCreateNestedManyWithoutTenantInput
   allergies?: Prisma.AllergyUncheckedCreateNestedManyWithoutTenantInput
   insurancePolicies?: Prisma.InsurancePolicyUncheckedCreateNestedManyWithoutTenantInput
@@ -4601,6 +4668,7 @@ export type TenantUpdateWithoutInvoicesInput = {
   wards?: Prisma.WardUpdateManyWithoutTenantNestedInput
   rooms?: Prisma.RoomUpdateManyWithoutTenantNestedInput
   beds?: Prisma.BedUpdateManyWithoutTenantNestedInput
+  bedOccupancies?: Prisma.BedOccupancyUpdateManyWithoutTenantNestedInput
   patients?: Prisma.PatientUpdateManyWithoutTenantNestedInput
   allergies?: Prisma.AllergyUpdateManyWithoutTenantNestedInput
   insurancePolicies?: Prisma.InsurancePolicyUpdateManyWithoutTenantNestedInput
@@ -4663,6 +4731,7 @@ export type TenantUncheckedUpdateWithoutInvoicesInput = {
   wards?: Prisma.WardUncheckedUpdateManyWithoutTenantNestedInput
   rooms?: Prisma.RoomUncheckedUpdateManyWithoutTenantNestedInput
   beds?: Prisma.BedUncheckedUpdateManyWithoutTenantNestedInput
+  bedOccupancies?: Prisma.BedOccupancyUncheckedUpdateManyWithoutTenantNestedInput
   patients?: Prisma.PatientUncheckedUpdateManyWithoutTenantNestedInput
   allergies?: Prisma.AllergyUncheckedUpdateManyWithoutTenantNestedInput
   insurancePolicies?: Prisma.InsurancePolicyUncheckedUpdateManyWithoutTenantNestedInput
@@ -4725,6 +4794,7 @@ export type TenantCreateWithoutInvoiceItemsInput = {
   wards?: Prisma.WardCreateNestedManyWithoutTenantInput
   rooms?: Prisma.RoomCreateNestedManyWithoutTenantInput
   beds?: Prisma.BedCreateNestedManyWithoutTenantInput
+  bedOccupancies?: Prisma.BedOccupancyCreateNestedManyWithoutTenantInput
   patients?: Prisma.PatientCreateNestedManyWithoutTenantInput
   allergies?: Prisma.AllergyCreateNestedManyWithoutTenantInput
   insurancePolicies?: Prisma.InsurancePolicyCreateNestedManyWithoutTenantInput
@@ -4787,6 +4857,7 @@ export type TenantUncheckedCreateWithoutInvoiceItemsInput = {
   wards?: Prisma.WardUncheckedCreateNestedManyWithoutTenantInput
   rooms?: Prisma.RoomUncheckedCreateNestedManyWithoutTenantInput
   beds?: Prisma.BedUncheckedCreateNestedManyWithoutTenantInput
+  bedOccupancies?: Prisma.BedOccupancyUncheckedCreateNestedManyWithoutTenantInput
   patients?: Prisma.PatientUncheckedCreateNestedManyWithoutTenantInput
   allergies?: Prisma.AllergyUncheckedCreateNestedManyWithoutTenantInput
   insurancePolicies?: Prisma.InsurancePolicyUncheckedCreateNestedManyWithoutTenantInput
@@ -4865,6 +4936,7 @@ export type TenantUpdateWithoutInvoiceItemsInput = {
   wards?: Prisma.WardUpdateManyWithoutTenantNestedInput
   rooms?: Prisma.RoomUpdateManyWithoutTenantNestedInput
   beds?: Prisma.BedUpdateManyWithoutTenantNestedInput
+  bedOccupancies?: Prisma.BedOccupancyUpdateManyWithoutTenantNestedInput
   patients?: Prisma.PatientUpdateManyWithoutTenantNestedInput
   allergies?: Prisma.AllergyUpdateManyWithoutTenantNestedInput
   insurancePolicies?: Prisma.InsurancePolicyUpdateManyWithoutTenantNestedInput
@@ -4927,6 +4999,7 @@ export type TenantUncheckedUpdateWithoutInvoiceItemsInput = {
   wards?: Prisma.WardUncheckedUpdateManyWithoutTenantNestedInput
   rooms?: Prisma.RoomUncheckedUpdateManyWithoutTenantNestedInput
   beds?: Prisma.BedUncheckedUpdateManyWithoutTenantNestedInput
+  bedOccupancies?: Prisma.BedOccupancyUncheckedUpdateManyWithoutTenantNestedInput
   patients?: Prisma.PatientUncheckedUpdateManyWithoutTenantNestedInput
   allergies?: Prisma.AllergyUncheckedUpdateManyWithoutTenantNestedInput
   insurancePolicies?: Prisma.InsurancePolicyUncheckedUpdateManyWithoutTenantNestedInput
@@ -4989,6 +5062,7 @@ export type TenantCreateWithoutPaymentsInput = {
   wards?: Prisma.WardCreateNestedManyWithoutTenantInput
   rooms?: Prisma.RoomCreateNestedManyWithoutTenantInput
   beds?: Prisma.BedCreateNestedManyWithoutTenantInput
+  bedOccupancies?: Prisma.BedOccupancyCreateNestedManyWithoutTenantInput
   patients?: Prisma.PatientCreateNestedManyWithoutTenantInput
   allergies?: Prisma.AllergyCreateNestedManyWithoutTenantInput
   insurancePolicies?: Prisma.InsurancePolicyCreateNestedManyWithoutTenantInput
@@ -5051,6 +5125,7 @@ export type TenantUncheckedCreateWithoutPaymentsInput = {
   wards?: Prisma.WardUncheckedCreateNestedManyWithoutTenantInput
   rooms?: Prisma.RoomUncheckedCreateNestedManyWithoutTenantInput
   beds?: Prisma.BedUncheckedCreateNestedManyWithoutTenantInput
+  bedOccupancies?: Prisma.BedOccupancyUncheckedCreateNestedManyWithoutTenantInput
   patients?: Prisma.PatientUncheckedCreateNestedManyWithoutTenantInput
   allergies?: Prisma.AllergyUncheckedCreateNestedManyWithoutTenantInput
   insurancePolicies?: Prisma.InsurancePolicyUncheckedCreateNestedManyWithoutTenantInput
@@ -5129,6 +5204,7 @@ export type TenantUpdateWithoutPaymentsInput = {
   wards?: Prisma.WardUpdateManyWithoutTenantNestedInput
   rooms?: Prisma.RoomUpdateManyWithoutTenantNestedInput
   beds?: Prisma.BedUpdateManyWithoutTenantNestedInput
+  bedOccupancies?: Prisma.BedOccupancyUpdateManyWithoutTenantNestedInput
   patients?: Prisma.PatientUpdateManyWithoutTenantNestedInput
   allergies?: Prisma.AllergyUpdateManyWithoutTenantNestedInput
   insurancePolicies?: Prisma.InsurancePolicyUpdateManyWithoutTenantNestedInput
@@ -5191,6 +5267,7 @@ export type TenantUncheckedUpdateWithoutPaymentsInput = {
   wards?: Prisma.WardUncheckedUpdateManyWithoutTenantNestedInput
   rooms?: Prisma.RoomUncheckedUpdateManyWithoutTenantNestedInput
   beds?: Prisma.BedUncheckedUpdateManyWithoutTenantNestedInput
+  bedOccupancies?: Prisma.BedOccupancyUncheckedUpdateManyWithoutTenantNestedInput
   patients?: Prisma.PatientUncheckedUpdateManyWithoutTenantNestedInput
   allergies?: Prisma.AllergyUncheckedUpdateManyWithoutTenantNestedInput
   insurancePolicies?: Prisma.InsurancePolicyUncheckedUpdateManyWithoutTenantNestedInput
@@ -5253,6 +5330,7 @@ export type TenantCreateWithoutInventoryItemsInput = {
   wards?: Prisma.WardCreateNestedManyWithoutTenantInput
   rooms?: Prisma.RoomCreateNestedManyWithoutTenantInput
   beds?: Prisma.BedCreateNestedManyWithoutTenantInput
+  bedOccupancies?: Prisma.BedOccupancyCreateNestedManyWithoutTenantInput
   patients?: Prisma.PatientCreateNestedManyWithoutTenantInput
   allergies?: Prisma.AllergyCreateNestedManyWithoutTenantInput
   insurancePolicies?: Prisma.InsurancePolicyCreateNestedManyWithoutTenantInput
@@ -5315,6 +5393,7 @@ export type TenantUncheckedCreateWithoutInventoryItemsInput = {
   wards?: Prisma.WardUncheckedCreateNestedManyWithoutTenantInput
   rooms?: Prisma.RoomUncheckedCreateNestedManyWithoutTenantInput
   beds?: Prisma.BedUncheckedCreateNestedManyWithoutTenantInput
+  bedOccupancies?: Prisma.BedOccupancyUncheckedCreateNestedManyWithoutTenantInput
   patients?: Prisma.PatientUncheckedCreateNestedManyWithoutTenantInput
   allergies?: Prisma.AllergyUncheckedCreateNestedManyWithoutTenantInput
   insurancePolicies?: Prisma.InsurancePolicyUncheckedCreateNestedManyWithoutTenantInput
@@ -5393,6 +5472,7 @@ export type TenantUpdateWithoutInventoryItemsInput = {
   wards?: Prisma.WardUpdateManyWithoutTenantNestedInput
   rooms?: Prisma.RoomUpdateManyWithoutTenantNestedInput
   beds?: Prisma.BedUpdateManyWithoutTenantNestedInput
+  bedOccupancies?: Prisma.BedOccupancyUpdateManyWithoutTenantNestedInput
   patients?: Prisma.PatientUpdateManyWithoutTenantNestedInput
   allergies?: Prisma.AllergyUpdateManyWithoutTenantNestedInput
   insurancePolicies?: Prisma.InsurancePolicyUpdateManyWithoutTenantNestedInput
@@ -5455,6 +5535,7 @@ export type TenantUncheckedUpdateWithoutInventoryItemsInput = {
   wards?: Prisma.WardUncheckedUpdateManyWithoutTenantNestedInput
   rooms?: Prisma.RoomUncheckedUpdateManyWithoutTenantNestedInput
   beds?: Prisma.BedUncheckedUpdateManyWithoutTenantNestedInput
+  bedOccupancies?: Prisma.BedOccupancyUncheckedUpdateManyWithoutTenantNestedInput
   patients?: Prisma.PatientUncheckedUpdateManyWithoutTenantNestedInput
   allergies?: Prisma.AllergyUncheckedUpdateManyWithoutTenantNestedInput
   insurancePolicies?: Prisma.InsurancePolicyUncheckedUpdateManyWithoutTenantNestedInput
@@ -5517,6 +5598,7 @@ export type TenantCreateWithoutStockMovementsInput = {
   wards?: Prisma.WardCreateNestedManyWithoutTenantInput
   rooms?: Prisma.RoomCreateNestedManyWithoutTenantInput
   beds?: Prisma.BedCreateNestedManyWithoutTenantInput
+  bedOccupancies?: Prisma.BedOccupancyCreateNestedManyWithoutTenantInput
   patients?: Prisma.PatientCreateNestedManyWithoutTenantInput
   allergies?: Prisma.AllergyCreateNestedManyWithoutTenantInput
   insurancePolicies?: Prisma.InsurancePolicyCreateNestedManyWithoutTenantInput
@@ -5579,6 +5661,7 @@ export type TenantUncheckedCreateWithoutStockMovementsInput = {
   wards?: Prisma.WardUncheckedCreateNestedManyWithoutTenantInput
   rooms?: Prisma.RoomUncheckedCreateNestedManyWithoutTenantInput
   beds?: Prisma.BedUncheckedCreateNestedManyWithoutTenantInput
+  bedOccupancies?: Prisma.BedOccupancyUncheckedCreateNestedManyWithoutTenantInput
   patients?: Prisma.PatientUncheckedCreateNestedManyWithoutTenantInput
   allergies?: Prisma.AllergyUncheckedCreateNestedManyWithoutTenantInput
   insurancePolicies?: Prisma.InsurancePolicyUncheckedCreateNestedManyWithoutTenantInput
@@ -5657,6 +5740,7 @@ export type TenantUpdateWithoutStockMovementsInput = {
   wards?: Prisma.WardUpdateManyWithoutTenantNestedInput
   rooms?: Prisma.RoomUpdateManyWithoutTenantNestedInput
   beds?: Prisma.BedUpdateManyWithoutTenantNestedInput
+  bedOccupancies?: Prisma.BedOccupancyUpdateManyWithoutTenantNestedInput
   patients?: Prisma.PatientUpdateManyWithoutTenantNestedInput
   allergies?: Prisma.AllergyUpdateManyWithoutTenantNestedInput
   insurancePolicies?: Prisma.InsurancePolicyUpdateManyWithoutTenantNestedInput
@@ -5719,6 +5803,7 @@ export type TenantUncheckedUpdateWithoutStockMovementsInput = {
   wards?: Prisma.WardUncheckedUpdateManyWithoutTenantNestedInput
   rooms?: Prisma.RoomUncheckedUpdateManyWithoutTenantNestedInput
   beds?: Prisma.BedUncheckedUpdateManyWithoutTenantNestedInput
+  bedOccupancies?: Prisma.BedOccupancyUncheckedUpdateManyWithoutTenantNestedInput
   patients?: Prisma.PatientUncheckedUpdateManyWithoutTenantNestedInput
   allergies?: Prisma.AllergyUncheckedUpdateManyWithoutTenantNestedInput
   insurancePolicies?: Prisma.InsurancePolicyUncheckedUpdateManyWithoutTenantNestedInput
@@ -5781,6 +5866,7 @@ export type TenantCreateWithoutLabOrdersInput = {
   wards?: Prisma.WardCreateNestedManyWithoutTenantInput
   rooms?: Prisma.RoomCreateNestedManyWithoutTenantInput
   beds?: Prisma.BedCreateNestedManyWithoutTenantInput
+  bedOccupancies?: Prisma.BedOccupancyCreateNestedManyWithoutTenantInput
   patients?: Prisma.PatientCreateNestedManyWithoutTenantInput
   allergies?: Prisma.AllergyCreateNestedManyWithoutTenantInput
   insurancePolicies?: Prisma.InsurancePolicyCreateNestedManyWithoutTenantInput
@@ -5843,6 +5929,7 @@ export type TenantUncheckedCreateWithoutLabOrdersInput = {
   wards?: Prisma.WardUncheckedCreateNestedManyWithoutTenantInput
   rooms?: Prisma.RoomUncheckedCreateNestedManyWithoutTenantInput
   beds?: Prisma.BedUncheckedCreateNestedManyWithoutTenantInput
+  bedOccupancies?: Prisma.BedOccupancyUncheckedCreateNestedManyWithoutTenantInput
   patients?: Prisma.PatientUncheckedCreateNestedManyWithoutTenantInput
   allergies?: Prisma.AllergyUncheckedCreateNestedManyWithoutTenantInput
   insurancePolicies?: Prisma.InsurancePolicyUncheckedCreateNestedManyWithoutTenantInput
@@ -5921,6 +6008,7 @@ export type TenantUpdateWithoutLabOrdersInput = {
   wards?: Prisma.WardUpdateManyWithoutTenantNestedInput
   rooms?: Prisma.RoomUpdateManyWithoutTenantNestedInput
   beds?: Prisma.BedUpdateManyWithoutTenantNestedInput
+  bedOccupancies?: Prisma.BedOccupancyUpdateManyWithoutTenantNestedInput
   patients?: Prisma.PatientUpdateManyWithoutTenantNestedInput
   allergies?: Prisma.AllergyUpdateManyWithoutTenantNestedInput
   insurancePolicies?: Prisma.InsurancePolicyUpdateManyWithoutTenantNestedInput
@@ -5983,6 +6071,7 @@ export type TenantUncheckedUpdateWithoutLabOrdersInput = {
   wards?: Prisma.WardUncheckedUpdateManyWithoutTenantNestedInput
   rooms?: Prisma.RoomUncheckedUpdateManyWithoutTenantNestedInput
   beds?: Prisma.BedUncheckedUpdateManyWithoutTenantNestedInput
+  bedOccupancies?: Prisma.BedOccupancyUncheckedUpdateManyWithoutTenantNestedInput
   patients?: Prisma.PatientUncheckedUpdateManyWithoutTenantNestedInput
   allergies?: Prisma.AllergyUncheckedUpdateManyWithoutTenantNestedInput
   insurancePolicies?: Prisma.InsurancePolicyUncheckedUpdateManyWithoutTenantNestedInput
@@ -6045,6 +6134,7 @@ export type TenantCreateWithoutLabOrderItemsInput = {
   wards?: Prisma.WardCreateNestedManyWithoutTenantInput
   rooms?: Prisma.RoomCreateNestedManyWithoutTenantInput
   beds?: Prisma.BedCreateNestedManyWithoutTenantInput
+  bedOccupancies?: Prisma.BedOccupancyCreateNestedManyWithoutTenantInput
   patients?: Prisma.PatientCreateNestedManyWithoutTenantInput
   allergies?: Prisma.AllergyCreateNestedManyWithoutTenantInput
   insurancePolicies?: Prisma.InsurancePolicyCreateNestedManyWithoutTenantInput
@@ -6107,6 +6197,7 @@ export type TenantUncheckedCreateWithoutLabOrderItemsInput = {
   wards?: Prisma.WardUncheckedCreateNestedManyWithoutTenantInput
   rooms?: Prisma.RoomUncheckedCreateNestedManyWithoutTenantInput
   beds?: Prisma.BedUncheckedCreateNestedManyWithoutTenantInput
+  bedOccupancies?: Prisma.BedOccupancyUncheckedCreateNestedManyWithoutTenantInput
   patients?: Prisma.PatientUncheckedCreateNestedManyWithoutTenantInput
   allergies?: Prisma.AllergyUncheckedCreateNestedManyWithoutTenantInput
   insurancePolicies?: Prisma.InsurancePolicyUncheckedCreateNestedManyWithoutTenantInput
@@ -6185,6 +6276,7 @@ export type TenantUpdateWithoutLabOrderItemsInput = {
   wards?: Prisma.WardUpdateManyWithoutTenantNestedInput
   rooms?: Prisma.RoomUpdateManyWithoutTenantNestedInput
   beds?: Prisma.BedUpdateManyWithoutTenantNestedInput
+  bedOccupancies?: Prisma.BedOccupancyUpdateManyWithoutTenantNestedInput
   patients?: Prisma.PatientUpdateManyWithoutTenantNestedInput
   allergies?: Prisma.AllergyUpdateManyWithoutTenantNestedInput
   insurancePolicies?: Prisma.InsurancePolicyUpdateManyWithoutTenantNestedInput
@@ -6247,6 +6339,7 @@ export type TenantUncheckedUpdateWithoutLabOrderItemsInput = {
   wards?: Prisma.WardUncheckedUpdateManyWithoutTenantNestedInput
   rooms?: Prisma.RoomUncheckedUpdateManyWithoutTenantNestedInput
   beds?: Prisma.BedUncheckedUpdateManyWithoutTenantNestedInput
+  bedOccupancies?: Prisma.BedOccupancyUncheckedUpdateManyWithoutTenantNestedInput
   patients?: Prisma.PatientUncheckedUpdateManyWithoutTenantNestedInput
   allergies?: Prisma.AllergyUncheckedUpdateManyWithoutTenantNestedInput
   insurancePolicies?: Prisma.InsurancePolicyUncheckedUpdateManyWithoutTenantNestedInput
@@ -6309,6 +6402,7 @@ export type TenantCreateWithoutLabTestCatalogsInput = {
   wards?: Prisma.WardCreateNestedManyWithoutTenantInput
   rooms?: Prisma.RoomCreateNestedManyWithoutTenantInput
   beds?: Prisma.BedCreateNestedManyWithoutTenantInput
+  bedOccupancies?: Prisma.BedOccupancyCreateNestedManyWithoutTenantInput
   patients?: Prisma.PatientCreateNestedManyWithoutTenantInput
   allergies?: Prisma.AllergyCreateNestedManyWithoutTenantInput
   insurancePolicies?: Prisma.InsurancePolicyCreateNestedManyWithoutTenantInput
@@ -6371,6 +6465,7 @@ export type TenantUncheckedCreateWithoutLabTestCatalogsInput = {
   wards?: Prisma.WardUncheckedCreateNestedManyWithoutTenantInput
   rooms?: Prisma.RoomUncheckedCreateNestedManyWithoutTenantInput
   beds?: Prisma.BedUncheckedCreateNestedManyWithoutTenantInput
+  bedOccupancies?: Prisma.BedOccupancyUncheckedCreateNestedManyWithoutTenantInput
   patients?: Prisma.PatientUncheckedCreateNestedManyWithoutTenantInput
   allergies?: Prisma.AllergyUncheckedCreateNestedManyWithoutTenantInput
   insurancePolicies?: Prisma.InsurancePolicyUncheckedCreateNestedManyWithoutTenantInput
@@ -6449,6 +6544,7 @@ export type TenantUpdateWithoutLabTestCatalogsInput = {
   wards?: Prisma.WardUpdateManyWithoutTenantNestedInput
   rooms?: Prisma.RoomUpdateManyWithoutTenantNestedInput
   beds?: Prisma.BedUpdateManyWithoutTenantNestedInput
+  bedOccupancies?: Prisma.BedOccupancyUpdateManyWithoutTenantNestedInput
   patients?: Prisma.PatientUpdateManyWithoutTenantNestedInput
   allergies?: Prisma.AllergyUpdateManyWithoutTenantNestedInput
   insurancePolicies?: Prisma.InsurancePolicyUpdateManyWithoutTenantNestedInput
@@ -6511,6 +6607,7 @@ export type TenantUncheckedUpdateWithoutLabTestCatalogsInput = {
   wards?: Prisma.WardUncheckedUpdateManyWithoutTenantNestedInput
   rooms?: Prisma.RoomUncheckedUpdateManyWithoutTenantNestedInput
   beds?: Prisma.BedUncheckedUpdateManyWithoutTenantNestedInput
+  bedOccupancies?: Prisma.BedOccupancyUncheckedUpdateManyWithoutTenantNestedInput
   patients?: Prisma.PatientUncheckedUpdateManyWithoutTenantNestedInput
   allergies?: Prisma.AllergyUncheckedUpdateManyWithoutTenantNestedInput
   insurancePolicies?: Prisma.InsurancePolicyUncheckedUpdateManyWithoutTenantNestedInput
@@ -6525,6 +6622,274 @@ export type TenantUncheckedUpdateWithoutLabTestCatalogsInput = {
   medications?: Prisma.MedicationUncheckedUpdateManyWithoutTenantNestedInput
   dispenseRecords?: Prisma.DispenseRecordUncheckedUpdateManyWithoutTenantNestedInput
   dispenseItems?: Prisma.DispenseItemUncheckedUpdateManyWithoutTenantNestedInput
+  labOrders?: Prisma.LabOrderUncheckedUpdateManyWithoutTenantNestedInput
+  labOrderItems?: Prisma.LabOrderItemUncheckedUpdateManyWithoutTenantNestedInput
+  radiologyTestCatalogs?: Prisma.RadiologyTestCatalogUncheckedUpdateManyWithoutTenantNestedInput
+  radiologyOrders?: Prisma.RadiologyOrderUncheckedUpdateManyWithoutTenantNestedInput
+  radiologyOrderItems?: Prisma.RadiologyOrderItemUncheckedUpdateManyWithoutTenantNestedInput
+  inventoryItems?: Prisma.InventoryItemUncheckedUpdateManyWithoutTenantNestedInput
+  stockMovements?: Prisma.StockMovementUncheckedUpdateManyWithoutTenantNestedInput
+  invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutTenantNestedInput
+  invoiceItems?: Prisma.InvoiceItemUncheckedUpdateManyWithoutTenantNestedInput
+  payments?: Prisma.PaymentUncheckedUpdateManyWithoutTenantNestedInput
+  tenantSubscriptionEvent?: Prisma.TenantSubscriptionEventUncheckedUpdateManyWithoutTenantNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutTenantNestedInput
+  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutTenantNestedInput
+  files?: Prisma.FileAttachmentUncheckedUpdateManyWithoutTenantNestedInput
+  mrnSequences?: Prisma.MrnSequenceUncheckedUpdateManyWithoutTenantNestedInput
+}
+
+export type TenantCreateWithoutBedOccupanciesInput = {
+  id?: string
+  name: string
+  slug: string
+  legalName?: string | null
+  logoUrl?: string | null
+  email?: string | null
+  phone?: string | null
+  website?: string | null
+  status?: $Enums.TenantStatus
+  defaultCurrency?: $Enums.Currency
+  defaultTimezone?: string
+  defaultLocale?: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  deletedAt?: Date | string | null
+  patientAccount?: Prisma.PatientAccountCreateNestedManyWithoutTenantInput
+  queueSequence?: Prisma.QueueSequenceCreateNestedManyWithoutTenantInput
+  currentSubscription?: Prisma.TenantSubscriptionCreateNestedOneWithoutCurrentForTenantInput
+  subscriptions?: Prisma.TenantSubscriptionCreateNestedManyWithoutTenantInput
+  settings?: Prisma.TenantSettingCreateNestedManyWithoutTenantInput
+  memberships?: Prisma.MembershipCreateNestedManyWithoutTenantInput
+  membershipInvites?: Prisma.MembershipInviteCreateNestedManyWithoutTenantInput
+  roles?: Prisma.RoleCreateNestedManyWithoutTenantInput
+  locations?: Prisma.LocationCreateNestedManyWithoutTenantInput
+  departments?: Prisma.DepartmentCreateNestedManyWithoutTenantInput
+  staffProfiles?: Prisma.StaffProfileCreateNestedManyWithoutTenantInput
+  staffAssignments?: Prisma.StaffAssignmentCreateNestedManyWithoutTenantInput
+  wards?: Prisma.WardCreateNestedManyWithoutTenantInput
+  rooms?: Prisma.RoomCreateNestedManyWithoutTenantInput
+  beds?: Prisma.BedCreateNestedManyWithoutTenantInput
+  patients?: Prisma.PatientCreateNestedManyWithoutTenantInput
+  allergies?: Prisma.AllergyCreateNestedManyWithoutTenantInput
+  insurancePolicies?: Prisma.InsurancePolicyCreateNestedManyWithoutTenantInput
+  emergencyContacts?: Prisma.EmergencyContactCreateNestedManyWithoutTenantInput
+  appointments?: Prisma.AppointmentCreateNestedManyWithoutTenantInput
+  encounters?: Prisma.EncounterCreateNestedManyWithoutTenantInput
+  admissions?: Prisma.AdmissionCreateNestedManyWithoutTenantInput
+  vitalSigns?: Prisma.VitalSignCreateNestedManyWithoutTenantInput
+  diagnoses?: Prisma.DiagnosesCreateNestedManyWithoutTenantInput
+  prescriptions?: Prisma.PrescriptionCreateNestedManyWithoutTenantInput
+  prescriptionItems?: Prisma.PrescriptionItemCreateNestedManyWithoutTenantInput
+  medications?: Prisma.MedicationCreateNestedManyWithoutTenantInput
+  dispenseRecords?: Prisma.DispenseRecordCreateNestedManyWithoutTenantInput
+  dispenseItems?: Prisma.DispenseItemCreateNestedManyWithoutTenantInput
+  labTestCatalogs?: Prisma.LabTestCatalogCreateNestedManyWithoutTenantInput
+  labOrders?: Prisma.LabOrderCreateNestedManyWithoutTenantInput
+  labOrderItems?: Prisma.LabOrderItemCreateNestedManyWithoutTenantInput
+  radiologyTestCatalogs?: Prisma.RadiologyTestCatalogCreateNestedManyWithoutTenantInput
+  radiologyOrders?: Prisma.RadiologyOrderCreateNestedManyWithoutTenantInput
+  radiologyOrderItems?: Prisma.RadiologyOrderItemCreateNestedManyWithoutTenantInput
+  inventoryItems?: Prisma.InventoryItemCreateNestedManyWithoutTenantInput
+  stockMovements?: Prisma.StockMovementCreateNestedManyWithoutTenantInput
+  invoices?: Prisma.InvoiceCreateNestedManyWithoutTenantInput
+  invoiceItems?: Prisma.InvoiceItemCreateNestedManyWithoutTenantInput
+  payments?: Prisma.PaymentCreateNestedManyWithoutTenantInput
+  tenantSubscriptionEvent?: Prisma.TenantSubscriptionEventCreateNestedManyWithoutTenantInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutTenantInput
+  notifications?: Prisma.NotificationCreateNestedManyWithoutTenantInput
+  files?: Prisma.FileAttachmentCreateNestedManyWithoutTenantInput
+  mrnSequences?: Prisma.MrnSequenceCreateNestedManyWithoutTenantInput
+}
+
+export type TenantUncheckedCreateWithoutBedOccupanciesInput = {
+  id?: string
+  name: string
+  slug: string
+  legalName?: string | null
+  logoUrl?: string | null
+  email?: string | null
+  phone?: string | null
+  website?: string | null
+  status?: $Enums.TenantStatus
+  defaultCurrency?: $Enums.Currency
+  defaultTimezone?: string
+  defaultLocale?: string
+  currentSubscriptionId?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  deletedAt?: Date | string | null
+  patientAccount?: Prisma.PatientAccountUncheckedCreateNestedManyWithoutTenantInput
+  queueSequence?: Prisma.QueueSequenceUncheckedCreateNestedManyWithoutTenantInput
+  subscriptions?: Prisma.TenantSubscriptionUncheckedCreateNestedManyWithoutTenantInput
+  settings?: Prisma.TenantSettingUncheckedCreateNestedManyWithoutTenantInput
+  memberships?: Prisma.MembershipUncheckedCreateNestedManyWithoutTenantInput
+  membershipInvites?: Prisma.MembershipInviteUncheckedCreateNestedManyWithoutTenantInput
+  roles?: Prisma.RoleUncheckedCreateNestedManyWithoutTenantInput
+  locations?: Prisma.LocationUncheckedCreateNestedManyWithoutTenantInput
+  departments?: Prisma.DepartmentUncheckedCreateNestedManyWithoutTenantInput
+  staffProfiles?: Prisma.StaffProfileUncheckedCreateNestedManyWithoutTenantInput
+  staffAssignments?: Prisma.StaffAssignmentUncheckedCreateNestedManyWithoutTenantInput
+  wards?: Prisma.WardUncheckedCreateNestedManyWithoutTenantInput
+  rooms?: Prisma.RoomUncheckedCreateNestedManyWithoutTenantInput
+  beds?: Prisma.BedUncheckedCreateNestedManyWithoutTenantInput
+  patients?: Prisma.PatientUncheckedCreateNestedManyWithoutTenantInput
+  allergies?: Prisma.AllergyUncheckedCreateNestedManyWithoutTenantInput
+  insurancePolicies?: Prisma.InsurancePolicyUncheckedCreateNestedManyWithoutTenantInput
+  emergencyContacts?: Prisma.EmergencyContactUncheckedCreateNestedManyWithoutTenantInput
+  appointments?: Prisma.AppointmentUncheckedCreateNestedManyWithoutTenantInput
+  encounters?: Prisma.EncounterUncheckedCreateNestedManyWithoutTenantInput
+  admissions?: Prisma.AdmissionUncheckedCreateNestedManyWithoutTenantInput
+  vitalSigns?: Prisma.VitalSignUncheckedCreateNestedManyWithoutTenantInput
+  diagnoses?: Prisma.DiagnosesUncheckedCreateNestedManyWithoutTenantInput
+  prescriptions?: Prisma.PrescriptionUncheckedCreateNestedManyWithoutTenantInput
+  prescriptionItems?: Prisma.PrescriptionItemUncheckedCreateNestedManyWithoutTenantInput
+  medications?: Prisma.MedicationUncheckedCreateNestedManyWithoutTenantInput
+  dispenseRecords?: Prisma.DispenseRecordUncheckedCreateNestedManyWithoutTenantInput
+  dispenseItems?: Prisma.DispenseItemUncheckedCreateNestedManyWithoutTenantInput
+  labTestCatalogs?: Prisma.LabTestCatalogUncheckedCreateNestedManyWithoutTenantInput
+  labOrders?: Prisma.LabOrderUncheckedCreateNestedManyWithoutTenantInput
+  labOrderItems?: Prisma.LabOrderItemUncheckedCreateNestedManyWithoutTenantInput
+  radiologyTestCatalogs?: Prisma.RadiologyTestCatalogUncheckedCreateNestedManyWithoutTenantInput
+  radiologyOrders?: Prisma.RadiologyOrderUncheckedCreateNestedManyWithoutTenantInput
+  radiologyOrderItems?: Prisma.RadiologyOrderItemUncheckedCreateNestedManyWithoutTenantInput
+  inventoryItems?: Prisma.InventoryItemUncheckedCreateNestedManyWithoutTenantInput
+  stockMovements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutTenantInput
+  invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutTenantInput
+  invoiceItems?: Prisma.InvoiceItemUncheckedCreateNestedManyWithoutTenantInput
+  payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutTenantInput
+  tenantSubscriptionEvent?: Prisma.TenantSubscriptionEventUncheckedCreateNestedManyWithoutTenantInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutTenantInput
+  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutTenantInput
+  files?: Prisma.FileAttachmentUncheckedCreateNestedManyWithoutTenantInput
+  mrnSequences?: Prisma.MrnSequenceUncheckedCreateNestedManyWithoutTenantInput
+}
+
+export type TenantCreateOrConnectWithoutBedOccupanciesInput = {
+  where: Prisma.TenantWhereUniqueInput
+  create: Prisma.XOR<Prisma.TenantCreateWithoutBedOccupanciesInput, Prisma.TenantUncheckedCreateWithoutBedOccupanciesInput>
+}
+
+export type TenantUpsertWithoutBedOccupanciesInput = {
+  update: Prisma.XOR<Prisma.TenantUpdateWithoutBedOccupanciesInput, Prisma.TenantUncheckedUpdateWithoutBedOccupanciesInput>
+  create: Prisma.XOR<Prisma.TenantCreateWithoutBedOccupanciesInput, Prisma.TenantUncheckedCreateWithoutBedOccupanciesInput>
+  where?: Prisma.TenantWhereInput
+}
+
+export type TenantUpdateToOneWithWhereWithoutBedOccupanciesInput = {
+  where?: Prisma.TenantWhereInput
+  data: Prisma.XOR<Prisma.TenantUpdateWithoutBedOccupanciesInput, Prisma.TenantUncheckedUpdateWithoutBedOccupanciesInput>
+}
+
+export type TenantUpdateWithoutBedOccupanciesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  legalName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  logoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  website?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumTenantStatusFieldUpdateOperationsInput | $Enums.TenantStatus
+  defaultCurrency?: Prisma.EnumCurrencyFieldUpdateOperationsInput | $Enums.Currency
+  defaultTimezone?: Prisma.StringFieldUpdateOperationsInput | string
+  defaultLocale?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  patientAccount?: Prisma.PatientAccountUpdateManyWithoutTenantNestedInput
+  queueSequence?: Prisma.QueueSequenceUpdateManyWithoutTenantNestedInput
+  currentSubscription?: Prisma.TenantSubscriptionUpdateOneWithoutCurrentForTenantNestedInput
+  subscriptions?: Prisma.TenantSubscriptionUpdateManyWithoutTenantNestedInput
+  settings?: Prisma.TenantSettingUpdateManyWithoutTenantNestedInput
+  memberships?: Prisma.MembershipUpdateManyWithoutTenantNestedInput
+  membershipInvites?: Prisma.MembershipInviteUpdateManyWithoutTenantNestedInput
+  roles?: Prisma.RoleUpdateManyWithoutTenantNestedInput
+  locations?: Prisma.LocationUpdateManyWithoutTenantNestedInput
+  departments?: Prisma.DepartmentUpdateManyWithoutTenantNestedInput
+  staffProfiles?: Prisma.StaffProfileUpdateManyWithoutTenantNestedInput
+  staffAssignments?: Prisma.StaffAssignmentUpdateManyWithoutTenantNestedInput
+  wards?: Prisma.WardUpdateManyWithoutTenantNestedInput
+  rooms?: Prisma.RoomUpdateManyWithoutTenantNestedInput
+  beds?: Prisma.BedUpdateManyWithoutTenantNestedInput
+  patients?: Prisma.PatientUpdateManyWithoutTenantNestedInput
+  allergies?: Prisma.AllergyUpdateManyWithoutTenantNestedInput
+  insurancePolicies?: Prisma.InsurancePolicyUpdateManyWithoutTenantNestedInput
+  emergencyContacts?: Prisma.EmergencyContactUpdateManyWithoutTenantNestedInput
+  appointments?: Prisma.AppointmentUpdateManyWithoutTenantNestedInput
+  encounters?: Prisma.EncounterUpdateManyWithoutTenantNestedInput
+  admissions?: Prisma.AdmissionUpdateManyWithoutTenantNestedInput
+  vitalSigns?: Prisma.VitalSignUpdateManyWithoutTenantNestedInput
+  diagnoses?: Prisma.DiagnosesUpdateManyWithoutTenantNestedInput
+  prescriptions?: Prisma.PrescriptionUpdateManyWithoutTenantNestedInput
+  prescriptionItems?: Prisma.PrescriptionItemUpdateManyWithoutTenantNestedInput
+  medications?: Prisma.MedicationUpdateManyWithoutTenantNestedInput
+  dispenseRecords?: Prisma.DispenseRecordUpdateManyWithoutTenantNestedInput
+  dispenseItems?: Prisma.DispenseItemUpdateManyWithoutTenantNestedInput
+  labTestCatalogs?: Prisma.LabTestCatalogUpdateManyWithoutTenantNestedInput
+  labOrders?: Prisma.LabOrderUpdateManyWithoutTenantNestedInput
+  labOrderItems?: Prisma.LabOrderItemUpdateManyWithoutTenantNestedInput
+  radiologyTestCatalogs?: Prisma.RadiologyTestCatalogUpdateManyWithoutTenantNestedInput
+  radiologyOrders?: Prisma.RadiologyOrderUpdateManyWithoutTenantNestedInput
+  radiologyOrderItems?: Prisma.RadiologyOrderItemUpdateManyWithoutTenantNestedInput
+  inventoryItems?: Prisma.InventoryItemUpdateManyWithoutTenantNestedInput
+  stockMovements?: Prisma.StockMovementUpdateManyWithoutTenantNestedInput
+  invoices?: Prisma.InvoiceUpdateManyWithoutTenantNestedInput
+  invoiceItems?: Prisma.InvoiceItemUpdateManyWithoutTenantNestedInput
+  payments?: Prisma.PaymentUpdateManyWithoutTenantNestedInput
+  tenantSubscriptionEvent?: Prisma.TenantSubscriptionEventUpdateManyWithoutTenantNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutTenantNestedInput
+  notifications?: Prisma.NotificationUpdateManyWithoutTenantNestedInput
+  files?: Prisma.FileAttachmentUpdateManyWithoutTenantNestedInput
+  mrnSequences?: Prisma.MrnSequenceUpdateManyWithoutTenantNestedInput
+}
+
+export type TenantUncheckedUpdateWithoutBedOccupanciesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  legalName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  logoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  website?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumTenantStatusFieldUpdateOperationsInput | $Enums.TenantStatus
+  defaultCurrency?: Prisma.EnumCurrencyFieldUpdateOperationsInput | $Enums.Currency
+  defaultTimezone?: Prisma.StringFieldUpdateOperationsInput | string
+  defaultLocale?: Prisma.StringFieldUpdateOperationsInput | string
+  currentSubscriptionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  patientAccount?: Prisma.PatientAccountUncheckedUpdateManyWithoutTenantNestedInput
+  queueSequence?: Prisma.QueueSequenceUncheckedUpdateManyWithoutTenantNestedInput
+  subscriptions?: Prisma.TenantSubscriptionUncheckedUpdateManyWithoutTenantNestedInput
+  settings?: Prisma.TenantSettingUncheckedUpdateManyWithoutTenantNestedInput
+  memberships?: Prisma.MembershipUncheckedUpdateManyWithoutTenantNestedInput
+  membershipInvites?: Prisma.MembershipInviteUncheckedUpdateManyWithoutTenantNestedInput
+  roles?: Prisma.RoleUncheckedUpdateManyWithoutTenantNestedInput
+  locations?: Prisma.LocationUncheckedUpdateManyWithoutTenantNestedInput
+  departments?: Prisma.DepartmentUncheckedUpdateManyWithoutTenantNestedInput
+  staffProfiles?: Prisma.StaffProfileUncheckedUpdateManyWithoutTenantNestedInput
+  staffAssignments?: Prisma.StaffAssignmentUncheckedUpdateManyWithoutTenantNestedInput
+  wards?: Prisma.WardUncheckedUpdateManyWithoutTenantNestedInput
+  rooms?: Prisma.RoomUncheckedUpdateManyWithoutTenantNestedInput
+  beds?: Prisma.BedUncheckedUpdateManyWithoutTenantNestedInput
+  patients?: Prisma.PatientUncheckedUpdateManyWithoutTenantNestedInput
+  allergies?: Prisma.AllergyUncheckedUpdateManyWithoutTenantNestedInput
+  insurancePolicies?: Prisma.InsurancePolicyUncheckedUpdateManyWithoutTenantNestedInput
+  emergencyContacts?: Prisma.EmergencyContactUncheckedUpdateManyWithoutTenantNestedInput
+  appointments?: Prisma.AppointmentUncheckedUpdateManyWithoutTenantNestedInput
+  encounters?: Prisma.EncounterUncheckedUpdateManyWithoutTenantNestedInput
+  admissions?: Prisma.AdmissionUncheckedUpdateManyWithoutTenantNestedInput
+  vitalSigns?: Prisma.VitalSignUncheckedUpdateManyWithoutTenantNestedInput
+  diagnoses?: Prisma.DiagnosesUncheckedUpdateManyWithoutTenantNestedInput
+  prescriptions?: Prisma.PrescriptionUncheckedUpdateManyWithoutTenantNestedInput
+  prescriptionItems?: Prisma.PrescriptionItemUncheckedUpdateManyWithoutTenantNestedInput
+  medications?: Prisma.MedicationUncheckedUpdateManyWithoutTenantNestedInput
+  dispenseRecords?: Prisma.DispenseRecordUncheckedUpdateManyWithoutTenantNestedInput
+  dispenseItems?: Prisma.DispenseItemUncheckedUpdateManyWithoutTenantNestedInput
+  labTestCatalogs?: Prisma.LabTestCatalogUncheckedUpdateManyWithoutTenantNestedInput
   labOrders?: Prisma.LabOrderUncheckedUpdateManyWithoutTenantNestedInput
   labOrderItems?: Prisma.LabOrderItemUncheckedUpdateManyWithoutTenantNestedInput
   radiologyTestCatalogs?: Prisma.RadiologyTestCatalogUncheckedUpdateManyWithoutTenantNestedInput
@@ -6572,6 +6937,7 @@ export type TenantCreateWithoutDepartmentsInput = {
   wards?: Prisma.WardCreateNestedManyWithoutTenantInput
   rooms?: Prisma.RoomCreateNestedManyWithoutTenantInput
   beds?: Prisma.BedCreateNestedManyWithoutTenantInput
+  bedOccupancies?: Prisma.BedOccupancyCreateNestedManyWithoutTenantInput
   patients?: Prisma.PatientCreateNestedManyWithoutTenantInput
   allergies?: Prisma.AllergyCreateNestedManyWithoutTenantInput
   insurancePolicies?: Prisma.InsurancePolicyCreateNestedManyWithoutTenantInput
@@ -6634,6 +7000,7 @@ export type TenantUncheckedCreateWithoutDepartmentsInput = {
   wards?: Prisma.WardUncheckedCreateNestedManyWithoutTenantInput
   rooms?: Prisma.RoomUncheckedCreateNestedManyWithoutTenantInput
   beds?: Prisma.BedUncheckedCreateNestedManyWithoutTenantInput
+  bedOccupancies?: Prisma.BedOccupancyUncheckedCreateNestedManyWithoutTenantInput
   patients?: Prisma.PatientUncheckedCreateNestedManyWithoutTenantInput
   allergies?: Prisma.AllergyUncheckedCreateNestedManyWithoutTenantInput
   insurancePolicies?: Prisma.InsurancePolicyUncheckedCreateNestedManyWithoutTenantInput
@@ -6712,6 +7079,7 @@ export type TenantUpdateWithoutDepartmentsInput = {
   wards?: Prisma.WardUpdateManyWithoutTenantNestedInput
   rooms?: Prisma.RoomUpdateManyWithoutTenantNestedInput
   beds?: Prisma.BedUpdateManyWithoutTenantNestedInput
+  bedOccupancies?: Prisma.BedOccupancyUpdateManyWithoutTenantNestedInput
   patients?: Prisma.PatientUpdateManyWithoutTenantNestedInput
   allergies?: Prisma.AllergyUpdateManyWithoutTenantNestedInput
   insurancePolicies?: Prisma.InsurancePolicyUpdateManyWithoutTenantNestedInput
@@ -6774,6 +7142,7 @@ export type TenantUncheckedUpdateWithoutDepartmentsInput = {
   wards?: Prisma.WardUncheckedUpdateManyWithoutTenantNestedInput
   rooms?: Prisma.RoomUncheckedUpdateManyWithoutTenantNestedInput
   beds?: Prisma.BedUncheckedUpdateManyWithoutTenantNestedInput
+  bedOccupancies?: Prisma.BedOccupancyUncheckedUpdateManyWithoutTenantNestedInput
   patients?: Prisma.PatientUncheckedUpdateManyWithoutTenantNestedInput
   allergies?: Prisma.AllergyUncheckedUpdateManyWithoutTenantNestedInput
   insurancePolicies?: Prisma.InsurancePolicyUncheckedUpdateManyWithoutTenantNestedInput
@@ -6836,6 +7205,7 @@ export type TenantCreateWithoutLocationsInput = {
   wards?: Prisma.WardCreateNestedManyWithoutTenantInput
   rooms?: Prisma.RoomCreateNestedManyWithoutTenantInput
   beds?: Prisma.BedCreateNestedManyWithoutTenantInput
+  bedOccupancies?: Prisma.BedOccupancyCreateNestedManyWithoutTenantInput
   patients?: Prisma.PatientCreateNestedManyWithoutTenantInput
   allergies?: Prisma.AllergyCreateNestedManyWithoutTenantInput
   insurancePolicies?: Prisma.InsurancePolicyCreateNestedManyWithoutTenantInput
@@ -6898,6 +7268,7 @@ export type TenantUncheckedCreateWithoutLocationsInput = {
   wards?: Prisma.WardUncheckedCreateNestedManyWithoutTenantInput
   rooms?: Prisma.RoomUncheckedCreateNestedManyWithoutTenantInput
   beds?: Prisma.BedUncheckedCreateNestedManyWithoutTenantInput
+  bedOccupancies?: Prisma.BedOccupancyUncheckedCreateNestedManyWithoutTenantInput
   patients?: Prisma.PatientUncheckedCreateNestedManyWithoutTenantInput
   allergies?: Prisma.AllergyUncheckedCreateNestedManyWithoutTenantInput
   insurancePolicies?: Prisma.InsurancePolicyUncheckedCreateNestedManyWithoutTenantInput
@@ -6976,6 +7347,7 @@ export type TenantUpdateWithoutLocationsInput = {
   wards?: Prisma.WardUpdateManyWithoutTenantNestedInput
   rooms?: Prisma.RoomUpdateManyWithoutTenantNestedInput
   beds?: Prisma.BedUpdateManyWithoutTenantNestedInput
+  bedOccupancies?: Prisma.BedOccupancyUpdateManyWithoutTenantNestedInput
   patients?: Prisma.PatientUpdateManyWithoutTenantNestedInput
   allergies?: Prisma.AllergyUpdateManyWithoutTenantNestedInput
   insurancePolicies?: Prisma.InsurancePolicyUpdateManyWithoutTenantNestedInput
@@ -7038,6 +7410,7 @@ export type TenantUncheckedUpdateWithoutLocationsInput = {
   wards?: Prisma.WardUncheckedUpdateManyWithoutTenantNestedInput
   rooms?: Prisma.RoomUncheckedUpdateManyWithoutTenantNestedInput
   beds?: Prisma.BedUncheckedUpdateManyWithoutTenantNestedInput
+  bedOccupancies?: Prisma.BedOccupancyUncheckedUpdateManyWithoutTenantNestedInput
   patients?: Prisma.PatientUncheckedUpdateManyWithoutTenantNestedInput
   allergies?: Prisma.AllergyUncheckedUpdateManyWithoutTenantNestedInput
   insurancePolicies?: Prisma.InsurancePolicyUncheckedUpdateManyWithoutTenantNestedInput
@@ -7100,6 +7473,7 @@ export type TenantCreateWithoutRoomsInput = {
   staffAssignments?: Prisma.StaffAssignmentCreateNestedManyWithoutTenantInput
   wards?: Prisma.WardCreateNestedManyWithoutTenantInput
   beds?: Prisma.BedCreateNestedManyWithoutTenantInput
+  bedOccupancies?: Prisma.BedOccupancyCreateNestedManyWithoutTenantInput
   patients?: Prisma.PatientCreateNestedManyWithoutTenantInput
   allergies?: Prisma.AllergyCreateNestedManyWithoutTenantInput
   insurancePolicies?: Prisma.InsurancePolicyCreateNestedManyWithoutTenantInput
@@ -7162,6 +7536,7 @@ export type TenantUncheckedCreateWithoutRoomsInput = {
   staffAssignments?: Prisma.StaffAssignmentUncheckedCreateNestedManyWithoutTenantInput
   wards?: Prisma.WardUncheckedCreateNestedManyWithoutTenantInput
   beds?: Prisma.BedUncheckedCreateNestedManyWithoutTenantInput
+  bedOccupancies?: Prisma.BedOccupancyUncheckedCreateNestedManyWithoutTenantInput
   patients?: Prisma.PatientUncheckedCreateNestedManyWithoutTenantInput
   allergies?: Prisma.AllergyUncheckedCreateNestedManyWithoutTenantInput
   insurancePolicies?: Prisma.InsurancePolicyUncheckedCreateNestedManyWithoutTenantInput
@@ -7240,6 +7615,7 @@ export type TenantUpdateWithoutRoomsInput = {
   staffAssignments?: Prisma.StaffAssignmentUpdateManyWithoutTenantNestedInput
   wards?: Prisma.WardUpdateManyWithoutTenantNestedInput
   beds?: Prisma.BedUpdateManyWithoutTenantNestedInput
+  bedOccupancies?: Prisma.BedOccupancyUpdateManyWithoutTenantNestedInput
   patients?: Prisma.PatientUpdateManyWithoutTenantNestedInput
   allergies?: Prisma.AllergyUpdateManyWithoutTenantNestedInput
   insurancePolicies?: Prisma.InsurancePolicyUpdateManyWithoutTenantNestedInput
@@ -7302,6 +7678,7 @@ export type TenantUncheckedUpdateWithoutRoomsInput = {
   staffAssignments?: Prisma.StaffAssignmentUncheckedUpdateManyWithoutTenantNestedInput
   wards?: Prisma.WardUncheckedUpdateManyWithoutTenantNestedInput
   beds?: Prisma.BedUncheckedUpdateManyWithoutTenantNestedInput
+  bedOccupancies?: Prisma.BedOccupancyUncheckedUpdateManyWithoutTenantNestedInput
   patients?: Prisma.PatientUncheckedUpdateManyWithoutTenantNestedInput
   allergies?: Prisma.AllergyUncheckedUpdateManyWithoutTenantNestedInput
   insurancePolicies?: Prisma.InsurancePolicyUncheckedUpdateManyWithoutTenantNestedInput
@@ -7364,6 +7741,7 @@ export type TenantCreateWithoutBedsInput = {
   staffAssignments?: Prisma.StaffAssignmentCreateNestedManyWithoutTenantInput
   wards?: Prisma.WardCreateNestedManyWithoutTenantInput
   rooms?: Prisma.RoomCreateNestedManyWithoutTenantInput
+  bedOccupancies?: Prisma.BedOccupancyCreateNestedManyWithoutTenantInput
   patients?: Prisma.PatientCreateNestedManyWithoutTenantInput
   allergies?: Prisma.AllergyCreateNestedManyWithoutTenantInput
   insurancePolicies?: Prisma.InsurancePolicyCreateNestedManyWithoutTenantInput
@@ -7426,6 +7804,7 @@ export type TenantUncheckedCreateWithoutBedsInput = {
   staffAssignments?: Prisma.StaffAssignmentUncheckedCreateNestedManyWithoutTenantInput
   wards?: Prisma.WardUncheckedCreateNestedManyWithoutTenantInput
   rooms?: Prisma.RoomUncheckedCreateNestedManyWithoutTenantInput
+  bedOccupancies?: Prisma.BedOccupancyUncheckedCreateNestedManyWithoutTenantInput
   patients?: Prisma.PatientUncheckedCreateNestedManyWithoutTenantInput
   allergies?: Prisma.AllergyUncheckedCreateNestedManyWithoutTenantInput
   insurancePolicies?: Prisma.InsurancePolicyUncheckedCreateNestedManyWithoutTenantInput
@@ -7504,6 +7883,7 @@ export type TenantUpdateWithoutBedsInput = {
   staffAssignments?: Prisma.StaffAssignmentUpdateManyWithoutTenantNestedInput
   wards?: Prisma.WardUpdateManyWithoutTenantNestedInput
   rooms?: Prisma.RoomUpdateManyWithoutTenantNestedInput
+  bedOccupancies?: Prisma.BedOccupancyUpdateManyWithoutTenantNestedInput
   patients?: Prisma.PatientUpdateManyWithoutTenantNestedInput
   allergies?: Prisma.AllergyUpdateManyWithoutTenantNestedInput
   insurancePolicies?: Prisma.InsurancePolicyUpdateManyWithoutTenantNestedInput
@@ -7566,6 +7946,7 @@ export type TenantUncheckedUpdateWithoutBedsInput = {
   staffAssignments?: Prisma.StaffAssignmentUncheckedUpdateManyWithoutTenantNestedInput
   wards?: Prisma.WardUncheckedUpdateManyWithoutTenantNestedInput
   rooms?: Prisma.RoomUncheckedUpdateManyWithoutTenantNestedInput
+  bedOccupancies?: Prisma.BedOccupancyUncheckedUpdateManyWithoutTenantNestedInput
   patients?: Prisma.PatientUncheckedUpdateManyWithoutTenantNestedInput
   allergies?: Prisma.AllergyUncheckedUpdateManyWithoutTenantNestedInput
   insurancePolicies?: Prisma.InsurancePolicyUncheckedUpdateManyWithoutTenantNestedInput
@@ -7628,6 +8009,7 @@ export type TenantCreateWithoutStaffProfilesInput = {
   wards?: Prisma.WardCreateNestedManyWithoutTenantInput
   rooms?: Prisma.RoomCreateNestedManyWithoutTenantInput
   beds?: Prisma.BedCreateNestedManyWithoutTenantInput
+  bedOccupancies?: Prisma.BedOccupancyCreateNestedManyWithoutTenantInput
   patients?: Prisma.PatientCreateNestedManyWithoutTenantInput
   allergies?: Prisma.AllergyCreateNestedManyWithoutTenantInput
   insurancePolicies?: Prisma.InsurancePolicyCreateNestedManyWithoutTenantInput
@@ -7690,6 +8072,7 @@ export type TenantUncheckedCreateWithoutStaffProfilesInput = {
   wards?: Prisma.WardUncheckedCreateNestedManyWithoutTenantInput
   rooms?: Prisma.RoomUncheckedCreateNestedManyWithoutTenantInput
   beds?: Prisma.BedUncheckedCreateNestedManyWithoutTenantInput
+  bedOccupancies?: Prisma.BedOccupancyUncheckedCreateNestedManyWithoutTenantInput
   patients?: Prisma.PatientUncheckedCreateNestedManyWithoutTenantInput
   allergies?: Prisma.AllergyUncheckedCreateNestedManyWithoutTenantInput
   insurancePolicies?: Prisma.InsurancePolicyUncheckedCreateNestedManyWithoutTenantInput
@@ -7768,6 +8151,7 @@ export type TenantUpdateWithoutStaffProfilesInput = {
   wards?: Prisma.WardUpdateManyWithoutTenantNestedInput
   rooms?: Prisma.RoomUpdateManyWithoutTenantNestedInput
   beds?: Prisma.BedUpdateManyWithoutTenantNestedInput
+  bedOccupancies?: Prisma.BedOccupancyUpdateManyWithoutTenantNestedInput
   patients?: Prisma.PatientUpdateManyWithoutTenantNestedInput
   allergies?: Prisma.AllergyUpdateManyWithoutTenantNestedInput
   insurancePolicies?: Prisma.InsurancePolicyUpdateManyWithoutTenantNestedInput
@@ -7830,6 +8214,7 @@ export type TenantUncheckedUpdateWithoutStaffProfilesInput = {
   wards?: Prisma.WardUncheckedUpdateManyWithoutTenantNestedInput
   rooms?: Prisma.RoomUncheckedUpdateManyWithoutTenantNestedInput
   beds?: Prisma.BedUncheckedUpdateManyWithoutTenantNestedInput
+  bedOccupancies?: Prisma.BedOccupancyUncheckedUpdateManyWithoutTenantNestedInput
   patients?: Prisma.PatientUncheckedUpdateManyWithoutTenantNestedInput
   allergies?: Prisma.AllergyUncheckedUpdateManyWithoutTenantNestedInput
   insurancePolicies?: Prisma.InsurancePolicyUncheckedUpdateManyWithoutTenantNestedInput
@@ -7892,6 +8277,7 @@ export type TenantCreateWithoutStaffAssignmentsInput = {
   wards?: Prisma.WardCreateNestedManyWithoutTenantInput
   rooms?: Prisma.RoomCreateNestedManyWithoutTenantInput
   beds?: Prisma.BedCreateNestedManyWithoutTenantInput
+  bedOccupancies?: Prisma.BedOccupancyCreateNestedManyWithoutTenantInput
   patients?: Prisma.PatientCreateNestedManyWithoutTenantInput
   allergies?: Prisma.AllergyCreateNestedManyWithoutTenantInput
   insurancePolicies?: Prisma.InsurancePolicyCreateNestedManyWithoutTenantInput
@@ -7954,6 +8340,7 @@ export type TenantUncheckedCreateWithoutStaffAssignmentsInput = {
   wards?: Prisma.WardUncheckedCreateNestedManyWithoutTenantInput
   rooms?: Prisma.RoomUncheckedCreateNestedManyWithoutTenantInput
   beds?: Prisma.BedUncheckedCreateNestedManyWithoutTenantInput
+  bedOccupancies?: Prisma.BedOccupancyUncheckedCreateNestedManyWithoutTenantInput
   patients?: Prisma.PatientUncheckedCreateNestedManyWithoutTenantInput
   allergies?: Prisma.AllergyUncheckedCreateNestedManyWithoutTenantInput
   insurancePolicies?: Prisma.InsurancePolicyUncheckedCreateNestedManyWithoutTenantInput
@@ -8032,6 +8419,7 @@ export type TenantUpdateWithoutStaffAssignmentsInput = {
   wards?: Prisma.WardUpdateManyWithoutTenantNestedInput
   rooms?: Prisma.RoomUpdateManyWithoutTenantNestedInput
   beds?: Prisma.BedUpdateManyWithoutTenantNestedInput
+  bedOccupancies?: Prisma.BedOccupancyUpdateManyWithoutTenantNestedInput
   patients?: Prisma.PatientUpdateManyWithoutTenantNestedInput
   allergies?: Prisma.AllergyUpdateManyWithoutTenantNestedInput
   insurancePolicies?: Prisma.InsurancePolicyUpdateManyWithoutTenantNestedInput
@@ -8094,6 +8482,7 @@ export type TenantUncheckedUpdateWithoutStaffAssignmentsInput = {
   wards?: Prisma.WardUncheckedUpdateManyWithoutTenantNestedInput
   rooms?: Prisma.RoomUncheckedUpdateManyWithoutTenantNestedInput
   beds?: Prisma.BedUncheckedUpdateManyWithoutTenantNestedInput
+  bedOccupancies?: Prisma.BedOccupancyUncheckedUpdateManyWithoutTenantNestedInput
   patients?: Prisma.PatientUncheckedUpdateManyWithoutTenantNestedInput
   allergies?: Prisma.AllergyUncheckedUpdateManyWithoutTenantNestedInput
   insurancePolicies?: Prisma.InsurancePolicyUncheckedUpdateManyWithoutTenantNestedInput
@@ -8156,6 +8545,7 @@ export type TenantCreateWithoutWardsInput = {
   staffAssignments?: Prisma.StaffAssignmentCreateNestedManyWithoutTenantInput
   rooms?: Prisma.RoomCreateNestedManyWithoutTenantInput
   beds?: Prisma.BedCreateNestedManyWithoutTenantInput
+  bedOccupancies?: Prisma.BedOccupancyCreateNestedManyWithoutTenantInput
   patients?: Prisma.PatientCreateNestedManyWithoutTenantInput
   allergies?: Prisma.AllergyCreateNestedManyWithoutTenantInput
   insurancePolicies?: Prisma.InsurancePolicyCreateNestedManyWithoutTenantInput
@@ -8218,6 +8608,7 @@ export type TenantUncheckedCreateWithoutWardsInput = {
   staffAssignments?: Prisma.StaffAssignmentUncheckedCreateNestedManyWithoutTenantInput
   rooms?: Prisma.RoomUncheckedCreateNestedManyWithoutTenantInput
   beds?: Prisma.BedUncheckedCreateNestedManyWithoutTenantInput
+  bedOccupancies?: Prisma.BedOccupancyUncheckedCreateNestedManyWithoutTenantInput
   patients?: Prisma.PatientUncheckedCreateNestedManyWithoutTenantInput
   allergies?: Prisma.AllergyUncheckedCreateNestedManyWithoutTenantInput
   insurancePolicies?: Prisma.InsurancePolicyUncheckedCreateNestedManyWithoutTenantInput
@@ -8296,6 +8687,7 @@ export type TenantUpdateWithoutWardsInput = {
   staffAssignments?: Prisma.StaffAssignmentUpdateManyWithoutTenantNestedInput
   rooms?: Prisma.RoomUpdateManyWithoutTenantNestedInput
   beds?: Prisma.BedUpdateManyWithoutTenantNestedInput
+  bedOccupancies?: Prisma.BedOccupancyUpdateManyWithoutTenantNestedInput
   patients?: Prisma.PatientUpdateManyWithoutTenantNestedInput
   allergies?: Prisma.AllergyUpdateManyWithoutTenantNestedInput
   insurancePolicies?: Prisma.InsurancePolicyUpdateManyWithoutTenantNestedInput
@@ -8358,6 +8750,7 @@ export type TenantUncheckedUpdateWithoutWardsInput = {
   staffAssignments?: Prisma.StaffAssignmentUncheckedUpdateManyWithoutTenantNestedInput
   rooms?: Prisma.RoomUncheckedUpdateManyWithoutTenantNestedInput
   beds?: Prisma.BedUncheckedUpdateManyWithoutTenantNestedInput
+  bedOccupancies?: Prisma.BedOccupancyUncheckedUpdateManyWithoutTenantNestedInput
   patients?: Prisma.PatientUncheckedUpdateManyWithoutTenantNestedInput
   allergies?: Prisma.AllergyUncheckedUpdateManyWithoutTenantNestedInput
   insurancePolicies?: Prisma.InsurancePolicyUncheckedUpdateManyWithoutTenantNestedInput
@@ -8421,6 +8814,7 @@ export type TenantCreateWithoutAllergiesInput = {
   wards?: Prisma.WardCreateNestedManyWithoutTenantInput
   rooms?: Prisma.RoomCreateNestedManyWithoutTenantInput
   beds?: Prisma.BedCreateNestedManyWithoutTenantInput
+  bedOccupancies?: Prisma.BedOccupancyCreateNestedManyWithoutTenantInput
   patients?: Prisma.PatientCreateNestedManyWithoutTenantInput
   insurancePolicies?: Prisma.InsurancePolicyCreateNestedManyWithoutTenantInput
   emergencyContacts?: Prisma.EmergencyContactCreateNestedManyWithoutTenantInput
@@ -8483,6 +8877,7 @@ export type TenantUncheckedCreateWithoutAllergiesInput = {
   wards?: Prisma.WardUncheckedCreateNestedManyWithoutTenantInput
   rooms?: Prisma.RoomUncheckedCreateNestedManyWithoutTenantInput
   beds?: Prisma.BedUncheckedCreateNestedManyWithoutTenantInput
+  bedOccupancies?: Prisma.BedOccupancyUncheckedCreateNestedManyWithoutTenantInput
   patients?: Prisma.PatientUncheckedCreateNestedManyWithoutTenantInput
   insurancePolicies?: Prisma.InsurancePolicyUncheckedCreateNestedManyWithoutTenantInput
   emergencyContacts?: Prisma.EmergencyContactUncheckedCreateNestedManyWithoutTenantInput
@@ -8561,6 +8956,7 @@ export type TenantUpdateWithoutAllergiesInput = {
   wards?: Prisma.WardUpdateManyWithoutTenantNestedInput
   rooms?: Prisma.RoomUpdateManyWithoutTenantNestedInput
   beds?: Prisma.BedUpdateManyWithoutTenantNestedInput
+  bedOccupancies?: Prisma.BedOccupancyUpdateManyWithoutTenantNestedInput
   patients?: Prisma.PatientUpdateManyWithoutTenantNestedInput
   insurancePolicies?: Prisma.InsurancePolicyUpdateManyWithoutTenantNestedInput
   emergencyContacts?: Prisma.EmergencyContactUpdateManyWithoutTenantNestedInput
@@ -8623,6 +9019,7 @@ export type TenantUncheckedUpdateWithoutAllergiesInput = {
   wards?: Prisma.WardUncheckedUpdateManyWithoutTenantNestedInput
   rooms?: Prisma.RoomUncheckedUpdateManyWithoutTenantNestedInput
   beds?: Prisma.BedUncheckedUpdateManyWithoutTenantNestedInput
+  bedOccupancies?: Prisma.BedOccupancyUncheckedUpdateManyWithoutTenantNestedInput
   patients?: Prisma.PatientUncheckedUpdateManyWithoutTenantNestedInput
   insurancePolicies?: Prisma.InsurancePolicyUncheckedUpdateManyWithoutTenantNestedInput
   emergencyContacts?: Prisma.EmergencyContactUncheckedUpdateManyWithoutTenantNestedInput
@@ -8685,6 +9082,7 @@ export type TenantCreateWithoutEmergencyContactsInput = {
   wards?: Prisma.WardCreateNestedManyWithoutTenantInput
   rooms?: Prisma.RoomCreateNestedManyWithoutTenantInput
   beds?: Prisma.BedCreateNestedManyWithoutTenantInput
+  bedOccupancies?: Prisma.BedOccupancyCreateNestedManyWithoutTenantInput
   patients?: Prisma.PatientCreateNestedManyWithoutTenantInput
   allergies?: Prisma.AllergyCreateNestedManyWithoutTenantInput
   insurancePolicies?: Prisma.InsurancePolicyCreateNestedManyWithoutTenantInput
@@ -8747,6 +9145,7 @@ export type TenantUncheckedCreateWithoutEmergencyContactsInput = {
   wards?: Prisma.WardUncheckedCreateNestedManyWithoutTenantInput
   rooms?: Prisma.RoomUncheckedCreateNestedManyWithoutTenantInput
   beds?: Prisma.BedUncheckedCreateNestedManyWithoutTenantInput
+  bedOccupancies?: Prisma.BedOccupancyUncheckedCreateNestedManyWithoutTenantInput
   patients?: Prisma.PatientUncheckedCreateNestedManyWithoutTenantInput
   allergies?: Prisma.AllergyUncheckedCreateNestedManyWithoutTenantInput
   insurancePolicies?: Prisma.InsurancePolicyUncheckedCreateNestedManyWithoutTenantInput
@@ -8825,6 +9224,7 @@ export type TenantUpdateWithoutEmergencyContactsInput = {
   wards?: Prisma.WardUpdateManyWithoutTenantNestedInput
   rooms?: Prisma.RoomUpdateManyWithoutTenantNestedInput
   beds?: Prisma.BedUpdateManyWithoutTenantNestedInput
+  bedOccupancies?: Prisma.BedOccupancyUpdateManyWithoutTenantNestedInput
   patients?: Prisma.PatientUpdateManyWithoutTenantNestedInput
   allergies?: Prisma.AllergyUpdateManyWithoutTenantNestedInput
   insurancePolicies?: Prisma.InsurancePolicyUpdateManyWithoutTenantNestedInput
@@ -8887,6 +9287,7 @@ export type TenantUncheckedUpdateWithoutEmergencyContactsInput = {
   wards?: Prisma.WardUncheckedUpdateManyWithoutTenantNestedInput
   rooms?: Prisma.RoomUncheckedUpdateManyWithoutTenantNestedInput
   beds?: Prisma.BedUncheckedUpdateManyWithoutTenantNestedInput
+  bedOccupancies?: Prisma.BedOccupancyUncheckedUpdateManyWithoutTenantNestedInput
   patients?: Prisma.PatientUncheckedUpdateManyWithoutTenantNestedInput
   allergies?: Prisma.AllergyUncheckedUpdateManyWithoutTenantNestedInput
   insurancePolicies?: Prisma.InsurancePolicyUncheckedUpdateManyWithoutTenantNestedInput
@@ -8949,6 +9350,7 @@ export type TenantCreateWithoutInsurancePoliciesInput = {
   wards?: Prisma.WardCreateNestedManyWithoutTenantInput
   rooms?: Prisma.RoomCreateNestedManyWithoutTenantInput
   beds?: Prisma.BedCreateNestedManyWithoutTenantInput
+  bedOccupancies?: Prisma.BedOccupancyCreateNestedManyWithoutTenantInput
   patients?: Prisma.PatientCreateNestedManyWithoutTenantInput
   allergies?: Prisma.AllergyCreateNestedManyWithoutTenantInput
   emergencyContacts?: Prisma.EmergencyContactCreateNestedManyWithoutTenantInput
@@ -9011,6 +9413,7 @@ export type TenantUncheckedCreateWithoutInsurancePoliciesInput = {
   wards?: Prisma.WardUncheckedCreateNestedManyWithoutTenantInput
   rooms?: Prisma.RoomUncheckedCreateNestedManyWithoutTenantInput
   beds?: Prisma.BedUncheckedCreateNestedManyWithoutTenantInput
+  bedOccupancies?: Prisma.BedOccupancyUncheckedCreateNestedManyWithoutTenantInput
   patients?: Prisma.PatientUncheckedCreateNestedManyWithoutTenantInput
   allergies?: Prisma.AllergyUncheckedCreateNestedManyWithoutTenantInput
   emergencyContacts?: Prisma.EmergencyContactUncheckedCreateNestedManyWithoutTenantInput
@@ -9089,6 +9492,7 @@ export type TenantUpdateWithoutInsurancePoliciesInput = {
   wards?: Prisma.WardUpdateManyWithoutTenantNestedInput
   rooms?: Prisma.RoomUpdateManyWithoutTenantNestedInput
   beds?: Prisma.BedUpdateManyWithoutTenantNestedInput
+  bedOccupancies?: Prisma.BedOccupancyUpdateManyWithoutTenantNestedInput
   patients?: Prisma.PatientUpdateManyWithoutTenantNestedInput
   allergies?: Prisma.AllergyUpdateManyWithoutTenantNestedInput
   emergencyContacts?: Prisma.EmergencyContactUpdateManyWithoutTenantNestedInput
@@ -9151,6 +9555,7 @@ export type TenantUncheckedUpdateWithoutInsurancePoliciesInput = {
   wards?: Prisma.WardUncheckedUpdateManyWithoutTenantNestedInput
   rooms?: Prisma.RoomUncheckedUpdateManyWithoutTenantNestedInput
   beds?: Prisma.BedUncheckedUpdateManyWithoutTenantNestedInput
+  bedOccupancies?: Prisma.BedOccupancyUncheckedUpdateManyWithoutTenantNestedInput
   patients?: Prisma.PatientUncheckedUpdateManyWithoutTenantNestedInput
   allergies?: Prisma.AllergyUncheckedUpdateManyWithoutTenantNestedInput
   emergencyContacts?: Prisma.EmergencyContactUncheckedUpdateManyWithoutTenantNestedInput
@@ -9213,6 +9618,7 @@ export type TenantCreateWithoutPatientsInput = {
   wards?: Prisma.WardCreateNestedManyWithoutTenantInput
   rooms?: Prisma.RoomCreateNestedManyWithoutTenantInput
   beds?: Prisma.BedCreateNestedManyWithoutTenantInput
+  bedOccupancies?: Prisma.BedOccupancyCreateNestedManyWithoutTenantInput
   allergies?: Prisma.AllergyCreateNestedManyWithoutTenantInput
   insurancePolicies?: Prisma.InsurancePolicyCreateNestedManyWithoutTenantInput
   emergencyContacts?: Prisma.EmergencyContactCreateNestedManyWithoutTenantInput
@@ -9275,6 +9681,7 @@ export type TenantUncheckedCreateWithoutPatientsInput = {
   wards?: Prisma.WardUncheckedCreateNestedManyWithoutTenantInput
   rooms?: Prisma.RoomUncheckedCreateNestedManyWithoutTenantInput
   beds?: Prisma.BedUncheckedCreateNestedManyWithoutTenantInput
+  bedOccupancies?: Prisma.BedOccupancyUncheckedCreateNestedManyWithoutTenantInput
   allergies?: Prisma.AllergyUncheckedCreateNestedManyWithoutTenantInput
   insurancePolicies?: Prisma.InsurancePolicyUncheckedCreateNestedManyWithoutTenantInput
   emergencyContacts?: Prisma.EmergencyContactUncheckedCreateNestedManyWithoutTenantInput
@@ -9353,6 +9760,7 @@ export type TenantUpdateWithoutPatientsInput = {
   wards?: Prisma.WardUpdateManyWithoutTenantNestedInput
   rooms?: Prisma.RoomUpdateManyWithoutTenantNestedInput
   beds?: Prisma.BedUpdateManyWithoutTenantNestedInput
+  bedOccupancies?: Prisma.BedOccupancyUpdateManyWithoutTenantNestedInput
   allergies?: Prisma.AllergyUpdateManyWithoutTenantNestedInput
   insurancePolicies?: Prisma.InsurancePolicyUpdateManyWithoutTenantNestedInput
   emergencyContacts?: Prisma.EmergencyContactUpdateManyWithoutTenantNestedInput
@@ -9415,6 +9823,7 @@ export type TenantUncheckedUpdateWithoutPatientsInput = {
   wards?: Prisma.WardUncheckedUpdateManyWithoutTenantNestedInput
   rooms?: Prisma.RoomUncheckedUpdateManyWithoutTenantNestedInput
   beds?: Prisma.BedUncheckedUpdateManyWithoutTenantNestedInput
+  bedOccupancies?: Prisma.BedOccupancyUncheckedUpdateManyWithoutTenantNestedInput
   allergies?: Prisma.AllergyUncheckedUpdateManyWithoutTenantNestedInput
   insurancePolicies?: Prisma.InsurancePolicyUncheckedUpdateManyWithoutTenantNestedInput
   emergencyContacts?: Prisma.EmergencyContactUncheckedUpdateManyWithoutTenantNestedInput
@@ -9476,6 +9885,7 @@ export type TenantCreateWithoutPatientAccountInput = {
   wards?: Prisma.WardCreateNestedManyWithoutTenantInput
   rooms?: Prisma.RoomCreateNestedManyWithoutTenantInput
   beds?: Prisma.BedCreateNestedManyWithoutTenantInput
+  bedOccupancies?: Prisma.BedOccupancyCreateNestedManyWithoutTenantInput
   patients?: Prisma.PatientCreateNestedManyWithoutTenantInput
   allergies?: Prisma.AllergyCreateNestedManyWithoutTenantInput
   insurancePolicies?: Prisma.InsurancePolicyCreateNestedManyWithoutTenantInput
@@ -9538,6 +9948,7 @@ export type TenantUncheckedCreateWithoutPatientAccountInput = {
   wards?: Prisma.WardUncheckedCreateNestedManyWithoutTenantInput
   rooms?: Prisma.RoomUncheckedCreateNestedManyWithoutTenantInput
   beds?: Prisma.BedUncheckedCreateNestedManyWithoutTenantInput
+  bedOccupancies?: Prisma.BedOccupancyUncheckedCreateNestedManyWithoutTenantInput
   patients?: Prisma.PatientUncheckedCreateNestedManyWithoutTenantInput
   allergies?: Prisma.AllergyUncheckedCreateNestedManyWithoutTenantInput
   insurancePolicies?: Prisma.InsurancePolicyUncheckedCreateNestedManyWithoutTenantInput
@@ -9616,6 +10027,7 @@ export type TenantUpdateWithoutPatientAccountInput = {
   wards?: Prisma.WardUpdateManyWithoutTenantNestedInput
   rooms?: Prisma.RoomUpdateManyWithoutTenantNestedInput
   beds?: Prisma.BedUpdateManyWithoutTenantNestedInput
+  bedOccupancies?: Prisma.BedOccupancyUpdateManyWithoutTenantNestedInput
   patients?: Prisma.PatientUpdateManyWithoutTenantNestedInput
   allergies?: Prisma.AllergyUpdateManyWithoutTenantNestedInput
   insurancePolicies?: Prisma.InsurancePolicyUpdateManyWithoutTenantNestedInput
@@ -9678,6 +10090,7 @@ export type TenantUncheckedUpdateWithoutPatientAccountInput = {
   wards?: Prisma.WardUncheckedUpdateManyWithoutTenantNestedInput
   rooms?: Prisma.RoomUncheckedUpdateManyWithoutTenantNestedInput
   beds?: Prisma.BedUncheckedUpdateManyWithoutTenantNestedInput
+  bedOccupancies?: Prisma.BedOccupancyUncheckedUpdateManyWithoutTenantNestedInput
   patients?: Prisma.PatientUncheckedUpdateManyWithoutTenantNestedInput
   allergies?: Prisma.AllergyUncheckedUpdateManyWithoutTenantNestedInput
   insurancePolicies?: Prisma.InsurancePolicyUncheckedUpdateManyWithoutTenantNestedInput
@@ -9741,6 +10154,7 @@ export type TenantCreateWithoutDispenseRecordsInput = {
   wards?: Prisma.WardCreateNestedManyWithoutTenantInput
   rooms?: Prisma.RoomCreateNestedManyWithoutTenantInput
   beds?: Prisma.BedCreateNestedManyWithoutTenantInput
+  bedOccupancies?: Prisma.BedOccupancyCreateNestedManyWithoutTenantInput
   patients?: Prisma.PatientCreateNestedManyWithoutTenantInput
   allergies?: Prisma.AllergyCreateNestedManyWithoutTenantInput
   insurancePolicies?: Prisma.InsurancePolicyCreateNestedManyWithoutTenantInput
@@ -9803,6 +10217,7 @@ export type TenantUncheckedCreateWithoutDispenseRecordsInput = {
   wards?: Prisma.WardUncheckedCreateNestedManyWithoutTenantInput
   rooms?: Prisma.RoomUncheckedCreateNestedManyWithoutTenantInput
   beds?: Prisma.BedUncheckedCreateNestedManyWithoutTenantInput
+  bedOccupancies?: Prisma.BedOccupancyUncheckedCreateNestedManyWithoutTenantInput
   patients?: Prisma.PatientUncheckedCreateNestedManyWithoutTenantInput
   allergies?: Prisma.AllergyUncheckedCreateNestedManyWithoutTenantInput
   insurancePolicies?: Prisma.InsurancePolicyUncheckedCreateNestedManyWithoutTenantInput
@@ -9881,6 +10296,7 @@ export type TenantUpdateWithoutDispenseRecordsInput = {
   wards?: Prisma.WardUpdateManyWithoutTenantNestedInput
   rooms?: Prisma.RoomUpdateManyWithoutTenantNestedInput
   beds?: Prisma.BedUpdateManyWithoutTenantNestedInput
+  bedOccupancies?: Prisma.BedOccupancyUpdateManyWithoutTenantNestedInput
   patients?: Prisma.PatientUpdateManyWithoutTenantNestedInput
   allergies?: Prisma.AllergyUpdateManyWithoutTenantNestedInput
   insurancePolicies?: Prisma.InsurancePolicyUpdateManyWithoutTenantNestedInput
@@ -9943,6 +10359,7 @@ export type TenantUncheckedUpdateWithoutDispenseRecordsInput = {
   wards?: Prisma.WardUncheckedUpdateManyWithoutTenantNestedInput
   rooms?: Prisma.RoomUncheckedUpdateManyWithoutTenantNestedInput
   beds?: Prisma.BedUncheckedUpdateManyWithoutTenantNestedInput
+  bedOccupancies?: Prisma.BedOccupancyUncheckedUpdateManyWithoutTenantNestedInput
   patients?: Prisma.PatientUncheckedUpdateManyWithoutTenantNestedInput
   allergies?: Prisma.AllergyUncheckedUpdateManyWithoutTenantNestedInput
   insurancePolicies?: Prisma.InsurancePolicyUncheckedUpdateManyWithoutTenantNestedInput
@@ -10005,6 +10422,7 @@ export type TenantCreateWithoutDispenseItemsInput = {
   wards?: Prisma.WardCreateNestedManyWithoutTenantInput
   rooms?: Prisma.RoomCreateNestedManyWithoutTenantInput
   beds?: Prisma.BedCreateNestedManyWithoutTenantInput
+  bedOccupancies?: Prisma.BedOccupancyCreateNestedManyWithoutTenantInput
   patients?: Prisma.PatientCreateNestedManyWithoutTenantInput
   allergies?: Prisma.AllergyCreateNestedManyWithoutTenantInput
   insurancePolicies?: Prisma.InsurancePolicyCreateNestedManyWithoutTenantInput
@@ -10067,6 +10485,7 @@ export type TenantUncheckedCreateWithoutDispenseItemsInput = {
   wards?: Prisma.WardUncheckedCreateNestedManyWithoutTenantInput
   rooms?: Prisma.RoomUncheckedCreateNestedManyWithoutTenantInput
   beds?: Prisma.BedUncheckedCreateNestedManyWithoutTenantInput
+  bedOccupancies?: Prisma.BedOccupancyUncheckedCreateNestedManyWithoutTenantInput
   patients?: Prisma.PatientUncheckedCreateNestedManyWithoutTenantInput
   allergies?: Prisma.AllergyUncheckedCreateNestedManyWithoutTenantInput
   insurancePolicies?: Prisma.InsurancePolicyUncheckedCreateNestedManyWithoutTenantInput
@@ -10145,6 +10564,7 @@ export type TenantUpdateWithoutDispenseItemsInput = {
   wards?: Prisma.WardUpdateManyWithoutTenantNestedInput
   rooms?: Prisma.RoomUpdateManyWithoutTenantNestedInput
   beds?: Prisma.BedUpdateManyWithoutTenantNestedInput
+  bedOccupancies?: Prisma.BedOccupancyUpdateManyWithoutTenantNestedInput
   patients?: Prisma.PatientUpdateManyWithoutTenantNestedInput
   allergies?: Prisma.AllergyUpdateManyWithoutTenantNestedInput
   insurancePolicies?: Prisma.InsurancePolicyUpdateManyWithoutTenantNestedInput
@@ -10207,6 +10627,7 @@ export type TenantUncheckedUpdateWithoutDispenseItemsInput = {
   wards?: Prisma.WardUncheckedUpdateManyWithoutTenantNestedInput
   rooms?: Prisma.RoomUncheckedUpdateManyWithoutTenantNestedInput
   beds?: Prisma.BedUncheckedUpdateManyWithoutTenantNestedInput
+  bedOccupancies?: Prisma.BedOccupancyUncheckedUpdateManyWithoutTenantNestedInput
   patients?: Prisma.PatientUncheckedUpdateManyWithoutTenantNestedInput
   allergies?: Prisma.AllergyUncheckedUpdateManyWithoutTenantNestedInput
   insurancePolicies?: Prisma.InsurancePolicyUncheckedUpdateManyWithoutTenantNestedInput
@@ -10269,6 +10690,7 @@ export type TenantCreateWithoutMedicationsInput = {
   wards?: Prisma.WardCreateNestedManyWithoutTenantInput
   rooms?: Prisma.RoomCreateNestedManyWithoutTenantInput
   beds?: Prisma.BedCreateNestedManyWithoutTenantInput
+  bedOccupancies?: Prisma.BedOccupancyCreateNestedManyWithoutTenantInput
   patients?: Prisma.PatientCreateNestedManyWithoutTenantInput
   allergies?: Prisma.AllergyCreateNestedManyWithoutTenantInput
   insurancePolicies?: Prisma.InsurancePolicyCreateNestedManyWithoutTenantInput
@@ -10331,6 +10753,7 @@ export type TenantUncheckedCreateWithoutMedicationsInput = {
   wards?: Prisma.WardUncheckedCreateNestedManyWithoutTenantInput
   rooms?: Prisma.RoomUncheckedCreateNestedManyWithoutTenantInput
   beds?: Prisma.BedUncheckedCreateNestedManyWithoutTenantInput
+  bedOccupancies?: Prisma.BedOccupancyUncheckedCreateNestedManyWithoutTenantInput
   patients?: Prisma.PatientUncheckedCreateNestedManyWithoutTenantInput
   allergies?: Prisma.AllergyUncheckedCreateNestedManyWithoutTenantInput
   insurancePolicies?: Prisma.InsurancePolicyUncheckedCreateNestedManyWithoutTenantInput
@@ -10409,6 +10832,7 @@ export type TenantUpdateWithoutMedicationsInput = {
   wards?: Prisma.WardUpdateManyWithoutTenantNestedInput
   rooms?: Prisma.RoomUpdateManyWithoutTenantNestedInput
   beds?: Prisma.BedUpdateManyWithoutTenantNestedInput
+  bedOccupancies?: Prisma.BedOccupancyUpdateManyWithoutTenantNestedInput
   patients?: Prisma.PatientUpdateManyWithoutTenantNestedInput
   allergies?: Prisma.AllergyUpdateManyWithoutTenantNestedInput
   insurancePolicies?: Prisma.InsurancePolicyUpdateManyWithoutTenantNestedInput
@@ -10471,6 +10895,7 @@ export type TenantUncheckedUpdateWithoutMedicationsInput = {
   wards?: Prisma.WardUncheckedUpdateManyWithoutTenantNestedInput
   rooms?: Prisma.RoomUncheckedUpdateManyWithoutTenantNestedInput
   beds?: Prisma.BedUncheckedUpdateManyWithoutTenantNestedInput
+  bedOccupancies?: Prisma.BedOccupancyUncheckedUpdateManyWithoutTenantNestedInput
   patients?: Prisma.PatientUncheckedUpdateManyWithoutTenantNestedInput
   allergies?: Prisma.AllergyUncheckedUpdateManyWithoutTenantNestedInput
   insurancePolicies?: Prisma.InsurancePolicyUncheckedUpdateManyWithoutTenantNestedInput
@@ -10533,6 +10958,7 @@ export type TenantCreateWithoutRadiologyOrdersInput = {
   wards?: Prisma.WardCreateNestedManyWithoutTenantInput
   rooms?: Prisma.RoomCreateNestedManyWithoutTenantInput
   beds?: Prisma.BedCreateNestedManyWithoutTenantInput
+  bedOccupancies?: Prisma.BedOccupancyCreateNestedManyWithoutTenantInput
   patients?: Prisma.PatientCreateNestedManyWithoutTenantInput
   allergies?: Prisma.AllergyCreateNestedManyWithoutTenantInput
   insurancePolicies?: Prisma.InsurancePolicyCreateNestedManyWithoutTenantInput
@@ -10595,6 +11021,7 @@ export type TenantUncheckedCreateWithoutRadiologyOrdersInput = {
   wards?: Prisma.WardUncheckedCreateNestedManyWithoutTenantInput
   rooms?: Prisma.RoomUncheckedCreateNestedManyWithoutTenantInput
   beds?: Prisma.BedUncheckedCreateNestedManyWithoutTenantInput
+  bedOccupancies?: Prisma.BedOccupancyUncheckedCreateNestedManyWithoutTenantInput
   patients?: Prisma.PatientUncheckedCreateNestedManyWithoutTenantInput
   allergies?: Prisma.AllergyUncheckedCreateNestedManyWithoutTenantInput
   insurancePolicies?: Prisma.InsurancePolicyUncheckedCreateNestedManyWithoutTenantInput
@@ -10673,6 +11100,7 @@ export type TenantUpdateWithoutRadiologyOrdersInput = {
   wards?: Prisma.WardUpdateManyWithoutTenantNestedInput
   rooms?: Prisma.RoomUpdateManyWithoutTenantNestedInput
   beds?: Prisma.BedUpdateManyWithoutTenantNestedInput
+  bedOccupancies?: Prisma.BedOccupancyUpdateManyWithoutTenantNestedInput
   patients?: Prisma.PatientUpdateManyWithoutTenantNestedInput
   allergies?: Prisma.AllergyUpdateManyWithoutTenantNestedInput
   insurancePolicies?: Prisma.InsurancePolicyUpdateManyWithoutTenantNestedInput
@@ -10735,6 +11163,7 @@ export type TenantUncheckedUpdateWithoutRadiologyOrdersInput = {
   wards?: Prisma.WardUncheckedUpdateManyWithoutTenantNestedInput
   rooms?: Prisma.RoomUncheckedUpdateManyWithoutTenantNestedInput
   beds?: Prisma.BedUncheckedUpdateManyWithoutTenantNestedInput
+  bedOccupancies?: Prisma.BedOccupancyUncheckedUpdateManyWithoutTenantNestedInput
   patients?: Prisma.PatientUncheckedUpdateManyWithoutTenantNestedInput
   allergies?: Prisma.AllergyUncheckedUpdateManyWithoutTenantNestedInput
   insurancePolicies?: Prisma.InsurancePolicyUncheckedUpdateManyWithoutTenantNestedInput
@@ -10797,6 +11226,7 @@ export type TenantCreateWithoutRadiologyOrderItemsInput = {
   wards?: Prisma.WardCreateNestedManyWithoutTenantInput
   rooms?: Prisma.RoomCreateNestedManyWithoutTenantInput
   beds?: Prisma.BedCreateNestedManyWithoutTenantInput
+  bedOccupancies?: Prisma.BedOccupancyCreateNestedManyWithoutTenantInput
   patients?: Prisma.PatientCreateNestedManyWithoutTenantInput
   allergies?: Prisma.AllergyCreateNestedManyWithoutTenantInput
   insurancePolicies?: Prisma.InsurancePolicyCreateNestedManyWithoutTenantInput
@@ -10859,6 +11289,7 @@ export type TenantUncheckedCreateWithoutRadiologyOrderItemsInput = {
   wards?: Prisma.WardUncheckedCreateNestedManyWithoutTenantInput
   rooms?: Prisma.RoomUncheckedCreateNestedManyWithoutTenantInput
   beds?: Prisma.BedUncheckedCreateNestedManyWithoutTenantInput
+  bedOccupancies?: Prisma.BedOccupancyUncheckedCreateNestedManyWithoutTenantInput
   patients?: Prisma.PatientUncheckedCreateNestedManyWithoutTenantInput
   allergies?: Prisma.AllergyUncheckedCreateNestedManyWithoutTenantInput
   insurancePolicies?: Prisma.InsurancePolicyUncheckedCreateNestedManyWithoutTenantInput
@@ -10937,6 +11368,7 @@ export type TenantUpdateWithoutRadiologyOrderItemsInput = {
   wards?: Prisma.WardUpdateManyWithoutTenantNestedInput
   rooms?: Prisma.RoomUpdateManyWithoutTenantNestedInput
   beds?: Prisma.BedUpdateManyWithoutTenantNestedInput
+  bedOccupancies?: Prisma.BedOccupancyUpdateManyWithoutTenantNestedInput
   patients?: Prisma.PatientUpdateManyWithoutTenantNestedInput
   allergies?: Prisma.AllergyUpdateManyWithoutTenantNestedInput
   insurancePolicies?: Prisma.InsurancePolicyUpdateManyWithoutTenantNestedInput
@@ -10999,6 +11431,7 @@ export type TenantUncheckedUpdateWithoutRadiologyOrderItemsInput = {
   wards?: Prisma.WardUncheckedUpdateManyWithoutTenantNestedInput
   rooms?: Prisma.RoomUncheckedUpdateManyWithoutTenantNestedInput
   beds?: Prisma.BedUncheckedUpdateManyWithoutTenantNestedInput
+  bedOccupancies?: Prisma.BedOccupancyUncheckedUpdateManyWithoutTenantNestedInput
   patients?: Prisma.PatientUncheckedUpdateManyWithoutTenantNestedInput
   allergies?: Prisma.AllergyUncheckedUpdateManyWithoutTenantNestedInput
   insurancePolicies?: Prisma.InsurancePolicyUncheckedUpdateManyWithoutTenantNestedInput
@@ -11061,6 +11494,7 @@ export type TenantCreateWithoutRadiologyTestCatalogsInput = {
   wards?: Prisma.WardCreateNestedManyWithoutTenantInput
   rooms?: Prisma.RoomCreateNestedManyWithoutTenantInput
   beds?: Prisma.BedCreateNestedManyWithoutTenantInput
+  bedOccupancies?: Prisma.BedOccupancyCreateNestedManyWithoutTenantInput
   patients?: Prisma.PatientCreateNestedManyWithoutTenantInput
   allergies?: Prisma.AllergyCreateNestedManyWithoutTenantInput
   insurancePolicies?: Prisma.InsurancePolicyCreateNestedManyWithoutTenantInput
@@ -11123,6 +11557,7 @@ export type TenantUncheckedCreateWithoutRadiologyTestCatalogsInput = {
   wards?: Prisma.WardUncheckedCreateNestedManyWithoutTenantInput
   rooms?: Prisma.RoomUncheckedCreateNestedManyWithoutTenantInput
   beds?: Prisma.BedUncheckedCreateNestedManyWithoutTenantInput
+  bedOccupancies?: Prisma.BedOccupancyUncheckedCreateNestedManyWithoutTenantInput
   patients?: Prisma.PatientUncheckedCreateNestedManyWithoutTenantInput
   allergies?: Prisma.AllergyUncheckedCreateNestedManyWithoutTenantInput
   insurancePolicies?: Prisma.InsurancePolicyUncheckedCreateNestedManyWithoutTenantInput
@@ -11201,6 +11636,7 @@ export type TenantUpdateWithoutRadiologyTestCatalogsInput = {
   wards?: Prisma.WardUpdateManyWithoutTenantNestedInput
   rooms?: Prisma.RoomUpdateManyWithoutTenantNestedInput
   beds?: Prisma.BedUpdateManyWithoutTenantNestedInput
+  bedOccupancies?: Prisma.BedOccupancyUpdateManyWithoutTenantNestedInput
   patients?: Prisma.PatientUpdateManyWithoutTenantNestedInput
   allergies?: Prisma.AllergyUpdateManyWithoutTenantNestedInput
   insurancePolicies?: Prisma.InsurancePolicyUpdateManyWithoutTenantNestedInput
@@ -11263,6 +11699,7 @@ export type TenantUncheckedUpdateWithoutRadiologyTestCatalogsInput = {
   wards?: Prisma.WardUncheckedUpdateManyWithoutTenantNestedInput
   rooms?: Prisma.RoomUncheckedUpdateManyWithoutTenantNestedInput
   beds?: Prisma.BedUncheckedUpdateManyWithoutTenantNestedInput
+  bedOccupancies?: Prisma.BedOccupancyUncheckedUpdateManyWithoutTenantNestedInput
   patients?: Prisma.PatientUncheckedUpdateManyWithoutTenantNestedInput
   allergies?: Prisma.AllergyUncheckedUpdateManyWithoutTenantNestedInput
   insurancePolicies?: Prisma.InsurancePolicyUncheckedUpdateManyWithoutTenantNestedInput
@@ -11325,6 +11762,7 @@ export type TenantCreateWithoutAuditLogsInput = {
   wards?: Prisma.WardCreateNestedManyWithoutTenantInput
   rooms?: Prisma.RoomCreateNestedManyWithoutTenantInput
   beds?: Prisma.BedCreateNestedManyWithoutTenantInput
+  bedOccupancies?: Prisma.BedOccupancyCreateNestedManyWithoutTenantInput
   patients?: Prisma.PatientCreateNestedManyWithoutTenantInput
   allergies?: Prisma.AllergyCreateNestedManyWithoutTenantInput
   insurancePolicies?: Prisma.InsurancePolicyCreateNestedManyWithoutTenantInput
@@ -11387,6 +11825,7 @@ export type TenantUncheckedCreateWithoutAuditLogsInput = {
   wards?: Prisma.WardUncheckedCreateNestedManyWithoutTenantInput
   rooms?: Prisma.RoomUncheckedCreateNestedManyWithoutTenantInput
   beds?: Prisma.BedUncheckedCreateNestedManyWithoutTenantInput
+  bedOccupancies?: Prisma.BedOccupancyUncheckedCreateNestedManyWithoutTenantInput
   patients?: Prisma.PatientUncheckedCreateNestedManyWithoutTenantInput
   allergies?: Prisma.AllergyUncheckedCreateNestedManyWithoutTenantInput
   insurancePolicies?: Prisma.InsurancePolicyUncheckedCreateNestedManyWithoutTenantInput
@@ -11465,6 +11904,7 @@ export type TenantUpdateWithoutAuditLogsInput = {
   wards?: Prisma.WardUpdateManyWithoutTenantNestedInput
   rooms?: Prisma.RoomUpdateManyWithoutTenantNestedInput
   beds?: Prisma.BedUpdateManyWithoutTenantNestedInput
+  bedOccupancies?: Prisma.BedOccupancyUpdateManyWithoutTenantNestedInput
   patients?: Prisma.PatientUpdateManyWithoutTenantNestedInput
   allergies?: Prisma.AllergyUpdateManyWithoutTenantNestedInput
   insurancePolicies?: Prisma.InsurancePolicyUpdateManyWithoutTenantNestedInput
@@ -11527,6 +11967,7 @@ export type TenantUncheckedUpdateWithoutAuditLogsInput = {
   wards?: Prisma.WardUncheckedUpdateManyWithoutTenantNestedInput
   rooms?: Prisma.RoomUncheckedUpdateManyWithoutTenantNestedInput
   beds?: Prisma.BedUncheckedUpdateManyWithoutTenantNestedInput
+  bedOccupancies?: Prisma.BedOccupancyUncheckedUpdateManyWithoutTenantNestedInput
   patients?: Prisma.PatientUncheckedUpdateManyWithoutTenantNestedInput
   allergies?: Prisma.AllergyUncheckedUpdateManyWithoutTenantNestedInput
   insurancePolicies?: Prisma.InsurancePolicyUncheckedUpdateManyWithoutTenantNestedInput
@@ -11589,6 +12030,7 @@ export type TenantCreateWithoutNotificationsInput = {
   wards?: Prisma.WardCreateNestedManyWithoutTenantInput
   rooms?: Prisma.RoomCreateNestedManyWithoutTenantInput
   beds?: Prisma.BedCreateNestedManyWithoutTenantInput
+  bedOccupancies?: Prisma.BedOccupancyCreateNestedManyWithoutTenantInput
   patients?: Prisma.PatientCreateNestedManyWithoutTenantInput
   allergies?: Prisma.AllergyCreateNestedManyWithoutTenantInput
   insurancePolicies?: Prisma.InsurancePolicyCreateNestedManyWithoutTenantInput
@@ -11651,6 +12093,7 @@ export type TenantUncheckedCreateWithoutNotificationsInput = {
   wards?: Prisma.WardUncheckedCreateNestedManyWithoutTenantInput
   rooms?: Prisma.RoomUncheckedCreateNestedManyWithoutTenantInput
   beds?: Prisma.BedUncheckedCreateNestedManyWithoutTenantInput
+  bedOccupancies?: Prisma.BedOccupancyUncheckedCreateNestedManyWithoutTenantInput
   patients?: Prisma.PatientUncheckedCreateNestedManyWithoutTenantInput
   allergies?: Prisma.AllergyUncheckedCreateNestedManyWithoutTenantInput
   insurancePolicies?: Prisma.InsurancePolicyUncheckedCreateNestedManyWithoutTenantInput
@@ -11729,6 +12172,7 @@ export type TenantUpdateWithoutNotificationsInput = {
   wards?: Prisma.WardUpdateManyWithoutTenantNestedInput
   rooms?: Prisma.RoomUpdateManyWithoutTenantNestedInput
   beds?: Prisma.BedUpdateManyWithoutTenantNestedInput
+  bedOccupancies?: Prisma.BedOccupancyUpdateManyWithoutTenantNestedInput
   patients?: Prisma.PatientUpdateManyWithoutTenantNestedInput
   allergies?: Prisma.AllergyUpdateManyWithoutTenantNestedInput
   insurancePolicies?: Prisma.InsurancePolicyUpdateManyWithoutTenantNestedInput
@@ -11791,6 +12235,7 @@ export type TenantUncheckedUpdateWithoutNotificationsInput = {
   wards?: Prisma.WardUncheckedUpdateManyWithoutTenantNestedInput
   rooms?: Prisma.RoomUncheckedUpdateManyWithoutTenantNestedInput
   beds?: Prisma.BedUncheckedUpdateManyWithoutTenantNestedInput
+  bedOccupancies?: Prisma.BedOccupancyUncheckedUpdateManyWithoutTenantNestedInput
   patients?: Prisma.PatientUncheckedUpdateManyWithoutTenantNestedInput
   allergies?: Prisma.AllergyUncheckedUpdateManyWithoutTenantNestedInput
   insurancePolicies?: Prisma.InsurancePolicyUncheckedUpdateManyWithoutTenantNestedInput
@@ -11853,6 +12298,7 @@ export type TenantCreateWithoutFilesInput = {
   wards?: Prisma.WardCreateNestedManyWithoutTenantInput
   rooms?: Prisma.RoomCreateNestedManyWithoutTenantInput
   beds?: Prisma.BedCreateNestedManyWithoutTenantInput
+  bedOccupancies?: Prisma.BedOccupancyCreateNestedManyWithoutTenantInput
   patients?: Prisma.PatientCreateNestedManyWithoutTenantInput
   allergies?: Prisma.AllergyCreateNestedManyWithoutTenantInput
   insurancePolicies?: Prisma.InsurancePolicyCreateNestedManyWithoutTenantInput
@@ -11915,6 +12361,7 @@ export type TenantUncheckedCreateWithoutFilesInput = {
   wards?: Prisma.WardUncheckedCreateNestedManyWithoutTenantInput
   rooms?: Prisma.RoomUncheckedCreateNestedManyWithoutTenantInput
   beds?: Prisma.BedUncheckedCreateNestedManyWithoutTenantInput
+  bedOccupancies?: Prisma.BedOccupancyUncheckedCreateNestedManyWithoutTenantInput
   patients?: Prisma.PatientUncheckedCreateNestedManyWithoutTenantInput
   allergies?: Prisma.AllergyUncheckedCreateNestedManyWithoutTenantInput
   insurancePolicies?: Prisma.InsurancePolicyUncheckedCreateNestedManyWithoutTenantInput
@@ -11993,6 +12440,7 @@ export type TenantUpdateWithoutFilesInput = {
   wards?: Prisma.WardUpdateManyWithoutTenantNestedInput
   rooms?: Prisma.RoomUpdateManyWithoutTenantNestedInput
   beds?: Prisma.BedUpdateManyWithoutTenantNestedInput
+  bedOccupancies?: Prisma.BedOccupancyUpdateManyWithoutTenantNestedInput
   patients?: Prisma.PatientUpdateManyWithoutTenantNestedInput
   allergies?: Prisma.AllergyUpdateManyWithoutTenantNestedInput
   insurancePolicies?: Prisma.InsurancePolicyUpdateManyWithoutTenantNestedInput
@@ -12055,6 +12503,7 @@ export type TenantUncheckedUpdateWithoutFilesInput = {
   wards?: Prisma.WardUncheckedUpdateManyWithoutTenantNestedInput
   rooms?: Prisma.RoomUncheckedUpdateManyWithoutTenantNestedInput
   beds?: Prisma.BedUncheckedUpdateManyWithoutTenantNestedInput
+  bedOccupancies?: Prisma.BedOccupancyUncheckedUpdateManyWithoutTenantNestedInput
   patients?: Prisma.PatientUncheckedUpdateManyWithoutTenantNestedInput
   allergies?: Prisma.AllergyUncheckedUpdateManyWithoutTenantNestedInput
   insurancePolicies?: Prisma.InsurancePolicyUncheckedUpdateManyWithoutTenantNestedInput
@@ -12116,6 +12565,7 @@ export type TenantCreateWithoutSettingsInput = {
   wards?: Prisma.WardCreateNestedManyWithoutTenantInput
   rooms?: Prisma.RoomCreateNestedManyWithoutTenantInput
   beds?: Prisma.BedCreateNestedManyWithoutTenantInput
+  bedOccupancies?: Prisma.BedOccupancyCreateNestedManyWithoutTenantInput
   patients?: Prisma.PatientCreateNestedManyWithoutTenantInput
   allergies?: Prisma.AllergyCreateNestedManyWithoutTenantInput
   insurancePolicies?: Prisma.InsurancePolicyCreateNestedManyWithoutTenantInput
@@ -12178,6 +12628,7 @@ export type TenantUncheckedCreateWithoutSettingsInput = {
   wards?: Prisma.WardUncheckedCreateNestedManyWithoutTenantInput
   rooms?: Prisma.RoomUncheckedCreateNestedManyWithoutTenantInput
   beds?: Prisma.BedUncheckedCreateNestedManyWithoutTenantInput
+  bedOccupancies?: Prisma.BedOccupancyUncheckedCreateNestedManyWithoutTenantInput
   patients?: Prisma.PatientUncheckedCreateNestedManyWithoutTenantInput
   allergies?: Prisma.AllergyUncheckedCreateNestedManyWithoutTenantInput
   insurancePolicies?: Prisma.InsurancePolicyUncheckedCreateNestedManyWithoutTenantInput
@@ -12256,6 +12707,7 @@ export type TenantUpdateWithoutSettingsInput = {
   wards?: Prisma.WardUpdateManyWithoutTenantNestedInput
   rooms?: Prisma.RoomUpdateManyWithoutTenantNestedInput
   beds?: Prisma.BedUpdateManyWithoutTenantNestedInput
+  bedOccupancies?: Prisma.BedOccupancyUpdateManyWithoutTenantNestedInput
   patients?: Prisma.PatientUpdateManyWithoutTenantNestedInput
   allergies?: Prisma.AllergyUpdateManyWithoutTenantNestedInput
   insurancePolicies?: Prisma.InsurancePolicyUpdateManyWithoutTenantNestedInput
@@ -12318,6 +12770,7 @@ export type TenantUncheckedUpdateWithoutSettingsInput = {
   wards?: Prisma.WardUncheckedUpdateManyWithoutTenantNestedInput
   rooms?: Prisma.RoomUncheckedUpdateManyWithoutTenantNestedInput
   beds?: Prisma.BedUncheckedUpdateManyWithoutTenantNestedInput
+  bedOccupancies?: Prisma.BedOccupancyUncheckedUpdateManyWithoutTenantNestedInput
   patients?: Prisma.PatientUncheckedUpdateManyWithoutTenantNestedInput
   allergies?: Prisma.AllergyUncheckedUpdateManyWithoutTenantNestedInput
   insurancePolicies?: Prisma.InsurancePolicyUncheckedUpdateManyWithoutTenantNestedInput
@@ -12380,6 +12833,7 @@ export type TenantCreateWithoutSubscriptionsInput = {
   wards?: Prisma.WardCreateNestedManyWithoutTenantInput
   rooms?: Prisma.RoomCreateNestedManyWithoutTenantInput
   beds?: Prisma.BedCreateNestedManyWithoutTenantInput
+  bedOccupancies?: Prisma.BedOccupancyCreateNestedManyWithoutTenantInput
   patients?: Prisma.PatientCreateNestedManyWithoutTenantInput
   allergies?: Prisma.AllergyCreateNestedManyWithoutTenantInput
   insurancePolicies?: Prisma.InsurancePolicyCreateNestedManyWithoutTenantInput
@@ -12442,6 +12896,7 @@ export type TenantUncheckedCreateWithoutSubscriptionsInput = {
   wards?: Prisma.WardUncheckedCreateNestedManyWithoutTenantInput
   rooms?: Prisma.RoomUncheckedCreateNestedManyWithoutTenantInput
   beds?: Prisma.BedUncheckedCreateNestedManyWithoutTenantInput
+  bedOccupancies?: Prisma.BedOccupancyUncheckedCreateNestedManyWithoutTenantInput
   patients?: Prisma.PatientUncheckedCreateNestedManyWithoutTenantInput
   allergies?: Prisma.AllergyUncheckedCreateNestedManyWithoutTenantInput
   insurancePolicies?: Prisma.InsurancePolicyUncheckedCreateNestedManyWithoutTenantInput
@@ -12509,6 +12964,7 @@ export type TenantCreateWithoutCurrentSubscriptionInput = {
   wards?: Prisma.WardCreateNestedManyWithoutTenantInput
   rooms?: Prisma.RoomCreateNestedManyWithoutTenantInput
   beds?: Prisma.BedCreateNestedManyWithoutTenantInput
+  bedOccupancies?: Prisma.BedOccupancyCreateNestedManyWithoutTenantInput
   patients?: Prisma.PatientCreateNestedManyWithoutTenantInput
   allergies?: Prisma.AllergyCreateNestedManyWithoutTenantInput
   insurancePolicies?: Prisma.InsurancePolicyCreateNestedManyWithoutTenantInput
@@ -12571,6 +13027,7 @@ export type TenantUncheckedCreateWithoutCurrentSubscriptionInput = {
   wards?: Prisma.WardUncheckedCreateNestedManyWithoutTenantInput
   rooms?: Prisma.RoomUncheckedCreateNestedManyWithoutTenantInput
   beds?: Prisma.BedUncheckedCreateNestedManyWithoutTenantInput
+  bedOccupancies?: Prisma.BedOccupancyUncheckedCreateNestedManyWithoutTenantInput
   patients?: Prisma.PatientUncheckedCreateNestedManyWithoutTenantInput
   allergies?: Prisma.AllergyUncheckedCreateNestedManyWithoutTenantInput
   insurancePolicies?: Prisma.InsurancePolicyUncheckedCreateNestedManyWithoutTenantInput
@@ -12649,6 +13106,7 @@ export type TenantUpdateWithoutSubscriptionsInput = {
   wards?: Prisma.WardUpdateManyWithoutTenantNestedInput
   rooms?: Prisma.RoomUpdateManyWithoutTenantNestedInput
   beds?: Prisma.BedUpdateManyWithoutTenantNestedInput
+  bedOccupancies?: Prisma.BedOccupancyUpdateManyWithoutTenantNestedInput
   patients?: Prisma.PatientUpdateManyWithoutTenantNestedInput
   allergies?: Prisma.AllergyUpdateManyWithoutTenantNestedInput
   insurancePolicies?: Prisma.InsurancePolicyUpdateManyWithoutTenantNestedInput
@@ -12711,6 +13169,7 @@ export type TenantUncheckedUpdateWithoutSubscriptionsInput = {
   wards?: Prisma.WardUncheckedUpdateManyWithoutTenantNestedInput
   rooms?: Prisma.RoomUncheckedUpdateManyWithoutTenantNestedInput
   beds?: Prisma.BedUncheckedUpdateManyWithoutTenantNestedInput
+  bedOccupancies?: Prisma.BedOccupancyUncheckedUpdateManyWithoutTenantNestedInput
   patients?: Prisma.PatientUncheckedUpdateManyWithoutTenantNestedInput
   allergies?: Prisma.AllergyUncheckedUpdateManyWithoutTenantNestedInput
   insurancePolicies?: Prisma.InsurancePolicyUncheckedUpdateManyWithoutTenantNestedInput
@@ -12784,6 +13243,7 @@ export type TenantUpdateWithoutCurrentSubscriptionInput = {
   wards?: Prisma.WardUpdateManyWithoutTenantNestedInput
   rooms?: Prisma.RoomUpdateManyWithoutTenantNestedInput
   beds?: Prisma.BedUpdateManyWithoutTenantNestedInput
+  bedOccupancies?: Prisma.BedOccupancyUpdateManyWithoutTenantNestedInput
   patients?: Prisma.PatientUpdateManyWithoutTenantNestedInput
   allergies?: Prisma.AllergyUpdateManyWithoutTenantNestedInput
   insurancePolicies?: Prisma.InsurancePolicyUpdateManyWithoutTenantNestedInput
@@ -12846,6 +13306,7 @@ export type TenantUncheckedUpdateWithoutCurrentSubscriptionInput = {
   wards?: Prisma.WardUncheckedUpdateManyWithoutTenantNestedInput
   rooms?: Prisma.RoomUncheckedUpdateManyWithoutTenantNestedInput
   beds?: Prisma.BedUncheckedUpdateManyWithoutTenantNestedInput
+  bedOccupancies?: Prisma.BedOccupancyUncheckedUpdateManyWithoutTenantNestedInput
   patients?: Prisma.PatientUncheckedUpdateManyWithoutTenantNestedInput
   allergies?: Prisma.AllergyUncheckedUpdateManyWithoutTenantNestedInput
   insurancePolicies?: Prisma.InsurancePolicyUncheckedUpdateManyWithoutTenantNestedInput
@@ -12909,6 +13370,7 @@ export type TenantCreateWithoutTenantSubscriptionEventInput = {
   wards?: Prisma.WardCreateNestedManyWithoutTenantInput
   rooms?: Prisma.RoomCreateNestedManyWithoutTenantInput
   beds?: Prisma.BedCreateNestedManyWithoutTenantInput
+  bedOccupancies?: Prisma.BedOccupancyCreateNestedManyWithoutTenantInput
   patients?: Prisma.PatientCreateNestedManyWithoutTenantInput
   allergies?: Prisma.AllergyCreateNestedManyWithoutTenantInput
   insurancePolicies?: Prisma.InsurancePolicyCreateNestedManyWithoutTenantInput
@@ -12971,6 +13433,7 @@ export type TenantUncheckedCreateWithoutTenantSubscriptionEventInput = {
   wards?: Prisma.WardUncheckedCreateNestedManyWithoutTenantInput
   rooms?: Prisma.RoomUncheckedCreateNestedManyWithoutTenantInput
   beds?: Prisma.BedUncheckedCreateNestedManyWithoutTenantInput
+  bedOccupancies?: Prisma.BedOccupancyUncheckedCreateNestedManyWithoutTenantInput
   patients?: Prisma.PatientUncheckedCreateNestedManyWithoutTenantInput
   allergies?: Prisma.AllergyUncheckedCreateNestedManyWithoutTenantInput
   insurancePolicies?: Prisma.InsurancePolicyUncheckedCreateNestedManyWithoutTenantInput
@@ -13049,6 +13512,7 @@ export type TenantUpdateWithoutTenantSubscriptionEventInput = {
   wards?: Prisma.WardUpdateManyWithoutTenantNestedInput
   rooms?: Prisma.RoomUpdateManyWithoutTenantNestedInput
   beds?: Prisma.BedUpdateManyWithoutTenantNestedInput
+  bedOccupancies?: Prisma.BedOccupancyUpdateManyWithoutTenantNestedInput
   patients?: Prisma.PatientUpdateManyWithoutTenantNestedInput
   allergies?: Prisma.AllergyUpdateManyWithoutTenantNestedInput
   insurancePolicies?: Prisma.InsurancePolicyUpdateManyWithoutTenantNestedInput
@@ -13111,6 +13575,7 @@ export type TenantUncheckedUpdateWithoutTenantSubscriptionEventInput = {
   wards?: Prisma.WardUncheckedUpdateManyWithoutTenantNestedInput
   rooms?: Prisma.RoomUncheckedUpdateManyWithoutTenantNestedInput
   beds?: Prisma.BedUncheckedUpdateManyWithoutTenantNestedInput
+  bedOccupancies?: Prisma.BedOccupancyUncheckedUpdateManyWithoutTenantNestedInput
   patients?: Prisma.PatientUncheckedUpdateManyWithoutTenantNestedInput
   allergies?: Prisma.AllergyUncheckedUpdateManyWithoutTenantNestedInput
   insurancePolicies?: Prisma.InsurancePolicyUncheckedUpdateManyWithoutTenantNestedInput
@@ -13173,6 +13638,7 @@ export type TenantCreateWithoutMrnSequencesInput = {
   wards?: Prisma.WardCreateNestedManyWithoutTenantInput
   rooms?: Prisma.RoomCreateNestedManyWithoutTenantInput
   beds?: Prisma.BedCreateNestedManyWithoutTenantInput
+  bedOccupancies?: Prisma.BedOccupancyCreateNestedManyWithoutTenantInput
   patients?: Prisma.PatientCreateNestedManyWithoutTenantInput
   allergies?: Prisma.AllergyCreateNestedManyWithoutTenantInput
   insurancePolicies?: Prisma.InsurancePolicyCreateNestedManyWithoutTenantInput
@@ -13235,6 +13701,7 @@ export type TenantUncheckedCreateWithoutMrnSequencesInput = {
   wards?: Prisma.WardUncheckedCreateNestedManyWithoutTenantInput
   rooms?: Prisma.RoomUncheckedCreateNestedManyWithoutTenantInput
   beds?: Prisma.BedUncheckedCreateNestedManyWithoutTenantInput
+  bedOccupancies?: Prisma.BedOccupancyUncheckedCreateNestedManyWithoutTenantInput
   patients?: Prisma.PatientUncheckedCreateNestedManyWithoutTenantInput
   allergies?: Prisma.AllergyUncheckedCreateNestedManyWithoutTenantInput
   insurancePolicies?: Prisma.InsurancePolicyUncheckedCreateNestedManyWithoutTenantInput
@@ -13313,6 +13780,7 @@ export type TenantUpdateWithoutMrnSequencesInput = {
   wards?: Prisma.WardUpdateManyWithoutTenantNestedInput
   rooms?: Prisma.RoomUpdateManyWithoutTenantNestedInput
   beds?: Prisma.BedUpdateManyWithoutTenantNestedInput
+  bedOccupancies?: Prisma.BedOccupancyUpdateManyWithoutTenantNestedInput
   patients?: Prisma.PatientUpdateManyWithoutTenantNestedInput
   allergies?: Prisma.AllergyUpdateManyWithoutTenantNestedInput
   insurancePolicies?: Prisma.InsurancePolicyUpdateManyWithoutTenantNestedInput
@@ -13375,6 +13843,7 @@ export type TenantUncheckedUpdateWithoutMrnSequencesInput = {
   wards?: Prisma.WardUncheckedUpdateManyWithoutTenantNestedInput
   rooms?: Prisma.RoomUncheckedUpdateManyWithoutTenantNestedInput
   beds?: Prisma.BedUncheckedUpdateManyWithoutTenantNestedInput
+  bedOccupancies?: Prisma.BedOccupancyUncheckedUpdateManyWithoutTenantNestedInput
   patients?: Prisma.PatientUncheckedUpdateManyWithoutTenantNestedInput
   allergies?: Prisma.AllergyUncheckedUpdateManyWithoutTenantNestedInput
   insurancePolicies?: Prisma.InsurancePolicyUncheckedUpdateManyWithoutTenantNestedInput
@@ -13426,6 +13895,7 @@ export type TenantCountOutputType = {
   wards: number
   rooms: number
   beds: number
+  bedOccupancies: number
   patients: number
   allergies: number
   insurancePolicies: number
@@ -13473,6 +13943,7 @@ export type TenantCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions
   wards?: boolean | TenantCountOutputTypeCountWardsArgs
   rooms?: boolean | TenantCountOutputTypeCountRoomsArgs
   beds?: boolean | TenantCountOutputTypeCountBedsArgs
+  bedOccupancies?: boolean | TenantCountOutputTypeCountBedOccupanciesArgs
   patients?: boolean | TenantCountOutputTypeCountPatientsArgs
   allergies?: boolean | TenantCountOutputTypeCountAllergiesArgs
   insurancePolicies?: boolean | TenantCountOutputTypeCountInsurancePoliciesArgs
@@ -13611,6 +14082,13 @@ export type TenantCountOutputTypeCountRoomsArgs<ExtArgs extends runtime.Types.Ex
  */
 export type TenantCountOutputTypeCountBedsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   where?: Prisma.BedWhereInput
+}
+
+/**
+ * TenantCountOutputType without action
+ */
+export type TenantCountOutputTypeCountBedOccupanciesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.BedOccupancyWhereInput
 }
 
 /**
@@ -13856,6 +14334,7 @@ export type TenantSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs =
   wards?: boolean | Prisma.Tenant$wardsArgs<ExtArgs>
   rooms?: boolean | Prisma.Tenant$roomsArgs<ExtArgs>
   beds?: boolean | Prisma.Tenant$bedsArgs<ExtArgs>
+  bedOccupancies?: boolean | Prisma.Tenant$bedOccupanciesArgs<ExtArgs>
   patients?: boolean | Prisma.Tenant$patientsArgs<ExtArgs>
   allergies?: boolean | Prisma.Tenant$allergiesArgs<ExtArgs>
   insurancePolicies?: boolean | Prisma.Tenant$insurancePoliciesArgs<ExtArgs>
@@ -13927,6 +14406,7 @@ export type TenantInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   wards?: boolean | Prisma.Tenant$wardsArgs<ExtArgs>
   rooms?: boolean | Prisma.Tenant$roomsArgs<ExtArgs>
   beds?: boolean | Prisma.Tenant$bedsArgs<ExtArgs>
+  bedOccupancies?: boolean | Prisma.Tenant$bedOccupanciesArgs<ExtArgs>
   patients?: boolean | Prisma.Tenant$patientsArgs<ExtArgs>
   allergies?: boolean | Prisma.Tenant$allergiesArgs<ExtArgs>
   insurancePolicies?: boolean | Prisma.Tenant$insurancePoliciesArgs<ExtArgs>
@@ -13978,6 +14458,7 @@ export type $TenantPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs
     wards: Prisma.$WardPayload<ExtArgs>[]
     rooms: Prisma.$RoomPayload<ExtArgs>[]
     beds: Prisma.$BedPayload<ExtArgs>[]
+    bedOccupancies: Prisma.$BedOccupancyPayload<ExtArgs>[]
     patients: Prisma.$PatientPayload<ExtArgs>[]
     allergies: Prisma.$AllergyPayload<ExtArgs>[]
     insurancePolicies: Prisma.$InsurancePolicyPayload<ExtArgs>[]
@@ -14381,6 +14862,7 @@ export interface Prisma__TenantClient<T, Null = never, ExtArgs extends runtime.T
   wards<T extends Prisma.Tenant$wardsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Tenant$wardsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$WardPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   rooms<T extends Prisma.Tenant$roomsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Tenant$roomsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$RoomPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   beds<T extends Prisma.Tenant$bedsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Tenant$bedsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$BedPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  bedOccupancies<T extends Prisma.Tenant$bedOccupanciesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Tenant$bedOccupanciesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$BedOccupancyPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   patients<T extends Prisma.Tenant$patientsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Tenant$patientsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PatientPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   allergies<T extends Prisma.Tenant$allergiesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Tenant$allergiesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AllergyPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   insurancePolicies<T extends Prisma.Tenant$insurancePoliciesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Tenant$insurancePoliciesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$InsurancePolicyPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
@@ -15156,6 +15638,30 @@ export type Tenant$bedsArgs<ExtArgs extends runtime.Types.Extensions.InternalArg
   take?: number
   skip?: number
   distinct?: Prisma.BedScalarFieldEnum | Prisma.BedScalarFieldEnum[]
+}
+
+/**
+ * Tenant.bedOccupancies
+ */
+export type Tenant$bedOccupanciesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the BedOccupancy
+   */
+  select?: Prisma.BedOccupancySelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the BedOccupancy
+   */
+  omit?: Prisma.BedOccupancyOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.BedOccupancyInclude<ExtArgs> | null
+  where?: Prisma.BedOccupancyWhereInput
+  orderBy?: Prisma.BedOccupancyOrderByWithRelationInput | Prisma.BedOccupancyOrderByWithRelationInput[]
+  cursor?: Prisma.BedOccupancyWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.BedOccupancyScalarFieldEnum | Prisma.BedOccupancyScalarFieldEnum[]
 }
 
 /**

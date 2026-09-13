@@ -179,6 +179,11 @@ export type LabOrderItem = Prisma.LabOrderItemModel
  */
 export type LabTestCatalog = Prisma.LabTestCatalogModel
 /**
+ * Model BedOccupancy
+ * 
+ */
+export type BedOccupancy = Prisma.BedOccupancyModel
+/**
  * Model Department
  * 
  */

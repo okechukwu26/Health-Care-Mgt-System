@@ -58,6 +58,7 @@ model Membership {
   sessions     Session[]
   invite       MembershipInvite? @relation("MembershipToInvite")
   staffProfile StaffProfile?
+  shifts       Shift[]
 
   createdAt DateTime  @default(now())
   updatedAt DateTime  @updatedAt

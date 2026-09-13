@@ -1,0 +1,47 @@
+enum BedOccupancyStatus {
+  OCCUPIED
+  CHECKED_OUT
+  TRANSFERRED
+  CANCELLED
+}
+
+model BedOccupancy {
+  id        String  @id @default(uuid())
+  tenantId  String
+  bedId     String
+  patientId String
+
+  admissionId String?
+  encounterId String?
+
+  checkedInById  String?
+  checkedOutById String?
+
+  checkInAt           DateTime  @default(now())
+  expectedCheckOutAt DateTime?
+  checkOutAt          DateTime?
+
+  status         BedOccupancyStatus @default(OCCUPIED)
+  notes          String?            @db.Text
+  transferReason String?            @db.Text
+  dischargeNote  String?            @db.Text
+
+  tenant       Tenant     @relation(fields: [tenantId], references: [id])
+  bed          Bed        @relation(fields: [bedId], references: [id])
+  patient      Patient    @relation(fields: [patientId], references: [id])
+  admission    Admission? @relation(fields: [admissionId], references: [id])
+  encounter    Encounter? @relation(fields: [encounterId], references: [id])
+  checkedInBy  User?      @relation("BedOccupancyCheckedInBy", fields: [checkedInById], references: [id])
+  checkedOutBy User?      @relation("BedOccupancyCheckedOutBy", fields: [checkedOutById], references: [id])
+
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+  deletedAt DateTime?
+
+  @@index([tenantId, status])
+  @@index([tenantId, bedId])
+  @@index([tenantId, patientId])
+  @@index([tenantId, checkInAt])
+  @@index([tenantId, checkOutAt])
+  @@index([bedId, status])
+}

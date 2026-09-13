@@ -381,6 +381,7 @@ export type PatientWhereInput = {
   appointments?: Prisma.AppointmentListRelationFilter
   encounters?: Prisma.EncounterListRelationFilter
   admissions?: Prisma.AdmissionListRelationFilter
+  bedOccupancies?: Prisma.BedOccupancyListRelationFilter
   invoices?: Prisma.InvoiceListRelationFilter
   payments?: Prisma.PaymentListRelationFilter
   vitalSigns?: Prisma.VitalSignListRelationFilter
@@ -427,6 +428,7 @@ export type PatientOrderByWithRelationInput = {
   appointments?: Prisma.AppointmentOrderByRelationAggregateInput
   encounters?: Prisma.EncounterOrderByRelationAggregateInput
   admissions?: Prisma.AdmissionOrderByRelationAggregateInput
+  bedOccupancies?: Prisma.BedOccupancyOrderByRelationAggregateInput
   invoices?: Prisma.InvoiceOrderByRelationAggregateInput
   payments?: Prisma.PaymentOrderByRelationAggregateInput
   vitalSigns?: Prisma.VitalSignOrderByRelationAggregateInput
@@ -478,6 +480,7 @@ export type PatientWhereUniqueInput = Prisma.AtLeast<{
   appointments?: Prisma.AppointmentListRelationFilter
   encounters?: Prisma.EncounterListRelationFilter
   admissions?: Prisma.AdmissionListRelationFilter
+  bedOccupancies?: Prisma.BedOccupancyListRelationFilter
   invoices?: Prisma.InvoiceListRelationFilter
   payments?: Prisma.PaymentListRelationFilter
   vitalSigns?: Prisma.VitalSignListRelationFilter
@@ -591,6 +594,7 @@ export type PatientCreateInput = {
   appointments?: Prisma.AppointmentCreateNestedManyWithoutPatientInput
   encounters?: Prisma.EncounterCreateNestedManyWithoutPatientInput
   admissions?: Prisma.AdmissionCreateNestedManyWithoutPatientInput
+  bedOccupancies?: Prisma.BedOccupancyCreateNestedManyWithoutPatientInput
   invoices?: Prisma.InvoiceCreateNestedManyWithoutPatientInput
   payments?: Prisma.PaymentCreateNestedManyWithoutPatientInput
   vitalSigns?: Prisma.VitalSignCreateNestedManyWithoutPatientInput
@@ -636,6 +640,7 @@ export type PatientUncheckedCreateInput = {
   appointments?: Prisma.AppointmentUncheckedCreateNestedManyWithoutPatientInput
   encounters?: Prisma.EncounterUncheckedCreateNestedManyWithoutPatientInput
   admissions?: Prisma.AdmissionUncheckedCreateNestedManyWithoutPatientInput
+  bedOccupancies?: Prisma.BedOccupancyUncheckedCreateNestedManyWithoutPatientInput
   invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutPatientInput
   payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutPatientInput
   vitalSigns?: Prisma.VitalSignUncheckedCreateNestedManyWithoutPatientInput
@@ -677,6 +682,7 @@ export type PatientUpdateInput = {
   appointments?: Prisma.AppointmentUpdateManyWithoutPatientNestedInput
   encounters?: Prisma.EncounterUpdateManyWithoutPatientNestedInput
   admissions?: Prisma.AdmissionUpdateManyWithoutPatientNestedInput
+  bedOccupancies?: Prisma.BedOccupancyUpdateManyWithoutPatientNestedInput
   invoices?: Prisma.InvoiceUpdateManyWithoutPatientNestedInput
   payments?: Prisma.PaymentUpdateManyWithoutPatientNestedInput
   vitalSigns?: Prisma.VitalSignUpdateManyWithoutPatientNestedInput
@@ -722,6 +728,7 @@ export type PatientUncheckedUpdateInput = {
   appointments?: Prisma.AppointmentUncheckedUpdateManyWithoutPatientNestedInput
   encounters?: Prisma.EncounterUncheckedUpdateManyWithoutPatientNestedInput
   admissions?: Prisma.AdmissionUncheckedUpdateManyWithoutPatientNestedInput
+  bedOccupancies?: Prisma.BedOccupancyUncheckedUpdateManyWithoutPatientNestedInput
   invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutPatientNestedInput
   payments?: Prisma.PaymentUncheckedUpdateManyWithoutPatientNestedInput
   vitalSigns?: Prisma.VitalSignUncheckedUpdateManyWithoutPatientNestedInput
@@ -1093,6 +1100,20 @@ export type PatientUpdateOneWithoutPaymentsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.PatientUpdateToOneWithWhereWithoutPaymentsInput, Prisma.PatientUpdateWithoutPaymentsInput>, Prisma.PatientUncheckedUpdateWithoutPaymentsInput>
 }
 
+export type PatientCreateNestedOneWithoutBedOccupanciesInput = {
+  create?: Prisma.XOR<Prisma.PatientCreateWithoutBedOccupanciesInput, Prisma.PatientUncheckedCreateWithoutBedOccupanciesInput>
+  connectOrCreate?: Prisma.PatientCreateOrConnectWithoutBedOccupanciesInput
+  connect?: Prisma.PatientWhereUniqueInput
+}
+
+export type PatientUpdateOneRequiredWithoutBedOccupanciesNestedInput = {
+  create?: Prisma.XOR<Prisma.PatientCreateWithoutBedOccupanciesInput, Prisma.PatientUncheckedCreateWithoutBedOccupanciesInput>
+  connectOrCreate?: Prisma.PatientCreateOrConnectWithoutBedOccupanciesInput
+  upsert?: Prisma.PatientUpsertWithoutBedOccupanciesInput
+  connect?: Prisma.PatientWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.PatientUpdateToOneWithWhereWithoutBedOccupanciesInput, Prisma.PatientUpdateWithoutBedOccupanciesInput>, Prisma.PatientUncheckedUpdateWithoutBedOccupanciesInput>
+}
+
 export type PatientCreateNestedManyWithoutPrimaryLocationInput = {
   create?: Prisma.XOR<Prisma.PatientCreateWithoutPrimaryLocationInput, Prisma.PatientUncheckedCreateWithoutPrimaryLocationInput> | Prisma.PatientCreateWithoutPrimaryLocationInput[] | Prisma.PatientUncheckedCreateWithoutPrimaryLocationInput[]
   connectOrCreate?: Prisma.PatientCreateOrConnectWithoutPrimaryLocationInput | Prisma.PatientCreateOrConnectWithoutPrimaryLocationInput[]
@@ -1279,6 +1300,7 @@ export type PatientCreateWithoutRegisteredByMembershipInput = {
   appointments?: Prisma.AppointmentCreateNestedManyWithoutPatientInput
   encounters?: Prisma.EncounterCreateNestedManyWithoutPatientInput
   admissions?: Prisma.AdmissionCreateNestedManyWithoutPatientInput
+  bedOccupancies?: Prisma.BedOccupancyCreateNestedManyWithoutPatientInput
   invoices?: Prisma.InvoiceCreateNestedManyWithoutPatientInput
   payments?: Prisma.PaymentCreateNestedManyWithoutPatientInput
   vitalSigns?: Prisma.VitalSignCreateNestedManyWithoutPatientInput
@@ -1322,6 +1344,7 @@ export type PatientUncheckedCreateWithoutRegisteredByMembershipInput = {
   appointments?: Prisma.AppointmentUncheckedCreateNestedManyWithoutPatientInput
   encounters?: Prisma.EncounterUncheckedCreateNestedManyWithoutPatientInput
   admissions?: Prisma.AdmissionUncheckedCreateNestedManyWithoutPatientInput
+  bedOccupancies?: Prisma.BedOccupancyUncheckedCreateNestedManyWithoutPatientInput
   invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutPatientInput
   payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutPatientInput
   vitalSigns?: Prisma.VitalSignUncheckedCreateNestedManyWithoutPatientInput
@@ -1423,6 +1446,7 @@ export type PatientCreateWithoutAdmissionsInput = {
   allergies?: Prisma.AllergyCreateNestedManyWithoutPatientInput
   appointments?: Prisma.AppointmentCreateNestedManyWithoutPatientInput
   encounters?: Prisma.EncounterCreateNestedManyWithoutPatientInput
+  bedOccupancies?: Prisma.BedOccupancyCreateNestedManyWithoutPatientInput
   invoices?: Prisma.InvoiceCreateNestedManyWithoutPatientInput
   payments?: Prisma.PaymentCreateNestedManyWithoutPatientInput
   vitalSigns?: Prisma.VitalSignCreateNestedManyWithoutPatientInput
@@ -1467,6 +1491,7 @@ export type PatientUncheckedCreateWithoutAdmissionsInput = {
   allergies?: Prisma.AllergyUncheckedCreateNestedManyWithoutPatientInput
   appointments?: Prisma.AppointmentUncheckedCreateNestedManyWithoutPatientInput
   encounters?: Prisma.EncounterUncheckedCreateNestedManyWithoutPatientInput
+  bedOccupancies?: Prisma.BedOccupancyUncheckedCreateNestedManyWithoutPatientInput
   invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutPatientInput
   payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutPatientInput
   vitalSigns?: Prisma.VitalSignUncheckedCreateNestedManyWithoutPatientInput
@@ -1523,6 +1548,7 @@ export type PatientUpdateWithoutAdmissionsInput = {
   allergies?: Prisma.AllergyUpdateManyWithoutPatientNestedInput
   appointments?: Prisma.AppointmentUpdateManyWithoutPatientNestedInput
   encounters?: Prisma.EncounterUpdateManyWithoutPatientNestedInput
+  bedOccupancies?: Prisma.BedOccupancyUpdateManyWithoutPatientNestedInput
   invoices?: Prisma.InvoiceUpdateManyWithoutPatientNestedInput
   payments?: Prisma.PaymentUpdateManyWithoutPatientNestedInput
   vitalSigns?: Prisma.VitalSignUpdateManyWithoutPatientNestedInput
@@ -1567,6 +1593,7 @@ export type PatientUncheckedUpdateWithoutAdmissionsInput = {
   allergies?: Prisma.AllergyUncheckedUpdateManyWithoutPatientNestedInput
   appointments?: Prisma.AppointmentUncheckedUpdateManyWithoutPatientNestedInput
   encounters?: Prisma.EncounterUncheckedUpdateManyWithoutPatientNestedInput
+  bedOccupancies?: Prisma.BedOccupancyUncheckedUpdateManyWithoutPatientNestedInput
   invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutPatientNestedInput
   payments?: Prisma.PaymentUncheckedUpdateManyWithoutPatientNestedInput
   vitalSigns?: Prisma.VitalSignUncheckedUpdateManyWithoutPatientNestedInput
@@ -1607,6 +1634,7 @@ export type PatientCreateWithoutAppointmentsInput = {
   allergies?: Prisma.AllergyCreateNestedManyWithoutPatientInput
   encounters?: Prisma.EncounterCreateNestedManyWithoutPatientInput
   admissions?: Prisma.AdmissionCreateNestedManyWithoutPatientInput
+  bedOccupancies?: Prisma.BedOccupancyCreateNestedManyWithoutPatientInput
   invoices?: Prisma.InvoiceCreateNestedManyWithoutPatientInput
   payments?: Prisma.PaymentCreateNestedManyWithoutPatientInput
   vitalSigns?: Prisma.VitalSignCreateNestedManyWithoutPatientInput
@@ -1651,6 +1679,7 @@ export type PatientUncheckedCreateWithoutAppointmentsInput = {
   allergies?: Prisma.AllergyUncheckedCreateNestedManyWithoutPatientInput
   encounters?: Prisma.EncounterUncheckedCreateNestedManyWithoutPatientInput
   admissions?: Prisma.AdmissionUncheckedCreateNestedManyWithoutPatientInput
+  bedOccupancies?: Prisma.BedOccupancyUncheckedCreateNestedManyWithoutPatientInput
   invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutPatientInput
   payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutPatientInput
   vitalSigns?: Prisma.VitalSignUncheckedCreateNestedManyWithoutPatientInput
@@ -1707,6 +1736,7 @@ export type PatientUpdateWithoutAppointmentsInput = {
   allergies?: Prisma.AllergyUpdateManyWithoutPatientNestedInput
   encounters?: Prisma.EncounterUpdateManyWithoutPatientNestedInput
   admissions?: Prisma.AdmissionUpdateManyWithoutPatientNestedInput
+  bedOccupancies?: Prisma.BedOccupancyUpdateManyWithoutPatientNestedInput
   invoices?: Prisma.InvoiceUpdateManyWithoutPatientNestedInput
   payments?: Prisma.PaymentUpdateManyWithoutPatientNestedInput
   vitalSigns?: Prisma.VitalSignUpdateManyWithoutPatientNestedInput
@@ -1751,6 +1781,7 @@ export type PatientUncheckedUpdateWithoutAppointmentsInput = {
   allergies?: Prisma.AllergyUncheckedUpdateManyWithoutPatientNestedInput
   encounters?: Prisma.EncounterUncheckedUpdateManyWithoutPatientNestedInput
   admissions?: Prisma.AdmissionUncheckedUpdateManyWithoutPatientNestedInput
+  bedOccupancies?: Prisma.BedOccupancyUncheckedUpdateManyWithoutPatientNestedInput
   invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutPatientNestedInput
   payments?: Prisma.PaymentUncheckedUpdateManyWithoutPatientNestedInput
   vitalSigns?: Prisma.VitalSignUncheckedUpdateManyWithoutPatientNestedInput
@@ -1792,6 +1823,7 @@ export type PatientCreateWithoutDiagnosesInput = {
   appointments?: Prisma.AppointmentCreateNestedManyWithoutPatientInput
   encounters?: Prisma.EncounterCreateNestedManyWithoutPatientInput
   admissions?: Prisma.AdmissionCreateNestedManyWithoutPatientInput
+  bedOccupancies?: Prisma.BedOccupancyCreateNestedManyWithoutPatientInput
   invoices?: Prisma.InvoiceCreateNestedManyWithoutPatientInput
   payments?: Prisma.PaymentCreateNestedManyWithoutPatientInput
   vitalSigns?: Prisma.VitalSignCreateNestedManyWithoutPatientInput
@@ -1836,6 +1868,7 @@ export type PatientUncheckedCreateWithoutDiagnosesInput = {
   appointments?: Prisma.AppointmentUncheckedCreateNestedManyWithoutPatientInput
   encounters?: Prisma.EncounterUncheckedCreateNestedManyWithoutPatientInput
   admissions?: Prisma.AdmissionUncheckedCreateNestedManyWithoutPatientInput
+  bedOccupancies?: Prisma.BedOccupancyUncheckedCreateNestedManyWithoutPatientInput
   invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutPatientInput
   payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutPatientInput
   vitalSigns?: Prisma.VitalSignUncheckedCreateNestedManyWithoutPatientInput
@@ -1892,6 +1925,7 @@ export type PatientUpdateWithoutDiagnosesInput = {
   appointments?: Prisma.AppointmentUpdateManyWithoutPatientNestedInput
   encounters?: Prisma.EncounterUpdateManyWithoutPatientNestedInput
   admissions?: Prisma.AdmissionUpdateManyWithoutPatientNestedInput
+  bedOccupancies?: Prisma.BedOccupancyUpdateManyWithoutPatientNestedInput
   invoices?: Prisma.InvoiceUpdateManyWithoutPatientNestedInput
   payments?: Prisma.PaymentUpdateManyWithoutPatientNestedInput
   vitalSigns?: Prisma.VitalSignUpdateManyWithoutPatientNestedInput
@@ -1936,6 +1970,7 @@ export type PatientUncheckedUpdateWithoutDiagnosesInput = {
   appointments?: Prisma.AppointmentUncheckedUpdateManyWithoutPatientNestedInput
   encounters?: Prisma.EncounterUncheckedUpdateManyWithoutPatientNestedInput
   admissions?: Prisma.AdmissionUncheckedUpdateManyWithoutPatientNestedInput
+  bedOccupancies?: Prisma.BedOccupancyUncheckedUpdateManyWithoutPatientNestedInput
   invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutPatientNestedInput
   payments?: Prisma.PaymentUncheckedUpdateManyWithoutPatientNestedInput
   vitalSigns?: Prisma.VitalSignUncheckedUpdateManyWithoutPatientNestedInput
@@ -1975,6 +2010,7 @@ export type PatientCreateWithoutEncountersInput = {
   allergies?: Prisma.AllergyCreateNestedManyWithoutPatientInput
   appointments?: Prisma.AppointmentCreateNestedManyWithoutPatientInput
   admissions?: Prisma.AdmissionCreateNestedManyWithoutPatientInput
+  bedOccupancies?: Prisma.BedOccupancyCreateNestedManyWithoutPatientInput
   invoices?: Prisma.InvoiceCreateNestedManyWithoutPatientInput
   payments?: Prisma.PaymentCreateNestedManyWithoutPatientInput
   vitalSigns?: Prisma.VitalSignCreateNestedManyWithoutPatientInput
@@ -2019,6 +2055,7 @@ export type PatientUncheckedCreateWithoutEncountersInput = {
   allergies?: Prisma.AllergyUncheckedCreateNestedManyWithoutPatientInput
   appointments?: Prisma.AppointmentUncheckedCreateNestedManyWithoutPatientInput
   admissions?: Prisma.AdmissionUncheckedCreateNestedManyWithoutPatientInput
+  bedOccupancies?: Prisma.BedOccupancyUncheckedCreateNestedManyWithoutPatientInput
   invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutPatientInput
   payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutPatientInput
   vitalSigns?: Prisma.VitalSignUncheckedCreateNestedManyWithoutPatientInput
@@ -2075,6 +2112,7 @@ export type PatientUpdateWithoutEncountersInput = {
   allergies?: Prisma.AllergyUpdateManyWithoutPatientNestedInput
   appointments?: Prisma.AppointmentUpdateManyWithoutPatientNestedInput
   admissions?: Prisma.AdmissionUpdateManyWithoutPatientNestedInput
+  bedOccupancies?: Prisma.BedOccupancyUpdateManyWithoutPatientNestedInput
   invoices?: Prisma.InvoiceUpdateManyWithoutPatientNestedInput
   payments?: Prisma.PaymentUpdateManyWithoutPatientNestedInput
   vitalSigns?: Prisma.VitalSignUpdateManyWithoutPatientNestedInput
@@ -2119,6 +2157,7 @@ export type PatientUncheckedUpdateWithoutEncountersInput = {
   allergies?: Prisma.AllergyUncheckedUpdateManyWithoutPatientNestedInput
   appointments?: Prisma.AppointmentUncheckedUpdateManyWithoutPatientNestedInput
   admissions?: Prisma.AdmissionUncheckedUpdateManyWithoutPatientNestedInput
+  bedOccupancies?: Prisma.BedOccupancyUncheckedUpdateManyWithoutPatientNestedInput
   invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutPatientNestedInput
   payments?: Prisma.PaymentUncheckedUpdateManyWithoutPatientNestedInput
   vitalSigns?: Prisma.VitalSignUncheckedUpdateManyWithoutPatientNestedInput
@@ -2160,6 +2199,7 @@ export type PatientCreateWithoutVitalSignsInput = {
   appointments?: Prisma.AppointmentCreateNestedManyWithoutPatientInput
   encounters?: Prisma.EncounterCreateNestedManyWithoutPatientInput
   admissions?: Prisma.AdmissionCreateNestedManyWithoutPatientInput
+  bedOccupancies?: Prisma.BedOccupancyCreateNestedManyWithoutPatientInput
   invoices?: Prisma.InvoiceCreateNestedManyWithoutPatientInput
   payments?: Prisma.PaymentCreateNestedManyWithoutPatientInput
   diagnoses?: Prisma.DiagnosesCreateNestedManyWithoutPatientInput
@@ -2204,6 +2244,7 @@ export type PatientUncheckedCreateWithoutVitalSignsInput = {
   appointments?: Prisma.AppointmentUncheckedCreateNestedManyWithoutPatientInput
   encounters?: Prisma.EncounterUncheckedCreateNestedManyWithoutPatientInput
   admissions?: Prisma.AdmissionUncheckedCreateNestedManyWithoutPatientInput
+  bedOccupancies?: Prisma.BedOccupancyUncheckedCreateNestedManyWithoutPatientInput
   invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutPatientInput
   payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutPatientInput
   diagnoses?: Prisma.DiagnosesUncheckedCreateNestedManyWithoutPatientInput
@@ -2260,6 +2301,7 @@ export type PatientUpdateWithoutVitalSignsInput = {
   appointments?: Prisma.AppointmentUpdateManyWithoutPatientNestedInput
   encounters?: Prisma.EncounterUpdateManyWithoutPatientNestedInput
   admissions?: Prisma.AdmissionUpdateManyWithoutPatientNestedInput
+  bedOccupancies?: Prisma.BedOccupancyUpdateManyWithoutPatientNestedInput
   invoices?: Prisma.InvoiceUpdateManyWithoutPatientNestedInput
   payments?: Prisma.PaymentUpdateManyWithoutPatientNestedInput
   diagnoses?: Prisma.DiagnosesUpdateManyWithoutPatientNestedInput
@@ -2304,6 +2346,7 @@ export type PatientUncheckedUpdateWithoutVitalSignsInput = {
   appointments?: Prisma.AppointmentUncheckedUpdateManyWithoutPatientNestedInput
   encounters?: Prisma.EncounterUncheckedUpdateManyWithoutPatientNestedInput
   admissions?: Prisma.AdmissionUncheckedUpdateManyWithoutPatientNestedInput
+  bedOccupancies?: Prisma.BedOccupancyUncheckedUpdateManyWithoutPatientNestedInput
   invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutPatientNestedInput
   payments?: Prisma.PaymentUncheckedUpdateManyWithoutPatientNestedInput
   diagnoses?: Prisma.DiagnosesUncheckedUpdateManyWithoutPatientNestedInput
@@ -2344,6 +2387,7 @@ export type PatientCreateWithoutInvoicesInput = {
   appointments?: Prisma.AppointmentCreateNestedManyWithoutPatientInput
   encounters?: Prisma.EncounterCreateNestedManyWithoutPatientInput
   admissions?: Prisma.AdmissionCreateNestedManyWithoutPatientInput
+  bedOccupancies?: Prisma.BedOccupancyCreateNestedManyWithoutPatientInput
   payments?: Prisma.PaymentCreateNestedManyWithoutPatientInput
   vitalSigns?: Prisma.VitalSignCreateNestedManyWithoutPatientInput
   diagnoses?: Prisma.DiagnosesCreateNestedManyWithoutPatientInput
@@ -2388,6 +2432,7 @@ export type PatientUncheckedCreateWithoutInvoicesInput = {
   appointments?: Prisma.AppointmentUncheckedCreateNestedManyWithoutPatientInput
   encounters?: Prisma.EncounterUncheckedCreateNestedManyWithoutPatientInput
   admissions?: Prisma.AdmissionUncheckedCreateNestedManyWithoutPatientInput
+  bedOccupancies?: Prisma.BedOccupancyUncheckedCreateNestedManyWithoutPatientInput
   payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutPatientInput
   vitalSigns?: Prisma.VitalSignUncheckedCreateNestedManyWithoutPatientInput
   diagnoses?: Prisma.DiagnosesUncheckedCreateNestedManyWithoutPatientInput
@@ -2444,6 +2489,7 @@ export type PatientUpdateWithoutInvoicesInput = {
   appointments?: Prisma.AppointmentUpdateManyWithoutPatientNestedInput
   encounters?: Prisma.EncounterUpdateManyWithoutPatientNestedInput
   admissions?: Prisma.AdmissionUpdateManyWithoutPatientNestedInput
+  bedOccupancies?: Prisma.BedOccupancyUpdateManyWithoutPatientNestedInput
   payments?: Prisma.PaymentUpdateManyWithoutPatientNestedInput
   vitalSigns?: Prisma.VitalSignUpdateManyWithoutPatientNestedInput
   diagnoses?: Prisma.DiagnosesUpdateManyWithoutPatientNestedInput
@@ -2488,6 +2534,7 @@ export type PatientUncheckedUpdateWithoutInvoicesInput = {
   appointments?: Prisma.AppointmentUncheckedUpdateManyWithoutPatientNestedInput
   encounters?: Prisma.EncounterUncheckedUpdateManyWithoutPatientNestedInput
   admissions?: Prisma.AdmissionUncheckedUpdateManyWithoutPatientNestedInput
+  bedOccupancies?: Prisma.BedOccupancyUncheckedUpdateManyWithoutPatientNestedInput
   payments?: Prisma.PaymentUncheckedUpdateManyWithoutPatientNestedInput
   vitalSigns?: Prisma.VitalSignUncheckedUpdateManyWithoutPatientNestedInput
   diagnoses?: Prisma.DiagnosesUncheckedUpdateManyWithoutPatientNestedInput
@@ -2528,6 +2575,7 @@ export type PatientCreateWithoutPaymentsInput = {
   appointments?: Prisma.AppointmentCreateNestedManyWithoutPatientInput
   encounters?: Prisma.EncounterCreateNestedManyWithoutPatientInput
   admissions?: Prisma.AdmissionCreateNestedManyWithoutPatientInput
+  bedOccupancies?: Prisma.BedOccupancyCreateNestedManyWithoutPatientInput
   invoices?: Prisma.InvoiceCreateNestedManyWithoutPatientInput
   vitalSigns?: Prisma.VitalSignCreateNestedManyWithoutPatientInput
   diagnoses?: Prisma.DiagnosesCreateNestedManyWithoutPatientInput
@@ -2572,6 +2620,7 @@ export type PatientUncheckedCreateWithoutPaymentsInput = {
   appointments?: Prisma.AppointmentUncheckedCreateNestedManyWithoutPatientInput
   encounters?: Prisma.EncounterUncheckedCreateNestedManyWithoutPatientInput
   admissions?: Prisma.AdmissionUncheckedCreateNestedManyWithoutPatientInput
+  bedOccupancies?: Prisma.BedOccupancyUncheckedCreateNestedManyWithoutPatientInput
   invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutPatientInput
   vitalSigns?: Prisma.VitalSignUncheckedCreateNestedManyWithoutPatientInput
   diagnoses?: Prisma.DiagnosesUncheckedCreateNestedManyWithoutPatientInput
@@ -2628,6 +2677,7 @@ export type PatientUpdateWithoutPaymentsInput = {
   appointments?: Prisma.AppointmentUpdateManyWithoutPatientNestedInput
   encounters?: Prisma.EncounterUpdateManyWithoutPatientNestedInput
   admissions?: Prisma.AdmissionUpdateManyWithoutPatientNestedInput
+  bedOccupancies?: Prisma.BedOccupancyUpdateManyWithoutPatientNestedInput
   invoices?: Prisma.InvoiceUpdateManyWithoutPatientNestedInput
   vitalSigns?: Prisma.VitalSignUpdateManyWithoutPatientNestedInput
   diagnoses?: Prisma.DiagnosesUpdateManyWithoutPatientNestedInput
@@ -2672,7 +2722,196 @@ export type PatientUncheckedUpdateWithoutPaymentsInput = {
   appointments?: Prisma.AppointmentUncheckedUpdateManyWithoutPatientNestedInput
   encounters?: Prisma.EncounterUncheckedUpdateManyWithoutPatientNestedInput
   admissions?: Prisma.AdmissionUncheckedUpdateManyWithoutPatientNestedInput
+  bedOccupancies?: Prisma.BedOccupancyUncheckedUpdateManyWithoutPatientNestedInput
   invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutPatientNestedInput
+  vitalSigns?: Prisma.VitalSignUncheckedUpdateManyWithoutPatientNestedInput
+  diagnoses?: Prisma.DiagnosesUncheckedUpdateManyWithoutPatientNestedInput
+  patientAccount?: Prisma.PatientAccountUncheckedUpdateOneWithoutPatientNestedInput
+}
+
+export type PatientCreateWithoutBedOccupanciesInput = {
+  id?: string
+  medicalRecordNo: string
+  firstName: string
+  lastName: string
+  otherNames?: string | null
+  dateOfBirth?: Date | string | null
+  sex?: $Enums.Sex
+  gender?: $Enums.Gender
+  maritalStatus?: string | null
+  bloodGroup?: string | null
+  genotype?: string | null
+  status?: $Enums.PatientStatus
+  email?: string | null
+  phone?: string | null
+  address?: string | null
+  country?: string | null
+  stateProvince?: string | null
+  city?: string | null
+  postalCode?: string | null
+  nationality?: string | null
+  language?: string | null
+  religion?: string | null
+  patientImage?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  deletedAt?: Date | string | null
+  tenant: Prisma.TenantCreateNestedOneWithoutPatientsInput
+  emergencyContacts?: Prisma.EmergencyContactCreateNestedManyWithoutPatientInput
+  insurancePolicies?: Prisma.InsurancePolicyCreateNestedManyWithoutPatientInput
+  allergies?: Prisma.AllergyCreateNestedManyWithoutPatientInput
+  appointments?: Prisma.AppointmentCreateNestedManyWithoutPatientInput
+  encounters?: Prisma.EncounterCreateNestedManyWithoutPatientInput
+  admissions?: Prisma.AdmissionCreateNestedManyWithoutPatientInput
+  invoices?: Prisma.InvoiceCreateNestedManyWithoutPatientInput
+  payments?: Prisma.PaymentCreateNestedManyWithoutPatientInput
+  vitalSigns?: Prisma.VitalSignCreateNestedManyWithoutPatientInput
+  diagnoses?: Prisma.DiagnosesCreateNestedManyWithoutPatientInput
+  registeredByMembership?: Prisma.MembershipCreateNestedOneWithoutPatientsInput
+  primaryLocation?: Prisma.LocationCreateNestedOneWithoutPatientsInput
+  patientAccount?: Prisma.PatientAccountCreateNestedOneWithoutPatientInput
+}
+
+export type PatientUncheckedCreateWithoutBedOccupanciesInput = {
+  id?: string
+  tenantId: string
+  medicalRecordNo: string
+  firstName: string
+  lastName: string
+  otherNames?: string | null
+  dateOfBirth?: Date | string | null
+  sex?: $Enums.Sex
+  gender?: $Enums.Gender
+  maritalStatus?: string | null
+  bloodGroup?: string | null
+  genotype?: string | null
+  status?: $Enums.PatientStatus
+  email?: string | null
+  phone?: string | null
+  address?: string | null
+  country?: string | null
+  stateProvince?: string | null
+  city?: string | null
+  postalCode?: string | null
+  nationality?: string | null
+  language?: string | null
+  religion?: string | null
+  patientImage?: string | null
+  registeredByMembershipId?: string | null
+  primaryLocationId?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  deletedAt?: Date | string | null
+  emergencyContacts?: Prisma.EmergencyContactUncheckedCreateNestedManyWithoutPatientInput
+  insurancePolicies?: Prisma.InsurancePolicyUncheckedCreateNestedManyWithoutPatientInput
+  allergies?: Prisma.AllergyUncheckedCreateNestedManyWithoutPatientInput
+  appointments?: Prisma.AppointmentUncheckedCreateNestedManyWithoutPatientInput
+  encounters?: Prisma.EncounterUncheckedCreateNestedManyWithoutPatientInput
+  admissions?: Prisma.AdmissionUncheckedCreateNestedManyWithoutPatientInput
+  invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutPatientInput
+  payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutPatientInput
+  vitalSigns?: Prisma.VitalSignUncheckedCreateNestedManyWithoutPatientInput
+  diagnoses?: Prisma.DiagnosesUncheckedCreateNestedManyWithoutPatientInput
+  patientAccount?: Prisma.PatientAccountUncheckedCreateNestedOneWithoutPatientInput
+}
+
+export type PatientCreateOrConnectWithoutBedOccupanciesInput = {
+  where: Prisma.PatientWhereUniqueInput
+  create: Prisma.XOR<Prisma.PatientCreateWithoutBedOccupanciesInput, Prisma.PatientUncheckedCreateWithoutBedOccupanciesInput>
+}
+
+export type PatientUpsertWithoutBedOccupanciesInput = {
+  update: Prisma.XOR<Prisma.PatientUpdateWithoutBedOccupanciesInput, Prisma.PatientUncheckedUpdateWithoutBedOccupanciesInput>
+  create: Prisma.XOR<Prisma.PatientCreateWithoutBedOccupanciesInput, Prisma.PatientUncheckedCreateWithoutBedOccupanciesInput>
+  where?: Prisma.PatientWhereInput
+}
+
+export type PatientUpdateToOneWithWhereWithoutBedOccupanciesInput = {
+  where?: Prisma.PatientWhereInput
+  data: Prisma.XOR<Prisma.PatientUpdateWithoutBedOccupanciesInput, Prisma.PatientUncheckedUpdateWithoutBedOccupanciesInput>
+}
+
+export type PatientUpdateWithoutBedOccupanciesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  medicalRecordNo?: Prisma.StringFieldUpdateOperationsInput | string
+  firstName?: Prisma.StringFieldUpdateOperationsInput | string
+  lastName?: Prisma.StringFieldUpdateOperationsInput | string
+  otherNames?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  dateOfBirth?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  sex?: Prisma.EnumSexFieldUpdateOperationsInput | $Enums.Sex
+  gender?: Prisma.EnumGenderFieldUpdateOperationsInput | $Enums.Gender
+  maritalStatus?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bloodGroup?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  genotype?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumPatientStatusFieldUpdateOperationsInput | $Enums.PatientStatus
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  country?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  stateProvince?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  postalCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  nationality?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  language?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  religion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  patientImage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  tenant?: Prisma.TenantUpdateOneRequiredWithoutPatientsNestedInput
+  emergencyContacts?: Prisma.EmergencyContactUpdateManyWithoutPatientNestedInput
+  insurancePolicies?: Prisma.InsurancePolicyUpdateManyWithoutPatientNestedInput
+  allergies?: Prisma.AllergyUpdateManyWithoutPatientNestedInput
+  appointments?: Prisma.AppointmentUpdateManyWithoutPatientNestedInput
+  encounters?: Prisma.EncounterUpdateManyWithoutPatientNestedInput
+  admissions?: Prisma.AdmissionUpdateManyWithoutPatientNestedInput
+  invoices?: Prisma.InvoiceUpdateManyWithoutPatientNestedInput
+  payments?: Prisma.PaymentUpdateManyWithoutPatientNestedInput
+  vitalSigns?: Prisma.VitalSignUpdateManyWithoutPatientNestedInput
+  diagnoses?: Prisma.DiagnosesUpdateManyWithoutPatientNestedInput
+  registeredByMembership?: Prisma.MembershipUpdateOneWithoutPatientsNestedInput
+  primaryLocation?: Prisma.LocationUpdateOneWithoutPatientsNestedInput
+  patientAccount?: Prisma.PatientAccountUpdateOneWithoutPatientNestedInput
+}
+
+export type PatientUncheckedUpdateWithoutBedOccupanciesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  tenantId?: Prisma.StringFieldUpdateOperationsInput | string
+  medicalRecordNo?: Prisma.StringFieldUpdateOperationsInput | string
+  firstName?: Prisma.StringFieldUpdateOperationsInput | string
+  lastName?: Prisma.StringFieldUpdateOperationsInput | string
+  otherNames?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  dateOfBirth?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  sex?: Prisma.EnumSexFieldUpdateOperationsInput | $Enums.Sex
+  gender?: Prisma.EnumGenderFieldUpdateOperationsInput | $Enums.Gender
+  maritalStatus?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bloodGroup?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  genotype?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumPatientStatusFieldUpdateOperationsInput | $Enums.PatientStatus
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  country?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  stateProvince?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  postalCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  nationality?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  language?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  religion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  patientImage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  registeredByMembershipId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  primaryLocationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  emergencyContacts?: Prisma.EmergencyContactUncheckedUpdateManyWithoutPatientNestedInput
+  insurancePolicies?: Prisma.InsurancePolicyUncheckedUpdateManyWithoutPatientNestedInput
+  allergies?: Prisma.AllergyUncheckedUpdateManyWithoutPatientNestedInput
+  appointments?: Prisma.AppointmentUncheckedUpdateManyWithoutPatientNestedInput
+  encounters?: Prisma.EncounterUncheckedUpdateManyWithoutPatientNestedInput
+  admissions?: Prisma.AdmissionUncheckedUpdateManyWithoutPatientNestedInput
+  invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutPatientNestedInput
+  payments?: Prisma.PaymentUncheckedUpdateManyWithoutPatientNestedInput
   vitalSigns?: Prisma.VitalSignUncheckedUpdateManyWithoutPatientNestedInput
   diagnoses?: Prisma.DiagnosesUncheckedUpdateManyWithoutPatientNestedInput
   patientAccount?: Prisma.PatientAccountUncheckedUpdateOneWithoutPatientNestedInput
@@ -2712,6 +2951,7 @@ export type PatientCreateWithoutPrimaryLocationInput = {
   appointments?: Prisma.AppointmentCreateNestedManyWithoutPatientInput
   encounters?: Prisma.EncounterCreateNestedManyWithoutPatientInput
   admissions?: Prisma.AdmissionCreateNestedManyWithoutPatientInput
+  bedOccupancies?: Prisma.BedOccupancyCreateNestedManyWithoutPatientInput
   invoices?: Prisma.InvoiceCreateNestedManyWithoutPatientInput
   payments?: Prisma.PaymentCreateNestedManyWithoutPatientInput
   vitalSigns?: Prisma.VitalSignCreateNestedManyWithoutPatientInput
@@ -2755,6 +2995,7 @@ export type PatientUncheckedCreateWithoutPrimaryLocationInput = {
   appointments?: Prisma.AppointmentUncheckedCreateNestedManyWithoutPatientInput
   encounters?: Prisma.EncounterUncheckedCreateNestedManyWithoutPatientInput
   admissions?: Prisma.AdmissionUncheckedCreateNestedManyWithoutPatientInput
+  bedOccupancies?: Prisma.BedOccupancyUncheckedCreateNestedManyWithoutPatientInput
   invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutPatientInput
   payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutPatientInput
   vitalSigns?: Prisma.VitalSignUncheckedCreateNestedManyWithoutPatientInput
@@ -2821,6 +3062,7 @@ export type PatientCreateWithoutAllergiesInput = {
   appointments?: Prisma.AppointmentCreateNestedManyWithoutPatientInput
   encounters?: Prisma.EncounterCreateNestedManyWithoutPatientInput
   admissions?: Prisma.AdmissionCreateNestedManyWithoutPatientInput
+  bedOccupancies?: Prisma.BedOccupancyCreateNestedManyWithoutPatientInput
   invoices?: Prisma.InvoiceCreateNestedManyWithoutPatientInput
   payments?: Prisma.PaymentCreateNestedManyWithoutPatientInput
   vitalSigns?: Prisma.VitalSignCreateNestedManyWithoutPatientInput
@@ -2865,6 +3107,7 @@ export type PatientUncheckedCreateWithoutAllergiesInput = {
   appointments?: Prisma.AppointmentUncheckedCreateNestedManyWithoutPatientInput
   encounters?: Prisma.EncounterUncheckedCreateNestedManyWithoutPatientInput
   admissions?: Prisma.AdmissionUncheckedCreateNestedManyWithoutPatientInput
+  bedOccupancies?: Prisma.BedOccupancyUncheckedCreateNestedManyWithoutPatientInput
   invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutPatientInput
   payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutPatientInput
   vitalSigns?: Prisma.VitalSignUncheckedCreateNestedManyWithoutPatientInput
@@ -2921,6 +3164,7 @@ export type PatientUpdateWithoutAllergiesInput = {
   appointments?: Prisma.AppointmentUpdateManyWithoutPatientNestedInput
   encounters?: Prisma.EncounterUpdateManyWithoutPatientNestedInput
   admissions?: Prisma.AdmissionUpdateManyWithoutPatientNestedInput
+  bedOccupancies?: Prisma.BedOccupancyUpdateManyWithoutPatientNestedInput
   invoices?: Prisma.InvoiceUpdateManyWithoutPatientNestedInput
   payments?: Prisma.PaymentUpdateManyWithoutPatientNestedInput
   vitalSigns?: Prisma.VitalSignUpdateManyWithoutPatientNestedInput
@@ -2965,6 +3209,7 @@ export type PatientUncheckedUpdateWithoutAllergiesInput = {
   appointments?: Prisma.AppointmentUncheckedUpdateManyWithoutPatientNestedInput
   encounters?: Prisma.EncounterUncheckedUpdateManyWithoutPatientNestedInput
   admissions?: Prisma.AdmissionUncheckedUpdateManyWithoutPatientNestedInput
+  bedOccupancies?: Prisma.BedOccupancyUncheckedUpdateManyWithoutPatientNestedInput
   invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutPatientNestedInput
   payments?: Prisma.PaymentUncheckedUpdateManyWithoutPatientNestedInput
   vitalSigns?: Prisma.VitalSignUncheckedUpdateManyWithoutPatientNestedInput
@@ -3005,6 +3250,7 @@ export type PatientCreateWithoutEmergencyContactsInput = {
   appointments?: Prisma.AppointmentCreateNestedManyWithoutPatientInput
   encounters?: Prisma.EncounterCreateNestedManyWithoutPatientInput
   admissions?: Prisma.AdmissionCreateNestedManyWithoutPatientInput
+  bedOccupancies?: Prisma.BedOccupancyCreateNestedManyWithoutPatientInput
   invoices?: Prisma.InvoiceCreateNestedManyWithoutPatientInput
   payments?: Prisma.PaymentCreateNestedManyWithoutPatientInput
   vitalSigns?: Prisma.VitalSignCreateNestedManyWithoutPatientInput
@@ -3049,6 +3295,7 @@ export type PatientUncheckedCreateWithoutEmergencyContactsInput = {
   appointments?: Prisma.AppointmentUncheckedCreateNestedManyWithoutPatientInput
   encounters?: Prisma.EncounterUncheckedCreateNestedManyWithoutPatientInput
   admissions?: Prisma.AdmissionUncheckedCreateNestedManyWithoutPatientInput
+  bedOccupancies?: Prisma.BedOccupancyUncheckedCreateNestedManyWithoutPatientInput
   invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutPatientInput
   payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutPatientInput
   vitalSigns?: Prisma.VitalSignUncheckedCreateNestedManyWithoutPatientInput
@@ -3105,6 +3352,7 @@ export type PatientUpdateWithoutEmergencyContactsInput = {
   appointments?: Prisma.AppointmentUpdateManyWithoutPatientNestedInput
   encounters?: Prisma.EncounterUpdateManyWithoutPatientNestedInput
   admissions?: Prisma.AdmissionUpdateManyWithoutPatientNestedInput
+  bedOccupancies?: Prisma.BedOccupancyUpdateManyWithoutPatientNestedInput
   invoices?: Prisma.InvoiceUpdateManyWithoutPatientNestedInput
   payments?: Prisma.PaymentUpdateManyWithoutPatientNestedInput
   vitalSigns?: Prisma.VitalSignUpdateManyWithoutPatientNestedInput
@@ -3149,6 +3397,7 @@ export type PatientUncheckedUpdateWithoutEmergencyContactsInput = {
   appointments?: Prisma.AppointmentUncheckedUpdateManyWithoutPatientNestedInput
   encounters?: Prisma.EncounterUncheckedUpdateManyWithoutPatientNestedInput
   admissions?: Prisma.AdmissionUncheckedUpdateManyWithoutPatientNestedInput
+  bedOccupancies?: Prisma.BedOccupancyUncheckedUpdateManyWithoutPatientNestedInput
   invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutPatientNestedInput
   payments?: Prisma.PaymentUncheckedUpdateManyWithoutPatientNestedInput
   vitalSigns?: Prisma.VitalSignUncheckedUpdateManyWithoutPatientNestedInput
@@ -3189,6 +3438,7 @@ export type PatientCreateWithoutInsurancePoliciesInput = {
   appointments?: Prisma.AppointmentCreateNestedManyWithoutPatientInput
   encounters?: Prisma.EncounterCreateNestedManyWithoutPatientInput
   admissions?: Prisma.AdmissionCreateNestedManyWithoutPatientInput
+  bedOccupancies?: Prisma.BedOccupancyCreateNestedManyWithoutPatientInput
   invoices?: Prisma.InvoiceCreateNestedManyWithoutPatientInput
   payments?: Prisma.PaymentCreateNestedManyWithoutPatientInput
   vitalSigns?: Prisma.VitalSignCreateNestedManyWithoutPatientInput
@@ -3233,6 +3483,7 @@ export type PatientUncheckedCreateWithoutInsurancePoliciesInput = {
   appointments?: Prisma.AppointmentUncheckedCreateNestedManyWithoutPatientInput
   encounters?: Prisma.EncounterUncheckedCreateNestedManyWithoutPatientInput
   admissions?: Prisma.AdmissionUncheckedCreateNestedManyWithoutPatientInput
+  bedOccupancies?: Prisma.BedOccupancyUncheckedCreateNestedManyWithoutPatientInput
   invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutPatientInput
   payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutPatientInput
   vitalSigns?: Prisma.VitalSignUncheckedCreateNestedManyWithoutPatientInput
@@ -3289,6 +3540,7 @@ export type PatientUpdateWithoutInsurancePoliciesInput = {
   appointments?: Prisma.AppointmentUpdateManyWithoutPatientNestedInput
   encounters?: Prisma.EncounterUpdateManyWithoutPatientNestedInput
   admissions?: Prisma.AdmissionUpdateManyWithoutPatientNestedInput
+  bedOccupancies?: Prisma.BedOccupancyUpdateManyWithoutPatientNestedInput
   invoices?: Prisma.InvoiceUpdateManyWithoutPatientNestedInput
   payments?: Prisma.PaymentUpdateManyWithoutPatientNestedInput
   vitalSigns?: Prisma.VitalSignUpdateManyWithoutPatientNestedInput
@@ -3333,6 +3585,7 @@ export type PatientUncheckedUpdateWithoutInsurancePoliciesInput = {
   appointments?: Prisma.AppointmentUncheckedUpdateManyWithoutPatientNestedInput
   encounters?: Prisma.EncounterUncheckedUpdateManyWithoutPatientNestedInput
   admissions?: Prisma.AdmissionUncheckedUpdateManyWithoutPatientNestedInput
+  bedOccupancies?: Prisma.BedOccupancyUncheckedUpdateManyWithoutPatientNestedInput
   invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutPatientNestedInput
   payments?: Prisma.PaymentUncheckedUpdateManyWithoutPatientNestedInput
   vitalSigns?: Prisma.VitalSignUncheckedUpdateManyWithoutPatientNestedInput
@@ -3374,6 +3627,7 @@ export type PatientCreateWithoutPatientAccountInput = {
   appointments?: Prisma.AppointmentCreateNestedManyWithoutPatientInput
   encounters?: Prisma.EncounterCreateNestedManyWithoutPatientInput
   admissions?: Prisma.AdmissionCreateNestedManyWithoutPatientInput
+  bedOccupancies?: Prisma.BedOccupancyCreateNestedManyWithoutPatientInput
   invoices?: Prisma.InvoiceCreateNestedManyWithoutPatientInput
   payments?: Prisma.PaymentCreateNestedManyWithoutPatientInput
   vitalSigns?: Prisma.VitalSignCreateNestedManyWithoutPatientInput
@@ -3418,6 +3672,7 @@ export type PatientUncheckedCreateWithoutPatientAccountInput = {
   appointments?: Prisma.AppointmentUncheckedCreateNestedManyWithoutPatientInput
   encounters?: Prisma.EncounterUncheckedCreateNestedManyWithoutPatientInput
   admissions?: Prisma.AdmissionUncheckedCreateNestedManyWithoutPatientInput
+  bedOccupancies?: Prisma.BedOccupancyUncheckedCreateNestedManyWithoutPatientInput
   invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutPatientInput
   payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutPatientInput
   vitalSigns?: Prisma.VitalSignUncheckedCreateNestedManyWithoutPatientInput
@@ -3474,6 +3729,7 @@ export type PatientUpdateWithoutPatientAccountInput = {
   appointments?: Prisma.AppointmentUpdateManyWithoutPatientNestedInput
   encounters?: Prisma.EncounterUpdateManyWithoutPatientNestedInput
   admissions?: Prisma.AdmissionUpdateManyWithoutPatientNestedInput
+  bedOccupancies?: Prisma.BedOccupancyUpdateManyWithoutPatientNestedInput
   invoices?: Prisma.InvoiceUpdateManyWithoutPatientNestedInput
   payments?: Prisma.PaymentUpdateManyWithoutPatientNestedInput
   vitalSigns?: Prisma.VitalSignUpdateManyWithoutPatientNestedInput
@@ -3518,6 +3774,7 @@ export type PatientUncheckedUpdateWithoutPatientAccountInput = {
   appointments?: Prisma.AppointmentUncheckedUpdateManyWithoutPatientNestedInput
   encounters?: Prisma.EncounterUncheckedUpdateManyWithoutPatientNestedInput
   admissions?: Prisma.AdmissionUncheckedUpdateManyWithoutPatientNestedInput
+  bedOccupancies?: Prisma.BedOccupancyUncheckedUpdateManyWithoutPatientNestedInput
   invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutPatientNestedInput
   payments?: Prisma.PaymentUncheckedUpdateManyWithoutPatientNestedInput
   vitalSigns?: Prisma.VitalSignUncheckedUpdateManyWithoutPatientNestedInput
@@ -3557,6 +3814,7 @@ export type PatientCreateWithoutTenantInput = {
   appointments?: Prisma.AppointmentCreateNestedManyWithoutPatientInput
   encounters?: Prisma.EncounterCreateNestedManyWithoutPatientInput
   admissions?: Prisma.AdmissionCreateNestedManyWithoutPatientInput
+  bedOccupancies?: Prisma.BedOccupancyCreateNestedManyWithoutPatientInput
   invoices?: Prisma.InvoiceCreateNestedManyWithoutPatientInput
   payments?: Prisma.PaymentCreateNestedManyWithoutPatientInput
   vitalSigns?: Prisma.VitalSignCreateNestedManyWithoutPatientInput
@@ -3601,6 +3859,7 @@ export type PatientUncheckedCreateWithoutTenantInput = {
   appointments?: Prisma.AppointmentUncheckedCreateNestedManyWithoutPatientInput
   encounters?: Prisma.EncounterUncheckedCreateNestedManyWithoutPatientInput
   admissions?: Prisma.AdmissionUncheckedCreateNestedManyWithoutPatientInput
+  bedOccupancies?: Prisma.BedOccupancyUncheckedCreateNestedManyWithoutPatientInput
   invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutPatientInput
   payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutPatientInput
   vitalSigns?: Prisma.VitalSignUncheckedCreateNestedManyWithoutPatientInput
@@ -3699,6 +3958,7 @@ export type PatientUpdateWithoutRegisteredByMembershipInput = {
   appointments?: Prisma.AppointmentUpdateManyWithoutPatientNestedInput
   encounters?: Prisma.EncounterUpdateManyWithoutPatientNestedInput
   admissions?: Prisma.AdmissionUpdateManyWithoutPatientNestedInput
+  bedOccupancies?: Prisma.BedOccupancyUpdateManyWithoutPatientNestedInput
   invoices?: Prisma.InvoiceUpdateManyWithoutPatientNestedInput
   payments?: Prisma.PaymentUpdateManyWithoutPatientNestedInput
   vitalSigns?: Prisma.VitalSignUpdateManyWithoutPatientNestedInput
@@ -3742,6 +4002,7 @@ export type PatientUncheckedUpdateWithoutRegisteredByMembershipInput = {
   appointments?: Prisma.AppointmentUncheckedUpdateManyWithoutPatientNestedInput
   encounters?: Prisma.EncounterUncheckedUpdateManyWithoutPatientNestedInput
   admissions?: Prisma.AdmissionUncheckedUpdateManyWithoutPatientNestedInput
+  bedOccupancies?: Prisma.BedOccupancyUncheckedUpdateManyWithoutPatientNestedInput
   invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutPatientNestedInput
   payments?: Prisma.PaymentUncheckedUpdateManyWithoutPatientNestedInput
   vitalSigns?: Prisma.VitalSignUncheckedUpdateManyWithoutPatientNestedInput
@@ -3845,6 +4106,7 @@ export type PatientUpdateWithoutPrimaryLocationInput = {
   appointments?: Prisma.AppointmentUpdateManyWithoutPatientNestedInput
   encounters?: Prisma.EncounterUpdateManyWithoutPatientNestedInput
   admissions?: Prisma.AdmissionUpdateManyWithoutPatientNestedInput
+  bedOccupancies?: Prisma.BedOccupancyUpdateManyWithoutPatientNestedInput
   invoices?: Prisma.InvoiceUpdateManyWithoutPatientNestedInput
   payments?: Prisma.PaymentUpdateManyWithoutPatientNestedInput
   vitalSigns?: Prisma.VitalSignUpdateManyWithoutPatientNestedInput
@@ -3888,6 +4150,7 @@ export type PatientUncheckedUpdateWithoutPrimaryLocationInput = {
   appointments?: Prisma.AppointmentUncheckedUpdateManyWithoutPatientNestedInput
   encounters?: Prisma.EncounterUncheckedUpdateManyWithoutPatientNestedInput
   admissions?: Prisma.AdmissionUncheckedUpdateManyWithoutPatientNestedInput
+  bedOccupancies?: Prisma.BedOccupancyUncheckedUpdateManyWithoutPatientNestedInput
   invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutPatientNestedInput
   payments?: Prisma.PaymentUncheckedUpdateManyWithoutPatientNestedInput
   vitalSigns?: Prisma.VitalSignUncheckedUpdateManyWithoutPatientNestedInput
@@ -3990,6 +4253,7 @@ export type PatientUpdateWithoutTenantInput = {
   appointments?: Prisma.AppointmentUpdateManyWithoutPatientNestedInput
   encounters?: Prisma.EncounterUpdateManyWithoutPatientNestedInput
   admissions?: Prisma.AdmissionUpdateManyWithoutPatientNestedInput
+  bedOccupancies?: Prisma.BedOccupancyUpdateManyWithoutPatientNestedInput
   invoices?: Prisma.InvoiceUpdateManyWithoutPatientNestedInput
   payments?: Prisma.PaymentUpdateManyWithoutPatientNestedInput
   vitalSigns?: Prisma.VitalSignUpdateManyWithoutPatientNestedInput
@@ -4034,6 +4298,7 @@ export type PatientUncheckedUpdateWithoutTenantInput = {
   appointments?: Prisma.AppointmentUncheckedUpdateManyWithoutPatientNestedInput
   encounters?: Prisma.EncounterUncheckedUpdateManyWithoutPatientNestedInput
   admissions?: Prisma.AdmissionUncheckedUpdateManyWithoutPatientNestedInput
+  bedOccupancies?: Prisma.BedOccupancyUncheckedUpdateManyWithoutPatientNestedInput
   invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutPatientNestedInput
   payments?: Prisma.PaymentUncheckedUpdateManyWithoutPatientNestedInput
   vitalSigns?: Prisma.VitalSignUncheckedUpdateManyWithoutPatientNestedInput
@@ -4084,6 +4349,7 @@ export type PatientCountOutputType = {
   appointments: number
   encounters: number
   admissions: number
+  bedOccupancies: number
   invoices: number
   payments: number
   vitalSigns: number
@@ -4097,6 +4363,7 @@ export type PatientCountOutputTypeSelect<ExtArgs extends runtime.Types.Extension
   appointments?: boolean | PatientCountOutputTypeCountAppointmentsArgs
   encounters?: boolean | PatientCountOutputTypeCountEncountersArgs
   admissions?: boolean | PatientCountOutputTypeCountAdmissionsArgs
+  bedOccupancies?: boolean | PatientCountOutputTypeCountBedOccupanciesArgs
   invoices?: boolean | PatientCountOutputTypeCountInvoicesArgs
   payments?: boolean | PatientCountOutputTypeCountPaymentsArgs
   vitalSigns?: boolean | PatientCountOutputTypeCountVitalSignsArgs
@@ -4153,6 +4420,13 @@ export type PatientCountOutputTypeCountEncountersArgs<ExtArgs extends runtime.Ty
  */
 export type PatientCountOutputTypeCountAdmissionsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   where?: Prisma.AdmissionWhereInput
+}
+
+/**
+ * PatientCountOutputType without action
+ */
+export type PatientCountOutputTypeCountBedOccupanciesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.BedOccupancyWhereInput
 }
 
 /**
@@ -4221,6 +4495,7 @@ export type PatientSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   appointments?: boolean | Prisma.Patient$appointmentsArgs<ExtArgs>
   encounters?: boolean | Prisma.Patient$encountersArgs<ExtArgs>
   admissions?: boolean | Prisma.Patient$admissionsArgs<ExtArgs>
+  bedOccupancies?: boolean | Prisma.Patient$bedOccupanciesArgs<ExtArgs>
   invoices?: boolean | Prisma.Patient$invoicesArgs<ExtArgs>
   payments?: boolean | Prisma.Patient$paymentsArgs<ExtArgs>
   vitalSigns?: boolean | Prisma.Patient$vitalSignsArgs<ExtArgs>
@@ -4274,6 +4549,7 @@ export type PatientInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs
   appointments?: boolean | Prisma.Patient$appointmentsArgs<ExtArgs>
   encounters?: boolean | Prisma.Patient$encountersArgs<ExtArgs>
   admissions?: boolean | Prisma.Patient$admissionsArgs<ExtArgs>
+  bedOccupancies?: boolean | Prisma.Patient$bedOccupanciesArgs<ExtArgs>
   invoices?: boolean | Prisma.Patient$invoicesArgs<ExtArgs>
   payments?: boolean | Prisma.Patient$paymentsArgs<ExtArgs>
   vitalSigns?: boolean | Prisma.Patient$vitalSignsArgs<ExtArgs>
@@ -4294,6 +4570,7 @@ export type $PatientPayload<ExtArgs extends runtime.Types.Extensions.InternalArg
     appointments: Prisma.$AppointmentPayload<ExtArgs>[]
     encounters: Prisma.$EncounterPayload<ExtArgs>[]
     admissions: Prisma.$AdmissionPayload<ExtArgs>[]
+    bedOccupancies: Prisma.$BedOccupancyPayload<ExtArgs>[]
     invoices: Prisma.$InvoicePayload<ExtArgs>[]
     payments: Prisma.$PaymentPayload<ExtArgs>[]
     vitalSigns: Prisma.$VitalSignPayload<ExtArgs>[]
@@ -4679,6 +4956,7 @@ export interface Prisma__PatientClient<T, Null = never, ExtArgs extends runtime.
   appointments<T extends Prisma.Patient$appointmentsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Patient$appointmentsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AppointmentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   encounters<T extends Prisma.Patient$encountersArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Patient$encountersArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$EncounterPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   admissions<T extends Prisma.Patient$admissionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Patient$admissionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AdmissionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  bedOccupancies<T extends Prisma.Patient$bedOccupanciesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Patient$bedOccupanciesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$BedOccupancyPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   invoices<T extends Prisma.Patient$invoicesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Patient$invoicesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$InvoicePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   payments<T extends Prisma.Patient$paymentsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Patient$paymentsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PaymentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   vitalSigns<T extends Prisma.Patient$vitalSignsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Patient$vitalSignsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$VitalSignPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
@@ -5233,6 +5511,30 @@ export type Patient$admissionsArgs<ExtArgs extends runtime.Types.Extensions.Inte
   take?: number
   skip?: number
   distinct?: Prisma.AdmissionScalarFieldEnum | Prisma.AdmissionScalarFieldEnum[]
+}
+
+/**
+ * Patient.bedOccupancies
+ */
+export type Patient$bedOccupanciesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the BedOccupancy
+   */
+  select?: Prisma.BedOccupancySelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the BedOccupancy
+   */
+  omit?: Prisma.BedOccupancyOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.BedOccupancyInclude<ExtArgs> | null
+  where?: Prisma.BedOccupancyWhereInput
+  orderBy?: Prisma.BedOccupancyOrderByWithRelationInput | Prisma.BedOccupancyOrderByWithRelationInput[]
+  cursor?: Prisma.BedOccupancyWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.BedOccupancyScalarFieldEnum | Prisma.BedOccupancyScalarFieldEnum[]
 }
 
 /**

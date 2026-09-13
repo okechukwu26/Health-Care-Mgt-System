@@ -46,6 +46,7 @@ model Encounter {
   labOrders       LabOrder[]
   radiologyOrders RadiologyOrder[]
   admission       Admission?
+  bedOccupancies  BedOccupancy[]
 
   createdAt DateTime  @default(now())
   updatedAt DateTime  @updatedAt

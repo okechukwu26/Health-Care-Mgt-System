@@ -42,6 +42,25 @@ import { authenticatePatient } from "./shared/middleware/patientAuth.middleware"
 import { DashboardRouter } from "./modules/dashboard/dashboard.routes";
 import { RegionRouter } from "./modules/region/region.routes";
 import { MembershipRoleRouter } from "./modules/memberRole/memberRole.routes";
+import { BedOccupancyRouter } from "./modules/bedOccupancy/bedOccupancy.routes";
+import { AdmissionRouter } from "./modules/admission/admission.routes";
+import { InvoiceRouter } from "./modules/invoice/invoice.routes";
+import { WardRouter, RoomRouter, BedRouter } from "./modules/ward/ward.routes";
+import { DiagnosticRouter } from "./modules/diagnostic/diagnostic.routes";
+import {
+  TransfersRouter,
+  NursingRouter,
+  TheatreRouter,
+  BloodBankRouter,
+  ProcurementRouter,
+  AssetsRouter,
+  InsuranceRouter,
+  PayrollRouter,
+  RotaRouter,
+  AttendanceRouter,
+  AuditLogRouter,
+  TenantSettingsRouter,
+} from "./modules/operations/operations.routes";
 
 const app = express();
 const server = http.createServer(app);
@@ -76,6 +95,22 @@ app.use(authenticate, tenantScope);
 app.use("/api/v1/patient-accounts", PatientAccountRouter);
 app.use("/api/v1", authProtectedRoutes);
 app.use("/api/v1/locations", LocationRouter);
+app.use("/api/v1/wards", WardRouter);
+app.use("/api/v1/rooms", RoomRouter);
+app.use("/api/v1/beds", BedRouter);
+app.use("/api/v1/diagnostics", DiagnosticRouter);
+app.use("/api/v1/transfers", TransfersRouter);
+app.use("/api/v1/nursing", NursingRouter);
+app.use("/api/v1/theatre", TheatreRouter);
+app.use("/api/v1/blood-bank", BloodBankRouter);
+app.use("/api/v1/procurement", ProcurementRouter);
+app.use("/api/v1/assets", AssetsRouter);
+app.use("/api/v1/insurance", InsuranceRouter);
+app.use("/api/v1/payroll", PayrollRouter);
+app.use("/api/v1/rota", RotaRouter);
+app.use("/api/v1/attendance", AttendanceRouter);
+app.use("/api/v1/audit-logs", AuditLogRouter);
+app.use("/api/v1/tenant-settings", TenantSettingsRouter);
 app.use("/api/v1/invite", InviteRouter);
 app.use("/api/v1/membership", MembershipRouter);
 app.use("/api/v1/membershipRole", MembershipRoleRouter);
@@ -94,6 +129,9 @@ app.use("/api/v1/prescriptions", PrescriptionRouter);
 app.use("/api/v1/medications", MedicationRouter);
 app.use("/api/v1/upload", UploadRouter);
 app.use("/api/v1/inventory", InventoryRouter);
+app.use("/api/v1/bed-occupancies", BedOccupancyRouter);
+app.use("/api/v1/admissions", AdmissionRouter);
+app.use("/api/v1/invoices", InvoiceRouter);
 app.use("/api/v1/dashboard", DashboardRouter);
 app.use("/api/v1/region", RegionRouter);
 app.get("/health", (_req, res) => res.json({ status: "ok" }));

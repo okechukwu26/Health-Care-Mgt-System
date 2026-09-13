@@ -22,6 +22,7 @@ model StaffProfile {
   isActive        Boolean   @default(true)
 
   assignments StaffAssignment[]
+  shifts      Shift[]
 
   createdAt DateTime  @default(now())
   updatedAt DateTime  @updatedAt

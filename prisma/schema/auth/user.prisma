@@ -46,11 +46,18 @@ model User {
   radiologyOrdersOrdered  RadiologyOrder[]
   admissionsAdmitted      Admission[]      @relation("AdmissionAdmittedBy")
   admissionsDischarged    Admission[]      @relation("AdmissionDischargedBy")
+  bedOccupanciesCheckedIn  BedOccupancy[]   @relation("BedOccupancyCheckedInBy")
+  bedOccupanciesCheckedOut BedOccupancy[]   @relation("BedOccupancyCheckedOutBy")
   dispenseRecordsHandled  DispenseRecord[]
 
   stockMovementsCreated StockMovement[]
   createdInvoices       Invoice[]       @relation("InvoiceCreatedBy")
   createdPayments       Payment[]       @relation("PaymentCreatedBy")
+
+  staffCalendars        Calendar[]      @relation("UserStaffCalendar")
+  assignedShifts        Shift[]         @relation("ShiftAssignedTo")
+  assignedShiftsCreated Shift[]         @relation("ShiftAssignedBy")
+  swappedFromShifts     Shift[]         @relation("ShiftSwappedFrom")
 
   auditLogs     AuditLog[]
   notifications Notification[]

@@ -17,6 +17,7 @@ model Department {
   staffAssignments StaffAssignment[]
   appointments     Appointment[]
   encounters       Encounter[]
+  shifts           Shift[]
   departmentImages DepartmentImage[]
   // ── membership primary department back-relations ────────────────────
   primaryMemberships Membership[]       @relation("MembershipPrimaryDepartment")

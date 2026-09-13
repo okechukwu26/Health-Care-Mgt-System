@@ -72,6 +72,7 @@ model Location {
 
   appointments    Appointment[]
   encounters      Encounter[]
+  shifts          Shift[]
   labOrders       LabOrder[]
   radiologyOrders RadiologyOrder[]
   dispenseRecords DispenseRecord[]

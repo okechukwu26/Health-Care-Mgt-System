@@ -276,6 +276,7 @@ export type AdmissionWhereInput = {
   bed?: Prisma.XOR<Prisma.BedScalarRelationFilter, Prisma.BedWhereInput>
   admittedBy?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
   dischargedBy?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
+  bedOccupancies?: Prisma.BedOccupancyListRelationFilter
 }
 
 export type AdmissionOrderByWithRelationInput = {
@@ -301,6 +302,7 @@ export type AdmissionOrderByWithRelationInput = {
   bed?: Prisma.BedOrderByWithRelationInput
   admittedBy?: Prisma.UserOrderByWithRelationInput
   dischargedBy?: Prisma.UserOrderByWithRelationInput
+  bedOccupancies?: Prisma.BedOccupancyOrderByRelationAggregateInput
   _relevance?: Prisma.AdmissionOrderByRelevanceInput
 }
 
@@ -330,6 +332,7 @@ export type AdmissionWhereUniqueInput = Prisma.AtLeast<{
   bed?: Prisma.XOR<Prisma.BedScalarRelationFilter, Prisma.BedWhereInput>
   admittedBy?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
   dischargedBy?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
+  bedOccupancies?: Prisma.BedOccupancyListRelationFilter
 }, "id" | "encounterId">
 
 export type AdmissionOrderByWithAggregationInput = {
@@ -393,6 +396,7 @@ export type AdmissionCreateInput = {
   bed: Prisma.BedCreateNestedOneWithoutAdmissionsInput
   admittedBy?: Prisma.UserCreateNestedOneWithoutAdmissionsAdmittedInput
   dischargedBy?: Prisma.UserCreateNestedOneWithoutAdmissionsDischargedInput
+  bedOccupancies?: Prisma.BedOccupancyCreateNestedManyWithoutAdmissionInput
 }
 
 export type AdmissionUncheckedCreateInput = {
@@ -412,6 +416,7 @@ export type AdmissionUncheckedCreateInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
+  bedOccupancies?: Prisma.BedOccupancyUncheckedCreateNestedManyWithoutAdmissionInput
 }
 
 export type AdmissionUpdateInput = {
@@ -431,6 +436,7 @@ export type AdmissionUpdateInput = {
   bed?: Prisma.BedUpdateOneRequiredWithoutAdmissionsNestedInput
   admittedBy?: Prisma.UserUpdateOneWithoutAdmissionsAdmittedNestedInput
   dischargedBy?: Prisma.UserUpdateOneWithoutAdmissionsDischargedNestedInput
+  bedOccupancies?: Prisma.BedOccupancyUpdateManyWithoutAdmissionNestedInput
 }
 
 export type AdmissionUncheckedUpdateInput = {
@@ -450,6 +456,7 @@ export type AdmissionUncheckedUpdateInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  bedOccupancies?: Prisma.BedOccupancyUncheckedUpdateManyWithoutAdmissionNestedInput
 }
 
 export type AdmissionCreateManyInput = {
@@ -701,6 +708,22 @@ export type AdmissionUncheckedUpdateOneWithoutEncounterNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.AdmissionUpdateToOneWithWhereWithoutEncounterInput, Prisma.AdmissionUpdateWithoutEncounterInput>, Prisma.AdmissionUncheckedUpdateWithoutEncounterInput>
 }
 
+export type AdmissionCreateNestedOneWithoutBedOccupanciesInput = {
+  create?: Prisma.XOR<Prisma.AdmissionCreateWithoutBedOccupanciesInput, Prisma.AdmissionUncheckedCreateWithoutBedOccupanciesInput>
+  connectOrCreate?: Prisma.AdmissionCreateOrConnectWithoutBedOccupanciesInput
+  connect?: Prisma.AdmissionWhereUniqueInput
+}
+
+export type AdmissionUpdateOneWithoutBedOccupanciesNestedInput = {
+  create?: Prisma.XOR<Prisma.AdmissionCreateWithoutBedOccupanciesInput, Prisma.AdmissionUncheckedCreateWithoutBedOccupanciesInput>
+  connectOrCreate?: Prisma.AdmissionCreateOrConnectWithoutBedOccupanciesInput
+  upsert?: Prisma.AdmissionUpsertWithoutBedOccupanciesInput
+  disconnect?: Prisma.AdmissionWhereInput | boolean
+  delete?: Prisma.AdmissionWhereInput | boolean
+  connect?: Prisma.AdmissionWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.AdmissionUpdateToOneWithWhereWithoutBedOccupanciesInput, Prisma.AdmissionUpdateWithoutBedOccupanciesInput>, Prisma.AdmissionUncheckedUpdateWithoutBedOccupanciesInput>
+}
+
 export type AdmissionCreateNestedManyWithoutBedInput = {
   create?: Prisma.XOR<Prisma.AdmissionCreateWithoutBedInput, Prisma.AdmissionUncheckedCreateWithoutBedInput> | Prisma.AdmissionCreateWithoutBedInput[] | Prisma.AdmissionUncheckedCreateWithoutBedInput[]
   connectOrCreate?: Prisma.AdmissionCreateOrConnectWithoutBedInput | Prisma.AdmissionCreateOrConnectWithoutBedInput[]
@@ -843,6 +866,7 @@ export type AdmissionCreateWithoutAdmittedByInput = {
   encounter: Prisma.EncounterCreateNestedOneWithoutAdmissionInput
   bed: Prisma.BedCreateNestedOneWithoutAdmissionsInput
   dischargedBy?: Prisma.UserCreateNestedOneWithoutAdmissionsDischargedInput
+  bedOccupancies?: Prisma.BedOccupancyCreateNestedManyWithoutAdmissionInput
 }
 
 export type AdmissionUncheckedCreateWithoutAdmittedByInput = {
@@ -861,6 +885,7 @@ export type AdmissionUncheckedCreateWithoutAdmittedByInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
+  bedOccupancies?: Prisma.BedOccupancyUncheckedCreateNestedManyWithoutAdmissionInput
 }
 
 export type AdmissionCreateOrConnectWithoutAdmittedByInput = {
@@ -889,6 +914,7 @@ export type AdmissionCreateWithoutDischargedByInput = {
   encounter: Prisma.EncounterCreateNestedOneWithoutAdmissionInput
   bed: Prisma.BedCreateNestedOneWithoutAdmissionsInput
   admittedBy?: Prisma.UserCreateNestedOneWithoutAdmissionsAdmittedInput
+  bedOccupancies?: Prisma.BedOccupancyCreateNestedManyWithoutAdmissionInput
 }
 
 export type AdmissionUncheckedCreateWithoutDischargedByInput = {
@@ -907,6 +933,7 @@ export type AdmissionUncheckedCreateWithoutDischargedByInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
+  bedOccupancies?: Prisma.BedOccupancyUncheckedCreateNestedManyWithoutAdmissionInput
 }
 
 export type AdmissionCreateOrConnectWithoutDischargedByInput = {
@@ -989,6 +1016,7 @@ export type AdmissionCreateWithoutEncounterInput = {
   bed: Prisma.BedCreateNestedOneWithoutAdmissionsInput
   admittedBy?: Prisma.UserCreateNestedOneWithoutAdmissionsAdmittedInput
   dischargedBy?: Prisma.UserCreateNestedOneWithoutAdmissionsDischargedInput
+  bedOccupancies?: Prisma.BedOccupancyCreateNestedManyWithoutAdmissionInput
 }
 
 export type AdmissionUncheckedCreateWithoutEncounterInput = {
@@ -1007,6 +1035,7 @@ export type AdmissionUncheckedCreateWithoutEncounterInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
+  bedOccupancies?: Prisma.BedOccupancyUncheckedCreateNestedManyWithoutAdmissionInput
 }
 
 export type AdmissionCreateOrConnectWithoutEncounterInput = {
@@ -1041,12 +1070,106 @@ export type AdmissionUpdateWithoutEncounterInput = {
   bed?: Prisma.BedUpdateOneRequiredWithoutAdmissionsNestedInput
   admittedBy?: Prisma.UserUpdateOneWithoutAdmissionsAdmittedNestedInput
   dischargedBy?: Prisma.UserUpdateOneWithoutAdmissionsDischargedNestedInput
+  bedOccupancies?: Prisma.BedOccupancyUpdateManyWithoutAdmissionNestedInput
 }
 
 export type AdmissionUncheckedUpdateWithoutEncounterInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   tenantId?: Prisma.StringFieldUpdateOperationsInput | string
   patientId?: Prisma.StringFieldUpdateOperationsInput | string
+  bedId?: Prisma.StringFieldUpdateOperationsInput | string
+  admittedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  dischargedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumAdmissionStatusFieldUpdateOperationsInput | $Enums.AdmissionStatus
+  admissionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  admittedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  expectedDischargeAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  dischargedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  dischargeSummary?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  bedOccupancies?: Prisma.BedOccupancyUncheckedUpdateManyWithoutAdmissionNestedInput
+}
+
+export type AdmissionCreateWithoutBedOccupanciesInput = {
+  id?: string
+  status?: $Enums.AdmissionStatus
+  admissionReason?: string | null
+  admittedAt?: Date | string
+  expectedDischargeAt?: Date | string | null
+  dischargedAt?: Date | string | null
+  dischargeSummary?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  deletedAt?: Date | string | null
+  tenant: Prisma.TenantCreateNestedOneWithoutAdmissionsInput
+  patient: Prisma.PatientCreateNestedOneWithoutAdmissionsInput
+  encounter: Prisma.EncounterCreateNestedOneWithoutAdmissionInput
+  bed: Prisma.BedCreateNestedOneWithoutAdmissionsInput
+  admittedBy?: Prisma.UserCreateNestedOneWithoutAdmissionsAdmittedInput
+  dischargedBy?: Prisma.UserCreateNestedOneWithoutAdmissionsDischargedInput
+}
+
+export type AdmissionUncheckedCreateWithoutBedOccupanciesInput = {
+  id?: string
+  tenantId: string
+  patientId: string
+  encounterId: string
+  bedId: string
+  admittedById?: string | null
+  dischargedById?: string | null
+  status?: $Enums.AdmissionStatus
+  admissionReason?: string | null
+  admittedAt?: Date | string
+  expectedDischargeAt?: Date | string | null
+  dischargedAt?: Date | string | null
+  dischargeSummary?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  deletedAt?: Date | string | null
+}
+
+export type AdmissionCreateOrConnectWithoutBedOccupanciesInput = {
+  where: Prisma.AdmissionWhereUniqueInput
+  create: Prisma.XOR<Prisma.AdmissionCreateWithoutBedOccupanciesInput, Prisma.AdmissionUncheckedCreateWithoutBedOccupanciesInput>
+}
+
+export type AdmissionUpsertWithoutBedOccupanciesInput = {
+  update: Prisma.XOR<Prisma.AdmissionUpdateWithoutBedOccupanciesInput, Prisma.AdmissionUncheckedUpdateWithoutBedOccupanciesInput>
+  create: Prisma.XOR<Prisma.AdmissionCreateWithoutBedOccupanciesInput, Prisma.AdmissionUncheckedCreateWithoutBedOccupanciesInput>
+  where?: Prisma.AdmissionWhereInput
+}
+
+export type AdmissionUpdateToOneWithWhereWithoutBedOccupanciesInput = {
+  where?: Prisma.AdmissionWhereInput
+  data: Prisma.XOR<Prisma.AdmissionUpdateWithoutBedOccupanciesInput, Prisma.AdmissionUncheckedUpdateWithoutBedOccupanciesInput>
+}
+
+export type AdmissionUpdateWithoutBedOccupanciesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumAdmissionStatusFieldUpdateOperationsInput | $Enums.AdmissionStatus
+  admissionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  admittedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  expectedDischargeAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  dischargedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  dischargeSummary?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  tenant?: Prisma.TenantUpdateOneRequiredWithoutAdmissionsNestedInput
+  patient?: Prisma.PatientUpdateOneRequiredWithoutAdmissionsNestedInput
+  encounter?: Prisma.EncounterUpdateOneRequiredWithoutAdmissionNestedInput
+  bed?: Prisma.BedUpdateOneRequiredWithoutAdmissionsNestedInput
+  admittedBy?: Prisma.UserUpdateOneWithoutAdmissionsAdmittedNestedInput
+  dischargedBy?: Prisma.UserUpdateOneWithoutAdmissionsDischargedNestedInput
+}
+
+export type AdmissionUncheckedUpdateWithoutBedOccupanciesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  tenantId?: Prisma.StringFieldUpdateOperationsInput | string
+  patientId?: Prisma.StringFieldUpdateOperationsInput | string
+  encounterId?: Prisma.StringFieldUpdateOperationsInput | string
   bedId?: Prisma.StringFieldUpdateOperationsInput | string
   admittedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   dischargedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1077,6 +1200,7 @@ export type AdmissionCreateWithoutBedInput = {
   encounter: Prisma.EncounterCreateNestedOneWithoutAdmissionInput
   admittedBy?: Prisma.UserCreateNestedOneWithoutAdmissionsAdmittedInput
   dischargedBy?: Prisma.UserCreateNestedOneWithoutAdmissionsDischargedInput
+  bedOccupancies?: Prisma.BedOccupancyCreateNestedManyWithoutAdmissionInput
 }
 
 export type AdmissionUncheckedCreateWithoutBedInput = {
@@ -1095,6 +1219,7 @@ export type AdmissionUncheckedCreateWithoutBedInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
+  bedOccupancies?: Prisma.BedOccupancyUncheckedCreateNestedManyWithoutAdmissionInput
 }
 
 export type AdmissionCreateOrConnectWithoutBedInput = {
@@ -1139,6 +1264,7 @@ export type AdmissionCreateWithoutPatientInput = {
   bed: Prisma.BedCreateNestedOneWithoutAdmissionsInput
   admittedBy?: Prisma.UserCreateNestedOneWithoutAdmissionsAdmittedInput
   dischargedBy?: Prisma.UserCreateNestedOneWithoutAdmissionsDischargedInput
+  bedOccupancies?: Prisma.BedOccupancyCreateNestedManyWithoutAdmissionInput
 }
 
 export type AdmissionUncheckedCreateWithoutPatientInput = {
@@ -1157,6 +1283,7 @@ export type AdmissionUncheckedCreateWithoutPatientInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
+  bedOccupancies?: Prisma.BedOccupancyUncheckedCreateNestedManyWithoutAdmissionInput
 }
 
 export type AdmissionCreateOrConnectWithoutPatientInput = {
@@ -1201,6 +1328,7 @@ export type AdmissionCreateWithoutTenantInput = {
   bed: Prisma.BedCreateNestedOneWithoutAdmissionsInput
   admittedBy?: Prisma.UserCreateNestedOneWithoutAdmissionsAdmittedInput
   dischargedBy?: Prisma.UserCreateNestedOneWithoutAdmissionsDischargedInput
+  bedOccupancies?: Prisma.BedOccupancyCreateNestedManyWithoutAdmissionInput
 }
 
 export type AdmissionUncheckedCreateWithoutTenantInput = {
@@ -1219,6 +1347,7 @@ export type AdmissionUncheckedCreateWithoutTenantInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
+  bedOccupancies?: Prisma.BedOccupancyUncheckedCreateNestedManyWithoutAdmissionInput
 }
 
 export type AdmissionCreateOrConnectWithoutTenantInput = {
@@ -1299,6 +1428,7 @@ export type AdmissionUpdateWithoutAdmittedByInput = {
   encounter?: Prisma.EncounterUpdateOneRequiredWithoutAdmissionNestedInput
   bed?: Prisma.BedUpdateOneRequiredWithoutAdmissionsNestedInput
   dischargedBy?: Prisma.UserUpdateOneWithoutAdmissionsDischargedNestedInput
+  bedOccupancies?: Prisma.BedOccupancyUpdateManyWithoutAdmissionNestedInput
 }
 
 export type AdmissionUncheckedUpdateWithoutAdmittedByInput = {
@@ -1317,6 +1447,7 @@ export type AdmissionUncheckedUpdateWithoutAdmittedByInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  bedOccupancies?: Prisma.BedOccupancyUncheckedUpdateManyWithoutAdmissionNestedInput
 }
 
 export type AdmissionUncheckedUpdateManyWithoutAdmittedByInput = {
@@ -1353,6 +1484,7 @@ export type AdmissionUpdateWithoutDischargedByInput = {
   encounter?: Prisma.EncounterUpdateOneRequiredWithoutAdmissionNestedInput
   bed?: Prisma.BedUpdateOneRequiredWithoutAdmissionsNestedInput
   admittedBy?: Prisma.UserUpdateOneWithoutAdmissionsAdmittedNestedInput
+  bedOccupancies?: Prisma.BedOccupancyUpdateManyWithoutAdmissionNestedInput
 }
 
 export type AdmissionUncheckedUpdateWithoutDischargedByInput = {
@@ -1371,6 +1503,7 @@ export type AdmissionUncheckedUpdateWithoutDischargedByInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  bedOccupancies?: Prisma.BedOccupancyUncheckedUpdateManyWithoutAdmissionNestedInput
 }
 
 export type AdmissionUncheckedUpdateManyWithoutDischargedByInput = {
@@ -1425,6 +1558,7 @@ export type AdmissionUpdateWithoutBedInput = {
   encounter?: Prisma.EncounterUpdateOneRequiredWithoutAdmissionNestedInput
   admittedBy?: Prisma.UserUpdateOneWithoutAdmissionsAdmittedNestedInput
   dischargedBy?: Prisma.UserUpdateOneWithoutAdmissionsDischargedNestedInput
+  bedOccupancies?: Prisma.BedOccupancyUpdateManyWithoutAdmissionNestedInput
 }
 
 export type AdmissionUncheckedUpdateWithoutBedInput = {
@@ -1443,6 +1577,7 @@ export type AdmissionUncheckedUpdateWithoutBedInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  bedOccupancies?: Prisma.BedOccupancyUncheckedUpdateManyWithoutAdmissionNestedInput
 }
 
 export type AdmissionUncheckedUpdateManyWithoutBedInput = {
@@ -1497,6 +1632,7 @@ export type AdmissionUpdateWithoutPatientInput = {
   bed?: Prisma.BedUpdateOneRequiredWithoutAdmissionsNestedInput
   admittedBy?: Prisma.UserUpdateOneWithoutAdmissionsAdmittedNestedInput
   dischargedBy?: Prisma.UserUpdateOneWithoutAdmissionsDischargedNestedInput
+  bedOccupancies?: Prisma.BedOccupancyUpdateManyWithoutAdmissionNestedInput
 }
 
 export type AdmissionUncheckedUpdateWithoutPatientInput = {
@@ -1515,6 +1651,7 @@ export type AdmissionUncheckedUpdateWithoutPatientInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  bedOccupancies?: Prisma.BedOccupancyUncheckedUpdateManyWithoutAdmissionNestedInput
 }
 
 export type AdmissionUncheckedUpdateManyWithoutPatientInput = {
@@ -1569,6 +1706,7 @@ export type AdmissionUpdateWithoutTenantInput = {
   bed?: Prisma.BedUpdateOneRequiredWithoutAdmissionsNestedInput
   admittedBy?: Prisma.UserUpdateOneWithoutAdmissionsAdmittedNestedInput
   dischargedBy?: Prisma.UserUpdateOneWithoutAdmissionsDischargedNestedInput
+  bedOccupancies?: Prisma.BedOccupancyUpdateManyWithoutAdmissionNestedInput
 }
 
 export type AdmissionUncheckedUpdateWithoutTenantInput = {
@@ -1587,6 +1725,7 @@ export type AdmissionUncheckedUpdateWithoutTenantInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  bedOccupancies?: Prisma.BedOccupancyUncheckedUpdateManyWithoutAdmissionNestedInput
 }
 
 export type AdmissionUncheckedUpdateManyWithoutTenantInput = {
@@ -1607,6 +1746,35 @@ export type AdmissionUncheckedUpdateManyWithoutTenantInput = {
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
 
+
+/**
+ * Count Type AdmissionCountOutputType
+ */
+
+export type AdmissionCountOutputType = {
+  bedOccupancies: number
+}
+
+export type AdmissionCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  bedOccupancies?: boolean | AdmissionCountOutputTypeCountBedOccupanciesArgs
+}
+
+/**
+ * AdmissionCountOutputType without action
+ */
+export type AdmissionCountOutputTypeDefaultArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the AdmissionCountOutputType
+   */
+  select?: Prisma.AdmissionCountOutputTypeSelect<ExtArgs> | null
+}
+
+/**
+ * AdmissionCountOutputType without action
+ */
+export type AdmissionCountOutputTypeCountBedOccupanciesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.BedOccupancyWhereInput
+}
 
 
 export type AdmissionSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -1632,6 +1800,8 @@ export type AdmissionSelect<ExtArgs extends runtime.Types.Extensions.InternalArg
   bed?: boolean | Prisma.BedDefaultArgs<ExtArgs>
   admittedBy?: boolean | Prisma.Admission$admittedByArgs<ExtArgs>
   dischargedBy?: boolean | Prisma.Admission$dischargedByArgs<ExtArgs>
+  bedOccupancies?: boolean | Prisma.Admission$bedOccupanciesArgs<ExtArgs>
+  _count?: boolean | Prisma.AdmissionCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["admission"]>
 
 
@@ -1663,6 +1833,8 @@ export type AdmissionInclude<ExtArgs extends runtime.Types.Extensions.InternalAr
   bed?: boolean | Prisma.BedDefaultArgs<ExtArgs>
   admittedBy?: boolean | Prisma.Admission$admittedByArgs<ExtArgs>
   dischargedBy?: boolean | Prisma.Admission$dischargedByArgs<ExtArgs>
+  bedOccupancies?: boolean | Prisma.Admission$bedOccupanciesArgs<ExtArgs>
+  _count?: boolean | Prisma.AdmissionCountOutputTypeDefaultArgs<ExtArgs>
 }
 
 export type $AdmissionPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1674,6 +1846,7 @@ export type $AdmissionPayload<ExtArgs extends runtime.Types.Extensions.InternalA
     bed: Prisma.$BedPayload<ExtArgs>
     admittedBy: Prisma.$UserPayload<ExtArgs> | null
     dischargedBy: Prisma.$UserPayload<ExtArgs> | null
+    bedOccupancies: Prisma.$BedOccupancyPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -2038,6 +2211,7 @@ export interface Prisma__AdmissionClient<T, Null = never, ExtArgs extends runtim
   bed<T extends Prisma.BedDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.BedDefaultArgs<ExtArgs>>): Prisma.Prisma__BedClient<runtime.Types.Result.GetResult<Prisma.$BedPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   admittedBy<T extends Prisma.Admission$admittedByArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Admission$admittedByArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   dischargedBy<T extends Prisma.Admission$dischargedByArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Admission$dischargedByArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  bedOccupancies<T extends Prisma.Admission$bedOccupanciesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Admission$bedOccupanciesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$BedOccupancyPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -2466,6 +2640,30 @@ export type Admission$dischargedByArgs<ExtArgs extends runtime.Types.Extensions.
    */
   include?: Prisma.UserInclude<ExtArgs> | null
   where?: Prisma.UserWhereInput
+}
+
+/**
+ * Admission.bedOccupancies
+ */
+export type Admission$bedOccupanciesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the BedOccupancy
+   */
+  select?: Prisma.BedOccupancySelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the BedOccupancy
+   */
+  omit?: Prisma.BedOccupancyOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.BedOccupancyInclude<ExtArgs> | null
+  where?: Prisma.BedOccupancyWhereInput
+  orderBy?: Prisma.BedOccupancyOrderByWithRelationInput | Prisma.BedOccupancyOrderByWithRelationInput[]
+  cursor?: Prisma.BedOccupancyWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.BedOccupancyScalarFieldEnum | Prisma.BedOccupancyScalarFieldEnum[]
 }
 
 /**

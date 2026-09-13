@@ -197,38 +197,209 @@ export class PrismaDashboardAnalyticsRepository implements IDashboardAnalyticsRe
   // once the corresponding Prisma model exists in your schema. ---
 
   private async getRevenue(
-    _tenantId: string,
+    tenantId: string,
   ): Promise<DashboardOverviewMetrics["revenue"]> {
-    throw new Error("billing/invoice module not wired yet");
-    // Sketch once you have an Invoice model:
-    // const [current, previous] = await Promise.all([
-    //   prisma.invoice.aggregate({ where: { tenantId, paidAt: { gte: startOfMonth() } }, _sum: { amount: true } }),
-    //   prisma.invoice.aggregate({ where: { tenantId, paidAt: { gte: startOfPrevMonth(), lt: startOfMonth() } }, _sum: { amount: true } }),
-    // ]);
+    const prisma = db();
+    const now = new Date();
+    const startOfCurrentMonth = new Date(now.getFullYear(), now.getMonth(), 1);
+    const startOfPrevMonth = new Date(now.getFullYear(), now.getMonth() - 1, 1);
+
+    const [currentMonthAgg, prevMonthAgg, dailyRows] = await Promise.all([
+      prisma.invoice.aggregate({
+        where: {
+          tenantId,
+          deletedAt: null,
+          status: { in: ["PAID", "PARTIALLY_PAID"] },
+          issuedAt: { gte: startOfCurrentMonth },
+        },
+        _sum: { grandTotal: true, balanceDue: true },
+      }),
+      prisma.invoice.aggregate({
+        where: {
+          tenantId,
+          deletedAt: null,
+          status: { in: ["PAID", "PARTIALLY_PAID"] },
+          issuedAt: { gte: startOfPrevMonth, lt: startOfCurrentMonth },
+        },
+        _sum: { grandTotal: true, balanceDue: true },
+      }),
+      prisma.$queryRaw<{ date: Date; total: bigint }[]>`
+        SELECT DATE(issuedAt) as date, SUM(grandTotal - balanceDue) as total
+        FROM Invoice
+        WHERE tenantId = ${tenantId}
+          AND status IN ('PAID', 'PARTIALLY_PAID')
+          AND issuedAt >= DATE_SUB(NOW(), INTERVAL 30 DAY)
+        GROUP BY DATE(issuedAt)
+        ORDER BY date ASC
+      `,
+    ]);
+
+    const currentGrand = Number(currentMonthAgg._sum.grandTotal ?? 0);
+    const currentBalance = Number(currentMonthAgg._sum.balanceDue ?? 0);
+    const currentMonthTotal = Math.max(0, currentGrand - currentBalance);
+
+    const prevGrand = Number(prevMonthAgg._sum.grandTotal ?? 0);
+    const prevBalance = Number(prevMonthAgg._sum.balanceDue ?? 0);
+    const previousMonthTotal = Math.max(0, prevGrand - prevBalance);
+
+    const percentChange =
+      previousMonthTotal > 0
+        ? Math.round(
+            ((currentMonthTotal - previousMonthTotal) / previousMonthTotal) *
+              100,
+          )
+        : currentMonthTotal > 0
+          ? 100
+          : 0;
+
+    const dailyTrend = dailyRows.map((r) => ({
+      date: r.date.toISOString().slice(0, 10),
+      total: Number(r.total),
+    }));
+
+    return {
+      currentMonthTotal,
+      previousMonthTotal,
+      percentChange,
+      currency: "USD",
+      dailyTrend,
+    };
   }
   private emptyRevenue(): DashboardOverviewMetrics["revenue"] {
     return {
       currentMonthTotal: 0,
       previousMonthTotal: 0,
       percentChange: 0,
-      currency: "NGN",
+      currency: "USD",
       dailyTrend: [],
     };
   }
 
   private async getBedOccupancy(
-    _tenantId: string,
+    tenantId: string,
   ): Promise<DashboardOverviewMetrics["beds"]> {
-    throw new Error("ward/bed module not wired yet");
+    const prisma = db();
+    const beds = await prisma.bed.findMany({
+      where: {
+        tenantId,
+        deletedAt: null,
+      },
+      select: {
+        id: true,
+        status: true,
+        room: {
+          select: {
+            ward: {
+              select: {
+                id: true,
+                name: true,
+              },
+            },
+          },
+        },
+      },
+    });
+
+    const total = beds.length;
+    let occupied = 0;
+    const wardMap = new Map<
+      string,
+      { ward: string; occupied: number; total: number }
+    >();
+
+    for (const b of beds) {
+      const isOccupied = b.status === "OCCUPIED";
+      if (isOccupied) occupied++;
+
+      const wardName = b.room?.ward?.name ?? "General";
+      let w = wardMap.get(wardName);
+      if (!w) {
+        w = { ward: wardName, occupied: 0, total: 0 };
+        wardMap.set(wardName, w);
+      }
+      w.total++;
+      if (isOccupied) w.occupied++;
+    }
+
+    const occupancyPercent =
+      total > 0 ? Math.round((occupied / total) * 100) : 0;
+    const byWard = Array.from(wardMap.values());
+
+    return {
+      total,
+      occupied,
+      occupancyPercent,
+      byWard,
+    };
   }
   private emptyBeds(): DashboardOverviewMetrics["beds"] {
     return { total: 0, occupied: 0, occupancyPercent: 0, byWard: [] };
   }
 
   private async getAppointmentFunnel(
-    _tenantId: string,
+    tenantId: string,
   ): Promise<DashboardOverviewMetrics["appointments"]> {
-    throw new Error("appointment module not wired yet");
+    const prisma = db();
+    const now = new Date();
+    const startOfToday = new Date(
+      now.getFullYear(),
+      now.getMonth(),
+      now.getDate(),
+      0,
+      0,
+      0,
+    );
+    const endOfToday = new Date(
+      now.getFullYear(),
+      now.getMonth(),
+      now.getDate(),
+      23,
+      59,
+      59,
+    );
+    const in7Days = new Date(now.getTime() + 7 * 24 * 60 * 60 * 1000);
+
+    const [todayTotal, todayCompleted, todayPending, upcoming7Days] =
+      await Promise.all([
+        prisma.appointment.count({
+          where: {
+            tenantId,
+            deletedAt: null,
+            scheduledAt: { gte: startOfToday, lte: endOfToday },
+          },
+        }),
+        prisma.appointment.count({
+          where: {
+            tenantId,
+            deletedAt: null,
+            scheduledAt: { gte: startOfToday, lte: endOfToday },
+            status: "COMPLETED",
+          },
+        }),
+        prisma.appointment.count({
+          where: {
+            tenantId,
+            deletedAt: null,
+            scheduledAt: { gte: startOfToday, lte: endOfToday },
+            status: { in: ["PENDING", "CONFIRMED", "CHECKED_IN", "IN_PROGRESS"] },
+          },
+        }),
+        prisma.appointment.count({
+          where: {
+            tenantId,
+            deletedAt: null,
+            scheduledAt: { gt: endOfToday, lte: in7Days },
+            status: { in: ["PENDING", "CONFIRMED"] },
+          },
+        }),
+      ]);
+
+    return {
+      todayTotal,
+      todayCompleted,
+      todayPending,
+      upcoming7Days,
+    };
   }
   private emptyAppointments(): DashboardOverviewMetrics["appointments"] {
     return {

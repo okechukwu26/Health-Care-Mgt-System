@@ -1,0 +1,108 @@
+enum CalendarType {
+  TENANT
+  STAFF
+}
+
+enum ShiftType {
+  MORNING
+  AFTERNOON
+  NIGHT
+  ON_CALL
+}
+
+enum ShiftStatus {
+  SCHEDULED
+  CONFIRMED
+  SWAP_REQUESTED
+  COMPLETED
+  ABSENT
+  SWAPPED
+  CANCELLED
+}
+
+/// Facility-wide rota calendar (one per tenant) or a staff member's personal
+/// duty calendar (one per user per tenant). Staff calendars are attached to User.
+model Calendar {
+  id       String @id @default(uuid())
+  tenantId String
+  /// Null on the tenant facility calendar. Set on staff calendars.
+  userId   String?
+  /// Unique scope: "tenant:{tenantId}" or "staff:{tenantId}:{userId}"
+  scopeKey String @unique
+
+  type     CalendarType
+  name     String
+  timezone String       @default("UTC")
+
+  tenant Tenant @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  user   User?  @relation("UserStaffCalendar", fields: [userId], references: [id], onDelete: Cascade)
+
+  tenantShifts Shift[] @relation("ShiftTenantCalendar")
+  staffShifts  Shift[] @relation("ShiftStaffCalendar")
+
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+  deletedAt DateTime?
+
+  @@index([tenantId, type])
+  @@index([userId])
+  @@index([tenantId, userId])
+}
+
+/// A duty assignment for a staff member. Appears on the tenant rota calendar
+/// and on the assigned staff member's personal calendar.
+model Shift {
+  id       String @id @default(uuid())
+  tenantId String
+
+  tenantCalendarId String
+  staffCalendarId  String
+
+  userId          String
+  membershipId    String?
+  staffProfileId  String?
+  assignedById    String?
+  swappedFromUserId String?
+
+  departmentId String?
+  locationId   String?
+
+  tenant         Tenant    @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  tenantCalendar Calendar  @relation("ShiftTenantCalendar", fields: [tenantCalendarId], references: [id], onDelete: Restrict)
+  staffCalendar  Calendar  @relation("ShiftStaffCalendar", fields: [staffCalendarId], references: [id], onDelete: Cascade)
+  user           User      @relation("ShiftAssignedTo", fields: [userId], references: [id], onDelete: Cascade)
+  membership     Membership?   @relation(fields: [membershipId], references: [id], onDelete: SetNull)
+  staffProfile   StaffProfile? @relation(fields: [staffProfileId], references: [id], onDelete: SetNull)
+  assignedBy     User?     @relation("ShiftAssignedBy", fields: [assignedById], references: [id], onDelete: SetNull)
+  swappedFrom    User?     @relation("ShiftSwappedFrom", fields: [swappedFromUserId], references: [id], onDelete: SetNull)
+  department     Department? @relation(fields: [departmentId], references: [id], onDelete: SetNull)
+  location       Location?   @relation(fields: [locationId], references: [id], onDelete: SetNull)
+
+  shiftType ShiftType
+  status    ShiftStatus @default(SCHEDULED)
+
+  shiftDate DateTime @db.Date
+  startTime String
+  endTime   String
+  startsAt  DateTime
+  endsAt    DateTime
+
+  role           String?
+  wardOrLocation String?
+  notes          String? @db.Text
+
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+  deletedAt DateTime?
+
+  @@index([tenantId, shiftDate])
+  @@index([tenantId, status])
+  @@index([tenantId, userId, startsAt])
+  @@index([tenantId, shiftType])
+  @@index([tenantCalendarId, startsAt])
+  @@index([staffCalendarId, startsAt])
+  @@index([departmentId])
+  @@index([locationId])
+  @@index([membershipId])
+  @@index([staffProfileId])
+}

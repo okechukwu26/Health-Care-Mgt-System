@@ -411,6 +411,7 @@ export const ModelName = {
   LabOrder: 'LabOrder',
   LabOrderItem: 'LabOrderItem',
   LabTestCatalog: 'LabTestCatalog',
+  BedOccupancy: 'BedOccupancy',
   Department: 'Department',
   DepartmentImage: 'DepartmentImage',
   Location: 'Location',
@@ -465,7 +466,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "membership" | "membershipRole" | "membershipInvite" | "membershipInviteRole" | "otp" | "rolePermission" | "permission" | "role" | "user" | "session" | "admission" | "appointment" | "diagnoses" | "encounter" | "prescription" | "prescriptionItem" | "queueSequence" | "vitalSign" | "invoice" | "invoiceItem" | "payment" | "inventoryItem" | "stockImage" | "stockMovement" | "labOrder" | "labOrderItem" | "labTestCatalog" | "department" | "departmentImage" | "location" | "locationImage" | "room" | "bed" | "staffProfile" | "staffAssignment" | "ward" | "allergy" | "emergencyContact" | "insurancePolicy" | "patient" | "patientAccount" | "patientSession" | "dispenseRecord" | "dispenseItem" | "medication" | "radiologyOrder" | "radiologyOrderItem" | "radiologyTestCatalog" | "country" | "state" | "city" | "auditLog" | "notification" | "fileAttachment" | "tenantSetting" | "subscriptionPlan" | "planPrice" | "planPriceProvider" | "planLimit" | "planFeature" | "tenantSubscription" | "subscriptionProvider" | "paymentWebhookEvent" | "tenantSubscriptionEvent" | "tenant" | "mrnSequence"
+    modelProps: "membership" | "membershipRole" | "membershipInvite" | "membershipInviteRole" | "otp" | "rolePermission" | "permission" | "role" | "user" | "session" | "admission" | "appointment" | "diagnoses" | "encounter" | "prescription" | "prescriptionItem" | "queueSequence" | "vitalSign" | "invoice" | "invoiceItem" | "payment" | "inventoryItem" | "stockImage" | "stockMovement" | "labOrder" | "labOrderItem" | "labTestCatalog" | "bedOccupancy" | "department" | "departmentImage" | "location" | "locationImage" | "room" | "bed" | "staffProfile" | "staffAssignment" | "ward" | "allergy" | "emergencyContact" | "insurancePolicy" | "patient" | "patientAccount" | "patientSession" | "dispenseRecord" | "dispenseItem" | "medication" | "radiologyOrder" | "radiologyOrderItem" | "radiologyTestCatalog" | "country" | "state" | "city" | "auditLog" | "notification" | "fileAttachment" | "tenantSetting" | "subscriptionPlan" | "planPrice" | "planPriceProvider" | "planLimit" | "planFeature" | "tenantSubscription" | "subscriptionProvider" | "paymentWebhookEvent" | "tenantSubscriptionEvent" | "tenant" | "mrnSequence"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -2248,6 +2249,72 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         count: {
           args: Prisma.LabTestCatalogCountArgs<ExtArgs>
           result: runtime.Types.Utils.Optional<Prisma.LabTestCatalogCountAggregateOutputType> | number
+        }
+      }
+    }
+    BedOccupancy: {
+      payload: Prisma.$BedOccupancyPayload<ExtArgs>
+      fields: Prisma.BedOccupancyFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.BedOccupancyFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BedOccupancyPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.BedOccupancyFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BedOccupancyPayload>
+        }
+        findFirst: {
+          args: Prisma.BedOccupancyFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BedOccupancyPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.BedOccupancyFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BedOccupancyPayload>
+        }
+        findMany: {
+          args: Prisma.BedOccupancyFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BedOccupancyPayload>[]
+        }
+        create: {
+          args: Prisma.BedOccupancyCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BedOccupancyPayload>
+        }
+        createMany: {
+          args: Prisma.BedOccupancyCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        delete: {
+          args: Prisma.BedOccupancyDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BedOccupancyPayload>
+        }
+        update: {
+          args: Prisma.BedOccupancyUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BedOccupancyPayload>
+        }
+        deleteMany: {
+          args: Prisma.BedOccupancyDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.BedOccupancyUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        upsert: {
+          args: Prisma.BedOccupancyUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BedOccupancyPayload>
+        }
+        aggregate: {
+          args: Prisma.BedOccupancyAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateBedOccupancy>
+        }
+        groupBy: {
+          args: Prisma.BedOccupancyGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.BedOccupancyGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.BedOccupancyCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.BedOccupancyCountAggregateOutputType> | number
         }
       }
     }
@@ -4906,6 +4973,7 @@ export const MembershipInviteScalarFieldEnum = {
   primaryLocationId: 'primaryLocationId',
   primaryDepartmentId: 'primaryDepartmentId',
   previousMembershipId: 'previousMembershipId',
+  pendingPreviousMembershipId: 'pendingPreviousMembershipId',
   status: 'status',
   tokenHash: 'tokenHash',
   invitedById: 'invitedById',
@@ -5370,6 +5438,30 @@ export const LabTestCatalogScalarFieldEnum = {
 export type LabTestCatalogScalarFieldEnum = (typeof LabTestCatalogScalarFieldEnum)[keyof typeof LabTestCatalogScalarFieldEnum]
 
 
+export const BedOccupancyScalarFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  bedId: 'bedId',
+  patientId: 'patientId',
+  admissionId: 'admissionId',
+  encounterId: 'encounterId',
+  checkedInById: 'checkedInById',
+  checkedOutById: 'checkedOutById',
+  checkInAt: 'checkInAt',
+  expectedCheckOutAt: 'expectedCheckOutAt',
+  checkOutAt: 'checkOutAt',
+  status: 'status',
+  notes: 'notes',
+  transferReason: 'transferReason',
+  dischargeNote: 'dischargeNote',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+  deletedAt: 'deletedAt'
+} as const
+
+export type BedOccupancyScalarFieldEnum = (typeof BedOccupancyScalarFieldEnum)[keyof typeof BedOccupancyScalarFieldEnum]
+
+
 export const DepartmentScalarFieldEnum = {
   id: 'id',
   tenantId: 'tenantId',
@@ -5471,6 +5563,8 @@ export const BedScalarFieldEnum = {
   tenantId: 'tenantId',
   roomId: 'roomId',
   code: 'code',
+  name: 'name',
+  bedType: 'bedType',
   status: 'status',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt',
@@ -6131,6 +6225,7 @@ export const MembershipInviteOrderByRelevanceFieldEnum = {
   primaryLocationId: 'primaryLocationId',
   primaryDepartmentId: 'primaryDepartmentId',
   previousMembershipId: 'previousMembershipId',
+  pendingPreviousMembershipId: 'pendingPreviousMembershipId',
   tokenHash: 'tokenHash',
   invitedById: 'invitedById',
   acceptedById: 'acceptedById',
@@ -6447,6 +6542,23 @@ export const LabTestCatalogOrderByRelevanceFieldEnum = {
 export type LabTestCatalogOrderByRelevanceFieldEnum = (typeof LabTestCatalogOrderByRelevanceFieldEnum)[keyof typeof LabTestCatalogOrderByRelevanceFieldEnum]
 
 
+export const BedOccupancyOrderByRelevanceFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  bedId: 'bedId',
+  patientId: 'patientId',
+  admissionId: 'admissionId',
+  encounterId: 'encounterId',
+  checkedInById: 'checkedInById',
+  checkedOutById: 'checkedOutById',
+  notes: 'notes',
+  transferReason: 'transferReason',
+  dischargeNote: 'dischargeNote'
+} as const
+
+export type BedOccupancyOrderByRelevanceFieldEnum = (typeof BedOccupancyOrderByRelevanceFieldEnum)[keyof typeof BedOccupancyOrderByRelevanceFieldEnum]
+
+
 export const DepartmentOrderByRelevanceFieldEnum = {
   id: 'id',
   tenantId: 'tenantId',
@@ -6519,7 +6631,9 @@ export const BedOrderByRelevanceFieldEnum = {
   id: 'id',
   tenantId: 'tenantId',
   roomId: 'roomId',
-  code: 'code'
+  code: 'code',
+  name: 'name',
+  bedType: 'bedType'
 } as const
 
 export type BedOrderByRelevanceFieldEnum = (typeof BedOrderByRelevanceFieldEnum)[keyof typeof BedOrderByRelevanceFieldEnum]
@@ -7119,6 +7233,13 @@ export type EnumStockMovementTypeFieldRefInput<$PrismaModel> = FieldRefInputType
 
 
 /**
+ * Reference to a field of type 'BedOccupancyStatus'
+ */
+export type EnumBedOccupancyStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'BedOccupancyStatus'>
+    
+
+
+/**
  * Reference to a field of type 'LocationStatus'
  */
 export type EnumLocationStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'LocationStatus'>
@@ -7400,6 +7521,7 @@ export type GlobalOmitConfig = {
   labOrder?: Prisma.LabOrderOmit
   labOrderItem?: Prisma.LabOrderItemOmit
   labTestCatalog?: Prisma.LabTestCatalogOmit
+  bedOccupancy?: Prisma.BedOccupancyOmit
   department?: Prisma.DepartmentOmit
   departmentImage?: Prisma.DepartmentImageOmit
   location?: Prisma.LocationOmit

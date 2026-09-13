@@ -630,6 +630,23 @@ export type EnumStockMovementTypeWithAggregatesFilter<$PrismaModel = never> = {
   _max?: Prisma.NestedEnumStockMovementTypeFilter<$PrismaModel>
 }
 
+export type EnumBedOccupancyStatusFilter<$PrismaModel = never> = {
+  equals?: $Enums.BedOccupancyStatus | Prisma.EnumBedOccupancyStatusFieldRefInput<$PrismaModel>
+  in?: $Enums.BedOccupancyStatus[]
+  notIn?: $Enums.BedOccupancyStatus[]
+  not?: Prisma.NestedEnumBedOccupancyStatusFilter<$PrismaModel> | $Enums.BedOccupancyStatus
+}
+
+export type EnumBedOccupancyStatusWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.BedOccupancyStatus | Prisma.EnumBedOccupancyStatusFieldRefInput<$PrismaModel>
+  in?: $Enums.BedOccupancyStatus[]
+  notIn?: $Enums.BedOccupancyStatus[]
+  not?: Prisma.NestedEnumBedOccupancyStatusWithAggregatesFilter<$PrismaModel> | $Enums.BedOccupancyStatus
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumBedOccupancyStatusFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumBedOccupancyStatusFilter<$PrismaModel>
+}
+
 export type EnumLocationStatusFilter<$PrismaModel = never> = {
   equals?: $Enums.LocationStatus | Prisma.EnumLocationStatusFieldRefInput<$PrismaModel>
   in?: $Enums.LocationStatus[]
@@ -1720,6 +1737,23 @@ export type NestedEnumStockMovementTypeWithAggregatesFilter<$PrismaModel = never
   _count?: Prisma.NestedIntFilter<$PrismaModel>
   _min?: Prisma.NestedEnumStockMovementTypeFilter<$PrismaModel>
   _max?: Prisma.NestedEnumStockMovementTypeFilter<$PrismaModel>
+}
+
+export type NestedEnumBedOccupancyStatusFilter<$PrismaModel = never> = {
+  equals?: $Enums.BedOccupancyStatus | Prisma.EnumBedOccupancyStatusFieldRefInput<$PrismaModel>
+  in?: $Enums.BedOccupancyStatus[]
+  notIn?: $Enums.BedOccupancyStatus[]
+  not?: Prisma.NestedEnumBedOccupancyStatusFilter<$PrismaModel> | $Enums.BedOccupancyStatus
+}
+
+export type NestedEnumBedOccupancyStatusWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.BedOccupancyStatus | Prisma.EnumBedOccupancyStatusFieldRefInput<$PrismaModel>
+  in?: $Enums.BedOccupancyStatus[]
+  notIn?: $Enums.BedOccupancyStatus[]
+  not?: Prisma.NestedEnumBedOccupancyStatusWithAggregatesFilter<$PrismaModel> | $Enums.BedOccupancyStatus
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumBedOccupancyStatusFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumBedOccupancyStatusFilter<$PrismaModel>
 }
 
 export type NestedEnumLocationStatusFilter<$PrismaModel = never> = {

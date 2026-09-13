@@ -28,6 +28,8 @@ model Admission {
   dischargedAt        DateTime?
   dischargeSummary    String?
 
+  bedOccupancies BedOccupancy[]
+
   createdAt DateTime  @default(now())
   updatedAt DateTime  @updatedAt
   deletedAt DateTime?

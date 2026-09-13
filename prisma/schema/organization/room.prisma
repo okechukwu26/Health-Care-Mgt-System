@@ -36,10 +36,13 @@ model Bed {
   tenant Tenant @relation(fields: [tenantId], references: [id])
   room   Room   @relation(fields: [roomId], references: [id])
 
-  code   String
-  status BedStatus @default(AVAILABLE)
+  code     String
+  name     String?
+  bedType  String? // e.g. STANDARD, ICU, ELECTRIC, PEDIATRIC
+  status   BedStatus @default(AVAILABLE)
 
-  admissions Admission[]
+  admissions  Admission[]
+  occupancies BedOccupancy[]
 
   createdAt DateTime  @default(now())
   updatedAt DateTime  @updatedAt
@@ -51,3 +54,4 @@ model Bed {
   @@index([tenantId, status])
   @@index([roomId])
 }
+

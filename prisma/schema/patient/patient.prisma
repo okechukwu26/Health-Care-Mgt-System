@@ -52,6 +52,7 @@ model Patient {
   appointments             Appointment[]
   encounters               Encounter[]
   admissions               Admission[]
+  bedOccupancies           BedOccupancy[]
   invoices                 Invoice[]
   payments                 Payment[]
   vitalSigns               VitalSign[] // add this

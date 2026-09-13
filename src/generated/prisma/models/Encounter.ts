@@ -314,6 +314,7 @@ export type EncounterWhereInput = {
   labOrders?: Prisma.LabOrderListRelationFilter
   radiologyOrders?: Prisma.RadiologyOrderListRelationFilter
   admission?: Prisma.XOR<Prisma.AdmissionNullableScalarRelationFilter, Prisma.AdmissionWhereInput> | null
+  bedOccupancies?: Prisma.BedOccupancyListRelationFilter
 }
 
 export type EncounterOrderByWithRelationInput = {
@@ -349,6 +350,7 @@ export type EncounterOrderByWithRelationInput = {
   labOrders?: Prisma.LabOrderOrderByRelationAggregateInput
   radiologyOrders?: Prisma.RadiologyOrderOrderByRelationAggregateInput
   admission?: Prisma.AdmissionOrderByWithRelationInput
+  bedOccupancies?: Prisma.BedOccupancyOrderByRelationAggregateInput
   _relevance?: Prisma.EncounterOrderByRelevanceInput
 }
 
@@ -388,6 +390,7 @@ export type EncounterWhereUniqueInput = Prisma.AtLeast<{
   labOrders?: Prisma.LabOrderListRelationFilter
   radiologyOrders?: Prisma.RadiologyOrderListRelationFilter
   admission?: Prisma.XOR<Prisma.AdmissionNullableScalarRelationFilter, Prisma.AdmissionWhereInput> | null
+  bedOccupancies?: Prisma.BedOccupancyListRelationFilter
 }, "id" | "appointmentId">
 
 export type EncounterOrderByWithAggregationInput = {
@@ -469,6 +472,7 @@ export type EncounterCreateInput = {
   labOrders?: Prisma.LabOrderCreateNestedManyWithoutEncounterInput
   radiologyOrders?: Prisma.RadiologyOrderCreateNestedManyWithoutEncounterInput
   admission?: Prisma.AdmissionCreateNestedOneWithoutEncounterInput
+  bedOccupancies?: Prisma.BedOccupancyCreateNestedManyWithoutEncounterInput
 }
 
 export type EncounterUncheckedCreateInput = {
@@ -498,6 +502,7 @@ export type EncounterUncheckedCreateInput = {
   labOrders?: Prisma.LabOrderUncheckedCreateNestedManyWithoutEncounterInput
   radiologyOrders?: Prisma.RadiologyOrderUncheckedCreateNestedManyWithoutEncounterInput
   admission?: Prisma.AdmissionUncheckedCreateNestedOneWithoutEncounterInput
+  bedOccupancies?: Prisma.BedOccupancyUncheckedCreateNestedManyWithoutEncounterInput
 }
 
 export type EncounterUpdateInput = {
@@ -527,6 +532,7 @@ export type EncounterUpdateInput = {
   labOrders?: Prisma.LabOrderUpdateManyWithoutEncounterNestedInput
   radiologyOrders?: Prisma.RadiologyOrderUpdateManyWithoutEncounterNestedInput
   admission?: Prisma.AdmissionUpdateOneWithoutEncounterNestedInput
+  bedOccupancies?: Prisma.BedOccupancyUpdateManyWithoutEncounterNestedInput
 }
 
 export type EncounterUncheckedUpdateInput = {
@@ -556,6 +562,7 @@ export type EncounterUncheckedUpdateInput = {
   labOrders?: Prisma.LabOrderUncheckedUpdateManyWithoutEncounterNestedInput
   radiologyOrders?: Prisma.RadiologyOrderUncheckedUpdateManyWithoutEncounterNestedInput
   admission?: Prisma.AdmissionUncheckedUpdateOneWithoutEncounterNestedInput
+  bedOccupancies?: Prisma.BedOccupancyUncheckedUpdateManyWithoutEncounterNestedInput
 }
 
 export type EncounterCreateManyInput = {
@@ -868,6 +875,22 @@ export type EncounterUpdateOneRequiredWithoutLabOrdersNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.EncounterUpdateToOneWithWhereWithoutLabOrdersInput, Prisma.EncounterUpdateWithoutLabOrdersInput>, Prisma.EncounterUncheckedUpdateWithoutLabOrdersInput>
 }
 
+export type EncounterCreateNestedOneWithoutBedOccupanciesInput = {
+  create?: Prisma.XOR<Prisma.EncounterCreateWithoutBedOccupanciesInput, Prisma.EncounterUncheckedCreateWithoutBedOccupanciesInput>
+  connectOrCreate?: Prisma.EncounterCreateOrConnectWithoutBedOccupanciesInput
+  connect?: Prisma.EncounterWhereUniqueInput
+}
+
+export type EncounterUpdateOneWithoutBedOccupanciesNestedInput = {
+  create?: Prisma.XOR<Prisma.EncounterCreateWithoutBedOccupanciesInput, Prisma.EncounterUncheckedCreateWithoutBedOccupanciesInput>
+  connectOrCreate?: Prisma.EncounterCreateOrConnectWithoutBedOccupanciesInput
+  upsert?: Prisma.EncounterUpsertWithoutBedOccupanciesInput
+  disconnect?: Prisma.EncounterWhereInput | boolean
+  delete?: Prisma.EncounterWhereInput | boolean
+  connect?: Prisma.EncounterWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.EncounterUpdateToOneWithWhereWithoutBedOccupanciesInput, Prisma.EncounterUpdateWithoutBedOccupanciesInput>, Prisma.EncounterUncheckedUpdateWithoutBedOccupanciesInput>
+}
+
 export type EncounterCreateNestedManyWithoutDepartmentInput = {
   create?: Prisma.XOR<Prisma.EncounterCreateWithoutDepartmentInput, Prisma.EncounterUncheckedCreateWithoutDepartmentInput> | Prisma.EncounterCreateWithoutDepartmentInput[] | Prisma.EncounterUncheckedCreateWithoutDepartmentInput[]
   connectOrCreate?: Prisma.EncounterCreateOrConnectWithoutDepartmentInput | Prisma.EncounterCreateOrConnectWithoutDepartmentInput[]
@@ -1076,6 +1099,7 @@ export type EncounterCreateWithoutClinicianInput = {
   labOrders?: Prisma.LabOrderCreateNestedManyWithoutEncounterInput
   radiologyOrders?: Prisma.RadiologyOrderCreateNestedManyWithoutEncounterInput
   admission?: Prisma.AdmissionCreateNestedOneWithoutEncounterInput
+  bedOccupancies?: Prisma.BedOccupancyCreateNestedManyWithoutEncounterInput
 }
 
 export type EncounterUncheckedCreateWithoutClinicianInput = {
@@ -1104,6 +1128,7 @@ export type EncounterUncheckedCreateWithoutClinicianInput = {
   labOrders?: Prisma.LabOrderUncheckedCreateNestedManyWithoutEncounterInput
   radiologyOrders?: Prisma.RadiologyOrderUncheckedCreateNestedManyWithoutEncounterInput
   admission?: Prisma.AdmissionUncheckedCreateNestedOneWithoutEncounterInput
+  bedOccupancies?: Prisma.BedOccupancyUncheckedCreateNestedManyWithoutEncounterInput
 }
 
 export type EncounterCreateOrConnectWithoutClinicianInput = {
@@ -1184,6 +1209,7 @@ export type EncounterCreateWithoutAdmissionInput = {
   prescriptions?: Prisma.PrescriptionCreateNestedManyWithoutEncounterInput
   labOrders?: Prisma.LabOrderCreateNestedManyWithoutEncounterInput
   radiologyOrders?: Prisma.RadiologyOrderCreateNestedManyWithoutEncounterInput
+  bedOccupancies?: Prisma.BedOccupancyCreateNestedManyWithoutEncounterInput
 }
 
 export type EncounterUncheckedCreateWithoutAdmissionInput = {
@@ -1212,6 +1238,7 @@ export type EncounterUncheckedCreateWithoutAdmissionInput = {
   prescriptions?: Prisma.PrescriptionUncheckedCreateNestedManyWithoutEncounterInput
   labOrders?: Prisma.LabOrderUncheckedCreateNestedManyWithoutEncounterInput
   radiologyOrders?: Prisma.RadiologyOrderUncheckedCreateNestedManyWithoutEncounterInput
+  bedOccupancies?: Prisma.BedOccupancyUncheckedCreateNestedManyWithoutEncounterInput
 }
 
 export type EncounterCreateOrConnectWithoutAdmissionInput = {
@@ -1256,6 +1283,7 @@ export type EncounterUpdateWithoutAdmissionInput = {
   prescriptions?: Prisma.PrescriptionUpdateManyWithoutEncounterNestedInput
   labOrders?: Prisma.LabOrderUpdateManyWithoutEncounterNestedInput
   radiologyOrders?: Prisma.RadiologyOrderUpdateManyWithoutEncounterNestedInput
+  bedOccupancies?: Prisma.BedOccupancyUpdateManyWithoutEncounterNestedInput
 }
 
 export type EncounterUncheckedUpdateWithoutAdmissionInput = {
@@ -1284,6 +1312,7 @@ export type EncounterUncheckedUpdateWithoutAdmissionInput = {
   prescriptions?: Prisma.PrescriptionUncheckedUpdateManyWithoutEncounterNestedInput
   labOrders?: Prisma.LabOrderUncheckedUpdateManyWithoutEncounterNestedInput
   radiologyOrders?: Prisma.RadiologyOrderUncheckedUpdateManyWithoutEncounterNestedInput
+  bedOccupancies?: Prisma.BedOccupancyUncheckedUpdateManyWithoutEncounterNestedInput
 }
 
 export type EncounterCreateWithoutAppointmentInput = {
@@ -1312,6 +1341,7 @@ export type EncounterCreateWithoutAppointmentInput = {
   labOrders?: Prisma.LabOrderCreateNestedManyWithoutEncounterInput
   radiologyOrders?: Prisma.RadiologyOrderCreateNestedManyWithoutEncounterInput
   admission?: Prisma.AdmissionCreateNestedOneWithoutEncounterInput
+  bedOccupancies?: Prisma.BedOccupancyCreateNestedManyWithoutEncounterInput
 }
 
 export type EncounterUncheckedCreateWithoutAppointmentInput = {
@@ -1340,6 +1370,7 @@ export type EncounterUncheckedCreateWithoutAppointmentInput = {
   labOrders?: Prisma.LabOrderUncheckedCreateNestedManyWithoutEncounterInput
   radiologyOrders?: Prisma.RadiologyOrderUncheckedCreateNestedManyWithoutEncounterInput
   admission?: Prisma.AdmissionUncheckedCreateNestedOneWithoutEncounterInput
+  bedOccupancies?: Prisma.BedOccupancyUncheckedCreateNestedManyWithoutEncounterInput
 }
 
 export type EncounterCreateOrConnectWithoutAppointmentInput = {
@@ -1384,6 +1415,7 @@ export type EncounterUpdateWithoutAppointmentInput = {
   labOrders?: Prisma.LabOrderUpdateManyWithoutEncounterNestedInput
   radiologyOrders?: Prisma.RadiologyOrderUpdateManyWithoutEncounterNestedInput
   admission?: Prisma.AdmissionUpdateOneWithoutEncounterNestedInput
+  bedOccupancies?: Prisma.BedOccupancyUpdateManyWithoutEncounterNestedInput
 }
 
 export type EncounterUncheckedUpdateWithoutAppointmentInput = {
@@ -1412,6 +1444,7 @@ export type EncounterUncheckedUpdateWithoutAppointmentInput = {
   labOrders?: Prisma.LabOrderUncheckedUpdateManyWithoutEncounterNestedInput
   radiologyOrders?: Prisma.RadiologyOrderUncheckedUpdateManyWithoutEncounterNestedInput
   admission?: Prisma.AdmissionUncheckedUpdateOneWithoutEncounterNestedInput
+  bedOccupancies?: Prisma.BedOccupancyUncheckedUpdateManyWithoutEncounterNestedInput
 }
 
 export type EncounterCreateWithoutDiagnosesInput = {
@@ -1440,6 +1473,7 @@ export type EncounterCreateWithoutDiagnosesInput = {
   labOrders?: Prisma.LabOrderCreateNestedManyWithoutEncounterInput
   radiologyOrders?: Prisma.RadiologyOrderCreateNestedManyWithoutEncounterInput
   admission?: Prisma.AdmissionCreateNestedOneWithoutEncounterInput
+  bedOccupancies?: Prisma.BedOccupancyCreateNestedManyWithoutEncounterInput
 }
 
 export type EncounterUncheckedCreateWithoutDiagnosesInput = {
@@ -1468,6 +1502,7 @@ export type EncounterUncheckedCreateWithoutDiagnosesInput = {
   labOrders?: Prisma.LabOrderUncheckedCreateNestedManyWithoutEncounterInput
   radiologyOrders?: Prisma.RadiologyOrderUncheckedCreateNestedManyWithoutEncounterInput
   admission?: Prisma.AdmissionUncheckedCreateNestedOneWithoutEncounterInput
+  bedOccupancies?: Prisma.BedOccupancyUncheckedCreateNestedManyWithoutEncounterInput
 }
 
 export type EncounterCreateOrConnectWithoutDiagnosesInput = {
@@ -1512,6 +1547,7 @@ export type EncounterUpdateWithoutDiagnosesInput = {
   labOrders?: Prisma.LabOrderUpdateManyWithoutEncounterNestedInput
   radiologyOrders?: Prisma.RadiologyOrderUpdateManyWithoutEncounterNestedInput
   admission?: Prisma.AdmissionUpdateOneWithoutEncounterNestedInput
+  bedOccupancies?: Prisma.BedOccupancyUpdateManyWithoutEncounterNestedInput
 }
 
 export type EncounterUncheckedUpdateWithoutDiagnosesInput = {
@@ -1540,6 +1576,7 @@ export type EncounterUncheckedUpdateWithoutDiagnosesInput = {
   labOrders?: Prisma.LabOrderUncheckedUpdateManyWithoutEncounterNestedInput
   radiologyOrders?: Prisma.RadiologyOrderUncheckedUpdateManyWithoutEncounterNestedInput
   admission?: Prisma.AdmissionUncheckedUpdateOneWithoutEncounterNestedInput
+  bedOccupancies?: Prisma.BedOccupancyUncheckedUpdateManyWithoutEncounterNestedInput
 }
 
 export type EncounterCreateWithoutPrescriptionsInput = {
@@ -1568,6 +1605,7 @@ export type EncounterCreateWithoutPrescriptionsInput = {
   labOrders?: Prisma.LabOrderCreateNestedManyWithoutEncounterInput
   radiologyOrders?: Prisma.RadiologyOrderCreateNestedManyWithoutEncounterInput
   admission?: Prisma.AdmissionCreateNestedOneWithoutEncounterInput
+  bedOccupancies?: Prisma.BedOccupancyCreateNestedManyWithoutEncounterInput
 }
 
 export type EncounterUncheckedCreateWithoutPrescriptionsInput = {
@@ -1596,6 +1634,7 @@ export type EncounterUncheckedCreateWithoutPrescriptionsInput = {
   labOrders?: Prisma.LabOrderUncheckedCreateNestedManyWithoutEncounterInput
   radiologyOrders?: Prisma.RadiologyOrderUncheckedCreateNestedManyWithoutEncounterInput
   admission?: Prisma.AdmissionUncheckedCreateNestedOneWithoutEncounterInput
+  bedOccupancies?: Prisma.BedOccupancyUncheckedCreateNestedManyWithoutEncounterInput
 }
 
 export type EncounterCreateOrConnectWithoutPrescriptionsInput = {
@@ -1640,6 +1679,7 @@ export type EncounterUpdateWithoutPrescriptionsInput = {
   labOrders?: Prisma.LabOrderUpdateManyWithoutEncounterNestedInput
   radiologyOrders?: Prisma.RadiologyOrderUpdateManyWithoutEncounterNestedInput
   admission?: Prisma.AdmissionUpdateOneWithoutEncounterNestedInput
+  bedOccupancies?: Prisma.BedOccupancyUpdateManyWithoutEncounterNestedInput
 }
 
 export type EncounterUncheckedUpdateWithoutPrescriptionsInput = {
@@ -1668,6 +1708,7 @@ export type EncounterUncheckedUpdateWithoutPrescriptionsInput = {
   labOrders?: Prisma.LabOrderUncheckedUpdateManyWithoutEncounterNestedInput
   radiologyOrders?: Prisma.RadiologyOrderUncheckedUpdateManyWithoutEncounterNestedInput
   admission?: Prisma.AdmissionUncheckedUpdateOneWithoutEncounterNestedInput
+  bedOccupancies?: Prisma.BedOccupancyUncheckedUpdateManyWithoutEncounterNestedInput
 }
 
 export type EncounterCreateWithoutVitalSignsInput = {
@@ -1696,6 +1737,7 @@ export type EncounterCreateWithoutVitalSignsInput = {
   labOrders?: Prisma.LabOrderCreateNestedManyWithoutEncounterInput
   radiologyOrders?: Prisma.RadiologyOrderCreateNestedManyWithoutEncounterInput
   admission?: Prisma.AdmissionCreateNestedOneWithoutEncounterInput
+  bedOccupancies?: Prisma.BedOccupancyCreateNestedManyWithoutEncounterInput
 }
 
 export type EncounterUncheckedCreateWithoutVitalSignsInput = {
@@ -1724,6 +1766,7 @@ export type EncounterUncheckedCreateWithoutVitalSignsInput = {
   labOrders?: Prisma.LabOrderUncheckedCreateNestedManyWithoutEncounterInput
   radiologyOrders?: Prisma.RadiologyOrderUncheckedCreateNestedManyWithoutEncounterInput
   admission?: Prisma.AdmissionUncheckedCreateNestedOneWithoutEncounterInput
+  bedOccupancies?: Prisma.BedOccupancyUncheckedCreateNestedManyWithoutEncounterInput
 }
 
 export type EncounterCreateOrConnectWithoutVitalSignsInput = {
@@ -1768,6 +1811,7 @@ export type EncounterUpdateWithoutVitalSignsInput = {
   labOrders?: Prisma.LabOrderUpdateManyWithoutEncounterNestedInput
   radiologyOrders?: Prisma.RadiologyOrderUpdateManyWithoutEncounterNestedInput
   admission?: Prisma.AdmissionUpdateOneWithoutEncounterNestedInput
+  bedOccupancies?: Prisma.BedOccupancyUpdateManyWithoutEncounterNestedInput
 }
 
 export type EncounterUncheckedUpdateWithoutVitalSignsInput = {
@@ -1796,6 +1840,7 @@ export type EncounterUncheckedUpdateWithoutVitalSignsInput = {
   labOrders?: Prisma.LabOrderUncheckedUpdateManyWithoutEncounterNestedInput
   radiologyOrders?: Prisma.RadiologyOrderUncheckedUpdateManyWithoutEncounterNestedInput
   admission?: Prisma.AdmissionUncheckedUpdateOneWithoutEncounterNestedInput
+  bedOccupancies?: Prisma.BedOccupancyUncheckedUpdateManyWithoutEncounterNestedInput
 }
 
 export type EncounterCreateWithoutLabOrdersInput = {
@@ -1824,6 +1869,7 @@ export type EncounterCreateWithoutLabOrdersInput = {
   prescriptions?: Prisma.PrescriptionCreateNestedManyWithoutEncounterInput
   radiologyOrders?: Prisma.RadiologyOrderCreateNestedManyWithoutEncounterInput
   admission?: Prisma.AdmissionCreateNestedOneWithoutEncounterInput
+  bedOccupancies?: Prisma.BedOccupancyCreateNestedManyWithoutEncounterInput
 }
 
 export type EncounterUncheckedCreateWithoutLabOrdersInput = {
@@ -1852,6 +1898,7 @@ export type EncounterUncheckedCreateWithoutLabOrdersInput = {
   prescriptions?: Prisma.PrescriptionUncheckedCreateNestedManyWithoutEncounterInput
   radiologyOrders?: Prisma.RadiologyOrderUncheckedCreateNestedManyWithoutEncounterInput
   admission?: Prisma.AdmissionUncheckedCreateNestedOneWithoutEncounterInput
+  bedOccupancies?: Prisma.BedOccupancyUncheckedCreateNestedManyWithoutEncounterInput
 }
 
 export type EncounterCreateOrConnectWithoutLabOrdersInput = {
@@ -1896,6 +1943,7 @@ export type EncounterUpdateWithoutLabOrdersInput = {
   prescriptions?: Prisma.PrescriptionUpdateManyWithoutEncounterNestedInput
   radiologyOrders?: Prisma.RadiologyOrderUpdateManyWithoutEncounterNestedInput
   admission?: Prisma.AdmissionUpdateOneWithoutEncounterNestedInput
+  bedOccupancies?: Prisma.BedOccupancyUpdateManyWithoutEncounterNestedInput
 }
 
 export type EncounterUncheckedUpdateWithoutLabOrdersInput = {
@@ -1922,6 +1970,139 @@ export type EncounterUncheckedUpdateWithoutLabOrdersInput = {
   vitalSigns?: Prisma.VitalSignUncheckedUpdateManyWithoutEncounterNestedInput
   diagnoses?: Prisma.DiagnosesUncheckedUpdateManyWithoutEncounterNestedInput
   prescriptions?: Prisma.PrescriptionUncheckedUpdateManyWithoutEncounterNestedInput
+  radiologyOrders?: Prisma.RadiologyOrderUncheckedUpdateManyWithoutEncounterNestedInput
+  admission?: Prisma.AdmissionUncheckedUpdateOneWithoutEncounterNestedInput
+  bedOccupancies?: Prisma.BedOccupancyUncheckedUpdateManyWithoutEncounterNestedInput
+}
+
+export type EncounterCreateWithoutBedOccupanciesInput = {
+  id?: string
+  type?: $Enums.EncounterType
+  status?: $Enums.EncounterStatus
+  chiefComplaint?: string | null
+  history?: string | null
+  examinationNotes?: string | null
+  assessment?: string | null
+  plan?: string | null
+  followUpDate?: Date | string | null
+  startedAt?: Date | string
+  endedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  deletedAt?: Date | string | null
+  tenant: Prisma.TenantCreateNestedOneWithoutEncountersInput
+  patient: Prisma.PatientCreateNestedOneWithoutEncountersInput
+  appointment?: Prisma.AppointmentCreateNestedOneWithoutEncounterInput
+  location: Prisma.LocationCreateNestedOneWithoutEncountersInput
+  department?: Prisma.DepartmentCreateNestedOneWithoutEncountersInput
+  clinician?: Prisma.UserCreateNestedOneWithoutEncountersAsClinicianInput
+  vitalSigns?: Prisma.VitalSignCreateNestedManyWithoutEncounterInput
+  diagnoses?: Prisma.DiagnosesCreateNestedManyWithoutEncounterInput
+  prescriptions?: Prisma.PrescriptionCreateNestedManyWithoutEncounterInput
+  labOrders?: Prisma.LabOrderCreateNestedManyWithoutEncounterInput
+  radiologyOrders?: Prisma.RadiologyOrderCreateNestedManyWithoutEncounterInput
+  admission?: Prisma.AdmissionCreateNestedOneWithoutEncounterInput
+}
+
+export type EncounterUncheckedCreateWithoutBedOccupanciesInput = {
+  id?: string
+  tenantId: string
+  patientId: string
+  appointmentId?: string | null
+  locationId: string
+  departmentId?: string | null
+  clinicianId?: string | null
+  type?: $Enums.EncounterType
+  status?: $Enums.EncounterStatus
+  chiefComplaint?: string | null
+  history?: string | null
+  examinationNotes?: string | null
+  assessment?: string | null
+  plan?: string | null
+  followUpDate?: Date | string | null
+  startedAt?: Date | string
+  endedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  deletedAt?: Date | string | null
+  vitalSigns?: Prisma.VitalSignUncheckedCreateNestedManyWithoutEncounterInput
+  diagnoses?: Prisma.DiagnosesUncheckedCreateNestedManyWithoutEncounterInput
+  prescriptions?: Prisma.PrescriptionUncheckedCreateNestedManyWithoutEncounterInput
+  labOrders?: Prisma.LabOrderUncheckedCreateNestedManyWithoutEncounterInput
+  radiologyOrders?: Prisma.RadiologyOrderUncheckedCreateNestedManyWithoutEncounterInput
+  admission?: Prisma.AdmissionUncheckedCreateNestedOneWithoutEncounterInput
+}
+
+export type EncounterCreateOrConnectWithoutBedOccupanciesInput = {
+  where: Prisma.EncounterWhereUniqueInput
+  create: Prisma.XOR<Prisma.EncounterCreateWithoutBedOccupanciesInput, Prisma.EncounterUncheckedCreateWithoutBedOccupanciesInput>
+}
+
+export type EncounterUpsertWithoutBedOccupanciesInput = {
+  update: Prisma.XOR<Prisma.EncounterUpdateWithoutBedOccupanciesInput, Prisma.EncounterUncheckedUpdateWithoutBedOccupanciesInput>
+  create: Prisma.XOR<Prisma.EncounterCreateWithoutBedOccupanciesInput, Prisma.EncounterUncheckedCreateWithoutBedOccupanciesInput>
+  where?: Prisma.EncounterWhereInput
+}
+
+export type EncounterUpdateToOneWithWhereWithoutBedOccupanciesInput = {
+  where?: Prisma.EncounterWhereInput
+  data: Prisma.XOR<Prisma.EncounterUpdateWithoutBedOccupanciesInput, Prisma.EncounterUncheckedUpdateWithoutBedOccupanciesInput>
+}
+
+export type EncounterUpdateWithoutBedOccupanciesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  type?: Prisma.EnumEncounterTypeFieldUpdateOperationsInput | $Enums.EncounterType
+  status?: Prisma.EnumEncounterStatusFieldUpdateOperationsInput | $Enums.EncounterStatus
+  chiefComplaint?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  history?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  examinationNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  assessment?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  plan?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  followUpDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  startedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  endedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  tenant?: Prisma.TenantUpdateOneRequiredWithoutEncountersNestedInput
+  patient?: Prisma.PatientUpdateOneRequiredWithoutEncountersNestedInput
+  appointment?: Prisma.AppointmentUpdateOneWithoutEncounterNestedInput
+  location?: Prisma.LocationUpdateOneRequiredWithoutEncountersNestedInput
+  department?: Prisma.DepartmentUpdateOneWithoutEncountersNestedInput
+  clinician?: Prisma.UserUpdateOneWithoutEncountersAsClinicianNestedInput
+  vitalSigns?: Prisma.VitalSignUpdateManyWithoutEncounterNestedInput
+  diagnoses?: Prisma.DiagnosesUpdateManyWithoutEncounterNestedInput
+  prescriptions?: Prisma.PrescriptionUpdateManyWithoutEncounterNestedInput
+  labOrders?: Prisma.LabOrderUpdateManyWithoutEncounterNestedInput
+  radiologyOrders?: Prisma.RadiologyOrderUpdateManyWithoutEncounterNestedInput
+  admission?: Prisma.AdmissionUpdateOneWithoutEncounterNestedInput
+}
+
+export type EncounterUncheckedUpdateWithoutBedOccupanciesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  tenantId?: Prisma.StringFieldUpdateOperationsInput | string
+  patientId?: Prisma.StringFieldUpdateOperationsInput | string
+  appointmentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  locationId?: Prisma.StringFieldUpdateOperationsInput | string
+  departmentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  clinicianId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  type?: Prisma.EnumEncounterTypeFieldUpdateOperationsInput | $Enums.EncounterType
+  status?: Prisma.EnumEncounterStatusFieldUpdateOperationsInput | $Enums.EncounterStatus
+  chiefComplaint?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  history?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  examinationNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  assessment?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  plan?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  followUpDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  startedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  endedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  vitalSigns?: Prisma.VitalSignUncheckedUpdateManyWithoutEncounterNestedInput
+  diagnoses?: Prisma.DiagnosesUncheckedUpdateManyWithoutEncounterNestedInput
+  prescriptions?: Prisma.PrescriptionUncheckedUpdateManyWithoutEncounterNestedInput
+  labOrders?: Prisma.LabOrderUncheckedUpdateManyWithoutEncounterNestedInput
   radiologyOrders?: Prisma.RadiologyOrderUncheckedUpdateManyWithoutEncounterNestedInput
   admission?: Prisma.AdmissionUncheckedUpdateOneWithoutEncounterNestedInput
 }
@@ -1952,6 +2133,7 @@ export type EncounterCreateWithoutDepartmentInput = {
   labOrders?: Prisma.LabOrderCreateNestedManyWithoutEncounterInput
   radiologyOrders?: Prisma.RadiologyOrderCreateNestedManyWithoutEncounterInput
   admission?: Prisma.AdmissionCreateNestedOneWithoutEncounterInput
+  bedOccupancies?: Prisma.BedOccupancyCreateNestedManyWithoutEncounterInput
 }
 
 export type EncounterUncheckedCreateWithoutDepartmentInput = {
@@ -1980,6 +2162,7 @@ export type EncounterUncheckedCreateWithoutDepartmentInput = {
   labOrders?: Prisma.LabOrderUncheckedCreateNestedManyWithoutEncounterInput
   radiologyOrders?: Prisma.RadiologyOrderUncheckedCreateNestedManyWithoutEncounterInput
   admission?: Prisma.AdmissionUncheckedCreateNestedOneWithoutEncounterInput
+  bedOccupancies?: Prisma.BedOccupancyUncheckedCreateNestedManyWithoutEncounterInput
 }
 
 export type EncounterCreateOrConnectWithoutDepartmentInput = {
@@ -2034,6 +2217,7 @@ export type EncounterCreateWithoutLocationInput = {
   labOrders?: Prisma.LabOrderCreateNestedManyWithoutEncounterInput
   radiologyOrders?: Prisma.RadiologyOrderCreateNestedManyWithoutEncounterInput
   admission?: Prisma.AdmissionCreateNestedOneWithoutEncounterInput
+  bedOccupancies?: Prisma.BedOccupancyCreateNestedManyWithoutEncounterInput
 }
 
 export type EncounterUncheckedCreateWithoutLocationInput = {
@@ -2062,6 +2246,7 @@ export type EncounterUncheckedCreateWithoutLocationInput = {
   labOrders?: Prisma.LabOrderUncheckedCreateNestedManyWithoutEncounterInput
   radiologyOrders?: Prisma.RadiologyOrderUncheckedCreateNestedManyWithoutEncounterInput
   admission?: Prisma.AdmissionUncheckedCreateNestedOneWithoutEncounterInput
+  bedOccupancies?: Prisma.BedOccupancyUncheckedCreateNestedManyWithoutEncounterInput
 }
 
 export type EncounterCreateOrConnectWithoutLocationInput = {
@@ -2116,6 +2301,7 @@ export type EncounterCreateWithoutPatientInput = {
   labOrders?: Prisma.LabOrderCreateNestedManyWithoutEncounterInput
   radiologyOrders?: Prisma.RadiologyOrderCreateNestedManyWithoutEncounterInput
   admission?: Prisma.AdmissionCreateNestedOneWithoutEncounterInput
+  bedOccupancies?: Prisma.BedOccupancyCreateNestedManyWithoutEncounterInput
 }
 
 export type EncounterUncheckedCreateWithoutPatientInput = {
@@ -2144,6 +2330,7 @@ export type EncounterUncheckedCreateWithoutPatientInput = {
   labOrders?: Prisma.LabOrderUncheckedCreateNestedManyWithoutEncounterInput
   radiologyOrders?: Prisma.RadiologyOrderUncheckedCreateNestedManyWithoutEncounterInput
   admission?: Prisma.AdmissionUncheckedCreateNestedOneWithoutEncounterInput
+  bedOccupancies?: Prisma.BedOccupancyUncheckedCreateNestedManyWithoutEncounterInput
 }
 
 export type EncounterCreateOrConnectWithoutPatientInput = {
@@ -2198,6 +2385,7 @@ export type EncounterCreateWithoutRadiologyOrdersInput = {
   prescriptions?: Prisma.PrescriptionCreateNestedManyWithoutEncounterInput
   labOrders?: Prisma.LabOrderCreateNestedManyWithoutEncounterInput
   admission?: Prisma.AdmissionCreateNestedOneWithoutEncounterInput
+  bedOccupancies?: Prisma.BedOccupancyCreateNestedManyWithoutEncounterInput
 }
 
 export type EncounterUncheckedCreateWithoutRadiologyOrdersInput = {
@@ -2226,6 +2414,7 @@ export type EncounterUncheckedCreateWithoutRadiologyOrdersInput = {
   prescriptions?: Prisma.PrescriptionUncheckedCreateNestedManyWithoutEncounterInput
   labOrders?: Prisma.LabOrderUncheckedCreateNestedManyWithoutEncounterInput
   admission?: Prisma.AdmissionUncheckedCreateNestedOneWithoutEncounterInput
+  bedOccupancies?: Prisma.BedOccupancyUncheckedCreateNestedManyWithoutEncounterInput
 }
 
 export type EncounterCreateOrConnectWithoutRadiologyOrdersInput = {
@@ -2270,6 +2459,7 @@ export type EncounterUpdateWithoutRadiologyOrdersInput = {
   prescriptions?: Prisma.PrescriptionUpdateManyWithoutEncounterNestedInput
   labOrders?: Prisma.LabOrderUpdateManyWithoutEncounterNestedInput
   admission?: Prisma.AdmissionUpdateOneWithoutEncounterNestedInput
+  bedOccupancies?: Prisma.BedOccupancyUpdateManyWithoutEncounterNestedInput
 }
 
 export type EncounterUncheckedUpdateWithoutRadiologyOrdersInput = {
@@ -2298,6 +2488,7 @@ export type EncounterUncheckedUpdateWithoutRadiologyOrdersInput = {
   prescriptions?: Prisma.PrescriptionUncheckedUpdateManyWithoutEncounterNestedInput
   labOrders?: Prisma.LabOrderUncheckedUpdateManyWithoutEncounterNestedInput
   admission?: Prisma.AdmissionUncheckedUpdateOneWithoutEncounterNestedInput
+  bedOccupancies?: Prisma.BedOccupancyUncheckedUpdateManyWithoutEncounterNestedInput
 }
 
 export type EncounterCreateWithoutTenantInput = {
@@ -2326,6 +2517,7 @@ export type EncounterCreateWithoutTenantInput = {
   labOrders?: Prisma.LabOrderCreateNestedManyWithoutEncounterInput
   radiologyOrders?: Prisma.RadiologyOrderCreateNestedManyWithoutEncounterInput
   admission?: Prisma.AdmissionCreateNestedOneWithoutEncounterInput
+  bedOccupancies?: Prisma.BedOccupancyCreateNestedManyWithoutEncounterInput
 }
 
 export type EncounterUncheckedCreateWithoutTenantInput = {
@@ -2354,6 +2546,7 @@ export type EncounterUncheckedCreateWithoutTenantInput = {
   labOrders?: Prisma.LabOrderUncheckedCreateNestedManyWithoutEncounterInput
   radiologyOrders?: Prisma.RadiologyOrderUncheckedCreateNestedManyWithoutEncounterInput
   admission?: Prisma.AdmissionUncheckedCreateNestedOneWithoutEncounterInput
+  bedOccupancies?: Prisma.BedOccupancyUncheckedCreateNestedManyWithoutEncounterInput
 }
 
 export type EncounterCreateOrConnectWithoutTenantInput = {
@@ -2430,6 +2623,7 @@ export type EncounterUpdateWithoutClinicianInput = {
   labOrders?: Prisma.LabOrderUpdateManyWithoutEncounterNestedInput
   radiologyOrders?: Prisma.RadiologyOrderUpdateManyWithoutEncounterNestedInput
   admission?: Prisma.AdmissionUpdateOneWithoutEncounterNestedInput
+  bedOccupancies?: Prisma.BedOccupancyUpdateManyWithoutEncounterNestedInput
 }
 
 export type EncounterUncheckedUpdateWithoutClinicianInput = {
@@ -2458,6 +2652,7 @@ export type EncounterUncheckedUpdateWithoutClinicianInput = {
   labOrders?: Prisma.LabOrderUncheckedUpdateManyWithoutEncounterNestedInput
   radiologyOrders?: Prisma.RadiologyOrderUncheckedUpdateManyWithoutEncounterNestedInput
   admission?: Prisma.AdmissionUncheckedUpdateOneWithoutEncounterNestedInput
+  bedOccupancies?: Prisma.BedOccupancyUncheckedUpdateManyWithoutEncounterNestedInput
 }
 
 export type EncounterUncheckedUpdateManyWithoutClinicianInput = {
@@ -2530,6 +2725,7 @@ export type EncounterUpdateWithoutDepartmentInput = {
   labOrders?: Prisma.LabOrderUpdateManyWithoutEncounterNestedInput
   radiologyOrders?: Prisma.RadiologyOrderUpdateManyWithoutEncounterNestedInput
   admission?: Prisma.AdmissionUpdateOneWithoutEncounterNestedInput
+  bedOccupancies?: Prisma.BedOccupancyUpdateManyWithoutEncounterNestedInput
 }
 
 export type EncounterUncheckedUpdateWithoutDepartmentInput = {
@@ -2558,6 +2754,7 @@ export type EncounterUncheckedUpdateWithoutDepartmentInput = {
   labOrders?: Prisma.LabOrderUncheckedUpdateManyWithoutEncounterNestedInput
   radiologyOrders?: Prisma.RadiologyOrderUncheckedUpdateManyWithoutEncounterNestedInput
   admission?: Prisma.AdmissionUncheckedUpdateOneWithoutEncounterNestedInput
+  bedOccupancies?: Prisma.BedOccupancyUncheckedUpdateManyWithoutEncounterNestedInput
 }
 
 export type EncounterUncheckedUpdateManyWithoutDepartmentInput = {
@@ -2630,6 +2827,7 @@ export type EncounterUpdateWithoutLocationInput = {
   labOrders?: Prisma.LabOrderUpdateManyWithoutEncounterNestedInput
   radiologyOrders?: Prisma.RadiologyOrderUpdateManyWithoutEncounterNestedInput
   admission?: Prisma.AdmissionUpdateOneWithoutEncounterNestedInput
+  bedOccupancies?: Prisma.BedOccupancyUpdateManyWithoutEncounterNestedInput
 }
 
 export type EncounterUncheckedUpdateWithoutLocationInput = {
@@ -2658,6 +2856,7 @@ export type EncounterUncheckedUpdateWithoutLocationInput = {
   labOrders?: Prisma.LabOrderUncheckedUpdateManyWithoutEncounterNestedInput
   radiologyOrders?: Prisma.RadiologyOrderUncheckedUpdateManyWithoutEncounterNestedInput
   admission?: Prisma.AdmissionUncheckedUpdateOneWithoutEncounterNestedInput
+  bedOccupancies?: Prisma.BedOccupancyUncheckedUpdateManyWithoutEncounterNestedInput
 }
 
 export type EncounterUncheckedUpdateManyWithoutLocationInput = {
@@ -2730,6 +2929,7 @@ export type EncounterUpdateWithoutPatientInput = {
   labOrders?: Prisma.LabOrderUpdateManyWithoutEncounterNestedInput
   radiologyOrders?: Prisma.RadiologyOrderUpdateManyWithoutEncounterNestedInput
   admission?: Prisma.AdmissionUpdateOneWithoutEncounterNestedInput
+  bedOccupancies?: Prisma.BedOccupancyUpdateManyWithoutEncounterNestedInput
 }
 
 export type EncounterUncheckedUpdateWithoutPatientInput = {
@@ -2758,6 +2958,7 @@ export type EncounterUncheckedUpdateWithoutPatientInput = {
   labOrders?: Prisma.LabOrderUncheckedUpdateManyWithoutEncounterNestedInput
   radiologyOrders?: Prisma.RadiologyOrderUncheckedUpdateManyWithoutEncounterNestedInput
   admission?: Prisma.AdmissionUncheckedUpdateOneWithoutEncounterNestedInput
+  bedOccupancies?: Prisma.BedOccupancyUncheckedUpdateManyWithoutEncounterNestedInput
 }
 
 export type EncounterUncheckedUpdateManyWithoutPatientInput = {
@@ -2830,6 +3031,7 @@ export type EncounterUpdateWithoutTenantInput = {
   labOrders?: Prisma.LabOrderUpdateManyWithoutEncounterNestedInput
   radiologyOrders?: Prisma.RadiologyOrderUpdateManyWithoutEncounterNestedInput
   admission?: Prisma.AdmissionUpdateOneWithoutEncounterNestedInput
+  bedOccupancies?: Prisma.BedOccupancyUpdateManyWithoutEncounterNestedInput
 }
 
 export type EncounterUncheckedUpdateWithoutTenantInput = {
@@ -2858,6 +3060,7 @@ export type EncounterUncheckedUpdateWithoutTenantInput = {
   labOrders?: Prisma.LabOrderUncheckedUpdateManyWithoutEncounterNestedInput
   radiologyOrders?: Prisma.RadiologyOrderUncheckedUpdateManyWithoutEncounterNestedInput
   admission?: Prisma.AdmissionUncheckedUpdateOneWithoutEncounterNestedInput
+  bedOccupancies?: Prisma.BedOccupancyUncheckedUpdateManyWithoutEncounterNestedInput
 }
 
 export type EncounterUncheckedUpdateManyWithoutTenantInput = {
@@ -2893,6 +3096,7 @@ export type EncounterCountOutputType = {
   prescriptions: number
   labOrders: number
   radiologyOrders: number
+  bedOccupancies: number
 }
 
 export type EncounterCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -2901,6 +3105,7 @@ export type EncounterCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensi
   prescriptions?: boolean | EncounterCountOutputTypeCountPrescriptionsArgs
   labOrders?: boolean | EncounterCountOutputTypeCountLabOrdersArgs
   radiologyOrders?: boolean | EncounterCountOutputTypeCountRadiologyOrdersArgs
+  bedOccupancies?: boolean | EncounterCountOutputTypeCountBedOccupanciesArgs
 }
 
 /**
@@ -2948,6 +3153,13 @@ export type EncounterCountOutputTypeCountRadiologyOrdersArgs<ExtArgs extends run
   where?: Prisma.RadiologyOrderWhereInput
 }
 
+/**
+ * EncounterCountOutputType without action
+ */
+export type EncounterCountOutputTypeCountBedOccupanciesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.BedOccupancyWhereInput
+}
+
 
 export type EncounterSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -2982,6 +3194,7 @@ export type EncounterSelect<ExtArgs extends runtime.Types.Extensions.InternalArg
   labOrders?: boolean | Prisma.Encounter$labOrdersArgs<ExtArgs>
   radiologyOrders?: boolean | Prisma.Encounter$radiologyOrdersArgs<ExtArgs>
   admission?: boolean | Prisma.Encounter$admissionArgs<ExtArgs>
+  bedOccupancies?: boolean | Prisma.Encounter$bedOccupanciesArgs<ExtArgs>
   _count?: boolean | Prisma.EncounterCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["encounter"]>
 
@@ -3024,6 +3237,7 @@ export type EncounterInclude<ExtArgs extends runtime.Types.Extensions.InternalAr
   labOrders?: boolean | Prisma.Encounter$labOrdersArgs<ExtArgs>
   radiologyOrders?: boolean | Prisma.Encounter$radiologyOrdersArgs<ExtArgs>
   admission?: boolean | Prisma.Encounter$admissionArgs<ExtArgs>
+  bedOccupancies?: boolean | Prisma.Encounter$bedOccupanciesArgs<ExtArgs>
   _count?: boolean | Prisma.EncounterCountOutputTypeDefaultArgs<ExtArgs>
 }
 
@@ -3042,6 +3256,7 @@ export type $EncounterPayload<ExtArgs extends runtime.Types.Extensions.InternalA
     labOrders: Prisma.$LabOrderPayload<ExtArgs>[]
     radiologyOrders: Prisma.$RadiologyOrderPayload<ExtArgs>[]
     admission: Prisma.$AdmissionPayload<ExtArgs> | null
+    bedOccupancies: Prisma.$BedOccupancyPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -3416,6 +3631,7 @@ export interface Prisma__EncounterClient<T, Null = never, ExtArgs extends runtim
   labOrders<T extends Prisma.Encounter$labOrdersArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Encounter$labOrdersArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$LabOrderPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   radiologyOrders<T extends Prisma.Encounter$radiologyOrdersArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Encounter$radiologyOrdersArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$RadiologyOrderPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   admission<T extends Prisma.Encounter$admissionArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Encounter$admissionArgs<ExtArgs>>): Prisma.Prisma__AdmissionClient<runtime.Types.Result.GetResult<Prisma.$AdmissionPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  bedOccupancies<T extends Prisma.Encounter$bedOccupanciesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Encounter$bedOccupanciesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$BedOccupancyPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -4006,6 +4222,30 @@ export type Encounter$admissionArgs<ExtArgs extends runtime.Types.Extensions.Int
    */
   include?: Prisma.AdmissionInclude<ExtArgs> | null
   where?: Prisma.AdmissionWhereInput
+}
+
+/**
+ * Encounter.bedOccupancies
+ */
+export type Encounter$bedOccupanciesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the BedOccupancy
+   */
+  select?: Prisma.BedOccupancySelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the BedOccupancy
+   */
+  omit?: Prisma.BedOccupancyOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.BedOccupancyInclude<ExtArgs> | null
+  where?: Prisma.BedOccupancyWhereInput
+  orderBy?: Prisma.BedOccupancyOrderByWithRelationInput | Prisma.BedOccupancyOrderByWithRelationInput[]
+  cursor?: Prisma.BedOccupancyWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.BedOccupancyScalarFieldEnum | Prisma.BedOccupancyScalarFieldEnum[]
 }
 
 /**
