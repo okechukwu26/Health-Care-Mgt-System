@@ -283,6 +283,10 @@ export type UserWhereInput = {
   stockMovementsCreated?: Prisma.StockMovementListRelationFilter
   createdInvoices?: Prisma.InvoiceListRelationFilter
   createdPayments?: Prisma.PaymentListRelationFilter
+  staffCalendars?: Prisma.CalendarListRelationFilter
+  assignedShifts?: Prisma.ShiftListRelationFilter
+  assignedShiftsCreated?: Prisma.ShiftListRelationFilter
+  swappedFromShifts?: Prisma.ShiftListRelationFilter
   auditLogs?: Prisma.AuditLogListRelationFilter
   notifications?: Prisma.NotificationListRelationFilter
   uploadedFiles?: Prisma.FileAttachmentListRelationFilter
@@ -325,6 +329,10 @@ export type UserOrderByWithRelationInput = {
   stockMovementsCreated?: Prisma.StockMovementOrderByRelationAggregateInput
   createdInvoices?: Prisma.InvoiceOrderByRelationAggregateInput
   createdPayments?: Prisma.PaymentOrderByRelationAggregateInput
+  staffCalendars?: Prisma.CalendarOrderByRelationAggregateInput
+  assignedShifts?: Prisma.ShiftOrderByRelationAggregateInput
+  assignedShiftsCreated?: Prisma.ShiftOrderByRelationAggregateInput
+  swappedFromShifts?: Prisma.ShiftOrderByRelationAggregateInput
   auditLogs?: Prisma.AuditLogOrderByRelationAggregateInput
   notifications?: Prisma.NotificationOrderByRelationAggregateInput
   uploadedFiles?: Prisma.FileAttachmentOrderByRelationAggregateInput
@@ -371,6 +379,10 @@ export type UserWhereUniqueInput = Prisma.AtLeast<{
   stockMovementsCreated?: Prisma.StockMovementListRelationFilter
   createdInvoices?: Prisma.InvoiceListRelationFilter
   createdPayments?: Prisma.PaymentListRelationFilter
+  staffCalendars?: Prisma.CalendarListRelationFilter
+  assignedShifts?: Prisma.ShiftListRelationFilter
+  assignedShiftsCreated?: Prisma.ShiftListRelationFilter
+  swappedFromShifts?: Prisma.ShiftListRelationFilter
   auditLogs?: Prisma.AuditLogListRelationFilter
   notifications?: Prisma.NotificationListRelationFilter
   uploadedFiles?: Prisma.FileAttachmentListRelationFilter
@@ -454,6 +466,10 @@ export type UserCreateInput = {
   stockMovementsCreated?: Prisma.StockMovementCreateNestedManyWithoutCreatedByInput
   createdInvoices?: Prisma.InvoiceCreateNestedManyWithoutCreatedByInput
   createdPayments?: Prisma.PaymentCreateNestedManyWithoutCreatedByInput
+  staffCalendars?: Prisma.CalendarCreateNestedManyWithoutUserInput
+  assignedShifts?: Prisma.ShiftCreateNestedManyWithoutUserInput
+  assignedShiftsCreated?: Prisma.ShiftCreateNestedManyWithoutAssignedByInput
+  swappedFromShifts?: Prisma.ShiftCreateNestedManyWithoutSwappedFromInput
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorUserInput
   notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
   uploadedFiles?: Prisma.FileAttachmentCreateNestedManyWithoutUploadedByInput
@@ -495,6 +511,10 @@ export type UserUncheckedCreateInput = {
   stockMovementsCreated?: Prisma.StockMovementUncheckedCreateNestedManyWithoutCreatedByInput
   createdInvoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutCreatedByInput
   createdPayments?: Prisma.PaymentUncheckedCreateNestedManyWithoutCreatedByInput
+  staffCalendars?: Prisma.CalendarUncheckedCreateNestedManyWithoutUserInput
+  assignedShifts?: Prisma.ShiftUncheckedCreateNestedManyWithoutUserInput
+  assignedShiftsCreated?: Prisma.ShiftUncheckedCreateNestedManyWithoutAssignedByInput
+  swappedFromShifts?: Prisma.ShiftUncheckedCreateNestedManyWithoutSwappedFromInput
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorUserInput
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
   uploadedFiles?: Prisma.FileAttachmentUncheckedCreateNestedManyWithoutUploadedByInput
@@ -536,6 +556,10 @@ export type UserUpdateInput = {
   stockMovementsCreated?: Prisma.StockMovementUpdateManyWithoutCreatedByNestedInput
   createdInvoices?: Prisma.InvoiceUpdateManyWithoutCreatedByNestedInput
   createdPayments?: Prisma.PaymentUpdateManyWithoutCreatedByNestedInput
+  staffCalendars?: Prisma.CalendarUpdateManyWithoutUserNestedInput
+  assignedShifts?: Prisma.ShiftUpdateManyWithoutUserNestedInput
+  assignedShiftsCreated?: Prisma.ShiftUpdateManyWithoutAssignedByNestedInput
+  swappedFromShifts?: Prisma.ShiftUpdateManyWithoutSwappedFromNestedInput
   auditLogs?: Prisma.AuditLogUpdateManyWithoutActorUserNestedInput
   notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
   uploadedFiles?: Prisma.FileAttachmentUpdateManyWithoutUploadedByNestedInput
@@ -577,6 +601,10 @@ export type UserUncheckedUpdateInput = {
   stockMovementsCreated?: Prisma.StockMovementUncheckedUpdateManyWithoutCreatedByNestedInput
   createdInvoices?: Prisma.InvoiceUncheckedUpdateManyWithoutCreatedByNestedInput
   createdPayments?: Prisma.PaymentUncheckedUpdateManyWithoutCreatedByNestedInput
+  staffCalendars?: Prisma.CalendarUncheckedUpdateManyWithoutUserNestedInput
+  assignedShifts?: Prisma.ShiftUncheckedUpdateManyWithoutUserNestedInput
+  assignedShiftsCreated?: Prisma.ShiftUncheckedUpdateManyWithoutAssignedByNestedInput
+  swappedFromShifts?: Prisma.ShiftUncheckedUpdateManyWithoutSwappedFromNestedInput
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorUserNestedInput
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
   uploadedFiles?: Prisma.FileAttachmentUncheckedUpdateManyWithoutUploadedByNestedInput
@@ -1041,6 +1069,68 @@ export type UserUncheckedUpdateManyWithoutPrimaryLocationNestedInput = {
   deleteMany?: Prisma.UserScalarWhereInput | Prisma.UserScalarWhereInput[]
 }
 
+export type UserCreateNestedOneWithoutStaffCalendarsInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutStaffCalendarsInput, Prisma.UserUncheckedCreateWithoutStaffCalendarsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutStaffCalendarsInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneWithoutStaffCalendarsNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutStaffCalendarsInput, Prisma.UserUncheckedCreateWithoutStaffCalendarsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutStaffCalendarsInput
+  upsert?: Prisma.UserUpsertWithoutStaffCalendarsInput
+  disconnect?: Prisma.UserWhereInput | boolean
+  delete?: Prisma.UserWhereInput | boolean
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutStaffCalendarsInput, Prisma.UserUpdateWithoutStaffCalendarsInput>, Prisma.UserUncheckedUpdateWithoutStaffCalendarsInput>
+}
+
+export type UserCreateNestedOneWithoutAssignedShiftsInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutAssignedShiftsInput, Prisma.UserUncheckedCreateWithoutAssignedShiftsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutAssignedShiftsInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserCreateNestedOneWithoutAssignedShiftsCreatedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutAssignedShiftsCreatedInput, Prisma.UserUncheckedCreateWithoutAssignedShiftsCreatedInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutAssignedShiftsCreatedInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserCreateNestedOneWithoutSwappedFromShiftsInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutSwappedFromShiftsInput, Prisma.UserUncheckedCreateWithoutSwappedFromShiftsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutSwappedFromShiftsInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutAssignedShiftsNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutAssignedShiftsInput, Prisma.UserUncheckedCreateWithoutAssignedShiftsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutAssignedShiftsInput
+  upsert?: Prisma.UserUpsertWithoutAssignedShiftsInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutAssignedShiftsInput, Prisma.UserUpdateWithoutAssignedShiftsInput>, Prisma.UserUncheckedUpdateWithoutAssignedShiftsInput>
+}
+
+export type UserUpdateOneWithoutAssignedShiftsCreatedNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutAssignedShiftsCreatedInput, Prisma.UserUncheckedCreateWithoutAssignedShiftsCreatedInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutAssignedShiftsCreatedInput
+  upsert?: Prisma.UserUpsertWithoutAssignedShiftsCreatedInput
+  disconnect?: Prisma.UserWhereInput | boolean
+  delete?: Prisma.UserWhereInput | boolean
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutAssignedShiftsCreatedInput, Prisma.UserUpdateWithoutAssignedShiftsCreatedInput>, Prisma.UserUncheckedUpdateWithoutAssignedShiftsCreatedInput>
+}
+
+export type UserUpdateOneWithoutSwappedFromShiftsNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutSwappedFromShiftsInput, Prisma.UserUncheckedCreateWithoutSwappedFromShiftsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutSwappedFromShiftsInput
+  upsert?: Prisma.UserUpsertWithoutSwappedFromShiftsInput
+  disconnect?: Prisma.UserWhereInput | boolean
+  delete?: Prisma.UserWhereInput | boolean
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutSwappedFromShiftsInput, Prisma.UserUpdateWithoutSwappedFromShiftsInput>, Prisma.UserUncheckedUpdateWithoutSwappedFromShiftsInput>
+}
+
 export type UserCreateNestedOneWithoutDispenseRecordsHandledInput = {
   create?: Prisma.XOR<Prisma.UserCreateWithoutDispenseRecordsHandledInput, Prisma.UserUncheckedCreateWithoutDispenseRecordsHandledInput>
   connectOrCreate?: Prisma.UserCreateOrConnectWithoutDispenseRecordsHandledInput
@@ -1156,6 +1246,10 @@ export type UserCreateWithoutMembershipsInput = {
   stockMovementsCreated?: Prisma.StockMovementCreateNestedManyWithoutCreatedByInput
   createdInvoices?: Prisma.InvoiceCreateNestedManyWithoutCreatedByInput
   createdPayments?: Prisma.PaymentCreateNestedManyWithoutCreatedByInput
+  staffCalendars?: Prisma.CalendarCreateNestedManyWithoutUserInput
+  assignedShifts?: Prisma.ShiftCreateNestedManyWithoutUserInput
+  assignedShiftsCreated?: Prisma.ShiftCreateNestedManyWithoutAssignedByInput
+  swappedFromShifts?: Prisma.ShiftCreateNestedManyWithoutSwappedFromInput
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorUserInput
   notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
   uploadedFiles?: Prisma.FileAttachmentCreateNestedManyWithoutUploadedByInput
@@ -1196,6 +1290,10 @@ export type UserUncheckedCreateWithoutMembershipsInput = {
   stockMovementsCreated?: Prisma.StockMovementUncheckedCreateNestedManyWithoutCreatedByInput
   createdInvoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutCreatedByInput
   createdPayments?: Prisma.PaymentUncheckedCreateNestedManyWithoutCreatedByInput
+  staffCalendars?: Prisma.CalendarUncheckedCreateNestedManyWithoutUserInput
+  assignedShifts?: Prisma.ShiftUncheckedCreateNestedManyWithoutUserInput
+  assignedShiftsCreated?: Prisma.ShiftUncheckedCreateNestedManyWithoutAssignedByInput
+  swappedFromShifts?: Prisma.ShiftUncheckedCreateNestedManyWithoutSwappedFromInput
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorUserInput
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
   uploadedFiles?: Prisma.FileAttachmentUncheckedCreateNestedManyWithoutUploadedByInput
@@ -1241,6 +1339,10 @@ export type UserCreateWithoutDeactivatedMemberInput = {
   stockMovementsCreated?: Prisma.StockMovementCreateNestedManyWithoutCreatedByInput
   createdInvoices?: Prisma.InvoiceCreateNestedManyWithoutCreatedByInput
   createdPayments?: Prisma.PaymentCreateNestedManyWithoutCreatedByInput
+  staffCalendars?: Prisma.CalendarCreateNestedManyWithoutUserInput
+  assignedShifts?: Prisma.ShiftCreateNestedManyWithoutUserInput
+  assignedShiftsCreated?: Prisma.ShiftCreateNestedManyWithoutAssignedByInput
+  swappedFromShifts?: Prisma.ShiftCreateNestedManyWithoutSwappedFromInput
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorUserInput
   notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
   uploadedFiles?: Prisma.FileAttachmentCreateNestedManyWithoutUploadedByInput
@@ -1281,6 +1383,10 @@ export type UserUncheckedCreateWithoutDeactivatedMemberInput = {
   stockMovementsCreated?: Prisma.StockMovementUncheckedCreateNestedManyWithoutCreatedByInput
   createdInvoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutCreatedByInput
   createdPayments?: Prisma.PaymentUncheckedCreateNestedManyWithoutCreatedByInput
+  staffCalendars?: Prisma.CalendarUncheckedCreateNestedManyWithoutUserInput
+  assignedShifts?: Prisma.ShiftUncheckedCreateNestedManyWithoutUserInput
+  assignedShiftsCreated?: Prisma.ShiftUncheckedCreateNestedManyWithoutAssignedByInput
+  swappedFromShifts?: Prisma.ShiftUncheckedCreateNestedManyWithoutSwappedFromInput
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorUserInput
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
   uploadedFiles?: Prisma.FileAttachmentUncheckedCreateNestedManyWithoutUploadedByInput
@@ -1337,6 +1443,10 @@ export type UserUpdateWithoutMembershipsInput = {
   stockMovementsCreated?: Prisma.StockMovementUpdateManyWithoutCreatedByNestedInput
   createdInvoices?: Prisma.InvoiceUpdateManyWithoutCreatedByNestedInput
   createdPayments?: Prisma.PaymentUpdateManyWithoutCreatedByNestedInput
+  staffCalendars?: Prisma.CalendarUpdateManyWithoutUserNestedInput
+  assignedShifts?: Prisma.ShiftUpdateManyWithoutUserNestedInput
+  assignedShiftsCreated?: Prisma.ShiftUpdateManyWithoutAssignedByNestedInput
+  swappedFromShifts?: Prisma.ShiftUpdateManyWithoutSwappedFromNestedInput
   auditLogs?: Prisma.AuditLogUpdateManyWithoutActorUserNestedInput
   notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
   uploadedFiles?: Prisma.FileAttachmentUpdateManyWithoutUploadedByNestedInput
@@ -1377,6 +1487,10 @@ export type UserUncheckedUpdateWithoutMembershipsInput = {
   stockMovementsCreated?: Prisma.StockMovementUncheckedUpdateManyWithoutCreatedByNestedInput
   createdInvoices?: Prisma.InvoiceUncheckedUpdateManyWithoutCreatedByNestedInput
   createdPayments?: Prisma.PaymentUncheckedUpdateManyWithoutCreatedByNestedInput
+  staffCalendars?: Prisma.CalendarUncheckedUpdateManyWithoutUserNestedInput
+  assignedShifts?: Prisma.ShiftUncheckedUpdateManyWithoutUserNestedInput
+  assignedShiftsCreated?: Prisma.ShiftUncheckedUpdateManyWithoutAssignedByNestedInput
+  swappedFromShifts?: Prisma.ShiftUncheckedUpdateManyWithoutSwappedFromNestedInput
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorUserNestedInput
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
   uploadedFiles?: Prisma.FileAttachmentUncheckedUpdateManyWithoutUploadedByNestedInput
@@ -1428,6 +1542,10 @@ export type UserUpdateWithoutDeactivatedMemberInput = {
   stockMovementsCreated?: Prisma.StockMovementUpdateManyWithoutCreatedByNestedInput
   createdInvoices?: Prisma.InvoiceUpdateManyWithoutCreatedByNestedInput
   createdPayments?: Prisma.PaymentUpdateManyWithoutCreatedByNestedInput
+  staffCalendars?: Prisma.CalendarUpdateManyWithoutUserNestedInput
+  assignedShifts?: Prisma.ShiftUpdateManyWithoutUserNestedInput
+  assignedShiftsCreated?: Prisma.ShiftUpdateManyWithoutAssignedByNestedInput
+  swappedFromShifts?: Prisma.ShiftUpdateManyWithoutSwappedFromNestedInput
   auditLogs?: Prisma.AuditLogUpdateManyWithoutActorUserNestedInput
   notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
   uploadedFiles?: Prisma.FileAttachmentUpdateManyWithoutUploadedByNestedInput
@@ -1468,6 +1586,10 @@ export type UserUncheckedUpdateWithoutDeactivatedMemberInput = {
   stockMovementsCreated?: Prisma.StockMovementUncheckedUpdateManyWithoutCreatedByNestedInput
   createdInvoices?: Prisma.InvoiceUncheckedUpdateManyWithoutCreatedByNestedInput
   createdPayments?: Prisma.PaymentUncheckedUpdateManyWithoutCreatedByNestedInput
+  staffCalendars?: Prisma.CalendarUncheckedUpdateManyWithoutUserNestedInput
+  assignedShifts?: Prisma.ShiftUncheckedUpdateManyWithoutUserNestedInput
+  assignedShiftsCreated?: Prisma.ShiftUncheckedUpdateManyWithoutAssignedByNestedInput
+  swappedFromShifts?: Prisma.ShiftUncheckedUpdateManyWithoutSwappedFromNestedInput
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorUserNestedInput
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
   uploadedFiles?: Prisma.FileAttachmentUncheckedUpdateManyWithoutUploadedByNestedInput
@@ -1508,6 +1630,10 @@ export type UserCreateWithoutInvitesSentInput = {
   stockMovementsCreated?: Prisma.StockMovementCreateNestedManyWithoutCreatedByInput
   createdInvoices?: Prisma.InvoiceCreateNestedManyWithoutCreatedByInput
   createdPayments?: Prisma.PaymentCreateNestedManyWithoutCreatedByInput
+  staffCalendars?: Prisma.CalendarCreateNestedManyWithoutUserInput
+  assignedShifts?: Prisma.ShiftCreateNestedManyWithoutUserInput
+  assignedShiftsCreated?: Prisma.ShiftCreateNestedManyWithoutAssignedByInput
+  swappedFromShifts?: Prisma.ShiftCreateNestedManyWithoutSwappedFromInput
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorUserInput
   notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
   uploadedFiles?: Prisma.FileAttachmentCreateNestedManyWithoutUploadedByInput
@@ -1548,6 +1674,10 @@ export type UserUncheckedCreateWithoutInvitesSentInput = {
   stockMovementsCreated?: Prisma.StockMovementUncheckedCreateNestedManyWithoutCreatedByInput
   createdInvoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutCreatedByInput
   createdPayments?: Prisma.PaymentUncheckedCreateNestedManyWithoutCreatedByInput
+  staffCalendars?: Prisma.CalendarUncheckedCreateNestedManyWithoutUserInput
+  assignedShifts?: Prisma.ShiftUncheckedCreateNestedManyWithoutUserInput
+  assignedShiftsCreated?: Prisma.ShiftUncheckedCreateNestedManyWithoutAssignedByInput
+  swappedFromShifts?: Prisma.ShiftUncheckedCreateNestedManyWithoutSwappedFromInput
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorUserInput
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
   uploadedFiles?: Prisma.FileAttachmentUncheckedCreateNestedManyWithoutUploadedByInput
@@ -1593,6 +1723,10 @@ export type UserCreateWithoutInvitesAcceptedInput = {
   stockMovementsCreated?: Prisma.StockMovementCreateNestedManyWithoutCreatedByInput
   createdInvoices?: Prisma.InvoiceCreateNestedManyWithoutCreatedByInput
   createdPayments?: Prisma.PaymentCreateNestedManyWithoutCreatedByInput
+  staffCalendars?: Prisma.CalendarCreateNestedManyWithoutUserInput
+  assignedShifts?: Prisma.ShiftCreateNestedManyWithoutUserInput
+  assignedShiftsCreated?: Prisma.ShiftCreateNestedManyWithoutAssignedByInput
+  swappedFromShifts?: Prisma.ShiftCreateNestedManyWithoutSwappedFromInput
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorUserInput
   notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
   uploadedFiles?: Prisma.FileAttachmentCreateNestedManyWithoutUploadedByInput
@@ -1633,6 +1767,10 @@ export type UserUncheckedCreateWithoutInvitesAcceptedInput = {
   stockMovementsCreated?: Prisma.StockMovementUncheckedCreateNestedManyWithoutCreatedByInput
   createdInvoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutCreatedByInput
   createdPayments?: Prisma.PaymentUncheckedCreateNestedManyWithoutCreatedByInput
+  staffCalendars?: Prisma.CalendarUncheckedCreateNestedManyWithoutUserInput
+  assignedShifts?: Prisma.ShiftUncheckedCreateNestedManyWithoutUserInput
+  assignedShiftsCreated?: Prisma.ShiftUncheckedCreateNestedManyWithoutAssignedByInput
+  swappedFromShifts?: Prisma.ShiftUncheckedCreateNestedManyWithoutSwappedFromInput
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorUserInput
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
   uploadedFiles?: Prisma.FileAttachmentUncheckedCreateNestedManyWithoutUploadedByInput
@@ -1678,6 +1816,10 @@ export type UserCreateWithoutInviteRevokedInput = {
   stockMovementsCreated?: Prisma.StockMovementCreateNestedManyWithoutCreatedByInput
   createdInvoices?: Prisma.InvoiceCreateNestedManyWithoutCreatedByInput
   createdPayments?: Prisma.PaymentCreateNestedManyWithoutCreatedByInput
+  staffCalendars?: Prisma.CalendarCreateNestedManyWithoutUserInput
+  assignedShifts?: Prisma.ShiftCreateNestedManyWithoutUserInput
+  assignedShiftsCreated?: Prisma.ShiftCreateNestedManyWithoutAssignedByInput
+  swappedFromShifts?: Prisma.ShiftCreateNestedManyWithoutSwappedFromInput
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorUserInput
   notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
   uploadedFiles?: Prisma.FileAttachmentCreateNestedManyWithoutUploadedByInput
@@ -1718,6 +1860,10 @@ export type UserUncheckedCreateWithoutInviteRevokedInput = {
   stockMovementsCreated?: Prisma.StockMovementUncheckedCreateNestedManyWithoutCreatedByInput
   createdInvoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutCreatedByInput
   createdPayments?: Prisma.PaymentUncheckedCreateNestedManyWithoutCreatedByInput
+  staffCalendars?: Prisma.CalendarUncheckedCreateNestedManyWithoutUserInput
+  assignedShifts?: Prisma.ShiftUncheckedCreateNestedManyWithoutUserInput
+  assignedShiftsCreated?: Prisma.ShiftUncheckedCreateNestedManyWithoutAssignedByInput
+  swappedFromShifts?: Prisma.ShiftUncheckedCreateNestedManyWithoutSwappedFromInput
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorUserInput
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
   uploadedFiles?: Prisma.FileAttachmentUncheckedCreateNestedManyWithoutUploadedByInput
@@ -1774,6 +1920,10 @@ export type UserUpdateWithoutInvitesSentInput = {
   stockMovementsCreated?: Prisma.StockMovementUpdateManyWithoutCreatedByNestedInput
   createdInvoices?: Prisma.InvoiceUpdateManyWithoutCreatedByNestedInput
   createdPayments?: Prisma.PaymentUpdateManyWithoutCreatedByNestedInput
+  staffCalendars?: Prisma.CalendarUpdateManyWithoutUserNestedInput
+  assignedShifts?: Prisma.ShiftUpdateManyWithoutUserNestedInput
+  assignedShiftsCreated?: Prisma.ShiftUpdateManyWithoutAssignedByNestedInput
+  swappedFromShifts?: Prisma.ShiftUpdateManyWithoutSwappedFromNestedInput
   auditLogs?: Prisma.AuditLogUpdateManyWithoutActorUserNestedInput
   notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
   uploadedFiles?: Prisma.FileAttachmentUpdateManyWithoutUploadedByNestedInput
@@ -1814,6 +1964,10 @@ export type UserUncheckedUpdateWithoutInvitesSentInput = {
   stockMovementsCreated?: Prisma.StockMovementUncheckedUpdateManyWithoutCreatedByNestedInput
   createdInvoices?: Prisma.InvoiceUncheckedUpdateManyWithoutCreatedByNestedInput
   createdPayments?: Prisma.PaymentUncheckedUpdateManyWithoutCreatedByNestedInput
+  staffCalendars?: Prisma.CalendarUncheckedUpdateManyWithoutUserNestedInput
+  assignedShifts?: Prisma.ShiftUncheckedUpdateManyWithoutUserNestedInput
+  assignedShiftsCreated?: Prisma.ShiftUncheckedUpdateManyWithoutAssignedByNestedInput
+  swappedFromShifts?: Prisma.ShiftUncheckedUpdateManyWithoutSwappedFromNestedInput
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorUserNestedInput
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
   uploadedFiles?: Prisma.FileAttachmentUncheckedUpdateManyWithoutUploadedByNestedInput
@@ -1865,6 +2019,10 @@ export type UserUpdateWithoutInvitesAcceptedInput = {
   stockMovementsCreated?: Prisma.StockMovementUpdateManyWithoutCreatedByNestedInput
   createdInvoices?: Prisma.InvoiceUpdateManyWithoutCreatedByNestedInput
   createdPayments?: Prisma.PaymentUpdateManyWithoutCreatedByNestedInput
+  staffCalendars?: Prisma.CalendarUpdateManyWithoutUserNestedInput
+  assignedShifts?: Prisma.ShiftUpdateManyWithoutUserNestedInput
+  assignedShiftsCreated?: Prisma.ShiftUpdateManyWithoutAssignedByNestedInput
+  swappedFromShifts?: Prisma.ShiftUpdateManyWithoutSwappedFromNestedInput
   auditLogs?: Prisma.AuditLogUpdateManyWithoutActorUserNestedInput
   notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
   uploadedFiles?: Prisma.FileAttachmentUpdateManyWithoutUploadedByNestedInput
@@ -1905,6 +2063,10 @@ export type UserUncheckedUpdateWithoutInvitesAcceptedInput = {
   stockMovementsCreated?: Prisma.StockMovementUncheckedUpdateManyWithoutCreatedByNestedInput
   createdInvoices?: Prisma.InvoiceUncheckedUpdateManyWithoutCreatedByNestedInput
   createdPayments?: Prisma.PaymentUncheckedUpdateManyWithoutCreatedByNestedInput
+  staffCalendars?: Prisma.CalendarUncheckedUpdateManyWithoutUserNestedInput
+  assignedShifts?: Prisma.ShiftUncheckedUpdateManyWithoutUserNestedInput
+  assignedShiftsCreated?: Prisma.ShiftUncheckedUpdateManyWithoutAssignedByNestedInput
+  swappedFromShifts?: Prisma.ShiftUncheckedUpdateManyWithoutSwappedFromNestedInput
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorUserNestedInput
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
   uploadedFiles?: Prisma.FileAttachmentUncheckedUpdateManyWithoutUploadedByNestedInput
@@ -1956,6 +2118,10 @@ export type UserUpdateWithoutInviteRevokedInput = {
   stockMovementsCreated?: Prisma.StockMovementUpdateManyWithoutCreatedByNestedInput
   createdInvoices?: Prisma.InvoiceUpdateManyWithoutCreatedByNestedInput
   createdPayments?: Prisma.PaymentUpdateManyWithoutCreatedByNestedInput
+  staffCalendars?: Prisma.CalendarUpdateManyWithoutUserNestedInput
+  assignedShifts?: Prisma.ShiftUpdateManyWithoutUserNestedInput
+  assignedShiftsCreated?: Prisma.ShiftUpdateManyWithoutAssignedByNestedInput
+  swappedFromShifts?: Prisma.ShiftUpdateManyWithoutSwappedFromNestedInput
   auditLogs?: Prisma.AuditLogUpdateManyWithoutActorUserNestedInput
   notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
   uploadedFiles?: Prisma.FileAttachmentUpdateManyWithoutUploadedByNestedInput
@@ -1996,6 +2162,10 @@ export type UserUncheckedUpdateWithoutInviteRevokedInput = {
   stockMovementsCreated?: Prisma.StockMovementUncheckedUpdateManyWithoutCreatedByNestedInput
   createdInvoices?: Prisma.InvoiceUncheckedUpdateManyWithoutCreatedByNestedInput
   createdPayments?: Prisma.PaymentUncheckedUpdateManyWithoutCreatedByNestedInput
+  staffCalendars?: Prisma.CalendarUncheckedUpdateManyWithoutUserNestedInput
+  assignedShifts?: Prisma.ShiftUncheckedUpdateManyWithoutUserNestedInput
+  assignedShiftsCreated?: Prisma.ShiftUncheckedUpdateManyWithoutAssignedByNestedInput
+  swappedFromShifts?: Prisma.ShiftUncheckedUpdateManyWithoutSwappedFromNestedInput
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorUserNestedInput
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
   uploadedFiles?: Prisma.FileAttachmentUncheckedUpdateManyWithoutUploadedByNestedInput
@@ -2036,6 +2206,10 @@ export type UserCreateWithoutOtpInput = {
   stockMovementsCreated?: Prisma.StockMovementCreateNestedManyWithoutCreatedByInput
   createdInvoices?: Prisma.InvoiceCreateNestedManyWithoutCreatedByInput
   createdPayments?: Prisma.PaymentCreateNestedManyWithoutCreatedByInput
+  staffCalendars?: Prisma.CalendarCreateNestedManyWithoutUserInput
+  assignedShifts?: Prisma.ShiftCreateNestedManyWithoutUserInput
+  assignedShiftsCreated?: Prisma.ShiftCreateNestedManyWithoutAssignedByInput
+  swappedFromShifts?: Prisma.ShiftCreateNestedManyWithoutSwappedFromInput
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorUserInput
   notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
   uploadedFiles?: Prisma.FileAttachmentCreateNestedManyWithoutUploadedByInput
@@ -2076,6 +2250,10 @@ export type UserUncheckedCreateWithoutOtpInput = {
   stockMovementsCreated?: Prisma.StockMovementUncheckedCreateNestedManyWithoutCreatedByInput
   createdInvoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutCreatedByInput
   createdPayments?: Prisma.PaymentUncheckedCreateNestedManyWithoutCreatedByInput
+  staffCalendars?: Prisma.CalendarUncheckedCreateNestedManyWithoutUserInput
+  assignedShifts?: Prisma.ShiftUncheckedCreateNestedManyWithoutUserInput
+  assignedShiftsCreated?: Prisma.ShiftUncheckedCreateNestedManyWithoutAssignedByInput
+  swappedFromShifts?: Prisma.ShiftUncheckedCreateNestedManyWithoutSwappedFromInput
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorUserInput
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
   uploadedFiles?: Prisma.FileAttachmentUncheckedCreateNestedManyWithoutUploadedByInput
@@ -2132,6 +2310,10 @@ export type UserUpdateWithoutOtpInput = {
   stockMovementsCreated?: Prisma.StockMovementUpdateManyWithoutCreatedByNestedInput
   createdInvoices?: Prisma.InvoiceUpdateManyWithoutCreatedByNestedInput
   createdPayments?: Prisma.PaymentUpdateManyWithoutCreatedByNestedInput
+  staffCalendars?: Prisma.CalendarUpdateManyWithoutUserNestedInput
+  assignedShifts?: Prisma.ShiftUpdateManyWithoutUserNestedInput
+  assignedShiftsCreated?: Prisma.ShiftUpdateManyWithoutAssignedByNestedInput
+  swappedFromShifts?: Prisma.ShiftUpdateManyWithoutSwappedFromNestedInput
   auditLogs?: Prisma.AuditLogUpdateManyWithoutActorUserNestedInput
   notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
   uploadedFiles?: Prisma.FileAttachmentUpdateManyWithoutUploadedByNestedInput
@@ -2172,6 +2354,10 @@ export type UserUncheckedUpdateWithoutOtpInput = {
   stockMovementsCreated?: Prisma.StockMovementUncheckedUpdateManyWithoutCreatedByNestedInput
   createdInvoices?: Prisma.InvoiceUncheckedUpdateManyWithoutCreatedByNestedInput
   createdPayments?: Prisma.PaymentUncheckedUpdateManyWithoutCreatedByNestedInput
+  staffCalendars?: Prisma.CalendarUncheckedUpdateManyWithoutUserNestedInput
+  assignedShifts?: Prisma.ShiftUncheckedUpdateManyWithoutUserNestedInput
+  assignedShiftsCreated?: Prisma.ShiftUncheckedUpdateManyWithoutAssignedByNestedInput
+  swappedFromShifts?: Prisma.ShiftUncheckedUpdateManyWithoutSwappedFromNestedInput
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorUserNestedInput
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
   uploadedFiles?: Prisma.FileAttachmentUncheckedUpdateManyWithoutUploadedByNestedInput
@@ -2212,6 +2398,10 @@ export type UserCreateWithoutSessionsInput = {
   stockMovementsCreated?: Prisma.StockMovementCreateNestedManyWithoutCreatedByInput
   createdInvoices?: Prisma.InvoiceCreateNestedManyWithoutCreatedByInput
   createdPayments?: Prisma.PaymentCreateNestedManyWithoutCreatedByInput
+  staffCalendars?: Prisma.CalendarCreateNestedManyWithoutUserInput
+  assignedShifts?: Prisma.ShiftCreateNestedManyWithoutUserInput
+  assignedShiftsCreated?: Prisma.ShiftCreateNestedManyWithoutAssignedByInput
+  swappedFromShifts?: Prisma.ShiftCreateNestedManyWithoutSwappedFromInput
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorUserInput
   notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
   uploadedFiles?: Prisma.FileAttachmentCreateNestedManyWithoutUploadedByInput
@@ -2252,6 +2442,10 @@ export type UserUncheckedCreateWithoutSessionsInput = {
   stockMovementsCreated?: Prisma.StockMovementUncheckedCreateNestedManyWithoutCreatedByInput
   createdInvoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutCreatedByInput
   createdPayments?: Prisma.PaymentUncheckedCreateNestedManyWithoutCreatedByInput
+  staffCalendars?: Prisma.CalendarUncheckedCreateNestedManyWithoutUserInput
+  assignedShifts?: Prisma.ShiftUncheckedCreateNestedManyWithoutUserInput
+  assignedShiftsCreated?: Prisma.ShiftUncheckedCreateNestedManyWithoutAssignedByInput
+  swappedFromShifts?: Prisma.ShiftUncheckedCreateNestedManyWithoutSwappedFromInput
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorUserInput
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
   uploadedFiles?: Prisma.FileAttachmentUncheckedCreateNestedManyWithoutUploadedByInput
@@ -2308,6 +2502,10 @@ export type UserUpdateWithoutSessionsInput = {
   stockMovementsCreated?: Prisma.StockMovementUpdateManyWithoutCreatedByNestedInput
   createdInvoices?: Prisma.InvoiceUpdateManyWithoutCreatedByNestedInput
   createdPayments?: Prisma.PaymentUpdateManyWithoutCreatedByNestedInput
+  staffCalendars?: Prisma.CalendarUpdateManyWithoutUserNestedInput
+  assignedShifts?: Prisma.ShiftUpdateManyWithoutUserNestedInput
+  assignedShiftsCreated?: Prisma.ShiftUpdateManyWithoutAssignedByNestedInput
+  swappedFromShifts?: Prisma.ShiftUpdateManyWithoutSwappedFromNestedInput
   auditLogs?: Prisma.AuditLogUpdateManyWithoutActorUserNestedInput
   notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
   uploadedFiles?: Prisma.FileAttachmentUpdateManyWithoutUploadedByNestedInput
@@ -2348,6 +2546,10 @@ export type UserUncheckedUpdateWithoutSessionsInput = {
   stockMovementsCreated?: Prisma.StockMovementUncheckedUpdateManyWithoutCreatedByNestedInput
   createdInvoices?: Prisma.InvoiceUncheckedUpdateManyWithoutCreatedByNestedInput
   createdPayments?: Prisma.PaymentUncheckedUpdateManyWithoutCreatedByNestedInput
+  staffCalendars?: Prisma.CalendarUncheckedUpdateManyWithoutUserNestedInput
+  assignedShifts?: Prisma.ShiftUncheckedUpdateManyWithoutUserNestedInput
+  assignedShiftsCreated?: Prisma.ShiftUncheckedUpdateManyWithoutAssignedByNestedInput
+  swappedFromShifts?: Prisma.ShiftUncheckedUpdateManyWithoutSwappedFromNestedInput
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorUserNestedInput
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
   uploadedFiles?: Prisma.FileAttachmentUncheckedUpdateManyWithoutUploadedByNestedInput
@@ -2388,6 +2590,10 @@ export type UserCreateWithoutAdmissionsAdmittedInput = {
   stockMovementsCreated?: Prisma.StockMovementCreateNestedManyWithoutCreatedByInput
   createdInvoices?: Prisma.InvoiceCreateNestedManyWithoutCreatedByInput
   createdPayments?: Prisma.PaymentCreateNestedManyWithoutCreatedByInput
+  staffCalendars?: Prisma.CalendarCreateNestedManyWithoutUserInput
+  assignedShifts?: Prisma.ShiftCreateNestedManyWithoutUserInput
+  assignedShiftsCreated?: Prisma.ShiftCreateNestedManyWithoutAssignedByInput
+  swappedFromShifts?: Prisma.ShiftCreateNestedManyWithoutSwappedFromInput
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorUserInput
   notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
   uploadedFiles?: Prisma.FileAttachmentCreateNestedManyWithoutUploadedByInput
@@ -2428,6 +2634,10 @@ export type UserUncheckedCreateWithoutAdmissionsAdmittedInput = {
   stockMovementsCreated?: Prisma.StockMovementUncheckedCreateNestedManyWithoutCreatedByInput
   createdInvoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutCreatedByInput
   createdPayments?: Prisma.PaymentUncheckedCreateNestedManyWithoutCreatedByInput
+  staffCalendars?: Prisma.CalendarUncheckedCreateNestedManyWithoutUserInput
+  assignedShifts?: Prisma.ShiftUncheckedCreateNestedManyWithoutUserInput
+  assignedShiftsCreated?: Prisma.ShiftUncheckedCreateNestedManyWithoutAssignedByInput
+  swappedFromShifts?: Prisma.ShiftUncheckedCreateNestedManyWithoutSwappedFromInput
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorUserInput
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
   uploadedFiles?: Prisma.FileAttachmentUncheckedCreateNestedManyWithoutUploadedByInput
@@ -2473,6 +2683,10 @@ export type UserCreateWithoutAdmissionsDischargedInput = {
   stockMovementsCreated?: Prisma.StockMovementCreateNestedManyWithoutCreatedByInput
   createdInvoices?: Prisma.InvoiceCreateNestedManyWithoutCreatedByInput
   createdPayments?: Prisma.PaymentCreateNestedManyWithoutCreatedByInput
+  staffCalendars?: Prisma.CalendarCreateNestedManyWithoutUserInput
+  assignedShifts?: Prisma.ShiftCreateNestedManyWithoutUserInput
+  assignedShiftsCreated?: Prisma.ShiftCreateNestedManyWithoutAssignedByInput
+  swappedFromShifts?: Prisma.ShiftCreateNestedManyWithoutSwappedFromInput
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorUserInput
   notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
   uploadedFiles?: Prisma.FileAttachmentCreateNestedManyWithoutUploadedByInput
@@ -2513,6 +2727,10 @@ export type UserUncheckedCreateWithoutAdmissionsDischargedInput = {
   stockMovementsCreated?: Prisma.StockMovementUncheckedCreateNestedManyWithoutCreatedByInput
   createdInvoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutCreatedByInput
   createdPayments?: Prisma.PaymentUncheckedCreateNestedManyWithoutCreatedByInput
+  staffCalendars?: Prisma.CalendarUncheckedCreateNestedManyWithoutUserInput
+  assignedShifts?: Prisma.ShiftUncheckedCreateNestedManyWithoutUserInput
+  assignedShiftsCreated?: Prisma.ShiftUncheckedCreateNestedManyWithoutAssignedByInput
+  swappedFromShifts?: Prisma.ShiftUncheckedCreateNestedManyWithoutSwappedFromInput
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorUserInput
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
   uploadedFiles?: Prisma.FileAttachmentUncheckedCreateNestedManyWithoutUploadedByInput
@@ -2569,6 +2787,10 @@ export type UserUpdateWithoutAdmissionsAdmittedInput = {
   stockMovementsCreated?: Prisma.StockMovementUpdateManyWithoutCreatedByNestedInput
   createdInvoices?: Prisma.InvoiceUpdateManyWithoutCreatedByNestedInput
   createdPayments?: Prisma.PaymentUpdateManyWithoutCreatedByNestedInput
+  staffCalendars?: Prisma.CalendarUpdateManyWithoutUserNestedInput
+  assignedShifts?: Prisma.ShiftUpdateManyWithoutUserNestedInput
+  assignedShiftsCreated?: Prisma.ShiftUpdateManyWithoutAssignedByNestedInput
+  swappedFromShifts?: Prisma.ShiftUpdateManyWithoutSwappedFromNestedInput
   auditLogs?: Prisma.AuditLogUpdateManyWithoutActorUserNestedInput
   notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
   uploadedFiles?: Prisma.FileAttachmentUpdateManyWithoutUploadedByNestedInput
@@ -2609,6 +2831,10 @@ export type UserUncheckedUpdateWithoutAdmissionsAdmittedInput = {
   stockMovementsCreated?: Prisma.StockMovementUncheckedUpdateManyWithoutCreatedByNestedInput
   createdInvoices?: Prisma.InvoiceUncheckedUpdateManyWithoutCreatedByNestedInput
   createdPayments?: Prisma.PaymentUncheckedUpdateManyWithoutCreatedByNestedInput
+  staffCalendars?: Prisma.CalendarUncheckedUpdateManyWithoutUserNestedInput
+  assignedShifts?: Prisma.ShiftUncheckedUpdateManyWithoutUserNestedInput
+  assignedShiftsCreated?: Prisma.ShiftUncheckedUpdateManyWithoutAssignedByNestedInput
+  swappedFromShifts?: Prisma.ShiftUncheckedUpdateManyWithoutSwappedFromNestedInput
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorUserNestedInput
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
   uploadedFiles?: Prisma.FileAttachmentUncheckedUpdateManyWithoutUploadedByNestedInput
@@ -2660,6 +2886,10 @@ export type UserUpdateWithoutAdmissionsDischargedInput = {
   stockMovementsCreated?: Prisma.StockMovementUpdateManyWithoutCreatedByNestedInput
   createdInvoices?: Prisma.InvoiceUpdateManyWithoutCreatedByNestedInput
   createdPayments?: Prisma.PaymentUpdateManyWithoutCreatedByNestedInput
+  staffCalendars?: Prisma.CalendarUpdateManyWithoutUserNestedInput
+  assignedShifts?: Prisma.ShiftUpdateManyWithoutUserNestedInput
+  assignedShiftsCreated?: Prisma.ShiftUpdateManyWithoutAssignedByNestedInput
+  swappedFromShifts?: Prisma.ShiftUpdateManyWithoutSwappedFromNestedInput
   auditLogs?: Prisma.AuditLogUpdateManyWithoutActorUserNestedInput
   notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
   uploadedFiles?: Prisma.FileAttachmentUpdateManyWithoutUploadedByNestedInput
@@ -2700,6 +2930,10 @@ export type UserUncheckedUpdateWithoutAdmissionsDischargedInput = {
   stockMovementsCreated?: Prisma.StockMovementUncheckedUpdateManyWithoutCreatedByNestedInput
   createdInvoices?: Prisma.InvoiceUncheckedUpdateManyWithoutCreatedByNestedInput
   createdPayments?: Prisma.PaymentUncheckedUpdateManyWithoutCreatedByNestedInput
+  staffCalendars?: Prisma.CalendarUncheckedUpdateManyWithoutUserNestedInput
+  assignedShifts?: Prisma.ShiftUncheckedUpdateManyWithoutUserNestedInput
+  assignedShiftsCreated?: Prisma.ShiftUncheckedUpdateManyWithoutAssignedByNestedInput
+  swappedFromShifts?: Prisma.ShiftUncheckedUpdateManyWithoutSwappedFromNestedInput
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorUserNestedInput
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
   uploadedFiles?: Prisma.FileAttachmentUncheckedUpdateManyWithoutUploadedByNestedInput
@@ -2740,6 +2974,10 @@ export type UserCreateWithoutAppointmentsAsClinicianInput = {
   stockMovementsCreated?: Prisma.StockMovementCreateNestedManyWithoutCreatedByInput
   createdInvoices?: Prisma.InvoiceCreateNestedManyWithoutCreatedByInput
   createdPayments?: Prisma.PaymentCreateNestedManyWithoutCreatedByInput
+  staffCalendars?: Prisma.CalendarCreateNestedManyWithoutUserInput
+  assignedShifts?: Prisma.ShiftCreateNestedManyWithoutUserInput
+  assignedShiftsCreated?: Prisma.ShiftCreateNestedManyWithoutAssignedByInput
+  swappedFromShifts?: Prisma.ShiftCreateNestedManyWithoutSwappedFromInput
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorUserInput
   notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
   uploadedFiles?: Prisma.FileAttachmentCreateNestedManyWithoutUploadedByInput
@@ -2780,6 +3018,10 @@ export type UserUncheckedCreateWithoutAppointmentsAsClinicianInput = {
   stockMovementsCreated?: Prisma.StockMovementUncheckedCreateNestedManyWithoutCreatedByInput
   createdInvoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutCreatedByInput
   createdPayments?: Prisma.PaymentUncheckedCreateNestedManyWithoutCreatedByInput
+  staffCalendars?: Prisma.CalendarUncheckedCreateNestedManyWithoutUserInput
+  assignedShifts?: Prisma.ShiftUncheckedCreateNestedManyWithoutUserInput
+  assignedShiftsCreated?: Prisma.ShiftUncheckedCreateNestedManyWithoutAssignedByInput
+  swappedFromShifts?: Prisma.ShiftUncheckedCreateNestedManyWithoutSwappedFromInput
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorUserInput
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
   uploadedFiles?: Prisma.FileAttachmentUncheckedCreateNestedManyWithoutUploadedByInput
@@ -2836,6 +3078,10 @@ export type UserUpdateWithoutAppointmentsAsClinicianInput = {
   stockMovementsCreated?: Prisma.StockMovementUpdateManyWithoutCreatedByNestedInput
   createdInvoices?: Prisma.InvoiceUpdateManyWithoutCreatedByNestedInput
   createdPayments?: Prisma.PaymentUpdateManyWithoutCreatedByNestedInput
+  staffCalendars?: Prisma.CalendarUpdateManyWithoutUserNestedInput
+  assignedShifts?: Prisma.ShiftUpdateManyWithoutUserNestedInput
+  assignedShiftsCreated?: Prisma.ShiftUpdateManyWithoutAssignedByNestedInput
+  swappedFromShifts?: Prisma.ShiftUpdateManyWithoutSwappedFromNestedInput
   auditLogs?: Prisma.AuditLogUpdateManyWithoutActorUserNestedInput
   notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
   uploadedFiles?: Prisma.FileAttachmentUpdateManyWithoutUploadedByNestedInput
@@ -2876,6 +3122,10 @@ export type UserUncheckedUpdateWithoutAppointmentsAsClinicianInput = {
   stockMovementsCreated?: Prisma.StockMovementUncheckedUpdateManyWithoutCreatedByNestedInput
   createdInvoices?: Prisma.InvoiceUncheckedUpdateManyWithoutCreatedByNestedInput
   createdPayments?: Prisma.PaymentUncheckedUpdateManyWithoutCreatedByNestedInput
+  staffCalendars?: Prisma.CalendarUncheckedUpdateManyWithoutUserNestedInput
+  assignedShifts?: Prisma.ShiftUncheckedUpdateManyWithoutUserNestedInput
+  assignedShiftsCreated?: Prisma.ShiftUncheckedUpdateManyWithoutAssignedByNestedInput
+  swappedFromShifts?: Prisma.ShiftUncheckedUpdateManyWithoutSwappedFromNestedInput
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorUserNestedInput
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
   uploadedFiles?: Prisma.FileAttachmentUncheckedUpdateManyWithoutUploadedByNestedInput
@@ -2916,6 +3166,10 @@ export type UserCreateWithoutEncountersAsClinicianInput = {
   stockMovementsCreated?: Prisma.StockMovementCreateNestedManyWithoutCreatedByInput
   createdInvoices?: Prisma.InvoiceCreateNestedManyWithoutCreatedByInput
   createdPayments?: Prisma.PaymentCreateNestedManyWithoutCreatedByInput
+  staffCalendars?: Prisma.CalendarCreateNestedManyWithoutUserInput
+  assignedShifts?: Prisma.ShiftCreateNestedManyWithoutUserInput
+  assignedShiftsCreated?: Prisma.ShiftCreateNestedManyWithoutAssignedByInput
+  swappedFromShifts?: Prisma.ShiftCreateNestedManyWithoutSwappedFromInput
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorUserInput
   notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
   uploadedFiles?: Prisma.FileAttachmentCreateNestedManyWithoutUploadedByInput
@@ -2956,6 +3210,10 @@ export type UserUncheckedCreateWithoutEncountersAsClinicianInput = {
   stockMovementsCreated?: Prisma.StockMovementUncheckedCreateNestedManyWithoutCreatedByInput
   createdInvoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutCreatedByInput
   createdPayments?: Prisma.PaymentUncheckedCreateNestedManyWithoutCreatedByInput
+  staffCalendars?: Prisma.CalendarUncheckedCreateNestedManyWithoutUserInput
+  assignedShifts?: Prisma.ShiftUncheckedCreateNestedManyWithoutUserInput
+  assignedShiftsCreated?: Prisma.ShiftUncheckedCreateNestedManyWithoutAssignedByInput
+  swappedFromShifts?: Prisma.ShiftUncheckedCreateNestedManyWithoutSwappedFromInput
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorUserInput
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
   uploadedFiles?: Prisma.FileAttachmentUncheckedCreateNestedManyWithoutUploadedByInput
@@ -3012,6 +3270,10 @@ export type UserUpdateWithoutEncountersAsClinicianInput = {
   stockMovementsCreated?: Prisma.StockMovementUpdateManyWithoutCreatedByNestedInput
   createdInvoices?: Prisma.InvoiceUpdateManyWithoutCreatedByNestedInput
   createdPayments?: Prisma.PaymentUpdateManyWithoutCreatedByNestedInput
+  staffCalendars?: Prisma.CalendarUpdateManyWithoutUserNestedInput
+  assignedShifts?: Prisma.ShiftUpdateManyWithoutUserNestedInput
+  assignedShiftsCreated?: Prisma.ShiftUpdateManyWithoutAssignedByNestedInput
+  swappedFromShifts?: Prisma.ShiftUpdateManyWithoutSwappedFromNestedInput
   auditLogs?: Prisma.AuditLogUpdateManyWithoutActorUserNestedInput
   notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
   uploadedFiles?: Prisma.FileAttachmentUpdateManyWithoutUploadedByNestedInput
@@ -3052,6 +3314,10 @@ export type UserUncheckedUpdateWithoutEncountersAsClinicianInput = {
   stockMovementsCreated?: Prisma.StockMovementUncheckedUpdateManyWithoutCreatedByNestedInput
   createdInvoices?: Prisma.InvoiceUncheckedUpdateManyWithoutCreatedByNestedInput
   createdPayments?: Prisma.PaymentUncheckedUpdateManyWithoutCreatedByNestedInput
+  staffCalendars?: Prisma.CalendarUncheckedUpdateManyWithoutUserNestedInput
+  assignedShifts?: Prisma.ShiftUncheckedUpdateManyWithoutUserNestedInput
+  assignedShiftsCreated?: Prisma.ShiftUncheckedUpdateManyWithoutAssignedByNestedInput
+  swappedFromShifts?: Prisma.ShiftUncheckedUpdateManyWithoutSwappedFromNestedInput
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorUserNestedInput
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
   uploadedFiles?: Prisma.FileAttachmentUncheckedUpdateManyWithoutUploadedByNestedInput
@@ -3092,6 +3358,10 @@ export type UserCreateWithoutPrescriptionsWrittenInput = {
   stockMovementsCreated?: Prisma.StockMovementCreateNestedManyWithoutCreatedByInput
   createdInvoices?: Prisma.InvoiceCreateNestedManyWithoutCreatedByInput
   createdPayments?: Prisma.PaymentCreateNestedManyWithoutCreatedByInput
+  staffCalendars?: Prisma.CalendarCreateNestedManyWithoutUserInput
+  assignedShifts?: Prisma.ShiftCreateNestedManyWithoutUserInput
+  assignedShiftsCreated?: Prisma.ShiftCreateNestedManyWithoutAssignedByInput
+  swappedFromShifts?: Prisma.ShiftCreateNestedManyWithoutSwappedFromInput
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorUserInput
   notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
   uploadedFiles?: Prisma.FileAttachmentCreateNestedManyWithoutUploadedByInput
@@ -3132,6 +3402,10 @@ export type UserUncheckedCreateWithoutPrescriptionsWrittenInput = {
   stockMovementsCreated?: Prisma.StockMovementUncheckedCreateNestedManyWithoutCreatedByInput
   createdInvoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutCreatedByInput
   createdPayments?: Prisma.PaymentUncheckedCreateNestedManyWithoutCreatedByInput
+  staffCalendars?: Prisma.CalendarUncheckedCreateNestedManyWithoutUserInput
+  assignedShifts?: Prisma.ShiftUncheckedCreateNestedManyWithoutUserInput
+  assignedShiftsCreated?: Prisma.ShiftUncheckedCreateNestedManyWithoutAssignedByInput
+  swappedFromShifts?: Prisma.ShiftUncheckedCreateNestedManyWithoutSwappedFromInput
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorUserInput
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
   uploadedFiles?: Prisma.FileAttachmentUncheckedCreateNestedManyWithoutUploadedByInput
@@ -3188,6 +3462,10 @@ export type UserUpdateWithoutPrescriptionsWrittenInput = {
   stockMovementsCreated?: Prisma.StockMovementUpdateManyWithoutCreatedByNestedInput
   createdInvoices?: Prisma.InvoiceUpdateManyWithoutCreatedByNestedInput
   createdPayments?: Prisma.PaymentUpdateManyWithoutCreatedByNestedInput
+  staffCalendars?: Prisma.CalendarUpdateManyWithoutUserNestedInput
+  assignedShifts?: Prisma.ShiftUpdateManyWithoutUserNestedInput
+  assignedShiftsCreated?: Prisma.ShiftUpdateManyWithoutAssignedByNestedInput
+  swappedFromShifts?: Prisma.ShiftUpdateManyWithoutSwappedFromNestedInput
   auditLogs?: Prisma.AuditLogUpdateManyWithoutActorUserNestedInput
   notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
   uploadedFiles?: Prisma.FileAttachmentUpdateManyWithoutUploadedByNestedInput
@@ -3228,6 +3506,10 @@ export type UserUncheckedUpdateWithoutPrescriptionsWrittenInput = {
   stockMovementsCreated?: Prisma.StockMovementUncheckedUpdateManyWithoutCreatedByNestedInput
   createdInvoices?: Prisma.InvoiceUncheckedUpdateManyWithoutCreatedByNestedInput
   createdPayments?: Prisma.PaymentUncheckedUpdateManyWithoutCreatedByNestedInput
+  staffCalendars?: Prisma.CalendarUncheckedUpdateManyWithoutUserNestedInput
+  assignedShifts?: Prisma.ShiftUncheckedUpdateManyWithoutUserNestedInput
+  assignedShiftsCreated?: Prisma.ShiftUncheckedUpdateManyWithoutAssignedByNestedInput
+  swappedFromShifts?: Prisma.ShiftUncheckedUpdateManyWithoutSwappedFromNestedInput
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorUserNestedInput
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
   uploadedFiles?: Prisma.FileAttachmentUncheckedUpdateManyWithoutUploadedByNestedInput
@@ -3268,6 +3550,10 @@ export type UserCreateWithoutCreatedInvoicesInput = {
   dispenseRecordsHandled?: Prisma.DispenseRecordCreateNestedManyWithoutDispensedByInput
   stockMovementsCreated?: Prisma.StockMovementCreateNestedManyWithoutCreatedByInput
   createdPayments?: Prisma.PaymentCreateNestedManyWithoutCreatedByInput
+  staffCalendars?: Prisma.CalendarCreateNestedManyWithoutUserInput
+  assignedShifts?: Prisma.ShiftCreateNestedManyWithoutUserInput
+  assignedShiftsCreated?: Prisma.ShiftCreateNestedManyWithoutAssignedByInput
+  swappedFromShifts?: Prisma.ShiftCreateNestedManyWithoutSwappedFromInput
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorUserInput
   notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
   uploadedFiles?: Prisma.FileAttachmentCreateNestedManyWithoutUploadedByInput
@@ -3308,6 +3594,10 @@ export type UserUncheckedCreateWithoutCreatedInvoicesInput = {
   dispenseRecordsHandled?: Prisma.DispenseRecordUncheckedCreateNestedManyWithoutDispensedByInput
   stockMovementsCreated?: Prisma.StockMovementUncheckedCreateNestedManyWithoutCreatedByInput
   createdPayments?: Prisma.PaymentUncheckedCreateNestedManyWithoutCreatedByInput
+  staffCalendars?: Prisma.CalendarUncheckedCreateNestedManyWithoutUserInput
+  assignedShifts?: Prisma.ShiftUncheckedCreateNestedManyWithoutUserInput
+  assignedShiftsCreated?: Prisma.ShiftUncheckedCreateNestedManyWithoutAssignedByInput
+  swappedFromShifts?: Prisma.ShiftUncheckedCreateNestedManyWithoutSwappedFromInput
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorUserInput
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
   uploadedFiles?: Prisma.FileAttachmentUncheckedCreateNestedManyWithoutUploadedByInput
@@ -3364,6 +3654,10 @@ export type UserUpdateWithoutCreatedInvoicesInput = {
   dispenseRecordsHandled?: Prisma.DispenseRecordUpdateManyWithoutDispensedByNestedInput
   stockMovementsCreated?: Prisma.StockMovementUpdateManyWithoutCreatedByNestedInput
   createdPayments?: Prisma.PaymentUpdateManyWithoutCreatedByNestedInput
+  staffCalendars?: Prisma.CalendarUpdateManyWithoutUserNestedInput
+  assignedShifts?: Prisma.ShiftUpdateManyWithoutUserNestedInput
+  assignedShiftsCreated?: Prisma.ShiftUpdateManyWithoutAssignedByNestedInput
+  swappedFromShifts?: Prisma.ShiftUpdateManyWithoutSwappedFromNestedInput
   auditLogs?: Prisma.AuditLogUpdateManyWithoutActorUserNestedInput
   notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
   uploadedFiles?: Prisma.FileAttachmentUpdateManyWithoutUploadedByNestedInput
@@ -3404,6 +3698,10 @@ export type UserUncheckedUpdateWithoutCreatedInvoicesInput = {
   dispenseRecordsHandled?: Prisma.DispenseRecordUncheckedUpdateManyWithoutDispensedByNestedInput
   stockMovementsCreated?: Prisma.StockMovementUncheckedUpdateManyWithoutCreatedByNestedInput
   createdPayments?: Prisma.PaymentUncheckedUpdateManyWithoutCreatedByNestedInput
+  staffCalendars?: Prisma.CalendarUncheckedUpdateManyWithoutUserNestedInput
+  assignedShifts?: Prisma.ShiftUncheckedUpdateManyWithoutUserNestedInput
+  assignedShiftsCreated?: Prisma.ShiftUncheckedUpdateManyWithoutAssignedByNestedInput
+  swappedFromShifts?: Prisma.ShiftUncheckedUpdateManyWithoutSwappedFromNestedInput
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorUserNestedInput
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
   uploadedFiles?: Prisma.FileAttachmentUncheckedUpdateManyWithoutUploadedByNestedInput
@@ -3444,6 +3742,10 @@ export type UserCreateWithoutCreatedPaymentsInput = {
   dispenseRecordsHandled?: Prisma.DispenseRecordCreateNestedManyWithoutDispensedByInput
   stockMovementsCreated?: Prisma.StockMovementCreateNestedManyWithoutCreatedByInput
   createdInvoices?: Prisma.InvoiceCreateNestedManyWithoutCreatedByInput
+  staffCalendars?: Prisma.CalendarCreateNestedManyWithoutUserInput
+  assignedShifts?: Prisma.ShiftCreateNestedManyWithoutUserInput
+  assignedShiftsCreated?: Prisma.ShiftCreateNestedManyWithoutAssignedByInput
+  swappedFromShifts?: Prisma.ShiftCreateNestedManyWithoutSwappedFromInput
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorUserInput
   notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
   uploadedFiles?: Prisma.FileAttachmentCreateNestedManyWithoutUploadedByInput
@@ -3484,6 +3786,10 @@ export type UserUncheckedCreateWithoutCreatedPaymentsInput = {
   dispenseRecordsHandled?: Prisma.DispenseRecordUncheckedCreateNestedManyWithoutDispensedByInput
   stockMovementsCreated?: Prisma.StockMovementUncheckedCreateNestedManyWithoutCreatedByInput
   createdInvoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutCreatedByInput
+  staffCalendars?: Prisma.CalendarUncheckedCreateNestedManyWithoutUserInput
+  assignedShifts?: Prisma.ShiftUncheckedCreateNestedManyWithoutUserInput
+  assignedShiftsCreated?: Prisma.ShiftUncheckedCreateNestedManyWithoutAssignedByInput
+  swappedFromShifts?: Prisma.ShiftUncheckedCreateNestedManyWithoutSwappedFromInput
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorUserInput
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
   uploadedFiles?: Prisma.FileAttachmentUncheckedCreateNestedManyWithoutUploadedByInput
@@ -3540,6 +3846,10 @@ export type UserUpdateWithoutCreatedPaymentsInput = {
   dispenseRecordsHandled?: Prisma.DispenseRecordUpdateManyWithoutDispensedByNestedInput
   stockMovementsCreated?: Prisma.StockMovementUpdateManyWithoutCreatedByNestedInput
   createdInvoices?: Prisma.InvoiceUpdateManyWithoutCreatedByNestedInput
+  staffCalendars?: Prisma.CalendarUpdateManyWithoutUserNestedInput
+  assignedShifts?: Prisma.ShiftUpdateManyWithoutUserNestedInput
+  assignedShiftsCreated?: Prisma.ShiftUpdateManyWithoutAssignedByNestedInput
+  swappedFromShifts?: Prisma.ShiftUpdateManyWithoutSwappedFromNestedInput
   auditLogs?: Prisma.AuditLogUpdateManyWithoutActorUserNestedInput
   notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
   uploadedFiles?: Prisma.FileAttachmentUpdateManyWithoutUploadedByNestedInput
@@ -3580,6 +3890,10 @@ export type UserUncheckedUpdateWithoutCreatedPaymentsInput = {
   dispenseRecordsHandled?: Prisma.DispenseRecordUncheckedUpdateManyWithoutDispensedByNestedInput
   stockMovementsCreated?: Prisma.StockMovementUncheckedUpdateManyWithoutCreatedByNestedInput
   createdInvoices?: Prisma.InvoiceUncheckedUpdateManyWithoutCreatedByNestedInput
+  staffCalendars?: Prisma.CalendarUncheckedUpdateManyWithoutUserNestedInput
+  assignedShifts?: Prisma.ShiftUncheckedUpdateManyWithoutUserNestedInput
+  assignedShiftsCreated?: Prisma.ShiftUncheckedUpdateManyWithoutAssignedByNestedInput
+  swappedFromShifts?: Prisma.ShiftUncheckedUpdateManyWithoutSwappedFromNestedInput
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorUserNestedInput
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
   uploadedFiles?: Prisma.FileAttachmentUncheckedUpdateManyWithoutUploadedByNestedInput
@@ -3620,6 +3934,10 @@ export type UserCreateWithoutStockMovementsCreatedInput = {
   dispenseRecordsHandled?: Prisma.DispenseRecordCreateNestedManyWithoutDispensedByInput
   createdInvoices?: Prisma.InvoiceCreateNestedManyWithoutCreatedByInput
   createdPayments?: Prisma.PaymentCreateNestedManyWithoutCreatedByInput
+  staffCalendars?: Prisma.CalendarCreateNestedManyWithoutUserInput
+  assignedShifts?: Prisma.ShiftCreateNestedManyWithoutUserInput
+  assignedShiftsCreated?: Prisma.ShiftCreateNestedManyWithoutAssignedByInput
+  swappedFromShifts?: Prisma.ShiftCreateNestedManyWithoutSwappedFromInput
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorUserInput
   notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
   uploadedFiles?: Prisma.FileAttachmentCreateNestedManyWithoutUploadedByInput
@@ -3660,6 +3978,10 @@ export type UserUncheckedCreateWithoutStockMovementsCreatedInput = {
   dispenseRecordsHandled?: Prisma.DispenseRecordUncheckedCreateNestedManyWithoutDispensedByInput
   createdInvoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutCreatedByInput
   createdPayments?: Prisma.PaymentUncheckedCreateNestedManyWithoutCreatedByInput
+  staffCalendars?: Prisma.CalendarUncheckedCreateNestedManyWithoutUserInput
+  assignedShifts?: Prisma.ShiftUncheckedCreateNestedManyWithoutUserInput
+  assignedShiftsCreated?: Prisma.ShiftUncheckedCreateNestedManyWithoutAssignedByInput
+  swappedFromShifts?: Prisma.ShiftUncheckedCreateNestedManyWithoutSwappedFromInput
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorUserInput
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
   uploadedFiles?: Prisma.FileAttachmentUncheckedCreateNestedManyWithoutUploadedByInput
@@ -3716,6 +4038,10 @@ export type UserUpdateWithoutStockMovementsCreatedInput = {
   dispenseRecordsHandled?: Prisma.DispenseRecordUpdateManyWithoutDispensedByNestedInput
   createdInvoices?: Prisma.InvoiceUpdateManyWithoutCreatedByNestedInput
   createdPayments?: Prisma.PaymentUpdateManyWithoutCreatedByNestedInput
+  staffCalendars?: Prisma.CalendarUpdateManyWithoutUserNestedInput
+  assignedShifts?: Prisma.ShiftUpdateManyWithoutUserNestedInput
+  assignedShiftsCreated?: Prisma.ShiftUpdateManyWithoutAssignedByNestedInput
+  swappedFromShifts?: Prisma.ShiftUpdateManyWithoutSwappedFromNestedInput
   auditLogs?: Prisma.AuditLogUpdateManyWithoutActorUserNestedInput
   notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
   uploadedFiles?: Prisma.FileAttachmentUpdateManyWithoutUploadedByNestedInput
@@ -3756,6 +4082,10 @@ export type UserUncheckedUpdateWithoutStockMovementsCreatedInput = {
   dispenseRecordsHandled?: Prisma.DispenseRecordUncheckedUpdateManyWithoutDispensedByNestedInput
   createdInvoices?: Prisma.InvoiceUncheckedUpdateManyWithoutCreatedByNestedInput
   createdPayments?: Prisma.PaymentUncheckedUpdateManyWithoutCreatedByNestedInput
+  staffCalendars?: Prisma.CalendarUncheckedUpdateManyWithoutUserNestedInput
+  assignedShifts?: Prisma.ShiftUncheckedUpdateManyWithoutUserNestedInput
+  assignedShiftsCreated?: Prisma.ShiftUncheckedUpdateManyWithoutAssignedByNestedInput
+  swappedFromShifts?: Prisma.ShiftUncheckedUpdateManyWithoutSwappedFromNestedInput
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorUserNestedInput
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
   uploadedFiles?: Prisma.FileAttachmentUncheckedUpdateManyWithoutUploadedByNestedInput
@@ -3796,6 +4126,10 @@ export type UserCreateWithoutLabOrdersOrderedInput = {
   stockMovementsCreated?: Prisma.StockMovementCreateNestedManyWithoutCreatedByInput
   createdInvoices?: Prisma.InvoiceCreateNestedManyWithoutCreatedByInput
   createdPayments?: Prisma.PaymentCreateNestedManyWithoutCreatedByInput
+  staffCalendars?: Prisma.CalendarCreateNestedManyWithoutUserInput
+  assignedShifts?: Prisma.ShiftCreateNestedManyWithoutUserInput
+  assignedShiftsCreated?: Prisma.ShiftCreateNestedManyWithoutAssignedByInput
+  swappedFromShifts?: Prisma.ShiftCreateNestedManyWithoutSwappedFromInput
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorUserInput
   notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
   uploadedFiles?: Prisma.FileAttachmentCreateNestedManyWithoutUploadedByInput
@@ -3836,6 +4170,10 @@ export type UserUncheckedCreateWithoutLabOrdersOrderedInput = {
   stockMovementsCreated?: Prisma.StockMovementUncheckedCreateNestedManyWithoutCreatedByInput
   createdInvoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutCreatedByInput
   createdPayments?: Prisma.PaymentUncheckedCreateNestedManyWithoutCreatedByInput
+  staffCalendars?: Prisma.CalendarUncheckedCreateNestedManyWithoutUserInput
+  assignedShifts?: Prisma.ShiftUncheckedCreateNestedManyWithoutUserInput
+  assignedShiftsCreated?: Prisma.ShiftUncheckedCreateNestedManyWithoutAssignedByInput
+  swappedFromShifts?: Prisma.ShiftUncheckedCreateNestedManyWithoutSwappedFromInput
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorUserInput
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
   uploadedFiles?: Prisma.FileAttachmentUncheckedCreateNestedManyWithoutUploadedByInput
@@ -3892,6 +4230,10 @@ export type UserUpdateWithoutLabOrdersOrderedInput = {
   stockMovementsCreated?: Prisma.StockMovementUpdateManyWithoutCreatedByNestedInput
   createdInvoices?: Prisma.InvoiceUpdateManyWithoutCreatedByNestedInput
   createdPayments?: Prisma.PaymentUpdateManyWithoutCreatedByNestedInput
+  staffCalendars?: Prisma.CalendarUpdateManyWithoutUserNestedInput
+  assignedShifts?: Prisma.ShiftUpdateManyWithoutUserNestedInput
+  assignedShiftsCreated?: Prisma.ShiftUpdateManyWithoutAssignedByNestedInput
+  swappedFromShifts?: Prisma.ShiftUpdateManyWithoutSwappedFromNestedInput
   auditLogs?: Prisma.AuditLogUpdateManyWithoutActorUserNestedInput
   notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
   uploadedFiles?: Prisma.FileAttachmentUpdateManyWithoutUploadedByNestedInput
@@ -3932,6 +4274,10 @@ export type UserUncheckedUpdateWithoutLabOrdersOrderedInput = {
   stockMovementsCreated?: Prisma.StockMovementUncheckedUpdateManyWithoutCreatedByNestedInput
   createdInvoices?: Prisma.InvoiceUncheckedUpdateManyWithoutCreatedByNestedInput
   createdPayments?: Prisma.PaymentUncheckedUpdateManyWithoutCreatedByNestedInput
+  staffCalendars?: Prisma.CalendarUncheckedUpdateManyWithoutUserNestedInput
+  assignedShifts?: Prisma.ShiftUncheckedUpdateManyWithoutUserNestedInput
+  assignedShiftsCreated?: Prisma.ShiftUncheckedUpdateManyWithoutAssignedByNestedInput
+  swappedFromShifts?: Prisma.ShiftUncheckedUpdateManyWithoutSwappedFromNestedInput
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorUserNestedInput
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
   uploadedFiles?: Prisma.FileAttachmentUncheckedUpdateManyWithoutUploadedByNestedInput
@@ -3972,6 +4318,10 @@ export type UserCreateWithoutBedOccupanciesCheckedInInput = {
   stockMovementsCreated?: Prisma.StockMovementCreateNestedManyWithoutCreatedByInput
   createdInvoices?: Prisma.InvoiceCreateNestedManyWithoutCreatedByInput
   createdPayments?: Prisma.PaymentCreateNestedManyWithoutCreatedByInput
+  staffCalendars?: Prisma.CalendarCreateNestedManyWithoutUserInput
+  assignedShifts?: Prisma.ShiftCreateNestedManyWithoutUserInput
+  assignedShiftsCreated?: Prisma.ShiftCreateNestedManyWithoutAssignedByInput
+  swappedFromShifts?: Prisma.ShiftCreateNestedManyWithoutSwappedFromInput
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorUserInput
   notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
   uploadedFiles?: Prisma.FileAttachmentCreateNestedManyWithoutUploadedByInput
@@ -4012,6 +4362,10 @@ export type UserUncheckedCreateWithoutBedOccupanciesCheckedInInput = {
   stockMovementsCreated?: Prisma.StockMovementUncheckedCreateNestedManyWithoutCreatedByInput
   createdInvoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutCreatedByInput
   createdPayments?: Prisma.PaymentUncheckedCreateNestedManyWithoutCreatedByInput
+  staffCalendars?: Prisma.CalendarUncheckedCreateNestedManyWithoutUserInput
+  assignedShifts?: Prisma.ShiftUncheckedCreateNestedManyWithoutUserInput
+  assignedShiftsCreated?: Prisma.ShiftUncheckedCreateNestedManyWithoutAssignedByInput
+  swappedFromShifts?: Prisma.ShiftUncheckedCreateNestedManyWithoutSwappedFromInput
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorUserInput
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
   uploadedFiles?: Prisma.FileAttachmentUncheckedCreateNestedManyWithoutUploadedByInput
@@ -4057,6 +4411,10 @@ export type UserCreateWithoutBedOccupanciesCheckedOutInput = {
   stockMovementsCreated?: Prisma.StockMovementCreateNestedManyWithoutCreatedByInput
   createdInvoices?: Prisma.InvoiceCreateNestedManyWithoutCreatedByInput
   createdPayments?: Prisma.PaymentCreateNestedManyWithoutCreatedByInput
+  staffCalendars?: Prisma.CalendarCreateNestedManyWithoutUserInput
+  assignedShifts?: Prisma.ShiftCreateNestedManyWithoutUserInput
+  assignedShiftsCreated?: Prisma.ShiftCreateNestedManyWithoutAssignedByInput
+  swappedFromShifts?: Prisma.ShiftCreateNestedManyWithoutSwappedFromInput
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorUserInput
   notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
   uploadedFiles?: Prisma.FileAttachmentCreateNestedManyWithoutUploadedByInput
@@ -4097,6 +4455,10 @@ export type UserUncheckedCreateWithoutBedOccupanciesCheckedOutInput = {
   stockMovementsCreated?: Prisma.StockMovementUncheckedCreateNestedManyWithoutCreatedByInput
   createdInvoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutCreatedByInput
   createdPayments?: Prisma.PaymentUncheckedCreateNestedManyWithoutCreatedByInput
+  staffCalendars?: Prisma.CalendarUncheckedCreateNestedManyWithoutUserInput
+  assignedShifts?: Prisma.ShiftUncheckedCreateNestedManyWithoutUserInput
+  assignedShiftsCreated?: Prisma.ShiftUncheckedCreateNestedManyWithoutAssignedByInput
+  swappedFromShifts?: Prisma.ShiftUncheckedCreateNestedManyWithoutSwappedFromInput
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorUserInput
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
   uploadedFiles?: Prisma.FileAttachmentUncheckedCreateNestedManyWithoutUploadedByInput
@@ -4153,6 +4515,10 @@ export type UserUpdateWithoutBedOccupanciesCheckedInInput = {
   stockMovementsCreated?: Prisma.StockMovementUpdateManyWithoutCreatedByNestedInput
   createdInvoices?: Prisma.InvoiceUpdateManyWithoutCreatedByNestedInput
   createdPayments?: Prisma.PaymentUpdateManyWithoutCreatedByNestedInput
+  staffCalendars?: Prisma.CalendarUpdateManyWithoutUserNestedInput
+  assignedShifts?: Prisma.ShiftUpdateManyWithoutUserNestedInput
+  assignedShiftsCreated?: Prisma.ShiftUpdateManyWithoutAssignedByNestedInput
+  swappedFromShifts?: Prisma.ShiftUpdateManyWithoutSwappedFromNestedInput
   auditLogs?: Prisma.AuditLogUpdateManyWithoutActorUserNestedInput
   notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
   uploadedFiles?: Prisma.FileAttachmentUpdateManyWithoutUploadedByNestedInput
@@ -4193,6 +4559,10 @@ export type UserUncheckedUpdateWithoutBedOccupanciesCheckedInInput = {
   stockMovementsCreated?: Prisma.StockMovementUncheckedUpdateManyWithoutCreatedByNestedInput
   createdInvoices?: Prisma.InvoiceUncheckedUpdateManyWithoutCreatedByNestedInput
   createdPayments?: Prisma.PaymentUncheckedUpdateManyWithoutCreatedByNestedInput
+  staffCalendars?: Prisma.CalendarUncheckedUpdateManyWithoutUserNestedInput
+  assignedShifts?: Prisma.ShiftUncheckedUpdateManyWithoutUserNestedInput
+  assignedShiftsCreated?: Prisma.ShiftUncheckedUpdateManyWithoutAssignedByNestedInput
+  swappedFromShifts?: Prisma.ShiftUncheckedUpdateManyWithoutSwappedFromNestedInput
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorUserNestedInput
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
   uploadedFiles?: Prisma.FileAttachmentUncheckedUpdateManyWithoutUploadedByNestedInput
@@ -4244,6 +4614,10 @@ export type UserUpdateWithoutBedOccupanciesCheckedOutInput = {
   stockMovementsCreated?: Prisma.StockMovementUpdateManyWithoutCreatedByNestedInput
   createdInvoices?: Prisma.InvoiceUpdateManyWithoutCreatedByNestedInput
   createdPayments?: Prisma.PaymentUpdateManyWithoutCreatedByNestedInput
+  staffCalendars?: Prisma.CalendarUpdateManyWithoutUserNestedInput
+  assignedShifts?: Prisma.ShiftUpdateManyWithoutUserNestedInput
+  assignedShiftsCreated?: Prisma.ShiftUpdateManyWithoutAssignedByNestedInput
+  swappedFromShifts?: Prisma.ShiftUpdateManyWithoutSwappedFromNestedInput
   auditLogs?: Prisma.AuditLogUpdateManyWithoutActorUserNestedInput
   notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
   uploadedFiles?: Prisma.FileAttachmentUpdateManyWithoutUploadedByNestedInput
@@ -4284,6 +4658,10 @@ export type UserUncheckedUpdateWithoutBedOccupanciesCheckedOutInput = {
   stockMovementsCreated?: Prisma.StockMovementUncheckedUpdateManyWithoutCreatedByNestedInput
   createdInvoices?: Prisma.InvoiceUncheckedUpdateManyWithoutCreatedByNestedInput
   createdPayments?: Prisma.PaymentUncheckedUpdateManyWithoutCreatedByNestedInput
+  staffCalendars?: Prisma.CalendarUncheckedUpdateManyWithoutUserNestedInput
+  assignedShifts?: Prisma.ShiftUncheckedUpdateManyWithoutUserNestedInput
+  assignedShiftsCreated?: Prisma.ShiftUncheckedUpdateManyWithoutAssignedByNestedInput
+  swappedFromShifts?: Prisma.ShiftUncheckedUpdateManyWithoutSwappedFromNestedInput
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorUserNestedInput
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
   uploadedFiles?: Prisma.FileAttachmentUncheckedUpdateManyWithoutUploadedByNestedInput
@@ -4324,6 +4702,10 @@ export type UserCreateWithoutPrimaryLocationInput = {
   stockMovementsCreated?: Prisma.StockMovementCreateNestedManyWithoutCreatedByInput
   createdInvoices?: Prisma.InvoiceCreateNestedManyWithoutCreatedByInput
   createdPayments?: Prisma.PaymentCreateNestedManyWithoutCreatedByInput
+  staffCalendars?: Prisma.CalendarCreateNestedManyWithoutUserInput
+  assignedShifts?: Prisma.ShiftCreateNestedManyWithoutUserInput
+  assignedShiftsCreated?: Prisma.ShiftCreateNestedManyWithoutAssignedByInput
+  swappedFromShifts?: Prisma.ShiftCreateNestedManyWithoutSwappedFromInput
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorUserInput
   notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
   uploadedFiles?: Prisma.FileAttachmentCreateNestedManyWithoutUploadedByInput
@@ -4364,6 +4746,10 @@ export type UserUncheckedCreateWithoutPrimaryLocationInput = {
   stockMovementsCreated?: Prisma.StockMovementUncheckedCreateNestedManyWithoutCreatedByInput
   createdInvoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutCreatedByInput
   createdPayments?: Prisma.PaymentUncheckedCreateNestedManyWithoutCreatedByInput
+  staffCalendars?: Prisma.CalendarUncheckedCreateNestedManyWithoutUserInput
+  assignedShifts?: Prisma.ShiftUncheckedCreateNestedManyWithoutUserInput
+  assignedShiftsCreated?: Prisma.ShiftUncheckedCreateNestedManyWithoutAssignedByInput
+  swappedFromShifts?: Prisma.ShiftUncheckedCreateNestedManyWithoutSwappedFromInput
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorUserInput
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
   uploadedFiles?: Prisma.FileAttachmentUncheckedCreateNestedManyWithoutUploadedByInput
@@ -4416,6 +4802,774 @@ export type UserScalarWhereInput = {
   deletedAt?: Prisma.DateTimeNullableFilter<"User"> | Date | string | null
 }
 
+export type UserCreateWithoutStaffCalendarsInput = {
+  id?: string
+  firstName: string
+  lastName: string
+  otherNames?: string | null
+  email: string
+  phone?: string | null
+  passwordHash?: string | null
+  hasPassword?: boolean
+  status?: $Enums.UserStatus
+  lastLoginAt?: Date | string | null
+  profileUrl?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  deletedAt?: Date | string | null
+  primaryLocation?: Prisma.LocationCreateNestedOneWithoutPrimaryUsersInput
+  deactivatedMember?: Prisma.MembershipCreateNestedManyWithoutDeactivatedByInput
+  otp?: Prisma.OtpCreateNestedOneWithoutUserInput
+  sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
+  memberships?: Prisma.MembershipCreateNestedManyWithoutUserInput
+  invitesSent?: Prisma.MembershipInviteCreateNestedManyWithoutInvitedByInput
+  invitesAccepted?: Prisma.MembershipInviteCreateNestedManyWithoutAcceptedByInput
+  inviteRevoked?: Prisma.MembershipInviteCreateNestedManyWithoutRevokedByInput
+  appointmentsAsClinician?: Prisma.AppointmentCreateNestedManyWithoutClinicianInput
+  encountersAsClinician?: Prisma.EncounterCreateNestedManyWithoutClinicianInput
+  prescriptionsWritten?: Prisma.PrescriptionCreateNestedManyWithoutPrescribedByInput
+  labOrdersOrdered?: Prisma.LabOrderCreateNestedManyWithoutOrderedByInput
+  radiologyOrdersOrdered?: Prisma.RadiologyOrderCreateNestedManyWithoutOrderedByInput
+  admissionsAdmitted?: Prisma.AdmissionCreateNestedManyWithoutAdmittedByInput
+  admissionsDischarged?: Prisma.AdmissionCreateNestedManyWithoutDischargedByInput
+  bedOccupanciesCheckedIn?: Prisma.BedOccupancyCreateNestedManyWithoutCheckedInByInput
+  bedOccupanciesCheckedOut?: Prisma.BedOccupancyCreateNestedManyWithoutCheckedOutByInput
+  dispenseRecordsHandled?: Prisma.DispenseRecordCreateNestedManyWithoutDispensedByInput
+  stockMovementsCreated?: Prisma.StockMovementCreateNestedManyWithoutCreatedByInput
+  createdInvoices?: Prisma.InvoiceCreateNestedManyWithoutCreatedByInput
+  createdPayments?: Prisma.PaymentCreateNestedManyWithoutCreatedByInput
+  assignedShifts?: Prisma.ShiftCreateNestedManyWithoutUserInput
+  assignedShiftsCreated?: Prisma.ShiftCreateNestedManyWithoutAssignedByInput
+  swappedFromShifts?: Prisma.ShiftCreateNestedManyWithoutSwappedFromInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorUserInput
+  notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
+  uploadedFiles?: Prisma.FileAttachmentCreateNestedManyWithoutUploadedByInput
+}
+
+export type UserUncheckedCreateWithoutStaffCalendarsInput = {
+  id?: string
+  firstName: string
+  lastName: string
+  otherNames?: string | null
+  email: string
+  phone?: string | null
+  passwordHash?: string | null
+  hasPassword?: boolean
+  status?: $Enums.UserStatus
+  lastLoginAt?: Date | string | null
+  primaryLocationId?: string | null
+  profileUrl?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  deletedAt?: Date | string | null
+  deactivatedMember?: Prisma.MembershipUncheckedCreateNestedManyWithoutDeactivatedByInput
+  otp?: Prisma.OtpUncheckedCreateNestedOneWithoutUserInput
+  sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
+  memberships?: Prisma.MembershipUncheckedCreateNestedManyWithoutUserInput
+  invitesSent?: Prisma.MembershipInviteUncheckedCreateNestedManyWithoutInvitedByInput
+  invitesAccepted?: Prisma.MembershipInviteUncheckedCreateNestedManyWithoutAcceptedByInput
+  inviteRevoked?: Prisma.MembershipInviteUncheckedCreateNestedManyWithoutRevokedByInput
+  appointmentsAsClinician?: Prisma.AppointmentUncheckedCreateNestedManyWithoutClinicianInput
+  encountersAsClinician?: Prisma.EncounterUncheckedCreateNestedManyWithoutClinicianInput
+  prescriptionsWritten?: Prisma.PrescriptionUncheckedCreateNestedManyWithoutPrescribedByInput
+  labOrdersOrdered?: Prisma.LabOrderUncheckedCreateNestedManyWithoutOrderedByInput
+  radiologyOrdersOrdered?: Prisma.RadiologyOrderUncheckedCreateNestedManyWithoutOrderedByInput
+  admissionsAdmitted?: Prisma.AdmissionUncheckedCreateNestedManyWithoutAdmittedByInput
+  admissionsDischarged?: Prisma.AdmissionUncheckedCreateNestedManyWithoutDischargedByInput
+  bedOccupanciesCheckedIn?: Prisma.BedOccupancyUncheckedCreateNestedManyWithoutCheckedInByInput
+  bedOccupanciesCheckedOut?: Prisma.BedOccupancyUncheckedCreateNestedManyWithoutCheckedOutByInput
+  dispenseRecordsHandled?: Prisma.DispenseRecordUncheckedCreateNestedManyWithoutDispensedByInput
+  stockMovementsCreated?: Prisma.StockMovementUncheckedCreateNestedManyWithoutCreatedByInput
+  createdInvoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutCreatedByInput
+  createdPayments?: Prisma.PaymentUncheckedCreateNestedManyWithoutCreatedByInput
+  assignedShifts?: Prisma.ShiftUncheckedCreateNestedManyWithoutUserInput
+  assignedShiftsCreated?: Prisma.ShiftUncheckedCreateNestedManyWithoutAssignedByInput
+  swappedFromShifts?: Prisma.ShiftUncheckedCreateNestedManyWithoutSwappedFromInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorUserInput
+  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
+  uploadedFiles?: Prisma.FileAttachmentUncheckedCreateNestedManyWithoutUploadedByInput
+}
+
+export type UserCreateOrConnectWithoutStaffCalendarsInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutStaffCalendarsInput, Prisma.UserUncheckedCreateWithoutStaffCalendarsInput>
+}
+
+export type UserUpsertWithoutStaffCalendarsInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutStaffCalendarsInput, Prisma.UserUncheckedUpdateWithoutStaffCalendarsInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutStaffCalendarsInput, Prisma.UserUncheckedCreateWithoutStaffCalendarsInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutStaffCalendarsInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutStaffCalendarsInput, Prisma.UserUncheckedUpdateWithoutStaffCalendarsInput>
+}
+
+export type UserUpdateWithoutStaffCalendarsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  firstName?: Prisma.StringFieldUpdateOperationsInput | string
+  lastName?: Prisma.StringFieldUpdateOperationsInput | string
+  otherNames?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  hasPassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+  lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  profileUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  primaryLocation?: Prisma.LocationUpdateOneWithoutPrimaryUsersNestedInput
+  deactivatedMember?: Prisma.MembershipUpdateManyWithoutDeactivatedByNestedInput
+  otp?: Prisma.OtpUpdateOneWithoutUserNestedInput
+  sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
+  memberships?: Prisma.MembershipUpdateManyWithoutUserNestedInput
+  invitesSent?: Prisma.MembershipInviteUpdateManyWithoutInvitedByNestedInput
+  invitesAccepted?: Prisma.MembershipInviteUpdateManyWithoutAcceptedByNestedInput
+  inviteRevoked?: Prisma.MembershipInviteUpdateManyWithoutRevokedByNestedInput
+  appointmentsAsClinician?: Prisma.AppointmentUpdateManyWithoutClinicianNestedInput
+  encountersAsClinician?: Prisma.EncounterUpdateManyWithoutClinicianNestedInput
+  prescriptionsWritten?: Prisma.PrescriptionUpdateManyWithoutPrescribedByNestedInput
+  labOrdersOrdered?: Prisma.LabOrderUpdateManyWithoutOrderedByNestedInput
+  radiologyOrdersOrdered?: Prisma.RadiologyOrderUpdateManyWithoutOrderedByNestedInput
+  admissionsAdmitted?: Prisma.AdmissionUpdateManyWithoutAdmittedByNestedInput
+  admissionsDischarged?: Prisma.AdmissionUpdateManyWithoutDischargedByNestedInput
+  bedOccupanciesCheckedIn?: Prisma.BedOccupancyUpdateManyWithoutCheckedInByNestedInput
+  bedOccupanciesCheckedOut?: Prisma.BedOccupancyUpdateManyWithoutCheckedOutByNestedInput
+  dispenseRecordsHandled?: Prisma.DispenseRecordUpdateManyWithoutDispensedByNestedInput
+  stockMovementsCreated?: Prisma.StockMovementUpdateManyWithoutCreatedByNestedInput
+  createdInvoices?: Prisma.InvoiceUpdateManyWithoutCreatedByNestedInput
+  createdPayments?: Prisma.PaymentUpdateManyWithoutCreatedByNestedInput
+  assignedShifts?: Prisma.ShiftUpdateManyWithoutUserNestedInput
+  assignedShiftsCreated?: Prisma.ShiftUpdateManyWithoutAssignedByNestedInput
+  swappedFromShifts?: Prisma.ShiftUpdateManyWithoutSwappedFromNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutActorUserNestedInput
+  notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
+  uploadedFiles?: Prisma.FileAttachmentUpdateManyWithoutUploadedByNestedInput
+}
+
+export type UserUncheckedUpdateWithoutStaffCalendarsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  firstName?: Prisma.StringFieldUpdateOperationsInput | string
+  lastName?: Prisma.StringFieldUpdateOperationsInput | string
+  otherNames?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  hasPassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+  lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  primaryLocationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  profileUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deactivatedMember?: Prisma.MembershipUncheckedUpdateManyWithoutDeactivatedByNestedInput
+  otp?: Prisma.OtpUncheckedUpdateOneWithoutUserNestedInput
+  sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
+  memberships?: Prisma.MembershipUncheckedUpdateManyWithoutUserNestedInput
+  invitesSent?: Prisma.MembershipInviteUncheckedUpdateManyWithoutInvitedByNestedInput
+  invitesAccepted?: Prisma.MembershipInviteUncheckedUpdateManyWithoutAcceptedByNestedInput
+  inviteRevoked?: Prisma.MembershipInviteUncheckedUpdateManyWithoutRevokedByNestedInput
+  appointmentsAsClinician?: Prisma.AppointmentUncheckedUpdateManyWithoutClinicianNestedInput
+  encountersAsClinician?: Prisma.EncounterUncheckedUpdateManyWithoutClinicianNestedInput
+  prescriptionsWritten?: Prisma.PrescriptionUncheckedUpdateManyWithoutPrescribedByNestedInput
+  labOrdersOrdered?: Prisma.LabOrderUncheckedUpdateManyWithoutOrderedByNestedInput
+  radiologyOrdersOrdered?: Prisma.RadiologyOrderUncheckedUpdateManyWithoutOrderedByNestedInput
+  admissionsAdmitted?: Prisma.AdmissionUncheckedUpdateManyWithoutAdmittedByNestedInput
+  admissionsDischarged?: Prisma.AdmissionUncheckedUpdateManyWithoutDischargedByNestedInput
+  bedOccupanciesCheckedIn?: Prisma.BedOccupancyUncheckedUpdateManyWithoutCheckedInByNestedInput
+  bedOccupanciesCheckedOut?: Prisma.BedOccupancyUncheckedUpdateManyWithoutCheckedOutByNestedInput
+  dispenseRecordsHandled?: Prisma.DispenseRecordUncheckedUpdateManyWithoutDispensedByNestedInput
+  stockMovementsCreated?: Prisma.StockMovementUncheckedUpdateManyWithoutCreatedByNestedInput
+  createdInvoices?: Prisma.InvoiceUncheckedUpdateManyWithoutCreatedByNestedInput
+  createdPayments?: Prisma.PaymentUncheckedUpdateManyWithoutCreatedByNestedInput
+  assignedShifts?: Prisma.ShiftUncheckedUpdateManyWithoutUserNestedInput
+  assignedShiftsCreated?: Prisma.ShiftUncheckedUpdateManyWithoutAssignedByNestedInput
+  swappedFromShifts?: Prisma.ShiftUncheckedUpdateManyWithoutSwappedFromNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorUserNestedInput
+  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
+  uploadedFiles?: Prisma.FileAttachmentUncheckedUpdateManyWithoutUploadedByNestedInput
+}
+
+export type UserCreateWithoutAssignedShiftsInput = {
+  id?: string
+  firstName: string
+  lastName: string
+  otherNames?: string | null
+  email: string
+  phone?: string | null
+  passwordHash?: string | null
+  hasPassword?: boolean
+  status?: $Enums.UserStatus
+  lastLoginAt?: Date | string | null
+  profileUrl?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  deletedAt?: Date | string | null
+  primaryLocation?: Prisma.LocationCreateNestedOneWithoutPrimaryUsersInput
+  deactivatedMember?: Prisma.MembershipCreateNestedManyWithoutDeactivatedByInput
+  otp?: Prisma.OtpCreateNestedOneWithoutUserInput
+  sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
+  memberships?: Prisma.MembershipCreateNestedManyWithoutUserInput
+  invitesSent?: Prisma.MembershipInviteCreateNestedManyWithoutInvitedByInput
+  invitesAccepted?: Prisma.MembershipInviteCreateNestedManyWithoutAcceptedByInput
+  inviteRevoked?: Prisma.MembershipInviteCreateNestedManyWithoutRevokedByInput
+  appointmentsAsClinician?: Prisma.AppointmentCreateNestedManyWithoutClinicianInput
+  encountersAsClinician?: Prisma.EncounterCreateNestedManyWithoutClinicianInput
+  prescriptionsWritten?: Prisma.PrescriptionCreateNestedManyWithoutPrescribedByInput
+  labOrdersOrdered?: Prisma.LabOrderCreateNestedManyWithoutOrderedByInput
+  radiologyOrdersOrdered?: Prisma.RadiologyOrderCreateNestedManyWithoutOrderedByInput
+  admissionsAdmitted?: Prisma.AdmissionCreateNestedManyWithoutAdmittedByInput
+  admissionsDischarged?: Prisma.AdmissionCreateNestedManyWithoutDischargedByInput
+  bedOccupanciesCheckedIn?: Prisma.BedOccupancyCreateNestedManyWithoutCheckedInByInput
+  bedOccupanciesCheckedOut?: Prisma.BedOccupancyCreateNestedManyWithoutCheckedOutByInput
+  dispenseRecordsHandled?: Prisma.DispenseRecordCreateNestedManyWithoutDispensedByInput
+  stockMovementsCreated?: Prisma.StockMovementCreateNestedManyWithoutCreatedByInput
+  createdInvoices?: Prisma.InvoiceCreateNestedManyWithoutCreatedByInput
+  createdPayments?: Prisma.PaymentCreateNestedManyWithoutCreatedByInput
+  staffCalendars?: Prisma.CalendarCreateNestedManyWithoutUserInput
+  assignedShiftsCreated?: Prisma.ShiftCreateNestedManyWithoutAssignedByInput
+  swappedFromShifts?: Prisma.ShiftCreateNestedManyWithoutSwappedFromInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorUserInput
+  notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
+  uploadedFiles?: Prisma.FileAttachmentCreateNestedManyWithoutUploadedByInput
+}
+
+export type UserUncheckedCreateWithoutAssignedShiftsInput = {
+  id?: string
+  firstName: string
+  lastName: string
+  otherNames?: string | null
+  email: string
+  phone?: string | null
+  passwordHash?: string | null
+  hasPassword?: boolean
+  status?: $Enums.UserStatus
+  lastLoginAt?: Date | string | null
+  primaryLocationId?: string | null
+  profileUrl?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  deletedAt?: Date | string | null
+  deactivatedMember?: Prisma.MembershipUncheckedCreateNestedManyWithoutDeactivatedByInput
+  otp?: Prisma.OtpUncheckedCreateNestedOneWithoutUserInput
+  sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
+  memberships?: Prisma.MembershipUncheckedCreateNestedManyWithoutUserInput
+  invitesSent?: Prisma.MembershipInviteUncheckedCreateNestedManyWithoutInvitedByInput
+  invitesAccepted?: Prisma.MembershipInviteUncheckedCreateNestedManyWithoutAcceptedByInput
+  inviteRevoked?: Prisma.MembershipInviteUncheckedCreateNestedManyWithoutRevokedByInput
+  appointmentsAsClinician?: Prisma.AppointmentUncheckedCreateNestedManyWithoutClinicianInput
+  encountersAsClinician?: Prisma.EncounterUncheckedCreateNestedManyWithoutClinicianInput
+  prescriptionsWritten?: Prisma.PrescriptionUncheckedCreateNestedManyWithoutPrescribedByInput
+  labOrdersOrdered?: Prisma.LabOrderUncheckedCreateNestedManyWithoutOrderedByInput
+  radiologyOrdersOrdered?: Prisma.RadiologyOrderUncheckedCreateNestedManyWithoutOrderedByInput
+  admissionsAdmitted?: Prisma.AdmissionUncheckedCreateNestedManyWithoutAdmittedByInput
+  admissionsDischarged?: Prisma.AdmissionUncheckedCreateNestedManyWithoutDischargedByInput
+  bedOccupanciesCheckedIn?: Prisma.BedOccupancyUncheckedCreateNestedManyWithoutCheckedInByInput
+  bedOccupanciesCheckedOut?: Prisma.BedOccupancyUncheckedCreateNestedManyWithoutCheckedOutByInput
+  dispenseRecordsHandled?: Prisma.DispenseRecordUncheckedCreateNestedManyWithoutDispensedByInput
+  stockMovementsCreated?: Prisma.StockMovementUncheckedCreateNestedManyWithoutCreatedByInput
+  createdInvoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutCreatedByInput
+  createdPayments?: Prisma.PaymentUncheckedCreateNestedManyWithoutCreatedByInput
+  staffCalendars?: Prisma.CalendarUncheckedCreateNestedManyWithoutUserInput
+  assignedShiftsCreated?: Prisma.ShiftUncheckedCreateNestedManyWithoutAssignedByInput
+  swappedFromShifts?: Prisma.ShiftUncheckedCreateNestedManyWithoutSwappedFromInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorUserInput
+  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
+  uploadedFiles?: Prisma.FileAttachmentUncheckedCreateNestedManyWithoutUploadedByInput
+}
+
+export type UserCreateOrConnectWithoutAssignedShiftsInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutAssignedShiftsInput, Prisma.UserUncheckedCreateWithoutAssignedShiftsInput>
+}
+
+export type UserCreateWithoutAssignedShiftsCreatedInput = {
+  id?: string
+  firstName: string
+  lastName: string
+  otherNames?: string | null
+  email: string
+  phone?: string | null
+  passwordHash?: string | null
+  hasPassword?: boolean
+  status?: $Enums.UserStatus
+  lastLoginAt?: Date | string | null
+  profileUrl?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  deletedAt?: Date | string | null
+  primaryLocation?: Prisma.LocationCreateNestedOneWithoutPrimaryUsersInput
+  deactivatedMember?: Prisma.MembershipCreateNestedManyWithoutDeactivatedByInput
+  otp?: Prisma.OtpCreateNestedOneWithoutUserInput
+  sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
+  memberships?: Prisma.MembershipCreateNestedManyWithoutUserInput
+  invitesSent?: Prisma.MembershipInviteCreateNestedManyWithoutInvitedByInput
+  invitesAccepted?: Prisma.MembershipInviteCreateNestedManyWithoutAcceptedByInput
+  inviteRevoked?: Prisma.MembershipInviteCreateNestedManyWithoutRevokedByInput
+  appointmentsAsClinician?: Prisma.AppointmentCreateNestedManyWithoutClinicianInput
+  encountersAsClinician?: Prisma.EncounterCreateNestedManyWithoutClinicianInput
+  prescriptionsWritten?: Prisma.PrescriptionCreateNestedManyWithoutPrescribedByInput
+  labOrdersOrdered?: Prisma.LabOrderCreateNestedManyWithoutOrderedByInput
+  radiologyOrdersOrdered?: Prisma.RadiologyOrderCreateNestedManyWithoutOrderedByInput
+  admissionsAdmitted?: Prisma.AdmissionCreateNestedManyWithoutAdmittedByInput
+  admissionsDischarged?: Prisma.AdmissionCreateNestedManyWithoutDischargedByInput
+  bedOccupanciesCheckedIn?: Prisma.BedOccupancyCreateNestedManyWithoutCheckedInByInput
+  bedOccupanciesCheckedOut?: Prisma.BedOccupancyCreateNestedManyWithoutCheckedOutByInput
+  dispenseRecordsHandled?: Prisma.DispenseRecordCreateNestedManyWithoutDispensedByInput
+  stockMovementsCreated?: Prisma.StockMovementCreateNestedManyWithoutCreatedByInput
+  createdInvoices?: Prisma.InvoiceCreateNestedManyWithoutCreatedByInput
+  createdPayments?: Prisma.PaymentCreateNestedManyWithoutCreatedByInput
+  staffCalendars?: Prisma.CalendarCreateNestedManyWithoutUserInput
+  assignedShifts?: Prisma.ShiftCreateNestedManyWithoutUserInput
+  swappedFromShifts?: Prisma.ShiftCreateNestedManyWithoutSwappedFromInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorUserInput
+  notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
+  uploadedFiles?: Prisma.FileAttachmentCreateNestedManyWithoutUploadedByInput
+}
+
+export type UserUncheckedCreateWithoutAssignedShiftsCreatedInput = {
+  id?: string
+  firstName: string
+  lastName: string
+  otherNames?: string | null
+  email: string
+  phone?: string | null
+  passwordHash?: string | null
+  hasPassword?: boolean
+  status?: $Enums.UserStatus
+  lastLoginAt?: Date | string | null
+  primaryLocationId?: string | null
+  profileUrl?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  deletedAt?: Date | string | null
+  deactivatedMember?: Prisma.MembershipUncheckedCreateNestedManyWithoutDeactivatedByInput
+  otp?: Prisma.OtpUncheckedCreateNestedOneWithoutUserInput
+  sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
+  memberships?: Prisma.MembershipUncheckedCreateNestedManyWithoutUserInput
+  invitesSent?: Prisma.MembershipInviteUncheckedCreateNestedManyWithoutInvitedByInput
+  invitesAccepted?: Prisma.MembershipInviteUncheckedCreateNestedManyWithoutAcceptedByInput
+  inviteRevoked?: Prisma.MembershipInviteUncheckedCreateNestedManyWithoutRevokedByInput
+  appointmentsAsClinician?: Prisma.AppointmentUncheckedCreateNestedManyWithoutClinicianInput
+  encountersAsClinician?: Prisma.EncounterUncheckedCreateNestedManyWithoutClinicianInput
+  prescriptionsWritten?: Prisma.PrescriptionUncheckedCreateNestedManyWithoutPrescribedByInput
+  labOrdersOrdered?: Prisma.LabOrderUncheckedCreateNestedManyWithoutOrderedByInput
+  radiologyOrdersOrdered?: Prisma.RadiologyOrderUncheckedCreateNestedManyWithoutOrderedByInput
+  admissionsAdmitted?: Prisma.AdmissionUncheckedCreateNestedManyWithoutAdmittedByInput
+  admissionsDischarged?: Prisma.AdmissionUncheckedCreateNestedManyWithoutDischargedByInput
+  bedOccupanciesCheckedIn?: Prisma.BedOccupancyUncheckedCreateNestedManyWithoutCheckedInByInput
+  bedOccupanciesCheckedOut?: Prisma.BedOccupancyUncheckedCreateNestedManyWithoutCheckedOutByInput
+  dispenseRecordsHandled?: Prisma.DispenseRecordUncheckedCreateNestedManyWithoutDispensedByInput
+  stockMovementsCreated?: Prisma.StockMovementUncheckedCreateNestedManyWithoutCreatedByInput
+  createdInvoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutCreatedByInput
+  createdPayments?: Prisma.PaymentUncheckedCreateNestedManyWithoutCreatedByInput
+  staffCalendars?: Prisma.CalendarUncheckedCreateNestedManyWithoutUserInput
+  assignedShifts?: Prisma.ShiftUncheckedCreateNestedManyWithoutUserInput
+  swappedFromShifts?: Prisma.ShiftUncheckedCreateNestedManyWithoutSwappedFromInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorUserInput
+  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
+  uploadedFiles?: Prisma.FileAttachmentUncheckedCreateNestedManyWithoutUploadedByInput
+}
+
+export type UserCreateOrConnectWithoutAssignedShiftsCreatedInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutAssignedShiftsCreatedInput, Prisma.UserUncheckedCreateWithoutAssignedShiftsCreatedInput>
+}
+
+export type UserCreateWithoutSwappedFromShiftsInput = {
+  id?: string
+  firstName: string
+  lastName: string
+  otherNames?: string | null
+  email: string
+  phone?: string | null
+  passwordHash?: string | null
+  hasPassword?: boolean
+  status?: $Enums.UserStatus
+  lastLoginAt?: Date | string | null
+  profileUrl?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  deletedAt?: Date | string | null
+  primaryLocation?: Prisma.LocationCreateNestedOneWithoutPrimaryUsersInput
+  deactivatedMember?: Prisma.MembershipCreateNestedManyWithoutDeactivatedByInput
+  otp?: Prisma.OtpCreateNestedOneWithoutUserInput
+  sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
+  memberships?: Prisma.MembershipCreateNestedManyWithoutUserInput
+  invitesSent?: Prisma.MembershipInviteCreateNestedManyWithoutInvitedByInput
+  invitesAccepted?: Prisma.MembershipInviteCreateNestedManyWithoutAcceptedByInput
+  inviteRevoked?: Prisma.MembershipInviteCreateNestedManyWithoutRevokedByInput
+  appointmentsAsClinician?: Prisma.AppointmentCreateNestedManyWithoutClinicianInput
+  encountersAsClinician?: Prisma.EncounterCreateNestedManyWithoutClinicianInput
+  prescriptionsWritten?: Prisma.PrescriptionCreateNestedManyWithoutPrescribedByInput
+  labOrdersOrdered?: Prisma.LabOrderCreateNestedManyWithoutOrderedByInput
+  radiologyOrdersOrdered?: Prisma.RadiologyOrderCreateNestedManyWithoutOrderedByInput
+  admissionsAdmitted?: Prisma.AdmissionCreateNestedManyWithoutAdmittedByInput
+  admissionsDischarged?: Prisma.AdmissionCreateNestedManyWithoutDischargedByInput
+  bedOccupanciesCheckedIn?: Prisma.BedOccupancyCreateNestedManyWithoutCheckedInByInput
+  bedOccupanciesCheckedOut?: Prisma.BedOccupancyCreateNestedManyWithoutCheckedOutByInput
+  dispenseRecordsHandled?: Prisma.DispenseRecordCreateNestedManyWithoutDispensedByInput
+  stockMovementsCreated?: Prisma.StockMovementCreateNestedManyWithoutCreatedByInput
+  createdInvoices?: Prisma.InvoiceCreateNestedManyWithoutCreatedByInput
+  createdPayments?: Prisma.PaymentCreateNestedManyWithoutCreatedByInput
+  staffCalendars?: Prisma.CalendarCreateNestedManyWithoutUserInput
+  assignedShifts?: Prisma.ShiftCreateNestedManyWithoutUserInput
+  assignedShiftsCreated?: Prisma.ShiftCreateNestedManyWithoutAssignedByInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorUserInput
+  notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
+  uploadedFiles?: Prisma.FileAttachmentCreateNestedManyWithoutUploadedByInput
+}
+
+export type UserUncheckedCreateWithoutSwappedFromShiftsInput = {
+  id?: string
+  firstName: string
+  lastName: string
+  otherNames?: string | null
+  email: string
+  phone?: string | null
+  passwordHash?: string | null
+  hasPassword?: boolean
+  status?: $Enums.UserStatus
+  lastLoginAt?: Date | string | null
+  primaryLocationId?: string | null
+  profileUrl?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  deletedAt?: Date | string | null
+  deactivatedMember?: Prisma.MembershipUncheckedCreateNestedManyWithoutDeactivatedByInput
+  otp?: Prisma.OtpUncheckedCreateNestedOneWithoutUserInput
+  sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
+  memberships?: Prisma.MembershipUncheckedCreateNestedManyWithoutUserInput
+  invitesSent?: Prisma.MembershipInviteUncheckedCreateNestedManyWithoutInvitedByInput
+  invitesAccepted?: Prisma.MembershipInviteUncheckedCreateNestedManyWithoutAcceptedByInput
+  inviteRevoked?: Prisma.MembershipInviteUncheckedCreateNestedManyWithoutRevokedByInput
+  appointmentsAsClinician?: Prisma.AppointmentUncheckedCreateNestedManyWithoutClinicianInput
+  encountersAsClinician?: Prisma.EncounterUncheckedCreateNestedManyWithoutClinicianInput
+  prescriptionsWritten?: Prisma.PrescriptionUncheckedCreateNestedManyWithoutPrescribedByInput
+  labOrdersOrdered?: Prisma.LabOrderUncheckedCreateNestedManyWithoutOrderedByInput
+  radiologyOrdersOrdered?: Prisma.RadiologyOrderUncheckedCreateNestedManyWithoutOrderedByInput
+  admissionsAdmitted?: Prisma.AdmissionUncheckedCreateNestedManyWithoutAdmittedByInput
+  admissionsDischarged?: Prisma.AdmissionUncheckedCreateNestedManyWithoutDischargedByInput
+  bedOccupanciesCheckedIn?: Prisma.BedOccupancyUncheckedCreateNestedManyWithoutCheckedInByInput
+  bedOccupanciesCheckedOut?: Prisma.BedOccupancyUncheckedCreateNestedManyWithoutCheckedOutByInput
+  dispenseRecordsHandled?: Prisma.DispenseRecordUncheckedCreateNestedManyWithoutDispensedByInput
+  stockMovementsCreated?: Prisma.StockMovementUncheckedCreateNestedManyWithoutCreatedByInput
+  createdInvoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutCreatedByInput
+  createdPayments?: Prisma.PaymentUncheckedCreateNestedManyWithoutCreatedByInput
+  staffCalendars?: Prisma.CalendarUncheckedCreateNestedManyWithoutUserInput
+  assignedShifts?: Prisma.ShiftUncheckedCreateNestedManyWithoutUserInput
+  assignedShiftsCreated?: Prisma.ShiftUncheckedCreateNestedManyWithoutAssignedByInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorUserInput
+  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
+  uploadedFiles?: Prisma.FileAttachmentUncheckedCreateNestedManyWithoutUploadedByInput
+}
+
+export type UserCreateOrConnectWithoutSwappedFromShiftsInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutSwappedFromShiftsInput, Prisma.UserUncheckedCreateWithoutSwappedFromShiftsInput>
+}
+
+export type UserUpsertWithoutAssignedShiftsInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutAssignedShiftsInput, Prisma.UserUncheckedUpdateWithoutAssignedShiftsInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutAssignedShiftsInput, Prisma.UserUncheckedCreateWithoutAssignedShiftsInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutAssignedShiftsInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutAssignedShiftsInput, Prisma.UserUncheckedUpdateWithoutAssignedShiftsInput>
+}
+
+export type UserUpdateWithoutAssignedShiftsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  firstName?: Prisma.StringFieldUpdateOperationsInput | string
+  lastName?: Prisma.StringFieldUpdateOperationsInput | string
+  otherNames?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  hasPassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+  lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  profileUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  primaryLocation?: Prisma.LocationUpdateOneWithoutPrimaryUsersNestedInput
+  deactivatedMember?: Prisma.MembershipUpdateManyWithoutDeactivatedByNestedInput
+  otp?: Prisma.OtpUpdateOneWithoutUserNestedInput
+  sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
+  memberships?: Prisma.MembershipUpdateManyWithoutUserNestedInput
+  invitesSent?: Prisma.MembershipInviteUpdateManyWithoutInvitedByNestedInput
+  invitesAccepted?: Prisma.MembershipInviteUpdateManyWithoutAcceptedByNestedInput
+  inviteRevoked?: Prisma.MembershipInviteUpdateManyWithoutRevokedByNestedInput
+  appointmentsAsClinician?: Prisma.AppointmentUpdateManyWithoutClinicianNestedInput
+  encountersAsClinician?: Prisma.EncounterUpdateManyWithoutClinicianNestedInput
+  prescriptionsWritten?: Prisma.PrescriptionUpdateManyWithoutPrescribedByNestedInput
+  labOrdersOrdered?: Prisma.LabOrderUpdateManyWithoutOrderedByNestedInput
+  radiologyOrdersOrdered?: Prisma.RadiologyOrderUpdateManyWithoutOrderedByNestedInput
+  admissionsAdmitted?: Prisma.AdmissionUpdateManyWithoutAdmittedByNestedInput
+  admissionsDischarged?: Prisma.AdmissionUpdateManyWithoutDischargedByNestedInput
+  bedOccupanciesCheckedIn?: Prisma.BedOccupancyUpdateManyWithoutCheckedInByNestedInput
+  bedOccupanciesCheckedOut?: Prisma.BedOccupancyUpdateManyWithoutCheckedOutByNestedInput
+  dispenseRecordsHandled?: Prisma.DispenseRecordUpdateManyWithoutDispensedByNestedInput
+  stockMovementsCreated?: Prisma.StockMovementUpdateManyWithoutCreatedByNestedInput
+  createdInvoices?: Prisma.InvoiceUpdateManyWithoutCreatedByNestedInput
+  createdPayments?: Prisma.PaymentUpdateManyWithoutCreatedByNestedInput
+  staffCalendars?: Prisma.CalendarUpdateManyWithoutUserNestedInput
+  assignedShiftsCreated?: Prisma.ShiftUpdateManyWithoutAssignedByNestedInput
+  swappedFromShifts?: Prisma.ShiftUpdateManyWithoutSwappedFromNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutActorUserNestedInput
+  notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
+  uploadedFiles?: Prisma.FileAttachmentUpdateManyWithoutUploadedByNestedInput
+}
+
+export type UserUncheckedUpdateWithoutAssignedShiftsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  firstName?: Prisma.StringFieldUpdateOperationsInput | string
+  lastName?: Prisma.StringFieldUpdateOperationsInput | string
+  otherNames?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  hasPassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+  lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  primaryLocationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  profileUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deactivatedMember?: Prisma.MembershipUncheckedUpdateManyWithoutDeactivatedByNestedInput
+  otp?: Prisma.OtpUncheckedUpdateOneWithoutUserNestedInput
+  sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
+  memberships?: Prisma.MembershipUncheckedUpdateManyWithoutUserNestedInput
+  invitesSent?: Prisma.MembershipInviteUncheckedUpdateManyWithoutInvitedByNestedInput
+  invitesAccepted?: Prisma.MembershipInviteUncheckedUpdateManyWithoutAcceptedByNestedInput
+  inviteRevoked?: Prisma.MembershipInviteUncheckedUpdateManyWithoutRevokedByNestedInput
+  appointmentsAsClinician?: Prisma.AppointmentUncheckedUpdateManyWithoutClinicianNestedInput
+  encountersAsClinician?: Prisma.EncounterUncheckedUpdateManyWithoutClinicianNestedInput
+  prescriptionsWritten?: Prisma.PrescriptionUncheckedUpdateManyWithoutPrescribedByNestedInput
+  labOrdersOrdered?: Prisma.LabOrderUncheckedUpdateManyWithoutOrderedByNestedInput
+  radiologyOrdersOrdered?: Prisma.RadiologyOrderUncheckedUpdateManyWithoutOrderedByNestedInput
+  admissionsAdmitted?: Prisma.AdmissionUncheckedUpdateManyWithoutAdmittedByNestedInput
+  admissionsDischarged?: Prisma.AdmissionUncheckedUpdateManyWithoutDischargedByNestedInput
+  bedOccupanciesCheckedIn?: Prisma.BedOccupancyUncheckedUpdateManyWithoutCheckedInByNestedInput
+  bedOccupanciesCheckedOut?: Prisma.BedOccupancyUncheckedUpdateManyWithoutCheckedOutByNestedInput
+  dispenseRecordsHandled?: Prisma.DispenseRecordUncheckedUpdateManyWithoutDispensedByNestedInput
+  stockMovementsCreated?: Prisma.StockMovementUncheckedUpdateManyWithoutCreatedByNestedInput
+  createdInvoices?: Prisma.InvoiceUncheckedUpdateManyWithoutCreatedByNestedInput
+  createdPayments?: Prisma.PaymentUncheckedUpdateManyWithoutCreatedByNestedInput
+  staffCalendars?: Prisma.CalendarUncheckedUpdateManyWithoutUserNestedInput
+  assignedShiftsCreated?: Prisma.ShiftUncheckedUpdateManyWithoutAssignedByNestedInput
+  swappedFromShifts?: Prisma.ShiftUncheckedUpdateManyWithoutSwappedFromNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorUserNestedInput
+  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
+  uploadedFiles?: Prisma.FileAttachmentUncheckedUpdateManyWithoutUploadedByNestedInput
+}
+
+export type UserUpsertWithoutAssignedShiftsCreatedInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutAssignedShiftsCreatedInput, Prisma.UserUncheckedUpdateWithoutAssignedShiftsCreatedInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutAssignedShiftsCreatedInput, Prisma.UserUncheckedCreateWithoutAssignedShiftsCreatedInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutAssignedShiftsCreatedInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutAssignedShiftsCreatedInput, Prisma.UserUncheckedUpdateWithoutAssignedShiftsCreatedInput>
+}
+
+export type UserUpdateWithoutAssignedShiftsCreatedInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  firstName?: Prisma.StringFieldUpdateOperationsInput | string
+  lastName?: Prisma.StringFieldUpdateOperationsInput | string
+  otherNames?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  hasPassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+  lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  profileUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  primaryLocation?: Prisma.LocationUpdateOneWithoutPrimaryUsersNestedInput
+  deactivatedMember?: Prisma.MembershipUpdateManyWithoutDeactivatedByNestedInput
+  otp?: Prisma.OtpUpdateOneWithoutUserNestedInput
+  sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
+  memberships?: Prisma.MembershipUpdateManyWithoutUserNestedInput
+  invitesSent?: Prisma.MembershipInviteUpdateManyWithoutInvitedByNestedInput
+  invitesAccepted?: Prisma.MembershipInviteUpdateManyWithoutAcceptedByNestedInput
+  inviteRevoked?: Prisma.MembershipInviteUpdateManyWithoutRevokedByNestedInput
+  appointmentsAsClinician?: Prisma.AppointmentUpdateManyWithoutClinicianNestedInput
+  encountersAsClinician?: Prisma.EncounterUpdateManyWithoutClinicianNestedInput
+  prescriptionsWritten?: Prisma.PrescriptionUpdateManyWithoutPrescribedByNestedInput
+  labOrdersOrdered?: Prisma.LabOrderUpdateManyWithoutOrderedByNestedInput
+  radiologyOrdersOrdered?: Prisma.RadiologyOrderUpdateManyWithoutOrderedByNestedInput
+  admissionsAdmitted?: Prisma.AdmissionUpdateManyWithoutAdmittedByNestedInput
+  admissionsDischarged?: Prisma.AdmissionUpdateManyWithoutDischargedByNestedInput
+  bedOccupanciesCheckedIn?: Prisma.BedOccupancyUpdateManyWithoutCheckedInByNestedInput
+  bedOccupanciesCheckedOut?: Prisma.BedOccupancyUpdateManyWithoutCheckedOutByNestedInput
+  dispenseRecordsHandled?: Prisma.DispenseRecordUpdateManyWithoutDispensedByNestedInput
+  stockMovementsCreated?: Prisma.StockMovementUpdateManyWithoutCreatedByNestedInput
+  createdInvoices?: Prisma.InvoiceUpdateManyWithoutCreatedByNestedInput
+  createdPayments?: Prisma.PaymentUpdateManyWithoutCreatedByNestedInput
+  staffCalendars?: Prisma.CalendarUpdateManyWithoutUserNestedInput
+  assignedShifts?: Prisma.ShiftUpdateManyWithoutUserNestedInput
+  swappedFromShifts?: Prisma.ShiftUpdateManyWithoutSwappedFromNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutActorUserNestedInput
+  notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
+  uploadedFiles?: Prisma.FileAttachmentUpdateManyWithoutUploadedByNestedInput
+}
+
+export type UserUncheckedUpdateWithoutAssignedShiftsCreatedInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  firstName?: Prisma.StringFieldUpdateOperationsInput | string
+  lastName?: Prisma.StringFieldUpdateOperationsInput | string
+  otherNames?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  hasPassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+  lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  primaryLocationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  profileUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deactivatedMember?: Prisma.MembershipUncheckedUpdateManyWithoutDeactivatedByNestedInput
+  otp?: Prisma.OtpUncheckedUpdateOneWithoutUserNestedInput
+  sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
+  memberships?: Prisma.MembershipUncheckedUpdateManyWithoutUserNestedInput
+  invitesSent?: Prisma.MembershipInviteUncheckedUpdateManyWithoutInvitedByNestedInput
+  invitesAccepted?: Prisma.MembershipInviteUncheckedUpdateManyWithoutAcceptedByNestedInput
+  inviteRevoked?: Prisma.MembershipInviteUncheckedUpdateManyWithoutRevokedByNestedInput
+  appointmentsAsClinician?: Prisma.AppointmentUncheckedUpdateManyWithoutClinicianNestedInput
+  encountersAsClinician?: Prisma.EncounterUncheckedUpdateManyWithoutClinicianNestedInput
+  prescriptionsWritten?: Prisma.PrescriptionUncheckedUpdateManyWithoutPrescribedByNestedInput
+  labOrdersOrdered?: Prisma.LabOrderUncheckedUpdateManyWithoutOrderedByNestedInput
+  radiologyOrdersOrdered?: Prisma.RadiologyOrderUncheckedUpdateManyWithoutOrderedByNestedInput
+  admissionsAdmitted?: Prisma.AdmissionUncheckedUpdateManyWithoutAdmittedByNestedInput
+  admissionsDischarged?: Prisma.AdmissionUncheckedUpdateManyWithoutDischargedByNestedInput
+  bedOccupanciesCheckedIn?: Prisma.BedOccupancyUncheckedUpdateManyWithoutCheckedInByNestedInput
+  bedOccupanciesCheckedOut?: Prisma.BedOccupancyUncheckedUpdateManyWithoutCheckedOutByNestedInput
+  dispenseRecordsHandled?: Prisma.DispenseRecordUncheckedUpdateManyWithoutDispensedByNestedInput
+  stockMovementsCreated?: Prisma.StockMovementUncheckedUpdateManyWithoutCreatedByNestedInput
+  createdInvoices?: Prisma.InvoiceUncheckedUpdateManyWithoutCreatedByNestedInput
+  createdPayments?: Prisma.PaymentUncheckedUpdateManyWithoutCreatedByNestedInput
+  staffCalendars?: Prisma.CalendarUncheckedUpdateManyWithoutUserNestedInput
+  assignedShifts?: Prisma.ShiftUncheckedUpdateManyWithoutUserNestedInput
+  swappedFromShifts?: Prisma.ShiftUncheckedUpdateManyWithoutSwappedFromNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorUserNestedInput
+  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
+  uploadedFiles?: Prisma.FileAttachmentUncheckedUpdateManyWithoutUploadedByNestedInput
+}
+
+export type UserUpsertWithoutSwappedFromShiftsInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutSwappedFromShiftsInput, Prisma.UserUncheckedUpdateWithoutSwappedFromShiftsInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutSwappedFromShiftsInput, Prisma.UserUncheckedCreateWithoutSwappedFromShiftsInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutSwappedFromShiftsInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutSwappedFromShiftsInput, Prisma.UserUncheckedUpdateWithoutSwappedFromShiftsInput>
+}
+
+export type UserUpdateWithoutSwappedFromShiftsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  firstName?: Prisma.StringFieldUpdateOperationsInput | string
+  lastName?: Prisma.StringFieldUpdateOperationsInput | string
+  otherNames?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  hasPassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+  lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  profileUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  primaryLocation?: Prisma.LocationUpdateOneWithoutPrimaryUsersNestedInput
+  deactivatedMember?: Prisma.MembershipUpdateManyWithoutDeactivatedByNestedInput
+  otp?: Prisma.OtpUpdateOneWithoutUserNestedInput
+  sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
+  memberships?: Prisma.MembershipUpdateManyWithoutUserNestedInput
+  invitesSent?: Prisma.MembershipInviteUpdateManyWithoutInvitedByNestedInput
+  invitesAccepted?: Prisma.MembershipInviteUpdateManyWithoutAcceptedByNestedInput
+  inviteRevoked?: Prisma.MembershipInviteUpdateManyWithoutRevokedByNestedInput
+  appointmentsAsClinician?: Prisma.AppointmentUpdateManyWithoutClinicianNestedInput
+  encountersAsClinician?: Prisma.EncounterUpdateManyWithoutClinicianNestedInput
+  prescriptionsWritten?: Prisma.PrescriptionUpdateManyWithoutPrescribedByNestedInput
+  labOrdersOrdered?: Prisma.LabOrderUpdateManyWithoutOrderedByNestedInput
+  radiologyOrdersOrdered?: Prisma.RadiologyOrderUpdateManyWithoutOrderedByNestedInput
+  admissionsAdmitted?: Prisma.AdmissionUpdateManyWithoutAdmittedByNestedInput
+  admissionsDischarged?: Prisma.AdmissionUpdateManyWithoutDischargedByNestedInput
+  bedOccupanciesCheckedIn?: Prisma.BedOccupancyUpdateManyWithoutCheckedInByNestedInput
+  bedOccupanciesCheckedOut?: Prisma.BedOccupancyUpdateManyWithoutCheckedOutByNestedInput
+  dispenseRecordsHandled?: Prisma.DispenseRecordUpdateManyWithoutDispensedByNestedInput
+  stockMovementsCreated?: Prisma.StockMovementUpdateManyWithoutCreatedByNestedInput
+  createdInvoices?: Prisma.InvoiceUpdateManyWithoutCreatedByNestedInput
+  createdPayments?: Prisma.PaymentUpdateManyWithoutCreatedByNestedInput
+  staffCalendars?: Prisma.CalendarUpdateManyWithoutUserNestedInput
+  assignedShifts?: Prisma.ShiftUpdateManyWithoutUserNestedInput
+  assignedShiftsCreated?: Prisma.ShiftUpdateManyWithoutAssignedByNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutActorUserNestedInput
+  notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
+  uploadedFiles?: Prisma.FileAttachmentUpdateManyWithoutUploadedByNestedInput
+}
+
+export type UserUncheckedUpdateWithoutSwappedFromShiftsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  firstName?: Prisma.StringFieldUpdateOperationsInput | string
+  lastName?: Prisma.StringFieldUpdateOperationsInput | string
+  otherNames?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  hasPassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+  lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  primaryLocationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  profileUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deactivatedMember?: Prisma.MembershipUncheckedUpdateManyWithoutDeactivatedByNestedInput
+  otp?: Prisma.OtpUncheckedUpdateOneWithoutUserNestedInput
+  sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
+  memberships?: Prisma.MembershipUncheckedUpdateManyWithoutUserNestedInput
+  invitesSent?: Prisma.MembershipInviteUncheckedUpdateManyWithoutInvitedByNestedInput
+  invitesAccepted?: Prisma.MembershipInviteUncheckedUpdateManyWithoutAcceptedByNestedInput
+  inviteRevoked?: Prisma.MembershipInviteUncheckedUpdateManyWithoutRevokedByNestedInput
+  appointmentsAsClinician?: Prisma.AppointmentUncheckedUpdateManyWithoutClinicianNestedInput
+  encountersAsClinician?: Prisma.EncounterUncheckedUpdateManyWithoutClinicianNestedInput
+  prescriptionsWritten?: Prisma.PrescriptionUncheckedUpdateManyWithoutPrescribedByNestedInput
+  labOrdersOrdered?: Prisma.LabOrderUncheckedUpdateManyWithoutOrderedByNestedInput
+  radiologyOrdersOrdered?: Prisma.RadiologyOrderUncheckedUpdateManyWithoutOrderedByNestedInput
+  admissionsAdmitted?: Prisma.AdmissionUncheckedUpdateManyWithoutAdmittedByNestedInput
+  admissionsDischarged?: Prisma.AdmissionUncheckedUpdateManyWithoutDischargedByNestedInput
+  bedOccupanciesCheckedIn?: Prisma.BedOccupancyUncheckedUpdateManyWithoutCheckedInByNestedInput
+  bedOccupanciesCheckedOut?: Prisma.BedOccupancyUncheckedUpdateManyWithoutCheckedOutByNestedInput
+  dispenseRecordsHandled?: Prisma.DispenseRecordUncheckedUpdateManyWithoutDispensedByNestedInput
+  stockMovementsCreated?: Prisma.StockMovementUncheckedUpdateManyWithoutCreatedByNestedInput
+  createdInvoices?: Prisma.InvoiceUncheckedUpdateManyWithoutCreatedByNestedInput
+  createdPayments?: Prisma.PaymentUncheckedUpdateManyWithoutCreatedByNestedInput
+  staffCalendars?: Prisma.CalendarUncheckedUpdateManyWithoutUserNestedInput
+  assignedShifts?: Prisma.ShiftUncheckedUpdateManyWithoutUserNestedInput
+  assignedShiftsCreated?: Prisma.ShiftUncheckedUpdateManyWithoutAssignedByNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorUserNestedInput
+  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
+  uploadedFiles?: Prisma.FileAttachmentUncheckedUpdateManyWithoutUploadedByNestedInput
+}
+
 export type UserCreateWithoutDispenseRecordsHandledInput = {
   id?: string
   firstName: string
@@ -4451,6 +5605,10 @@ export type UserCreateWithoutDispenseRecordsHandledInput = {
   stockMovementsCreated?: Prisma.StockMovementCreateNestedManyWithoutCreatedByInput
   createdInvoices?: Prisma.InvoiceCreateNestedManyWithoutCreatedByInput
   createdPayments?: Prisma.PaymentCreateNestedManyWithoutCreatedByInput
+  staffCalendars?: Prisma.CalendarCreateNestedManyWithoutUserInput
+  assignedShifts?: Prisma.ShiftCreateNestedManyWithoutUserInput
+  assignedShiftsCreated?: Prisma.ShiftCreateNestedManyWithoutAssignedByInput
+  swappedFromShifts?: Prisma.ShiftCreateNestedManyWithoutSwappedFromInput
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorUserInput
   notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
   uploadedFiles?: Prisma.FileAttachmentCreateNestedManyWithoutUploadedByInput
@@ -4491,6 +5649,10 @@ export type UserUncheckedCreateWithoutDispenseRecordsHandledInput = {
   stockMovementsCreated?: Prisma.StockMovementUncheckedCreateNestedManyWithoutCreatedByInput
   createdInvoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutCreatedByInput
   createdPayments?: Prisma.PaymentUncheckedCreateNestedManyWithoutCreatedByInput
+  staffCalendars?: Prisma.CalendarUncheckedCreateNestedManyWithoutUserInput
+  assignedShifts?: Prisma.ShiftUncheckedCreateNestedManyWithoutUserInput
+  assignedShiftsCreated?: Prisma.ShiftUncheckedCreateNestedManyWithoutAssignedByInput
+  swappedFromShifts?: Prisma.ShiftUncheckedCreateNestedManyWithoutSwappedFromInput
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorUserInput
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
   uploadedFiles?: Prisma.FileAttachmentUncheckedCreateNestedManyWithoutUploadedByInput
@@ -4547,6 +5709,10 @@ export type UserUpdateWithoutDispenseRecordsHandledInput = {
   stockMovementsCreated?: Prisma.StockMovementUpdateManyWithoutCreatedByNestedInput
   createdInvoices?: Prisma.InvoiceUpdateManyWithoutCreatedByNestedInput
   createdPayments?: Prisma.PaymentUpdateManyWithoutCreatedByNestedInput
+  staffCalendars?: Prisma.CalendarUpdateManyWithoutUserNestedInput
+  assignedShifts?: Prisma.ShiftUpdateManyWithoutUserNestedInput
+  assignedShiftsCreated?: Prisma.ShiftUpdateManyWithoutAssignedByNestedInput
+  swappedFromShifts?: Prisma.ShiftUpdateManyWithoutSwappedFromNestedInput
   auditLogs?: Prisma.AuditLogUpdateManyWithoutActorUserNestedInput
   notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
   uploadedFiles?: Prisma.FileAttachmentUpdateManyWithoutUploadedByNestedInput
@@ -4587,6 +5753,10 @@ export type UserUncheckedUpdateWithoutDispenseRecordsHandledInput = {
   stockMovementsCreated?: Prisma.StockMovementUncheckedUpdateManyWithoutCreatedByNestedInput
   createdInvoices?: Prisma.InvoiceUncheckedUpdateManyWithoutCreatedByNestedInput
   createdPayments?: Prisma.PaymentUncheckedUpdateManyWithoutCreatedByNestedInput
+  staffCalendars?: Prisma.CalendarUncheckedUpdateManyWithoutUserNestedInput
+  assignedShifts?: Prisma.ShiftUncheckedUpdateManyWithoutUserNestedInput
+  assignedShiftsCreated?: Prisma.ShiftUncheckedUpdateManyWithoutAssignedByNestedInput
+  swappedFromShifts?: Prisma.ShiftUncheckedUpdateManyWithoutSwappedFromNestedInput
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorUserNestedInput
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
   uploadedFiles?: Prisma.FileAttachmentUncheckedUpdateManyWithoutUploadedByNestedInput
@@ -4627,6 +5797,10 @@ export type UserCreateWithoutRadiologyOrdersOrderedInput = {
   stockMovementsCreated?: Prisma.StockMovementCreateNestedManyWithoutCreatedByInput
   createdInvoices?: Prisma.InvoiceCreateNestedManyWithoutCreatedByInput
   createdPayments?: Prisma.PaymentCreateNestedManyWithoutCreatedByInput
+  staffCalendars?: Prisma.CalendarCreateNestedManyWithoutUserInput
+  assignedShifts?: Prisma.ShiftCreateNestedManyWithoutUserInput
+  assignedShiftsCreated?: Prisma.ShiftCreateNestedManyWithoutAssignedByInput
+  swappedFromShifts?: Prisma.ShiftCreateNestedManyWithoutSwappedFromInput
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorUserInput
   notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
   uploadedFiles?: Prisma.FileAttachmentCreateNestedManyWithoutUploadedByInput
@@ -4667,6 +5841,10 @@ export type UserUncheckedCreateWithoutRadiologyOrdersOrderedInput = {
   stockMovementsCreated?: Prisma.StockMovementUncheckedCreateNestedManyWithoutCreatedByInput
   createdInvoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutCreatedByInput
   createdPayments?: Prisma.PaymentUncheckedCreateNestedManyWithoutCreatedByInput
+  staffCalendars?: Prisma.CalendarUncheckedCreateNestedManyWithoutUserInput
+  assignedShifts?: Prisma.ShiftUncheckedCreateNestedManyWithoutUserInput
+  assignedShiftsCreated?: Prisma.ShiftUncheckedCreateNestedManyWithoutAssignedByInput
+  swappedFromShifts?: Prisma.ShiftUncheckedCreateNestedManyWithoutSwappedFromInput
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorUserInput
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
   uploadedFiles?: Prisma.FileAttachmentUncheckedCreateNestedManyWithoutUploadedByInput
@@ -4723,6 +5901,10 @@ export type UserUpdateWithoutRadiologyOrdersOrderedInput = {
   stockMovementsCreated?: Prisma.StockMovementUpdateManyWithoutCreatedByNestedInput
   createdInvoices?: Prisma.InvoiceUpdateManyWithoutCreatedByNestedInput
   createdPayments?: Prisma.PaymentUpdateManyWithoutCreatedByNestedInput
+  staffCalendars?: Prisma.CalendarUpdateManyWithoutUserNestedInput
+  assignedShifts?: Prisma.ShiftUpdateManyWithoutUserNestedInput
+  assignedShiftsCreated?: Prisma.ShiftUpdateManyWithoutAssignedByNestedInput
+  swappedFromShifts?: Prisma.ShiftUpdateManyWithoutSwappedFromNestedInput
   auditLogs?: Prisma.AuditLogUpdateManyWithoutActorUserNestedInput
   notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
   uploadedFiles?: Prisma.FileAttachmentUpdateManyWithoutUploadedByNestedInput
@@ -4763,6 +5945,10 @@ export type UserUncheckedUpdateWithoutRadiologyOrdersOrderedInput = {
   stockMovementsCreated?: Prisma.StockMovementUncheckedUpdateManyWithoutCreatedByNestedInput
   createdInvoices?: Prisma.InvoiceUncheckedUpdateManyWithoutCreatedByNestedInput
   createdPayments?: Prisma.PaymentUncheckedUpdateManyWithoutCreatedByNestedInput
+  staffCalendars?: Prisma.CalendarUncheckedUpdateManyWithoutUserNestedInput
+  assignedShifts?: Prisma.ShiftUncheckedUpdateManyWithoutUserNestedInput
+  assignedShiftsCreated?: Prisma.ShiftUncheckedUpdateManyWithoutAssignedByNestedInput
+  swappedFromShifts?: Prisma.ShiftUncheckedUpdateManyWithoutSwappedFromNestedInput
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorUserNestedInput
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
   uploadedFiles?: Prisma.FileAttachmentUncheckedUpdateManyWithoutUploadedByNestedInput
@@ -4804,6 +5990,10 @@ export type UserCreateWithoutAuditLogsInput = {
   stockMovementsCreated?: Prisma.StockMovementCreateNestedManyWithoutCreatedByInput
   createdInvoices?: Prisma.InvoiceCreateNestedManyWithoutCreatedByInput
   createdPayments?: Prisma.PaymentCreateNestedManyWithoutCreatedByInput
+  staffCalendars?: Prisma.CalendarCreateNestedManyWithoutUserInput
+  assignedShifts?: Prisma.ShiftCreateNestedManyWithoutUserInput
+  assignedShiftsCreated?: Prisma.ShiftCreateNestedManyWithoutAssignedByInput
+  swappedFromShifts?: Prisma.ShiftCreateNestedManyWithoutSwappedFromInput
   notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
   uploadedFiles?: Prisma.FileAttachmentCreateNestedManyWithoutUploadedByInput
 }
@@ -4844,6 +6034,10 @@ export type UserUncheckedCreateWithoutAuditLogsInput = {
   stockMovementsCreated?: Prisma.StockMovementUncheckedCreateNestedManyWithoutCreatedByInput
   createdInvoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutCreatedByInput
   createdPayments?: Prisma.PaymentUncheckedCreateNestedManyWithoutCreatedByInput
+  staffCalendars?: Prisma.CalendarUncheckedCreateNestedManyWithoutUserInput
+  assignedShifts?: Prisma.ShiftUncheckedCreateNestedManyWithoutUserInput
+  assignedShiftsCreated?: Prisma.ShiftUncheckedCreateNestedManyWithoutAssignedByInput
+  swappedFromShifts?: Prisma.ShiftUncheckedCreateNestedManyWithoutSwappedFromInput
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
   uploadedFiles?: Prisma.FileAttachmentUncheckedCreateNestedManyWithoutUploadedByInput
 }
@@ -4900,6 +6094,10 @@ export type UserUpdateWithoutAuditLogsInput = {
   stockMovementsCreated?: Prisma.StockMovementUpdateManyWithoutCreatedByNestedInput
   createdInvoices?: Prisma.InvoiceUpdateManyWithoutCreatedByNestedInput
   createdPayments?: Prisma.PaymentUpdateManyWithoutCreatedByNestedInput
+  staffCalendars?: Prisma.CalendarUpdateManyWithoutUserNestedInput
+  assignedShifts?: Prisma.ShiftUpdateManyWithoutUserNestedInput
+  assignedShiftsCreated?: Prisma.ShiftUpdateManyWithoutAssignedByNestedInput
+  swappedFromShifts?: Prisma.ShiftUpdateManyWithoutSwappedFromNestedInput
   notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
   uploadedFiles?: Prisma.FileAttachmentUpdateManyWithoutUploadedByNestedInput
 }
@@ -4940,6 +6138,10 @@ export type UserUncheckedUpdateWithoutAuditLogsInput = {
   stockMovementsCreated?: Prisma.StockMovementUncheckedUpdateManyWithoutCreatedByNestedInput
   createdInvoices?: Prisma.InvoiceUncheckedUpdateManyWithoutCreatedByNestedInput
   createdPayments?: Prisma.PaymentUncheckedUpdateManyWithoutCreatedByNestedInput
+  staffCalendars?: Prisma.CalendarUncheckedUpdateManyWithoutUserNestedInput
+  assignedShifts?: Prisma.ShiftUncheckedUpdateManyWithoutUserNestedInput
+  assignedShiftsCreated?: Prisma.ShiftUncheckedUpdateManyWithoutAssignedByNestedInput
+  swappedFromShifts?: Prisma.ShiftUncheckedUpdateManyWithoutSwappedFromNestedInput
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
   uploadedFiles?: Prisma.FileAttachmentUncheckedUpdateManyWithoutUploadedByNestedInput
 }
@@ -4980,6 +6182,10 @@ export type UserCreateWithoutNotificationsInput = {
   stockMovementsCreated?: Prisma.StockMovementCreateNestedManyWithoutCreatedByInput
   createdInvoices?: Prisma.InvoiceCreateNestedManyWithoutCreatedByInput
   createdPayments?: Prisma.PaymentCreateNestedManyWithoutCreatedByInput
+  staffCalendars?: Prisma.CalendarCreateNestedManyWithoutUserInput
+  assignedShifts?: Prisma.ShiftCreateNestedManyWithoutUserInput
+  assignedShiftsCreated?: Prisma.ShiftCreateNestedManyWithoutAssignedByInput
+  swappedFromShifts?: Prisma.ShiftCreateNestedManyWithoutSwappedFromInput
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorUserInput
   uploadedFiles?: Prisma.FileAttachmentCreateNestedManyWithoutUploadedByInput
 }
@@ -5020,6 +6226,10 @@ export type UserUncheckedCreateWithoutNotificationsInput = {
   stockMovementsCreated?: Prisma.StockMovementUncheckedCreateNestedManyWithoutCreatedByInput
   createdInvoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutCreatedByInput
   createdPayments?: Prisma.PaymentUncheckedCreateNestedManyWithoutCreatedByInput
+  staffCalendars?: Prisma.CalendarUncheckedCreateNestedManyWithoutUserInput
+  assignedShifts?: Prisma.ShiftUncheckedCreateNestedManyWithoutUserInput
+  assignedShiftsCreated?: Prisma.ShiftUncheckedCreateNestedManyWithoutAssignedByInput
+  swappedFromShifts?: Prisma.ShiftUncheckedCreateNestedManyWithoutSwappedFromInput
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorUserInput
   uploadedFiles?: Prisma.FileAttachmentUncheckedCreateNestedManyWithoutUploadedByInput
 }
@@ -5076,6 +6286,10 @@ export type UserUpdateWithoutNotificationsInput = {
   stockMovementsCreated?: Prisma.StockMovementUpdateManyWithoutCreatedByNestedInput
   createdInvoices?: Prisma.InvoiceUpdateManyWithoutCreatedByNestedInput
   createdPayments?: Prisma.PaymentUpdateManyWithoutCreatedByNestedInput
+  staffCalendars?: Prisma.CalendarUpdateManyWithoutUserNestedInput
+  assignedShifts?: Prisma.ShiftUpdateManyWithoutUserNestedInput
+  assignedShiftsCreated?: Prisma.ShiftUpdateManyWithoutAssignedByNestedInput
+  swappedFromShifts?: Prisma.ShiftUpdateManyWithoutSwappedFromNestedInput
   auditLogs?: Prisma.AuditLogUpdateManyWithoutActorUserNestedInput
   uploadedFiles?: Prisma.FileAttachmentUpdateManyWithoutUploadedByNestedInput
 }
@@ -5116,6 +6330,10 @@ export type UserUncheckedUpdateWithoutNotificationsInput = {
   stockMovementsCreated?: Prisma.StockMovementUncheckedUpdateManyWithoutCreatedByNestedInput
   createdInvoices?: Prisma.InvoiceUncheckedUpdateManyWithoutCreatedByNestedInput
   createdPayments?: Prisma.PaymentUncheckedUpdateManyWithoutCreatedByNestedInput
+  staffCalendars?: Prisma.CalendarUncheckedUpdateManyWithoutUserNestedInput
+  assignedShifts?: Prisma.ShiftUncheckedUpdateManyWithoutUserNestedInput
+  assignedShiftsCreated?: Prisma.ShiftUncheckedUpdateManyWithoutAssignedByNestedInput
+  swappedFromShifts?: Prisma.ShiftUncheckedUpdateManyWithoutSwappedFromNestedInput
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorUserNestedInput
   uploadedFiles?: Prisma.FileAttachmentUncheckedUpdateManyWithoutUploadedByNestedInput
 }
@@ -5156,6 +6374,10 @@ export type UserCreateWithoutUploadedFilesInput = {
   stockMovementsCreated?: Prisma.StockMovementCreateNestedManyWithoutCreatedByInput
   createdInvoices?: Prisma.InvoiceCreateNestedManyWithoutCreatedByInput
   createdPayments?: Prisma.PaymentCreateNestedManyWithoutCreatedByInput
+  staffCalendars?: Prisma.CalendarCreateNestedManyWithoutUserInput
+  assignedShifts?: Prisma.ShiftCreateNestedManyWithoutUserInput
+  assignedShiftsCreated?: Prisma.ShiftCreateNestedManyWithoutAssignedByInput
+  swappedFromShifts?: Prisma.ShiftCreateNestedManyWithoutSwappedFromInput
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorUserInput
   notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
 }
@@ -5196,6 +6418,10 @@ export type UserUncheckedCreateWithoutUploadedFilesInput = {
   stockMovementsCreated?: Prisma.StockMovementUncheckedCreateNestedManyWithoutCreatedByInput
   createdInvoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutCreatedByInput
   createdPayments?: Prisma.PaymentUncheckedCreateNestedManyWithoutCreatedByInput
+  staffCalendars?: Prisma.CalendarUncheckedCreateNestedManyWithoutUserInput
+  assignedShifts?: Prisma.ShiftUncheckedCreateNestedManyWithoutUserInput
+  assignedShiftsCreated?: Prisma.ShiftUncheckedCreateNestedManyWithoutAssignedByInput
+  swappedFromShifts?: Prisma.ShiftUncheckedCreateNestedManyWithoutSwappedFromInput
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorUserInput
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
 }
@@ -5252,6 +6478,10 @@ export type UserUpdateWithoutUploadedFilesInput = {
   stockMovementsCreated?: Prisma.StockMovementUpdateManyWithoutCreatedByNestedInput
   createdInvoices?: Prisma.InvoiceUpdateManyWithoutCreatedByNestedInput
   createdPayments?: Prisma.PaymentUpdateManyWithoutCreatedByNestedInput
+  staffCalendars?: Prisma.CalendarUpdateManyWithoutUserNestedInput
+  assignedShifts?: Prisma.ShiftUpdateManyWithoutUserNestedInput
+  assignedShiftsCreated?: Prisma.ShiftUpdateManyWithoutAssignedByNestedInput
+  swappedFromShifts?: Prisma.ShiftUpdateManyWithoutSwappedFromNestedInput
   auditLogs?: Prisma.AuditLogUpdateManyWithoutActorUserNestedInput
   notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
 }
@@ -5292,6 +6522,10 @@ export type UserUncheckedUpdateWithoutUploadedFilesInput = {
   stockMovementsCreated?: Prisma.StockMovementUncheckedUpdateManyWithoutCreatedByNestedInput
   createdInvoices?: Prisma.InvoiceUncheckedUpdateManyWithoutCreatedByNestedInput
   createdPayments?: Prisma.PaymentUncheckedUpdateManyWithoutCreatedByNestedInput
+  staffCalendars?: Prisma.CalendarUncheckedUpdateManyWithoutUserNestedInput
+  assignedShifts?: Prisma.ShiftUncheckedUpdateManyWithoutUserNestedInput
+  assignedShiftsCreated?: Prisma.ShiftUncheckedUpdateManyWithoutAssignedByNestedInput
+  swappedFromShifts?: Prisma.ShiftUncheckedUpdateManyWithoutSwappedFromNestedInput
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorUserNestedInput
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
 }
@@ -5348,6 +6582,10 @@ export type UserUpdateWithoutPrimaryLocationInput = {
   stockMovementsCreated?: Prisma.StockMovementUpdateManyWithoutCreatedByNestedInput
   createdInvoices?: Prisma.InvoiceUpdateManyWithoutCreatedByNestedInput
   createdPayments?: Prisma.PaymentUpdateManyWithoutCreatedByNestedInput
+  staffCalendars?: Prisma.CalendarUpdateManyWithoutUserNestedInput
+  assignedShifts?: Prisma.ShiftUpdateManyWithoutUserNestedInput
+  assignedShiftsCreated?: Prisma.ShiftUpdateManyWithoutAssignedByNestedInput
+  swappedFromShifts?: Prisma.ShiftUpdateManyWithoutSwappedFromNestedInput
   auditLogs?: Prisma.AuditLogUpdateManyWithoutActorUserNestedInput
   notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
   uploadedFiles?: Prisma.FileAttachmentUpdateManyWithoutUploadedByNestedInput
@@ -5388,6 +6626,10 @@ export type UserUncheckedUpdateWithoutPrimaryLocationInput = {
   stockMovementsCreated?: Prisma.StockMovementUncheckedUpdateManyWithoutCreatedByNestedInput
   createdInvoices?: Prisma.InvoiceUncheckedUpdateManyWithoutCreatedByNestedInput
   createdPayments?: Prisma.PaymentUncheckedUpdateManyWithoutCreatedByNestedInput
+  staffCalendars?: Prisma.CalendarUncheckedUpdateManyWithoutUserNestedInput
+  assignedShifts?: Prisma.ShiftUncheckedUpdateManyWithoutUserNestedInput
+  assignedShiftsCreated?: Prisma.ShiftUncheckedUpdateManyWithoutAssignedByNestedInput
+  swappedFromShifts?: Prisma.ShiftUncheckedUpdateManyWithoutSwappedFromNestedInput
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorUserNestedInput
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
   uploadedFiles?: Prisma.FileAttachmentUncheckedUpdateManyWithoutUploadedByNestedInput
@@ -5435,6 +6677,10 @@ export type UserCountOutputType = {
   stockMovementsCreated: number
   createdInvoices: number
   createdPayments: number
+  staffCalendars: number
+  assignedShifts: number
+  assignedShiftsCreated: number
+  swappedFromShifts: number
   auditLogs: number
   notifications: number
   uploadedFiles: number
@@ -5460,6 +6706,10 @@ export type UserCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.I
   stockMovementsCreated?: boolean | UserCountOutputTypeCountStockMovementsCreatedArgs
   createdInvoices?: boolean | UserCountOutputTypeCountCreatedInvoicesArgs
   createdPayments?: boolean | UserCountOutputTypeCountCreatedPaymentsArgs
+  staffCalendars?: boolean | UserCountOutputTypeCountStaffCalendarsArgs
+  assignedShifts?: boolean | UserCountOutputTypeCountAssignedShiftsArgs
+  assignedShiftsCreated?: boolean | UserCountOutputTypeCountAssignedShiftsCreatedArgs
+  swappedFromShifts?: boolean | UserCountOutputTypeCountSwappedFromShiftsArgs
   auditLogs?: boolean | UserCountOutputTypeCountAuditLogsArgs
   notifications?: boolean | UserCountOutputTypeCountNotificationsArgs
   uploadedFiles?: boolean | UserCountOutputTypeCountUploadedFilesArgs
@@ -5611,6 +6861,34 @@ export type UserCountOutputTypeCountCreatedPaymentsArgs<ExtArgs extends runtime.
 /**
  * UserCountOutputType without action
  */
+export type UserCountOutputTypeCountStaffCalendarsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.CalendarWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountAssignedShiftsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.ShiftWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountAssignedShiftsCreatedArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.ShiftWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountSwappedFromShiftsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.ShiftWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
 export type UserCountOutputTypeCountAuditLogsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   where?: Prisma.AuditLogWhereInput
 }
@@ -5667,6 +6945,10 @@ export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   stockMovementsCreated?: boolean | Prisma.User$stockMovementsCreatedArgs<ExtArgs>
   createdInvoices?: boolean | Prisma.User$createdInvoicesArgs<ExtArgs>
   createdPayments?: boolean | Prisma.User$createdPaymentsArgs<ExtArgs>
+  staffCalendars?: boolean | Prisma.User$staffCalendarsArgs<ExtArgs>
+  assignedShifts?: boolean | Prisma.User$assignedShiftsArgs<ExtArgs>
+  assignedShiftsCreated?: boolean | Prisma.User$assignedShiftsCreatedArgs<ExtArgs>
+  swappedFromShifts?: boolean | Prisma.User$swappedFromShiftsArgs<ExtArgs>
   auditLogs?: boolean | Prisma.User$auditLogsArgs<ExtArgs>
   notifications?: boolean | Prisma.User$notificationsArgs<ExtArgs>
   uploadedFiles?: boolean | Prisma.User$uploadedFilesArgs<ExtArgs>
@@ -5716,6 +6998,10 @@ export type UserInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   stockMovementsCreated?: boolean | Prisma.User$stockMovementsCreatedArgs<ExtArgs>
   createdInvoices?: boolean | Prisma.User$createdInvoicesArgs<ExtArgs>
   createdPayments?: boolean | Prisma.User$createdPaymentsArgs<ExtArgs>
+  staffCalendars?: boolean | Prisma.User$staffCalendarsArgs<ExtArgs>
+  assignedShifts?: boolean | Prisma.User$assignedShiftsArgs<ExtArgs>
+  assignedShiftsCreated?: boolean | Prisma.User$assignedShiftsCreatedArgs<ExtArgs>
+  swappedFromShifts?: boolean | Prisma.User$swappedFromShiftsArgs<ExtArgs>
   auditLogs?: boolean | Prisma.User$auditLogsArgs<ExtArgs>
   notifications?: boolean | Prisma.User$notificationsArgs<ExtArgs>
   uploadedFiles?: boolean | Prisma.User$uploadedFilesArgs<ExtArgs>
@@ -5746,6 +7032,10 @@ export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     stockMovementsCreated: Prisma.$StockMovementPayload<ExtArgs>[]
     createdInvoices: Prisma.$InvoicePayload<ExtArgs>[]
     createdPayments: Prisma.$PaymentPayload<ExtArgs>[]
+    staffCalendars: Prisma.$CalendarPayload<ExtArgs>[]
+    assignedShifts: Prisma.$ShiftPayload<ExtArgs>[]
+    assignedShiftsCreated: Prisma.$ShiftPayload<ExtArgs>[]
+    swappedFromShifts: Prisma.$ShiftPayload<ExtArgs>[]
     auditLogs: Prisma.$AuditLogPayload<ExtArgs>[]
     notifications: Prisma.$NotificationPayload<ExtArgs>[]
     uploadedFiles: Prisma.$FileAttachmentPayload<ExtArgs>[]
@@ -6127,6 +7417,10 @@ export interface Prisma__UserClient<T, Null = never, ExtArgs extends runtime.Typ
   stockMovementsCreated<T extends Prisma.User$stockMovementsCreatedArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$stockMovementsCreatedArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$StockMovementPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   createdInvoices<T extends Prisma.User$createdInvoicesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$createdInvoicesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$InvoicePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   createdPayments<T extends Prisma.User$createdPaymentsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$createdPaymentsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PaymentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  staffCalendars<T extends Prisma.User$staffCalendarsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$staffCalendarsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$CalendarPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  assignedShifts<T extends Prisma.User$assignedShiftsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$assignedShiftsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ShiftPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  assignedShiftsCreated<T extends Prisma.User$assignedShiftsCreatedArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$assignedShiftsCreatedArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ShiftPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  swappedFromShifts<T extends Prisma.User$swappedFromShiftsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$swappedFromShiftsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ShiftPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   auditLogs<T extends Prisma.User$auditLogsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$auditLogsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AuditLogPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   notifications<T extends Prisma.User$notificationsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$notificationsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$NotificationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   uploadedFiles<T extends Prisma.User$uploadedFilesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$uploadedFilesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$FileAttachmentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
@@ -7013,6 +8307,102 @@ export type User$createdPaymentsArgs<ExtArgs extends runtime.Types.Extensions.In
   take?: number
   skip?: number
   distinct?: Prisma.PaymentScalarFieldEnum | Prisma.PaymentScalarFieldEnum[]
+}
+
+/**
+ * User.staffCalendars
+ */
+export type User$staffCalendarsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Calendar
+   */
+  select?: Prisma.CalendarSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Calendar
+   */
+  omit?: Prisma.CalendarOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.CalendarInclude<ExtArgs> | null
+  where?: Prisma.CalendarWhereInput
+  orderBy?: Prisma.CalendarOrderByWithRelationInput | Prisma.CalendarOrderByWithRelationInput[]
+  cursor?: Prisma.CalendarWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.CalendarScalarFieldEnum | Prisma.CalendarScalarFieldEnum[]
+}
+
+/**
+ * User.assignedShifts
+ */
+export type User$assignedShiftsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Shift
+   */
+  select?: Prisma.ShiftSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Shift
+   */
+  omit?: Prisma.ShiftOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ShiftInclude<ExtArgs> | null
+  where?: Prisma.ShiftWhereInput
+  orderBy?: Prisma.ShiftOrderByWithRelationInput | Prisma.ShiftOrderByWithRelationInput[]
+  cursor?: Prisma.ShiftWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.ShiftScalarFieldEnum | Prisma.ShiftScalarFieldEnum[]
+}
+
+/**
+ * User.assignedShiftsCreated
+ */
+export type User$assignedShiftsCreatedArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Shift
+   */
+  select?: Prisma.ShiftSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Shift
+   */
+  omit?: Prisma.ShiftOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ShiftInclude<ExtArgs> | null
+  where?: Prisma.ShiftWhereInput
+  orderBy?: Prisma.ShiftOrderByWithRelationInput | Prisma.ShiftOrderByWithRelationInput[]
+  cursor?: Prisma.ShiftWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.ShiftScalarFieldEnum | Prisma.ShiftScalarFieldEnum[]
+}
+
+/**
+ * User.swappedFromShifts
+ */
+export type User$swappedFromShiftsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Shift
+   */
+  select?: Prisma.ShiftSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Shift
+   */
+  omit?: Prisma.ShiftOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ShiftInclude<ExtArgs> | null
+  where?: Prisma.ShiftWhereInput
+  orderBy?: Prisma.ShiftOrderByWithRelationInput | Prisma.ShiftOrderByWithRelationInput[]
+  cursor?: Prisma.ShiftWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.ShiftScalarFieldEnum | Prisma.ShiftScalarFieldEnum[]
 }
 
 /**

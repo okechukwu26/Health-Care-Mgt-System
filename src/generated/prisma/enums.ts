@@ -240,6 +240,37 @@ export const BedStatus = {
 export type BedStatus = (typeof BedStatus)[keyof typeof BedStatus]
 
 
+export const CalendarType = {
+  TENANT: 'TENANT',
+  STAFF: 'STAFF'
+} as const
+
+export type CalendarType = (typeof CalendarType)[keyof typeof CalendarType]
+
+
+export const ShiftType = {
+  MORNING: 'MORNING',
+  AFTERNOON: 'AFTERNOON',
+  NIGHT: 'NIGHT',
+  ON_CALL: 'ON_CALL'
+} as const
+
+export type ShiftType = (typeof ShiftType)[keyof typeof ShiftType]
+
+
+export const ShiftStatus = {
+  SCHEDULED: 'SCHEDULED',
+  CONFIRMED: 'CONFIRMED',
+  SWAP_REQUESTED: 'SWAP_REQUESTED',
+  COMPLETED: 'COMPLETED',
+  ABSENT: 'ABSENT',
+  SWAPPED: 'SWAPPED',
+  CANCELLED: 'CANCELLED'
+} as const
+
+export type ShiftStatus = (typeof ShiftStatus)[keyof typeof ShiftStatus]
+
+
 export const AllergySeverity = {
   MILD: 'MILD',
   MODERATE: 'MODERATE',

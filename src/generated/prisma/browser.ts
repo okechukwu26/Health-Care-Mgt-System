@@ -190,6 +190,18 @@ export type Room = Prisma.RoomModel
  */
 export type Bed = Prisma.BedModel
 /**
+ * Model Calendar
+ * Facility-wide rota calendar (one per tenant) or a staff member's personal
+ * duty calendar (one per user per tenant). Staff calendars are attached to User.
+ */
+export type Calendar = Prisma.CalendarModel
+/**
+ * Model Shift
+ * A duty assignment for a staff member. Appears on the tenant rota calendar
+ * and on the assigned staff member's personal calendar.
+ */
+export type Shift = Prisma.ShiftModel
+/**
  * Model StaffProfile
  * 
  */

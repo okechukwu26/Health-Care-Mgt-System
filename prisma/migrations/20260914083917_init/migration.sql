@@ -71,6 +71,8 @@ CREATE TABLE `MembershipInvite` (
     INDEX `MembershipInvite_expiresAt_idx`(`expiresAt`),
     INDEX `MembershipInvite_primaryLocationId_idx`(`primaryLocationId`),
     INDEX `MembershipInvite_primaryDepartmentId_idx`(`primaryDepartmentId`),
+    INDEX `MembershipInvite_previousMembershipId_idx`(`previousMembershipId`),
+    UNIQUE INDEX `MembershipInvite_pendingPreviousMembershipId_key`(`pendingPreviousMembershipId`),
     PRIMARY KEY (`id`)
 ) DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 
@@ -614,6 +616,36 @@ CREATE TABLE `LabTestCatalog` (
 ) DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 
 -- CreateTable
+CREATE TABLE `BedOccupancy` (
+    `id` VARCHAR(191) NOT NULL,
+    `tenantId` VARCHAR(191) NOT NULL,
+    `bedId` VARCHAR(191) NOT NULL,
+    `patientId` VARCHAR(191) NOT NULL,
+    `admissionId` VARCHAR(191) NULL,
+    `encounterId` VARCHAR(191) NULL,
+    `checkedInById` VARCHAR(191) NULL,
+    `checkedOutById` VARCHAR(191) NULL,
+    `checkInAt` DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3),
+    `expectedCheckOutAt` DATETIME(3) NULL,
+    `checkOutAt` DATETIME(3) NULL,
+    `status` ENUM('OCCUPIED', 'CHECKED_OUT', 'TRANSFERRED', 'CANCELLED') NOT NULL DEFAULT 'OCCUPIED',
+    `notes` TEXT NULL,
+    `transferReason` TEXT NULL,
+    `dischargeNote` TEXT NULL,
+    `createdAt` DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3),
+    `updatedAt` DATETIME(3) NOT NULL,
+    `deletedAt` DATETIME(3) NULL,
+
+    INDEX `BedOccupancy_tenantId_status_idx`(`tenantId`, `status`),
+    INDEX `BedOccupancy_tenantId_bedId_idx`(`tenantId`, `bedId`),
+    INDEX `BedOccupancy_tenantId_patientId_idx`(`tenantId`, `patientId`),
+    INDEX `BedOccupancy_tenantId_checkInAt_idx`(`tenantId`, `checkInAt`),
+    INDEX `BedOccupancy_tenantId_checkOutAt_idx`(`tenantId`, `checkOutAt`),
+    INDEX `BedOccupancy_bedId_status_idx`(`bedId`, `status`),
+    PRIMARY KEY (`id`)
+) DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+
+-- CreateTable
 CREATE TABLE `Department` (
     `id` VARCHAR(191) NOT NULL,
     `tenantId` VARCHAR(191) NOT NULL,
@@ -734,6 +766,8 @@ CREATE TABLE `Bed` (
     `tenantId` VARCHAR(191) NOT NULL,
     `roomId` VARCHAR(191) NOT NULL,
     `code` VARCHAR(191) NOT NULL,
+    `name` VARCHAR(191) NULL,
+    `bedType` VARCHAR(191) NULL,
     `status` ENUM('AVAILABLE', 'OCCUPIED', 'MAINTENANCE', 'RESERVED') NOT NULL DEFAULT 'AVAILABLE',
     `createdAt` DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3),
     `updatedAt` DATETIME(3) NOT NULL,
@@ -742,6 +776,66 @@ CREATE TABLE `Bed` (
     INDEX `Bed_tenantId_status_idx`(`tenantId`, `status`),
     INDEX `Bed_roomId_idx`(`roomId`),
     UNIQUE INDEX `Bed_tenantId_roomId_code_key`(`tenantId`, `roomId`, `code`),
+    PRIMARY KEY (`id`)
+) DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+
+-- CreateTable
+CREATE TABLE `Calendar` (
+    `id` VARCHAR(191) NOT NULL,
+    `tenantId` VARCHAR(191) NOT NULL,
+    `userId` VARCHAR(191) NULL,
+    `scopeKey` VARCHAR(191) NOT NULL,
+    `type` ENUM('TENANT', 'STAFF') NOT NULL,
+    `name` VARCHAR(191) NOT NULL,
+    `timezone` VARCHAR(191) NOT NULL DEFAULT 'UTC',
+    `createdAt` DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3),
+    `updatedAt` DATETIME(3) NOT NULL,
+    `deletedAt` DATETIME(3) NULL,
+
+    UNIQUE INDEX `Calendar_scopeKey_key`(`scopeKey`),
+    INDEX `Calendar_tenantId_type_idx`(`tenantId`, `type`),
+    INDEX `Calendar_userId_idx`(`userId`),
+    INDEX `Calendar_tenantId_userId_idx`(`tenantId`, `userId`),
+    PRIMARY KEY (`id`)
+) DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+
+-- CreateTable
+CREATE TABLE `Shift` (
+    `id` VARCHAR(191) NOT NULL,
+    `tenantId` VARCHAR(191) NOT NULL,
+    `tenantCalendarId` VARCHAR(191) NOT NULL,
+    `staffCalendarId` VARCHAR(191) NOT NULL,
+    `userId` VARCHAR(191) NOT NULL,
+    `membershipId` VARCHAR(191) NULL,
+    `staffProfileId` VARCHAR(191) NULL,
+    `assignedById` VARCHAR(191) NULL,
+    `swappedFromUserId` VARCHAR(191) NULL,
+    `departmentId` VARCHAR(191) NULL,
+    `locationId` VARCHAR(191) NULL,
+    `shiftType` ENUM('MORNING', 'AFTERNOON', 'NIGHT', 'ON_CALL') NOT NULL,
+    `status` ENUM('SCHEDULED', 'CONFIRMED', 'SWAP_REQUESTED', 'COMPLETED', 'ABSENT', 'SWAPPED', 'CANCELLED') NOT NULL DEFAULT 'SCHEDULED',
+    `shiftDate` DATE NOT NULL,
+    `startTime` VARCHAR(191) NOT NULL,
+    `endTime` VARCHAR(191) NOT NULL,
+    `startsAt` DATETIME(3) NOT NULL,
+    `endsAt` DATETIME(3) NOT NULL,
+    `role` VARCHAR(191) NULL,
+    `wardOrLocation` VARCHAR(191) NULL,
+    `notes` TEXT NULL,
+    `createdAt` DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3),
+    `updatedAt` DATETIME(3) NOT NULL,
+    `deletedAt` DATETIME(3) NULL,
+
+    INDEX `Shift_tenantId_shiftDate_idx`(`tenantId`, `shiftDate`),
+    INDEX `Shift_tenantId_status_idx`(`tenantId`, `status`),
+    INDEX `Shift_tenantId_userId_startsAt_idx`(`tenantId`, `userId`, `startsAt`),
+    INDEX `Shift_tenantId_shiftType_idx`(`tenantId`, `shiftType`),
+    INDEX `Shift_tenantCalendarId_startsAt_idx`(`tenantCalendarId`, `startsAt`),
+    INDEX `Shift_staffCalendarId_startsAt_idx`(`staffCalendarId`, `startsAt`),
+    INDEX `Shift_departmentId_idx`(`departmentId`),
+    INDEX `Shift_locationId_idx`(`locationId`),
+    INDEX `Shift_membershipId_idx`(`membershipId`),
+    INDEX `Shift_staffProfileId_idx`(`staffProfileId`),
     PRIMARY KEY (`id`)
 ) DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 
@@ -1669,6 +1763,27 @@ ALTER TABLE `LabOrderItem` ADD CONSTRAINT `LabOrderItem_labTestCatalogId_fkey` F
 ALTER TABLE `LabTestCatalog` ADD CONSTRAINT `LabTestCatalog_tenantId_fkey` FOREIGN KEY (`tenantId`) REFERENCES `Tenant`(`id`) ON DELETE RESTRICT ON UPDATE CASCADE;
 
 -- AddForeignKey
+ALTER TABLE `BedOccupancy` ADD CONSTRAINT `BedOccupancy_tenantId_fkey` FOREIGN KEY (`tenantId`) REFERENCES `Tenant`(`id`) ON DELETE RESTRICT ON UPDATE CASCADE;
+
+-- AddForeignKey
+ALTER TABLE `BedOccupancy` ADD CONSTRAINT `BedOccupancy_bedId_fkey` FOREIGN KEY (`bedId`) REFERENCES `Bed`(`id`) ON DELETE RESTRICT ON UPDATE CASCADE;
+
+-- AddForeignKey
+ALTER TABLE `BedOccupancy` ADD CONSTRAINT `BedOccupancy_patientId_fkey` FOREIGN KEY (`patientId`) REFERENCES `Patient`(`id`) ON DELETE RESTRICT ON UPDATE CASCADE;
+
+-- AddForeignKey
+ALTER TABLE `BedOccupancy` ADD CONSTRAINT `BedOccupancy_admissionId_fkey` FOREIGN KEY (`admissionId`) REFERENCES `Admission`(`id`) ON DELETE SET NULL ON UPDATE CASCADE;
+
+-- AddForeignKey
+ALTER TABLE `BedOccupancy` ADD CONSTRAINT `BedOccupancy_encounterId_fkey` FOREIGN KEY (`encounterId`) REFERENCES `Encounter`(`id`) ON DELETE SET NULL ON UPDATE CASCADE;
+
+-- AddForeignKey
+ALTER TABLE `BedOccupancy` ADD CONSTRAINT `BedOccupancy_checkedInById_fkey` FOREIGN KEY (`checkedInById`) REFERENCES `User`(`id`) ON DELETE SET NULL ON UPDATE CASCADE;
+
+-- AddForeignKey
+ALTER TABLE `BedOccupancy` ADD CONSTRAINT `BedOccupancy_checkedOutById_fkey` FOREIGN KEY (`checkedOutById`) REFERENCES `User`(`id`) ON DELETE SET NULL ON UPDATE CASCADE;
+
+-- AddForeignKey
 ALTER TABLE `Department` ADD CONSTRAINT `Department_tenantId_fkey` FOREIGN KEY (`tenantId`) REFERENCES `Tenant`(`id`) ON DELETE CASCADE ON UPDATE CASCADE;
 
 -- AddForeignKey
@@ -1712,6 +1827,42 @@ ALTER TABLE `Bed` ADD CONSTRAINT `Bed_tenantId_fkey` FOREIGN KEY (`tenantId`) RE
 
 -- AddForeignKey
 ALTER TABLE `Bed` ADD CONSTRAINT `Bed_roomId_fkey` FOREIGN KEY (`roomId`) REFERENCES `Room`(`id`) ON DELETE RESTRICT ON UPDATE CASCADE;
+
+-- AddForeignKey
+ALTER TABLE `Calendar` ADD CONSTRAINT `Calendar_tenantId_fkey` FOREIGN KEY (`tenantId`) REFERENCES `Tenant`(`id`) ON DELETE CASCADE ON UPDATE CASCADE;
+
+-- AddForeignKey
+ALTER TABLE `Calendar` ADD CONSTRAINT `Calendar_userId_fkey` FOREIGN KEY (`userId`) REFERENCES `User`(`id`) ON DELETE CASCADE ON UPDATE CASCADE;
+
+-- AddForeignKey
+ALTER TABLE `Shift` ADD CONSTRAINT `Shift_tenantId_fkey` FOREIGN KEY (`tenantId`) REFERENCES `Tenant`(`id`) ON DELETE CASCADE ON UPDATE CASCADE;
+
+-- AddForeignKey
+ALTER TABLE `Shift` ADD CONSTRAINT `Shift_tenantCalendarId_fkey` FOREIGN KEY (`tenantCalendarId`) REFERENCES `Calendar`(`id`) ON DELETE RESTRICT ON UPDATE CASCADE;
+
+-- AddForeignKey
+ALTER TABLE `Shift` ADD CONSTRAINT `Shift_staffCalendarId_fkey` FOREIGN KEY (`staffCalendarId`) REFERENCES `Calendar`(`id`) ON DELETE CASCADE ON UPDATE CASCADE;
+
+-- AddForeignKey
+ALTER TABLE `Shift` ADD CONSTRAINT `Shift_userId_fkey` FOREIGN KEY (`userId`) REFERENCES `User`(`id`) ON DELETE CASCADE ON UPDATE CASCADE;
+
+-- AddForeignKey
+ALTER TABLE `Shift` ADD CONSTRAINT `Shift_membershipId_fkey` FOREIGN KEY (`membershipId`) REFERENCES `Membership`(`id`) ON DELETE SET NULL ON UPDATE CASCADE;
+
+-- AddForeignKey
+ALTER TABLE `Shift` ADD CONSTRAINT `Shift_staffProfileId_fkey` FOREIGN KEY (`staffProfileId`) REFERENCES `StaffProfile`(`id`) ON DELETE SET NULL ON UPDATE CASCADE;
+
+-- AddForeignKey
+ALTER TABLE `Shift` ADD CONSTRAINT `Shift_assignedById_fkey` FOREIGN KEY (`assignedById`) REFERENCES `User`(`id`) ON DELETE SET NULL ON UPDATE CASCADE;
+
+-- AddForeignKey
+ALTER TABLE `Shift` ADD CONSTRAINT `Shift_swappedFromUserId_fkey` FOREIGN KEY (`swappedFromUserId`) REFERENCES `User`(`id`) ON DELETE SET NULL ON UPDATE CASCADE;
+
+-- AddForeignKey
+ALTER TABLE `Shift` ADD CONSTRAINT `Shift_departmentId_fkey` FOREIGN KEY (`departmentId`) REFERENCES `Department`(`id`) ON DELETE SET NULL ON UPDATE CASCADE;
+
+-- AddForeignKey
+ALTER TABLE `Shift` ADD CONSTRAINT `Shift_locationId_fkey` FOREIGN KEY (`locationId`) REFERENCES `Location`(`id`) ON DELETE SET NULL ON UPDATE CASCADE;
 
 -- AddForeignKey
 ALTER TABLE `StaffProfile` ADD CONSTRAINT `StaffProfile_tenantId_fkey` FOREIGN KEY (`tenantId`) REFERENCES `Tenant`(`id`) ON DELETE CASCADE ON UPDATE CASCADE;

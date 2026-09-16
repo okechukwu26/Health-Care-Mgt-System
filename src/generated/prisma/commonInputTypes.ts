@@ -725,6 +725,57 @@ export type EnumBedStatusWithAggregatesFilter<$PrismaModel = never> = {
   _max?: Prisma.NestedEnumBedStatusFilter<$PrismaModel>
 }
 
+export type EnumCalendarTypeFilter<$PrismaModel = never> = {
+  equals?: $Enums.CalendarType | Prisma.EnumCalendarTypeFieldRefInput<$PrismaModel>
+  in?: $Enums.CalendarType[]
+  notIn?: $Enums.CalendarType[]
+  not?: Prisma.NestedEnumCalendarTypeFilter<$PrismaModel> | $Enums.CalendarType
+}
+
+export type EnumCalendarTypeWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.CalendarType | Prisma.EnumCalendarTypeFieldRefInput<$PrismaModel>
+  in?: $Enums.CalendarType[]
+  notIn?: $Enums.CalendarType[]
+  not?: Prisma.NestedEnumCalendarTypeWithAggregatesFilter<$PrismaModel> | $Enums.CalendarType
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumCalendarTypeFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumCalendarTypeFilter<$PrismaModel>
+}
+
+export type EnumShiftTypeFilter<$PrismaModel = never> = {
+  equals?: $Enums.ShiftType | Prisma.EnumShiftTypeFieldRefInput<$PrismaModel>
+  in?: $Enums.ShiftType[]
+  notIn?: $Enums.ShiftType[]
+  not?: Prisma.NestedEnumShiftTypeFilter<$PrismaModel> | $Enums.ShiftType
+}
+
+export type EnumShiftStatusFilter<$PrismaModel = never> = {
+  equals?: $Enums.ShiftStatus | Prisma.EnumShiftStatusFieldRefInput<$PrismaModel>
+  in?: $Enums.ShiftStatus[]
+  notIn?: $Enums.ShiftStatus[]
+  not?: Prisma.NestedEnumShiftStatusFilter<$PrismaModel> | $Enums.ShiftStatus
+}
+
+export type EnumShiftTypeWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.ShiftType | Prisma.EnumShiftTypeFieldRefInput<$PrismaModel>
+  in?: $Enums.ShiftType[]
+  notIn?: $Enums.ShiftType[]
+  not?: Prisma.NestedEnumShiftTypeWithAggregatesFilter<$PrismaModel> | $Enums.ShiftType
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumShiftTypeFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumShiftTypeFilter<$PrismaModel>
+}
+
+export type EnumShiftStatusWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.ShiftStatus | Prisma.EnumShiftStatusFieldRefInput<$PrismaModel>
+  in?: $Enums.ShiftStatus[]
+  notIn?: $Enums.ShiftStatus[]
+  not?: Prisma.NestedEnumShiftStatusWithAggregatesFilter<$PrismaModel> | $Enums.ShiftStatus
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumShiftStatusFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumShiftStatusFilter<$PrismaModel>
+}
+
 export type EnumAllergySeverityFilter<$PrismaModel = never> = {
   equals?: $Enums.AllergySeverity | Prisma.EnumAllergySeverityFieldRefInput<$PrismaModel>
   in?: $Enums.AllergySeverity[]
@@ -1821,6 +1872,57 @@ export type NestedEnumBedStatusWithAggregatesFilter<$PrismaModel = never> = {
   _count?: Prisma.NestedIntFilter<$PrismaModel>
   _min?: Prisma.NestedEnumBedStatusFilter<$PrismaModel>
   _max?: Prisma.NestedEnumBedStatusFilter<$PrismaModel>
+}
+
+export type NestedEnumCalendarTypeFilter<$PrismaModel = never> = {
+  equals?: $Enums.CalendarType | Prisma.EnumCalendarTypeFieldRefInput<$PrismaModel>
+  in?: $Enums.CalendarType[]
+  notIn?: $Enums.CalendarType[]
+  not?: Prisma.NestedEnumCalendarTypeFilter<$PrismaModel> | $Enums.CalendarType
+}
+
+export type NestedEnumCalendarTypeWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.CalendarType | Prisma.EnumCalendarTypeFieldRefInput<$PrismaModel>
+  in?: $Enums.CalendarType[]
+  notIn?: $Enums.CalendarType[]
+  not?: Prisma.NestedEnumCalendarTypeWithAggregatesFilter<$PrismaModel> | $Enums.CalendarType
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumCalendarTypeFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumCalendarTypeFilter<$PrismaModel>
+}
+
+export type NestedEnumShiftTypeFilter<$PrismaModel = never> = {
+  equals?: $Enums.ShiftType | Prisma.EnumShiftTypeFieldRefInput<$PrismaModel>
+  in?: $Enums.ShiftType[]
+  notIn?: $Enums.ShiftType[]
+  not?: Prisma.NestedEnumShiftTypeFilter<$PrismaModel> | $Enums.ShiftType
+}
+
+export type NestedEnumShiftStatusFilter<$PrismaModel = never> = {
+  equals?: $Enums.ShiftStatus | Prisma.EnumShiftStatusFieldRefInput<$PrismaModel>
+  in?: $Enums.ShiftStatus[]
+  notIn?: $Enums.ShiftStatus[]
+  not?: Prisma.NestedEnumShiftStatusFilter<$PrismaModel> | $Enums.ShiftStatus
+}
+
+export type NestedEnumShiftTypeWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.ShiftType | Prisma.EnumShiftTypeFieldRefInput<$PrismaModel>
+  in?: $Enums.ShiftType[]
+  notIn?: $Enums.ShiftType[]
+  not?: Prisma.NestedEnumShiftTypeWithAggregatesFilter<$PrismaModel> | $Enums.ShiftType
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumShiftTypeFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumShiftTypeFilter<$PrismaModel>
+}
+
+export type NestedEnumShiftStatusWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.ShiftStatus | Prisma.EnumShiftStatusFieldRefInput<$PrismaModel>
+  in?: $Enums.ShiftStatus[]
+  notIn?: $Enums.ShiftStatus[]
+  not?: Prisma.NestedEnumShiftStatusWithAggregatesFilter<$PrismaModel> | $Enums.ShiftStatus
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumShiftStatusFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumShiftStatusFilter<$PrismaModel>
 }
 
 export type NestedEnumAllergySeverityFilter<$PrismaModel = never> = {

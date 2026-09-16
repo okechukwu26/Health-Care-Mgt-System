@@ -64,8 +64,8 @@ export class PrismaMembershipRepository implements MembershipRepository {
     return row ? this.toDomain(row) : null;
   }
   async findUserById(id: string) {
-    const row = await db().membership.findUnique({
-      where: { id, deletedAt: null },
+    const row = await db().membership.findFirst({
+      where: { userId: id, deletedAt: null },
       include: {
         primaryDepartment: {
           include: {

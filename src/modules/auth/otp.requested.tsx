@@ -7,6 +7,8 @@ import { OtpPurpose } from "../../generated/prisma/enums";
 import { TenantRepository } from "../tenant/domain/tenant.repository";
 import { configs } from "../../config/app.config";
 
+import { sendMail } from "../../shared/kernel/mailer";
+
 const resend = new Resend(process.env.RESEND_API_KEY);
 
 const OTP_SUBJECT_MAP: Record<OtpPurpose, string> = {
@@ -47,9 +49,7 @@ async function createOtpEmail(
     console.error(`[otp-email] tenant ${tenantId} not found — skipping send`);
     return;
   }
-
-  const { error } = await resend.emails.send({
-    from: configs.FROM,
+  const { error } = await sendMail({
     to: email,
     subject: OTP_SUBJECT_MAP[purpose],
     react: (
@@ -65,17 +65,34 @@ async function createOtpEmail(
     ),
   });
 
+  // const { error } = await resend.emails.send({
+  //   from: configs.FROM,
+  //   to: email,
+  //   subject: OTP_SUBJECT_MAP[purpose],
+  //   react: (
+  //     <OtpEmail
+  //       firstName={firstName}
+  //       lastName={lastName}
+  //       code={otp}
+  //       purpose={purpose}
+  //       expiryMinutes={OTP_EXPIRY_MINUTES}
+  //       tenantName={tenant.name}
+  //       tenantLogoUrl={tenant.logoUrl!}
+  //     />
+  //   ),
+  // });
+
   if (error) {
     console.error(`[otp-email] failed to send for user ${userId}`, error);
   }
 }
 async function passwordRest(payload: DomainEvents["password.reset"]) {
   const { email, firstName, lastName, otpCode, expireAt } = payload;
+  console.log(payload);
 
-  await resend.emails.send({
-    from: configs.FROM,
+  await sendMail({
     to: email,
-    subject: `Your  password reset code`,
+    subject: "Your password reset code",
     react: (
       <PasswordResetEmail
         firstName={firstName}
@@ -85,4 +102,15 @@ async function passwordRest(payload: DomainEvents["password.reset"]) {
       />
     ),
   });
+
+  // await resend.emails.send({
+  //   from: configs.FROM,
+  //   to: email,
+  //   subject: `Your  password reset code`,
+  //   react: (
+  //     <PasswordResetEmail
+
+  //     />
+  //   ),
+  // });
 }

@@ -85,6 +85,8 @@ export const ModelName = {
   LocationImage: 'LocationImage',
   Room: 'Room',
   Bed: 'Bed',
+  Calendar: 'Calendar',
+  Shift: 'Shift',
   StaffProfile: 'StaffProfile',
   StaffAssignment: 'StaffAssignment',
   Ward: 'Ward',
@@ -777,6 +779,52 @@ export const BedScalarFieldEnum = {
 } as const
 
 export type BedScalarFieldEnum = (typeof BedScalarFieldEnum)[keyof typeof BedScalarFieldEnum]
+
+
+export const CalendarScalarFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  userId: 'userId',
+  scopeKey: 'scopeKey',
+  type: 'type',
+  name: 'name',
+  timezone: 'timezone',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+  deletedAt: 'deletedAt'
+} as const
+
+export type CalendarScalarFieldEnum = (typeof CalendarScalarFieldEnum)[keyof typeof CalendarScalarFieldEnum]
+
+
+export const ShiftScalarFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  tenantCalendarId: 'tenantCalendarId',
+  staffCalendarId: 'staffCalendarId',
+  userId: 'userId',
+  membershipId: 'membershipId',
+  staffProfileId: 'staffProfileId',
+  assignedById: 'assignedById',
+  swappedFromUserId: 'swappedFromUserId',
+  departmentId: 'departmentId',
+  locationId: 'locationId',
+  shiftType: 'shiftType',
+  status: 'status',
+  shiftDate: 'shiftDate',
+  startTime: 'startTime',
+  endTime: 'endTime',
+  startsAt: 'startsAt',
+  endsAt: 'endsAt',
+  role: 'role',
+  wardOrLocation: 'wardOrLocation',
+  notes: 'notes',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+  deletedAt: 'deletedAt'
+} as const
+
+export type ShiftScalarFieldEnum = (typeof ShiftScalarFieldEnum)[keyof typeof ShiftScalarFieldEnum]
 
 
 export const StaffProfileScalarFieldEnum = {
@@ -1842,6 +1890,40 @@ export const BedOrderByRelevanceFieldEnum = {
 } as const
 
 export type BedOrderByRelevanceFieldEnum = (typeof BedOrderByRelevanceFieldEnum)[keyof typeof BedOrderByRelevanceFieldEnum]
+
+
+export const CalendarOrderByRelevanceFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  userId: 'userId',
+  scopeKey: 'scopeKey',
+  name: 'name',
+  timezone: 'timezone'
+} as const
+
+export type CalendarOrderByRelevanceFieldEnum = (typeof CalendarOrderByRelevanceFieldEnum)[keyof typeof CalendarOrderByRelevanceFieldEnum]
+
+
+export const ShiftOrderByRelevanceFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  tenantCalendarId: 'tenantCalendarId',
+  staffCalendarId: 'staffCalendarId',
+  userId: 'userId',
+  membershipId: 'membershipId',
+  staffProfileId: 'staffProfileId',
+  assignedById: 'assignedById',
+  swappedFromUserId: 'swappedFromUserId',
+  departmentId: 'departmentId',
+  locationId: 'locationId',
+  startTime: 'startTime',
+  endTime: 'endTime',
+  role: 'role',
+  wardOrLocation: 'wardOrLocation',
+  notes: 'notes'
+} as const
+
+export type ShiftOrderByRelevanceFieldEnum = (typeof ShiftOrderByRelevanceFieldEnum)[keyof typeof ShiftOrderByRelevanceFieldEnum]
 
 
 export const StaffProfileOrderByRelevanceFieldEnum = {
