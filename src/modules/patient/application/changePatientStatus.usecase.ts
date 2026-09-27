@@ -24,6 +24,13 @@ export class ChangePatientStatusUsecase {
     patient.markDeceased();
     return this.patientRepo.save(patient);
   }
+
+  async changeStatus(id: string, tenantId: string, status: "ACTIVE" | "INACTIVE" | "DECEASED") {
+    if (status === "ACTIVE") return this.markActive(id, tenantId);
+    if (status === "INACTIVE") return this.markInactive(id, tenantId);
+    if (status === "DECEASED") return this.markDeceased(id, tenantId);
+    return this.markActive(id, tenantId);
+  }
   async deletePatient(id: string, tenantId: string) {
     const patient = await this.patientRepo.findById(id, tenantId);
     if (!patient) throw new PatientNotFoundError();

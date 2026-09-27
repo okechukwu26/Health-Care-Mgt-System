@@ -4,11 +4,14 @@ import { Encounter } from "../domain/encounter.entity";
 import { AppointmentRepository } from "../../appointment/domain/appointment.repository";
 import { EncounterType } from "../../../generated/prisma/enums";
 import { AppointmentNotFoundError } from "../../appointment/domain/appointment.errors";
+import { PatientRepository } from "../../patient/domain/patient.repository";
+import { PatientNotFoundError } from "../../patient/domain/patient.errors";
 
 export class StartEncounterUsecase {
   constructor(
     private encounterRepo: EncounterRepository,
     private appointmentRepo: AppointmentRepository,
+    private patientRepo: PatientRepository,
   ) {}
 
   async execute(input: {
@@ -21,6 +24,10 @@ export class StartEncounterUsecase {
     type?: EncounterType | undefined;
     chiefComplaint?: string | undefined;
   }): Promise<Encounter> {
+    const patient = await this.patientRepo.findById(input.patientId, input.tenantId);
+    if (!patient) throw new PatientNotFoundError();
+    patient.assertNotTransferredOut();
+
     if (input.appointmentId) {
       const appointment = await this.appointmentRepo.findById(
         input.appointmentId,

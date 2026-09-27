@@ -35,6 +35,6 @@
     "src/modules/auth/welcomeEmail.tsx",
     "src/notification/emails/inviteEmail.tsx",
     "src/modules/patientAccount/index.tsx"
-  ],
+, "src/notification/appointmentNotification.listener.tsx"  ],
   "exclude": ["node_modules", "dist"]
 }

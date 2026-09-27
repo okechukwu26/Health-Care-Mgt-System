@@ -39,6 +39,7 @@ export class AdmitPatientUseCase {
       if (!patient) {
         throw new NotFoundError("Patient not found");
       }
+      patient.assertNotTransferredOut();
     }
 
     // 2. Check patient doesn't already have an active admission

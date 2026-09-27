@@ -63,6 +63,7 @@ export const ModelName = {
   Session: 'Session',
   Admission: 'Admission',
   Appointment: 'Appointment',
+  AppointmentChangeRequest: 'AppointmentChangeRequest',
   Diagnoses: 'Diagnoses',
   Encounter: 'Encounter',
   Prescription: 'Prescription',
@@ -86,6 +87,7 @@ export const ModelName = {
   Room: 'Room',
   Bed: 'Bed',
   Calendar: 'Calendar',
+  CalendarEvent: 'CalendarEvent',
   Shift: 'Shift',
   StaffProfile: 'StaffProfile',
   StaffAssignment: 'StaffAssignment',
@@ -96,6 +98,8 @@ export const ModelName = {
   Patient: 'Patient',
   PatientAccount: 'PatientAccount',
   PatientSession: 'PatientSession',
+  TenantConnection: 'TenantConnection',
+  PatientTransfer: 'PatientTransfer',
   DispenseRecord: 'DispenseRecord',
   DispenseItem: 'DispenseItem',
   Medication: 'Medication',
@@ -280,6 +284,7 @@ export const UserScalarFieldEnum = {
   lastLoginAt: 'lastLoginAt',
   primaryLocationId: 'primaryLocationId',
   profileUrl: 'profileUrl',
+  hasChangePassword: 'hasChangePassword',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt',
   deletedAt: 'deletedAt'
@@ -351,6 +356,28 @@ export const AppointmentScalarFieldEnum = {
 } as const
 
 export type AppointmentScalarFieldEnum = (typeof AppointmentScalarFieldEnum)[keyof typeof AppointmentScalarFieldEnum]
+
+
+export const AppointmentChangeRequestScalarFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  appointmentId: 'appointmentId',
+  proposedBy: 'proposedBy',
+  proposedByUserId: 'proposedByUserId',
+  proposedByPatientId: 'proposedByPatientId',
+  proposedAt: 'proposedAt',
+  durationMinutes: 'durationMinutes',
+  message: 'message',
+  status: 'status',
+  respondedAt: 'respondedAt',
+  respondedByUserId: 'respondedByUserId',
+  respondedByPatientId: 'respondedByPatientId',
+  responseMessage: 'responseMessage',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type AppointmentChangeRequestScalarFieldEnum = (typeof AppointmentChangeRequestScalarFieldEnum)[keyof typeof AppointmentChangeRequestScalarFieldEnum]
 
 
 export const DiagnosesScalarFieldEnum = {
@@ -768,6 +795,7 @@ export type RoomScalarFieldEnum = (typeof RoomScalarFieldEnum)[keyof typeof Room
 export const BedScalarFieldEnum = {
   id: 'id',
   tenantId: 'tenantId',
+  wardId: 'wardId',
   roomId: 'roomId',
   code: 'code',
   name: 'name',
@@ -785,6 +813,7 @@ export const CalendarScalarFieldEnum = {
   id: 'id',
   tenantId: 'tenantId',
   userId: 'userId',
+  patientId: 'patientId',
   scopeKey: 'scopeKey',
   type: 'type',
   name: 'name',
@@ -795,6 +824,32 @@ export const CalendarScalarFieldEnum = {
 } as const
 
 export type CalendarScalarFieldEnum = (typeof CalendarScalarFieldEnum)[keyof typeof CalendarScalarFieldEnum]
+
+
+export const CalendarEventScalarFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  calendarId: 'calendarId',
+  appointmentId: 'appointmentId',
+  patientId: 'patientId',
+  userId: 'userId',
+  locationId: 'locationId',
+  departmentId: 'departmentId',
+  title: 'title',
+  description: 'description',
+  eventType: 'eventType',
+  startsAt: 'startsAt',
+  endsAt: 'endsAt',
+  durationMinutes: 'durationMinutes',
+  locationName: 'locationName',
+  departmentName: 'departmentName',
+  metadata: 'metadata',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+  deletedAt: 'deletedAt'
+} as const
+
+export type CalendarEventScalarFieldEnum = (typeof CalendarEventScalarFieldEnum)[keyof typeof CalendarEventScalarFieldEnum]
 
 
 export const ShiftScalarFieldEnum = {
@@ -980,6 +1035,7 @@ export const PatientAccountScalarFieldEnum = {
   patientId: 'patientId',
   tenantId: 'tenantId',
   hasChangePassword: 'hasChangePassword',
+  registeredByMembershipId: 'registeredByMembershipId',
   email: 'email',
   passwordHash: 'passwordHash',
   status: 'status',
@@ -1010,6 +1066,58 @@ export const PatientSessionScalarFieldEnum = {
 } as const
 
 export type PatientSessionScalarFieldEnum = (typeof PatientSessionScalarFieldEnum)[keyof typeof PatientSessionScalarFieldEnum]
+
+
+export const TenantConnectionScalarFieldEnum = {
+  id: 'id',
+  requesterTenantId: 'requesterTenantId',
+  receiverTenantId: 'receiverTenantId',
+  status: 'status',
+  notes: 'notes',
+  initiatedByMembershipId: 'initiatedByMembershipId',
+  respondedByMembershipId: 'respondedByMembershipId',
+  respondedAt: 'respondedAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type TenantConnectionScalarFieldEnum = (typeof TenantConnectionScalarFieldEnum)[keyof typeof TenantConnectionScalarFieldEnum]
+
+
+export const PatientTransferScalarFieldEnum = {
+  id: 'id',
+  sourceTenantId: 'sourceTenantId',
+  sourceLocationId: 'sourceLocationId',
+  destinationTenantId: 'destinationTenantId',
+  destinationLocationId: 'destinationLocationId',
+  destinationPatientId: 'destinationPatientId',
+  tenantConnectionId: 'tenantConnectionId',
+  destinationFacility: 'destinationFacility',
+  patientId: 'patientId',
+  patientName: 'patientName',
+  mrn: 'mrn',
+  gender: 'gender',
+  dateOfBirth: 'dateOfBirth',
+  bloodGroup: 'bloodGroup',
+  transferReason: 'transferReason',
+  clinicalSummary: 'clinicalSummary',
+  transportMode: 'transportMode',
+  urgency: 'urgency',
+  status: 'status',
+  dispatchedByMembershipId: 'dispatchedByMembershipId',
+  acceptedByMembershipId: 'acceptedByMembershipId',
+  receivingDoctor: 'receivingDoctor',
+  accompanyingNurse: 'accompanyingNurse',
+  dispatchedAt: 'dispatchedAt',
+  receivedAt: 'receivedAt',
+  completedAt: 'completedAt',
+  notes: 'notes',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+  deletedAt: 'deletedAt'
+} as const
+
+export type PatientTransferScalarFieldEnum = (typeof PatientTransferScalarFieldEnum)[keyof typeof PatientTransferScalarFieldEnum]
 
 
 export const DispenseRecordScalarFieldEnum = {
@@ -1599,6 +1707,21 @@ export const AppointmentOrderByRelevanceFieldEnum = {
 export type AppointmentOrderByRelevanceFieldEnum = (typeof AppointmentOrderByRelevanceFieldEnum)[keyof typeof AppointmentOrderByRelevanceFieldEnum]
 
 
+export const AppointmentChangeRequestOrderByRelevanceFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  appointmentId: 'appointmentId',
+  proposedByUserId: 'proposedByUserId',
+  proposedByPatientId: 'proposedByPatientId',
+  message: 'message',
+  respondedByUserId: 'respondedByUserId',
+  respondedByPatientId: 'respondedByPatientId',
+  responseMessage: 'responseMessage'
+} as const
+
+export type AppointmentChangeRequestOrderByRelevanceFieldEnum = (typeof AppointmentChangeRequestOrderByRelevanceFieldEnum)[keyof typeof AppointmentChangeRequestOrderByRelevanceFieldEnum]
+
+
 export const DiagnosesOrderByRelevanceFieldEnum = {
   id: 'id',
   tenantId: 'tenantId',
@@ -1883,6 +2006,7 @@ export type RoomOrderByRelevanceFieldEnum = (typeof RoomOrderByRelevanceFieldEnu
 export const BedOrderByRelevanceFieldEnum = {
   id: 'id',
   tenantId: 'tenantId',
+  wardId: 'wardId',
   roomId: 'roomId',
   code: 'code',
   name: 'name',
@@ -1896,12 +2020,31 @@ export const CalendarOrderByRelevanceFieldEnum = {
   id: 'id',
   tenantId: 'tenantId',
   userId: 'userId',
+  patientId: 'patientId',
   scopeKey: 'scopeKey',
   name: 'name',
   timezone: 'timezone'
 } as const
 
 export type CalendarOrderByRelevanceFieldEnum = (typeof CalendarOrderByRelevanceFieldEnum)[keyof typeof CalendarOrderByRelevanceFieldEnum]
+
+
+export const CalendarEventOrderByRelevanceFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  calendarId: 'calendarId',
+  appointmentId: 'appointmentId',
+  patientId: 'patientId',
+  userId: 'userId',
+  locationId: 'locationId',
+  departmentId: 'departmentId',
+  title: 'title',
+  description: 'description',
+  locationName: 'locationName',
+  departmentName: 'departmentName'
+} as const
+
+export type CalendarEventOrderByRelevanceFieldEnum = (typeof CalendarEventOrderByRelevanceFieldEnum)[keyof typeof CalendarEventOrderByRelevanceFieldEnum]
 
 
 export const ShiftOrderByRelevanceFieldEnum = {
@@ -2036,6 +2179,7 @@ export const PatientAccountOrderByRelevanceFieldEnum = {
   id: 'id',
   patientId: 'patientId',
   tenantId: 'tenantId',
+  registeredByMembershipId: 'registeredByMembershipId',
   email: 'email',
   passwordHash: 'passwordHash'
 } as const
@@ -2053,6 +2197,43 @@ export const PatientSessionOrderByRelevanceFieldEnum = {
 } as const
 
 export type PatientSessionOrderByRelevanceFieldEnum = (typeof PatientSessionOrderByRelevanceFieldEnum)[keyof typeof PatientSessionOrderByRelevanceFieldEnum]
+
+
+export const TenantConnectionOrderByRelevanceFieldEnum = {
+  id: 'id',
+  requesterTenantId: 'requesterTenantId',
+  receiverTenantId: 'receiverTenantId',
+  notes: 'notes',
+  initiatedByMembershipId: 'initiatedByMembershipId',
+  respondedByMembershipId: 'respondedByMembershipId'
+} as const
+
+export type TenantConnectionOrderByRelevanceFieldEnum = (typeof TenantConnectionOrderByRelevanceFieldEnum)[keyof typeof TenantConnectionOrderByRelevanceFieldEnum]
+
+
+export const PatientTransferOrderByRelevanceFieldEnum = {
+  id: 'id',
+  sourceTenantId: 'sourceTenantId',
+  sourceLocationId: 'sourceLocationId',
+  destinationTenantId: 'destinationTenantId',
+  destinationLocationId: 'destinationLocationId',
+  destinationPatientId: 'destinationPatientId',
+  tenantConnectionId: 'tenantConnectionId',
+  destinationFacility: 'destinationFacility',
+  patientId: 'patientId',
+  patientName: 'patientName',
+  mrn: 'mrn',
+  bloodGroup: 'bloodGroup',
+  transferReason: 'transferReason',
+  clinicalSummary: 'clinicalSummary',
+  dispatchedByMembershipId: 'dispatchedByMembershipId',
+  acceptedByMembershipId: 'acceptedByMembershipId',
+  receivingDoctor: 'receivingDoctor',
+  accompanyingNurse: 'accompanyingNurse',
+  notes: 'notes'
+} as const
+
+export type PatientTransferOrderByRelevanceFieldEnum = (typeof PatientTransferOrderByRelevanceFieldEnum)[keyof typeof PatientTransferOrderByRelevanceFieldEnum]
 
 
 export const DispenseRecordOrderByRelevanceFieldEnum = {

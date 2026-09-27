@@ -1,8 +1,12 @@
 import { v7 as uuidv7 } from "uuid";
-import { PatientAlreadyDeceasedError } from "./patient.errors";
+import {
+  PatientAlreadyDeceasedError,
+  PatientTransferredOutError,
+} from "./patient.errors";
 import { Gender, PatientStatus } from "../../../generated/prisma/enums";
 import { MembershipProps } from "../../member/domain/membership.entity";
 import { LocationProps } from "../../location/domain/location.entity";
+import { PatientAccountProps } from "../../patientAccount/domain/patientAccount.entity";
 
 export interface PatientProps {
   id: string;
@@ -34,6 +38,7 @@ export interface PatientProps {
   deletedAt: Date | null;
   registerByMembership: MembershipProps | null;
   primaryLocation: LocationProps | null;
+  patientAccount: PatientAccountProps | null;
 }
 
 export class Patient {
@@ -81,6 +86,7 @@ export class Patient {
       ...(input.maritalStatus && {
         maritalStatus: input.maritalStatus ?? null,
       }),
+      patientAccount: null,
       city: input.city ?? null,
       stateProvince: input.stateProvince ?? null,
       postalCode: input.postalCode ?? null,
@@ -151,6 +157,9 @@ export class Patient {
   get nationality(): string | null {
     return this.props.nationality;
   }
+  get patientAccount(): PatientAccountProps | null {
+    return this.props.patientAccount;
+  }
   get religion(): string | null {
     return this.props.religion;
   }
@@ -196,19 +205,24 @@ export class Patient {
     language?: string;
     otherNames?: string;
     maritalStatus?: string;
+    genotype?: string;
     city?: string;
     stateProvince?: string;
     postalCode?: string;
     country?: string;
     primaryLocationId?: string;
   }): void {
+    this.assertNotTransferredOut();
     if (input.firstName !== undefined) this.props.firstName = input.firstName;
     if (input.lastName !== undefined) this.props.lastName = input.lastName;
+    if (input.otherNames !== undefined) this.props.otherNames = input.otherNames;
     if (input.dateOfBirth !== undefined)
       this.props.dateOfBirth = input.dateOfBirth;
     if (input.gender !== undefined) this.props.gender = input.gender;
     if (input.bloodGroup !== undefined)
       this.props.bloodGroup = input.bloodGroup;
+    if (input.genotype !== undefined)
+      this.props.genotype = input.genotype;
     if (input.phone !== undefined) this.props.phone = input.phone;
     if (input.email !== undefined) this.props.email = input.email;
     if (input.address !== undefined) this.props.address = input.address;
@@ -220,29 +234,29 @@ export class Patient {
       this.props.postalCode = input.postalCode;
     if (input.country !== undefined) this.props.country = input.country;
     if (input.religion !== undefined) this.props.religion = input.religion;
-    if (input.country !== undefined) this.props.country = input.country;
     if (input.nationality !== undefined)
       this.props.nationality = input.nationality;
     if (input.maritalStatus !== undefined)
       this.props.maritalStatus = input.maritalStatus;
-    if (input.postalCode !== undefined)
-      this.props.postalCode = input.postalCode;
     if (input.primaryLocationId !== undefined)
       this.props.primaryLocationId = input.primaryLocationId;
     this.props.updatedAt = new Date();
   }
 
   markInactive(): void {
+    this.assertNotTransferredOut();
     this.props.status = "INACTIVE";
     this.props.updatedAt = new Date();
   }
 
   markActive(): void {
+    this.assertNotTransferredOut();
     this.props.status = "ACTIVE";
     this.props.updatedAt = new Date();
   }
 
   markDeceased(): void {
+    this.assertNotTransferredOut();
     if (this.props.status === "DECEASED") {
       throw new PatientAlreadyDeceasedError();
     }
@@ -251,8 +265,15 @@ export class Patient {
   }
 
   softDelete(): void {
+    this.assertNotTransferredOut();
     this.props.deletedAt = new Date();
     this.props.updatedAt = new Date();
+  }
+
+  assertNotTransferredOut(): void {
+    if (this.props.status === "TRANSFERRED_OUT") {
+      throw new PatientTransferredOutError();
+    }
   }
 
   toProps(): Readonly<PatientProps> {

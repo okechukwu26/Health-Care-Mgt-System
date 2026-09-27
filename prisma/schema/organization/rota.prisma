@@ -1,6 +1,7 @@
 enum CalendarType {
   TENANT
   STAFF
+  PATIENT
 }
 
 enum ShiftType {
@@ -20,14 +21,25 @@ enum ShiftStatus {
   CANCELLED
 }
 
-/// Facility-wide rota calendar (one per tenant) or a staff member's personal
-/// duty calendar (one per user per tenant). Staff calendars are attached to User.
+enum CalendarEventType {
+  APPOINTMENT
+  SHIFT
+  PROCEDURE
+  CONSULTATION
+  MEETING
+  OTHER
+}
+
+/// Facility-wide rota calendar (one per tenant), staff personal duty calendar,
+/// or patient personal appointment calendar.
 model Calendar {
   id       String @id @default(uuid())
   tenantId String
-  /// Null on the tenant facility calendar. Set on staff calendars.
+  /// Null on tenant facility and patient calendars. Set on staff calendars.
   userId   String?
-  /// Unique scope: "tenant:{tenantId}" or "staff:{tenantId}:{userId}"
+  /// Null on tenant facility and staff calendars. Set on patient calendars.
+  patientId String?
+  /// Unique scope: "tenant:{tenantId}" or "staff:{tenantId}:{userId}" or "patient:{tenantId}:{patientId}"
   scopeKey String @unique
 
   type     CalendarType
@@ -36,9 +48,11 @@ model Calendar {
 
   tenant Tenant @relation(fields: [tenantId], references: [id], onDelete: Cascade)
   user   User?  @relation("UserStaffCalendar", fields: [userId], references: [id], onDelete: Cascade)
+  patient Patient? @relation("PatientCalendar", fields: [patientId], references: [id], onDelete: Cascade)
 
   tenantShifts Shift[] @relation("ShiftTenantCalendar")
   staffShifts  Shift[] @relation("ShiftStaffCalendar")
+  events       CalendarEvent[]
 
   createdAt DateTime  @default(now())
   updatedAt DateTime  @updatedAt
@@ -46,7 +60,48 @@ model Calendar {
 
   @@index([tenantId, type])
   @@index([userId])
+  @@index([patientId])
   @@index([tenantId, userId])
+  @@index([tenantId, patientId])
+}
+
+model CalendarEvent {
+  id              String            @id @default(uuid())
+  tenantId        String
+  calendarId      String
+  appointmentId   String?
+  patientId       String?
+  userId          String?
+  locationId      String?
+  departmentId    String?
+  title           String
+  description     String?           @db.Text
+  eventType       CalendarEventType @default(APPOINTMENT)
+  startsAt        DateTime
+  endsAt          DateTime
+  durationMinutes Int               @default(30)
+  locationName    String?
+  departmentName  String?
+  metadata        Json?
+
+  tenant      Tenant       @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  calendar    Calendar     @relation(fields: [calendarId], references: [id], onDelete: Cascade)
+  appointment Appointment? @relation(fields: [appointmentId], references: [id], onDelete: SetNull)
+  patient     Patient?     @relation(fields: [patientId], references: [id], onDelete: SetNull)
+  user        User?        @relation("UserCalendarEvents", fields: [userId], references: [id], onDelete: SetNull)
+  location    Location?    @relation(fields: [locationId], references: [id], onDelete: SetNull)
+  department  Department?  @relation(fields: [departmentId], references: [id], onDelete: SetNull)
+
+  createdAt   DateTime     @default(now())
+  updatedAt   DateTime     @updatedAt
+  deletedAt   DateTime?
+
+  @@index([tenantId, calendarId, startsAt])
+  @@index([appointmentId])
+  @@index([patientId])
+  @@index([userId])
+  @@index([locationId])
+  @@index([departmentId])
 }
 
 /// A duty assignment for a staff member. Appears on the tenant rota calendar

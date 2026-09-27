@@ -53,6 +53,11 @@ export interface DomainEvents {
     tenantId: string;
   };
   "patientAccount.created": PatientAccountEmail;
+  "appointment.changed": {
+    appointmentId: string;
+    action: "BOOKED" | "RESCHEDULED" | "CANCELLED" | "CHANGE_REQUESTED" | "CHANGE_ACCEPTED" | "CHANGE_REJECTED";
+    tenantId: string;
+  };
 }
 
 class TypedEventBus {
@@ -66,11 +71,11 @@ class TypedEventBus {
 
   emit<K extends keyof DomainEvents>(
     event: K,
-    payload: Omit<DomainEvents[K], "tenantId">,
+    payload: Omit<DomainEvents[K], "tenantId"> & { tenantId?: string },
   ): void {
     const fullPayload = {
       ...payload,
-      tenantId: currentTenantId(),
+      tenantId: payload.tenantId ?? currentTenantId(),
     } as DomainEvents[K];
     this.emitter.emit(event, fullPayload);
   }

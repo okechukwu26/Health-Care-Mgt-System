@@ -27,6 +27,8 @@ export class UpdatePatientUsecase {
       religion?: string;
       primaryLocationId?: string;
       otherNames?: string;
+      maritalStatus?: string;
+      genotype?: string;
     },
   ) {
     const patient = await this.patientRepo.findById(id, tenantId);

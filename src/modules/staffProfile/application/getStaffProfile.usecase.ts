@@ -36,6 +36,8 @@ export class GetStaffProfileUsecase {
     }
     const select: Prisma.StaffProfileSelect = {
       id: true,
+      locationId: true,
+      departmentId: true,
 
       department: true,
       membership: {

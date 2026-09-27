@@ -82,4 +82,15 @@ export const updatePatientSchema = z.object({
   primaryLocationId: z.string().min(1, "cannot be empty").optional(),
 
   otherNames: z.string().trim().optional(),
+
+  maritalStatus: z.string().trim().optional(),
+
+  genotype: z.string().trim().optional(),
+
+  status: z.enum(["ACTIVE", "INACTIVE", "DECEASED"]).optional(),
 });
+
+export const updatePatientStatusSchema = z.object({
+  status: z.enum(["ACTIVE", "INACTIVE", "DECEASED"]),
+});
+

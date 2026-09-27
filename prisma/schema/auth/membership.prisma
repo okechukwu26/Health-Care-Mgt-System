@@ -28,6 +28,7 @@ model Membership {
   type                MembershipType   @default(STANDARD)
   status              MembershipStatus @default(INVITED)
   patients            Patient[]        @relation("PatientRegisteredBy")
+  patientAccount    PatientAccount[] @relation("PatientAccountRegisteredBy")
 
   deactivatedAt   DateTime?
   deactivatedById String?
@@ -59,7 +60,10 @@ model Membership {
   invite       MembershipInvite? @relation("MembershipToInvite")
   staffProfile StaffProfile?
   shifts       Shift[]
-
+  initiatedConnections TenantConnection[] @relation("TenantConnectionInitiator")
+  respondedConnections TenantConnection[] @relation("TenantConnectionResponder")
+  dispatchedTransfers  PatientTransfer[]  @relation("TransferDispatchedBy")
+  acceptedTransfers   PatientTransfer[] @relation("TransferAcceptedBy")
   createdAt DateTime  @default(now())
   updatedAt DateTime  @updatedAt
   deletedAt DateTime?

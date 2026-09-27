@@ -1,4 +1,6 @@
+import { Patient, Prisma } from "../../../generated/prisma/client";
 import { db } from "../../../shared/kernel/prisma";
+import { paginate, PaginatedResult } from "../../../shared/pagination";
 import {
   PatientAccount,
   PatientAccountProps,
@@ -17,6 +19,7 @@ export class PrismaPatientAccountRepository implements PatientAccountRepository 
         tenantId: props.tenantId,
         status: props.status,
         failedLoginAttempts: props.failedLoginAttempts,
+        registeredByMembershipId: props.registeredByMembershipId!,
         ...(props.email !== undefined && { email: props.email }),
         ...(props.passwordHash !== undefined && {
           passwordHash: props.passwordHash,
@@ -85,6 +88,22 @@ export class PrismaPatientAccountRepository implements PatientAccountRepository 
       },
     });
   }
+  async getPaginatedPatientAccount(
+    page: number,
+    limit: number,
+    where: Prisma.PatientAccountWhereInput,
+    select: Prisma.PatientAccountSelect,
+  ): Promise<PaginatedResult<PatientAccount[] | []>> {
+    return paginate("patientAccount", {
+      page,
+      limit,
+      where,
+      select,
+      orderBy: {
+        createdAt: "desc",
+      },
+    });
+  }
 
   private toDomain(row: any): PatientAccount {
     const props: PatientAccountProps = {
@@ -99,6 +118,9 @@ export class PrismaPatientAccountRepository implements PatientAccountRepository 
       failedLoginAttempts: row.failedLoginAttempts,
       lockedUntil: row.lockedUntil ?? undefined,
       deletedAt: row.deletedAt ?? null,
+      registeredByMembershipId: row?.registeredByMembershipId,
+      registeredByMembership: row?.registeredByMembership,
+      hasChangePassword: row?.hasChangePassword,
     };
 
     return PatientAccount.reconstitute(props);

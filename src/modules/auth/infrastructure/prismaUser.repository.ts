@@ -20,6 +20,7 @@ export class PrismaUserRepository implements UserRepository {
         | "hasPassword"
         | "status"
         | "lastLoginAt"
+        | "hasChangePassword"
       >
     >,
   ): Promise<void> {
@@ -29,6 +30,9 @@ export class PrismaUserRepository implements UserRepository {
         ...(data.firstName !== undefined && { firstName: data.firstName }),
         ...(data.lastName !== undefined && { lastName: data.lastName }),
         ...(data.status !== undefined && { status: data.status }),
+        ...(data.hasChangePassword !== undefined && {
+          hasChangePassword: data.hasChangePassword,
+        }),
         ...(data.lastLoginAt !== undefined && {
           lastLoginAt: data.lastLoginAt,
         }),
@@ -96,6 +100,7 @@ export class PrismaUserRepository implements UserRepository {
       lastLoginAt: row.lastLoginAt,
       createdAt: row.createdAt,
       updatedAt: row.updatedAt,
+      hasChangePassword: row.hasChangePassword,
     };
     return User.reconstitute(props);
   }

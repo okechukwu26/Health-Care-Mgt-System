@@ -91,6 +91,23 @@ export const AppointmentStatus = {
 export type AppointmentStatus = (typeof AppointmentStatus)[keyof typeof AppointmentStatus]
 
 
+export const AppointmentChangeRequestActor = {
+  PATIENT: 'PATIENT',
+  CLINICIAN: 'CLINICIAN'
+} as const
+
+export type AppointmentChangeRequestActor = (typeof AppointmentChangeRequestActor)[keyof typeof AppointmentChangeRequestActor]
+
+
+export const AppointmentChangeRequestStatus = {
+  PENDING: 'PENDING',
+  ACCEPTED: 'ACCEPTED',
+  REJECTED: 'REJECTED'
+} as const
+
+export type AppointmentChangeRequestStatus = (typeof AppointmentChangeRequestStatus)[keyof typeof AppointmentChangeRequestStatus]
+
+
 export const DiagnosesType = {
   PROVISIONAL: 'PROVISIONAL',
   FINAL: 'FINAL'
@@ -242,7 +259,8 @@ export type BedStatus = (typeof BedStatus)[keyof typeof BedStatus]
 
 export const CalendarType = {
   TENANT: 'TENANT',
-  STAFF: 'STAFF'
+  STAFF: 'STAFF',
+  PATIENT: 'PATIENT'
 } as const
 
 export type CalendarType = (typeof CalendarType)[keyof typeof CalendarType]
@@ -269,6 +287,18 @@ export const ShiftStatus = {
 } as const
 
 export type ShiftStatus = (typeof ShiftStatus)[keyof typeof ShiftStatus]
+
+
+export const CalendarEventType = {
+  APPOINTMENT: 'APPOINTMENT',
+  SHIFT: 'SHIFT',
+  PROCEDURE: 'PROCEDURE',
+  CONSULTATION: 'CONSULTATION',
+  MEETING: 'MEETING',
+  OTHER: 'OTHER'
+} as const
+
+export type CalendarEventType = (typeof CalendarEventType)[keyof typeof CalendarEventType]
 
 
 export const AllergySeverity = {
@@ -304,7 +334,8 @@ export type Gender = (typeof Gender)[keyof typeof Gender]
 export const PatientStatus = {
   ACTIVE: 'ACTIVE',
   INACTIVE: 'INACTIVE',
-  DECEASED: 'DECEASED'
+  DECEASED: 'DECEASED',
+  TRANSFERRED_OUT: 'TRANSFERRED_OUT'
 } as const
 
 export type PatientStatus = (typeof PatientStatus)[keyof typeof PatientStatus]
@@ -319,6 +350,49 @@ export const PatientAccountStatus = {
 } as const
 
 export type PatientAccountStatus = (typeof PatientAccountStatus)[keyof typeof PatientAccountStatus]
+
+
+export const TenantConnectionStatus = {
+  PENDING: 'PENDING',
+  ACCEPTED: 'ACCEPTED',
+  REJECTED: 'REJECTED',
+  DISCONNECTED: 'DISCONNECTED'
+} as const
+
+export type TenantConnectionStatus = (typeof TenantConnectionStatus)[keyof typeof TenantConnectionStatus]
+
+
+export const TransportMode = {
+  ALS_AMBULANCE: 'ALS_AMBULANCE',
+  BLS_AMBULANCE: 'BLS_AMBULANCE',
+  CRITICAL_AIR: 'CRITICAL_AIR',
+  PRIVATE_VEHICLE: 'PRIVATE_VEHICLE',
+  OTHER: 'OTHER'
+} as const
+
+export type TransportMode = (typeof TransportMode)[keyof typeof TransportMode]
+
+
+export const TransferUrgency = {
+  LOW: 'LOW',
+  MEDIUM: 'MEDIUM',
+  HIGH: 'HIGH',
+  EMERGENCY: 'EMERGENCY'
+} as const
+
+export type TransferUrgency = (typeof TransferUrgency)[keyof typeof TransferUrgency]
+
+
+export const PatientTransferStatus = {
+  PENDING: 'PENDING',
+  APPROVED: 'APPROVED',
+  IN_TRANSIT: 'IN_TRANSIT',
+  COMPLETED: 'COMPLETED',
+  REJECTED: 'REJECTED',
+  CANCELLED: 'CANCELLED'
+} as const
+
+export type PatientTransferStatus = (typeof PatientTransferStatus)[keyof typeof PatientTransferStatus]
 
 
 export const DispenseStatus = {

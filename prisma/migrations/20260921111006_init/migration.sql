@@ -784,8 +784,9 @@ CREATE TABLE `Calendar` (
     `id` VARCHAR(191) NOT NULL,
     `tenantId` VARCHAR(191) NOT NULL,
     `userId` VARCHAR(191) NULL,
+    `patientId` VARCHAR(191) NULL,
     `scopeKey` VARCHAR(191) NOT NULL,
-    `type` ENUM('TENANT', 'STAFF') NOT NULL,
+    `type` ENUM('TENANT', 'STAFF', 'PATIENT') NOT NULL,
     `name` VARCHAR(191) NOT NULL,
     `timezone` VARCHAR(191) NOT NULL DEFAULT 'UTC',
     `createdAt` DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3),
@@ -795,7 +796,41 @@ CREATE TABLE `Calendar` (
     UNIQUE INDEX `Calendar_scopeKey_key`(`scopeKey`),
     INDEX `Calendar_tenantId_type_idx`(`tenantId`, `type`),
     INDEX `Calendar_userId_idx`(`userId`),
+    INDEX `Calendar_patientId_idx`(`patientId`),
     INDEX `Calendar_tenantId_userId_idx`(`tenantId`, `userId`),
+    INDEX `Calendar_tenantId_patientId_idx`(`tenantId`, `patientId`),
+    PRIMARY KEY (`id`)
+) DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+
+-- CreateTable
+CREATE TABLE `CalendarEvent` (
+    `id` VARCHAR(191) NOT NULL,
+    `tenantId` VARCHAR(191) NOT NULL,
+    `calendarId` VARCHAR(191) NOT NULL,
+    `appointmentId` VARCHAR(191) NULL,
+    `patientId` VARCHAR(191) NULL,
+    `userId` VARCHAR(191) NULL,
+    `locationId` VARCHAR(191) NULL,
+    `departmentId` VARCHAR(191) NULL,
+    `title` VARCHAR(191) NOT NULL,
+    `description` TEXT NULL,
+    `eventType` ENUM('APPOINTMENT', 'SHIFT', 'PROCEDURE', 'CONSULTATION', 'MEETING', 'OTHER') NOT NULL DEFAULT 'APPOINTMENT',
+    `startsAt` DATETIME(3) NOT NULL,
+    `endsAt` DATETIME(3) NOT NULL,
+    `durationMinutes` INTEGER NOT NULL DEFAULT 30,
+    `locationName` VARCHAR(191) NULL,
+    `departmentName` VARCHAR(191) NULL,
+    `metadata` JSON NULL,
+    `createdAt` DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3),
+    `updatedAt` DATETIME(3) NOT NULL,
+    `deletedAt` DATETIME(3) NULL,
+
+    INDEX `CalendarEvent_tenantId_calendarId_startsAt_idx`(`tenantId`, `calendarId`, `startsAt`),
+    INDEX `CalendarEvent_appointmentId_idx`(`appointmentId`),
+    INDEX `CalendarEvent_patientId_idx`(`patientId`),
+    INDEX `CalendarEvent_userId_idx`(`userId`),
+    INDEX `CalendarEvent_locationId_idx`(`locationId`),
+    INDEX `CalendarEvent_departmentId_idx`(`departmentId`),
     PRIMARY KEY (`id`)
 ) DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 
@@ -1014,6 +1049,7 @@ CREATE TABLE `PatientAccount` (
     `patientId` VARCHAR(191) NOT NULL,
     `tenantId` VARCHAR(191) NOT NULL,
     `hasChangePassword` BOOLEAN NOT NULL DEFAULT false,
+    `registeredByMembershipId` VARCHAR(191) NULL,
     `email` VARCHAR(191) NULL,
     `passwordHash` VARCHAR(191) NULL,
     `status` ENUM('PENDING', 'ACTIVE', 'LOCKED', 'SUSPENDED', 'DISABLED') NOT NULL DEFAULT 'PENDING',
@@ -1049,6 +1085,66 @@ CREATE TABLE `PatientSession` (
     UNIQUE INDEX `PatientSession_currentTokenHash_key`(`currentTokenHash`),
     INDEX `PatientSession_patientAccountId_revokedAt_idx`(`patientAccountId`, `revokedAt`),
     INDEX `PatientSession_expiresAt_idx`(`expiresAt`),
+    PRIMARY KEY (`id`)
+) DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+
+-- CreateTable
+CREATE TABLE `TenantConnection` (
+    `id` VARCHAR(191) NOT NULL,
+    `requesterTenantId` VARCHAR(191) NOT NULL,
+    `receiverTenantId` VARCHAR(191) NOT NULL,
+    `status` ENUM('PENDING', 'ACCEPTED', 'REJECTED', 'DISCONNECTED') NOT NULL DEFAULT 'PENDING',
+    `notes` TEXT NULL,
+    `initiatedByMembershipId` VARCHAR(191) NULL,
+    `respondedByMembershipId` VARCHAR(191) NULL,
+    `respondedAt` DATETIME(3) NULL,
+    `createdAt` DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3),
+    `updatedAt` DATETIME(3) NOT NULL,
+
+    INDEX `TenantConnection_requesterTenantId_status_idx`(`requesterTenantId`, `status`),
+    INDEX `TenantConnection_receiverTenantId_status_idx`(`receiverTenantId`, `status`),
+    UNIQUE INDEX `TenantConnection_requesterTenantId_receiverTenantId_key`(`requesterTenantId`, `receiverTenantId`),
+    PRIMARY KEY (`id`)
+) DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+
+-- CreateTable
+CREATE TABLE `PatientTransfer` (
+    `id` VARCHAR(191) NOT NULL,
+    `sourceTenantId` VARCHAR(191) NOT NULL,
+    `sourceLocationId` VARCHAR(191) NOT NULL,
+    `destinationTenantId` VARCHAR(191) NULL,
+    `destinationLocationId` VARCHAR(191) NULL,
+    `destinationPatientId` VARCHAR(191) NULL,
+    `tenantConnectionId` VARCHAR(191) NULL,
+    `destinationFacility` VARCHAR(191) NOT NULL,
+    `patientId` VARCHAR(191) NULL,
+    `patientName` VARCHAR(191) NOT NULL,
+    `mrn` VARCHAR(191) NOT NULL,
+    `gender` ENUM('MALE', 'FEMALE', 'OTHER', 'UNKNOWN') NULL DEFAULT 'UNKNOWN',
+    `dateOfBirth` DATETIME(3) NULL,
+    `bloodGroup` VARCHAR(191) NULL,
+    `transferReason` TEXT NOT NULL,
+    `clinicalSummary` TEXT NULL,
+    `transportMode` ENUM('ALS_AMBULANCE', 'BLS_AMBULANCE', 'CRITICAL_AIR', 'PRIVATE_VEHICLE', 'OTHER') NOT NULL DEFAULT 'ALS_AMBULANCE',
+    `urgency` ENUM('LOW', 'MEDIUM', 'HIGH', 'EMERGENCY') NOT NULL DEFAULT 'HIGH',
+    `status` ENUM('PENDING', 'APPROVED', 'IN_TRANSIT', 'COMPLETED', 'REJECTED', 'CANCELLED') NOT NULL DEFAULT 'PENDING',
+    `dispatchedByMembershipId` VARCHAR(191) NULL,
+    `receivingDoctor` VARCHAR(191) NULL,
+    `accompanyingNurse` VARCHAR(191) NULL,
+    `dispatchedAt` DATETIME(3) NULL,
+    `receivedAt` DATETIME(3) NULL,
+    `completedAt` DATETIME(3) NULL,
+    `notes` TEXT NULL,
+    `createdAt` DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3),
+    `updatedAt` DATETIME(3) NOT NULL,
+    `deletedAt` DATETIME(3) NULL,
+
+    UNIQUE INDEX `PatientTransfer_destinationPatientId_key`(`destinationPatientId`),
+    INDEX `PatientTransfer_sourceTenantId_status_idx`(`sourceTenantId`, `status`),
+    INDEX `PatientTransfer_destinationTenantId_status_idx`(`destinationTenantId`, `status`),
+    INDEX `PatientTransfer_sourceLocationId_idx`(`sourceLocationId`),
+    INDEX `PatientTransfer_destinationLocationId_idx`(`destinationLocationId`),
+    INDEX `PatientTransfer_patientId_idx`(`patientId`),
     PRIMARY KEY (`id`)
 ) DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 
@@ -1835,6 +1931,30 @@ ALTER TABLE `Calendar` ADD CONSTRAINT `Calendar_tenantId_fkey` FOREIGN KEY (`ten
 ALTER TABLE `Calendar` ADD CONSTRAINT `Calendar_userId_fkey` FOREIGN KEY (`userId`) REFERENCES `User`(`id`) ON DELETE CASCADE ON UPDATE CASCADE;
 
 -- AddForeignKey
+ALTER TABLE `Calendar` ADD CONSTRAINT `Calendar_patientId_fkey` FOREIGN KEY (`patientId`) REFERENCES `Patient`(`id`) ON DELETE CASCADE ON UPDATE CASCADE;
+
+-- AddForeignKey
+ALTER TABLE `CalendarEvent` ADD CONSTRAINT `CalendarEvent_tenantId_fkey` FOREIGN KEY (`tenantId`) REFERENCES `Tenant`(`id`) ON DELETE CASCADE ON UPDATE CASCADE;
+
+-- AddForeignKey
+ALTER TABLE `CalendarEvent` ADD CONSTRAINT `CalendarEvent_calendarId_fkey` FOREIGN KEY (`calendarId`) REFERENCES `Calendar`(`id`) ON DELETE CASCADE ON UPDATE CASCADE;
+
+-- AddForeignKey
+ALTER TABLE `CalendarEvent` ADD CONSTRAINT `CalendarEvent_appointmentId_fkey` FOREIGN KEY (`appointmentId`) REFERENCES `Appointment`(`id`) ON DELETE SET NULL ON UPDATE CASCADE;
+
+-- AddForeignKey
+ALTER TABLE `CalendarEvent` ADD CONSTRAINT `CalendarEvent_patientId_fkey` FOREIGN KEY (`patientId`) REFERENCES `Patient`(`id`) ON DELETE SET NULL ON UPDATE CASCADE;
+
+-- AddForeignKey
+ALTER TABLE `CalendarEvent` ADD CONSTRAINT `CalendarEvent_userId_fkey` FOREIGN KEY (`userId`) REFERENCES `User`(`id`) ON DELETE SET NULL ON UPDATE CASCADE;
+
+-- AddForeignKey
+ALTER TABLE `CalendarEvent` ADD CONSTRAINT `CalendarEvent_locationId_fkey` FOREIGN KEY (`locationId`) REFERENCES `Location`(`id`) ON DELETE SET NULL ON UPDATE CASCADE;
+
+-- AddForeignKey
+ALTER TABLE `CalendarEvent` ADD CONSTRAINT `CalendarEvent_departmentId_fkey` FOREIGN KEY (`departmentId`) REFERENCES `Department`(`id`) ON DELETE SET NULL ON UPDATE CASCADE;
+
+-- AddForeignKey
 ALTER TABLE `Shift` ADD CONSTRAINT `Shift_tenantId_fkey` FOREIGN KEY (`tenantId`) REFERENCES `Tenant`(`id`) ON DELETE CASCADE ON UPDATE CASCADE;
 
 -- AddForeignKey
@@ -1928,7 +2048,46 @@ ALTER TABLE `PatientAccount` ADD CONSTRAINT `PatientAccount_patientId_fkey` FORE
 ALTER TABLE `PatientAccount` ADD CONSTRAINT `PatientAccount_tenantId_fkey` FOREIGN KEY (`tenantId`) REFERENCES `Tenant`(`id`) ON DELETE CASCADE ON UPDATE CASCADE;
 
 -- AddForeignKey
+ALTER TABLE `PatientAccount` ADD CONSTRAINT `PatientAccount_registeredByMembershipId_fkey` FOREIGN KEY (`registeredByMembershipId`) REFERENCES `Membership`(`id`) ON DELETE SET NULL ON UPDATE CASCADE;
+
+-- AddForeignKey
 ALTER TABLE `PatientSession` ADD CONSTRAINT `PatientSession_patientAccountId_fkey` FOREIGN KEY (`patientAccountId`) REFERENCES `PatientAccount`(`id`) ON DELETE CASCADE ON UPDATE CASCADE;
+
+-- AddForeignKey
+ALTER TABLE `TenantConnection` ADD CONSTRAINT `TenantConnection_requesterTenantId_fkey` FOREIGN KEY (`requesterTenantId`) REFERENCES `Tenant`(`id`) ON DELETE CASCADE ON UPDATE CASCADE;
+
+-- AddForeignKey
+ALTER TABLE `TenantConnection` ADD CONSTRAINT `TenantConnection_receiverTenantId_fkey` FOREIGN KEY (`receiverTenantId`) REFERENCES `Tenant`(`id`) ON DELETE CASCADE ON UPDATE CASCADE;
+
+-- AddForeignKey
+ALTER TABLE `TenantConnection` ADD CONSTRAINT `TenantConnection_initiatedByMembershipId_fkey` FOREIGN KEY (`initiatedByMembershipId`) REFERENCES `Membership`(`id`) ON DELETE SET NULL ON UPDATE CASCADE;
+
+-- AddForeignKey
+ALTER TABLE `TenantConnection` ADD CONSTRAINT `TenantConnection_respondedByMembershipId_fkey` FOREIGN KEY (`respondedByMembershipId`) REFERENCES `Membership`(`id`) ON DELETE SET NULL ON UPDATE CASCADE;
+
+-- AddForeignKey
+ALTER TABLE `PatientTransfer` ADD CONSTRAINT `PatientTransfer_sourceTenantId_fkey` FOREIGN KEY (`sourceTenantId`) REFERENCES `Tenant`(`id`) ON DELETE CASCADE ON UPDATE CASCADE;
+
+-- AddForeignKey
+ALTER TABLE `PatientTransfer` ADD CONSTRAINT `PatientTransfer_sourceLocationId_fkey` FOREIGN KEY (`sourceLocationId`) REFERENCES `Location`(`id`) ON DELETE RESTRICT ON UPDATE CASCADE;
+
+-- AddForeignKey
+ALTER TABLE `PatientTransfer` ADD CONSTRAINT `PatientTransfer_destinationTenantId_fkey` FOREIGN KEY (`destinationTenantId`) REFERENCES `Tenant`(`id`) ON DELETE SET NULL ON UPDATE CASCADE;
+
+-- AddForeignKey
+ALTER TABLE `PatientTransfer` ADD CONSTRAINT `PatientTransfer_destinationLocationId_fkey` FOREIGN KEY (`destinationLocationId`) REFERENCES `Location`(`id`) ON DELETE SET NULL ON UPDATE CASCADE;
+
+-- AddForeignKey
+ALTER TABLE `PatientTransfer` ADD CONSTRAINT `PatientTransfer_destinationPatientId_fkey` FOREIGN KEY (`destinationPatientId`) REFERENCES `Patient`(`id`) ON DELETE SET NULL ON UPDATE CASCADE;
+
+-- AddForeignKey
+ALTER TABLE `PatientTransfer` ADD CONSTRAINT `PatientTransfer_tenantConnectionId_fkey` FOREIGN KEY (`tenantConnectionId`) REFERENCES `TenantConnection`(`id`) ON DELETE SET NULL ON UPDATE CASCADE;
+
+-- AddForeignKey
+ALTER TABLE `PatientTransfer` ADD CONSTRAINT `PatientTransfer_patientId_fkey` FOREIGN KEY (`patientId`) REFERENCES `Patient`(`id`) ON DELETE SET NULL ON UPDATE CASCADE;
+
+-- AddForeignKey
+ALTER TABLE `PatientTransfer` ADD CONSTRAINT `PatientTransfer_dispatchedByMembershipId_fkey` FOREIGN KEY (`dispatchedByMembershipId`) REFERENCES `Membership`(`id`) ON DELETE SET NULL ON UPDATE CASCADE;
 
 -- AddForeignKey
 ALTER TABLE `DispenseRecord` ADD CONSTRAINT `DispenseRecord_tenantId_fkey` FOREIGN KEY (`tenantId`) REFERENCES `Tenant`(`id`) ON DELETE RESTRICT ON UPDATE CASCADE;

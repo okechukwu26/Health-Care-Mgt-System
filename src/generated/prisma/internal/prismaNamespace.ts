@@ -396,6 +396,7 @@ export const ModelName = {
   Session: 'Session',
   Admission: 'Admission',
   Appointment: 'Appointment',
+  AppointmentChangeRequest: 'AppointmentChangeRequest',
   Diagnoses: 'Diagnoses',
   Encounter: 'Encounter',
   Prescription: 'Prescription',
@@ -419,6 +420,7 @@ export const ModelName = {
   Room: 'Room',
   Bed: 'Bed',
   Calendar: 'Calendar',
+  CalendarEvent: 'CalendarEvent',
   Shift: 'Shift',
   StaffProfile: 'StaffProfile',
   StaffAssignment: 'StaffAssignment',
@@ -429,6 +431,8 @@ export const ModelName = {
   Patient: 'Patient',
   PatientAccount: 'PatientAccount',
   PatientSession: 'PatientSession',
+  TenantConnection: 'TenantConnection',
+  PatientTransfer: 'PatientTransfer',
   DispenseRecord: 'DispenseRecord',
   DispenseItem: 'DispenseItem',
   Medication: 'Medication',
@@ -468,7 +472,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "membership" | "membershipRole" | "membershipInvite" | "membershipInviteRole" | "otp" | "rolePermission" | "permission" | "role" | "user" | "session" | "admission" | "appointment" | "diagnoses" | "encounter" | "prescription" | "prescriptionItem" | "queueSequence" | "vitalSign" | "invoice" | "invoiceItem" | "payment" | "inventoryItem" | "stockImage" | "stockMovement" | "labOrder" | "labOrderItem" | "labTestCatalog" | "bedOccupancy" | "department" | "departmentImage" | "location" | "locationImage" | "room" | "bed" | "calendar" | "shift" | "staffProfile" | "staffAssignment" | "ward" | "allergy" | "emergencyContact" | "insurancePolicy" | "patient" | "patientAccount" | "patientSession" | "dispenseRecord" | "dispenseItem" | "medication" | "radiologyOrder" | "radiologyOrderItem" | "radiologyTestCatalog" | "country" | "state" | "city" | "auditLog" | "notification" | "fileAttachment" | "tenantSetting" | "subscriptionPlan" | "planPrice" | "planPriceProvider" | "planLimit" | "planFeature" | "tenantSubscription" | "subscriptionProvider" | "paymentWebhookEvent" | "tenantSubscriptionEvent" | "tenant" | "mrnSequence"
+    modelProps: "membership" | "membershipRole" | "membershipInvite" | "membershipInviteRole" | "otp" | "rolePermission" | "permission" | "role" | "user" | "session" | "admission" | "appointment" | "appointmentChangeRequest" | "diagnoses" | "encounter" | "prescription" | "prescriptionItem" | "queueSequence" | "vitalSign" | "invoice" | "invoiceItem" | "payment" | "inventoryItem" | "stockImage" | "stockMovement" | "labOrder" | "labOrderItem" | "labTestCatalog" | "bedOccupancy" | "department" | "departmentImage" | "location" | "locationImage" | "room" | "bed" | "calendar" | "calendarEvent" | "shift" | "staffProfile" | "staffAssignment" | "ward" | "allergy" | "emergencyContact" | "insurancePolicy" | "patient" | "patientAccount" | "patientSession" | "tenantConnection" | "patientTransfer" | "dispenseRecord" | "dispenseItem" | "medication" | "radiologyOrder" | "radiologyOrderItem" | "radiologyTestCatalog" | "country" | "state" | "city" | "auditLog" | "notification" | "fileAttachment" | "tenantSetting" | "subscriptionPlan" | "planPrice" | "planPriceProvider" | "planLimit" | "planFeature" | "tenantSubscription" | "subscriptionProvider" | "paymentWebhookEvent" | "tenantSubscriptionEvent" | "tenant" | "mrnSequence"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -1261,6 +1265,72 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         count: {
           args: Prisma.AppointmentCountArgs<ExtArgs>
           result: runtime.Types.Utils.Optional<Prisma.AppointmentCountAggregateOutputType> | number
+        }
+      }
+    }
+    AppointmentChangeRequest: {
+      payload: Prisma.$AppointmentChangeRequestPayload<ExtArgs>
+      fields: Prisma.AppointmentChangeRequestFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.AppointmentChangeRequestFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AppointmentChangeRequestPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.AppointmentChangeRequestFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AppointmentChangeRequestPayload>
+        }
+        findFirst: {
+          args: Prisma.AppointmentChangeRequestFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AppointmentChangeRequestPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.AppointmentChangeRequestFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AppointmentChangeRequestPayload>
+        }
+        findMany: {
+          args: Prisma.AppointmentChangeRequestFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AppointmentChangeRequestPayload>[]
+        }
+        create: {
+          args: Prisma.AppointmentChangeRequestCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AppointmentChangeRequestPayload>
+        }
+        createMany: {
+          args: Prisma.AppointmentChangeRequestCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        delete: {
+          args: Prisma.AppointmentChangeRequestDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AppointmentChangeRequestPayload>
+        }
+        update: {
+          args: Prisma.AppointmentChangeRequestUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AppointmentChangeRequestPayload>
+        }
+        deleteMany: {
+          args: Prisma.AppointmentChangeRequestDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.AppointmentChangeRequestUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        upsert: {
+          args: Prisma.AppointmentChangeRequestUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AppointmentChangeRequestPayload>
+        }
+        aggregate: {
+          args: Prisma.AppointmentChangeRequestAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateAppointmentChangeRequest>
+        }
+        groupBy: {
+          args: Prisma.AppointmentChangeRequestGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AppointmentChangeRequestGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.AppointmentChangeRequestCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AppointmentChangeRequestCountAggregateOutputType> | number
         }
       }
     }
@@ -2782,6 +2852,72 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    CalendarEvent: {
+      payload: Prisma.$CalendarEventPayload<ExtArgs>
+      fields: Prisma.CalendarEventFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.CalendarEventFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CalendarEventPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.CalendarEventFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CalendarEventPayload>
+        }
+        findFirst: {
+          args: Prisma.CalendarEventFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CalendarEventPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.CalendarEventFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CalendarEventPayload>
+        }
+        findMany: {
+          args: Prisma.CalendarEventFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CalendarEventPayload>[]
+        }
+        create: {
+          args: Prisma.CalendarEventCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CalendarEventPayload>
+        }
+        createMany: {
+          args: Prisma.CalendarEventCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        delete: {
+          args: Prisma.CalendarEventDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CalendarEventPayload>
+        }
+        update: {
+          args: Prisma.CalendarEventUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CalendarEventPayload>
+        }
+        deleteMany: {
+          args: Prisma.CalendarEventDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.CalendarEventUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        upsert: {
+          args: Prisma.CalendarEventUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CalendarEventPayload>
+        }
+        aggregate: {
+          args: Prisma.CalendarEventAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateCalendarEvent>
+        }
+        groupBy: {
+          args: Prisma.CalendarEventGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.CalendarEventGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.CalendarEventCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.CalendarEventCountAggregateOutputType> | number
+        }
+      }
+    }
     Shift: {
       payload: Prisma.$ShiftPayload<ExtArgs>
       fields: Prisma.ShiftFieldRefs
@@ -3439,6 +3575,138 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         count: {
           args: Prisma.PatientSessionCountArgs<ExtArgs>
           result: runtime.Types.Utils.Optional<Prisma.PatientSessionCountAggregateOutputType> | number
+        }
+      }
+    }
+    TenantConnection: {
+      payload: Prisma.$TenantConnectionPayload<ExtArgs>
+      fields: Prisma.TenantConnectionFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.TenantConnectionFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TenantConnectionPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.TenantConnectionFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TenantConnectionPayload>
+        }
+        findFirst: {
+          args: Prisma.TenantConnectionFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TenantConnectionPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.TenantConnectionFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TenantConnectionPayload>
+        }
+        findMany: {
+          args: Prisma.TenantConnectionFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TenantConnectionPayload>[]
+        }
+        create: {
+          args: Prisma.TenantConnectionCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TenantConnectionPayload>
+        }
+        createMany: {
+          args: Prisma.TenantConnectionCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        delete: {
+          args: Prisma.TenantConnectionDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TenantConnectionPayload>
+        }
+        update: {
+          args: Prisma.TenantConnectionUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TenantConnectionPayload>
+        }
+        deleteMany: {
+          args: Prisma.TenantConnectionDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.TenantConnectionUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        upsert: {
+          args: Prisma.TenantConnectionUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TenantConnectionPayload>
+        }
+        aggregate: {
+          args: Prisma.TenantConnectionAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateTenantConnection>
+        }
+        groupBy: {
+          args: Prisma.TenantConnectionGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.TenantConnectionGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.TenantConnectionCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.TenantConnectionCountAggregateOutputType> | number
+        }
+      }
+    }
+    PatientTransfer: {
+      payload: Prisma.$PatientTransferPayload<ExtArgs>
+      fields: Prisma.PatientTransferFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.PatientTransferFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PatientTransferPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.PatientTransferFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PatientTransferPayload>
+        }
+        findFirst: {
+          args: Prisma.PatientTransferFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PatientTransferPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.PatientTransferFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PatientTransferPayload>
+        }
+        findMany: {
+          args: Prisma.PatientTransferFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PatientTransferPayload>[]
+        }
+        create: {
+          args: Prisma.PatientTransferCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PatientTransferPayload>
+        }
+        createMany: {
+          args: Prisma.PatientTransferCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        delete: {
+          args: Prisma.PatientTransferDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PatientTransferPayload>
+        }
+        update: {
+          args: Prisma.PatientTransferUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PatientTransferPayload>
+        }
+        deleteMany: {
+          args: Prisma.PatientTransferDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.PatientTransferUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        upsert: {
+          args: Prisma.PatientTransferUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PatientTransferPayload>
+        }
+        aggregate: {
+          args: Prisma.PatientTransferAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregatePatientTransfer>
+        }
+        groupBy: {
+          args: Prisma.PatientTransferGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.PatientTransferGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.PatientTransferCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.PatientTransferCountAggregateOutputType> | number
         }
       }
     }
@@ -5207,6 +5475,7 @@ export const UserScalarFieldEnum = {
   lastLoginAt: 'lastLoginAt',
   primaryLocationId: 'primaryLocationId',
   profileUrl: 'profileUrl',
+  hasChangePassword: 'hasChangePassword',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt',
   deletedAt: 'deletedAt'
@@ -5278,6 +5547,28 @@ export const AppointmentScalarFieldEnum = {
 } as const
 
 export type AppointmentScalarFieldEnum = (typeof AppointmentScalarFieldEnum)[keyof typeof AppointmentScalarFieldEnum]
+
+
+export const AppointmentChangeRequestScalarFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  appointmentId: 'appointmentId',
+  proposedBy: 'proposedBy',
+  proposedByUserId: 'proposedByUserId',
+  proposedByPatientId: 'proposedByPatientId',
+  proposedAt: 'proposedAt',
+  durationMinutes: 'durationMinutes',
+  message: 'message',
+  status: 'status',
+  respondedAt: 'respondedAt',
+  respondedByUserId: 'respondedByUserId',
+  respondedByPatientId: 'respondedByPatientId',
+  responseMessage: 'responseMessage',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type AppointmentChangeRequestScalarFieldEnum = (typeof AppointmentChangeRequestScalarFieldEnum)[keyof typeof AppointmentChangeRequestScalarFieldEnum]
 
 
 export const DiagnosesScalarFieldEnum = {
@@ -5695,6 +5986,7 @@ export type RoomScalarFieldEnum = (typeof RoomScalarFieldEnum)[keyof typeof Room
 export const BedScalarFieldEnum = {
   id: 'id',
   tenantId: 'tenantId',
+  wardId: 'wardId',
   roomId: 'roomId',
   code: 'code',
   name: 'name',
@@ -5712,6 +6004,7 @@ export const CalendarScalarFieldEnum = {
   id: 'id',
   tenantId: 'tenantId',
   userId: 'userId',
+  patientId: 'patientId',
   scopeKey: 'scopeKey',
   type: 'type',
   name: 'name',
@@ -5722,6 +6015,32 @@ export const CalendarScalarFieldEnum = {
 } as const
 
 export type CalendarScalarFieldEnum = (typeof CalendarScalarFieldEnum)[keyof typeof CalendarScalarFieldEnum]
+
+
+export const CalendarEventScalarFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  calendarId: 'calendarId',
+  appointmentId: 'appointmentId',
+  patientId: 'patientId',
+  userId: 'userId',
+  locationId: 'locationId',
+  departmentId: 'departmentId',
+  title: 'title',
+  description: 'description',
+  eventType: 'eventType',
+  startsAt: 'startsAt',
+  endsAt: 'endsAt',
+  durationMinutes: 'durationMinutes',
+  locationName: 'locationName',
+  departmentName: 'departmentName',
+  metadata: 'metadata',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+  deletedAt: 'deletedAt'
+} as const
+
+export type CalendarEventScalarFieldEnum = (typeof CalendarEventScalarFieldEnum)[keyof typeof CalendarEventScalarFieldEnum]
 
 
 export const ShiftScalarFieldEnum = {
@@ -5907,6 +6226,7 @@ export const PatientAccountScalarFieldEnum = {
   patientId: 'patientId',
   tenantId: 'tenantId',
   hasChangePassword: 'hasChangePassword',
+  registeredByMembershipId: 'registeredByMembershipId',
   email: 'email',
   passwordHash: 'passwordHash',
   status: 'status',
@@ -5937,6 +6257,58 @@ export const PatientSessionScalarFieldEnum = {
 } as const
 
 export type PatientSessionScalarFieldEnum = (typeof PatientSessionScalarFieldEnum)[keyof typeof PatientSessionScalarFieldEnum]
+
+
+export const TenantConnectionScalarFieldEnum = {
+  id: 'id',
+  requesterTenantId: 'requesterTenantId',
+  receiverTenantId: 'receiverTenantId',
+  status: 'status',
+  notes: 'notes',
+  initiatedByMembershipId: 'initiatedByMembershipId',
+  respondedByMembershipId: 'respondedByMembershipId',
+  respondedAt: 'respondedAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type TenantConnectionScalarFieldEnum = (typeof TenantConnectionScalarFieldEnum)[keyof typeof TenantConnectionScalarFieldEnum]
+
+
+export const PatientTransferScalarFieldEnum = {
+  id: 'id',
+  sourceTenantId: 'sourceTenantId',
+  sourceLocationId: 'sourceLocationId',
+  destinationTenantId: 'destinationTenantId',
+  destinationLocationId: 'destinationLocationId',
+  destinationPatientId: 'destinationPatientId',
+  tenantConnectionId: 'tenantConnectionId',
+  destinationFacility: 'destinationFacility',
+  patientId: 'patientId',
+  patientName: 'patientName',
+  mrn: 'mrn',
+  gender: 'gender',
+  dateOfBirth: 'dateOfBirth',
+  bloodGroup: 'bloodGroup',
+  transferReason: 'transferReason',
+  clinicalSummary: 'clinicalSummary',
+  transportMode: 'transportMode',
+  urgency: 'urgency',
+  status: 'status',
+  dispatchedByMembershipId: 'dispatchedByMembershipId',
+  acceptedByMembershipId: 'acceptedByMembershipId',
+  receivingDoctor: 'receivingDoctor',
+  accompanyingNurse: 'accompanyingNurse',
+  dispatchedAt: 'dispatchedAt',
+  receivedAt: 'receivedAt',
+  completedAt: 'completedAt',
+  notes: 'notes',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+  deletedAt: 'deletedAt'
+} as const
+
+export type PatientTransferScalarFieldEnum = (typeof PatientTransferScalarFieldEnum)[keyof typeof PatientTransferScalarFieldEnum]
 
 
 export const DispenseRecordScalarFieldEnum = {
@@ -6526,6 +6898,21 @@ export const AppointmentOrderByRelevanceFieldEnum = {
 export type AppointmentOrderByRelevanceFieldEnum = (typeof AppointmentOrderByRelevanceFieldEnum)[keyof typeof AppointmentOrderByRelevanceFieldEnum]
 
 
+export const AppointmentChangeRequestOrderByRelevanceFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  appointmentId: 'appointmentId',
+  proposedByUserId: 'proposedByUserId',
+  proposedByPatientId: 'proposedByPatientId',
+  message: 'message',
+  respondedByUserId: 'respondedByUserId',
+  respondedByPatientId: 'respondedByPatientId',
+  responseMessage: 'responseMessage'
+} as const
+
+export type AppointmentChangeRequestOrderByRelevanceFieldEnum = (typeof AppointmentChangeRequestOrderByRelevanceFieldEnum)[keyof typeof AppointmentChangeRequestOrderByRelevanceFieldEnum]
+
+
 export const DiagnosesOrderByRelevanceFieldEnum = {
   id: 'id',
   tenantId: 'tenantId',
@@ -6810,6 +7197,7 @@ export type RoomOrderByRelevanceFieldEnum = (typeof RoomOrderByRelevanceFieldEnu
 export const BedOrderByRelevanceFieldEnum = {
   id: 'id',
   tenantId: 'tenantId',
+  wardId: 'wardId',
   roomId: 'roomId',
   code: 'code',
   name: 'name',
@@ -6823,12 +7211,31 @@ export const CalendarOrderByRelevanceFieldEnum = {
   id: 'id',
   tenantId: 'tenantId',
   userId: 'userId',
+  patientId: 'patientId',
   scopeKey: 'scopeKey',
   name: 'name',
   timezone: 'timezone'
 } as const
 
 export type CalendarOrderByRelevanceFieldEnum = (typeof CalendarOrderByRelevanceFieldEnum)[keyof typeof CalendarOrderByRelevanceFieldEnum]
+
+
+export const CalendarEventOrderByRelevanceFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  calendarId: 'calendarId',
+  appointmentId: 'appointmentId',
+  patientId: 'patientId',
+  userId: 'userId',
+  locationId: 'locationId',
+  departmentId: 'departmentId',
+  title: 'title',
+  description: 'description',
+  locationName: 'locationName',
+  departmentName: 'departmentName'
+} as const
+
+export type CalendarEventOrderByRelevanceFieldEnum = (typeof CalendarEventOrderByRelevanceFieldEnum)[keyof typeof CalendarEventOrderByRelevanceFieldEnum]
 
 
 export const ShiftOrderByRelevanceFieldEnum = {
@@ -6963,6 +7370,7 @@ export const PatientAccountOrderByRelevanceFieldEnum = {
   id: 'id',
   patientId: 'patientId',
   tenantId: 'tenantId',
+  registeredByMembershipId: 'registeredByMembershipId',
   email: 'email',
   passwordHash: 'passwordHash'
 } as const
@@ -6980,6 +7388,43 @@ export const PatientSessionOrderByRelevanceFieldEnum = {
 } as const
 
 export type PatientSessionOrderByRelevanceFieldEnum = (typeof PatientSessionOrderByRelevanceFieldEnum)[keyof typeof PatientSessionOrderByRelevanceFieldEnum]
+
+
+export const TenantConnectionOrderByRelevanceFieldEnum = {
+  id: 'id',
+  requesterTenantId: 'requesterTenantId',
+  receiverTenantId: 'receiverTenantId',
+  notes: 'notes',
+  initiatedByMembershipId: 'initiatedByMembershipId',
+  respondedByMembershipId: 'respondedByMembershipId'
+} as const
+
+export type TenantConnectionOrderByRelevanceFieldEnum = (typeof TenantConnectionOrderByRelevanceFieldEnum)[keyof typeof TenantConnectionOrderByRelevanceFieldEnum]
+
+
+export const PatientTransferOrderByRelevanceFieldEnum = {
+  id: 'id',
+  sourceTenantId: 'sourceTenantId',
+  sourceLocationId: 'sourceLocationId',
+  destinationTenantId: 'destinationTenantId',
+  destinationLocationId: 'destinationLocationId',
+  destinationPatientId: 'destinationPatientId',
+  tenantConnectionId: 'tenantConnectionId',
+  destinationFacility: 'destinationFacility',
+  patientId: 'patientId',
+  patientName: 'patientName',
+  mrn: 'mrn',
+  bloodGroup: 'bloodGroup',
+  transferReason: 'transferReason',
+  clinicalSummary: 'clinicalSummary',
+  dispatchedByMembershipId: 'dispatchedByMembershipId',
+  acceptedByMembershipId: 'acceptedByMembershipId',
+  receivingDoctor: 'receivingDoctor',
+  accompanyingNurse: 'accompanyingNurse',
+  notes: 'notes'
+} as const
+
+export type PatientTransferOrderByRelevanceFieldEnum = (typeof PatientTransferOrderByRelevanceFieldEnum)[keyof typeof PatientTransferOrderByRelevanceFieldEnum]
 
 
 export const DispenseRecordOrderByRelevanceFieldEnum = {
@@ -7363,6 +7808,20 @@ export type EnumAppointmentStatusFieldRefInput<$PrismaModel> = FieldRefInputType
 
 
 /**
+ * Reference to a field of type 'AppointmentChangeRequestActor'
+ */
+export type EnumAppointmentChangeRequestActorFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'AppointmentChangeRequestActor'>
+    
+
+
+/**
+ * Reference to a field of type 'AppointmentChangeRequestStatus'
+ */
+export type EnumAppointmentChangeRequestStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'AppointmentChangeRequestStatus'>
+    
+
+
+/**
  * Reference to a field of type 'DiagnosesType'
  */
 export type EnumDiagnosesTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'DiagnosesType'>
@@ -7489,6 +7948,13 @@ export type EnumCalendarTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$Pri
 
 
 /**
+ * Reference to a field of type 'CalendarEventType'
+ */
+export type EnumCalendarEventTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'CalendarEventType'>
+    
+
+
+/**
  * Reference to a field of type 'ShiftType'
  */
 export type EnumShiftTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'ShiftType'>
@@ -7534,6 +8000,34 @@ export type EnumPatientStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$Pr
  * Reference to a field of type 'PatientAccountStatus'
  */
 export type EnumPatientAccountStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'PatientAccountStatus'>
+    
+
+
+/**
+ * Reference to a field of type 'TenantConnectionStatus'
+ */
+export type EnumTenantConnectionStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'TenantConnectionStatus'>
+    
+
+
+/**
+ * Reference to a field of type 'TransportMode'
+ */
+export type EnumTransportModeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'TransportMode'>
+    
+
+
+/**
+ * Reference to a field of type 'TransferUrgency'
+ */
+export type EnumTransferUrgencyFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'TransferUrgency'>
+    
+
+
+/**
+ * Reference to a field of type 'PatientTransferStatus'
+ */
+export type EnumPatientTransferStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'PatientTransferStatus'>
     
 
 
@@ -7741,6 +8235,7 @@ export type GlobalOmitConfig = {
   session?: Prisma.SessionOmit
   admission?: Prisma.AdmissionOmit
   appointment?: Prisma.AppointmentOmit
+  appointmentChangeRequest?: Prisma.AppointmentChangeRequestOmit
   diagnoses?: Prisma.DiagnosesOmit
   encounter?: Prisma.EncounterOmit
   prescription?: Prisma.PrescriptionOmit
@@ -7764,6 +8259,7 @@ export type GlobalOmitConfig = {
   room?: Prisma.RoomOmit
   bed?: Prisma.BedOmit
   calendar?: Prisma.CalendarOmit
+  calendarEvent?: Prisma.CalendarEventOmit
   shift?: Prisma.ShiftOmit
   staffProfile?: Prisma.StaffProfileOmit
   staffAssignment?: Prisma.StaffAssignmentOmit
@@ -7774,6 +8270,8 @@ export type GlobalOmitConfig = {
   patient?: Prisma.PatientOmit
   patientAccount?: Prisma.PatientAccountOmit
   patientSession?: Prisma.PatientSessionOmit
+  tenantConnection?: Prisma.TenantConnectionOmit
+  patientTransfer?: Prisma.PatientTransferOmit
   dispenseRecord?: Prisma.DispenseRecordOmit
   dispenseItem?: Prisma.DispenseItemOmit
   medication?: Prisma.MedicationOmit

@@ -31,10 +31,12 @@ enum BedStatus {
 model Bed {
   id       String @id @default(uuid())
   tenantId String
-  roomId   String
+  wardId   String
+  roomId   String?
 
   tenant Tenant @relation(fields: [tenantId], references: [id])
-  room   Room   @relation(fields: [roomId], references: [id])
+  ward   Ward   @relation("WardBeds", fields: [wardId], references: [id])
+  room   Room?  @relation(fields: [roomId], references: [id])
 
   code     String
   name     String?
@@ -48,10 +50,10 @@ model Bed {
   updatedAt DateTime  @updatedAt
   deletedAt DateTime?
 
-  @@unique([tenantId, roomId, code])
+  @@unique([tenantId, wardId, code])
   // "find me an available bed" is the single most time-sensitive query
   // this table serves — keep tenantId + status as the lead index.
   @@index([tenantId, status])
   @@index([roomId])
+  @@index([wardId])
 }
-

@@ -10,7 +10,11 @@ import { AuthContext } from "../../types/express";
 import { successHandler } from "../../shared/middleware/successHandler";
 import { Gender, PatientStatus } from "../../generated/prisma/enums";
 import { validate } from "../../shared/middleware/validate";
-import { registerPatientSchema, updatePatientSchema } from "./validation";
+import {
+  registerPatientSchema,
+  updatePatientSchema,
+  updatePatientStatusSchema,
+} from "./validation";
 import { UpdatePatientUsecase } from "./application/updatePatient.usecase";
 import { ChangePatientStatusUsecase } from "./application/changePatientStatus.usecase";
 import { validatePermission } from "../../shared/middleware/permission";
@@ -659,7 +663,45 @@ router.patch(
       successHandler(res, {
         data,
         message: "patient updated successfully",
-        statusCode: 201,
+        statusCode: 200,
+      });
+    } catch (error) {
+      next(error);
+    }
+  },
+);
+
+router.put(
+  "/:id",
+  validate({ body: updatePatientSchema }),
+  async (req: Request, res: Response, next: NextFunction) => {
+    try {
+      const { id } = req.params as { id: string };
+      const { tenantId } = req.auth as AuthContext;
+      const data = await updatePatient.execute(id, tenantId, req.body);
+      successHandler(res, {
+        data,
+        message: "patient updated successfully",
+        statusCode: 200,
+      });
+    } catch (error) {
+      next(error);
+    }
+  },
+);
+
+router.patch(
+  "/:id/status",
+  validate({ body: updatePatientStatusSchema }),
+  async (req: Request, res: Response, next: NextFunction) => {
+    try {
+      const { id } = req.params as { id: string };
+      const { tenantId } = req.auth as AuthContext;
+      const data = await changePatientStatus.changeStatus(id, tenantId, req.body.status);
+      successHandler(res, {
+        data,
+        message: `patient status updated to ${req.body.status}`,
+        statusCode: 200,
       });
     } catch (error) {
       next(error);

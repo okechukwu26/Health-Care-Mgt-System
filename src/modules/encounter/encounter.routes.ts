@@ -7,6 +7,7 @@ import {
   vitalSignRepo,
   diagnosesRepo,
   appointmentRepo,
+  patientRepo,
 } from "../repo";
 import { StartEncounterUsecase } from "./application/startEncounter.usecase";
 import { UpdateEncounterNotesUsecase } from "./application/updateEncounterNotes.usecase";
@@ -28,6 +29,7 @@ const router = Router();
 const startEncounterUsecase = new StartEncounterUsecase(
   encounterRepo,
   appointmentRepo,
+  patientRepo,
 );
 const updateEncounterNotesUsecase = new UpdateEncounterNotesUsecase(
   encounterRepo,

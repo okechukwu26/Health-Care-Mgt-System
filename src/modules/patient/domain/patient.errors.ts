@@ -18,3 +18,11 @@ export class PatientAlreadyDeceasedError extends Error {
     this.name = "PatientAlreadyDeceasedError";
   }
 }
+
+export class PatientTransferredOutError extends BadRequestError {
+  constructor() {
+    super("patient has been transferred to another facility and is read-only");
+    this.name = "PatientTransferredOutError";
+  }
+}
+import { BadRequestError } from "../../../errors";

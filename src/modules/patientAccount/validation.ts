@@ -11,12 +11,20 @@ export const patientAccountLoginSchema = z.object({
   password: z.string({ error: "is required" }).min(1),
 });
 
+export const patientAccountIdentifySchema = z.object({
+  email: z.email({ error: "is required" }),
+  password: z.string({ error: "is required" }).min(1),
+});
+
 export const patientRefreshTokenSchema = z.object({
   refreshToken: z.string({ error: "is required" }).trim(),
 });
 
 export const updateAccountStatusSchema = z.object({
-  action: z.enum(["suspend", "reactivate", "unlock", "disable"]),
+  action: z.enum(["suspend", "reactivate", "unlock", "disable"]).optional(),
+  status: z.enum(["ACTIVE", "PENDING", "SUSPENDED", "LOCKED", "DISABLED"]).optional(),
+}).refine((data) => !!data.action || !!data.status, {
+  message: "Either action or status must be provided",
 });
 export const changePassword = z.object({
   oldPassword: z.string({ error: "is required" }).trim(),

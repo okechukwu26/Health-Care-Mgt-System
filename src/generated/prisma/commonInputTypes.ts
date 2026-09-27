@@ -389,6 +389,40 @@ export type IntNullableWithAggregatesFilter<$PrismaModel = never> = {
   _max?: Prisma.NestedIntNullableFilter<$PrismaModel>
 }
 
+export type EnumAppointmentChangeRequestActorFilter<$PrismaModel = never> = {
+  equals?: $Enums.AppointmentChangeRequestActor | Prisma.EnumAppointmentChangeRequestActorFieldRefInput<$PrismaModel>
+  in?: $Enums.AppointmentChangeRequestActor[]
+  notIn?: $Enums.AppointmentChangeRequestActor[]
+  not?: Prisma.NestedEnumAppointmentChangeRequestActorFilter<$PrismaModel> | $Enums.AppointmentChangeRequestActor
+}
+
+export type EnumAppointmentChangeRequestStatusFilter<$PrismaModel = never> = {
+  equals?: $Enums.AppointmentChangeRequestStatus | Prisma.EnumAppointmentChangeRequestStatusFieldRefInput<$PrismaModel>
+  in?: $Enums.AppointmentChangeRequestStatus[]
+  notIn?: $Enums.AppointmentChangeRequestStatus[]
+  not?: Prisma.NestedEnumAppointmentChangeRequestStatusFilter<$PrismaModel> | $Enums.AppointmentChangeRequestStatus
+}
+
+export type EnumAppointmentChangeRequestActorWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.AppointmentChangeRequestActor | Prisma.EnumAppointmentChangeRequestActorFieldRefInput<$PrismaModel>
+  in?: $Enums.AppointmentChangeRequestActor[]
+  notIn?: $Enums.AppointmentChangeRequestActor[]
+  not?: Prisma.NestedEnumAppointmentChangeRequestActorWithAggregatesFilter<$PrismaModel> | $Enums.AppointmentChangeRequestActor
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumAppointmentChangeRequestActorFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumAppointmentChangeRequestActorFilter<$PrismaModel>
+}
+
+export type EnumAppointmentChangeRequestStatusWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.AppointmentChangeRequestStatus | Prisma.EnumAppointmentChangeRequestStatusFieldRefInput<$PrismaModel>
+  in?: $Enums.AppointmentChangeRequestStatus[]
+  notIn?: $Enums.AppointmentChangeRequestStatus[]
+  not?: Prisma.NestedEnumAppointmentChangeRequestStatusWithAggregatesFilter<$PrismaModel> | $Enums.AppointmentChangeRequestStatus
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumAppointmentChangeRequestStatusFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumAppointmentChangeRequestStatusFilter<$PrismaModel>
+}
+
 export type EnumDiagnosesTypeFilter<$PrismaModel = never> = {
   equals?: $Enums.DiagnosesType | Prisma.EnumDiagnosesTypeFieldRefInput<$PrismaModel>
   in?: $Enums.DiagnosesType[]
@@ -742,6 +776,23 @@ export type EnumCalendarTypeWithAggregatesFilter<$PrismaModel = never> = {
   _max?: Prisma.NestedEnumCalendarTypeFilter<$PrismaModel>
 }
 
+export type EnumCalendarEventTypeFilter<$PrismaModel = never> = {
+  equals?: $Enums.CalendarEventType | Prisma.EnumCalendarEventTypeFieldRefInput<$PrismaModel>
+  in?: $Enums.CalendarEventType[]
+  notIn?: $Enums.CalendarEventType[]
+  not?: Prisma.NestedEnumCalendarEventTypeFilter<$PrismaModel> | $Enums.CalendarEventType
+}
+
+export type EnumCalendarEventTypeWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.CalendarEventType | Prisma.EnumCalendarEventTypeFieldRefInput<$PrismaModel>
+  in?: $Enums.CalendarEventType[]
+  notIn?: $Enums.CalendarEventType[]
+  not?: Prisma.NestedEnumCalendarEventTypeWithAggregatesFilter<$PrismaModel> | $Enums.CalendarEventType
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumCalendarEventTypeFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumCalendarEventTypeFilter<$PrismaModel>
+}
+
 export type EnumShiftTypeFilter<$PrismaModel = never> = {
   equals?: $Enums.ShiftType | Prisma.EnumShiftTypeFieldRefInput<$PrismaModel>
   in?: $Enums.ShiftType[]
@@ -859,6 +910,91 @@ export type EnumPatientAccountStatusWithAggregatesFilter<$PrismaModel = never> =
   _count?: Prisma.NestedIntFilter<$PrismaModel>
   _min?: Prisma.NestedEnumPatientAccountStatusFilter<$PrismaModel>
   _max?: Prisma.NestedEnumPatientAccountStatusFilter<$PrismaModel>
+}
+
+export type EnumTenantConnectionStatusFilter<$PrismaModel = never> = {
+  equals?: $Enums.TenantConnectionStatus | Prisma.EnumTenantConnectionStatusFieldRefInput<$PrismaModel>
+  in?: $Enums.TenantConnectionStatus[]
+  notIn?: $Enums.TenantConnectionStatus[]
+  not?: Prisma.NestedEnumTenantConnectionStatusFilter<$PrismaModel> | $Enums.TenantConnectionStatus
+}
+
+export type EnumTenantConnectionStatusWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.TenantConnectionStatus | Prisma.EnumTenantConnectionStatusFieldRefInput<$PrismaModel>
+  in?: $Enums.TenantConnectionStatus[]
+  notIn?: $Enums.TenantConnectionStatus[]
+  not?: Prisma.NestedEnumTenantConnectionStatusWithAggregatesFilter<$PrismaModel> | $Enums.TenantConnectionStatus
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumTenantConnectionStatusFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumTenantConnectionStatusFilter<$PrismaModel>
+}
+
+export type EnumGenderNullableFilter<$PrismaModel = never> = {
+  equals?: $Enums.Gender | Prisma.EnumGenderFieldRefInput<$PrismaModel> | null
+  in?: $Enums.Gender[] | null
+  notIn?: $Enums.Gender[] | null
+  not?: Prisma.NestedEnumGenderNullableFilter<$PrismaModel> | $Enums.Gender | null
+}
+
+export type EnumTransportModeFilter<$PrismaModel = never> = {
+  equals?: $Enums.TransportMode | Prisma.EnumTransportModeFieldRefInput<$PrismaModel>
+  in?: $Enums.TransportMode[]
+  notIn?: $Enums.TransportMode[]
+  not?: Prisma.NestedEnumTransportModeFilter<$PrismaModel> | $Enums.TransportMode
+}
+
+export type EnumTransferUrgencyFilter<$PrismaModel = never> = {
+  equals?: $Enums.TransferUrgency | Prisma.EnumTransferUrgencyFieldRefInput<$PrismaModel>
+  in?: $Enums.TransferUrgency[]
+  notIn?: $Enums.TransferUrgency[]
+  not?: Prisma.NestedEnumTransferUrgencyFilter<$PrismaModel> | $Enums.TransferUrgency
+}
+
+export type EnumPatientTransferStatusFilter<$PrismaModel = never> = {
+  equals?: $Enums.PatientTransferStatus | Prisma.EnumPatientTransferStatusFieldRefInput<$PrismaModel>
+  in?: $Enums.PatientTransferStatus[]
+  notIn?: $Enums.PatientTransferStatus[]
+  not?: Prisma.NestedEnumPatientTransferStatusFilter<$PrismaModel> | $Enums.PatientTransferStatus
+}
+
+export type EnumGenderNullableWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.Gender | Prisma.EnumGenderFieldRefInput<$PrismaModel> | null
+  in?: $Enums.Gender[] | null
+  notIn?: $Enums.Gender[] | null
+  not?: Prisma.NestedEnumGenderNullableWithAggregatesFilter<$PrismaModel> | $Enums.Gender | null
+  _count?: Prisma.NestedIntNullableFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumGenderNullableFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumGenderNullableFilter<$PrismaModel>
+}
+
+export type EnumTransportModeWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.TransportMode | Prisma.EnumTransportModeFieldRefInput<$PrismaModel>
+  in?: $Enums.TransportMode[]
+  notIn?: $Enums.TransportMode[]
+  not?: Prisma.NestedEnumTransportModeWithAggregatesFilter<$PrismaModel> | $Enums.TransportMode
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumTransportModeFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumTransportModeFilter<$PrismaModel>
+}
+
+export type EnumTransferUrgencyWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.TransferUrgency | Prisma.EnumTransferUrgencyFieldRefInput<$PrismaModel>
+  in?: $Enums.TransferUrgency[]
+  notIn?: $Enums.TransferUrgency[]
+  not?: Prisma.NestedEnumTransferUrgencyWithAggregatesFilter<$PrismaModel> | $Enums.TransferUrgency
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumTransferUrgencyFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumTransferUrgencyFilter<$PrismaModel>
+}
+
+export type EnumPatientTransferStatusWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.PatientTransferStatus | Prisma.EnumPatientTransferStatusFieldRefInput<$PrismaModel>
+  in?: $Enums.PatientTransferStatus[]
+  notIn?: $Enums.PatientTransferStatus[]
+  not?: Prisma.NestedEnumPatientTransferStatusWithAggregatesFilter<$PrismaModel> | $Enums.PatientTransferStatus
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumPatientTransferStatusFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumPatientTransferStatusFilter<$PrismaModel>
 }
 
 export type EnumDispenseStatusFilter<$PrismaModel = never> = {
@@ -1549,6 +1685,40 @@ export type NestedFloatNullableFilter<$PrismaModel = never> = {
   not?: Prisma.NestedFloatNullableFilter<$PrismaModel> | number | null
 }
 
+export type NestedEnumAppointmentChangeRequestActorFilter<$PrismaModel = never> = {
+  equals?: $Enums.AppointmentChangeRequestActor | Prisma.EnumAppointmentChangeRequestActorFieldRefInput<$PrismaModel>
+  in?: $Enums.AppointmentChangeRequestActor[]
+  notIn?: $Enums.AppointmentChangeRequestActor[]
+  not?: Prisma.NestedEnumAppointmentChangeRequestActorFilter<$PrismaModel> | $Enums.AppointmentChangeRequestActor
+}
+
+export type NestedEnumAppointmentChangeRequestStatusFilter<$PrismaModel = never> = {
+  equals?: $Enums.AppointmentChangeRequestStatus | Prisma.EnumAppointmentChangeRequestStatusFieldRefInput<$PrismaModel>
+  in?: $Enums.AppointmentChangeRequestStatus[]
+  notIn?: $Enums.AppointmentChangeRequestStatus[]
+  not?: Prisma.NestedEnumAppointmentChangeRequestStatusFilter<$PrismaModel> | $Enums.AppointmentChangeRequestStatus
+}
+
+export type NestedEnumAppointmentChangeRequestActorWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.AppointmentChangeRequestActor | Prisma.EnumAppointmentChangeRequestActorFieldRefInput<$PrismaModel>
+  in?: $Enums.AppointmentChangeRequestActor[]
+  notIn?: $Enums.AppointmentChangeRequestActor[]
+  not?: Prisma.NestedEnumAppointmentChangeRequestActorWithAggregatesFilter<$PrismaModel> | $Enums.AppointmentChangeRequestActor
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumAppointmentChangeRequestActorFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumAppointmentChangeRequestActorFilter<$PrismaModel>
+}
+
+export type NestedEnumAppointmentChangeRequestStatusWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.AppointmentChangeRequestStatus | Prisma.EnumAppointmentChangeRequestStatusFieldRefInput<$PrismaModel>
+  in?: $Enums.AppointmentChangeRequestStatus[]
+  notIn?: $Enums.AppointmentChangeRequestStatus[]
+  not?: Prisma.NestedEnumAppointmentChangeRequestStatusWithAggregatesFilter<$PrismaModel> | $Enums.AppointmentChangeRequestStatus
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumAppointmentChangeRequestStatusFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumAppointmentChangeRequestStatusFilter<$PrismaModel>
+}
+
 export type NestedEnumDiagnosesTypeFilter<$PrismaModel = never> = {
   equals?: $Enums.DiagnosesType | Prisma.EnumDiagnosesTypeFieldRefInput<$PrismaModel>
   in?: $Enums.DiagnosesType[]
@@ -1891,6 +2061,23 @@ export type NestedEnumCalendarTypeWithAggregatesFilter<$PrismaModel = never> = {
   _max?: Prisma.NestedEnumCalendarTypeFilter<$PrismaModel>
 }
 
+export type NestedEnumCalendarEventTypeFilter<$PrismaModel = never> = {
+  equals?: $Enums.CalendarEventType | Prisma.EnumCalendarEventTypeFieldRefInput<$PrismaModel>
+  in?: $Enums.CalendarEventType[]
+  notIn?: $Enums.CalendarEventType[]
+  not?: Prisma.NestedEnumCalendarEventTypeFilter<$PrismaModel> | $Enums.CalendarEventType
+}
+
+export type NestedEnumCalendarEventTypeWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.CalendarEventType | Prisma.EnumCalendarEventTypeFieldRefInput<$PrismaModel>
+  in?: $Enums.CalendarEventType[]
+  notIn?: $Enums.CalendarEventType[]
+  not?: Prisma.NestedEnumCalendarEventTypeWithAggregatesFilter<$PrismaModel> | $Enums.CalendarEventType
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumCalendarEventTypeFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumCalendarEventTypeFilter<$PrismaModel>
+}
+
 export type NestedEnumShiftTypeFilter<$PrismaModel = never> = {
   equals?: $Enums.ShiftType | Prisma.EnumShiftTypeFieldRefInput<$PrismaModel>
   in?: $Enums.ShiftType[]
@@ -2008,6 +2195,91 @@ export type NestedEnumPatientAccountStatusWithAggregatesFilter<$PrismaModel = ne
   _count?: Prisma.NestedIntFilter<$PrismaModel>
   _min?: Prisma.NestedEnumPatientAccountStatusFilter<$PrismaModel>
   _max?: Prisma.NestedEnumPatientAccountStatusFilter<$PrismaModel>
+}
+
+export type NestedEnumTenantConnectionStatusFilter<$PrismaModel = never> = {
+  equals?: $Enums.TenantConnectionStatus | Prisma.EnumTenantConnectionStatusFieldRefInput<$PrismaModel>
+  in?: $Enums.TenantConnectionStatus[]
+  notIn?: $Enums.TenantConnectionStatus[]
+  not?: Prisma.NestedEnumTenantConnectionStatusFilter<$PrismaModel> | $Enums.TenantConnectionStatus
+}
+
+export type NestedEnumTenantConnectionStatusWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.TenantConnectionStatus | Prisma.EnumTenantConnectionStatusFieldRefInput<$PrismaModel>
+  in?: $Enums.TenantConnectionStatus[]
+  notIn?: $Enums.TenantConnectionStatus[]
+  not?: Prisma.NestedEnumTenantConnectionStatusWithAggregatesFilter<$PrismaModel> | $Enums.TenantConnectionStatus
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumTenantConnectionStatusFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumTenantConnectionStatusFilter<$PrismaModel>
+}
+
+export type NestedEnumGenderNullableFilter<$PrismaModel = never> = {
+  equals?: $Enums.Gender | Prisma.EnumGenderFieldRefInput<$PrismaModel> | null
+  in?: $Enums.Gender[] | null
+  notIn?: $Enums.Gender[] | null
+  not?: Prisma.NestedEnumGenderNullableFilter<$PrismaModel> | $Enums.Gender | null
+}
+
+export type NestedEnumTransportModeFilter<$PrismaModel = never> = {
+  equals?: $Enums.TransportMode | Prisma.EnumTransportModeFieldRefInput<$PrismaModel>
+  in?: $Enums.TransportMode[]
+  notIn?: $Enums.TransportMode[]
+  not?: Prisma.NestedEnumTransportModeFilter<$PrismaModel> | $Enums.TransportMode
+}
+
+export type NestedEnumTransferUrgencyFilter<$PrismaModel = never> = {
+  equals?: $Enums.TransferUrgency | Prisma.EnumTransferUrgencyFieldRefInput<$PrismaModel>
+  in?: $Enums.TransferUrgency[]
+  notIn?: $Enums.TransferUrgency[]
+  not?: Prisma.NestedEnumTransferUrgencyFilter<$PrismaModel> | $Enums.TransferUrgency
+}
+
+export type NestedEnumPatientTransferStatusFilter<$PrismaModel = never> = {
+  equals?: $Enums.PatientTransferStatus | Prisma.EnumPatientTransferStatusFieldRefInput<$PrismaModel>
+  in?: $Enums.PatientTransferStatus[]
+  notIn?: $Enums.PatientTransferStatus[]
+  not?: Prisma.NestedEnumPatientTransferStatusFilter<$PrismaModel> | $Enums.PatientTransferStatus
+}
+
+export type NestedEnumGenderNullableWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.Gender | Prisma.EnumGenderFieldRefInput<$PrismaModel> | null
+  in?: $Enums.Gender[] | null
+  notIn?: $Enums.Gender[] | null
+  not?: Prisma.NestedEnumGenderNullableWithAggregatesFilter<$PrismaModel> | $Enums.Gender | null
+  _count?: Prisma.NestedIntNullableFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumGenderNullableFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumGenderNullableFilter<$PrismaModel>
+}
+
+export type NestedEnumTransportModeWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.TransportMode | Prisma.EnumTransportModeFieldRefInput<$PrismaModel>
+  in?: $Enums.TransportMode[]
+  notIn?: $Enums.TransportMode[]
+  not?: Prisma.NestedEnumTransportModeWithAggregatesFilter<$PrismaModel> | $Enums.TransportMode
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumTransportModeFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumTransportModeFilter<$PrismaModel>
+}
+
+export type NestedEnumTransferUrgencyWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.TransferUrgency | Prisma.EnumTransferUrgencyFieldRefInput<$PrismaModel>
+  in?: $Enums.TransferUrgency[]
+  notIn?: $Enums.TransferUrgency[]
+  not?: Prisma.NestedEnumTransferUrgencyWithAggregatesFilter<$PrismaModel> | $Enums.TransferUrgency
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumTransferUrgencyFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumTransferUrgencyFilter<$PrismaModel>
+}
+
+export type NestedEnumPatientTransferStatusWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.PatientTransferStatus | Prisma.EnumPatientTransferStatusFieldRefInput<$PrismaModel>
+  in?: $Enums.PatientTransferStatus[]
+  notIn?: $Enums.PatientTransferStatus[]
+  not?: Prisma.NestedEnumPatientTransferStatusWithAggregatesFilter<$PrismaModel> | $Enums.PatientTransferStatus
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumPatientTransferStatusFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumPatientTransferStatusFilter<$PrismaModel>
 }
 
 export type NestedEnumDispenseStatusFilter<$PrismaModel = never> = {

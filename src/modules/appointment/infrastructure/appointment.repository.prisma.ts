@@ -161,8 +161,8 @@ export class PrismaAppointmentRepository implements AppointmentRepository {
   // in PrismaAppointmentRepository
   async findQueueForLocation(
     tenantId: string,
-    locationId: string,
     date: Date,
+    locationId?: string,
   ): Promise<AppointmentProps[] | []> {
     const start = new Date(date);
     start.setHours(0, 0, 0, 0);
@@ -172,7 +172,9 @@ export class PrismaAppointmentRepository implements AppointmentRepository {
     const rows = await db().appointment.findMany({
       where: {
         tenantId,
-        locationId,
+        ...(locationId && {
+          locationId,
+        }),
         deletedAt: null,
         status: { in: ["CHECKED_IN", "IN_PROGRESS"] },
         checkInAt: { gte: start, lt: end },

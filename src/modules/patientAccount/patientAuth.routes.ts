@@ -3,6 +3,7 @@ import { successHandler } from "../../shared/middleware/successHandler";
 import { validate } from "../../shared/middleware/validate";
 import {
   patientAccountLoginSchema,
+  patientAccountIdentifySchema,
   patientRefreshTokenSchema,
   patientSelfRegisterSchema,
 } from "./validation";
@@ -19,6 +20,16 @@ import { db } from "../../shared/kernel/prisma";
 import { changePasswordSchema } from "../auth/validation";
 import { PatientAuthContext } from "../../types/express";
 import { ChangePasswordUsecase } from "./application/changePassword.usecase";
+import { appointmentRepo } from "../repo";
+import { ManageAppointmentChangeRequestUsecase } from "../appointment/application/manageAppointmentChangeRequest.usecase";
+import {
+  appointmentChangeRequestSchema,
+  cancelAppointmentSchema,
+  respondToAppointmentChangeRequestSchema,
+} from "../appointment/appointment.validation";
+import { UpdateAppointmentStatusUsecase } from "../appointment/application/updateAppointmentStatus.usecase";
+import { eventBus } from "../../shared/kernel/eventBus";
+import { IdentifyPatientAccountUsecase } from "./application/identifyPatientAccount.usecase";
 
 const router = Router();
 const protectedRouter = Router();
@@ -42,6 +53,12 @@ const registerPatientSelfUseCase = new RegisterPatientSelfUseCase(
   patientToken,
   patientSessionRepo,
 );
+const manageAppointmentChangeRequestUsecase =
+  new ManageAppointmentChangeRequestUsecase(appointmentRepo);
+const updateAppointmentStatusUsecase = new UpdateAppointmentStatusUsecase(
+  appointmentRepo,
+);
+const identifyPatientAccountUsecase = new IdentifyPatientAccountUsecase(hasher);
 
 /**
  * @openapi
@@ -157,6 +174,23 @@ router.post(
  *         description: Invalid credentials or account locked
  */
 router.post(
+  "/identify",
+  validate({ body: patientAccountIdentifySchema }),
+  async (req: Request, res: Response, next: NextFunction) => {
+    try {
+      const data = await identifyPatientAccountUsecase.execute(req.body);
+      successHandler(res, {
+        data,
+        message: "patient organizations returned",
+        statusCode: 200,
+      });
+    } catch (error) {
+      next(error);
+    }
+  },
+);
+
+router.post(
   "/login",
   validate({ body: patientAccountLoginSchema }),
   async (req: Request, res: Response, next: NextFunction) => {
@@ -266,6 +300,210 @@ protectedRouter.post(
         message: "password changed successfully",
         statusCode: 201,
       });
+    } catch (error) {
+      next(error);
+    }
+  },
+);
+
+protectedRouter.get(
+  "/billing-summary",
+  async (req: Request, res: Response, next: NextFunction) => {
+    try {
+      const { patientId, tenantId } = req.patientAuth as PatientAuthContext;
+      const invoices = await db().invoice.findMany({
+        where: {
+          patientId,
+          tenantId,
+          deletedAt: null,
+          status: { in: ["PENDING", "PARTIALLY_PAID", "OVERDUE"] },
+        },
+        select: { balanceDue: true, currency: true },
+      });
+      const amountDue = invoices.reduce((total, invoice) => total + invoice.balanceDue, 0);
+      successHandler(res, {
+        data: {
+          amountDue,
+          invoiceCount: invoices.length,
+          currency: invoices[0]?.currency ?? "NGN",
+        },
+        message: "billing summary returned",
+        statusCode: 200,
+      });
+    } catch (error) {
+      next(error);
+    }
+  },
+);
+
+protectedRouter.get(
+  "/me",
+  async (req: Request, res: Response, next: NextFunction) => {
+    try {
+      const { patientId, tenantId } = req.patientAuth as PatientAuthContext;
+      const data = await db().patient.findFirst({
+        where: { id: patientId, tenantId, deletedAt: null },
+        select: {
+          id: true, medicalRecordNo: true, firstName: true, lastName: true,
+          email: true, phone: true, tenantId: true, bloodGroup: true, genotype: true, status: true,
+        },
+      });
+      successHandler(res, { data, message: "patient profile returned", statusCode: 200 });
+    } catch (error) {
+      next(error);
+    }
+  },
+);
+
+protectedRouter.get(
+  "/prescriptions",
+  async (req: Request, res: Response, next: NextFunction) => {
+    try {
+      const { patientId, tenantId } = req.patientAuth as PatientAuthContext;
+      const data = await db().prescription.findMany({
+        where: {
+          tenantId,
+          deletedAt: null,
+          encounter: { patientId, tenantId, deletedAt: null },
+        },
+        include: {
+          prescribedBy: { select: { firstName: true, lastName: true } },
+          items: { where: { deletedAt: null } },
+        },
+        orderBy: { createdAt: "desc" },
+      });
+      successHandler(res, { data, message: "prescriptions returned", statusCode: 200 });
+    } catch (error) {
+      next(error);
+    }
+  },
+);
+
+protectedRouter.get(
+  "/lab-results",
+  async (req: Request, res: Response, next: NextFunction) => {
+    try {
+      const { patientId, tenantId } = req.patientAuth as PatientAuthContext;
+      const data = await db().labOrder.findMany({
+        where: {
+          tenantId,
+          deletedAt: null,
+          encounter: { patientId, tenantId, deletedAt: null },
+        },
+        include: {
+          orderedBy: { select: { firstName: true, lastName: true } },
+          items: {
+            where: { deletedAt: null, result: { not: null } },
+            include: { labTestCatalog: { select: { name: true } } },
+          },
+        },
+        orderBy: { createdAt: "desc" },
+      });
+      successHandler(res, { data, message: "lab results returned", statusCode: 200 });
+    } catch (error) {
+      next(error);
+    }
+  },
+);
+
+protectedRouter.get(
+  "/appointments",
+  async (req: Request, res: Response, next: NextFunction) => {
+    try {
+      const { patientId, tenantId } = req.patientAuth as PatientAuthContext;
+      const data = await db().appointment.findMany({
+        where: { patientId, tenantId, deletedAt: null },
+        include: {
+          clinician: { select: { id: true, firstName: true, lastName: true, email: true } },
+          location: { select: { id: true, name: true } },
+          department: { select: { id: true, name: true } },
+          changeRequests: {
+            where: { status: "PENDING" },
+            select: {
+              id: true,
+              proposedBy: true,
+              proposedAt: true,
+              durationMinutes: true,
+              message: true,
+            },
+          },
+        },
+        orderBy: { scheduledAt: "asc" },
+      });
+      successHandler(res, { data, message: "appointments returned", statusCode: 200 });
+    } catch (error) {
+      next(error);
+    }
+  },
+);
+
+protectedRouter.post(
+  "/appointments/:id/change-requests",
+  async (req: Request, res: Response, next: NextFunction) => {
+    try {
+      const { patientId, tenantId } = req.patientAuth as PatientAuthContext;
+      const parsed = appointmentChangeRequestSchema.parse(req.body);
+      const { id } = req.params as { id: string };
+      const data = await manageAppointmentChangeRequestUsecase.propose(
+        id,
+        tenantId,
+        { type: "PATIENT", patientId },
+        parsed,
+      );
+      eventBus.emit("appointment.changed", {
+        appointmentId: id,
+        action: "CHANGE_REQUESTED",
+        tenantId,
+      });
+      successHandler(res, { data, message: "appointment change request sent", statusCode: 201 });
+    } catch (error) {
+      next(error);
+    }
+  },
+);
+
+protectedRouter.patch(
+  "/appointments/:id/change-requests/:requestId/respond",
+  async (req: Request, res: Response, next: NextFunction) => {
+    try {
+      const { patientId, tenantId } = req.patientAuth as PatientAuthContext;
+      const { id, requestId } = req.params as { id: string; requestId: string };
+      const parsed = respondToAppointmentChangeRequestSchema.parse(req.body);
+      const data = await manageAppointmentChangeRequestUsecase.respond(
+        requestId,
+        tenantId,
+        { type: "PATIENT", patientId },
+        parsed,
+      );
+      if (data.changeRequest.appointmentId !== id) {
+        throw new Error("Appointment change request does not belong to this appointment");
+      }
+      eventBus.emit("appointment.changed", {
+        appointmentId: id,
+        action: parsed.accept ? "CHANGE_ACCEPTED" : "CHANGE_REJECTED",
+        tenantId,
+      });
+      successHandler(res, { data, message: "appointment change request answered", statusCode: 200 });
+    } catch (error) {
+      next(error);
+    }
+  },
+);
+
+protectedRouter.patch(
+  "/appointments/:id/cancel",
+  async (req: Request, res: Response, next: NextFunction) => {
+    try {
+      const { patientId, tenantId } = req.patientAuth as PatientAuthContext;
+      const { id } = req.params as { id: string };
+      const parsed = cancelAppointmentSchema.parse(req.body ?? {});
+      const appointment = await appointmentRepo.findById(id, tenantId);
+      if (!appointment || appointment.patientId !== patientId) {
+        throw new Error("Appointment not found");
+      }
+      const data = await updateAppointmentStatusUsecase.cancel(id, tenantId, parsed.reason);
+      eventBus.emit("appointment.changed", { appointmentId: id, action: "CANCELLED", tenantId });
+      successHandler(res, { data, message: "appointment cancelled", statusCode: 200 });
     } catch (error) {
       next(error);
     }

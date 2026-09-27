@@ -27,11 +27,14 @@ export type ModelName =
   | "bedOccupancy"
   | "admission"
   | "invoice"
-  | "invoiceItem";
+  | "invoiceItem"
+  | "patientAccount"
+  | "tenantConnection"
+  | "patientTransfer"
+  | "ward";
 
 export type IncludeArgs =
   | Prisma.TenantInclude
-  | Prisma.MembershipInclude
   | Prisma.MembershipInclude
   | Prisma.MembershipRoleInclude
   | Prisma.MembershipInviteRoleInclude
@@ -56,10 +59,14 @@ export type IncludeArgs =
   | Prisma.BedOccupancyInclude
   | Prisma.AdmissionInclude
   | Prisma.InvoiceInclude
-  | Prisma.InvoiceItemInclude;
+  | Prisma.InvoiceItemInclude
+  | Prisma.PatientAccountInclude
+  | Prisma.TenantConnectionInclude
+  | Prisma.PatientTransferInclude
+  | Prisma.WardInclude;
+
 export type SelectArgs =
   | Prisma.TenantSelect
-  | Prisma.MembershipSelect
   | Prisma.MembershipSelect
   | Prisma.MembershipRoleSelect
   | Prisma.MembershipInviteRoleSelect
@@ -84,7 +91,12 @@ export type SelectArgs =
   | Prisma.BedOccupancySelect
   | Prisma.AdmissionSelect
   | Prisma.InvoiceSelect
-  | Prisma.InvoiceItemSelect;
+  | Prisma.InvoiceItemSelect
+  | Prisma.PatientAccountSelect
+  | Prisma.TenantConnectionSelect
+  | Prisma.PatientTransferSelect
+  | Prisma.WardSelect;
+
 export type WhereInputArgs =
   | Prisma.TenantWhereInput
   | Prisma.MembershipWhereInput
@@ -112,4 +124,8 @@ export type WhereInputArgs =
   | Prisma.BedOccupancyWhereInput
   | Prisma.AdmissionWhereInput
   | Prisma.InvoiceWhereInput
-  | Prisma.InvoiceItemWhereInput;
+  | Prisma.InvoiceItemWhereInput
+  | Prisma.PatientAccountWhereInput
+  | Prisma.TenantConnectionWhereInput
+  | Prisma.PatientTransferWhereInput
+  | Prisma.WardWhereInput;

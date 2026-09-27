@@ -8,6 +8,19 @@ enum AppointmentStatus {
   NO_SHOW
 }
 
+/// A proposed new slot made by either side of an appointment. The booked
+/// appointment remains unchanged until the other party accepts this request.
+enum AppointmentChangeRequestActor {
+  PATIENT
+  CLINICIAN
+}
+
+enum AppointmentChangeRequestStatus {
+  PENDING
+  ACCEPTED
+  REJECTED
+}
+
 model Appointment {
   id           String  @id @default(uuid())
   tenantId     String
@@ -33,6 +46,8 @@ model Appointment {
   metadata        Json?
 
   encounter Encounter?
+  calendarEvents CalendarEvent[]
+  changeRequests AppointmentChangeRequest[]
 
   createdAt DateTime  @default(now())
   updatedAt DateTime  @updatedAt
@@ -46,4 +61,29 @@ model Appointment {
   @@index([tenantId, patientId, scheduledAt])
   @@index([tenantId, status, scheduledAt])
   @@index([departmentId])
+}
+
+model AppointmentChangeRequest {
+  id                String                         @id @default(uuid())
+  tenantId          String
+  appointmentId     String
+  proposedBy        AppointmentChangeRequestActor
+  proposedByUserId  String?
+  proposedByPatientId String?
+  proposedAt        DateTime
+  durationMinutes   Int                            @default(30)
+  message           String?                        @db.Text
+  status            AppointmentChangeRequestStatus @default(PENDING)
+  respondedAt       DateTime?
+  respondedByUserId String?
+  respondedByPatientId String?
+  responseMessage   String?                        @db.Text
+
+  appointment Appointment @relation(fields: [appointmentId], references: [id], onDelete: Cascade)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([tenantId, appointmentId, status])
+  @@index([appointmentId, createdAt])
 }

@@ -60,7 +60,7 @@ export class LoginUserUseCase {
     const user = await this.users.findByEmail(input.email);
 
     if (!user) throw new InvalidCredentialsError();
-
+    console.log(user.toPublicProps());
     user.assertCanLogIn(); // account-level (SUSPENDED/DEACTIVATED)
 
     const membership = await this.memberships.findByUserAndTenant(

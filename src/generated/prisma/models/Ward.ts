@@ -267,6 +267,7 @@ export type WardWhereInput = {
   tenant?: Prisma.XOR<Prisma.TenantScalarRelationFilter, Prisma.TenantWhereInput>
   location?: Prisma.XOR<Prisma.LocationScalarRelationFilter, Prisma.LocationWhereInput>
   rooms?: Prisma.RoomListRelationFilter
+  beds?: Prisma.BedListRelationFilter
 }
 
 export type WardOrderByWithRelationInput = {
@@ -284,6 +285,7 @@ export type WardOrderByWithRelationInput = {
   tenant?: Prisma.TenantOrderByWithRelationInput
   location?: Prisma.LocationOrderByWithRelationInput
   rooms?: Prisma.RoomOrderByRelationAggregateInput
+  beds?: Prisma.BedOrderByRelationAggregateInput
   _relevance?: Prisma.WardOrderByRelevanceInput
 }
 
@@ -306,6 +308,7 @@ export type WardWhereUniqueInput = Prisma.AtLeast<{
   tenant?: Prisma.XOR<Prisma.TenantScalarRelationFilter, Prisma.TenantWhereInput>
   location?: Prisma.XOR<Prisma.LocationScalarRelationFilter, Prisma.LocationWhereInput>
   rooms?: Prisma.RoomListRelationFilter
+  beds?: Prisma.BedListRelationFilter
 }, "id" | "tenantId_locationId_code">
 
 export type WardOrderByWithAggregationInput = {
@@ -357,6 +360,7 @@ export type WardCreateInput = {
   tenant: Prisma.TenantCreateNestedOneWithoutWardsInput
   location: Prisma.LocationCreateNestedOneWithoutWardsInput
   rooms?: Prisma.RoomCreateNestedManyWithoutWardInput
+  beds?: Prisma.BedCreateNestedManyWithoutWardInput
 }
 
 export type WardUncheckedCreateInput = {
@@ -372,6 +376,7 @@ export type WardUncheckedCreateInput = {
   updatedAt?: Date | string
   deletedAt?: Date | string | null
   rooms?: Prisma.RoomUncheckedCreateNestedManyWithoutWardInput
+  beds?: Prisma.BedUncheckedCreateNestedManyWithoutWardInput
 }
 
 export type WardUpdateInput = {
@@ -387,6 +392,7 @@ export type WardUpdateInput = {
   tenant?: Prisma.TenantUpdateOneRequiredWithoutWardsNestedInput
   location?: Prisma.LocationUpdateOneRequiredWithoutWardsNestedInput
   rooms?: Prisma.RoomUpdateManyWithoutWardNestedInput
+  beds?: Prisma.BedUpdateManyWithoutWardNestedInput
 }
 
 export type WardUncheckedUpdateInput = {
@@ -402,6 +408,7 @@ export type WardUncheckedUpdateInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   rooms?: Prisma.RoomUncheckedUpdateManyWithoutWardNestedInput
+  beds?: Prisma.BedUncheckedUpdateManyWithoutWardNestedInput
 }
 
 export type WardCreateManyInput = {
@@ -577,6 +584,20 @@ export type WardUpdateOneRequiredWithoutRoomsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.WardUpdateToOneWithWhereWithoutRoomsInput, Prisma.WardUpdateWithoutRoomsInput>, Prisma.WardUncheckedUpdateWithoutRoomsInput>
 }
 
+export type WardCreateNestedOneWithoutBedsInput = {
+  create?: Prisma.XOR<Prisma.WardCreateWithoutBedsInput, Prisma.WardUncheckedCreateWithoutBedsInput>
+  connectOrCreate?: Prisma.WardCreateOrConnectWithoutBedsInput
+  connect?: Prisma.WardWhereUniqueInput
+}
+
+export type WardUpdateOneRequiredWithoutBedsNestedInput = {
+  create?: Prisma.XOR<Prisma.WardCreateWithoutBedsInput, Prisma.WardUncheckedCreateWithoutBedsInput>
+  connectOrCreate?: Prisma.WardCreateOrConnectWithoutBedsInput
+  upsert?: Prisma.WardUpsertWithoutBedsInput
+  connect?: Prisma.WardWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.WardUpdateToOneWithWhereWithoutBedsInput, Prisma.WardUpdateWithoutBedsInput>, Prisma.WardUncheckedUpdateWithoutBedsInput>
+}
+
 export type WardCreateNestedManyWithoutTenantInput = {
   create?: Prisma.XOR<Prisma.WardCreateWithoutTenantInput, Prisma.WardUncheckedCreateWithoutTenantInput> | Prisma.WardCreateWithoutTenantInput[] | Prisma.WardUncheckedCreateWithoutTenantInput[]
   connectOrCreate?: Prisma.WardCreateOrConnectWithoutTenantInput | Prisma.WardCreateOrConnectWithoutTenantInput[]
@@ -631,6 +652,7 @@ export type WardCreateWithoutLocationInput = {
   deletedAt?: Date | string | null
   tenant: Prisma.TenantCreateNestedOneWithoutWardsInput
   rooms?: Prisma.RoomCreateNestedManyWithoutWardInput
+  beds?: Prisma.BedCreateNestedManyWithoutWardInput
 }
 
 export type WardUncheckedCreateWithoutLocationInput = {
@@ -645,6 +667,7 @@ export type WardUncheckedCreateWithoutLocationInput = {
   updatedAt?: Date | string
   deletedAt?: Date | string | null
   rooms?: Prisma.RoomUncheckedCreateNestedManyWithoutWardInput
+  beds?: Prisma.BedUncheckedCreateNestedManyWithoutWardInput
 }
 
 export type WardCreateOrConnectWithoutLocationInput = {
@@ -702,6 +725,7 @@ export type WardCreateWithoutRoomsInput = {
   deletedAt?: Date | string | null
   tenant: Prisma.TenantCreateNestedOneWithoutWardsInput
   location: Prisma.LocationCreateNestedOneWithoutWardsInput
+  beds?: Prisma.BedCreateNestedManyWithoutWardInput
 }
 
 export type WardUncheckedCreateWithoutRoomsInput = {
@@ -716,6 +740,7 @@ export type WardUncheckedCreateWithoutRoomsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
+  beds?: Prisma.BedUncheckedCreateNestedManyWithoutWardInput
 }
 
 export type WardCreateOrConnectWithoutRoomsInput = {
@@ -746,6 +771,7 @@ export type WardUpdateWithoutRoomsInput = {
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   tenant?: Prisma.TenantUpdateOneRequiredWithoutWardsNestedInput
   location?: Prisma.LocationUpdateOneRequiredWithoutWardsNestedInput
+  beds?: Prisma.BedUpdateManyWithoutWardNestedInput
 }
 
 export type WardUncheckedUpdateWithoutRoomsInput = {
@@ -760,6 +786,83 @@ export type WardUncheckedUpdateWithoutRoomsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  beds?: Prisma.BedUncheckedUpdateManyWithoutWardNestedInput
+}
+
+export type WardCreateWithoutBedsInput = {
+  id?: string
+  code: string
+  name: string
+  wardType?: string | null
+  capacity?: number
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  deletedAt?: Date | string | null
+  tenant: Prisma.TenantCreateNestedOneWithoutWardsInput
+  location: Prisma.LocationCreateNestedOneWithoutWardsInput
+  rooms?: Prisma.RoomCreateNestedManyWithoutWardInput
+}
+
+export type WardUncheckedCreateWithoutBedsInput = {
+  id?: string
+  tenantId: string
+  locationId: string
+  code: string
+  name: string
+  wardType?: string | null
+  capacity?: number
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  deletedAt?: Date | string | null
+  rooms?: Prisma.RoomUncheckedCreateNestedManyWithoutWardInput
+}
+
+export type WardCreateOrConnectWithoutBedsInput = {
+  where: Prisma.WardWhereUniqueInput
+  create: Prisma.XOR<Prisma.WardCreateWithoutBedsInput, Prisma.WardUncheckedCreateWithoutBedsInput>
+}
+
+export type WardUpsertWithoutBedsInput = {
+  update: Prisma.XOR<Prisma.WardUpdateWithoutBedsInput, Prisma.WardUncheckedUpdateWithoutBedsInput>
+  create: Prisma.XOR<Prisma.WardCreateWithoutBedsInput, Prisma.WardUncheckedCreateWithoutBedsInput>
+  where?: Prisma.WardWhereInput
+}
+
+export type WardUpdateToOneWithWhereWithoutBedsInput = {
+  where?: Prisma.WardWhereInput
+  data: Prisma.XOR<Prisma.WardUpdateWithoutBedsInput, Prisma.WardUncheckedUpdateWithoutBedsInput>
+}
+
+export type WardUpdateWithoutBedsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  code?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  wardType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  capacity?: Prisma.IntFieldUpdateOperationsInput | number
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  tenant?: Prisma.TenantUpdateOneRequiredWithoutWardsNestedInput
+  location?: Prisma.LocationUpdateOneRequiredWithoutWardsNestedInput
+  rooms?: Prisma.RoomUpdateManyWithoutWardNestedInput
+}
+
+export type WardUncheckedUpdateWithoutBedsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  tenantId?: Prisma.StringFieldUpdateOperationsInput | string
+  locationId?: Prisma.StringFieldUpdateOperationsInput | string
+  code?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  wardType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  capacity?: Prisma.IntFieldUpdateOperationsInput | number
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  rooms?: Prisma.RoomUncheckedUpdateManyWithoutWardNestedInput
 }
 
 export type WardCreateWithoutTenantInput = {
@@ -774,6 +877,7 @@ export type WardCreateWithoutTenantInput = {
   deletedAt?: Date | string | null
   location: Prisma.LocationCreateNestedOneWithoutWardsInput
   rooms?: Prisma.RoomCreateNestedManyWithoutWardInput
+  beds?: Prisma.BedCreateNestedManyWithoutWardInput
 }
 
 export type WardUncheckedCreateWithoutTenantInput = {
@@ -788,6 +892,7 @@ export type WardUncheckedCreateWithoutTenantInput = {
   updatedAt?: Date | string
   deletedAt?: Date | string | null
   rooms?: Prisma.RoomUncheckedCreateNestedManyWithoutWardInput
+  beds?: Prisma.BedUncheckedCreateNestedManyWithoutWardInput
 }
 
 export type WardCreateOrConnectWithoutTenantInput = {
@@ -841,6 +946,7 @@ export type WardUpdateWithoutLocationInput = {
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   tenant?: Prisma.TenantUpdateOneRequiredWithoutWardsNestedInput
   rooms?: Prisma.RoomUpdateManyWithoutWardNestedInput
+  beds?: Prisma.BedUpdateManyWithoutWardNestedInput
 }
 
 export type WardUncheckedUpdateWithoutLocationInput = {
@@ -855,6 +961,7 @@ export type WardUncheckedUpdateWithoutLocationInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   rooms?: Prisma.RoomUncheckedUpdateManyWithoutWardNestedInput
+  beds?: Prisma.BedUncheckedUpdateManyWithoutWardNestedInput
 }
 
 export type WardUncheckedUpdateManyWithoutLocationInput = {
@@ -895,6 +1002,7 @@ export type WardUpdateWithoutTenantInput = {
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   location?: Prisma.LocationUpdateOneRequiredWithoutWardsNestedInput
   rooms?: Prisma.RoomUpdateManyWithoutWardNestedInput
+  beds?: Prisma.BedUpdateManyWithoutWardNestedInput
 }
 
 export type WardUncheckedUpdateWithoutTenantInput = {
@@ -909,6 +1017,7 @@ export type WardUncheckedUpdateWithoutTenantInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   rooms?: Prisma.RoomUncheckedUpdateManyWithoutWardNestedInput
+  beds?: Prisma.BedUncheckedUpdateManyWithoutWardNestedInput
 }
 
 export type WardUncheckedUpdateManyWithoutTenantInput = {
@@ -931,10 +1040,12 @@ export type WardUncheckedUpdateManyWithoutTenantInput = {
 
 export type WardCountOutputType = {
   rooms: number
+  beds: number
 }
 
 export type WardCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   rooms?: boolean | WardCountOutputTypeCountRoomsArgs
+  beds?: boolean | WardCountOutputTypeCountBedsArgs
 }
 
 /**
@@ -954,6 +1065,13 @@ export type WardCountOutputTypeCountRoomsArgs<ExtArgs extends runtime.Types.Exte
   where?: Prisma.RoomWhereInput
 }
 
+/**
+ * WardCountOutputType without action
+ */
+export type WardCountOutputTypeCountBedsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.BedWhereInput
+}
+
 
 export type WardSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -970,6 +1088,7 @@ export type WardSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   tenant?: boolean | Prisma.TenantDefaultArgs<ExtArgs>
   location?: boolean | Prisma.LocationDefaultArgs<ExtArgs>
   rooms?: boolean | Prisma.Ward$roomsArgs<ExtArgs>
+  beds?: boolean | Prisma.Ward$bedsArgs<ExtArgs>
   _count?: boolean | Prisma.WardCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["ward"]>
 
@@ -994,6 +1113,7 @@ export type WardInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   tenant?: boolean | Prisma.TenantDefaultArgs<ExtArgs>
   location?: boolean | Prisma.LocationDefaultArgs<ExtArgs>
   rooms?: boolean | Prisma.Ward$roomsArgs<ExtArgs>
+  beds?: boolean | Prisma.Ward$bedsArgs<ExtArgs>
   _count?: boolean | Prisma.WardCountOutputTypeDefaultArgs<ExtArgs>
 }
 
@@ -1003,6 +1123,7 @@ export type $WardPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     tenant: Prisma.$TenantPayload<ExtArgs>
     location: Prisma.$LocationPayload<ExtArgs>
     rooms: Prisma.$RoomPayload<ExtArgs>[]
+    beds: Prisma.$BedPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -1359,6 +1480,7 @@ export interface Prisma__WardClient<T, Null = never, ExtArgs extends runtime.Typ
   tenant<T extends Prisma.TenantDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.TenantDefaultArgs<ExtArgs>>): Prisma.Prisma__TenantClient<runtime.Types.Result.GetResult<Prisma.$TenantPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   location<T extends Prisma.LocationDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.LocationDefaultArgs<ExtArgs>>): Prisma.Prisma__LocationClient<runtime.Types.Result.GetResult<Prisma.$LocationPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   rooms<T extends Prisma.Ward$roomsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Ward$roomsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$RoomPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  beds<T extends Prisma.Ward$bedsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Ward$bedsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$BedPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1768,6 +1890,30 @@ export type Ward$roomsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs
   take?: number
   skip?: number
   distinct?: Prisma.RoomScalarFieldEnum | Prisma.RoomScalarFieldEnum[]
+}
+
+/**
+ * Ward.beds
+ */
+export type Ward$bedsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Bed
+   */
+  select?: Prisma.BedSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Bed
+   */
+  omit?: Prisma.BedOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.BedInclude<ExtArgs> | null
+  where?: Prisma.BedWhereInput
+  orderBy?: Prisma.BedOrderByWithRelationInput | Prisma.BedOrderByWithRelationInput[]
+  cursor?: Prisma.BedWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.BedScalarFieldEnum | Prisma.BedScalarFieldEnum[]
 }
 
 /**

@@ -1,0 +1,123 @@
+enum TenantConnectionStatus {
+  PENDING
+  ACCEPTED
+  REJECTED
+  DISCONNECTED
+}
+
+enum TransportMode {
+  ALS_AMBULANCE
+  BLS_AMBULANCE
+  CRITICAL_AIR
+  PRIVATE_VEHICLE
+  OTHER
+}
+
+enum TransferUrgency {
+  LOW
+  MEDIUM
+  HIGH
+  EMERGENCY
+}
+
+enum PatientTransferStatus {
+  PENDING
+  APPROVED
+  IN_TRANSIT
+  COMPLETED
+  REJECTED
+  CANCELLED
+}
+
+model TenantConnection {
+  id                 String                 @id @default(uuid())
+  requesterTenantId  String
+  requesterTenant    Tenant                 @relation("TenantConnectionRequester", fields: [requesterTenantId], references: [id], onDelete: Cascade)
+  receiverTenantId   String
+  receiverTenant     Tenant                 @relation("TenantConnectionReceiver", fields: [receiverTenantId], references: [id], onDelete: Cascade)
+  
+  status             TenantConnectionStatus @default(PENDING)
+  notes              String?                @db.Text
+  
+  initiatedByMembershipId String?
+  initiatedByMembership   Membership?          @relation("TenantConnectionInitiator", fields: [initiatedByMembershipId], references: [id], onDelete: SetNull)
+  
+  respondedByMembershipId String?
+  respondedByMembership   Membership?          @relation("TenantConnectionResponder", fields: [respondedByMembershipId], references: [id], onDelete: SetNull)
+
+  respondedAt        DateTime?
+  createdAt          DateTime               @default(now())
+  updatedAt          DateTime               @updatedAt
+
+  transfers          PatientTransfer[]
+
+  @@unique([requesterTenantId, receiverTenantId])
+  @@index([requesterTenantId, status])
+  @@index([receiverTenantId, status])
+}
+
+model PatientTransfer {
+  id                    String                @id @default(uuid())
+  
+  // Source Tenant (Sender)
+  sourceTenantId        String
+  sourceTenant          Tenant                @relation("PatientTransfersSent", fields: [sourceTenantId], references: [id], onDelete: Cascade)
+    sourceLocationId      String
+  sourceLocation        Location              @relation("PatientTransferSourceLocation", fields: [sourceLocationId], references: [id], onDelete: Restrict)
+
+  // Destination Tenant (Receiver) - optional if sending to an external facility without VitalCore tenant
+  destinationTenantId   String?
+  destinationTenant     Tenant?               @relation("PatientTransfersReceived", fields: [destinationTenantId], references: [id], onDelete: SetNull)
+    destinationLocationId String?
+  destinationLocation   Location?             @relation("PatientTransferDestinationLocation", fields: [destinationLocationId], references: [id], onDelete: SetNull)
+   destinationPatientId  String?               @unique
+  destinationPatient    Patient?              @relation("PatientTransferDestinationPatient", fields: [destinationPatientId], references: [id], onDelete: SetNull)
+
+  tenantConnectionId    String?
+  tenantConnection      TenantConnection?     @relation(fields: [tenantConnectionId], references: [id], onDelete: SetNull)
+  
+  // Destination facility name
+  destinationFacility   String
+  
+  // Patient link in source tenant
+  patientId             String?
+  patient               Patient?              @relation("PatientTransfers", fields: [patientId], references: [id], onDelete: SetNull)
+  
+  // Snapshot fields in case patient is transferred across tenants
+  patientName           String
+  mrn                   String
+  gender                Gender?               @default(UNKNOWN)
+  dateOfBirth           DateTime?
+  bloodGroup            String?
+  
+  // Clinical details
+  transferReason        String                @db.Text
+  clinicalSummary       String?               @db.Text
+  transportMode         TransportMode         @default(ALS_AMBULANCE)
+  urgency               TransferUrgency       @default(HIGH)
+  status                PatientTransferStatus @default(PENDING)
+  
+  // Staff involvement
+  dispatchedByMembershipId String?
+  dispatchedByMembership   Membership?        @relation("TransferDispatchedBy", fields: [dispatchedByMembershipId], references: [id], onDelete: SetNull)
+  acceptedByMembershipId    String?
+  acceptedByMembership    Membership?  @relation("TransferAcceptedBy", fields: [acceptedByMembershipId], references: [id], onDelete: SetNull)
+  receivingDoctor       String?
+  accompanyingNurse     String?
+  
+  dispatchedAt          DateTime?
+  receivedAt            DateTime?
+  completedAt           DateTime?
+  
+  notes                 String?               @db.Text
+  
+  createdAt             DateTime              @default(now())
+  updatedAt             DateTime              @updatedAt
+  deletedAt             DateTime?
+
+  @@index([sourceTenantId, status])
+  @@index([destinationTenantId, status])
+  @@index([sourceLocationId])
+  @@index([destinationLocationId])
+  @@index([patientId])
+}

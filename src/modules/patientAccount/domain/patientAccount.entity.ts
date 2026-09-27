@@ -1,6 +1,7 @@
 import { v7 as uuidv7 } from "uuid";
 import { BadRequestError } from "../../../errors";
 import { PatientAccountStatus } from "../../../generated/prisma/enums";
+import { MembershipProps } from "../../member/domain/membership.entity";
 
 const MAX_FAILED_LOGIN_ATTEMPTS = 5;
 const LOCKOUT_DURATION_MINUTES = 30;
@@ -17,6 +18,9 @@ export interface PatientAccountProps {
   failedLoginAttempts: number;
   lockedUntil?: Date | undefined;
   deletedAt?: Date | null;
+  registeredByMembershipId?: string | null;
+  registeredByMembership: MembershipProps | null;
+  hasChangePassword: boolean;
 }
 
 export interface CreatePatientAccountInput {
@@ -24,6 +28,7 @@ export interface CreatePatientAccountInput {
   tenantId: string;
   email: string;
   passwordHasher: string;
+  membershipId?: string;
 }
 
 export class PatientAccount {
@@ -39,6 +44,9 @@ export class PatientAccount {
       deletedAt: null,
       email: input.email,
       passwordHash: input.passwordHasher,
+      registeredByMembershipId: input.membershipId ?? null,
+      registeredByMembership: null,
+      hasChangePassword: false,
     });
   }
 
@@ -166,6 +174,9 @@ export class PatientAccount {
   get passwordHash() {
     return this.props.passwordHash;
   }
+  get hasChangePassword() {
+    return this.props.hasChangePassword;
+  }
   get status() {
     return this.props.status;
   }
@@ -183,6 +194,12 @@ export class PatientAccount {
   }
   get deletedAt() {
     return this.props.deletedAt;
+  }
+  get registeredByMembershipId() {
+    return this.props.registeredByMembershipId;
+  }
+  get registeredByMembership() {
+    return this.props.registeredByMembership;
   }
 
   toProps(): Readonly<PatientAccountProps> {

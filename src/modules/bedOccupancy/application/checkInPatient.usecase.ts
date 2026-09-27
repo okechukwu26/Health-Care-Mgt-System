@@ -50,6 +50,7 @@ export class CheckInPatientUseCase {
       if (!patient) {
         throw new NotFoundError("Patient not found");
       }
+      patient.assertNotTransferredOut();
     }
 
     // 3. Check if patient already occupies an active bed

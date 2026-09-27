@@ -47,8 +47,9 @@ import { AdmissionRouter } from "./modules/admission/admission.routes";
 import { InvoiceRouter } from "./modules/invoice/invoice.routes";
 import { WardRouter, RoomRouter, BedRouter } from "./modules/ward/ward.routes";
 import { DiagnosticRouter } from "./modules/diagnostic/diagnostic.routes";
+import { TenantConnectionRouter } from "./modules/tenantConnection/tenantConnection.routes";
+import { PatientTransferRouter } from "./modules/patientTransfer/patientTransfer.routes";
 import {
-  TransfersRouter,
   NursingRouter,
   TheatreRouter,
   BloodBankRouter,
@@ -99,7 +100,8 @@ app.use("/api/v1/wards", WardRouter);
 app.use("/api/v1/rooms", RoomRouter);
 app.use("/api/v1/beds", BedRouter);
 app.use("/api/v1/diagnostics", DiagnosticRouter);
-app.use("/api/v1/transfers", TransfersRouter);
+app.use("/api/v1/transfers", PatientTransferRouter);
+app.use("/api/v1/tenant-connections", TenantConnectionRouter);
 app.use("/api/v1/nursing", NursingRouter);
 app.use("/api/v1/theatre", TheatreRouter);
 app.use("/api/v1/blood-bank", BloodBankRouter);

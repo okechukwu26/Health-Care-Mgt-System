@@ -5,6 +5,7 @@ import { registerWelcomeEmailListener } from "../../modules/auth/welcomeEmail";
 import { registerSubscriptionEventHandlers } from "../../modules/subscription";
 import { registerInviteEmailListener } from "../../modules/invite/inviteEmail";
 import { PatientAccountRegister } from "../../modules/patientAccount";
+import { registerAppointmentNotificationListener } from "../../notification/appointmentNotification.listener";
 
 export function registerEventHandlers(): void {
   registerSubscriptionEventHandlers();
@@ -12,4 +13,5 @@ export function registerEventHandlers(): void {
   registerWelcomeEmailListener();
   registerInviteEmailListener();
   PatientAccountRegister();
+  registerAppointmentNotificationListener();
 }

@@ -8,7 +8,8 @@ export type AccountStatusAction =
 export interface UpdatePatientAccountStatusInput {
   accountId: string;
   tenantId: string;
-  action: AccountStatusAction;
+  action?: AccountStatusAction;
+  status?: "ACTIVE" | "PENDING" | "SUSPENDED" | "LOCKED" | "DISABLED";
 }
 
 export class UpdatePatientAccountStatusUsecase {
@@ -21,7 +22,16 @@ export class UpdatePatientAccountStatusUsecase {
     );
     if (!account) throw new PatientAccountNotFoundError(input.accountId);
 
-    switch (input.action) {
+    let action = input.action;
+    if (!action && input.status) {
+      if (input.status === "ACTIVE") action = "reactivate";
+      else if (input.status === "SUSPENDED") action = "suspend";
+      else if (input.status === "DISABLED") action = "disable";
+      else if (input.status === "LOCKED") action = "suspend";
+      else action = "reactivate";
+    }
+
+    switch (action) {
       case "suspend":
         account.suspend();
         break;

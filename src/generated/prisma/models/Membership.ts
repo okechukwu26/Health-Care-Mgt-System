@@ -257,6 +257,7 @@ export type MembershipWhereInput = {
   user?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
   tenant?: Prisma.XOR<Prisma.TenantScalarRelationFilter, Prisma.TenantWhereInput>
   patients?: Prisma.PatientListRelationFilter
+  patientAccount?: Prisma.PatientAccountListRelationFilter
   deactivatedBy?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
   previousMembership?: Prisma.XOR<Prisma.MembershipNullableScalarRelationFilter, Prisma.MembershipWhereInput> | null
   rehiredAs?: Prisma.XOR<Prisma.MembershipNullableScalarRelationFilter, Prisma.MembershipWhereInput> | null
@@ -268,6 +269,10 @@ export type MembershipWhereInput = {
   invite?: Prisma.XOR<Prisma.MembershipInviteNullableScalarRelationFilter, Prisma.MembershipInviteWhereInput> | null
   staffProfile?: Prisma.XOR<Prisma.StaffProfileNullableScalarRelationFilter, Prisma.StaffProfileWhereInput> | null
   shifts?: Prisma.ShiftListRelationFilter
+  initiatedConnections?: Prisma.TenantConnectionListRelationFilter
+  respondedConnections?: Prisma.TenantConnectionListRelationFilter
+  dispatchedTransfers?: Prisma.PatientTransferListRelationFilter
+  acceptedTransfers?: Prisma.PatientTransferListRelationFilter
 }
 
 export type MembershipOrderByWithRelationInput = {
@@ -290,6 +295,7 @@ export type MembershipOrderByWithRelationInput = {
   user?: Prisma.UserOrderByWithRelationInput
   tenant?: Prisma.TenantOrderByWithRelationInput
   patients?: Prisma.PatientOrderByRelationAggregateInput
+  patientAccount?: Prisma.PatientAccountOrderByRelationAggregateInput
   deactivatedBy?: Prisma.UserOrderByWithRelationInput
   previousMembership?: Prisma.MembershipOrderByWithRelationInput
   rehiredAs?: Prisma.MembershipOrderByWithRelationInput
@@ -301,6 +307,10 @@ export type MembershipOrderByWithRelationInput = {
   invite?: Prisma.MembershipInviteOrderByWithRelationInput
   staffProfile?: Prisma.StaffProfileOrderByWithRelationInput
   shifts?: Prisma.ShiftOrderByRelationAggregateInput
+  initiatedConnections?: Prisma.TenantConnectionOrderByRelationAggregateInput
+  respondedConnections?: Prisma.TenantConnectionOrderByRelationAggregateInput
+  dispatchedTransfers?: Prisma.PatientTransferOrderByRelationAggregateInput
+  acceptedTransfers?: Prisma.PatientTransferOrderByRelationAggregateInput
   _relevance?: Prisma.MembershipOrderByRelevanceInput
 }
 
@@ -327,6 +337,7 @@ export type MembershipWhereUniqueInput = Prisma.AtLeast<{
   user?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
   tenant?: Prisma.XOR<Prisma.TenantScalarRelationFilter, Prisma.TenantWhereInput>
   patients?: Prisma.PatientListRelationFilter
+  patientAccount?: Prisma.PatientAccountListRelationFilter
   deactivatedBy?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
   previousMembership?: Prisma.XOR<Prisma.MembershipNullableScalarRelationFilter, Prisma.MembershipWhereInput> | null
   rehiredAs?: Prisma.XOR<Prisma.MembershipNullableScalarRelationFilter, Prisma.MembershipWhereInput> | null
@@ -338,6 +349,10 @@ export type MembershipWhereUniqueInput = Prisma.AtLeast<{
   invite?: Prisma.XOR<Prisma.MembershipInviteNullableScalarRelationFilter, Prisma.MembershipInviteWhereInput> | null
   staffProfile?: Prisma.XOR<Prisma.StaffProfileNullableScalarRelationFilter, Prisma.StaffProfileWhereInput> | null
   shifts?: Prisma.ShiftListRelationFilter
+  initiatedConnections?: Prisma.TenantConnectionListRelationFilter
+  respondedConnections?: Prisma.TenantConnectionListRelationFilter
+  dispatchedTransfers?: Prisma.PatientTransferListRelationFilter
+  acceptedTransfers?: Prisma.PatientTransferListRelationFilter
 }, "id" | "previousMembershipId">
 
 export type MembershipOrderByWithAggregationInput = {
@@ -394,6 +409,7 @@ export type MembershipCreateInput = {
   user: Prisma.UserCreateNestedOneWithoutMembershipsInput
   tenant: Prisma.TenantCreateNestedOneWithoutMembershipsInput
   patients?: Prisma.PatientCreateNestedManyWithoutRegisteredByMembershipInput
+  patientAccount?: Prisma.PatientAccountCreateNestedManyWithoutRegisteredByMembershipInput
   deactivatedBy?: Prisma.UserCreateNestedOneWithoutDeactivatedMemberInput
   previousMembership?: Prisma.MembershipCreateNestedOneWithoutRehiredAsInput
   rehiredAs?: Prisma.MembershipCreateNestedOneWithoutPreviousMembershipInput
@@ -405,6 +421,10 @@ export type MembershipCreateInput = {
   invite?: Prisma.MembershipInviteCreateNestedOneWithoutMembershipInput
   staffProfile?: Prisma.StaffProfileCreateNestedOneWithoutMembershipInput
   shifts?: Prisma.ShiftCreateNestedManyWithoutMembershipInput
+  initiatedConnections?: Prisma.TenantConnectionCreateNestedManyWithoutInitiatedByMembershipInput
+  respondedConnections?: Prisma.TenantConnectionCreateNestedManyWithoutRespondedByMembershipInput
+  dispatchedTransfers?: Prisma.PatientTransferCreateNestedManyWithoutDispatchedByMembershipInput
+  acceptedTransfers?: Prisma.PatientTransferCreateNestedManyWithoutAcceptedByMembershipInput
 }
 
 export type MembershipUncheckedCreateInput = {
@@ -425,6 +445,7 @@ export type MembershipUncheckedCreateInput = {
   createdLocation?: Prisma.LocationUncheckedCreateNestedManyWithoutMemberCreatedByInput
   createdDepartment?: Prisma.DepartmentUncheckedCreateNestedManyWithoutMemberCreatedByInput
   patients?: Prisma.PatientUncheckedCreateNestedManyWithoutRegisteredByMembershipInput
+  patientAccount?: Prisma.PatientAccountUncheckedCreateNestedManyWithoutRegisteredByMembershipInput
   rehiredAs?: Prisma.MembershipUncheckedCreateNestedOneWithoutPreviousMembershipInput
   rehireInvite?: Prisma.MembershipInviteUncheckedCreateNestedManyWithoutPreviousMembershipInput
   roles?: Prisma.MembershipRoleUncheckedCreateNestedManyWithoutMembershipInput
@@ -432,6 +453,10 @@ export type MembershipUncheckedCreateInput = {
   invite?: Prisma.MembershipInviteUncheckedCreateNestedOneWithoutMembershipInput
   staffProfile?: Prisma.StaffProfileUncheckedCreateNestedOneWithoutMembershipInput
   shifts?: Prisma.ShiftUncheckedCreateNestedManyWithoutMembershipInput
+  initiatedConnections?: Prisma.TenantConnectionUncheckedCreateNestedManyWithoutInitiatedByMembershipInput
+  respondedConnections?: Prisma.TenantConnectionUncheckedCreateNestedManyWithoutRespondedByMembershipInput
+  dispatchedTransfers?: Prisma.PatientTransferUncheckedCreateNestedManyWithoutDispatchedByMembershipInput
+  acceptedTransfers?: Prisma.PatientTransferUncheckedCreateNestedManyWithoutAcceptedByMembershipInput
 }
 
 export type MembershipUpdateInput = {
@@ -448,6 +473,7 @@ export type MembershipUpdateInput = {
   user?: Prisma.UserUpdateOneRequiredWithoutMembershipsNestedInput
   tenant?: Prisma.TenantUpdateOneRequiredWithoutMembershipsNestedInput
   patients?: Prisma.PatientUpdateManyWithoutRegisteredByMembershipNestedInput
+  patientAccount?: Prisma.PatientAccountUpdateManyWithoutRegisteredByMembershipNestedInput
   deactivatedBy?: Prisma.UserUpdateOneWithoutDeactivatedMemberNestedInput
   previousMembership?: Prisma.MembershipUpdateOneWithoutRehiredAsNestedInput
   rehiredAs?: Prisma.MembershipUpdateOneWithoutPreviousMembershipNestedInput
@@ -459,6 +485,10 @@ export type MembershipUpdateInput = {
   invite?: Prisma.MembershipInviteUpdateOneWithoutMembershipNestedInput
   staffProfile?: Prisma.StaffProfileUpdateOneWithoutMembershipNestedInput
   shifts?: Prisma.ShiftUpdateManyWithoutMembershipNestedInput
+  initiatedConnections?: Prisma.TenantConnectionUpdateManyWithoutInitiatedByMembershipNestedInput
+  respondedConnections?: Prisma.TenantConnectionUpdateManyWithoutRespondedByMembershipNestedInput
+  dispatchedTransfers?: Prisma.PatientTransferUpdateManyWithoutDispatchedByMembershipNestedInput
+  acceptedTransfers?: Prisma.PatientTransferUpdateManyWithoutAcceptedByMembershipNestedInput
 }
 
 export type MembershipUncheckedUpdateInput = {
@@ -479,6 +509,7 @@ export type MembershipUncheckedUpdateInput = {
   createdLocation?: Prisma.LocationUncheckedUpdateManyWithoutMemberCreatedByNestedInput
   createdDepartment?: Prisma.DepartmentUncheckedUpdateManyWithoutMemberCreatedByNestedInput
   patients?: Prisma.PatientUncheckedUpdateManyWithoutRegisteredByMembershipNestedInput
+  patientAccount?: Prisma.PatientAccountUncheckedUpdateManyWithoutRegisteredByMembershipNestedInput
   rehiredAs?: Prisma.MembershipUncheckedUpdateOneWithoutPreviousMembershipNestedInput
   rehireInvite?: Prisma.MembershipInviteUncheckedUpdateManyWithoutPreviousMembershipNestedInput
   roles?: Prisma.MembershipRoleUncheckedUpdateManyWithoutMembershipNestedInput
@@ -486,6 +517,10 @@ export type MembershipUncheckedUpdateInput = {
   invite?: Prisma.MembershipInviteUncheckedUpdateOneWithoutMembershipNestedInput
   staffProfile?: Prisma.StaffProfileUncheckedUpdateOneWithoutMembershipNestedInput
   shifts?: Prisma.ShiftUncheckedUpdateManyWithoutMembershipNestedInput
+  initiatedConnections?: Prisma.TenantConnectionUncheckedUpdateManyWithoutInitiatedByMembershipNestedInput
+  respondedConnections?: Prisma.TenantConnectionUncheckedUpdateManyWithoutRespondedByMembershipNestedInput
+  dispatchedTransfers?: Prisma.PatientTransferUncheckedUpdateManyWithoutDispatchedByMembershipNestedInput
+  acceptedTransfers?: Prisma.PatientTransferUncheckedUpdateManyWithoutAcceptedByMembershipNestedInput
 }
 
 export type MembershipCreateManyInput = {
@@ -982,6 +1017,86 @@ export type MembershipUpdateOneWithoutPatientsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.MembershipUpdateToOneWithWhereWithoutPatientsInput, Prisma.MembershipUpdateWithoutPatientsInput>, Prisma.MembershipUncheckedUpdateWithoutPatientsInput>
 }
 
+export type MembershipCreateNestedOneWithoutPatientAccountInput = {
+  create?: Prisma.XOR<Prisma.MembershipCreateWithoutPatientAccountInput, Prisma.MembershipUncheckedCreateWithoutPatientAccountInput>
+  connectOrCreate?: Prisma.MembershipCreateOrConnectWithoutPatientAccountInput
+  connect?: Prisma.MembershipWhereUniqueInput
+}
+
+export type MembershipUpdateOneWithoutPatientAccountNestedInput = {
+  create?: Prisma.XOR<Prisma.MembershipCreateWithoutPatientAccountInput, Prisma.MembershipUncheckedCreateWithoutPatientAccountInput>
+  connectOrCreate?: Prisma.MembershipCreateOrConnectWithoutPatientAccountInput
+  upsert?: Prisma.MembershipUpsertWithoutPatientAccountInput
+  disconnect?: Prisma.MembershipWhereInput | boolean
+  delete?: Prisma.MembershipWhereInput | boolean
+  connect?: Prisma.MembershipWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.MembershipUpdateToOneWithWhereWithoutPatientAccountInput, Prisma.MembershipUpdateWithoutPatientAccountInput>, Prisma.MembershipUncheckedUpdateWithoutPatientAccountInput>
+}
+
+export type MembershipCreateNestedOneWithoutInitiatedConnectionsInput = {
+  create?: Prisma.XOR<Prisma.MembershipCreateWithoutInitiatedConnectionsInput, Prisma.MembershipUncheckedCreateWithoutInitiatedConnectionsInput>
+  connectOrCreate?: Prisma.MembershipCreateOrConnectWithoutInitiatedConnectionsInput
+  connect?: Prisma.MembershipWhereUniqueInput
+}
+
+export type MembershipCreateNestedOneWithoutRespondedConnectionsInput = {
+  create?: Prisma.XOR<Prisma.MembershipCreateWithoutRespondedConnectionsInput, Prisma.MembershipUncheckedCreateWithoutRespondedConnectionsInput>
+  connectOrCreate?: Prisma.MembershipCreateOrConnectWithoutRespondedConnectionsInput
+  connect?: Prisma.MembershipWhereUniqueInput
+}
+
+export type MembershipUpdateOneWithoutInitiatedConnectionsNestedInput = {
+  create?: Prisma.XOR<Prisma.MembershipCreateWithoutInitiatedConnectionsInput, Prisma.MembershipUncheckedCreateWithoutInitiatedConnectionsInput>
+  connectOrCreate?: Prisma.MembershipCreateOrConnectWithoutInitiatedConnectionsInput
+  upsert?: Prisma.MembershipUpsertWithoutInitiatedConnectionsInput
+  disconnect?: Prisma.MembershipWhereInput | boolean
+  delete?: Prisma.MembershipWhereInput | boolean
+  connect?: Prisma.MembershipWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.MembershipUpdateToOneWithWhereWithoutInitiatedConnectionsInput, Prisma.MembershipUpdateWithoutInitiatedConnectionsInput>, Prisma.MembershipUncheckedUpdateWithoutInitiatedConnectionsInput>
+}
+
+export type MembershipUpdateOneWithoutRespondedConnectionsNestedInput = {
+  create?: Prisma.XOR<Prisma.MembershipCreateWithoutRespondedConnectionsInput, Prisma.MembershipUncheckedCreateWithoutRespondedConnectionsInput>
+  connectOrCreate?: Prisma.MembershipCreateOrConnectWithoutRespondedConnectionsInput
+  upsert?: Prisma.MembershipUpsertWithoutRespondedConnectionsInput
+  disconnect?: Prisma.MembershipWhereInput | boolean
+  delete?: Prisma.MembershipWhereInput | boolean
+  connect?: Prisma.MembershipWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.MembershipUpdateToOneWithWhereWithoutRespondedConnectionsInput, Prisma.MembershipUpdateWithoutRespondedConnectionsInput>, Prisma.MembershipUncheckedUpdateWithoutRespondedConnectionsInput>
+}
+
+export type MembershipCreateNestedOneWithoutDispatchedTransfersInput = {
+  create?: Prisma.XOR<Prisma.MembershipCreateWithoutDispatchedTransfersInput, Prisma.MembershipUncheckedCreateWithoutDispatchedTransfersInput>
+  connectOrCreate?: Prisma.MembershipCreateOrConnectWithoutDispatchedTransfersInput
+  connect?: Prisma.MembershipWhereUniqueInput
+}
+
+export type MembershipCreateNestedOneWithoutAcceptedTransfersInput = {
+  create?: Prisma.XOR<Prisma.MembershipCreateWithoutAcceptedTransfersInput, Prisma.MembershipUncheckedCreateWithoutAcceptedTransfersInput>
+  connectOrCreate?: Prisma.MembershipCreateOrConnectWithoutAcceptedTransfersInput
+  connect?: Prisma.MembershipWhereUniqueInput
+}
+
+export type MembershipUpdateOneWithoutDispatchedTransfersNestedInput = {
+  create?: Prisma.XOR<Prisma.MembershipCreateWithoutDispatchedTransfersInput, Prisma.MembershipUncheckedCreateWithoutDispatchedTransfersInput>
+  connectOrCreate?: Prisma.MembershipCreateOrConnectWithoutDispatchedTransfersInput
+  upsert?: Prisma.MembershipUpsertWithoutDispatchedTransfersInput
+  disconnect?: Prisma.MembershipWhereInput | boolean
+  delete?: Prisma.MembershipWhereInput | boolean
+  connect?: Prisma.MembershipWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.MembershipUpdateToOneWithWhereWithoutDispatchedTransfersInput, Prisma.MembershipUpdateWithoutDispatchedTransfersInput>, Prisma.MembershipUncheckedUpdateWithoutDispatchedTransfersInput>
+}
+
+export type MembershipUpdateOneWithoutAcceptedTransfersNestedInput = {
+  create?: Prisma.XOR<Prisma.MembershipCreateWithoutAcceptedTransfersInput, Prisma.MembershipUncheckedCreateWithoutAcceptedTransfersInput>
+  connectOrCreate?: Prisma.MembershipCreateOrConnectWithoutAcceptedTransfersInput
+  upsert?: Prisma.MembershipUpsertWithoutAcceptedTransfersInput
+  disconnect?: Prisma.MembershipWhereInput | boolean
+  delete?: Prisma.MembershipWhereInput | boolean
+  connect?: Prisma.MembershipWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.MembershipUpdateToOneWithWhereWithoutAcceptedTransfersInput, Prisma.MembershipUpdateWithoutAcceptedTransfersInput>, Prisma.MembershipUncheckedUpdateWithoutAcceptedTransfersInput>
+}
+
 export type MembershipCreateNestedManyWithoutTenantInput = {
   create?: Prisma.XOR<Prisma.MembershipCreateWithoutTenantInput, Prisma.MembershipUncheckedCreateWithoutTenantInput> | Prisma.MembershipCreateWithoutTenantInput[] | Prisma.MembershipUncheckedCreateWithoutTenantInput[]
   connectOrCreate?: Prisma.MembershipCreateOrConnectWithoutTenantInput | Prisma.MembershipCreateOrConnectWithoutTenantInput[]
@@ -1038,6 +1153,7 @@ export type MembershipCreateWithoutRehiredAsInput = {
   user: Prisma.UserCreateNestedOneWithoutMembershipsInput
   tenant: Prisma.TenantCreateNestedOneWithoutMembershipsInput
   patients?: Prisma.PatientCreateNestedManyWithoutRegisteredByMembershipInput
+  patientAccount?: Prisma.PatientAccountCreateNestedManyWithoutRegisteredByMembershipInput
   deactivatedBy?: Prisma.UserCreateNestedOneWithoutDeactivatedMemberInput
   previousMembership?: Prisma.MembershipCreateNestedOneWithoutRehiredAsInput
   rehireInvite?: Prisma.MembershipInviteCreateNestedManyWithoutPreviousMembershipInput
@@ -1048,6 +1164,10 @@ export type MembershipCreateWithoutRehiredAsInput = {
   invite?: Prisma.MembershipInviteCreateNestedOneWithoutMembershipInput
   staffProfile?: Prisma.StaffProfileCreateNestedOneWithoutMembershipInput
   shifts?: Prisma.ShiftCreateNestedManyWithoutMembershipInput
+  initiatedConnections?: Prisma.TenantConnectionCreateNestedManyWithoutInitiatedByMembershipInput
+  respondedConnections?: Prisma.TenantConnectionCreateNestedManyWithoutRespondedByMembershipInput
+  dispatchedTransfers?: Prisma.PatientTransferCreateNestedManyWithoutDispatchedByMembershipInput
+  acceptedTransfers?: Prisma.PatientTransferCreateNestedManyWithoutAcceptedByMembershipInput
 }
 
 export type MembershipUncheckedCreateWithoutRehiredAsInput = {
@@ -1068,12 +1188,17 @@ export type MembershipUncheckedCreateWithoutRehiredAsInput = {
   createdLocation?: Prisma.LocationUncheckedCreateNestedManyWithoutMemberCreatedByInput
   createdDepartment?: Prisma.DepartmentUncheckedCreateNestedManyWithoutMemberCreatedByInput
   patients?: Prisma.PatientUncheckedCreateNestedManyWithoutRegisteredByMembershipInput
+  patientAccount?: Prisma.PatientAccountUncheckedCreateNestedManyWithoutRegisteredByMembershipInput
   rehireInvite?: Prisma.MembershipInviteUncheckedCreateNestedManyWithoutPreviousMembershipInput
   roles?: Prisma.MembershipRoleUncheckedCreateNestedManyWithoutMembershipInput
   sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutMembershipInput
   invite?: Prisma.MembershipInviteUncheckedCreateNestedOneWithoutMembershipInput
   staffProfile?: Prisma.StaffProfileUncheckedCreateNestedOneWithoutMembershipInput
   shifts?: Prisma.ShiftUncheckedCreateNestedManyWithoutMembershipInput
+  initiatedConnections?: Prisma.TenantConnectionUncheckedCreateNestedManyWithoutInitiatedByMembershipInput
+  respondedConnections?: Prisma.TenantConnectionUncheckedCreateNestedManyWithoutRespondedByMembershipInput
+  dispatchedTransfers?: Prisma.PatientTransferUncheckedCreateNestedManyWithoutDispatchedByMembershipInput
+  acceptedTransfers?: Prisma.PatientTransferUncheckedCreateNestedManyWithoutAcceptedByMembershipInput
 }
 
 export type MembershipCreateOrConnectWithoutRehiredAsInput = {
@@ -1095,6 +1220,7 @@ export type MembershipCreateWithoutPreviousMembershipInput = {
   user: Prisma.UserCreateNestedOneWithoutMembershipsInput
   tenant: Prisma.TenantCreateNestedOneWithoutMembershipsInput
   patients?: Prisma.PatientCreateNestedManyWithoutRegisteredByMembershipInput
+  patientAccount?: Prisma.PatientAccountCreateNestedManyWithoutRegisteredByMembershipInput
   deactivatedBy?: Prisma.UserCreateNestedOneWithoutDeactivatedMemberInput
   rehiredAs?: Prisma.MembershipCreateNestedOneWithoutPreviousMembershipInput
   rehireInvite?: Prisma.MembershipInviteCreateNestedManyWithoutPreviousMembershipInput
@@ -1105,6 +1231,10 @@ export type MembershipCreateWithoutPreviousMembershipInput = {
   invite?: Prisma.MembershipInviteCreateNestedOneWithoutMembershipInput
   staffProfile?: Prisma.StaffProfileCreateNestedOneWithoutMembershipInput
   shifts?: Prisma.ShiftCreateNestedManyWithoutMembershipInput
+  initiatedConnections?: Prisma.TenantConnectionCreateNestedManyWithoutInitiatedByMembershipInput
+  respondedConnections?: Prisma.TenantConnectionCreateNestedManyWithoutRespondedByMembershipInput
+  dispatchedTransfers?: Prisma.PatientTransferCreateNestedManyWithoutDispatchedByMembershipInput
+  acceptedTransfers?: Prisma.PatientTransferCreateNestedManyWithoutAcceptedByMembershipInput
 }
 
 export type MembershipUncheckedCreateWithoutPreviousMembershipInput = {
@@ -1124,6 +1254,7 @@ export type MembershipUncheckedCreateWithoutPreviousMembershipInput = {
   createdLocation?: Prisma.LocationUncheckedCreateNestedManyWithoutMemberCreatedByInput
   createdDepartment?: Prisma.DepartmentUncheckedCreateNestedManyWithoutMemberCreatedByInput
   patients?: Prisma.PatientUncheckedCreateNestedManyWithoutRegisteredByMembershipInput
+  patientAccount?: Prisma.PatientAccountUncheckedCreateNestedManyWithoutRegisteredByMembershipInput
   rehiredAs?: Prisma.MembershipUncheckedCreateNestedOneWithoutPreviousMembershipInput
   rehireInvite?: Prisma.MembershipInviteUncheckedCreateNestedManyWithoutPreviousMembershipInput
   roles?: Prisma.MembershipRoleUncheckedCreateNestedManyWithoutMembershipInput
@@ -1131,6 +1262,10 @@ export type MembershipUncheckedCreateWithoutPreviousMembershipInput = {
   invite?: Prisma.MembershipInviteUncheckedCreateNestedOneWithoutMembershipInput
   staffProfile?: Prisma.StaffProfileUncheckedCreateNestedOneWithoutMembershipInput
   shifts?: Prisma.ShiftUncheckedCreateNestedManyWithoutMembershipInput
+  initiatedConnections?: Prisma.TenantConnectionUncheckedCreateNestedManyWithoutInitiatedByMembershipInput
+  respondedConnections?: Prisma.TenantConnectionUncheckedCreateNestedManyWithoutRespondedByMembershipInput
+  dispatchedTransfers?: Prisma.PatientTransferUncheckedCreateNestedManyWithoutDispatchedByMembershipInput
+  acceptedTransfers?: Prisma.PatientTransferUncheckedCreateNestedManyWithoutAcceptedByMembershipInput
 }
 
 export type MembershipCreateOrConnectWithoutPreviousMembershipInput = {
@@ -1163,6 +1298,7 @@ export type MembershipUpdateWithoutRehiredAsInput = {
   user?: Prisma.UserUpdateOneRequiredWithoutMembershipsNestedInput
   tenant?: Prisma.TenantUpdateOneRequiredWithoutMembershipsNestedInput
   patients?: Prisma.PatientUpdateManyWithoutRegisteredByMembershipNestedInput
+  patientAccount?: Prisma.PatientAccountUpdateManyWithoutRegisteredByMembershipNestedInput
   deactivatedBy?: Prisma.UserUpdateOneWithoutDeactivatedMemberNestedInput
   previousMembership?: Prisma.MembershipUpdateOneWithoutRehiredAsNestedInput
   rehireInvite?: Prisma.MembershipInviteUpdateManyWithoutPreviousMembershipNestedInput
@@ -1173,6 +1309,10 @@ export type MembershipUpdateWithoutRehiredAsInput = {
   invite?: Prisma.MembershipInviteUpdateOneWithoutMembershipNestedInput
   staffProfile?: Prisma.StaffProfileUpdateOneWithoutMembershipNestedInput
   shifts?: Prisma.ShiftUpdateManyWithoutMembershipNestedInput
+  initiatedConnections?: Prisma.TenantConnectionUpdateManyWithoutInitiatedByMembershipNestedInput
+  respondedConnections?: Prisma.TenantConnectionUpdateManyWithoutRespondedByMembershipNestedInput
+  dispatchedTransfers?: Prisma.PatientTransferUpdateManyWithoutDispatchedByMembershipNestedInput
+  acceptedTransfers?: Prisma.PatientTransferUpdateManyWithoutAcceptedByMembershipNestedInput
 }
 
 export type MembershipUncheckedUpdateWithoutRehiredAsInput = {
@@ -1193,12 +1333,17 @@ export type MembershipUncheckedUpdateWithoutRehiredAsInput = {
   createdLocation?: Prisma.LocationUncheckedUpdateManyWithoutMemberCreatedByNestedInput
   createdDepartment?: Prisma.DepartmentUncheckedUpdateManyWithoutMemberCreatedByNestedInput
   patients?: Prisma.PatientUncheckedUpdateManyWithoutRegisteredByMembershipNestedInput
+  patientAccount?: Prisma.PatientAccountUncheckedUpdateManyWithoutRegisteredByMembershipNestedInput
   rehireInvite?: Prisma.MembershipInviteUncheckedUpdateManyWithoutPreviousMembershipNestedInput
   roles?: Prisma.MembershipRoleUncheckedUpdateManyWithoutMembershipNestedInput
   sessions?: Prisma.SessionUncheckedUpdateManyWithoutMembershipNestedInput
   invite?: Prisma.MembershipInviteUncheckedUpdateOneWithoutMembershipNestedInput
   staffProfile?: Prisma.StaffProfileUncheckedUpdateOneWithoutMembershipNestedInput
   shifts?: Prisma.ShiftUncheckedUpdateManyWithoutMembershipNestedInput
+  initiatedConnections?: Prisma.TenantConnectionUncheckedUpdateManyWithoutInitiatedByMembershipNestedInput
+  respondedConnections?: Prisma.TenantConnectionUncheckedUpdateManyWithoutRespondedByMembershipNestedInput
+  dispatchedTransfers?: Prisma.PatientTransferUncheckedUpdateManyWithoutDispatchedByMembershipNestedInput
+  acceptedTransfers?: Prisma.PatientTransferUncheckedUpdateManyWithoutAcceptedByMembershipNestedInput
 }
 
 export type MembershipUpsertWithoutPreviousMembershipInput = {
@@ -1226,6 +1371,7 @@ export type MembershipUpdateWithoutPreviousMembershipInput = {
   user?: Prisma.UserUpdateOneRequiredWithoutMembershipsNestedInput
   tenant?: Prisma.TenantUpdateOneRequiredWithoutMembershipsNestedInput
   patients?: Prisma.PatientUpdateManyWithoutRegisteredByMembershipNestedInput
+  patientAccount?: Prisma.PatientAccountUpdateManyWithoutRegisteredByMembershipNestedInput
   deactivatedBy?: Prisma.UserUpdateOneWithoutDeactivatedMemberNestedInput
   rehiredAs?: Prisma.MembershipUpdateOneWithoutPreviousMembershipNestedInput
   rehireInvite?: Prisma.MembershipInviteUpdateManyWithoutPreviousMembershipNestedInput
@@ -1236,6 +1382,10 @@ export type MembershipUpdateWithoutPreviousMembershipInput = {
   invite?: Prisma.MembershipInviteUpdateOneWithoutMembershipNestedInput
   staffProfile?: Prisma.StaffProfileUpdateOneWithoutMembershipNestedInput
   shifts?: Prisma.ShiftUpdateManyWithoutMembershipNestedInput
+  initiatedConnections?: Prisma.TenantConnectionUpdateManyWithoutInitiatedByMembershipNestedInput
+  respondedConnections?: Prisma.TenantConnectionUpdateManyWithoutRespondedByMembershipNestedInput
+  dispatchedTransfers?: Prisma.PatientTransferUpdateManyWithoutDispatchedByMembershipNestedInput
+  acceptedTransfers?: Prisma.PatientTransferUpdateManyWithoutAcceptedByMembershipNestedInput
 }
 
 export type MembershipUncheckedUpdateWithoutPreviousMembershipInput = {
@@ -1255,6 +1405,7 @@ export type MembershipUncheckedUpdateWithoutPreviousMembershipInput = {
   createdLocation?: Prisma.LocationUncheckedUpdateManyWithoutMemberCreatedByNestedInput
   createdDepartment?: Prisma.DepartmentUncheckedUpdateManyWithoutMemberCreatedByNestedInput
   patients?: Prisma.PatientUncheckedUpdateManyWithoutRegisteredByMembershipNestedInput
+  patientAccount?: Prisma.PatientAccountUncheckedUpdateManyWithoutRegisteredByMembershipNestedInput
   rehiredAs?: Prisma.MembershipUncheckedUpdateOneWithoutPreviousMembershipNestedInput
   rehireInvite?: Prisma.MembershipInviteUncheckedUpdateManyWithoutPreviousMembershipNestedInput
   roles?: Prisma.MembershipRoleUncheckedUpdateManyWithoutMembershipNestedInput
@@ -1262,6 +1413,10 @@ export type MembershipUncheckedUpdateWithoutPreviousMembershipInput = {
   invite?: Prisma.MembershipInviteUncheckedUpdateOneWithoutMembershipNestedInput
   staffProfile?: Prisma.StaffProfileUncheckedUpdateOneWithoutMembershipNestedInput
   shifts?: Prisma.ShiftUncheckedUpdateManyWithoutMembershipNestedInput
+  initiatedConnections?: Prisma.TenantConnectionUncheckedUpdateManyWithoutInitiatedByMembershipNestedInput
+  respondedConnections?: Prisma.TenantConnectionUncheckedUpdateManyWithoutRespondedByMembershipNestedInput
+  dispatchedTransfers?: Prisma.PatientTransferUncheckedUpdateManyWithoutDispatchedByMembershipNestedInput
+  acceptedTransfers?: Prisma.PatientTransferUncheckedUpdateManyWithoutAcceptedByMembershipNestedInput
 }
 
 export type MembershipCreateWithoutRolesInput = {
@@ -1278,6 +1433,7 @@ export type MembershipCreateWithoutRolesInput = {
   user: Prisma.UserCreateNestedOneWithoutMembershipsInput
   tenant: Prisma.TenantCreateNestedOneWithoutMembershipsInput
   patients?: Prisma.PatientCreateNestedManyWithoutRegisteredByMembershipInput
+  patientAccount?: Prisma.PatientAccountCreateNestedManyWithoutRegisteredByMembershipInput
   deactivatedBy?: Prisma.UserCreateNestedOneWithoutDeactivatedMemberInput
   previousMembership?: Prisma.MembershipCreateNestedOneWithoutRehiredAsInput
   rehiredAs?: Prisma.MembershipCreateNestedOneWithoutPreviousMembershipInput
@@ -1288,6 +1444,10 @@ export type MembershipCreateWithoutRolesInput = {
   invite?: Prisma.MembershipInviteCreateNestedOneWithoutMembershipInput
   staffProfile?: Prisma.StaffProfileCreateNestedOneWithoutMembershipInput
   shifts?: Prisma.ShiftCreateNestedManyWithoutMembershipInput
+  initiatedConnections?: Prisma.TenantConnectionCreateNestedManyWithoutInitiatedByMembershipInput
+  respondedConnections?: Prisma.TenantConnectionCreateNestedManyWithoutRespondedByMembershipInput
+  dispatchedTransfers?: Prisma.PatientTransferCreateNestedManyWithoutDispatchedByMembershipInput
+  acceptedTransfers?: Prisma.PatientTransferCreateNestedManyWithoutAcceptedByMembershipInput
 }
 
 export type MembershipUncheckedCreateWithoutRolesInput = {
@@ -1308,12 +1468,17 @@ export type MembershipUncheckedCreateWithoutRolesInput = {
   createdLocation?: Prisma.LocationUncheckedCreateNestedManyWithoutMemberCreatedByInput
   createdDepartment?: Prisma.DepartmentUncheckedCreateNestedManyWithoutMemberCreatedByInput
   patients?: Prisma.PatientUncheckedCreateNestedManyWithoutRegisteredByMembershipInput
+  patientAccount?: Prisma.PatientAccountUncheckedCreateNestedManyWithoutRegisteredByMembershipInput
   rehiredAs?: Prisma.MembershipUncheckedCreateNestedOneWithoutPreviousMembershipInput
   rehireInvite?: Prisma.MembershipInviteUncheckedCreateNestedManyWithoutPreviousMembershipInput
   sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutMembershipInput
   invite?: Prisma.MembershipInviteUncheckedCreateNestedOneWithoutMembershipInput
   staffProfile?: Prisma.StaffProfileUncheckedCreateNestedOneWithoutMembershipInput
   shifts?: Prisma.ShiftUncheckedCreateNestedManyWithoutMembershipInput
+  initiatedConnections?: Prisma.TenantConnectionUncheckedCreateNestedManyWithoutInitiatedByMembershipInput
+  respondedConnections?: Prisma.TenantConnectionUncheckedCreateNestedManyWithoutRespondedByMembershipInput
+  dispatchedTransfers?: Prisma.PatientTransferUncheckedCreateNestedManyWithoutDispatchedByMembershipInput
+  acceptedTransfers?: Prisma.PatientTransferUncheckedCreateNestedManyWithoutAcceptedByMembershipInput
 }
 
 export type MembershipCreateOrConnectWithoutRolesInput = {
@@ -1346,6 +1511,7 @@ export type MembershipUpdateWithoutRolesInput = {
   user?: Prisma.UserUpdateOneRequiredWithoutMembershipsNestedInput
   tenant?: Prisma.TenantUpdateOneRequiredWithoutMembershipsNestedInput
   patients?: Prisma.PatientUpdateManyWithoutRegisteredByMembershipNestedInput
+  patientAccount?: Prisma.PatientAccountUpdateManyWithoutRegisteredByMembershipNestedInput
   deactivatedBy?: Prisma.UserUpdateOneWithoutDeactivatedMemberNestedInput
   previousMembership?: Prisma.MembershipUpdateOneWithoutRehiredAsNestedInput
   rehiredAs?: Prisma.MembershipUpdateOneWithoutPreviousMembershipNestedInput
@@ -1356,6 +1522,10 @@ export type MembershipUpdateWithoutRolesInput = {
   invite?: Prisma.MembershipInviteUpdateOneWithoutMembershipNestedInput
   staffProfile?: Prisma.StaffProfileUpdateOneWithoutMembershipNestedInput
   shifts?: Prisma.ShiftUpdateManyWithoutMembershipNestedInput
+  initiatedConnections?: Prisma.TenantConnectionUpdateManyWithoutInitiatedByMembershipNestedInput
+  respondedConnections?: Prisma.TenantConnectionUpdateManyWithoutRespondedByMembershipNestedInput
+  dispatchedTransfers?: Prisma.PatientTransferUpdateManyWithoutDispatchedByMembershipNestedInput
+  acceptedTransfers?: Prisma.PatientTransferUpdateManyWithoutAcceptedByMembershipNestedInput
 }
 
 export type MembershipUncheckedUpdateWithoutRolesInput = {
@@ -1376,12 +1546,17 @@ export type MembershipUncheckedUpdateWithoutRolesInput = {
   createdLocation?: Prisma.LocationUncheckedUpdateManyWithoutMemberCreatedByNestedInput
   createdDepartment?: Prisma.DepartmentUncheckedUpdateManyWithoutMemberCreatedByNestedInput
   patients?: Prisma.PatientUncheckedUpdateManyWithoutRegisteredByMembershipNestedInput
+  patientAccount?: Prisma.PatientAccountUncheckedUpdateManyWithoutRegisteredByMembershipNestedInput
   rehiredAs?: Prisma.MembershipUncheckedUpdateOneWithoutPreviousMembershipNestedInput
   rehireInvite?: Prisma.MembershipInviteUncheckedUpdateManyWithoutPreviousMembershipNestedInput
   sessions?: Prisma.SessionUncheckedUpdateManyWithoutMembershipNestedInput
   invite?: Prisma.MembershipInviteUncheckedUpdateOneWithoutMembershipNestedInput
   staffProfile?: Prisma.StaffProfileUncheckedUpdateOneWithoutMembershipNestedInput
   shifts?: Prisma.ShiftUncheckedUpdateManyWithoutMembershipNestedInput
+  initiatedConnections?: Prisma.TenantConnectionUncheckedUpdateManyWithoutInitiatedByMembershipNestedInput
+  respondedConnections?: Prisma.TenantConnectionUncheckedUpdateManyWithoutRespondedByMembershipNestedInput
+  dispatchedTransfers?: Prisma.PatientTransferUncheckedUpdateManyWithoutDispatchedByMembershipNestedInput
+  acceptedTransfers?: Prisma.PatientTransferUncheckedUpdateManyWithoutAcceptedByMembershipNestedInput
 }
 
 export type MembershipCreateWithoutInviteInput = {
@@ -1398,6 +1573,7 @@ export type MembershipCreateWithoutInviteInput = {
   user: Prisma.UserCreateNestedOneWithoutMembershipsInput
   tenant: Prisma.TenantCreateNestedOneWithoutMembershipsInput
   patients?: Prisma.PatientCreateNestedManyWithoutRegisteredByMembershipInput
+  patientAccount?: Prisma.PatientAccountCreateNestedManyWithoutRegisteredByMembershipInput
   deactivatedBy?: Prisma.UserCreateNestedOneWithoutDeactivatedMemberInput
   previousMembership?: Prisma.MembershipCreateNestedOneWithoutRehiredAsInput
   rehiredAs?: Prisma.MembershipCreateNestedOneWithoutPreviousMembershipInput
@@ -1408,6 +1584,10 @@ export type MembershipCreateWithoutInviteInput = {
   sessions?: Prisma.SessionCreateNestedManyWithoutMembershipInput
   staffProfile?: Prisma.StaffProfileCreateNestedOneWithoutMembershipInput
   shifts?: Prisma.ShiftCreateNestedManyWithoutMembershipInput
+  initiatedConnections?: Prisma.TenantConnectionCreateNestedManyWithoutInitiatedByMembershipInput
+  respondedConnections?: Prisma.TenantConnectionCreateNestedManyWithoutRespondedByMembershipInput
+  dispatchedTransfers?: Prisma.PatientTransferCreateNestedManyWithoutDispatchedByMembershipInput
+  acceptedTransfers?: Prisma.PatientTransferCreateNestedManyWithoutAcceptedByMembershipInput
 }
 
 export type MembershipUncheckedCreateWithoutInviteInput = {
@@ -1428,12 +1608,17 @@ export type MembershipUncheckedCreateWithoutInviteInput = {
   createdLocation?: Prisma.LocationUncheckedCreateNestedManyWithoutMemberCreatedByInput
   createdDepartment?: Prisma.DepartmentUncheckedCreateNestedManyWithoutMemberCreatedByInput
   patients?: Prisma.PatientUncheckedCreateNestedManyWithoutRegisteredByMembershipInput
+  patientAccount?: Prisma.PatientAccountUncheckedCreateNestedManyWithoutRegisteredByMembershipInput
   rehiredAs?: Prisma.MembershipUncheckedCreateNestedOneWithoutPreviousMembershipInput
   rehireInvite?: Prisma.MembershipInviteUncheckedCreateNestedManyWithoutPreviousMembershipInput
   roles?: Prisma.MembershipRoleUncheckedCreateNestedManyWithoutMembershipInput
   sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutMembershipInput
   staffProfile?: Prisma.StaffProfileUncheckedCreateNestedOneWithoutMembershipInput
   shifts?: Prisma.ShiftUncheckedCreateNestedManyWithoutMembershipInput
+  initiatedConnections?: Prisma.TenantConnectionUncheckedCreateNestedManyWithoutInitiatedByMembershipInput
+  respondedConnections?: Prisma.TenantConnectionUncheckedCreateNestedManyWithoutRespondedByMembershipInput
+  dispatchedTransfers?: Prisma.PatientTransferUncheckedCreateNestedManyWithoutDispatchedByMembershipInput
+  acceptedTransfers?: Prisma.PatientTransferUncheckedCreateNestedManyWithoutAcceptedByMembershipInput
 }
 
 export type MembershipCreateOrConnectWithoutInviteInput = {
@@ -1455,6 +1640,7 @@ export type MembershipCreateWithoutRehireInviteInput = {
   user: Prisma.UserCreateNestedOneWithoutMembershipsInput
   tenant: Prisma.TenantCreateNestedOneWithoutMembershipsInput
   patients?: Prisma.PatientCreateNestedManyWithoutRegisteredByMembershipInput
+  patientAccount?: Prisma.PatientAccountCreateNestedManyWithoutRegisteredByMembershipInput
   deactivatedBy?: Prisma.UserCreateNestedOneWithoutDeactivatedMemberInput
   previousMembership?: Prisma.MembershipCreateNestedOneWithoutRehiredAsInput
   rehiredAs?: Prisma.MembershipCreateNestedOneWithoutPreviousMembershipInput
@@ -1465,6 +1651,10 @@ export type MembershipCreateWithoutRehireInviteInput = {
   invite?: Prisma.MembershipInviteCreateNestedOneWithoutMembershipInput
   staffProfile?: Prisma.StaffProfileCreateNestedOneWithoutMembershipInput
   shifts?: Prisma.ShiftCreateNestedManyWithoutMembershipInput
+  initiatedConnections?: Prisma.TenantConnectionCreateNestedManyWithoutInitiatedByMembershipInput
+  respondedConnections?: Prisma.TenantConnectionCreateNestedManyWithoutRespondedByMembershipInput
+  dispatchedTransfers?: Prisma.PatientTransferCreateNestedManyWithoutDispatchedByMembershipInput
+  acceptedTransfers?: Prisma.PatientTransferCreateNestedManyWithoutAcceptedByMembershipInput
 }
 
 export type MembershipUncheckedCreateWithoutRehireInviteInput = {
@@ -1485,12 +1675,17 @@ export type MembershipUncheckedCreateWithoutRehireInviteInput = {
   createdLocation?: Prisma.LocationUncheckedCreateNestedManyWithoutMemberCreatedByInput
   createdDepartment?: Prisma.DepartmentUncheckedCreateNestedManyWithoutMemberCreatedByInput
   patients?: Prisma.PatientUncheckedCreateNestedManyWithoutRegisteredByMembershipInput
+  patientAccount?: Prisma.PatientAccountUncheckedCreateNestedManyWithoutRegisteredByMembershipInput
   rehiredAs?: Prisma.MembershipUncheckedCreateNestedOneWithoutPreviousMembershipInput
   roles?: Prisma.MembershipRoleUncheckedCreateNestedManyWithoutMembershipInput
   sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutMembershipInput
   invite?: Prisma.MembershipInviteUncheckedCreateNestedOneWithoutMembershipInput
   staffProfile?: Prisma.StaffProfileUncheckedCreateNestedOneWithoutMembershipInput
   shifts?: Prisma.ShiftUncheckedCreateNestedManyWithoutMembershipInput
+  initiatedConnections?: Prisma.TenantConnectionUncheckedCreateNestedManyWithoutInitiatedByMembershipInput
+  respondedConnections?: Prisma.TenantConnectionUncheckedCreateNestedManyWithoutRespondedByMembershipInput
+  dispatchedTransfers?: Prisma.PatientTransferUncheckedCreateNestedManyWithoutDispatchedByMembershipInput
+  acceptedTransfers?: Prisma.PatientTransferUncheckedCreateNestedManyWithoutAcceptedByMembershipInput
 }
 
 export type MembershipCreateOrConnectWithoutRehireInviteInput = {
@@ -1523,6 +1718,7 @@ export type MembershipUpdateWithoutInviteInput = {
   user?: Prisma.UserUpdateOneRequiredWithoutMembershipsNestedInput
   tenant?: Prisma.TenantUpdateOneRequiredWithoutMembershipsNestedInput
   patients?: Prisma.PatientUpdateManyWithoutRegisteredByMembershipNestedInput
+  patientAccount?: Prisma.PatientAccountUpdateManyWithoutRegisteredByMembershipNestedInput
   deactivatedBy?: Prisma.UserUpdateOneWithoutDeactivatedMemberNestedInput
   previousMembership?: Prisma.MembershipUpdateOneWithoutRehiredAsNestedInput
   rehiredAs?: Prisma.MembershipUpdateOneWithoutPreviousMembershipNestedInput
@@ -1533,6 +1729,10 @@ export type MembershipUpdateWithoutInviteInput = {
   sessions?: Prisma.SessionUpdateManyWithoutMembershipNestedInput
   staffProfile?: Prisma.StaffProfileUpdateOneWithoutMembershipNestedInput
   shifts?: Prisma.ShiftUpdateManyWithoutMembershipNestedInput
+  initiatedConnections?: Prisma.TenantConnectionUpdateManyWithoutInitiatedByMembershipNestedInput
+  respondedConnections?: Prisma.TenantConnectionUpdateManyWithoutRespondedByMembershipNestedInput
+  dispatchedTransfers?: Prisma.PatientTransferUpdateManyWithoutDispatchedByMembershipNestedInput
+  acceptedTransfers?: Prisma.PatientTransferUpdateManyWithoutAcceptedByMembershipNestedInput
 }
 
 export type MembershipUncheckedUpdateWithoutInviteInput = {
@@ -1553,12 +1753,17 @@ export type MembershipUncheckedUpdateWithoutInviteInput = {
   createdLocation?: Prisma.LocationUncheckedUpdateManyWithoutMemberCreatedByNestedInput
   createdDepartment?: Prisma.DepartmentUncheckedUpdateManyWithoutMemberCreatedByNestedInput
   patients?: Prisma.PatientUncheckedUpdateManyWithoutRegisteredByMembershipNestedInput
+  patientAccount?: Prisma.PatientAccountUncheckedUpdateManyWithoutRegisteredByMembershipNestedInput
   rehiredAs?: Prisma.MembershipUncheckedUpdateOneWithoutPreviousMembershipNestedInput
   rehireInvite?: Prisma.MembershipInviteUncheckedUpdateManyWithoutPreviousMembershipNestedInput
   roles?: Prisma.MembershipRoleUncheckedUpdateManyWithoutMembershipNestedInput
   sessions?: Prisma.SessionUncheckedUpdateManyWithoutMembershipNestedInput
   staffProfile?: Prisma.StaffProfileUncheckedUpdateOneWithoutMembershipNestedInput
   shifts?: Prisma.ShiftUncheckedUpdateManyWithoutMembershipNestedInput
+  initiatedConnections?: Prisma.TenantConnectionUncheckedUpdateManyWithoutInitiatedByMembershipNestedInput
+  respondedConnections?: Prisma.TenantConnectionUncheckedUpdateManyWithoutRespondedByMembershipNestedInput
+  dispatchedTransfers?: Prisma.PatientTransferUncheckedUpdateManyWithoutDispatchedByMembershipNestedInput
+  acceptedTransfers?: Prisma.PatientTransferUncheckedUpdateManyWithoutAcceptedByMembershipNestedInput
 }
 
 export type MembershipUpsertWithoutRehireInviteInput = {
@@ -1586,6 +1791,7 @@ export type MembershipUpdateWithoutRehireInviteInput = {
   user?: Prisma.UserUpdateOneRequiredWithoutMembershipsNestedInput
   tenant?: Prisma.TenantUpdateOneRequiredWithoutMembershipsNestedInput
   patients?: Prisma.PatientUpdateManyWithoutRegisteredByMembershipNestedInput
+  patientAccount?: Prisma.PatientAccountUpdateManyWithoutRegisteredByMembershipNestedInput
   deactivatedBy?: Prisma.UserUpdateOneWithoutDeactivatedMemberNestedInput
   previousMembership?: Prisma.MembershipUpdateOneWithoutRehiredAsNestedInput
   rehiredAs?: Prisma.MembershipUpdateOneWithoutPreviousMembershipNestedInput
@@ -1596,6 +1802,10 @@ export type MembershipUpdateWithoutRehireInviteInput = {
   invite?: Prisma.MembershipInviteUpdateOneWithoutMembershipNestedInput
   staffProfile?: Prisma.StaffProfileUpdateOneWithoutMembershipNestedInput
   shifts?: Prisma.ShiftUpdateManyWithoutMembershipNestedInput
+  initiatedConnections?: Prisma.TenantConnectionUpdateManyWithoutInitiatedByMembershipNestedInput
+  respondedConnections?: Prisma.TenantConnectionUpdateManyWithoutRespondedByMembershipNestedInput
+  dispatchedTransfers?: Prisma.PatientTransferUpdateManyWithoutDispatchedByMembershipNestedInput
+  acceptedTransfers?: Prisma.PatientTransferUpdateManyWithoutAcceptedByMembershipNestedInput
 }
 
 export type MembershipUncheckedUpdateWithoutRehireInviteInput = {
@@ -1616,12 +1826,17 @@ export type MembershipUncheckedUpdateWithoutRehireInviteInput = {
   createdLocation?: Prisma.LocationUncheckedUpdateManyWithoutMemberCreatedByNestedInput
   createdDepartment?: Prisma.DepartmentUncheckedUpdateManyWithoutMemberCreatedByNestedInput
   patients?: Prisma.PatientUncheckedUpdateManyWithoutRegisteredByMembershipNestedInput
+  patientAccount?: Prisma.PatientAccountUncheckedUpdateManyWithoutRegisteredByMembershipNestedInput
   rehiredAs?: Prisma.MembershipUncheckedUpdateOneWithoutPreviousMembershipNestedInput
   roles?: Prisma.MembershipRoleUncheckedUpdateManyWithoutMembershipNestedInput
   sessions?: Prisma.SessionUncheckedUpdateManyWithoutMembershipNestedInput
   invite?: Prisma.MembershipInviteUncheckedUpdateOneWithoutMembershipNestedInput
   staffProfile?: Prisma.StaffProfileUncheckedUpdateOneWithoutMembershipNestedInput
   shifts?: Prisma.ShiftUncheckedUpdateManyWithoutMembershipNestedInput
+  initiatedConnections?: Prisma.TenantConnectionUncheckedUpdateManyWithoutInitiatedByMembershipNestedInput
+  respondedConnections?: Prisma.TenantConnectionUncheckedUpdateManyWithoutRespondedByMembershipNestedInput
+  dispatchedTransfers?: Prisma.PatientTransferUncheckedUpdateManyWithoutDispatchedByMembershipNestedInput
+  acceptedTransfers?: Prisma.PatientTransferUncheckedUpdateManyWithoutAcceptedByMembershipNestedInput
 }
 
 export type MembershipCreateWithoutDeactivatedByInput = {
@@ -1638,6 +1853,7 @@ export type MembershipCreateWithoutDeactivatedByInput = {
   user: Prisma.UserCreateNestedOneWithoutMembershipsInput
   tenant: Prisma.TenantCreateNestedOneWithoutMembershipsInput
   patients?: Prisma.PatientCreateNestedManyWithoutRegisteredByMembershipInput
+  patientAccount?: Prisma.PatientAccountCreateNestedManyWithoutRegisteredByMembershipInput
   previousMembership?: Prisma.MembershipCreateNestedOneWithoutRehiredAsInput
   rehiredAs?: Prisma.MembershipCreateNestedOneWithoutPreviousMembershipInput
   rehireInvite?: Prisma.MembershipInviteCreateNestedManyWithoutPreviousMembershipInput
@@ -1648,6 +1864,10 @@ export type MembershipCreateWithoutDeactivatedByInput = {
   invite?: Prisma.MembershipInviteCreateNestedOneWithoutMembershipInput
   staffProfile?: Prisma.StaffProfileCreateNestedOneWithoutMembershipInput
   shifts?: Prisma.ShiftCreateNestedManyWithoutMembershipInput
+  initiatedConnections?: Prisma.TenantConnectionCreateNestedManyWithoutInitiatedByMembershipInput
+  respondedConnections?: Prisma.TenantConnectionCreateNestedManyWithoutRespondedByMembershipInput
+  dispatchedTransfers?: Prisma.PatientTransferCreateNestedManyWithoutDispatchedByMembershipInput
+  acceptedTransfers?: Prisma.PatientTransferCreateNestedManyWithoutAcceptedByMembershipInput
 }
 
 export type MembershipUncheckedCreateWithoutDeactivatedByInput = {
@@ -1667,6 +1887,7 @@ export type MembershipUncheckedCreateWithoutDeactivatedByInput = {
   createdLocation?: Prisma.LocationUncheckedCreateNestedManyWithoutMemberCreatedByInput
   createdDepartment?: Prisma.DepartmentUncheckedCreateNestedManyWithoutMemberCreatedByInput
   patients?: Prisma.PatientUncheckedCreateNestedManyWithoutRegisteredByMembershipInput
+  patientAccount?: Prisma.PatientAccountUncheckedCreateNestedManyWithoutRegisteredByMembershipInput
   rehiredAs?: Prisma.MembershipUncheckedCreateNestedOneWithoutPreviousMembershipInput
   rehireInvite?: Prisma.MembershipInviteUncheckedCreateNestedManyWithoutPreviousMembershipInput
   roles?: Prisma.MembershipRoleUncheckedCreateNestedManyWithoutMembershipInput
@@ -1674,6 +1895,10 @@ export type MembershipUncheckedCreateWithoutDeactivatedByInput = {
   invite?: Prisma.MembershipInviteUncheckedCreateNestedOneWithoutMembershipInput
   staffProfile?: Prisma.StaffProfileUncheckedCreateNestedOneWithoutMembershipInput
   shifts?: Prisma.ShiftUncheckedCreateNestedManyWithoutMembershipInput
+  initiatedConnections?: Prisma.TenantConnectionUncheckedCreateNestedManyWithoutInitiatedByMembershipInput
+  respondedConnections?: Prisma.TenantConnectionUncheckedCreateNestedManyWithoutRespondedByMembershipInput
+  dispatchedTransfers?: Prisma.PatientTransferUncheckedCreateNestedManyWithoutDispatchedByMembershipInput
+  acceptedTransfers?: Prisma.PatientTransferUncheckedCreateNestedManyWithoutAcceptedByMembershipInput
 }
 
 export type MembershipCreateOrConnectWithoutDeactivatedByInput = {
@@ -1699,6 +1924,7 @@ export type MembershipCreateWithoutUserInput = {
   createdDepartment?: Prisma.DepartmentCreateNestedManyWithoutMemberCreatedByInput
   tenant: Prisma.TenantCreateNestedOneWithoutMembershipsInput
   patients?: Prisma.PatientCreateNestedManyWithoutRegisteredByMembershipInput
+  patientAccount?: Prisma.PatientAccountCreateNestedManyWithoutRegisteredByMembershipInput
   deactivatedBy?: Prisma.UserCreateNestedOneWithoutDeactivatedMemberInput
   previousMembership?: Prisma.MembershipCreateNestedOneWithoutRehiredAsInput
   rehiredAs?: Prisma.MembershipCreateNestedOneWithoutPreviousMembershipInput
@@ -1710,6 +1936,10 @@ export type MembershipCreateWithoutUserInput = {
   invite?: Prisma.MembershipInviteCreateNestedOneWithoutMembershipInput
   staffProfile?: Prisma.StaffProfileCreateNestedOneWithoutMembershipInput
   shifts?: Prisma.ShiftCreateNestedManyWithoutMembershipInput
+  initiatedConnections?: Prisma.TenantConnectionCreateNestedManyWithoutInitiatedByMembershipInput
+  respondedConnections?: Prisma.TenantConnectionCreateNestedManyWithoutRespondedByMembershipInput
+  dispatchedTransfers?: Prisma.PatientTransferCreateNestedManyWithoutDispatchedByMembershipInput
+  acceptedTransfers?: Prisma.PatientTransferCreateNestedManyWithoutAcceptedByMembershipInput
 }
 
 export type MembershipUncheckedCreateWithoutUserInput = {
@@ -1729,6 +1959,7 @@ export type MembershipUncheckedCreateWithoutUserInput = {
   createdLocation?: Prisma.LocationUncheckedCreateNestedManyWithoutMemberCreatedByInput
   createdDepartment?: Prisma.DepartmentUncheckedCreateNestedManyWithoutMemberCreatedByInput
   patients?: Prisma.PatientUncheckedCreateNestedManyWithoutRegisteredByMembershipInput
+  patientAccount?: Prisma.PatientAccountUncheckedCreateNestedManyWithoutRegisteredByMembershipInput
   rehiredAs?: Prisma.MembershipUncheckedCreateNestedOneWithoutPreviousMembershipInput
   rehireInvite?: Prisma.MembershipInviteUncheckedCreateNestedManyWithoutPreviousMembershipInput
   roles?: Prisma.MembershipRoleUncheckedCreateNestedManyWithoutMembershipInput
@@ -1736,6 +1967,10 @@ export type MembershipUncheckedCreateWithoutUserInput = {
   invite?: Prisma.MembershipInviteUncheckedCreateNestedOneWithoutMembershipInput
   staffProfile?: Prisma.StaffProfileUncheckedCreateNestedOneWithoutMembershipInput
   shifts?: Prisma.ShiftUncheckedCreateNestedManyWithoutMembershipInput
+  initiatedConnections?: Prisma.TenantConnectionUncheckedCreateNestedManyWithoutInitiatedByMembershipInput
+  respondedConnections?: Prisma.TenantConnectionUncheckedCreateNestedManyWithoutRespondedByMembershipInput
+  dispatchedTransfers?: Prisma.PatientTransferUncheckedCreateNestedManyWithoutDispatchedByMembershipInput
+  acceptedTransfers?: Prisma.PatientTransferUncheckedCreateNestedManyWithoutAcceptedByMembershipInput
 }
 
 export type MembershipCreateOrConnectWithoutUserInput = {
@@ -1814,6 +2049,7 @@ export type MembershipCreateWithoutSessionsInput = {
   user: Prisma.UserCreateNestedOneWithoutMembershipsInput
   tenant: Prisma.TenantCreateNestedOneWithoutMembershipsInput
   patients?: Prisma.PatientCreateNestedManyWithoutRegisteredByMembershipInput
+  patientAccount?: Prisma.PatientAccountCreateNestedManyWithoutRegisteredByMembershipInput
   deactivatedBy?: Prisma.UserCreateNestedOneWithoutDeactivatedMemberInput
   previousMembership?: Prisma.MembershipCreateNestedOneWithoutRehiredAsInput
   rehiredAs?: Prisma.MembershipCreateNestedOneWithoutPreviousMembershipInput
@@ -1824,6 +2060,10 @@ export type MembershipCreateWithoutSessionsInput = {
   invite?: Prisma.MembershipInviteCreateNestedOneWithoutMembershipInput
   staffProfile?: Prisma.StaffProfileCreateNestedOneWithoutMembershipInput
   shifts?: Prisma.ShiftCreateNestedManyWithoutMembershipInput
+  initiatedConnections?: Prisma.TenantConnectionCreateNestedManyWithoutInitiatedByMembershipInput
+  respondedConnections?: Prisma.TenantConnectionCreateNestedManyWithoutRespondedByMembershipInput
+  dispatchedTransfers?: Prisma.PatientTransferCreateNestedManyWithoutDispatchedByMembershipInput
+  acceptedTransfers?: Prisma.PatientTransferCreateNestedManyWithoutAcceptedByMembershipInput
 }
 
 export type MembershipUncheckedCreateWithoutSessionsInput = {
@@ -1844,12 +2084,17 @@ export type MembershipUncheckedCreateWithoutSessionsInput = {
   createdLocation?: Prisma.LocationUncheckedCreateNestedManyWithoutMemberCreatedByInput
   createdDepartment?: Prisma.DepartmentUncheckedCreateNestedManyWithoutMemberCreatedByInput
   patients?: Prisma.PatientUncheckedCreateNestedManyWithoutRegisteredByMembershipInput
+  patientAccount?: Prisma.PatientAccountUncheckedCreateNestedManyWithoutRegisteredByMembershipInput
   rehiredAs?: Prisma.MembershipUncheckedCreateNestedOneWithoutPreviousMembershipInput
   rehireInvite?: Prisma.MembershipInviteUncheckedCreateNestedManyWithoutPreviousMembershipInput
   roles?: Prisma.MembershipRoleUncheckedCreateNestedManyWithoutMembershipInput
   invite?: Prisma.MembershipInviteUncheckedCreateNestedOneWithoutMembershipInput
   staffProfile?: Prisma.StaffProfileUncheckedCreateNestedOneWithoutMembershipInput
   shifts?: Prisma.ShiftUncheckedCreateNestedManyWithoutMembershipInput
+  initiatedConnections?: Prisma.TenantConnectionUncheckedCreateNestedManyWithoutInitiatedByMembershipInput
+  respondedConnections?: Prisma.TenantConnectionUncheckedCreateNestedManyWithoutRespondedByMembershipInput
+  dispatchedTransfers?: Prisma.PatientTransferUncheckedCreateNestedManyWithoutDispatchedByMembershipInput
+  acceptedTransfers?: Prisma.PatientTransferUncheckedCreateNestedManyWithoutAcceptedByMembershipInput
 }
 
 export type MembershipCreateOrConnectWithoutSessionsInput = {
@@ -1882,6 +2127,7 @@ export type MembershipUpdateWithoutSessionsInput = {
   user?: Prisma.UserUpdateOneRequiredWithoutMembershipsNestedInput
   tenant?: Prisma.TenantUpdateOneRequiredWithoutMembershipsNestedInput
   patients?: Prisma.PatientUpdateManyWithoutRegisteredByMembershipNestedInput
+  patientAccount?: Prisma.PatientAccountUpdateManyWithoutRegisteredByMembershipNestedInput
   deactivatedBy?: Prisma.UserUpdateOneWithoutDeactivatedMemberNestedInput
   previousMembership?: Prisma.MembershipUpdateOneWithoutRehiredAsNestedInput
   rehiredAs?: Prisma.MembershipUpdateOneWithoutPreviousMembershipNestedInput
@@ -1892,6 +2138,10 @@ export type MembershipUpdateWithoutSessionsInput = {
   invite?: Prisma.MembershipInviteUpdateOneWithoutMembershipNestedInput
   staffProfile?: Prisma.StaffProfileUpdateOneWithoutMembershipNestedInput
   shifts?: Prisma.ShiftUpdateManyWithoutMembershipNestedInput
+  initiatedConnections?: Prisma.TenantConnectionUpdateManyWithoutInitiatedByMembershipNestedInput
+  respondedConnections?: Prisma.TenantConnectionUpdateManyWithoutRespondedByMembershipNestedInput
+  dispatchedTransfers?: Prisma.PatientTransferUpdateManyWithoutDispatchedByMembershipNestedInput
+  acceptedTransfers?: Prisma.PatientTransferUpdateManyWithoutAcceptedByMembershipNestedInput
 }
 
 export type MembershipUncheckedUpdateWithoutSessionsInput = {
@@ -1912,12 +2162,17 @@ export type MembershipUncheckedUpdateWithoutSessionsInput = {
   createdLocation?: Prisma.LocationUncheckedUpdateManyWithoutMemberCreatedByNestedInput
   createdDepartment?: Prisma.DepartmentUncheckedUpdateManyWithoutMemberCreatedByNestedInput
   patients?: Prisma.PatientUncheckedUpdateManyWithoutRegisteredByMembershipNestedInput
+  patientAccount?: Prisma.PatientAccountUncheckedUpdateManyWithoutRegisteredByMembershipNestedInput
   rehiredAs?: Prisma.MembershipUncheckedUpdateOneWithoutPreviousMembershipNestedInput
   rehireInvite?: Prisma.MembershipInviteUncheckedUpdateManyWithoutPreviousMembershipNestedInput
   roles?: Prisma.MembershipRoleUncheckedUpdateManyWithoutMembershipNestedInput
   invite?: Prisma.MembershipInviteUncheckedUpdateOneWithoutMembershipNestedInput
   staffProfile?: Prisma.StaffProfileUncheckedUpdateOneWithoutMembershipNestedInput
   shifts?: Prisma.ShiftUncheckedUpdateManyWithoutMembershipNestedInput
+  initiatedConnections?: Prisma.TenantConnectionUncheckedUpdateManyWithoutInitiatedByMembershipNestedInput
+  respondedConnections?: Prisma.TenantConnectionUncheckedUpdateManyWithoutRespondedByMembershipNestedInput
+  dispatchedTransfers?: Prisma.PatientTransferUncheckedUpdateManyWithoutDispatchedByMembershipNestedInput
+  acceptedTransfers?: Prisma.PatientTransferUncheckedUpdateManyWithoutAcceptedByMembershipNestedInput
 }
 
 export type MembershipCreateWithoutCreatedDepartmentInput = {
@@ -1933,6 +2188,7 @@ export type MembershipCreateWithoutCreatedDepartmentInput = {
   user: Prisma.UserCreateNestedOneWithoutMembershipsInput
   tenant: Prisma.TenantCreateNestedOneWithoutMembershipsInput
   patients?: Prisma.PatientCreateNestedManyWithoutRegisteredByMembershipInput
+  patientAccount?: Prisma.PatientAccountCreateNestedManyWithoutRegisteredByMembershipInput
   deactivatedBy?: Prisma.UserCreateNestedOneWithoutDeactivatedMemberInput
   previousMembership?: Prisma.MembershipCreateNestedOneWithoutRehiredAsInput
   rehiredAs?: Prisma.MembershipCreateNestedOneWithoutPreviousMembershipInput
@@ -1944,6 +2200,10 @@ export type MembershipCreateWithoutCreatedDepartmentInput = {
   invite?: Prisma.MembershipInviteCreateNestedOneWithoutMembershipInput
   staffProfile?: Prisma.StaffProfileCreateNestedOneWithoutMembershipInput
   shifts?: Prisma.ShiftCreateNestedManyWithoutMembershipInput
+  initiatedConnections?: Prisma.TenantConnectionCreateNestedManyWithoutInitiatedByMembershipInput
+  respondedConnections?: Prisma.TenantConnectionCreateNestedManyWithoutRespondedByMembershipInput
+  dispatchedTransfers?: Prisma.PatientTransferCreateNestedManyWithoutDispatchedByMembershipInput
+  acceptedTransfers?: Prisma.PatientTransferCreateNestedManyWithoutAcceptedByMembershipInput
 }
 
 export type MembershipUncheckedCreateWithoutCreatedDepartmentInput = {
@@ -1963,6 +2223,7 @@ export type MembershipUncheckedCreateWithoutCreatedDepartmentInput = {
   deletedAt?: Date | string | null
   createdLocation?: Prisma.LocationUncheckedCreateNestedManyWithoutMemberCreatedByInput
   patients?: Prisma.PatientUncheckedCreateNestedManyWithoutRegisteredByMembershipInput
+  patientAccount?: Prisma.PatientAccountUncheckedCreateNestedManyWithoutRegisteredByMembershipInput
   rehiredAs?: Prisma.MembershipUncheckedCreateNestedOneWithoutPreviousMembershipInput
   rehireInvite?: Prisma.MembershipInviteUncheckedCreateNestedManyWithoutPreviousMembershipInput
   roles?: Prisma.MembershipRoleUncheckedCreateNestedManyWithoutMembershipInput
@@ -1970,6 +2231,10 @@ export type MembershipUncheckedCreateWithoutCreatedDepartmentInput = {
   invite?: Prisma.MembershipInviteUncheckedCreateNestedOneWithoutMembershipInput
   staffProfile?: Prisma.StaffProfileUncheckedCreateNestedOneWithoutMembershipInput
   shifts?: Prisma.ShiftUncheckedCreateNestedManyWithoutMembershipInput
+  initiatedConnections?: Prisma.TenantConnectionUncheckedCreateNestedManyWithoutInitiatedByMembershipInput
+  respondedConnections?: Prisma.TenantConnectionUncheckedCreateNestedManyWithoutRespondedByMembershipInput
+  dispatchedTransfers?: Prisma.PatientTransferUncheckedCreateNestedManyWithoutDispatchedByMembershipInput
+  acceptedTransfers?: Prisma.PatientTransferUncheckedCreateNestedManyWithoutAcceptedByMembershipInput
 }
 
 export type MembershipCreateOrConnectWithoutCreatedDepartmentInput = {
@@ -1991,6 +2256,7 @@ export type MembershipCreateWithoutPrimaryDepartmentInput = {
   user: Prisma.UserCreateNestedOneWithoutMembershipsInput
   tenant: Prisma.TenantCreateNestedOneWithoutMembershipsInput
   patients?: Prisma.PatientCreateNestedManyWithoutRegisteredByMembershipInput
+  patientAccount?: Prisma.PatientAccountCreateNestedManyWithoutRegisteredByMembershipInput
   deactivatedBy?: Prisma.UserCreateNestedOneWithoutDeactivatedMemberInput
   previousMembership?: Prisma.MembershipCreateNestedOneWithoutRehiredAsInput
   rehiredAs?: Prisma.MembershipCreateNestedOneWithoutPreviousMembershipInput
@@ -2001,6 +2267,10 @@ export type MembershipCreateWithoutPrimaryDepartmentInput = {
   invite?: Prisma.MembershipInviteCreateNestedOneWithoutMembershipInput
   staffProfile?: Prisma.StaffProfileCreateNestedOneWithoutMembershipInput
   shifts?: Prisma.ShiftCreateNestedManyWithoutMembershipInput
+  initiatedConnections?: Prisma.TenantConnectionCreateNestedManyWithoutInitiatedByMembershipInput
+  respondedConnections?: Prisma.TenantConnectionCreateNestedManyWithoutRespondedByMembershipInput
+  dispatchedTransfers?: Prisma.PatientTransferCreateNestedManyWithoutDispatchedByMembershipInput
+  acceptedTransfers?: Prisma.PatientTransferCreateNestedManyWithoutAcceptedByMembershipInput
 }
 
 export type MembershipUncheckedCreateWithoutPrimaryDepartmentInput = {
@@ -2020,6 +2290,7 @@ export type MembershipUncheckedCreateWithoutPrimaryDepartmentInput = {
   createdLocation?: Prisma.LocationUncheckedCreateNestedManyWithoutMemberCreatedByInput
   createdDepartment?: Prisma.DepartmentUncheckedCreateNestedManyWithoutMemberCreatedByInput
   patients?: Prisma.PatientUncheckedCreateNestedManyWithoutRegisteredByMembershipInput
+  patientAccount?: Prisma.PatientAccountUncheckedCreateNestedManyWithoutRegisteredByMembershipInput
   rehiredAs?: Prisma.MembershipUncheckedCreateNestedOneWithoutPreviousMembershipInput
   rehireInvite?: Prisma.MembershipInviteUncheckedCreateNestedManyWithoutPreviousMembershipInput
   roles?: Prisma.MembershipRoleUncheckedCreateNestedManyWithoutMembershipInput
@@ -2027,6 +2298,10 @@ export type MembershipUncheckedCreateWithoutPrimaryDepartmentInput = {
   invite?: Prisma.MembershipInviteUncheckedCreateNestedOneWithoutMembershipInput
   staffProfile?: Prisma.StaffProfileUncheckedCreateNestedOneWithoutMembershipInput
   shifts?: Prisma.ShiftUncheckedCreateNestedManyWithoutMembershipInput
+  initiatedConnections?: Prisma.TenantConnectionUncheckedCreateNestedManyWithoutInitiatedByMembershipInput
+  respondedConnections?: Prisma.TenantConnectionUncheckedCreateNestedManyWithoutRespondedByMembershipInput
+  dispatchedTransfers?: Prisma.PatientTransferUncheckedCreateNestedManyWithoutDispatchedByMembershipInput
+  acceptedTransfers?: Prisma.PatientTransferUncheckedCreateNestedManyWithoutAcceptedByMembershipInput
 }
 
 export type MembershipCreateOrConnectWithoutPrimaryDepartmentInput = {
@@ -2063,6 +2338,7 @@ export type MembershipUpdateWithoutCreatedDepartmentInput = {
   user?: Prisma.UserUpdateOneRequiredWithoutMembershipsNestedInput
   tenant?: Prisma.TenantUpdateOneRequiredWithoutMembershipsNestedInput
   patients?: Prisma.PatientUpdateManyWithoutRegisteredByMembershipNestedInput
+  patientAccount?: Prisma.PatientAccountUpdateManyWithoutRegisteredByMembershipNestedInput
   deactivatedBy?: Prisma.UserUpdateOneWithoutDeactivatedMemberNestedInput
   previousMembership?: Prisma.MembershipUpdateOneWithoutRehiredAsNestedInput
   rehiredAs?: Prisma.MembershipUpdateOneWithoutPreviousMembershipNestedInput
@@ -2074,6 +2350,10 @@ export type MembershipUpdateWithoutCreatedDepartmentInput = {
   invite?: Prisma.MembershipInviteUpdateOneWithoutMembershipNestedInput
   staffProfile?: Prisma.StaffProfileUpdateOneWithoutMembershipNestedInput
   shifts?: Prisma.ShiftUpdateManyWithoutMembershipNestedInput
+  initiatedConnections?: Prisma.TenantConnectionUpdateManyWithoutInitiatedByMembershipNestedInput
+  respondedConnections?: Prisma.TenantConnectionUpdateManyWithoutRespondedByMembershipNestedInput
+  dispatchedTransfers?: Prisma.PatientTransferUpdateManyWithoutDispatchedByMembershipNestedInput
+  acceptedTransfers?: Prisma.PatientTransferUpdateManyWithoutAcceptedByMembershipNestedInput
 }
 
 export type MembershipUncheckedUpdateWithoutCreatedDepartmentInput = {
@@ -2093,6 +2373,7 @@ export type MembershipUncheckedUpdateWithoutCreatedDepartmentInput = {
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdLocation?: Prisma.LocationUncheckedUpdateManyWithoutMemberCreatedByNestedInput
   patients?: Prisma.PatientUncheckedUpdateManyWithoutRegisteredByMembershipNestedInput
+  patientAccount?: Prisma.PatientAccountUncheckedUpdateManyWithoutRegisteredByMembershipNestedInput
   rehiredAs?: Prisma.MembershipUncheckedUpdateOneWithoutPreviousMembershipNestedInput
   rehireInvite?: Prisma.MembershipInviteUncheckedUpdateManyWithoutPreviousMembershipNestedInput
   roles?: Prisma.MembershipRoleUncheckedUpdateManyWithoutMembershipNestedInput
@@ -2100,6 +2381,10 @@ export type MembershipUncheckedUpdateWithoutCreatedDepartmentInput = {
   invite?: Prisma.MembershipInviteUncheckedUpdateOneWithoutMembershipNestedInput
   staffProfile?: Prisma.StaffProfileUncheckedUpdateOneWithoutMembershipNestedInput
   shifts?: Prisma.ShiftUncheckedUpdateManyWithoutMembershipNestedInput
+  initiatedConnections?: Prisma.TenantConnectionUncheckedUpdateManyWithoutInitiatedByMembershipNestedInput
+  respondedConnections?: Prisma.TenantConnectionUncheckedUpdateManyWithoutRespondedByMembershipNestedInput
+  dispatchedTransfers?: Prisma.PatientTransferUncheckedUpdateManyWithoutDispatchedByMembershipNestedInput
+  acceptedTransfers?: Prisma.PatientTransferUncheckedUpdateManyWithoutAcceptedByMembershipNestedInput
 }
 
 export type MembershipUpsertWithWhereUniqueWithoutPrimaryDepartmentInput = {
@@ -2131,6 +2416,7 @@ export type MembershipCreateWithoutCreatedLocationInput = {
   user: Prisma.UserCreateNestedOneWithoutMembershipsInput
   tenant: Prisma.TenantCreateNestedOneWithoutMembershipsInput
   patients?: Prisma.PatientCreateNestedManyWithoutRegisteredByMembershipInput
+  patientAccount?: Prisma.PatientAccountCreateNestedManyWithoutRegisteredByMembershipInput
   deactivatedBy?: Prisma.UserCreateNestedOneWithoutDeactivatedMemberInput
   previousMembership?: Prisma.MembershipCreateNestedOneWithoutRehiredAsInput
   rehiredAs?: Prisma.MembershipCreateNestedOneWithoutPreviousMembershipInput
@@ -2142,6 +2428,10 @@ export type MembershipCreateWithoutCreatedLocationInput = {
   invite?: Prisma.MembershipInviteCreateNestedOneWithoutMembershipInput
   staffProfile?: Prisma.StaffProfileCreateNestedOneWithoutMembershipInput
   shifts?: Prisma.ShiftCreateNestedManyWithoutMembershipInput
+  initiatedConnections?: Prisma.TenantConnectionCreateNestedManyWithoutInitiatedByMembershipInput
+  respondedConnections?: Prisma.TenantConnectionCreateNestedManyWithoutRespondedByMembershipInput
+  dispatchedTransfers?: Prisma.PatientTransferCreateNestedManyWithoutDispatchedByMembershipInput
+  acceptedTransfers?: Prisma.PatientTransferCreateNestedManyWithoutAcceptedByMembershipInput
 }
 
 export type MembershipUncheckedCreateWithoutCreatedLocationInput = {
@@ -2161,6 +2451,7 @@ export type MembershipUncheckedCreateWithoutCreatedLocationInput = {
   deletedAt?: Date | string | null
   createdDepartment?: Prisma.DepartmentUncheckedCreateNestedManyWithoutMemberCreatedByInput
   patients?: Prisma.PatientUncheckedCreateNestedManyWithoutRegisteredByMembershipInput
+  patientAccount?: Prisma.PatientAccountUncheckedCreateNestedManyWithoutRegisteredByMembershipInput
   rehiredAs?: Prisma.MembershipUncheckedCreateNestedOneWithoutPreviousMembershipInput
   rehireInvite?: Prisma.MembershipInviteUncheckedCreateNestedManyWithoutPreviousMembershipInput
   roles?: Prisma.MembershipRoleUncheckedCreateNestedManyWithoutMembershipInput
@@ -2168,6 +2459,10 @@ export type MembershipUncheckedCreateWithoutCreatedLocationInput = {
   invite?: Prisma.MembershipInviteUncheckedCreateNestedOneWithoutMembershipInput
   staffProfile?: Prisma.StaffProfileUncheckedCreateNestedOneWithoutMembershipInput
   shifts?: Prisma.ShiftUncheckedCreateNestedManyWithoutMembershipInput
+  initiatedConnections?: Prisma.TenantConnectionUncheckedCreateNestedManyWithoutInitiatedByMembershipInput
+  respondedConnections?: Prisma.TenantConnectionUncheckedCreateNestedManyWithoutRespondedByMembershipInput
+  dispatchedTransfers?: Prisma.PatientTransferUncheckedCreateNestedManyWithoutDispatchedByMembershipInput
+  acceptedTransfers?: Prisma.PatientTransferUncheckedCreateNestedManyWithoutAcceptedByMembershipInput
 }
 
 export type MembershipCreateOrConnectWithoutCreatedLocationInput = {
@@ -2189,6 +2484,7 @@ export type MembershipCreateWithoutPrimaryLocationInput = {
   user: Prisma.UserCreateNestedOneWithoutMembershipsInput
   tenant: Prisma.TenantCreateNestedOneWithoutMembershipsInput
   patients?: Prisma.PatientCreateNestedManyWithoutRegisteredByMembershipInput
+  patientAccount?: Prisma.PatientAccountCreateNestedManyWithoutRegisteredByMembershipInput
   deactivatedBy?: Prisma.UserCreateNestedOneWithoutDeactivatedMemberInput
   previousMembership?: Prisma.MembershipCreateNestedOneWithoutRehiredAsInput
   rehiredAs?: Prisma.MembershipCreateNestedOneWithoutPreviousMembershipInput
@@ -2199,6 +2495,10 @@ export type MembershipCreateWithoutPrimaryLocationInput = {
   invite?: Prisma.MembershipInviteCreateNestedOneWithoutMembershipInput
   staffProfile?: Prisma.StaffProfileCreateNestedOneWithoutMembershipInput
   shifts?: Prisma.ShiftCreateNestedManyWithoutMembershipInput
+  initiatedConnections?: Prisma.TenantConnectionCreateNestedManyWithoutInitiatedByMembershipInput
+  respondedConnections?: Prisma.TenantConnectionCreateNestedManyWithoutRespondedByMembershipInput
+  dispatchedTransfers?: Prisma.PatientTransferCreateNestedManyWithoutDispatchedByMembershipInput
+  acceptedTransfers?: Prisma.PatientTransferCreateNestedManyWithoutAcceptedByMembershipInput
 }
 
 export type MembershipUncheckedCreateWithoutPrimaryLocationInput = {
@@ -2218,6 +2518,7 @@ export type MembershipUncheckedCreateWithoutPrimaryLocationInput = {
   createdLocation?: Prisma.LocationUncheckedCreateNestedManyWithoutMemberCreatedByInput
   createdDepartment?: Prisma.DepartmentUncheckedCreateNestedManyWithoutMemberCreatedByInput
   patients?: Prisma.PatientUncheckedCreateNestedManyWithoutRegisteredByMembershipInput
+  patientAccount?: Prisma.PatientAccountUncheckedCreateNestedManyWithoutRegisteredByMembershipInput
   rehiredAs?: Prisma.MembershipUncheckedCreateNestedOneWithoutPreviousMembershipInput
   rehireInvite?: Prisma.MembershipInviteUncheckedCreateNestedManyWithoutPreviousMembershipInput
   roles?: Prisma.MembershipRoleUncheckedCreateNestedManyWithoutMembershipInput
@@ -2225,6 +2526,10 @@ export type MembershipUncheckedCreateWithoutPrimaryLocationInput = {
   invite?: Prisma.MembershipInviteUncheckedCreateNestedOneWithoutMembershipInput
   staffProfile?: Prisma.StaffProfileUncheckedCreateNestedOneWithoutMembershipInput
   shifts?: Prisma.ShiftUncheckedCreateNestedManyWithoutMembershipInput
+  initiatedConnections?: Prisma.TenantConnectionUncheckedCreateNestedManyWithoutInitiatedByMembershipInput
+  respondedConnections?: Prisma.TenantConnectionUncheckedCreateNestedManyWithoutRespondedByMembershipInput
+  dispatchedTransfers?: Prisma.PatientTransferUncheckedCreateNestedManyWithoutDispatchedByMembershipInput
+  acceptedTransfers?: Prisma.PatientTransferUncheckedCreateNestedManyWithoutAcceptedByMembershipInput
 }
 
 export type MembershipCreateOrConnectWithoutPrimaryLocationInput = {
@@ -2261,6 +2566,7 @@ export type MembershipUpdateWithoutCreatedLocationInput = {
   user?: Prisma.UserUpdateOneRequiredWithoutMembershipsNestedInput
   tenant?: Prisma.TenantUpdateOneRequiredWithoutMembershipsNestedInput
   patients?: Prisma.PatientUpdateManyWithoutRegisteredByMembershipNestedInput
+  patientAccount?: Prisma.PatientAccountUpdateManyWithoutRegisteredByMembershipNestedInput
   deactivatedBy?: Prisma.UserUpdateOneWithoutDeactivatedMemberNestedInput
   previousMembership?: Prisma.MembershipUpdateOneWithoutRehiredAsNestedInput
   rehiredAs?: Prisma.MembershipUpdateOneWithoutPreviousMembershipNestedInput
@@ -2272,6 +2578,10 @@ export type MembershipUpdateWithoutCreatedLocationInput = {
   invite?: Prisma.MembershipInviteUpdateOneWithoutMembershipNestedInput
   staffProfile?: Prisma.StaffProfileUpdateOneWithoutMembershipNestedInput
   shifts?: Prisma.ShiftUpdateManyWithoutMembershipNestedInput
+  initiatedConnections?: Prisma.TenantConnectionUpdateManyWithoutInitiatedByMembershipNestedInput
+  respondedConnections?: Prisma.TenantConnectionUpdateManyWithoutRespondedByMembershipNestedInput
+  dispatchedTransfers?: Prisma.PatientTransferUpdateManyWithoutDispatchedByMembershipNestedInput
+  acceptedTransfers?: Prisma.PatientTransferUpdateManyWithoutAcceptedByMembershipNestedInput
 }
 
 export type MembershipUncheckedUpdateWithoutCreatedLocationInput = {
@@ -2291,6 +2601,7 @@ export type MembershipUncheckedUpdateWithoutCreatedLocationInput = {
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdDepartment?: Prisma.DepartmentUncheckedUpdateManyWithoutMemberCreatedByNestedInput
   patients?: Prisma.PatientUncheckedUpdateManyWithoutRegisteredByMembershipNestedInput
+  patientAccount?: Prisma.PatientAccountUncheckedUpdateManyWithoutRegisteredByMembershipNestedInput
   rehiredAs?: Prisma.MembershipUncheckedUpdateOneWithoutPreviousMembershipNestedInput
   rehireInvite?: Prisma.MembershipInviteUncheckedUpdateManyWithoutPreviousMembershipNestedInput
   roles?: Prisma.MembershipRoleUncheckedUpdateManyWithoutMembershipNestedInput
@@ -2298,6 +2609,10 @@ export type MembershipUncheckedUpdateWithoutCreatedLocationInput = {
   invite?: Prisma.MembershipInviteUncheckedUpdateOneWithoutMembershipNestedInput
   staffProfile?: Prisma.StaffProfileUncheckedUpdateOneWithoutMembershipNestedInput
   shifts?: Prisma.ShiftUncheckedUpdateManyWithoutMembershipNestedInput
+  initiatedConnections?: Prisma.TenantConnectionUncheckedUpdateManyWithoutInitiatedByMembershipNestedInput
+  respondedConnections?: Prisma.TenantConnectionUncheckedUpdateManyWithoutRespondedByMembershipNestedInput
+  dispatchedTransfers?: Prisma.PatientTransferUncheckedUpdateManyWithoutDispatchedByMembershipNestedInput
+  acceptedTransfers?: Prisma.PatientTransferUncheckedUpdateManyWithoutAcceptedByMembershipNestedInput
 }
 
 export type MembershipUpsertWithWhereUniqueWithoutPrimaryLocationInput = {
@@ -2330,6 +2645,7 @@ export type MembershipCreateWithoutShiftsInput = {
   user: Prisma.UserCreateNestedOneWithoutMembershipsInput
   tenant: Prisma.TenantCreateNestedOneWithoutMembershipsInput
   patients?: Prisma.PatientCreateNestedManyWithoutRegisteredByMembershipInput
+  patientAccount?: Prisma.PatientAccountCreateNestedManyWithoutRegisteredByMembershipInput
   deactivatedBy?: Prisma.UserCreateNestedOneWithoutDeactivatedMemberInput
   previousMembership?: Prisma.MembershipCreateNestedOneWithoutRehiredAsInput
   rehiredAs?: Prisma.MembershipCreateNestedOneWithoutPreviousMembershipInput
@@ -2340,6 +2656,10 @@ export type MembershipCreateWithoutShiftsInput = {
   sessions?: Prisma.SessionCreateNestedManyWithoutMembershipInput
   invite?: Prisma.MembershipInviteCreateNestedOneWithoutMembershipInput
   staffProfile?: Prisma.StaffProfileCreateNestedOneWithoutMembershipInput
+  initiatedConnections?: Prisma.TenantConnectionCreateNestedManyWithoutInitiatedByMembershipInput
+  respondedConnections?: Prisma.TenantConnectionCreateNestedManyWithoutRespondedByMembershipInput
+  dispatchedTransfers?: Prisma.PatientTransferCreateNestedManyWithoutDispatchedByMembershipInput
+  acceptedTransfers?: Prisma.PatientTransferCreateNestedManyWithoutAcceptedByMembershipInput
 }
 
 export type MembershipUncheckedCreateWithoutShiftsInput = {
@@ -2360,12 +2680,17 @@ export type MembershipUncheckedCreateWithoutShiftsInput = {
   createdLocation?: Prisma.LocationUncheckedCreateNestedManyWithoutMemberCreatedByInput
   createdDepartment?: Prisma.DepartmentUncheckedCreateNestedManyWithoutMemberCreatedByInput
   patients?: Prisma.PatientUncheckedCreateNestedManyWithoutRegisteredByMembershipInput
+  patientAccount?: Prisma.PatientAccountUncheckedCreateNestedManyWithoutRegisteredByMembershipInput
   rehiredAs?: Prisma.MembershipUncheckedCreateNestedOneWithoutPreviousMembershipInput
   rehireInvite?: Prisma.MembershipInviteUncheckedCreateNestedManyWithoutPreviousMembershipInput
   roles?: Prisma.MembershipRoleUncheckedCreateNestedManyWithoutMembershipInput
   sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutMembershipInput
   invite?: Prisma.MembershipInviteUncheckedCreateNestedOneWithoutMembershipInput
   staffProfile?: Prisma.StaffProfileUncheckedCreateNestedOneWithoutMembershipInput
+  initiatedConnections?: Prisma.TenantConnectionUncheckedCreateNestedManyWithoutInitiatedByMembershipInput
+  respondedConnections?: Prisma.TenantConnectionUncheckedCreateNestedManyWithoutRespondedByMembershipInput
+  dispatchedTransfers?: Prisma.PatientTransferUncheckedCreateNestedManyWithoutDispatchedByMembershipInput
+  acceptedTransfers?: Prisma.PatientTransferUncheckedCreateNestedManyWithoutAcceptedByMembershipInput
 }
 
 export type MembershipCreateOrConnectWithoutShiftsInput = {
@@ -2398,6 +2723,7 @@ export type MembershipUpdateWithoutShiftsInput = {
   user?: Prisma.UserUpdateOneRequiredWithoutMembershipsNestedInput
   tenant?: Prisma.TenantUpdateOneRequiredWithoutMembershipsNestedInput
   patients?: Prisma.PatientUpdateManyWithoutRegisteredByMembershipNestedInput
+  patientAccount?: Prisma.PatientAccountUpdateManyWithoutRegisteredByMembershipNestedInput
   deactivatedBy?: Prisma.UserUpdateOneWithoutDeactivatedMemberNestedInput
   previousMembership?: Prisma.MembershipUpdateOneWithoutRehiredAsNestedInput
   rehiredAs?: Prisma.MembershipUpdateOneWithoutPreviousMembershipNestedInput
@@ -2408,6 +2734,10 @@ export type MembershipUpdateWithoutShiftsInput = {
   sessions?: Prisma.SessionUpdateManyWithoutMembershipNestedInput
   invite?: Prisma.MembershipInviteUpdateOneWithoutMembershipNestedInput
   staffProfile?: Prisma.StaffProfileUpdateOneWithoutMembershipNestedInput
+  initiatedConnections?: Prisma.TenantConnectionUpdateManyWithoutInitiatedByMembershipNestedInput
+  respondedConnections?: Prisma.TenantConnectionUpdateManyWithoutRespondedByMembershipNestedInput
+  dispatchedTransfers?: Prisma.PatientTransferUpdateManyWithoutDispatchedByMembershipNestedInput
+  acceptedTransfers?: Prisma.PatientTransferUpdateManyWithoutAcceptedByMembershipNestedInput
 }
 
 export type MembershipUncheckedUpdateWithoutShiftsInput = {
@@ -2428,12 +2758,17 @@ export type MembershipUncheckedUpdateWithoutShiftsInput = {
   createdLocation?: Prisma.LocationUncheckedUpdateManyWithoutMemberCreatedByNestedInput
   createdDepartment?: Prisma.DepartmentUncheckedUpdateManyWithoutMemberCreatedByNestedInput
   patients?: Prisma.PatientUncheckedUpdateManyWithoutRegisteredByMembershipNestedInput
+  patientAccount?: Prisma.PatientAccountUncheckedUpdateManyWithoutRegisteredByMembershipNestedInput
   rehiredAs?: Prisma.MembershipUncheckedUpdateOneWithoutPreviousMembershipNestedInput
   rehireInvite?: Prisma.MembershipInviteUncheckedUpdateManyWithoutPreviousMembershipNestedInput
   roles?: Prisma.MembershipRoleUncheckedUpdateManyWithoutMembershipNestedInput
   sessions?: Prisma.SessionUncheckedUpdateManyWithoutMembershipNestedInput
   invite?: Prisma.MembershipInviteUncheckedUpdateOneWithoutMembershipNestedInput
   staffProfile?: Prisma.StaffProfileUncheckedUpdateOneWithoutMembershipNestedInput
+  initiatedConnections?: Prisma.TenantConnectionUncheckedUpdateManyWithoutInitiatedByMembershipNestedInput
+  respondedConnections?: Prisma.TenantConnectionUncheckedUpdateManyWithoutRespondedByMembershipNestedInput
+  dispatchedTransfers?: Prisma.PatientTransferUncheckedUpdateManyWithoutDispatchedByMembershipNestedInput
+  acceptedTransfers?: Prisma.PatientTransferUncheckedUpdateManyWithoutAcceptedByMembershipNestedInput
 }
 
 export type MembershipCreateWithoutStaffProfileInput = {
@@ -2450,6 +2785,7 @@ export type MembershipCreateWithoutStaffProfileInput = {
   user: Prisma.UserCreateNestedOneWithoutMembershipsInput
   tenant: Prisma.TenantCreateNestedOneWithoutMembershipsInput
   patients?: Prisma.PatientCreateNestedManyWithoutRegisteredByMembershipInput
+  patientAccount?: Prisma.PatientAccountCreateNestedManyWithoutRegisteredByMembershipInput
   deactivatedBy?: Prisma.UserCreateNestedOneWithoutDeactivatedMemberInput
   previousMembership?: Prisma.MembershipCreateNestedOneWithoutRehiredAsInput
   rehiredAs?: Prisma.MembershipCreateNestedOneWithoutPreviousMembershipInput
@@ -2460,6 +2796,10 @@ export type MembershipCreateWithoutStaffProfileInput = {
   sessions?: Prisma.SessionCreateNestedManyWithoutMembershipInput
   invite?: Prisma.MembershipInviteCreateNestedOneWithoutMembershipInput
   shifts?: Prisma.ShiftCreateNestedManyWithoutMembershipInput
+  initiatedConnections?: Prisma.TenantConnectionCreateNestedManyWithoutInitiatedByMembershipInput
+  respondedConnections?: Prisma.TenantConnectionCreateNestedManyWithoutRespondedByMembershipInput
+  dispatchedTransfers?: Prisma.PatientTransferCreateNestedManyWithoutDispatchedByMembershipInput
+  acceptedTransfers?: Prisma.PatientTransferCreateNestedManyWithoutAcceptedByMembershipInput
 }
 
 export type MembershipUncheckedCreateWithoutStaffProfileInput = {
@@ -2480,12 +2820,17 @@ export type MembershipUncheckedCreateWithoutStaffProfileInput = {
   createdLocation?: Prisma.LocationUncheckedCreateNestedManyWithoutMemberCreatedByInput
   createdDepartment?: Prisma.DepartmentUncheckedCreateNestedManyWithoutMemberCreatedByInput
   patients?: Prisma.PatientUncheckedCreateNestedManyWithoutRegisteredByMembershipInput
+  patientAccount?: Prisma.PatientAccountUncheckedCreateNestedManyWithoutRegisteredByMembershipInput
   rehiredAs?: Prisma.MembershipUncheckedCreateNestedOneWithoutPreviousMembershipInput
   rehireInvite?: Prisma.MembershipInviteUncheckedCreateNestedManyWithoutPreviousMembershipInput
   roles?: Prisma.MembershipRoleUncheckedCreateNestedManyWithoutMembershipInput
   sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutMembershipInput
   invite?: Prisma.MembershipInviteUncheckedCreateNestedOneWithoutMembershipInput
   shifts?: Prisma.ShiftUncheckedCreateNestedManyWithoutMembershipInput
+  initiatedConnections?: Prisma.TenantConnectionUncheckedCreateNestedManyWithoutInitiatedByMembershipInput
+  respondedConnections?: Prisma.TenantConnectionUncheckedCreateNestedManyWithoutRespondedByMembershipInput
+  dispatchedTransfers?: Prisma.PatientTransferUncheckedCreateNestedManyWithoutDispatchedByMembershipInput
+  acceptedTransfers?: Prisma.PatientTransferUncheckedCreateNestedManyWithoutAcceptedByMembershipInput
 }
 
 export type MembershipCreateOrConnectWithoutStaffProfileInput = {
@@ -2518,6 +2863,7 @@ export type MembershipUpdateWithoutStaffProfileInput = {
   user?: Prisma.UserUpdateOneRequiredWithoutMembershipsNestedInput
   tenant?: Prisma.TenantUpdateOneRequiredWithoutMembershipsNestedInput
   patients?: Prisma.PatientUpdateManyWithoutRegisteredByMembershipNestedInput
+  patientAccount?: Prisma.PatientAccountUpdateManyWithoutRegisteredByMembershipNestedInput
   deactivatedBy?: Prisma.UserUpdateOneWithoutDeactivatedMemberNestedInput
   previousMembership?: Prisma.MembershipUpdateOneWithoutRehiredAsNestedInput
   rehiredAs?: Prisma.MembershipUpdateOneWithoutPreviousMembershipNestedInput
@@ -2528,6 +2874,10 @@ export type MembershipUpdateWithoutStaffProfileInput = {
   sessions?: Prisma.SessionUpdateManyWithoutMembershipNestedInput
   invite?: Prisma.MembershipInviteUpdateOneWithoutMembershipNestedInput
   shifts?: Prisma.ShiftUpdateManyWithoutMembershipNestedInput
+  initiatedConnections?: Prisma.TenantConnectionUpdateManyWithoutInitiatedByMembershipNestedInput
+  respondedConnections?: Prisma.TenantConnectionUpdateManyWithoutRespondedByMembershipNestedInput
+  dispatchedTransfers?: Prisma.PatientTransferUpdateManyWithoutDispatchedByMembershipNestedInput
+  acceptedTransfers?: Prisma.PatientTransferUpdateManyWithoutAcceptedByMembershipNestedInput
 }
 
 export type MembershipUncheckedUpdateWithoutStaffProfileInput = {
@@ -2548,12 +2898,17 @@ export type MembershipUncheckedUpdateWithoutStaffProfileInput = {
   createdLocation?: Prisma.LocationUncheckedUpdateManyWithoutMemberCreatedByNestedInput
   createdDepartment?: Prisma.DepartmentUncheckedUpdateManyWithoutMemberCreatedByNestedInput
   patients?: Prisma.PatientUncheckedUpdateManyWithoutRegisteredByMembershipNestedInput
+  patientAccount?: Prisma.PatientAccountUncheckedUpdateManyWithoutRegisteredByMembershipNestedInput
   rehiredAs?: Prisma.MembershipUncheckedUpdateOneWithoutPreviousMembershipNestedInput
   rehireInvite?: Prisma.MembershipInviteUncheckedUpdateManyWithoutPreviousMembershipNestedInput
   roles?: Prisma.MembershipRoleUncheckedUpdateManyWithoutMembershipNestedInput
   sessions?: Prisma.SessionUncheckedUpdateManyWithoutMembershipNestedInput
   invite?: Prisma.MembershipInviteUncheckedUpdateOneWithoutMembershipNestedInput
   shifts?: Prisma.ShiftUncheckedUpdateManyWithoutMembershipNestedInput
+  initiatedConnections?: Prisma.TenantConnectionUncheckedUpdateManyWithoutInitiatedByMembershipNestedInput
+  respondedConnections?: Prisma.TenantConnectionUncheckedUpdateManyWithoutRespondedByMembershipNestedInput
+  dispatchedTransfers?: Prisma.PatientTransferUncheckedUpdateManyWithoutDispatchedByMembershipNestedInput
+  acceptedTransfers?: Prisma.PatientTransferUncheckedUpdateManyWithoutAcceptedByMembershipNestedInput
 }
 
 export type MembershipCreateWithoutPatientsInput = {
@@ -2569,6 +2924,7 @@ export type MembershipCreateWithoutPatientsInput = {
   createdDepartment?: Prisma.DepartmentCreateNestedManyWithoutMemberCreatedByInput
   user: Prisma.UserCreateNestedOneWithoutMembershipsInput
   tenant: Prisma.TenantCreateNestedOneWithoutMembershipsInput
+  patientAccount?: Prisma.PatientAccountCreateNestedManyWithoutRegisteredByMembershipInput
   deactivatedBy?: Prisma.UserCreateNestedOneWithoutDeactivatedMemberInput
   previousMembership?: Prisma.MembershipCreateNestedOneWithoutRehiredAsInput
   rehiredAs?: Prisma.MembershipCreateNestedOneWithoutPreviousMembershipInput
@@ -2580,6 +2936,10 @@ export type MembershipCreateWithoutPatientsInput = {
   invite?: Prisma.MembershipInviteCreateNestedOneWithoutMembershipInput
   staffProfile?: Prisma.StaffProfileCreateNestedOneWithoutMembershipInput
   shifts?: Prisma.ShiftCreateNestedManyWithoutMembershipInput
+  initiatedConnections?: Prisma.TenantConnectionCreateNestedManyWithoutInitiatedByMembershipInput
+  respondedConnections?: Prisma.TenantConnectionCreateNestedManyWithoutRespondedByMembershipInput
+  dispatchedTransfers?: Prisma.PatientTransferCreateNestedManyWithoutDispatchedByMembershipInput
+  acceptedTransfers?: Prisma.PatientTransferCreateNestedManyWithoutAcceptedByMembershipInput
 }
 
 export type MembershipUncheckedCreateWithoutPatientsInput = {
@@ -2599,6 +2959,7 @@ export type MembershipUncheckedCreateWithoutPatientsInput = {
   deletedAt?: Date | string | null
   createdLocation?: Prisma.LocationUncheckedCreateNestedManyWithoutMemberCreatedByInput
   createdDepartment?: Prisma.DepartmentUncheckedCreateNestedManyWithoutMemberCreatedByInput
+  patientAccount?: Prisma.PatientAccountUncheckedCreateNestedManyWithoutRegisteredByMembershipInput
   rehiredAs?: Prisma.MembershipUncheckedCreateNestedOneWithoutPreviousMembershipInput
   rehireInvite?: Prisma.MembershipInviteUncheckedCreateNestedManyWithoutPreviousMembershipInput
   roles?: Prisma.MembershipRoleUncheckedCreateNestedManyWithoutMembershipInput
@@ -2606,6 +2967,10 @@ export type MembershipUncheckedCreateWithoutPatientsInput = {
   invite?: Prisma.MembershipInviteUncheckedCreateNestedOneWithoutMembershipInput
   staffProfile?: Prisma.StaffProfileUncheckedCreateNestedOneWithoutMembershipInput
   shifts?: Prisma.ShiftUncheckedCreateNestedManyWithoutMembershipInput
+  initiatedConnections?: Prisma.TenantConnectionUncheckedCreateNestedManyWithoutInitiatedByMembershipInput
+  respondedConnections?: Prisma.TenantConnectionUncheckedCreateNestedManyWithoutRespondedByMembershipInput
+  dispatchedTransfers?: Prisma.PatientTransferUncheckedCreateNestedManyWithoutDispatchedByMembershipInput
+  acceptedTransfers?: Prisma.PatientTransferUncheckedCreateNestedManyWithoutAcceptedByMembershipInput
 }
 
 export type MembershipCreateOrConnectWithoutPatientsInput = {
@@ -2637,6 +3002,7 @@ export type MembershipUpdateWithoutPatientsInput = {
   createdDepartment?: Prisma.DepartmentUpdateManyWithoutMemberCreatedByNestedInput
   user?: Prisma.UserUpdateOneRequiredWithoutMembershipsNestedInput
   tenant?: Prisma.TenantUpdateOneRequiredWithoutMembershipsNestedInput
+  patientAccount?: Prisma.PatientAccountUpdateManyWithoutRegisteredByMembershipNestedInput
   deactivatedBy?: Prisma.UserUpdateOneWithoutDeactivatedMemberNestedInput
   previousMembership?: Prisma.MembershipUpdateOneWithoutRehiredAsNestedInput
   rehiredAs?: Prisma.MembershipUpdateOneWithoutPreviousMembershipNestedInput
@@ -2648,6 +3014,10 @@ export type MembershipUpdateWithoutPatientsInput = {
   invite?: Prisma.MembershipInviteUpdateOneWithoutMembershipNestedInput
   staffProfile?: Prisma.StaffProfileUpdateOneWithoutMembershipNestedInput
   shifts?: Prisma.ShiftUpdateManyWithoutMembershipNestedInput
+  initiatedConnections?: Prisma.TenantConnectionUpdateManyWithoutInitiatedByMembershipNestedInput
+  respondedConnections?: Prisma.TenantConnectionUpdateManyWithoutRespondedByMembershipNestedInput
+  dispatchedTransfers?: Prisma.PatientTransferUpdateManyWithoutDispatchedByMembershipNestedInput
+  acceptedTransfers?: Prisma.PatientTransferUpdateManyWithoutAcceptedByMembershipNestedInput
 }
 
 export type MembershipUncheckedUpdateWithoutPatientsInput = {
@@ -2667,6 +3037,7 @@ export type MembershipUncheckedUpdateWithoutPatientsInput = {
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdLocation?: Prisma.LocationUncheckedUpdateManyWithoutMemberCreatedByNestedInput
   createdDepartment?: Prisma.DepartmentUncheckedUpdateManyWithoutMemberCreatedByNestedInput
+  patientAccount?: Prisma.PatientAccountUncheckedUpdateManyWithoutRegisteredByMembershipNestedInput
   rehiredAs?: Prisma.MembershipUncheckedUpdateOneWithoutPreviousMembershipNestedInput
   rehireInvite?: Prisma.MembershipInviteUncheckedUpdateManyWithoutPreviousMembershipNestedInput
   roles?: Prisma.MembershipRoleUncheckedUpdateManyWithoutMembershipNestedInput
@@ -2674,9 +3045,13 @@ export type MembershipUncheckedUpdateWithoutPatientsInput = {
   invite?: Prisma.MembershipInviteUncheckedUpdateOneWithoutMembershipNestedInput
   staffProfile?: Prisma.StaffProfileUncheckedUpdateOneWithoutMembershipNestedInput
   shifts?: Prisma.ShiftUncheckedUpdateManyWithoutMembershipNestedInput
+  initiatedConnections?: Prisma.TenantConnectionUncheckedUpdateManyWithoutInitiatedByMembershipNestedInput
+  respondedConnections?: Prisma.TenantConnectionUncheckedUpdateManyWithoutRespondedByMembershipNestedInput
+  dispatchedTransfers?: Prisma.PatientTransferUncheckedUpdateManyWithoutDispatchedByMembershipNestedInput
+  acceptedTransfers?: Prisma.PatientTransferUncheckedUpdateManyWithoutAcceptedByMembershipNestedInput
 }
 
-export type MembershipCreateWithoutTenantInput = {
+export type MembershipCreateWithoutPatientAccountInput = {
   id?: string
   lastKnownRoles?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   type?: $Enums.MembershipType
@@ -2688,6 +3063,7 @@ export type MembershipCreateWithoutTenantInput = {
   createdLocation?: Prisma.LocationCreateNestedManyWithoutMemberCreatedByInput
   createdDepartment?: Prisma.DepartmentCreateNestedManyWithoutMemberCreatedByInput
   user: Prisma.UserCreateNestedOneWithoutMembershipsInput
+  tenant: Prisma.TenantCreateNestedOneWithoutMembershipsInput
   patients?: Prisma.PatientCreateNestedManyWithoutRegisteredByMembershipInput
   deactivatedBy?: Prisma.UserCreateNestedOneWithoutDeactivatedMemberInput
   previousMembership?: Prisma.MembershipCreateNestedOneWithoutRehiredAsInput
@@ -2700,11 +3076,16 @@ export type MembershipCreateWithoutTenantInput = {
   invite?: Prisma.MembershipInviteCreateNestedOneWithoutMembershipInput
   staffProfile?: Prisma.StaffProfileCreateNestedOneWithoutMembershipInput
   shifts?: Prisma.ShiftCreateNestedManyWithoutMembershipInput
+  initiatedConnections?: Prisma.TenantConnectionCreateNestedManyWithoutInitiatedByMembershipInput
+  respondedConnections?: Prisma.TenantConnectionCreateNestedManyWithoutRespondedByMembershipInput
+  dispatchedTransfers?: Prisma.PatientTransferCreateNestedManyWithoutDispatchedByMembershipInput
+  acceptedTransfers?: Prisma.PatientTransferCreateNestedManyWithoutAcceptedByMembershipInput
 }
 
-export type MembershipUncheckedCreateWithoutTenantInput = {
+export type MembershipUncheckedCreateWithoutPatientAccountInput = {
   id?: string
   userId: string
+  tenantId: string
   lastKnownRoles?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   type?: $Enums.MembershipType
   status?: $Enums.MembershipStatus
@@ -2726,6 +3107,710 @@ export type MembershipUncheckedCreateWithoutTenantInput = {
   invite?: Prisma.MembershipInviteUncheckedCreateNestedOneWithoutMembershipInput
   staffProfile?: Prisma.StaffProfileUncheckedCreateNestedOneWithoutMembershipInput
   shifts?: Prisma.ShiftUncheckedCreateNestedManyWithoutMembershipInput
+  initiatedConnections?: Prisma.TenantConnectionUncheckedCreateNestedManyWithoutInitiatedByMembershipInput
+  respondedConnections?: Prisma.TenantConnectionUncheckedCreateNestedManyWithoutRespondedByMembershipInput
+  dispatchedTransfers?: Prisma.PatientTransferUncheckedCreateNestedManyWithoutDispatchedByMembershipInput
+  acceptedTransfers?: Prisma.PatientTransferUncheckedCreateNestedManyWithoutAcceptedByMembershipInput
+}
+
+export type MembershipCreateOrConnectWithoutPatientAccountInput = {
+  where: Prisma.MembershipWhereUniqueInput
+  create: Prisma.XOR<Prisma.MembershipCreateWithoutPatientAccountInput, Prisma.MembershipUncheckedCreateWithoutPatientAccountInput>
+}
+
+export type MembershipUpsertWithoutPatientAccountInput = {
+  update: Prisma.XOR<Prisma.MembershipUpdateWithoutPatientAccountInput, Prisma.MembershipUncheckedUpdateWithoutPatientAccountInput>
+  create: Prisma.XOR<Prisma.MembershipCreateWithoutPatientAccountInput, Prisma.MembershipUncheckedCreateWithoutPatientAccountInput>
+  where?: Prisma.MembershipWhereInput
+}
+
+export type MembershipUpdateToOneWithWhereWithoutPatientAccountInput = {
+  where?: Prisma.MembershipWhereInput
+  data: Prisma.XOR<Prisma.MembershipUpdateWithoutPatientAccountInput, Prisma.MembershipUncheckedUpdateWithoutPatientAccountInput>
+}
+
+export type MembershipUpdateWithoutPatientAccountInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  lastKnownRoles?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  type?: Prisma.EnumMembershipTypeFieldUpdateOperationsInput | $Enums.MembershipType
+  status?: Prisma.EnumMembershipStatusFieldUpdateOperationsInput | $Enums.MembershipStatus
+  deactivatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdLocation?: Prisma.LocationUpdateManyWithoutMemberCreatedByNestedInput
+  createdDepartment?: Prisma.DepartmentUpdateManyWithoutMemberCreatedByNestedInput
+  user?: Prisma.UserUpdateOneRequiredWithoutMembershipsNestedInput
+  tenant?: Prisma.TenantUpdateOneRequiredWithoutMembershipsNestedInput
+  patients?: Prisma.PatientUpdateManyWithoutRegisteredByMembershipNestedInput
+  deactivatedBy?: Prisma.UserUpdateOneWithoutDeactivatedMemberNestedInput
+  previousMembership?: Prisma.MembershipUpdateOneWithoutRehiredAsNestedInput
+  rehiredAs?: Prisma.MembershipUpdateOneWithoutPreviousMembershipNestedInput
+  rehireInvite?: Prisma.MembershipInviteUpdateManyWithoutPreviousMembershipNestedInput
+  primaryLocation?: Prisma.LocationUpdateOneWithoutPrimaryMembershipsNestedInput
+  primaryDepartment?: Prisma.DepartmentUpdateOneWithoutPrimaryMembershipsNestedInput
+  roles?: Prisma.MembershipRoleUpdateManyWithoutMembershipNestedInput
+  sessions?: Prisma.SessionUpdateManyWithoutMembershipNestedInput
+  invite?: Prisma.MembershipInviteUpdateOneWithoutMembershipNestedInput
+  staffProfile?: Prisma.StaffProfileUpdateOneWithoutMembershipNestedInput
+  shifts?: Prisma.ShiftUpdateManyWithoutMembershipNestedInput
+  initiatedConnections?: Prisma.TenantConnectionUpdateManyWithoutInitiatedByMembershipNestedInput
+  respondedConnections?: Prisma.TenantConnectionUpdateManyWithoutRespondedByMembershipNestedInput
+  dispatchedTransfers?: Prisma.PatientTransferUpdateManyWithoutDispatchedByMembershipNestedInput
+  acceptedTransfers?: Prisma.PatientTransferUpdateManyWithoutAcceptedByMembershipNestedInput
+}
+
+export type MembershipUncheckedUpdateWithoutPatientAccountInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  userId?: Prisma.StringFieldUpdateOperationsInput | string
+  tenantId?: Prisma.StringFieldUpdateOperationsInput | string
+  lastKnownRoles?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  type?: Prisma.EnumMembershipTypeFieldUpdateOperationsInput | $Enums.MembershipType
+  status?: Prisma.EnumMembershipStatusFieldUpdateOperationsInput | $Enums.MembershipStatus
+  deactivatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deactivatedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  previousMembershipId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  primaryLocationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  primaryDepartmentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdLocation?: Prisma.LocationUncheckedUpdateManyWithoutMemberCreatedByNestedInput
+  createdDepartment?: Prisma.DepartmentUncheckedUpdateManyWithoutMemberCreatedByNestedInput
+  patients?: Prisma.PatientUncheckedUpdateManyWithoutRegisteredByMembershipNestedInput
+  rehiredAs?: Prisma.MembershipUncheckedUpdateOneWithoutPreviousMembershipNestedInput
+  rehireInvite?: Prisma.MembershipInviteUncheckedUpdateManyWithoutPreviousMembershipNestedInput
+  roles?: Prisma.MembershipRoleUncheckedUpdateManyWithoutMembershipNestedInput
+  sessions?: Prisma.SessionUncheckedUpdateManyWithoutMembershipNestedInput
+  invite?: Prisma.MembershipInviteUncheckedUpdateOneWithoutMembershipNestedInput
+  staffProfile?: Prisma.StaffProfileUncheckedUpdateOneWithoutMembershipNestedInput
+  shifts?: Prisma.ShiftUncheckedUpdateManyWithoutMembershipNestedInput
+  initiatedConnections?: Prisma.TenantConnectionUncheckedUpdateManyWithoutInitiatedByMembershipNestedInput
+  respondedConnections?: Prisma.TenantConnectionUncheckedUpdateManyWithoutRespondedByMembershipNestedInput
+  dispatchedTransfers?: Prisma.PatientTransferUncheckedUpdateManyWithoutDispatchedByMembershipNestedInput
+  acceptedTransfers?: Prisma.PatientTransferUncheckedUpdateManyWithoutAcceptedByMembershipNestedInput
+}
+
+export type MembershipCreateWithoutInitiatedConnectionsInput = {
+  id?: string
+  lastKnownRoles?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  type?: $Enums.MembershipType
+  status?: $Enums.MembershipStatus
+  deactivatedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  deletedAt?: Date | string | null
+  createdLocation?: Prisma.LocationCreateNestedManyWithoutMemberCreatedByInput
+  createdDepartment?: Prisma.DepartmentCreateNestedManyWithoutMemberCreatedByInput
+  user: Prisma.UserCreateNestedOneWithoutMembershipsInput
+  tenant: Prisma.TenantCreateNestedOneWithoutMembershipsInput
+  patients?: Prisma.PatientCreateNestedManyWithoutRegisteredByMembershipInput
+  patientAccount?: Prisma.PatientAccountCreateNestedManyWithoutRegisteredByMembershipInput
+  deactivatedBy?: Prisma.UserCreateNestedOneWithoutDeactivatedMemberInput
+  previousMembership?: Prisma.MembershipCreateNestedOneWithoutRehiredAsInput
+  rehiredAs?: Prisma.MembershipCreateNestedOneWithoutPreviousMembershipInput
+  rehireInvite?: Prisma.MembershipInviteCreateNestedManyWithoutPreviousMembershipInput
+  primaryLocation?: Prisma.LocationCreateNestedOneWithoutPrimaryMembershipsInput
+  primaryDepartment?: Prisma.DepartmentCreateNestedOneWithoutPrimaryMembershipsInput
+  roles?: Prisma.MembershipRoleCreateNestedManyWithoutMembershipInput
+  sessions?: Prisma.SessionCreateNestedManyWithoutMembershipInput
+  invite?: Prisma.MembershipInviteCreateNestedOneWithoutMembershipInput
+  staffProfile?: Prisma.StaffProfileCreateNestedOneWithoutMembershipInput
+  shifts?: Prisma.ShiftCreateNestedManyWithoutMembershipInput
+  respondedConnections?: Prisma.TenantConnectionCreateNestedManyWithoutRespondedByMembershipInput
+  dispatchedTransfers?: Prisma.PatientTransferCreateNestedManyWithoutDispatchedByMembershipInput
+  acceptedTransfers?: Prisma.PatientTransferCreateNestedManyWithoutAcceptedByMembershipInput
+}
+
+export type MembershipUncheckedCreateWithoutInitiatedConnectionsInput = {
+  id?: string
+  userId: string
+  tenantId: string
+  lastKnownRoles?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  type?: $Enums.MembershipType
+  status?: $Enums.MembershipStatus
+  deactivatedAt?: Date | string | null
+  deactivatedById?: string | null
+  previousMembershipId?: string | null
+  primaryLocationId?: string | null
+  primaryDepartmentId?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  deletedAt?: Date | string | null
+  createdLocation?: Prisma.LocationUncheckedCreateNestedManyWithoutMemberCreatedByInput
+  createdDepartment?: Prisma.DepartmentUncheckedCreateNestedManyWithoutMemberCreatedByInput
+  patients?: Prisma.PatientUncheckedCreateNestedManyWithoutRegisteredByMembershipInput
+  patientAccount?: Prisma.PatientAccountUncheckedCreateNestedManyWithoutRegisteredByMembershipInput
+  rehiredAs?: Prisma.MembershipUncheckedCreateNestedOneWithoutPreviousMembershipInput
+  rehireInvite?: Prisma.MembershipInviteUncheckedCreateNestedManyWithoutPreviousMembershipInput
+  roles?: Prisma.MembershipRoleUncheckedCreateNestedManyWithoutMembershipInput
+  sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutMembershipInput
+  invite?: Prisma.MembershipInviteUncheckedCreateNestedOneWithoutMembershipInput
+  staffProfile?: Prisma.StaffProfileUncheckedCreateNestedOneWithoutMembershipInput
+  shifts?: Prisma.ShiftUncheckedCreateNestedManyWithoutMembershipInput
+  respondedConnections?: Prisma.TenantConnectionUncheckedCreateNestedManyWithoutRespondedByMembershipInput
+  dispatchedTransfers?: Prisma.PatientTransferUncheckedCreateNestedManyWithoutDispatchedByMembershipInput
+  acceptedTransfers?: Prisma.PatientTransferUncheckedCreateNestedManyWithoutAcceptedByMembershipInput
+}
+
+export type MembershipCreateOrConnectWithoutInitiatedConnectionsInput = {
+  where: Prisma.MembershipWhereUniqueInput
+  create: Prisma.XOR<Prisma.MembershipCreateWithoutInitiatedConnectionsInput, Prisma.MembershipUncheckedCreateWithoutInitiatedConnectionsInput>
+}
+
+export type MembershipCreateWithoutRespondedConnectionsInput = {
+  id?: string
+  lastKnownRoles?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  type?: $Enums.MembershipType
+  status?: $Enums.MembershipStatus
+  deactivatedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  deletedAt?: Date | string | null
+  createdLocation?: Prisma.LocationCreateNestedManyWithoutMemberCreatedByInput
+  createdDepartment?: Prisma.DepartmentCreateNestedManyWithoutMemberCreatedByInput
+  user: Prisma.UserCreateNestedOneWithoutMembershipsInput
+  tenant: Prisma.TenantCreateNestedOneWithoutMembershipsInput
+  patients?: Prisma.PatientCreateNestedManyWithoutRegisteredByMembershipInput
+  patientAccount?: Prisma.PatientAccountCreateNestedManyWithoutRegisteredByMembershipInput
+  deactivatedBy?: Prisma.UserCreateNestedOneWithoutDeactivatedMemberInput
+  previousMembership?: Prisma.MembershipCreateNestedOneWithoutRehiredAsInput
+  rehiredAs?: Prisma.MembershipCreateNestedOneWithoutPreviousMembershipInput
+  rehireInvite?: Prisma.MembershipInviteCreateNestedManyWithoutPreviousMembershipInput
+  primaryLocation?: Prisma.LocationCreateNestedOneWithoutPrimaryMembershipsInput
+  primaryDepartment?: Prisma.DepartmentCreateNestedOneWithoutPrimaryMembershipsInput
+  roles?: Prisma.MembershipRoleCreateNestedManyWithoutMembershipInput
+  sessions?: Prisma.SessionCreateNestedManyWithoutMembershipInput
+  invite?: Prisma.MembershipInviteCreateNestedOneWithoutMembershipInput
+  staffProfile?: Prisma.StaffProfileCreateNestedOneWithoutMembershipInput
+  shifts?: Prisma.ShiftCreateNestedManyWithoutMembershipInput
+  initiatedConnections?: Prisma.TenantConnectionCreateNestedManyWithoutInitiatedByMembershipInput
+  dispatchedTransfers?: Prisma.PatientTransferCreateNestedManyWithoutDispatchedByMembershipInput
+  acceptedTransfers?: Prisma.PatientTransferCreateNestedManyWithoutAcceptedByMembershipInput
+}
+
+export type MembershipUncheckedCreateWithoutRespondedConnectionsInput = {
+  id?: string
+  userId: string
+  tenantId: string
+  lastKnownRoles?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  type?: $Enums.MembershipType
+  status?: $Enums.MembershipStatus
+  deactivatedAt?: Date | string | null
+  deactivatedById?: string | null
+  previousMembershipId?: string | null
+  primaryLocationId?: string | null
+  primaryDepartmentId?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  deletedAt?: Date | string | null
+  createdLocation?: Prisma.LocationUncheckedCreateNestedManyWithoutMemberCreatedByInput
+  createdDepartment?: Prisma.DepartmentUncheckedCreateNestedManyWithoutMemberCreatedByInput
+  patients?: Prisma.PatientUncheckedCreateNestedManyWithoutRegisteredByMembershipInput
+  patientAccount?: Prisma.PatientAccountUncheckedCreateNestedManyWithoutRegisteredByMembershipInput
+  rehiredAs?: Prisma.MembershipUncheckedCreateNestedOneWithoutPreviousMembershipInput
+  rehireInvite?: Prisma.MembershipInviteUncheckedCreateNestedManyWithoutPreviousMembershipInput
+  roles?: Prisma.MembershipRoleUncheckedCreateNestedManyWithoutMembershipInput
+  sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutMembershipInput
+  invite?: Prisma.MembershipInviteUncheckedCreateNestedOneWithoutMembershipInput
+  staffProfile?: Prisma.StaffProfileUncheckedCreateNestedOneWithoutMembershipInput
+  shifts?: Prisma.ShiftUncheckedCreateNestedManyWithoutMembershipInput
+  initiatedConnections?: Prisma.TenantConnectionUncheckedCreateNestedManyWithoutInitiatedByMembershipInput
+  dispatchedTransfers?: Prisma.PatientTransferUncheckedCreateNestedManyWithoutDispatchedByMembershipInput
+  acceptedTransfers?: Prisma.PatientTransferUncheckedCreateNestedManyWithoutAcceptedByMembershipInput
+}
+
+export type MembershipCreateOrConnectWithoutRespondedConnectionsInput = {
+  where: Prisma.MembershipWhereUniqueInput
+  create: Prisma.XOR<Prisma.MembershipCreateWithoutRespondedConnectionsInput, Prisma.MembershipUncheckedCreateWithoutRespondedConnectionsInput>
+}
+
+export type MembershipUpsertWithoutInitiatedConnectionsInput = {
+  update: Prisma.XOR<Prisma.MembershipUpdateWithoutInitiatedConnectionsInput, Prisma.MembershipUncheckedUpdateWithoutInitiatedConnectionsInput>
+  create: Prisma.XOR<Prisma.MembershipCreateWithoutInitiatedConnectionsInput, Prisma.MembershipUncheckedCreateWithoutInitiatedConnectionsInput>
+  where?: Prisma.MembershipWhereInput
+}
+
+export type MembershipUpdateToOneWithWhereWithoutInitiatedConnectionsInput = {
+  where?: Prisma.MembershipWhereInput
+  data: Prisma.XOR<Prisma.MembershipUpdateWithoutInitiatedConnectionsInput, Prisma.MembershipUncheckedUpdateWithoutInitiatedConnectionsInput>
+}
+
+export type MembershipUpdateWithoutInitiatedConnectionsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  lastKnownRoles?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  type?: Prisma.EnumMembershipTypeFieldUpdateOperationsInput | $Enums.MembershipType
+  status?: Prisma.EnumMembershipStatusFieldUpdateOperationsInput | $Enums.MembershipStatus
+  deactivatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdLocation?: Prisma.LocationUpdateManyWithoutMemberCreatedByNestedInput
+  createdDepartment?: Prisma.DepartmentUpdateManyWithoutMemberCreatedByNestedInput
+  user?: Prisma.UserUpdateOneRequiredWithoutMembershipsNestedInput
+  tenant?: Prisma.TenantUpdateOneRequiredWithoutMembershipsNestedInput
+  patients?: Prisma.PatientUpdateManyWithoutRegisteredByMembershipNestedInput
+  patientAccount?: Prisma.PatientAccountUpdateManyWithoutRegisteredByMembershipNestedInput
+  deactivatedBy?: Prisma.UserUpdateOneWithoutDeactivatedMemberNestedInput
+  previousMembership?: Prisma.MembershipUpdateOneWithoutRehiredAsNestedInput
+  rehiredAs?: Prisma.MembershipUpdateOneWithoutPreviousMembershipNestedInput
+  rehireInvite?: Prisma.MembershipInviteUpdateManyWithoutPreviousMembershipNestedInput
+  primaryLocation?: Prisma.LocationUpdateOneWithoutPrimaryMembershipsNestedInput
+  primaryDepartment?: Prisma.DepartmentUpdateOneWithoutPrimaryMembershipsNestedInput
+  roles?: Prisma.MembershipRoleUpdateManyWithoutMembershipNestedInput
+  sessions?: Prisma.SessionUpdateManyWithoutMembershipNestedInput
+  invite?: Prisma.MembershipInviteUpdateOneWithoutMembershipNestedInput
+  staffProfile?: Prisma.StaffProfileUpdateOneWithoutMembershipNestedInput
+  shifts?: Prisma.ShiftUpdateManyWithoutMembershipNestedInput
+  respondedConnections?: Prisma.TenantConnectionUpdateManyWithoutRespondedByMembershipNestedInput
+  dispatchedTransfers?: Prisma.PatientTransferUpdateManyWithoutDispatchedByMembershipNestedInput
+  acceptedTransfers?: Prisma.PatientTransferUpdateManyWithoutAcceptedByMembershipNestedInput
+}
+
+export type MembershipUncheckedUpdateWithoutInitiatedConnectionsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  userId?: Prisma.StringFieldUpdateOperationsInput | string
+  tenantId?: Prisma.StringFieldUpdateOperationsInput | string
+  lastKnownRoles?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  type?: Prisma.EnumMembershipTypeFieldUpdateOperationsInput | $Enums.MembershipType
+  status?: Prisma.EnumMembershipStatusFieldUpdateOperationsInput | $Enums.MembershipStatus
+  deactivatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deactivatedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  previousMembershipId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  primaryLocationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  primaryDepartmentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdLocation?: Prisma.LocationUncheckedUpdateManyWithoutMemberCreatedByNestedInput
+  createdDepartment?: Prisma.DepartmentUncheckedUpdateManyWithoutMemberCreatedByNestedInput
+  patients?: Prisma.PatientUncheckedUpdateManyWithoutRegisteredByMembershipNestedInput
+  patientAccount?: Prisma.PatientAccountUncheckedUpdateManyWithoutRegisteredByMembershipNestedInput
+  rehiredAs?: Prisma.MembershipUncheckedUpdateOneWithoutPreviousMembershipNestedInput
+  rehireInvite?: Prisma.MembershipInviteUncheckedUpdateManyWithoutPreviousMembershipNestedInput
+  roles?: Prisma.MembershipRoleUncheckedUpdateManyWithoutMembershipNestedInput
+  sessions?: Prisma.SessionUncheckedUpdateManyWithoutMembershipNestedInput
+  invite?: Prisma.MembershipInviteUncheckedUpdateOneWithoutMembershipNestedInput
+  staffProfile?: Prisma.StaffProfileUncheckedUpdateOneWithoutMembershipNestedInput
+  shifts?: Prisma.ShiftUncheckedUpdateManyWithoutMembershipNestedInput
+  respondedConnections?: Prisma.TenantConnectionUncheckedUpdateManyWithoutRespondedByMembershipNestedInput
+  dispatchedTransfers?: Prisma.PatientTransferUncheckedUpdateManyWithoutDispatchedByMembershipNestedInput
+  acceptedTransfers?: Prisma.PatientTransferUncheckedUpdateManyWithoutAcceptedByMembershipNestedInput
+}
+
+export type MembershipUpsertWithoutRespondedConnectionsInput = {
+  update: Prisma.XOR<Prisma.MembershipUpdateWithoutRespondedConnectionsInput, Prisma.MembershipUncheckedUpdateWithoutRespondedConnectionsInput>
+  create: Prisma.XOR<Prisma.MembershipCreateWithoutRespondedConnectionsInput, Prisma.MembershipUncheckedCreateWithoutRespondedConnectionsInput>
+  where?: Prisma.MembershipWhereInput
+}
+
+export type MembershipUpdateToOneWithWhereWithoutRespondedConnectionsInput = {
+  where?: Prisma.MembershipWhereInput
+  data: Prisma.XOR<Prisma.MembershipUpdateWithoutRespondedConnectionsInput, Prisma.MembershipUncheckedUpdateWithoutRespondedConnectionsInput>
+}
+
+export type MembershipUpdateWithoutRespondedConnectionsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  lastKnownRoles?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  type?: Prisma.EnumMembershipTypeFieldUpdateOperationsInput | $Enums.MembershipType
+  status?: Prisma.EnumMembershipStatusFieldUpdateOperationsInput | $Enums.MembershipStatus
+  deactivatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdLocation?: Prisma.LocationUpdateManyWithoutMemberCreatedByNestedInput
+  createdDepartment?: Prisma.DepartmentUpdateManyWithoutMemberCreatedByNestedInput
+  user?: Prisma.UserUpdateOneRequiredWithoutMembershipsNestedInput
+  tenant?: Prisma.TenantUpdateOneRequiredWithoutMembershipsNestedInput
+  patients?: Prisma.PatientUpdateManyWithoutRegisteredByMembershipNestedInput
+  patientAccount?: Prisma.PatientAccountUpdateManyWithoutRegisteredByMembershipNestedInput
+  deactivatedBy?: Prisma.UserUpdateOneWithoutDeactivatedMemberNestedInput
+  previousMembership?: Prisma.MembershipUpdateOneWithoutRehiredAsNestedInput
+  rehiredAs?: Prisma.MembershipUpdateOneWithoutPreviousMembershipNestedInput
+  rehireInvite?: Prisma.MembershipInviteUpdateManyWithoutPreviousMembershipNestedInput
+  primaryLocation?: Prisma.LocationUpdateOneWithoutPrimaryMembershipsNestedInput
+  primaryDepartment?: Prisma.DepartmentUpdateOneWithoutPrimaryMembershipsNestedInput
+  roles?: Prisma.MembershipRoleUpdateManyWithoutMembershipNestedInput
+  sessions?: Prisma.SessionUpdateManyWithoutMembershipNestedInput
+  invite?: Prisma.MembershipInviteUpdateOneWithoutMembershipNestedInput
+  staffProfile?: Prisma.StaffProfileUpdateOneWithoutMembershipNestedInput
+  shifts?: Prisma.ShiftUpdateManyWithoutMembershipNestedInput
+  initiatedConnections?: Prisma.TenantConnectionUpdateManyWithoutInitiatedByMembershipNestedInput
+  dispatchedTransfers?: Prisma.PatientTransferUpdateManyWithoutDispatchedByMembershipNestedInput
+  acceptedTransfers?: Prisma.PatientTransferUpdateManyWithoutAcceptedByMembershipNestedInput
+}
+
+export type MembershipUncheckedUpdateWithoutRespondedConnectionsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  userId?: Prisma.StringFieldUpdateOperationsInput | string
+  tenantId?: Prisma.StringFieldUpdateOperationsInput | string
+  lastKnownRoles?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  type?: Prisma.EnumMembershipTypeFieldUpdateOperationsInput | $Enums.MembershipType
+  status?: Prisma.EnumMembershipStatusFieldUpdateOperationsInput | $Enums.MembershipStatus
+  deactivatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deactivatedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  previousMembershipId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  primaryLocationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  primaryDepartmentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdLocation?: Prisma.LocationUncheckedUpdateManyWithoutMemberCreatedByNestedInput
+  createdDepartment?: Prisma.DepartmentUncheckedUpdateManyWithoutMemberCreatedByNestedInput
+  patients?: Prisma.PatientUncheckedUpdateManyWithoutRegisteredByMembershipNestedInput
+  patientAccount?: Prisma.PatientAccountUncheckedUpdateManyWithoutRegisteredByMembershipNestedInput
+  rehiredAs?: Prisma.MembershipUncheckedUpdateOneWithoutPreviousMembershipNestedInput
+  rehireInvite?: Prisma.MembershipInviteUncheckedUpdateManyWithoutPreviousMembershipNestedInput
+  roles?: Prisma.MembershipRoleUncheckedUpdateManyWithoutMembershipNestedInput
+  sessions?: Prisma.SessionUncheckedUpdateManyWithoutMembershipNestedInput
+  invite?: Prisma.MembershipInviteUncheckedUpdateOneWithoutMembershipNestedInput
+  staffProfile?: Prisma.StaffProfileUncheckedUpdateOneWithoutMembershipNestedInput
+  shifts?: Prisma.ShiftUncheckedUpdateManyWithoutMembershipNestedInput
+  initiatedConnections?: Prisma.TenantConnectionUncheckedUpdateManyWithoutInitiatedByMembershipNestedInput
+  dispatchedTransfers?: Prisma.PatientTransferUncheckedUpdateManyWithoutDispatchedByMembershipNestedInput
+  acceptedTransfers?: Prisma.PatientTransferUncheckedUpdateManyWithoutAcceptedByMembershipNestedInput
+}
+
+export type MembershipCreateWithoutDispatchedTransfersInput = {
+  id?: string
+  lastKnownRoles?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  type?: $Enums.MembershipType
+  status?: $Enums.MembershipStatus
+  deactivatedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  deletedAt?: Date | string | null
+  createdLocation?: Prisma.LocationCreateNestedManyWithoutMemberCreatedByInput
+  createdDepartment?: Prisma.DepartmentCreateNestedManyWithoutMemberCreatedByInput
+  user: Prisma.UserCreateNestedOneWithoutMembershipsInput
+  tenant: Prisma.TenantCreateNestedOneWithoutMembershipsInput
+  patients?: Prisma.PatientCreateNestedManyWithoutRegisteredByMembershipInput
+  patientAccount?: Prisma.PatientAccountCreateNestedManyWithoutRegisteredByMembershipInput
+  deactivatedBy?: Prisma.UserCreateNestedOneWithoutDeactivatedMemberInput
+  previousMembership?: Prisma.MembershipCreateNestedOneWithoutRehiredAsInput
+  rehiredAs?: Prisma.MembershipCreateNestedOneWithoutPreviousMembershipInput
+  rehireInvite?: Prisma.MembershipInviteCreateNestedManyWithoutPreviousMembershipInput
+  primaryLocation?: Prisma.LocationCreateNestedOneWithoutPrimaryMembershipsInput
+  primaryDepartment?: Prisma.DepartmentCreateNestedOneWithoutPrimaryMembershipsInput
+  roles?: Prisma.MembershipRoleCreateNestedManyWithoutMembershipInput
+  sessions?: Prisma.SessionCreateNestedManyWithoutMembershipInput
+  invite?: Prisma.MembershipInviteCreateNestedOneWithoutMembershipInput
+  staffProfile?: Prisma.StaffProfileCreateNestedOneWithoutMembershipInput
+  shifts?: Prisma.ShiftCreateNestedManyWithoutMembershipInput
+  initiatedConnections?: Prisma.TenantConnectionCreateNestedManyWithoutInitiatedByMembershipInput
+  respondedConnections?: Prisma.TenantConnectionCreateNestedManyWithoutRespondedByMembershipInput
+  acceptedTransfers?: Prisma.PatientTransferCreateNestedManyWithoutAcceptedByMembershipInput
+}
+
+export type MembershipUncheckedCreateWithoutDispatchedTransfersInput = {
+  id?: string
+  userId: string
+  tenantId: string
+  lastKnownRoles?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  type?: $Enums.MembershipType
+  status?: $Enums.MembershipStatus
+  deactivatedAt?: Date | string | null
+  deactivatedById?: string | null
+  previousMembershipId?: string | null
+  primaryLocationId?: string | null
+  primaryDepartmentId?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  deletedAt?: Date | string | null
+  createdLocation?: Prisma.LocationUncheckedCreateNestedManyWithoutMemberCreatedByInput
+  createdDepartment?: Prisma.DepartmentUncheckedCreateNestedManyWithoutMemberCreatedByInput
+  patients?: Prisma.PatientUncheckedCreateNestedManyWithoutRegisteredByMembershipInput
+  patientAccount?: Prisma.PatientAccountUncheckedCreateNestedManyWithoutRegisteredByMembershipInput
+  rehiredAs?: Prisma.MembershipUncheckedCreateNestedOneWithoutPreviousMembershipInput
+  rehireInvite?: Prisma.MembershipInviteUncheckedCreateNestedManyWithoutPreviousMembershipInput
+  roles?: Prisma.MembershipRoleUncheckedCreateNestedManyWithoutMembershipInput
+  sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutMembershipInput
+  invite?: Prisma.MembershipInviteUncheckedCreateNestedOneWithoutMembershipInput
+  staffProfile?: Prisma.StaffProfileUncheckedCreateNestedOneWithoutMembershipInput
+  shifts?: Prisma.ShiftUncheckedCreateNestedManyWithoutMembershipInput
+  initiatedConnections?: Prisma.TenantConnectionUncheckedCreateNestedManyWithoutInitiatedByMembershipInput
+  respondedConnections?: Prisma.TenantConnectionUncheckedCreateNestedManyWithoutRespondedByMembershipInput
+  acceptedTransfers?: Prisma.PatientTransferUncheckedCreateNestedManyWithoutAcceptedByMembershipInput
+}
+
+export type MembershipCreateOrConnectWithoutDispatchedTransfersInput = {
+  where: Prisma.MembershipWhereUniqueInput
+  create: Prisma.XOR<Prisma.MembershipCreateWithoutDispatchedTransfersInput, Prisma.MembershipUncheckedCreateWithoutDispatchedTransfersInput>
+}
+
+export type MembershipCreateWithoutAcceptedTransfersInput = {
+  id?: string
+  lastKnownRoles?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  type?: $Enums.MembershipType
+  status?: $Enums.MembershipStatus
+  deactivatedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  deletedAt?: Date | string | null
+  createdLocation?: Prisma.LocationCreateNestedManyWithoutMemberCreatedByInput
+  createdDepartment?: Prisma.DepartmentCreateNestedManyWithoutMemberCreatedByInput
+  user: Prisma.UserCreateNestedOneWithoutMembershipsInput
+  tenant: Prisma.TenantCreateNestedOneWithoutMembershipsInput
+  patients?: Prisma.PatientCreateNestedManyWithoutRegisteredByMembershipInput
+  patientAccount?: Prisma.PatientAccountCreateNestedManyWithoutRegisteredByMembershipInput
+  deactivatedBy?: Prisma.UserCreateNestedOneWithoutDeactivatedMemberInput
+  previousMembership?: Prisma.MembershipCreateNestedOneWithoutRehiredAsInput
+  rehiredAs?: Prisma.MembershipCreateNestedOneWithoutPreviousMembershipInput
+  rehireInvite?: Prisma.MembershipInviteCreateNestedManyWithoutPreviousMembershipInput
+  primaryLocation?: Prisma.LocationCreateNestedOneWithoutPrimaryMembershipsInput
+  primaryDepartment?: Prisma.DepartmentCreateNestedOneWithoutPrimaryMembershipsInput
+  roles?: Prisma.MembershipRoleCreateNestedManyWithoutMembershipInput
+  sessions?: Prisma.SessionCreateNestedManyWithoutMembershipInput
+  invite?: Prisma.MembershipInviteCreateNestedOneWithoutMembershipInput
+  staffProfile?: Prisma.StaffProfileCreateNestedOneWithoutMembershipInput
+  shifts?: Prisma.ShiftCreateNestedManyWithoutMembershipInput
+  initiatedConnections?: Prisma.TenantConnectionCreateNestedManyWithoutInitiatedByMembershipInput
+  respondedConnections?: Prisma.TenantConnectionCreateNestedManyWithoutRespondedByMembershipInput
+  dispatchedTransfers?: Prisma.PatientTransferCreateNestedManyWithoutDispatchedByMembershipInput
+}
+
+export type MembershipUncheckedCreateWithoutAcceptedTransfersInput = {
+  id?: string
+  userId: string
+  tenantId: string
+  lastKnownRoles?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  type?: $Enums.MembershipType
+  status?: $Enums.MembershipStatus
+  deactivatedAt?: Date | string | null
+  deactivatedById?: string | null
+  previousMembershipId?: string | null
+  primaryLocationId?: string | null
+  primaryDepartmentId?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  deletedAt?: Date | string | null
+  createdLocation?: Prisma.LocationUncheckedCreateNestedManyWithoutMemberCreatedByInput
+  createdDepartment?: Prisma.DepartmentUncheckedCreateNestedManyWithoutMemberCreatedByInput
+  patients?: Prisma.PatientUncheckedCreateNestedManyWithoutRegisteredByMembershipInput
+  patientAccount?: Prisma.PatientAccountUncheckedCreateNestedManyWithoutRegisteredByMembershipInput
+  rehiredAs?: Prisma.MembershipUncheckedCreateNestedOneWithoutPreviousMembershipInput
+  rehireInvite?: Prisma.MembershipInviteUncheckedCreateNestedManyWithoutPreviousMembershipInput
+  roles?: Prisma.MembershipRoleUncheckedCreateNestedManyWithoutMembershipInput
+  sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutMembershipInput
+  invite?: Prisma.MembershipInviteUncheckedCreateNestedOneWithoutMembershipInput
+  staffProfile?: Prisma.StaffProfileUncheckedCreateNestedOneWithoutMembershipInput
+  shifts?: Prisma.ShiftUncheckedCreateNestedManyWithoutMembershipInput
+  initiatedConnections?: Prisma.TenantConnectionUncheckedCreateNestedManyWithoutInitiatedByMembershipInput
+  respondedConnections?: Prisma.TenantConnectionUncheckedCreateNestedManyWithoutRespondedByMembershipInput
+  dispatchedTransfers?: Prisma.PatientTransferUncheckedCreateNestedManyWithoutDispatchedByMembershipInput
+}
+
+export type MembershipCreateOrConnectWithoutAcceptedTransfersInput = {
+  where: Prisma.MembershipWhereUniqueInput
+  create: Prisma.XOR<Prisma.MembershipCreateWithoutAcceptedTransfersInput, Prisma.MembershipUncheckedCreateWithoutAcceptedTransfersInput>
+}
+
+export type MembershipUpsertWithoutDispatchedTransfersInput = {
+  update: Prisma.XOR<Prisma.MembershipUpdateWithoutDispatchedTransfersInput, Prisma.MembershipUncheckedUpdateWithoutDispatchedTransfersInput>
+  create: Prisma.XOR<Prisma.MembershipCreateWithoutDispatchedTransfersInput, Prisma.MembershipUncheckedCreateWithoutDispatchedTransfersInput>
+  where?: Prisma.MembershipWhereInput
+}
+
+export type MembershipUpdateToOneWithWhereWithoutDispatchedTransfersInput = {
+  where?: Prisma.MembershipWhereInput
+  data: Prisma.XOR<Prisma.MembershipUpdateWithoutDispatchedTransfersInput, Prisma.MembershipUncheckedUpdateWithoutDispatchedTransfersInput>
+}
+
+export type MembershipUpdateWithoutDispatchedTransfersInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  lastKnownRoles?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  type?: Prisma.EnumMembershipTypeFieldUpdateOperationsInput | $Enums.MembershipType
+  status?: Prisma.EnumMembershipStatusFieldUpdateOperationsInput | $Enums.MembershipStatus
+  deactivatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdLocation?: Prisma.LocationUpdateManyWithoutMemberCreatedByNestedInput
+  createdDepartment?: Prisma.DepartmentUpdateManyWithoutMemberCreatedByNestedInput
+  user?: Prisma.UserUpdateOneRequiredWithoutMembershipsNestedInput
+  tenant?: Prisma.TenantUpdateOneRequiredWithoutMembershipsNestedInput
+  patients?: Prisma.PatientUpdateManyWithoutRegisteredByMembershipNestedInput
+  patientAccount?: Prisma.PatientAccountUpdateManyWithoutRegisteredByMembershipNestedInput
+  deactivatedBy?: Prisma.UserUpdateOneWithoutDeactivatedMemberNestedInput
+  previousMembership?: Prisma.MembershipUpdateOneWithoutRehiredAsNestedInput
+  rehiredAs?: Prisma.MembershipUpdateOneWithoutPreviousMembershipNestedInput
+  rehireInvite?: Prisma.MembershipInviteUpdateManyWithoutPreviousMembershipNestedInput
+  primaryLocation?: Prisma.LocationUpdateOneWithoutPrimaryMembershipsNestedInput
+  primaryDepartment?: Prisma.DepartmentUpdateOneWithoutPrimaryMembershipsNestedInput
+  roles?: Prisma.MembershipRoleUpdateManyWithoutMembershipNestedInput
+  sessions?: Prisma.SessionUpdateManyWithoutMembershipNestedInput
+  invite?: Prisma.MembershipInviteUpdateOneWithoutMembershipNestedInput
+  staffProfile?: Prisma.StaffProfileUpdateOneWithoutMembershipNestedInput
+  shifts?: Prisma.ShiftUpdateManyWithoutMembershipNestedInput
+  initiatedConnections?: Prisma.TenantConnectionUpdateManyWithoutInitiatedByMembershipNestedInput
+  respondedConnections?: Prisma.TenantConnectionUpdateManyWithoutRespondedByMembershipNestedInput
+  acceptedTransfers?: Prisma.PatientTransferUpdateManyWithoutAcceptedByMembershipNestedInput
+}
+
+export type MembershipUncheckedUpdateWithoutDispatchedTransfersInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  userId?: Prisma.StringFieldUpdateOperationsInput | string
+  tenantId?: Prisma.StringFieldUpdateOperationsInput | string
+  lastKnownRoles?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  type?: Prisma.EnumMembershipTypeFieldUpdateOperationsInput | $Enums.MembershipType
+  status?: Prisma.EnumMembershipStatusFieldUpdateOperationsInput | $Enums.MembershipStatus
+  deactivatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deactivatedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  previousMembershipId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  primaryLocationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  primaryDepartmentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdLocation?: Prisma.LocationUncheckedUpdateManyWithoutMemberCreatedByNestedInput
+  createdDepartment?: Prisma.DepartmentUncheckedUpdateManyWithoutMemberCreatedByNestedInput
+  patients?: Prisma.PatientUncheckedUpdateManyWithoutRegisteredByMembershipNestedInput
+  patientAccount?: Prisma.PatientAccountUncheckedUpdateManyWithoutRegisteredByMembershipNestedInput
+  rehiredAs?: Prisma.MembershipUncheckedUpdateOneWithoutPreviousMembershipNestedInput
+  rehireInvite?: Prisma.MembershipInviteUncheckedUpdateManyWithoutPreviousMembershipNestedInput
+  roles?: Prisma.MembershipRoleUncheckedUpdateManyWithoutMembershipNestedInput
+  sessions?: Prisma.SessionUncheckedUpdateManyWithoutMembershipNestedInput
+  invite?: Prisma.MembershipInviteUncheckedUpdateOneWithoutMembershipNestedInput
+  staffProfile?: Prisma.StaffProfileUncheckedUpdateOneWithoutMembershipNestedInput
+  shifts?: Prisma.ShiftUncheckedUpdateManyWithoutMembershipNestedInput
+  initiatedConnections?: Prisma.TenantConnectionUncheckedUpdateManyWithoutInitiatedByMembershipNestedInput
+  respondedConnections?: Prisma.TenantConnectionUncheckedUpdateManyWithoutRespondedByMembershipNestedInput
+  acceptedTransfers?: Prisma.PatientTransferUncheckedUpdateManyWithoutAcceptedByMembershipNestedInput
+}
+
+export type MembershipUpsertWithoutAcceptedTransfersInput = {
+  update: Prisma.XOR<Prisma.MembershipUpdateWithoutAcceptedTransfersInput, Prisma.MembershipUncheckedUpdateWithoutAcceptedTransfersInput>
+  create: Prisma.XOR<Prisma.MembershipCreateWithoutAcceptedTransfersInput, Prisma.MembershipUncheckedCreateWithoutAcceptedTransfersInput>
+  where?: Prisma.MembershipWhereInput
+}
+
+export type MembershipUpdateToOneWithWhereWithoutAcceptedTransfersInput = {
+  where?: Prisma.MembershipWhereInput
+  data: Prisma.XOR<Prisma.MembershipUpdateWithoutAcceptedTransfersInput, Prisma.MembershipUncheckedUpdateWithoutAcceptedTransfersInput>
+}
+
+export type MembershipUpdateWithoutAcceptedTransfersInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  lastKnownRoles?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  type?: Prisma.EnumMembershipTypeFieldUpdateOperationsInput | $Enums.MembershipType
+  status?: Prisma.EnumMembershipStatusFieldUpdateOperationsInput | $Enums.MembershipStatus
+  deactivatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdLocation?: Prisma.LocationUpdateManyWithoutMemberCreatedByNestedInput
+  createdDepartment?: Prisma.DepartmentUpdateManyWithoutMemberCreatedByNestedInput
+  user?: Prisma.UserUpdateOneRequiredWithoutMembershipsNestedInput
+  tenant?: Prisma.TenantUpdateOneRequiredWithoutMembershipsNestedInput
+  patients?: Prisma.PatientUpdateManyWithoutRegisteredByMembershipNestedInput
+  patientAccount?: Prisma.PatientAccountUpdateManyWithoutRegisteredByMembershipNestedInput
+  deactivatedBy?: Prisma.UserUpdateOneWithoutDeactivatedMemberNestedInput
+  previousMembership?: Prisma.MembershipUpdateOneWithoutRehiredAsNestedInput
+  rehiredAs?: Prisma.MembershipUpdateOneWithoutPreviousMembershipNestedInput
+  rehireInvite?: Prisma.MembershipInviteUpdateManyWithoutPreviousMembershipNestedInput
+  primaryLocation?: Prisma.LocationUpdateOneWithoutPrimaryMembershipsNestedInput
+  primaryDepartment?: Prisma.DepartmentUpdateOneWithoutPrimaryMembershipsNestedInput
+  roles?: Prisma.MembershipRoleUpdateManyWithoutMembershipNestedInput
+  sessions?: Prisma.SessionUpdateManyWithoutMembershipNestedInput
+  invite?: Prisma.MembershipInviteUpdateOneWithoutMembershipNestedInput
+  staffProfile?: Prisma.StaffProfileUpdateOneWithoutMembershipNestedInput
+  shifts?: Prisma.ShiftUpdateManyWithoutMembershipNestedInput
+  initiatedConnections?: Prisma.TenantConnectionUpdateManyWithoutInitiatedByMembershipNestedInput
+  respondedConnections?: Prisma.TenantConnectionUpdateManyWithoutRespondedByMembershipNestedInput
+  dispatchedTransfers?: Prisma.PatientTransferUpdateManyWithoutDispatchedByMembershipNestedInput
+}
+
+export type MembershipUncheckedUpdateWithoutAcceptedTransfersInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  userId?: Prisma.StringFieldUpdateOperationsInput | string
+  tenantId?: Prisma.StringFieldUpdateOperationsInput | string
+  lastKnownRoles?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  type?: Prisma.EnumMembershipTypeFieldUpdateOperationsInput | $Enums.MembershipType
+  status?: Prisma.EnumMembershipStatusFieldUpdateOperationsInput | $Enums.MembershipStatus
+  deactivatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deactivatedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  previousMembershipId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  primaryLocationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  primaryDepartmentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdLocation?: Prisma.LocationUncheckedUpdateManyWithoutMemberCreatedByNestedInput
+  createdDepartment?: Prisma.DepartmentUncheckedUpdateManyWithoutMemberCreatedByNestedInput
+  patients?: Prisma.PatientUncheckedUpdateManyWithoutRegisteredByMembershipNestedInput
+  patientAccount?: Prisma.PatientAccountUncheckedUpdateManyWithoutRegisteredByMembershipNestedInput
+  rehiredAs?: Prisma.MembershipUncheckedUpdateOneWithoutPreviousMembershipNestedInput
+  rehireInvite?: Prisma.MembershipInviteUncheckedUpdateManyWithoutPreviousMembershipNestedInput
+  roles?: Prisma.MembershipRoleUncheckedUpdateManyWithoutMembershipNestedInput
+  sessions?: Prisma.SessionUncheckedUpdateManyWithoutMembershipNestedInput
+  invite?: Prisma.MembershipInviteUncheckedUpdateOneWithoutMembershipNestedInput
+  staffProfile?: Prisma.StaffProfileUncheckedUpdateOneWithoutMembershipNestedInput
+  shifts?: Prisma.ShiftUncheckedUpdateManyWithoutMembershipNestedInput
+  initiatedConnections?: Prisma.TenantConnectionUncheckedUpdateManyWithoutInitiatedByMembershipNestedInput
+  respondedConnections?: Prisma.TenantConnectionUncheckedUpdateManyWithoutRespondedByMembershipNestedInput
+  dispatchedTransfers?: Prisma.PatientTransferUncheckedUpdateManyWithoutDispatchedByMembershipNestedInput
+}
+
+export type MembershipCreateWithoutTenantInput = {
+  id?: string
+  lastKnownRoles?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  type?: $Enums.MembershipType
+  status?: $Enums.MembershipStatus
+  deactivatedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  deletedAt?: Date | string | null
+  createdLocation?: Prisma.LocationCreateNestedManyWithoutMemberCreatedByInput
+  createdDepartment?: Prisma.DepartmentCreateNestedManyWithoutMemberCreatedByInput
+  user: Prisma.UserCreateNestedOneWithoutMembershipsInput
+  patients?: Prisma.PatientCreateNestedManyWithoutRegisteredByMembershipInput
+  patientAccount?: Prisma.PatientAccountCreateNestedManyWithoutRegisteredByMembershipInput
+  deactivatedBy?: Prisma.UserCreateNestedOneWithoutDeactivatedMemberInput
+  previousMembership?: Prisma.MembershipCreateNestedOneWithoutRehiredAsInput
+  rehiredAs?: Prisma.MembershipCreateNestedOneWithoutPreviousMembershipInput
+  rehireInvite?: Prisma.MembershipInviteCreateNestedManyWithoutPreviousMembershipInput
+  primaryLocation?: Prisma.LocationCreateNestedOneWithoutPrimaryMembershipsInput
+  primaryDepartment?: Prisma.DepartmentCreateNestedOneWithoutPrimaryMembershipsInput
+  roles?: Prisma.MembershipRoleCreateNestedManyWithoutMembershipInput
+  sessions?: Prisma.SessionCreateNestedManyWithoutMembershipInput
+  invite?: Prisma.MembershipInviteCreateNestedOneWithoutMembershipInput
+  staffProfile?: Prisma.StaffProfileCreateNestedOneWithoutMembershipInput
+  shifts?: Prisma.ShiftCreateNestedManyWithoutMembershipInput
+  initiatedConnections?: Prisma.TenantConnectionCreateNestedManyWithoutInitiatedByMembershipInput
+  respondedConnections?: Prisma.TenantConnectionCreateNestedManyWithoutRespondedByMembershipInput
+  dispatchedTransfers?: Prisma.PatientTransferCreateNestedManyWithoutDispatchedByMembershipInput
+  acceptedTransfers?: Prisma.PatientTransferCreateNestedManyWithoutAcceptedByMembershipInput
+}
+
+export type MembershipUncheckedCreateWithoutTenantInput = {
+  id?: string
+  userId: string
+  lastKnownRoles?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  type?: $Enums.MembershipType
+  status?: $Enums.MembershipStatus
+  deactivatedAt?: Date | string | null
+  deactivatedById?: string | null
+  previousMembershipId?: string | null
+  primaryLocationId?: string | null
+  primaryDepartmentId?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  deletedAt?: Date | string | null
+  createdLocation?: Prisma.LocationUncheckedCreateNestedManyWithoutMemberCreatedByInput
+  createdDepartment?: Prisma.DepartmentUncheckedCreateNestedManyWithoutMemberCreatedByInput
+  patients?: Prisma.PatientUncheckedCreateNestedManyWithoutRegisteredByMembershipInput
+  patientAccount?: Prisma.PatientAccountUncheckedCreateNestedManyWithoutRegisteredByMembershipInput
+  rehiredAs?: Prisma.MembershipUncheckedCreateNestedOneWithoutPreviousMembershipInput
+  rehireInvite?: Prisma.MembershipInviteUncheckedCreateNestedManyWithoutPreviousMembershipInput
+  roles?: Prisma.MembershipRoleUncheckedCreateNestedManyWithoutMembershipInput
+  sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutMembershipInput
+  invite?: Prisma.MembershipInviteUncheckedCreateNestedOneWithoutMembershipInput
+  staffProfile?: Prisma.StaffProfileUncheckedCreateNestedOneWithoutMembershipInput
+  shifts?: Prisma.ShiftUncheckedCreateNestedManyWithoutMembershipInput
+  initiatedConnections?: Prisma.TenantConnectionUncheckedCreateNestedManyWithoutInitiatedByMembershipInput
+  respondedConnections?: Prisma.TenantConnectionUncheckedCreateNestedManyWithoutRespondedByMembershipInput
+  dispatchedTransfers?: Prisma.PatientTransferUncheckedCreateNestedManyWithoutDispatchedByMembershipInput
+  acceptedTransfers?: Prisma.PatientTransferUncheckedCreateNestedManyWithoutAcceptedByMembershipInput
 }
 
 export type MembershipCreateOrConnectWithoutTenantInput = {
@@ -2800,6 +3885,7 @@ export type MembershipUpdateWithoutDeactivatedByInput = {
   user?: Prisma.UserUpdateOneRequiredWithoutMembershipsNestedInput
   tenant?: Prisma.TenantUpdateOneRequiredWithoutMembershipsNestedInput
   patients?: Prisma.PatientUpdateManyWithoutRegisteredByMembershipNestedInput
+  patientAccount?: Prisma.PatientAccountUpdateManyWithoutRegisteredByMembershipNestedInput
   previousMembership?: Prisma.MembershipUpdateOneWithoutRehiredAsNestedInput
   rehiredAs?: Prisma.MembershipUpdateOneWithoutPreviousMembershipNestedInput
   rehireInvite?: Prisma.MembershipInviteUpdateManyWithoutPreviousMembershipNestedInput
@@ -2810,6 +3896,10 @@ export type MembershipUpdateWithoutDeactivatedByInput = {
   invite?: Prisma.MembershipInviteUpdateOneWithoutMembershipNestedInput
   staffProfile?: Prisma.StaffProfileUpdateOneWithoutMembershipNestedInput
   shifts?: Prisma.ShiftUpdateManyWithoutMembershipNestedInput
+  initiatedConnections?: Prisma.TenantConnectionUpdateManyWithoutInitiatedByMembershipNestedInput
+  respondedConnections?: Prisma.TenantConnectionUpdateManyWithoutRespondedByMembershipNestedInput
+  dispatchedTransfers?: Prisma.PatientTransferUpdateManyWithoutDispatchedByMembershipNestedInput
+  acceptedTransfers?: Prisma.PatientTransferUpdateManyWithoutAcceptedByMembershipNestedInput
 }
 
 export type MembershipUncheckedUpdateWithoutDeactivatedByInput = {
@@ -2829,6 +3919,7 @@ export type MembershipUncheckedUpdateWithoutDeactivatedByInput = {
   createdLocation?: Prisma.LocationUncheckedUpdateManyWithoutMemberCreatedByNestedInput
   createdDepartment?: Prisma.DepartmentUncheckedUpdateManyWithoutMemberCreatedByNestedInput
   patients?: Prisma.PatientUncheckedUpdateManyWithoutRegisteredByMembershipNestedInput
+  patientAccount?: Prisma.PatientAccountUncheckedUpdateManyWithoutRegisteredByMembershipNestedInput
   rehiredAs?: Prisma.MembershipUncheckedUpdateOneWithoutPreviousMembershipNestedInput
   rehireInvite?: Prisma.MembershipInviteUncheckedUpdateManyWithoutPreviousMembershipNestedInput
   roles?: Prisma.MembershipRoleUncheckedUpdateManyWithoutMembershipNestedInput
@@ -2836,6 +3927,10 @@ export type MembershipUncheckedUpdateWithoutDeactivatedByInput = {
   invite?: Prisma.MembershipInviteUncheckedUpdateOneWithoutMembershipNestedInput
   staffProfile?: Prisma.StaffProfileUncheckedUpdateOneWithoutMembershipNestedInput
   shifts?: Prisma.ShiftUncheckedUpdateManyWithoutMembershipNestedInput
+  initiatedConnections?: Prisma.TenantConnectionUncheckedUpdateManyWithoutInitiatedByMembershipNestedInput
+  respondedConnections?: Prisma.TenantConnectionUncheckedUpdateManyWithoutRespondedByMembershipNestedInput
+  dispatchedTransfers?: Prisma.PatientTransferUncheckedUpdateManyWithoutDispatchedByMembershipNestedInput
+  acceptedTransfers?: Prisma.PatientTransferUncheckedUpdateManyWithoutAcceptedByMembershipNestedInput
 }
 
 export type MembershipUncheckedUpdateManyWithoutDeactivatedByInput = {
@@ -2867,6 +3962,7 @@ export type MembershipUpdateWithoutUserInput = {
   createdDepartment?: Prisma.DepartmentUpdateManyWithoutMemberCreatedByNestedInput
   tenant?: Prisma.TenantUpdateOneRequiredWithoutMembershipsNestedInput
   patients?: Prisma.PatientUpdateManyWithoutRegisteredByMembershipNestedInput
+  patientAccount?: Prisma.PatientAccountUpdateManyWithoutRegisteredByMembershipNestedInput
   deactivatedBy?: Prisma.UserUpdateOneWithoutDeactivatedMemberNestedInput
   previousMembership?: Prisma.MembershipUpdateOneWithoutRehiredAsNestedInput
   rehiredAs?: Prisma.MembershipUpdateOneWithoutPreviousMembershipNestedInput
@@ -2878,6 +3974,10 @@ export type MembershipUpdateWithoutUserInput = {
   invite?: Prisma.MembershipInviteUpdateOneWithoutMembershipNestedInput
   staffProfile?: Prisma.StaffProfileUpdateOneWithoutMembershipNestedInput
   shifts?: Prisma.ShiftUpdateManyWithoutMembershipNestedInput
+  initiatedConnections?: Prisma.TenantConnectionUpdateManyWithoutInitiatedByMembershipNestedInput
+  respondedConnections?: Prisma.TenantConnectionUpdateManyWithoutRespondedByMembershipNestedInput
+  dispatchedTransfers?: Prisma.PatientTransferUpdateManyWithoutDispatchedByMembershipNestedInput
+  acceptedTransfers?: Prisma.PatientTransferUpdateManyWithoutAcceptedByMembershipNestedInput
 }
 
 export type MembershipUncheckedUpdateWithoutUserInput = {
@@ -2897,6 +3997,7 @@ export type MembershipUncheckedUpdateWithoutUserInput = {
   createdLocation?: Prisma.LocationUncheckedUpdateManyWithoutMemberCreatedByNestedInput
   createdDepartment?: Prisma.DepartmentUncheckedUpdateManyWithoutMemberCreatedByNestedInput
   patients?: Prisma.PatientUncheckedUpdateManyWithoutRegisteredByMembershipNestedInput
+  patientAccount?: Prisma.PatientAccountUncheckedUpdateManyWithoutRegisteredByMembershipNestedInput
   rehiredAs?: Prisma.MembershipUncheckedUpdateOneWithoutPreviousMembershipNestedInput
   rehireInvite?: Prisma.MembershipInviteUncheckedUpdateManyWithoutPreviousMembershipNestedInput
   roles?: Prisma.MembershipRoleUncheckedUpdateManyWithoutMembershipNestedInput
@@ -2904,6 +4005,10 @@ export type MembershipUncheckedUpdateWithoutUserInput = {
   invite?: Prisma.MembershipInviteUncheckedUpdateOneWithoutMembershipNestedInput
   staffProfile?: Prisma.StaffProfileUncheckedUpdateOneWithoutMembershipNestedInput
   shifts?: Prisma.ShiftUncheckedUpdateManyWithoutMembershipNestedInput
+  initiatedConnections?: Prisma.TenantConnectionUncheckedUpdateManyWithoutInitiatedByMembershipNestedInput
+  respondedConnections?: Prisma.TenantConnectionUncheckedUpdateManyWithoutRespondedByMembershipNestedInput
+  dispatchedTransfers?: Prisma.PatientTransferUncheckedUpdateManyWithoutDispatchedByMembershipNestedInput
+  acceptedTransfers?: Prisma.PatientTransferUncheckedUpdateManyWithoutAcceptedByMembershipNestedInput
 }
 
 export type MembershipUncheckedUpdateManyWithoutUserInput = {
@@ -2952,6 +4057,7 @@ export type MembershipUpdateWithoutPrimaryDepartmentInput = {
   user?: Prisma.UserUpdateOneRequiredWithoutMembershipsNestedInput
   tenant?: Prisma.TenantUpdateOneRequiredWithoutMembershipsNestedInput
   patients?: Prisma.PatientUpdateManyWithoutRegisteredByMembershipNestedInput
+  patientAccount?: Prisma.PatientAccountUpdateManyWithoutRegisteredByMembershipNestedInput
   deactivatedBy?: Prisma.UserUpdateOneWithoutDeactivatedMemberNestedInput
   previousMembership?: Prisma.MembershipUpdateOneWithoutRehiredAsNestedInput
   rehiredAs?: Prisma.MembershipUpdateOneWithoutPreviousMembershipNestedInput
@@ -2962,6 +4068,10 @@ export type MembershipUpdateWithoutPrimaryDepartmentInput = {
   invite?: Prisma.MembershipInviteUpdateOneWithoutMembershipNestedInput
   staffProfile?: Prisma.StaffProfileUpdateOneWithoutMembershipNestedInput
   shifts?: Prisma.ShiftUpdateManyWithoutMembershipNestedInput
+  initiatedConnections?: Prisma.TenantConnectionUpdateManyWithoutInitiatedByMembershipNestedInput
+  respondedConnections?: Prisma.TenantConnectionUpdateManyWithoutRespondedByMembershipNestedInput
+  dispatchedTransfers?: Prisma.PatientTransferUpdateManyWithoutDispatchedByMembershipNestedInput
+  acceptedTransfers?: Prisma.PatientTransferUpdateManyWithoutAcceptedByMembershipNestedInput
 }
 
 export type MembershipUncheckedUpdateWithoutPrimaryDepartmentInput = {
@@ -2981,6 +4091,7 @@ export type MembershipUncheckedUpdateWithoutPrimaryDepartmentInput = {
   createdLocation?: Prisma.LocationUncheckedUpdateManyWithoutMemberCreatedByNestedInput
   createdDepartment?: Prisma.DepartmentUncheckedUpdateManyWithoutMemberCreatedByNestedInput
   patients?: Prisma.PatientUncheckedUpdateManyWithoutRegisteredByMembershipNestedInput
+  patientAccount?: Prisma.PatientAccountUncheckedUpdateManyWithoutRegisteredByMembershipNestedInput
   rehiredAs?: Prisma.MembershipUncheckedUpdateOneWithoutPreviousMembershipNestedInput
   rehireInvite?: Prisma.MembershipInviteUncheckedUpdateManyWithoutPreviousMembershipNestedInput
   roles?: Prisma.MembershipRoleUncheckedUpdateManyWithoutMembershipNestedInput
@@ -2988,6 +4099,10 @@ export type MembershipUncheckedUpdateWithoutPrimaryDepartmentInput = {
   invite?: Prisma.MembershipInviteUncheckedUpdateOneWithoutMembershipNestedInput
   staffProfile?: Prisma.StaffProfileUncheckedUpdateOneWithoutMembershipNestedInput
   shifts?: Prisma.ShiftUncheckedUpdateManyWithoutMembershipNestedInput
+  initiatedConnections?: Prisma.TenantConnectionUncheckedUpdateManyWithoutInitiatedByMembershipNestedInput
+  respondedConnections?: Prisma.TenantConnectionUncheckedUpdateManyWithoutRespondedByMembershipNestedInput
+  dispatchedTransfers?: Prisma.PatientTransferUncheckedUpdateManyWithoutDispatchedByMembershipNestedInput
+  acceptedTransfers?: Prisma.PatientTransferUncheckedUpdateManyWithoutAcceptedByMembershipNestedInput
 }
 
 export type MembershipUncheckedUpdateManyWithoutPrimaryDepartmentInput = {
@@ -3036,6 +4151,7 @@ export type MembershipUpdateWithoutPrimaryLocationInput = {
   user?: Prisma.UserUpdateOneRequiredWithoutMembershipsNestedInput
   tenant?: Prisma.TenantUpdateOneRequiredWithoutMembershipsNestedInput
   patients?: Prisma.PatientUpdateManyWithoutRegisteredByMembershipNestedInput
+  patientAccount?: Prisma.PatientAccountUpdateManyWithoutRegisteredByMembershipNestedInput
   deactivatedBy?: Prisma.UserUpdateOneWithoutDeactivatedMemberNestedInput
   previousMembership?: Prisma.MembershipUpdateOneWithoutRehiredAsNestedInput
   rehiredAs?: Prisma.MembershipUpdateOneWithoutPreviousMembershipNestedInput
@@ -3046,6 +4162,10 @@ export type MembershipUpdateWithoutPrimaryLocationInput = {
   invite?: Prisma.MembershipInviteUpdateOneWithoutMembershipNestedInput
   staffProfile?: Prisma.StaffProfileUpdateOneWithoutMembershipNestedInput
   shifts?: Prisma.ShiftUpdateManyWithoutMembershipNestedInput
+  initiatedConnections?: Prisma.TenantConnectionUpdateManyWithoutInitiatedByMembershipNestedInput
+  respondedConnections?: Prisma.TenantConnectionUpdateManyWithoutRespondedByMembershipNestedInput
+  dispatchedTransfers?: Prisma.PatientTransferUpdateManyWithoutDispatchedByMembershipNestedInput
+  acceptedTransfers?: Prisma.PatientTransferUpdateManyWithoutAcceptedByMembershipNestedInput
 }
 
 export type MembershipUncheckedUpdateWithoutPrimaryLocationInput = {
@@ -3065,6 +4185,7 @@ export type MembershipUncheckedUpdateWithoutPrimaryLocationInput = {
   createdLocation?: Prisma.LocationUncheckedUpdateManyWithoutMemberCreatedByNestedInput
   createdDepartment?: Prisma.DepartmentUncheckedUpdateManyWithoutMemberCreatedByNestedInput
   patients?: Prisma.PatientUncheckedUpdateManyWithoutRegisteredByMembershipNestedInput
+  patientAccount?: Prisma.PatientAccountUncheckedUpdateManyWithoutRegisteredByMembershipNestedInput
   rehiredAs?: Prisma.MembershipUncheckedUpdateOneWithoutPreviousMembershipNestedInput
   rehireInvite?: Prisma.MembershipInviteUncheckedUpdateManyWithoutPreviousMembershipNestedInput
   roles?: Prisma.MembershipRoleUncheckedUpdateManyWithoutMembershipNestedInput
@@ -3072,6 +4193,10 @@ export type MembershipUncheckedUpdateWithoutPrimaryLocationInput = {
   invite?: Prisma.MembershipInviteUncheckedUpdateOneWithoutMembershipNestedInput
   staffProfile?: Prisma.StaffProfileUncheckedUpdateOneWithoutMembershipNestedInput
   shifts?: Prisma.ShiftUncheckedUpdateManyWithoutMembershipNestedInput
+  initiatedConnections?: Prisma.TenantConnectionUncheckedUpdateManyWithoutInitiatedByMembershipNestedInput
+  respondedConnections?: Prisma.TenantConnectionUncheckedUpdateManyWithoutRespondedByMembershipNestedInput
+  dispatchedTransfers?: Prisma.PatientTransferUncheckedUpdateManyWithoutDispatchedByMembershipNestedInput
+  acceptedTransfers?: Prisma.PatientTransferUncheckedUpdateManyWithoutAcceptedByMembershipNestedInput
 }
 
 export type MembershipUncheckedUpdateManyWithoutPrimaryLocationInput = {
@@ -3119,6 +4244,7 @@ export type MembershipUpdateWithoutTenantInput = {
   createdDepartment?: Prisma.DepartmentUpdateManyWithoutMemberCreatedByNestedInput
   user?: Prisma.UserUpdateOneRequiredWithoutMembershipsNestedInput
   patients?: Prisma.PatientUpdateManyWithoutRegisteredByMembershipNestedInput
+  patientAccount?: Prisma.PatientAccountUpdateManyWithoutRegisteredByMembershipNestedInput
   deactivatedBy?: Prisma.UserUpdateOneWithoutDeactivatedMemberNestedInput
   previousMembership?: Prisma.MembershipUpdateOneWithoutRehiredAsNestedInput
   rehiredAs?: Prisma.MembershipUpdateOneWithoutPreviousMembershipNestedInput
@@ -3130,6 +4256,10 @@ export type MembershipUpdateWithoutTenantInput = {
   invite?: Prisma.MembershipInviteUpdateOneWithoutMembershipNestedInput
   staffProfile?: Prisma.StaffProfileUpdateOneWithoutMembershipNestedInput
   shifts?: Prisma.ShiftUpdateManyWithoutMembershipNestedInput
+  initiatedConnections?: Prisma.TenantConnectionUpdateManyWithoutInitiatedByMembershipNestedInput
+  respondedConnections?: Prisma.TenantConnectionUpdateManyWithoutRespondedByMembershipNestedInput
+  dispatchedTransfers?: Prisma.PatientTransferUpdateManyWithoutDispatchedByMembershipNestedInput
+  acceptedTransfers?: Prisma.PatientTransferUpdateManyWithoutAcceptedByMembershipNestedInput
 }
 
 export type MembershipUncheckedUpdateWithoutTenantInput = {
@@ -3149,6 +4279,7 @@ export type MembershipUncheckedUpdateWithoutTenantInput = {
   createdLocation?: Prisma.LocationUncheckedUpdateManyWithoutMemberCreatedByNestedInput
   createdDepartment?: Prisma.DepartmentUncheckedUpdateManyWithoutMemberCreatedByNestedInput
   patients?: Prisma.PatientUncheckedUpdateManyWithoutRegisteredByMembershipNestedInput
+  patientAccount?: Prisma.PatientAccountUncheckedUpdateManyWithoutRegisteredByMembershipNestedInput
   rehiredAs?: Prisma.MembershipUncheckedUpdateOneWithoutPreviousMembershipNestedInput
   rehireInvite?: Prisma.MembershipInviteUncheckedUpdateManyWithoutPreviousMembershipNestedInput
   roles?: Prisma.MembershipRoleUncheckedUpdateManyWithoutMembershipNestedInput
@@ -3156,6 +4287,10 @@ export type MembershipUncheckedUpdateWithoutTenantInput = {
   invite?: Prisma.MembershipInviteUncheckedUpdateOneWithoutMembershipNestedInput
   staffProfile?: Prisma.StaffProfileUncheckedUpdateOneWithoutMembershipNestedInput
   shifts?: Prisma.ShiftUncheckedUpdateManyWithoutMembershipNestedInput
+  initiatedConnections?: Prisma.TenantConnectionUncheckedUpdateManyWithoutInitiatedByMembershipNestedInput
+  respondedConnections?: Prisma.TenantConnectionUncheckedUpdateManyWithoutRespondedByMembershipNestedInput
+  dispatchedTransfers?: Prisma.PatientTransferUncheckedUpdateManyWithoutDispatchedByMembershipNestedInput
+  acceptedTransfers?: Prisma.PatientTransferUncheckedUpdateManyWithoutAcceptedByMembershipNestedInput
 }
 
 export type MembershipUncheckedUpdateManyWithoutTenantInput = {
@@ -3183,20 +4318,30 @@ export type MembershipCountOutputType = {
   createdLocation: number
   createdDepartment: number
   patients: number
+  patientAccount: number
   rehireInvite: number
   roles: number
   sessions: number
   shifts: number
+  initiatedConnections: number
+  respondedConnections: number
+  dispatchedTransfers: number
+  acceptedTransfers: number
 }
 
 export type MembershipCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   createdLocation?: boolean | MembershipCountOutputTypeCountCreatedLocationArgs
   createdDepartment?: boolean | MembershipCountOutputTypeCountCreatedDepartmentArgs
   patients?: boolean | MembershipCountOutputTypeCountPatientsArgs
+  patientAccount?: boolean | MembershipCountOutputTypeCountPatientAccountArgs
   rehireInvite?: boolean | MembershipCountOutputTypeCountRehireInviteArgs
   roles?: boolean | MembershipCountOutputTypeCountRolesArgs
   sessions?: boolean | MembershipCountOutputTypeCountSessionsArgs
   shifts?: boolean | MembershipCountOutputTypeCountShiftsArgs
+  initiatedConnections?: boolean | MembershipCountOutputTypeCountInitiatedConnectionsArgs
+  respondedConnections?: boolean | MembershipCountOutputTypeCountRespondedConnectionsArgs
+  dispatchedTransfers?: boolean | MembershipCountOutputTypeCountDispatchedTransfersArgs
+  acceptedTransfers?: boolean | MembershipCountOutputTypeCountAcceptedTransfersArgs
 }
 
 /**
@@ -3233,6 +4378,13 @@ export type MembershipCountOutputTypeCountPatientsArgs<ExtArgs extends runtime.T
 /**
  * MembershipCountOutputType without action
  */
+export type MembershipCountOutputTypeCountPatientAccountArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.PatientAccountWhereInput
+}
+
+/**
+ * MembershipCountOutputType without action
+ */
 export type MembershipCountOutputTypeCountRehireInviteArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   where?: Prisma.MembershipInviteWhereInput
 }
@@ -3258,6 +4410,34 @@ export type MembershipCountOutputTypeCountShiftsArgs<ExtArgs extends runtime.Typ
   where?: Prisma.ShiftWhereInput
 }
 
+/**
+ * MembershipCountOutputType without action
+ */
+export type MembershipCountOutputTypeCountInitiatedConnectionsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.TenantConnectionWhereInput
+}
+
+/**
+ * MembershipCountOutputType without action
+ */
+export type MembershipCountOutputTypeCountRespondedConnectionsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.TenantConnectionWhereInput
+}
+
+/**
+ * MembershipCountOutputType without action
+ */
+export type MembershipCountOutputTypeCountDispatchedTransfersArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.PatientTransferWhereInput
+}
+
+/**
+ * MembershipCountOutputType without action
+ */
+export type MembershipCountOutputTypeCountAcceptedTransfersArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.PatientTransferWhereInput
+}
+
 
 export type MembershipSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -3279,6 +4459,7 @@ export type MembershipSelect<ExtArgs extends runtime.Types.Extensions.InternalAr
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   tenant?: boolean | Prisma.TenantDefaultArgs<ExtArgs>
   patients?: boolean | Prisma.Membership$patientsArgs<ExtArgs>
+  patientAccount?: boolean | Prisma.Membership$patientAccountArgs<ExtArgs>
   deactivatedBy?: boolean | Prisma.Membership$deactivatedByArgs<ExtArgs>
   previousMembership?: boolean | Prisma.Membership$previousMembershipArgs<ExtArgs>
   rehiredAs?: boolean | Prisma.Membership$rehiredAsArgs<ExtArgs>
@@ -3290,6 +4471,10 @@ export type MembershipSelect<ExtArgs extends runtime.Types.Extensions.InternalAr
   invite?: boolean | Prisma.Membership$inviteArgs<ExtArgs>
   staffProfile?: boolean | Prisma.Membership$staffProfileArgs<ExtArgs>
   shifts?: boolean | Prisma.Membership$shiftsArgs<ExtArgs>
+  initiatedConnections?: boolean | Prisma.Membership$initiatedConnectionsArgs<ExtArgs>
+  respondedConnections?: boolean | Prisma.Membership$respondedConnectionsArgs<ExtArgs>
+  dispatchedTransfers?: boolean | Prisma.Membership$dispatchedTransfersArgs<ExtArgs>
+  acceptedTransfers?: boolean | Prisma.Membership$acceptedTransfersArgs<ExtArgs>
   _count?: boolean | Prisma.MembershipCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["membership"]>
 
@@ -3319,6 +4504,7 @@ export type MembershipInclude<ExtArgs extends runtime.Types.Extensions.InternalA
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   tenant?: boolean | Prisma.TenantDefaultArgs<ExtArgs>
   patients?: boolean | Prisma.Membership$patientsArgs<ExtArgs>
+  patientAccount?: boolean | Prisma.Membership$patientAccountArgs<ExtArgs>
   deactivatedBy?: boolean | Prisma.Membership$deactivatedByArgs<ExtArgs>
   previousMembership?: boolean | Prisma.Membership$previousMembershipArgs<ExtArgs>
   rehiredAs?: boolean | Prisma.Membership$rehiredAsArgs<ExtArgs>
@@ -3330,6 +4516,10 @@ export type MembershipInclude<ExtArgs extends runtime.Types.Extensions.InternalA
   invite?: boolean | Prisma.Membership$inviteArgs<ExtArgs>
   staffProfile?: boolean | Prisma.Membership$staffProfileArgs<ExtArgs>
   shifts?: boolean | Prisma.Membership$shiftsArgs<ExtArgs>
+  initiatedConnections?: boolean | Prisma.Membership$initiatedConnectionsArgs<ExtArgs>
+  respondedConnections?: boolean | Prisma.Membership$respondedConnectionsArgs<ExtArgs>
+  dispatchedTransfers?: boolean | Prisma.Membership$dispatchedTransfersArgs<ExtArgs>
+  acceptedTransfers?: boolean | Prisma.Membership$acceptedTransfersArgs<ExtArgs>
   _count?: boolean | Prisma.MembershipCountOutputTypeDefaultArgs<ExtArgs>
 }
 
@@ -3341,6 +4531,7 @@ export type $MembershipPayload<ExtArgs extends runtime.Types.Extensions.Internal
     user: Prisma.$UserPayload<ExtArgs>
     tenant: Prisma.$TenantPayload<ExtArgs>
     patients: Prisma.$PatientPayload<ExtArgs>[]
+    patientAccount: Prisma.$PatientAccountPayload<ExtArgs>[]
     deactivatedBy: Prisma.$UserPayload<ExtArgs> | null
     previousMembership: Prisma.$MembershipPayload<ExtArgs> | null
     rehiredAs: Prisma.$MembershipPayload<ExtArgs> | null
@@ -3352,6 +4543,10 @@ export type $MembershipPayload<ExtArgs extends runtime.Types.Extensions.Internal
     invite: Prisma.$MembershipInvitePayload<ExtArgs> | null
     staffProfile: Prisma.$StaffProfilePayload<ExtArgs> | null
     shifts: Prisma.$ShiftPayload<ExtArgs>[]
+    initiatedConnections: Prisma.$TenantConnectionPayload<ExtArgs>[]
+    respondedConnections: Prisma.$TenantConnectionPayload<ExtArgs>[]
+    dispatchedTransfers: Prisma.$PatientTransferPayload<ExtArgs>[]
+    acceptedTransfers: Prisma.$PatientTransferPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -3713,6 +4908,7 @@ export interface Prisma__MembershipClient<T, Null = never, ExtArgs extends runti
   user<T extends Prisma.UserDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.UserDefaultArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   tenant<T extends Prisma.TenantDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.TenantDefaultArgs<ExtArgs>>): Prisma.Prisma__TenantClient<runtime.Types.Result.GetResult<Prisma.$TenantPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   patients<T extends Prisma.Membership$patientsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Membership$patientsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PatientPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  patientAccount<T extends Prisma.Membership$patientAccountArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Membership$patientAccountArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PatientAccountPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   deactivatedBy<T extends Prisma.Membership$deactivatedByArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Membership$deactivatedByArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   previousMembership<T extends Prisma.Membership$previousMembershipArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Membership$previousMembershipArgs<ExtArgs>>): Prisma.Prisma__MembershipClient<runtime.Types.Result.GetResult<Prisma.$MembershipPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   rehiredAs<T extends Prisma.Membership$rehiredAsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Membership$rehiredAsArgs<ExtArgs>>): Prisma.Prisma__MembershipClient<runtime.Types.Result.GetResult<Prisma.$MembershipPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
@@ -3724,6 +4920,10 @@ export interface Prisma__MembershipClient<T, Null = never, ExtArgs extends runti
   invite<T extends Prisma.Membership$inviteArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Membership$inviteArgs<ExtArgs>>): Prisma.Prisma__MembershipInviteClient<runtime.Types.Result.GetResult<Prisma.$MembershipInvitePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   staffProfile<T extends Prisma.Membership$staffProfileArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Membership$staffProfileArgs<ExtArgs>>): Prisma.Prisma__StaffProfileClient<runtime.Types.Result.GetResult<Prisma.$StaffProfilePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   shifts<T extends Prisma.Membership$shiftsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Membership$shiftsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ShiftPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  initiatedConnections<T extends Prisma.Membership$initiatedConnectionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Membership$initiatedConnectionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$TenantConnectionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  respondedConnections<T extends Prisma.Membership$respondedConnectionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Membership$respondedConnectionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$TenantConnectionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  dispatchedTransfers<T extends Prisma.Membership$dispatchedTransfersArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Membership$dispatchedTransfersArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PatientTransferPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  acceptedTransfers<T extends Prisma.Membership$acceptedTransfersArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Membership$acceptedTransfersArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PatientTransferPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -4187,6 +5387,30 @@ export type Membership$patientsArgs<ExtArgs extends runtime.Types.Extensions.Int
 }
 
 /**
+ * Membership.patientAccount
+ */
+export type Membership$patientAccountArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the PatientAccount
+   */
+  select?: Prisma.PatientAccountSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the PatientAccount
+   */
+  omit?: Prisma.PatientAccountOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.PatientAccountInclude<ExtArgs> | null
+  where?: Prisma.PatientAccountWhereInput
+  orderBy?: Prisma.PatientAccountOrderByWithRelationInput | Prisma.PatientAccountOrderByWithRelationInput[]
+  cursor?: Prisma.PatientAccountWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.PatientAccountScalarFieldEnum | Prisma.PatientAccountScalarFieldEnum[]
+}
+
+/**
  * Membership.deactivatedBy
  */
 export type Membership$deactivatedByArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -4413,6 +5637,102 @@ export type Membership$shiftsArgs<ExtArgs extends runtime.Types.Extensions.Inter
   take?: number
   skip?: number
   distinct?: Prisma.ShiftScalarFieldEnum | Prisma.ShiftScalarFieldEnum[]
+}
+
+/**
+ * Membership.initiatedConnections
+ */
+export type Membership$initiatedConnectionsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the TenantConnection
+   */
+  select?: Prisma.TenantConnectionSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the TenantConnection
+   */
+  omit?: Prisma.TenantConnectionOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.TenantConnectionInclude<ExtArgs> | null
+  where?: Prisma.TenantConnectionWhereInput
+  orderBy?: Prisma.TenantConnectionOrderByWithRelationInput | Prisma.TenantConnectionOrderByWithRelationInput[]
+  cursor?: Prisma.TenantConnectionWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.TenantConnectionScalarFieldEnum | Prisma.TenantConnectionScalarFieldEnum[]
+}
+
+/**
+ * Membership.respondedConnections
+ */
+export type Membership$respondedConnectionsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the TenantConnection
+   */
+  select?: Prisma.TenantConnectionSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the TenantConnection
+   */
+  omit?: Prisma.TenantConnectionOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.TenantConnectionInclude<ExtArgs> | null
+  where?: Prisma.TenantConnectionWhereInput
+  orderBy?: Prisma.TenantConnectionOrderByWithRelationInput | Prisma.TenantConnectionOrderByWithRelationInput[]
+  cursor?: Prisma.TenantConnectionWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.TenantConnectionScalarFieldEnum | Prisma.TenantConnectionScalarFieldEnum[]
+}
+
+/**
+ * Membership.dispatchedTransfers
+ */
+export type Membership$dispatchedTransfersArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the PatientTransfer
+   */
+  select?: Prisma.PatientTransferSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the PatientTransfer
+   */
+  omit?: Prisma.PatientTransferOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.PatientTransferInclude<ExtArgs> | null
+  where?: Prisma.PatientTransferWhereInput
+  orderBy?: Prisma.PatientTransferOrderByWithRelationInput | Prisma.PatientTransferOrderByWithRelationInput[]
+  cursor?: Prisma.PatientTransferWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.PatientTransferScalarFieldEnum | Prisma.PatientTransferScalarFieldEnum[]
+}
+
+/**
+ * Membership.acceptedTransfers
+ */
+export type Membership$acceptedTransfersArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the PatientTransfer
+   */
+  select?: Prisma.PatientTransferSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the PatientTransfer
+   */
+  omit?: Prisma.PatientTransferOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.PatientTransferInclude<ExtArgs> | null
+  where?: Prisma.PatientTransferWhereInput
+  orderBy?: Prisma.PatientTransferOrderByWithRelationInput | Prisma.PatientTransferOrderByWithRelationInput[]
+  cursor?: Prisma.PatientTransferWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.PatientTransferScalarFieldEnum | Prisma.PatientTransferScalarFieldEnum[]
 }
 
 /**

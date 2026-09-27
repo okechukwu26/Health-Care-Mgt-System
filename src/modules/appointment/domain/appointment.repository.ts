@@ -24,8 +24,8 @@ export interface AppointmentRepository {
   ): Promise<any>;
   findQueueForLocation(
     tenantId: string,
-    locationId: string,
     date: Date,
+    locationId?: string,
   ): Promise<AppointmentProps[] | []>;
   getPatientAppointments(
     patientId: string,

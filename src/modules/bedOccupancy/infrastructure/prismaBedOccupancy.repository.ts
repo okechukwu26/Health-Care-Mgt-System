@@ -43,6 +43,13 @@ export class PrismaBedOccupancyRepository implements IBedOccupancyRepository {
     return {
       bed: {
         include: {
+          ward: {
+            include: {
+              location: {
+                select: { id: true, name: true },
+              },
+            },
+          },
           room: {
             include: {
               ward: {
@@ -245,9 +252,7 @@ export class PrismaBedOccupancyRepository implements IBedOccupancyRepository {
     if (filters.wardId) {
       where.bed = {
         ...where.bed,
-        room: {
-          wardId: filters.wardId,
-        },
+        wardId: filters.wardId,
       };
     }
     if (filters.roomId) {
@@ -259,11 +264,7 @@ export class PrismaBedOccupancyRepository implements IBedOccupancyRepository {
     if (filters.locationId) {
       where.bed = {
         ...where.bed,
-        room: {
-          ward: {
-            locationId: filters.locationId,
-          },
-        },
+        ward: { locationId: filters.locationId },
       };
     }
     if (filters.startDate || filters.endDate) {
@@ -317,6 +318,13 @@ export class PrismaBedOccupancyRepository implements IBedOccupancyRepository {
     return await prisma.bed.findFirst({
       where: { id: bedId, tenantId, deletedAt: null },
       include: {
+        ward: {
+          include: {
+            location: {
+              select: { id: true, name: true },
+            },
+          },
+        },
         room: {
           include: {
             ward: {
@@ -347,22 +355,17 @@ export class PrismaBedOccupancyRepository implements IBedOccupancyRepository {
       tenantId,
       status: "AVAILABLE",
       deletedAt: null,
-      room: {
-        deletedAt: null,
-        ward: {
-          deletedAt: null,
-        },
-      },
+      ward: { deletedAt: null },
     };
 
     if (query?.roomId) {
       where.roomId = query.roomId;
     }
     if (query?.wardId) {
-      where.room.wardId = query.wardId;
+      where.wardId = query.wardId;
     }
     if (query?.locationId) {
-      where.room.ward.locationId = query.locationId;
+      where.ward.locationId = query.locationId;
     }
     if (query?.bedType) {
       where.bedType = query.bedType;
@@ -377,6 +380,13 @@ export class PrismaBedOccupancyRepository implements IBedOccupancyRepository {
     return await prisma.bed.findMany({
       where,
       include: {
+        ward: {
+          include: {
+            location: {
+              select: { id: true, name: true },
+            },
+          },
+        },
         room: {
           include: {
             ward: {
@@ -389,11 +399,7 @@ export class PrismaBedOccupancyRepository implements IBedOccupancyRepository {
           },
         },
       },
-      orderBy: [
-        { room: { ward: { name: "asc" } } },
-        { room: { code: "asc" } },
-        { code: "asc" },
-      ],
+      orderBy: [{ ward: { name: "asc" } }, { room: { code: "asc" } }, { code: "asc" }],
     });
   }
 
@@ -541,19 +547,14 @@ export class PrismaBedOccupancyRepository implements IBedOccupancyRepository {
     const bedWhere: any = {
       tenantId,
       deletedAt: null,
-      room: {
-        deletedAt: null,
-        ward: {
-          deletedAt: null,
-        },
-      },
+      ward: { deletedAt: null },
     };
 
     if (query?.wardId) {
-      bedWhere.room.wardId = query.wardId;
+      bedWhere.wardId = query.wardId;
     }
     if (query?.locationId) {
-      bedWhere.room.ward.locationId = query.locationId;
+      bedWhere.ward.locationId = query.locationId;
     }
 
     const [beds, wards] = await Promise.all([
@@ -562,7 +563,15 @@ export class PrismaBedOccupancyRepository implements IBedOccupancyRepository {
         select: {
           id: true,
           status: true,
+          wardId: true,
           roomId: true,
+          ward: {
+            select: {
+              id: true,
+              name: true,
+              code: true,
+            },
+          },
           room: {
             select: {
               id: true,
@@ -643,9 +652,9 @@ export class PrismaBedOccupancyRepository implements IBedOccupancyRepository {
       else if (bed.status === "MAINTENANCE") maintenanceBeds++;
       else if (bed.status === "RESERVED") reservedBeds++;
 
-      const wardId = bed.room?.wardId;
-      const wardName = bed.room?.ward?.name ?? "Unknown Ward";
-      const wardCode = bed.room?.ward?.code ?? "UNK";
+      const wardId = bed.wardId;
+      const wardName = bed.ward?.name ?? "Unknown Ward";
+      const wardCode = bed.ward?.code ?? "UNK";
 
       if (wardId) {
         let ws = wardStatsMap.get(wardId);
@@ -665,23 +674,25 @@ export class PrismaBedOccupancyRepository implements IBedOccupancyRepository {
         if (bed.status === "AVAILABLE") ws.availableBeds++;
       }
 
-      const roomId = bed.roomId;
-      const roomCode = bed.room?.code ?? "UNK";
-      let rs = roomStatsMap.get(roomId);
-      if (!rs) {
-        rs = {
-          roomId,
-          roomCode,
-          wardName,
-          totalBeds: 0,
-          occupiedBeds: 0,
-          availableBeds: 0,
-        };
-        roomStatsMap.set(roomId, rs);
+      if (bed.roomId) {
+        const roomId = bed.roomId;
+        const roomCode = bed.room?.code ?? "UNK";
+        let rs = roomStatsMap.get(roomId);
+        if (!rs) {
+          rs = {
+            roomId,
+            roomCode,
+            wardName,
+            totalBeds: 0,
+            occupiedBeds: 0,
+            availableBeds: 0,
+          };
+          roomStatsMap.set(roomId, rs);
+        }
+        rs.totalBeds++;
+        if (bed.status === "OCCUPIED") rs.occupiedBeds++;
+        if (bed.status === "AVAILABLE") rs.availableBeds++;
       }
-      rs.totalBeds++;
-      if (bed.status === "OCCUPIED") rs.occupiedBeds++;
-      if (bed.status === "AVAILABLE") rs.availableBeds++;
     }
 
     const byWard = Array.from(wardStatsMap.values()).map((w) => ({

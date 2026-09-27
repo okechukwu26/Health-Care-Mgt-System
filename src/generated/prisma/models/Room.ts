@@ -440,9 +440,9 @@ export type RoomMinOrderByAggregateInput = {
   deletedAt?: Prisma.SortOrder
 }
 
-export type RoomScalarRelationFilter = {
-  is?: Prisma.RoomWhereInput
-  isNot?: Prisma.RoomWhereInput
+export type RoomNullableScalarRelationFilter = {
+  is?: Prisma.RoomWhereInput | null
+  isNot?: Prisma.RoomWhereInput | null
 }
 
 export type RoomListRelationFilter = {
@@ -461,10 +461,12 @@ export type RoomCreateNestedOneWithoutBedsInput = {
   connect?: Prisma.RoomWhereUniqueInput
 }
 
-export type RoomUpdateOneRequiredWithoutBedsNestedInput = {
+export type RoomUpdateOneWithoutBedsNestedInput = {
   create?: Prisma.XOR<Prisma.RoomCreateWithoutBedsInput, Prisma.RoomUncheckedCreateWithoutBedsInput>
   connectOrCreate?: Prisma.RoomCreateOrConnectWithoutBedsInput
   upsert?: Prisma.RoomUpsertWithoutBedsInput
+  disconnect?: Prisma.RoomWhereInput | boolean
+  delete?: Prisma.RoomWhereInput | boolean
   connect?: Prisma.RoomWhereUniqueInput
   update?: Prisma.XOR<Prisma.XOR<Prisma.RoomUpdateToOneWithWhereWithoutBedsInput, Prisma.RoomUpdateWithoutBedsInput>, Prisma.RoomUncheckedUpdateWithoutBedsInput>
 }

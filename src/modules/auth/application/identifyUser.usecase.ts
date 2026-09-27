@@ -42,6 +42,7 @@ export class IdentifyUserUseCase {
 
   async execute(input: IdentifyUserInput): Promise<IdentifyUserResult> {
     const user = await this.users.findByEmail(input.email);
+    console.log(user);
     // Don't reveal whether the email exists — return the same error for
     // "wrong email" and "wrong password" to avoid account enumeration.
     if (!user) throw new BadRequestError("invalid credentials");
@@ -52,6 +53,7 @@ export class IdentifyUserUseCase {
     }
 
     const valid = await this.hasher.compare(input.password, user.passwordHash!);
+    console.log(valid);
     if (!valid) throw new BadRequestError("invalid credentials");
 
     const tenants = await this.memberships.findAllByUser(user.id);

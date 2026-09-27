@@ -4,6 +4,7 @@ import { PasswordHasher } from "../../auth/domain/passwordHasher";
 import { PatientTokenService } from "../domain/patientTokenService";
 import { PatientSessionRepository } from "../domain/patientSession.repository";
 import { hashToken } from "../../../shared/kernel/hashToken";
+import { db } from "../../../shared/kernel/prisma";
 import {
   PatientAccount,
   PatientAccountProps,
@@ -19,6 +20,19 @@ export interface AuthenticatePatientAccountResult {
   accessToken: string;
   refreshToken: string;
   account: Omit<PatientAccountProps, "passwordHash">;
+  patient: {
+    id: string;
+    medicalRecordNo: string;
+    firstName: string;
+    lastName: string;
+    email: string | null;
+    phone: string | null;
+    tenantId: string;
+    bloodGroup: string | null;
+    genotype: string | null;
+    status: string;
+  };
+  tenant: { id: string; name: string; defaultCurrency: string };
 }
 
 const SESSION_TTL_DAYS = 30;
@@ -80,10 +94,25 @@ export class AuthenticatePatientAccountUsecase {
       maxConcurrent: MAX_CONCURRENT_SESSIONS,
     });
 
+    const patient = await db().patient.findFirst({
+      where: { id: savedAccount.patientId, tenantId: savedAccount.tenantId, deletedAt: null },
+      select: {
+        id: true, medicalRecordNo: true, firstName: true, lastName: true,
+        email: true, phone: true, tenantId: true, bloodGroup: true, genotype: true, status: true,
+      },
+    });
+    const tenant = await db().tenant.findUnique({
+      where: { id: savedAccount.tenantId },
+      select: { id: true, name: true, defaultCurrency: true },
+    });
+    if (!patient || !tenant) throw new InvalidCredentialsError();
+
     return {
       accessToken,
       refreshToken,
       account: this.toPublicProps(savedAccount),
+      patient,
+      tenant,
     };
   }
 

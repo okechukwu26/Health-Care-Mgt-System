@@ -15,7 +15,7 @@ model Tenant {
   phone     String?
   website   String?
   status    TenantStatus @default(PENDING)
-patientAccount PatientAccount[]
+  patientAccount PatientAccount[]
   defaultCurrency       Currency             @default(USD)
   defaultTimezone       String               @default("UTC")
   defaultLocale         String               @default("en")
@@ -33,6 +33,7 @@ patientAccount PatientAccount[]
   staffProfiles    StaffProfile[]
   staffAssignments StaffAssignment[]
   calendars        Calendar[]
+  calendarEvents   CalendarEvent[]
   shifts           Shift[]
   wards            Ward[]
   rooms            Room[]
@@ -70,6 +71,10 @@ patientAccount PatientAccount[]
   notifications Notification[]
   files         FileAttachment[]
   mrnSequences  MrnSequence[]
+  sentConnectionRequests     TenantConnection[] @relation("TenantConnectionRequester")
+  receivedConnectionRequests TenantConnection[] @relation("TenantConnectionReceiver")
+  transfersSent              PatientTransfer[]  @relation("PatientTransfersSent")
+  transfersReceived          PatientTransfer[]  @relation("PatientTransfersReceived")
   createdAt     DateTime         @default(now())
   updatedAt     DateTime         @updatedAt
   deletedAt     DateTime?

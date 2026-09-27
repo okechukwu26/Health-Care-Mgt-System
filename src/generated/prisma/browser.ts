@@ -80,6 +80,11 @@ export type Admission = Prisma.AdmissionModel
  */
 export type Appointment = Prisma.AppointmentModel
 /**
+ * Model AppointmentChangeRequest
+ * 
+ */
+export type AppointmentChangeRequest = Prisma.AppointmentChangeRequestModel
+/**
  * Model Diagnoses
  * 
  */
@@ -191,10 +196,15 @@ export type Room = Prisma.RoomModel
 export type Bed = Prisma.BedModel
 /**
  * Model Calendar
- * Facility-wide rota calendar (one per tenant) or a staff member's personal
- * duty calendar (one per user per tenant). Staff calendars are attached to User.
+ * Facility-wide rota calendar (one per tenant), staff personal duty calendar,
+ * or patient personal appointment calendar.
  */
 export type Calendar = Prisma.CalendarModel
+/**
+ * Model CalendarEvent
+ * 
+ */
+export type CalendarEvent = Prisma.CalendarEventModel
 /**
  * Model Shift
  * A duty assignment for a staff member. Appears on the tenant rota calendar
@@ -249,6 +259,16 @@ export type PatientAccount = Prisma.PatientAccountModel
  * 
  */
 export type PatientSession = Prisma.PatientSessionModel
+/**
+ * Model TenantConnection
+ * 
+ */
+export type TenantConnection = Prisma.TenantConnectionModel
+/**
+ * Model PatientTransfer
+ * 
+ */
+export type PatientTransfer = Prisma.PatientTransferModel
 /**
  * Model DispenseRecord
  * One dispensing event against a Prescription — a pharmacist handing over

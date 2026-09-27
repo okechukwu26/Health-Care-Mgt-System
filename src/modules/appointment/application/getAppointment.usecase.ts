@@ -3,7 +3,7 @@ import { AppointmentRepository } from "../domain/appointment.repository";
 import { AppointmentNotFoundError } from "../domain/appointment.errors";
 
 export class GetAppointmentUsecase {
-  constructor(private appointmentRepo: AppointmentRepository) {}
+  constructor(private appointmentRepo: AppointmentRepository) { }
 
   async getById(id: string, tenantId: string) {
     const appointment = await this.appointmentRepo.findById(id, tenantId);
@@ -19,12 +19,13 @@ export class GetAppointmentUsecase {
     tenantId: string;
     page: number;
     limit: number;
-    locationId?: string;
-    departmentId?: string;
-    clinicianId?: string;
-    status?: string;
-    fromDate?: Date;
-    toDate?: Date;
+    search?: string | undefined;
+    locationId?: string | undefined;
+    departmentId?: string | undefined;
+    clinicianId?: string | undefined;
+    status?: string | undefined;
+    fromDate?: Date | undefined;
+    toDate?: Date | undefined;
   }) {
     let where: Prisma.AppointmentWhereInput = { tenantId: input.tenantId };
 
@@ -37,6 +38,28 @@ export class GetAppointmentUsecase {
         ...(input.fromDate && { gte: input.fromDate }),
         ...(input.toDate && { lte: input.toDate }),
       };
+    }
+    if (input.search) {
+      where.OR = [
+        {
+          patient: {
+            firstName: { contains: input.search, },
+          },
+        },
+        {
+          patient: {
+            lastName: { contains: input.search },
+          },
+        },
+        {
+          patient: {
+            medicalRecordNo: { contains: input.search, },
+          },
+        },
+        {
+          reason: { contains: input.search, },
+        },
+      ];
     }
     const include: Prisma.AppointmentInclude = {
       location: true,

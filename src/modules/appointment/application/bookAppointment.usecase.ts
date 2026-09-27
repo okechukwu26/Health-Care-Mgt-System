@@ -43,6 +43,7 @@ export class BookAppointmentUsecase {
     if (!patient) {
       throw new PatientNotFoundError();
     }
+    patient.assertNotTransferredOut();
     if (locationId) {
       const location = await this.locationRepo.findLocationById(
         locationId,

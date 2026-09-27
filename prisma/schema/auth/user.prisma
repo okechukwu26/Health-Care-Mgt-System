@@ -34,7 +34,7 @@ model User {
   sessions Session[]
   profileUrl   String?
   memberships Membership[]
-
+  hasChangePassword    Boolean @default(false)
   invitesSent     MembershipInvite[] @relation("InvitesSent")
   invitesAccepted MembershipInvite[] @relation("InvitesAccepted")
   inviteRevoked MembershipInvite[] @relation("InvitesRevoked")
@@ -55,6 +55,7 @@ model User {
   createdPayments       Payment[]       @relation("PaymentCreatedBy")
 
   staffCalendars        Calendar[]      @relation("UserStaffCalendar")
+  calendarEvents        CalendarEvent[] @relation("UserCalendarEvents")
   assignedShifts        Shift[]         @relation("ShiftAssignedTo")
   assignedShiftsCreated Shift[]         @relation("ShiftAssignedBy")
   swappedFromShifts     Shift[]         @relation("ShiftSwappedFrom")

@@ -189,6 +189,7 @@ export class PrismaPatientRepository implements PatientRepository {
       createdAt: row.createdAt,
       updatedAt: row.updatedAt,
       deletedAt: row.deletedAt,
+      patientAccount: row.patientAccount,
     };
     return Patient.reconstitute(props);
   }

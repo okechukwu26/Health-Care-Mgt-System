@@ -60,7 +60,8 @@ model Location {
   membershipRoles       MembershipRole[]       @relation("MembershipRoleLocation")
   membershipInviteRoles MembershipInviteRole[] @relation("MembershipInviteRoleLocation")
   sessions              Session[]              @relation("SessionLocation")
-
+  patientTransfersFrom PatientTransfer[] @relation("PatientTransferSourceLocation")
+  patientTransfersTo   PatientTransfer[] @relation("PatientTransferDestinationLocation")
   departments      Department[]
   staffProfiles    StaffProfile[]
   staffAssignments StaffAssignment[]
@@ -71,6 +72,7 @@ model Location {
   primaryInvites     MembershipInvite[] @relation("InvitePrimaryLocation")
 
   appointments    Appointment[]
+  calendarEvents  CalendarEvent[]
   encounters      Encounter[]
   shifts          Shift[]
   labOrders       LabOrder[]

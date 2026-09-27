@@ -16,6 +16,7 @@ model Department {
   staffProfiles    StaffProfile[]
   staffAssignments StaffAssignment[]
   appointments     Appointment[]
+  calendarEvents   CalendarEvent[]
   encounters       Encounter[]
   shifts           Shift[]
   departmentImages DepartmentImage[]

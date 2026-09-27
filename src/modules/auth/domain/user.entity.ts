@@ -1,3 +1,4 @@
+import { changePassword } from "./../../patientAccount/validation";
 import { LocationProps } from "../../location/domain/location.entity";
 import {
   InvalidUserDataError,
@@ -22,6 +23,7 @@ export interface UserProps {
   hasPassword?: boolean;
   primaryLocationId?: string;
   primaryLocation?: LocationProps | null;
+  hasChangePassword: boolean;
 }
 
 export class User {
@@ -53,6 +55,7 @@ export class User {
         passwordHash: input.passwordHash,
         hasPassword: input.hasPassword,
       }),
+      hasChangePassword: false,
       ...(input.locationId && {
         primaryLocationId: input.locationId,
       }),
@@ -75,7 +78,9 @@ export class User {
       throw new UserSuspendedError();
     }
   }
-
+  changePassword(): void {
+    this.props.hasChangePassword = true;
+  }
   recordLogin(now: Date): void {
     this.props.lastLoginAt = now;
     this.props.updatedAt = now;
@@ -106,6 +111,9 @@ export class User {
   }
   get lastName(): string {
     return this.props.lastName;
+  }
+  get hasChangePassword(): boolean {
+    return this.props.hasChangePassword;
   }
   get primaryLocation(): LocationProps | undefined | null {
     return this.props.primaryLocation;

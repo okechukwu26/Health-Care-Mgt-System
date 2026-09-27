@@ -11,8 +11,8 @@ export class GetQueueUsecase {
   }) {
     const all = await this.appointmentRepo.findQueueForLocation(
       input.tenantId,
-      input.locationId,
       input.date ?? new Date(),
+      input.locationId,
     );
 
     // Department is a display filter on top of the location-wide queue,

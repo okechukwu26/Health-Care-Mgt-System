@@ -12,6 +12,9 @@ import { CreatePatientAccountUsecase } from "./application/createPatientAccount.
 import { UpdatePatientAccountStatusUsecase } from "./application/updatePatientAccountStatus.usecase";
 import { GetPatientAccountUseCase } from "./application/getPatientAccount.usecase";
 import { patientAccountRepo, patientRepo, hasher } from "../repo";
+import { InvitePatientUsecase } from "./application/invitePatient.usecase";
+import { ResendPatientInviteUsecase } from "./application/resendPatientInvite.usecase";
+import { PatientAccountStatus } from "../../generated/prisma/enums";
 
 const router = Router();
 
@@ -27,6 +30,17 @@ const getPatientAccountUsecase = new GetPatientAccountUseCase(
   patientAccountRepo,
 );
 
+const invitePatientAccountUsecase = new InvitePatientUsecase(
+  hasher,
+  patientRepo,
+  patientAccountRepo,
+);
+
+const resendPatientInviteUsecase = new ResendPatientInviteUsecase(
+  hasher,
+  patientRepo,
+  patientAccountRepo,
+);
 /**
  * @openapi
  * /api/v1/patient-accounts:
@@ -106,6 +120,31 @@ router.post(
  *       "401":
  *         description: Unauthorized
  */
+router.get("/", async (req: Request, res: Response, next: NextFunction) => {
+  try {
+    const { page, limit, search, status } = req.query as unknown as {
+      page: number;
+      limit: number;
+      search: string;
+      status: PatientAccountStatus;
+    };
+    const { tenantId } = req.auth as AuthContext;
+    const data = await getPatientAccountUsecase.getPaginatedPatientAccount({
+      page: Number(page),
+      limit: Number(limit),
+      search,
+      status,
+      tenantId,
+    });
+    successHandler(res, {
+      data,
+      message: "okay",
+      statusCode: 200,
+    });
+  } catch (error) {
+    next(error);
+  }
+});
 router.get(
   "/patient/:patientId",
 
@@ -114,6 +153,26 @@ router.get(
       const { tenantId } = req.auth as AuthContext;
       const data = await getPatientAccountUsecase.getByPatientId(
         req.params.patientId as string,
+        tenantId,
+      );
+      successHandler(res, {
+        data,
+        message: "patient account returned",
+        statusCode: 200,
+      });
+    } catch (error) {
+      next(error);
+    }
+  },
+);
+
+router.get(
+  "/:id",
+  async (req: Request, res: Response, next: NextFunction) => {
+    try {
+      const { tenantId } = req.auth as AuthContext;
+      const data = await getPatientAccountUsecase.getById(
+        req.params.id as string,
         tenantId,
       );
       successHandler(res, {
@@ -147,12 +206,13 @@ router.get(
  *         application/json:
  *           schema:
  *             type: object
- *             required:
- *               - action
  *             properties:
  *               action:
  *                 type: string
  *                 enum: [suspend, reactivate, unlock, disable]
+ *               status:
+ *                 type: string
+ *                 enum: [ACTIVE, PENDING, SUSPENDED, LOCKED, DISABLED]
  *     responses:
  *       "200":
  *         description: Account status updated
@@ -163,7 +223,6 @@ router.get(
  */
 router.patch(
   "/:accountId/status",
-  validatePermission(PermissionCode.PatientTransferManage),
   validate({ body: updateAccountStatusSchema }),
   async (req: Request, res: Response, next: NextFunction) => {
     try {
@@ -172,10 +231,75 @@ router.patch(
         accountId: req.params.accountId as string,
         tenantId,
         action: req.body.action,
+        status: req.body.status,
       });
       successHandler(res, {
         data: data.toProps(),
         message: "patient account status updated",
+        statusCode: 200,
+      });
+    } catch (error) {
+      next(error);
+    }
+  },
+);
+
+router.delete(
+  "/:accountId",
+  async (req: Request, res: Response, next: NextFunction) => {
+    try {
+      const { tenantId } = req.auth as AuthContext;
+      await updateStatusUsecase.execute({
+        accountId: req.params.accountId as string,
+        tenantId,
+        action: "disable",
+      });
+      successHandler(res, {
+        data: { success: true },
+        message: "patient portal account disabled",
+        statusCode: 200,
+      });
+    } catch (error) {
+      next(error);
+    }
+  },
+);
+
+router.post(
+  "/invite",
+  async (req: Request, res: Response, next: NextFunction) => {
+    try {
+      const { tenantId, tenantName, membershipId } = req.auth as AuthContext;
+      const data = await invitePatientAccountUsecase.execute({
+        ...req.body,
+        tenantId,
+        tenantName,
+        membershipId,
+      });
+      successHandler(res, {
+        data,
+        message: "patient invite sent successfully",
+        statusCode: 201,
+      });
+    } catch (error) {
+      next(error);
+    }
+  },
+);
+
+router.post(
+  "/:accountId/resend-invite",
+  async (req: Request, res: Response, next: NextFunction) => {
+    try {
+      const { tenantId, tenantName } = req.auth as AuthContext;
+      const data = await resendPatientInviteUsecase.execute({
+        accountId: req.params.accountId as string,
+        tenantId,
+        tenantName,
+      });
+      successHandler(res, {
+        data,
+        message: "patient invitation resent successfully",
         statusCode: 200,
       });
     } catch (error) {

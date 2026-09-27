@@ -14,8 +14,8 @@ import type * as Prisma from "../internal/prismaNamespace"
 
 /**
  * Model Calendar
- * Facility-wide rota calendar (one per tenant) or a staff member's personal
- * duty calendar (one per user per tenant). Staff calendars are attached to User.
+ * Facility-wide rota calendar (one per tenant), staff personal duty calendar,
+ * or patient personal appointment calendar.
  */
 export type CalendarModel = runtime.Types.Result.DefaultSelection<Prisma.$CalendarPayload>
 
@@ -29,6 +29,7 @@ export type CalendarMinAggregateOutputType = {
   id: string | null
   tenantId: string | null
   userId: string | null
+  patientId: string | null
   scopeKey: string | null
   type: $Enums.CalendarType | null
   name: string | null
@@ -42,6 +43,7 @@ export type CalendarMaxAggregateOutputType = {
   id: string | null
   tenantId: string | null
   userId: string | null
+  patientId: string | null
   scopeKey: string | null
   type: $Enums.CalendarType | null
   name: string | null
@@ -55,6 +57,7 @@ export type CalendarCountAggregateOutputType = {
   id: number
   tenantId: number
   userId: number
+  patientId: number
   scopeKey: number
   type: number
   name: number
@@ -70,6 +73,7 @@ export type CalendarMinAggregateInputType = {
   id?: true
   tenantId?: true
   userId?: true
+  patientId?: true
   scopeKey?: true
   type?: true
   name?: true
@@ -83,6 +87,7 @@ export type CalendarMaxAggregateInputType = {
   id?: true
   tenantId?: true
   userId?: true
+  patientId?: true
   scopeKey?: true
   type?: true
   name?: true
@@ -96,6 +101,7 @@ export type CalendarCountAggregateInputType = {
   id?: true
   tenantId?: true
   userId?: true
+  patientId?: true
   scopeKey?: true
   type?: true
   name?: true
@@ -182,6 +188,7 @@ export type CalendarGroupByOutputType = {
   id: string
   tenantId: string
   userId: string | null
+  patientId: string | null
   scopeKey: string
   type: $Enums.CalendarType
   name: string
@@ -216,6 +223,7 @@ export type CalendarWhereInput = {
   id?: Prisma.StringFilter<"Calendar"> | string
   tenantId?: Prisma.StringFilter<"Calendar"> | string
   userId?: Prisma.StringNullableFilter<"Calendar"> | string | null
+  patientId?: Prisma.StringNullableFilter<"Calendar"> | string | null
   scopeKey?: Prisma.StringFilter<"Calendar"> | string
   type?: Prisma.EnumCalendarTypeFilter<"Calendar"> | $Enums.CalendarType
   name?: Prisma.StringFilter<"Calendar"> | string
@@ -225,14 +233,17 @@ export type CalendarWhereInput = {
   deletedAt?: Prisma.DateTimeNullableFilter<"Calendar"> | Date | string | null
   tenant?: Prisma.XOR<Prisma.TenantScalarRelationFilter, Prisma.TenantWhereInput>
   user?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
+  patient?: Prisma.XOR<Prisma.PatientNullableScalarRelationFilter, Prisma.PatientWhereInput> | null
   tenantShifts?: Prisma.ShiftListRelationFilter
   staffShifts?: Prisma.ShiftListRelationFilter
+  events?: Prisma.CalendarEventListRelationFilter
 }
 
 export type CalendarOrderByWithRelationInput = {
   id?: Prisma.SortOrder
   tenantId?: Prisma.SortOrder
   userId?: Prisma.SortOrderInput | Prisma.SortOrder
+  patientId?: Prisma.SortOrderInput | Prisma.SortOrder
   scopeKey?: Prisma.SortOrder
   type?: Prisma.SortOrder
   name?: Prisma.SortOrder
@@ -242,8 +253,10 @@ export type CalendarOrderByWithRelationInput = {
   deletedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   tenant?: Prisma.TenantOrderByWithRelationInput
   user?: Prisma.UserOrderByWithRelationInput
+  patient?: Prisma.PatientOrderByWithRelationInput
   tenantShifts?: Prisma.ShiftOrderByRelationAggregateInput
   staffShifts?: Prisma.ShiftOrderByRelationAggregateInput
+  events?: Prisma.CalendarEventOrderByRelationAggregateInput
   _relevance?: Prisma.CalendarOrderByRelevanceInput
 }
 
@@ -255,6 +268,7 @@ export type CalendarWhereUniqueInput = Prisma.AtLeast<{
   NOT?: Prisma.CalendarWhereInput | Prisma.CalendarWhereInput[]
   tenantId?: Prisma.StringFilter<"Calendar"> | string
   userId?: Prisma.StringNullableFilter<"Calendar"> | string | null
+  patientId?: Prisma.StringNullableFilter<"Calendar"> | string | null
   type?: Prisma.EnumCalendarTypeFilter<"Calendar"> | $Enums.CalendarType
   name?: Prisma.StringFilter<"Calendar"> | string
   timezone?: Prisma.StringFilter<"Calendar"> | string
@@ -263,14 +277,17 @@ export type CalendarWhereUniqueInput = Prisma.AtLeast<{
   deletedAt?: Prisma.DateTimeNullableFilter<"Calendar"> | Date | string | null
   tenant?: Prisma.XOR<Prisma.TenantScalarRelationFilter, Prisma.TenantWhereInput>
   user?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
+  patient?: Prisma.XOR<Prisma.PatientNullableScalarRelationFilter, Prisma.PatientWhereInput> | null
   tenantShifts?: Prisma.ShiftListRelationFilter
   staffShifts?: Prisma.ShiftListRelationFilter
+  events?: Prisma.CalendarEventListRelationFilter
 }, "id" | "scopeKey">
 
 export type CalendarOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
   tenantId?: Prisma.SortOrder
   userId?: Prisma.SortOrderInput | Prisma.SortOrder
+  patientId?: Prisma.SortOrderInput | Prisma.SortOrder
   scopeKey?: Prisma.SortOrder
   type?: Prisma.SortOrder
   name?: Prisma.SortOrder
@@ -290,6 +307,7 @@ export type CalendarScalarWhereWithAggregatesInput = {
   id?: Prisma.StringWithAggregatesFilter<"Calendar"> | string
   tenantId?: Prisma.StringWithAggregatesFilter<"Calendar"> | string
   userId?: Prisma.StringNullableWithAggregatesFilter<"Calendar"> | string | null
+  patientId?: Prisma.StringNullableWithAggregatesFilter<"Calendar"> | string | null
   scopeKey?: Prisma.StringWithAggregatesFilter<"Calendar"> | string
   type?: Prisma.EnumCalendarTypeWithAggregatesFilter<"Calendar"> | $Enums.CalendarType
   name?: Prisma.StringWithAggregatesFilter<"Calendar"> | string
@@ -310,14 +328,17 @@ export type CalendarCreateInput = {
   deletedAt?: Date | string | null
   tenant: Prisma.TenantCreateNestedOneWithoutCalendarsInput
   user?: Prisma.UserCreateNestedOneWithoutStaffCalendarsInput
+  patient?: Prisma.PatientCreateNestedOneWithoutCalendarsInput
   tenantShifts?: Prisma.ShiftCreateNestedManyWithoutTenantCalendarInput
   staffShifts?: Prisma.ShiftCreateNestedManyWithoutStaffCalendarInput
+  events?: Prisma.CalendarEventCreateNestedManyWithoutCalendarInput
 }
 
 export type CalendarUncheckedCreateInput = {
   id?: string
   tenantId: string
   userId?: string | null
+  patientId?: string | null
   scopeKey: string
   type: $Enums.CalendarType
   name: string
@@ -327,6 +348,7 @@ export type CalendarUncheckedCreateInput = {
   deletedAt?: Date | string | null
   tenantShifts?: Prisma.ShiftUncheckedCreateNestedManyWithoutTenantCalendarInput
   staffShifts?: Prisma.ShiftUncheckedCreateNestedManyWithoutStaffCalendarInput
+  events?: Prisma.CalendarEventUncheckedCreateNestedManyWithoutCalendarInput
 }
 
 export type CalendarUpdateInput = {
@@ -340,14 +362,17 @@ export type CalendarUpdateInput = {
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   tenant?: Prisma.TenantUpdateOneRequiredWithoutCalendarsNestedInput
   user?: Prisma.UserUpdateOneWithoutStaffCalendarsNestedInput
+  patient?: Prisma.PatientUpdateOneWithoutCalendarsNestedInput
   tenantShifts?: Prisma.ShiftUpdateManyWithoutTenantCalendarNestedInput
   staffShifts?: Prisma.ShiftUpdateManyWithoutStaffCalendarNestedInput
+  events?: Prisma.CalendarEventUpdateManyWithoutCalendarNestedInput
 }
 
 export type CalendarUncheckedUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   tenantId?: Prisma.StringFieldUpdateOperationsInput | string
   userId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  patientId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   scopeKey?: Prisma.StringFieldUpdateOperationsInput | string
   type?: Prisma.EnumCalendarTypeFieldUpdateOperationsInput | $Enums.CalendarType
   name?: Prisma.StringFieldUpdateOperationsInput | string
@@ -357,12 +382,14 @@ export type CalendarUncheckedUpdateInput = {
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   tenantShifts?: Prisma.ShiftUncheckedUpdateManyWithoutTenantCalendarNestedInput
   staffShifts?: Prisma.ShiftUncheckedUpdateManyWithoutStaffCalendarNestedInput
+  events?: Prisma.CalendarEventUncheckedUpdateManyWithoutCalendarNestedInput
 }
 
 export type CalendarCreateManyInput = {
   id?: string
   tenantId: string
   userId?: string | null
+  patientId?: string | null
   scopeKey: string
   type: $Enums.CalendarType
   name: string
@@ -387,6 +414,7 @@ export type CalendarUncheckedUpdateManyInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   tenantId?: Prisma.StringFieldUpdateOperationsInput | string
   userId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  patientId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   scopeKey?: Prisma.StringFieldUpdateOperationsInput | string
   type?: Prisma.EnumCalendarTypeFieldUpdateOperationsInput | $Enums.CalendarType
   name?: Prisma.StringFieldUpdateOperationsInput | string
@@ -416,6 +444,7 @@ export type CalendarCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
   tenantId?: Prisma.SortOrder
   userId?: Prisma.SortOrder
+  patientId?: Prisma.SortOrder
   scopeKey?: Prisma.SortOrder
   type?: Prisma.SortOrder
   name?: Prisma.SortOrder
@@ -429,6 +458,7 @@ export type CalendarMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder
   tenantId?: Prisma.SortOrder
   userId?: Prisma.SortOrder
+  patientId?: Prisma.SortOrder
   scopeKey?: Prisma.SortOrder
   type?: Prisma.SortOrder
   name?: Prisma.SortOrder
@@ -442,6 +472,7 @@ export type CalendarMinOrderByAggregateInput = {
   id?: Prisma.SortOrder
   tenantId?: Prisma.SortOrder
   userId?: Prisma.SortOrder
+  patientId?: Prisma.SortOrder
   scopeKey?: Prisma.SortOrder
   type?: Prisma.SortOrder
   name?: Prisma.SortOrder
@@ -502,6 +533,20 @@ export type EnumCalendarTypeFieldUpdateOperationsInput = {
   set?: $Enums.CalendarType
 }
 
+export type CalendarCreateNestedOneWithoutEventsInput = {
+  create?: Prisma.XOR<Prisma.CalendarCreateWithoutEventsInput, Prisma.CalendarUncheckedCreateWithoutEventsInput>
+  connectOrCreate?: Prisma.CalendarCreateOrConnectWithoutEventsInput
+  connect?: Prisma.CalendarWhereUniqueInput
+}
+
+export type CalendarUpdateOneRequiredWithoutEventsNestedInput = {
+  create?: Prisma.XOR<Prisma.CalendarCreateWithoutEventsInput, Prisma.CalendarUncheckedCreateWithoutEventsInput>
+  connectOrCreate?: Prisma.CalendarCreateOrConnectWithoutEventsInput
+  upsert?: Prisma.CalendarUpsertWithoutEventsInput
+  connect?: Prisma.CalendarWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.CalendarUpdateToOneWithWhereWithoutEventsInput, Prisma.CalendarUpdateWithoutEventsInput>, Prisma.CalendarUncheckedUpdateWithoutEventsInput>
+}
+
 export type CalendarCreateNestedOneWithoutTenantShiftsInput = {
   create?: Prisma.XOR<Prisma.CalendarCreateWithoutTenantShiftsInput, Prisma.CalendarUncheckedCreateWithoutTenantShiftsInput>
   connectOrCreate?: Prisma.CalendarCreateOrConnectWithoutTenantShiftsInput
@@ -528,6 +573,48 @@ export type CalendarUpdateOneRequiredWithoutStaffShiftsNestedInput = {
   upsert?: Prisma.CalendarUpsertWithoutStaffShiftsInput
   connect?: Prisma.CalendarWhereUniqueInput
   update?: Prisma.XOR<Prisma.XOR<Prisma.CalendarUpdateToOneWithWhereWithoutStaffShiftsInput, Prisma.CalendarUpdateWithoutStaffShiftsInput>, Prisma.CalendarUncheckedUpdateWithoutStaffShiftsInput>
+}
+
+export type CalendarCreateNestedManyWithoutPatientInput = {
+  create?: Prisma.XOR<Prisma.CalendarCreateWithoutPatientInput, Prisma.CalendarUncheckedCreateWithoutPatientInput> | Prisma.CalendarCreateWithoutPatientInput[] | Prisma.CalendarUncheckedCreateWithoutPatientInput[]
+  connectOrCreate?: Prisma.CalendarCreateOrConnectWithoutPatientInput | Prisma.CalendarCreateOrConnectWithoutPatientInput[]
+  createMany?: Prisma.CalendarCreateManyPatientInputEnvelope
+  connect?: Prisma.CalendarWhereUniqueInput | Prisma.CalendarWhereUniqueInput[]
+}
+
+export type CalendarUncheckedCreateNestedManyWithoutPatientInput = {
+  create?: Prisma.XOR<Prisma.CalendarCreateWithoutPatientInput, Prisma.CalendarUncheckedCreateWithoutPatientInput> | Prisma.CalendarCreateWithoutPatientInput[] | Prisma.CalendarUncheckedCreateWithoutPatientInput[]
+  connectOrCreate?: Prisma.CalendarCreateOrConnectWithoutPatientInput | Prisma.CalendarCreateOrConnectWithoutPatientInput[]
+  createMany?: Prisma.CalendarCreateManyPatientInputEnvelope
+  connect?: Prisma.CalendarWhereUniqueInput | Prisma.CalendarWhereUniqueInput[]
+}
+
+export type CalendarUpdateManyWithoutPatientNestedInput = {
+  create?: Prisma.XOR<Prisma.CalendarCreateWithoutPatientInput, Prisma.CalendarUncheckedCreateWithoutPatientInput> | Prisma.CalendarCreateWithoutPatientInput[] | Prisma.CalendarUncheckedCreateWithoutPatientInput[]
+  connectOrCreate?: Prisma.CalendarCreateOrConnectWithoutPatientInput | Prisma.CalendarCreateOrConnectWithoutPatientInput[]
+  upsert?: Prisma.CalendarUpsertWithWhereUniqueWithoutPatientInput | Prisma.CalendarUpsertWithWhereUniqueWithoutPatientInput[]
+  createMany?: Prisma.CalendarCreateManyPatientInputEnvelope
+  set?: Prisma.CalendarWhereUniqueInput | Prisma.CalendarWhereUniqueInput[]
+  disconnect?: Prisma.CalendarWhereUniqueInput | Prisma.CalendarWhereUniqueInput[]
+  delete?: Prisma.CalendarWhereUniqueInput | Prisma.CalendarWhereUniqueInput[]
+  connect?: Prisma.CalendarWhereUniqueInput | Prisma.CalendarWhereUniqueInput[]
+  update?: Prisma.CalendarUpdateWithWhereUniqueWithoutPatientInput | Prisma.CalendarUpdateWithWhereUniqueWithoutPatientInput[]
+  updateMany?: Prisma.CalendarUpdateManyWithWhereWithoutPatientInput | Prisma.CalendarUpdateManyWithWhereWithoutPatientInput[]
+  deleteMany?: Prisma.CalendarScalarWhereInput | Prisma.CalendarScalarWhereInput[]
+}
+
+export type CalendarUncheckedUpdateManyWithoutPatientNestedInput = {
+  create?: Prisma.XOR<Prisma.CalendarCreateWithoutPatientInput, Prisma.CalendarUncheckedCreateWithoutPatientInput> | Prisma.CalendarCreateWithoutPatientInput[] | Prisma.CalendarUncheckedCreateWithoutPatientInput[]
+  connectOrCreate?: Prisma.CalendarCreateOrConnectWithoutPatientInput | Prisma.CalendarCreateOrConnectWithoutPatientInput[]
+  upsert?: Prisma.CalendarUpsertWithWhereUniqueWithoutPatientInput | Prisma.CalendarUpsertWithWhereUniqueWithoutPatientInput[]
+  createMany?: Prisma.CalendarCreateManyPatientInputEnvelope
+  set?: Prisma.CalendarWhereUniqueInput | Prisma.CalendarWhereUniqueInput[]
+  disconnect?: Prisma.CalendarWhereUniqueInput | Prisma.CalendarWhereUniqueInput[]
+  delete?: Prisma.CalendarWhereUniqueInput | Prisma.CalendarWhereUniqueInput[]
+  connect?: Prisma.CalendarWhereUniqueInput | Prisma.CalendarWhereUniqueInput[]
+  update?: Prisma.CalendarUpdateWithWhereUniqueWithoutPatientInput | Prisma.CalendarUpdateWithWhereUniqueWithoutPatientInput[]
+  updateMany?: Prisma.CalendarUpdateManyWithWhereWithoutPatientInput | Prisma.CalendarUpdateManyWithWhereWithoutPatientInput[]
+  deleteMany?: Prisma.CalendarScalarWhereInput | Prisma.CalendarScalarWhereInput[]
 }
 
 export type CalendarCreateNestedManyWithoutTenantInput = {
@@ -582,13 +669,16 @@ export type CalendarCreateWithoutUserInput = {
   updatedAt?: Date | string
   deletedAt?: Date | string | null
   tenant: Prisma.TenantCreateNestedOneWithoutCalendarsInput
+  patient?: Prisma.PatientCreateNestedOneWithoutCalendarsInput
   tenantShifts?: Prisma.ShiftCreateNestedManyWithoutTenantCalendarInput
   staffShifts?: Prisma.ShiftCreateNestedManyWithoutStaffCalendarInput
+  events?: Prisma.CalendarEventCreateNestedManyWithoutCalendarInput
 }
 
 export type CalendarUncheckedCreateWithoutUserInput = {
   id?: string
   tenantId: string
+  patientId?: string | null
   scopeKey: string
   type: $Enums.CalendarType
   name: string
@@ -598,6 +688,7 @@ export type CalendarUncheckedCreateWithoutUserInput = {
   deletedAt?: Date | string | null
   tenantShifts?: Prisma.ShiftUncheckedCreateNestedManyWithoutTenantCalendarInput
   staffShifts?: Prisma.ShiftUncheckedCreateNestedManyWithoutStaffCalendarInput
+  events?: Prisma.CalendarEventUncheckedCreateNestedManyWithoutCalendarInput
 }
 
 export type CalendarCreateOrConnectWithoutUserInput = {
@@ -633,6 +724,7 @@ export type CalendarScalarWhereInput = {
   id?: Prisma.StringFilter<"Calendar"> | string
   tenantId?: Prisma.StringFilter<"Calendar"> | string
   userId?: Prisma.StringNullableFilter<"Calendar"> | string | null
+  patientId?: Prisma.StringNullableFilter<"Calendar"> | string | null
   scopeKey?: Prisma.StringFilter<"Calendar"> | string
   type?: Prisma.EnumCalendarTypeFilter<"Calendar"> | $Enums.CalendarType
   name?: Prisma.StringFilter<"Calendar"> | string
@@ -640,6 +732,86 @@ export type CalendarScalarWhereInput = {
   createdAt?: Prisma.DateTimeFilter<"Calendar"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Calendar"> | Date | string
   deletedAt?: Prisma.DateTimeNullableFilter<"Calendar"> | Date | string | null
+}
+
+export type CalendarCreateWithoutEventsInput = {
+  id?: string
+  scopeKey: string
+  type: $Enums.CalendarType
+  name: string
+  timezone?: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  deletedAt?: Date | string | null
+  tenant: Prisma.TenantCreateNestedOneWithoutCalendarsInput
+  user?: Prisma.UserCreateNestedOneWithoutStaffCalendarsInput
+  patient?: Prisma.PatientCreateNestedOneWithoutCalendarsInput
+  tenantShifts?: Prisma.ShiftCreateNestedManyWithoutTenantCalendarInput
+  staffShifts?: Prisma.ShiftCreateNestedManyWithoutStaffCalendarInput
+}
+
+export type CalendarUncheckedCreateWithoutEventsInput = {
+  id?: string
+  tenantId: string
+  userId?: string | null
+  patientId?: string | null
+  scopeKey: string
+  type: $Enums.CalendarType
+  name: string
+  timezone?: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  deletedAt?: Date | string | null
+  tenantShifts?: Prisma.ShiftUncheckedCreateNestedManyWithoutTenantCalendarInput
+  staffShifts?: Prisma.ShiftUncheckedCreateNestedManyWithoutStaffCalendarInput
+}
+
+export type CalendarCreateOrConnectWithoutEventsInput = {
+  where: Prisma.CalendarWhereUniqueInput
+  create: Prisma.XOR<Prisma.CalendarCreateWithoutEventsInput, Prisma.CalendarUncheckedCreateWithoutEventsInput>
+}
+
+export type CalendarUpsertWithoutEventsInput = {
+  update: Prisma.XOR<Prisma.CalendarUpdateWithoutEventsInput, Prisma.CalendarUncheckedUpdateWithoutEventsInput>
+  create: Prisma.XOR<Prisma.CalendarCreateWithoutEventsInput, Prisma.CalendarUncheckedCreateWithoutEventsInput>
+  where?: Prisma.CalendarWhereInput
+}
+
+export type CalendarUpdateToOneWithWhereWithoutEventsInput = {
+  where?: Prisma.CalendarWhereInput
+  data: Prisma.XOR<Prisma.CalendarUpdateWithoutEventsInput, Prisma.CalendarUncheckedUpdateWithoutEventsInput>
+}
+
+export type CalendarUpdateWithoutEventsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  scopeKey?: Prisma.StringFieldUpdateOperationsInput | string
+  type?: Prisma.EnumCalendarTypeFieldUpdateOperationsInput | $Enums.CalendarType
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  timezone?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  tenant?: Prisma.TenantUpdateOneRequiredWithoutCalendarsNestedInput
+  user?: Prisma.UserUpdateOneWithoutStaffCalendarsNestedInput
+  patient?: Prisma.PatientUpdateOneWithoutCalendarsNestedInput
+  tenantShifts?: Prisma.ShiftUpdateManyWithoutTenantCalendarNestedInput
+  staffShifts?: Prisma.ShiftUpdateManyWithoutStaffCalendarNestedInput
+}
+
+export type CalendarUncheckedUpdateWithoutEventsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  tenantId?: Prisma.StringFieldUpdateOperationsInput | string
+  userId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  patientId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  scopeKey?: Prisma.StringFieldUpdateOperationsInput | string
+  type?: Prisma.EnumCalendarTypeFieldUpdateOperationsInput | $Enums.CalendarType
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  timezone?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  tenantShifts?: Prisma.ShiftUncheckedUpdateManyWithoutTenantCalendarNestedInput
+  staffShifts?: Prisma.ShiftUncheckedUpdateManyWithoutStaffCalendarNestedInput
 }
 
 export type CalendarCreateWithoutTenantShiftsInput = {
@@ -653,13 +825,16 @@ export type CalendarCreateWithoutTenantShiftsInput = {
   deletedAt?: Date | string | null
   tenant: Prisma.TenantCreateNestedOneWithoutCalendarsInput
   user?: Prisma.UserCreateNestedOneWithoutStaffCalendarsInput
+  patient?: Prisma.PatientCreateNestedOneWithoutCalendarsInput
   staffShifts?: Prisma.ShiftCreateNestedManyWithoutStaffCalendarInput
+  events?: Prisma.CalendarEventCreateNestedManyWithoutCalendarInput
 }
 
 export type CalendarUncheckedCreateWithoutTenantShiftsInput = {
   id?: string
   tenantId: string
   userId?: string | null
+  patientId?: string | null
   scopeKey: string
   type: $Enums.CalendarType
   name: string
@@ -668,6 +843,7 @@ export type CalendarUncheckedCreateWithoutTenantShiftsInput = {
   updatedAt?: Date | string
   deletedAt?: Date | string | null
   staffShifts?: Prisma.ShiftUncheckedCreateNestedManyWithoutStaffCalendarInput
+  events?: Prisma.CalendarEventUncheckedCreateNestedManyWithoutCalendarInput
 }
 
 export type CalendarCreateOrConnectWithoutTenantShiftsInput = {
@@ -686,13 +862,16 @@ export type CalendarCreateWithoutStaffShiftsInput = {
   deletedAt?: Date | string | null
   tenant: Prisma.TenantCreateNestedOneWithoutCalendarsInput
   user?: Prisma.UserCreateNestedOneWithoutStaffCalendarsInput
+  patient?: Prisma.PatientCreateNestedOneWithoutCalendarsInput
   tenantShifts?: Prisma.ShiftCreateNestedManyWithoutTenantCalendarInput
+  events?: Prisma.CalendarEventCreateNestedManyWithoutCalendarInput
 }
 
 export type CalendarUncheckedCreateWithoutStaffShiftsInput = {
   id?: string
   tenantId: string
   userId?: string | null
+  patientId?: string | null
   scopeKey: string
   type: $Enums.CalendarType
   name: string
@@ -701,6 +880,7 @@ export type CalendarUncheckedCreateWithoutStaffShiftsInput = {
   updatedAt?: Date | string
   deletedAt?: Date | string | null
   tenantShifts?: Prisma.ShiftUncheckedCreateNestedManyWithoutTenantCalendarInput
+  events?: Prisma.CalendarEventUncheckedCreateNestedManyWithoutCalendarInput
 }
 
 export type CalendarCreateOrConnectWithoutStaffShiftsInput = {
@@ -730,13 +910,16 @@ export type CalendarUpdateWithoutTenantShiftsInput = {
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   tenant?: Prisma.TenantUpdateOneRequiredWithoutCalendarsNestedInput
   user?: Prisma.UserUpdateOneWithoutStaffCalendarsNestedInput
+  patient?: Prisma.PatientUpdateOneWithoutCalendarsNestedInput
   staffShifts?: Prisma.ShiftUpdateManyWithoutStaffCalendarNestedInput
+  events?: Prisma.CalendarEventUpdateManyWithoutCalendarNestedInput
 }
 
 export type CalendarUncheckedUpdateWithoutTenantShiftsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   tenantId?: Prisma.StringFieldUpdateOperationsInput | string
   userId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  patientId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   scopeKey?: Prisma.StringFieldUpdateOperationsInput | string
   type?: Prisma.EnumCalendarTypeFieldUpdateOperationsInput | $Enums.CalendarType
   name?: Prisma.StringFieldUpdateOperationsInput | string
@@ -745,6 +928,7 @@ export type CalendarUncheckedUpdateWithoutTenantShiftsInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   staffShifts?: Prisma.ShiftUncheckedUpdateManyWithoutStaffCalendarNestedInput
+  events?: Prisma.CalendarEventUncheckedUpdateManyWithoutCalendarNestedInput
 }
 
 export type CalendarUpsertWithoutStaffShiftsInput = {
@@ -769,13 +953,16 @@ export type CalendarUpdateWithoutStaffShiftsInput = {
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   tenant?: Prisma.TenantUpdateOneRequiredWithoutCalendarsNestedInput
   user?: Prisma.UserUpdateOneWithoutStaffCalendarsNestedInput
+  patient?: Prisma.PatientUpdateOneWithoutCalendarsNestedInput
   tenantShifts?: Prisma.ShiftUpdateManyWithoutTenantCalendarNestedInput
+  events?: Prisma.CalendarEventUpdateManyWithoutCalendarNestedInput
 }
 
 export type CalendarUncheckedUpdateWithoutStaffShiftsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   tenantId?: Prisma.StringFieldUpdateOperationsInput | string
   userId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  patientId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   scopeKey?: Prisma.StringFieldUpdateOperationsInput | string
   type?: Prisma.EnumCalendarTypeFieldUpdateOperationsInput | $Enums.CalendarType
   name?: Prisma.StringFieldUpdateOperationsInput | string
@@ -784,6 +971,65 @@ export type CalendarUncheckedUpdateWithoutStaffShiftsInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   tenantShifts?: Prisma.ShiftUncheckedUpdateManyWithoutTenantCalendarNestedInput
+  events?: Prisma.CalendarEventUncheckedUpdateManyWithoutCalendarNestedInput
+}
+
+export type CalendarCreateWithoutPatientInput = {
+  id?: string
+  scopeKey: string
+  type: $Enums.CalendarType
+  name: string
+  timezone?: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  deletedAt?: Date | string | null
+  tenant: Prisma.TenantCreateNestedOneWithoutCalendarsInput
+  user?: Prisma.UserCreateNestedOneWithoutStaffCalendarsInput
+  tenantShifts?: Prisma.ShiftCreateNestedManyWithoutTenantCalendarInput
+  staffShifts?: Prisma.ShiftCreateNestedManyWithoutStaffCalendarInput
+  events?: Prisma.CalendarEventCreateNestedManyWithoutCalendarInput
+}
+
+export type CalendarUncheckedCreateWithoutPatientInput = {
+  id?: string
+  tenantId: string
+  userId?: string | null
+  scopeKey: string
+  type: $Enums.CalendarType
+  name: string
+  timezone?: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  deletedAt?: Date | string | null
+  tenantShifts?: Prisma.ShiftUncheckedCreateNestedManyWithoutTenantCalendarInput
+  staffShifts?: Prisma.ShiftUncheckedCreateNestedManyWithoutStaffCalendarInput
+  events?: Prisma.CalendarEventUncheckedCreateNestedManyWithoutCalendarInput
+}
+
+export type CalendarCreateOrConnectWithoutPatientInput = {
+  where: Prisma.CalendarWhereUniqueInput
+  create: Prisma.XOR<Prisma.CalendarCreateWithoutPatientInput, Prisma.CalendarUncheckedCreateWithoutPatientInput>
+}
+
+export type CalendarCreateManyPatientInputEnvelope = {
+  data: Prisma.CalendarCreateManyPatientInput | Prisma.CalendarCreateManyPatientInput[]
+  skipDuplicates?: boolean
+}
+
+export type CalendarUpsertWithWhereUniqueWithoutPatientInput = {
+  where: Prisma.CalendarWhereUniqueInput
+  update: Prisma.XOR<Prisma.CalendarUpdateWithoutPatientInput, Prisma.CalendarUncheckedUpdateWithoutPatientInput>
+  create: Prisma.XOR<Prisma.CalendarCreateWithoutPatientInput, Prisma.CalendarUncheckedCreateWithoutPatientInput>
+}
+
+export type CalendarUpdateWithWhereUniqueWithoutPatientInput = {
+  where: Prisma.CalendarWhereUniqueInput
+  data: Prisma.XOR<Prisma.CalendarUpdateWithoutPatientInput, Prisma.CalendarUncheckedUpdateWithoutPatientInput>
+}
+
+export type CalendarUpdateManyWithWhereWithoutPatientInput = {
+  where: Prisma.CalendarScalarWhereInput
+  data: Prisma.XOR<Prisma.CalendarUpdateManyMutationInput, Prisma.CalendarUncheckedUpdateManyWithoutPatientInput>
 }
 
 export type CalendarCreateWithoutTenantInput = {
@@ -796,13 +1042,16 @@ export type CalendarCreateWithoutTenantInput = {
   updatedAt?: Date | string
   deletedAt?: Date | string | null
   user?: Prisma.UserCreateNestedOneWithoutStaffCalendarsInput
+  patient?: Prisma.PatientCreateNestedOneWithoutCalendarsInput
   tenantShifts?: Prisma.ShiftCreateNestedManyWithoutTenantCalendarInput
   staffShifts?: Prisma.ShiftCreateNestedManyWithoutStaffCalendarInput
+  events?: Prisma.CalendarEventCreateNestedManyWithoutCalendarInput
 }
 
 export type CalendarUncheckedCreateWithoutTenantInput = {
   id?: string
   userId?: string | null
+  patientId?: string | null
   scopeKey: string
   type: $Enums.CalendarType
   name: string
@@ -812,6 +1061,7 @@ export type CalendarUncheckedCreateWithoutTenantInput = {
   deletedAt?: Date | string | null
   tenantShifts?: Prisma.ShiftUncheckedCreateNestedManyWithoutTenantCalendarInput
   staffShifts?: Prisma.ShiftUncheckedCreateNestedManyWithoutStaffCalendarInput
+  events?: Prisma.CalendarEventUncheckedCreateNestedManyWithoutCalendarInput
 }
 
 export type CalendarCreateOrConnectWithoutTenantInput = {
@@ -843,6 +1093,7 @@ export type CalendarUpdateManyWithWhereWithoutTenantInput = {
 export type CalendarCreateManyUserInput = {
   id?: string
   tenantId: string
+  patientId?: string | null
   scopeKey: string
   type: $Enums.CalendarType
   name: string
@@ -862,13 +1113,16 @@ export type CalendarUpdateWithoutUserInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   tenant?: Prisma.TenantUpdateOneRequiredWithoutCalendarsNestedInput
+  patient?: Prisma.PatientUpdateOneWithoutCalendarsNestedInput
   tenantShifts?: Prisma.ShiftUpdateManyWithoutTenantCalendarNestedInput
   staffShifts?: Prisma.ShiftUpdateManyWithoutStaffCalendarNestedInput
+  events?: Prisma.CalendarEventUpdateManyWithoutCalendarNestedInput
 }
 
 export type CalendarUncheckedUpdateWithoutUserInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   tenantId?: Prisma.StringFieldUpdateOperationsInput | string
+  patientId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   scopeKey?: Prisma.StringFieldUpdateOperationsInput | string
   type?: Prisma.EnumCalendarTypeFieldUpdateOperationsInput | $Enums.CalendarType
   name?: Prisma.StringFieldUpdateOperationsInput | string
@@ -878,11 +1132,71 @@ export type CalendarUncheckedUpdateWithoutUserInput = {
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   tenantShifts?: Prisma.ShiftUncheckedUpdateManyWithoutTenantCalendarNestedInput
   staffShifts?: Prisma.ShiftUncheckedUpdateManyWithoutStaffCalendarNestedInput
+  events?: Prisma.CalendarEventUncheckedUpdateManyWithoutCalendarNestedInput
 }
 
 export type CalendarUncheckedUpdateManyWithoutUserInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   tenantId?: Prisma.StringFieldUpdateOperationsInput | string
+  patientId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  scopeKey?: Prisma.StringFieldUpdateOperationsInput | string
+  type?: Prisma.EnumCalendarTypeFieldUpdateOperationsInput | $Enums.CalendarType
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  timezone?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+}
+
+export type CalendarCreateManyPatientInput = {
+  id?: string
+  tenantId: string
+  userId?: string | null
+  scopeKey: string
+  type: $Enums.CalendarType
+  name: string
+  timezone?: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  deletedAt?: Date | string | null
+}
+
+export type CalendarUpdateWithoutPatientInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  scopeKey?: Prisma.StringFieldUpdateOperationsInput | string
+  type?: Prisma.EnumCalendarTypeFieldUpdateOperationsInput | $Enums.CalendarType
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  timezone?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  tenant?: Prisma.TenantUpdateOneRequiredWithoutCalendarsNestedInput
+  user?: Prisma.UserUpdateOneWithoutStaffCalendarsNestedInput
+  tenantShifts?: Prisma.ShiftUpdateManyWithoutTenantCalendarNestedInput
+  staffShifts?: Prisma.ShiftUpdateManyWithoutStaffCalendarNestedInput
+  events?: Prisma.CalendarEventUpdateManyWithoutCalendarNestedInput
+}
+
+export type CalendarUncheckedUpdateWithoutPatientInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  tenantId?: Prisma.StringFieldUpdateOperationsInput | string
+  userId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  scopeKey?: Prisma.StringFieldUpdateOperationsInput | string
+  type?: Prisma.EnumCalendarTypeFieldUpdateOperationsInput | $Enums.CalendarType
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  timezone?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  tenantShifts?: Prisma.ShiftUncheckedUpdateManyWithoutTenantCalendarNestedInput
+  staffShifts?: Prisma.ShiftUncheckedUpdateManyWithoutStaffCalendarNestedInput
+  events?: Prisma.CalendarEventUncheckedUpdateManyWithoutCalendarNestedInput
+}
+
+export type CalendarUncheckedUpdateManyWithoutPatientInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  tenantId?: Prisma.StringFieldUpdateOperationsInput | string
+  userId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   scopeKey?: Prisma.StringFieldUpdateOperationsInput | string
   type?: Prisma.EnumCalendarTypeFieldUpdateOperationsInput | $Enums.CalendarType
   name?: Prisma.StringFieldUpdateOperationsInput | string
@@ -895,6 +1209,7 @@ export type CalendarUncheckedUpdateManyWithoutUserInput = {
 export type CalendarCreateManyTenantInput = {
   id?: string
   userId?: string | null
+  patientId?: string | null
   scopeKey: string
   type: $Enums.CalendarType
   name: string
@@ -914,13 +1229,16 @@ export type CalendarUpdateWithoutTenantInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   user?: Prisma.UserUpdateOneWithoutStaffCalendarsNestedInput
+  patient?: Prisma.PatientUpdateOneWithoutCalendarsNestedInput
   tenantShifts?: Prisma.ShiftUpdateManyWithoutTenantCalendarNestedInput
   staffShifts?: Prisma.ShiftUpdateManyWithoutStaffCalendarNestedInput
+  events?: Prisma.CalendarEventUpdateManyWithoutCalendarNestedInput
 }
 
 export type CalendarUncheckedUpdateWithoutTenantInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   userId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  patientId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   scopeKey?: Prisma.StringFieldUpdateOperationsInput | string
   type?: Prisma.EnumCalendarTypeFieldUpdateOperationsInput | $Enums.CalendarType
   name?: Prisma.StringFieldUpdateOperationsInput | string
@@ -930,11 +1248,13 @@ export type CalendarUncheckedUpdateWithoutTenantInput = {
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   tenantShifts?: Prisma.ShiftUncheckedUpdateManyWithoutTenantCalendarNestedInput
   staffShifts?: Prisma.ShiftUncheckedUpdateManyWithoutStaffCalendarNestedInput
+  events?: Prisma.CalendarEventUncheckedUpdateManyWithoutCalendarNestedInput
 }
 
 export type CalendarUncheckedUpdateManyWithoutTenantInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   userId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  patientId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   scopeKey?: Prisma.StringFieldUpdateOperationsInput | string
   type?: Prisma.EnumCalendarTypeFieldUpdateOperationsInput | $Enums.CalendarType
   name?: Prisma.StringFieldUpdateOperationsInput | string
@@ -952,11 +1272,13 @@ export type CalendarUncheckedUpdateManyWithoutTenantInput = {
 export type CalendarCountOutputType = {
   tenantShifts: number
   staffShifts: number
+  events: number
 }
 
 export type CalendarCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   tenantShifts?: boolean | CalendarCountOutputTypeCountTenantShiftsArgs
   staffShifts?: boolean | CalendarCountOutputTypeCountStaffShiftsArgs
+  events?: boolean | CalendarCountOutputTypeCountEventsArgs
 }
 
 /**
@@ -983,11 +1305,19 @@ export type CalendarCountOutputTypeCountStaffShiftsArgs<ExtArgs extends runtime.
   where?: Prisma.ShiftWhereInput
 }
 
+/**
+ * CalendarCountOutputType without action
+ */
+export type CalendarCountOutputTypeCountEventsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.CalendarEventWhereInput
+}
+
 
 export type CalendarSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   tenantId?: boolean
   userId?: boolean
+  patientId?: boolean
   scopeKey?: boolean
   type?: boolean
   name?: boolean
@@ -997,8 +1327,10 @@ export type CalendarSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs
   deletedAt?: boolean
   tenant?: boolean | Prisma.TenantDefaultArgs<ExtArgs>
   user?: boolean | Prisma.Calendar$userArgs<ExtArgs>
+  patient?: boolean | Prisma.Calendar$patientArgs<ExtArgs>
   tenantShifts?: boolean | Prisma.Calendar$tenantShiftsArgs<ExtArgs>
   staffShifts?: boolean | Prisma.Calendar$staffShiftsArgs<ExtArgs>
+  events?: boolean | Prisma.Calendar$eventsArgs<ExtArgs>
   _count?: boolean | Prisma.CalendarCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["calendar"]>
 
@@ -1008,6 +1340,7 @@ export type CalendarSelectScalar = {
   id?: boolean
   tenantId?: boolean
   userId?: boolean
+  patientId?: boolean
   scopeKey?: boolean
   type?: boolean
   name?: boolean
@@ -1017,12 +1350,14 @@ export type CalendarSelectScalar = {
   deletedAt?: boolean
 }
 
-export type CalendarOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "tenantId" | "userId" | "scopeKey" | "type" | "name" | "timezone" | "createdAt" | "updatedAt" | "deletedAt", ExtArgs["result"]["calendar"]>
+export type CalendarOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "tenantId" | "userId" | "patientId" | "scopeKey" | "type" | "name" | "timezone" | "createdAt" | "updatedAt" | "deletedAt", ExtArgs["result"]["calendar"]>
 export type CalendarInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   tenant?: boolean | Prisma.TenantDefaultArgs<ExtArgs>
   user?: boolean | Prisma.Calendar$userArgs<ExtArgs>
+  patient?: boolean | Prisma.Calendar$patientArgs<ExtArgs>
   tenantShifts?: boolean | Prisma.Calendar$tenantShiftsArgs<ExtArgs>
   staffShifts?: boolean | Prisma.Calendar$staffShiftsArgs<ExtArgs>
+  events?: boolean | Prisma.Calendar$eventsArgs<ExtArgs>
   _count?: boolean | Prisma.CalendarCountOutputTypeDefaultArgs<ExtArgs>
 }
 
@@ -1031,18 +1366,24 @@ export type $CalendarPayload<ExtArgs extends runtime.Types.Extensions.InternalAr
   objects: {
     tenant: Prisma.$TenantPayload<ExtArgs>
     user: Prisma.$UserPayload<ExtArgs> | null
+    patient: Prisma.$PatientPayload<ExtArgs> | null
     tenantShifts: Prisma.$ShiftPayload<ExtArgs>[]
     staffShifts: Prisma.$ShiftPayload<ExtArgs>[]
+    events: Prisma.$CalendarEventPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
     tenantId: string
     /**
-     * Null on the tenant facility calendar. Set on staff calendars.
+     * Null on tenant facility and patient calendars. Set on staff calendars.
      */
     userId: string | null
     /**
-     * Unique scope: "tenant:{tenantId}" or "staff:{tenantId}:{userId}"
+     * Null on tenant facility and staff calendars. Set on patient calendars.
+     */
+    patientId: string | null
+    /**
+     * Unique scope: "tenant:{tenantId}" or "staff:{tenantId}:{userId}" or "patient:{tenantId}:{patientId}"
      */
     scopeKey: string
     type: $Enums.CalendarType
@@ -1393,8 +1734,10 @@ export interface Prisma__CalendarClient<T, Null = never, ExtArgs extends runtime
   readonly [Symbol.toStringTag]: "PrismaPromise"
   tenant<T extends Prisma.TenantDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.TenantDefaultArgs<ExtArgs>>): Prisma.Prisma__TenantClient<runtime.Types.Result.GetResult<Prisma.$TenantPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   user<T extends Prisma.Calendar$userArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Calendar$userArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  patient<T extends Prisma.Calendar$patientArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Calendar$patientArgs<ExtArgs>>): Prisma.Prisma__PatientClient<runtime.Types.Result.GetResult<Prisma.$PatientPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   tenantShifts<T extends Prisma.Calendar$tenantShiftsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Calendar$tenantShiftsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ShiftPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   staffShifts<T extends Prisma.Calendar$staffShiftsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Calendar$staffShiftsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ShiftPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  events<T extends Prisma.Calendar$eventsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Calendar$eventsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$CalendarEventPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1427,6 +1770,7 @@ export interface CalendarFieldRefs {
   readonly id: Prisma.FieldRef<"Calendar", 'String'>
   readonly tenantId: Prisma.FieldRef<"Calendar", 'String'>
   readonly userId: Prisma.FieldRef<"Calendar", 'String'>
+  readonly patientId: Prisma.FieldRef<"Calendar", 'String'>
   readonly scopeKey: Prisma.FieldRef<"Calendar", 'String'>
   readonly type: Prisma.FieldRef<"Calendar", 'CalendarType'>
   readonly name: Prisma.FieldRef<"Calendar", 'String'>
@@ -1801,6 +2145,25 @@ export type Calendar$userArgs<ExtArgs extends runtime.Types.Extensions.InternalA
 }
 
 /**
+ * Calendar.patient
+ */
+export type Calendar$patientArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Patient
+   */
+  select?: Prisma.PatientSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Patient
+   */
+  omit?: Prisma.PatientOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.PatientInclude<ExtArgs> | null
+  where?: Prisma.PatientWhereInput
+}
+
+/**
  * Calendar.tenantShifts
  */
 export type Calendar$tenantShiftsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1846,6 +2209,30 @@ export type Calendar$staffShiftsArgs<ExtArgs extends runtime.Types.Extensions.In
   take?: number
   skip?: number
   distinct?: Prisma.ShiftScalarFieldEnum | Prisma.ShiftScalarFieldEnum[]
+}
+
+/**
+ * Calendar.events
+ */
+export type Calendar$eventsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the CalendarEvent
+   */
+  select?: Prisma.CalendarEventSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the CalendarEvent
+   */
+  omit?: Prisma.CalendarEventOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.CalendarEventInclude<ExtArgs> | null
+  where?: Prisma.CalendarEventWhereInput
+  orderBy?: Prisma.CalendarEventOrderByWithRelationInput | Prisma.CalendarEventOrderByWithRelationInput[]
+  cursor?: Prisma.CalendarEventWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.CalendarEventScalarFieldEnum | Prisma.CalendarEventScalarFieldEnum[]
 }
 
 /**

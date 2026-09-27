@@ -27,6 +27,12 @@ import { validatePermission } from "../../shared/middleware/permission";
 import { PermissionCode } from "../role/permission.enum";
 import { GetQueueUsecase } from "./application/getQueue.usecase";
 import { WalkInUsecase } from "./application/walkIn.usecase";
+import { ManageAppointmentChangeRequestUsecase } from "./application/manageAppointmentChangeRequest.usecase";
+import { eventBus } from "../../shared/kernel/eventBus";
+import {
+  appointmentChangeRequestSchema,
+  respondToAppointmentChangeRequestSchema,
+} from "./appointment.validation";
 
 const router = Router();
 
@@ -50,6 +56,8 @@ const updateAppointmentDetailsUsecase = new UpdateAppointmentDetailsUsecase(
 const getAppointmentUsecase = new GetAppointmentUsecase(appointmentRepo);
 const getQueueUsecase = new GetQueueUsecase(appointmentRepo);
 const walkInUsecase = new WalkInUsecase(appointmentRepo);
+const manageAppointmentChangeRequestUsecase =
+  new ManageAppointmentChangeRequestUsecase(appointmentRepo);
 
 /**
  * @openapi
@@ -177,6 +185,10 @@ router.post(
         notes: parsed.notes!,
         tenantId,
       });
+      eventBus.emit("appointment.changed", {
+        appointmentId: data.id,
+        action: "BOOKED",
+      });
       successHandler(res, {
         data,
         message: "appointment booked successfully",
@@ -268,6 +280,7 @@ router.get(
       const {
         page,
         limit,
+        search,
         clinicianId,
         departmentId,
         fromDate,
@@ -279,12 +292,13 @@ router.get(
       const data = await getAppointmentUsecase.getAllTenantAppointments({
         limit: Number(limit),
         page: Number(page),
-        locationId: locationId!,
-        clinicianId: clinicianId!,
-        status: status!,
-        departmentId: departmentId!,
-        fromDate: fromDate!,
-        toDate: toDate!,
+        search,
+        locationId,
+        clinicianId,
+        status,
+        departmentId,
+        fromDate,
+        toDate,
 
         tenantId,
       });
@@ -526,6 +540,10 @@ router.patch(
       const data = await rescheduleAppointmentUsecase.execute(id, tenantId, {
         scheduledAt: parsed.scheduledAt,
         durationMinutes: parsed.durationMinutes!,
+      });
+      eventBus.emit("appointment.changed", {
+        appointmentId: data.id,
+        action: "RESCHEDULED",
       });
       successHandler(res, {
         data,
@@ -777,6 +795,10 @@ router.patch(
         tenantId,
         parsed.reason,
       );
+      eventBus.emit("appointment.changed", {
+        appointmentId: data.id,
+        action: "CANCELLED",
+      });
       successHandler(res, {
         data,
         message: "appointment cancelled successfully",
@@ -1021,13 +1043,105 @@ router.get(
 
       const data = await getQueueUsecase.execute({
         date: parsed.date!,
-        locationId: parsed.locationId,
+        locationId: parsed.locationId!,
         departmentId: parsed.departmentId!,
         tenantId,
       });
       successHandler(res, {
         data,
         message: "okay",
+        statusCode: 200,
+      });
+    } catch (error) {
+      next(error);
+    }
+  },
+);
+
+// The current slot remains intact until the other party answers this request.
+router.post(
+  "/:id/change-requests",
+  validatePermission(PermissionCode.AppointmentWrite),
+  async (req: Request, res: Response, next: NextFunction) => {
+    try {
+      const { id } = req.params as { id: string };
+      const parsed = appointmentChangeRequestSchema.parse(req.body);
+      const { tenantId, userId } = req.auth as AuthContext;
+      const data = await manageAppointmentChangeRequestUsecase.propose(
+        id,
+        tenantId,
+        { type: "CLINICIAN", userId },
+        parsed,
+      );
+      eventBus.emit("appointment.changed", {
+        appointmentId: id,
+        action: "CHANGE_REQUESTED",
+      });
+      successHandler(res, {
+        data,
+        message: "appointment change request sent",
+        statusCode: 201,
+      });
+    } catch (error) {
+      next(error);
+    }
+  },
+);
+
+router.get(
+  "/:id/change-requests",
+  validatePermission(PermissionCode.AppointmentRead),
+  async (req: Request, res: Response, next: NextFunction) => {
+    try {
+      const { id } = req.params as { id: string };
+      const { tenantId, userId } = req.auth as AuthContext;
+      const data = await manageAppointmentChangeRequestUsecase.list(
+        id,
+        tenantId,
+        { type: "CLINICIAN", userId },
+      );
+      successHandler(res, {
+        data,
+        message: "appointment change requests returned",
+        statusCode: 200,
+      });
+    } catch (error) {
+      next(error);
+    }
+  },
+);
+
+router.patch(
+  "/:id/change-requests/:requestId/respond",
+  validatePermission(PermissionCode.AppointmentWrite),
+  async (req: Request, res: Response, next: NextFunction) => {
+    try {
+      const { id, requestId } = req.params as {
+        id: string;
+        requestId: string;
+      };
+      const parsed = respondToAppointmentChangeRequestSchema.parse(req.body);
+      const { tenantId, userId } = req.auth as AuthContext;
+      const data = await manageAppointmentChangeRequestUsecase.respond(
+        requestId,
+        tenantId,
+        { type: "CLINICIAN", userId },
+        parsed,
+      );
+      if (data.changeRequest.appointmentId !== id) {
+        throw new Error(
+          "Appointment change request does not belong to this appointment",
+        );
+      }
+      eventBus.emit("appointment.changed", {
+        appointmentId: id,
+        action: parsed.accept ? "CHANGE_ACCEPTED" : "CHANGE_REJECTED",
+      });
+      successHandler(res, {
+        data,
+        message: parsed.accept
+          ? "appointment change request accepted"
+          : "appointment change request declined",
         statusCode: 200,
       });
     } catch (error) {

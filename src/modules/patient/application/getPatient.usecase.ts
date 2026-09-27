@@ -1,6 +1,9 @@
 import { Patient, PatientProps } from "../domain/patient.entity";
 import { PatientRepository } from "../domain/patient.repository";
-import { PatientNotFoundError } from "../domain/patient.errors";
+import {
+  PatientNotFoundError,
+  PatientTransferredOutError,
+} from "../domain/patient.errors";
 import {
   Gender,
   PatientStatus,
@@ -13,6 +16,9 @@ export class GetPatientUseCase {
   async execute(id: string, tenanntId: string): Promise<PatientProps> {
     const patient = await this.repo.find(id, tenanntId);
     if (!patient) throw new PatientNotFoundError();
+    if (patient.status === "TRANSFERRED_OUT") {
+      throw new PatientTransferredOutError();
+    }
     return patient;
   }
   async getAllPatientTenant(input: {
@@ -139,6 +145,7 @@ export class GetPatientUseCase {
       where.registeredByMembershipId = createdById;
     }
     const include: Prisma.PatientInclude = {
+      patientAccount: true,
       registeredByMembership: {
         select: {
           id: true,

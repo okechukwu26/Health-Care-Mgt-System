@@ -53,6 +53,8 @@ export async function authenticate(
 ): Promise<void> {
   try {
     // ── 1. Extract bearer token ──────────────────────────────────────────────
+
+    console.log("auth middle");
     const header = req.header("authorization") ?? "";
     const rawToken = header.startsWith("Bearer ") ? header.slice(7) : "";
     if (!rawToken) throw new UnauthorizedError("Missing bearer token");

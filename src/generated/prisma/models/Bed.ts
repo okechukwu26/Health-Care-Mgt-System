@@ -27,6 +27,7 @@ export type AggregateBed = {
 export type BedMinAggregateOutputType = {
   id: string | null
   tenantId: string | null
+  wardId: string | null
   roomId: string | null
   code: string | null
   name: string | null
@@ -40,6 +41,7 @@ export type BedMinAggregateOutputType = {
 export type BedMaxAggregateOutputType = {
   id: string | null
   tenantId: string | null
+  wardId: string | null
   roomId: string | null
   code: string | null
   name: string | null
@@ -53,6 +55,7 @@ export type BedMaxAggregateOutputType = {
 export type BedCountAggregateOutputType = {
   id: number
   tenantId: number
+  wardId: number
   roomId: number
   code: number
   name: number
@@ -68,6 +71,7 @@ export type BedCountAggregateOutputType = {
 export type BedMinAggregateInputType = {
   id?: true
   tenantId?: true
+  wardId?: true
   roomId?: true
   code?: true
   name?: true
@@ -81,6 +85,7 @@ export type BedMinAggregateInputType = {
 export type BedMaxAggregateInputType = {
   id?: true
   tenantId?: true
+  wardId?: true
   roomId?: true
   code?: true
   name?: true
@@ -94,6 +99,7 @@ export type BedMaxAggregateInputType = {
 export type BedCountAggregateInputType = {
   id?: true
   tenantId?: true
+  wardId?: true
   roomId?: true
   code?: true
   name?: true
@@ -180,7 +186,8 @@ export type BedGroupByArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs
 export type BedGroupByOutputType = {
   id: string
   tenantId: string
-  roomId: string
+  wardId: string
+  roomId: string | null
   code: string
   name: string | null
   bedType: string | null
@@ -214,7 +221,8 @@ export type BedWhereInput = {
   NOT?: Prisma.BedWhereInput | Prisma.BedWhereInput[]
   id?: Prisma.StringFilter<"Bed"> | string
   tenantId?: Prisma.StringFilter<"Bed"> | string
-  roomId?: Prisma.StringFilter<"Bed"> | string
+  wardId?: Prisma.StringFilter<"Bed"> | string
+  roomId?: Prisma.StringNullableFilter<"Bed"> | string | null
   code?: Prisma.StringFilter<"Bed"> | string
   name?: Prisma.StringNullableFilter<"Bed"> | string | null
   bedType?: Prisma.StringNullableFilter<"Bed"> | string | null
@@ -223,7 +231,8 @@ export type BedWhereInput = {
   updatedAt?: Prisma.DateTimeFilter<"Bed"> | Date | string
   deletedAt?: Prisma.DateTimeNullableFilter<"Bed"> | Date | string | null
   tenant?: Prisma.XOR<Prisma.TenantScalarRelationFilter, Prisma.TenantWhereInput>
-  room?: Prisma.XOR<Prisma.RoomScalarRelationFilter, Prisma.RoomWhereInput>
+  ward?: Prisma.XOR<Prisma.WardScalarRelationFilter, Prisma.WardWhereInput>
+  room?: Prisma.XOR<Prisma.RoomNullableScalarRelationFilter, Prisma.RoomWhereInput> | null
   admissions?: Prisma.AdmissionListRelationFilter
   occupancies?: Prisma.BedOccupancyListRelationFilter
 }
@@ -231,7 +240,8 @@ export type BedWhereInput = {
 export type BedOrderByWithRelationInput = {
   id?: Prisma.SortOrder
   tenantId?: Prisma.SortOrder
-  roomId?: Prisma.SortOrder
+  wardId?: Prisma.SortOrder
+  roomId?: Prisma.SortOrderInput | Prisma.SortOrder
   code?: Prisma.SortOrder
   name?: Prisma.SortOrderInput | Prisma.SortOrder
   bedType?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -240,6 +250,7 @@ export type BedOrderByWithRelationInput = {
   updatedAt?: Prisma.SortOrder
   deletedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   tenant?: Prisma.TenantOrderByWithRelationInput
+  ward?: Prisma.WardOrderByWithRelationInput
   room?: Prisma.RoomOrderByWithRelationInput
   admissions?: Prisma.AdmissionOrderByRelationAggregateInput
   occupancies?: Prisma.BedOccupancyOrderByRelationAggregateInput
@@ -248,12 +259,13 @@ export type BedOrderByWithRelationInput = {
 
 export type BedWhereUniqueInput = Prisma.AtLeast<{
   id?: string
-  tenantId_roomId_code?: Prisma.BedTenantIdRoomIdCodeCompoundUniqueInput
+  tenantId_wardId_code?: Prisma.BedTenantIdWardIdCodeCompoundUniqueInput
   AND?: Prisma.BedWhereInput | Prisma.BedWhereInput[]
   OR?: Prisma.BedWhereInput[]
   NOT?: Prisma.BedWhereInput | Prisma.BedWhereInput[]
   tenantId?: Prisma.StringFilter<"Bed"> | string
-  roomId?: Prisma.StringFilter<"Bed"> | string
+  wardId?: Prisma.StringFilter<"Bed"> | string
+  roomId?: Prisma.StringNullableFilter<"Bed"> | string | null
   code?: Prisma.StringFilter<"Bed"> | string
   name?: Prisma.StringNullableFilter<"Bed"> | string | null
   bedType?: Prisma.StringNullableFilter<"Bed"> | string | null
@@ -262,15 +274,17 @@ export type BedWhereUniqueInput = Prisma.AtLeast<{
   updatedAt?: Prisma.DateTimeFilter<"Bed"> | Date | string
   deletedAt?: Prisma.DateTimeNullableFilter<"Bed"> | Date | string | null
   tenant?: Prisma.XOR<Prisma.TenantScalarRelationFilter, Prisma.TenantWhereInput>
-  room?: Prisma.XOR<Prisma.RoomScalarRelationFilter, Prisma.RoomWhereInput>
+  ward?: Prisma.XOR<Prisma.WardScalarRelationFilter, Prisma.WardWhereInput>
+  room?: Prisma.XOR<Prisma.RoomNullableScalarRelationFilter, Prisma.RoomWhereInput> | null
   admissions?: Prisma.AdmissionListRelationFilter
   occupancies?: Prisma.BedOccupancyListRelationFilter
-}, "id" | "tenantId_roomId_code">
+}, "id" | "tenantId_wardId_code">
 
 export type BedOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
   tenantId?: Prisma.SortOrder
-  roomId?: Prisma.SortOrder
+  wardId?: Prisma.SortOrder
+  roomId?: Prisma.SortOrderInput | Prisma.SortOrder
   code?: Prisma.SortOrder
   name?: Prisma.SortOrderInput | Prisma.SortOrder
   bedType?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -289,7 +303,8 @@ export type BedScalarWhereWithAggregatesInput = {
   NOT?: Prisma.BedScalarWhereWithAggregatesInput | Prisma.BedScalarWhereWithAggregatesInput[]
   id?: Prisma.StringWithAggregatesFilter<"Bed"> | string
   tenantId?: Prisma.StringWithAggregatesFilter<"Bed"> | string
-  roomId?: Prisma.StringWithAggregatesFilter<"Bed"> | string
+  wardId?: Prisma.StringWithAggregatesFilter<"Bed"> | string
+  roomId?: Prisma.StringNullableWithAggregatesFilter<"Bed"> | string | null
   code?: Prisma.StringWithAggregatesFilter<"Bed"> | string
   name?: Prisma.StringNullableWithAggregatesFilter<"Bed"> | string | null
   bedType?: Prisma.StringNullableWithAggregatesFilter<"Bed"> | string | null
@@ -309,7 +324,8 @@ export type BedCreateInput = {
   updatedAt?: Date | string
   deletedAt?: Date | string | null
   tenant: Prisma.TenantCreateNestedOneWithoutBedsInput
-  room: Prisma.RoomCreateNestedOneWithoutBedsInput
+  ward: Prisma.WardCreateNestedOneWithoutBedsInput
+  room?: Prisma.RoomCreateNestedOneWithoutBedsInput
   admissions?: Prisma.AdmissionCreateNestedManyWithoutBedInput
   occupancies?: Prisma.BedOccupancyCreateNestedManyWithoutBedInput
 }
@@ -317,7 +333,8 @@ export type BedCreateInput = {
 export type BedUncheckedCreateInput = {
   id?: string
   tenantId: string
-  roomId: string
+  wardId: string
+  roomId?: string | null
   code: string
   name?: string | null
   bedType?: string | null
@@ -339,7 +356,8 @@ export type BedUpdateInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   tenant?: Prisma.TenantUpdateOneRequiredWithoutBedsNestedInput
-  room?: Prisma.RoomUpdateOneRequiredWithoutBedsNestedInput
+  ward?: Prisma.WardUpdateOneRequiredWithoutBedsNestedInput
+  room?: Prisma.RoomUpdateOneWithoutBedsNestedInput
   admissions?: Prisma.AdmissionUpdateManyWithoutBedNestedInput
   occupancies?: Prisma.BedOccupancyUpdateManyWithoutBedNestedInput
 }
@@ -347,7 +365,8 @@ export type BedUpdateInput = {
 export type BedUncheckedUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   tenantId?: Prisma.StringFieldUpdateOperationsInput | string
-  roomId?: Prisma.StringFieldUpdateOperationsInput | string
+  wardId?: Prisma.StringFieldUpdateOperationsInput | string
+  roomId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   code?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   bedType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -362,7 +381,8 @@ export type BedUncheckedUpdateInput = {
 export type BedCreateManyInput = {
   id?: string
   tenantId: string
-  roomId: string
+  wardId: string
+  roomId?: string | null
   code: string
   name?: string | null
   bedType?: string | null
@@ -386,7 +406,8 @@ export type BedUpdateManyMutationInput = {
 export type BedUncheckedUpdateManyInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   tenantId?: Prisma.StringFieldUpdateOperationsInput | string
-  roomId?: Prisma.StringFieldUpdateOperationsInput | string
+  wardId?: Prisma.StringFieldUpdateOperationsInput | string
+  roomId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   code?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   bedType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -417,15 +438,16 @@ export type BedOrderByRelevanceInput = {
   search: string
 }
 
-export type BedTenantIdRoomIdCodeCompoundUniqueInput = {
+export type BedTenantIdWardIdCodeCompoundUniqueInput = {
   tenantId: string
-  roomId: string
+  wardId: string
   code: string
 }
 
 export type BedCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
   tenantId?: Prisma.SortOrder
+  wardId?: Prisma.SortOrder
   roomId?: Prisma.SortOrder
   code?: Prisma.SortOrder
   name?: Prisma.SortOrder
@@ -439,6 +461,7 @@ export type BedCountOrderByAggregateInput = {
 export type BedMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder
   tenantId?: Prisma.SortOrder
+  wardId?: Prisma.SortOrder
   roomId?: Prisma.SortOrder
   code?: Prisma.SortOrder
   name?: Prisma.SortOrder
@@ -452,6 +475,7 @@ export type BedMaxOrderByAggregateInput = {
 export type BedMinOrderByAggregateInput = {
   id?: Prisma.SortOrder
   tenantId?: Prisma.SortOrder
+  wardId?: Prisma.SortOrder
   roomId?: Prisma.SortOrder
   code?: Prisma.SortOrder
   name?: Prisma.SortOrder
@@ -536,6 +560,48 @@ export type EnumBedStatusFieldUpdateOperationsInput = {
   set?: $Enums.BedStatus
 }
 
+export type BedCreateNestedManyWithoutWardInput = {
+  create?: Prisma.XOR<Prisma.BedCreateWithoutWardInput, Prisma.BedUncheckedCreateWithoutWardInput> | Prisma.BedCreateWithoutWardInput[] | Prisma.BedUncheckedCreateWithoutWardInput[]
+  connectOrCreate?: Prisma.BedCreateOrConnectWithoutWardInput | Prisma.BedCreateOrConnectWithoutWardInput[]
+  createMany?: Prisma.BedCreateManyWardInputEnvelope
+  connect?: Prisma.BedWhereUniqueInput | Prisma.BedWhereUniqueInput[]
+}
+
+export type BedUncheckedCreateNestedManyWithoutWardInput = {
+  create?: Prisma.XOR<Prisma.BedCreateWithoutWardInput, Prisma.BedUncheckedCreateWithoutWardInput> | Prisma.BedCreateWithoutWardInput[] | Prisma.BedUncheckedCreateWithoutWardInput[]
+  connectOrCreate?: Prisma.BedCreateOrConnectWithoutWardInput | Prisma.BedCreateOrConnectWithoutWardInput[]
+  createMany?: Prisma.BedCreateManyWardInputEnvelope
+  connect?: Prisma.BedWhereUniqueInput | Prisma.BedWhereUniqueInput[]
+}
+
+export type BedUpdateManyWithoutWardNestedInput = {
+  create?: Prisma.XOR<Prisma.BedCreateWithoutWardInput, Prisma.BedUncheckedCreateWithoutWardInput> | Prisma.BedCreateWithoutWardInput[] | Prisma.BedUncheckedCreateWithoutWardInput[]
+  connectOrCreate?: Prisma.BedCreateOrConnectWithoutWardInput | Prisma.BedCreateOrConnectWithoutWardInput[]
+  upsert?: Prisma.BedUpsertWithWhereUniqueWithoutWardInput | Prisma.BedUpsertWithWhereUniqueWithoutWardInput[]
+  createMany?: Prisma.BedCreateManyWardInputEnvelope
+  set?: Prisma.BedWhereUniqueInput | Prisma.BedWhereUniqueInput[]
+  disconnect?: Prisma.BedWhereUniqueInput | Prisma.BedWhereUniqueInput[]
+  delete?: Prisma.BedWhereUniqueInput | Prisma.BedWhereUniqueInput[]
+  connect?: Prisma.BedWhereUniqueInput | Prisma.BedWhereUniqueInput[]
+  update?: Prisma.BedUpdateWithWhereUniqueWithoutWardInput | Prisma.BedUpdateWithWhereUniqueWithoutWardInput[]
+  updateMany?: Prisma.BedUpdateManyWithWhereWithoutWardInput | Prisma.BedUpdateManyWithWhereWithoutWardInput[]
+  deleteMany?: Prisma.BedScalarWhereInput | Prisma.BedScalarWhereInput[]
+}
+
+export type BedUncheckedUpdateManyWithoutWardNestedInput = {
+  create?: Prisma.XOR<Prisma.BedCreateWithoutWardInput, Prisma.BedUncheckedCreateWithoutWardInput> | Prisma.BedCreateWithoutWardInput[] | Prisma.BedUncheckedCreateWithoutWardInput[]
+  connectOrCreate?: Prisma.BedCreateOrConnectWithoutWardInput | Prisma.BedCreateOrConnectWithoutWardInput[]
+  upsert?: Prisma.BedUpsertWithWhereUniqueWithoutWardInput | Prisma.BedUpsertWithWhereUniqueWithoutWardInput[]
+  createMany?: Prisma.BedCreateManyWardInputEnvelope
+  set?: Prisma.BedWhereUniqueInput | Prisma.BedWhereUniqueInput[]
+  disconnect?: Prisma.BedWhereUniqueInput | Prisma.BedWhereUniqueInput[]
+  delete?: Prisma.BedWhereUniqueInput | Prisma.BedWhereUniqueInput[]
+  connect?: Prisma.BedWhereUniqueInput | Prisma.BedWhereUniqueInput[]
+  update?: Prisma.BedUpdateWithWhereUniqueWithoutWardInput | Prisma.BedUpdateWithWhereUniqueWithoutWardInput[]
+  updateMany?: Prisma.BedUpdateManyWithWhereWithoutWardInput | Prisma.BedUpdateManyWithWhereWithoutWardInput[]
+  deleteMany?: Prisma.BedScalarWhereInput | Prisma.BedScalarWhereInput[]
+}
+
 export type BedCreateNestedManyWithoutTenantInput = {
   create?: Prisma.XOR<Prisma.BedCreateWithoutTenantInput, Prisma.BedUncheckedCreateWithoutTenantInput> | Prisma.BedCreateWithoutTenantInput[] | Prisma.BedUncheckedCreateWithoutTenantInput[]
   connectOrCreate?: Prisma.BedCreateOrConnectWithoutTenantInput | Prisma.BedCreateOrConnectWithoutTenantInput[]
@@ -588,14 +654,16 @@ export type BedCreateWithoutAdmissionsInput = {
   updatedAt?: Date | string
   deletedAt?: Date | string | null
   tenant: Prisma.TenantCreateNestedOneWithoutBedsInput
-  room: Prisma.RoomCreateNestedOneWithoutBedsInput
+  ward: Prisma.WardCreateNestedOneWithoutBedsInput
+  room?: Prisma.RoomCreateNestedOneWithoutBedsInput
   occupancies?: Prisma.BedOccupancyCreateNestedManyWithoutBedInput
 }
 
 export type BedUncheckedCreateWithoutAdmissionsInput = {
   id?: string
   tenantId: string
-  roomId: string
+  wardId: string
+  roomId?: string | null
   code: string
   name?: string | null
   bedType?: string | null
@@ -632,14 +700,16 @@ export type BedUpdateWithoutAdmissionsInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   tenant?: Prisma.TenantUpdateOneRequiredWithoutBedsNestedInput
-  room?: Prisma.RoomUpdateOneRequiredWithoutBedsNestedInput
+  ward?: Prisma.WardUpdateOneRequiredWithoutBedsNestedInput
+  room?: Prisma.RoomUpdateOneWithoutBedsNestedInput
   occupancies?: Prisma.BedOccupancyUpdateManyWithoutBedNestedInput
 }
 
 export type BedUncheckedUpdateWithoutAdmissionsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   tenantId?: Prisma.StringFieldUpdateOperationsInput | string
-  roomId?: Prisma.StringFieldUpdateOperationsInput | string
+  wardId?: Prisma.StringFieldUpdateOperationsInput | string
+  roomId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   code?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   bedType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -660,14 +730,16 @@ export type BedCreateWithoutOccupanciesInput = {
   updatedAt?: Date | string
   deletedAt?: Date | string | null
   tenant: Prisma.TenantCreateNestedOneWithoutBedsInput
-  room: Prisma.RoomCreateNestedOneWithoutBedsInput
+  ward: Prisma.WardCreateNestedOneWithoutBedsInput
+  room?: Prisma.RoomCreateNestedOneWithoutBedsInput
   admissions?: Prisma.AdmissionCreateNestedManyWithoutBedInput
 }
 
 export type BedUncheckedCreateWithoutOccupanciesInput = {
   id?: string
   tenantId: string
-  roomId: string
+  wardId: string
+  roomId?: string | null
   code: string
   name?: string | null
   bedType?: string | null
@@ -704,14 +776,16 @@ export type BedUpdateWithoutOccupanciesInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   tenant?: Prisma.TenantUpdateOneRequiredWithoutBedsNestedInput
-  room?: Prisma.RoomUpdateOneRequiredWithoutBedsNestedInput
+  ward?: Prisma.WardUpdateOneRequiredWithoutBedsNestedInput
+  room?: Prisma.RoomUpdateOneWithoutBedsNestedInput
   admissions?: Prisma.AdmissionUpdateManyWithoutBedNestedInput
 }
 
 export type BedUncheckedUpdateWithoutOccupanciesInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   tenantId?: Prisma.StringFieldUpdateOperationsInput | string
-  roomId?: Prisma.StringFieldUpdateOperationsInput | string
+  wardId?: Prisma.StringFieldUpdateOperationsInput | string
+  roomId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   code?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   bedType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -732,6 +806,7 @@ export type BedCreateWithoutRoomInput = {
   updatedAt?: Date | string
   deletedAt?: Date | string | null
   tenant: Prisma.TenantCreateNestedOneWithoutBedsInput
+  ward: Prisma.WardCreateNestedOneWithoutBedsInput
   admissions?: Prisma.AdmissionCreateNestedManyWithoutBedInput
   occupancies?: Prisma.BedOccupancyCreateNestedManyWithoutBedInput
 }
@@ -739,6 +814,7 @@ export type BedCreateWithoutRoomInput = {
 export type BedUncheckedCreateWithoutRoomInput = {
   id?: string
   tenantId: string
+  wardId: string
   code: string
   name?: string | null
   bedType?: string | null
@@ -782,7 +858,8 @@ export type BedScalarWhereInput = {
   NOT?: Prisma.BedScalarWhereInput | Prisma.BedScalarWhereInput[]
   id?: Prisma.StringFilter<"Bed"> | string
   tenantId?: Prisma.StringFilter<"Bed"> | string
-  roomId?: Prisma.StringFilter<"Bed"> | string
+  wardId?: Prisma.StringFilter<"Bed"> | string
+  roomId?: Prisma.StringNullableFilter<"Bed"> | string | null
   code?: Prisma.StringFilter<"Bed"> | string
   name?: Prisma.StringNullableFilter<"Bed"> | string | null
   bedType?: Prisma.StringNullableFilter<"Bed"> | string | null
@@ -790,6 +867,62 @@ export type BedScalarWhereInput = {
   createdAt?: Prisma.DateTimeFilter<"Bed"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Bed"> | Date | string
   deletedAt?: Prisma.DateTimeNullableFilter<"Bed"> | Date | string | null
+}
+
+export type BedCreateWithoutWardInput = {
+  id?: string
+  code: string
+  name?: string | null
+  bedType?: string | null
+  status?: $Enums.BedStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  deletedAt?: Date | string | null
+  tenant: Prisma.TenantCreateNestedOneWithoutBedsInput
+  room?: Prisma.RoomCreateNestedOneWithoutBedsInput
+  admissions?: Prisma.AdmissionCreateNestedManyWithoutBedInput
+  occupancies?: Prisma.BedOccupancyCreateNestedManyWithoutBedInput
+}
+
+export type BedUncheckedCreateWithoutWardInput = {
+  id?: string
+  tenantId: string
+  roomId?: string | null
+  code: string
+  name?: string | null
+  bedType?: string | null
+  status?: $Enums.BedStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  deletedAt?: Date | string | null
+  admissions?: Prisma.AdmissionUncheckedCreateNestedManyWithoutBedInput
+  occupancies?: Prisma.BedOccupancyUncheckedCreateNestedManyWithoutBedInput
+}
+
+export type BedCreateOrConnectWithoutWardInput = {
+  where: Prisma.BedWhereUniqueInput
+  create: Prisma.XOR<Prisma.BedCreateWithoutWardInput, Prisma.BedUncheckedCreateWithoutWardInput>
+}
+
+export type BedCreateManyWardInputEnvelope = {
+  data: Prisma.BedCreateManyWardInput | Prisma.BedCreateManyWardInput[]
+  skipDuplicates?: boolean
+}
+
+export type BedUpsertWithWhereUniqueWithoutWardInput = {
+  where: Prisma.BedWhereUniqueInput
+  update: Prisma.XOR<Prisma.BedUpdateWithoutWardInput, Prisma.BedUncheckedUpdateWithoutWardInput>
+  create: Prisma.XOR<Prisma.BedCreateWithoutWardInput, Prisma.BedUncheckedCreateWithoutWardInput>
+}
+
+export type BedUpdateWithWhereUniqueWithoutWardInput = {
+  where: Prisma.BedWhereUniqueInput
+  data: Prisma.XOR<Prisma.BedUpdateWithoutWardInput, Prisma.BedUncheckedUpdateWithoutWardInput>
+}
+
+export type BedUpdateManyWithWhereWithoutWardInput = {
+  where: Prisma.BedScalarWhereInput
+  data: Prisma.XOR<Prisma.BedUpdateManyMutationInput, Prisma.BedUncheckedUpdateManyWithoutWardInput>
 }
 
 export type BedCreateWithoutTenantInput = {
@@ -801,14 +934,16 @@ export type BedCreateWithoutTenantInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
-  room: Prisma.RoomCreateNestedOneWithoutBedsInput
+  ward: Prisma.WardCreateNestedOneWithoutBedsInput
+  room?: Prisma.RoomCreateNestedOneWithoutBedsInput
   admissions?: Prisma.AdmissionCreateNestedManyWithoutBedInput
   occupancies?: Prisma.BedOccupancyCreateNestedManyWithoutBedInput
 }
 
 export type BedUncheckedCreateWithoutTenantInput = {
   id?: string
-  roomId: string
+  wardId: string
+  roomId?: string | null
   code: string
   name?: string | null
   bedType?: string | null
@@ -849,6 +984,7 @@ export type BedUpdateManyWithWhereWithoutTenantInput = {
 export type BedCreateManyRoomInput = {
   id?: string
   tenantId: string
+  wardId: string
   code: string
   name?: string | null
   bedType?: string | null
@@ -868,6 +1004,7 @@ export type BedUpdateWithoutRoomInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   tenant?: Prisma.TenantUpdateOneRequiredWithoutBedsNestedInput
+  ward?: Prisma.WardUpdateOneRequiredWithoutBedsNestedInput
   admissions?: Prisma.AdmissionUpdateManyWithoutBedNestedInput
   occupancies?: Prisma.BedOccupancyUpdateManyWithoutBedNestedInput
 }
@@ -875,6 +1012,7 @@ export type BedUpdateWithoutRoomInput = {
 export type BedUncheckedUpdateWithoutRoomInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   tenantId?: Prisma.StringFieldUpdateOperationsInput | string
+  wardId?: Prisma.StringFieldUpdateOperationsInput | string
   code?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   bedType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -889,6 +1027,63 @@ export type BedUncheckedUpdateWithoutRoomInput = {
 export type BedUncheckedUpdateManyWithoutRoomInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   tenantId?: Prisma.StringFieldUpdateOperationsInput | string
+  wardId?: Prisma.StringFieldUpdateOperationsInput | string
+  code?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bedType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumBedStatusFieldUpdateOperationsInput | $Enums.BedStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+}
+
+export type BedCreateManyWardInput = {
+  id?: string
+  tenantId: string
+  roomId?: string | null
+  code: string
+  name?: string | null
+  bedType?: string | null
+  status?: $Enums.BedStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  deletedAt?: Date | string | null
+}
+
+export type BedUpdateWithoutWardInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  code?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bedType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumBedStatusFieldUpdateOperationsInput | $Enums.BedStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  tenant?: Prisma.TenantUpdateOneRequiredWithoutBedsNestedInput
+  room?: Prisma.RoomUpdateOneWithoutBedsNestedInput
+  admissions?: Prisma.AdmissionUpdateManyWithoutBedNestedInput
+  occupancies?: Prisma.BedOccupancyUpdateManyWithoutBedNestedInput
+}
+
+export type BedUncheckedUpdateWithoutWardInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  tenantId?: Prisma.StringFieldUpdateOperationsInput | string
+  roomId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  code?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bedType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumBedStatusFieldUpdateOperationsInput | $Enums.BedStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  admissions?: Prisma.AdmissionUncheckedUpdateManyWithoutBedNestedInput
+  occupancies?: Prisma.BedOccupancyUncheckedUpdateManyWithoutBedNestedInput
+}
+
+export type BedUncheckedUpdateManyWithoutWardInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  tenantId?: Prisma.StringFieldUpdateOperationsInput | string
+  roomId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   code?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   bedType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -900,7 +1095,8 @@ export type BedUncheckedUpdateManyWithoutRoomInput = {
 
 export type BedCreateManyTenantInput = {
   id?: string
-  roomId: string
+  wardId: string
+  roomId?: string | null
   code: string
   name?: string | null
   bedType?: string | null
@@ -919,14 +1115,16 @@ export type BedUpdateWithoutTenantInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  room?: Prisma.RoomUpdateOneRequiredWithoutBedsNestedInput
+  ward?: Prisma.WardUpdateOneRequiredWithoutBedsNestedInput
+  room?: Prisma.RoomUpdateOneWithoutBedsNestedInput
   admissions?: Prisma.AdmissionUpdateManyWithoutBedNestedInput
   occupancies?: Prisma.BedOccupancyUpdateManyWithoutBedNestedInput
 }
 
 export type BedUncheckedUpdateWithoutTenantInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  roomId?: Prisma.StringFieldUpdateOperationsInput | string
+  wardId?: Prisma.StringFieldUpdateOperationsInput | string
+  roomId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   code?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   bedType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -940,7 +1138,8 @@ export type BedUncheckedUpdateWithoutTenantInput = {
 
 export type BedUncheckedUpdateManyWithoutTenantInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  roomId?: Prisma.StringFieldUpdateOperationsInput | string
+  wardId?: Prisma.StringFieldUpdateOperationsInput | string
+  roomId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   code?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   bedType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -993,6 +1192,7 @@ export type BedCountOutputTypeCountOccupanciesArgs<ExtArgs extends runtime.Types
 export type BedSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   tenantId?: boolean
+  wardId?: boolean
   roomId?: boolean
   code?: boolean
   name?: boolean
@@ -1002,7 +1202,8 @@ export type BedSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = ru
   updatedAt?: boolean
   deletedAt?: boolean
   tenant?: boolean | Prisma.TenantDefaultArgs<ExtArgs>
-  room?: boolean | Prisma.RoomDefaultArgs<ExtArgs>
+  ward?: boolean | Prisma.WardDefaultArgs<ExtArgs>
+  room?: boolean | Prisma.Bed$roomArgs<ExtArgs>
   admissions?: boolean | Prisma.Bed$admissionsArgs<ExtArgs>
   occupancies?: boolean | Prisma.Bed$occupanciesArgs<ExtArgs>
   _count?: boolean | Prisma.BedCountOutputTypeDefaultArgs<ExtArgs>
@@ -1013,6 +1214,7 @@ export type BedSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = ru
 export type BedSelectScalar = {
   id?: boolean
   tenantId?: boolean
+  wardId?: boolean
   roomId?: boolean
   code?: boolean
   name?: boolean
@@ -1023,10 +1225,11 @@ export type BedSelectScalar = {
   deletedAt?: boolean
 }
 
-export type BedOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "tenantId" | "roomId" | "code" | "name" | "bedType" | "status" | "createdAt" | "updatedAt" | "deletedAt", ExtArgs["result"]["bed"]>
+export type BedOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "tenantId" | "wardId" | "roomId" | "code" | "name" | "bedType" | "status" | "createdAt" | "updatedAt" | "deletedAt", ExtArgs["result"]["bed"]>
 export type BedInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   tenant?: boolean | Prisma.TenantDefaultArgs<ExtArgs>
-  room?: boolean | Prisma.RoomDefaultArgs<ExtArgs>
+  ward?: boolean | Prisma.WardDefaultArgs<ExtArgs>
+  room?: boolean | Prisma.Bed$roomArgs<ExtArgs>
   admissions?: boolean | Prisma.Bed$admissionsArgs<ExtArgs>
   occupancies?: boolean | Prisma.Bed$occupanciesArgs<ExtArgs>
   _count?: boolean | Prisma.BedCountOutputTypeDefaultArgs<ExtArgs>
@@ -1036,14 +1239,16 @@ export type $BedPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   name: "Bed"
   objects: {
     tenant: Prisma.$TenantPayload<ExtArgs>
-    room: Prisma.$RoomPayload<ExtArgs>
+    ward: Prisma.$WardPayload<ExtArgs>
+    room: Prisma.$RoomPayload<ExtArgs> | null
     admissions: Prisma.$AdmissionPayload<ExtArgs>[]
     occupancies: Prisma.$BedOccupancyPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
     tenantId: string
-    roomId: string
+    wardId: string
+    roomId: string | null
     code: string
     name: string | null
     bedType: string | null
@@ -1392,7 +1597,8 @@ readonly fields: BedFieldRefs;
 export interface Prisma__BedClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
   tenant<T extends Prisma.TenantDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.TenantDefaultArgs<ExtArgs>>): Prisma.Prisma__TenantClient<runtime.Types.Result.GetResult<Prisma.$TenantPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
-  room<T extends Prisma.RoomDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.RoomDefaultArgs<ExtArgs>>): Prisma.Prisma__RoomClient<runtime.Types.Result.GetResult<Prisma.$RoomPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+  ward<T extends Prisma.WardDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.WardDefaultArgs<ExtArgs>>): Prisma.Prisma__WardClient<runtime.Types.Result.GetResult<Prisma.$WardPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+  room<T extends Prisma.Bed$roomArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Bed$roomArgs<ExtArgs>>): Prisma.Prisma__RoomClient<runtime.Types.Result.GetResult<Prisma.$RoomPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   admissions<T extends Prisma.Bed$admissionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Bed$admissionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AdmissionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   occupancies<T extends Prisma.Bed$occupanciesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Bed$occupanciesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$BedOccupancyPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
@@ -1426,6 +1632,7 @@ export interface Prisma__BedClient<T, Null = never, ExtArgs extends runtime.Type
 export interface BedFieldRefs {
   readonly id: Prisma.FieldRef<"Bed", 'String'>
   readonly tenantId: Prisma.FieldRef<"Bed", 'String'>
+  readonly wardId: Prisma.FieldRef<"Bed", 'String'>
   readonly roomId: Prisma.FieldRef<"Bed", 'String'>
   readonly code: Prisma.FieldRef<"Bed", 'String'>
   readonly name: Prisma.FieldRef<"Bed", 'String'>
@@ -1779,6 +1986,25 @@ export type BedDeleteManyArgs<ExtArgs extends runtime.Types.Extensions.InternalA
    * Limit how many Beds to delete.
    */
   limit?: number
+}
+
+/**
+ * Bed.room
+ */
+export type Bed$roomArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Room
+   */
+  select?: Prisma.RoomSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Room
+   */
+  omit?: Prisma.RoomOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.RoomInclude<ExtArgs> | null
+  where?: Prisma.RoomWhereInput
 }
 
 /**

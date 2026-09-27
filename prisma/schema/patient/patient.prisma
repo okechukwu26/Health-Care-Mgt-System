@@ -16,6 +16,7 @@ enum PatientStatus {
   ACTIVE
   INACTIVE
   DECEASED
+  TRANSFERRED_OUT
 }
 
 model Patient {
@@ -41,7 +42,8 @@ model Patient {
   stateProvince   String?
   city            String?
   postalCode      String?
-
+  // transferSourceOf      PatientTransfer[] @relation("PatientTransfers")
+  createdFromTransfer   PatientTransfer?  @relation("PatientTransferDestinationPatient")
   nationality String?
   language    String?
   religion    String?
@@ -61,7 +63,10 @@ model Patient {
   registeredByMembership   Membership?        @relation("PatientRegisteredBy", fields: [registeredByMembershipId], references: [id], onDelete: SetNull)
   primaryLocationId        String?
   primaryLocation          Location?          @relation(fields: [primaryLocationId], references: [id], onDelete: SetNull)
-   patientAccount PatientAccount?
+  patientAccount           PatientAccount?
+  transfers                PatientTransfer[]  @relation("PatientTransfers")
+  calendars                Calendar[]         @relation("PatientCalendar")
+  calendarEvents           CalendarEvent[]
   createdAt DateTime  @default(now())
   updatedAt DateTime  @updatedAt
   deletedAt DateTime?
@@ -88,7 +93,8 @@ model PatientAccount {
   patient Patient @relation( fields: [patientId],references: [id],onDelete: Cascade)
 
   tenant Tenant @relation(fields: [tenantId],references: [id], onDelete: Cascade )
-
+  registeredByMembershipId String?
+  registeredByMembership   Membership?        @relation("PatientAccountRegisteredBy", fields: [registeredByMembershipId], references: [id], onDelete: SetNull)
   email         String?
   passwordHash  String?
   status        PatientAccountStatus @default(PENDING)

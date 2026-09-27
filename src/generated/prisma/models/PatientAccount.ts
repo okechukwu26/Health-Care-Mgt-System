@@ -39,6 +39,7 @@ export type PatientAccountMinAggregateOutputType = {
   patientId: string | null
   tenantId: string | null
   hasChangePassword: boolean | null
+  registeredByMembershipId: string | null
   email: string | null
   passwordHash: string | null
   status: $Enums.PatientAccountStatus | null
@@ -56,6 +57,7 @@ export type PatientAccountMaxAggregateOutputType = {
   patientId: string | null
   tenantId: string | null
   hasChangePassword: boolean | null
+  registeredByMembershipId: string | null
   email: string | null
   passwordHash: string | null
   status: $Enums.PatientAccountStatus | null
@@ -73,6 +75,7 @@ export type PatientAccountCountAggregateOutputType = {
   patientId: number
   tenantId: number
   hasChangePassword: number
+  registeredByMembershipId: number
   email: number
   passwordHash: number
   status: number
@@ -100,6 +103,7 @@ export type PatientAccountMinAggregateInputType = {
   patientId?: true
   tenantId?: true
   hasChangePassword?: true
+  registeredByMembershipId?: true
   email?: true
   passwordHash?: true
   status?: true
@@ -117,6 +121,7 @@ export type PatientAccountMaxAggregateInputType = {
   patientId?: true
   tenantId?: true
   hasChangePassword?: true
+  registeredByMembershipId?: true
   email?: true
   passwordHash?: true
   status?: true
@@ -134,6 +139,7 @@ export type PatientAccountCountAggregateInputType = {
   patientId?: true
   tenantId?: true
   hasChangePassword?: true
+  registeredByMembershipId?: true
   email?: true
   passwordHash?: true
   status?: true
@@ -238,6 +244,7 @@ export type PatientAccountGroupByOutputType = {
   patientId: string
   tenantId: string
   hasChangePassword: boolean
+  registeredByMembershipId: string | null
   email: string | null
   passwordHash: string | null
   status: $Enums.PatientAccountStatus
@@ -278,6 +285,7 @@ export type PatientAccountWhereInput = {
   patientId?: Prisma.StringFilter<"PatientAccount"> | string
   tenantId?: Prisma.StringFilter<"PatientAccount"> | string
   hasChangePassword?: Prisma.BoolFilter<"PatientAccount"> | boolean
+  registeredByMembershipId?: Prisma.StringNullableFilter<"PatientAccount"> | string | null
   email?: Prisma.StringNullableFilter<"PatientAccount"> | string | null
   passwordHash?: Prisma.StringNullableFilter<"PatientAccount"> | string | null
   status?: Prisma.EnumPatientAccountStatusFilter<"PatientAccount"> | $Enums.PatientAccountStatus
@@ -290,6 +298,7 @@ export type PatientAccountWhereInput = {
   deletedAt?: Prisma.DateTimeNullableFilter<"PatientAccount"> | Date | string | null
   patient?: Prisma.XOR<Prisma.PatientScalarRelationFilter, Prisma.PatientWhereInput>
   tenant?: Prisma.XOR<Prisma.TenantScalarRelationFilter, Prisma.TenantWhereInput>
+  registeredByMembership?: Prisma.XOR<Prisma.MembershipNullableScalarRelationFilter, Prisma.MembershipWhereInput> | null
   sessions?: Prisma.PatientSessionListRelationFilter
 }
 
@@ -298,6 +307,7 @@ export type PatientAccountOrderByWithRelationInput = {
   patientId?: Prisma.SortOrder
   tenantId?: Prisma.SortOrder
   hasChangePassword?: Prisma.SortOrder
+  registeredByMembershipId?: Prisma.SortOrderInput | Prisma.SortOrder
   email?: Prisma.SortOrderInput | Prisma.SortOrder
   passwordHash?: Prisma.SortOrderInput | Prisma.SortOrder
   status?: Prisma.SortOrder
@@ -310,6 +320,7 @@ export type PatientAccountOrderByWithRelationInput = {
   deletedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   patient?: Prisma.PatientOrderByWithRelationInput
   tenant?: Prisma.TenantOrderByWithRelationInput
+  registeredByMembership?: Prisma.MembershipOrderByWithRelationInput
   sessions?: Prisma.PatientSessionOrderByRelationAggregateInput
   _relevance?: Prisma.PatientAccountOrderByRelevanceInput
 }
@@ -323,6 +334,7 @@ export type PatientAccountWhereUniqueInput = Prisma.AtLeast<{
   NOT?: Prisma.PatientAccountWhereInput | Prisma.PatientAccountWhereInput[]
   tenantId?: Prisma.StringFilter<"PatientAccount"> | string
   hasChangePassword?: Prisma.BoolFilter<"PatientAccount"> | boolean
+  registeredByMembershipId?: Prisma.StringNullableFilter<"PatientAccount"> | string | null
   email?: Prisma.StringNullableFilter<"PatientAccount"> | string | null
   passwordHash?: Prisma.StringNullableFilter<"PatientAccount"> | string | null
   status?: Prisma.EnumPatientAccountStatusFilter<"PatientAccount"> | $Enums.PatientAccountStatus
@@ -335,6 +347,7 @@ export type PatientAccountWhereUniqueInput = Prisma.AtLeast<{
   deletedAt?: Prisma.DateTimeNullableFilter<"PatientAccount"> | Date | string | null
   patient?: Prisma.XOR<Prisma.PatientScalarRelationFilter, Prisma.PatientWhereInput>
   tenant?: Prisma.XOR<Prisma.TenantScalarRelationFilter, Prisma.TenantWhereInput>
+  registeredByMembership?: Prisma.XOR<Prisma.MembershipNullableScalarRelationFilter, Prisma.MembershipWhereInput> | null
   sessions?: Prisma.PatientSessionListRelationFilter
 }, "id" | "patientId" | "tenantId_email">
 
@@ -343,6 +356,7 @@ export type PatientAccountOrderByWithAggregationInput = {
   patientId?: Prisma.SortOrder
   tenantId?: Prisma.SortOrder
   hasChangePassword?: Prisma.SortOrder
+  registeredByMembershipId?: Prisma.SortOrderInput | Prisma.SortOrder
   email?: Prisma.SortOrderInput | Prisma.SortOrder
   passwordHash?: Prisma.SortOrderInput | Prisma.SortOrder
   status?: Prisma.SortOrder
@@ -368,6 +382,7 @@ export type PatientAccountScalarWhereWithAggregatesInput = {
   patientId?: Prisma.StringWithAggregatesFilter<"PatientAccount"> | string
   tenantId?: Prisma.StringWithAggregatesFilter<"PatientAccount"> | string
   hasChangePassword?: Prisma.BoolWithAggregatesFilter<"PatientAccount"> | boolean
+  registeredByMembershipId?: Prisma.StringNullableWithAggregatesFilter<"PatientAccount"> | string | null
   email?: Prisma.StringNullableWithAggregatesFilter<"PatientAccount"> | string | null
   passwordHash?: Prisma.StringNullableWithAggregatesFilter<"PatientAccount"> | string | null
   status?: Prisma.EnumPatientAccountStatusWithAggregatesFilter<"PatientAccount"> | $Enums.PatientAccountStatus
@@ -395,6 +410,7 @@ export type PatientAccountCreateInput = {
   deletedAt?: Date | string | null
   patient: Prisma.PatientCreateNestedOneWithoutPatientAccountInput
   tenant: Prisma.TenantCreateNestedOneWithoutPatientAccountInput
+  registeredByMembership?: Prisma.MembershipCreateNestedOneWithoutPatientAccountInput
   sessions?: Prisma.PatientSessionCreateNestedManyWithoutPatientAccountInput
 }
 
@@ -403,6 +419,7 @@ export type PatientAccountUncheckedCreateInput = {
   patientId: string
   tenantId: string
   hasChangePassword?: boolean
+  registeredByMembershipId?: string | null
   email?: string | null
   passwordHash?: string | null
   status?: $Enums.PatientAccountStatus
@@ -431,6 +448,7 @@ export type PatientAccountUpdateInput = {
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   patient?: Prisma.PatientUpdateOneRequiredWithoutPatientAccountNestedInput
   tenant?: Prisma.TenantUpdateOneRequiredWithoutPatientAccountNestedInput
+  registeredByMembership?: Prisma.MembershipUpdateOneWithoutPatientAccountNestedInput
   sessions?: Prisma.PatientSessionUpdateManyWithoutPatientAccountNestedInput
 }
 
@@ -439,6 +457,7 @@ export type PatientAccountUncheckedUpdateInput = {
   patientId?: Prisma.StringFieldUpdateOperationsInput | string
   tenantId?: Prisma.StringFieldUpdateOperationsInput | string
   hasChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  registeredByMembershipId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumPatientAccountStatusFieldUpdateOperationsInput | $Enums.PatientAccountStatus
@@ -457,6 +476,7 @@ export type PatientAccountCreateManyInput = {
   patientId: string
   tenantId: string
   hasChangePassword?: boolean
+  registeredByMembershipId?: string | null
   email?: string | null
   passwordHash?: string | null
   status?: $Enums.PatientAccountStatus
@@ -489,6 +509,7 @@ export type PatientAccountUncheckedUpdateManyInput = {
   patientId?: Prisma.StringFieldUpdateOperationsInput | string
   tenantId?: Prisma.StringFieldUpdateOperationsInput | string
   hasChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  registeredByMembershipId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumPatientAccountStatusFieldUpdateOperationsInput | $Enums.PatientAccountStatus
@@ -499,6 +520,16 @@ export type PatientAccountUncheckedUpdateManyInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+}
+
+export type PatientAccountListRelationFilter = {
+  every?: Prisma.PatientAccountWhereInput
+  some?: Prisma.PatientAccountWhereInput
+  none?: Prisma.PatientAccountWhereInput
+}
+
+export type PatientAccountOrderByRelationAggregateInput = {
+  _count?: Prisma.SortOrder
 }
 
 export type PatientAccountNullableScalarRelationFilter = {
@@ -522,6 +553,7 @@ export type PatientAccountCountOrderByAggregateInput = {
   patientId?: Prisma.SortOrder
   tenantId?: Prisma.SortOrder
   hasChangePassword?: Prisma.SortOrder
+  registeredByMembershipId?: Prisma.SortOrder
   email?: Prisma.SortOrder
   passwordHash?: Prisma.SortOrder
   status?: Prisma.SortOrder
@@ -543,6 +575,7 @@ export type PatientAccountMaxOrderByAggregateInput = {
   patientId?: Prisma.SortOrder
   tenantId?: Prisma.SortOrder
   hasChangePassword?: Prisma.SortOrder
+  registeredByMembershipId?: Prisma.SortOrder
   email?: Prisma.SortOrder
   passwordHash?: Prisma.SortOrder
   status?: Prisma.SortOrder
@@ -560,6 +593,7 @@ export type PatientAccountMinOrderByAggregateInput = {
   patientId?: Prisma.SortOrder
   tenantId?: Prisma.SortOrder
   hasChangePassword?: Prisma.SortOrder
+  registeredByMembershipId?: Prisma.SortOrder
   email?: Prisma.SortOrder
   passwordHash?: Prisma.SortOrder
   status?: Prisma.SortOrder
@@ -581,14 +615,46 @@ export type PatientAccountScalarRelationFilter = {
   isNot?: Prisma.PatientAccountWhereInput
 }
 
-export type PatientAccountListRelationFilter = {
-  every?: Prisma.PatientAccountWhereInput
-  some?: Prisma.PatientAccountWhereInput
-  none?: Prisma.PatientAccountWhereInput
+export type PatientAccountCreateNestedManyWithoutRegisteredByMembershipInput = {
+  create?: Prisma.XOR<Prisma.PatientAccountCreateWithoutRegisteredByMembershipInput, Prisma.PatientAccountUncheckedCreateWithoutRegisteredByMembershipInput> | Prisma.PatientAccountCreateWithoutRegisteredByMembershipInput[] | Prisma.PatientAccountUncheckedCreateWithoutRegisteredByMembershipInput[]
+  connectOrCreate?: Prisma.PatientAccountCreateOrConnectWithoutRegisteredByMembershipInput | Prisma.PatientAccountCreateOrConnectWithoutRegisteredByMembershipInput[]
+  createMany?: Prisma.PatientAccountCreateManyRegisteredByMembershipInputEnvelope
+  connect?: Prisma.PatientAccountWhereUniqueInput | Prisma.PatientAccountWhereUniqueInput[]
 }
 
-export type PatientAccountOrderByRelationAggregateInput = {
-  _count?: Prisma.SortOrder
+export type PatientAccountUncheckedCreateNestedManyWithoutRegisteredByMembershipInput = {
+  create?: Prisma.XOR<Prisma.PatientAccountCreateWithoutRegisteredByMembershipInput, Prisma.PatientAccountUncheckedCreateWithoutRegisteredByMembershipInput> | Prisma.PatientAccountCreateWithoutRegisteredByMembershipInput[] | Prisma.PatientAccountUncheckedCreateWithoutRegisteredByMembershipInput[]
+  connectOrCreate?: Prisma.PatientAccountCreateOrConnectWithoutRegisteredByMembershipInput | Prisma.PatientAccountCreateOrConnectWithoutRegisteredByMembershipInput[]
+  createMany?: Prisma.PatientAccountCreateManyRegisteredByMembershipInputEnvelope
+  connect?: Prisma.PatientAccountWhereUniqueInput | Prisma.PatientAccountWhereUniqueInput[]
+}
+
+export type PatientAccountUpdateManyWithoutRegisteredByMembershipNestedInput = {
+  create?: Prisma.XOR<Prisma.PatientAccountCreateWithoutRegisteredByMembershipInput, Prisma.PatientAccountUncheckedCreateWithoutRegisteredByMembershipInput> | Prisma.PatientAccountCreateWithoutRegisteredByMembershipInput[] | Prisma.PatientAccountUncheckedCreateWithoutRegisteredByMembershipInput[]
+  connectOrCreate?: Prisma.PatientAccountCreateOrConnectWithoutRegisteredByMembershipInput | Prisma.PatientAccountCreateOrConnectWithoutRegisteredByMembershipInput[]
+  upsert?: Prisma.PatientAccountUpsertWithWhereUniqueWithoutRegisteredByMembershipInput | Prisma.PatientAccountUpsertWithWhereUniqueWithoutRegisteredByMembershipInput[]
+  createMany?: Prisma.PatientAccountCreateManyRegisteredByMembershipInputEnvelope
+  set?: Prisma.PatientAccountWhereUniqueInput | Prisma.PatientAccountWhereUniqueInput[]
+  disconnect?: Prisma.PatientAccountWhereUniqueInput | Prisma.PatientAccountWhereUniqueInput[]
+  delete?: Prisma.PatientAccountWhereUniqueInput | Prisma.PatientAccountWhereUniqueInput[]
+  connect?: Prisma.PatientAccountWhereUniqueInput | Prisma.PatientAccountWhereUniqueInput[]
+  update?: Prisma.PatientAccountUpdateWithWhereUniqueWithoutRegisteredByMembershipInput | Prisma.PatientAccountUpdateWithWhereUniqueWithoutRegisteredByMembershipInput[]
+  updateMany?: Prisma.PatientAccountUpdateManyWithWhereWithoutRegisteredByMembershipInput | Prisma.PatientAccountUpdateManyWithWhereWithoutRegisteredByMembershipInput[]
+  deleteMany?: Prisma.PatientAccountScalarWhereInput | Prisma.PatientAccountScalarWhereInput[]
+}
+
+export type PatientAccountUncheckedUpdateManyWithoutRegisteredByMembershipNestedInput = {
+  create?: Prisma.XOR<Prisma.PatientAccountCreateWithoutRegisteredByMembershipInput, Prisma.PatientAccountUncheckedCreateWithoutRegisteredByMembershipInput> | Prisma.PatientAccountCreateWithoutRegisteredByMembershipInput[] | Prisma.PatientAccountUncheckedCreateWithoutRegisteredByMembershipInput[]
+  connectOrCreate?: Prisma.PatientAccountCreateOrConnectWithoutRegisteredByMembershipInput | Prisma.PatientAccountCreateOrConnectWithoutRegisteredByMembershipInput[]
+  upsert?: Prisma.PatientAccountUpsertWithWhereUniqueWithoutRegisteredByMembershipInput | Prisma.PatientAccountUpsertWithWhereUniqueWithoutRegisteredByMembershipInput[]
+  createMany?: Prisma.PatientAccountCreateManyRegisteredByMembershipInputEnvelope
+  set?: Prisma.PatientAccountWhereUniqueInput | Prisma.PatientAccountWhereUniqueInput[]
+  disconnect?: Prisma.PatientAccountWhereUniqueInput | Prisma.PatientAccountWhereUniqueInput[]
+  delete?: Prisma.PatientAccountWhereUniqueInput | Prisma.PatientAccountWhereUniqueInput[]
+  connect?: Prisma.PatientAccountWhereUniqueInput | Prisma.PatientAccountWhereUniqueInput[]
+  update?: Prisma.PatientAccountUpdateWithWhereUniqueWithoutRegisteredByMembershipInput | Prisma.PatientAccountUpdateWithWhereUniqueWithoutRegisteredByMembershipInput[]
+  updateMany?: Prisma.PatientAccountUpdateManyWithWhereWithoutRegisteredByMembershipInput | Prisma.PatientAccountUpdateManyWithWhereWithoutRegisteredByMembershipInput[]
+  deleteMany?: Prisma.PatientAccountScalarWhereInput | Prisma.PatientAccountScalarWhereInput[]
 }
 
 export type PatientAccountCreateNestedOneWithoutPatientInput = {
@@ -683,6 +749,89 @@ export type PatientAccountUncheckedUpdateManyWithoutTenantNestedInput = {
   deleteMany?: Prisma.PatientAccountScalarWhereInput | Prisma.PatientAccountScalarWhereInput[]
 }
 
+export type PatientAccountCreateWithoutRegisteredByMembershipInput = {
+  id?: string
+  hasChangePassword?: boolean
+  email?: string | null
+  passwordHash?: string | null
+  status?: $Enums.PatientAccountStatus
+  emailVerifiedAt?: Date | string | null
+  lastLoginAt?: Date | string | null
+  failedLoginAttempts?: number
+  lockedUntil?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  deletedAt?: Date | string | null
+  patient: Prisma.PatientCreateNestedOneWithoutPatientAccountInput
+  tenant: Prisma.TenantCreateNestedOneWithoutPatientAccountInput
+  sessions?: Prisma.PatientSessionCreateNestedManyWithoutPatientAccountInput
+}
+
+export type PatientAccountUncheckedCreateWithoutRegisteredByMembershipInput = {
+  id?: string
+  patientId: string
+  tenantId: string
+  hasChangePassword?: boolean
+  email?: string | null
+  passwordHash?: string | null
+  status?: $Enums.PatientAccountStatus
+  emailVerifiedAt?: Date | string | null
+  lastLoginAt?: Date | string | null
+  failedLoginAttempts?: number
+  lockedUntil?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  deletedAt?: Date | string | null
+  sessions?: Prisma.PatientSessionUncheckedCreateNestedManyWithoutPatientAccountInput
+}
+
+export type PatientAccountCreateOrConnectWithoutRegisteredByMembershipInput = {
+  where: Prisma.PatientAccountWhereUniqueInput
+  create: Prisma.XOR<Prisma.PatientAccountCreateWithoutRegisteredByMembershipInput, Prisma.PatientAccountUncheckedCreateWithoutRegisteredByMembershipInput>
+}
+
+export type PatientAccountCreateManyRegisteredByMembershipInputEnvelope = {
+  data: Prisma.PatientAccountCreateManyRegisteredByMembershipInput | Prisma.PatientAccountCreateManyRegisteredByMembershipInput[]
+  skipDuplicates?: boolean
+}
+
+export type PatientAccountUpsertWithWhereUniqueWithoutRegisteredByMembershipInput = {
+  where: Prisma.PatientAccountWhereUniqueInput
+  update: Prisma.XOR<Prisma.PatientAccountUpdateWithoutRegisteredByMembershipInput, Prisma.PatientAccountUncheckedUpdateWithoutRegisteredByMembershipInput>
+  create: Prisma.XOR<Prisma.PatientAccountCreateWithoutRegisteredByMembershipInput, Prisma.PatientAccountUncheckedCreateWithoutRegisteredByMembershipInput>
+}
+
+export type PatientAccountUpdateWithWhereUniqueWithoutRegisteredByMembershipInput = {
+  where: Prisma.PatientAccountWhereUniqueInput
+  data: Prisma.XOR<Prisma.PatientAccountUpdateWithoutRegisteredByMembershipInput, Prisma.PatientAccountUncheckedUpdateWithoutRegisteredByMembershipInput>
+}
+
+export type PatientAccountUpdateManyWithWhereWithoutRegisteredByMembershipInput = {
+  where: Prisma.PatientAccountScalarWhereInput
+  data: Prisma.XOR<Prisma.PatientAccountUpdateManyMutationInput, Prisma.PatientAccountUncheckedUpdateManyWithoutRegisteredByMembershipInput>
+}
+
+export type PatientAccountScalarWhereInput = {
+  AND?: Prisma.PatientAccountScalarWhereInput | Prisma.PatientAccountScalarWhereInput[]
+  OR?: Prisma.PatientAccountScalarWhereInput[]
+  NOT?: Prisma.PatientAccountScalarWhereInput | Prisma.PatientAccountScalarWhereInput[]
+  id?: Prisma.StringFilter<"PatientAccount"> | string
+  patientId?: Prisma.StringFilter<"PatientAccount"> | string
+  tenantId?: Prisma.StringFilter<"PatientAccount"> | string
+  hasChangePassword?: Prisma.BoolFilter<"PatientAccount"> | boolean
+  registeredByMembershipId?: Prisma.StringNullableFilter<"PatientAccount"> | string | null
+  email?: Prisma.StringNullableFilter<"PatientAccount"> | string | null
+  passwordHash?: Prisma.StringNullableFilter<"PatientAccount"> | string | null
+  status?: Prisma.EnumPatientAccountStatusFilter<"PatientAccount"> | $Enums.PatientAccountStatus
+  emailVerifiedAt?: Prisma.DateTimeNullableFilter<"PatientAccount"> | Date | string | null
+  lastLoginAt?: Prisma.DateTimeNullableFilter<"PatientAccount"> | Date | string | null
+  failedLoginAttempts?: Prisma.IntFilter<"PatientAccount"> | number
+  lockedUntil?: Prisma.DateTimeNullableFilter<"PatientAccount"> | Date | string | null
+  createdAt?: Prisma.DateTimeFilter<"PatientAccount"> | Date | string
+  updatedAt?: Prisma.DateTimeFilter<"PatientAccount"> | Date | string
+  deletedAt?: Prisma.DateTimeNullableFilter<"PatientAccount"> | Date | string | null
+}
+
 export type PatientAccountCreateWithoutPatientInput = {
   id?: string
   hasChangePassword?: boolean
@@ -697,6 +846,7 @@ export type PatientAccountCreateWithoutPatientInput = {
   updatedAt?: Date | string
   deletedAt?: Date | string | null
   tenant: Prisma.TenantCreateNestedOneWithoutPatientAccountInput
+  registeredByMembership?: Prisma.MembershipCreateNestedOneWithoutPatientAccountInput
   sessions?: Prisma.PatientSessionCreateNestedManyWithoutPatientAccountInput
 }
 
@@ -704,6 +854,7 @@ export type PatientAccountUncheckedCreateWithoutPatientInput = {
   id?: string
   tenantId: string
   hasChangePassword?: boolean
+  registeredByMembershipId?: string | null
   email?: string | null
   passwordHash?: string | null
   status?: $Enums.PatientAccountStatus
@@ -747,6 +898,7 @@ export type PatientAccountUpdateWithoutPatientInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   tenant?: Prisma.TenantUpdateOneRequiredWithoutPatientAccountNestedInput
+  registeredByMembership?: Prisma.MembershipUpdateOneWithoutPatientAccountNestedInput
   sessions?: Prisma.PatientSessionUpdateManyWithoutPatientAccountNestedInput
 }
 
@@ -754,6 +906,7 @@ export type PatientAccountUncheckedUpdateWithoutPatientInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   tenantId?: Prisma.StringFieldUpdateOperationsInput | string
   hasChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  registeredByMembershipId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumPatientAccountStatusFieldUpdateOperationsInput | $Enums.PatientAccountStatus
@@ -782,6 +935,7 @@ export type PatientAccountCreateWithoutSessionsInput = {
   deletedAt?: Date | string | null
   patient: Prisma.PatientCreateNestedOneWithoutPatientAccountInput
   tenant: Prisma.TenantCreateNestedOneWithoutPatientAccountInput
+  registeredByMembership?: Prisma.MembershipCreateNestedOneWithoutPatientAccountInput
 }
 
 export type PatientAccountUncheckedCreateWithoutSessionsInput = {
@@ -789,6 +943,7 @@ export type PatientAccountUncheckedCreateWithoutSessionsInput = {
   patientId: string
   tenantId: string
   hasChangePassword?: boolean
+  registeredByMembershipId?: string | null
   email?: string | null
   passwordHash?: string | null
   status?: $Enums.PatientAccountStatus
@@ -832,6 +987,7 @@ export type PatientAccountUpdateWithoutSessionsInput = {
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   patient?: Prisma.PatientUpdateOneRequiredWithoutPatientAccountNestedInput
   tenant?: Prisma.TenantUpdateOneRequiredWithoutPatientAccountNestedInput
+  registeredByMembership?: Prisma.MembershipUpdateOneWithoutPatientAccountNestedInput
 }
 
 export type PatientAccountUncheckedUpdateWithoutSessionsInput = {
@@ -839,6 +995,7 @@ export type PatientAccountUncheckedUpdateWithoutSessionsInput = {
   patientId?: Prisma.StringFieldUpdateOperationsInput | string
   tenantId?: Prisma.StringFieldUpdateOperationsInput | string
   hasChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  registeredByMembershipId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumPatientAccountStatusFieldUpdateOperationsInput | $Enums.PatientAccountStatus
@@ -865,6 +1022,7 @@ export type PatientAccountCreateWithoutTenantInput = {
   updatedAt?: Date | string
   deletedAt?: Date | string | null
   patient: Prisma.PatientCreateNestedOneWithoutPatientAccountInput
+  registeredByMembership?: Prisma.MembershipCreateNestedOneWithoutPatientAccountInput
   sessions?: Prisma.PatientSessionCreateNestedManyWithoutPatientAccountInput
 }
 
@@ -872,6 +1030,7 @@ export type PatientAccountUncheckedCreateWithoutTenantInput = {
   id?: string
   patientId: string
   hasChangePassword?: boolean
+  registeredByMembershipId?: string | null
   email?: string | null
   passwordHash?: string | null
   status?: $Enums.PatientAccountStatus
@@ -911,30 +1070,81 @@ export type PatientAccountUpdateManyWithWhereWithoutTenantInput = {
   data: Prisma.XOR<Prisma.PatientAccountUpdateManyMutationInput, Prisma.PatientAccountUncheckedUpdateManyWithoutTenantInput>
 }
 
-export type PatientAccountScalarWhereInput = {
-  AND?: Prisma.PatientAccountScalarWhereInput | Prisma.PatientAccountScalarWhereInput[]
-  OR?: Prisma.PatientAccountScalarWhereInput[]
-  NOT?: Prisma.PatientAccountScalarWhereInput | Prisma.PatientAccountScalarWhereInput[]
-  id?: Prisma.StringFilter<"PatientAccount"> | string
-  patientId?: Prisma.StringFilter<"PatientAccount"> | string
-  tenantId?: Prisma.StringFilter<"PatientAccount"> | string
-  hasChangePassword?: Prisma.BoolFilter<"PatientAccount"> | boolean
-  email?: Prisma.StringNullableFilter<"PatientAccount"> | string | null
-  passwordHash?: Prisma.StringNullableFilter<"PatientAccount"> | string | null
-  status?: Prisma.EnumPatientAccountStatusFilter<"PatientAccount"> | $Enums.PatientAccountStatus
-  emailVerifiedAt?: Prisma.DateTimeNullableFilter<"PatientAccount"> | Date | string | null
-  lastLoginAt?: Prisma.DateTimeNullableFilter<"PatientAccount"> | Date | string | null
-  failedLoginAttempts?: Prisma.IntFilter<"PatientAccount"> | number
-  lockedUntil?: Prisma.DateTimeNullableFilter<"PatientAccount"> | Date | string | null
-  createdAt?: Prisma.DateTimeFilter<"PatientAccount"> | Date | string
-  updatedAt?: Prisma.DateTimeFilter<"PatientAccount"> | Date | string
-  deletedAt?: Prisma.DateTimeNullableFilter<"PatientAccount"> | Date | string | null
+export type PatientAccountCreateManyRegisteredByMembershipInput = {
+  id?: string
+  patientId: string
+  tenantId: string
+  hasChangePassword?: boolean
+  email?: string | null
+  passwordHash?: string | null
+  status?: $Enums.PatientAccountStatus
+  emailVerifiedAt?: Date | string | null
+  lastLoginAt?: Date | string | null
+  failedLoginAttempts?: number
+  lockedUntil?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  deletedAt?: Date | string | null
+}
+
+export type PatientAccountUpdateWithoutRegisteredByMembershipInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  hasChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumPatientAccountStatusFieldUpdateOperationsInput | $Enums.PatientAccountStatus
+  emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  failedLoginAttempts?: Prisma.IntFieldUpdateOperationsInput | number
+  lockedUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  patient?: Prisma.PatientUpdateOneRequiredWithoutPatientAccountNestedInput
+  tenant?: Prisma.TenantUpdateOneRequiredWithoutPatientAccountNestedInput
+  sessions?: Prisma.PatientSessionUpdateManyWithoutPatientAccountNestedInput
+}
+
+export type PatientAccountUncheckedUpdateWithoutRegisteredByMembershipInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  patientId?: Prisma.StringFieldUpdateOperationsInput | string
+  tenantId?: Prisma.StringFieldUpdateOperationsInput | string
+  hasChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumPatientAccountStatusFieldUpdateOperationsInput | $Enums.PatientAccountStatus
+  emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  failedLoginAttempts?: Prisma.IntFieldUpdateOperationsInput | number
+  lockedUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  sessions?: Prisma.PatientSessionUncheckedUpdateManyWithoutPatientAccountNestedInput
+}
+
+export type PatientAccountUncheckedUpdateManyWithoutRegisteredByMembershipInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  patientId?: Prisma.StringFieldUpdateOperationsInput | string
+  tenantId?: Prisma.StringFieldUpdateOperationsInput | string
+  hasChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumPatientAccountStatusFieldUpdateOperationsInput | $Enums.PatientAccountStatus
+  emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  failedLoginAttempts?: Prisma.IntFieldUpdateOperationsInput | number
+  lockedUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
 
 export type PatientAccountCreateManyTenantInput = {
   id?: string
   patientId: string
   hasChangePassword?: boolean
+  registeredByMembershipId?: string | null
   email?: string | null
   passwordHash?: string | null
   status?: $Enums.PatientAccountStatus
@@ -961,6 +1171,7 @@ export type PatientAccountUpdateWithoutTenantInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   patient?: Prisma.PatientUpdateOneRequiredWithoutPatientAccountNestedInput
+  registeredByMembership?: Prisma.MembershipUpdateOneWithoutPatientAccountNestedInput
   sessions?: Prisma.PatientSessionUpdateManyWithoutPatientAccountNestedInput
 }
 
@@ -968,6 +1179,7 @@ export type PatientAccountUncheckedUpdateWithoutTenantInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   patientId?: Prisma.StringFieldUpdateOperationsInput | string
   hasChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  registeredByMembershipId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumPatientAccountStatusFieldUpdateOperationsInput | $Enums.PatientAccountStatus
@@ -985,6 +1197,7 @@ export type PatientAccountUncheckedUpdateManyWithoutTenantInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   patientId?: Prisma.StringFieldUpdateOperationsInput | string
   hasChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  registeredByMembershipId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumPatientAccountStatusFieldUpdateOperationsInput | $Enums.PatientAccountStatus
@@ -1033,6 +1246,7 @@ export type PatientAccountSelect<ExtArgs extends runtime.Types.Extensions.Intern
   patientId?: boolean
   tenantId?: boolean
   hasChangePassword?: boolean
+  registeredByMembershipId?: boolean
   email?: boolean
   passwordHash?: boolean
   status?: boolean
@@ -1045,6 +1259,7 @@ export type PatientAccountSelect<ExtArgs extends runtime.Types.Extensions.Intern
   deletedAt?: boolean
   patient?: boolean | Prisma.PatientDefaultArgs<ExtArgs>
   tenant?: boolean | Prisma.TenantDefaultArgs<ExtArgs>
+  registeredByMembership?: boolean | Prisma.PatientAccount$registeredByMembershipArgs<ExtArgs>
   sessions?: boolean | Prisma.PatientAccount$sessionsArgs<ExtArgs>
   _count?: boolean | Prisma.PatientAccountCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["patientAccount"]>
@@ -1056,6 +1271,7 @@ export type PatientAccountSelectScalar = {
   patientId?: boolean
   tenantId?: boolean
   hasChangePassword?: boolean
+  registeredByMembershipId?: boolean
   email?: boolean
   passwordHash?: boolean
   status?: boolean
@@ -1068,10 +1284,11 @@ export type PatientAccountSelectScalar = {
   deletedAt?: boolean
 }
 
-export type PatientAccountOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "patientId" | "tenantId" | "hasChangePassword" | "email" | "passwordHash" | "status" | "emailVerifiedAt" | "lastLoginAt" | "failedLoginAttempts" | "lockedUntil" | "createdAt" | "updatedAt" | "deletedAt", ExtArgs["result"]["patientAccount"]>
+export type PatientAccountOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "patientId" | "tenantId" | "hasChangePassword" | "registeredByMembershipId" | "email" | "passwordHash" | "status" | "emailVerifiedAt" | "lastLoginAt" | "failedLoginAttempts" | "lockedUntil" | "createdAt" | "updatedAt" | "deletedAt", ExtArgs["result"]["patientAccount"]>
 export type PatientAccountInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   patient?: boolean | Prisma.PatientDefaultArgs<ExtArgs>
   tenant?: boolean | Prisma.TenantDefaultArgs<ExtArgs>
+  registeredByMembership?: boolean | Prisma.PatientAccount$registeredByMembershipArgs<ExtArgs>
   sessions?: boolean | Prisma.PatientAccount$sessionsArgs<ExtArgs>
   _count?: boolean | Prisma.PatientAccountCountOutputTypeDefaultArgs<ExtArgs>
 }
@@ -1081,6 +1298,7 @@ export type $PatientAccountPayload<ExtArgs extends runtime.Types.Extensions.Inte
   objects: {
     patient: Prisma.$PatientPayload<ExtArgs>
     tenant: Prisma.$TenantPayload<ExtArgs>
+    registeredByMembership: Prisma.$MembershipPayload<ExtArgs> | null
     sessions: Prisma.$PatientSessionPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
@@ -1088,6 +1306,7 @@ export type $PatientAccountPayload<ExtArgs extends runtime.Types.Extensions.Inte
     patientId: string
     tenantId: string
     hasChangePassword: boolean
+    registeredByMembershipId: string | null
     email: string | null
     passwordHash: string | null
     status: $Enums.PatientAccountStatus
@@ -1440,6 +1659,7 @@ export interface Prisma__PatientAccountClient<T, Null = never, ExtArgs extends r
   readonly [Symbol.toStringTag]: "PrismaPromise"
   patient<T extends Prisma.PatientDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.PatientDefaultArgs<ExtArgs>>): Prisma.Prisma__PatientClient<runtime.Types.Result.GetResult<Prisma.$PatientPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   tenant<T extends Prisma.TenantDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.TenantDefaultArgs<ExtArgs>>): Prisma.Prisma__TenantClient<runtime.Types.Result.GetResult<Prisma.$TenantPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+  registeredByMembership<T extends Prisma.PatientAccount$registeredByMembershipArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.PatientAccount$registeredByMembershipArgs<ExtArgs>>): Prisma.Prisma__MembershipClient<runtime.Types.Result.GetResult<Prisma.$MembershipPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   sessions<T extends Prisma.PatientAccount$sessionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.PatientAccount$sessionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PatientSessionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
@@ -1474,6 +1694,7 @@ export interface PatientAccountFieldRefs {
   readonly patientId: Prisma.FieldRef<"PatientAccount", 'String'>
   readonly tenantId: Prisma.FieldRef<"PatientAccount", 'String'>
   readonly hasChangePassword: Prisma.FieldRef<"PatientAccount", 'Boolean'>
+  readonly registeredByMembershipId: Prisma.FieldRef<"PatientAccount", 'String'>
   readonly email: Prisma.FieldRef<"PatientAccount", 'String'>
   readonly passwordHash: Prisma.FieldRef<"PatientAccount", 'String'>
   readonly status: Prisma.FieldRef<"PatientAccount", 'PatientAccountStatus'>
@@ -1829,6 +2050,25 @@ export type PatientAccountDeleteManyArgs<ExtArgs extends runtime.Types.Extension
    * Limit how many PatientAccounts to delete.
    */
   limit?: number
+}
+
+/**
+ * PatientAccount.registeredByMembership
+ */
+export type PatientAccount$registeredByMembershipArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Membership
+   */
+  select?: Prisma.MembershipSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Membership
+   */
+  omit?: Prisma.MembershipOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.MembershipInclude<ExtArgs> | null
+  where?: Prisma.MembershipWhereInput
 }
 
 /**
