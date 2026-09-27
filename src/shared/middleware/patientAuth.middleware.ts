@@ -30,14 +30,13 @@ export async function authenticatePatient(
   next: NextFunction,
 ): Promise<void> {
   try {
-    console.log("got here");
     const header = req.header("authorization") ?? "";
     const rawToken = header.startsWith("Bearer ") ? header.slice(7) : "";
     if (!rawToken) throw new UnauthorizedError("Missing bearer token");
 
     const payload = tokenService.verify(rawToken);
     if (!payload.jti) throw new UnauthorizedError("Token missing jti claim");
-    console.log({ payload });
+
     const session = await sessionRepo.findByJti(payload.jti);
     if (!session) throw new UnauthorizedError("Session not found");
 

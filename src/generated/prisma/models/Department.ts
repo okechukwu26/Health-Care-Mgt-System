@@ -238,7 +238,10 @@ export type DepartmentWhereInput = {
   appointments?: Prisma.AppointmentListRelationFilter
   calendarEvents?: Prisma.CalendarEventListRelationFilter
   encounters?: Prisma.EncounterListRelationFilter
+  shiftTemplates?: Prisma.ShiftTemplateListRelationFilter
   shifts?: Prisma.ShiftListRelationFilter
+  shiftAttendances?: Prisma.ShiftAttendanceListRelationFilter
+  shiftEodReports?: Prisma.ShiftEodReportListRelationFilter
   departmentImages?: Prisma.DepartmentImageListRelationFilter
   primaryMemberships?: Prisma.MembershipListRelationFilter
   primaryInvites?: Prisma.MembershipInviteListRelationFilter
@@ -264,7 +267,10 @@ export type DepartmentOrderByWithRelationInput = {
   appointments?: Prisma.AppointmentOrderByRelationAggregateInput
   calendarEvents?: Prisma.CalendarEventOrderByRelationAggregateInput
   encounters?: Prisma.EncounterOrderByRelationAggregateInput
+  shiftTemplates?: Prisma.ShiftTemplateOrderByRelationAggregateInput
   shifts?: Prisma.ShiftOrderByRelationAggregateInput
+  shiftAttendances?: Prisma.ShiftAttendanceOrderByRelationAggregateInput
+  shiftEodReports?: Prisma.ShiftEodReportOrderByRelationAggregateInput
   departmentImages?: Prisma.DepartmentImageOrderByRelationAggregateInput
   primaryMemberships?: Prisma.MembershipOrderByRelationAggregateInput
   primaryInvites?: Prisma.MembershipInviteOrderByRelationAggregateInput
@@ -295,7 +301,10 @@ export type DepartmentWhereUniqueInput = Prisma.AtLeast<{
   appointments?: Prisma.AppointmentListRelationFilter
   calendarEvents?: Prisma.CalendarEventListRelationFilter
   encounters?: Prisma.EncounterListRelationFilter
+  shiftTemplates?: Prisma.ShiftTemplateListRelationFilter
   shifts?: Prisma.ShiftListRelationFilter
+  shiftAttendances?: Prisma.ShiftAttendanceListRelationFilter
+  shiftEodReports?: Prisma.ShiftEodReportListRelationFilter
   departmentImages?: Prisma.DepartmentImageListRelationFilter
   primaryMemberships?: Prisma.MembershipListRelationFilter
   primaryInvites?: Prisma.MembershipInviteListRelationFilter
@@ -352,7 +361,10 @@ export type DepartmentCreateInput = {
   appointments?: Prisma.AppointmentCreateNestedManyWithoutDepartmentInput
   calendarEvents?: Prisma.CalendarEventCreateNestedManyWithoutDepartmentInput
   encounters?: Prisma.EncounterCreateNestedManyWithoutDepartmentInput
+  shiftTemplates?: Prisma.ShiftTemplateCreateNestedManyWithoutDepartmentInput
   shifts?: Prisma.ShiftCreateNestedManyWithoutDepartmentInput
+  shiftAttendances?: Prisma.ShiftAttendanceCreateNestedManyWithoutDepartmentInput
+  shiftEodReports?: Prisma.ShiftEodReportCreateNestedManyWithoutDepartmentInput
   departmentImages?: Prisma.DepartmentImageCreateNestedManyWithoutDepartmentInput
   primaryMemberships?: Prisma.MembershipCreateNestedManyWithoutPrimaryDepartmentInput
   primaryInvites?: Prisma.MembershipInviteCreateNestedManyWithoutPrimaryDepartmentInput
@@ -375,7 +387,10 @@ export type DepartmentUncheckedCreateInput = {
   appointments?: Prisma.AppointmentUncheckedCreateNestedManyWithoutDepartmentInput
   calendarEvents?: Prisma.CalendarEventUncheckedCreateNestedManyWithoutDepartmentInput
   encounters?: Prisma.EncounterUncheckedCreateNestedManyWithoutDepartmentInput
+  shiftTemplates?: Prisma.ShiftTemplateUncheckedCreateNestedManyWithoutDepartmentInput
   shifts?: Prisma.ShiftUncheckedCreateNestedManyWithoutDepartmentInput
+  shiftAttendances?: Prisma.ShiftAttendanceUncheckedCreateNestedManyWithoutDepartmentInput
+  shiftEodReports?: Prisma.ShiftEodReportUncheckedCreateNestedManyWithoutDepartmentInput
   departmentImages?: Prisma.DepartmentImageUncheckedCreateNestedManyWithoutDepartmentInput
   primaryMemberships?: Prisma.MembershipUncheckedCreateNestedManyWithoutPrimaryDepartmentInput
   primaryInvites?: Prisma.MembershipInviteUncheckedCreateNestedManyWithoutPrimaryDepartmentInput
@@ -398,7 +413,10 @@ export type DepartmentUpdateInput = {
   appointments?: Prisma.AppointmentUpdateManyWithoutDepartmentNestedInput
   calendarEvents?: Prisma.CalendarEventUpdateManyWithoutDepartmentNestedInput
   encounters?: Prisma.EncounterUpdateManyWithoutDepartmentNestedInput
+  shiftTemplates?: Prisma.ShiftTemplateUpdateManyWithoutDepartmentNestedInput
   shifts?: Prisma.ShiftUpdateManyWithoutDepartmentNestedInput
+  shiftAttendances?: Prisma.ShiftAttendanceUpdateManyWithoutDepartmentNestedInput
+  shiftEodReports?: Prisma.ShiftEodReportUpdateManyWithoutDepartmentNestedInput
   departmentImages?: Prisma.DepartmentImageUpdateManyWithoutDepartmentNestedInput
   primaryMemberships?: Prisma.MembershipUpdateManyWithoutPrimaryDepartmentNestedInput
   primaryInvites?: Prisma.MembershipInviteUpdateManyWithoutPrimaryDepartmentNestedInput
@@ -421,7 +439,10 @@ export type DepartmentUncheckedUpdateInput = {
   appointments?: Prisma.AppointmentUncheckedUpdateManyWithoutDepartmentNestedInput
   calendarEvents?: Prisma.CalendarEventUncheckedUpdateManyWithoutDepartmentNestedInput
   encounters?: Prisma.EncounterUncheckedUpdateManyWithoutDepartmentNestedInput
+  shiftTemplates?: Prisma.ShiftTemplateUncheckedUpdateManyWithoutDepartmentNestedInput
   shifts?: Prisma.ShiftUncheckedUpdateManyWithoutDepartmentNestedInput
+  shiftAttendances?: Prisma.ShiftAttendanceUncheckedUpdateManyWithoutDepartmentNestedInput
+  shiftEodReports?: Prisma.ShiftEodReportUncheckedUpdateManyWithoutDepartmentNestedInput
   departmentImages?: Prisma.DepartmentImageUncheckedUpdateManyWithoutDepartmentNestedInput
   primaryMemberships?: Prisma.MembershipUncheckedUpdateManyWithoutPrimaryDepartmentNestedInput
   primaryInvites?: Prisma.MembershipInviteUncheckedUpdateManyWithoutPrimaryDepartmentNestedInput
@@ -717,6 +738,22 @@ export type DepartmentUpdateOneWithoutCalendarEventsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.DepartmentUpdateToOneWithWhereWithoutCalendarEventsInput, Prisma.DepartmentUpdateWithoutCalendarEventsInput>, Prisma.DepartmentUncheckedUpdateWithoutCalendarEventsInput>
 }
 
+export type DepartmentCreateNestedOneWithoutShiftTemplatesInput = {
+  create?: Prisma.XOR<Prisma.DepartmentCreateWithoutShiftTemplatesInput, Prisma.DepartmentUncheckedCreateWithoutShiftTemplatesInput>
+  connectOrCreate?: Prisma.DepartmentCreateOrConnectWithoutShiftTemplatesInput
+  connect?: Prisma.DepartmentWhereUniqueInput
+}
+
+export type DepartmentUpdateOneWithoutShiftTemplatesNestedInput = {
+  create?: Prisma.XOR<Prisma.DepartmentCreateWithoutShiftTemplatesInput, Prisma.DepartmentUncheckedCreateWithoutShiftTemplatesInput>
+  connectOrCreate?: Prisma.DepartmentCreateOrConnectWithoutShiftTemplatesInput
+  upsert?: Prisma.DepartmentUpsertWithoutShiftTemplatesInput
+  disconnect?: Prisma.DepartmentWhereInput | boolean
+  delete?: Prisma.DepartmentWhereInput | boolean
+  connect?: Prisma.DepartmentWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.DepartmentUpdateToOneWithWhereWithoutShiftTemplatesInput, Prisma.DepartmentUpdateWithoutShiftTemplatesInput>, Prisma.DepartmentUncheckedUpdateWithoutShiftTemplatesInput>
+}
+
 export type DepartmentCreateNestedOneWithoutShiftsInput = {
   create?: Prisma.XOR<Prisma.DepartmentCreateWithoutShiftsInput, Prisma.DepartmentUncheckedCreateWithoutShiftsInput>
   connectOrCreate?: Prisma.DepartmentCreateOrConnectWithoutShiftsInput
@@ -731,6 +768,38 @@ export type DepartmentUpdateOneWithoutShiftsNestedInput = {
   delete?: Prisma.DepartmentWhereInput | boolean
   connect?: Prisma.DepartmentWhereUniqueInput
   update?: Prisma.XOR<Prisma.XOR<Prisma.DepartmentUpdateToOneWithWhereWithoutShiftsInput, Prisma.DepartmentUpdateWithoutShiftsInput>, Prisma.DepartmentUncheckedUpdateWithoutShiftsInput>
+}
+
+export type DepartmentCreateNestedOneWithoutShiftAttendancesInput = {
+  create?: Prisma.XOR<Prisma.DepartmentCreateWithoutShiftAttendancesInput, Prisma.DepartmentUncheckedCreateWithoutShiftAttendancesInput>
+  connectOrCreate?: Prisma.DepartmentCreateOrConnectWithoutShiftAttendancesInput
+  connect?: Prisma.DepartmentWhereUniqueInput
+}
+
+export type DepartmentUpdateOneWithoutShiftAttendancesNestedInput = {
+  create?: Prisma.XOR<Prisma.DepartmentCreateWithoutShiftAttendancesInput, Prisma.DepartmentUncheckedCreateWithoutShiftAttendancesInput>
+  connectOrCreate?: Prisma.DepartmentCreateOrConnectWithoutShiftAttendancesInput
+  upsert?: Prisma.DepartmentUpsertWithoutShiftAttendancesInput
+  disconnect?: Prisma.DepartmentWhereInput | boolean
+  delete?: Prisma.DepartmentWhereInput | boolean
+  connect?: Prisma.DepartmentWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.DepartmentUpdateToOneWithWhereWithoutShiftAttendancesInput, Prisma.DepartmentUpdateWithoutShiftAttendancesInput>, Prisma.DepartmentUncheckedUpdateWithoutShiftAttendancesInput>
+}
+
+export type DepartmentCreateNestedOneWithoutShiftEodReportsInput = {
+  create?: Prisma.XOR<Prisma.DepartmentCreateWithoutShiftEodReportsInput, Prisma.DepartmentUncheckedCreateWithoutShiftEodReportsInput>
+  connectOrCreate?: Prisma.DepartmentCreateOrConnectWithoutShiftEodReportsInput
+  connect?: Prisma.DepartmentWhereUniqueInput
+}
+
+export type DepartmentUpdateOneWithoutShiftEodReportsNestedInput = {
+  create?: Prisma.XOR<Prisma.DepartmentCreateWithoutShiftEodReportsInput, Prisma.DepartmentUncheckedCreateWithoutShiftEodReportsInput>
+  connectOrCreate?: Prisma.DepartmentCreateOrConnectWithoutShiftEodReportsInput
+  upsert?: Prisma.DepartmentUpsertWithoutShiftEodReportsInput
+  disconnect?: Prisma.DepartmentWhereInput | boolean
+  delete?: Prisma.DepartmentWhereInput | boolean
+  connect?: Prisma.DepartmentWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.DepartmentUpdateToOneWithWhereWithoutShiftEodReportsInput, Prisma.DepartmentUpdateWithoutShiftEodReportsInput>, Prisma.DepartmentUncheckedUpdateWithoutShiftEodReportsInput>
 }
 
 export type DepartmentCreateNestedOneWithoutStaffProfilesInput = {
@@ -823,7 +892,10 @@ export type DepartmentCreateWithoutMemberCreatedByInput = {
   appointments?: Prisma.AppointmentCreateNestedManyWithoutDepartmentInput
   calendarEvents?: Prisma.CalendarEventCreateNestedManyWithoutDepartmentInput
   encounters?: Prisma.EncounterCreateNestedManyWithoutDepartmentInput
+  shiftTemplates?: Prisma.ShiftTemplateCreateNestedManyWithoutDepartmentInput
   shifts?: Prisma.ShiftCreateNestedManyWithoutDepartmentInput
+  shiftAttendances?: Prisma.ShiftAttendanceCreateNestedManyWithoutDepartmentInput
+  shiftEodReports?: Prisma.ShiftEodReportCreateNestedManyWithoutDepartmentInput
   departmentImages?: Prisma.DepartmentImageCreateNestedManyWithoutDepartmentInput
   primaryMemberships?: Prisma.MembershipCreateNestedManyWithoutPrimaryDepartmentInput
   primaryInvites?: Prisma.MembershipInviteCreateNestedManyWithoutPrimaryDepartmentInput
@@ -845,7 +917,10 @@ export type DepartmentUncheckedCreateWithoutMemberCreatedByInput = {
   appointments?: Prisma.AppointmentUncheckedCreateNestedManyWithoutDepartmentInput
   calendarEvents?: Prisma.CalendarEventUncheckedCreateNestedManyWithoutDepartmentInput
   encounters?: Prisma.EncounterUncheckedCreateNestedManyWithoutDepartmentInput
+  shiftTemplates?: Prisma.ShiftTemplateUncheckedCreateNestedManyWithoutDepartmentInput
   shifts?: Prisma.ShiftUncheckedCreateNestedManyWithoutDepartmentInput
+  shiftAttendances?: Prisma.ShiftAttendanceUncheckedCreateNestedManyWithoutDepartmentInput
+  shiftEodReports?: Prisma.ShiftEodReportUncheckedCreateNestedManyWithoutDepartmentInput
   departmentImages?: Prisma.DepartmentImageUncheckedCreateNestedManyWithoutDepartmentInput
   primaryMemberships?: Prisma.MembershipUncheckedCreateNestedManyWithoutPrimaryDepartmentInput
   primaryInvites?: Prisma.MembershipInviteUncheckedCreateNestedManyWithoutPrimaryDepartmentInput
@@ -878,7 +953,10 @@ export type DepartmentCreateWithoutPrimaryMembershipsInput = {
   appointments?: Prisma.AppointmentCreateNestedManyWithoutDepartmentInput
   calendarEvents?: Prisma.CalendarEventCreateNestedManyWithoutDepartmentInput
   encounters?: Prisma.EncounterCreateNestedManyWithoutDepartmentInput
+  shiftTemplates?: Prisma.ShiftTemplateCreateNestedManyWithoutDepartmentInput
   shifts?: Prisma.ShiftCreateNestedManyWithoutDepartmentInput
+  shiftAttendances?: Prisma.ShiftAttendanceCreateNestedManyWithoutDepartmentInput
+  shiftEodReports?: Prisma.ShiftEodReportCreateNestedManyWithoutDepartmentInput
   departmentImages?: Prisma.DepartmentImageCreateNestedManyWithoutDepartmentInput
   primaryInvites?: Prisma.MembershipInviteCreateNestedManyWithoutPrimaryDepartmentInput
 }
@@ -900,7 +978,10 @@ export type DepartmentUncheckedCreateWithoutPrimaryMembershipsInput = {
   appointments?: Prisma.AppointmentUncheckedCreateNestedManyWithoutDepartmentInput
   calendarEvents?: Prisma.CalendarEventUncheckedCreateNestedManyWithoutDepartmentInput
   encounters?: Prisma.EncounterUncheckedCreateNestedManyWithoutDepartmentInput
+  shiftTemplates?: Prisma.ShiftTemplateUncheckedCreateNestedManyWithoutDepartmentInput
   shifts?: Prisma.ShiftUncheckedCreateNestedManyWithoutDepartmentInput
+  shiftAttendances?: Prisma.ShiftAttendanceUncheckedCreateNestedManyWithoutDepartmentInput
+  shiftEodReports?: Prisma.ShiftEodReportUncheckedCreateNestedManyWithoutDepartmentInput
   departmentImages?: Prisma.DepartmentImageUncheckedCreateNestedManyWithoutDepartmentInput
   primaryInvites?: Prisma.MembershipInviteUncheckedCreateNestedManyWithoutPrimaryDepartmentInput
 }
@@ -971,7 +1052,10 @@ export type DepartmentUpdateWithoutPrimaryMembershipsInput = {
   appointments?: Prisma.AppointmentUpdateManyWithoutDepartmentNestedInput
   calendarEvents?: Prisma.CalendarEventUpdateManyWithoutDepartmentNestedInput
   encounters?: Prisma.EncounterUpdateManyWithoutDepartmentNestedInput
+  shiftTemplates?: Prisma.ShiftTemplateUpdateManyWithoutDepartmentNestedInput
   shifts?: Prisma.ShiftUpdateManyWithoutDepartmentNestedInput
+  shiftAttendances?: Prisma.ShiftAttendanceUpdateManyWithoutDepartmentNestedInput
+  shiftEodReports?: Prisma.ShiftEodReportUpdateManyWithoutDepartmentNestedInput
   departmentImages?: Prisma.DepartmentImageUpdateManyWithoutDepartmentNestedInput
   primaryInvites?: Prisma.MembershipInviteUpdateManyWithoutPrimaryDepartmentNestedInput
 }
@@ -993,7 +1077,10 @@ export type DepartmentUncheckedUpdateWithoutPrimaryMembershipsInput = {
   appointments?: Prisma.AppointmentUncheckedUpdateManyWithoutDepartmentNestedInput
   calendarEvents?: Prisma.CalendarEventUncheckedUpdateManyWithoutDepartmentNestedInput
   encounters?: Prisma.EncounterUncheckedUpdateManyWithoutDepartmentNestedInput
+  shiftTemplates?: Prisma.ShiftTemplateUncheckedUpdateManyWithoutDepartmentNestedInput
   shifts?: Prisma.ShiftUncheckedUpdateManyWithoutDepartmentNestedInput
+  shiftAttendances?: Prisma.ShiftAttendanceUncheckedUpdateManyWithoutDepartmentNestedInput
+  shiftEodReports?: Prisma.ShiftEodReportUncheckedUpdateManyWithoutDepartmentNestedInput
   departmentImages?: Prisma.DepartmentImageUncheckedUpdateManyWithoutDepartmentNestedInput
   primaryInvites?: Prisma.MembershipInviteUncheckedUpdateManyWithoutPrimaryDepartmentNestedInput
 }
@@ -1015,7 +1102,10 @@ export type DepartmentCreateWithoutPrimaryInvitesInput = {
   appointments?: Prisma.AppointmentCreateNestedManyWithoutDepartmentInput
   calendarEvents?: Prisma.CalendarEventCreateNestedManyWithoutDepartmentInput
   encounters?: Prisma.EncounterCreateNestedManyWithoutDepartmentInput
+  shiftTemplates?: Prisma.ShiftTemplateCreateNestedManyWithoutDepartmentInput
   shifts?: Prisma.ShiftCreateNestedManyWithoutDepartmentInput
+  shiftAttendances?: Prisma.ShiftAttendanceCreateNestedManyWithoutDepartmentInput
+  shiftEodReports?: Prisma.ShiftEodReportCreateNestedManyWithoutDepartmentInput
   departmentImages?: Prisma.DepartmentImageCreateNestedManyWithoutDepartmentInput
   primaryMemberships?: Prisma.MembershipCreateNestedManyWithoutPrimaryDepartmentInput
 }
@@ -1037,7 +1127,10 @@ export type DepartmentUncheckedCreateWithoutPrimaryInvitesInput = {
   appointments?: Prisma.AppointmentUncheckedCreateNestedManyWithoutDepartmentInput
   calendarEvents?: Prisma.CalendarEventUncheckedCreateNestedManyWithoutDepartmentInput
   encounters?: Prisma.EncounterUncheckedCreateNestedManyWithoutDepartmentInput
+  shiftTemplates?: Prisma.ShiftTemplateUncheckedCreateNestedManyWithoutDepartmentInput
   shifts?: Prisma.ShiftUncheckedCreateNestedManyWithoutDepartmentInput
+  shiftAttendances?: Prisma.ShiftAttendanceUncheckedCreateNestedManyWithoutDepartmentInput
+  shiftEodReports?: Prisma.ShiftEodReportUncheckedCreateNestedManyWithoutDepartmentInput
   departmentImages?: Prisma.DepartmentImageUncheckedCreateNestedManyWithoutDepartmentInput
   primaryMemberships?: Prisma.MembershipUncheckedCreateNestedManyWithoutPrimaryDepartmentInput
 }
@@ -1075,7 +1168,10 @@ export type DepartmentUpdateWithoutPrimaryInvitesInput = {
   appointments?: Prisma.AppointmentUpdateManyWithoutDepartmentNestedInput
   calendarEvents?: Prisma.CalendarEventUpdateManyWithoutDepartmentNestedInput
   encounters?: Prisma.EncounterUpdateManyWithoutDepartmentNestedInput
+  shiftTemplates?: Prisma.ShiftTemplateUpdateManyWithoutDepartmentNestedInput
   shifts?: Prisma.ShiftUpdateManyWithoutDepartmentNestedInput
+  shiftAttendances?: Prisma.ShiftAttendanceUpdateManyWithoutDepartmentNestedInput
+  shiftEodReports?: Prisma.ShiftEodReportUpdateManyWithoutDepartmentNestedInput
   departmentImages?: Prisma.DepartmentImageUpdateManyWithoutDepartmentNestedInput
   primaryMemberships?: Prisma.MembershipUpdateManyWithoutPrimaryDepartmentNestedInput
 }
@@ -1097,7 +1193,10 @@ export type DepartmentUncheckedUpdateWithoutPrimaryInvitesInput = {
   appointments?: Prisma.AppointmentUncheckedUpdateManyWithoutDepartmentNestedInput
   calendarEvents?: Prisma.CalendarEventUncheckedUpdateManyWithoutDepartmentNestedInput
   encounters?: Prisma.EncounterUncheckedUpdateManyWithoutDepartmentNestedInput
+  shiftTemplates?: Prisma.ShiftTemplateUncheckedUpdateManyWithoutDepartmentNestedInput
   shifts?: Prisma.ShiftUncheckedUpdateManyWithoutDepartmentNestedInput
+  shiftAttendances?: Prisma.ShiftAttendanceUncheckedUpdateManyWithoutDepartmentNestedInput
+  shiftEodReports?: Prisma.ShiftEodReportUncheckedUpdateManyWithoutDepartmentNestedInput
   departmentImages?: Prisma.DepartmentImageUncheckedUpdateManyWithoutDepartmentNestedInput
   primaryMemberships?: Prisma.MembershipUncheckedUpdateManyWithoutPrimaryDepartmentNestedInput
 }
@@ -1118,7 +1217,10 @@ export type DepartmentCreateWithoutAppointmentsInput = {
   staffAssignments?: Prisma.StaffAssignmentCreateNestedManyWithoutDepartmentInput
   calendarEvents?: Prisma.CalendarEventCreateNestedManyWithoutDepartmentInput
   encounters?: Prisma.EncounterCreateNestedManyWithoutDepartmentInput
+  shiftTemplates?: Prisma.ShiftTemplateCreateNestedManyWithoutDepartmentInput
   shifts?: Prisma.ShiftCreateNestedManyWithoutDepartmentInput
+  shiftAttendances?: Prisma.ShiftAttendanceCreateNestedManyWithoutDepartmentInput
+  shiftEodReports?: Prisma.ShiftEodReportCreateNestedManyWithoutDepartmentInput
   departmentImages?: Prisma.DepartmentImageCreateNestedManyWithoutDepartmentInput
   primaryMemberships?: Prisma.MembershipCreateNestedManyWithoutPrimaryDepartmentInput
   primaryInvites?: Prisma.MembershipInviteCreateNestedManyWithoutPrimaryDepartmentInput
@@ -1140,7 +1242,10 @@ export type DepartmentUncheckedCreateWithoutAppointmentsInput = {
   staffAssignments?: Prisma.StaffAssignmentUncheckedCreateNestedManyWithoutDepartmentInput
   calendarEvents?: Prisma.CalendarEventUncheckedCreateNestedManyWithoutDepartmentInput
   encounters?: Prisma.EncounterUncheckedCreateNestedManyWithoutDepartmentInput
+  shiftTemplates?: Prisma.ShiftTemplateUncheckedCreateNestedManyWithoutDepartmentInput
   shifts?: Prisma.ShiftUncheckedCreateNestedManyWithoutDepartmentInput
+  shiftAttendances?: Prisma.ShiftAttendanceUncheckedCreateNestedManyWithoutDepartmentInput
+  shiftEodReports?: Prisma.ShiftEodReportUncheckedCreateNestedManyWithoutDepartmentInput
   departmentImages?: Prisma.DepartmentImageUncheckedCreateNestedManyWithoutDepartmentInput
   primaryMemberships?: Prisma.MembershipUncheckedCreateNestedManyWithoutPrimaryDepartmentInput
   primaryInvites?: Prisma.MembershipInviteUncheckedCreateNestedManyWithoutPrimaryDepartmentInput
@@ -1178,7 +1283,10 @@ export type DepartmentUpdateWithoutAppointmentsInput = {
   staffAssignments?: Prisma.StaffAssignmentUpdateManyWithoutDepartmentNestedInput
   calendarEvents?: Prisma.CalendarEventUpdateManyWithoutDepartmentNestedInput
   encounters?: Prisma.EncounterUpdateManyWithoutDepartmentNestedInput
+  shiftTemplates?: Prisma.ShiftTemplateUpdateManyWithoutDepartmentNestedInput
   shifts?: Prisma.ShiftUpdateManyWithoutDepartmentNestedInput
+  shiftAttendances?: Prisma.ShiftAttendanceUpdateManyWithoutDepartmentNestedInput
+  shiftEodReports?: Prisma.ShiftEodReportUpdateManyWithoutDepartmentNestedInput
   departmentImages?: Prisma.DepartmentImageUpdateManyWithoutDepartmentNestedInput
   primaryMemberships?: Prisma.MembershipUpdateManyWithoutPrimaryDepartmentNestedInput
   primaryInvites?: Prisma.MembershipInviteUpdateManyWithoutPrimaryDepartmentNestedInput
@@ -1200,7 +1308,10 @@ export type DepartmentUncheckedUpdateWithoutAppointmentsInput = {
   staffAssignments?: Prisma.StaffAssignmentUncheckedUpdateManyWithoutDepartmentNestedInput
   calendarEvents?: Prisma.CalendarEventUncheckedUpdateManyWithoutDepartmentNestedInput
   encounters?: Prisma.EncounterUncheckedUpdateManyWithoutDepartmentNestedInput
+  shiftTemplates?: Prisma.ShiftTemplateUncheckedUpdateManyWithoutDepartmentNestedInput
   shifts?: Prisma.ShiftUncheckedUpdateManyWithoutDepartmentNestedInput
+  shiftAttendances?: Prisma.ShiftAttendanceUncheckedUpdateManyWithoutDepartmentNestedInput
+  shiftEodReports?: Prisma.ShiftEodReportUncheckedUpdateManyWithoutDepartmentNestedInput
   departmentImages?: Prisma.DepartmentImageUncheckedUpdateManyWithoutDepartmentNestedInput
   primaryMemberships?: Prisma.MembershipUncheckedUpdateManyWithoutPrimaryDepartmentNestedInput
   primaryInvites?: Prisma.MembershipInviteUncheckedUpdateManyWithoutPrimaryDepartmentNestedInput
@@ -1222,7 +1333,10 @@ export type DepartmentCreateWithoutEncountersInput = {
   staffAssignments?: Prisma.StaffAssignmentCreateNestedManyWithoutDepartmentInput
   appointments?: Prisma.AppointmentCreateNestedManyWithoutDepartmentInput
   calendarEvents?: Prisma.CalendarEventCreateNestedManyWithoutDepartmentInput
+  shiftTemplates?: Prisma.ShiftTemplateCreateNestedManyWithoutDepartmentInput
   shifts?: Prisma.ShiftCreateNestedManyWithoutDepartmentInput
+  shiftAttendances?: Prisma.ShiftAttendanceCreateNestedManyWithoutDepartmentInput
+  shiftEodReports?: Prisma.ShiftEodReportCreateNestedManyWithoutDepartmentInput
   departmentImages?: Prisma.DepartmentImageCreateNestedManyWithoutDepartmentInput
   primaryMemberships?: Prisma.MembershipCreateNestedManyWithoutPrimaryDepartmentInput
   primaryInvites?: Prisma.MembershipInviteCreateNestedManyWithoutPrimaryDepartmentInput
@@ -1244,7 +1358,10 @@ export type DepartmentUncheckedCreateWithoutEncountersInput = {
   staffAssignments?: Prisma.StaffAssignmentUncheckedCreateNestedManyWithoutDepartmentInput
   appointments?: Prisma.AppointmentUncheckedCreateNestedManyWithoutDepartmentInput
   calendarEvents?: Prisma.CalendarEventUncheckedCreateNestedManyWithoutDepartmentInput
+  shiftTemplates?: Prisma.ShiftTemplateUncheckedCreateNestedManyWithoutDepartmentInput
   shifts?: Prisma.ShiftUncheckedCreateNestedManyWithoutDepartmentInput
+  shiftAttendances?: Prisma.ShiftAttendanceUncheckedCreateNestedManyWithoutDepartmentInput
+  shiftEodReports?: Prisma.ShiftEodReportUncheckedCreateNestedManyWithoutDepartmentInput
   departmentImages?: Prisma.DepartmentImageUncheckedCreateNestedManyWithoutDepartmentInput
   primaryMemberships?: Prisma.MembershipUncheckedCreateNestedManyWithoutPrimaryDepartmentInput
   primaryInvites?: Prisma.MembershipInviteUncheckedCreateNestedManyWithoutPrimaryDepartmentInput
@@ -1282,7 +1399,10 @@ export type DepartmentUpdateWithoutEncountersInput = {
   staffAssignments?: Prisma.StaffAssignmentUpdateManyWithoutDepartmentNestedInput
   appointments?: Prisma.AppointmentUpdateManyWithoutDepartmentNestedInput
   calendarEvents?: Prisma.CalendarEventUpdateManyWithoutDepartmentNestedInput
+  shiftTemplates?: Prisma.ShiftTemplateUpdateManyWithoutDepartmentNestedInput
   shifts?: Prisma.ShiftUpdateManyWithoutDepartmentNestedInput
+  shiftAttendances?: Prisma.ShiftAttendanceUpdateManyWithoutDepartmentNestedInput
+  shiftEodReports?: Prisma.ShiftEodReportUpdateManyWithoutDepartmentNestedInput
   departmentImages?: Prisma.DepartmentImageUpdateManyWithoutDepartmentNestedInput
   primaryMemberships?: Prisma.MembershipUpdateManyWithoutPrimaryDepartmentNestedInput
   primaryInvites?: Prisma.MembershipInviteUpdateManyWithoutPrimaryDepartmentNestedInput
@@ -1304,7 +1424,10 @@ export type DepartmentUncheckedUpdateWithoutEncountersInput = {
   staffAssignments?: Prisma.StaffAssignmentUncheckedUpdateManyWithoutDepartmentNestedInput
   appointments?: Prisma.AppointmentUncheckedUpdateManyWithoutDepartmentNestedInput
   calendarEvents?: Prisma.CalendarEventUncheckedUpdateManyWithoutDepartmentNestedInput
+  shiftTemplates?: Prisma.ShiftTemplateUncheckedUpdateManyWithoutDepartmentNestedInput
   shifts?: Prisma.ShiftUncheckedUpdateManyWithoutDepartmentNestedInput
+  shiftAttendances?: Prisma.ShiftAttendanceUncheckedUpdateManyWithoutDepartmentNestedInput
+  shiftEodReports?: Prisma.ShiftEodReportUncheckedUpdateManyWithoutDepartmentNestedInput
   departmentImages?: Prisma.DepartmentImageUncheckedUpdateManyWithoutDepartmentNestedInput
   primaryMemberships?: Prisma.MembershipUncheckedUpdateManyWithoutPrimaryDepartmentNestedInput
   primaryInvites?: Prisma.MembershipInviteUncheckedUpdateManyWithoutPrimaryDepartmentNestedInput
@@ -1327,7 +1450,10 @@ export type DepartmentCreateWithoutDepartmentImagesInput = {
   appointments?: Prisma.AppointmentCreateNestedManyWithoutDepartmentInput
   calendarEvents?: Prisma.CalendarEventCreateNestedManyWithoutDepartmentInput
   encounters?: Prisma.EncounterCreateNestedManyWithoutDepartmentInput
+  shiftTemplates?: Prisma.ShiftTemplateCreateNestedManyWithoutDepartmentInput
   shifts?: Prisma.ShiftCreateNestedManyWithoutDepartmentInput
+  shiftAttendances?: Prisma.ShiftAttendanceCreateNestedManyWithoutDepartmentInput
+  shiftEodReports?: Prisma.ShiftEodReportCreateNestedManyWithoutDepartmentInput
   primaryMemberships?: Prisma.MembershipCreateNestedManyWithoutPrimaryDepartmentInput
   primaryInvites?: Prisma.MembershipInviteCreateNestedManyWithoutPrimaryDepartmentInput
 }
@@ -1349,7 +1475,10 @@ export type DepartmentUncheckedCreateWithoutDepartmentImagesInput = {
   appointments?: Prisma.AppointmentUncheckedCreateNestedManyWithoutDepartmentInput
   calendarEvents?: Prisma.CalendarEventUncheckedCreateNestedManyWithoutDepartmentInput
   encounters?: Prisma.EncounterUncheckedCreateNestedManyWithoutDepartmentInput
+  shiftTemplates?: Prisma.ShiftTemplateUncheckedCreateNestedManyWithoutDepartmentInput
   shifts?: Prisma.ShiftUncheckedCreateNestedManyWithoutDepartmentInput
+  shiftAttendances?: Prisma.ShiftAttendanceUncheckedCreateNestedManyWithoutDepartmentInput
+  shiftEodReports?: Prisma.ShiftEodReportUncheckedCreateNestedManyWithoutDepartmentInput
   primaryMemberships?: Prisma.MembershipUncheckedCreateNestedManyWithoutPrimaryDepartmentInput
   primaryInvites?: Prisma.MembershipInviteUncheckedCreateNestedManyWithoutPrimaryDepartmentInput
 }
@@ -1387,7 +1516,10 @@ export type DepartmentUpdateWithoutDepartmentImagesInput = {
   appointments?: Prisma.AppointmentUpdateManyWithoutDepartmentNestedInput
   calendarEvents?: Prisma.CalendarEventUpdateManyWithoutDepartmentNestedInput
   encounters?: Prisma.EncounterUpdateManyWithoutDepartmentNestedInput
+  shiftTemplates?: Prisma.ShiftTemplateUpdateManyWithoutDepartmentNestedInput
   shifts?: Prisma.ShiftUpdateManyWithoutDepartmentNestedInput
+  shiftAttendances?: Prisma.ShiftAttendanceUpdateManyWithoutDepartmentNestedInput
+  shiftEodReports?: Prisma.ShiftEodReportUpdateManyWithoutDepartmentNestedInput
   primaryMemberships?: Prisma.MembershipUpdateManyWithoutPrimaryDepartmentNestedInput
   primaryInvites?: Prisma.MembershipInviteUpdateManyWithoutPrimaryDepartmentNestedInput
 }
@@ -1409,7 +1541,10 @@ export type DepartmentUncheckedUpdateWithoutDepartmentImagesInput = {
   appointments?: Prisma.AppointmentUncheckedUpdateManyWithoutDepartmentNestedInput
   calendarEvents?: Prisma.CalendarEventUncheckedUpdateManyWithoutDepartmentNestedInput
   encounters?: Prisma.EncounterUncheckedUpdateManyWithoutDepartmentNestedInput
+  shiftTemplates?: Prisma.ShiftTemplateUncheckedUpdateManyWithoutDepartmentNestedInput
   shifts?: Prisma.ShiftUncheckedUpdateManyWithoutDepartmentNestedInput
+  shiftAttendances?: Prisma.ShiftAttendanceUncheckedUpdateManyWithoutDepartmentNestedInput
+  shiftEodReports?: Prisma.ShiftEodReportUncheckedUpdateManyWithoutDepartmentNestedInput
   primaryMemberships?: Prisma.MembershipUncheckedUpdateManyWithoutPrimaryDepartmentNestedInput
   primaryInvites?: Prisma.MembershipInviteUncheckedUpdateManyWithoutPrimaryDepartmentNestedInput
 }
@@ -1430,7 +1565,10 @@ export type DepartmentCreateWithoutLocationInput = {
   appointments?: Prisma.AppointmentCreateNestedManyWithoutDepartmentInput
   calendarEvents?: Prisma.CalendarEventCreateNestedManyWithoutDepartmentInput
   encounters?: Prisma.EncounterCreateNestedManyWithoutDepartmentInput
+  shiftTemplates?: Prisma.ShiftTemplateCreateNestedManyWithoutDepartmentInput
   shifts?: Prisma.ShiftCreateNestedManyWithoutDepartmentInput
+  shiftAttendances?: Prisma.ShiftAttendanceCreateNestedManyWithoutDepartmentInput
+  shiftEodReports?: Prisma.ShiftEodReportCreateNestedManyWithoutDepartmentInput
   departmentImages?: Prisma.DepartmentImageCreateNestedManyWithoutDepartmentInput
   primaryMemberships?: Prisma.MembershipCreateNestedManyWithoutPrimaryDepartmentInput
   primaryInvites?: Prisma.MembershipInviteCreateNestedManyWithoutPrimaryDepartmentInput
@@ -1452,7 +1590,10 @@ export type DepartmentUncheckedCreateWithoutLocationInput = {
   appointments?: Prisma.AppointmentUncheckedCreateNestedManyWithoutDepartmentInput
   calendarEvents?: Prisma.CalendarEventUncheckedCreateNestedManyWithoutDepartmentInput
   encounters?: Prisma.EncounterUncheckedCreateNestedManyWithoutDepartmentInput
+  shiftTemplates?: Prisma.ShiftTemplateUncheckedCreateNestedManyWithoutDepartmentInput
   shifts?: Prisma.ShiftUncheckedCreateNestedManyWithoutDepartmentInput
+  shiftAttendances?: Prisma.ShiftAttendanceUncheckedCreateNestedManyWithoutDepartmentInput
+  shiftEodReports?: Prisma.ShiftEodReportUncheckedCreateNestedManyWithoutDepartmentInput
   departmentImages?: Prisma.DepartmentImageUncheckedCreateNestedManyWithoutDepartmentInput
   primaryMemberships?: Prisma.MembershipUncheckedCreateNestedManyWithoutPrimaryDepartmentInput
   primaryInvites?: Prisma.MembershipInviteUncheckedCreateNestedManyWithoutPrimaryDepartmentInput
@@ -1500,7 +1641,10 @@ export type DepartmentCreateWithoutCalendarEventsInput = {
   staffAssignments?: Prisma.StaffAssignmentCreateNestedManyWithoutDepartmentInput
   appointments?: Prisma.AppointmentCreateNestedManyWithoutDepartmentInput
   encounters?: Prisma.EncounterCreateNestedManyWithoutDepartmentInput
+  shiftTemplates?: Prisma.ShiftTemplateCreateNestedManyWithoutDepartmentInput
   shifts?: Prisma.ShiftCreateNestedManyWithoutDepartmentInput
+  shiftAttendances?: Prisma.ShiftAttendanceCreateNestedManyWithoutDepartmentInput
+  shiftEodReports?: Prisma.ShiftEodReportCreateNestedManyWithoutDepartmentInput
   departmentImages?: Prisma.DepartmentImageCreateNestedManyWithoutDepartmentInput
   primaryMemberships?: Prisma.MembershipCreateNestedManyWithoutPrimaryDepartmentInput
   primaryInvites?: Prisma.MembershipInviteCreateNestedManyWithoutPrimaryDepartmentInput
@@ -1522,7 +1666,10 @@ export type DepartmentUncheckedCreateWithoutCalendarEventsInput = {
   staffAssignments?: Prisma.StaffAssignmentUncheckedCreateNestedManyWithoutDepartmentInput
   appointments?: Prisma.AppointmentUncheckedCreateNestedManyWithoutDepartmentInput
   encounters?: Prisma.EncounterUncheckedCreateNestedManyWithoutDepartmentInput
+  shiftTemplates?: Prisma.ShiftTemplateUncheckedCreateNestedManyWithoutDepartmentInput
   shifts?: Prisma.ShiftUncheckedCreateNestedManyWithoutDepartmentInput
+  shiftAttendances?: Prisma.ShiftAttendanceUncheckedCreateNestedManyWithoutDepartmentInput
+  shiftEodReports?: Prisma.ShiftEodReportUncheckedCreateNestedManyWithoutDepartmentInput
   departmentImages?: Prisma.DepartmentImageUncheckedCreateNestedManyWithoutDepartmentInput
   primaryMemberships?: Prisma.MembershipUncheckedCreateNestedManyWithoutPrimaryDepartmentInput
   primaryInvites?: Prisma.MembershipInviteUncheckedCreateNestedManyWithoutPrimaryDepartmentInput
@@ -1560,7 +1707,10 @@ export type DepartmentUpdateWithoutCalendarEventsInput = {
   staffAssignments?: Prisma.StaffAssignmentUpdateManyWithoutDepartmentNestedInput
   appointments?: Prisma.AppointmentUpdateManyWithoutDepartmentNestedInput
   encounters?: Prisma.EncounterUpdateManyWithoutDepartmentNestedInput
+  shiftTemplates?: Prisma.ShiftTemplateUpdateManyWithoutDepartmentNestedInput
   shifts?: Prisma.ShiftUpdateManyWithoutDepartmentNestedInput
+  shiftAttendances?: Prisma.ShiftAttendanceUpdateManyWithoutDepartmentNestedInput
+  shiftEodReports?: Prisma.ShiftEodReportUpdateManyWithoutDepartmentNestedInput
   departmentImages?: Prisma.DepartmentImageUpdateManyWithoutDepartmentNestedInput
   primaryMemberships?: Prisma.MembershipUpdateManyWithoutPrimaryDepartmentNestedInput
   primaryInvites?: Prisma.MembershipInviteUpdateManyWithoutPrimaryDepartmentNestedInput
@@ -1582,7 +1732,126 @@ export type DepartmentUncheckedUpdateWithoutCalendarEventsInput = {
   staffAssignments?: Prisma.StaffAssignmentUncheckedUpdateManyWithoutDepartmentNestedInput
   appointments?: Prisma.AppointmentUncheckedUpdateManyWithoutDepartmentNestedInput
   encounters?: Prisma.EncounterUncheckedUpdateManyWithoutDepartmentNestedInput
+  shiftTemplates?: Prisma.ShiftTemplateUncheckedUpdateManyWithoutDepartmentNestedInput
   shifts?: Prisma.ShiftUncheckedUpdateManyWithoutDepartmentNestedInput
+  shiftAttendances?: Prisma.ShiftAttendanceUncheckedUpdateManyWithoutDepartmentNestedInput
+  shiftEodReports?: Prisma.ShiftEodReportUncheckedUpdateManyWithoutDepartmentNestedInput
+  departmentImages?: Prisma.DepartmentImageUncheckedUpdateManyWithoutDepartmentNestedInput
+  primaryMemberships?: Prisma.MembershipUncheckedUpdateManyWithoutPrimaryDepartmentNestedInput
+  primaryInvites?: Prisma.MembershipInviteUncheckedUpdateManyWithoutPrimaryDepartmentNestedInput
+}
+
+export type DepartmentCreateWithoutShiftTemplatesInput = {
+  id?: string
+  code: string
+  name: string
+  description?: string | null
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  deletedAt?: Date | string | null
+  tenant: Prisma.TenantCreateNestedOneWithoutDepartmentsInput
+  location?: Prisma.LocationCreateNestedOneWithoutDepartmentsInput
+  memberCreatedBy: Prisma.MembershipCreateNestedOneWithoutCreatedDepartmentInput
+  staffProfiles?: Prisma.StaffProfileCreateNestedManyWithoutDepartmentInput
+  staffAssignments?: Prisma.StaffAssignmentCreateNestedManyWithoutDepartmentInput
+  appointments?: Prisma.AppointmentCreateNestedManyWithoutDepartmentInput
+  calendarEvents?: Prisma.CalendarEventCreateNestedManyWithoutDepartmentInput
+  encounters?: Prisma.EncounterCreateNestedManyWithoutDepartmentInput
+  shifts?: Prisma.ShiftCreateNestedManyWithoutDepartmentInput
+  shiftAttendances?: Prisma.ShiftAttendanceCreateNestedManyWithoutDepartmentInput
+  shiftEodReports?: Prisma.ShiftEodReportCreateNestedManyWithoutDepartmentInput
+  departmentImages?: Prisma.DepartmentImageCreateNestedManyWithoutDepartmentInput
+  primaryMemberships?: Prisma.MembershipCreateNestedManyWithoutPrimaryDepartmentInput
+  primaryInvites?: Prisma.MembershipInviteCreateNestedManyWithoutPrimaryDepartmentInput
+}
+
+export type DepartmentUncheckedCreateWithoutShiftTemplatesInput = {
+  id?: string
+  tenantId: string
+  locationId?: string | null
+  code: string
+  name: string
+  description?: string | null
+  isActive?: boolean
+  memberCreatedById: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  deletedAt?: Date | string | null
+  staffProfiles?: Prisma.StaffProfileUncheckedCreateNestedManyWithoutDepartmentInput
+  staffAssignments?: Prisma.StaffAssignmentUncheckedCreateNestedManyWithoutDepartmentInput
+  appointments?: Prisma.AppointmentUncheckedCreateNestedManyWithoutDepartmentInput
+  calendarEvents?: Prisma.CalendarEventUncheckedCreateNestedManyWithoutDepartmentInput
+  encounters?: Prisma.EncounterUncheckedCreateNestedManyWithoutDepartmentInput
+  shifts?: Prisma.ShiftUncheckedCreateNestedManyWithoutDepartmentInput
+  shiftAttendances?: Prisma.ShiftAttendanceUncheckedCreateNestedManyWithoutDepartmentInput
+  shiftEodReports?: Prisma.ShiftEodReportUncheckedCreateNestedManyWithoutDepartmentInput
+  departmentImages?: Prisma.DepartmentImageUncheckedCreateNestedManyWithoutDepartmentInput
+  primaryMemberships?: Prisma.MembershipUncheckedCreateNestedManyWithoutPrimaryDepartmentInput
+  primaryInvites?: Prisma.MembershipInviteUncheckedCreateNestedManyWithoutPrimaryDepartmentInput
+}
+
+export type DepartmentCreateOrConnectWithoutShiftTemplatesInput = {
+  where: Prisma.DepartmentWhereUniqueInput
+  create: Prisma.XOR<Prisma.DepartmentCreateWithoutShiftTemplatesInput, Prisma.DepartmentUncheckedCreateWithoutShiftTemplatesInput>
+}
+
+export type DepartmentUpsertWithoutShiftTemplatesInput = {
+  update: Prisma.XOR<Prisma.DepartmentUpdateWithoutShiftTemplatesInput, Prisma.DepartmentUncheckedUpdateWithoutShiftTemplatesInput>
+  create: Prisma.XOR<Prisma.DepartmentCreateWithoutShiftTemplatesInput, Prisma.DepartmentUncheckedCreateWithoutShiftTemplatesInput>
+  where?: Prisma.DepartmentWhereInput
+}
+
+export type DepartmentUpdateToOneWithWhereWithoutShiftTemplatesInput = {
+  where?: Prisma.DepartmentWhereInput
+  data: Prisma.XOR<Prisma.DepartmentUpdateWithoutShiftTemplatesInput, Prisma.DepartmentUncheckedUpdateWithoutShiftTemplatesInput>
+}
+
+export type DepartmentUpdateWithoutShiftTemplatesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  code?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  tenant?: Prisma.TenantUpdateOneRequiredWithoutDepartmentsNestedInput
+  location?: Prisma.LocationUpdateOneWithoutDepartmentsNestedInput
+  memberCreatedBy?: Prisma.MembershipUpdateOneRequiredWithoutCreatedDepartmentNestedInput
+  staffProfiles?: Prisma.StaffProfileUpdateManyWithoutDepartmentNestedInput
+  staffAssignments?: Prisma.StaffAssignmentUpdateManyWithoutDepartmentNestedInput
+  appointments?: Prisma.AppointmentUpdateManyWithoutDepartmentNestedInput
+  calendarEvents?: Prisma.CalendarEventUpdateManyWithoutDepartmentNestedInput
+  encounters?: Prisma.EncounterUpdateManyWithoutDepartmentNestedInput
+  shifts?: Prisma.ShiftUpdateManyWithoutDepartmentNestedInput
+  shiftAttendances?: Prisma.ShiftAttendanceUpdateManyWithoutDepartmentNestedInput
+  shiftEodReports?: Prisma.ShiftEodReportUpdateManyWithoutDepartmentNestedInput
+  departmentImages?: Prisma.DepartmentImageUpdateManyWithoutDepartmentNestedInput
+  primaryMemberships?: Prisma.MembershipUpdateManyWithoutPrimaryDepartmentNestedInput
+  primaryInvites?: Prisma.MembershipInviteUpdateManyWithoutPrimaryDepartmentNestedInput
+}
+
+export type DepartmentUncheckedUpdateWithoutShiftTemplatesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  tenantId?: Prisma.StringFieldUpdateOperationsInput | string
+  locationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  code?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  memberCreatedById?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  staffProfiles?: Prisma.StaffProfileUncheckedUpdateManyWithoutDepartmentNestedInput
+  staffAssignments?: Prisma.StaffAssignmentUncheckedUpdateManyWithoutDepartmentNestedInput
+  appointments?: Prisma.AppointmentUncheckedUpdateManyWithoutDepartmentNestedInput
+  calendarEvents?: Prisma.CalendarEventUncheckedUpdateManyWithoutDepartmentNestedInput
+  encounters?: Prisma.EncounterUncheckedUpdateManyWithoutDepartmentNestedInput
+  shifts?: Prisma.ShiftUncheckedUpdateManyWithoutDepartmentNestedInput
+  shiftAttendances?: Prisma.ShiftAttendanceUncheckedUpdateManyWithoutDepartmentNestedInput
+  shiftEodReports?: Prisma.ShiftEodReportUncheckedUpdateManyWithoutDepartmentNestedInput
   departmentImages?: Prisma.DepartmentImageUncheckedUpdateManyWithoutDepartmentNestedInput
   primaryMemberships?: Prisma.MembershipUncheckedUpdateManyWithoutPrimaryDepartmentNestedInput
   primaryInvites?: Prisma.MembershipInviteUncheckedUpdateManyWithoutPrimaryDepartmentNestedInput
@@ -1605,6 +1874,9 @@ export type DepartmentCreateWithoutShiftsInput = {
   appointments?: Prisma.AppointmentCreateNestedManyWithoutDepartmentInput
   calendarEvents?: Prisma.CalendarEventCreateNestedManyWithoutDepartmentInput
   encounters?: Prisma.EncounterCreateNestedManyWithoutDepartmentInput
+  shiftTemplates?: Prisma.ShiftTemplateCreateNestedManyWithoutDepartmentInput
+  shiftAttendances?: Prisma.ShiftAttendanceCreateNestedManyWithoutDepartmentInput
+  shiftEodReports?: Prisma.ShiftEodReportCreateNestedManyWithoutDepartmentInput
   departmentImages?: Prisma.DepartmentImageCreateNestedManyWithoutDepartmentInput
   primaryMemberships?: Prisma.MembershipCreateNestedManyWithoutPrimaryDepartmentInput
   primaryInvites?: Prisma.MembershipInviteCreateNestedManyWithoutPrimaryDepartmentInput
@@ -1627,6 +1899,9 @@ export type DepartmentUncheckedCreateWithoutShiftsInput = {
   appointments?: Prisma.AppointmentUncheckedCreateNestedManyWithoutDepartmentInput
   calendarEvents?: Prisma.CalendarEventUncheckedCreateNestedManyWithoutDepartmentInput
   encounters?: Prisma.EncounterUncheckedCreateNestedManyWithoutDepartmentInput
+  shiftTemplates?: Prisma.ShiftTemplateUncheckedCreateNestedManyWithoutDepartmentInput
+  shiftAttendances?: Prisma.ShiftAttendanceUncheckedCreateNestedManyWithoutDepartmentInput
+  shiftEodReports?: Prisma.ShiftEodReportUncheckedCreateNestedManyWithoutDepartmentInput
   departmentImages?: Prisma.DepartmentImageUncheckedCreateNestedManyWithoutDepartmentInput
   primaryMemberships?: Prisma.MembershipUncheckedCreateNestedManyWithoutPrimaryDepartmentInput
   primaryInvites?: Prisma.MembershipInviteUncheckedCreateNestedManyWithoutPrimaryDepartmentInput
@@ -1665,6 +1940,9 @@ export type DepartmentUpdateWithoutShiftsInput = {
   appointments?: Prisma.AppointmentUpdateManyWithoutDepartmentNestedInput
   calendarEvents?: Prisma.CalendarEventUpdateManyWithoutDepartmentNestedInput
   encounters?: Prisma.EncounterUpdateManyWithoutDepartmentNestedInput
+  shiftTemplates?: Prisma.ShiftTemplateUpdateManyWithoutDepartmentNestedInput
+  shiftAttendances?: Prisma.ShiftAttendanceUpdateManyWithoutDepartmentNestedInput
+  shiftEodReports?: Prisma.ShiftEodReportUpdateManyWithoutDepartmentNestedInput
   departmentImages?: Prisma.DepartmentImageUpdateManyWithoutDepartmentNestedInput
   primaryMemberships?: Prisma.MembershipUpdateManyWithoutPrimaryDepartmentNestedInput
   primaryInvites?: Prisma.MembershipInviteUpdateManyWithoutPrimaryDepartmentNestedInput
@@ -1687,6 +1965,241 @@ export type DepartmentUncheckedUpdateWithoutShiftsInput = {
   appointments?: Prisma.AppointmentUncheckedUpdateManyWithoutDepartmentNestedInput
   calendarEvents?: Prisma.CalendarEventUncheckedUpdateManyWithoutDepartmentNestedInput
   encounters?: Prisma.EncounterUncheckedUpdateManyWithoutDepartmentNestedInput
+  shiftTemplates?: Prisma.ShiftTemplateUncheckedUpdateManyWithoutDepartmentNestedInput
+  shiftAttendances?: Prisma.ShiftAttendanceUncheckedUpdateManyWithoutDepartmentNestedInput
+  shiftEodReports?: Prisma.ShiftEodReportUncheckedUpdateManyWithoutDepartmentNestedInput
+  departmentImages?: Prisma.DepartmentImageUncheckedUpdateManyWithoutDepartmentNestedInput
+  primaryMemberships?: Prisma.MembershipUncheckedUpdateManyWithoutPrimaryDepartmentNestedInput
+  primaryInvites?: Prisma.MembershipInviteUncheckedUpdateManyWithoutPrimaryDepartmentNestedInput
+}
+
+export type DepartmentCreateWithoutShiftAttendancesInput = {
+  id?: string
+  code: string
+  name: string
+  description?: string | null
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  deletedAt?: Date | string | null
+  tenant: Prisma.TenantCreateNestedOneWithoutDepartmentsInput
+  location?: Prisma.LocationCreateNestedOneWithoutDepartmentsInput
+  memberCreatedBy: Prisma.MembershipCreateNestedOneWithoutCreatedDepartmentInput
+  staffProfiles?: Prisma.StaffProfileCreateNestedManyWithoutDepartmentInput
+  staffAssignments?: Prisma.StaffAssignmentCreateNestedManyWithoutDepartmentInput
+  appointments?: Prisma.AppointmentCreateNestedManyWithoutDepartmentInput
+  calendarEvents?: Prisma.CalendarEventCreateNestedManyWithoutDepartmentInput
+  encounters?: Prisma.EncounterCreateNestedManyWithoutDepartmentInput
+  shiftTemplates?: Prisma.ShiftTemplateCreateNestedManyWithoutDepartmentInput
+  shifts?: Prisma.ShiftCreateNestedManyWithoutDepartmentInput
+  shiftEodReports?: Prisma.ShiftEodReportCreateNestedManyWithoutDepartmentInput
+  departmentImages?: Prisma.DepartmentImageCreateNestedManyWithoutDepartmentInput
+  primaryMemberships?: Prisma.MembershipCreateNestedManyWithoutPrimaryDepartmentInput
+  primaryInvites?: Prisma.MembershipInviteCreateNestedManyWithoutPrimaryDepartmentInput
+}
+
+export type DepartmentUncheckedCreateWithoutShiftAttendancesInput = {
+  id?: string
+  tenantId: string
+  locationId?: string | null
+  code: string
+  name: string
+  description?: string | null
+  isActive?: boolean
+  memberCreatedById: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  deletedAt?: Date | string | null
+  staffProfiles?: Prisma.StaffProfileUncheckedCreateNestedManyWithoutDepartmentInput
+  staffAssignments?: Prisma.StaffAssignmentUncheckedCreateNestedManyWithoutDepartmentInput
+  appointments?: Prisma.AppointmentUncheckedCreateNestedManyWithoutDepartmentInput
+  calendarEvents?: Prisma.CalendarEventUncheckedCreateNestedManyWithoutDepartmentInput
+  encounters?: Prisma.EncounterUncheckedCreateNestedManyWithoutDepartmentInput
+  shiftTemplates?: Prisma.ShiftTemplateUncheckedCreateNestedManyWithoutDepartmentInput
+  shifts?: Prisma.ShiftUncheckedCreateNestedManyWithoutDepartmentInput
+  shiftEodReports?: Prisma.ShiftEodReportUncheckedCreateNestedManyWithoutDepartmentInput
+  departmentImages?: Prisma.DepartmentImageUncheckedCreateNestedManyWithoutDepartmentInput
+  primaryMemberships?: Prisma.MembershipUncheckedCreateNestedManyWithoutPrimaryDepartmentInput
+  primaryInvites?: Prisma.MembershipInviteUncheckedCreateNestedManyWithoutPrimaryDepartmentInput
+}
+
+export type DepartmentCreateOrConnectWithoutShiftAttendancesInput = {
+  where: Prisma.DepartmentWhereUniqueInput
+  create: Prisma.XOR<Prisma.DepartmentCreateWithoutShiftAttendancesInput, Prisma.DepartmentUncheckedCreateWithoutShiftAttendancesInput>
+}
+
+export type DepartmentUpsertWithoutShiftAttendancesInput = {
+  update: Prisma.XOR<Prisma.DepartmentUpdateWithoutShiftAttendancesInput, Prisma.DepartmentUncheckedUpdateWithoutShiftAttendancesInput>
+  create: Prisma.XOR<Prisma.DepartmentCreateWithoutShiftAttendancesInput, Prisma.DepartmentUncheckedCreateWithoutShiftAttendancesInput>
+  where?: Prisma.DepartmentWhereInput
+}
+
+export type DepartmentUpdateToOneWithWhereWithoutShiftAttendancesInput = {
+  where?: Prisma.DepartmentWhereInput
+  data: Prisma.XOR<Prisma.DepartmentUpdateWithoutShiftAttendancesInput, Prisma.DepartmentUncheckedUpdateWithoutShiftAttendancesInput>
+}
+
+export type DepartmentUpdateWithoutShiftAttendancesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  code?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  tenant?: Prisma.TenantUpdateOneRequiredWithoutDepartmentsNestedInput
+  location?: Prisma.LocationUpdateOneWithoutDepartmentsNestedInput
+  memberCreatedBy?: Prisma.MembershipUpdateOneRequiredWithoutCreatedDepartmentNestedInput
+  staffProfiles?: Prisma.StaffProfileUpdateManyWithoutDepartmentNestedInput
+  staffAssignments?: Prisma.StaffAssignmentUpdateManyWithoutDepartmentNestedInput
+  appointments?: Prisma.AppointmentUpdateManyWithoutDepartmentNestedInput
+  calendarEvents?: Prisma.CalendarEventUpdateManyWithoutDepartmentNestedInput
+  encounters?: Prisma.EncounterUpdateManyWithoutDepartmentNestedInput
+  shiftTemplates?: Prisma.ShiftTemplateUpdateManyWithoutDepartmentNestedInput
+  shifts?: Prisma.ShiftUpdateManyWithoutDepartmentNestedInput
+  shiftEodReports?: Prisma.ShiftEodReportUpdateManyWithoutDepartmentNestedInput
+  departmentImages?: Prisma.DepartmentImageUpdateManyWithoutDepartmentNestedInput
+  primaryMemberships?: Prisma.MembershipUpdateManyWithoutPrimaryDepartmentNestedInput
+  primaryInvites?: Prisma.MembershipInviteUpdateManyWithoutPrimaryDepartmentNestedInput
+}
+
+export type DepartmentUncheckedUpdateWithoutShiftAttendancesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  tenantId?: Prisma.StringFieldUpdateOperationsInput | string
+  locationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  code?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  memberCreatedById?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  staffProfiles?: Prisma.StaffProfileUncheckedUpdateManyWithoutDepartmentNestedInput
+  staffAssignments?: Prisma.StaffAssignmentUncheckedUpdateManyWithoutDepartmentNestedInput
+  appointments?: Prisma.AppointmentUncheckedUpdateManyWithoutDepartmentNestedInput
+  calendarEvents?: Prisma.CalendarEventUncheckedUpdateManyWithoutDepartmentNestedInput
+  encounters?: Prisma.EncounterUncheckedUpdateManyWithoutDepartmentNestedInput
+  shiftTemplates?: Prisma.ShiftTemplateUncheckedUpdateManyWithoutDepartmentNestedInput
+  shifts?: Prisma.ShiftUncheckedUpdateManyWithoutDepartmentNestedInput
+  shiftEodReports?: Prisma.ShiftEodReportUncheckedUpdateManyWithoutDepartmentNestedInput
+  departmentImages?: Prisma.DepartmentImageUncheckedUpdateManyWithoutDepartmentNestedInput
+  primaryMemberships?: Prisma.MembershipUncheckedUpdateManyWithoutPrimaryDepartmentNestedInput
+  primaryInvites?: Prisma.MembershipInviteUncheckedUpdateManyWithoutPrimaryDepartmentNestedInput
+}
+
+export type DepartmentCreateWithoutShiftEodReportsInput = {
+  id?: string
+  code: string
+  name: string
+  description?: string | null
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  deletedAt?: Date | string | null
+  tenant: Prisma.TenantCreateNestedOneWithoutDepartmentsInput
+  location?: Prisma.LocationCreateNestedOneWithoutDepartmentsInput
+  memberCreatedBy: Prisma.MembershipCreateNestedOneWithoutCreatedDepartmentInput
+  staffProfiles?: Prisma.StaffProfileCreateNestedManyWithoutDepartmentInput
+  staffAssignments?: Prisma.StaffAssignmentCreateNestedManyWithoutDepartmentInput
+  appointments?: Prisma.AppointmentCreateNestedManyWithoutDepartmentInput
+  calendarEvents?: Prisma.CalendarEventCreateNestedManyWithoutDepartmentInput
+  encounters?: Prisma.EncounterCreateNestedManyWithoutDepartmentInput
+  shiftTemplates?: Prisma.ShiftTemplateCreateNestedManyWithoutDepartmentInput
+  shifts?: Prisma.ShiftCreateNestedManyWithoutDepartmentInput
+  shiftAttendances?: Prisma.ShiftAttendanceCreateNestedManyWithoutDepartmentInput
+  departmentImages?: Prisma.DepartmentImageCreateNestedManyWithoutDepartmentInput
+  primaryMemberships?: Prisma.MembershipCreateNestedManyWithoutPrimaryDepartmentInput
+  primaryInvites?: Prisma.MembershipInviteCreateNestedManyWithoutPrimaryDepartmentInput
+}
+
+export type DepartmentUncheckedCreateWithoutShiftEodReportsInput = {
+  id?: string
+  tenantId: string
+  locationId?: string | null
+  code: string
+  name: string
+  description?: string | null
+  isActive?: boolean
+  memberCreatedById: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  deletedAt?: Date | string | null
+  staffProfiles?: Prisma.StaffProfileUncheckedCreateNestedManyWithoutDepartmentInput
+  staffAssignments?: Prisma.StaffAssignmentUncheckedCreateNestedManyWithoutDepartmentInput
+  appointments?: Prisma.AppointmentUncheckedCreateNestedManyWithoutDepartmentInput
+  calendarEvents?: Prisma.CalendarEventUncheckedCreateNestedManyWithoutDepartmentInput
+  encounters?: Prisma.EncounterUncheckedCreateNestedManyWithoutDepartmentInput
+  shiftTemplates?: Prisma.ShiftTemplateUncheckedCreateNestedManyWithoutDepartmentInput
+  shifts?: Prisma.ShiftUncheckedCreateNestedManyWithoutDepartmentInput
+  shiftAttendances?: Prisma.ShiftAttendanceUncheckedCreateNestedManyWithoutDepartmentInput
+  departmentImages?: Prisma.DepartmentImageUncheckedCreateNestedManyWithoutDepartmentInput
+  primaryMemberships?: Prisma.MembershipUncheckedCreateNestedManyWithoutPrimaryDepartmentInput
+  primaryInvites?: Prisma.MembershipInviteUncheckedCreateNestedManyWithoutPrimaryDepartmentInput
+}
+
+export type DepartmentCreateOrConnectWithoutShiftEodReportsInput = {
+  where: Prisma.DepartmentWhereUniqueInput
+  create: Prisma.XOR<Prisma.DepartmentCreateWithoutShiftEodReportsInput, Prisma.DepartmentUncheckedCreateWithoutShiftEodReportsInput>
+}
+
+export type DepartmentUpsertWithoutShiftEodReportsInput = {
+  update: Prisma.XOR<Prisma.DepartmentUpdateWithoutShiftEodReportsInput, Prisma.DepartmentUncheckedUpdateWithoutShiftEodReportsInput>
+  create: Prisma.XOR<Prisma.DepartmentCreateWithoutShiftEodReportsInput, Prisma.DepartmentUncheckedCreateWithoutShiftEodReportsInput>
+  where?: Prisma.DepartmentWhereInput
+}
+
+export type DepartmentUpdateToOneWithWhereWithoutShiftEodReportsInput = {
+  where?: Prisma.DepartmentWhereInput
+  data: Prisma.XOR<Prisma.DepartmentUpdateWithoutShiftEodReportsInput, Prisma.DepartmentUncheckedUpdateWithoutShiftEodReportsInput>
+}
+
+export type DepartmentUpdateWithoutShiftEodReportsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  code?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  tenant?: Prisma.TenantUpdateOneRequiredWithoutDepartmentsNestedInput
+  location?: Prisma.LocationUpdateOneWithoutDepartmentsNestedInput
+  memberCreatedBy?: Prisma.MembershipUpdateOneRequiredWithoutCreatedDepartmentNestedInput
+  staffProfiles?: Prisma.StaffProfileUpdateManyWithoutDepartmentNestedInput
+  staffAssignments?: Prisma.StaffAssignmentUpdateManyWithoutDepartmentNestedInput
+  appointments?: Prisma.AppointmentUpdateManyWithoutDepartmentNestedInput
+  calendarEvents?: Prisma.CalendarEventUpdateManyWithoutDepartmentNestedInput
+  encounters?: Prisma.EncounterUpdateManyWithoutDepartmentNestedInput
+  shiftTemplates?: Prisma.ShiftTemplateUpdateManyWithoutDepartmentNestedInput
+  shifts?: Prisma.ShiftUpdateManyWithoutDepartmentNestedInput
+  shiftAttendances?: Prisma.ShiftAttendanceUpdateManyWithoutDepartmentNestedInput
+  departmentImages?: Prisma.DepartmentImageUpdateManyWithoutDepartmentNestedInput
+  primaryMemberships?: Prisma.MembershipUpdateManyWithoutPrimaryDepartmentNestedInput
+  primaryInvites?: Prisma.MembershipInviteUpdateManyWithoutPrimaryDepartmentNestedInput
+}
+
+export type DepartmentUncheckedUpdateWithoutShiftEodReportsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  tenantId?: Prisma.StringFieldUpdateOperationsInput | string
+  locationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  code?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  memberCreatedById?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  staffProfiles?: Prisma.StaffProfileUncheckedUpdateManyWithoutDepartmentNestedInput
+  staffAssignments?: Prisma.StaffAssignmentUncheckedUpdateManyWithoutDepartmentNestedInput
+  appointments?: Prisma.AppointmentUncheckedUpdateManyWithoutDepartmentNestedInput
+  calendarEvents?: Prisma.CalendarEventUncheckedUpdateManyWithoutDepartmentNestedInput
+  encounters?: Prisma.EncounterUncheckedUpdateManyWithoutDepartmentNestedInput
+  shiftTemplates?: Prisma.ShiftTemplateUncheckedUpdateManyWithoutDepartmentNestedInput
+  shifts?: Prisma.ShiftUncheckedUpdateManyWithoutDepartmentNestedInput
+  shiftAttendances?: Prisma.ShiftAttendanceUncheckedUpdateManyWithoutDepartmentNestedInput
   departmentImages?: Prisma.DepartmentImageUncheckedUpdateManyWithoutDepartmentNestedInput
   primaryMemberships?: Prisma.MembershipUncheckedUpdateManyWithoutPrimaryDepartmentNestedInput
   primaryInvites?: Prisma.MembershipInviteUncheckedUpdateManyWithoutPrimaryDepartmentNestedInput
@@ -1708,7 +2221,10 @@ export type DepartmentCreateWithoutStaffProfilesInput = {
   appointments?: Prisma.AppointmentCreateNestedManyWithoutDepartmentInput
   calendarEvents?: Prisma.CalendarEventCreateNestedManyWithoutDepartmentInput
   encounters?: Prisma.EncounterCreateNestedManyWithoutDepartmentInput
+  shiftTemplates?: Prisma.ShiftTemplateCreateNestedManyWithoutDepartmentInput
   shifts?: Prisma.ShiftCreateNestedManyWithoutDepartmentInput
+  shiftAttendances?: Prisma.ShiftAttendanceCreateNestedManyWithoutDepartmentInput
+  shiftEodReports?: Prisma.ShiftEodReportCreateNestedManyWithoutDepartmentInput
   departmentImages?: Prisma.DepartmentImageCreateNestedManyWithoutDepartmentInput
   primaryMemberships?: Prisma.MembershipCreateNestedManyWithoutPrimaryDepartmentInput
   primaryInvites?: Prisma.MembershipInviteCreateNestedManyWithoutPrimaryDepartmentInput
@@ -1730,7 +2246,10 @@ export type DepartmentUncheckedCreateWithoutStaffProfilesInput = {
   appointments?: Prisma.AppointmentUncheckedCreateNestedManyWithoutDepartmentInput
   calendarEvents?: Prisma.CalendarEventUncheckedCreateNestedManyWithoutDepartmentInput
   encounters?: Prisma.EncounterUncheckedCreateNestedManyWithoutDepartmentInput
+  shiftTemplates?: Prisma.ShiftTemplateUncheckedCreateNestedManyWithoutDepartmentInput
   shifts?: Prisma.ShiftUncheckedCreateNestedManyWithoutDepartmentInput
+  shiftAttendances?: Prisma.ShiftAttendanceUncheckedCreateNestedManyWithoutDepartmentInput
+  shiftEodReports?: Prisma.ShiftEodReportUncheckedCreateNestedManyWithoutDepartmentInput
   departmentImages?: Prisma.DepartmentImageUncheckedCreateNestedManyWithoutDepartmentInput
   primaryMemberships?: Prisma.MembershipUncheckedCreateNestedManyWithoutPrimaryDepartmentInput
   primaryInvites?: Prisma.MembershipInviteUncheckedCreateNestedManyWithoutPrimaryDepartmentInput
@@ -1768,7 +2287,10 @@ export type DepartmentUpdateWithoutStaffProfilesInput = {
   appointments?: Prisma.AppointmentUpdateManyWithoutDepartmentNestedInput
   calendarEvents?: Prisma.CalendarEventUpdateManyWithoutDepartmentNestedInput
   encounters?: Prisma.EncounterUpdateManyWithoutDepartmentNestedInput
+  shiftTemplates?: Prisma.ShiftTemplateUpdateManyWithoutDepartmentNestedInput
   shifts?: Prisma.ShiftUpdateManyWithoutDepartmentNestedInput
+  shiftAttendances?: Prisma.ShiftAttendanceUpdateManyWithoutDepartmentNestedInput
+  shiftEodReports?: Prisma.ShiftEodReportUpdateManyWithoutDepartmentNestedInput
   departmentImages?: Prisma.DepartmentImageUpdateManyWithoutDepartmentNestedInput
   primaryMemberships?: Prisma.MembershipUpdateManyWithoutPrimaryDepartmentNestedInput
   primaryInvites?: Prisma.MembershipInviteUpdateManyWithoutPrimaryDepartmentNestedInput
@@ -1790,7 +2312,10 @@ export type DepartmentUncheckedUpdateWithoutStaffProfilesInput = {
   appointments?: Prisma.AppointmentUncheckedUpdateManyWithoutDepartmentNestedInput
   calendarEvents?: Prisma.CalendarEventUncheckedUpdateManyWithoutDepartmentNestedInput
   encounters?: Prisma.EncounterUncheckedUpdateManyWithoutDepartmentNestedInput
+  shiftTemplates?: Prisma.ShiftTemplateUncheckedUpdateManyWithoutDepartmentNestedInput
   shifts?: Prisma.ShiftUncheckedUpdateManyWithoutDepartmentNestedInput
+  shiftAttendances?: Prisma.ShiftAttendanceUncheckedUpdateManyWithoutDepartmentNestedInput
+  shiftEodReports?: Prisma.ShiftEodReportUncheckedUpdateManyWithoutDepartmentNestedInput
   departmentImages?: Prisma.DepartmentImageUncheckedUpdateManyWithoutDepartmentNestedInput
   primaryMemberships?: Prisma.MembershipUncheckedUpdateManyWithoutPrimaryDepartmentNestedInput
   primaryInvites?: Prisma.MembershipInviteUncheckedUpdateManyWithoutPrimaryDepartmentNestedInput
@@ -1812,7 +2337,10 @@ export type DepartmentCreateWithoutStaffAssignmentsInput = {
   appointments?: Prisma.AppointmentCreateNestedManyWithoutDepartmentInput
   calendarEvents?: Prisma.CalendarEventCreateNestedManyWithoutDepartmentInput
   encounters?: Prisma.EncounterCreateNestedManyWithoutDepartmentInput
+  shiftTemplates?: Prisma.ShiftTemplateCreateNestedManyWithoutDepartmentInput
   shifts?: Prisma.ShiftCreateNestedManyWithoutDepartmentInput
+  shiftAttendances?: Prisma.ShiftAttendanceCreateNestedManyWithoutDepartmentInput
+  shiftEodReports?: Prisma.ShiftEodReportCreateNestedManyWithoutDepartmentInput
   departmentImages?: Prisma.DepartmentImageCreateNestedManyWithoutDepartmentInput
   primaryMemberships?: Prisma.MembershipCreateNestedManyWithoutPrimaryDepartmentInput
   primaryInvites?: Prisma.MembershipInviteCreateNestedManyWithoutPrimaryDepartmentInput
@@ -1834,7 +2362,10 @@ export type DepartmentUncheckedCreateWithoutStaffAssignmentsInput = {
   appointments?: Prisma.AppointmentUncheckedCreateNestedManyWithoutDepartmentInput
   calendarEvents?: Prisma.CalendarEventUncheckedCreateNestedManyWithoutDepartmentInput
   encounters?: Prisma.EncounterUncheckedCreateNestedManyWithoutDepartmentInput
+  shiftTemplates?: Prisma.ShiftTemplateUncheckedCreateNestedManyWithoutDepartmentInput
   shifts?: Prisma.ShiftUncheckedCreateNestedManyWithoutDepartmentInput
+  shiftAttendances?: Prisma.ShiftAttendanceUncheckedCreateNestedManyWithoutDepartmentInput
+  shiftEodReports?: Prisma.ShiftEodReportUncheckedCreateNestedManyWithoutDepartmentInput
   departmentImages?: Prisma.DepartmentImageUncheckedCreateNestedManyWithoutDepartmentInput
   primaryMemberships?: Prisma.MembershipUncheckedCreateNestedManyWithoutPrimaryDepartmentInput
   primaryInvites?: Prisma.MembershipInviteUncheckedCreateNestedManyWithoutPrimaryDepartmentInput
@@ -1872,7 +2403,10 @@ export type DepartmentUpdateWithoutStaffAssignmentsInput = {
   appointments?: Prisma.AppointmentUpdateManyWithoutDepartmentNestedInput
   calendarEvents?: Prisma.CalendarEventUpdateManyWithoutDepartmentNestedInput
   encounters?: Prisma.EncounterUpdateManyWithoutDepartmentNestedInput
+  shiftTemplates?: Prisma.ShiftTemplateUpdateManyWithoutDepartmentNestedInput
   shifts?: Prisma.ShiftUpdateManyWithoutDepartmentNestedInput
+  shiftAttendances?: Prisma.ShiftAttendanceUpdateManyWithoutDepartmentNestedInput
+  shiftEodReports?: Prisma.ShiftEodReportUpdateManyWithoutDepartmentNestedInput
   departmentImages?: Prisma.DepartmentImageUpdateManyWithoutDepartmentNestedInput
   primaryMemberships?: Prisma.MembershipUpdateManyWithoutPrimaryDepartmentNestedInput
   primaryInvites?: Prisma.MembershipInviteUpdateManyWithoutPrimaryDepartmentNestedInput
@@ -1894,7 +2428,10 @@ export type DepartmentUncheckedUpdateWithoutStaffAssignmentsInput = {
   appointments?: Prisma.AppointmentUncheckedUpdateManyWithoutDepartmentNestedInput
   calendarEvents?: Prisma.CalendarEventUncheckedUpdateManyWithoutDepartmentNestedInput
   encounters?: Prisma.EncounterUncheckedUpdateManyWithoutDepartmentNestedInput
+  shiftTemplates?: Prisma.ShiftTemplateUncheckedUpdateManyWithoutDepartmentNestedInput
   shifts?: Prisma.ShiftUncheckedUpdateManyWithoutDepartmentNestedInput
+  shiftAttendances?: Prisma.ShiftAttendanceUncheckedUpdateManyWithoutDepartmentNestedInput
+  shiftEodReports?: Prisma.ShiftEodReportUncheckedUpdateManyWithoutDepartmentNestedInput
   departmentImages?: Prisma.DepartmentImageUncheckedUpdateManyWithoutDepartmentNestedInput
   primaryMemberships?: Prisma.MembershipUncheckedUpdateManyWithoutPrimaryDepartmentNestedInput
   primaryInvites?: Prisma.MembershipInviteUncheckedUpdateManyWithoutPrimaryDepartmentNestedInput
@@ -1916,7 +2453,10 @@ export type DepartmentCreateWithoutTenantInput = {
   appointments?: Prisma.AppointmentCreateNestedManyWithoutDepartmentInput
   calendarEvents?: Prisma.CalendarEventCreateNestedManyWithoutDepartmentInput
   encounters?: Prisma.EncounterCreateNestedManyWithoutDepartmentInput
+  shiftTemplates?: Prisma.ShiftTemplateCreateNestedManyWithoutDepartmentInput
   shifts?: Prisma.ShiftCreateNestedManyWithoutDepartmentInput
+  shiftAttendances?: Prisma.ShiftAttendanceCreateNestedManyWithoutDepartmentInput
+  shiftEodReports?: Prisma.ShiftEodReportCreateNestedManyWithoutDepartmentInput
   departmentImages?: Prisma.DepartmentImageCreateNestedManyWithoutDepartmentInput
   primaryMemberships?: Prisma.MembershipCreateNestedManyWithoutPrimaryDepartmentInput
   primaryInvites?: Prisma.MembershipInviteCreateNestedManyWithoutPrimaryDepartmentInput
@@ -1938,7 +2478,10 @@ export type DepartmentUncheckedCreateWithoutTenantInput = {
   appointments?: Prisma.AppointmentUncheckedCreateNestedManyWithoutDepartmentInput
   calendarEvents?: Prisma.CalendarEventUncheckedCreateNestedManyWithoutDepartmentInput
   encounters?: Prisma.EncounterUncheckedCreateNestedManyWithoutDepartmentInput
+  shiftTemplates?: Prisma.ShiftTemplateUncheckedCreateNestedManyWithoutDepartmentInput
   shifts?: Prisma.ShiftUncheckedCreateNestedManyWithoutDepartmentInput
+  shiftAttendances?: Prisma.ShiftAttendanceUncheckedCreateNestedManyWithoutDepartmentInput
+  shiftEodReports?: Prisma.ShiftEodReportUncheckedCreateNestedManyWithoutDepartmentInput
   departmentImages?: Prisma.DepartmentImageUncheckedCreateNestedManyWithoutDepartmentInput
   primaryMemberships?: Prisma.MembershipUncheckedCreateNestedManyWithoutPrimaryDepartmentInput
   primaryInvites?: Prisma.MembershipInviteUncheckedCreateNestedManyWithoutPrimaryDepartmentInput
@@ -1999,7 +2542,10 @@ export type DepartmentUpdateWithoutMemberCreatedByInput = {
   appointments?: Prisma.AppointmentUpdateManyWithoutDepartmentNestedInput
   calendarEvents?: Prisma.CalendarEventUpdateManyWithoutDepartmentNestedInput
   encounters?: Prisma.EncounterUpdateManyWithoutDepartmentNestedInput
+  shiftTemplates?: Prisma.ShiftTemplateUpdateManyWithoutDepartmentNestedInput
   shifts?: Prisma.ShiftUpdateManyWithoutDepartmentNestedInput
+  shiftAttendances?: Prisma.ShiftAttendanceUpdateManyWithoutDepartmentNestedInput
+  shiftEodReports?: Prisma.ShiftEodReportUpdateManyWithoutDepartmentNestedInput
   departmentImages?: Prisma.DepartmentImageUpdateManyWithoutDepartmentNestedInput
   primaryMemberships?: Prisma.MembershipUpdateManyWithoutPrimaryDepartmentNestedInput
   primaryInvites?: Prisma.MembershipInviteUpdateManyWithoutPrimaryDepartmentNestedInput
@@ -2021,7 +2567,10 @@ export type DepartmentUncheckedUpdateWithoutMemberCreatedByInput = {
   appointments?: Prisma.AppointmentUncheckedUpdateManyWithoutDepartmentNestedInput
   calendarEvents?: Prisma.CalendarEventUncheckedUpdateManyWithoutDepartmentNestedInput
   encounters?: Prisma.EncounterUncheckedUpdateManyWithoutDepartmentNestedInput
+  shiftTemplates?: Prisma.ShiftTemplateUncheckedUpdateManyWithoutDepartmentNestedInput
   shifts?: Prisma.ShiftUncheckedUpdateManyWithoutDepartmentNestedInput
+  shiftAttendances?: Prisma.ShiftAttendanceUncheckedUpdateManyWithoutDepartmentNestedInput
+  shiftEodReports?: Prisma.ShiftEodReportUncheckedUpdateManyWithoutDepartmentNestedInput
   departmentImages?: Prisma.DepartmentImageUncheckedUpdateManyWithoutDepartmentNestedInput
   primaryMemberships?: Prisma.MembershipUncheckedUpdateManyWithoutPrimaryDepartmentNestedInput
   primaryInvites?: Prisma.MembershipInviteUncheckedUpdateManyWithoutPrimaryDepartmentNestedInput
@@ -2069,7 +2618,10 @@ export type DepartmentUpdateWithoutLocationInput = {
   appointments?: Prisma.AppointmentUpdateManyWithoutDepartmentNestedInput
   calendarEvents?: Prisma.CalendarEventUpdateManyWithoutDepartmentNestedInput
   encounters?: Prisma.EncounterUpdateManyWithoutDepartmentNestedInput
+  shiftTemplates?: Prisma.ShiftTemplateUpdateManyWithoutDepartmentNestedInput
   shifts?: Prisma.ShiftUpdateManyWithoutDepartmentNestedInput
+  shiftAttendances?: Prisma.ShiftAttendanceUpdateManyWithoutDepartmentNestedInput
+  shiftEodReports?: Prisma.ShiftEodReportUpdateManyWithoutDepartmentNestedInput
   departmentImages?: Prisma.DepartmentImageUpdateManyWithoutDepartmentNestedInput
   primaryMemberships?: Prisma.MembershipUpdateManyWithoutPrimaryDepartmentNestedInput
   primaryInvites?: Prisma.MembershipInviteUpdateManyWithoutPrimaryDepartmentNestedInput
@@ -2091,7 +2643,10 @@ export type DepartmentUncheckedUpdateWithoutLocationInput = {
   appointments?: Prisma.AppointmentUncheckedUpdateManyWithoutDepartmentNestedInput
   calendarEvents?: Prisma.CalendarEventUncheckedUpdateManyWithoutDepartmentNestedInput
   encounters?: Prisma.EncounterUncheckedUpdateManyWithoutDepartmentNestedInput
+  shiftTemplates?: Prisma.ShiftTemplateUncheckedUpdateManyWithoutDepartmentNestedInput
   shifts?: Prisma.ShiftUncheckedUpdateManyWithoutDepartmentNestedInput
+  shiftAttendances?: Prisma.ShiftAttendanceUncheckedUpdateManyWithoutDepartmentNestedInput
+  shiftEodReports?: Prisma.ShiftEodReportUncheckedUpdateManyWithoutDepartmentNestedInput
   departmentImages?: Prisma.DepartmentImageUncheckedUpdateManyWithoutDepartmentNestedInput
   primaryMemberships?: Prisma.MembershipUncheckedUpdateManyWithoutPrimaryDepartmentNestedInput
   primaryInvites?: Prisma.MembershipInviteUncheckedUpdateManyWithoutPrimaryDepartmentNestedInput
@@ -2139,7 +2694,10 @@ export type DepartmentUpdateWithoutTenantInput = {
   appointments?: Prisma.AppointmentUpdateManyWithoutDepartmentNestedInput
   calendarEvents?: Prisma.CalendarEventUpdateManyWithoutDepartmentNestedInput
   encounters?: Prisma.EncounterUpdateManyWithoutDepartmentNestedInput
+  shiftTemplates?: Prisma.ShiftTemplateUpdateManyWithoutDepartmentNestedInput
   shifts?: Prisma.ShiftUpdateManyWithoutDepartmentNestedInput
+  shiftAttendances?: Prisma.ShiftAttendanceUpdateManyWithoutDepartmentNestedInput
+  shiftEodReports?: Prisma.ShiftEodReportUpdateManyWithoutDepartmentNestedInput
   departmentImages?: Prisma.DepartmentImageUpdateManyWithoutDepartmentNestedInput
   primaryMemberships?: Prisma.MembershipUpdateManyWithoutPrimaryDepartmentNestedInput
   primaryInvites?: Prisma.MembershipInviteUpdateManyWithoutPrimaryDepartmentNestedInput
@@ -2161,7 +2719,10 @@ export type DepartmentUncheckedUpdateWithoutTenantInput = {
   appointments?: Prisma.AppointmentUncheckedUpdateManyWithoutDepartmentNestedInput
   calendarEvents?: Prisma.CalendarEventUncheckedUpdateManyWithoutDepartmentNestedInput
   encounters?: Prisma.EncounterUncheckedUpdateManyWithoutDepartmentNestedInput
+  shiftTemplates?: Prisma.ShiftTemplateUncheckedUpdateManyWithoutDepartmentNestedInput
   shifts?: Prisma.ShiftUncheckedUpdateManyWithoutDepartmentNestedInput
+  shiftAttendances?: Prisma.ShiftAttendanceUncheckedUpdateManyWithoutDepartmentNestedInput
+  shiftEodReports?: Prisma.ShiftEodReportUncheckedUpdateManyWithoutDepartmentNestedInput
   departmentImages?: Prisma.DepartmentImageUncheckedUpdateManyWithoutDepartmentNestedInput
   primaryMemberships?: Prisma.MembershipUncheckedUpdateManyWithoutPrimaryDepartmentNestedInput
   primaryInvites?: Prisma.MembershipInviteUncheckedUpdateManyWithoutPrimaryDepartmentNestedInput
@@ -2191,7 +2752,10 @@ export type DepartmentCountOutputType = {
   appointments: number
   calendarEvents: number
   encounters: number
+  shiftTemplates: number
   shifts: number
+  shiftAttendances: number
+  shiftEodReports: number
   departmentImages: number
   primaryMemberships: number
   primaryInvites: number
@@ -2203,7 +2767,10 @@ export type DepartmentCountOutputTypeSelect<ExtArgs extends runtime.Types.Extens
   appointments?: boolean | DepartmentCountOutputTypeCountAppointmentsArgs
   calendarEvents?: boolean | DepartmentCountOutputTypeCountCalendarEventsArgs
   encounters?: boolean | DepartmentCountOutputTypeCountEncountersArgs
+  shiftTemplates?: boolean | DepartmentCountOutputTypeCountShiftTemplatesArgs
   shifts?: boolean | DepartmentCountOutputTypeCountShiftsArgs
+  shiftAttendances?: boolean | DepartmentCountOutputTypeCountShiftAttendancesArgs
+  shiftEodReports?: boolean | DepartmentCountOutputTypeCountShiftEodReportsArgs
   departmentImages?: boolean | DepartmentCountOutputTypeCountDepartmentImagesArgs
   primaryMemberships?: boolean | DepartmentCountOutputTypeCountPrimaryMembershipsArgs
   primaryInvites?: boolean | DepartmentCountOutputTypeCountPrimaryInvitesArgs
@@ -2257,8 +2824,29 @@ export type DepartmentCountOutputTypeCountEncountersArgs<ExtArgs extends runtime
 /**
  * DepartmentCountOutputType without action
  */
+export type DepartmentCountOutputTypeCountShiftTemplatesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.ShiftTemplateWhereInput
+}
+
+/**
+ * DepartmentCountOutputType without action
+ */
 export type DepartmentCountOutputTypeCountShiftsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   where?: Prisma.ShiftWhereInput
+}
+
+/**
+ * DepartmentCountOutputType without action
+ */
+export type DepartmentCountOutputTypeCountShiftAttendancesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.ShiftAttendanceWhereInput
+}
+
+/**
+ * DepartmentCountOutputType without action
+ */
+export type DepartmentCountOutputTypeCountShiftEodReportsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.ShiftEodReportWhereInput
 }
 
 /**
@@ -2303,7 +2891,10 @@ export type DepartmentSelect<ExtArgs extends runtime.Types.Extensions.InternalAr
   appointments?: boolean | Prisma.Department$appointmentsArgs<ExtArgs>
   calendarEvents?: boolean | Prisma.Department$calendarEventsArgs<ExtArgs>
   encounters?: boolean | Prisma.Department$encountersArgs<ExtArgs>
+  shiftTemplates?: boolean | Prisma.Department$shiftTemplatesArgs<ExtArgs>
   shifts?: boolean | Prisma.Department$shiftsArgs<ExtArgs>
+  shiftAttendances?: boolean | Prisma.Department$shiftAttendancesArgs<ExtArgs>
+  shiftEodReports?: boolean | Prisma.Department$shiftEodReportsArgs<ExtArgs>
   departmentImages?: boolean | Prisma.Department$departmentImagesArgs<ExtArgs>
   primaryMemberships?: boolean | Prisma.Department$primaryMembershipsArgs<ExtArgs>
   primaryInvites?: boolean | Prisma.Department$primaryInvitesArgs<ExtArgs>
@@ -2336,7 +2927,10 @@ export type DepartmentInclude<ExtArgs extends runtime.Types.Extensions.InternalA
   appointments?: boolean | Prisma.Department$appointmentsArgs<ExtArgs>
   calendarEvents?: boolean | Prisma.Department$calendarEventsArgs<ExtArgs>
   encounters?: boolean | Prisma.Department$encountersArgs<ExtArgs>
+  shiftTemplates?: boolean | Prisma.Department$shiftTemplatesArgs<ExtArgs>
   shifts?: boolean | Prisma.Department$shiftsArgs<ExtArgs>
+  shiftAttendances?: boolean | Prisma.Department$shiftAttendancesArgs<ExtArgs>
+  shiftEodReports?: boolean | Prisma.Department$shiftEodReportsArgs<ExtArgs>
   departmentImages?: boolean | Prisma.Department$departmentImagesArgs<ExtArgs>
   primaryMemberships?: boolean | Prisma.Department$primaryMembershipsArgs<ExtArgs>
   primaryInvites?: boolean | Prisma.Department$primaryInvitesArgs<ExtArgs>
@@ -2354,7 +2948,10 @@ export type $DepartmentPayload<ExtArgs extends runtime.Types.Extensions.Internal
     appointments: Prisma.$AppointmentPayload<ExtArgs>[]
     calendarEvents: Prisma.$CalendarEventPayload<ExtArgs>[]
     encounters: Prisma.$EncounterPayload<ExtArgs>[]
+    shiftTemplates: Prisma.$ShiftTemplatePayload<ExtArgs>[]
     shifts: Prisma.$ShiftPayload<ExtArgs>[]
+    shiftAttendances: Prisma.$ShiftAttendancePayload<ExtArgs>[]
+    shiftEodReports: Prisma.$ShiftEodReportPayload<ExtArgs>[]
     departmentImages: Prisma.$DepartmentImagePayload<ExtArgs>[]
     primaryMemberships: Prisma.$MembershipPayload<ExtArgs>[]
     primaryInvites: Prisma.$MembershipInvitePayload<ExtArgs>[]
@@ -2719,7 +3316,10 @@ export interface Prisma__DepartmentClient<T, Null = never, ExtArgs extends runti
   appointments<T extends Prisma.Department$appointmentsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Department$appointmentsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AppointmentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   calendarEvents<T extends Prisma.Department$calendarEventsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Department$calendarEventsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$CalendarEventPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   encounters<T extends Prisma.Department$encountersArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Department$encountersArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$EncounterPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  shiftTemplates<T extends Prisma.Department$shiftTemplatesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Department$shiftTemplatesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ShiftTemplatePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   shifts<T extends Prisma.Department$shiftsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Department$shiftsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ShiftPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  shiftAttendances<T extends Prisma.Department$shiftAttendancesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Department$shiftAttendancesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ShiftAttendancePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  shiftEodReports<T extends Prisma.Department$shiftEodReportsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Department$shiftEodReportsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ShiftEodReportPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   departmentImages<T extends Prisma.Department$departmentImagesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Department$departmentImagesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$DepartmentImagePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   primaryMemberships<T extends Prisma.Department$primaryMembershipsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Department$primaryMembershipsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$MembershipPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   primaryInvites<T extends Prisma.Department$primaryInvitesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Department$primaryInvitesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$MembershipInvitePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
@@ -3250,6 +3850,30 @@ export type Department$encountersArgs<ExtArgs extends runtime.Types.Extensions.I
 }
 
 /**
+ * Department.shiftTemplates
+ */
+export type Department$shiftTemplatesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the ShiftTemplate
+   */
+  select?: Prisma.ShiftTemplateSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the ShiftTemplate
+   */
+  omit?: Prisma.ShiftTemplateOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ShiftTemplateInclude<ExtArgs> | null
+  where?: Prisma.ShiftTemplateWhereInput
+  orderBy?: Prisma.ShiftTemplateOrderByWithRelationInput | Prisma.ShiftTemplateOrderByWithRelationInput[]
+  cursor?: Prisma.ShiftTemplateWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.ShiftTemplateScalarFieldEnum | Prisma.ShiftTemplateScalarFieldEnum[]
+}
+
+/**
  * Department.shifts
  */
 export type Department$shiftsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -3271,6 +3895,54 @@ export type Department$shiftsArgs<ExtArgs extends runtime.Types.Extensions.Inter
   take?: number
   skip?: number
   distinct?: Prisma.ShiftScalarFieldEnum | Prisma.ShiftScalarFieldEnum[]
+}
+
+/**
+ * Department.shiftAttendances
+ */
+export type Department$shiftAttendancesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the ShiftAttendance
+   */
+  select?: Prisma.ShiftAttendanceSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the ShiftAttendance
+   */
+  omit?: Prisma.ShiftAttendanceOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ShiftAttendanceInclude<ExtArgs> | null
+  where?: Prisma.ShiftAttendanceWhereInput
+  orderBy?: Prisma.ShiftAttendanceOrderByWithRelationInput | Prisma.ShiftAttendanceOrderByWithRelationInput[]
+  cursor?: Prisma.ShiftAttendanceWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.ShiftAttendanceScalarFieldEnum | Prisma.ShiftAttendanceScalarFieldEnum[]
+}
+
+/**
+ * Department.shiftEodReports
+ */
+export type Department$shiftEodReportsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the ShiftEodReport
+   */
+  select?: Prisma.ShiftEodReportSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the ShiftEodReport
+   */
+  omit?: Prisma.ShiftEodReportOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ShiftEodReportInclude<ExtArgs> | null
+  where?: Prisma.ShiftEodReportWhereInput
+  orderBy?: Prisma.ShiftEodReportOrderByWithRelationInput | Prisma.ShiftEodReportOrderByWithRelationInput[]
+  cursor?: Prisma.ShiftEodReportWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.ShiftEodReportScalarFieldEnum | Prisma.ShiftEodReportScalarFieldEnum[]
 }
 
 /**

@@ -88,7 +88,7 @@ async function createOtpEmail(
 }
 async function passwordRest(payload: DomainEvents["password.reset"]) {
   const { email, firstName, lastName, otpCode, expireAt } = payload;
-  console.log(payload);
+
 
   await sendMail({
     to: email,

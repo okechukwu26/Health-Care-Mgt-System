@@ -48,7 +48,7 @@ export class IdentifyPatientAccountUsecase {
       },
       orderBy: { tenant: { name: "asc" } },
     });
-    console.log(accounts);
+  
     const verified = await Promise.all(
       accounts.map(async (account) => ({
         account,

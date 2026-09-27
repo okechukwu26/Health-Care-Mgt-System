@@ -33,7 +33,7 @@
 //   }
 // }
 import { PatientRepository } from "../domain/patient.repository";
-import { Patient } from "../domain/patient.entity";
+import { Patient, PatientProps } from "../domain/patient.entity";
 import { DuplicateMrnError } from "../domain/patient.errors";
 import {
   Gender,
@@ -45,7 +45,7 @@ import { LocationRepository } from "../../location/domain/location.repository";
 import { BadRequestError } from "../../../errors";
 import { SubscriptionEntitlementService } from "../../subscription/domain/subscriptionEntitlement.service";
 export interface RegisterPatientResult {
-  patient: Patient;
+  patient: PatientProps;
   possibleDuplicateEmail: boolean;
 }
 export class RegisterPatientUsecase {
@@ -53,7 +53,7 @@ export class RegisterPatientUsecase {
     private patientRepo: PatientRepository,
     private locationRepo: LocationRepository,
     private subscriptionEntitlementServiceRepo: SubscriptionEntitlementService,
-  ) {}
+  ) { }
 
   async execute(input: {
     tenantId: string;
@@ -105,7 +105,7 @@ export class RegisterPatientUsecase {
       const patient = Patient.create({ ...input, medicalRecordNo: mrn });
       const saved = await this.patientRepo.save(patient);
 
-      return { patient: saved, possibleDuplicateEmail };
+      return { patient: saved.toProps(), possibleDuplicateEmail };
     } catch (err) {
       if (err instanceof DuplicateMrnError) {
         const retryMrn = await generateMrn(input.tenantId);
@@ -114,7 +114,7 @@ export class RegisterPatientUsecase {
           medicalRecordNo: retryMrn,
         });
         const saved = await this.patientRepo.save(patient);
-        return { patient: saved, possibleDuplicateEmail };
+        return { patient: saved.toProps(), possibleDuplicateEmail };
       }
       throw err;
     }

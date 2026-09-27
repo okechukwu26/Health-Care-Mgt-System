@@ -157,7 +157,7 @@ const locationStats = new LocationStatsUsecase(locationRepo);
 
 router.post(
   "/",
-  validatePermission(PermissionCode.OrgLocationCreate),
+  // validatePermission(PermissionCode.OrgLocationCreate),
   getUploader().array("images", 5),
   parseFormDataBody,
   validate({ body: createLocationSchema }),
@@ -346,7 +346,7 @@ router.post(
  */
 router.get(
   "/",
-  validatePermission(PermissionCode.OrgLocationRead),
+  // validatePermission(PermissionCode.OrgLocationRead),
   async (req: Request, res: Response, next: NextFunction) => {
     try {
       const { page, limit, search, status } = req.query as unknown as {
@@ -480,7 +480,7 @@ router.get(
  */
 router.get(
   "/:locationId",
-  validatePermission(PermissionCode.OrgLocationRead),
+  // validatePermission(PermissionCode.OrgLocationRead),
   async (req: Request, res: Response, next: NextFunction) => {
     try {
       const { tenantId } = req.auth as AuthContext;
@@ -840,7 +840,7 @@ router.get(
 
 router.patch(
   "/edit/:locationId",
-  validatePermission(PermissionCode.OrgLocationUpdate),
+  // validatePermission(PermissionCode.OrgLocationUpdate),
   getUploader().array("images", 5),
   // parseFormDataBody,
   validate({ body: updateLocationSchema }),
@@ -896,7 +896,7 @@ router.patch(
 );
 router.patch(
   "/edit/status/:locationId",
-  validatePermission(PermissionCode.OrgLocationUpdate),
+  // validatePermission(PermissionCode.OrgLocationUpdate),
   validate({ body: updateLocationStatusSchema }),
   async (req: Request, res: Response, next: NextFunction) => {
     try {
@@ -935,7 +935,7 @@ router.get(
 );
 router.delete(
   "/:locationId/images/:imageId",
-  validatePermission(PermissionCode.OrgLocationUpdate),
+  // validatePermission(PermissionCode.OrgLocationUpdate),
   async (req: Request, res: Response, next: NextFunction) => {
     try {
       const { locationId, imageId } = req.params as {

@@ -27,7 +27,7 @@ export interface UserProps {
 }
 
 export class User {
-  private constructor(private props: UserProps) {}
+  private constructor(private props: UserProps) { }
 
   static create(input: {
     firstName: string;
@@ -37,6 +37,7 @@ export class User {
     status?: UserStatus;
     hasPassword?: boolean;
     locationId?: string;
+    hasChangePassword?: boolean;
   }): User {
     if (!input.firstName.trim() || !input.lastName.trim()) {
       throw new InvalidUserDataError("firstName and lastName are required");
@@ -55,7 +56,8 @@ export class User {
         passwordHash: input.passwordHash,
         hasPassword: input.hasPassword,
       }),
-      hasChangePassword: false,
+
+      hasChangePassword: input.hasChangePassword ?? false,
       ...(input.locationId && {
         primaryLocationId: input.locationId,
       }),

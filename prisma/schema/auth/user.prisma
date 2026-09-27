@@ -59,6 +59,10 @@ model User {
   assignedShifts        Shift[]         @relation("ShiftAssignedTo")
   assignedShiftsCreated Shift[]         @relation("ShiftAssignedBy")
   swappedFromShifts     Shift[]         @relation("ShiftSwappedFrom")
+  shiftAttendances      ShiftAttendance[] @relation("UserShiftAttendances")
+  eodReportsAuthored    ShiftEodReport[]  @relation("UserEodReportsAuthored")
+  eodReportsHandedOver  ShiftEodReport[]  @relation("UserEodReportsHandedOver")
+  eodReportsReviewed    ShiftEodReport[]  @relation("UserEodReportsReviewed")
 
   auditLogs     AuditLog[]
   notifications Notification[]

@@ -26,8 +26,6 @@ export class GetPatientAccountUseCase {
   async getPaginatedPatientAccount(query: PaginatedPatientAccount) {
     const { page, limit, search, status, tenantId } = query;
 
-    console.log(page, limit);
-
     let where: Prisma.PatientAccountWhereInput = {
       tenantId,
       deletedAt: null,

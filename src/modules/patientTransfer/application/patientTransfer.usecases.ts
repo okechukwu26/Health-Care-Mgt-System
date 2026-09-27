@@ -132,6 +132,26 @@ export class PatientTransferUseCases {
       throw new BadRequestError("A tenant destination requires an accepted facility connection");
     }
 
+    if (
+      (finalDestinationTenantId && finalDestinationTenantId === sourceTenantId) ||
+      (input.destinationTenantId && input.destinationTenantId === sourceTenantId)
+    ) {
+      throw new BadRequestError("Cannot transfer a patient to your own facility/tenant");
+    }
+
+    const sourceTenant = await db().tenant.findUnique({
+      where: { id: sourceTenantId },
+      select: { id: true, name: true, slug: true },
+    });
+
+    if (
+      sourceTenant &&
+      (input.destinationFacility.trim().toLowerCase() === sourceTenant.name.trim().toLowerCase() ||
+       input.destinationFacility.trim().toLowerCase() === sourceTenant.slug.trim().toLowerCase())
+    ) {
+      throw new BadRequestError("Cannot transfer a patient to your own facility");
+    }
+
     return this.repo.create({
       sourceTenantId,
       sourceLocationId: patientData.primaryLocationId,
@@ -263,6 +283,20 @@ export class PatientTransferUseCases {
       throw new BadRequestError(
         `Cannot edit a transfer that has already been ${transfer.status.toLowerCase()}`,
       );
+    }
+
+    if (input.destinationFacility) {
+      const sourceTenant = await db().tenant.findUnique({
+        where: { id: tenantId },
+        select: { id: true, name: true, slug: true },
+      });
+      if (
+        sourceTenant &&
+        (input.destinationFacility.trim().toLowerCase() === sourceTenant.name.trim().toLowerCase() ||
+         input.destinationFacility.trim().toLowerCase() === sourceTenant.slug.trim().toLowerCase())
+      ) {
+        throw new BadRequestError("Cannot transfer a patient to your own facility");
+      }
     }
 
     return this.repo.update(id, input);

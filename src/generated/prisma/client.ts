@@ -230,11 +230,31 @@ export type Calendar = Prisma.CalendarModel
  */
 export type CalendarEvent = Prisma.CalendarEventModel
 /**
+ * Model ShiftTemplate
+ * Time-specific shift definition (e.g. "Morning Shift: 08:00 - 16:00", "Night Duty: 20:00 - 08:00")
+ * Configured by facility administrators with specific start and end times.
+ */
+export type ShiftTemplate = Prisma.ShiftTemplateModel
+/**
  * Model Shift
- * A duty assignment for a staff member. Appears on the tenant rota calendar
- * and on the assigned staff member's personal calendar.
+ * A duty assignment for a staff member (Rota). Appears on the tenant rota calendar
+ * and on the assigned staff member's personal calendar. Combines a time-specific shift
+ * (or custom shift times) with a specific rota date to produce exact startsAt and endsAt datetimes.
  */
 export type Shift = Prisma.ShiftModel
+/**
+ * Model ShiftAttendance
+ * Attendance log for a scheduled or extra shift. Tracks clock in/out times,
+ * methods (web, auto, mobile, manual), overtime, and linkage to shift.
+ */
+export type ShiftAttendance = Prisma.ShiftAttendanceModel
+/**
+ * Model ShiftEodReport
+ * End of Day / End of Duty (EOD) Handover & Incident Report.
+ * Submitted by clinical staff at the end of their shift to report duties performed,
+ * handover details to incoming staff, and any critical or non-critical incidents.
+ */
+export type ShiftEodReport = Prisma.ShiftEodReportModel
 /**
  * Model StaffProfile
  * 

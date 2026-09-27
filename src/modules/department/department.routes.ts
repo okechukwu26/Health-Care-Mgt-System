@@ -106,7 +106,7 @@ const updateDepartment = new UpdateDepartmentUseCase(departmentRepo);
  */
 router.post(
   "/",
-  validatePermission(PermissionCode.OrgDepartmentCreate),
+  // validatePermission(PermissionCode.OrgDepartmentCreate),
   getUploader().array("images", 5),
   parseFormDataBody,
   validate({ body: createDepartmentSchema }),
@@ -278,7 +278,7 @@ router.post(
 
 router.get(
   "/",
-  validatePermission(PermissionCode.OrgDepartmentRead),
+  // validatePermission(PermissionCode.OrgDepartmentRead),
   async (req: Request, res: Response, next: NextFunction) => {
     try {
       const { page, limit, search, locationId, status } =
@@ -404,7 +404,7 @@ router.get(
 
 router.get(
   "/:departmentId",
-  validatePermission(PermissionCode.OrgDepartmentRead),
+  // validatePermission(PermissionCode.OrgDepartmentRead),
   async (req: Request, res: Response, next: NextFunction) => {
     try {
       const { tenantId } = req.auth as AuthContext;

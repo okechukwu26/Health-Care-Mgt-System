@@ -60,6 +60,7 @@ model Membership {
   invite       MembershipInvite? @relation("MembershipToInvite")
   staffProfile StaffProfile?
   shifts       Shift[]
+  shiftAttendances ShiftAttendance[]
   initiatedConnections TenantConnection[] @relation("TenantConnectionInitiator")
   respondedConnections TenantConnection[] @relation("TenantConnectionResponder")
   dispatchedTransfers  PatientTransfer[]  @relation("TransferDispatchedBy")

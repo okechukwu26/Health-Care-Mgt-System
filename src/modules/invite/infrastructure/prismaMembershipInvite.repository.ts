@@ -24,6 +24,7 @@ export class PrismaMembershipInviteRepository implements MembershipInviteReposit
             role: {
               select: {
                 id: true,
+                name: true,
               },
             },
           },

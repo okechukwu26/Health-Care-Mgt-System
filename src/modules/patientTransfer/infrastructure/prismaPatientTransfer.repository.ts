@@ -251,7 +251,7 @@ export class PrismaPatientTransferRepository {
     accompanyingNurse?: string | null;
     notes?: string | null;
   }) {
-    console.log({ data });
+ 
     return db().patientTransfer.create({
       data: {
         sourceTenantId: data.sourceTenantId,

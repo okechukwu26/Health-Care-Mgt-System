@@ -421,7 +421,10 @@ export const ModelName = {
   Bed: 'Bed',
   Calendar: 'Calendar',
   CalendarEvent: 'CalendarEvent',
+  ShiftTemplate: 'ShiftTemplate',
   Shift: 'Shift',
+  ShiftAttendance: 'ShiftAttendance',
+  ShiftEodReport: 'ShiftEodReport',
   StaffProfile: 'StaffProfile',
   StaffAssignment: 'StaffAssignment',
   Ward: 'Ward',
@@ -472,7 +475,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "membership" | "membershipRole" | "membershipInvite" | "membershipInviteRole" | "otp" | "rolePermission" | "permission" | "role" | "user" | "session" | "admission" | "appointment" | "appointmentChangeRequest" | "diagnoses" | "encounter" | "prescription" | "prescriptionItem" | "queueSequence" | "vitalSign" | "invoice" | "invoiceItem" | "payment" | "inventoryItem" | "stockImage" | "stockMovement" | "labOrder" | "labOrderItem" | "labTestCatalog" | "bedOccupancy" | "department" | "departmentImage" | "location" | "locationImage" | "room" | "bed" | "calendar" | "calendarEvent" | "shift" | "staffProfile" | "staffAssignment" | "ward" | "allergy" | "emergencyContact" | "insurancePolicy" | "patient" | "patientAccount" | "patientSession" | "tenantConnection" | "patientTransfer" | "dispenseRecord" | "dispenseItem" | "medication" | "radiologyOrder" | "radiologyOrderItem" | "radiologyTestCatalog" | "country" | "state" | "city" | "auditLog" | "notification" | "fileAttachment" | "tenantSetting" | "subscriptionPlan" | "planPrice" | "planPriceProvider" | "planLimit" | "planFeature" | "tenantSubscription" | "subscriptionProvider" | "paymentWebhookEvent" | "tenantSubscriptionEvent" | "tenant" | "mrnSequence"
+    modelProps: "membership" | "membershipRole" | "membershipInvite" | "membershipInviteRole" | "otp" | "rolePermission" | "permission" | "role" | "user" | "session" | "admission" | "appointment" | "appointmentChangeRequest" | "diagnoses" | "encounter" | "prescription" | "prescriptionItem" | "queueSequence" | "vitalSign" | "invoice" | "invoiceItem" | "payment" | "inventoryItem" | "stockImage" | "stockMovement" | "labOrder" | "labOrderItem" | "labTestCatalog" | "bedOccupancy" | "department" | "departmentImage" | "location" | "locationImage" | "room" | "bed" | "calendar" | "calendarEvent" | "shiftTemplate" | "shift" | "shiftAttendance" | "shiftEodReport" | "staffProfile" | "staffAssignment" | "ward" | "allergy" | "emergencyContact" | "insurancePolicy" | "patient" | "patientAccount" | "patientSession" | "tenantConnection" | "patientTransfer" | "dispenseRecord" | "dispenseItem" | "medication" | "radiologyOrder" | "radiologyOrderItem" | "radiologyTestCatalog" | "country" | "state" | "city" | "auditLog" | "notification" | "fileAttachment" | "tenantSetting" | "subscriptionPlan" | "planPrice" | "planPriceProvider" | "planLimit" | "planFeature" | "tenantSubscription" | "subscriptionProvider" | "paymentWebhookEvent" | "tenantSubscriptionEvent" | "tenant" | "mrnSequence"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -2918,6 +2921,72 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    ShiftTemplate: {
+      payload: Prisma.$ShiftTemplatePayload<ExtArgs>
+      fields: Prisma.ShiftTemplateFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.ShiftTemplateFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ShiftTemplatePayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.ShiftTemplateFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ShiftTemplatePayload>
+        }
+        findFirst: {
+          args: Prisma.ShiftTemplateFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ShiftTemplatePayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.ShiftTemplateFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ShiftTemplatePayload>
+        }
+        findMany: {
+          args: Prisma.ShiftTemplateFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ShiftTemplatePayload>[]
+        }
+        create: {
+          args: Prisma.ShiftTemplateCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ShiftTemplatePayload>
+        }
+        createMany: {
+          args: Prisma.ShiftTemplateCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        delete: {
+          args: Prisma.ShiftTemplateDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ShiftTemplatePayload>
+        }
+        update: {
+          args: Prisma.ShiftTemplateUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ShiftTemplatePayload>
+        }
+        deleteMany: {
+          args: Prisma.ShiftTemplateDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.ShiftTemplateUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        upsert: {
+          args: Prisma.ShiftTemplateUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ShiftTemplatePayload>
+        }
+        aggregate: {
+          args: Prisma.ShiftTemplateAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateShiftTemplate>
+        }
+        groupBy: {
+          args: Prisma.ShiftTemplateGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.ShiftTemplateGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.ShiftTemplateCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.ShiftTemplateCountAggregateOutputType> | number
+        }
+      }
+    }
     Shift: {
       payload: Prisma.$ShiftPayload<ExtArgs>
       fields: Prisma.ShiftFieldRefs
@@ -2981,6 +3050,138 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         count: {
           args: Prisma.ShiftCountArgs<ExtArgs>
           result: runtime.Types.Utils.Optional<Prisma.ShiftCountAggregateOutputType> | number
+        }
+      }
+    }
+    ShiftAttendance: {
+      payload: Prisma.$ShiftAttendancePayload<ExtArgs>
+      fields: Prisma.ShiftAttendanceFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.ShiftAttendanceFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ShiftAttendancePayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.ShiftAttendanceFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ShiftAttendancePayload>
+        }
+        findFirst: {
+          args: Prisma.ShiftAttendanceFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ShiftAttendancePayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.ShiftAttendanceFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ShiftAttendancePayload>
+        }
+        findMany: {
+          args: Prisma.ShiftAttendanceFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ShiftAttendancePayload>[]
+        }
+        create: {
+          args: Prisma.ShiftAttendanceCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ShiftAttendancePayload>
+        }
+        createMany: {
+          args: Prisma.ShiftAttendanceCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        delete: {
+          args: Prisma.ShiftAttendanceDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ShiftAttendancePayload>
+        }
+        update: {
+          args: Prisma.ShiftAttendanceUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ShiftAttendancePayload>
+        }
+        deleteMany: {
+          args: Prisma.ShiftAttendanceDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.ShiftAttendanceUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        upsert: {
+          args: Prisma.ShiftAttendanceUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ShiftAttendancePayload>
+        }
+        aggregate: {
+          args: Prisma.ShiftAttendanceAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateShiftAttendance>
+        }
+        groupBy: {
+          args: Prisma.ShiftAttendanceGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.ShiftAttendanceGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.ShiftAttendanceCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.ShiftAttendanceCountAggregateOutputType> | number
+        }
+      }
+    }
+    ShiftEodReport: {
+      payload: Prisma.$ShiftEodReportPayload<ExtArgs>
+      fields: Prisma.ShiftEodReportFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.ShiftEodReportFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ShiftEodReportPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.ShiftEodReportFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ShiftEodReportPayload>
+        }
+        findFirst: {
+          args: Prisma.ShiftEodReportFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ShiftEodReportPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.ShiftEodReportFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ShiftEodReportPayload>
+        }
+        findMany: {
+          args: Prisma.ShiftEodReportFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ShiftEodReportPayload>[]
+        }
+        create: {
+          args: Prisma.ShiftEodReportCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ShiftEodReportPayload>
+        }
+        createMany: {
+          args: Prisma.ShiftEodReportCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        delete: {
+          args: Prisma.ShiftEodReportDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ShiftEodReportPayload>
+        }
+        update: {
+          args: Prisma.ShiftEodReportUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ShiftEodReportPayload>
+        }
+        deleteMany: {
+          args: Prisma.ShiftEodReportDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.ShiftEodReportUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        upsert: {
+          args: Prisma.ShiftEodReportUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ShiftEodReportPayload>
+        }
+        aggregate: {
+          args: Prisma.ShiftEodReportAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateShiftEodReport>
+        }
+        groupBy: {
+          args: Prisma.ShiftEodReportGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.ShiftEodReportGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.ShiftEodReportCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.ShiftEodReportCountAggregateOutputType> | number
         }
       }
     }
@@ -6043,11 +6244,32 @@ export const CalendarEventScalarFieldEnum = {
 export type CalendarEventScalarFieldEnum = (typeof CalendarEventScalarFieldEnum)[keyof typeof CalendarEventScalarFieldEnum]
 
 
+export const ShiftTemplateScalarFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  name: 'name',
+  shiftType: 'shiftType',
+  startTime: 'startTime',
+  endTime: 'endTime',
+  color: 'color',
+  departmentId: 'departmentId',
+  locationId: 'locationId',
+  description: 'description',
+  isActive: 'isActive',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+  deletedAt: 'deletedAt'
+} as const
+
+export type ShiftTemplateScalarFieldEnum = (typeof ShiftTemplateScalarFieldEnum)[keyof typeof ShiftTemplateScalarFieldEnum]
+
+
 export const ShiftScalarFieldEnum = {
   id: 'id',
   tenantId: 'tenantId',
   tenantCalendarId: 'tenantCalendarId',
   staffCalendarId: 'staffCalendarId',
+  shiftTemplateId: 'shiftTemplateId',
   userId: 'userId',
   membershipId: 'membershipId',
   staffProfileId: 'staffProfileId',
@@ -6057,6 +6279,9 @@ export const ShiftScalarFieldEnum = {
   locationId: 'locationId',
   shiftType: 'shiftType',
   status: 'status',
+  isExtraShift: 'isExtraShift',
+  isOpen: 'isOpen',
+  claimedAt: 'claimedAt',
   shiftDate: 'shiftDate',
   startTime: 'startTime',
   endTime: 'endTime',
@@ -6071,6 +6296,68 @@ export const ShiftScalarFieldEnum = {
 } as const
 
 export type ShiftScalarFieldEnum = (typeof ShiftScalarFieldEnum)[keyof typeof ShiftScalarFieldEnum]
+
+
+export const ShiftAttendanceScalarFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  shiftId: 'shiftId',
+  userId: 'userId',
+  membershipId: 'membershipId',
+  staffProfileId: 'staffProfileId',
+  shiftTemplateId: 'shiftTemplateId',
+  locationId: 'locationId',
+  departmentId: 'departmentId',
+  clockInTime: 'clockInTime',
+  clockOutTime: 'clockOutTime',
+  clockInMethod: 'clockInMethod',
+  clockOutMethod: 'clockOutMethod',
+  status: 'status',
+  isExtraShift: 'isExtraShift',
+  shiftDate: 'shiftDate',
+  totalMinutes: 'totalMinutes',
+  overtimeMinutes: 'overtimeMinutes',
+  notes: 'notes',
+  ipAddress: 'ipAddress',
+  deviceInfo: 'deviceInfo',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+  deletedAt: 'deletedAt'
+} as const
+
+export type ShiftAttendanceScalarFieldEnum = (typeof ShiftAttendanceScalarFieldEnum)[keyof typeof ShiftAttendanceScalarFieldEnum]
+
+
+export const ShiftEodReportScalarFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  attendanceId: 'attendanceId',
+  shiftId: 'shiftId',
+  userId: 'userId',
+  handoverToUserId: 'handoverToUserId',
+  locationId: 'locationId',
+  departmentId: 'departmentId',
+  summary: 'summary',
+  dutiesCompleted: 'dutiesCompleted',
+  patientsAttendedCount: 'patientsAttendedCount',
+  patientHighlights: 'patientHighlights',
+  incidentsOccurred: 'incidentsOccurred',
+  incidentSeverity: 'incidentSeverity',
+  incidentDescription: 'incidentDescription',
+  incidentActionTaken: 'incidentActionTaken',
+  equipmentOrSupplyIssues: 'equipmentOrSupplyIssues',
+  pendingTasks: 'pendingTasks',
+  handoverNotes: 'handoverNotes',
+  isReviewed: 'isReviewed',
+  reviewedById: 'reviewedById',
+  reviewedAt: 'reviewedAt',
+  supervisorFeedback: 'supervisorFeedback',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+  deletedAt: 'deletedAt'
+} as const
+
+export type ShiftEodReportScalarFieldEnum = (typeof ShiftEodReportScalarFieldEnum)[keyof typeof ShiftEodReportScalarFieldEnum]
 
 
 export const StaffProfileScalarFieldEnum = {
@@ -7238,11 +7525,27 @@ export const CalendarEventOrderByRelevanceFieldEnum = {
 export type CalendarEventOrderByRelevanceFieldEnum = (typeof CalendarEventOrderByRelevanceFieldEnum)[keyof typeof CalendarEventOrderByRelevanceFieldEnum]
 
 
+export const ShiftTemplateOrderByRelevanceFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  name: 'name',
+  startTime: 'startTime',
+  endTime: 'endTime',
+  color: 'color',
+  departmentId: 'departmentId',
+  locationId: 'locationId',
+  description: 'description'
+} as const
+
+export type ShiftTemplateOrderByRelevanceFieldEnum = (typeof ShiftTemplateOrderByRelevanceFieldEnum)[keyof typeof ShiftTemplateOrderByRelevanceFieldEnum]
+
+
 export const ShiftOrderByRelevanceFieldEnum = {
   id: 'id',
   tenantId: 'tenantId',
   tenantCalendarId: 'tenantCalendarId',
   staffCalendarId: 'staffCalendarId',
+  shiftTemplateId: 'shiftTemplateId',
   userId: 'userId',
   membershipId: 'membershipId',
   staffProfileId: 'staffProfileId',
@@ -7258,6 +7561,48 @@ export const ShiftOrderByRelevanceFieldEnum = {
 } as const
 
 export type ShiftOrderByRelevanceFieldEnum = (typeof ShiftOrderByRelevanceFieldEnum)[keyof typeof ShiftOrderByRelevanceFieldEnum]
+
+
+export const ShiftAttendanceOrderByRelevanceFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  shiftId: 'shiftId',
+  userId: 'userId',
+  membershipId: 'membershipId',
+  staffProfileId: 'staffProfileId',
+  shiftTemplateId: 'shiftTemplateId',
+  locationId: 'locationId',
+  departmentId: 'departmentId',
+  notes: 'notes',
+  ipAddress: 'ipAddress',
+  deviceInfo: 'deviceInfo'
+} as const
+
+export type ShiftAttendanceOrderByRelevanceFieldEnum = (typeof ShiftAttendanceOrderByRelevanceFieldEnum)[keyof typeof ShiftAttendanceOrderByRelevanceFieldEnum]
+
+
+export const ShiftEodReportOrderByRelevanceFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  attendanceId: 'attendanceId',
+  shiftId: 'shiftId',
+  userId: 'userId',
+  handoverToUserId: 'handoverToUserId',
+  locationId: 'locationId',
+  departmentId: 'departmentId',
+  summary: 'summary',
+  dutiesCompleted: 'dutiesCompleted',
+  patientHighlights: 'patientHighlights',
+  incidentDescription: 'incidentDescription',
+  incidentActionTaken: 'incidentActionTaken',
+  equipmentOrSupplyIssues: 'equipmentOrSupplyIssues',
+  pendingTasks: 'pendingTasks',
+  handoverNotes: 'handoverNotes',
+  reviewedById: 'reviewedById',
+  supervisorFeedback: 'supervisorFeedback'
+} as const
+
+export type ShiftEodReportOrderByRelevanceFieldEnum = (typeof ShiftEodReportOrderByRelevanceFieldEnum)[keyof typeof ShiftEodReportOrderByRelevanceFieldEnum]
 
 
 export const StaffProfileOrderByRelevanceFieldEnum = {
@@ -7969,6 +8314,27 @@ export type EnumShiftStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$Pris
 
 
 /**
+ * Reference to a field of type 'AttendanceClockMethod'
+ */
+export type EnumAttendanceClockMethodFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'AttendanceClockMethod'>
+    
+
+
+/**
+ * Reference to a field of type 'AttendanceStatus'
+ */
+export type EnumAttendanceStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'AttendanceStatus'>
+    
+
+
+/**
+ * Reference to a field of type 'IncidentSeverity'
+ */
+export type EnumIncidentSeverityFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'IncidentSeverity'>
+    
+
+
+/**
  * Reference to a field of type 'AllergySeverity'
  */
 export type EnumAllergySeverityFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'AllergySeverity'>
@@ -8260,7 +8626,10 @@ export type GlobalOmitConfig = {
   bed?: Prisma.BedOmit
   calendar?: Prisma.CalendarOmit
   calendarEvent?: Prisma.CalendarEventOmit
+  shiftTemplate?: Prisma.ShiftTemplateOmit
   shift?: Prisma.ShiftOmit
+  shiftAttendance?: Prisma.ShiftAttendanceOmit
+  shiftEodReport?: Prisma.ShiftEodReportOmit
   staffProfile?: Prisma.StaffProfileOmit
   staffAssignment?: Prisma.StaffAssignmentOmit
   ward?: Prisma.WardOmit

@@ -301,6 +301,40 @@ export const CalendarEventType = {
 export type CalendarEventType = (typeof CalendarEventType)[keyof typeof CalendarEventType]
 
 
+export const AttendanceStatus = {
+  CLOCKED_IN: 'CLOCKED_IN',
+  CLOCKED_OUT: 'CLOCKED_OUT',
+  AUTO_CLOCKED_OUT: 'AUTO_CLOCKED_OUT',
+  LATE: 'LATE',
+  EARLY_DEPARTURE: 'EARLY_DEPARTURE',
+  MISSED: 'MISSED'
+} as const
+
+export type AttendanceStatus = (typeof AttendanceStatus)[keyof typeof AttendanceStatus]
+
+
+export const AttendanceClockMethod = {
+  WEB: 'WEB',
+  MOBILE: 'MOBILE',
+  SYSTEM_AUTO: 'SYSTEM_AUTO',
+  MANUAL: 'MANUAL',
+  QR_CODE: 'QR_CODE'
+} as const
+
+export type AttendanceClockMethod = (typeof AttendanceClockMethod)[keyof typeof AttendanceClockMethod]
+
+
+export const IncidentSeverity = {
+  NONE: 'NONE',
+  LOW: 'LOW',
+  MEDIUM: 'MEDIUM',
+  HIGH: 'HIGH',
+  CRITICAL: 'CRITICAL'
+} as const
+
+export type IncidentSeverity = (typeof IncidentSeverity)[keyof typeof IncidentSeverity]
+
+
 export const AllergySeverity = {
   MILD: 'MILD',
   MODERATE: 'MODERATE',

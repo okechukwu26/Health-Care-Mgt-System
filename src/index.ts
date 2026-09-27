@@ -12,20 +12,16 @@ const port = process.env.PORT || 8081;
 const startApplication = async () => {
   checkConfigs();
   server.listen(port, () => console.log(`Server running on port ${port}`));
-  console.log("Webhook worker started, listening for jobs...");
 
   webhookWorker.on("failed", (job, err) => {
     console.error(`Webhook job ${job?.id} failed:`, err.message);
   });
 
-  console.log("Downgrade worker started, listening for jobs...");
   await scheduleDowngradeSweep();
 
-  console.log("Renewal worker started, listening for jobs...");
   await scheduleRenewalSweep();
 
   const shutdown = async () => {
-    console.log("Shutting down gracefully...");
     await webhookWorker.close();
     await downgradeWorker.close();
     await renewalWorker.close();

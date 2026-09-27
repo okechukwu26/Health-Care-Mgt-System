@@ -276,6 +276,7 @@ export type StaffProfileWhereInput = {
   department?: Prisma.XOR<Prisma.DepartmentNullableScalarRelationFilter, Prisma.DepartmentWhereInput> | null
   assignments?: Prisma.StaffAssignmentListRelationFilter
   shifts?: Prisma.ShiftListRelationFilter
+  shiftAttendances?: Prisma.ShiftAttendanceListRelationFilter
 }
 
 export type StaffProfileOrderByWithRelationInput = {
@@ -301,6 +302,7 @@ export type StaffProfileOrderByWithRelationInput = {
   department?: Prisma.DepartmentOrderByWithRelationInput
   assignments?: Prisma.StaffAssignmentOrderByRelationAggregateInput
   shifts?: Prisma.ShiftOrderByRelationAggregateInput
+  shiftAttendances?: Prisma.ShiftAttendanceOrderByRelationAggregateInput
   _relevance?: Prisma.StaffProfileOrderByRelevanceInput
 }
 
@@ -331,6 +333,7 @@ export type StaffProfileWhereUniqueInput = Prisma.AtLeast<{
   department?: Prisma.XOR<Prisma.DepartmentNullableScalarRelationFilter, Prisma.DepartmentWhereInput> | null
   assignments?: Prisma.StaffAssignmentListRelationFilter
   shifts?: Prisma.ShiftListRelationFilter
+  shiftAttendances?: Prisma.ShiftAttendanceListRelationFilter
 }, "id" | "membershipId" | "tenantId_employeeNo">
 
 export type StaffProfileOrderByWithAggregationInput = {
@@ -396,6 +399,7 @@ export type StaffProfileCreateInput = {
   department?: Prisma.DepartmentCreateNestedOneWithoutStaffProfilesInput
   assignments?: Prisma.StaffAssignmentCreateNestedManyWithoutStaffProfileInput
   shifts?: Prisma.ShiftCreateNestedManyWithoutStaffProfileInput
+  shiftAttendances?: Prisma.ShiftAttendanceCreateNestedManyWithoutStaffProfileInput
 }
 
 export type StaffProfileUncheckedCreateInput = {
@@ -417,6 +421,7 @@ export type StaffProfileUncheckedCreateInput = {
   deletedAt?: Date | string | null
   assignments?: Prisma.StaffAssignmentUncheckedCreateNestedManyWithoutStaffProfileInput
   shifts?: Prisma.ShiftUncheckedCreateNestedManyWithoutStaffProfileInput
+  shiftAttendances?: Prisma.ShiftAttendanceUncheckedCreateNestedManyWithoutStaffProfileInput
 }
 
 export type StaffProfileUpdateInput = {
@@ -438,6 +443,7 @@ export type StaffProfileUpdateInput = {
   department?: Prisma.DepartmentUpdateOneWithoutStaffProfilesNestedInput
   assignments?: Prisma.StaffAssignmentUpdateManyWithoutStaffProfileNestedInput
   shifts?: Prisma.ShiftUpdateManyWithoutStaffProfileNestedInput
+  shiftAttendances?: Prisma.ShiftAttendanceUpdateManyWithoutStaffProfileNestedInput
 }
 
 export type StaffProfileUncheckedUpdateInput = {
@@ -459,6 +465,7 @@ export type StaffProfileUncheckedUpdateInput = {
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   assignments?: Prisma.StaffAssignmentUncheckedUpdateManyWithoutStaffProfileNestedInput
   shifts?: Prisma.ShiftUncheckedUpdateManyWithoutStaffProfileNestedInput
+  shiftAttendances?: Prisma.ShiftAttendanceUncheckedUpdateManyWithoutStaffProfileNestedInput
 }
 
 export type StaffProfileCreateManyInput = {
@@ -734,6 +741,22 @@ export type StaffProfileUpdateOneWithoutShiftsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.StaffProfileUpdateToOneWithWhereWithoutShiftsInput, Prisma.StaffProfileUpdateWithoutShiftsInput>, Prisma.StaffProfileUncheckedUpdateWithoutShiftsInput>
 }
 
+export type StaffProfileCreateNestedOneWithoutShiftAttendancesInput = {
+  create?: Prisma.XOR<Prisma.StaffProfileCreateWithoutShiftAttendancesInput, Prisma.StaffProfileUncheckedCreateWithoutShiftAttendancesInput>
+  connectOrCreate?: Prisma.StaffProfileCreateOrConnectWithoutShiftAttendancesInput
+  connect?: Prisma.StaffProfileWhereUniqueInput
+}
+
+export type StaffProfileUpdateOneWithoutShiftAttendancesNestedInput = {
+  create?: Prisma.XOR<Prisma.StaffProfileCreateWithoutShiftAttendancesInput, Prisma.StaffProfileUncheckedCreateWithoutShiftAttendancesInput>
+  connectOrCreate?: Prisma.StaffProfileCreateOrConnectWithoutShiftAttendancesInput
+  upsert?: Prisma.StaffProfileUpsertWithoutShiftAttendancesInput
+  disconnect?: Prisma.StaffProfileWhereInput | boolean
+  delete?: Prisma.StaffProfileWhereInput | boolean
+  connect?: Prisma.StaffProfileWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.StaffProfileUpdateToOneWithWhereWithoutShiftAttendancesInput, Prisma.StaffProfileUpdateWithoutShiftAttendancesInput>, Prisma.StaffProfileUncheckedUpdateWithoutShiftAttendancesInput>
+}
+
 export type StaffProfileCreateNestedOneWithoutAssignmentsInput = {
   create?: Prisma.XOR<Prisma.StaffProfileCreateWithoutAssignmentsInput, Prisma.StaffProfileUncheckedCreateWithoutAssignmentsInput>
   connectOrCreate?: Prisma.StaffProfileCreateOrConnectWithoutAssignmentsInput
@@ -808,6 +831,7 @@ export type StaffProfileCreateWithoutMembershipInput = {
   department?: Prisma.DepartmentCreateNestedOneWithoutStaffProfilesInput
   assignments?: Prisma.StaffAssignmentCreateNestedManyWithoutStaffProfileInput
   shifts?: Prisma.ShiftCreateNestedManyWithoutStaffProfileInput
+  shiftAttendances?: Prisma.ShiftAttendanceCreateNestedManyWithoutStaffProfileInput
 }
 
 export type StaffProfileUncheckedCreateWithoutMembershipInput = {
@@ -828,6 +852,7 @@ export type StaffProfileUncheckedCreateWithoutMembershipInput = {
   deletedAt?: Date | string | null
   assignments?: Prisma.StaffAssignmentUncheckedCreateNestedManyWithoutStaffProfileInput
   shifts?: Prisma.ShiftUncheckedCreateNestedManyWithoutStaffProfileInput
+  shiftAttendances?: Prisma.ShiftAttendanceUncheckedCreateNestedManyWithoutStaffProfileInput
 }
 
 export type StaffProfileCreateOrConnectWithoutMembershipInput = {
@@ -864,6 +889,7 @@ export type StaffProfileUpdateWithoutMembershipInput = {
   department?: Prisma.DepartmentUpdateOneWithoutStaffProfilesNestedInput
   assignments?: Prisma.StaffAssignmentUpdateManyWithoutStaffProfileNestedInput
   shifts?: Prisma.ShiftUpdateManyWithoutStaffProfileNestedInput
+  shiftAttendances?: Prisma.ShiftAttendanceUpdateManyWithoutStaffProfileNestedInput
 }
 
 export type StaffProfileUncheckedUpdateWithoutMembershipInput = {
@@ -884,6 +910,7 @@ export type StaffProfileUncheckedUpdateWithoutMembershipInput = {
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   assignments?: Prisma.StaffAssignmentUncheckedUpdateManyWithoutStaffProfileNestedInput
   shifts?: Prisma.ShiftUncheckedUpdateManyWithoutStaffProfileNestedInput
+  shiftAttendances?: Prisma.ShiftAttendanceUncheckedUpdateManyWithoutStaffProfileNestedInput
 }
 
 export type StaffProfileCreateWithoutDepartmentInput = {
@@ -904,6 +931,7 @@ export type StaffProfileCreateWithoutDepartmentInput = {
   location?: Prisma.LocationCreateNestedOneWithoutStaffProfilesInput
   assignments?: Prisma.StaffAssignmentCreateNestedManyWithoutStaffProfileInput
   shifts?: Prisma.ShiftCreateNestedManyWithoutStaffProfileInput
+  shiftAttendances?: Prisma.ShiftAttendanceCreateNestedManyWithoutStaffProfileInput
 }
 
 export type StaffProfileUncheckedCreateWithoutDepartmentInput = {
@@ -924,6 +952,7 @@ export type StaffProfileUncheckedCreateWithoutDepartmentInput = {
   deletedAt?: Date | string | null
   assignments?: Prisma.StaffAssignmentUncheckedCreateNestedManyWithoutStaffProfileInput
   shifts?: Prisma.ShiftUncheckedCreateNestedManyWithoutStaffProfileInput
+  shiftAttendances?: Prisma.ShiftAttendanceUncheckedCreateNestedManyWithoutStaffProfileInput
 }
 
 export type StaffProfileCreateOrConnectWithoutDepartmentInput = {
@@ -992,6 +1021,7 @@ export type StaffProfileCreateWithoutLocationInput = {
   department?: Prisma.DepartmentCreateNestedOneWithoutStaffProfilesInput
   assignments?: Prisma.StaffAssignmentCreateNestedManyWithoutStaffProfileInput
   shifts?: Prisma.ShiftCreateNestedManyWithoutStaffProfileInput
+  shiftAttendances?: Prisma.ShiftAttendanceCreateNestedManyWithoutStaffProfileInput
 }
 
 export type StaffProfileUncheckedCreateWithoutLocationInput = {
@@ -1012,6 +1042,7 @@ export type StaffProfileUncheckedCreateWithoutLocationInput = {
   deletedAt?: Date | string | null
   assignments?: Prisma.StaffAssignmentUncheckedCreateNestedManyWithoutStaffProfileInput
   shifts?: Prisma.ShiftUncheckedCreateNestedManyWithoutStaffProfileInput
+  shiftAttendances?: Prisma.ShiftAttendanceUncheckedCreateNestedManyWithoutStaffProfileInput
 }
 
 export type StaffProfileCreateOrConnectWithoutLocationInput = {
@@ -1058,6 +1089,7 @@ export type StaffProfileCreateWithoutShiftsInput = {
   location?: Prisma.LocationCreateNestedOneWithoutStaffProfilesInput
   department?: Prisma.DepartmentCreateNestedOneWithoutStaffProfilesInput
   assignments?: Prisma.StaffAssignmentCreateNestedManyWithoutStaffProfileInput
+  shiftAttendances?: Prisma.ShiftAttendanceCreateNestedManyWithoutStaffProfileInput
 }
 
 export type StaffProfileUncheckedCreateWithoutShiftsInput = {
@@ -1078,6 +1110,7 @@ export type StaffProfileUncheckedCreateWithoutShiftsInput = {
   updatedAt?: Date | string
   deletedAt?: Date | string | null
   assignments?: Prisma.StaffAssignmentUncheckedCreateNestedManyWithoutStaffProfileInput
+  shiftAttendances?: Prisma.ShiftAttendanceUncheckedCreateNestedManyWithoutStaffProfileInput
 }
 
 export type StaffProfileCreateOrConnectWithoutShiftsInput = {
@@ -1114,6 +1147,7 @@ export type StaffProfileUpdateWithoutShiftsInput = {
   location?: Prisma.LocationUpdateOneWithoutStaffProfilesNestedInput
   department?: Prisma.DepartmentUpdateOneWithoutStaffProfilesNestedInput
   assignments?: Prisma.StaffAssignmentUpdateManyWithoutStaffProfileNestedInput
+  shiftAttendances?: Prisma.ShiftAttendanceUpdateManyWithoutStaffProfileNestedInput
 }
 
 export type StaffProfileUncheckedUpdateWithoutShiftsInput = {
@@ -1134,6 +1168,107 @@ export type StaffProfileUncheckedUpdateWithoutShiftsInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   assignments?: Prisma.StaffAssignmentUncheckedUpdateManyWithoutStaffProfileNestedInput
+  shiftAttendances?: Prisma.ShiftAttendanceUncheckedUpdateManyWithoutStaffProfileNestedInput
+}
+
+export type StaffProfileCreateWithoutShiftAttendancesInput = {
+  id?: string
+  employeeNo: string
+  jobTitle?: string | null
+  specialty?: string | null
+  licenseNumber?: string | null
+  employmentType?: string | null
+  hireDate?: Date | string | null
+  terminationDate?: Date | string | null
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  deletedAt?: Date | string | null
+  tenant: Prisma.TenantCreateNestedOneWithoutStaffProfilesInput
+  membership: Prisma.MembershipCreateNestedOneWithoutStaffProfileInput
+  location?: Prisma.LocationCreateNestedOneWithoutStaffProfilesInput
+  department?: Prisma.DepartmentCreateNestedOneWithoutStaffProfilesInput
+  assignments?: Prisma.StaffAssignmentCreateNestedManyWithoutStaffProfileInput
+  shifts?: Prisma.ShiftCreateNestedManyWithoutStaffProfileInput
+}
+
+export type StaffProfileUncheckedCreateWithoutShiftAttendancesInput = {
+  id?: string
+  tenantId: string
+  membershipId: string
+  employeeNo: string
+  locationId?: string | null
+  departmentId?: string | null
+  jobTitle?: string | null
+  specialty?: string | null
+  licenseNumber?: string | null
+  employmentType?: string | null
+  hireDate?: Date | string | null
+  terminationDate?: Date | string | null
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  deletedAt?: Date | string | null
+  assignments?: Prisma.StaffAssignmentUncheckedCreateNestedManyWithoutStaffProfileInput
+  shifts?: Prisma.ShiftUncheckedCreateNestedManyWithoutStaffProfileInput
+}
+
+export type StaffProfileCreateOrConnectWithoutShiftAttendancesInput = {
+  where: Prisma.StaffProfileWhereUniqueInput
+  create: Prisma.XOR<Prisma.StaffProfileCreateWithoutShiftAttendancesInput, Prisma.StaffProfileUncheckedCreateWithoutShiftAttendancesInput>
+}
+
+export type StaffProfileUpsertWithoutShiftAttendancesInput = {
+  update: Prisma.XOR<Prisma.StaffProfileUpdateWithoutShiftAttendancesInput, Prisma.StaffProfileUncheckedUpdateWithoutShiftAttendancesInput>
+  create: Prisma.XOR<Prisma.StaffProfileCreateWithoutShiftAttendancesInput, Prisma.StaffProfileUncheckedCreateWithoutShiftAttendancesInput>
+  where?: Prisma.StaffProfileWhereInput
+}
+
+export type StaffProfileUpdateToOneWithWhereWithoutShiftAttendancesInput = {
+  where?: Prisma.StaffProfileWhereInput
+  data: Prisma.XOR<Prisma.StaffProfileUpdateWithoutShiftAttendancesInput, Prisma.StaffProfileUncheckedUpdateWithoutShiftAttendancesInput>
+}
+
+export type StaffProfileUpdateWithoutShiftAttendancesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  employeeNo?: Prisma.StringFieldUpdateOperationsInput | string
+  jobTitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  specialty?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  licenseNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  employmentType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  hireDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  terminationDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  tenant?: Prisma.TenantUpdateOneRequiredWithoutStaffProfilesNestedInput
+  membership?: Prisma.MembershipUpdateOneRequiredWithoutStaffProfileNestedInput
+  location?: Prisma.LocationUpdateOneWithoutStaffProfilesNestedInput
+  department?: Prisma.DepartmentUpdateOneWithoutStaffProfilesNestedInput
+  assignments?: Prisma.StaffAssignmentUpdateManyWithoutStaffProfileNestedInput
+  shifts?: Prisma.ShiftUpdateManyWithoutStaffProfileNestedInput
+}
+
+export type StaffProfileUncheckedUpdateWithoutShiftAttendancesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  tenantId?: Prisma.StringFieldUpdateOperationsInput | string
+  membershipId?: Prisma.StringFieldUpdateOperationsInput | string
+  employeeNo?: Prisma.StringFieldUpdateOperationsInput | string
+  locationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  departmentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  jobTitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  specialty?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  licenseNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  employmentType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  hireDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  terminationDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  assignments?: Prisma.StaffAssignmentUncheckedUpdateManyWithoutStaffProfileNestedInput
+  shifts?: Prisma.ShiftUncheckedUpdateManyWithoutStaffProfileNestedInput
 }
 
 export type StaffProfileCreateWithoutAssignmentsInput = {
@@ -1154,6 +1289,7 @@ export type StaffProfileCreateWithoutAssignmentsInput = {
   location?: Prisma.LocationCreateNestedOneWithoutStaffProfilesInput
   department?: Prisma.DepartmentCreateNestedOneWithoutStaffProfilesInput
   shifts?: Prisma.ShiftCreateNestedManyWithoutStaffProfileInput
+  shiftAttendances?: Prisma.ShiftAttendanceCreateNestedManyWithoutStaffProfileInput
 }
 
 export type StaffProfileUncheckedCreateWithoutAssignmentsInput = {
@@ -1174,6 +1310,7 @@ export type StaffProfileUncheckedCreateWithoutAssignmentsInput = {
   updatedAt?: Date | string
   deletedAt?: Date | string | null
   shifts?: Prisma.ShiftUncheckedCreateNestedManyWithoutStaffProfileInput
+  shiftAttendances?: Prisma.ShiftAttendanceUncheckedCreateNestedManyWithoutStaffProfileInput
 }
 
 export type StaffProfileCreateOrConnectWithoutAssignmentsInput = {
@@ -1210,6 +1347,7 @@ export type StaffProfileUpdateWithoutAssignmentsInput = {
   location?: Prisma.LocationUpdateOneWithoutStaffProfilesNestedInput
   department?: Prisma.DepartmentUpdateOneWithoutStaffProfilesNestedInput
   shifts?: Prisma.ShiftUpdateManyWithoutStaffProfileNestedInput
+  shiftAttendances?: Prisma.ShiftAttendanceUpdateManyWithoutStaffProfileNestedInput
 }
 
 export type StaffProfileUncheckedUpdateWithoutAssignmentsInput = {
@@ -1230,6 +1368,7 @@ export type StaffProfileUncheckedUpdateWithoutAssignmentsInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   shifts?: Prisma.ShiftUncheckedUpdateManyWithoutStaffProfileNestedInput
+  shiftAttendances?: Prisma.ShiftAttendanceUncheckedUpdateManyWithoutStaffProfileNestedInput
 }
 
 export type StaffProfileCreateWithoutTenantInput = {
@@ -1250,6 +1389,7 @@ export type StaffProfileCreateWithoutTenantInput = {
   department?: Prisma.DepartmentCreateNestedOneWithoutStaffProfilesInput
   assignments?: Prisma.StaffAssignmentCreateNestedManyWithoutStaffProfileInput
   shifts?: Prisma.ShiftCreateNestedManyWithoutStaffProfileInput
+  shiftAttendances?: Prisma.ShiftAttendanceCreateNestedManyWithoutStaffProfileInput
 }
 
 export type StaffProfileUncheckedCreateWithoutTenantInput = {
@@ -1270,6 +1410,7 @@ export type StaffProfileUncheckedCreateWithoutTenantInput = {
   deletedAt?: Date | string | null
   assignments?: Prisma.StaffAssignmentUncheckedCreateNestedManyWithoutStaffProfileInput
   shifts?: Prisma.ShiftUncheckedCreateNestedManyWithoutStaffProfileInput
+  shiftAttendances?: Prisma.ShiftAttendanceUncheckedCreateNestedManyWithoutStaffProfileInput
 }
 
 export type StaffProfileCreateOrConnectWithoutTenantInput = {
@@ -1334,6 +1475,7 @@ export type StaffProfileUpdateWithoutDepartmentInput = {
   location?: Prisma.LocationUpdateOneWithoutStaffProfilesNestedInput
   assignments?: Prisma.StaffAssignmentUpdateManyWithoutStaffProfileNestedInput
   shifts?: Prisma.ShiftUpdateManyWithoutStaffProfileNestedInput
+  shiftAttendances?: Prisma.ShiftAttendanceUpdateManyWithoutStaffProfileNestedInput
 }
 
 export type StaffProfileUncheckedUpdateWithoutDepartmentInput = {
@@ -1354,6 +1496,7 @@ export type StaffProfileUncheckedUpdateWithoutDepartmentInput = {
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   assignments?: Prisma.StaffAssignmentUncheckedUpdateManyWithoutStaffProfileNestedInput
   shifts?: Prisma.ShiftUncheckedUpdateManyWithoutStaffProfileNestedInput
+  shiftAttendances?: Prisma.ShiftAttendanceUncheckedUpdateManyWithoutStaffProfileNestedInput
 }
 
 export type StaffProfileUncheckedUpdateManyWithoutDepartmentInput = {
@@ -1410,6 +1553,7 @@ export type StaffProfileUpdateWithoutLocationInput = {
   department?: Prisma.DepartmentUpdateOneWithoutStaffProfilesNestedInput
   assignments?: Prisma.StaffAssignmentUpdateManyWithoutStaffProfileNestedInput
   shifts?: Prisma.ShiftUpdateManyWithoutStaffProfileNestedInput
+  shiftAttendances?: Prisma.ShiftAttendanceUpdateManyWithoutStaffProfileNestedInput
 }
 
 export type StaffProfileUncheckedUpdateWithoutLocationInput = {
@@ -1430,6 +1574,7 @@ export type StaffProfileUncheckedUpdateWithoutLocationInput = {
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   assignments?: Prisma.StaffAssignmentUncheckedUpdateManyWithoutStaffProfileNestedInput
   shifts?: Prisma.ShiftUncheckedUpdateManyWithoutStaffProfileNestedInput
+  shiftAttendances?: Prisma.ShiftAttendanceUncheckedUpdateManyWithoutStaffProfileNestedInput
 }
 
 export type StaffProfileUncheckedUpdateManyWithoutLocationInput = {
@@ -1486,6 +1631,7 @@ export type StaffProfileUpdateWithoutTenantInput = {
   department?: Prisma.DepartmentUpdateOneWithoutStaffProfilesNestedInput
   assignments?: Prisma.StaffAssignmentUpdateManyWithoutStaffProfileNestedInput
   shifts?: Prisma.ShiftUpdateManyWithoutStaffProfileNestedInput
+  shiftAttendances?: Prisma.ShiftAttendanceUpdateManyWithoutStaffProfileNestedInput
 }
 
 export type StaffProfileUncheckedUpdateWithoutTenantInput = {
@@ -1506,6 +1652,7 @@ export type StaffProfileUncheckedUpdateWithoutTenantInput = {
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   assignments?: Prisma.StaffAssignmentUncheckedUpdateManyWithoutStaffProfileNestedInput
   shifts?: Prisma.ShiftUncheckedUpdateManyWithoutStaffProfileNestedInput
+  shiftAttendances?: Prisma.ShiftAttendanceUncheckedUpdateManyWithoutStaffProfileNestedInput
 }
 
 export type StaffProfileUncheckedUpdateManyWithoutTenantInput = {
@@ -1534,11 +1681,13 @@ export type StaffProfileUncheckedUpdateManyWithoutTenantInput = {
 export type StaffProfileCountOutputType = {
   assignments: number
   shifts: number
+  shiftAttendances: number
 }
 
 export type StaffProfileCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   assignments?: boolean | StaffProfileCountOutputTypeCountAssignmentsArgs
   shifts?: boolean | StaffProfileCountOutputTypeCountShiftsArgs
+  shiftAttendances?: boolean | StaffProfileCountOutputTypeCountShiftAttendancesArgs
 }
 
 /**
@@ -1565,6 +1714,13 @@ export type StaffProfileCountOutputTypeCountShiftsArgs<ExtArgs extends runtime.T
   where?: Prisma.ShiftWhereInput
 }
 
+/**
+ * StaffProfileCountOutputType without action
+ */
+export type StaffProfileCountOutputTypeCountShiftAttendancesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.ShiftAttendanceWhereInput
+}
+
 
 export type StaffProfileSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -1589,6 +1745,7 @@ export type StaffProfileSelect<ExtArgs extends runtime.Types.Extensions.Internal
   department?: boolean | Prisma.StaffProfile$departmentArgs<ExtArgs>
   assignments?: boolean | Prisma.StaffProfile$assignmentsArgs<ExtArgs>
   shifts?: boolean | Prisma.StaffProfile$shiftsArgs<ExtArgs>
+  shiftAttendances?: boolean | Prisma.StaffProfile$shiftAttendancesArgs<ExtArgs>
   _count?: boolean | Prisma.StaffProfileCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["staffProfile"]>
 
@@ -1621,6 +1778,7 @@ export type StaffProfileInclude<ExtArgs extends runtime.Types.Extensions.Interna
   department?: boolean | Prisma.StaffProfile$departmentArgs<ExtArgs>
   assignments?: boolean | Prisma.StaffProfile$assignmentsArgs<ExtArgs>
   shifts?: boolean | Prisma.StaffProfile$shiftsArgs<ExtArgs>
+  shiftAttendances?: boolean | Prisma.StaffProfile$shiftAttendancesArgs<ExtArgs>
   _count?: boolean | Prisma.StaffProfileCountOutputTypeDefaultArgs<ExtArgs>
 }
 
@@ -1633,6 +1791,7 @@ export type $StaffProfilePayload<ExtArgs extends runtime.Types.Extensions.Intern
     department: Prisma.$DepartmentPayload<ExtArgs> | null
     assignments: Prisma.$StaffAssignmentPayload<ExtArgs>[]
     shifts: Prisma.$ShiftPayload<ExtArgs>[]
+    shiftAttendances: Prisma.$ShiftAttendancePayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -1997,6 +2156,7 @@ export interface Prisma__StaffProfileClient<T, Null = never, ExtArgs extends run
   department<T extends Prisma.StaffProfile$departmentArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.StaffProfile$departmentArgs<ExtArgs>>): Prisma.Prisma__DepartmentClient<runtime.Types.Result.GetResult<Prisma.$DepartmentPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   assignments<T extends Prisma.StaffProfile$assignmentsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.StaffProfile$assignmentsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$StaffAssignmentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   shifts<T extends Prisma.StaffProfile$shiftsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.StaffProfile$shiftsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ShiftPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  shiftAttendances<T extends Prisma.StaffProfile$shiftAttendancesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.StaffProfile$shiftAttendancesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ShiftAttendancePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -2473,6 +2633,30 @@ export type StaffProfile$shiftsArgs<ExtArgs extends runtime.Types.Extensions.Int
   take?: number
   skip?: number
   distinct?: Prisma.ShiftScalarFieldEnum | Prisma.ShiftScalarFieldEnum[]
+}
+
+/**
+ * StaffProfile.shiftAttendances
+ */
+export type StaffProfile$shiftAttendancesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the ShiftAttendance
+   */
+  select?: Prisma.ShiftAttendanceSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the ShiftAttendance
+   */
+  omit?: Prisma.ShiftAttendanceOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ShiftAttendanceInclude<ExtArgs> | null
+  where?: Prisma.ShiftAttendanceWhereInput
+  orderBy?: Prisma.ShiftAttendanceOrderByWithRelationInput | Prisma.ShiftAttendanceOrderByWithRelationInput[]
+  cursor?: Prisma.ShiftAttendanceWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.ShiftAttendanceScalarFieldEnum | Prisma.ShiftAttendanceScalarFieldEnum[]
 }
 
 /**

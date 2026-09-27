@@ -30,6 +30,31 @@ enum CalendarEventType {
   OTHER
 }
 
+enum AttendanceStatus {
+  CLOCKED_IN
+  CLOCKED_OUT
+  AUTO_CLOCKED_OUT
+  LATE
+  EARLY_DEPARTURE
+  MISSED
+}
+
+enum AttendanceClockMethod {
+  WEB
+  MOBILE
+  SYSTEM_AUTO
+  MANUAL
+  QR_CODE
+}
+
+enum IncidentSeverity {
+  NONE
+  LOW
+  MEDIUM
+  HIGH
+  CRITICAL
+}
+
 /// Facility-wide rota calendar (one per tenant), staff personal duty calendar,
 /// or patient personal appointment calendar.
 model Calendar {
@@ -104,8 +129,40 @@ model CalendarEvent {
   @@index([departmentId])
 }
 
-/// A duty assignment for a staff member. Appears on the tenant rota calendar
-/// and on the assigned staff member's personal calendar.
+/// Time-specific shift definition (e.g. "Morning Shift: 08:00 - 16:00", "Night Duty: 20:00 - 08:00")
+/// Configured by facility administrators with specific start and end times.
+model ShiftTemplate {
+  id           String    @id @default(uuid())
+  tenantId     String
+  name         String
+  shiftType    ShiftType @default(MORNING)
+  startTime    String    // Time-specific format "HH:mm" (e.g. "08:00")
+  endTime      String    // Time-specific format "HH:mm" (e.g. "16:00" or "08:00" next morning)
+  color        String    @default("#3B82F6")
+  departmentId String?
+  locationId   String?
+  description  String?   @db.Text
+  isActive     Boolean   @default(true)
+
+  tenant           Tenant            @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  department       Department?       @relation(fields: [departmentId], references: [id], onDelete: SetNull)
+  location         Location?         @relation(fields: [locationId], references: [id], onDelete: SetNull)
+  shifts           Shift[]
+  shiftAttendances ShiftAttendance[]
+
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+  deletedAt DateTime?
+
+  @@index([tenantId, isActive])
+  @@index([tenantId, shiftType])
+  @@index([departmentId])
+  @@index([locationId])
+}
+
+/// A duty assignment for a staff member (Rota). Appears on the tenant rota calendar
+/// and on the assigned staff member's personal calendar. Combines a time-specific shift
+/// (or custom shift times) with a specific rota date to produce exact startsAt and endsAt datetimes.
 model Shift {
   id       String @id @default(uuid())
   tenantId String
@@ -113,6 +170,7 @@ model Shift {
   tenantCalendarId String
   staffCalendarId  String
 
+  shiftTemplateId String?
   userId          String
   membershipId    String?
   staffProfileId  String?
@@ -122,19 +180,24 @@ model Shift {
   departmentId String?
   locationId   String?
 
-  tenant         Tenant    @relation(fields: [tenantId], references: [id], onDelete: Cascade)
-  tenantCalendar Calendar  @relation("ShiftTenantCalendar", fields: [tenantCalendarId], references: [id], onDelete: Restrict)
-  staffCalendar  Calendar  @relation("ShiftStaffCalendar", fields: [staffCalendarId], references: [id], onDelete: Cascade)
-  user           User      @relation("ShiftAssignedTo", fields: [userId], references: [id], onDelete: Cascade)
-  membership     Membership?   @relation(fields: [membershipId], references: [id], onDelete: SetNull)
-  staffProfile   StaffProfile? @relation(fields: [staffProfileId], references: [id], onDelete: SetNull)
-  assignedBy     User?     @relation("ShiftAssignedBy", fields: [assignedById], references: [id], onDelete: SetNull)
-  swappedFrom    User?     @relation("ShiftSwappedFrom", fields: [swappedFromUserId], references: [id], onDelete: SetNull)
-  department     Department? @relation(fields: [departmentId], references: [id], onDelete: SetNull)
-  location       Location?   @relation(fields: [locationId], references: [id], onDelete: SetNull)
+  tenant         Tenant         @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  tenantCalendar Calendar       @relation("ShiftTenantCalendar", fields: [tenantCalendarId], references: [id], onDelete: Restrict)
+  staffCalendar  Calendar       @relation("ShiftStaffCalendar", fields: [staffCalendarId], references: [id], onDelete: Cascade)
+  shiftTemplate  ShiftTemplate? @relation(fields: [shiftTemplateId], references: [id], onDelete: SetNull)
+  user           User           @relation("ShiftAssignedTo", fields: [userId], references: [id], onDelete: Cascade)
+  membership     Membership?    @relation(fields: [membershipId], references: [id], onDelete: SetNull)
+  staffProfile   StaffProfile?  @relation(fields: [staffProfileId], references: [id], onDelete: SetNull)
+  assignedBy     User?          @relation("ShiftAssignedBy", fields: [assignedById], references: [id], onDelete: SetNull)
+  swappedFrom    User?          @relation("ShiftSwappedFrom", fields: [swappedFromUserId], references: [id], onDelete: SetNull)
+  department     Department?    @relation(fields: [departmentId], references: [id], onDelete: SetNull)
+  location       Location?      @relation(fields: [locationId], references: [id], onDelete: SetNull)
 
   shiftType ShiftType
   status    ShiftStatus @default(SCHEDULED)
+
+  isExtraShift Boolean   @default(false)
+  isOpen       Boolean   @default(false)
+  claimedAt    DateTime?
 
   shiftDate DateTime @db.Date
   startTime String
@@ -146,6 +209,9 @@ model Shift {
   wardOrLocation String?
   notes          String? @db.Text
 
+  attendances ShiftAttendance[]
+  eodReports  ShiftEodReport[]
+
   createdAt DateTime  @default(now())
   updatedAt DateTime  @updatedAt
   deletedAt DateTime?
@@ -154,10 +220,116 @@ model Shift {
   @@index([tenantId, status])
   @@index([tenantId, userId, startsAt])
   @@index([tenantId, shiftType])
+  @@index([tenantId, isOpen])
   @@index([tenantCalendarId, startsAt])
   @@index([staffCalendarId, startsAt])
+  @@index([shiftTemplateId])
   @@index([departmentId])
   @@index([locationId])
   @@index([membershipId])
   @@index([staffProfileId])
+}
+
+/// Attendance log for a scheduled or extra shift. Tracks clock in/out times,
+/// methods (web, auto, mobile, manual), overtime, and linkage to shift.
+model ShiftAttendance {
+  id              String                @id @default(uuid())
+  tenantId        String
+  shiftId         String?
+  userId          String
+  membershipId    String?
+  staffProfileId  String?
+  shiftTemplateId String?
+  locationId      String?
+  departmentId    String?
+
+  clockInTime    DateTime              @default(now())
+  clockOutTime   DateTime?
+  clockInMethod  AttendanceClockMethod @default(WEB)
+  clockOutMethod AttendanceClockMethod?
+  status         AttendanceStatus      @default(CLOCKED_IN)
+
+  isExtraShift    Boolean  @default(false)
+  shiftDate       DateTime @db.Date
+  totalMinutes    Int?
+  overtimeMinutes Int?
+
+  notes      String? @db.Text
+  ipAddress  String?
+  deviceInfo String?
+
+  tenant        Tenant         @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  shift         Shift?         @relation(fields: [shiftId], references: [id], onDelete: SetNull)
+  user          User           @relation("UserShiftAttendances", fields: [userId], references: [id], onDelete: Cascade)
+  membership    Membership?    @relation(fields: [membershipId], references: [id], onDelete: SetNull)
+  staffProfile  StaffProfile?  @relation(fields: [staffProfileId], references: [id], onDelete: SetNull)
+  shiftTemplate ShiftTemplate? @relation(fields: [shiftTemplateId], references: [id], onDelete: SetNull)
+  location      Location?      @relation(fields: [locationId], references: [id], onDelete: SetNull)
+  department    Department?    @relation(fields: [departmentId], references: [id], onDelete: SetNull)
+
+  eodReport ShiftEodReport?
+
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+  deletedAt DateTime?
+
+  @@index([tenantId, shiftDate])
+  @@index([tenantId, userId, status])
+  @@index([shiftId])
+  @@index([userId])
+  @@index([status])
+  @@index([locationId])
+  @@index([departmentId])
+}
+
+/// End of Day / End of Duty (EOD) Handover & Incident Report.
+/// Submitted by clinical staff at the end of their shift to report duties performed,
+/// handover details to incoming staff, and any critical or non-critical incidents.
+model ShiftEodReport {
+  id                    String           @id @default(uuid())
+  tenantId              String
+  attendanceId          String           @unique
+  shiftId               String?
+  userId                String
+  handoverToUserId      String?
+  locationId            String?
+  departmentId          String?
+
+  summary               String           @db.Text
+  dutiesCompleted       String?          @db.Text
+  patientsAttendedCount Int              @default(0)
+  patientHighlights     String?          @db.Text
+
+  incidentsOccurred     Boolean          @default(false)
+  incidentSeverity      IncidentSeverity @default(NONE)
+  incidentDescription   String?          @db.Text
+  incidentActionTaken   String?          @db.Text
+
+  equipmentOrSupplyIssues String?        @db.Text
+  pendingTasks            String?        @db.Text
+  handoverNotes           String?        @db.Text
+
+  isReviewed         Boolean   @default(false)
+  reviewedById       String?
+  reviewedAt         DateTime?
+  supervisorFeedback String?   @db.Text
+
+  tenant     Tenant          @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  attendance ShiftAttendance @relation(fields: [attendanceId], references: [id], onDelete: Cascade)
+  shift      Shift?          @relation(fields: [shiftId], references: [id], onDelete: SetNull)
+  user       User            @relation("UserEodReportsAuthored", fields: [userId], references: [id], onDelete: Cascade)
+  handoverTo User?           @relation("UserEodReportsHandedOver", fields: [handoverToUserId], references: [id], onDelete: SetNull)
+  reviewedBy User?           @relation("UserEodReportsReviewed", fields: [reviewedById], references: [id], onDelete: SetNull)
+  location   Location?       @relation(fields: [locationId], references: [id], onDelete: SetNull)
+  department Department?     @relation(fields: [departmentId], references: [id], onDelete: SetNull)
+
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+  deletedAt DateTime?
+
+  @@index([tenantId, createdAt])
+  @@index([tenantId, userId])
+  @@index([shiftId])
+  @@index([handoverToUserId])
+  @@index([incidentsOccurred])
 }

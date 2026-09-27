@@ -27,7 +27,7 @@ export class Session {
     return !this.props.revokedAt && this.props.expiresAt > now;
   }
   matchesTokenHash(hash: string): boolean {
-    console.log(hash, this.props.currentTokenHash);
+    
     return this.props.currentTokenHash === hash;
   }
 

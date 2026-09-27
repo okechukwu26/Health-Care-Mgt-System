@@ -18,7 +18,7 @@ export class Revokeinvite {
     const invite = await this.invites.findByTokenHash(tokenHash);
     if (!invite) throw new InviteNotFoundError();
     invite.rejectInvite(new Date());
-    console.log(invite);
+
 
     await this.invites.save(invite);
   }

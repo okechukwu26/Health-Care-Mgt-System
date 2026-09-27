@@ -284,7 +284,10 @@ export type TenantWhereInput = {
   staffAssignments?: Prisma.StaffAssignmentListRelationFilter
   calendars?: Prisma.CalendarListRelationFilter
   calendarEvents?: Prisma.CalendarEventListRelationFilter
+  shiftTemplates?: Prisma.ShiftTemplateListRelationFilter
   shifts?: Prisma.ShiftListRelationFilter
+  shiftAttendances?: Prisma.ShiftAttendanceListRelationFilter
+  shiftEodReports?: Prisma.ShiftEodReportListRelationFilter
   wards?: Prisma.WardListRelationFilter
   rooms?: Prisma.RoomListRelationFilter
   beds?: Prisma.BedListRelationFilter
@@ -356,7 +359,10 @@ export type TenantOrderByWithRelationInput = {
   staffAssignments?: Prisma.StaffAssignmentOrderByRelationAggregateInput
   calendars?: Prisma.CalendarOrderByRelationAggregateInput
   calendarEvents?: Prisma.CalendarEventOrderByRelationAggregateInput
+  shiftTemplates?: Prisma.ShiftTemplateOrderByRelationAggregateInput
   shifts?: Prisma.ShiftOrderByRelationAggregateInput
+  shiftAttendances?: Prisma.ShiftAttendanceOrderByRelationAggregateInput
+  shiftEodReports?: Prisma.ShiftEodReportOrderByRelationAggregateInput
   wards?: Prisma.WardOrderByRelationAggregateInput
   rooms?: Prisma.RoomOrderByRelationAggregateInput
   beds?: Prisma.BedOrderByRelationAggregateInput
@@ -432,7 +438,10 @@ export type TenantWhereUniqueInput = Prisma.AtLeast<{
   staffAssignments?: Prisma.StaffAssignmentListRelationFilter
   calendars?: Prisma.CalendarListRelationFilter
   calendarEvents?: Prisma.CalendarEventListRelationFilter
+  shiftTemplates?: Prisma.ShiftTemplateListRelationFilter
   shifts?: Prisma.ShiftListRelationFilter
+  shiftAttendances?: Prisma.ShiftAttendanceListRelationFilter
+  shiftEodReports?: Prisma.ShiftEodReportListRelationFilter
   wards?: Prisma.WardListRelationFilter
   rooms?: Prisma.RoomListRelationFilter
   beds?: Prisma.BedListRelationFilter
@@ -547,7 +556,10 @@ export type TenantCreateInput = {
   staffAssignments?: Prisma.StaffAssignmentCreateNestedManyWithoutTenantInput
   calendars?: Prisma.CalendarCreateNestedManyWithoutTenantInput
   calendarEvents?: Prisma.CalendarEventCreateNestedManyWithoutTenantInput
+  shiftTemplates?: Prisma.ShiftTemplateCreateNestedManyWithoutTenantInput
   shifts?: Prisma.ShiftCreateNestedManyWithoutTenantInput
+  shiftAttendances?: Prisma.ShiftAttendanceCreateNestedManyWithoutTenantInput
+  shiftEodReports?: Prisma.ShiftEodReportCreateNestedManyWithoutTenantInput
   wards?: Prisma.WardCreateNestedManyWithoutTenantInput
   rooms?: Prisma.RoomCreateNestedManyWithoutTenantInput
   beds?: Prisma.BedCreateNestedManyWithoutTenantInput
@@ -618,7 +630,10 @@ export type TenantUncheckedCreateInput = {
   staffAssignments?: Prisma.StaffAssignmentUncheckedCreateNestedManyWithoutTenantInput
   calendars?: Prisma.CalendarUncheckedCreateNestedManyWithoutTenantInput
   calendarEvents?: Prisma.CalendarEventUncheckedCreateNestedManyWithoutTenantInput
+  shiftTemplates?: Prisma.ShiftTemplateUncheckedCreateNestedManyWithoutTenantInput
   shifts?: Prisma.ShiftUncheckedCreateNestedManyWithoutTenantInput
+  shiftAttendances?: Prisma.ShiftAttendanceUncheckedCreateNestedManyWithoutTenantInput
+  shiftEodReports?: Prisma.ShiftEodReportUncheckedCreateNestedManyWithoutTenantInput
   wards?: Prisma.WardUncheckedCreateNestedManyWithoutTenantInput
   rooms?: Prisma.RoomUncheckedCreateNestedManyWithoutTenantInput
   beds?: Prisma.BedUncheckedCreateNestedManyWithoutTenantInput
@@ -689,7 +704,10 @@ export type TenantUpdateInput = {
   staffAssignments?: Prisma.StaffAssignmentUpdateManyWithoutTenantNestedInput
   calendars?: Prisma.CalendarUpdateManyWithoutTenantNestedInput
   calendarEvents?: Prisma.CalendarEventUpdateManyWithoutTenantNestedInput
+  shiftTemplates?: Prisma.ShiftTemplateUpdateManyWithoutTenantNestedInput
   shifts?: Prisma.ShiftUpdateManyWithoutTenantNestedInput
+  shiftAttendances?: Prisma.ShiftAttendanceUpdateManyWithoutTenantNestedInput
+  shiftEodReports?: Prisma.ShiftEodReportUpdateManyWithoutTenantNestedInput
   wards?: Prisma.WardUpdateManyWithoutTenantNestedInput
   rooms?: Prisma.RoomUpdateManyWithoutTenantNestedInput
   beds?: Prisma.BedUpdateManyWithoutTenantNestedInput
@@ -760,7 +778,10 @@ export type TenantUncheckedUpdateInput = {
   staffAssignments?: Prisma.StaffAssignmentUncheckedUpdateManyWithoutTenantNestedInput
   calendars?: Prisma.CalendarUncheckedUpdateManyWithoutTenantNestedInput
   calendarEvents?: Prisma.CalendarEventUncheckedUpdateManyWithoutTenantNestedInput
+  shiftTemplates?: Prisma.ShiftTemplateUncheckedUpdateManyWithoutTenantNestedInput
   shifts?: Prisma.ShiftUncheckedUpdateManyWithoutTenantNestedInput
+  shiftAttendances?: Prisma.ShiftAttendanceUncheckedUpdateManyWithoutTenantNestedInput
+  shiftEodReports?: Prisma.ShiftEodReportUncheckedUpdateManyWithoutTenantNestedInput
   wards?: Prisma.WardUncheckedUpdateManyWithoutTenantNestedInput
   rooms?: Prisma.RoomUncheckedUpdateManyWithoutTenantNestedInput
   beds?: Prisma.BedUncheckedUpdateManyWithoutTenantNestedInput
@@ -1294,6 +1315,20 @@ export type TenantUpdateOneRequiredWithoutCalendarEventsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.TenantUpdateToOneWithWhereWithoutCalendarEventsInput, Prisma.TenantUpdateWithoutCalendarEventsInput>, Prisma.TenantUncheckedUpdateWithoutCalendarEventsInput>
 }
 
+export type TenantCreateNestedOneWithoutShiftTemplatesInput = {
+  create?: Prisma.XOR<Prisma.TenantCreateWithoutShiftTemplatesInput, Prisma.TenantUncheckedCreateWithoutShiftTemplatesInput>
+  connectOrCreate?: Prisma.TenantCreateOrConnectWithoutShiftTemplatesInput
+  connect?: Prisma.TenantWhereUniqueInput
+}
+
+export type TenantUpdateOneRequiredWithoutShiftTemplatesNestedInput = {
+  create?: Prisma.XOR<Prisma.TenantCreateWithoutShiftTemplatesInput, Prisma.TenantUncheckedCreateWithoutShiftTemplatesInput>
+  connectOrCreate?: Prisma.TenantCreateOrConnectWithoutShiftTemplatesInput
+  upsert?: Prisma.TenantUpsertWithoutShiftTemplatesInput
+  connect?: Prisma.TenantWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.TenantUpdateToOneWithWhereWithoutShiftTemplatesInput, Prisma.TenantUpdateWithoutShiftTemplatesInput>, Prisma.TenantUncheckedUpdateWithoutShiftTemplatesInput>
+}
+
 export type TenantCreateNestedOneWithoutShiftsInput = {
   create?: Prisma.XOR<Prisma.TenantCreateWithoutShiftsInput, Prisma.TenantUncheckedCreateWithoutShiftsInput>
   connectOrCreate?: Prisma.TenantCreateOrConnectWithoutShiftsInput
@@ -1306,6 +1341,34 @@ export type TenantUpdateOneRequiredWithoutShiftsNestedInput = {
   upsert?: Prisma.TenantUpsertWithoutShiftsInput
   connect?: Prisma.TenantWhereUniqueInput
   update?: Prisma.XOR<Prisma.XOR<Prisma.TenantUpdateToOneWithWhereWithoutShiftsInput, Prisma.TenantUpdateWithoutShiftsInput>, Prisma.TenantUncheckedUpdateWithoutShiftsInput>
+}
+
+export type TenantCreateNestedOneWithoutShiftAttendancesInput = {
+  create?: Prisma.XOR<Prisma.TenantCreateWithoutShiftAttendancesInput, Prisma.TenantUncheckedCreateWithoutShiftAttendancesInput>
+  connectOrCreate?: Prisma.TenantCreateOrConnectWithoutShiftAttendancesInput
+  connect?: Prisma.TenantWhereUniqueInput
+}
+
+export type TenantUpdateOneRequiredWithoutShiftAttendancesNestedInput = {
+  create?: Prisma.XOR<Prisma.TenantCreateWithoutShiftAttendancesInput, Prisma.TenantUncheckedCreateWithoutShiftAttendancesInput>
+  connectOrCreate?: Prisma.TenantCreateOrConnectWithoutShiftAttendancesInput
+  upsert?: Prisma.TenantUpsertWithoutShiftAttendancesInput
+  connect?: Prisma.TenantWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.TenantUpdateToOneWithWhereWithoutShiftAttendancesInput, Prisma.TenantUpdateWithoutShiftAttendancesInput>, Prisma.TenantUncheckedUpdateWithoutShiftAttendancesInput>
+}
+
+export type TenantCreateNestedOneWithoutShiftEodReportsInput = {
+  create?: Prisma.XOR<Prisma.TenantCreateWithoutShiftEodReportsInput, Prisma.TenantUncheckedCreateWithoutShiftEodReportsInput>
+  connectOrCreate?: Prisma.TenantCreateOrConnectWithoutShiftEodReportsInput
+  connect?: Prisma.TenantWhereUniqueInput
+}
+
+export type TenantUpdateOneRequiredWithoutShiftEodReportsNestedInput = {
+  create?: Prisma.XOR<Prisma.TenantCreateWithoutShiftEodReportsInput, Prisma.TenantUncheckedCreateWithoutShiftEodReportsInput>
+  connectOrCreate?: Prisma.TenantCreateOrConnectWithoutShiftEodReportsInput
+  upsert?: Prisma.TenantUpsertWithoutShiftEodReportsInput
+  connect?: Prisma.TenantWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.TenantUpdateToOneWithWhereWithoutShiftEodReportsInput, Prisma.TenantUpdateWithoutShiftEodReportsInput>, Prisma.TenantUncheckedUpdateWithoutShiftEodReportsInput>
 }
 
 export type TenantCreateNestedOneWithoutStaffProfilesInput = {
@@ -1725,7 +1788,10 @@ export type TenantCreateWithoutMembershipsInput = {
   staffAssignments?: Prisma.StaffAssignmentCreateNestedManyWithoutTenantInput
   calendars?: Prisma.CalendarCreateNestedManyWithoutTenantInput
   calendarEvents?: Prisma.CalendarEventCreateNestedManyWithoutTenantInput
+  shiftTemplates?: Prisma.ShiftTemplateCreateNestedManyWithoutTenantInput
   shifts?: Prisma.ShiftCreateNestedManyWithoutTenantInput
+  shiftAttendances?: Prisma.ShiftAttendanceCreateNestedManyWithoutTenantInput
+  shiftEodReports?: Prisma.ShiftEodReportCreateNestedManyWithoutTenantInput
   wards?: Prisma.WardCreateNestedManyWithoutTenantInput
   rooms?: Prisma.RoomCreateNestedManyWithoutTenantInput
   beds?: Prisma.BedCreateNestedManyWithoutTenantInput
@@ -1795,7 +1861,10 @@ export type TenantUncheckedCreateWithoutMembershipsInput = {
   staffAssignments?: Prisma.StaffAssignmentUncheckedCreateNestedManyWithoutTenantInput
   calendars?: Prisma.CalendarUncheckedCreateNestedManyWithoutTenantInput
   calendarEvents?: Prisma.CalendarEventUncheckedCreateNestedManyWithoutTenantInput
+  shiftTemplates?: Prisma.ShiftTemplateUncheckedCreateNestedManyWithoutTenantInput
   shifts?: Prisma.ShiftUncheckedCreateNestedManyWithoutTenantInput
+  shiftAttendances?: Prisma.ShiftAttendanceUncheckedCreateNestedManyWithoutTenantInput
+  shiftEodReports?: Prisma.ShiftEodReportUncheckedCreateNestedManyWithoutTenantInput
   wards?: Prisma.WardUncheckedCreateNestedManyWithoutTenantInput
   rooms?: Prisma.RoomUncheckedCreateNestedManyWithoutTenantInput
   beds?: Prisma.BedUncheckedCreateNestedManyWithoutTenantInput
@@ -1881,7 +1950,10 @@ export type TenantUpdateWithoutMembershipsInput = {
   staffAssignments?: Prisma.StaffAssignmentUpdateManyWithoutTenantNestedInput
   calendars?: Prisma.CalendarUpdateManyWithoutTenantNestedInput
   calendarEvents?: Prisma.CalendarEventUpdateManyWithoutTenantNestedInput
+  shiftTemplates?: Prisma.ShiftTemplateUpdateManyWithoutTenantNestedInput
   shifts?: Prisma.ShiftUpdateManyWithoutTenantNestedInput
+  shiftAttendances?: Prisma.ShiftAttendanceUpdateManyWithoutTenantNestedInput
+  shiftEodReports?: Prisma.ShiftEodReportUpdateManyWithoutTenantNestedInput
   wards?: Prisma.WardUpdateManyWithoutTenantNestedInput
   rooms?: Prisma.RoomUpdateManyWithoutTenantNestedInput
   beds?: Prisma.BedUpdateManyWithoutTenantNestedInput
@@ -1951,7 +2023,10 @@ export type TenantUncheckedUpdateWithoutMembershipsInput = {
   staffAssignments?: Prisma.StaffAssignmentUncheckedUpdateManyWithoutTenantNestedInput
   calendars?: Prisma.CalendarUncheckedUpdateManyWithoutTenantNestedInput
   calendarEvents?: Prisma.CalendarEventUncheckedUpdateManyWithoutTenantNestedInput
+  shiftTemplates?: Prisma.ShiftTemplateUncheckedUpdateManyWithoutTenantNestedInput
   shifts?: Prisma.ShiftUncheckedUpdateManyWithoutTenantNestedInput
+  shiftAttendances?: Prisma.ShiftAttendanceUncheckedUpdateManyWithoutTenantNestedInput
+  shiftEodReports?: Prisma.ShiftEodReportUncheckedUpdateManyWithoutTenantNestedInput
   wards?: Prisma.WardUncheckedUpdateManyWithoutTenantNestedInput
   rooms?: Prisma.RoomUncheckedUpdateManyWithoutTenantNestedInput
   beds?: Prisma.BedUncheckedUpdateManyWithoutTenantNestedInput
@@ -2021,7 +2096,10 @@ export type TenantCreateWithoutMembershipInvitesInput = {
   staffAssignments?: Prisma.StaffAssignmentCreateNestedManyWithoutTenantInput
   calendars?: Prisma.CalendarCreateNestedManyWithoutTenantInput
   calendarEvents?: Prisma.CalendarEventCreateNestedManyWithoutTenantInput
+  shiftTemplates?: Prisma.ShiftTemplateCreateNestedManyWithoutTenantInput
   shifts?: Prisma.ShiftCreateNestedManyWithoutTenantInput
+  shiftAttendances?: Prisma.ShiftAttendanceCreateNestedManyWithoutTenantInput
+  shiftEodReports?: Prisma.ShiftEodReportCreateNestedManyWithoutTenantInput
   wards?: Prisma.WardCreateNestedManyWithoutTenantInput
   rooms?: Prisma.RoomCreateNestedManyWithoutTenantInput
   beds?: Prisma.BedCreateNestedManyWithoutTenantInput
@@ -2091,7 +2169,10 @@ export type TenantUncheckedCreateWithoutMembershipInvitesInput = {
   staffAssignments?: Prisma.StaffAssignmentUncheckedCreateNestedManyWithoutTenantInput
   calendars?: Prisma.CalendarUncheckedCreateNestedManyWithoutTenantInput
   calendarEvents?: Prisma.CalendarEventUncheckedCreateNestedManyWithoutTenantInput
+  shiftTemplates?: Prisma.ShiftTemplateUncheckedCreateNestedManyWithoutTenantInput
   shifts?: Prisma.ShiftUncheckedCreateNestedManyWithoutTenantInput
+  shiftAttendances?: Prisma.ShiftAttendanceUncheckedCreateNestedManyWithoutTenantInput
+  shiftEodReports?: Prisma.ShiftEodReportUncheckedCreateNestedManyWithoutTenantInput
   wards?: Prisma.WardUncheckedCreateNestedManyWithoutTenantInput
   rooms?: Prisma.RoomUncheckedCreateNestedManyWithoutTenantInput
   beds?: Prisma.BedUncheckedCreateNestedManyWithoutTenantInput
@@ -2177,7 +2258,10 @@ export type TenantUpdateWithoutMembershipInvitesInput = {
   staffAssignments?: Prisma.StaffAssignmentUpdateManyWithoutTenantNestedInput
   calendars?: Prisma.CalendarUpdateManyWithoutTenantNestedInput
   calendarEvents?: Prisma.CalendarEventUpdateManyWithoutTenantNestedInput
+  shiftTemplates?: Prisma.ShiftTemplateUpdateManyWithoutTenantNestedInput
   shifts?: Prisma.ShiftUpdateManyWithoutTenantNestedInput
+  shiftAttendances?: Prisma.ShiftAttendanceUpdateManyWithoutTenantNestedInput
+  shiftEodReports?: Prisma.ShiftEodReportUpdateManyWithoutTenantNestedInput
   wards?: Prisma.WardUpdateManyWithoutTenantNestedInput
   rooms?: Prisma.RoomUpdateManyWithoutTenantNestedInput
   beds?: Prisma.BedUpdateManyWithoutTenantNestedInput
@@ -2247,7 +2331,10 @@ export type TenantUncheckedUpdateWithoutMembershipInvitesInput = {
   staffAssignments?: Prisma.StaffAssignmentUncheckedUpdateManyWithoutTenantNestedInput
   calendars?: Prisma.CalendarUncheckedUpdateManyWithoutTenantNestedInput
   calendarEvents?: Prisma.CalendarEventUncheckedUpdateManyWithoutTenantNestedInput
+  shiftTemplates?: Prisma.ShiftTemplateUncheckedUpdateManyWithoutTenantNestedInput
   shifts?: Prisma.ShiftUncheckedUpdateManyWithoutTenantNestedInput
+  shiftAttendances?: Prisma.ShiftAttendanceUncheckedUpdateManyWithoutTenantNestedInput
+  shiftEodReports?: Prisma.ShiftEodReportUncheckedUpdateManyWithoutTenantNestedInput
   wards?: Prisma.WardUncheckedUpdateManyWithoutTenantNestedInput
   rooms?: Prisma.RoomUncheckedUpdateManyWithoutTenantNestedInput
   beds?: Prisma.BedUncheckedUpdateManyWithoutTenantNestedInput
@@ -2317,7 +2404,10 @@ export type TenantCreateWithoutRolesInput = {
   staffAssignments?: Prisma.StaffAssignmentCreateNestedManyWithoutTenantInput
   calendars?: Prisma.CalendarCreateNestedManyWithoutTenantInput
   calendarEvents?: Prisma.CalendarEventCreateNestedManyWithoutTenantInput
+  shiftTemplates?: Prisma.ShiftTemplateCreateNestedManyWithoutTenantInput
   shifts?: Prisma.ShiftCreateNestedManyWithoutTenantInput
+  shiftAttendances?: Prisma.ShiftAttendanceCreateNestedManyWithoutTenantInput
+  shiftEodReports?: Prisma.ShiftEodReportCreateNestedManyWithoutTenantInput
   wards?: Prisma.WardCreateNestedManyWithoutTenantInput
   rooms?: Prisma.RoomCreateNestedManyWithoutTenantInput
   beds?: Prisma.BedCreateNestedManyWithoutTenantInput
@@ -2387,7 +2477,10 @@ export type TenantUncheckedCreateWithoutRolesInput = {
   staffAssignments?: Prisma.StaffAssignmentUncheckedCreateNestedManyWithoutTenantInput
   calendars?: Prisma.CalendarUncheckedCreateNestedManyWithoutTenantInput
   calendarEvents?: Prisma.CalendarEventUncheckedCreateNestedManyWithoutTenantInput
+  shiftTemplates?: Prisma.ShiftTemplateUncheckedCreateNestedManyWithoutTenantInput
   shifts?: Prisma.ShiftUncheckedCreateNestedManyWithoutTenantInput
+  shiftAttendances?: Prisma.ShiftAttendanceUncheckedCreateNestedManyWithoutTenantInput
+  shiftEodReports?: Prisma.ShiftEodReportUncheckedCreateNestedManyWithoutTenantInput
   wards?: Prisma.WardUncheckedCreateNestedManyWithoutTenantInput
   rooms?: Prisma.RoomUncheckedCreateNestedManyWithoutTenantInput
   beds?: Prisma.BedUncheckedCreateNestedManyWithoutTenantInput
@@ -2473,7 +2566,10 @@ export type TenantUpdateWithoutRolesInput = {
   staffAssignments?: Prisma.StaffAssignmentUpdateManyWithoutTenantNestedInput
   calendars?: Prisma.CalendarUpdateManyWithoutTenantNestedInput
   calendarEvents?: Prisma.CalendarEventUpdateManyWithoutTenantNestedInput
+  shiftTemplates?: Prisma.ShiftTemplateUpdateManyWithoutTenantNestedInput
   shifts?: Prisma.ShiftUpdateManyWithoutTenantNestedInput
+  shiftAttendances?: Prisma.ShiftAttendanceUpdateManyWithoutTenantNestedInput
+  shiftEodReports?: Prisma.ShiftEodReportUpdateManyWithoutTenantNestedInput
   wards?: Prisma.WardUpdateManyWithoutTenantNestedInput
   rooms?: Prisma.RoomUpdateManyWithoutTenantNestedInput
   beds?: Prisma.BedUpdateManyWithoutTenantNestedInput
@@ -2543,7 +2639,10 @@ export type TenantUncheckedUpdateWithoutRolesInput = {
   staffAssignments?: Prisma.StaffAssignmentUncheckedUpdateManyWithoutTenantNestedInput
   calendars?: Prisma.CalendarUncheckedUpdateManyWithoutTenantNestedInput
   calendarEvents?: Prisma.CalendarEventUncheckedUpdateManyWithoutTenantNestedInput
+  shiftTemplates?: Prisma.ShiftTemplateUncheckedUpdateManyWithoutTenantNestedInput
   shifts?: Prisma.ShiftUncheckedUpdateManyWithoutTenantNestedInput
+  shiftAttendances?: Prisma.ShiftAttendanceUncheckedUpdateManyWithoutTenantNestedInput
+  shiftEodReports?: Prisma.ShiftEodReportUncheckedUpdateManyWithoutTenantNestedInput
   wards?: Prisma.WardUncheckedUpdateManyWithoutTenantNestedInput
   rooms?: Prisma.RoomUncheckedUpdateManyWithoutTenantNestedInput
   beds?: Prisma.BedUncheckedUpdateManyWithoutTenantNestedInput
@@ -2614,7 +2713,10 @@ export type TenantCreateWithoutAdmissionsInput = {
   staffAssignments?: Prisma.StaffAssignmentCreateNestedManyWithoutTenantInput
   calendars?: Prisma.CalendarCreateNestedManyWithoutTenantInput
   calendarEvents?: Prisma.CalendarEventCreateNestedManyWithoutTenantInput
+  shiftTemplates?: Prisma.ShiftTemplateCreateNestedManyWithoutTenantInput
   shifts?: Prisma.ShiftCreateNestedManyWithoutTenantInput
+  shiftAttendances?: Prisma.ShiftAttendanceCreateNestedManyWithoutTenantInput
+  shiftEodReports?: Prisma.ShiftEodReportCreateNestedManyWithoutTenantInput
   wards?: Prisma.WardCreateNestedManyWithoutTenantInput
   rooms?: Prisma.RoomCreateNestedManyWithoutTenantInput
   beds?: Prisma.BedCreateNestedManyWithoutTenantInput
@@ -2684,7 +2786,10 @@ export type TenantUncheckedCreateWithoutAdmissionsInput = {
   staffAssignments?: Prisma.StaffAssignmentUncheckedCreateNestedManyWithoutTenantInput
   calendars?: Prisma.CalendarUncheckedCreateNestedManyWithoutTenantInput
   calendarEvents?: Prisma.CalendarEventUncheckedCreateNestedManyWithoutTenantInput
+  shiftTemplates?: Prisma.ShiftTemplateUncheckedCreateNestedManyWithoutTenantInput
   shifts?: Prisma.ShiftUncheckedCreateNestedManyWithoutTenantInput
+  shiftAttendances?: Prisma.ShiftAttendanceUncheckedCreateNestedManyWithoutTenantInput
+  shiftEodReports?: Prisma.ShiftEodReportUncheckedCreateNestedManyWithoutTenantInput
   wards?: Prisma.WardUncheckedCreateNestedManyWithoutTenantInput
   rooms?: Prisma.RoomUncheckedCreateNestedManyWithoutTenantInput
   beds?: Prisma.BedUncheckedCreateNestedManyWithoutTenantInput
@@ -2770,7 +2875,10 @@ export type TenantUpdateWithoutAdmissionsInput = {
   staffAssignments?: Prisma.StaffAssignmentUpdateManyWithoutTenantNestedInput
   calendars?: Prisma.CalendarUpdateManyWithoutTenantNestedInput
   calendarEvents?: Prisma.CalendarEventUpdateManyWithoutTenantNestedInput
+  shiftTemplates?: Prisma.ShiftTemplateUpdateManyWithoutTenantNestedInput
   shifts?: Prisma.ShiftUpdateManyWithoutTenantNestedInput
+  shiftAttendances?: Prisma.ShiftAttendanceUpdateManyWithoutTenantNestedInput
+  shiftEodReports?: Prisma.ShiftEodReportUpdateManyWithoutTenantNestedInput
   wards?: Prisma.WardUpdateManyWithoutTenantNestedInput
   rooms?: Prisma.RoomUpdateManyWithoutTenantNestedInput
   beds?: Prisma.BedUpdateManyWithoutTenantNestedInput
@@ -2840,7 +2948,10 @@ export type TenantUncheckedUpdateWithoutAdmissionsInput = {
   staffAssignments?: Prisma.StaffAssignmentUncheckedUpdateManyWithoutTenantNestedInput
   calendars?: Prisma.CalendarUncheckedUpdateManyWithoutTenantNestedInput
   calendarEvents?: Prisma.CalendarEventUncheckedUpdateManyWithoutTenantNestedInput
+  shiftTemplates?: Prisma.ShiftTemplateUncheckedUpdateManyWithoutTenantNestedInput
   shifts?: Prisma.ShiftUncheckedUpdateManyWithoutTenantNestedInput
+  shiftAttendances?: Prisma.ShiftAttendanceUncheckedUpdateManyWithoutTenantNestedInput
+  shiftEodReports?: Prisma.ShiftEodReportUncheckedUpdateManyWithoutTenantNestedInput
   wards?: Prisma.WardUncheckedUpdateManyWithoutTenantNestedInput
   rooms?: Prisma.RoomUncheckedUpdateManyWithoutTenantNestedInput
   beds?: Prisma.BedUncheckedUpdateManyWithoutTenantNestedInput
@@ -2910,7 +3021,10 @@ export type TenantCreateWithoutAppointmentsInput = {
   staffAssignments?: Prisma.StaffAssignmentCreateNestedManyWithoutTenantInput
   calendars?: Prisma.CalendarCreateNestedManyWithoutTenantInput
   calendarEvents?: Prisma.CalendarEventCreateNestedManyWithoutTenantInput
+  shiftTemplates?: Prisma.ShiftTemplateCreateNestedManyWithoutTenantInput
   shifts?: Prisma.ShiftCreateNestedManyWithoutTenantInput
+  shiftAttendances?: Prisma.ShiftAttendanceCreateNestedManyWithoutTenantInput
+  shiftEodReports?: Prisma.ShiftEodReportCreateNestedManyWithoutTenantInput
   wards?: Prisma.WardCreateNestedManyWithoutTenantInput
   rooms?: Prisma.RoomCreateNestedManyWithoutTenantInput
   beds?: Prisma.BedCreateNestedManyWithoutTenantInput
@@ -2980,7 +3094,10 @@ export type TenantUncheckedCreateWithoutAppointmentsInput = {
   staffAssignments?: Prisma.StaffAssignmentUncheckedCreateNestedManyWithoutTenantInput
   calendars?: Prisma.CalendarUncheckedCreateNestedManyWithoutTenantInput
   calendarEvents?: Prisma.CalendarEventUncheckedCreateNestedManyWithoutTenantInput
+  shiftTemplates?: Prisma.ShiftTemplateUncheckedCreateNestedManyWithoutTenantInput
   shifts?: Prisma.ShiftUncheckedCreateNestedManyWithoutTenantInput
+  shiftAttendances?: Prisma.ShiftAttendanceUncheckedCreateNestedManyWithoutTenantInput
+  shiftEodReports?: Prisma.ShiftEodReportUncheckedCreateNestedManyWithoutTenantInput
   wards?: Prisma.WardUncheckedCreateNestedManyWithoutTenantInput
   rooms?: Prisma.RoomUncheckedCreateNestedManyWithoutTenantInput
   beds?: Prisma.BedUncheckedCreateNestedManyWithoutTenantInput
@@ -3066,7 +3183,10 @@ export type TenantUpdateWithoutAppointmentsInput = {
   staffAssignments?: Prisma.StaffAssignmentUpdateManyWithoutTenantNestedInput
   calendars?: Prisma.CalendarUpdateManyWithoutTenantNestedInput
   calendarEvents?: Prisma.CalendarEventUpdateManyWithoutTenantNestedInput
+  shiftTemplates?: Prisma.ShiftTemplateUpdateManyWithoutTenantNestedInput
   shifts?: Prisma.ShiftUpdateManyWithoutTenantNestedInput
+  shiftAttendances?: Prisma.ShiftAttendanceUpdateManyWithoutTenantNestedInput
+  shiftEodReports?: Prisma.ShiftEodReportUpdateManyWithoutTenantNestedInput
   wards?: Prisma.WardUpdateManyWithoutTenantNestedInput
   rooms?: Prisma.RoomUpdateManyWithoutTenantNestedInput
   beds?: Prisma.BedUpdateManyWithoutTenantNestedInput
@@ -3136,7 +3256,10 @@ export type TenantUncheckedUpdateWithoutAppointmentsInput = {
   staffAssignments?: Prisma.StaffAssignmentUncheckedUpdateManyWithoutTenantNestedInput
   calendars?: Prisma.CalendarUncheckedUpdateManyWithoutTenantNestedInput
   calendarEvents?: Prisma.CalendarEventUncheckedUpdateManyWithoutTenantNestedInput
+  shiftTemplates?: Prisma.ShiftTemplateUncheckedUpdateManyWithoutTenantNestedInput
   shifts?: Prisma.ShiftUncheckedUpdateManyWithoutTenantNestedInput
+  shiftAttendances?: Prisma.ShiftAttendanceUncheckedUpdateManyWithoutTenantNestedInput
+  shiftEodReports?: Prisma.ShiftEodReportUncheckedUpdateManyWithoutTenantNestedInput
   wards?: Prisma.WardUncheckedUpdateManyWithoutTenantNestedInput
   rooms?: Prisma.RoomUncheckedUpdateManyWithoutTenantNestedInput
   beds?: Prisma.BedUncheckedUpdateManyWithoutTenantNestedInput
@@ -3206,7 +3329,10 @@ export type TenantCreateWithoutDiagnosesInput = {
   staffAssignments?: Prisma.StaffAssignmentCreateNestedManyWithoutTenantInput
   calendars?: Prisma.CalendarCreateNestedManyWithoutTenantInput
   calendarEvents?: Prisma.CalendarEventCreateNestedManyWithoutTenantInput
+  shiftTemplates?: Prisma.ShiftTemplateCreateNestedManyWithoutTenantInput
   shifts?: Prisma.ShiftCreateNestedManyWithoutTenantInput
+  shiftAttendances?: Prisma.ShiftAttendanceCreateNestedManyWithoutTenantInput
+  shiftEodReports?: Prisma.ShiftEodReportCreateNestedManyWithoutTenantInput
   wards?: Prisma.WardCreateNestedManyWithoutTenantInput
   rooms?: Prisma.RoomCreateNestedManyWithoutTenantInput
   beds?: Prisma.BedCreateNestedManyWithoutTenantInput
@@ -3276,7 +3402,10 @@ export type TenantUncheckedCreateWithoutDiagnosesInput = {
   staffAssignments?: Prisma.StaffAssignmentUncheckedCreateNestedManyWithoutTenantInput
   calendars?: Prisma.CalendarUncheckedCreateNestedManyWithoutTenantInput
   calendarEvents?: Prisma.CalendarEventUncheckedCreateNestedManyWithoutTenantInput
+  shiftTemplates?: Prisma.ShiftTemplateUncheckedCreateNestedManyWithoutTenantInput
   shifts?: Prisma.ShiftUncheckedCreateNestedManyWithoutTenantInput
+  shiftAttendances?: Prisma.ShiftAttendanceUncheckedCreateNestedManyWithoutTenantInput
+  shiftEodReports?: Prisma.ShiftEodReportUncheckedCreateNestedManyWithoutTenantInput
   wards?: Prisma.WardUncheckedCreateNestedManyWithoutTenantInput
   rooms?: Prisma.RoomUncheckedCreateNestedManyWithoutTenantInput
   beds?: Prisma.BedUncheckedCreateNestedManyWithoutTenantInput
@@ -3362,7 +3491,10 @@ export type TenantUpdateWithoutDiagnosesInput = {
   staffAssignments?: Prisma.StaffAssignmentUpdateManyWithoutTenantNestedInput
   calendars?: Prisma.CalendarUpdateManyWithoutTenantNestedInput
   calendarEvents?: Prisma.CalendarEventUpdateManyWithoutTenantNestedInput
+  shiftTemplates?: Prisma.ShiftTemplateUpdateManyWithoutTenantNestedInput
   shifts?: Prisma.ShiftUpdateManyWithoutTenantNestedInput
+  shiftAttendances?: Prisma.ShiftAttendanceUpdateManyWithoutTenantNestedInput
+  shiftEodReports?: Prisma.ShiftEodReportUpdateManyWithoutTenantNestedInput
   wards?: Prisma.WardUpdateManyWithoutTenantNestedInput
   rooms?: Prisma.RoomUpdateManyWithoutTenantNestedInput
   beds?: Prisma.BedUpdateManyWithoutTenantNestedInput
@@ -3432,7 +3564,10 @@ export type TenantUncheckedUpdateWithoutDiagnosesInput = {
   staffAssignments?: Prisma.StaffAssignmentUncheckedUpdateManyWithoutTenantNestedInput
   calendars?: Prisma.CalendarUncheckedUpdateManyWithoutTenantNestedInput
   calendarEvents?: Prisma.CalendarEventUncheckedUpdateManyWithoutTenantNestedInput
+  shiftTemplates?: Prisma.ShiftTemplateUncheckedUpdateManyWithoutTenantNestedInput
   shifts?: Prisma.ShiftUncheckedUpdateManyWithoutTenantNestedInput
+  shiftAttendances?: Prisma.ShiftAttendanceUncheckedUpdateManyWithoutTenantNestedInput
+  shiftEodReports?: Prisma.ShiftEodReportUncheckedUpdateManyWithoutTenantNestedInput
   wards?: Prisma.WardUncheckedUpdateManyWithoutTenantNestedInput
   rooms?: Prisma.RoomUncheckedUpdateManyWithoutTenantNestedInput
   beds?: Prisma.BedUncheckedUpdateManyWithoutTenantNestedInput
@@ -3502,7 +3637,10 @@ export type TenantCreateWithoutEncountersInput = {
   staffAssignments?: Prisma.StaffAssignmentCreateNestedManyWithoutTenantInput
   calendars?: Prisma.CalendarCreateNestedManyWithoutTenantInput
   calendarEvents?: Prisma.CalendarEventCreateNestedManyWithoutTenantInput
+  shiftTemplates?: Prisma.ShiftTemplateCreateNestedManyWithoutTenantInput
   shifts?: Prisma.ShiftCreateNestedManyWithoutTenantInput
+  shiftAttendances?: Prisma.ShiftAttendanceCreateNestedManyWithoutTenantInput
+  shiftEodReports?: Prisma.ShiftEodReportCreateNestedManyWithoutTenantInput
   wards?: Prisma.WardCreateNestedManyWithoutTenantInput
   rooms?: Prisma.RoomCreateNestedManyWithoutTenantInput
   beds?: Prisma.BedCreateNestedManyWithoutTenantInput
@@ -3572,7 +3710,10 @@ export type TenantUncheckedCreateWithoutEncountersInput = {
   staffAssignments?: Prisma.StaffAssignmentUncheckedCreateNestedManyWithoutTenantInput
   calendars?: Prisma.CalendarUncheckedCreateNestedManyWithoutTenantInput
   calendarEvents?: Prisma.CalendarEventUncheckedCreateNestedManyWithoutTenantInput
+  shiftTemplates?: Prisma.ShiftTemplateUncheckedCreateNestedManyWithoutTenantInput
   shifts?: Prisma.ShiftUncheckedCreateNestedManyWithoutTenantInput
+  shiftAttendances?: Prisma.ShiftAttendanceUncheckedCreateNestedManyWithoutTenantInput
+  shiftEodReports?: Prisma.ShiftEodReportUncheckedCreateNestedManyWithoutTenantInput
   wards?: Prisma.WardUncheckedCreateNestedManyWithoutTenantInput
   rooms?: Prisma.RoomUncheckedCreateNestedManyWithoutTenantInput
   beds?: Prisma.BedUncheckedCreateNestedManyWithoutTenantInput
@@ -3658,7 +3799,10 @@ export type TenantUpdateWithoutEncountersInput = {
   staffAssignments?: Prisma.StaffAssignmentUpdateManyWithoutTenantNestedInput
   calendars?: Prisma.CalendarUpdateManyWithoutTenantNestedInput
   calendarEvents?: Prisma.CalendarEventUpdateManyWithoutTenantNestedInput
+  shiftTemplates?: Prisma.ShiftTemplateUpdateManyWithoutTenantNestedInput
   shifts?: Prisma.ShiftUpdateManyWithoutTenantNestedInput
+  shiftAttendances?: Prisma.ShiftAttendanceUpdateManyWithoutTenantNestedInput
+  shiftEodReports?: Prisma.ShiftEodReportUpdateManyWithoutTenantNestedInput
   wards?: Prisma.WardUpdateManyWithoutTenantNestedInput
   rooms?: Prisma.RoomUpdateManyWithoutTenantNestedInput
   beds?: Prisma.BedUpdateManyWithoutTenantNestedInput
@@ -3728,7 +3872,10 @@ export type TenantUncheckedUpdateWithoutEncountersInput = {
   staffAssignments?: Prisma.StaffAssignmentUncheckedUpdateManyWithoutTenantNestedInput
   calendars?: Prisma.CalendarUncheckedUpdateManyWithoutTenantNestedInput
   calendarEvents?: Prisma.CalendarEventUncheckedUpdateManyWithoutTenantNestedInput
+  shiftTemplates?: Prisma.ShiftTemplateUncheckedUpdateManyWithoutTenantNestedInput
   shifts?: Prisma.ShiftUncheckedUpdateManyWithoutTenantNestedInput
+  shiftAttendances?: Prisma.ShiftAttendanceUncheckedUpdateManyWithoutTenantNestedInput
+  shiftEodReports?: Prisma.ShiftEodReportUncheckedUpdateManyWithoutTenantNestedInput
   wards?: Prisma.WardUncheckedUpdateManyWithoutTenantNestedInput
   rooms?: Prisma.RoomUncheckedUpdateManyWithoutTenantNestedInput
   beds?: Prisma.BedUncheckedUpdateManyWithoutTenantNestedInput
@@ -3798,7 +3945,10 @@ export type TenantCreateWithoutPrescriptionsInput = {
   staffAssignments?: Prisma.StaffAssignmentCreateNestedManyWithoutTenantInput
   calendars?: Prisma.CalendarCreateNestedManyWithoutTenantInput
   calendarEvents?: Prisma.CalendarEventCreateNestedManyWithoutTenantInput
+  shiftTemplates?: Prisma.ShiftTemplateCreateNestedManyWithoutTenantInput
   shifts?: Prisma.ShiftCreateNestedManyWithoutTenantInput
+  shiftAttendances?: Prisma.ShiftAttendanceCreateNestedManyWithoutTenantInput
+  shiftEodReports?: Prisma.ShiftEodReportCreateNestedManyWithoutTenantInput
   wards?: Prisma.WardCreateNestedManyWithoutTenantInput
   rooms?: Prisma.RoomCreateNestedManyWithoutTenantInput
   beds?: Prisma.BedCreateNestedManyWithoutTenantInput
@@ -3868,7 +4018,10 @@ export type TenantUncheckedCreateWithoutPrescriptionsInput = {
   staffAssignments?: Prisma.StaffAssignmentUncheckedCreateNestedManyWithoutTenantInput
   calendars?: Prisma.CalendarUncheckedCreateNestedManyWithoutTenantInput
   calendarEvents?: Prisma.CalendarEventUncheckedCreateNestedManyWithoutTenantInput
+  shiftTemplates?: Prisma.ShiftTemplateUncheckedCreateNestedManyWithoutTenantInput
   shifts?: Prisma.ShiftUncheckedCreateNestedManyWithoutTenantInput
+  shiftAttendances?: Prisma.ShiftAttendanceUncheckedCreateNestedManyWithoutTenantInput
+  shiftEodReports?: Prisma.ShiftEodReportUncheckedCreateNestedManyWithoutTenantInput
   wards?: Prisma.WardUncheckedCreateNestedManyWithoutTenantInput
   rooms?: Prisma.RoomUncheckedCreateNestedManyWithoutTenantInput
   beds?: Prisma.BedUncheckedCreateNestedManyWithoutTenantInput
@@ -3954,7 +4107,10 @@ export type TenantUpdateWithoutPrescriptionsInput = {
   staffAssignments?: Prisma.StaffAssignmentUpdateManyWithoutTenantNestedInput
   calendars?: Prisma.CalendarUpdateManyWithoutTenantNestedInput
   calendarEvents?: Prisma.CalendarEventUpdateManyWithoutTenantNestedInput
+  shiftTemplates?: Prisma.ShiftTemplateUpdateManyWithoutTenantNestedInput
   shifts?: Prisma.ShiftUpdateManyWithoutTenantNestedInput
+  shiftAttendances?: Prisma.ShiftAttendanceUpdateManyWithoutTenantNestedInput
+  shiftEodReports?: Prisma.ShiftEodReportUpdateManyWithoutTenantNestedInput
   wards?: Prisma.WardUpdateManyWithoutTenantNestedInput
   rooms?: Prisma.RoomUpdateManyWithoutTenantNestedInput
   beds?: Prisma.BedUpdateManyWithoutTenantNestedInput
@@ -4024,7 +4180,10 @@ export type TenantUncheckedUpdateWithoutPrescriptionsInput = {
   staffAssignments?: Prisma.StaffAssignmentUncheckedUpdateManyWithoutTenantNestedInput
   calendars?: Prisma.CalendarUncheckedUpdateManyWithoutTenantNestedInput
   calendarEvents?: Prisma.CalendarEventUncheckedUpdateManyWithoutTenantNestedInput
+  shiftTemplates?: Prisma.ShiftTemplateUncheckedUpdateManyWithoutTenantNestedInput
   shifts?: Prisma.ShiftUncheckedUpdateManyWithoutTenantNestedInput
+  shiftAttendances?: Prisma.ShiftAttendanceUncheckedUpdateManyWithoutTenantNestedInput
+  shiftEodReports?: Prisma.ShiftEodReportUncheckedUpdateManyWithoutTenantNestedInput
   wards?: Prisma.WardUncheckedUpdateManyWithoutTenantNestedInput
   rooms?: Prisma.RoomUncheckedUpdateManyWithoutTenantNestedInput
   beds?: Prisma.BedUncheckedUpdateManyWithoutTenantNestedInput
@@ -4094,7 +4253,10 @@ export type TenantCreateWithoutPrescriptionItemsInput = {
   staffAssignments?: Prisma.StaffAssignmentCreateNestedManyWithoutTenantInput
   calendars?: Prisma.CalendarCreateNestedManyWithoutTenantInput
   calendarEvents?: Prisma.CalendarEventCreateNestedManyWithoutTenantInput
+  shiftTemplates?: Prisma.ShiftTemplateCreateNestedManyWithoutTenantInput
   shifts?: Prisma.ShiftCreateNestedManyWithoutTenantInput
+  shiftAttendances?: Prisma.ShiftAttendanceCreateNestedManyWithoutTenantInput
+  shiftEodReports?: Prisma.ShiftEodReportCreateNestedManyWithoutTenantInput
   wards?: Prisma.WardCreateNestedManyWithoutTenantInput
   rooms?: Prisma.RoomCreateNestedManyWithoutTenantInput
   beds?: Prisma.BedCreateNestedManyWithoutTenantInput
@@ -4164,7 +4326,10 @@ export type TenantUncheckedCreateWithoutPrescriptionItemsInput = {
   staffAssignments?: Prisma.StaffAssignmentUncheckedCreateNestedManyWithoutTenantInput
   calendars?: Prisma.CalendarUncheckedCreateNestedManyWithoutTenantInput
   calendarEvents?: Prisma.CalendarEventUncheckedCreateNestedManyWithoutTenantInput
+  shiftTemplates?: Prisma.ShiftTemplateUncheckedCreateNestedManyWithoutTenantInput
   shifts?: Prisma.ShiftUncheckedCreateNestedManyWithoutTenantInput
+  shiftAttendances?: Prisma.ShiftAttendanceUncheckedCreateNestedManyWithoutTenantInput
+  shiftEodReports?: Prisma.ShiftEodReportUncheckedCreateNestedManyWithoutTenantInput
   wards?: Prisma.WardUncheckedCreateNestedManyWithoutTenantInput
   rooms?: Prisma.RoomUncheckedCreateNestedManyWithoutTenantInput
   beds?: Prisma.BedUncheckedCreateNestedManyWithoutTenantInput
@@ -4250,7 +4415,10 @@ export type TenantUpdateWithoutPrescriptionItemsInput = {
   staffAssignments?: Prisma.StaffAssignmentUpdateManyWithoutTenantNestedInput
   calendars?: Prisma.CalendarUpdateManyWithoutTenantNestedInput
   calendarEvents?: Prisma.CalendarEventUpdateManyWithoutTenantNestedInput
+  shiftTemplates?: Prisma.ShiftTemplateUpdateManyWithoutTenantNestedInput
   shifts?: Prisma.ShiftUpdateManyWithoutTenantNestedInput
+  shiftAttendances?: Prisma.ShiftAttendanceUpdateManyWithoutTenantNestedInput
+  shiftEodReports?: Prisma.ShiftEodReportUpdateManyWithoutTenantNestedInput
   wards?: Prisma.WardUpdateManyWithoutTenantNestedInput
   rooms?: Prisma.RoomUpdateManyWithoutTenantNestedInput
   beds?: Prisma.BedUpdateManyWithoutTenantNestedInput
@@ -4320,7 +4488,10 @@ export type TenantUncheckedUpdateWithoutPrescriptionItemsInput = {
   staffAssignments?: Prisma.StaffAssignmentUncheckedUpdateManyWithoutTenantNestedInput
   calendars?: Prisma.CalendarUncheckedUpdateManyWithoutTenantNestedInput
   calendarEvents?: Prisma.CalendarEventUncheckedUpdateManyWithoutTenantNestedInput
+  shiftTemplates?: Prisma.ShiftTemplateUncheckedUpdateManyWithoutTenantNestedInput
   shifts?: Prisma.ShiftUncheckedUpdateManyWithoutTenantNestedInput
+  shiftAttendances?: Prisma.ShiftAttendanceUncheckedUpdateManyWithoutTenantNestedInput
+  shiftEodReports?: Prisma.ShiftEodReportUncheckedUpdateManyWithoutTenantNestedInput
   wards?: Prisma.WardUncheckedUpdateManyWithoutTenantNestedInput
   rooms?: Prisma.RoomUncheckedUpdateManyWithoutTenantNestedInput
   beds?: Prisma.BedUncheckedUpdateManyWithoutTenantNestedInput
@@ -4389,7 +4560,10 @@ export type TenantCreateWithoutQueueSequenceInput = {
   staffAssignments?: Prisma.StaffAssignmentCreateNestedManyWithoutTenantInput
   calendars?: Prisma.CalendarCreateNestedManyWithoutTenantInput
   calendarEvents?: Prisma.CalendarEventCreateNestedManyWithoutTenantInput
+  shiftTemplates?: Prisma.ShiftTemplateCreateNestedManyWithoutTenantInput
   shifts?: Prisma.ShiftCreateNestedManyWithoutTenantInput
+  shiftAttendances?: Prisma.ShiftAttendanceCreateNestedManyWithoutTenantInput
+  shiftEodReports?: Prisma.ShiftEodReportCreateNestedManyWithoutTenantInput
   wards?: Prisma.WardCreateNestedManyWithoutTenantInput
   rooms?: Prisma.RoomCreateNestedManyWithoutTenantInput
   beds?: Prisma.BedCreateNestedManyWithoutTenantInput
@@ -4459,7 +4633,10 @@ export type TenantUncheckedCreateWithoutQueueSequenceInput = {
   staffAssignments?: Prisma.StaffAssignmentUncheckedCreateNestedManyWithoutTenantInput
   calendars?: Prisma.CalendarUncheckedCreateNestedManyWithoutTenantInput
   calendarEvents?: Prisma.CalendarEventUncheckedCreateNestedManyWithoutTenantInput
+  shiftTemplates?: Prisma.ShiftTemplateUncheckedCreateNestedManyWithoutTenantInput
   shifts?: Prisma.ShiftUncheckedCreateNestedManyWithoutTenantInput
+  shiftAttendances?: Prisma.ShiftAttendanceUncheckedCreateNestedManyWithoutTenantInput
+  shiftEodReports?: Prisma.ShiftEodReportUncheckedCreateNestedManyWithoutTenantInput
   wards?: Prisma.WardUncheckedCreateNestedManyWithoutTenantInput
   rooms?: Prisma.RoomUncheckedCreateNestedManyWithoutTenantInput
   beds?: Prisma.BedUncheckedCreateNestedManyWithoutTenantInput
@@ -4545,7 +4722,10 @@ export type TenantUpdateWithoutQueueSequenceInput = {
   staffAssignments?: Prisma.StaffAssignmentUpdateManyWithoutTenantNestedInput
   calendars?: Prisma.CalendarUpdateManyWithoutTenantNestedInput
   calendarEvents?: Prisma.CalendarEventUpdateManyWithoutTenantNestedInput
+  shiftTemplates?: Prisma.ShiftTemplateUpdateManyWithoutTenantNestedInput
   shifts?: Prisma.ShiftUpdateManyWithoutTenantNestedInput
+  shiftAttendances?: Prisma.ShiftAttendanceUpdateManyWithoutTenantNestedInput
+  shiftEodReports?: Prisma.ShiftEodReportUpdateManyWithoutTenantNestedInput
   wards?: Prisma.WardUpdateManyWithoutTenantNestedInput
   rooms?: Prisma.RoomUpdateManyWithoutTenantNestedInput
   beds?: Prisma.BedUpdateManyWithoutTenantNestedInput
@@ -4615,7 +4795,10 @@ export type TenantUncheckedUpdateWithoutQueueSequenceInput = {
   staffAssignments?: Prisma.StaffAssignmentUncheckedUpdateManyWithoutTenantNestedInput
   calendars?: Prisma.CalendarUncheckedUpdateManyWithoutTenantNestedInput
   calendarEvents?: Prisma.CalendarEventUncheckedUpdateManyWithoutTenantNestedInput
+  shiftTemplates?: Prisma.ShiftTemplateUncheckedUpdateManyWithoutTenantNestedInput
   shifts?: Prisma.ShiftUncheckedUpdateManyWithoutTenantNestedInput
+  shiftAttendances?: Prisma.ShiftAttendanceUncheckedUpdateManyWithoutTenantNestedInput
+  shiftEodReports?: Prisma.ShiftEodReportUncheckedUpdateManyWithoutTenantNestedInput
   wards?: Prisma.WardUncheckedUpdateManyWithoutTenantNestedInput
   rooms?: Prisma.RoomUncheckedUpdateManyWithoutTenantNestedInput
   beds?: Prisma.BedUncheckedUpdateManyWithoutTenantNestedInput
@@ -4686,7 +4869,10 @@ export type TenantCreateWithoutVitalSignsInput = {
   staffAssignments?: Prisma.StaffAssignmentCreateNestedManyWithoutTenantInput
   calendars?: Prisma.CalendarCreateNestedManyWithoutTenantInput
   calendarEvents?: Prisma.CalendarEventCreateNestedManyWithoutTenantInput
+  shiftTemplates?: Prisma.ShiftTemplateCreateNestedManyWithoutTenantInput
   shifts?: Prisma.ShiftCreateNestedManyWithoutTenantInput
+  shiftAttendances?: Prisma.ShiftAttendanceCreateNestedManyWithoutTenantInput
+  shiftEodReports?: Prisma.ShiftEodReportCreateNestedManyWithoutTenantInput
   wards?: Prisma.WardCreateNestedManyWithoutTenantInput
   rooms?: Prisma.RoomCreateNestedManyWithoutTenantInput
   beds?: Prisma.BedCreateNestedManyWithoutTenantInput
@@ -4756,7 +4942,10 @@ export type TenantUncheckedCreateWithoutVitalSignsInput = {
   staffAssignments?: Prisma.StaffAssignmentUncheckedCreateNestedManyWithoutTenantInput
   calendars?: Prisma.CalendarUncheckedCreateNestedManyWithoutTenantInput
   calendarEvents?: Prisma.CalendarEventUncheckedCreateNestedManyWithoutTenantInput
+  shiftTemplates?: Prisma.ShiftTemplateUncheckedCreateNestedManyWithoutTenantInput
   shifts?: Prisma.ShiftUncheckedCreateNestedManyWithoutTenantInput
+  shiftAttendances?: Prisma.ShiftAttendanceUncheckedCreateNestedManyWithoutTenantInput
+  shiftEodReports?: Prisma.ShiftEodReportUncheckedCreateNestedManyWithoutTenantInput
   wards?: Prisma.WardUncheckedCreateNestedManyWithoutTenantInput
   rooms?: Prisma.RoomUncheckedCreateNestedManyWithoutTenantInput
   beds?: Prisma.BedUncheckedCreateNestedManyWithoutTenantInput
@@ -4842,7 +5031,10 @@ export type TenantUpdateWithoutVitalSignsInput = {
   staffAssignments?: Prisma.StaffAssignmentUpdateManyWithoutTenantNestedInput
   calendars?: Prisma.CalendarUpdateManyWithoutTenantNestedInput
   calendarEvents?: Prisma.CalendarEventUpdateManyWithoutTenantNestedInput
+  shiftTemplates?: Prisma.ShiftTemplateUpdateManyWithoutTenantNestedInput
   shifts?: Prisma.ShiftUpdateManyWithoutTenantNestedInput
+  shiftAttendances?: Prisma.ShiftAttendanceUpdateManyWithoutTenantNestedInput
+  shiftEodReports?: Prisma.ShiftEodReportUpdateManyWithoutTenantNestedInput
   wards?: Prisma.WardUpdateManyWithoutTenantNestedInput
   rooms?: Prisma.RoomUpdateManyWithoutTenantNestedInput
   beds?: Prisma.BedUpdateManyWithoutTenantNestedInput
@@ -4912,7 +5104,10 @@ export type TenantUncheckedUpdateWithoutVitalSignsInput = {
   staffAssignments?: Prisma.StaffAssignmentUncheckedUpdateManyWithoutTenantNestedInput
   calendars?: Prisma.CalendarUncheckedUpdateManyWithoutTenantNestedInput
   calendarEvents?: Prisma.CalendarEventUncheckedUpdateManyWithoutTenantNestedInput
+  shiftTemplates?: Prisma.ShiftTemplateUncheckedUpdateManyWithoutTenantNestedInput
   shifts?: Prisma.ShiftUncheckedUpdateManyWithoutTenantNestedInput
+  shiftAttendances?: Prisma.ShiftAttendanceUncheckedUpdateManyWithoutTenantNestedInput
+  shiftEodReports?: Prisma.ShiftEodReportUncheckedUpdateManyWithoutTenantNestedInput
   wards?: Prisma.WardUncheckedUpdateManyWithoutTenantNestedInput
   rooms?: Prisma.RoomUncheckedUpdateManyWithoutTenantNestedInput
   beds?: Prisma.BedUncheckedUpdateManyWithoutTenantNestedInput
@@ -4982,7 +5177,10 @@ export type TenantCreateWithoutInvoicesInput = {
   staffAssignments?: Prisma.StaffAssignmentCreateNestedManyWithoutTenantInput
   calendars?: Prisma.CalendarCreateNestedManyWithoutTenantInput
   calendarEvents?: Prisma.CalendarEventCreateNestedManyWithoutTenantInput
+  shiftTemplates?: Prisma.ShiftTemplateCreateNestedManyWithoutTenantInput
   shifts?: Prisma.ShiftCreateNestedManyWithoutTenantInput
+  shiftAttendances?: Prisma.ShiftAttendanceCreateNestedManyWithoutTenantInput
+  shiftEodReports?: Prisma.ShiftEodReportCreateNestedManyWithoutTenantInput
   wards?: Prisma.WardCreateNestedManyWithoutTenantInput
   rooms?: Prisma.RoomCreateNestedManyWithoutTenantInput
   beds?: Prisma.BedCreateNestedManyWithoutTenantInput
@@ -5052,7 +5250,10 @@ export type TenantUncheckedCreateWithoutInvoicesInput = {
   staffAssignments?: Prisma.StaffAssignmentUncheckedCreateNestedManyWithoutTenantInput
   calendars?: Prisma.CalendarUncheckedCreateNestedManyWithoutTenantInput
   calendarEvents?: Prisma.CalendarEventUncheckedCreateNestedManyWithoutTenantInput
+  shiftTemplates?: Prisma.ShiftTemplateUncheckedCreateNestedManyWithoutTenantInput
   shifts?: Prisma.ShiftUncheckedCreateNestedManyWithoutTenantInput
+  shiftAttendances?: Prisma.ShiftAttendanceUncheckedCreateNestedManyWithoutTenantInput
+  shiftEodReports?: Prisma.ShiftEodReportUncheckedCreateNestedManyWithoutTenantInput
   wards?: Prisma.WardUncheckedCreateNestedManyWithoutTenantInput
   rooms?: Prisma.RoomUncheckedCreateNestedManyWithoutTenantInput
   beds?: Prisma.BedUncheckedCreateNestedManyWithoutTenantInput
@@ -5138,7 +5339,10 @@ export type TenantUpdateWithoutInvoicesInput = {
   staffAssignments?: Prisma.StaffAssignmentUpdateManyWithoutTenantNestedInput
   calendars?: Prisma.CalendarUpdateManyWithoutTenantNestedInput
   calendarEvents?: Prisma.CalendarEventUpdateManyWithoutTenantNestedInput
+  shiftTemplates?: Prisma.ShiftTemplateUpdateManyWithoutTenantNestedInput
   shifts?: Prisma.ShiftUpdateManyWithoutTenantNestedInput
+  shiftAttendances?: Prisma.ShiftAttendanceUpdateManyWithoutTenantNestedInput
+  shiftEodReports?: Prisma.ShiftEodReportUpdateManyWithoutTenantNestedInput
   wards?: Prisma.WardUpdateManyWithoutTenantNestedInput
   rooms?: Prisma.RoomUpdateManyWithoutTenantNestedInput
   beds?: Prisma.BedUpdateManyWithoutTenantNestedInput
@@ -5208,7 +5412,10 @@ export type TenantUncheckedUpdateWithoutInvoicesInput = {
   staffAssignments?: Prisma.StaffAssignmentUncheckedUpdateManyWithoutTenantNestedInput
   calendars?: Prisma.CalendarUncheckedUpdateManyWithoutTenantNestedInput
   calendarEvents?: Prisma.CalendarEventUncheckedUpdateManyWithoutTenantNestedInput
+  shiftTemplates?: Prisma.ShiftTemplateUncheckedUpdateManyWithoutTenantNestedInput
   shifts?: Prisma.ShiftUncheckedUpdateManyWithoutTenantNestedInput
+  shiftAttendances?: Prisma.ShiftAttendanceUncheckedUpdateManyWithoutTenantNestedInput
+  shiftEodReports?: Prisma.ShiftEodReportUncheckedUpdateManyWithoutTenantNestedInput
   wards?: Prisma.WardUncheckedUpdateManyWithoutTenantNestedInput
   rooms?: Prisma.RoomUncheckedUpdateManyWithoutTenantNestedInput
   beds?: Prisma.BedUncheckedUpdateManyWithoutTenantNestedInput
@@ -5278,7 +5485,10 @@ export type TenantCreateWithoutInvoiceItemsInput = {
   staffAssignments?: Prisma.StaffAssignmentCreateNestedManyWithoutTenantInput
   calendars?: Prisma.CalendarCreateNestedManyWithoutTenantInput
   calendarEvents?: Prisma.CalendarEventCreateNestedManyWithoutTenantInput
+  shiftTemplates?: Prisma.ShiftTemplateCreateNestedManyWithoutTenantInput
   shifts?: Prisma.ShiftCreateNestedManyWithoutTenantInput
+  shiftAttendances?: Prisma.ShiftAttendanceCreateNestedManyWithoutTenantInput
+  shiftEodReports?: Prisma.ShiftEodReportCreateNestedManyWithoutTenantInput
   wards?: Prisma.WardCreateNestedManyWithoutTenantInput
   rooms?: Prisma.RoomCreateNestedManyWithoutTenantInput
   beds?: Prisma.BedCreateNestedManyWithoutTenantInput
@@ -5348,7 +5558,10 @@ export type TenantUncheckedCreateWithoutInvoiceItemsInput = {
   staffAssignments?: Prisma.StaffAssignmentUncheckedCreateNestedManyWithoutTenantInput
   calendars?: Prisma.CalendarUncheckedCreateNestedManyWithoutTenantInput
   calendarEvents?: Prisma.CalendarEventUncheckedCreateNestedManyWithoutTenantInput
+  shiftTemplates?: Prisma.ShiftTemplateUncheckedCreateNestedManyWithoutTenantInput
   shifts?: Prisma.ShiftUncheckedCreateNestedManyWithoutTenantInput
+  shiftAttendances?: Prisma.ShiftAttendanceUncheckedCreateNestedManyWithoutTenantInput
+  shiftEodReports?: Prisma.ShiftEodReportUncheckedCreateNestedManyWithoutTenantInput
   wards?: Prisma.WardUncheckedCreateNestedManyWithoutTenantInput
   rooms?: Prisma.RoomUncheckedCreateNestedManyWithoutTenantInput
   beds?: Prisma.BedUncheckedCreateNestedManyWithoutTenantInput
@@ -5434,7 +5647,10 @@ export type TenantUpdateWithoutInvoiceItemsInput = {
   staffAssignments?: Prisma.StaffAssignmentUpdateManyWithoutTenantNestedInput
   calendars?: Prisma.CalendarUpdateManyWithoutTenantNestedInput
   calendarEvents?: Prisma.CalendarEventUpdateManyWithoutTenantNestedInput
+  shiftTemplates?: Prisma.ShiftTemplateUpdateManyWithoutTenantNestedInput
   shifts?: Prisma.ShiftUpdateManyWithoutTenantNestedInput
+  shiftAttendances?: Prisma.ShiftAttendanceUpdateManyWithoutTenantNestedInput
+  shiftEodReports?: Prisma.ShiftEodReportUpdateManyWithoutTenantNestedInput
   wards?: Prisma.WardUpdateManyWithoutTenantNestedInput
   rooms?: Prisma.RoomUpdateManyWithoutTenantNestedInput
   beds?: Prisma.BedUpdateManyWithoutTenantNestedInput
@@ -5504,7 +5720,10 @@ export type TenantUncheckedUpdateWithoutInvoiceItemsInput = {
   staffAssignments?: Prisma.StaffAssignmentUncheckedUpdateManyWithoutTenantNestedInput
   calendars?: Prisma.CalendarUncheckedUpdateManyWithoutTenantNestedInput
   calendarEvents?: Prisma.CalendarEventUncheckedUpdateManyWithoutTenantNestedInput
+  shiftTemplates?: Prisma.ShiftTemplateUncheckedUpdateManyWithoutTenantNestedInput
   shifts?: Prisma.ShiftUncheckedUpdateManyWithoutTenantNestedInput
+  shiftAttendances?: Prisma.ShiftAttendanceUncheckedUpdateManyWithoutTenantNestedInput
+  shiftEodReports?: Prisma.ShiftEodReportUncheckedUpdateManyWithoutTenantNestedInput
   wards?: Prisma.WardUncheckedUpdateManyWithoutTenantNestedInput
   rooms?: Prisma.RoomUncheckedUpdateManyWithoutTenantNestedInput
   beds?: Prisma.BedUncheckedUpdateManyWithoutTenantNestedInput
@@ -5574,7 +5793,10 @@ export type TenantCreateWithoutPaymentsInput = {
   staffAssignments?: Prisma.StaffAssignmentCreateNestedManyWithoutTenantInput
   calendars?: Prisma.CalendarCreateNestedManyWithoutTenantInput
   calendarEvents?: Prisma.CalendarEventCreateNestedManyWithoutTenantInput
+  shiftTemplates?: Prisma.ShiftTemplateCreateNestedManyWithoutTenantInput
   shifts?: Prisma.ShiftCreateNestedManyWithoutTenantInput
+  shiftAttendances?: Prisma.ShiftAttendanceCreateNestedManyWithoutTenantInput
+  shiftEodReports?: Prisma.ShiftEodReportCreateNestedManyWithoutTenantInput
   wards?: Prisma.WardCreateNestedManyWithoutTenantInput
   rooms?: Prisma.RoomCreateNestedManyWithoutTenantInput
   beds?: Prisma.BedCreateNestedManyWithoutTenantInput
@@ -5644,7 +5866,10 @@ export type TenantUncheckedCreateWithoutPaymentsInput = {
   staffAssignments?: Prisma.StaffAssignmentUncheckedCreateNestedManyWithoutTenantInput
   calendars?: Prisma.CalendarUncheckedCreateNestedManyWithoutTenantInput
   calendarEvents?: Prisma.CalendarEventUncheckedCreateNestedManyWithoutTenantInput
+  shiftTemplates?: Prisma.ShiftTemplateUncheckedCreateNestedManyWithoutTenantInput
   shifts?: Prisma.ShiftUncheckedCreateNestedManyWithoutTenantInput
+  shiftAttendances?: Prisma.ShiftAttendanceUncheckedCreateNestedManyWithoutTenantInput
+  shiftEodReports?: Prisma.ShiftEodReportUncheckedCreateNestedManyWithoutTenantInput
   wards?: Prisma.WardUncheckedCreateNestedManyWithoutTenantInput
   rooms?: Prisma.RoomUncheckedCreateNestedManyWithoutTenantInput
   beds?: Prisma.BedUncheckedCreateNestedManyWithoutTenantInput
@@ -5730,7 +5955,10 @@ export type TenantUpdateWithoutPaymentsInput = {
   staffAssignments?: Prisma.StaffAssignmentUpdateManyWithoutTenantNestedInput
   calendars?: Prisma.CalendarUpdateManyWithoutTenantNestedInput
   calendarEvents?: Prisma.CalendarEventUpdateManyWithoutTenantNestedInput
+  shiftTemplates?: Prisma.ShiftTemplateUpdateManyWithoutTenantNestedInput
   shifts?: Prisma.ShiftUpdateManyWithoutTenantNestedInput
+  shiftAttendances?: Prisma.ShiftAttendanceUpdateManyWithoutTenantNestedInput
+  shiftEodReports?: Prisma.ShiftEodReportUpdateManyWithoutTenantNestedInput
   wards?: Prisma.WardUpdateManyWithoutTenantNestedInput
   rooms?: Prisma.RoomUpdateManyWithoutTenantNestedInput
   beds?: Prisma.BedUpdateManyWithoutTenantNestedInput
@@ -5800,7 +6028,10 @@ export type TenantUncheckedUpdateWithoutPaymentsInput = {
   staffAssignments?: Prisma.StaffAssignmentUncheckedUpdateManyWithoutTenantNestedInput
   calendars?: Prisma.CalendarUncheckedUpdateManyWithoutTenantNestedInput
   calendarEvents?: Prisma.CalendarEventUncheckedUpdateManyWithoutTenantNestedInput
+  shiftTemplates?: Prisma.ShiftTemplateUncheckedUpdateManyWithoutTenantNestedInput
   shifts?: Prisma.ShiftUncheckedUpdateManyWithoutTenantNestedInput
+  shiftAttendances?: Prisma.ShiftAttendanceUncheckedUpdateManyWithoutTenantNestedInput
+  shiftEodReports?: Prisma.ShiftEodReportUncheckedUpdateManyWithoutTenantNestedInput
   wards?: Prisma.WardUncheckedUpdateManyWithoutTenantNestedInput
   rooms?: Prisma.RoomUncheckedUpdateManyWithoutTenantNestedInput
   beds?: Prisma.BedUncheckedUpdateManyWithoutTenantNestedInput
@@ -5870,7 +6101,10 @@ export type TenantCreateWithoutInventoryItemsInput = {
   staffAssignments?: Prisma.StaffAssignmentCreateNestedManyWithoutTenantInput
   calendars?: Prisma.CalendarCreateNestedManyWithoutTenantInput
   calendarEvents?: Prisma.CalendarEventCreateNestedManyWithoutTenantInput
+  shiftTemplates?: Prisma.ShiftTemplateCreateNestedManyWithoutTenantInput
   shifts?: Prisma.ShiftCreateNestedManyWithoutTenantInput
+  shiftAttendances?: Prisma.ShiftAttendanceCreateNestedManyWithoutTenantInput
+  shiftEodReports?: Prisma.ShiftEodReportCreateNestedManyWithoutTenantInput
   wards?: Prisma.WardCreateNestedManyWithoutTenantInput
   rooms?: Prisma.RoomCreateNestedManyWithoutTenantInput
   beds?: Prisma.BedCreateNestedManyWithoutTenantInput
@@ -5940,7 +6174,10 @@ export type TenantUncheckedCreateWithoutInventoryItemsInput = {
   staffAssignments?: Prisma.StaffAssignmentUncheckedCreateNestedManyWithoutTenantInput
   calendars?: Prisma.CalendarUncheckedCreateNestedManyWithoutTenantInput
   calendarEvents?: Prisma.CalendarEventUncheckedCreateNestedManyWithoutTenantInput
+  shiftTemplates?: Prisma.ShiftTemplateUncheckedCreateNestedManyWithoutTenantInput
   shifts?: Prisma.ShiftUncheckedCreateNestedManyWithoutTenantInput
+  shiftAttendances?: Prisma.ShiftAttendanceUncheckedCreateNestedManyWithoutTenantInput
+  shiftEodReports?: Prisma.ShiftEodReportUncheckedCreateNestedManyWithoutTenantInput
   wards?: Prisma.WardUncheckedCreateNestedManyWithoutTenantInput
   rooms?: Prisma.RoomUncheckedCreateNestedManyWithoutTenantInput
   beds?: Prisma.BedUncheckedCreateNestedManyWithoutTenantInput
@@ -6026,7 +6263,10 @@ export type TenantUpdateWithoutInventoryItemsInput = {
   staffAssignments?: Prisma.StaffAssignmentUpdateManyWithoutTenantNestedInput
   calendars?: Prisma.CalendarUpdateManyWithoutTenantNestedInput
   calendarEvents?: Prisma.CalendarEventUpdateManyWithoutTenantNestedInput
+  shiftTemplates?: Prisma.ShiftTemplateUpdateManyWithoutTenantNestedInput
   shifts?: Prisma.ShiftUpdateManyWithoutTenantNestedInput
+  shiftAttendances?: Prisma.ShiftAttendanceUpdateManyWithoutTenantNestedInput
+  shiftEodReports?: Prisma.ShiftEodReportUpdateManyWithoutTenantNestedInput
   wards?: Prisma.WardUpdateManyWithoutTenantNestedInput
   rooms?: Prisma.RoomUpdateManyWithoutTenantNestedInput
   beds?: Prisma.BedUpdateManyWithoutTenantNestedInput
@@ -6096,7 +6336,10 @@ export type TenantUncheckedUpdateWithoutInventoryItemsInput = {
   staffAssignments?: Prisma.StaffAssignmentUncheckedUpdateManyWithoutTenantNestedInput
   calendars?: Prisma.CalendarUncheckedUpdateManyWithoutTenantNestedInput
   calendarEvents?: Prisma.CalendarEventUncheckedUpdateManyWithoutTenantNestedInput
+  shiftTemplates?: Prisma.ShiftTemplateUncheckedUpdateManyWithoutTenantNestedInput
   shifts?: Prisma.ShiftUncheckedUpdateManyWithoutTenantNestedInput
+  shiftAttendances?: Prisma.ShiftAttendanceUncheckedUpdateManyWithoutTenantNestedInput
+  shiftEodReports?: Prisma.ShiftEodReportUncheckedUpdateManyWithoutTenantNestedInput
   wards?: Prisma.WardUncheckedUpdateManyWithoutTenantNestedInput
   rooms?: Prisma.RoomUncheckedUpdateManyWithoutTenantNestedInput
   beds?: Prisma.BedUncheckedUpdateManyWithoutTenantNestedInput
@@ -6166,7 +6409,10 @@ export type TenantCreateWithoutStockMovementsInput = {
   staffAssignments?: Prisma.StaffAssignmentCreateNestedManyWithoutTenantInput
   calendars?: Prisma.CalendarCreateNestedManyWithoutTenantInput
   calendarEvents?: Prisma.CalendarEventCreateNestedManyWithoutTenantInput
+  shiftTemplates?: Prisma.ShiftTemplateCreateNestedManyWithoutTenantInput
   shifts?: Prisma.ShiftCreateNestedManyWithoutTenantInput
+  shiftAttendances?: Prisma.ShiftAttendanceCreateNestedManyWithoutTenantInput
+  shiftEodReports?: Prisma.ShiftEodReportCreateNestedManyWithoutTenantInput
   wards?: Prisma.WardCreateNestedManyWithoutTenantInput
   rooms?: Prisma.RoomCreateNestedManyWithoutTenantInput
   beds?: Prisma.BedCreateNestedManyWithoutTenantInput
@@ -6236,7 +6482,10 @@ export type TenantUncheckedCreateWithoutStockMovementsInput = {
   staffAssignments?: Prisma.StaffAssignmentUncheckedCreateNestedManyWithoutTenantInput
   calendars?: Prisma.CalendarUncheckedCreateNestedManyWithoutTenantInput
   calendarEvents?: Prisma.CalendarEventUncheckedCreateNestedManyWithoutTenantInput
+  shiftTemplates?: Prisma.ShiftTemplateUncheckedCreateNestedManyWithoutTenantInput
   shifts?: Prisma.ShiftUncheckedCreateNestedManyWithoutTenantInput
+  shiftAttendances?: Prisma.ShiftAttendanceUncheckedCreateNestedManyWithoutTenantInput
+  shiftEodReports?: Prisma.ShiftEodReportUncheckedCreateNestedManyWithoutTenantInput
   wards?: Prisma.WardUncheckedCreateNestedManyWithoutTenantInput
   rooms?: Prisma.RoomUncheckedCreateNestedManyWithoutTenantInput
   beds?: Prisma.BedUncheckedCreateNestedManyWithoutTenantInput
@@ -6322,7 +6571,10 @@ export type TenantUpdateWithoutStockMovementsInput = {
   staffAssignments?: Prisma.StaffAssignmentUpdateManyWithoutTenantNestedInput
   calendars?: Prisma.CalendarUpdateManyWithoutTenantNestedInput
   calendarEvents?: Prisma.CalendarEventUpdateManyWithoutTenantNestedInput
+  shiftTemplates?: Prisma.ShiftTemplateUpdateManyWithoutTenantNestedInput
   shifts?: Prisma.ShiftUpdateManyWithoutTenantNestedInput
+  shiftAttendances?: Prisma.ShiftAttendanceUpdateManyWithoutTenantNestedInput
+  shiftEodReports?: Prisma.ShiftEodReportUpdateManyWithoutTenantNestedInput
   wards?: Prisma.WardUpdateManyWithoutTenantNestedInput
   rooms?: Prisma.RoomUpdateManyWithoutTenantNestedInput
   beds?: Prisma.BedUpdateManyWithoutTenantNestedInput
@@ -6392,7 +6644,10 @@ export type TenantUncheckedUpdateWithoutStockMovementsInput = {
   staffAssignments?: Prisma.StaffAssignmentUncheckedUpdateManyWithoutTenantNestedInput
   calendars?: Prisma.CalendarUncheckedUpdateManyWithoutTenantNestedInput
   calendarEvents?: Prisma.CalendarEventUncheckedUpdateManyWithoutTenantNestedInput
+  shiftTemplates?: Prisma.ShiftTemplateUncheckedUpdateManyWithoutTenantNestedInput
   shifts?: Prisma.ShiftUncheckedUpdateManyWithoutTenantNestedInput
+  shiftAttendances?: Prisma.ShiftAttendanceUncheckedUpdateManyWithoutTenantNestedInput
+  shiftEodReports?: Prisma.ShiftEodReportUncheckedUpdateManyWithoutTenantNestedInput
   wards?: Prisma.WardUncheckedUpdateManyWithoutTenantNestedInput
   rooms?: Prisma.RoomUncheckedUpdateManyWithoutTenantNestedInput
   beds?: Prisma.BedUncheckedUpdateManyWithoutTenantNestedInput
@@ -6462,7 +6717,10 @@ export type TenantCreateWithoutLabOrdersInput = {
   staffAssignments?: Prisma.StaffAssignmentCreateNestedManyWithoutTenantInput
   calendars?: Prisma.CalendarCreateNestedManyWithoutTenantInput
   calendarEvents?: Prisma.CalendarEventCreateNestedManyWithoutTenantInput
+  shiftTemplates?: Prisma.ShiftTemplateCreateNestedManyWithoutTenantInput
   shifts?: Prisma.ShiftCreateNestedManyWithoutTenantInput
+  shiftAttendances?: Prisma.ShiftAttendanceCreateNestedManyWithoutTenantInput
+  shiftEodReports?: Prisma.ShiftEodReportCreateNestedManyWithoutTenantInput
   wards?: Prisma.WardCreateNestedManyWithoutTenantInput
   rooms?: Prisma.RoomCreateNestedManyWithoutTenantInput
   beds?: Prisma.BedCreateNestedManyWithoutTenantInput
@@ -6532,7 +6790,10 @@ export type TenantUncheckedCreateWithoutLabOrdersInput = {
   staffAssignments?: Prisma.StaffAssignmentUncheckedCreateNestedManyWithoutTenantInput
   calendars?: Prisma.CalendarUncheckedCreateNestedManyWithoutTenantInput
   calendarEvents?: Prisma.CalendarEventUncheckedCreateNestedManyWithoutTenantInput
+  shiftTemplates?: Prisma.ShiftTemplateUncheckedCreateNestedManyWithoutTenantInput
   shifts?: Prisma.ShiftUncheckedCreateNestedManyWithoutTenantInput
+  shiftAttendances?: Prisma.ShiftAttendanceUncheckedCreateNestedManyWithoutTenantInput
+  shiftEodReports?: Prisma.ShiftEodReportUncheckedCreateNestedManyWithoutTenantInput
   wards?: Prisma.WardUncheckedCreateNestedManyWithoutTenantInput
   rooms?: Prisma.RoomUncheckedCreateNestedManyWithoutTenantInput
   beds?: Prisma.BedUncheckedCreateNestedManyWithoutTenantInput
@@ -6618,7 +6879,10 @@ export type TenantUpdateWithoutLabOrdersInput = {
   staffAssignments?: Prisma.StaffAssignmentUpdateManyWithoutTenantNestedInput
   calendars?: Prisma.CalendarUpdateManyWithoutTenantNestedInput
   calendarEvents?: Prisma.CalendarEventUpdateManyWithoutTenantNestedInput
+  shiftTemplates?: Prisma.ShiftTemplateUpdateManyWithoutTenantNestedInput
   shifts?: Prisma.ShiftUpdateManyWithoutTenantNestedInput
+  shiftAttendances?: Prisma.ShiftAttendanceUpdateManyWithoutTenantNestedInput
+  shiftEodReports?: Prisma.ShiftEodReportUpdateManyWithoutTenantNestedInput
   wards?: Prisma.WardUpdateManyWithoutTenantNestedInput
   rooms?: Prisma.RoomUpdateManyWithoutTenantNestedInput
   beds?: Prisma.BedUpdateManyWithoutTenantNestedInput
@@ -6688,7 +6952,10 @@ export type TenantUncheckedUpdateWithoutLabOrdersInput = {
   staffAssignments?: Prisma.StaffAssignmentUncheckedUpdateManyWithoutTenantNestedInput
   calendars?: Prisma.CalendarUncheckedUpdateManyWithoutTenantNestedInput
   calendarEvents?: Prisma.CalendarEventUncheckedUpdateManyWithoutTenantNestedInput
+  shiftTemplates?: Prisma.ShiftTemplateUncheckedUpdateManyWithoutTenantNestedInput
   shifts?: Prisma.ShiftUncheckedUpdateManyWithoutTenantNestedInput
+  shiftAttendances?: Prisma.ShiftAttendanceUncheckedUpdateManyWithoutTenantNestedInput
+  shiftEodReports?: Prisma.ShiftEodReportUncheckedUpdateManyWithoutTenantNestedInput
   wards?: Prisma.WardUncheckedUpdateManyWithoutTenantNestedInput
   rooms?: Prisma.RoomUncheckedUpdateManyWithoutTenantNestedInput
   beds?: Prisma.BedUncheckedUpdateManyWithoutTenantNestedInput
@@ -6758,7 +7025,10 @@ export type TenantCreateWithoutLabOrderItemsInput = {
   staffAssignments?: Prisma.StaffAssignmentCreateNestedManyWithoutTenantInput
   calendars?: Prisma.CalendarCreateNestedManyWithoutTenantInput
   calendarEvents?: Prisma.CalendarEventCreateNestedManyWithoutTenantInput
+  shiftTemplates?: Prisma.ShiftTemplateCreateNestedManyWithoutTenantInput
   shifts?: Prisma.ShiftCreateNestedManyWithoutTenantInput
+  shiftAttendances?: Prisma.ShiftAttendanceCreateNestedManyWithoutTenantInput
+  shiftEodReports?: Prisma.ShiftEodReportCreateNestedManyWithoutTenantInput
   wards?: Prisma.WardCreateNestedManyWithoutTenantInput
   rooms?: Prisma.RoomCreateNestedManyWithoutTenantInput
   beds?: Prisma.BedCreateNestedManyWithoutTenantInput
@@ -6828,7 +7098,10 @@ export type TenantUncheckedCreateWithoutLabOrderItemsInput = {
   staffAssignments?: Prisma.StaffAssignmentUncheckedCreateNestedManyWithoutTenantInput
   calendars?: Prisma.CalendarUncheckedCreateNestedManyWithoutTenantInput
   calendarEvents?: Prisma.CalendarEventUncheckedCreateNestedManyWithoutTenantInput
+  shiftTemplates?: Prisma.ShiftTemplateUncheckedCreateNestedManyWithoutTenantInput
   shifts?: Prisma.ShiftUncheckedCreateNestedManyWithoutTenantInput
+  shiftAttendances?: Prisma.ShiftAttendanceUncheckedCreateNestedManyWithoutTenantInput
+  shiftEodReports?: Prisma.ShiftEodReportUncheckedCreateNestedManyWithoutTenantInput
   wards?: Prisma.WardUncheckedCreateNestedManyWithoutTenantInput
   rooms?: Prisma.RoomUncheckedCreateNestedManyWithoutTenantInput
   beds?: Prisma.BedUncheckedCreateNestedManyWithoutTenantInput
@@ -6914,7 +7187,10 @@ export type TenantUpdateWithoutLabOrderItemsInput = {
   staffAssignments?: Prisma.StaffAssignmentUpdateManyWithoutTenantNestedInput
   calendars?: Prisma.CalendarUpdateManyWithoutTenantNestedInput
   calendarEvents?: Prisma.CalendarEventUpdateManyWithoutTenantNestedInput
+  shiftTemplates?: Prisma.ShiftTemplateUpdateManyWithoutTenantNestedInput
   shifts?: Prisma.ShiftUpdateManyWithoutTenantNestedInput
+  shiftAttendances?: Prisma.ShiftAttendanceUpdateManyWithoutTenantNestedInput
+  shiftEodReports?: Prisma.ShiftEodReportUpdateManyWithoutTenantNestedInput
   wards?: Prisma.WardUpdateManyWithoutTenantNestedInput
   rooms?: Prisma.RoomUpdateManyWithoutTenantNestedInput
   beds?: Prisma.BedUpdateManyWithoutTenantNestedInput
@@ -6984,7 +7260,10 @@ export type TenantUncheckedUpdateWithoutLabOrderItemsInput = {
   staffAssignments?: Prisma.StaffAssignmentUncheckedUpdateManyWithoutTenantNestedInput
   calendars?: Prisma.CalendarUncheckedUpdateManyWithoutTenantNestedInput
   calendarEvents?: Prisma.CalendarEventUncheckedUpdateManyWithoutTenantNestedInput
+  shiftTemplates?: Prisma.ShiftTemplateUncheckedUpdateManyWithoutTenantNestedInput
   shifts?: Prisma.ShiftUncheckedUpdateManyWithoutTenantNestedInput
+  shiftAttendances?: Prisma.ShiftAttendanceUncheckedUpdateManyWithoutTenantNestedInput
+  shiftEodReports?: Prisma.ShiftEodReportUncheckedUpdateManyWithoutTenantNestedInput
   wards?: Prisma.WardUncheckedUpdateManyWithoutTenantNestedInput
   rooms?: Prisma.RoomUncheckedUpdateManyWithoutTenantNestedInput
   beds?: Prisma.BedUncheckedUpdateManyWithoutTenantNestedInput
@@ -7054,7 +7333,10 @@ export type TenantCreateWithoutLabTestCatalogsInput = {
   staffAssignments?: Prisma.StaffAssignmentCreateNestedManyWithoutTenantInput
   calendars?: Prisma.CalendarCreateNestedManyWithoutTenantInput
   calendarEvents?: Prisma.CalendarEventCreateNestedManyWithoutTenantInput
+  shiftTemplates?: Prisma.ShiftTemplateCreateNestedManyWithoutTenantInput
   shifts?: Prisma.ShiftCreateNestedManyWithoutTenantInput
+  shiftAttendances?: Prisma.ShiftAttendanceCreateNestedManyWithoutTenantInput
+  shiftEodReports?: Prisma.ShiftEodReportCreateNestedManyWithoutTenantInput
   wards?: Prisma.WardCreateNestedManyWithoutTenantInput
   rooms?: Prisma.RoomCreateNestedManyWithoutTenantInput
   beds?: Prisma.BedCreateNestedManyWithoutTenantInput
@@ -7124,7 +7406,10 @@ export type TenantUncheckedCreateWithoutLabTestCatalogsInput = {
   staffAssignments?: Prisma.StaffAssignmentUncheckedCreateNestedManyWithoutTenantInput
   calendars?: Prisma.CalendarUncheckedCreateNestedManyWithoutTenantInput
   calendarEvents?: Prisma.CalendarEventUncheckedCreateNestedManyWithoutTenantInput
+  shiftTemplates?: Prisma.ShiftTemplateUncheckedCreateNestedManyWithoutTenantInput
   shifts?: Prisma.ShiftUncheckedCreateNestedManyWithoutTenantInput
+  shiftAttendances?: Prisma.ShiftAttendanceUncheckedCreateNestedManyWithoutTenantInput
+  shiftEodReports?: Prisma.ShiftEodReportUncheckedCreateNestedManyWithoutTenantInput
   wards?: Prisma.WardUncheckedCreateNestedManyWithoutTenantInput
   rooms?: Prisma.RoomUncheckedCreateNestedManyWithoutTenantInput
   beds?: Prisma.BedUncheckedCreateNestedManyWithoutTenantInput
@@ -7210,7 +7495,10 @@ export type TenantUpdateWithoutLabTestCatalogsInput = {
   staffAssignments?: Prisma.StaffAssignmentUpdateManyWithoutTenantNestedInput
   calendars?: Prisma.CalendarUpdateManyWithoutTenantNestedInput
   calendarEvents?: Prisma.CalendarEventUpdateManyWithoutTenantNestedInput
+  shiftTemplates?: Prisma.ShiftTemplateUpdateManyWithoutTenantNestedInput
   shifts?: Prisma.ShiftUpdateManyWithoutTenantNestedInput
+  shiftAttendances?: Prisma.ShiftAttendanceUpdateManyWithoutTenantNestedInput
+  shiftEodReports?: Prisma.ShiftEodReportUpdateManyWithoutTenantNestedInput
   wards?: Prisma.WardUpdateManyWithoutTenantNestedInput
   rooms?: Prisma.RoomUpdateManyWithoutTenantNestedInput
   beds?: Prisma.BedUpdateManyWithoutTenantNestedInput
@@ -7280,7 +7568,10 @@ export type TenantUncheckedUpdateWithoutLabTestCatalogsInput = {
   staffAssignments?: Prisma.StaffAssignmentUncheckedUpdateManyWithoutTenantNestedInput
   calendars?: Prisma.CalendarUncheckedUpdateManyWithoutTenantNestedInput
   calendarEvents?: Prisma.CalendarEventUncheckedUpdateManyWithoutTenantNestedInput
+  shiftTemplates?: Prisma.ShiftTemplateUncheckedUpdateManyWithoutTenantNestedInput
   shifts?: Prisma.ShiftUncheckedUpdateManyWithoutTenantNestedInput
+  shiftAttendances?: Prisma.ShiftAttendanceUncheckedUpdateManyWithoutTenantNestedInput
+  shiftEodReports?: Prisma.ShiftEodReportUncheckedUpdateManyWithoutTenantNestedInput
   wards?: Prisma.WardUncheckedUpdateManyWithoutTenantNestedInput
   rooms?: Prisma.RoomUncheckedUpdateManyWithoutTenantNestedInput
   beds?: Prisma.BedUncheckedUpdateManyWithoutTenantNestedInput
@@ -7350,7 +7641,10 @@ export type TenantCreateWithoutBedOccupanciesInput = {
   staffAssignments?: Prisma.StaffAssignmentCreateNestedManyWithoutTenantInput
   calendars?: Prisma.CalendarCreateNestedManyWithoutTenantInput
   calendarEvents?: Prisma.CalendarEventCreateNestedManyWithoutTenantInput
+  shiftTemplates?: Prisma.ShiftTemplateCreateNestedManyWithoutTenantInput
   shifts?: Prisma.ShiftCreateNestedManyWithoutTenantInput
+  shiftAttendances?: Prisma.ShiftAttendanceCreateNestedManyWithoutTenantInput
+  shiftEodReports?: Prisma.ShiftEodReportCreateNestedManyWithoutTenantInput
   wards?: Prisma.WardCreateNestedManyWithoutTenantInput
   rooms?: Prisma.RoomCreateNestedManyWithoutTenantInput
   beds?: Prisma.BedCreateNestedManyWithoutTenantInput
@@ -7420,7 +7714,10 @@ export type TenantUncheckedCreateWithoutBedOccupanciesInput = {
   staffAssignments?: Prisma.StaffAssignmentUncheckedCreateNestedManyWithoutTenantInput
   calendars?: Prisma.CalendarUncheckedCreateNestedManyWithoutTenantInput
   calendarEvents?: Prisma.CalendarEventUncheckedCreateNestedManyWithoutTenantInput
+  shiftTemplates?: Prisma.ShiftTemplateUncheckedCreateNestedManyWithoutTenantInput
   shifts?: Prisma.ShiftUncheckedCreateNestedManyWithoutTenantInput
+  shiftAttendances?: Prisma.ShiftAttendanceUncheckedCreateNestedManyWithoutTenantInput
+  shiftEodReports?: Prisma.ShiftEodReportUncheckedCreateNestedManyWithoutTenantInput
   wards?: Prisma.WardUncheckedCreateNestedManyWithoutTenantInput
   rooms?: Prisma.RoomUncheckedCreateNestedManyWithoutTenantInput
   beds?: Prisma.BedUncheckedCreateNestedManyWithoutTenantInput
@@ -7506,7 +7803,10 @@ export type TenantUpdateWithoutBedOccupanciesInput = {
   staffAssignments?: Prisma.StaffAssignmentUpdateManyWithoutTenantNestedInput
   calendars?: Prisma.CalendarUpdateManyWithoutTenantNestedInput
   calendarEvents?: Prisma.CalendarEventUpdateManyWithoutTenantNestedInput
+  shiftTemplates?: Prisma.ShiftTemplateUpdateManyWithoutTenantNestedInput
   shifts?: Prisma.ShiftUpdateManyWithoutTenantNestedInput
+  shiftAttendances?: Prisma.ShiftAttendanceUpdateManyWithoutTenantNestedInput
+  shiftEodReports?: Prisma.ShiftEodReportUpdateManyWithoutTenantNestedInput
   wards?: Prisma.WardUpdateManyWithoutTenantNestedInput
   rooms?: Prisma.RoomUpdateManyWithoutTenantNestedInput
   beds?: Prisma.BedUpdateManyWithoutTenantNestedInput
@@ -7576,7 +7876,10 @@ export type TenantUncheckedUpdateWithoutBedOccupanciesInput = {
   staffAssignments?: Prisma.StaffAssignmentUncheckedUpdateManyWithoutTenantNestedInput
   calendars?: Prisma.CalendarUncheckedUpdateManyWithoutTenantNestedInput
   calendarEvents?: Prisma.CalendarEventUncheckedUpdateManyWithoutTenantNestedInput
+  shiftTemplates?: Prisma.ShiftTemplateUncheckedUpdateManyWithoutTenantNestedInput
   shifts?: Prisma.ShiftUncheckedUpdateManyWithoutTenantNestedInput
+  shiftAttendances?: Prisma.ShiftAttendanceUncheckedUpdateManyWithoutTenantNestedInput
+  shiftEodReports?: Prisma.ShiftEodReportUncheckedUpdateManyWithoutTenantNestedInput
   wards?: Prisma.WardUncheckedUpdateManyWithoutTenantNestedInput
   rooms?: Prisma.RoomUncheckedUpdateManyWithoutTenantNestedInput
   beds?: Prisma.BedUncheckedUpdateManyWithoutTenantNestedInput
@@ -7645,7 +7948,10 @@ export type TenantCreateWithoutDepartmentsInput = {
   staffAssignments?: Prisma.StaffAssignmentCreateNestedManyWithoutTenantInput
   calendars?: Prisma.CalendarCreateNestedManyWithoutTenantInput
   calendarEvents?: Prisma.CalendarEventCreateNestedManyWithoutTenantInput
+  shiftTemplates?: Prisma.ShiftTemplateCreateNestedManyWithoutTenantInput
   shifts?: Prisma.ShiftCreateNestedManyWithoutTenantInput
+  shiftAttendances?: Prisma.ShiftAttendanceCreateNestedManyWithoutTenantInput
+  shiftEodReports?: Prisma.ShiftEodReportCreateNestedManyWithoutTenantInput
   wards?: Prisma.WardCreateNestedManyWithoutTenantInput
   rooms?: Prisma.RoomCreateNestedManyWithoutTenantInput
   beds?: Prisma.BedCreateNestedManyWithoutTenantInput
@@ -7715,7 +8021,10 @@ export type TenantUncheckedCreateWithoutDepartmentsInput = {
   staffAssignments?: Prisma.StaffAssignmentUncheckedCreateNestedManyWithoutTenantInput
   calendars?: Prisma.CalendarUncheckedCreateNestedManyWithoutTenantInput
   calendarEvents?: Prisma.CalendarEventUncheckedCreateNestedManyWithoutTenantInput
+  shiftTemplates?: Prisma.ShiftTemplateUncheckedCreateNestedManyWithoutTenantInput
   shifts?: Prisma.ShiftUncheckedCreateNestedManyWithoutTenantInput
+  shiftAttendances?: Prisma.ShiftAttendanceUncheckedCreateNestedManyWithoutTenantInput
+  shiftEodReports?: Prisma.ShiftEodReportUncheckedCreateNestedManyWithoutTenantInput
   wards?: Prisma.WardUncheckedCreateNestedManyWithoutTenantInput
   rooms?: Prisma.RoomUncheckedCreateNestedManyWithoutTenantInput
   beds?: Prisma.BedUncheckedCreateNestedManyWithoutTenantInput
@@ -7801,7 +8110,10 @@ export type TenantUpdateWithoutDepartmentsInput = {
   staffAssignments?: Prisma.StaffAssignmentUpdateManyWithoutTenantNestedInput
   calendars?: Prisma.CalendarUpdateManyWithoutTenantNestedInput
   calendarEvents?: Prisma.CalendarEventUpdateManyWithoutTenantNestedInput
+  shiftTemplates?: Prisma.ShiftTemplateUpdateManyWithoutTenantNestedInput
   shifts?: Prisma.ShiftUpdateManyWithoutTenantNestedInput
+  shiftAttendances?: Prisma.ShiftAttendanceUpdateManyWithoutTenantNestedInput
+  shiftEodReports?: Prisma.ShiftEodReportUpdateManyWithoutTenantNestedInput
   wards?: Prisma.WardUpdateManyWithoutTenantNestedInput
   rooms?: Prisma.RoomUpdateManyWithoutTenantNestedInput
   beds?: Prisma.BedUpdateManyWithoutTenantNestedInput
@@ -7871,7 +8183,10 @@ export type TenantUncheckedUpdateWithoutDepartmentsInput = {
   staffAssignments?: Prisma.StaffAssignmentUncheckedUpdateManyWithoutTenantNestedInput
   calendars?: Prisma.CalendarUncheckedUpdateManyWithoutTenantNestedInput
   calendarEvents?: Prisma.CalendarEventUncheckedUpdateManyWithoutTenantNestedInput
+  shiftTemplates?: Prisma.ShiftTemplateUncheckedUpdateManyWithoutTenantNestedInput
   shifts?: Prisma.ShiftUncheckedUpdateManyWithoutTenantNestedInput
+  shiftAttendances?: Prisma.ShiftAttendanceUncheckedUpdateManyWithoutTenantNestedInput
+  shiftEodReports?: Prisma.ShiftEodReportUncheckedUpdateManyWithoutTenantNestedInput
   wards?: Prisma.WardUncheckedUpdateManyWithoutTenantNestedInput
   rooms?: Prisma.RoomUncheckedUpdateManyWithoutTenantNestedInput
   beds?: Prisma.BedUncheckedUpdateManyWithoutTenantNestedInput
@@ -7941,7 +8256,10 @@ export type TenantCreateWithoutLocationsInput = {
   staffAssignments?: Prisma.StaffAssignmentCreateNestedManyWithoutTenantInput
   calendars?: Prisma.CalendarCreateNestedManyWithoutTenantInput
   calendarEvents?: Prisma.CalendarEventCreateNestedManyWithoutTenantInput
+  shiftTemplates?: Prisma.ShiftTemplateCreateNestedManyWithoutTenantInput
   shifts?: Prisma.ShiftCreateNestedManyWithoutTenantInput
+  shiftAttendances?: Prisma.ShiftAttendanceCreateNestedManyWithoutTenantInput
+  shiftEodReports?: Prisma.ShiftEodReportCreateNestedManyWithoutTenantInput
   wards?: Prisma.WardCreateNestedManyWithoutTenantInput
   rooms?: Prisma.RoomCreateNestedManyWithoutTenantInput
   beds?: Prisma.BedCreateNestedManyWithoutTenantInput
@@ -8011,7 +8329,10 @@ export type TenantUncheckedCreateWithoutLocationsInput = {
   staffAssignments?: Prisma.StaffAssignmentUncheckedCreateNestedManyWithoutTenantInput
   calendars?: Prisma.CalendarUncheckedCreateNestedManyWithoutTenantInput
   calendarEvents?: Prisma.CalendarEventUncheckedCreateNestedManyWithoutTenantInput
+  shiftTemplates?: Prisma.ShiftTemplateUncheckedCreateNestedManyWithoutTenantInput
   shifts?: Prisma.ShiftUncheckedCreateNestedManyWithoutTenantInput
+  shiftAttendances?: Prisma.ShiftAttendanceUncheckedCreateNestedManyWithoutTenantInput
+  shiftEodReports?: Prisma.ShiftEodReportUncheckedCreateNestedManyWithoutTenantInput
   wards?: Prisma.WardUncheckedCreateNestedManyWithoutTenantInput
   rooms?: Prisma.RoomUncheckedCreateNestedManyWithoutTenantInput
   beds?: Prisma.BedUncheckedCreateNestedManyWithoutTenantInput
@@ -8097,7 +8418,10 @@ export type TenantUpdateWithoutLocationsInput = {
   staffAssignments?: Prisma.StaffAssignmentUpdateManyWithoutTenantNestedInput
   calendars?: Prisma.CalendarUpdateManyWithoutTenantNestedInput
   calendarEvents?: Prisma.CalendarEventUpdateManyWithoutTenantNestedInput
+  shiftTemplates?: Prisma.ShiftTemplateUpdateManyWithoutTenantNestedInput
   shifts?: Prisma.ShiftUpdateManyWithoutTenantNestedInput
+  shiftAttendances?: Prisma.ShiftAttendanceUpdateManyWithoutTenantNestedInput
+  shiftEodReports?: Prisma.ShiftEodReportUpdateManyWithoutTenantNestedInput
   wards?: Prisma.WardUpdateManyWithoutTenantNestedInput
   rooms?: Prisma.RoomUpdateManyWithoutTenantNestedInput
   beds?: Prisma.BedUpdateManyWithoutTenantNestedInput
@@ -8167,7 +8491,10 @@ export type TenantUncheckedUpdateWithoutLocationsInput = {
   staffAssignments?: Prisma.StaffAssignmentUncheckedUpdateManyWithoutTenantNestedInput
   calendars?: Prisma.CalendarUncheckedUpdateManyWithoutTenantNestedInput
   calendarEvents?: Prisma.CalendarEventUncheckedUpdateManyWithoutTenantNestedInput
+  shiftTemplates?: Prisma.ShiftTemplateUncheckedUpdateManyWithoutTenantNestedInput
   shifts?: Prisma.ShiftUncheckedUpdateManyWithoutTenantNestedInput
+  shiftAttendances?: Prisma.ShiftAttendanceUncheckedUpdateManyWithoutTenantNestedInput
+  shiftEodReports?: Prisma.ShiftEodReportUncheckedUpdateManyWithoutTenantNestedInput
   wards?: Prisma.WardUncheckedUpdateManyWithoutTenantNestedInput
   rooms?: Prisma.RoomUncheckedUpdateManyWithoutTenantNestedInput
   beds?: Prisma.BedUncheckedUpdateManyWithoutTenantNestedInput
@@ -8238,7 +8565,10 @@ export type TenantCreateWithoutRoomsInput = {
   staffAssignments?: Prisma.StaffAssignmentCreateNestedManyWithoutTenantInput
   calendars?: Prisma.CalendarCreateNestedManyWithoutTenantInput
   calendarEvents?: Prisma.CalendarEventCreateNestedManyWithoutTenantInput
+  shiftTemplates?: Prisma.ShiftTemplateCreateNestedManyWithoutTenantInput
   shifts?: Prisma.ShiftCreateNestedManyWithoutTenantInput
+  shiftAttendances?: Prisma.ShiftAttendanceCreateNestedManyWithoutTenantInput
+  shiftEodReports?: Prisma.ShiftEodReportCreateNestedManyWithoutTenantInput
   wards?: Prisma.WardCreateNestedManyWithoutTenantInput
   beds?: Prisma.BedCreateNestedManyWithoutTenantInput
   bedOccupancies?: Prisma.BedOccupancyCreateNestedManyWithoutTenantInput
@@ -8308,7 +8638,10 @@ export type TenantUncheckedCreateWithoutRoomsInput = {
   staffAssignments?: Prisma.StaffAssignmentUncheckedCreateNestedManyWithoutTenantInput
   calendars?: Prisma.CalendarUncheckedCreateNestedManyWithoutTenantInput
   calendarEvents?: Prisma.CalendarEventUncheckedCreateNestedManyWithoutTenantInput
+  shiftTemplates?: Prisma.ShiftTemplateUncheckedCreateNestedManyWithoutTenantInput
   shifts?: Prisma.ShiftUncheckedCreateNestedManyWithoutTenantInput
+  shiftAttendances?: Prisma.ShiftAttendanceUncheckedCreateNestedManyWithoutTenantInput
+  shiftEodReports?: Prisma.ShiftEodReportUncheckedCreateNestedManyWithoutTenantInput
   wards?: Prisma.WardUncheckedCreateNestedManyWithoutTenantInput
   beds?: Prisma.BedUncheckedCreateNestedManyWithoutTenantInput
   bedOccupancies?: Prisma.BedOccupancyUncheckedCreateNestedManyWithoutTenantInput
@@ -8394,7 +8727,10 @@ export type TenantUpdateWithoutRoomsInput = {
   staffAssignments?: Prisma.StaffAssignmentUpdateManyWithoutTenantNestedInput
   calendars?: Prisma.CalendarUpdateManyWithoutTenantNestedInput
   calendarEvents?: Prisma.CalendarEventUpdateManyWithoutTenantNestedInput
+  shiftTemplates?: Prisma.ShiftTemplateUpdateManyWithoutTenantNestedInput
   shifts?: Prisma.ShiftUpdateManyWithoutTenantNestedInput
+  shiftAttendances?: Prisma.ShiftAttendanceUpdateManyWithoutTenantNestedInput
+  shiftEodReports?: Prisma.ShiftEodReportUpdateManyWithoutTenantNestedInput
   wards?: Prisma.WardUpdateManyWithoutTenantNestedInput
   beds?: Prisma.BedUpdateManyWithoutTenantNestedInput
   bedOccupancies?: Prisma.BedOccupancyUpdateManyWithoutTenantNestedInput
@@ -8464,7 +8800,10 @@ export type TenantUncheckedUpdateWithoutRoomsInput = {
   staffAssignments?: Prisma.StaffAssignmentUncheckedUpdateManyWithoutTenantNestedInput
   calendars?: Prisma.CalendarUncheckedUpdateManyWithoutTenantNestedInput
   calendarEvents?: Prisma.CalendarEventUncheckedUpdateManyWithoutTenantNestedInput
+  shiftTemplates?: Prisma.ShiftTemplateUncheckedUpdateManyWithoutTenantNestedInput
   shifts?: Prisma.ShiftUncheckedUpdateManyWithoutTenantNestedInput
+  shiftAttendances?: Prisma.ShiftAttendanceUncheckedUpdateManyWithoutTenantNestedInput
+  shiftEodReports?: Prisma.ShiftEodReportUncheckedUpdateManyWithoutTenantNestedInput
   wards?: Prisma.WardUncheckedUpdateManyWithoutTenantNestedInput
   beds?: Prisma.BedUncheckedUpdateManyWithoutTenantNestedInput
   bedOccupancies?: Prisma.BedOccupancyUncheckedUpdateManyWithoutTenantNestedInput
@@ -8534,7 +8873,10 @@ export type TenantCreateWithoutBedsInput = {
   staffAssignments?: Prisma.StaffAssignmentCreateNestedManyWithoutTenantInput
   calendars?: Prisma.CalendarCreateNestedManyWithoutTenantInput
   calendarEvents?: Prisma.CalendarEventCreateNestedManyWithoutTenantInput
+  shiftTemplates?: Prisma.ShiftTemplateCreateNestedManyWithoutTenantInput
   shifts?: Prisma.ShiftCreateNestedManyWithoutTenantInput
+  shiftAttendances?: Prisma.ShiftAttendanceCreateNestedManyWithoutTenantInput
+  shiftEodReports?: Prisma.ShiftEodReportCreateNestedManyWithoutTenantInput
   wards?: Prisma.WardCreateNestedManyWithoutTenantInput
   rooms?: Prisma.RoomCreateNestedManyWithoutTenantInput
   bedOccupancies?: Prisma.BedOccupancyCreateNestedManyWithoutTenantInput
@@ -8604,7 +8946,10 @@ export type TenantUncheckedCreateWithoutBedsInput = {
   staffAssignments?: Prisma.StaffAssignmentUncheckedCreateNestedManyWithoutTenantInput
   calendars?: Prisma.CalendarUncheckedCreateNestedManyWithoutTenantInput
   calendarEvents?: Prisma.CalendarEventUncheckedCreateNestedManyWithoutTenantInput
+  shiftTemplates?: Prisma.ShiftTemplateUncheckedCreateNestedManyWithoutTenantInput
   shifts?: Prisma.ShiftUncheckedCreateNestedManyWithoutTenantInput
+  shiftAttendances?: Prisma.ShiftAttendanceUncheckedCreateNestedManyWithoutTenantInput
+  shiftEodReports?: Prisma.ShiftEodReportUncheckedCreateNestedManyWithoutTenantInput
   wards?: Prisma.WardUncheckedCreateNestedManyWithoutTenantInput
   rooms?: Prisma.RoomUncheckedCreateNestedManyWithoutTenantInput
   bedOccupancies?: Prisma.BedOccupancyUncheckedCreateNestedManyWithoutTenantInput
@@ -8690,7 +9035,10 @@ export type TenantUpdateWithoutBedsInput = {
   staffAssignments?: Prisma.StaffAssignmentUpdateManyWithoutTenantNestedInput
   calendars?: Prisma.CalendarUpdateManyWithoutTenantNestedInput
   calendarEvents?: Prisma.CalendarEventUpdateManyWithoutTenantNestedInput
+  shiftTemplates?: Prisma.ShiftTemplateUpdateManyWithoutTenantNestedInput
   shifts?: Prisma.ShiftUpdateManyWithoutTenantNestedInput
+  shiftAttendances?: Prisma.ShiftAttendanceUpdateManyWithoutTenantNestedInput
+  shiftEodReports?: Prisma.ShiftEodReportUpdateManyWithoutTenantNestedInput
   wards?: Prisma.WardUpdateManyWithoutTenantNestedInput
   rooms?: Prisma.RoomUpdateManyWithoutTenantNestedInput
   bedOccupancies?: Prisma.BedOccupancyUpdateManyWithoutTenantNestedInput
@@ -8760,7 +9108,10 @@ export type TenantUncheckedUpdateWithoutBedsInput = {
   staffAssignments?: Prisma.StaffAssignmentUncheckedUpdateManyWithoutTenantNestedInput
   calendars?: Prisma.CalendarUncheckedUpdateManyWithoutTenantNestedInput
   calendarEvents?: Prisma.CalendarEventUncheckedUpdateManyWithoutTenantNestedInput
+  shiftTemplates?: Prisma.ShiftTemplateUncheckedUpdateManyWithoutTenantNestedInput
   shifts?: Prisma.ShiftUncheckedUpdateManyWithoutTenantNestedInput
+  shiftAttendances?: Prisma.ShiftAttendanceUncheckedUpdateManyWithoutTenantNestedInput
+  shiftEodReports?: Prisma.ShiftEodReportUncheckedUpdateManyWithoutTenantNestedInput
   wards?: Prisma.WardUncheckedUpdateManyWithoutTenantNestedInput
   rooms?: Prisma.RoomUncheckedUpdateManyWithoutTenantNestedInput
   bedOccupancies?: Prisma.BedOccupancyUncheckedUpdateManyWithoutTenantNestedInput
@@ -8829,7 +9180,10 @@ export type TenantCreateWithoutCalendarsInput = {
   staffProfiles?: Prisma.StaffProfileCreateNestedManyWithoutTenantInput
   staffAssignments?: Prisma.StaffAssignmentCreateNestedManyWithoutTenantInput
   calendarEvents?: Prisma.CalendarEventCreateNestedManyWithoutTenantInput
+  shiftTemplates?: Prisma.ShiftTemplateCreateNestedManyWithoutTenantInput
   shifts?: Prisma.ShiftCreateNestedManyWithoutTenantInput
+  shiftAttendances?: Prisma.ShiftAttendanceCreateNestedManyWithoutTenantInput
+  shiftEodReports?: Prisma.ShiftEodReportCreateNestedManyWithoutTenantInput
   wards?: Prisma.WardCreateNestedManyWithoutTenantInput
   rooms?: Prisma.RoomCreateNestedManyWithoutTenantInput
   beds?: Prisma.BedCreateNestedManyWithoutTenantInput
@@ -8899,7 +9253,10 @@ export type TenantUncheckedCreateWithoutCalendarsInput = {
   staffProfiles?: Prisma.StaffProfileUncheckedCreateNestedManyWithoutTenantInput
   staffAssignments?: Prisma.StaffAssignmentUncheckedCreateNestedManyWithoutTenantInput
   calendarEvents?: Prisma.CalendarEventUncheckedCreateNestedManyWithoutTenantInput
+  shiftTemplates?: Prisma.ShiftTemplateUncheckedCreateNestedManyWithoutTenantInput
   shifts?: Prisma.ShiftUncheckedCreateNestedManyWithoutTenantInput
+  shiftAttendances?: Prisma.ShiftAttendanceUncheckedCreateNestedManyWithoutTenantInput
+  shiftEodReports?: Prisma.ShiftEodReportUncheckedCreateNestedManyWithoutTenantInput
   wards?: Prisma.WardUncheckedCreateNestedManyWithoutTenantInput
   rooms?: Prisma.RoomUncheckedCreateNestedManyWithoutTenantInput
   beds?: Prisma.BedUncheckedCreateNestedManyWithoutTenantInput
@@ -8985,7 +9342,10 @@ export type TenantUpdateWithoutCalendarsInput = {
   staffProfiles?: Prisma.StaffProfileUpdateManyWithoutTenantNestedInput
   staffAssignments?: Prisma.StaffAssignmentUpdateManyWithoutTenantNestedInput
   calendarEvents?: Prisma.CalendarEventUpdateManyWithoutTenantNestedInput
+  shiftTemplates?: Prisma.ShiftTemplateUpdateManyWithoutTenantNestedInput
   shifts?: Prisma.ShiftUpdateManyWithoutTenantNestedInput
+  shiftAttendances?: Prisma.ShiftAttendanceUpdateManyWithoutTenantNestedInput
+  shiftEodReports?: Prisma.ShiftEodReportUpdateManyWithoutTenantNestedInput
   wards?: Prisma.WardUpdateManyWithoutTenantNestedInput
   rooms?: Prisma.RoomUpdateManyWithoutTenantNestedInput
   beds?: Prisma.BedUpdateManyWithoutTenantNestedInput
@@ -9055,7 +9415,10 @@ export type TenantUncheckedUpdateWithoutCalendarsInput = {
   staffProfiles?: Prisma.StaffProfileUncheckedUpdateManyWithoutTenantNestedInput
   staffAssignments?: Prisma.StaffAssignmentUncheckedUpdateManyWithoutTenantNestedInput
   calendarEvents?: Prisma.CalendarEventUncheckedUpdateManyWithoutTenantNestedInput
+  shiftTemplates?: Prisma.ShiftTemplateUncheckedUpdateManyWithoutTenantNestedInput
   shifts?: Prisma.ShiftUncheckedUpdateManyWithoutTenantNestedInput
+  shiftAttendances?: Prisma.ShiftAttendanceUncheckedUpdateManyWithoutTenantNestedInput
+  shiftEodReports?: Prisma.ShiftEodReportUncheckedUpdateManyWithoutTenantNestedInput
   wards?: Prisma.WardUncheckedUpdateManyWithoutTenantNestedInput
   rooms?: Prisma.RoomUncheckedUpdateManyWithoutTenantNestedInput
   beds?: Prisma.BedUncheckedUpdateManyWithoutTenantNestedInput
@@ -9125,7 +9488,10 @@ export type TenantCreateWithoutCalendarEventsInput = {
   staffProfiles?: Prisma.StaffProfileCreateNestedManyWithoutTenantInput
   staffAssignments?: Prisma.StaffAssignmentCreateNestedManyWithoutTenantInput
   calendars?: Prisma.CalendarCreateNestedManyWithoutTenantInput
+  shiftTemplates?: Prisma.ShiftTemplateCreateNestedManyWithoutTenantInput
   shifts?: Prisma.ShiftCreateNestedManyWithoutTenantInput
+  shiftAttendances?: Prisma.ShiftAttendanceCreateNestedManyWithoutTenantInput
+  shiftEodReports?: Prisma.ShiftEodReportCreateNestedManyWithoutTenantInput
   wards?: Prisma.WardCreateNestedManyWithoutTenantInput
   rooms?: Prisma.RoomCreateNestedManyWithoutTenantInput
   beds?: Prisma.BedCreateNestedManyWithoutTenantInput
@@ -9195,7 +9561,10 @@ export type TenantUncheckedCreateWithoutCalendarEventsInput = {
   staffProfiles?: Prisma.StaffProfileUncheckedCreateNestedManyWithoutTenantInput
   staffAssignments?: Prisma.StaffAssignmentUncheckedCreateNestedManyWithoutTenantInput
   calendars?: Prisma.CalendarUncheckedCreateNestedManyWithoutTenantInput
+  shiftTemplates?: Prisma.ShiftTemplateUncheckedCreateNestedManyWithoutTenantInput
   shifts?: Prisma.ShiftUncheckedCreateNestedManyWithoutTenantInput
+  shiftAttendances?: Prisma.ShiftAttendanceUncheckedCreateNestedManyWithoutTenantInput
+  shiftEodReports?: Prisma.ShiftEodReportUncheckedCreateNestedManyWithoutTenantInput
   wards?: Prisma.WardUncheckedCreateNestedManyWithoutTenantInput
   rooms?: Prisma.RoomUncheckedCreateNestedManyWithoutTenantInput
   beds?: Prisma.BedUncheckedCreateNestedManyWithoutTenantInput
@@ -9281,7 +9650,10 @@ export type TenantUpdateWithoutCalendarEventsInput = {
   staffProfiles?: Prisma.StaffProfileUpdateManyWithoutTenantNestedInput
   staffAssignments?: Prisma.StaffAssignmentUpdateManyWithoutTenantNestedInput
   calendars?: Prisma.CalendarUpdateManyWithoutTenantNestedInput
+  shiftTemplates?: Prisma.ShiftTemplateUpdateManyWithoutTenantNestedInput
   shifts?: Prisma.ShiftUpdateManyWithoutTenantNestedInput
+  shiftAttendances?: Prisma.ShiftAttendanceUpdateManyWithoutTenantNestedInput
+  shiftEodReports?: Prisma.ShiftEodReportUpdateManyWithoutTenantNestedInput
   wards?: Prisma.WardUpdateManyWithoutTenantNestedInput
   rooms?: Prisma.RoomUpdateManyWithoutTenantNestedInput
   beds?: Prisma.BedUpdateManyWithoutTenantNestedInput
@@ -9351,7 +9723,318 @@ export type TenantUncheckedUpdateWithoutCalendarEventsInput = {
   staffProfiles?: Prisma.StaffProfileUncheckedUpdateManyWithoutTenantNestedInput
   staffAssignments?: Prisma.StaffAssignmentUncheckedUpdateManyWithoutTenantNestedInput
   calendars?: Prisma.CalendarUncheckedUpdateManyWithoutTenantNestedInput
+  shiftTemplates?: Prisma.ShiftTemplateUncheckedUpdateManyWithoutTenantNestedInput
   shifts?: Prisma.ShiftUncheckedUpdateManyWithoutTenantNestedInput
+  shiftAttendances?: Prisma.ShiftAttendanceUncheckedUpdateManyWithoutTenantNestedInput
+  shiftEodReports?: Prisma.ShiftEodReportUncheckedUpdateManyWithoutTenantNestedInput
+  wards?: Prisma.WardUncheckedUpdateManyWithoutTenantNestedInput
+  rooms?: Prisma.RoomUncheckedUpdateManyWithoutTenantNestedInput
+  beds?: Prisma.BedUncheckedUpdateManyWithoutTenantNestedInput
+  bedOccupancies?: Prisma.BedOccupancyUncheckedUpdateManyWithoutTenantNestedInput
+  patients?: Prisma.PatientUncheckedUpdateManyWithoutTenantNestedInput
+  allergies?: Prisma.AllergyUncheckedUpdateManyWithoutTenantNestedInput
+  insurancePolicies?: Prisma.InsurancePolicyUncheckedUpdateManyWithoutTenantNestedInput
+  emergencyContacts?: Prisma.EmergencyContactUncheckedUpdateManyWithoutTenantNestedInput
+  appointments?: Prisma.AppointmentUncheckedUpdateManyWithoutTenantNestedInput
+  encounters?: Prisma.EncounterUncheckedUpdateManyWithoutTenantNestedInput
+  admissions?: Prisma.AdmissionUncheckedUpdateManyWithoutTenantNestedInput
+  vitalSigns?: Prisma.VitalSignUncheckedUpdateManyWithoutTenantNestedInput
+  diagnoses?: Prisma.DiagnosesUncheckedUpdateManyWithoutTenantNestedInput
+  prescriptions?: Prisma.PrescriptionUncheckedUpdateManyWithoutTenantNestedInput
+  prescriptionItems?: Prisma.PrescriptionItemUncheckedUpdateManyWithoutTenantNestedInput
+  medications?: Prisma.MedicationUncheckedUpdateManyWithoutTenantNestedInput
+  dispenseRecords?: Prisma.DispenseRecordUncheckedUpdateManyWithoutTenantNestedInput
+  dispenseItems?: Prisma.DispenseItemUncheckedUpdateManyWithoutTenantNestedInput
+  labTestCatalogs?: Prisma.LabTestCatalogUncheckedUpdateManyWithoutTenantNestedInput
+  labOrders?: Prisma.LabOrderUncheckedUpdateManyWithoutTenantNestedInput
+  labOrderItems?: Prisma.LabOrderItemUncheckedUpdateManyWithoutTenantNestedInput
+  radiologyTestCatalogs?: Prisma.RadiologyTestCatalogUncheckedUpdateManyWithoutTenantNestedInput
+  radiologyOrders?: Prisma.RadiologyOrderUncheckedUpdateManyWithoutTenantNestedInput
+  radiologyOrderItems?: Prisma.RadiologyOrderItemUncheckedUpdateManyWithoutTenantNestedInput
+  inventoryItems?: Prisma.InventoryItemUncheckedUpdateManyWithoutTenantNestedInput
+  stockMovements?: Prisma.StockMovementUncheckedUpdateManyWithoutTenantNestedInput
+  invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutTenantNestedInput
+  invoiceItems?: Prisma.InvoiceItemUncheckedUpdateManyWithoutTenantNestedInput
+  payments?: Prisma.PaymentUncheckedUpdateManyWithoutTenantNestedInput
+  tenantSubscriptionEvent?: Prisma.TenantSubscriptionEventUncheckedUpdateManyWithoutTenantNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutTenantNestedInput
+  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutTenantNestedInput
+  files?: Prisma.FileAttachmentUncheckedUpdateManyWithoutTenantNestedInput
+  mrnSequences?: Prisma.MrnSequenceUncheckedUpdateManyWithoutTenantNestedInput
+  sentConnectionRequests?: Prisma.TenantConnectionUncheckedUpdateManyWithoutRequesterTenantNestedInput
+  receivedConnectionRequests?: Prisma.TenantConnectionUncheckedUpdateManyWithoutReceiverTenantNestedInput
+  transfersSent?: Prisma.PatientTransferUncheckedUpdateManyWithoutSourceTenantNestedInput
+  transfersReceived?: Prisma.PatientTransferUncheckedUpdateManyWithoutDestinationTenantNestedInput
+}
+
+export type TenantCreateWithoutShiftTemplatesInput = {
+  id?: string
+  name: string
+  slug: string
+  legalName?: string | null
+  logoUrl?: string | null
+  email?: string | null
+  phone?: string | null
+  website?: string | null
+  status?: $Enums.TenantStatus
+  defaultCurrency?: $Enums.Currency
+  defaultTimezone?: string
+  defaultLocale?: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  deletedAt?: Date | string | null
+  patientAccount?: Prisma.PatientAccountCreateNestedManyWithoutTenantInput
+  queueSequence?: Prisma.QueueSequenceCreateNestedManyWithoutTenantInput
+  currentSubscription?: Prisma.TenantSubscriptionCreateNestedOneWithoutCurrentForTenantInput
+  subscriptions?: Prisma.TenantSubscriptionCreateNestedManyWithoutTenantInput
+  settings?: Prisma.TenantSettingCreateNestedManyWithoutTenantInput
+  memberships?: Prisma.MembershipCreateNestedManyWithoutTenantInput
+  membershipInvites?: Prisma.MembershipInviteCreateNestedManyWithoutTenantInput
+  roles?: Prisma.RoleCreateNestedManyWithoutTenantInput
+  locations?: Prisma.LocationCreateNestedManyWithoutTenantInput
+  departments?: Prisma.DepartmentCreateNestedManyWithoutTenantInput
+  staffProfiles?: Prisma.StaffProfileCreateNestedManyWithoutTenantInput
+  staffAssignments?: Prisma.StaffAssignmentCreateNestedManyWithoutTenantInput
+  calendars?: Prisma.CalendarCreateNestedManyWithoutTenantInput
+  calendarEvents?: Prisma.CalendarEventCreateNestedManyWithoutTenantInput
+  shifts?: Prisma.ShiftCreateNestedManyWithoutTenantInput
+  shiftAttendances?: Prisma.ShiftAttendanceCreateNestedManyWithoutTenantInput
+  shiftEodReports?: Prisma.ShiftEodReportCreateNestedManyWithoutTenantInput
+  wards?: Prisma.WardCreateNestedManyWithoutTenantInput
+  rooms?: Prisma.RoomCreateNestedManyWithoutTenantInput
+  beds?: Prisma.BedCreateNestedManyWithoutTenantInput
+  bedOccupancies?: Prisma.BedOccupancyCreateNestedManyWithoutTenantInput
+  patients?: Prisma.PatientCreateNestedManyWithoutTenantInput
+  allergies?: Prisma.AllergyCreateNestedManyWithoutTenantInput
+  insurancePolicies?: Prisma.InsurancePolicyCreateNestedManyWithoutTenantInput
+  emergencyContacts?: Prisma.EmergencyContactCreateNestedManyWithoutTenantInput
+  appointments?: Prisma.AppointmentCreateNestedManyWithoutTenantInput
+  encounters?: Prisma.EncounterCreateNestedManyWithoutTenantInput
+  admissions?: Prisma.AdmissionCreateNestedManyWithoutTenantInput
+  vitalSigns?: Prisma.VitalSignCreateNestedManyWithoutTenantInput
+  diagnoses?: Prisma.DiagnosesCreateNestedManyWithoutTenantInput
+  prescriptions?: Prisma.PrescriptionCreateNestedManyWithoutTenantInput
+  prescriptionItems?: Prisma.PrescriptionItemCreateNestedManyWithoutTenantInput
+  medications?: Prisma.MedicationCreateNestedManyWithoutTenantInput
+  dispenseRecords?: Prisma.DispenseRecordCreateNestedManyWithoutTenantInput
+  dispenseItems?: Prisma.DispenseItemCreateNestedManyWithoutTenantInput
+  labTestCatalogs?: Prisma.LabTestCatalogCreateNestedManyWithoutTenantInput
+  labOrders?: Prisma.LabOrderCreateNestedManyWithoutTenantInput
+  labOrderItems?: Prisma.LabOrderItemCreateNestedManyWithoutTenantInput
+  radiologyTestCatalogs?: Prisma.RadiologyTestCatalogCreateNestedManyWithoutTenantInput
+  radiologyOrders?: Prisma.RadiologyOrderCreateNestedManyWithoutTenantInput
+  radiologyOrderItems?: Prisma.RadiologyOrderItemCreateNestedManyWithoutTenantInput
+  inventoryItems?: Prisma.InventoryItemCreateNestedManyWithoutTenantInput
+  stockMovements?: Prisma.StockMovementCreateNestedManyWithoutTenantInput
+  invoices?: Prisma.InvoiceCreateNestedManyWithoutTenantInput
+  invoiceItems?: Prisma.InvoiceItemCreateNestedManyWithoutTenantInput
+  payments?: Prisma.PaymentCreateNestedManyWithoutTenantInput
+  tenantSubscriptionEvent?: Prisma.TenantSubscriptionEventCreateNestedManyWithoutTenantInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutTenantInput
+  notifications?: Prisma.NotificationCreateNestedManyWithoutTenantInput
+  files?: Prisma.FileAttachmentCreateNestedManyWithoutTenantInput
+  mrnSequences?: Prisma.MrnSequenceCreateNestedManyWithoutTenantInput
+  sentConnectionRequests?: Prisma.TenantConnectionCreateNestedManyWithoutRequesterTenantInput
+  receivedConnectionRequests?: Prisma.TenantConnectionCreateNestedManyWithoutReceiverTenantInput
+  transfersSent?: Prisma.PatientTransferCreateNestedManyWithoutSourceTenantInput
+  transfersReceived?: Prisma.PatientTransferCreateNestedManyWithoutDestinationTenantInput
+}
+
+export type TenantUncheckedCreateWithoutShiftTemplatesInput = {
+  id?: string
+  name: string
+  slug: string
+  legalName?: string | null
+  logoUrl?: string | null
+  email?: string | null
+  phone?: string | null
+  website?: string | null
+  status?: $Enums.TenantStatus
+  defaultCurrency?: $Enums.Currency
+  defaultTimezone?: string
+  defaultLocale?: string
+  currentSubscriptionId?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  deletedAt?: Date | string | null
+  patientAccount?: Prisma.PatientAccountUncheckedCreateNestedManyWithoutTenantInput
+  queueSequence?: Prisma.QueueSequenceUncheckedCreateNestedManyWithoutTenantInput
+  subscriptions?: Prisma.TenantSubscriptionUncheckedCreateNestedManyWithoutTenantInput
+  settings?: Prisma.TenantSettingUncheckedCreateNestedManyWithoutTenantInput
+  memberships?: Prisma.MembershipUncheckedCreateNestedManyWithoutTenantInput
+  membershipInvites?: Prisma.MembershipInviteUncheckedCreateNestedManyWithoutTenantInput
+  roles?: Prisma.RoleUncheckedCreateNestedManyWithoutTenantInput
+  locations?: Prisma.LocationUncheckedCreateNestedManyWithoutTenantInput
+  departments?: Prisma.DepartmentUncheckedCreateNestedManyWithoutTenantInput
+  staffProfiles?: Prisma.StaffProfileUncheckedCreateNestedManyWithoutTenantInput
+  staffAssignments?: Prisma.StaffAssignmentUncheckedCreateNestedManyWithoutTenantInput
+  calendars?: Prisma.CalendarUncheckedCreateNestedManyWithoutTenantInput
+  calendarEvents?: Prisma.CalendarEventUncheckedCreateNestedManyWithoutTenantInput
+  shifts?: Prisma.ShiftUncheckedCreateNestedManyWithoutTenantInput
+  shiftAttendances?: Prisma.ShiftAttendanceUncheckedCreateNestedManyWithoutTenantInput
+  shiftEodReports?: Prisma.ShiftEodReportUncheckedCreateNestedManyWithoutTenantInput
+  wards?: Prisma.WardUncheckedCreateNestedManyWithoutTenantInput
+  rooms?: Prisma.RoomUncheckedCreateNestedManyWithoutTenantInput
+  beds?: Prisma.BedUncheckedCreateNestedManyWithoutTenantInput
+  bedOccupancies?: Prisma.BedOccupancyUncheckedCreateNestedManyWithoutTenantInput
+  patients?: Prisma.PatientUncheckedCreateNestedManyWithoutTenantInput
+  allergies?: Prisma.AllergyUncheckedCreateNestedManyWithoutTenantInput
+  insurancePolicies?: Prisma.InsurancePolicyUncheckedCreateNestedManyWithoutTenantInput
+  emergencyContacts?: Prisma.EmergencyContactUncheckedCreateNestedManyWithoutTenantInput
+  appointments?: Prisma.AppointmentUncheckedCreateNestedManyWithoutTenantInput
+  encounters?: Prisma.EncounterUncheckedCreateNestedManyWithoutTenantInput
+  admissions?: Prisma.AdmissionUncheckedCreateNestedManyWithoutTenantInput
+  vitalSigns?: Prisma.VitalSignUncheckedCreateNestedManyWithoutTenantInput
+  diagnoses?: Prisma.DiagnosesUncheckedCreateNestedManyWithoutTenantInput
+  prescriptions?: Prisma.PrescriptionUncheckedCreateNestedManyWithoutTenantInput
+  prescriptionItems?: Prisma.PrescriptionItemUncheckedCreateNestedManyWithoutTenantInput
+  medications?: Prisma.MedicationUncheckedCreateNestedManyWithoutTenantInput
+  dispenseRecords?: Prisma.DispenseRecordUncheckedCreateNestedManyWithoutTenantInput
+  dispenseItems?: Prisma.DispenseItemUncheckedCreateNestedManyWithoutTenantInput
+  labTestCatalogs?: Prisma.LabTestCatalogUncheckedCreateNestedManyWithoutTenantInput
+  labOrders?: Prisma.LabOrderUncheckedCreateNestedManyWithoutTenantInput
+  labOrderItems?: Prisma.LabOrderItemUncheckedCreateNestedManyWithoutTenantInput
+  radiologyTestCatalogs?: Prisma.RadiologyTestCatalogUncheckedCreateNestedManyWithoutTenantInput
+  radiologyOrders?: Prisma.RadiologyOrderUncheckedCreateNestedManyWithoutTenantInput
+  radiologyOrderItems?: Prisma.RadiologyOrderItemUncheckedCreateNestedManyWithoutTenantInput
+  inventoryItems?: Prisma.InventoryItemUncheckedCreateNestedManyWithoutTenantInput
+  stockMovements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutTenantInput
+  invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutTenantInput
+  invoiceItems?: Prisma.InvoiceItemUncheckedCreateNestedManyWithoutTenantInput
+  payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutTenantInput
+  tenantSubscriptionEvent?: Prisma.TenantSubscriptionEventUncheckedCreateNestedManyWithoutTenantInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutTenantInput
+  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutTenantInput
+  files?: Prisma.FileAttachmentUncheckedCreateNestedManyWithoutTenantInput
+  mrnSequences?: Prisma.MrnSequenceUncheckedCreateNestedManyWithoutTenantInput
+  sentConnectionRequests?: Prisma.TenantConnectionUncheckedCreateNestedManyWithoutRequesterTenantInput
+  receivedConnectionRequests?: Prisma.TenantConnectionUncheckedCreateNestedManyWithoutReceiverTenantInput
+  transfersSent?: Prisma.PatientTransferUncheckedCreateNestedManyWithoutSourceTenantInput
+  transfersReceived?: Prisma.PatientTransferUncheckedCreateNestedManyWithoutDestinationTenantInput
+}
+
+export type TenantCreateOrConnectWithoutShiftTemplatesInput = {
+  where: Prisma.TenantWhereUniqueInput
+  create: Prisma.XOR<Prisma.TenantCreateWithoutShiftTemplatesInput, Prisma.TenantUncheckedCreateWithoutShiftTemplatesInput>
+}
+
+export type TenantUpsertWithoutShiftTemplatesInput = {
+  update: Prisma.XOR<Prisma.TenantUpdateWithoutShiftTemplatesInput, Prisma.TenantUncheckedUpdateWithoutShiftTemplatesInput>
+  create: Prisma.XOR<Prisma.TenantCreateWithoutShiftTemplatesInput, Prisma.TenantUncheckedCreateWithoutShiftTemplatesInput>
+  where?: Prisma.TenantWhereInput
+}
+
+export type TenantUpdateToOneWithWhereWithoutShiftTemplatesInput = {
+  where?: Prisma.TenantWhereInput
+  data: Prisma.XOR<Prisma.TenantUpdateWithoutShiftTemplatesInput, Prisma.TenantUncheckedUpdateWithoutShiftTemplatesInput>
+}
+
+export type TenantUpdateWithoutShiftTemplatesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  legalName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  logoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  website?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumTenantStatusFieldUpdateOperationsInput | $Enums.TenantStatus
+  defaultCurrency?: Prisma.EnumCurrencyFieldUpdateOperationsInput | $Enums.Currency
+  defaultTimezone?: Prisma.StringFieldUpdateOperationsInput | string
+  defaultLocale?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  patientAccount?: Prisma.PatientAccountUpdateManyWithoutTenantNestedInput
+  queueSequence?: Prisma.QueueSequenceUpdateManyWithoutTenantNestedInput
+  currentSubscription?: Prisma.TenantSubscriptionUpdateOneWithoutCurrentForTenantNestedInput
+  subscriptions?: Prisma.TenantSubscriptionUpdateManyWithoutTenantNestedInput
+  settings?: Prisma.TenantSettingUpdateManyWithoutTenantNestedInput
+  memberships?: Prisma.MembershipUpdateManyWithoutTenantNestedInput
+  membershipInvites?: Prisma.MembershipInviteUpdateManyWithoutTenantNestedInput
+  roles?: Prisma.RoleUpdateManyWithoutTenantNestedInput
+  locations?: Prisma.LocationUpdateManyWithoutTenantNestedInput
+  departments?: Prisma.DepartmentUpdateManyWithoutTenantNestedInput
+  staffProfiles?: Prisma.StaffProfileUpdateManyWithoutTenantNestedInput
+  staffAssignments?: Prisma.StaffAssignmentUpdateManyWithoutTenantNestedInput
+  calendars?: Prisma.CalendarUpdateManyWithoutTenantNestedInput
+  calendarEvents?: Prisma.CalendarEventUpdateManyWithoutTenantNestedInput
+  shifts?: Prisma.ShiftUpdateManyWithoutTenantNestedInput
+  shiftAttendances?: Prisma.ShiftAttendanceUpdateManyWithoutTenantNestedInput
+  shiftEodReports?: Prisma.ShiftEodReportUpdateManyWithoutTenantNestedInput
+  wards?: Prisma.WardUpdateManyWithoutTenantNestedInput
+  rooms?: Prisma.RoomUpdateManyWithoutTenantNestedInput
+  beds?: Prisma.BedUpdateManyWithoutTenantNestedInput
+  bedOccupancies?: Prisma.BedOccupancyUpdateManyWithoutTenantNestedInput
+  patients?: Prisma.PatientUpdateManyWithoutTenantNestedInput
+  allergies?: Prisma.AllergyUpdateManyWithoutTenantNestedInput
+  insurancePolicies?: Prisma.InsurancePolicyUpdateManyWithoutTenantNestedInput
+  emergencyContacts?: Prisma.EmergencyContactUpdateManyWithoutTenantNestedInput
+  appointments?: Prisma.AppointmentUpdateManyWithoutTenantNestedInput
+  encounters?: Prisma.EncounterUpdateManyWithoutTenantNestedInput
+  admissions?: Prisma.AdmissionUpdateManyWithoutTenantNestedInput
+  vitalSigns?: Prisma.VitalSignUpdateManyWithoutTenantNestedInput
+  diagnoses?: Prisma.DiagnosesUpdateManyWithoutTenantNestedInput
+  prescriptions?: Prisma.PrescriptionUpdateManyWithoutTenantNestedInput
+  prescriptionItems?: Prisma.PrescriptionItemUpdateManyWithoutTenantNestedInput
+  medications?: Prisma.MedicationUpdateManyWithoutTenantNestedInput
+  dispenseRecords?: Prisma.DispenseRecordUpdateManyWithoutTenantNestedInput
+  dispenseItems?: Prisma.DispenseItemUpdateManyWithoutTenantNestedInput
+  labTestCatalogs?: Prisma.LabTestCatalogUpdateManyWithoutTenantNestedInput
+  labOrders?: Prisma.LabOrderUpdateManyWithoutTenantNestedInput
+  labOrderItems?: Prisma.LabOrderItemUpdateManyWithoutTenantNestedInput
+  radiologyTestCatalogs?: Prisma.RadiologyTestCatalogUpdateManyWithoutTenantNestedInput
+  radiologyOrders?: Prisma.RadiologyOrderUpdateManyWithoutTenantNestedInput
+  radiologyOrderItems?: Prisma.RadiologyOrderItemUpdateManyWithoutTenantNestedInput
+  inventoryItems?: Prisma.InventoryItemUpdateManyWithoutTenantNestedInput
+  stockMovements?: Prisma.StockMovementUpdateManyWithoutTenantNestedInput
+  invoices?: Prisma.InvoiceUpdateManyWithoutTenantNestedInput
+  invoiceItems?: Prisma.InvoiceItemUpdateManyWithoutTenantNestedInput
+  payments?: Prisma.PaymentUpdateManyWithoutTenantNestedInput
+  tenantSubscriptionEvent?: Prisma.TenantSubscriptionEventUpdateManyWithoutTenantNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutTenantNestedInput
+  notifications?: Prisma.NotificationUpdateManyWithoutTenantNestedInput
+  files?: Prisma.FileAttachmentUpdateManyWithoutTenantNestedInput
+  mrnSequences?: Prisma.MrnSequenceUpdateManyWithoutTenantNestedInput
+  sentConnectionRequests?: Prisma.TenantConnectionUpdateManyWithoutRequesterTenantNestedInput
+  receivedConnectionRequests?: Prisma.TenantConnectionUpdateManyWithoutReceiverTenantNestedInput
+  transfersSent?: Prisma.PatientTransferUpdateManyWithoutSourceTenantNestedInput
+  transfersReceived?: Prisma.PatientTransferUpdateManyWithoutDestinationTenantNestedInput
+}
+
+export type TenantUncheckedUpdateWithoutShiftTemplatesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  legalName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  logoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  website?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumTenantStatusFieldUpdateOperationsInput | $Enums.TenantStatus
+  defaultCurrency?: Prisma.EnumCurrencyFieldUpdateOperationsInput | $Enums.Currency
+  defaultTimezone?: Prisma.StringFieldUpdateOperationsInput | string
+  defaultLocale?: Prisma.StringFieldUpdateOperationsInput | string
+  currentSubscriptionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  patientAccount?: Prisma.PatientAccountUncheckedUpdateManyWithoutTenantNestedInput
+  queueSequence?: Prisma.QueueSequenceUncheckedUpdateManyWithoutTenantNestedInput
+  subscriptions?: Prisma.TenantSubscriptionUncheckedUpdateManyWithoutTenantNestedInput
+  settings?: Prisma.TenantSettingUncheckedUpdateManyWithoutTenantNestedInput
+  memberships?: Prisma.MembershipUncheckedUpdateManyWithoutTenantNestedInput
+  membershipInvites?: Prisma.MembershipInviteUncheckedUpdateManyWithoutTenantNestedInput
+  roles?: Prisma.RoleUncheckedUpdateManyWithoutTenantNestedInput
+  locations?: Prisma.LocationUncheckedUpdateManyWithoutTenantNestedInput
+  departments?: Prisma.DepartmentUncheckedUpdateManyWithoutTenantNestedInput
+  staffProfiles?: Prisma.StaffProfileUncheckedUpdateManyWithoutTenantNestedInput
+  staffAssignments?: Prisma.StaffAssignmentUncheckedUpdateManyWithoutTenantNestedInput
+  calendars?: Prisma.CalendarUncheckedUpdateManyWithoutTenantNestedInput
+  calendarEvents?: Prisma.CalendarEventUncheckedUpdateManyWithoutTenantNestedInput
+  shifts?: Prisma.ShiftUncheckedUpdateManyWithoutTenantNestedInput
+  shiftAttendances?: Prisma.ShiftAttendanceUncheckedUpdateManyWithoutTenantNestedInput
+  shiftEodReports?: Prisma.ShiftEodReportUncheckedUpdateManyWithoutTenantNestedInput
   wards?: Prisma.WardUncheckedUpdateManyWithoutTenantNestedInput
   rooms?: Prisma.RoomUncheckedUpdateManyWithoutTenantNestedInput
   beds?: Prisma.BedUncheckedUpdateManyWithoutTenantNestedInput
@@ -9422,6 +10105,9 @@ export type TenantCreateWithoutShiftsInput = {
   staffAssignments?: Prisma.StaffAssignmentCreateNestedManyWithoutTenantInput
   calendars?: Prisma.CalendarCreateNestedManyWithoutTenantInput
   calendarEvents?: Prisma.CalendarEventCreateNestedManyWithoutTenantInput
+  shiftTemplates?: Prisma.ShiftTemplateCreateNestedManyWithoutTenantInput
+  shiftAttendances?: Prisma.ShiftAttendanceCreateNestedManyWithoutTenantInput
+  shiftEodReports?: Prisma.ShiftEodReportCreateNestedManyWithoutTenantInput
   wards?: Prisma.WardCreateNestedManyWithoutTenantInput
   rooms?: Prisma.RoomCreateNestedManyWithoutTenantInput
   beds?: Prisma.BedCreateNestedManyWithoutTenantInput
@@ -9492,6 +10178,9 @@ export type TenantUncheckedCreateWithoutShiftsInput = {
   staffAssignments?: Prisma.StaffAssignmentUncheckedCreateNestedManyWithoutTenantInput
   calendars?: Prisma.CalendarUncheckedCreateNestedManyWithoutTenantInput
   calendarEvents?: Prisma.CalendarEventUncheckedCreateNestedManyWithoutTenantInput
+  shiftTemplates?: Prisma.ShiftTemplateUncheckedCreateNestedManyWithoutTenantInput
+  shiftAttendances?: Prisma.ShiftAttendanceUncheckedCreateNestedManyWithoutTenantInput
+  shiftEodReports?: Prisma.ShiftEodReportUncheckedCreateNestedManyWithoutTenantInput
   wards?: Prisma.WardUncheckedCreateNestedManyWithoutTenantInput
   rooms?: Prisma.RoomUncheckedCreateNestedManyWithoutTenantInput
   beds?: Prisma.BedUncheckedCreateNestedManyWithoutTenantInput
@@ -9578,6 +10267,9 @@ export type TenantUpdateWithoutShiftsInput = {
   staffAssignments?: Prisma.StaffAssignmentUpdateManyWithoutTenantNestedInput
   calendars?: Prisma.CalendarUpdateManyWithoutTenantNestedInput
   calendarEvents?: Prisma.CalendarEventUpdateManyWithoutTenantNestedInput
+  shiftTemplates?: Prisma.ShiftTemplateUpdateManyWithoutTenantNestedInput
+  shiftAttendances?: Prisma.ShiftAttendanceUpdateManyWithoutTenantNestedInput
+  shiftEodReports?: Prisma.ShiftEodReportUpdateManyWithoutTenantNestedInput
   wards?: Prisma.WardUpdateManyWithoutTenantNestedInput
   rooms?: Prisma.RoomUpdateManyWithoutTenantNestedInput
   beds?: Prisma.BedUpdateManyWithoutTenantNestedInput
@@ -9648,6 +10340,625 @@ export type TenantUncheckedUpdateWithoutShiftsInput = {
   staffAssignments?: Prisma.StaffAssignmentUncheckedUpdateManyWithoutTenantNestedInput
   calendars?: Prisma.CalendarUncheckedUpdateManyWithoutTenantNestedInput
   calendarEvents?: Prisma.CalendarEventUncheckedUpdateManyWithoutTenantNestedInput
+  shiftTemplates?: Prisma.ShiftTemplateUncheckedUpdateManyWithoutTenantNestedInput
+  shiftAttendances?: Prisma.ShiftAttendanceUncheckedUpdateManyWithoutTenantNestedInput
+  shiftEodReports?: Prisma.ShiftEodReportUncheckedUpdateManyWithoutTenantNestedInput
+  wards?: Prisma.WardUncheckedUpdateManyWithoutTenantNestedInput
+  rooms?: Prisma.RoomUncheckedUpdateManyWithoutTenantNestedInput
+  beds?: Prisma.BedUncheckedUpdateManyWithoutTenantNestedInput
+  bedOccupancies?: Prisma.BedOccupancyUncheckedUpdateManyWithoutTenantNestedInput
+  patients?: Prisma.PatientUncheckedUpdateManyWithoutTenantNestedInput
+  allergies?: Prisma.AllergyUncheckedUpdateManyWithoutTenantNestedInput
+  insurancePolicies?: Prisma.InsurancePolicyUncheckedUpdateManyWithoutTenantNestedInput
+  emergencyContacts?: Prisma.EmergencyContactUncheckedUpdateManyWithoutTenantNestedInput
+  appointments?: Prisma.AppointmentUncheckedUpdateManyWithoutTenantNestedInput
+  encounters?: Prisma.EncounterUncheckedUpdateManyWithoutTenantNestedInput
+  admissions?: Prisma.AdmissionUncheckedUpdateManyWithoutTenantNestedInput
+  vitalSigns?: Prisma.VitalSignUncheckedUpdateManyWithoutTenantNestedInput
+  diagnoses?: Prisma.DiagnosesUncheckedUpdateManyWithoutTenantNestedInput
+  prescriptions?: Prisma.PrescriptionUncheckedUpdateManyWithoutTenantNestedInput
+  prescriptionItems?: Prisma.PrescriptionItemUncheckedUpdateManyWithoutTenantNestedInput
+  medications?: Prisma.MedicationUncheckedUpdateManyWithoutTenantNestedInput
+  dispenseRecords?: Prisma.DispenseRecordUncheckedUpdateManyWithoutTenantNestedInput
+  dispenseItems?: Prisma.DispenseItemUncheckedUpdateManyWithoutTenantNestedInput
+  labTestCatalogs?: Prisma.LabTestCatalogUncheckedUpdateManyWithoutTenantNestedInput
+  labOrders?: Prisma.LabOrderUncheckedUpdateManyWithoutTenantNestedInput
+  labOrderItems?: Prisma.LabOrderItemUncheckedUpdateManyWithoutTenantNestedInput
+  radiologyTestCatalogs?: Prisma.RadiologyTestCatalogUncheckedUpdateManyWithoutTenantNestedInput
+  radiologyOrders?: Prisma.RadiologyOrderUncheckedUpdateManyWithoutTenantNestedInput
+  radiologyOrderItems?: Prisma.RadiologyOrderItemUncheckedUpdateManyWithoutTenantNestedInput
+  inventoryItems?: Prisma.InventoryItemUncheckedUpdateManyWithoutTenantNestedInput
+  stockMovements?: Prisma.StockMovementUncheckedUpdateManyWithoutTenantNestedInput
+  invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutTenantNestedInput
+  invoiceItems?: Prisma.InvoiceItemUncheckedUpdateManyWithoutTenantNestedInput
+  payments?: Prisma.PaymentUncheckedUpdateManyWithoutTenantNestedInput
+  tenantSubscriptionEvent?: Prisma.TenantSubscriptionEventUncheckedUpdateManyWithoutTenantNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutTenantNestedInput
+  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutTenantNestedInput
+  files?: Prisma.FileAttachmentUncheckedUpdateManyWithoutTenantNestedInput
+  mrnSequences?: Prisma.MrnSequenceUncheckedUpdateManyWithoutTenantNestedInput
+  sentConnectionRequests?: Prisma.TenantConnectionUncheckedUpdateManyWithoutRequesterTenantNestedInput
+  receivedConnectionRequests?: Prisma.TenantConnectionUncheckedUpdateManyWithoutReceiverTenantNestedInput
+  transfersSent?: Prisma.PatientTransferUncheckedUpdateManyWithoutSourceTenantNestedInput
+  transfersReceived?: Prisma.PatientTransferUncheckedUpdateManyWithoutDestinationTenantNestedInput
+}
+
+export type TenantCreateWithoutShiftAttendancesInput = {
+  id?: string
+  name: string
+  slug: string
+  legalName?: string | null
+  logoUrl?: string | null
+  email?: string | null
+  phone?: string | null
+  website?: string | null
+  status?: $Enums.TenantStatus
+  defaultCurrency?: $Enums.Currency
+  defaultTimezone?: string
+  defaultLocale?: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  deletedAt?: Date | string | null
+  patientAccount?: Prisma.PatientAccountCreateNestedManyWithoutTenantInput
+  queueSequence?: Prisma.QueueSequenceCreateNestedManyWithoutTenantInput
+  currentSubscription?: Prisma.TenantSubscriptionCreateNestedOneWithoutCurrentForTenantInput
+  subscriptions?: Prisma.TenantSubscriptionCreateNestedManyWithoutTenantInput
+  settings?: Prisma.TenantSettingCreateNestedManyWithoutTenantInput
+  memberships?: Prisma.MembershipCreateNestedManyWithoutTenantInput
+  membershipInvites?: Prisma.MembershipInviteCreateNestedManyWithoutTenantInput
+  roles?: Prisma.RoleCreateNestedManyWithoutTenantInput
+  locations?: Prisma.LocationCreateNestedManyWithoutTenantInput
+  departments?: Prisma.DepartmentCreateNestedManyWithoutTenantInput
+  staffProfiles?: Prisma.StaffProfileCreateNestedManyWithoutTenantInput
+  staffAssignments?: Prisma.StaffAssignmentCreateNestedManyWithoutTenantInput
+  calendars?: Prisma.CalendarCreateNestedManyWithoutTenantInput
+  calendarEvents?: Prisma.CalendarEventCreateNestedManyWithoutTenantInput
+  shiftTemplates?: Prisma.ShiftTemplateCreateNestedManyWithoutTenantInput
+  shifts?: Prisma.ShiftCreateNestedManyWithoutTenantInput
+  shiftEodReports?: Prisma.ShiftEodReportCreateNestedManyWithoutTenantInput
+  wards?: Prisma.WardCreateNestedManyWithoutTenantInput
+  rooms?: Prisma.RoomCreateNestedManyWithoutTenantInput
+  beds?: Prisma.BedCreateNestedManyWithoutTenantInput
+  bedOccupancies?: Prisma.BedOccupancyCreateNestedManyWithoutTenantInput
+  patients?: Prisma.PatientCreateNestedManyWithoutTenantInput
+  allergies?: Prisma.AllergyCreateNestedManyWithoutTenantInput
+  insurancePolicies?: Prisma.InsurancePolicyCreateNestedManyWithoutTenantInput
+  emergencyContacts?: Prisma.EmergencyContactCreateNestedManyWithoutTenantInput
+  appointments?: Prisma.AppointmentCreateNestedManyWithoutTenantInput
+  encounters?: Prisma.EncounterCreateNestedManyWithoutTenantInput
+  admissions?: Prisma.AdmissionCreateNestedManyWithoutTenantInput
+  vitalSigns?: Prisma.VitalSignCreateNestedManyWithoutTenantInput
+  diagnoses?: Prisma.DiagnosesCreateNestedManyWithoutTenantInput
+  prescriptions?: Prisma.PrescriptionCreateNestedManyWithoutTenantInput
+  prescriptionItems?: Prisma.PrescriptionItemCreateNestedManyWithoutTenantInput
+  medications?: Prisma.MedicationCreateNestedManyWithoutTenantInput
+  dispenseRecords?: Prisma.DispenseRecordCreateNestedManyWithoutTenantInput
+  dispenseItems?: Prisma.DispenseItemCreateNestedManyWithoutTenantInput
+  labTestCatalogs?: Prisma.LabTestCatalogCreateNestedManyWithoutTenantInput
+  labOrders?: Prisma.LabOrderCreateNestedManyWithoutTenantInput
+  labOrderItems?: Prisma.LabOrderItemCreateNestedManyWithoutTenantInput
+  radiologyTestCatalogs?: Prisma.RadiologyTestCatalogCreateNestedManyWithoutTenantInput
+  radiologyOrders?: Prisma.RadiologyOrderCreateNestedManyWithoutTenantInput
+  radiologyOrderItems?: Prisma.RadiologyOrderItemCreateNestedManyWithoutTenantInput
+  inventoryItems?: Prisma.InventoryItemCreateNestedManyWithoutTenantInput
+  stockMovements?: Prisma.StockMovementCreateNestedManyWithoutTenantInput
+  invoices?: Prisma.InvoiceCreateNestedManyWithoutTenantInput
+  invoiceItems?: Prisma.InvoiceItemCreateNestedManyWithoutTenantInput
+  payments?: Prisma.PaymentCreateNestedManyWithoutTenantInput
+  tenantSubscriptionEvent?: Prisma.TenantSubscriptionEventCreateNestedManyWithoutTenantInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutTenantInput
+  notifications?: Prisma.NotificationCreateNestedManyWithoutTenantInput
+  files?: Prisma.FileAttachmentCreateNestedManyWithoutTenantInput
+  mrnSequences?: Prisma.MrnSequenceCreateNestedManyWithoutTenantInput
+  sentConnectionRequests?: Prisma.TenantConnectionCreateNestedManyWithoutRequesterTenantInput
+  receivedConnectionRequests?: Prisma.TenantConnectionCreateNestedManyWithoutReceiverTenantInput
+  transfersSent?: Prisma.PatientTransferCreateNestedManyWithoutSourceTenantInput
+  transfersReceived?: Prisma.PatientTransferCreateNestedManyWithoutDestinationTenantInput
+}
+
+export type TenantUncheckedCreateWithoutShiftAttendancesInput = {
+  id?: string
+  name: string
+  slug: string
+  legalName?: string | null
+  logoUrl?: string | null
+  email?: string | null
+  phone?: string | null
+  website?: string | null
+  status?: $Enums.TenantStatus
+  defaultCurrency?: $Enums.Currency
+  defaultTimezone?: string
+  defaultLocale?: string
+  currentSubscriptionId?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  deletedAt?: Date | string | null
+  patientAccount?: Prisma.PatientAccountUncheckedCreateNestedManyWithoutTenantInput
+  queueSequence?: Prisma.QueueSequenceUncheckedCreateNestedManyWithoutTenantInput
+  subscriptions?: Prisma.TenantSubscriptionUncheckedCreateNestedManyWithoutTenantInput
+  settings?: Prisma.TenantSettingUncheckedCreateNestedManyWithoutTenantInput
+  memberships?: Prisma.MembershipUncheckedCreateNestedManyWithoutTenantInput
+  membershipInvites?: Prisma.MembershipInviteUncheckedCreateNestedManyWithoutTenantInput
+  roles?: Prisma.RoleUncheckedCreateNestedManyWithoutTenantInput
+  locations?: Prisma.LocationUncheckedCreateNestedManyWithoutTenantInput
+  departments?: Prisma.DepartmentUncheckedCreateNestedManyWithoutTenantInput
+  staffProfiles?: Prisma.StaffProfileUncheckedCreateNestedManyWithoutTenantInput
+  staffAssignments?: Prisma.StaffAssignmentUncheckedCreateNestedManyWithoutTenantInput
+  calendars?: Prisma.CalendarUncheckedCreateNestedManyWithoutTenantInput
+  calendarEvents?: Prisma.CalendarEventUncheckedCreateNestedManyWithoutTenantInput
+  shiftTemplates?: Prisma.ShiftTemplateUncheckedCreateNestedManyWithoutTenantInput
+  shifts?: Prisma.ShiftUncheckedCreateNestedManyWithoutTenantInput
+  shiftEodReports?: Prisma.ShiftEodReportUncheckedCreateNestedManyWithoutTenantInput
+  wards?: Prisma.WardUncheckedCreateNestedManyWithoutTenantInput
+  rooms?: Prisma.RoomUncheckedCreateNestedManyWithoutTenantInput
+  beds?: Prisma.BedUncheckedCreateNestedManyWithoutTenantInput
+  bedOccupancies?: Prisma.BedOccupancyUncheckedCreateNestedManyWithoutTenantInput
+  patients?: Prisma.PatientUncheckedCreateNestedManyWithoutTenantInput
+  allergies?: Prisma.AllergyUncheckedCreateNestedManyWithoutTenantInput
+  insurancePolicies?: Prisma.InsurancePolicyUncheckedCreateNestedManyWithoutTenantInput
+  emergencyContacts?: Prisma.EmergencyContactUncheckedCreateNestedManyWithoutTenantInput
+  appointments?: Prisma.AppointmentUncheckedCreateNestedManyWithoutTenantInput
+  encounters?: Prisma.EncounterUncheckedCreateNestedManyWithoutTenantInput
+  admissions?: Prisma.AdmissionUncheckedCreateNestedManyWithoutTenantInput
+  vitalSigns?: Prisma.VitalSignUncheckedCreateNestedManyWithoutTenantInput
+  diagnoses?: Prisma.DiagnosesUncheckedCreateNestedManyWithoutTenantInput
+  prescriptions?: Prisma.PrescriptionUncheckedCreateNestedManyWithoutTenantInput
+  prescriptionItems?: Prisma.PrescriptionItemUncheckedCreateNestedManyWithoutTenantInput
+  medications?: Prisma.MedicationUncheckedCreateNestedManyWithoutTenantInput
+  dispenseRecords?: Prisma.DispenseRecordUncheckedCreateNestedManyWithoutTenantInput
+  dispenseItems?: Prisma.DispenseItemUncheckedCreateNestedManyWithoutTenantInput
+  labTestCatalogs?: Prisma.LabTestCatalogUncheckedCreateNestedManyWithoutTenantInput
+  labOrders?: Prisma.LabOrderUncheckedCreateNestedManyWithoutTenantInput
+  labOrderItems?: Prisma.LabOrderItemUncheckedCreateNestedManyWithoutTenantInput
+  radiologyTestCatalogs?: Prisma.RadiologyTestCatalogUncheckedCreateNestedManyWithoutTenantInput
+  radiologyOrders?: Prisma.RadiologyOrderUncheckedCreateNestedManyWithoutTenantInput
+  radiologyOrderItems?: Prisma.RadiologyOrderItemUncheckedCreateNestedManyWithoutTenantInput
+  inventoryItems?: Prisma.InventoryItemUncheckedCreateNestedManyWithoutTenantInput
+  stockMovements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutTenantInput
+  invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutTenantInput
+  invoiceItems?: Prisma.InvoiceItemUncheckedCreateNestedManyWithoutTenantInput
+  payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutTenantInput
+  tenantSubscriptionEvent?: Prisma.TenantSubscriptionEventUncheckedCreateNestedManyWithoutTenantInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutTenantInput
+  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutTenantInput
+  files?: Prisma.FileAttachmentUncheckedCreateNestedManyWithoutTenantInput
+  mrnSequences?: Prisma.MrnSequenceUncheckedCreateNestedManyWithoutTenantInput
+  sentConnectionRequests?: Prisma.TenantConnectionUncheckedCreateNestedManyWithoutRequesterTenantInput
+  receivedConnectionRequests?: Prisma.TenantConnectionUncheckedCreateNestedManyWithoutReceiverTenantInput
+  transfersSent?: Prisma.PatientTransferUncheckedCreateNestedManyWithoutSourceTenantInput
+  transfersReceived?: Prisma.PatientTransferUncheckedCreateNestedManyWithoutDestinationTenantInput
+}
+
+export type TenantCreateOrConnectWithoutShiftAttendancesInput = {
+  where: Prisma.TenantWhereUniqueInput
+  create: Prisma.XOR<Prisma.TenantCreateWithoutShiftAttendancesInput, Prisma.TenantUncheckedCreateWithoutShiftAttendancesInput>
+}
+
+export type TenantUpsertWithoutShiftAttendancesInput = {
+  update: Prisma.XOR<Prisma.TenantUpdateWithoutShiftAttendancesInput, Prisma.TenantUncheckedUpdateWithoutShiftAttendancesInput>
+  create: Prisma.XOR<Prisma.TenantCreateWithoutShiftAttendancesInput, Prisma.TenantUncheckedCreateWithoutShiftAttendancesInput>
+  where?: Prisma.TenantWhereInput
+}
+
+export type TenantUpdateToOneWithWhereWithoutShiftAttendancesInput = {
+  where?: Prisma.TenantWhereInput
+  data: Prisma.XOR<Prisma.TenantUpdateWithoutShiftAttendancesInput, Prisma.TenantUncheckedUpdateWithoutShiftAttendancesInput>
+}
+
+export type TenantUpdateWithoutShiftAttendancesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  legalName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  logoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  website?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumTenantStatusFieldUpdateOperationsInput | $Enums.TenantStatus
+  defaultCurrency?: Prisma.EnumCurrencyFieldUpdateOperationsInput | $Enums.Currency
+  defaultTimezone?: Prisma.StringFieldUpdateOperationsInput | string
+  defaultLocale?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  patientAccount?: Prisma.PatientAccountUpdateManyWithoutTenantNestedInput
+  queueSequence?: Prisma.QueueSequenceUpdateManyWithoutTenantNestedInput
+  currentSubscription?: Prisma.TenantSubscriptionUpdateOneWithoutCurrentForTenantNestedInput
+  subscriptions?: Prisma.TenantSubscriptionUpdateManyWithoutTenantNestedInput
+  settings?: Prisma.TenantSettingUpdateManyWithoutTenantNestedInput
+  memberships?: Prisma.MembershipUpdateManyWithoutTenantNestedInput
+  membershipInvites?: Prisma.MembershipInviteUpdateManyWithoutTenantNestedInput
+  roles?: Prisma.RoleUpdateManyWithoutTenantNestedInput
+  locations?: Prisma.LocationUpdateManyWithoutTenantNestedInput
+  departments?: Prisma.DepartmentUpdateManyWithoutTenantNestedInput
+  staffProfiles?: Prisma.StaffProfileUpdateManyWithoutTenantNestedInput
+  staffAssignments?: Prisma.StaffAssignmentUpdateManyWithoutTenantNestedInput
+  calendars?: Prisma.CalendarUpdateManyWithoutTenantNestedInput
+  calendarEvents?: Prisma.CalendarEventUpdateManyWithoutTenantNestedInput
+  shiftTemplates?: Prisma.ShiftTemplateUpdateManyWithoutTenantNestedInput
+  shifts?: Prisma.ShiftUpdateManyWithoutTenantNestedInput
+  shiftEodReports?: Prisma.ShiftEodReportUpdateManyWithoutTenantNestedInput
+  wards?: Prisma.WardUpdateManyWithoutTenantNestedInput
+  rooms?: Prisma.RoomUpdateManyWithoutTenantNestedInput
+  beds?: Prisma.BedUpdateManyWithoutTenantNestedInput
+  bedOccupancies?: Prisma.BedOccupancyUpdateManyWithoutTenantNestedInput
+  patients?: Prisma.PatientUpdateManyWithoutTenantNestedInput
+  allergies?: Prisma.AllergyUpdateManyWithoutTenantNestedInput
+  insurancePolicies?: Prisma.InsurancePolicyUpdateManyWithoutTenantNestedInput
+  emergencyContacts?: Prisma.EmergencyContactUpdateManyWithoutTenantNestedInput
+  appointments?: Prisma.AppointmentUpdateManyWithoutTenantNestedInput
+  encounters?: Prisma.EncounterUpdateManyWithoutTenantNestedInput
+  admissions?: Prisma.AdmissionUpdateManyWithoutTenantNestedInput
+  vitalSigns?: Prisma.VitalSignUpdateManyWithoutTenantNestedInput
+  diagnoses?: Prisma.DiagnosesUpdateManyWithoutTenantNestedInput
+  prescriptions?: Prisma.PrescriptionUpdateManyWithoutTenantNestedInput
+  prescriptionItems?: Prisma.PrescriptionItemUpdateManyWithoutTenantNestedInput
+  medications?: Prisma.MedicationUpdateManyWithoutTenantNestedInput
+  dispenseRecords?: Prisma.DispenseRecordUpdateManyWithoutTenantNestedInput
+  dispenseItems?: Prisma.DispenseItemUpdateManyWithoutTenantNestedInput
+  labTestCatalogs?: Prisma.LabTestCatalogUpdateManyWithoutTenantNestedInput
+  labOrders?: Prisma.LabOrderUpdateManyWithoutTenantNestedInput
+  labOrderItems?: Prisma.LabOrderItemUpdateManyWithoutTenantNestedInput
+  radiologyTestCatalogs?: Prisma.RadiologyTestCatalogUpdateManyWithoutTenantNestedInput
+  radiologyOrders?: Prisma.RadiologyOrderUpdateManyWithoutTenantNestedInput
+  radiologyOrderItems?: Prisma.RadiologyOrderItemUpdateManyWithoutTenantNestedInput
+  inventoryItems?: Prisma.InventoryItemUpdateManyWithoutTenantNestedInput
+  stockMovements?: Prisma.StockMovementUpdateManyWithoutTenantNestedInput
+  invoices?: Prisma.InvoiceUpdateManyWithoutTenantNestedInput
+  invoiceItems?: Prisma.InvoiceItemUpdateManyWithoutTenantNestedInput
+  payments?: Prisma.PaymentUpdateManyWithoutTenantNestedInput
+  tenantSubscriptionEvent?: Prisma.TenantSubscriptionEventUpdateManyWithoutTenantNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutTenantNestedInput
+  notifications?: Prisma.NotificationUpdateManyWithoutTenantNestedInput
+  files?: Prisma.FileAttachmentUpdateManyWithoutTenantNestedInput
+  mrnSequences?: Prisma.MrnSequenceUpdateManyWithoutTenantNestedInput
+  sentConnectionRequests?: Prisma.TenantConnectionUpdateManyWithoutRequesterTenantNestedInput
+  receivedConnectionRequests?: Prisma.TenantConnectionUpdateManyWithoutReceiverTenantNestedInput
+  transfersSent?: Prisma.PatientTransferUpdateManyWithoutSourceTenantNestedInput
+  transfersReceived?: Prisma.PatientTransferUpdateManyWithoutDestinationTenantNestedInput
+}
+
+export type TenantUncheckedUpdateWithoutShiftAttendancesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  legalName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  logoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  website?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumTenantStatusFieldUpdateOperationsInput | $Enums.TenantStatus
+  defaultCurrency?: Prisma.EnumCurrencyFieldUpdateOperationsInput | $Enums.Currency
+  defaultTimezone?: Prisma.StringFieldUpdateOperationsInput | string
+  defaultLocale?: Prisma.StringFieldUpdateOperationsInput | string
+  currentSubscriptionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  patientAccount?: Prisma.PatientAccountUncheckedUpdateManyWithoutTenantNestedInput
+  queueSequence?: Prisma.QueueSequenceUncheckedUpdateManyWithoutTenantNestedInput
+  subscriptions?: Prisma.TenantSubscriptionUncheckedUpdateManyWithoutTenantNestedInput
+  settings?: Prisma.TenantSettingUncheckedUpdateManyWithoutTenantNestedInput
+  memberships?: Prisma.MembershipUncheckedUpdateManyWithoutTenantNestedInput
+  membershipInvites?: Prisma.MembershipInviteUncheckedUpdateManyWithoutTenantNestedInput
+  roles?: Prisma.RoleUncheckedUpdateManyWithoutTenantNestedInput
+  locations?: Prisma.LocationUncheckedUpdateManyWithoutTenantNestedInput
+  departments?: Prisma.DepartmentUncheckedUpdateManyWithoutTenantNestedInput
+  staffProfiles?: Prisma.StaffProfileUncheckedUpdateManyWithoutTenantNestedInput
+  staffAssignments?: Prisma.StaffAssignmentUncheckedUpdateManyWithoutTenantNestedInput
+  calendars?: Prisma.CalendarUncheckedUpdateManyWithoutTenantNestedInput
+  calendarEvents?: Prisma.CalendarEventUncheckedUpdateManyWithoutTenantNestedInput
+  shiftTemplates?: Prisma.ShiftTemplateUncheckedUpdateManyWithoutTenantNestedInput
+  shifts?: Prisma.ShiftUncheckedUpdateManyWithoutTenantNestedInput
+  shiftEodReports?: Prisma.ShiftEodReportUncheckedUpdateManyWithoutTenantNestedInput
+  wards?: Prisma.WardUncheckedUpdateManyWithoutTenantNestedInput
+  rooms?: Prisma.RoomUncheckedUpdateManyWithoutTenantNestedInput
+  beds?: Prisma.BedUncheckedUpdateManyWithoutTenantNestedInput
+  bedOccupancies?: Prisma.BedOccupancyUncheckedUpdateManyWithoutTenantNestedInput
+  patients?: Prisma.PatientUncheckedUpdateManyWithoutTenantNestedInput
+  allergies?: Prisma.AllergyUncheckedUpdateManyWithoutTenantNestedInput
+  insurancePolicies?: Prisma.InsurancePolicyUncheckedUpdateManyWithoutTenantNestedInput
+  emergencyContacts?: Prisma.EmergencyContactUncheckedUpdateManyWithoutTenantNestedInput
+  appointments?: Prisma.AppointmentUncheckedUpdateManyWithoutTenantNestedInput
+  encounters?: Prisma.EncounterUncheckedUpdateManyWithoutTenantNestedInput
+  admissions?: Prisma.AdmissionUncheckedUpdateManyWithoutTenantNestedInput
+  vitalSigns?: Prisma.VitalSignUncheckedUpdateManyWithoutTenantNestedInput
+  diagnoses?: Prisma.DiagnosesUncheckedUpdateManyWithoutTenantNestedInput
+  prescriptions?: Prisma.PrescriptionUncheckedUpdateManyWithoutTenantNestedInput
+  prescriptionItems?: Prisma.PrescriptionItemUncheckedUpdateManyWithoutTenantNestedInput
+  medications?: Prisma.MedicationUncheckedUpdateManyWithoutTenantNestedInput
+  dispenseRecords?: Prisma.DispenseRecordUncheckedUpdateManyWithoutTenantNestedInput
+  dispenseItems?: Prisma.DispenseItemUncheckedUpdateManyWithoutTenantNestedInput
+  labTestCatalogs?: Prisma.LabTestCatalogUncheckedUpdateManyWithoutTenantNestedInput
+  labOrders?: Prisma.LabOrderUncheckedUpdateManyWithoutTenantNestedInput
+  labOrderItems?: Prisma.LabOrderItemUncheckedUpdateManyWithoutTenantNestedInput
+  radiologyTestCatalogs?: Prisma.RadiologyTestCatalogUncheckedUpdateManyWithoutTenantNestedInput
+  radiologyOrders?: Prisma.RadiologyOrderUncheckedUpdateManyWithoutTenantNestedInput
+  radiologyOrderItems?: Prisma.RadiologyOrderItemUncheckedUpdateManyWithoutTenantNestedInput
+  inventoryItems?: Prisma.InventoryItemUncheckedUpdateManyWithoutTenantNestedInput
+  stockMovements?: Prisma.StockMovementUncheckedUpdateManyWithoutTenantNestedInput
+  invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutTenantNestedInput
+  invoiceItems?: Prisma.InvoiceItemUncheckedUpdateManyWithoutTenantNestedInput
+  payments?: Prisma.PaymentUncheckedUpdateManyWithoutTenantNestedInput
+  tenantSubscriptionEvent?: Prisma.TenantSubscriptionEventUncheckedUpdateManyWithoutTenantNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutTenantNestedInput
+  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutTenantNestedInput
+  files?: Prisma.FileAttachmentUncheckedUpdateManyWithoutTenantNestedInput
+  mrnSequences?: Prisma.MrnSequenceUncheckedUpdateManyWithoutTenantNestedInput
+  sentConnectionRequests?: Prisma.TenantConnectionUncheckedUpdateManyWithoutRequesterTenantNestedInput
+  receivedConnectionRequests?: Prisma.TenantConnectionUncheckedUpdateManyWithoutReceiverTenantNestedInput
+  transfersSent?: Prisma.PatientTransferUncheckedUpdateManyWithoutSourceTenantNestedInput
+  transfersReceived?: Prisma.PatientTransferUncheckedUpdateManyWithoutDestinationTenantNestedInput
+}
+
+export type TenantCreateWithoutShiftEodReportsInput = {
+  id?: string
+  name: string
+  slug: string
+  legalName?: string | null
+  logoUrl?: string | null
+  email?: string | null
+  phone?: string | null
+  website?: string | null
+  status?: $Enums.TenantStatus
+  defaultCurrency?: $Enums.Currency
+  defaultTimezone?: string
+  defaultLocale?: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  deletedAt?: Date | string | null
+  patientAccount?: Prisma.PatientAccountCreateNestedManyWithoutTenantInput
+  queueSequence?: Prisma.QueueSequenceCreateNestedManyWithoutTenantInput
+  currentSubscription?: Prisma.TenantSubscriptionCreateNestedOneWithoutCurrentForTenantInput
+  subscriptions?: Prisma.TenantSubscriptionCreateNestedManyWithoutTenantInput
+  settings?: Prisma.TenantSettingCreateNestedManyWithoutTenantInput
+  memberships?: Prisma.MembershipCreateNestedManyWithoutTenantInput
+  membershipInvites?: Prisma.MembershipInviteCreateNestedManyWithoutTenantInput
+  roles?: Prisma.RoleCreateNestedManyWithoutTenantInput
+  locations?: Prisma.LocationCreateNestedManyWithoutTenantInput
+  departments?: Prisma.DepartmentCreateNestedManyWithoutTenantInput
+  staffProfiles?: Prisma.StaffProfileCreateNestedManyWithoutTenantInput
+  staffAssignments?: Prisma.StaffAssignmentCreateNestedManyWithoutTenantInput
+  calendars?: Prisma.CalendarCreateNestedManyWithoutTenantInput
+  calendarEvents?: Prisma.CalendarEventCreateNestedManyWithoutTenantInput
+  shiftTemplates?: Prisma.ShiftTemplateCreateNestedManyWithoutTenantInput
+  shifts?: Prisma.ShiftCreateNestedManyWithoutTenantInput
+  shiftAttendances?: Prisma.ShiftAttendanceCreateNestedManyWithoutTenantInput
+  wards?: Prisma.WardCreateNestedManyWithoutTenantInput
+  rooms?: Prisma.RoomCreateNestedManyWithoutTenantInput
+  beds?: Prisma.BedCreateNestedManyWithoutTenantInput
+  bedOccupancies?: Prisma.BedOccupancyCreateNestedManyWithoutTenantInput
+  patients?: Prisma.PatientCreateNestedManyWithoutTenantInput
+  allergies?: Prisma.AllergyCreateNestedManyWithoutTenantInput
+  insurancePolicies?: Prisma.InsurancePolicyCreateNestedManyWithoutTenantInput
+  emergencyContacts?: Prisma.EmergencyContactCreateNestedManyWithoutTenantInput
+  appointments?: Prisma.AppointmentCreateNestedManyWithoutTenantInput
+  encounters?: Prisma.EncounterCreateNestedManyWithoutTenantInput
+  admissions?: Prisma.AdmissionCreateNestedManyWithoutTenantInput
+  vitalSigns?: Prisma.VitalSignCreateNestedManyWithoutTenantInput
+  diagnoses?: Prisma.DiagnosesCreateNestedManyWithoutTenantInput
+  prescriptions?: Prisma.PrescriptionCreateNestedManyWithoutTenantInput
+  prescriptionItems?: Prisma.PrescriptionItemCreateNestedManyWithoutTenantInput
+  medications?: Prisma.MedicationCreateNestedManyWithoutTenantInput
+  dispenseRecords?: Prisma.DispenseRecordCreateNestedManyWithoutTenantInput
+  dispenseItems?: Prisma.DispenseItemCreateNestedManyWithoutTenantInput
+  labTestCatalogs?: Prisma.LabTestCatalogCreateNestedManyWithoutTenantInput
+  labOrders?: Prisma.LabOrderCreateNestedManyWithoutTenantInput
+  labOrderItems?: Prisma.LabOrderItemCreateNestedManyWithoutTenantInput
+  radiologyTestCatalogs?: Prisma.RadiologyTestCatalogCreateNestedManyWithoutTenantInput
+  radiologyOrders?: Prisma.RadiologyOrderCreateNestedManyWithoutTenantInput
+  radiologyOrderItems?: Prisma.RadiologyOrderItemCreateNestedManyWithoutTenantInput
+  inventoryItems?: Prisma.InventoryItemCreateNestedManyWithoutTenantInput
+  stockMovements?: Prisma.StockMovementCreateNestedManyWithoutTenantInput
+  invoices?: Prisma.InvoiceCreateNestedManyWithoutTenantInput
+  invoiceItems?: Prisma.InvoiceItemCreateNestedManyWithoutTenantInput
+  payments?: Prisma.PaymentCreateNestedManyWithoutTenantInput
+  tenantSubscriptionEvent?: Prisma.TenantSubscriptionEventCreateNestedManyWithoutTenantInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutTenantInput
+  notifications?: Prisma.NotificationCreateNestedManyWithoutTenantInput
+  files?: Prisma.FileAttachmentCreateNestedManyWithoutTenantInput
+  mrnSequences?: Prisma.MrnSequenceCreateNestedManyWithoutTenantInput
+  sentConnectionRequests?: Prisma.TenantConnectionCreateNestedManyWithoutRequesterTenantInput
+  receivedConnectionRequests?: Prisma.TenantConnectionCreateNestedManyWithoutReceiverTenantInput
+  transfersSent?: Prisma.PatientTransferCreateNestedManyWithoutSourceTenantInput
+  transfersReceived?: Prisma.PatientTransferCreateNestedManyWithoutDestinationTenantInput
+}
+
+export type TenantUncheckedCreateWithoutShiftEodReportsInput = {
+  id?: string
+  name: string
+  slug: string
+  legalName?: string | null
+  logoUrl?: string | null
+  email?: string | null
+  phone?: string | null
+  website?: string | null
+  status?: $Enums.TenantStatus
+  defaultCurrency?: $Enums.Currency
+  defaultTimezone?: string
+  defaultLocale?: string
+  currentSubscriptionId?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  deletedAt?: Date | string | null
+  patientAccount?: Prisma.PatientAccountUncheckedCreateNestedManyWithoutTenantInput
+  queueSequence?: Prisma.QueueSequenceUncheckedCreateNestedManyWithoutTenantInput
+  subscriptions?: Prisma.TenantSubscriptionUncheckedCreateNestedManyWithoutTenantInput
+  settings?: Prisma.TenantSettingUncheckedCreateNestedManyWithoutTenantInput
+  memberships?: Prisma.MembershipUncheckedCreateNestedManyWithoutTenantInput
+  membershipInvites?: Prisma.MembershipInviteUncheckedCreateNestedManyWithoutTenantInput
+  roles?: Prisma.RoleUncheckedCreateNestedManyWithoutTenantInput
+  locations?: Prisma.LocationUncheckedCreateNestedManyWithoutTenantInput
+  departments?: Prisma.DepartmentUncheckedCreateNestedManyWithoutTenantInput
+  staffProfiles?: Prisma.StaffProfileUncheckedCreateNestedManyWithoutTenantInput
+  staffAssignments?: Prisma.StaffAssignmentUncheckedCreateNestedManyWithoutTenantInput
+  calendars?: Prisma.CalendarUncheckedCreateNestedManyWithoutTenantInput
+  calendarEvents?: Prisma.CalendarEventUncheckedCreateNestedManyWithoutTenantInput
+  shiftTemplates?: Prisma.ShiftTemplateUncheckedCreateNestedManyWithoutTenantInput
+  shifts?: Prisma.ShiftUncheckedCreateNestedManyWithoutTenantInput
+  shiftAttendances?: Prisma.ShiftAttendanceUncheckedCreateNestedManyWithoutTenantInput
+  wards?: Prisma.WardUncheckedCreateNestedManyWithoutTenantInput
+  rooms?: Prisma.RoomUncheckedCreateNestedManyWithoutTenantInput
+  beds?: Prisma.BedUncheckedCreateNestedManyWithoutTenantInput
+  bedOccupancies?: Prisma.BedOccupancyUncheckedCreateNestedManyWithoutTenantInput
+  patients?: Prisma.PatientUncheckedCreateNestedManyWithoutTenantInput
+  allergies?: Prisma.AllergyUncheckedCreateNestedManyWithoutTenantInput
+  insurancePolicies?: Prisma.InsurancePolicyUncheckedCreateNestedManyWithoutTenantInput
+  emergencyContacts?: Prisma.EmergencyContactUncheckedCreateNestedManyWithoutTenantInput
+  appointments?: Prisma.AppointmentUncheckedCreateNestedManyWithoutTenantInput
+  encounters?: Prisma.EncounterUncheckedCreateNestedManyWithoutTenantInput
+  admissions?: Prisma.AdmissionUncheckedCreateNestedManyWithoutTenantInput
+  vitalSigns?: Prisma.VitalSignUncheckedCreateNestedManyWithoutTenantInput
+  diagnoses?: Prisma.DiagnosesUncheckedCreateNestedManyWithoutTenantInput
+  prescriptions?: Prisma.PrescriptionUncheckedCreateNestedManyWithoutTenantInput
+  prescriptionItems?: Prisma.PrescriptionItemUncheckedCreateNestedManyWithoutTenantInput
+  medications?: Prisma.MedicationUncheckedCreateNestedManyWithoutTenantInput
+  dispenseRecords?: Prisma.DispenseRecordUncheckedCreateNestedManyWithoutTenantInput
+  dispenseItems?: Prisma.DispenseItemUncheckedCreateNestedManyWithoutTenantInput
+  labTestCatalogs?: Prisma.LabTestCatalogUncheckedCreateNestedManyWithoutTenantInput
+  labOrders?: Prisma.LabOrderUncheckedCreateNestedManyWithoutTenantInput
+  labOrderItems?: Prisma.LabOrderItemUncheckedCreateNestedManyWithoutTenantInput
+  radiologyTestCatalogs?: Prisma.RadiologyTestCatalogUncheckedCreateNestedManyWithoutTenantInput
+  radiologyOrders?: Prisma.RadiologyOrderUncheckedCreateNestedManyWithoutTenantInput
+  radiologyOrderItems?: Prisma.RadiologyOrderItemUncheckedCreateNestedManyWithoutTenantInput
+  inventoryItems?: Prisma.InventoryItemUncheckedCreateNestedManyWithoutTenantInput
+  stockMovements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutTenantInput
+  invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutTenantInput
+  invoiceItems?: Prisma.InvoiceItemUncheckedCreateNestedManyWithoutTenantInput
+  payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutTenantInput
+  tenantSubscriptionEvent?: Prisma.TenantSubscriptionEventUncheckedCreateNestedManyWithoutTenantInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutTenantInput
+  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutTenantInput
+  files?: Prisma.FileAttachmentUncheckedCreateNestedManyWithoutTenantInput
+  mrnSequences?: Prisma.MrnSequenceUncheckedCreateNestedManyWithoutTenantInput
+  sentConnectionRequests?: Prisma.TenantConnectionUncheckedCreateNestedManyWithoutRequesterTenantInput
+  receivedConnectionRequests?: Prisma.TenantConnectionUncheckedCreateNestedManyWithoutReceiverTenantInput
+  transfersSent?: Prisma.PatientTransferUncheckedCreateNestedManyWithoutSourceTenantInput
+  transfersReceived?: Prisma.PatientTransferUncheckedCreateNestedManyWithoutDestinationTenantInput
+}
+
+export type TenantCreateOrConnectWithoutShiftEodReportsInput = {
+  where: Prisma.TenantWhereUniqueInput
+  create: Prisma.XOR<Prisma.TenantCreateWithoutShiftEodReportsInput, Prisma.TenantUncheckedCreateWithoutShiftEodReportsInput>
+}
+
+export type TenantUpsertWithoutShiftEodReportsInput = {
+  update: Prisma.XOR<Prisma.TenantUpdateWithoutShiftEodReportsInput, Prisma.TenantUncheckedUpdateWithoutShiftEodReportsInput>
+  create: Prisma.XOR<Prisma.TenantCreateWithoutShiftEodReportsInput, Prisma.TenantUncheckedCreateWithoutShiftEodReportsInput>
+  where?: Prisma.TenantWhereInput
+}
+
+export type TenantUpdateToOneWithWhereWithoutShiftEodReportsInput = {
+  where?: Prisma.TenantWhereInput
+  data: Prisma.XOR<Prisma.TenantUpdateWithoutShiftEodReportsInput, Prisma.TenantUncheckedUpdateWithoutShiftEodReportsInput>
+}
+
+export type TenantUpdateWithoutShiftEodReportsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  legalName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  logoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  website?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumTenantStatusFieldUpdateOperationsInput | $Enums.TenantStatus
+  defaultCurrency?: Prisma.EnumCurrencyFieldUpdateOperationsInput | $Enums.Currency
+  defaultTimezone?: Prisma.StringFieldUpdateOperationsInput | string
+  defaultLocale?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  patientAccount?: Prisma.PatientAccountUpdateManyWithoutTenantNestedInput
+  queueSequence?: Prisma.QueueSequenceUpdateManyWithoutTenantNestedInput
+  currentSubscription?: Prisma.TenantSubscriptionUpdateOneWithoutCurrentForTenantNestedInput
+  subscriptions?: Prisma.TenantSubscriptionUpdateManyWithoutTenantNestedInput
+  settings?: Prisma.TenantSettingUpdateManyWithoutTenantNestedInput
+  memberships?: Prisma.MembershipUpdateManyWithoutTenantNestedInput
+  membershipInvites?: Prisma.MembershipInviteUpdateManyWithoutTenantNestedInput
+  roles?: Prisma.RoleUpdateManyWithoutTenantNestedInput
+  locations?: Prisma.LocationUpdateManyWithoutTenantNestedInput
+  departments?: Prisma.DepartmentUpdateManyWithoutTenantNestedInput
+  staffProfiles?: Prisma.StaffProfileUpdateManyWithoutTenantNestedInput
+  staffAssignments?: Prisma.StaffAssignmentUpdateManyWithoutTenantNestedInput
+  calendars?: Prisma.CalendarUpdateManyWithoutTenantNestedInput
+  calendarEvents?: Prisma.CalendarEventUpdateManyWithoutTenantNestedInput
+  shiftTemplates?: Prisma.ShiftTemplateUpdateManyWithoutTenantNestedInput
+  shifts?: Prisma.ShiftUpdateManyWithoutTenantNestedInput
+  shiftAttendances?: Prisma.ShiftAttendanceUpdateManyWithoutTenantNestedInput
+  wards?: Prisma.WardUpdateManyWithoutTenantNestedInput
+  rooms?: Prisma.RoomUpdateManyWithoutTenantNestedInput
+  beds?: Prisma.BedUpdateManyWithoutTenantNestedInput
+  bedOccupancies?: Prisma.BedOccupancyUpdateManyWithoutTenantNestedInput
+  patients?: Prisma.PatientUpdateManyWithoutTenantNestedInput
+  allergies?: Prisma.AllergyUpdateManyWithoutTenantNestedInput
+  insurancePolicies?: Prisma.InsurancePolicyUpdateManyWithoutTenantNestedInput
+  emergencyContacts?: Prisma.EmergencyContactUpdateManyWithoutTenantNestedInput
+  appointments?: Prisma.AppointmentUpdateManyWithoutTenantNestedInput
+  encounters?: Prisma.EncounterUpdateManyWithoutTenantNestedInput
+  admissions?: Prisma.AdmissionUpdateManyWithoutTenantNestedInput
+  vitalSigns?: Prisma.VitalSignUpdateManyWithoutTenantNestedInput
+  diagnoses?: Prisma.DiagnosesUpdateManyWithoutTenantNestedInput
+  prescriptions?: Prisma.PrescriptionUpdateManyWithoutTenantNestedInput
+  prescriptionItems?: Prisma.PrescriptionItemUpdateManyWithoutTenantNestedInput
+  medications?: Prisma.MedicationUpdateManyWithoutTenantNestedInput
+  dispenseRecords?: Prisma.DispenseRecordUpdateManyWithoutTenantNestedInput
+  dispenseItems?: Prisma.DispenseItemUpdateManyWithoutTenantNestedInput
+  labTestCatalogs?: Prisma.LabTestCatalogUpdateManyWithoutTenantNestedInput
+  labOrders?: Prisma.LabOrderUpdateManyWithoutTenantNestedInput
+  labOrderItems?: Prisma.LabOrderItemUpdateManyWithoutTenantNestedInput
+  radiologyTestCatalogs?: Prisma.RadiologyTestCatalogUpdateManyWithoutTenantNestedInput
+  radiologyOrders?: Prisma.RadiologyOrderUpdateManyWithoutTenantNestedInput
+  radiologyOrderItems?: Prisma.RadiologyOrderItemUpdateManyWithoutTenantNestedInput
+  inventoryItems?: Prisma.InventoryItemUpdateManyWithoutTenantNestedInput
+  stockMovements?: Prisma.StockMovementUpdateManyWithoutTenantNestedInput
+  invoices?: Prisma.InvoiceUpdateManyWithoutTenantNestedInput
+  invoiceItems?: Prisma.InvoiceItemUpdateManyWithoutTenantNestedInput
+  payments?: Prisma.PaymentUpdateManyWithoutTenantNestedInput
+  tenantSubscriptionEvent?: Prisma.TenantSubscriptionEventUpdateManyWithoutTenantNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutTenantNestedInput
+  notifications?: Prisma.NotificationUpdateManyWithoutTenantNestedInput
+  files?: Prisma.FileAttachmentUpdateManyWithoutTenantNestedInput
+  mrnSequences?: Prisma.MrnSequenceUpdateManyWithoutTenantNestedInput
+  sentConnectionRequests?: Prisma.TenantConnectionUpdateManyWithoutRequesterTenantNestedInput
+  receivedConnectionRequests?: Prisma.TenantConnectionUpdateManyWithoutReceiverTenantNestedInput
+  transfersSent?: Prisma.PatientTransferUpdateManyWithoutSourceTenantNestedInput
+  transfersReceived?: Prisma.PatientTransferUpdateManyWithoutDestinationTenantNestedInput
+}
+
+export type TenantUncheckedUpdateWithoutShiftEodReportsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  legalName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  logoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  website?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumTenantStatusFieldUpdateOperationsInput | $Enums.TenantStatus
+  defaultCurrency?: Prisma.EnumCurrencyFieldUpdateOperationsInput | $Enums.Currency
+  defaultTimezone?: Prisma.StringFieldUpdateOperationsInput | string
+  defaultLocale?: Prisma.StringFieldUpdateOperationsInput | string
+  currentSubscriptionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  patientAccount?: Prisma.PatientAccountUncheckedUpdateManyWithoutTenantNestedInput
+  queueSequence?: Prisma.QueueSequenceUncheckedUpdateManyWithoutTenantNestedInput
+  subscriptions?: Prisma.TenantSubscriptionUncheckedUpdateManyWithoutTenantNestedInput
+  settings?: Prisma.TenantSettingUncheckedUpdateManyWithoutTenantNestedInput
+  memberships?: Prisma.MembershipUncheckedUpdateManyWithoutTenantNestedInput
+  membershipInvites?: Prisma.MembershipInviteUncheckedUpdateManyWithoutTenantNestedInput
+  roles?: Prisma.RoleUncheckedUpdateManyWithoutTenantNestedInput
+  locations?: Prisma.LocationUncheckedUpdateManyWithoutTenantNestedInput
+  departments?: Prisma.DepartmentUncheckedUpdateManyWithoutTenantNestedInput
+  staffProfiles?: Prisma.StaffProfileUncheckedUpdateManyWithoutTenantNestedInput
+  staffAssignments?: Prisma.StaffAssignmentUncheckedUpdateManyWithoutTenantNestedInput
+  calendars?: Prisma.CalendarUncheckedUpdateManyWithoutTenantNestedInput
+  calendarEvents?: Prisma.CalendarEventUncheckedUpdateManyWithoutTenantNestedInput
+  shiftTemplates?: Prisma.ShiftTemplateUncheckedUpdateManyWithoutTenantNestedInput
+  shifts?: Prisma.ShiftUncheckedUpdateManyWithoutTenantNestedInput
+  shiftAttendances?: Prisma.ShiftAttendanceUncheckedUpdateManyWithoutTenantNestedInput
   wards?: Prisma.WardUncheckedUpdateManyWithoutTenantNestedInput
   rooms?: Prisma.RoomUncheckedUpdateManyWithoutTenantNestedInput
   beds?: Prisma.BedUncheckedUpdateManyWithoutTenantNestedInput
@@ -9717,7 +11028,10 @@ export type TenantCreateWithoutStaffProfilesInput = {
   staffAssignments?: Prisma.StaffAssignmentCreateNestedManyWithoutTenantInput
   calendars?: Prisma.CalendarCreateNestedManyWithoutTenantInput
   calendarEvents?: Prisma.CalendarEventCreateNestedManyWithoutTenantInput
+  shiftTemplates?: Prisma.ShiftTemplateCreateNestedManyWithoutTenantInput
   shifts?: Prisma.ShiftCreateNestedManyWithoutTenantInput
+  shiftAttendances?: Prisma.ShiftAttendanceCreateNestedManyWithoutTenantInput
+  shiftEodReports?: Prisma.ShiftEodReportCreateNestedManyWithoutTenantInput
   wards?: Prisma.WardCreateNestedManyWithoutTenantInput
   rooms?: Prisma.RoomCreateNestedManyWithoutTenantInput
   beds?: Prisma.BedCreateNestedManyWithoutTenantInput
@@ -9787,7 +11101,10 @@ export type TenantUncheckedCreateWithoutStaffProfilesInput = {
   staffAssignments?: Prisma.StaffAssignmentUncheckedCreateNestedManyWithoutTenantInput
   calendars?: Prisma.CalendarUncheckedCreateNestedManyWithoutTenantInput
   calendarEvents?: Prisma.CalendarEventUncheckedCreateNestedManyWithoutTenantInput
+  shiftTemplates?: Prisma.ShiftTemplateUncheckedCreateNestedManyWithoutTenantInput
   shifts?: Prisma.ShiftUncheckedCreateNestedManyWithoutTenantInput
+  shiftAttendances?: Prisma.ShiftAttendanceUncheckedCreateNestedManyWithoutTenantInput
+  shiftEodReports?: Prisma.ShiftEodReportUncheckedCreateNestedManyWithoutTenantInput
   wards?: Prisma.WardUncheckedCreateNestedManyWithoutTenantInput
   rooms?: Prisma.RoomUncheckedCreateNestedManyWithoutTenantInput
   beds?: Prisma.BedUncheckedCreateNestedManyWithoutTenantInput
@@ -9873,7 +11190,10 @@ export type TenantUpdateWithoutStaffProfilesInput = {
   staffAssignments?: Prisma.StaffAssignmentUpdateManyWithoutTenantNestedInput
   calendars?: Prisma.CalendarUpdateManyWithoutTenantNestedInput
   calendarEvents?: Prisma.CalendarEventUpdateManyWithoutTenantNestedInput
+  shiftTemplates?: Prisma.ShiftTemplateUpdateManyWithoutTenantNestedInput
   shifts?: Prisma.ShiftUpdateManyWithoutTenantNestedInput
+  shiftAttendances?: Prisma.ShiftAttendanceUpdateManyWithoutTenantNestedInput
+  shiftEodReports?: Prisma.ShiftEodReportUpdateManyWithoutTenantNestedInput
   wards?: Prisma.WardUpdateManyWithoutTenantNestedInput
   rooms?: Prisma.RoomUpdateManyWithoutTenantNestedInput
   beds?: Prisma.BedUpdateManyWithoutTenantNestedInput
@@ -9943,7 +11263,10 @@ export type TenantUncheckedUpdateWithoutStaffProfilesInput = {
   staffAssignments?: Prisma.StaffAssignmentUncheckedUpdateManyWithoutTenantNestedInput
   calendars?: Prisma.CalendarUncheckedUpdateManyWithoutTenantNestedInput
   calendarEvents?: Prisma.CalendarEventUncheckedUpdateManyWithoutTenantNestedInput
+  shiftTemplates?: Prisma.ShiftTemplateUncheckedUpdateManyWithoutTenantNestedInput
   shifts?: Prisma.ShiftUncheckedUpdateManyWithoutTenantNestedInput
+  shiftAttendances?: Prisma.ShiftAttendanceUncheckedUpdateManyWithoutTenantNestedInput
+  shiftEodReports?: Prisma.ShiftEodReportUncheckedUpdateManyWithoutTenantNestedInput
   wards?: Prisma.WardUncheckedUpdateManyWithoutTenantNestedInput
   rooms?: Prisma.RoomUncheckedUpdateManyWithoutTenantNestedInput
   beds?: Prisma.BedUncheckedUpdateManyWithoutTenantNestedInput
@@ -10013,7 +11336,10 @@ export type TenantCreateWithoutStaffAssignmentsInput = {
   staffProfiles?: Prisma.StaffProfileCreateNestedManyWithoutTenantInput
   calendars?: Prisma.CalendarCreateNestedManyWithoutTenantInput
   calendarEvents?: Prisma.CalendarEventCreateNestedManyWithoutTenantInput
+  shiftTemplates?: Prisma.ShiftTemplateCreateNestedManyWithoutTenantInput
   shifts?: Prisma.ShiftCreateNestedManyWithoutTenantInput
+  shiftAttendances?: Prisma.ShiftAttendanceCreateNestedManyWithoutTenantInput
+  shiftEodReports?: Prisma.ShiftEodReportCreateNestedManyWithoutTenantInput
   wards?: Prisma.WardCreateNestedManyWithoutTenantInput
   rooms?: Prisma.RoomCreateNestedManyWithoutTenantInput
   beds?: Prisma.BedCreateNestedManyWithoutTenantInput
@@ -10083,7 +11409,10 @@ export type TenantUncheckedCreateWithoutStaffAssignmentsInput = {
   staffProfiles?: Prisma.StaffProfileUncheckedCreateNestedManyWithoutTenantInput
   calendars?: Prisma.CalendarUncheckedCreateNestedManyWithoutTenantInput
   calendarEvents?: Prisma.CalendarEventUncheckedCreateNestedManyWithoutTenantInput
+  shiftTemplates?: Prisma.ShiftTemplateUncheckedCreateNestedManyWithoutTenantInput
   shifts?: Prisma.ShiftUncheckedCreateNestedManyWithoutTenantInput
+  shiftAttendances?: Prisma.ShiftAttendanceUncheckedCreateNestedManyWithoutTenantInput
+  shiftEodReports?: Prisma.ShiftEodReportUncheckedCreateNestedManyWithoutTenantInput
   wards?: Prisma.WardUncheckedCreateNestedManyWithoutTenantInput
   rooms?: Prisma.RoomUncheckedCreateNestedManyWithoutTenantInput
   beds?: Prisma.BedUncheckedCreateNestedManyWithoutTenantInput
@@ -10169,7 +11498,10 @@ export type TenantUpdateWithoutStaffAssignmentsInput = {
   staffProfiles?: Prisma.StaffProfileUpdateManyWithoutTenantNestedInput
   calendars?: Prisma.CalendarUpdateManyWithoutTenantNestedInput
   calendarEvents?: Prisma.CalendarEventUpdateManyWithoutTenantNestedInput
+  shiftTemplates?: Prisma.ShiftTemplateUpdateManyWithoutTenantNestedInput
   shifts?: Prisma.ShiftUpdateManyWithoutTenantNestedInput
+  shiftAttendances?: Prisma.ShiftAttendanceUpdateManyWithoutTenantNestedInput
+  shiftEodReports?: Prisma.ShiftEodReportUpdateManyWithoutTenantNestedInput
   wards?: Prisma.WardUpdateManyWithoutTenantNestedInput
   rooms?: Prisma.RoomUpdateManyWithoutTenantNestedInput
   beds?: Prisma.BedUpdateManyWithoutTenantNestedInput
@@ -10239,7 +11571,10 @@ export type TenantUncheckedUpdateWithoutStaffAssignmentsInput = {
   staffProfiles?: Prisma.StaffProfileUncheckedUpdateManyWithoutTenantNestedInput
   calendars?: Prisma.CalendarUncheckedUpdateManyWithoutTenantNestedInput
   calendarEvents?: Prisma.CalendarEventUncheckedUpdateManyWithoutTenantNestedInput
+  shiftTemplates?: Prisma.ShiftTemplateUncheckedUpdateManyWithoutTenantNestedInput
   shifts?: Prisma.ShiftUncheckedUpdateManyWithoutTenantNestedInput
+  shiftAttendances?: Prisma.ShiftAttendanceUncheckedUpdateManyWithoutTenantNestedInput
+  shiftEodReports?: Prisma.ShiftEodReportUncheckedUpdateManyWithoutTenantNestedInput
   wards?: Prisma.WardUncheckedUpdateManyWithoutTenantNestedInput
   rooms?: Prisma.RoomUncheckedUpdateManyWithoutTenantNestedInput
   beds?: Prisma.BedUncheckedUpdateManyWithoutTenantNestedInput
@@ -10310,7 +11645,10 @@ export type TenantCreateWithoutWardsInput = {
   staffAssignments?: Prisma.StaffAssignmentCreateNestedManyWithoutTenantInput
   calendars?: Prisma.CalendarCreateNestedManyWithoutTenantInput
   calendarEvents?: Prisma.CalendarEventCreateNestedManyWithoutTenantInput
+  shiftTemplates?: Prisma.ShiftTemplateCreateNestedManyWithoutTenantInput
   shifts?: Prisma.ShiftCreateNestedManyWithoutTenantInput
+  shiftAttendances?: Prisma.ShiftAttendanceCreateNestedManyWithoutTenantInput
+  shiftEodReports?: Prisma.ShiftEodReportCreateNestedManyWithoutTenantInput
   rooms?: Prisma.RoomCreateNestedManyWithoutTenantInput
   beds?: Prisma.BedCreateNestedManyWithoutTenantInput
   bedOccupancies?: Prisma.BedOccupancyCreateNestedManyWithoutTenantInput
@@ -10380,7 +11718,10 @@ export type TenantUncheckedCreateWithoutWardsInput = {
   staffAssignments?: Prisma.StaffAssignmentUncheckedCreateNestedManyWithoutTenantInput
   calendars?: Prisma.CalendarUncheckedCreateNestedManyWithoutTenantInput
   calendarEvents?: Prisma.CalendarEventUncheckedCreateNestedManyWithoutTenantInput
+  shiftTemplates?: Prisma.ShiftTemplateUncheckedCreateNestedManyWithoutTenantInput
   shifts?: Prisma.ShiftUncheckedCreateNestedManyWithoutTenantInput
+  shiftAttendances?: Prisma.ShiftAttendanceUncheckedCreateNestedManyWithoutTenantInput
+  shiftEodReports?: Prisma.ShiftEodReportUncheckedCreateNestedManyWithoutTenantInput
   rooms?: Prisma.RoomUncheckedCreateNestedManyWithoutTenantInput
   beds?: Prisma.BedUncheckedCreateNestedManyWithoutTenantInput
   bedOccupancies?: Prisma.BedOccupancyUncheckedCreateNestedManyWithoutTenantInput
@@ -10466,7 +11807,10 @@ export type TenantUpdateWithoutWardsInput = {
   staffAssignments?: Prisma.StaffAssignmentUpdateManyWithoutTenantNestedInput
   calendars?: Prisma.CalendarUpdateManyWithoutTenantNestedInput
   calendarEvents?: Prisma.CalendarEventUpdateManyWithoutTenantNestedInput
+  shiftTemplates?: Prisma.ShiftTemplateUpdateManyWithoutTenantNestedInput
   shifts?: Prisma.ShiftUpdateManyWithoutTenantNestedInput
+  shiftAttendances?: Prisma.ShiftAttendanceUpdateManyWithoutTenantNestedInput
+  shiftEodReports?: Prisma.ShiftEodReportUpdateManyWithoutTenantNestedInput
   rooms?: Prisma.RoomUpdateManyWithoutTenantNestedInput
   beds?: Prisma.BedUpdateManyWithoutTenantNestedInput
   bedOccupancies?: Prisma.BedOccupancyUpdateManyWithoutTenantNestedInput
@@ -10536,7 +11880,10 @@ export type TenantUncheckedUpdateWithoutWardsInput = {
   staffAssignments?: Prisma.StaffAssignmentUncheckedUpdateManyWithoutTenantNestedInput
   calendars?: Prisma.CalendarUncheckedUpdateManyWithoutTenantNestedInput
   calendarEvents?: Prisma.CalendarEventUncheckedUpdateManyWithoutTenantNestedInput
+  shiftTemplates?: Prisma.ShiftTemplateUncheckedUpdateManyWithoutTenantNestedInput
   shifts?: Prisma.ShiftUncheckedUpdateManyWithoutTenantNestedInput
+  shiftAttendances?: Prisma.ShiftAttendanceUncheckedUpdateManyWithoutTenantNestedInput
+  shiftEodReports?: Prisma.ShiftEodReportUncheckedUpdateManyWithoutTenantNestedInput
   rooms?: Prisma.RoomUncheckedUpdateManyWithoutTenantNestedInput
   beds?: Prisma.BedUncheckedUpdateManyWithoutTenantNestedInput
   bedOccupancies?: Prisma.BedOccupancyUncheckedUpdateManyWithoutTenantNestedInput
@@ -10606,7 +11953,10 @@ export type TenantCreateWithoutAllergiesInput = {
   staffAssignments?: Prisma.StaffAssignmentCreateNestedManyWithoutTenantInput
   calendars?: Prisma.CalendarCreateNestedManyWithoutTenantInput
   calendarEvents?: Prisma.CalendarEventCreateNestedManyWithoutTenantInput
+  shiftTemplates?: Prisma.ShiftTemplateCreateNestedManyWithoutTenantInput
   shifts?: Prisma.ShiftCreateNestedManyWithoutTenantInput
+  shiftAttendances?: Prisma.ShiftAttendanceCreateNestedManyWithoutTenantInput
+  shiftEodReports?: Prisma.ShiftEodReportCreateNestedManyWithoutTenantInput
   wards?: Prisma.WardCreateNestedManyWithoutTenantInput
   rooms?: Prisma.RoomCreateNestedManyWithoutTenantInput
   beds?: Prisma.BedCreateNestedManyWithoutTenantInput
@@ -10676,7 +12026,10 @@ export type TenantUncheckedCreateWithoutAllergiesInput = {
   staffAssignments?: Prisma.StaffAssignmentUncheckedCreateNestedManyWithoutTenantInput
   calendars?: Prisma.CalendarUncheckedCreateNestedManyWithoutTenantInput
   calendarEvents?: Prisma.CalendarEventUncheckedCreateNestedManyWithoutTenantInput
+  shiftTemplates?: Prisma.ShiftTemplateUncheckedCreateNestedManyWithoutTenantInput
   shifts?: Prisma.ShiftUncheckedCreateNestedManyWithoutTenantInput
+  shiftAttendances?: Prisma.ShiftAttendanceUncheckedCreateNestedManyWithoutTenantInput
+  shiftEodReports?: Prisma.ShiftEodReportUncheckedCreateNestedManyWithoutTenantInput
   wards?: Prisma.WardUncheckedCreateNestedManyWithoutTenantInput
   rooms?: Prisma.RoomUncheckedCreateNestedManyWithoutTenantInput
   beds?: Prisma.BedUncheckedCreateNestedManyWithoutTenantInput
@@ -10762,7 +12115,10 @@ export type TenantUpdateWithoutAllergiesInput = {
   staffAssignments?: Prisma.StaffAssignmentUpdateManyWithoutTenantNestedInput
   calendars?: Prisma.CalendarUpdateManyWithoutTenantNestedInput
   calendarEvents?: Prisma.CalendarEventUpdateManyWithoutTenantNestedInput
+  shiftTemplates?: Prisma.ShiftTemplateUpdateManyWithoutTenantNestedInput
   shifts?: Prisma.ShiftUpdateManyWithoutTenantNestedInput
+  shiftAttendances?: Prisma.ShiftAttendanceUpdateManyWithoutTenantNestedInput
+  shiftEodReports?: Prisma.ShiftEodReportUpdateManyWithoutTenantNestedInput
   wards?: Prisma.WardUpdateManyWithoutTenantNestedInput
   rooms?: Prisma.RoomUpdateManyWithoutTenantNestedInput
   beds?: Prisma.BedUpdateManyWithoutTenantNestedInput
@@ -10832,7 +12188,10 @@ export type TenantUncheckedUpdateWithoutAllergiesInput = {
   staffAssignments?: Prisma.StaffAssignmentUncheckedUpdateManyWithoutTenantNestedInput
   calendars?: Prisma.CalendarUncheckedUpdateManyWithoutTenantNestedInput
   calendarEvents?: Prisma.CalendarEventUncheckedUpdateManyWithoutTenantNestedInput
+  shiftTemplates?: Prisma.ShiftTemplateUncheckedUpdateManyWithoutTenantNestedInput
   shifts?: Prisma.ShiftUncheckedUpdateManyWithoutTenantNestedInput
+  shiftAttendances?: Prisma.ShiftAttendanceUncheckedUpdateManyWithoutTenantNestedInput
+  shiftEodReports?: Prisma.ShiftEodReportUncheckedUpdateManyWithoutTenantNestedInput
   wards?: Prisma.WardUncheckedUpdateManyWithoutTenantNestedInput
   rooms?: Prisma.RoomUncheckedUpdateManyWithoutTenantNestedInput
   beds?: Prisma.BedUncheckedUpdateManyWithoutTenantNestedInput
@@ -10902,7 +12261,10 @@ export type TenantCreateWithoutEmergencyContactsInput = {
   staffAssignments?: Prisma.StaffAssignmentCreateNestedManyWithoutTenantInput
   calendars?: Prisma.CalendarCreateNestedManyWithoutTenantInput
   calendarEvents?: Prisma.CalendarEventCreateNestedManyWithoutTenantInput
+  shiftTemplates?: Prisma.ShiftTemplateCreateNestedManyWithoutTenantInput
   shifts?: Prisma.ShiftCreateNestedManyWithoutTenantInput
+  shiftAttendances?: Prisma.ShiftAttendanceCreateNestedManyWithoutTenantInput
+  shiftEodReports?: Prisma.ShiftEodReportCreateNestedManyWithoutTenantInput
   wards?: Prisma.WardCreateNestedManyWithoutTenantInput
   rooms?: Prisma.RoomCreateNestedManyWithoutTenantInput
   beds?: Prisma.BedCreateNestedManyWithoutTenantInput
@@ -10972,7 +12334,10 @@ export type TenantUncheckedCreateWithoutEmergencyContactsInput = {
   staffAssignments?: Prisma.StaffAssignmentUncheckedCreateNestedManyWithoutTenantInput
   calendars?: Prisma.CalendarUncheckedCreateNestedManyWithoutTenantInput
   calendarEvents?: Prisma.CalendarEventUncheckedCreateNestedManyWithoutTenantInput
+  shiftTemplates?: Prisma.ShiftTemplateUncheckedCreateNestedManyWithoutTenantInput
   shifts?: Prisma.ShiftUncheckedCreateNestedManyWithoutTenantInput
+  shiftAttendances?: Prisma.ShiftAttendanceUncheckedCreateNestedManyWithoutTenantInput
+  shiftEodReports?: Prisma.ShiftEodReportUncheckedCreateNestedManyWithoutTenantInput
   wards?: Prisma.WardUncheckedCreateNestedManyWithoutTenantInput
   rooms?: Prisma.RoomUncheckedCreateNestedManyWithoutTenantInput
   beds?: Prisma.BedUncheckedCreateNestedManyWithoutTenantInput
@@ -11058,7 +12423,10 @@ export type TenantUpdateWithoutEmergencyContactsInput = {
   staffAssignments?: Prisma.StaffAssignmentUpdateManyWithoutTenantNestedInput
   calendars?: Prisma.CalendarUpdateManyWithoutTenantNestedInput
   calendarEvents?: Prisma.CalendarEventUpdateManyWithoutTenantNestedInput
+  shiftTemplates?: Prisma.ShiftTemplateUpdateManyWithoutTenantNestedInput
   shifts?: Prisma.ShiftUpdateManyWithoutTenantNestedInput
+  shiftAttendances?: Prisma.ShiftAttendanceUpdateManyWithoutTenantNestedInput
+  shiftEodReports?: Prisma.ShiftEodReportUpdateManyWithoutTenantNestedInput
   wards?: Prisma.WardUpdateManyWithoutTenantNestedInput
   rooms?: Prisma.RoomUpdateManyWithoutTenantNestedInput
   beds?: Prisma.BedUpdateManyWithoutTenantNestedInput
@@ -11128,7 +12496,10 @@ export type TenantUncheckedUpdateWithoutEmergencyContactsInput = {
   staffAssignments?: Prisma.StaffAssignmentUncheckedUpdateManyWithoutTenantNestedInput
   calendars?: Prisma.CalendarUncheckedUpdateManyWithoutTenantNestedInput
   calendarEvents?: Prisma.CalendarEventUncheckedUpdateManyWithoutTenantNestedInput
+  shiftTemplates?: Prisma.ShiftTemplateUncheckedUpdateManyWithoutTenantNestedInput
   shifts?: Prisma.ShiftUncheckedUpdateManyWithoutTenantNestedInput
+  shiftAttendances?: Prisma.ShiftAttendanceUncheckedUpdateManyWithoutTenantNestedInput
+  shiftEodReports?: Prisma.ShiftEodReportUncheckedUpdateManyWithoutTenantNestedInput
   wards?: Prisma.WardUncheckedUpdateManyWithoutTenantNestedInput
   rooms?: Prisma.RoomUncheckedUpdateManyWithoutTenantNestedInput
   beds?: Prisma.BedUncheckedUpdateManyWithoutTenantNestedInput
@@ -11198,7 +12569,10 @@ export type TenantCreateWithoutInsurancePoliciesInput = {
   staffAssignments?: Prisma.StaffAssignmentCreateNestedManyWithoutTenantInput
   calendars?: Prisma.CalendarCreateNestedManyWithoutTenantInput
   calendarEvents?: Prisma.CalendarEventCreateNestedManyWithoutTenantInput
+  shiftTemplates?: Prisma.ShiftTemplateCreateNestedManyWithoutTenantInput
   shifts?: Prisma.ShiftCreateNestedManyWithoutTenantInput
+  shiftAttendances?: Prisma.ShiftAttendanceCreateNestedManyWithoutTenantInput
+  shiftEodReports?: Prisma.ShiftEodReportCreateNestedManyWithoutTenantInput
   wards?: Prisma.WardCreateNestedManyWithoutTenantInput
   rooms?: Prisma.RoomCreateNestedManyWithoutTenantInput
   beds?: Prisma.BedCreateNestedManyWithoutTenantInput
@@ -11268,7 +12642,10 @@ export type TenantUncheckedCreateWithoutInsurancePoliciesInput = {
   staffAssignments?: Prisma.StaffAssignmentUncheckedCreateNestedManyWithoutTenantInput
   calendars?: Prisma.CalendarUncheckedCreateNestedManyWithoutTenantInput
   calendarEvents?: Prisma.CalendarEventUncheckedCreateNestedManyWithoutTenantInput
+  shiftTemplates?: Prisma.ShiftTemplateUncheckedCreateNestedManyWithoutTenantInput
   shifts?: Prisma.ShiftUncheckedCreateNestedManyWithoutTenantInput
+  shiftAttendances?: Prisma.ShiftAttendanceUncheckedCreateNestedManyWithoutTenantInput
+  shiftEodReports?: Prisma.ShiftEodReportUncheckedCreateNestedManyWithoutTenantInput
   wards?: Prisma.WardUncheckedCreateNestedManyWithoutTenantInput
   rooms?: Prisma.RoomUncheckedCreateNestedManyWithoutTenantInput
   beds?: Prisma.BedUncheckedCreateNestedManyWithoutTenantInput
@@ -11354,7 +12731,10 @@ export type TenantUpdateWithoutInsurancePoliciesInput = {
   staffAssignments?: Prisma.StaffAssignmentUpdateManyWithoutTenantNestedInput
   calendars?: Prisma.CalendarUpdateManyWithoutTenantNestedInput
   calendarEvents?: Prisma.CalendarEventUpdateManyWithoutTenantNestedInput
+  shiftTemplates?: Prisma.ShiftTemplateUpdateManyWithoutTenantNestedInput
   shifts?: Prisma.ShiftUpdateManyWithoutTenantNestedInput
+  shiftAttendances?: Prisma.ShiftAttendanceUpdateManyWithoutTenantNestedInput
+  shiftEodReports?: Prisma.ShiftEodReportUpdateManyWithoutTenantNestedInput
   wards?: Prisma.WardUpdateManyWithoutTenantNestedInput
   rooms?: Prisma.RoomUpdateManyWithoutTenantNestedInput
   beds?: Prisma.BedUpdateManyWithoutTenantNestedInput
@@ -11424,7 +12804,10 @@ export type TenantUncheckedUpdateWithoutInsurancePoliciesInput = {
   staffAssignments?: Prisma.StaffAssignmentUncheckedUpdateManyWithoutTenantNestedInput
   calendars?: Prisma.CalendarUncheckedUpdateManyWithoutTenantNestedInput
   calendarEvents?: Prisma.CalendarEventUncheckedUpdateManyWithoutTenantNestedInput
+  shiftTemplates?: Prisma.ShiftTemplateUncheckedUpdateManyWithoutTenantNestedInput
   shifts?: Prisma.ShiftUncheckedUpdateManyWithoutTenantNestedInput
+  shiftAttendances?: Prisma.ShiftAttendanceUncheckedUpdateManyWithoutTenantNestedInput
+  shiftEodReports?: Prisma.ShiftEodReportUncheckedUpdateManyWithoutTenantNestedInput
   wards?: Prisma.WardUncheckedUpdateManyWithoutTenantNestedInput
   rooms?: Prisma.RoomUncheckedUpdateManyWithoutTenantNestedInput
   beds?: Prisma.BedUncheckedUpdateManyWithoutTenantNestedInput
@@ -11494,7 +12877,10 @@ export type TenantCreateWithoutPatientsInput = {
   staffAssignments?: Prisma.StaffAssignmentCreateNestedManyWithoutTenantInput
   calendars?: Prisma.CalendarCreateNestedManyWithoutTenantInput
   calendarEvents?: Prisma.CalendarEventCreateNestedManyWithoutTenantInput
+  shiftTemplates?: Prisma.ShiftTemplateCreateNestedManyWithoutTenantInput
   shifts?: Prisma.ShiftCreateNestedManyWithoutTenantInput
+  shiftAttendances?: Prisma.ShiftAttendanceCreateNestedManyWithoutTenantInput
+  shiftEodReports?: Prisma.ShiftEodReportCreateNestedManyWithoutTenantInput
   wards?: Prisma.WardCreateNestedManyWithoutTenantInput
   rooms?: Prisma.RoomCreateNestedManyWithoutTenantInput
   beds?: Prisma.BedCreateNestedManyWithoutTenantInput
@@ -11564,7 +12950,10 @@ export type TenantUncheckedCreateWithoutPatientsInput = {
   staffAssignments?: Prisma.StaffAssignmentUncheckedCreateNestedManyWithoutTenantInput
   calendars?: Prisma.CalendarUncheckedCreateNestedManyWithoutTenantInput
   calendarEvents?: Prisma.CalendarEventUncheckedCreateNestedManyWithoutTenantInput
+  shiftTemplates?: Prisma.ShiftTemplateUncheckedCreateNestedManyWithoutTenantInput
   shifts?: Prisma.ShiftUncheckedCreateNestedManyWithoutTenantInput
+  shiftAttendances?: Prisma.ShiftAttendanceUncheckedCreateNestedManyWithoutTenantInput
+  shiftEodReports?: Prisma.ShiftEodReportUncheckedCreateNestedManyWithoutTenantInput
   wards?: Prisma.WardUncheckedCreateNestedManyWithoutTenantInput
   rooms?: Prisma.RoomUncheckedCreateNestedManyWithoutTenantInput
   beds?: Prisma.BedUncheckedCreateNestedManyWithoutTenantInput
@@ -11650,7 +13039,10 @@ export type TenantUpdateWithoutPatientsInput = {
   staffAssignments?: Prisma.StaffAssignmentUpdateManyWithoutTenantNestedInput
   calendars?: Prisma.CalendarUpdateManyWithoutTenantNestedInput
   calendarEvents?: Prisma.CalendarEventUpdateManyWithoutTenantNestedInput
+  shiftTemplates?: Prisma.ShiftTemplateUpdateManyWithoutTenantNestedInput
   shifts?: Prisma.ShiftUpdateManyWithoutTenantNestedInput
+  shiftAttendances?: Prisma.ShiftAttendanceUpdateManyWithoutTenantNestedInput
+  shiftEodReports?: Prisma.ShiftEodReportUpdateManyWithoutTenantNestedInput
   wards?: Prisma.WardUpdateManyWithoutTenantNestedInput
   rooms?: Prisma.RoomUpdateManyWithoutTenantNestedInput
   beds?: Prisma.BedUpdateManyWithoutTenantNestedInput
@@ -11720,7 +13112,10 @@ export type TenantUncheckedUpdateWithoutPatientsInput = {
   staffAssignments?: Prisma.StaffAssignmentUncheckedUpdateManyWithoutTenantNestedInput
   calendars?: Prisma.CalendarUncheckedUpdateManyWithoutTenantNestedInput
   calendarEvents?: Prisma.CalendarEventUncheckedUpdateManyWithoutTenantNestedInput
+  shiftTemplates?: Prisma.ShiftTemplateUncheckedUpdateManyWithoutTenantNestedInput
   shifts?: Prisma.ShiftUncheckedUpdateManyWithoutTenantNestedInput
+  shiftAttendances?: Prisma.ShiftAttendanceUncheckedUpdateManyWithoutTenantNestedInput
+  shiftEodReports?: Prisma.ShiftEodReportUncheckedUpdateManyWithoutTenantNestedInput
   wards?: Prisma.WardUncheckedUpdateManyWithoutTenantNestedInput
   rooms?: Prisma.RoomUncheckedUpdateManyWithoutTenantNestedInput
   beds?: Prisma.BedUncheckedUpdateManyWithoutTenantNestedInput
@@ -11789,7 +13184,10 @@ export type TenantCreateWithoutPatientAccountInput = {
   staffAssignments?: Prisma.StaffAssignmentCreateNestedManyWithoutTenantInput
   calendars?: Prisma.CalendarCreateNestedManyWithoutTenantInput
   calendarEvents?: Prisma.CalendarEventCreateNestedManyWithoutTenantInput
+  shiftTemplates?: Prisma.ShiftTemplateCreateNestedManyWithoutTenantInput
   shifts?: Prisma.ShiftCreateNestedManyWithoutTenantInput
+  shiftAttendances?: Prisma.ShiftAttendanceCreateNestedManyWithoutTenantInput
+  shiftEodReports?: Prisma.ShiftEodReportCreateNestedManyWithoutTenantInput
   wards?: Prisma.WardCreateNestedManyWithoutTenantInput
   rooms?: Prisma.RoomCreateNestedManyWithoutTenantInput
   beds?: Prisma.BedCreateNestedManyWithoutTenantInput
@@ -11859,7 +13257,10 @@ export type TenantUncheckedCreateWithoutPatientAccountInput = {
   staffAssignments?: Prisma.StaffAssignmentUncheckedCreateNestedManyWithoutTenantInput
   calendars?: Prisma.CalendarUncheckedCreateNestedManyWithoutTenantInput
   calendarEvents?: Prisma.CalendarEventUncheckedCreateNestedManyWithoutTenantInput
+  shiftTemplates?: Prisma.ShiftTemplateUncheckedCreateNestedManyWithoutTenantInput
   shifts?: Prisma.ShiftUncheckedCreateNestedManyWithoutTenantInput
+  shiftAttendances?: Prisma.ShiftAttendanceUncheckedCreateNestedManyWithoutTenantInput
+  shiftEodReports?: Prisma.ShiftEodReportUncheckedCreateNestedManyWithoutTenantInput
   wards?: Prisma.WardUncheckedCreateNestedManyWithoutTenantInput
   rooms?: Prisma.RoomUncheckedCreateNestedManyWithoutTenantInput
   beds?: Prisma.BedUncheckedCreateNestedManyWithoutTenantInput
@@ -11945,7 +13346,10 @@ export type TenantUpdateWithoutPatientAccountInput = {
   staffAssignments?: Prisma.StaffAssignmentUpdateManyWithoutTenantNestedInput
   calendars?: Prisma.CalendarUpdateManyWithoutTenantNestedInput
   calendarEvents?: Prisma.CalendarEventUpdateManyWithoutTenantNestedInput
+  shiftTemplates?: Prisma.ShiftTemplateUpdateManyWithoutTenantNestedInput
   shifts?: Prisma.ShiftUpdateManyWithoutTenantNestedInput
+  shiftAttendances?: Prisma.ShiftAttendanceUpdateManyWithoutTenantNestedInput
+  shiftEodReports?: Prisma.ShiftEodReportUpdateManyWithoutTenantNestedInput
   wards?: Prisma.WardUpdateManyWithoutTenantNestedInput
   rooms?: Prisma.RoomUpdateManyWithoutTenantNestedInput
   beds?: Prisma.BedUpdateManyWithoutTenantNestedInput
@@ -12015,7 +13419,10 @@ export type TenantUncheckedUpdateWithoutPatientAccountInput = {
   staffAssignments?: Prisma.StaffAssignmentUncheckedUpdateManyWithoutTenantNestedInput
   calendars?: Prisma.CalendarUncheckedUpdateManyWithoutTenantNestedInput
   calendarEvents?: Prisma.CalendarEventUncheckedUpdateManyWithoutTenantNestedInput
+  shiftTemplates?: Prisma.ShiftTemplateUncheckedUpdateManyWithoutTenantNestedInput
   shifts?: Prisma.ShiftUncheckedUpdateManyWithoutTenantNestedInput
+  shiftAttendances?: Prisma.ShiftAttendanceUncheckedUpdateManyWithoutTenantNestedInput
+  shiftEodReports?: Prisma.ShiftEodReportUncheckedUpdateManyWithoutTenantNestedInput
   wards?: Prisma.WardUncheckedUpdateManyWithoutTenantNestedInput
   rooms?: Prisma.RoomUncheckedUpdateManyWithoutTenantNestedInput
   beds?: Prisma.BedUncheckedUpdateManyWithoutTenantNestedInput
@@ -12086,7 +13493,10 @@ export type TenantCreateWithoutSentConnectionRequestsInput = {
   staffAssignments?: Prisma.StaffAssignmentCreateNestedManyWithoutTenantInput
   calendars?: Prisma.CalendarCreateNestedManyWithoutTenantInput
   calendarEvents?: Prisma.CalendarEventCreateNestedManyWithoutTenantInput
+  shiftTemplates?: Prisma.ShiftTemplateCreateNestedManyWithoutTenantInput
   shifts?: Prisma.ShiftCreateNestedManyWithoutTenantInput
+  shiftAttendances?: Prisma.ShiftAttendanceCreateNestedManyWithoutTenantInput
+  shiftEodReports?: Prisma.ShiftEodReportCreateNestedManyWithoutTenantInput
   wards?: Prisma.WardCreateNestedManyWithoutTenantInput
   rooms?: Prisma.RoomCreateNestedManyWithoutTenantInput
   beds?: Prisma.BedCreateNestedManyWithoutTenantInput
@@ -12156,7 +13566,10 @@ export type TenantUncheckedCreateWithoutSentConnectionRequestsInput = {
   staffAssignments?: Prisma.StaffAssignmentUncheckedCreateNestedManyWithoutTenantInput
   calendars?: Prisma.CalendarUncheckedCreateNestedManyWithoutTenantInput
   calendarEvents?: Prisma.CalendarEventUncheckedCreateNestedManyWithoutTenantInput
+  shiftTemplates?: Prisma.ShiftTemplateUncheckedCreateNestedManyWithoutTenantInput
   shifts?: Prisma.ShiftUncheckedCreateNestedManyWithoutTenantInput
+  shiftAttendances?: Prisma.ShiftAttendanceUncheckedCreateNestedManyWithoutTenantInput
+  shiftEodReports?: Prisma.ShiftEodReportUncheckedCreateNestedManyWithoutTenantInput
   wards?: Prisma.WardUncheckedCreateNestedManyWithoutTenantInput
   rooms?: Prisma.RoomUncheckedCreateNestedManyWithoutTenantInput
   beds?: Prisma.BedUncheckedCreateNestedManyWithoutTenantInput
@@ -12231,7 +13644,10 @@ export type TenantCreateWithoutReceivedConnectionRequestsInput = {
   staffAssignments?: Prisma.StaffAssignmentCreateNestedManyWithoutTenantInput
   calendars?: Prisma.CalendarCreateNestedManyWithoutTenantInput
   calendarEvents?: Prisma.CalendarEventCreateNestedManyWithoutTenantInput
+  shiftTemplates?: Prisma.ShiftTemplateCreateNestedManyWithoutTenantInput
   shifts?: Prisma.ShiftCreateNestedManyWithoutTenantInput
+  shiftAttendances?: Prisma.ShiftAttendanceCreateNestedManyWithoutTenantInput
+  shiftEodReports?: Prisma.ShiftEodReportCreateNestedManyWithoutTenantInput
   wards?: Prisma.WardCreateNestedManyWithoutTenantInput
   rooms?: Prisma.RoomCreateNestedManyWithoutTenantInput
   beds?: Prisma.BedCreateNestedManyWithoutTenantInput
@@ -12301,7 +13717,10 @@ export type TenantUncheckedCreateWithoutReceivedConnectionRequestsInput = {
   staffAssignments?: Prisma.StaffAssignmentUncheckedCreateNestedManyWithoutTenantInput
   calendars?: Prisma.CalendarUncheckedCreateNestedManyWithoutTenantInput
   calendarEvents?: Prisma.CalendarEventUncheckedCreateNestedManyWithoutTenantInput
+  shiftTemplates?: Prisma.ShiftTemplateUncheckedCreateNestedManyWithoutTenantInput
   shifts?: Prisma.ShiftUncheckedCreateNestedManyWithoutTenantInput
+  shiftAttendances?: Prisma.ShiftAttendanceUncheckedCreateNestedManyWithoutTenantInput
+  shiftEodReports?: Prisma.ShiftEodReportUncheckedCreateNestedManyWithoutTenantInput
   wards?: Prisma.WardUncheckedCreateNestedManyWithoutTenantInput
   rooms?: Prisma.RoomUncheckedCreateNestedManyWithoutTenantInput
   beds?: Prisma.BedUncheckedCreateNestedManyWithoutTenantInput
@@ -12387,7 +13806,10 @@ export type TenantUpdateWithoutSentConnectionRequestsInput = {
   staffAssignments?: Prisma.StaffAssignmentUpdateManyWithoutTenantNestedInput
   calendars?: Prisma.CalendarUpdateManyWithoutTenantNestedInput
   calendarEvents?: Prisma.CalendarEventUpdateManyWithoutTenantNestedInput
+  shiftTemplates?: Prisma.ShiftTemplateUpdateManyWithoutTenantNestedInput
   shifts?: Prisma.ShiftUpdateManyWithoutTenantNestedInput
+  shiftAttendances?: Prisma.ShiftAttendanceUpdateManyWithoutTenantNestedInput
+  shiftEodReports?: Prisma.ShiftEodReportUpdateManyWithoutTenantNestedInput
   wards?: Prisma.WardUpdateManyWithoutTenantNestedInput
   rooms?: Prisma.RoomUpdateManyWithoutTenantNestedInput
   beds?: Prisma.BedUpdateManyWithoutTenantNestedInput
@@ -12457,7 +13879,10 @@ export type TenantUncheckedUpdateWithoutSentConnectionRequestsInput = {
   staffAssignments?: Prisma.StaffAssignmentUncheckedUpdateManyWithoutTenantNestedInput
   calendars?: Prisma.CalendarUncheckedUpdateManyWithoutTenantNestedInput
   calendarEvents?: Prisma.CalendarEventUncheckedUpdateManyWithoutTenantNestedInput
+  shiftTemplates?: Prisma.ShiftTemplateUncheckedUpdateManyWithoutTenantNestedInput
   shifts?: Prisma.ShiftUncheckedUpdateManyWithoutTenantNestedInput
+  shiftAttendances?: Prisma.ShiftAttendanceUncheckedUpdateManyWithoutTenantNestedInput
+  shiftEodReports?: Prisma.ShiftEodReportUncheckedUpdateManyWithoutTenantNestedInput
   wards?: Prisma.WardUncheckedUpdateManyWithoutTenantNestedInput
   rooms?: Prisma.RoomUncheckedUpdateManyWithoutTenantNestedInput
   beds?: Prisma.BedUncheckedUpdateManyWithoutTenantNestedInput
@@ -12538,7 +13963,10 @@ export type TenantUpdateWithoutReceivedConnectionRequestsInput = {
   staffAssignments?: Prisma.StaffAssignmentUpdateManyWithoutTenantNestedInput
   calendars?: Prisma.CalendarUpdateManyWithoutTenantNestedInput
   calendarEvents?: Prisma.CalendarEventUpdateManyWithoutTenantNestedInput
+  shiftTemplates?: Prisma.ShiftTemplateUpdateManyWithoutTenantNestedInput
   shifts?: Prisma.ShiftUpdateManyWithoutTenantNestedInput
+  shiftAttendances?: Prisma.ShiftAttendanceUpdateManyWithoutTenantNestedInput
+  shiftEodReports?: Prisma.ShiftEodReportUpdateManyWithoutTenantNestedInput
   wards?: Prisma.WardUpdateManyWithoutTenantNestedInput
   rooms?: Prisma.RoomUpdateManyWithoutTenantNestedInput
   beds?: Prisma.BedUpdateManyWithoutTenantNestedInput
@@ -12608,7 +14036,10 @@ export type TenantUncheckedUpdateWithoutReceivedConnectionRequestsInput = {
   staffAssignments?: Prisma.StaffAssignmentUncheckedUpdateManyWithoutTenantNestedInput
   calendars?: Prisma.CalendarUncheckedUpdateManyWithoutTenantNestedInput
   calendarEvents?: Prisma.CalendarEventUncheckedUpdateManyWithoutTenantNestedInput
+  shiftTemplates?: Prisma.ShiftTemplateUncheckedUpdateManyWithoutTenantNestedInput
   shifts?: Prisma.ShiftUncheckedUpdateManyWithoutTenantNestedInput
+  shiftAttendances?: Prisma.ShiftAttendanceUncheckedUpdateManyWithoutTenantNestedInput
+  shiftEodReports?: Prisma.ShiftEodReportUncheckedUpdateManyWithoutTenantNestedInput
   wards?: Prisma.WardUncheckedUpdateManyWithoutTenantNestedInput
   rooms?: Prisma.RoomUncheckedUpdateManyWithoutTenantNestedInput
   beds?: Prisma.BedUncheckedUpdateManyWithoutTenantNestedInput
@@ -12678,7 +14109,10 @@ export type TenantCreateWithoutTransfersSentInput = {
   staffAssignments?: Prisma.StaffAssignmentCreateNestedManyWithoutTenantInput
   calendars?: Prisma.CalendarCreateNestedManyWithoutTenantInput
   calendarEvents?: Prisma.CalendarEventCreateNestedManyWithoutTenantInput
+  shiftTemplates?: Prisma.ShiftTemplateCreateNestedManyWithoutTenantInput
   shifts?: Prisma.ShiftCreateNestedManyWithoutTenantInput
+  shiftAttendances?: Prisma.ShiftAttendanceCreateNestedManyWithoutTenantInput
+  shiftEodReports?: Prisma.ShiftEodReportCreateNestedManyWithoutTenantInput
   wards?: Prisma.WardCreateNestedManyWithoutTenantInput
   rooms?: Prisma.RoomCreateNestedManyWithoutTenantInput
   beds?: Prisma.BedCreateNestedManyWithoutTenantInput
@@ -12748,7 +14182,10 @@ export type TenantUncheckedCreateWithoutTransfersSentInput = {
   staffAssignments?: Prisma.StaffAssignmentUncheckedCreateNestedManyWithoutTenantInput
   calendars?: Prisma.CalendarUncheckedCreateNestedManyWithoutTenantInput
   calendarEvents?: Prisma.CalendarEventUncheckedCreateNestedManyWithoutTenantInput
+  shiftTemplates?: Prisma.ShiftTemplateUncheckedCreateNestedManyWithoutTenantInput
   shifts?: Prisma.ShiftUncheckedCreateNestedManyWithoutTenantInput
+  shiftAttendances?: Prisma.ShiftAttendanceUncheckedCreateNestedManyWithoutTenantInput
+  shiftEodReports?: Prisma.ShiftEodReportUncheckedCreateNestedManyWithoutTenantInput
   wards?: Prisma.WardUncheckedCreateNestedManyWithoutTenantInput
   rooms?: Prisma.RoomUncheckedCreateNestedManyWithoutTenantInput
   beds?: Prisma.BedUncheckedCreateNestedManyWithoutTenantInput
@@ -12823,7 +14260,10 @@ export type TenantCreateWithoutTransfersReceivedInput = {
   staffAssignments?: Prisma.StaffAssignmentCreateNestedManyWithoutTenantInput
   calendars?: Prisma.CalendarCreateNestedManyWithoutTenantInput
   calendarEvents?: Prisma.CalendarEventCreateNestedManyWithoutTenantInput
+  shiftTemplates?: Prisma.ShiftTemplateCreateNestedManyWithoutTenantInput
   shifts?: Prisma.ShiftCreateNestedManyWithoutTenantInput
+  shiftAttendances?: Prisma.ShiftAttendanceCreateNestedManyWithoutTenantInput
+  shiftEodReports?: Prisma.ShiftEodReportCreateNestedManyWithoutTenantInput
   wards?: Prisma.WardCreateNestedManyWithoutTenantInput
   rooms?: Prisma.RoomCreateNestedManyWithoutTenantInput
   beds?: Prisma.BedCreateNestedManyWithoutTenantInput
@@ -12893,7 +14333,10 @@ export type TenantUncheckedCreateWithoutTransfersReceivedInput = {
   staffAssignments?: Prisma.StaffAssignmentUncheckedCreateNestedManyWithoutTenantInput
   calendars?: Prisma.CalendarUncheckedCreateNestedManyWithoutTenantInput
   calendarEvents?: Prisma.CalendarEventUncheckedCreateNestedManyWithoutTenantInput
+  shiftTemplates?: Prisma.ShiftTemplateUncheckedCreateNestedManyWithoutTenantInput
   shifts?: Prisma.ShiftUncheckedCreateNestedManyWithoutTenantInput
+  shiftAttendances?: Prisma.ShiftAttendanceUncheckedCreateNestedManyWithoutTenantInput
+  shiftEodReports?: Prisma.ShiftEodReportUncheckedCreateNestedManyWithoutTenantInput
   wards?: Prisma.WardUncheckedCreateNestedManyWithoutTenantInput
   rooms?: Prisma.RoomUncheckedCreateNestedManyWithoutTenantInput
   beds?: Prisma.BedUncheckedCreateNestedManyWithoutTenantInput
@@ -12979,7 +14422,10 @@ export type TenantUpdateWithoutTransfersSentInput = {
   staffAssignments?: Prisma.StaffAssignmentUpdateManyWithoutTenantNestedInput
   calendars?: Prisma.CalendarUpdateManyWithoutTenantNestedInput
   calendarEvents?: Prisma.CalendarEventUpdateManyWithoutTenantNestedInput
+  shiftTemplates?: Prisma.ShiftTemplateUpdateManyWithoutTenantNestedInput
   shifts?: Prisma.ShiftUpdateManyWithoutTenantNestedInput
+  shiftAttendances?: Prisma.ShiftAttendanceUpdateManyWithoutTenantNestedInput
+  shiftEodReports?: Prisma.ShiftEodReportUpdateManyWithoutTenantNestedInput
   wards?: Prisma.WardUpdateManyWithoutTenantNestedInput
   rooms?: Prisma.RoomUpdateManyWithoutTenantNestedInput
   beds?: Prisma.BedUpdateManyWithoutTenantNestedInput
@@ -13049,7 +14495,10 @@ export type TenantUncheckedUpdateWithoutTransfersSentInput = {
   staffAssignments?: Prisma.StaffAssignmentUncheckedUpdateManyWithoutTenantNestedInput
   calendars?: Prisma.CalendarUncheckedUpdateManyWithoutTenantNestedInput
   calendarEvents?: Prisma.CalendarEventUncheckedUpdateManyWithoutTenantNestedInput
+  shiftTemplates?: Prisma.ShiftTemplateUncheckedUpdateManyWithoutTenantNestedInput
   shifts?: Prisma.ShiftUncheckedUpdateManyWithoutTenantNestedInput
+  shiftAttendances?: Prisma.ShiftAttendanceUncheckedUpdateManyWithoutTenantNestedInput
+  shiftEodReports?: Prisma.ShiftEodReportUncheckedUpdateManyWithoutTenantNestedInput
   wards?: Prisma.WardUncheckedUpdateManyWithoutTenantNestedInput
   rooms?: Prisma.RoomUncheckedUpdateManyWithoutTenantNestedInput
   beds?: Prisma.BedUncheckedUpdateManyWithoutTenantNestedInput
@@ -13130,7 +14579,10 @@ export type TenantUpdateWithoutTransfersReceivedInput = {
   staffAssignments?: Prisma.StaffAssignmentUpdateManyWithoutTenantNestedInput
   calendars?: Prisma.CalendarUpdateManyWithoutTenantNestedInput
   calendarEvents?: Prisma.CalendarEventUpdateManyWithoutTenantNestedInput
+  shiftTemplates?: Prisma.ShiftTemplateUpdateManyWithoutTenantNestedInput
   shifts?: Prisma.ShiftUpdateManyWithoutTenantNestedInput
+  shiftAttendances?: Prisma.ShiftAttendanceUpdateManyWithoutTenantNestedInput
+  shiftEodReports?: Prisma.ShiftEodReportUpdateManyWithoutTenantNestedInput
   wards?: Prisma.WardUpdateManyWithoutTenantNestedInput
   rooms?: Prisma.RoomUpdateManyWithoutTenantNestedInput
   beds?: Prisma.BedUpdateManyWithoutTenantNestedInput
@@ -13200,7 +14652,10 @@ export type TenantUncheckedUpdateWithoutTransfersReceivedInput = {
   staffAssignments?: Prisma.StaffAssignmentUncheckedUpdateManyWithoutTenantNestedInput
   calendars?: Prisma.CalendarUncheckedUpdateManyWithoutTenantNestedInput
   calendarEvents?: Prisma.CalendarEventUncheckedUpdateManyWithoutTenantNestedInput
+  shiftTemplates?: Prisma.ShiftTemplateUncheckedUpdateManyWithoutTenantNestedInput
   shifts?: Prisma.ShiftUncheckedUpdateManyWithoutTenantNestedInput
+  shiftAttendances?: Prisma.ShiftAttendanceUncheckedUpdateManyWithoutTenantNestedInput
+  shiftEodReports?: Prisma.ShiftEodReportUncheckedUpdateManyWithoutTenantNestedInput
   wards?: Prisma.WardUncheckedUpdateManyWithoutTenantNestedInput
   rooms?: Prisma.RoomUncheckedUpdateManyWithoutTenantNestedInput
   beds?: Prisma.BedUncheckedUpdateManyWithoutTenantNestedInput
@@ -13270,7 +14725,10 @@ export type TenantCreateWithoutDispenseRecordsInput = {
   staffAssignments?: Prisma.StaffAssignmentCreateNestedManyWithoutTenantInput
   calendars?: Prisma.CalendarCreateNestedManyWithoutTenantInput
   calendarEvents?: Prisma.CalendarEventCreateNestedManyWithoutTenantInput
+  shiftTemplates?: Prisma.ShiftTemplateCreateNestedManyWithoutTenantInput
   shifts?: Prisma.ShiftCreateNestedManyWithoutTenantInput
+  shiftAttendances?: Prisma.ShiftAttendanceCreateNestedManyWithoutTenantInput
+  shiftEodReports?: Prisma.ShiftEodReportCreateNestedManyWithoutTenantInput
   wards?: Prisma.WardCreateNestedManyWithoutTenantInput
   rooms?: Prisma.RoomCreateNestedManyWithoutTenantInput
   beds?: Prisma.BedCreateNestedManyWithoutTenantInput
@@ -13340,7 +14798,10 @@ export type TenantUncheckedCreateWithoutDispenseRecordsInput = {
   staffAssignments?: Prisma.StaffAssignmentUncheckedCreateNestedManyWithoutTenantInput
   calendars?: Prisma.CalendarUncheckedCreateNestedManyWithoutTenantInput
   calendarEvents?: Prisma.CalendarEventUncheckedCreateNestedManyWithoutTenantInput
+  shiftTemplates?: Prisma.ShiftTemplateUncheckedCreateNestedManyWithoutTenantInput
   shifts?: Prisma.ShiftUncheckedCreateNestedManyWithoutTenantInput
+  shiftAttendances?: Prisma.ShiftAttendanceUncheckedCreateNestedManyWithoutTenantInput
+  shiftEodReports?: Prisma.ShiftEodReportUncheckedCreateNestedManyWithoutTenantInput
   wards?: Prisma.WardUncheckedCreateNestedManyWithoutTenantInput
   rooms?: Prisma.RoomUncheckedCreateNestedManyWithoutTenantInput
   beds?: Prisma.BedUncheckedCreateNestedManyWithoutTenantInput
@@ -13426,7 +14887,10 @@ export type TenantUpdateWithoutDispenseRecordsInput = {
   staffAssignments?: Prisma.StaffAssignmentUpdateManyWithoutTenantNestedInput
   calendars?: Prisma.CalendarUpdateManyWithoutTenantNestedInput
   calendarEvents?: Prisma.CalendarEventUpdateManyWithoutTenantNestedInput
+  shiftTemplates?: Prisma.ShiftTemplateUpdateManyWithoutTenantNestedInput
   shifts?: Prisma.ShiftUpdateManyWithoutTenantNestedInput
+  shiftAttendances?: Prisma.ShiftAttendanceUpdateManyWithoutTenantNestedInput
+  shiftEodReports?: Prisma.ShiftEodReportUpdateManyWithoutTenantNestedInput
   wards?: Prisma.WardUpdateManyWithoutTenantNestedInput
   rooms?: Prisma.RoomUpdateManyWithoutTenantNestedInput
   beds?: Prisma.BedUpdateManyWithoutTenantNestedInput
@@ -13496,7 +14960,10 @@ export type TenantUncheckedUpdateWithoutDispenseRecordsInput = {
   staffAssignments?: Prisma.StaffAssignmentUncheckedUpdateManyWithoutTenantNestedInput
   calendars?: Prisma.CalendarUncheckedUpdateManyWithoutTenantNestedInput
   calendarEvents?: Prisma.CalendarEventUncheckedUpdateManyWithoutTenantNestedInput
+  shiftTemplates?: Prisma.ShiftTemplateUncheckedUpdateManyWithoutTenantNestedInput
   shifts?: Prisma.ShiftUncheckedUpdateManyWithoutTenantNestedInput
+  shiftAttendances?: Prisma.ShiftAttendanceUncheckedUpdateManyWithoutTenantNestedInput
+  shiftEodReports?: Prisma.ShiftEodReportUncheckedUpdateManyWithoutTenantNestedInput
   wards?: Prisma.WardUncheckedUpdateManyWithoutTenantNestedInput
   rooms?: Prisma.RoomUncheckedUpdateManyWithoutTenantNestedInput
   beds?: Prisma.BedUncheckedUpdateManyWithoutTenantNestedInput
@@ -13566,7 +15033,10 @@ export type TenantCreateWithoutDispenseItemsInput = {
   staffAssignments?: Prisma.StaffAssignmentCreateNestedManyWithoutTenantInput
   calendars?: Prisma.CalendarCreateNestedManyWithoutTenantInput
   calendarEvents?: Prisma.CalendarEventCreateNestedManyWithoutTenantInput
+  shiftTemplates?: Prisma.ShiftTemplateCreateNestedManyWithoutTenantInput
   shifts?: Prisma.ShiftCreateNestedManyWithoutTenantInput
+  shiftAttendances?: Prisma.ShiftAttendanceCreateNestedManyWithoutTenantInput
+  shiftEodReports?: Prisma.ShiftEodReportCreateNestedManyWithoutTenantInput
   wards?: Prisma.WardCreateNestedManyWithoutTenantInput
   rooms?: Prisma.RoomCreateNestedManyWithoutTenantInput
   beds?: Prisma.BedCreateNestedManyWithoutTenantInput
@@ -13636,7 +15106,10 @@ export type TenantUncheckedCreateWithoutDispenseItemsInput = {
   staffAssignments?: Prisma.StaffAssignmentUncheckedCreateNestedManyWithoutTenantInput
   calendars?: Prisma.CalendarUncheckedCreateNestedManyWithoutTenantInput
   calendarEvents?: Prisma.CalendarEventUncheckedCreateNestedManyWithoutTenantInput
+  shiftTemplates?: Prisma.ShiftTemplateUncheckedCreateNestedManyWithoutTenantInput
   shifts?: Prisma.ShiftUncheckedCreateNestedManyWithoutTenantInput
+  shiftAttendances?: Prisma.ShiftAttendanceUncheckedCreateNestedManyWithoutTenantInput
+  shiftEodReports?: Prisma.ShiftEodReportUncheckedCreateNestedManyWithoutTenantInput
   wards?: Prisma.WardUncheckedCreateNestedManyWithoutTenantInput
   rooms?: Prisma.RoomUncheckedCreateNestedManyWithoutTenantInput
   beds?: Prisma.BedUncheckedCreateNestedManyWithoutTenantInput
@@ -13722,7 +15195,10 @@ export type TenantUpdateWithoutDispenseItemsInput = {
   staffAssignments?: Prisma.StaffAssignmentUpdateManyWithoutTenantNestedInput
   calendars?: Prisma.CalendarUpdateManyWithoutTenantNestedInput
   calendarEvents?: Prisma.CalendarEventUpdateManyWithoutTenantNestedInput
+  shiftTemplates?: Prisma.ShiftTemplateUpdateManyWithoutTenantNestedInput
   shifts?: Prisma.ShiftUpdateManyWithoutTenantNestedInput
+  shiftAttendances?: Prisma.ShiftAttendanceUpdateManyWithoutTenantNestedInput
+  shiftEodReports?: Prisma.ShiftEodReportUpdateManyWithoutTenantNestedInput
   wards?: Prisma.WardUpdateManyWithoutTenantNestedInput
   rooms?: Prisma.RoomUpdateManyWithoutTenantNestedInput
   beds?: Prisma.BedUpdateManyWithoutTenantNestedInput
@@ -13792,7 +15268,10 @@ export type TenantUncheckedUpdateWithoutDispenseItemsInput = {
   staffAssignments?: Prisma.StaffAssignmentUncheckedUpdateManyWithoutTenantNestedInput
   calendars?: Prisma.CalendarUncheckedUpdateManyWithoutTenantNestedInput
   calendarEvents?: Prisma.CalendarEventUncheckedUpdateManyWithoutTenantNestedInput
+  shiftTemplates?: Prisma.ShiftTemplateUncheckedUpdateManyWithoutTenantNestedInput
   shifts?: Prisma.ShiftUncheckedUpdateManyWithoutTenantNestedInput
+  shiftAttendances?: Prisma.ShiftAttendanceUncheckedUpdateManyWithoutTenantNestedInput
+  shiftEodReports?: Prisma.ShiftEodReportUncheckedUpdateManyWithoutTenantNestedInput
   wards?: Prisma.WardUncheckedUpdateManyWithoutTenantNestedInput
   rooms?: Prisma.RoomUncheckedUpdateManyWithoutTenantNestedInput
   beds?: Prisma.BedUncheckedUpdateManyWithoutTenantNestedInput
@@ -13862,7 +15341,10 @@ export type TenantCreateWithoutMedicationsInput = {
   staffAssignments?: Prisma.StaffAssignmentCreateNestedManyWithoutTenantInput
   calendars?: Prisma.CalendarCreateNestedManyWithoutTenantInput
   calendarEvents?: Prisma.CalendarEventCreateNestedManyWithoutTenantInput
+  shiftTemplates?: Prisma.ShiftTemplateCreateNestedManyWithoutTenantInput
   shifts?: Prisma.ShiftCreateNestedManyWithoutTenantInput
+  shiftAttendances?: Prisma.ShiftAttendanceCreateNestedManyWithoutTenantInput
+  shiftEodReports?: Prisma.ShiftEodReportCreateNestedManyWithoutTenantInput
   wards?: Prisma.WardCreateNestedManyWithoutTenantInput
   rooms?: Prisma.RoomCreateNestedManyWithoutTenantInput
   beds?: Prisma.BedCreateNestedManyWithoutTenantInput
@@ -13932,7 +15414,10 @@ export type TenantUncheckedCreateWithoutMedicationsInput = {
   staffAssignments?: Prisma.StaffAssignmentUncheckedCreateNestedManyWithoutTenantInput
   calendars?: Prisma.CalendarUncheckedCreateNestedManyWithoutTenantInput
   calendarEvents?: Prisma.CalendarEventUncheckedCreateNestedManyWithoutTenantInput
+  shiftTemplates?: Prisma.ShiftTemplateUncheckedCreateNestedManyWithoutTenantInput
   shifts?: Prisma.ShiftUncheckedCreateNestedManyWithoutTenantInput
+  shiftAttendances?: Prisma.ShiftAttendanceUncheckedCreateNestedManyWithoutTenantInput
+  shiftEodReports?: Prisma.ShiftEodReportUncheckedCreateNestedManyWithoutTenantInput
   wards?: Prisma.WardUncheckedCreateNestedManyWithoutTenantInput
   rooms?: Prisma.RoomUncheckedCreateNestedManyWithoutTenantInput
   beds?: Prisma.BedUncheckedCreateNestedManyWithoutTenantInput
@@ -14018,7 +15503,10 @@ export type TenantUpdateWithoutMedicationsInput = {
   staffAssignments?: Prisma.StaffAssignmentUpdateManyWithoutTenantNestedInput
   calendars?: Prisma.CalendarUpdateManyWithoutTenantNestedInput
   calendarEvents?: Prisma.CalendarEventUpdateManyWithoutTenantNestedInput
+  shiftTemplates?: Prisma.ShiftTemplateUpdateManyWithoutTenantNestedInput
   shifts?: Prisma.ShiftUpdateManyWithoutTenantNestedInput
+  shiftAttendances?: Prisma.ShiftAttendanceUpdateManyWithoutTenantNestedInput
+  shiftEodReports?: Prisma.ShiftEodReportUpdateManyWithoutTenantNestedInput
   wards?: Prisma.WardUpdateManyWithoutTenantNestedInput
   rooms?: Prisma.RoomUpdateManyWithoutTenantNestedInput
   beds?: Prisma.BedUpdateManyWithoutTenantNestedInput
@@ -14088,7 +15576,10 @@ export type TenantUncheckedUpdateWithoutMedicationsInput = {
   staffAssignments?: Prisma.StaffAssignmentUncheckedUpdateManyWithoutTenantNestedInput
   calendars?: Prisma.CalendarUncheckedUpdateManyWithoutTenantNestedInput
   calendarEvents?: Prisma.CalendarEventUncheckedUpdateManyWithoutTenantNestedInput
+  shiftTemplates?: Prisma.ShiftTemplateUncheckedUpdateManyWithoutTenantNestedInput
   shifts?: Prisma.ShiftUncheckedUpdateManyWithoutTenantNestedInput
+  shiftAttendances?: Prisma.ShiftAttendanceUncheckedUpdateManyWithoutTenantNestedInput
+  shiftEodReports?: Prisma.ShiftEodReportUncheckedUpdateManyWithoutTenantNestedInput
   wards?: Prisma.WardUncheckedUpdateManyWithoutTenantNestedInput
   rooms?: Prisma.RoomUncheckedUpdateManyWithoutTenantNestedInput
   beds?: Prisma.BedUncheckedUpdateManyWithoutTenantNestedInput
@@ -14158,7 +15649,10 @@ export type TenantCreateWithoutRadiologyOrdersInput = {
   staffAssignments?: Prisma.StaffAssignmentCreateNestedManyWithoutTenantInput
   calendars?: Prisma.CalendarCreateNestedManyWithoutTenantInput
   calendarEvents?: Prisma.CalendarEventCreateNestedManyWithoutTenantInput
+  shiftTemplates?: Prisma.ShiftTemplateCreateNestedManyWithoutTenantInput
   shifts?: Prisma.ShiftCreateNestedManyWithoutTenantInput
+  shiftAttendances?: Prisma.ShiftAttendanceCreateNestedManyWithoutTenantInput
+  shiftEodReports?: Prisma.ShiftEodReportCreateNestedManyWithoutTenantInput
   wards?: Prisma.WardCreateNestedManyWithoutTenantInput
   rooms?: Prisma.RoomCreateNestedManyWithoutTenantInput
   beds?: Prisma.BedCreateNestedManyWithoutTenantInput
@@ -14228,7 +15722,10 @@ export type TenantUncheckedCreateWithoutRadiologyOrdersInput = {
   staffAssignments?: Prisma.StaffAssignmentUncheckedCreateNestedManyWithoutTenantInput
   calendars?: Prisma.CalendarUncheckedCreateNestedManyWithoutTenantInput
   calendarEvents?: Prisma.CalendarEventUncheckedCreateNestedManyWithoutTenantInput
+  shiftTemplates?: Prisma.ShiftTemplateUncheckedCreateNestedManyWithoutTenantInput
   shifts?: Prisma.ShiftUncheckedCreateNestedManyWithoutTenantInput
+  shiftAttendances?: Prisma.ShiftAttendanceUncheckedCreateNestedManyWithoutTenantInput
+  shiftEodReports?: Prisma.ShiftEodReportUncheckedCreateNestedManyWithoutTenantInput
   wards?: Prisma.WardUncheckedCreateNestedManyWithoutTenantInput
   rooms?: Prisma.RoomUncheckedCreateNestedManyWithoutTenantInput
   beds?: Prisma.BedUncheckedCreateNestedManyWithoutTenantInput
@@ -14314,7 +15811,10 @@ export type TenantUpdateWithoutRadiologyOrdersInput = {
   staffAssignments?: Prisma.StaffAssignmentUpdateManyWithoutTenantNestedInput
   calendars?: Prisma.CalendarUpdateManyWithoutTenantNestedInput
   calendarEvents?: Prisma.CalendarEventUpdateManyWithoutTenantNestedInput
+  shiftTemplates?: Prisma.ShiftTemplateUpdateManyWithoutTenantNestedInput
   shifts?: Prisma.ShiftUpdateManyWithoutTenantNestedInput
+  shiftAttendances?: Prisma.ShiftAttendanceUpdateManyWithoutTenantNestedInput
+  shiftEodReports?: Prisma.ShiftEodReportUpdateManyWithoutTenantNestedInput
   wards?: Prisma.WardUpdateManyWithoutTenantNestedInput
   rooms?: Prisma.RoomUpdateManyWithoutTenantNestedInput
   beds?: Prisma.BedUpdateManyWithoutTenantNestedInput
@@ -14384,7 +15884,10 @@ export type TenantUncheckedUpdateWithoutRadiologyOrdersInput = {
   staffAssignments?: Prisma.StaffAssignmentUncheckedUpdateManyWithoutTenantNestedInput
   calendars?: Prisma.CalendarUncheckedUpdateManyWithoutTenantNestedInput
   calendarEvents?: Prisma.CalendarEventUncheckedUpdateManyWithoutTenantNestedInput
+  shiftTemplates?: Prisma.ShiftTemplateUncheckedUpdateManyWithoutTenantNestedInput
   shifts?: Prisma.ShiftUncheckedUpdateManyWithoutTenantNestedInput
+  shiftAttendances?: Prisma.ShiftAttendanceUncheckedUpdateManyWithoutTenantNestedInput
+  shiftEodReports?: Prisma.ShiftEodReportUncheckedUpdateManyWithoutTenantNestedInput
   wards?: Prisma.WardUncheckedUpdateManyWithoutTenantNestedInput
   rooms?: Prisma.RoomUncheckedUpdateManyWithoutTenantNestedInput
   beds?: Prisma.BedUncheckedUpdateManyWithoutTenantNestedInput
@@ -14454,7 +15957,10 @@ export type TenantCreateWithoutRadiologyOrderItemsInput = {
   staffAssignments?: Prisma.StaffAssignmentCreateNestedManyWithoutTenantInput
   calendars?: Prisma.CalendarCreateNestedManyWithoutTenantInput
   calendarEvents?: Prisma.CalendarEventCreateNestedManyWithoutTenantInput
+  shiftTemplates?: Prisma.ShiftTemplateCreateNestedManyWithoutTenantInput
   shifts?: Prisma.ShiftCreateNestedManyWithoutTenantInput
+  shiftAttendances?: Prisma.ShiftAttendanceCreateNestedManyWithoutTenantInput
+  shiftEodReports?: Prisma.ShiftEodReportCreateNestedManyWithoutTenantInput
   wards?: Prisma.WardCreateNestedManyWithoutTenantInput
   rooms?: Prisma.RoomCreateNestedManyWithoutTenantInput
   beds?: Prisma.BedCreateNestedManyWithoutTenantInput
@@ -14524,7 +16030,10 @@ export type TenantUncheckedCreateWithoutRadiologyOrderItemsInput = {
   staffAssignments?: Prisma.StaffAssignmentUncheckedCreateNestedManyWithoutTenantInput
   calendars?: Prisma.CalendarUncheckedCreateNestedManyWithoutTenantInput
   calendarEvents?: Prisma.CalendarEventUncheckedCreateNestedManyWithoutTenantInput
+  shiftTemplates?: Prisma.ShiftTemplateUncheckedCreateNestedManyWithoutTenantInput
   shifts?: Prisma.ShiftUncheckedCreateNestedManyWithoutTenantInput
+  shiftAttendances?: Prisma.ShiftAttendanceUncheckedCreateNestedManyWithoutTenantInput
+  shiftEodReports?: Prisma.ShiftEodReportUncheckedCreateNestedManyWithoutTenantInput
   wards?: Prisma.WardUncheckedCreateNestedManyWithoutTenantInput
   rooms?: Prisma.RoomUncheckedCreateNestedManyWithoutTenantInput
   beds?: Prisma.BedUncheckedCreateNestedManyWithoutTenantInput
@@ -14610,7 +16119,10 @@ export type TenantUpdateWithoutRadiologyOrderItemsInput = {
   staffAssignments?: Prisma.StaffAssignmentUpdateManyWithoutTenantNestedInput
   calendars?: Prisma.CalendarUpdateManyWithoutTenantNestedInput
   calendarEvents?: Prisma.CalendarEventUpdateManyWithoutTenantNestedInput
+  shiftTemplates?: Prisma.ShiftTemplateUpdateManyWithoutTenantNestedInput
   shifts?: Prisma.ShiftUpdateManyWithoutTenantNestedInput
+  shiftAttendances?: Prisma.ShiftAttendanceUpdateManyWithoutTenantNestedInput
+  shiftEodReports?: Prisma.ShiftEodReportUpdateManyWithoutTenantNestedInput
   wards?: Prisma.WardUpdateManyWithoutTenantNestedInput
   rooms?: Prisma.RoomUpdateManyWithoutTenantNestedInput
   beds?: Prisma.BedUpdateManyWithoutTenantNestedInput
@@ -14680,7 +16192,10 @@ export type TenantUncheckedUpdateWithoutRadiologyOrderItemsInput = {
   staffAssignments?: Prisma.StaffAssignmentUncheckedUpdateManyWithoutTenantNestedInput
   calendars?: Prisma.CalendarUncheckedUpdateManyWithoutTenantNestedInput
   calendarEvents?: Prisma.CalendarEventUncheckedUpdateManyWithoutTenantNestedInput
+  shiftTemplates?: Prisma.ShiftTemplateUncheckedUpdateManyWithoutTenantNestedInput
   shifts?: Prisma.ShiftUncheckedUpdateManyWithoutTenantNestedInput
+  shiftAttendances?: Prisma.ShiftAttendanceUncheckedUpdateManyWithoutTenantNestedInput
+  shiftEodReports?: Prisma.ShiftEodReportUncheckedUpdateManyWithoutTenantNestedInput
   wards?: Prisma.WardUncheckedUpdateManyWithoutTenantNestedInput
   rooms?: Prisma.RoomUncheckedUpdateManyWithoutTenantNestedInput
   beds?: Prisma.BedUncheckedUpdateManyWithoutTenantNestedInput
@@ -14750,7 +16265,10 @@ export type TenantCreateWithoutRadiologyTestCatalogsInput = {
   staffAssignments?: Prisma.StaffAssignmentCreateNestedManyWithoutTenantInput
   calendars?: Prisma.CalendarCreateNestedManyWithoutTenantInput
   calendarEvents?: Prisma.CalendarEventCreateNestedManyWithoutTenantInput
+  shiftTemplates?: Prisma.ShiftTemplateCreateNestedManyWithoutTenantInput
   shifts?: Prisma.ShiftCreateNestedManyWithoutTenantInput
+  shiftAttendances?: Prisma.ShiftAttendanceCreateNestedManyWithoutTenantInput
+  shiftEodReports?: Prisma.ShiftEodReportCreateNestedManyWithoutTenantInput
   wards?: Prisma.WardCreateNestedManyWithoutTenantInput
   rooms?: Prisma.RoomCreateNestedManyWithoutTenantInput
   beds?: Prisma.BedCreateNestedManyWithoutTenantInput
@@ -14820,7 +16338,10 @@ export type TenantUncheckedCreateWithoutRadiologyTestCatalogsInput = {
   staffAssignments?: Prisma.StaffAssignmentUncheckedCreateNestedManyWithoutTenantInput
   calendars?: Prisma.CalendarUncheckedCreateNestedManyWithoutTenantInput
   calendarEvents?: Prisma.CalendarEventUncheckedCreateNestedManyWithoutTenantInput
+  shiftTemplates?: Prisma.ShiftTemplateUncheckedCreateNestedManyWithoutTenantInput
   shifts?: Prisma.ShiftUncheckedCreateNestedManyWithoutTenantInput
+  shiftAttendances?: Prisma.ShiftAttendanceUncheckedCreateNestedManyWithoutTenantInput
+  shiftEodReports?: Prisma.ShiftEodReportUncheckedCreateNestedManyWithoutTenantInput
   wards?: Prisma.WardUncheckedCreateNestedManyWithoutTenantInput
   rooms?: Prisma.RoomUncheckedCreateNestedManyWithoutTenantInput
   beds?: Prisma.BedUncheckedCreateNestedManyWithoutTenantInput
@@ -14906,7 +16427,10 @@ export type TenantUpdateWithoutRadiologyTestCatalogsInput = {
   staffAssignments?: Prisma.StaffAssignmentUpdateManyWithoutTenantNestedInput
   calendars?: Prisma.CalendarUpdateManyWithoutTenantNestedInput
   calendarEvents?: Prisma.CalendarEventUpdateManyWithoutTenantNestedInput
+  shiftTemplates?: Prisma.ShiftTemplateUpdateManyWithoutTenantNestedInput
   shifts?: Prisma.ShiftUpdateManyWithoutTenantNestedInput
+  shiftAttendances?: Prisma.ShiftAttendanceUpdateManyWithoutTenantNestedInput
+  shiftEodReports?: Prisma.ShiftEodReportUpdateManyWithoutTenantNestedInput
   wards?: Prisma.WardUpdateManyWithoutTenantNestedInput
   rooms?: Prisma.RoomUpdateManyWithoutTenantNestedInput
   beds?: Prisma.BedUpdateManyWithoutTenantNestedInput
@@ -14976,7 +16500,10 @@ export type TenantUncheckedUpdateWithoutRadiologyTestCatalogsInput = {
   staffAssignments?: Prisma.StaffAssignmentUncheckedUpdateManyWithoutTenantNestedInput
   calendars?: Prisma.CalendarUncheckedUpdateManyWithoutTenantNestedInput
   calendarEvents?: Prisma.CalendarEventUncheckedUpdateManyWithoutTenantNestedInput
+  shiftTemplates?: Prisma.ShiftTemplateUncheckedUpdateManyWithoutTenantNestedInput
   shifts?: Prisma.ShiftUncheckedUpdateManyWithoutTenantNestedInput
+  shiftAttendances?: Prisma.ShiftAttendanceUncheckedUpdateManyWithoutTenantNestedInput
+  shiftEodReports?: Prisma.ShiftEodReportUncheckedUpdateManyWithoutTenantNestedInput
   wards?: Prisma.WardUncheckedUpdateManyWithoutTenantNestedInput
   rooms?: Prisma.RoomUncheckedUpdateManyWithoutTenantNestedInput
   beds?: Prisma.BedUncheckedUpdateManyWithoutTenantNestedInput
@@ -15046,7 +16573,10 @@ export type TenantCreateWithoutAuditLogsInput = {
   staffAssignments?: Prisma.StaffAssignmentCreateNestedManyWithoutTenantInput
   calendars?: Prisma.CalendarCreateNestedManyWithoutTenantInput
   calendarEvents?: Prisma.CalendarEventCreateNestedManyWithoutTenantInput
+  shiftTemplates?: Prisma.ShiftTemplateCreateNestedManyWithoutTenantInput
   shifts?: Prisma.ShiftCreateNestedManyWithoutTenantInput
+  shiftAttendances?: Prisma.ShiftAttendanceCreateNestedManyWithoutTenantInput
+  shiftEodReports?: Prisma.ShiftEodReportCreateNestedManyWithoutTenantInput
   wards?: Prisma.WardCreateNestedManyWithoutTenantInput
   rooms?: Prisma.RoomCreateNestedManyWithoutTenantInput
   beds?: Prisma.BedCreateNestedManyWithoutTenantInput
@@ -15116,7 +16646,10 @@ export type TenantUncheckedCreateWithoutAuditLogsInput = {
   staffAssignments?: Prisma.StaffAssignmentUncheckedCreateNestedManyWithoutTenantInput
   calendars?: Prisma.CalendarUncheckedCreateNestedManyWithoutTenantInput
   calendarEvents?: Prisma.CalendarEventUncheckedCreateNestedManyWithoutTenantInput
+  shiftTemplates?: Prisma.ShiftTemplateUncheckedCreateNestedManyWithoutTenantInput
   shifts?: Prisma.ShiftUncheckedCreateNestedManyWithoutTenantInput
+  shiftAttendances?: Prisma.ShiftAttendanceUncheckedCreateNestedManyWithoutTenantInput
+  shiftEodReports?: Prisma.ShiftEodReportUncheckedCreateNestedManyWithoutTenantInput
   wards?: Prisma.WardUncheckedCreateNestedManyWithoutTenantInput
   rooms?: Prisma.RoomUncheckedCreateNestedManyWithoutTenantInput
   beds?: Prisma.BedUncheckedCreateNestedManyWithoutTenantInput
@@ -15202,7 +16735,10 @@ export type TenantUpdateWithoutAuditLogsInput = {
   staffAssignments?: Prisma.StaffAssignmentUpdateManyWithoutTenantNestedInput
   calendars?: Prisma.CalendarUpdateManyWithoutTenantNestedInput
   calendarEvents?: Prisma.CalendarEventUpdateManyWithoutTenantNestedInput
+  shiftTemplates?: Prisma.ShiftTemplateUpdateManyWithoutTenantNestedInput
   shifts?: Prisma.ShiftUpdateManyWithoutTenantNestedInput
+  shiftAttendances?: Prisma.ShiftAttendanceUpdateManyWithoutTenantNestedInput
+  shiftEodReports?: Prisma.ShiftEodReportUpdateManyWithoutTenantNestedInput
   wards?: Prisma.WardUpdateManyWithoutTenantNestedInput
   rooms?: Prisma.RoomUpdateManyWithoutTenantNestedInput
   beds?: Prisma.BedUpdateManyWithoutTenantNestedInput
@@ -15272,7 +16808,10 @@ export type TenantUncheckedUpdateWithoutAuditLogsInput = {
   staffAssignments?: Prisma.StaffAssignmentUncheckedUpdateManyWithoutTenantNestedInput
   calendars?: Prisma.CalendarUncheckedUpdateManyWithoutTenantNestedInput
   calendarEvents?: Prisma.CalendarEventUncheckedUpdateManyWithoutTenantNestedInput
+  shiftTemplates?: Prisma.ShiftTemplateUncheckedUpdateManyWithoutTenantNestedInput
   shifts?: Prisma.ShiftUncheckedUpdateManyWithoutTenantNestedInput
+  shiftAttendances?: Prisma.ShiftAttendanceUncheckedUpdateManyWithoutTenantNestedInput
+  shiftEodReports?: Prisma.ShiftEodReportUncheckedUpdateManyWithoutTenantNestedInput
   wards?: Prisma.WardUncheckedUpdateManyWithoutTenantNestedInput
   rooms?: Prisma.RoomUncheckedUpdateManyWithoutTenantNestedInput
   beds?: Prisma.BedUncheckedUpdateManyWithoutTenantNestedInput
@@ -15342,7 +16881,10 @@ export type TenantCreateWithoutNotificationsInput = {
   staffAssignments?: Prisma.StaffAssignmentCreateNestedManyWithoutTenantInput
   calendars?: Prisma.CalendarCreateNestedManyWithoutTenantInput
   calendarEvents?: Prisma.CalendarEventCreateNestedManyWithoutTenantInput
+  shiftTemplates?: Prisma.ShiftTemplateCreateNestedManyWithoutTenantInput
   shifts?: Prisma.ShiftCreateNestedManyWithoutTenantInput
+  shiftAttendances?: Prisma.ShiftAttendanceCreateNestedManyWithoutTenantInput
+  shiftEodReports?: Prisma.ShiftEodReportCreateNestedManyWithoutTenantInput
   wards?: Prisma.WardCreateNestedManyWithoutTenantInput
   rooms?: Prisma.RoomCreateNestedManyWithoutTenantInput
   beds?: Prisma.BedCreateNestedManyWithoutTenantInput
@@ -15412,7 +16954,10 @@ export type TenantUncheckedCreateWithoutNotificationsInput = {
   staffAssignments?: Prisma.StaffAssignmentUncheckedCreateNestedManyWithoutTenantInput
   calendars?: Prisma.CalendarUncheckedCreateNestedManyWithoutTenantInput
   calendarEvents?: Prisma.CalendarEventUncheckedCreateNestedManyWithoutTenantInput
+  shiftTemplates?: Prisma.ShiftTemplateUncheckedCreateNestedManyWithoutTenantInput
   shifts?: Prisma.ShiftUncheckedCreateNestedManyWithoutTenantInput
+  shiftAttendances?: Prisma.ShiftAttendanceUncheckedCreateNestedManyWithoutTenantInput
+  shiftEodReports?: Prisma.ShiftEodReportUncheckedCreateNestedManyWithoutTenantInput
   wards?: Prisma.WardUncheckedCreateNestedManyWithoutTenantInput
   rooms?: Prisma.RoomUncheckedCreateNestedManyWithoutTenantInput
   beds?: Prisma.BedUncheckedCreateNestedManyWithoutTenantInput
@@ -15498,7 +17043,10 @@ export type TenantUpdateWithoutNotificationsInput = {
   staffAssignments?: Prisma.StaffAssignmentUpdateManyWithoutTenantNestedInput
   calendars?: Prisma.CalendarUpdateManyWithoutTenantNestedInput
   calendarEvents?: Prisma.CalendarEventUpdateManyWithoutTenantNestedInput
+  shiftTemplates?: Prisma.ShiftTemplateUpdateManyWithoutTenantNestedInput
   shifts?: Prisma.ShiftUpdateManyWithoutTenantNestedInput
+  shiftAttendances?: Prisma.ShiftAttendanceUpdateManyWithoutTenantNestedInput
+  shiftEodReports?: Prisma.ShiftEodReportUpdateManyWithoutTenantNestedInput
   wards?: Prisma.WardUpdateManyWithoutTenantNestedInput
   rooms?: Prisma.RoomUpdateManyWithoutTenantNestedInput
   beds?: Prisma.BedUpdateManyWithoutTenantNestedInput
@@ -15568,7 +17116,10 @@ export type TenantUncheckedUpdateWithoutNotificationsInput = {
   staffAssignments?: Prisma.StaffAssignmentUncheckedUpdateManyWithoutTenantNestedInput
   calendars?: Prisma.CalendarUncheckedUpdateManyWithoutTenantNestedInput
   calendarEvents?: Prisma.CalendarEventUncheckedUpdateManyWithoutTenantNestedInput
+  shiftTemplates?: Prisma.ShiftTemplateUncheckedUpdateManyWithoutTenantNestedInput
   shifts?: Prisma.ShiftUncheckedUpdateManyWithoutTenantNestedInput
+  shiftAttendances?: Prisma.ShiftAttendanceUncheckedUpdateManyWithoutTenantNestedInput
+  shiftEodReports?: Prisma.ShiftEodReportUncheckedUpdateManyWithoutTenantNestedInput
   wards?: Prisma.WardUncheckedUpdateManyWithoutTenantNestedInput
   rooms?: Prisma.RoomUncheckedUpdateManyWithoutTenantNestedInput
   beds?: Prisma.BedUncheckedUpdateManyWithoutTenantNestedInput
@@ -15638,7 +17189,10 @@ export type TenantCreateWithoutFilesInput = {
   staffAssignments?: Prisma.StaffAssignmentCreateNestedManyWithoutTenantInput
   calendars?: Prisma.CalendarCreateNestedManyWithoutTenantInput
   calendarEvents?: Prisma.CalendarEventCreateNestedManyWithoutTenantInput
+  shiftTemplates?: Prisma.ShiftTemplateCreateNestedManyWithoutTenantInput
   shifts?: Prisma.ShiftCreateNestedManyWithoutTenantInput
+  shiftAttendances?: Prisma.ShiftAttendanceCreateNestedManyWithoutTenantInput
+  shiftEodReports?: Prisma.ShiftEodReportCreateNestedManyWithoutTenantInput
   wards?: Prisma.WardCreateNestedManyWithoutTenantInput
   rooms?: Prisma.RoomCreateNestedManyWithoutTenantInput
   beds?: Prisma.BedCreateNestedManyWithoutTenantInput
@@ -15708,7 +17262,10 @@ export type TenantUncheckedCreateWithoutFilesInput = {
   staffAssignments?: Prisma.StaffAssignmentUncheckedCreateNestedManyWithoutTenantInput
   calendars?: Prisma.CalendarUncheckedCreateNestedManyWithoutTenantInput
   calendarEvents?: Prisma.CalendarEventUncheckedCreateNestedManyWithoutTenantInput
+  shiftTemplates?: Prisma.ShiftTemplateUncheckedCreateNestedManyWithoutTenantInput
   shifts?: Prisma.ShiftUncheckedCreateNestedManyWithoutTenantInput
+  shiftAttendances?: Prisma.ShiftAttendanceUncheckedCreateNestedManyWithoutTenantInput
+  shiftEodReports?: Prisma.ShiftEodReportUncheckedCreateNestedManyWithoutTenantInput
   wards?: Prisma.WardUncheckedCreateNestedManyWithoutTenantInput
   rooms?: Prisma.RoomUncheckedCreateNestedManyWithoutTenantInput
   beds?: Prisma.BedUncheckedCreateNestedManyWithoutTenantInput
@@ -15794,7 +17351,10 @@ export type TenantUpdateWithoutFilesInput = {
   staffAssignments?: Prisma.StaffAssignmentUpdateManyWithoutTenantNestedInput
   calendars?: Prisma.CalendarUpdateManyWithoutTenantNestedInput
   calendarEvents?: Prisma.CalendarEventUpdateManyWithoutTenantNestedInput
+  shiftTemplates?: Prisma.ShiftTemplateUpdateManyWithoutTenantNestedInput
   shifts?: Prisma.ShiftUpdateManyWithoutTenantNestedInput
+  shiftAttendances?: Prisma.ShiftAttendanceUpdateManyWithoutTenantNestedInput
+  shiftEodReports?: Prisma.ShiftEodReportUpdateManyWithoutTenantNestedInput
   wards?: Prisma.WardUpdateManyWithoutTenantNestedInput
   rooms?: Prisma.RoomUpdateManyWithoutTenantNestedInput
   beds?: Prisma.BedUpdateManyWithoutTenantNestedInput
@@ -15864,7 +17424,10 @@ export type TenantUncheckedUpdateWithoutFilesInput = {
   staffAssignments?: Prisma.StaffAssignmentUncheckedUpdateManyWithoutTenantNestedInput
   calendars?: Prisma.CalendarUncheckedUpdateManyWithoutTenantNestedInput
   calendarEvents?: Prisma.CalendarEventUncheckedUpdateManyWithoutTenantNestedInput
+  shiftTemplates?: Prisma.ShiftTemplateUncheckedUpdateManyWithoutTenantNestedInput
   shifts?: Prisma.ShiftUncheckedUpdateManyWithoutTenantNestedInput
+  shiftAttendances?: Prisma.ShiftAttendanceUncheckedUpdateManyWithoutTenantNestedInput
+  shiftEodReports?: Prisma.ShiftEodReportUncheckedUpdateManyWithoutTenantNestedInput
   wards?: Prisma.WardUncheckedUpdateManyWithoutTenantNestedInput
   rooms?: Prisma.RoomUncheckedUpdateManyWithoutTenantNestedInput
   beds?: Prisma.BedUncheckedUpdateManyWithoutTenantNestedInput
@@ -15933,7 +17496,10 @@ export type TenantCreateWithoutSettingsInput = {
   staffAssignments?: Prisma.StaffAssignmentCreateNestedManyWithoutTenantInput
   calendars?: Prisma.CalendarCreateNestedManyWithoutTenantInput
   calendarEvents?: Prisma.CalendarEventCreateNestedManyWithoutTenantInput
+  shiftTemplates?: Prisma.ShiftTemplateCreateNestedManyWithoutTenantInput
   shifts?: Prisma.ShiftCreateNestedManyWithoutTenantInput
+  shiftAttendances?: Prisma.ShiftAttendanceCreateNestedManyWithoutTenantInput
+  shiftEodReports?: Prisma.ShiftEodReportCreateNestedManyWithoutTenantInput
   wards?: Prisma.WardCreateNestedManyWithoutTenantInput
   rooms?: Prisma.RoomCreateNestedManyWithoutTenantInput
   beds?: Prisma.BedCreateNestedManyWithoutTenantInput
@@ -16003,7 +17569,10 @@ export type TenantUncheckedCreateWithoutSettingsInput = {
   staffAssignments?: Prisma.StaffAssignmentUncheckedCreateNestedManyWithoutTenantInput
   calendars?: Prisma.CalendarUncheckedCreateNestedManyWithoutTenantInput
   calendarEvents?: Prisma.CalendarEventUncheckedCreateNestedManyWithoutTenantInput
+  shiftTemplates?: Prisma.ShiftTemplateUncheckedCreateNestedManyWithoutTenantInput
   shifts?: Prisma.ShiftUncheckedCreateNestedManyWithoutTenantInput
+  shiftAttendances?: Prisma.ShiftAttendanceUncheckedCreateNestedManyWithoutTenantInput
+  shiftEodReports?: Prisma.ShiftEodReportUncheckedCreateNestedManyWithoutTenantInput
   wards?: Prisma.WardUncheckedCreateNestedManyWithoutTenantInput
   rooms?: Prisma.RoomUncheckedCreateNestedManyWithoutTenantInput
   beds?: Prisma.BedUncheckedCreateNestedManyWithoutTenantInput
@@ -16089,7 +17658,10 @@ export type TenantUpdateWithoutSettingsInput = {
   staffAssignments?: Prisma.StaffAssignmentUpdateManyWithoutTenantNestedInput
   calendars?: Prisma.CalendarUpdateManyWithoutTenantNestedInput
   calendarEvents?: Prisma.CalendarEventUpdateManyWithoutTenantNestedInput
+  shiftTemplates?: Prisma.ShiftTemplateUpdateManyWithoutTenantNestedInput
   shifts?: Prisma.ShiftUpdateManyWithoutTenantNestedInput
+  shiftAttendances?: Prisma.ShiftAttendanceUpdateManyWithoutTenantNestedInput
+  shiftEodReports?: Prisma.ShiftEodReportUpdateManyWithoutTenantNestedInput
   wards?: Prisma.WardUpdateManyWithoutTenantNestedInput
   rooms?: Prisma.RoomUpdateManyWithoutTenantNestedInput
   beds?: Prisma.BedUpdateManyWithoutTenantNestedInput
@@ -16159,7 +17731,10 @@ export type TenantUncheckedUpdateWithoutSettingsInput = {
   staffAssignments?: Prisma.StaffAssignmentUncheckedUpdateManyWithoutTenantNestedInput
   calendars?: Prisma.CalendarUncheckedUpdateManyWithoutTenantNestedInput
   calendarEvents?: Prisma.CalendarEventUncheckedUpdateManyWithoutTenantNestedInput
+  shiftTemplates?: Prisma.ShiftTemplateUncheckedUpdateManyWithoutTenantNestedInput
   shifts?: Prisma.ShiftUncheckedUpdateManyWithoutTenantNestedInput
+  shiftAttendances?: Prisma.ShiftAttendanceUncheckedUpdateManyWithoutTenantNestedInput
+  shiftEodReports?: Prisma.ShiftEodReportUncheckedUpdateManyWithoutTenantNestedInput
   wards?: Prisma.WardUncheckedUpdateManyWithoutTenantNestedInput
   rooms?: Prisma.RoomUncheckedUpdateManyWithoutTenantNestedInput
   beds?: Prisma.BedUncheckedUpdateManyWithoutTenantNestedInput
@@ -16229,7 +17804,10 @@ export type TenantCreateWithoutSubscriptionsInput = {
   staffAssignments?: Prisma.StaffAssignmentCreateNestedManyWithoutTenantInput
   calendars?: Prisma.CalendarCreateNestedManyWithoutTenantInput
   calendarEvents?: Prisma.CalendarEventCreateNestedManyWithoutTenantInput
+  shiftTemplates?: Prisma.ShiftTemplateCreateNestedManyWithoutTenantInput
   shifts?: Prisma.ShiftCreateNestedManyWithoutTenantInput
+  shiftAttendances?: Prisma.ShiftAttendanceCreateNestedManyWithoutTenantInput
+  shiftEodReports?: Prisma.ShiftEodReportCreateNestedManyWithoutTenantInput
   wards?: Prisma.WardCreateNestedManyWithoutTenantInput
   rooms?: Prisma.RoomCreateNestedManyWithoutTenantInput
   beds?: Prisma.BedCreateNestedManyWithoutTenantInput
@@ -16299,7 +17877,10 @@ export type TenantUncheckedCreateWithoutSubscriptionsInput = {
   staffAssignments?: Prisma.StaffAssignmentUncheckedCreateNestedManyWithoutTenantInput
   calendars?: Prisma.CalendarUncheckedCreateNestedManyWithoutTenantInput
   calendarEvents?: Prisma.CalendarEventUncheckedCreateNestedManyWithoutTenantInput
+  shiftTemplates?: Prisma.ShiftTemplateUncheckedCreateNestedManyWithoutTenantInput
   shifts?: Prisma.ShiftUncheckedCreateNestedManyWithoutTenantInput
+  shiftAttendances?: Prisma.ShiftAttendanceUncheckedCreateNestedManyWithoutTenantInput
+  shiftEodReports?: Prisma.ShiftEodReportUncheckedCreateNestedManyWithoutTenantInput
   wards?: Prisma.WardUncheckedCreateNestedManyWithoutTenantInput
   rooms?: Prisma.RoomUncheckedCreateNestedManyWithoutTenantInput
   beds?: Prisma.BedUncheckedCreateNestedManyWithoutTenantInput
@@ -16374,7 +17955,10 @@ export type TenantCreateWithoutCurrentSubscriptionInput = {
   staffAssignments?: Prisma.StaffAssignmentCreateNestedManyWithoutTenantInput
   calendars?: Prisma.CalendarCreateNestedManyWithoutTenantInput
   calendarEvents?: Prisma.CalendarEventCreateNestedManyWithoutTenantInput
+  shiftTemplates?: Prisma.ShiftTemplateCreateNestedManyWithoutTenantInput
   shifts?: Prisma.ShiftCreateNestedManyWithoutTenantInput
+  shiftAttendances?: Prisma.ShiftAttendanceCreateNestedManyWithoutTenantInput
+  shiftEodReports?: Prisma.ShiftEodReportCreateNestedManyWithoutTenantInput
   wards?: Prisma.WardCreateNestedManyWithoutTenantInput
   rooms?: Prisma.RoomCreateNestedManyWithoutTenantInput
   beds?: Prisma.BedCreateNestedManyWithoutTenantInput
@@ -16444,7 +18028,10 @@ export type TenantUncheckedCreateWithoutCurrentSubscriptionInput = {
   staffAssignments?: Prisma.StaffAssignmentUncheckedCreateNestedManyWithoutTenantInput
   calendars?: Prisma.CalendarUncheckedCreateNestedManyWithoutTenantInput
   calendarEvents?: Prisma.CalendarEventUncheckedCreateNestedManyWithoutTenantInput
+  shiftTemplates?: Prisma.ShiftTemplateUncheckedCreateNestedManyWithoutTenantInput
   shifts?: Prisma.ShiftUncheckedCreateNestedManyWithoutTenantInput
+  shiftAttendances?: Prisma.ShiftAttendanceUncheckedCreateNestedManyWithoutTenantInput
+  shiftEodReports?: Prisma.ShiftEodReportUncheckedCreateNestedManyWithoutTenantInput
   wards?: Prisma.WardUncheckedCreateNestedManyWithoutTenantInput
   rooms?: Prisma.RoomUncheckedCreateNestedManyWithoutTenantInput
   beds?: Prisma.BedUncheckedCreateNestedManyWithoutTenantInput
@@ -16530,7 +18117,10 @@ export type TenantUpdateWithoutSubscriptionsInput = {
   staffAssignments?: Prisma.StaffAssignmentUpdateManyWithoutTenantNestedInput
   calendars?: Prisma.CalendarUpdateManyWithoutTenantNestedInput
   calendarEvents?: Prisma.CalendarEventUpdateManyWithoutTenantNestedInput
+  shiftTemplates?: Prisma.ShiftTemplateUpdateManyWithoutTenantNestedInput
   shifts?: Prisma.ShiftUpdateManyWithoutTenantNestedInput
+  shiftAttendances?: Prisma.ShiftAttendanceUpdateManyWithoutTenantNestedInput
+  shiftEodReports?: Prisma.ShiftEodReportUpdateManyWithoutTenantNestedInput
   wards?: Prisma.WardUpdateManyWithoutTenantNestedInput
   rooms?: Prisma.RoomUpdateManyWithoutTenantNestedInput
   beds?: Prisma.BedUpdateManyWithoutTenantNestedInput
@@ -16600,7 +18190,10 @@ export type TenantUncheckedUpdateWithoutSubscriptionsInput = {
   staffAssignments?: Prisma.StaffAssignmentUncheckedUpdateManyWithoutTenantNestedInput
   calendars?: Prisma.CalendarUncheckedUpdateManyWithoutTenantNestedInput
   calendarEvents?: Prisma.CalendarEventUncheckedUpdateManyWithoutTenantNestedInput
+  shiftTemplates?: Prisma.ShiftTemplateUncheckedUpdateManyWithoutTenantNestedInput
   shifts?: Prisma.ShiftUncheckedUpdateManyWithoutTenantNestedInput
+  shiftAttendances?: Prisma.ShiftAttendanceUncheckedUpdateManyWithoutTenantNestedInput
+  shiftEodReports?: Prisma.ShiftEodReportUncheckedUpdateManyWithoutTenantNestedInput
   wards?: Prisma.WardUncheckedUpdateManyWithoutTenantNestedInput
   rooms?: Prisma.RoomUncheckedUpdateManyWithoutTenantNestedInput
   beds?: Prisma.BedUncheckedUpdateManyWithoutTenantNestedInput
@@ -16681,7 +18274,10 @@ export type TenantUpdateWithoutCurrentSubscriptionInput = {
   staffAssignments?: Prisma.StaffAssignmentUpdateManyWithoutTenantNestedInput
   calendars?: Prisma.CalendarUpdateManyWithoutTenantNestedInput
   calendarEvents?: Prisma.CalendarEventUpdateManyWithoutTenantNestedInput
+  shiftTemplates?: Prisma.ShiftTemplateUpdateManyWithoutTenantNestedInput
   shifts?: Prisma.ShiftUpdateManyWithoutTenantNestedInput
+  shiftAttendances?: Prisma.ShiftAttendanceUpdateManyWithoutTenantNestedInput
+  shiftEodReports?: Prisma.ShiftEodReportUpdateManyWithoutTenantNestedInput
   wards?: Prisma.WardUpdateManyWithoutTenantNestedInput
   rooms?: Prisma.RoomUpdateManyWithoutTenantNestedInput
   beds?: Prisma.BedUpdateManyWithoutTenantNestedInput
@@ -16751,7 +18347,10 @@ export type TenantUncheckedUpdateWithoutCurrentSubscriptionInput = {
   staffAssignments?: Prisma.StaffAssignmentUncheckedUpdateManyWithoutTenantNestedInput
   calendars?: Prisma.CalendarUncheckedUpdateManyWithoutTenantNestedInput
   calendarEvents?: Prisma.CalendarEventUncheckedUpdateManyWithoutTenantNestedInput
+  shiftTemplates?: Prisma.ShiftTemplateUncheckedUpdateManyWithoutTenantNestedInput
   shifts?: Prisma.ShiftUncheckedUpdateManyWithoutTenantNestedInput
+  shiftAttendances?: Prisma.ShiftAttendanceUncheckedUpdateManyWithoutTenantNestedInput
+  shiftEodReports?: Prisma.ShiftEodReportUncheckedUpdateManyWithoutTenantNestedInput
   wards?: Prisma.WardUncheckedUpdateManyWithoutTenantNestedInput
   rooms?: Prisma.RoomUncheckedUpdateManyWithoutTenantNestedInput
   beds?: Prisma.BedUncheckedUpdateManyWithoutTenantNestedInput
@@ -16822,7 +18421,10 @@ export type TenantCreateWithoutTenantSubscriptionEventInput = {
   staffAssignments?: Prisma.StaffAssignmentCreateNestedManyWithoutTenantInput
   calendars?: Prisma.CalendarCreateNestedManyWithoutTenantInput
   calendarEvents?: Prisma.CalendarEventCreateNestedManyWithoutTenantInput
+  shiftTemplates?: Prisma.ShiftTemplateCreateNestedManyWithoutTenantInput
   shifts?: Prisma.ShiftCreateNestedManyWithoutTenantInput
+  shiftAttendances?: Prisma.ShiftAttendanceCreateNestedManyWithoutTenantInput
+  shiftEodReports?: Prisma.ShiftEodReportCreateNestedManyWithoutTenantInput
   wards?: Prisma.WardCreateNestedManyWithoutTenantInput
   rooms?: Prisma.RoomCreateNestedManyWithoutTenantInput
   beds?: Prisma.BedCreateNestedManyWithoutTenantInput
@@ -16892,7 +18494,10 @@ export type TenantUncheckedCreateWithoutTenantSubscriptionEventInput = {
   staffAssignments?: Prisma.StaffAssignmentUncheckedCreateNestedManyWithoutTenantInput
   calendars?: Prisma.CalendarUncheckedCreateNestedManyWithoutTenantInput
   calendarEvents?: Prisma.CalendarEventUncheckedCreateNestedManyWithoutTenantInput
+  shiftTemplates?: Prisma.ShiftTemplateUncheckedCreateNestedManyWithoutTenantInput
   shifts?: Prisma.ShiftUncheckedCreateNestedManyWithoutTenantInput
+  shiftAttendances?: Prisma.ShiftAttendanceUncheckedCreateNestedManyWithoutTenantInput
+  shiftEodReports?: Prisma.ShiftEodReportUncheckedCreateNestedManyWithoutTenantInput
   wards?: Prisma.WardUncheckedCreateNestedManyWithoutTenantInput
   rooms?: Prisma.RoomUncheckedCreateNestedManyWithoutTenantInput
   beds?: Prisma.BedUncheckedCreateNestedManyWithoutTenantInput
@@ -16978,7 +18583,10 @@ export type TenantUpdateWithoutTenantSubscriptionEventInput = {
   staffAssignments?: Prisma.StaffAssignmentUpdateManyWithoutTenantNestedInput
   calendars?: Prisma.CalendarUpdateManyWithoutTenantNestedInput
   calendarEvents?: Prisma.CalendarEventUpdateManyWithoutTenantNestedInput
+  shiftTemplates?: Prisma.ShiftTemplateUpdateManyWithoutTenantNestedInput
   shifts?: Prisma.ShiftUpdateManyWithoutTenantNestedInput
+  shiftAttendances?: Prisma.ShiftAttendanceUpdateManyWithoutTenantNestedInput
+  shiftEodReports?: Prisma.ShiftEodReportUpdateManyWithoutTenantNestedInput
   wards?: Prisma.WardUpdateManyWithoutTenantNestedInput
   rooms?: Prisma.RoomUpdateManyWithoutTenantNestedInput
   beds?: Prisma.BedUpdateManyWithoutTenantNestedInput
@@ -17048,7 +18656,10 @@ export type TenantUncheckedUpdateWithoutTenantSubscriptionEventInput = {
   staffAssignments?: Prisma.StaffAssignmentUncheckedUpdateManyWithoutTenantNestedInput
   calendars?: Prisma.CalendarUncheckedUpdateManyWithoutTenantNestedInput
   calendarEvents?: Prisma.CalendarEventUncheckedUpdateManyWithoutTenantNestedInput
+  shiftTemplates?: Prisma.ShiftTemplateUncheckedUpdateManyWithoutTenantNestedInput
   shifts?: Prisma.ShiftUncheckedUpdateManyWithoutTenantNestedInput
+  shiftAttendances?: Prisma.ShiftAttendanceUncheckedUpdateManyWithoutTenantNestedInput
+  shiftEodReports?: Prisma.ShiftEodReportUncheckedUpdateManyWithoutTenantNestedInput
   wards?: Prisma.WardUncheckedUpdateManyWithoutTenantNestedInput
   rooms?: Prisma.RoomUncheckedUpdateManyWithoutTenantNestedInput
   beds?: Prisma.BedUncheckedUpdateManyWithoutTenantNestedInput
@@ -17118,7 +18729,10 @@ export type TenantCreateWithoutMrnSequencesInput = {
   staffAssignments?: Prisma.StaffAssignmentCreateNestedManyWithoutTenantInput
   calendars?: Prisma.CalendarCreateNestedManyWithoutTenantInput
   calendarEvents?: Prisma.CalendarEventCreateNestedManyWithoutTenantInput
+  shiftTemplates?: Prisma.ShiftTemplateCreateNestedManyWithoutTenantInput
   shifts?: Prisma.ShiftCreateNestedManyWithoutTenantInput
+  shiftAttendances?: Prisma.ShiftAttendanceCreateNestedManyWithoutTenantInput
+  shiftEodReports?: Prisma.ShiftEodReportCreateNestedManyWithoutTenantInput
   wards?: Prisma.WardCreateNestedManyWithoutTenantInput
   rooms?: Prisma.RoomCreateNestedManyWithoutTenantInput
   beds?: Prisma.BedCreateNestedManyWithoutTenantInput
@@ -17188,7 +18802,10 @@ export type TenantUncheckedCreateWithoutMrnSequencesInput = {
   staffAssignments?: Prisma.StaffAssignmentUncheckedCreateNestedManyWithoutTenantInput
   calendars?: Prisma.CalendarUncheckedCreateNestedManyWithoutTenantInput
   calendarEvents?: Prisma.CalendarEventUncheckedCreateNestedManyWithoutTenantInput
+  shiftTemplates?: Prisma.ShiftTemplateUncheckedCreateNestedManyWithoutTenantInput
   shifts?: Prisma.ShiftUncheckedCreateNestedManyWithoutTenantInput
+  shiftAttendances?: Prisma.ShiftAttendanceUncheckedCreateNestedManyWithoutTenantInput
+  shiftEodReports?: Prisma.ShiftEodReportUncheckedCreateNestedManyWithoutTenantInput
   wards?: Prisma.WardUncheckedCreateNestedManyWithoutTenantInput
   rooms?: Prisma.RoomUncheckedCreateNestedManyWithoutTenantInput
   beds?: Prisma.BedUncheckedCreateNestedManyWithoutTenantInput
@@ -17274,7 +18891,10 @@ export type TenantUpdateWithoutMrnSequencesInput = {
   staffAssignments?: Prisma.StaffAssignmentUpdateManyWithoutTenantNestedInput
   calendars?: Prisma.CalendarUpdateManyWithoutTenantNestedInput
   calendarEvents?: Prisma.CalendarEventUpdateManyWithoutTenantNestedInput
+  shiftTemplates?: Prisma.ShiftTemplateUpdateManyWithoutTenantNestedInput
   shifts?: Prisma.ShiftUpdateManyWithoutTenantNestedInput
+  shiftAttendances?: Prisma.ShiftAttendanceUpdateManyWithoutTenantNestedInput
+  shiftEodReports?: Prisma.ShiftEodReportUpdateManyWithoutTenantNestedInput
   wards?: Prisma.WardUpdateManyWithoutTenantNestedInput
   rooms?: Prisma.RoomUpdateManyWithoutTenantNestedInput
   beds?: Prisma.BedUpdateManyWithoutTenantNestedInput
@@ -17344,7 +18964,10 @@ export type TenantUncheckedUpdateWithoutMrnSequencesInput = {
   staffAssignments?: Prisma.StaffAssignmentUncheckedUpdateManyWithoutTenantNestedInput
   calendars?: Prisma.CalendarUncheckedUpdateManyWithoutTenantNestedInput
   calendarEvents?: Prisma.CalendarEventUncheckedUpdateManyWithoutTenantNestedInput
+  shiftTemplates?: Prisma.ShiftTemplateUncheckedUpdateManyWithoutTenantNestedInput
   shifts?: Prisma.ShiftUncheckedUpdateManyWithoutTenantNestedInput
+  shiftAttendances?: Prisma.ShiftAttendanceUncheckedUpdateManyWithoutTenantNestedInput
+  shiftEodReports?: Prisma.ShiftEodReportUncheckedUpdateManyWithoutTenantNestedInput
   wards?: Prisma.WardUncheckedUpdateManyWithoutTenantNestedInput
   rooms?: Prisma.RoomUncheckedUpdateManyWithoutTenantNestedInput
   beds?: Prisma.BedUncheckedUpdateManyWithoutTenantNestedInput
@@ -17403,7 +19026,10 @@ export type TenantCountOutputType = {
   staffAssignments: number
   calendars: number
   calendarEvents: number
+  shiftTemplates: number
   shifts: number
+  shiftAttendances: number
+  shiftEodReports: number
   wards: number
   rooms: number
   beds: number
@@ -17458,7 +19084,10 @@ export type TenantCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions
   staffAssignments?: boolean | TenantCountOutputTypeCountStaffAssignmentsArgs
   calendars?: boolean | TenantCountOutputTypeCountCalendarsArgs
   calendarEvents?: boolean | TenantCountOutputTypeCountCalendarEventsArgs
+  shiftTemplates?: boolean | TenantCountOutputTypeCountShiftTemplatesArgs
   shifts?: boolean | TenantCountOutputTypeCountShiftsArgs
+  shiftAttendances?: boolean | TenantCountOutputTypeCountShiftAttendancesArgs
+  shiftEodReports?: boolean | TenantCountOutputTypeCountShiftEodReportsArgs
   wards?: boolean | TenantCountOutputTypeCountWardsArgs
   rooms?: boolean | TenantCountOutputTypeCountRoomsArgs
   beds?: boolean | TenantCountOutputTypeCountBedsArgs
@@ -17603,8 +19232,29 @@ export type TenantCountOutputTypeCountCalendarEventsArgs<ExtArgs extends runtime
 /**
  * TenantCountOutputType without action
  */
+export type TenantCountOutputTypeCountShiftTemplatesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.ShiftTemplateWhereInput
+}
+
+/**
+ * TenantCountOutputType without action
+ */
 export type TenantCountOutputTypeCountShiftsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   where?: Prisma.ShiftWhereInput
+}
+
+/**
+ * TenantCountOutputType without action
+ */
+export type TenantCountOutputTypeCountShiftAttendancesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.ShiftAttendanceWhereInput
+}
+
+/**
+ * TenantCountOutputType without action
+ */
+export type TenantCountOutputTypeCountShiftEodReportsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.ShiftEodReportWhereInput
 }
 
 /**
@@ -17905,7 +19555,10 @@ export type TenantSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs =
   staffAssignments?: boolean | Prisma.Tenant$staffAssignmentsArgs<ExtArgs>
   calendars?: boolean | Prisma.Tenant$calendarsArgs<ExtArgs>
   calendarEvents?: boolean | Prisma.Tenant$calendarEventsArgs<ExtArgs>
+  shiftTemplates?: boolean | Prisma.Tenant$shiftTemplatesArgs<ExtArgs>
   shifts?: boolean | Prisma.Tenant$shiftsArgs<ExtArgs>
+  shiftAttendances?: boolean | Prisma.Tenant$shiftAttendancesArgs<ExtArgs>
+  shiftEodReports?: boolean | Prisma.Tenant$shiftEodReportsArgs<ExtArgs>
   wards?: boolean | Prisma.Tenant$wardsArgs<ExtArgs>
   rooms?: boolean | Prisma.Tenant$roomsArgs<ExtArgs>
   beds?: boolean | Prisma.Tenant$bedsArgs<ExtArgs>
@@ -17984,7 +19637,10 @@ export type TenantInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   staffAssignments?: boolean | Prisma.Tenant$staffAssignmentsArgs<ExtArgs>
   calendars?: boolean | Prisma.Tenant$calendarsArgs<ExtArgs>
   calendarEvents?: boolean | Prisma.Tenant$calendarEventsArgs<ExtArgs>
+  shiftTemplates?: boolean | Prisma.Tenant$shiftTemplatesArgs<ExtArgs>
   shifts?: boolean | Prisma.Tenant$shiftsArgs<ExtArgs>
+  shiftAttendances?: boolean | Prisma.Tenant$shiftAttendancesArgs<ExtArgs>
+  shiftEodReports?: boolean | Prisma.Tenant$shiftEodReportsArgs<ExtArgs>
   wards?: boolean | Prisma.Tenant$wardsArgs<ExtArgs>
   rooms?: boolean | Prisma.Tenant$roomsArgs<ExtArgs>
   beds?: boolean | Prisma.Tenant$bedsArgs<ExtArgs>
@@ -18043,7 +19699,10 @@ export type $TenantPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs
     staffAssignments: Prisma.$StaffAssignmentPayload<ExtArgs>[]
     calendars: Prisma.$CalendarPayload<ExtArgs>[]
     calendarEvents: Prisma.$CalendarEventPayload<ExtArgs>[]
+    shiftTemplates: Prisma.$ShiftTemplatePayload<ExtArgs>[]
     shifts: Prisma.$ShiftPayload<ExtArgs>[]
+    shiftAttendances: Prisma.$ShiftAttendancePayload<ExtArgs>[]
+    shiftEodReports: Prisma.$ShiftEodReportPayload<ExtArgs>[]
     wards: Prisma.$WardPayload<ExtArgs>[]
     rooms: Prisma.$RoomPayload<ExtArgs>[]
     beds: Prisma.$BedPayload<ExtArgs>[]
@@ -18454,7 +20113,10 @@ export interface Prisma__TenantClient<T, Null = never, ExtArgs extends runtime.T
   staffAssignments<T extends Prisma.Tenant$staffAssignmentsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Tenant$staffAssignmentsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$StaffAssignmentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   calendars<T extends Prisma.Tenant$calendarsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Tenant$calendarsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$CalendarPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   calendarEvents<T extends Prisma.Tenant$calendarEventsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Tenant$calendarEventsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$CalendarEventPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  shiftTemplates<T extends Prisma.Tenant$shiftTemplatesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Tenant$shiftTemplatesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ShiftTemplatePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   shifts<T extends Prisma.Tenant$shiftsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Tenant$shiftsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ShiftPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  shiftAttendances<T extends Prisma.Tenant$shiftAttendancesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Tenant$shiftAttendancesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ShiftAttendancePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  shiftEodReports<T extends Prisma.Tenant$shiftEodReportsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Tenant$shiftEodReportsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ShiftEodReportPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   wards<T extends Prisma.Tenant$wardsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Tenant$wardsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$WardPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   rooms<T extends Prisma.Tenant$roomsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Tenant$roomsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$RoomPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   beds<T extends Prisma.Tenant$bedsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Tenant$bedsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$BedPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
@@ -19217,6 +20879,30 @@ export type Tenant$calendarEventsArgs<ExtArgs extends runtime.Types.Extensions.I
 }
 
 /**
+ * Tenant.shiftTemplates
+ */
+export type Tenant$shiftTemplatesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the ShiftTemplate
+   */
+  select?: Prisma.ShiftTemplateSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the ShiftTemplate
+   */
+  omit?: Prisma.ShiftTemplateOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ShiftTemplateInclude<ExtArgs> | null
+  where?: Prisma.ShiftTemplateWhereInput
+  orderBy?: Prisma.ShiftTemplateOrderByWithRelationInput | Prisma.ShiftTemplateOrderByWithRelationInput[]
+  cursor?: Prisma.ShiftTemplateWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.ShiftTemplateScalarFieldEnum | Prisma.ShiftTemplateScalarFieldEnum[]
+}
+
+/**
  * Tenant.shifts
  */
 export type Tenant$shiftsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -19238,6 +20924,54 @@ export type Tenant$shiftsArgs<ExtArgs extends runtime.Types.Extensions.InternalA
   take?: number
   skip?: number
   distinct?: Prisma.ShiftScalarFieldEnum | Prisma.ShiftScalarFieldEnum[]
+}
+
+/**
+ * Tenant.shiftAttendances
+ */
+export type Tenant$shiftAttendancesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the ShiftAttendance
+   */
+  select?: Prisma.ShiftAttendanceSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the ShiftAttendance
+   */
+  omit?: Prisma.ShiftAttendanceOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ShiftAttendanceInclude<ExtArgs> | null
+  where?: Prisma.ShiftAttendanceWhereInput
+  orderBy?: Prisma.ShiftAttendanceOrderByWithRelationInput | Prisma.ShiftAttendanceOrderByWithRelationInput[]
+  cursor?: Prisma.ShiftAttendanceWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.ShiftAttendanceScalarFieldEnum | Prisma.ShiftAttendanceScalarFieldEnum[]
+}
+
+/**
+ * Tenant.shiftEodReports
+ */
+export type Tenant$shiftEodReportsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the ShiftEodReport
+   */
+  select?: Prisma.ShiftEodReportSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the ShiftEodReport
+   */
+  omit?: Prisma.ShiftEodReportOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ShiftEodReportInclude<ExtArgs> | null
+  where?: Prisma.ShiftEodReportWhereInput
+  orderBy?: Prisma.ShiftEodReportOrderByWithRelationInput | Prisma.ShiftEodReportOrderByWithRelationInput[]
+  cursor?: Prisma.ShiftEodReportWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.ShiftEodReportScalarFieldEnum | Prisma.ShiftEodReportScalarFieldEnum[]
 }
 
 /**

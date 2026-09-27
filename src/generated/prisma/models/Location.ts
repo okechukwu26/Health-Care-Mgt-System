@@ -388,7 +388,10 @@ export type LocationWhereInput = {
   appointments?: Prisma.AppointmentListRelationFilter
   calendarEvents?: Prisma.CalendarEventListRelationFilter
   encounters?: Prisma.EncounterListRelationFilter
+  shiftTemplates?: Prisma.ShiftTemplateListRelationFilter
   shifts?: Prisma.ShiftListRelationFilter
+  shiftAttendances?: Prisma.ShiftAttendanceListRelationFilter
+  shiftEodReports?: Prisma.ShiftEodReportListRelationFilter
   labOrders?: Prisma.LabOrderListRelationFilter
   radiologyOrders?: Prisma.RadiologyOrderListRelationFilter
   dispenseRecords?: Prisma.DispenseRecordListRelationFilter
@@ -447,7 +450,10 @@ export type LocationOrderByWithRelationInput = {
   appointments?: Prisma.AppointmentOrderByRelationAggregateInput
   calendarEvents?: Prisma.CalendarEventOrderByRelationAggregateInput
   encounters?: Prisma.EncounterOrderByRelationAggregateInput
+  shiftTemplates?: Prisma.ShiftTemplateOrderByRelationAggregateInput
   shifts?: Prisma.ShiftOrderByRelationAggregateInput
+  shiftAttendances?: Prisma.ShiftAttendanceOrderByRelationAggregateInput
+  shiftEodReports?: Prisma.ShiftEodReportOrderByRelationAggregateInput
   labOrders?: Prisma.LabOrderOrderByRelationAggregateInput
   radiologyOrders?: Prisma.RadiologyOrderOrderByRelationAggregateInput
   dispenseRecords?: Prisma.DispenseRecordOrderByRelationAggregateInput
@@ -511,7 +517,10 @@ export type LocationWhereUniqueInput = Prisma.AtLeast<{
   appointments?: Prisma.AppointmentListRelationFilter
   calendarEvents?: Prisma.CalendarEventListRelationFilter
   encounters?: Prisma.EncounterListRelationFilter
+  shiftTemplates?: Prisma.ShiftTemplateListRelationFilter
   shifts?: Prisma.ShiftListRelationFilter
+  shiftAttendances?: Prisma.ShiftAttendanceListRelationFilter
+  shiftEodReports?: Prisma.ShiftEodReportListRelationFilter
   labOrders?: Prisma.LabOrderListRelationFilter
   radiologyOrders?: Prisma.RadiologyOrderListRelationFilter
   dispenseRecords?: Prisma.DispenseRecordListRelationFilter
@@ -624,7 +633,10 @@ export type LocationCreateInput = {
   appointments?: Prisma.AppointmentCreateNestedManyWithoutLocationInput
   calendarEvents?: Prisma.CalendarEventCreateNestedManyWithoutLocationInput
   encounters?: Prisma.EncounterCreateNestedManyWithoutLocationInput
+  shiftTemplates?: Prisma.ShiftTemplateCreateNestedManyWithoutLocationInput
   shifts?: Prisma.ShiftCreateNestedManyWithoutLocationInput
+  shiftAttendances?: Prisma.ShiftAttendanceCreateNestedManyWithoutLocationInput
+  shiftEodReports?: Prisma.ShiftEodReportCreateNestedManyWithoutLocationInput
   labOrders?: Prisma.LabOrderCreateNestedManyWithoutLocationInput
   radiologyOrders?: Prisma.RadiologyOrderCreateNestedManyWithoutLocationInput
   dispenseRecords?: Prisma.DispenseRecordCreateNestedManyWithoutLocationInput
@@ -677,7 +689,10 @@ export type LocationUncheckedCreateInput = {
   appointments?: Prisma.AppointmentUncheckedCreateNestedManyWithoutLocationInput
   calendarEvents?: Prisma.CalendarEventUncheckedCreateNestedManyWithoutLocationInput
   encounters?: Prisma.EncounterUncheckedCreateNestedManyWithoutLocationInput
+  shiftTemplates?: Prisma.ShiftTemplateUncheckedCreateNestedManyWithoutLocationInput
   shifts?: Prisma.ShiftUncheckedCreateNestedManyWithoutLocationInput
+  shiftAttendances?: Prisma.ShiftAttendanceUncheckedCreateNestedManyWithoutLocationInput
+  shiftEodReports?: Prisma.ShiftEodReportUncheckedCreateNestedManyWithoutLocationInput
   labOrders?: Prisma.LabOrderUncheckedCreateNestedManyWithoutLocationInput
   radiologyOrders?: Prisma.RadiologyOrderUncheckedCreateNestedManyWithoutLocationInput
   dispenseRecords?: Prisma.DispenseRecordUncheckedCreateNestedManyWithoutLocationInput
@@ -730,7 +745,10 @@ export type LocationUpdateInput = {
   appointments?: Prisma.AppointmentUpdateManyWithoutLocationNestedInput
   calendarEvents?: Prisma.CalendarEventUpdateManyWithoutLocationNestedInput
   encounters?: Prisma.EncounterUpdateManyWithoutLocationNestedInput
+  shiftTemplates?: Prisma.ShiftTemplateUpdateManyWithoutLocationNestedInput
   shifts?: Prisma.ShiftUpdateManyWithoutLocationNestedInput
+  shiftAttendances?: Prisma.ShiftAttendanceUpdateManyWithoutLocationNestedInput
+  shiftEodReports?: Prisma.ShiftEodReportUpdateManyWithoutLocationNestedInput
   labOrders?: Prisma.LabOrderUpdateManyWithoutLocationNestedInput
   radiologyOrders?: Prisma.RadiologyOrderUpdateManyWithoutLocationNestedInput
   dispenseRecords?: Prisma.DispenseRecordUpdateManyWithoutLocationNestedInput
@@ -783,7 +801,10 @@ export type LocationUncheckedUpdateInput = {
   appointments?: Prisma.AppointmentUncheckedUpdateManyWithoutLocationNestedInput
   calendarEvents?: Prisma.CalendarEventUncheckedUpdateManyWithoutLocationNestedInput
   encounters?: Prisma.EncounterUncheckedUpdateManyWithoutLocationNestedInput
+  shiftTemplates?: Prisma.ShiftTemplateUncheckedUpdateManyWithoutLocationNestedInput
   shifts?: Prisma.ShiftUncheckedUpdateManyWithoutLocationNestedInput
+  shiftAttendances?: Prisma.ShiftAttendanceUncheckedUpdateManyWithoutLocationNestedInput
+  shiftEodReports?: Prisma.ShiftEodReportUncheckedUpdateManyWithoutLocationNestedInput
   labOrders?: Prisma.LabOrderUncheckedUpdateManyWithoutLocationNestedInput
   radiologyOrders?: Prisma.RadiologyOrderUncheckedUpdateManyWithoutLocationNestedInput
   dispenseRecords?: Prisma.DispenseRecordUncheckedUpdateManyWithoutLocationNestedInput
@@ -1363,6 +1384,22 @@ export type LocationUpdateOneWithoutCalendarEventsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.LocationUpdateToOneWithWhereWithoutCalendarEventsInput, Prisma.LocationUpdateWithoutCalendarEventsInput>, Prisma.LocationUncheckedUpdateWithoutCalendarEventsInput>
 }
 
+export type LocationCreateNestedOneWithoutShiftTemplatesInput = {
+  create?: Prisma.XOR<Prisma.LocationCreateWithoutShiftTemplatesInput, Prisma.LocationUncheckedCreateWithoutShiftTemplatesInput>
+  connectOrCreate?: Prisma.LocationCreateOrConnectWithoutShiftTemplatesInput
+  connect?: Prisma.LocationWhereUniqueInput
+}
+
+export type LocationUpdateOneWithoutShiftTemplatesNestedInput = {
+  create?: Prisma.XOR<Prisma.LocationCreateWithoutShiftTemplatesInput, Prisma.LocationUncheckedCreateWithoutShiftTemplatesInput>
+  connectOrCreate?: Prisma.LocationCreateOrConnectWithoutShiftTemplatesInput
+  upsert?: Prisma.LocationUpsertWithoutShiftTemplatesInput
+  disconnect?: Prisma.LocationWhereInput | boolean
+  delete?: Prisma.LocationWhereInput | boolean
+  connect?: Prisma.LocationWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.LocationUpdateToOneWithWhereWithoutShiftTemplatesInput, Prisma.LocationUpdateWithoutShiftTemplatesInput>, Prisma.LocationUncheckedUpdateWithoutShiftTemplatesInput>
+}
+
 export type LocationCreateNestedOneWithoutShiftsInput = {
   create?: Prisma.XOR<Prisma.LocationCreateWithoutShiftsInput, Prisma.LocationUncheckedCreateWithoutShiftsInput>
   connectOrCreate?: Prisma.LocationCreateOrConnectWithoutShiftsInput
@@ -1377,6 +1414,38 @@ export type LocationUpdateOneWithoutShiftsNestedInput = {
   delete?: Prisma.LocationWhereInput | boolean
   connect?: Prisma.LocationWhereUniqueInput
   update?: Prisma.XOR<Prisma.XOR<Prisma.LocationUpdateToOneWithWhereWithoutShiftsInput, Prisma.LocationUpdateWithoutShiftsInput>, Prisma.LocationUncheckedUpdateWithoutShiftsInput>
+}
+
+export type LocationCreateNestedOneWithoutShiftAttendancesInput = {
+  create?: Prisma.XOR<Prisma.LocationCreateWithoutShiftAttendancesInput, Prisma.LocationUncheckedCreateWithoutShiftAttendancesInput>
+  connectOrCreate?: Prisma.LocationCreateOrConnectWithoutShiftAttendancesInput
+  connect?: Prisma.LocationWhereUniqueInput
+}
+
+export type LocationUpdateOneWithoutShiftAttendancesNestedInput = {
+  create?: Prisma.XOR<Prisma.LocationCreateWithoutShiftAttendancesInput, Prisma.LocationUncheckedCreateWithoutShiftAttendancesInput>
+  connectOrCreate?: Prisma.LocationCreateOrConnectWithoutShiftAttendancesInput
+  upsert?: Prisma.LocationUpsertWithoutShiftAttendancesInput
+  disconnect?: Prisma.LocationWhereInput | boolean
+  delete?: Prisma.LocationWhereInput | boolean
+  connect?: Prisma.LocationWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.LocationUpdateToOneWithWhereWithoutShiftAttendancesInput, Prisma.LocationUpdateWithoutShiftAttendancesInput>, Prisma.LocationUncheckedUpdateWithoutShiftAttendancesInput>
+}
+
+export type LocationCreateNestedOneWithoutShiftEodReportsInput = {
+  create?: Prisma.XOR<Prisma.LocationCreateWithoutShiftEodReportsInput, Prisma.LocationUncheckedCreateWithoutShiftEodReportsInput>
+  connectOrCreate?: Prisma.LocationCreateOrConnectWithoutShiftEodReportsInput
+  connect?: Prisma.LocationWhereUniqueInput
+}
+
+export type LocationUpdateOneWithoutShiftEodReportsNestedInput = {
+  create?: Prisma.XOR<Prisma.LocationCreateWithoutShiftEodReportsInput, Prisma.LocationUncheckedCreateWithoutShiftEodReportsInput>
+  connectOrCreate?: Prisma.LocationCreateOrConnectWithoutShiftEodReportsInput
+  upsert?: Prisma.LocationUpsertWithoutShiftEodReportsInput
+  disconnect?: Prisma.LocationWhereInput | boolean
+  delete?: Prisma.LocationWhereInput | boolean
+  connect?: Prisma.LocationWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.LocationUpdateToOneWithWhereWithoutShiftEodReportsInput, Prisma.LocationUpdateWithoutShiftEodReportsInput>, Prisma.LocationUncheckedUpdateWithoutShiftEodReportsInput>
 }
 
 export type LocationCreateNestedOneWithoutStaffProfilesInput = {
@@ -1706,7 +1775,10 @@ export type LocationCreateWithoutMemberCreatedByInput = {
   appointments?: Prisma.AppointmentCreateNestedManyWithoutLocationInput
   calendarEvents?: Prisma.CalendarEventCreateNestedManyWithoutLocationInput
   encounters?: Prisma.EncounterCreateNestedManyWithoutLocationInput
+  shiftTemplates?: Prisma.ShiftTemplateCreateNestedManyWithoutLocationInput
   shifts?: Prisma.ShiftCreateNestedManyWithoutLocationInput
+  shiftAttendances?: Prisma.ShiftAttendanceCreateNestedManyWithoutLocationInput
+  shiftEodReports?: Prisma.ShiftEodReportCreateNestedManyWithoutLocationInput
   labOrders?: Prisma.LabOrderCreateNestedManyWithoutLocationInput
   radiologyOrders?: Prisma.RadiologyOrderCreateNestedManyWithoutLocationInput
   dispenseRecords?: Prisma.DispenseRecordCreateNestedManyWithoutLocationInput
@@ -1758,7 +1830,10 @@ export type LocationUncheckedCreateWithoutMemberCreatedByInput = {
   appointments?: Prisma.AppointmentUncheckedCreateNestedManyWithoutLocationInput
   calendarEvents?: Prisma.CalendarEventUncheckedCreateNestedManyWithoutLocationInput
   encounters?: Prisma.EncounterUncheckedCreateNestedManyWithoutLocationInput
+  shiftTemplates?: Prisma.ShiftTemplateUncheckedCreateNestedManyWithoutLocationInput
   shifts?: Prisma.ShiftUncheckedCreateNestedManyWithoutLocationInput
+  shiftAttendances?: Prisma.ShiftAttendanceUncheckedCreateNestedManyWithoutLocationInput
+  shiftEodReports?: Prisma.ShiftEodReportUncheckedCreateNestedManyWithoutLocationInput
   labOrders?: Prisma.LabOrderUncheckedCreateNestedManyWithoutLocationInput
   radiologyOrders?: Prisma.RadiologyOrderUncheckedCreateNestedManyWithoutLocationInput
   dispenseRecords?: Prisma.DispenseRecordUncheckedCreateNestedManyWithoutLocationInput
@@ -1820,7 +1895,10 @@ export type LocationCreateWithoutPrimaryMembershipsInput = {
   appointments?: Prisma.AppointmentCreateNestedManyWithoutLocationInput
   calendarEvents?: Prisma.CalendarEventCreateNestedManyWithoutLocationInput
   encounters?: Prisma.EncounterCreateNestedManyWithoutLocationInput
+  shiftTemplates?: Prisma.ShiftTemplateCreateNestedManyWithoutLocationInput
   shifts?: Prisma.ShiftCreateNestedManyWithoutLocationInput
+  shiftAttendances?: Prisma.ShiftAttendanceCreateNestedManyWithoutLocationInput
+  shiftEodReports?: Prisma.ShiftEodReportCreateNestedManyWithoutLocationInput
   labOrders?: Prisma.LabOrderCreateNestedManyWithoutLocationInput
   radiologyOrders?: Prisma.RadiologyOrderCreateNestedManyWithoutLocationInput
   dispenseRecords?: Prisma.DispenseRecordCreateNestedManyWithoutLocationInput
@@ -1872,7 +1950,10 @@ export type LocationUncheckedCreateWithoutPrimaryMembershipsInput = {
   appointments?: Prisma.AppointmentUncheckedCreateNestedManyWithoutLocationInput
   calendarEvents?: Prisma.CalendarEventUncheckedCreateNestedManyWithoutLocationInput
   encounters?: Prisma.EncounterUncheckedCreateNestedManyWithoutLocationInput
+  shiftTemplates?: Prisma.ShiftTemplateUncheckedCreateNestedManyWithoutLocationInput
   shifts?: Prisma.ShiftUncheckedCreateNestedManyWithoutLocationInput
+  shiftAttendances?: Prisma.ShiftAttendanceUncheckedCreateNestedManyWithoutLocationInput
+  shiftEodReports?: Prisma.ShiftEodReportUncheckedCreateNestedManyWithoutLocationInput
   labOrders?: Prisma.LabOrderUncheckedCreateNestedManyWithoutLocationInput
   radiologyOrders?: Prisma.RadiologyOrderUncheckedCreateNestedManyWithoutLocationInput
   dispenseRecords?: Prisma.DispenseRecordUncheckedCreateNestedManyWithoutLocationInput
@@ -1985,7 +2066,10 @@ export type LocationUpdateWithoutPrimaryMembershipsInput = {
   appointments?: Prisma.AppointmentUpdateManyWithoutLocationNestedInput
   calendarEvents?: Prisma.CalendarEventUpdateManyWithoutLocationNestedInput
   encounters?: Prisma.EncounterUpdateManyWithoutLocationNestedInput
+  shiftTemplates?: Prisma.ShiftTemplateUpdateManyWithoutLocationNestedInput
   shifts?: Prisma.ShiftUpdateManyWithoutLocationNestedInput
+  shiftAttendances?: Prisma.ShiftAttendanceUpdateManyWithoutLocationNestedInput
+  shiftEodReports?: Prisma.ShiftEodReportUpdateManyWithoutLocationNestedInput
   labOrders?: Prisma.LabOrderUpdateManyWithoutLocationNestedInput
   radiologyOrders?: Prisma.RadiologyOrderUpdateManyWithoutLocationNestedInput
   dispenseRecords?: Prisma.DispenseRecordUpdateManyWithoutLocationNestedInput
@@ -2037,7 +2121,10 @@ export type LocationUncheckedUpdateWithoutPrimaryMembershipsInput = {
   appointments?: Prisma.AppointmentUncheckedUpdateManyWithoutLocationNestedInput
   calendarEvents?: Prisma.CalendarEventUncheckedUpdateManyWithoutLocationNestedInput
   encounters?: Prisma.EncounterUncheckedUpdateManyWithoutLocationNestedInput
+  shiftTemplates?: Prisma.ShiftTemplateUncheckedUpdateManyWithoutLocationNestedInput
   shifts?: Prisma.ShiftUncheckedUpdateManyWithoutLocationNestedInput
+  shiftAttendances?: Prisma.ShiftAttendanceUncheckedUpdateManyWithoutLocationNestedInput
+  shiftEodReports?: Prisma.ShiftEodReportUncheckedUpdateManyWithoutLocationNestedInput
   labOrders?: Prisma.LabOrderUncheckedUpdateManyWithoutLocationNestedInput
   radiologyOrders?: Prisma.RadiologyOrderUncheckedUpdateManyWithoutLocationNestedInput
   dispenseRecords?: Prisma.DispenseRecordUncheckedUpdateManyWithoutLocationNestedInput
@@ -2089,7 +2176,10 @@ export type LocationCreateWithoutMembershipRolesInput = {
   appointments?: Prisma.AppointmentCreateNestedManyWithoutLocationInput
   calendarEvents?: Prisma.CalendarEventCreateNestedManyWithoutLocationInput
   encounters?: Prisma.EncounterCreateNestedManyWithoutLocationInput
+  shiftTemplates?: Prisma.ShiftTemplateCreateNestedManyWithoutLocationInput
   shifts?: Prisma.ShiftCreateNestedManyWithoutLocationInput
+  shiftAttendances?: Prisma.ShiftAttendanceCreateNestedManyWithoutLocationInput
+  shiftEodReports?: Prisma.ShiftEodReportCreateNestedManyWithoutLocationInput
   labOrders?: Prisma.LabOrderCreateNestedManyWithoutLocationInput
   radiologyOrders?: Prisma.RadiologyOrderCreateNestedManyWithoutLocationInput
   dispenseRecords?: Prisma.DispenseRecordCreateNestedManyWithoutLocationInput
@@ -2141,7 +2231,10 @@ export type LocationUncheckedCreateWithoutMembershipRolesInput = {
   appointments?: Prisma.AppointmentUncheckedCreateNestedManyWithoutLocationInput
   calendarEvents?: Prisma.CalendarEventUncheckedCreateNestedManyWithoutLocationInput
   encounters?: Prisma.EncounterUncheckedCreateNestedManyWithoutLocationInput
+  shiftTemplates?: Prisma.ShiftTemplateUncheckedCreateNestedManyWithoutLocationInput
   shifts?: Prisma.ShiftUncheckedCreateNestedManyWithoutLocationInput
+  shiftAttendances?: Prisma.ShiftAttendanceUncheckedCreateNestedManyWithoutLocationInput
+  shiftEodReports?: Prisma.ShiftEodReportUncheckedCreateNestedManyWithoutLocationInput
   labOrders?: Prisma.LabOrderUncheckedCreateNestedManyWithoutLocationInput
   radiologyOrders?: Prisma.RadiologyOrderUncheckedCreateNestedManyWithoutLocationInput
   dispenseRecords?: Prisma.DispenseRecordUncheckedCreateNestedManyWithoutLocationInput
@@ -2209,7 +2302,10 @@ export type LocationUpdateWithoutMembershipRolesInput = {
   appointments?: Prisma.AppointmentUpdateManyWithoutLocationNestedInput
   calendarEvents?: Prisma.CalendarEventUpdateManyWithoutLocationNestedInput
   encounters?: Prisma.EncounterUpdateManyWithoutLocationNestedInput
+  shiftTemplates?: Prisma.ShiftTemplateUpdateManyWithoutLocationNestedInput
   shifts?: Prisma.ShiftUpdateManyWithoutLocationNestedInput
+  shiftAttendances?: Prisma.ShiftAttendanceUpdateManyWithoutLocationNestedInput
+  shiftEodReports?: Prisma.ShiftEodReportUpdateManyWithoutLocationNestedInput
   labOrders?: Prisma.LabOrderUpdateManyWithoutLocationNestedInput
   radiologyOrders?: Prisma.RadiologyOrderUpdateManyWithoutLocationNestedInput
   dispenseRecords?: Prisma.DispenseRecordUpdateManyWithoutLocationNestedInput
@@ -2261,7 +2357,10 @@ export type LocationUncheckedUpdateWithoutMembershipRolesInput = {
   appointments?: Prisma.AppointmentUncheckedUpdateManyWithoutLocationNestedInput
   calendarEvents?: Prisma.CalendarEventUncheckedUpdateManyWithoutLocationNestedInput
   encounters?: Prisma.EncounterUncheckedUpdateManyWithoutLocationNestedInput
+  shiftTemplates?: Prisma.ShiftTemplateUncheckedUpdateManyWithoutLocationNestedInput
   shifts?: Prisma.ShiftUncheckedUpdateManyWithoutLocationNestedInput
+  shiftAttendances?: Prisma.ShiftAttendanceUncheckedUpdateManyWithoutLocationNestedInput
+  shiftEodReports?: Prisma.ShiftEodReportUncheckedUpdateManyWithoutLocationNestedInput
   labOrders?: Prisma.LabOrderUncheckedUpdateManyWithoutLocationNestedInput
   radiologyOrders?: Prisma.RadiologyOrderUncheckedUpdateManyWithoutLocationNestedInput
   dispenseRecords?: Prisma.DispenseRecordUncheckedUpdateManyWithoutLocationNestedInput
@@ -2313,7 +2412,10 @@ export type LocationCreateWithoutPrimaryInvitesInput = {
   appointments?: Prisma.AppointmentCreateNestedManyWithoutLocationInput
   calendarEvents?: Prisma.CalendarEventCreateNestedManyWithoutLocationInput
   encounters?: Prisma.EncounterCreateNestedManyWithoutLocationInput
+  shiftTemplates?: Prisma.ShiftTemplateCreateNestedManyWithoutLocationInput
   shifts?: Prisma.ShiftCreateNestedManyWithoutLocationInput
+  shiftAttendances?: Prisma.ShiftAttendanceCreateNestedManyWithoutLocationInput
+  shiftEodReports?: Prisma.ShiftEodReportCreateNestedManyWithoutLocationInput
   labOrders?: Prisma.LabOrderCreateNestedManyWithoutLocationInput
   radiologyOrders?: Prisma.RadiologyOrderCreateNestedManyWithoutLocationInput
   dispenseRecords?: Prisma.DispenseRecordCreateNestedManyWithoutLocationInput
@@ -2365,7 +2467,10 @@ export type LocationUncheckedCreateWithoutPrimaryInvitesInput = {
   appointments?: Prisma.AppointmentUncheckedCreateNestedManyWithoutLocationInput
   calendarEvents?: Prisma.CalendarEventUncheckedCreateNestedManyWithoutLocationInput
   encounters?: Prisma.EncounterUncheckedCreateNestedManyWithoutLocationInput
+  shiftTemplates?: Prisma.ShiftTemplateUncheckedCreateNestedManyWithoutLocationInput
   shifts?: Prisma.ShiftUncheckedCreateNestedManyWithoutLocationInput
+  shiftAttendances?: Prisma.ShiftAttendanceUncheckedCreateNestedManyWithoutLocationInput
+  shiftEodReports?: Prisma.ShiftEodReportUncheckedCreateNestedManyWithoutLocationInput
   labOrders?: Prisma.LabOrderUncheckedCreateNestedManyWithoutLocationInput
   radiologyOrders?: Prisma.RadiologyOrderUncheckedCreateNestedManyWithoutLocationInput
   dispenseRecords?: Prisma.DispenseRecordUncheckedCreateNestedManyWithoutLocationInput
@@ -2433,7 +2538,10 @@ export type LocationUpdateWithoutPrimaryInvitesInput = {
   appointments?: Prisma.AppointmentUpdateManyWithoutLocationNestedInput
   calendarEvents?: Prisma.CalendarEventUpdateManyWithoutLocationNestedInput
   encounters?: Prisma.EncounterUpdateManyWithoutLocationNestedInput
+  shiftTemplates?: Prisma.ShiftTemplateUpdateManyWithoutLocationNestedInput
   shifts?: Prisma.ShiftUpdateManyWithoutLocationNestedInput
+  shiftAttendances?: Prisma.ShiftAttendanceUpdateManyWithoutLocationNestedInput
+  shiftEodReports?: Prisma.ShiftEodReportUpdateManyWithoutLocationNestedInput
   labOrders?: Prisma.LabOrderUpdateManyWithoutLocationNestedInput
   radiologyOrders?: Prisma.RadiologyOrderUpdateManyWithoutLocationNestedInput
   dispenseRecords?: Prisma.DispenseRecordUpdateManyWithoutLocationNestedInput
@@ -2485,7 +2593,10 @@ export type LocationUncheckedUpdateWithoutPrimaryInvitesInput = {
   appointments?: Prisma.AppointmentUncheckedUpdateManyWithoutLocationNestedInput
   calendarEvents?: Prisma.CalendarEventUncheckedUpdateManyWithoutLocationNestedInput
   encounters?: Prisma.EncounterUncheckedUpdateManyWithoutLocationNestedInput
+  shiftTemplates?: Prisma.ShiftTemplateUncheckedUpdateManyWithoutLocationNestedInput
   shifts?: Prisma.ShiftUncheckedUpdateManyWithoutLocationNestedInput
+  shiftAttendances?: Prisma.ShiftAttendanceUncheckedUpdateManyWithoutLocationNestedInput
+  shiftEodReports?: Prisma.ShiftEodReportUncheckedUpdateManyWithoutLocationNestedInput
   labOrders?: Prisma.LabOrderUncheckedUpdateManyWithoutLocationNestedInput
   radiologyOrders?: Prisma.RadiologyOrderUncheckedUpdateManyWithoutLocationNestedInput
   dispenseRecords?: Prisma.DispenseRecordUncheckedUpdateManyWithoutLocationNestedInput
@@ -2537,7 +2648,10 @@ export type LocationCreateWithoutMembershipInviteRolesInput = {
   appointments?: Prisma.AppointmentCreateNestedManyWithoutLocationInput
   calendarEvents?: Prisma.CalendarEventCreateNestedManyWithoutLocationInput
   encounters?: Prisma.EncounterCreateNestedManyWithoutLocationInput
+  shiftTemplates?: Prisma.ShiftTemplateCreateNestedManyWithoutLocationInput
   shifts?: Prisma.ShiftCreateNestedManyWithoutLocationInput
+  shiftAttendances?: Prisma.ShiftAttendanceCreateNestedManyWithoutLocationInput
+  shiftEodReports?: Prisma.ShiftEodReportCreateNestedManyWithoutLocationInput
   labOrders?: Prisma.LabOrderCreateNestedManyWithoutLocationInput
   radiologyOrders?: Prisma.RadiologyOrderCreateNestedManyWithoutLocationInput
   dispenseRecords?: Prisma.DispenseRecordCreateNestedManyWithoutLocationInput
@@ -2589,7 +2703,10 @@ export type LocationUncheckedCreateWithoutMembershipInviteRolesInput = {
   appointments?: Prisma.AppointmentUncheckedCreateNestedManyWithoutLocationInput
   calendarEvents?: Prisma.CalendarEventUncheckedCreateNestedManyWithoutLocationInput
   encounters?: Prisma.EncounterUncheckedCreateNestedManyWithoutLocationInput
+  shiftTemplates?: Prisma.ShiftTemplateUncheckedCreateNestedManyWithoutLocationInput
   shifts?: Prisma.ShiftUncheckedCreateNestedManyWithoutLocationInput
+  shiftAttendances?: Prisma.ShiftAttendanceUncheckedCreateNestedManyWithoutLocationInput
+  shiftEodReports?: Prisma.ShiftEodReportUncheckedCreateNestedManyWithoutLocationInput
   labOrders?: Prisma.LabOrderUncheckedCreateNestedManyWithoutLocationInput
   radiologyOrders?: Prisma.RadiologyOrderUncheckedCreateNestedManyWithoutLocationInput
   dispenseRecords?: Prisma.DispenseRecordUncheckedCreateNestedManyWithoutLocationInput
@@ -2657,7 +2774,10 @@ export type LocationUpdateWithoutMembershipInviteRolesInput = {
   appointments?: Prisma.AppointmentUpdateManyWithoutLocationNestedInput
   calendarEvents?: Prisma.CalendarEventUpdateManyWithoutLocationNestedInput
   encounters?: Prisma.EncounterUpdateManyWithoutLocationNestedInput
+  shiftTemplates?: Prisma.ShiftTemplateUpdateManyWithoutLocationNestedInput
   shifts?: Prisma.ShiftUpdateManyWithoutLocationNestedInput
+  shiftAttendances?: Prisma.ShiftAttendanceUpdateManyWithoutLocationNestedInput
+  shiftEodReports?: Prisma.ShiftEodReportUpdateManyWithoutLocationNestedInput
   labOrders?: Prisma.LabOrderUpdateManyWithoutLocationNestedInput
   radiologyOrders?: Prisma.RadiologyOrderUpdateManyWithoutLocationNestedInput
   dispenseRecords?: Prisma.DispenseRecordUpdateManyWithoutLocationNestedInput
@@ -2709,7 +2829,10 @@ export type LocationUncheckedUpdateWithoutMembershipInviteRolesInput = {
   appointments?: Prisma.AppointmentUncheckedUpdateManyWithoutLocationNestedInput
   calendarEvents?: Prisma.CalendarEventUncheckedUpdateManyWithoutLocationNestedInput
   encounters?: Prisma.EncounterUncheckedUpdateManyWithoutLocationNestedInput
+  shiftTemplates?: Prisma.ShiftTemplateUncheckedUpdateManyWithoutLocationNestedInput
   shifts?: Prisma.ShiftUncheckedUpdateManyWithoutLocationNestedInput
+  shiftAttendances?: Prisma.ShiftAttendanceUncheckedUpdateManyWithoutLocationNestedInput
+  shiftEodReports?: Prisma.ShiftEodReportUncheckedUpdateManyWithoutLocationNestedInput
   labOrders?: Prisma.LabOrderUncheckedUpdateManyWithoutLocationNestedInput
   radiologyOrders?: Prisma.RadiologyOrderUncheckedUpdateManyWithoutLocationNestedInput
   dispenseRecords?: Prisma.DispenseRecordUncheckedUpdateManyWithoutLocationNestedInput
@@ -2761,7 +2884,10 @@ export type LocationCreateWithoutPrimaryUsersInput = {
   appointments?: Prisma.AppointmentCreateNestedManyWithoutLocationInput
   calendarEvents?: Prisma.CalendarEventCreateNestedManyWithoutLocationInput
   encounters?: Prisma.EncounterCreateNestedManyWithoutLocationInput
+  shiftTemplates?: Prisma.ShiftTemplateCreateNestedManyWithoutLocationInput
   shifts?: Prisma.ShiftCreateNestedManyWithoutLocationInput
+  shiftAttendances?: Prisma.ShiftAttendanceCreateNestedManyWithoutLocationInput
+  shiftEodReports?: Prisma.ShiftEodReportCreateNestedManyWithoutLocationInput
   labOrders?: Prisma.LabOrderCreateNestedManyWithoutLocationInput
   radiologyOrders?: Prisma.RadiologyOrderCreateNestedManyWithoutLocationInput
   dispenseRecords?: Prisma.DispenseRecordCreateNestedManyWithoutLocationInput
@@ -2813,7 +2939,10 @@ export type LocationUncheckedCreateWithoutPrimaryUsersInput = {
   appointments?: Prisma.AppointmentUncheckedCreateNestedManyWithoutLocationInput
   calendarEvents?: Prisma.CalendarEventUncheckedCreateNestedManyWithoutLocationInput
   encounters?: Prisma.EncounterUncheckedCreateNestedManyWithoutLocationInput
+  shiftTemplates?: Prisma.ShiftTemplateUncheckedCreateNestedManyWithoutLocationInput
   shifts?: Prisma.ShiftUncheckedCreateNestedManyWithoutLocationInput
+  shiftAttendances?: Prisma.ShiftAttendanceUncheckedCreateNestedManyWithoutLocationInput
+  shiftEodReports?: Prisma.ShiftEodReportUncheckedCreateNestedManyWithoutLocationInput
   labOrders?: Prisma.LabOrderUncheckedCreateNestedManyWithoutLocationInput
   radiologyOrders?: Prisma.RadiologyOrderUncheckedCreateNestedManyWithoutLocationInput
   dispenseRecords?: Prisma.DispenseRecordUncheckedCreateNestedManyWithoutLocationInput
@@ -2881,7 +3010,10 @@ export type LocationUpdateWithoutPrimaryUsersInput = {
   appointments?: Prisma.AppointmentUpdateManyWithoutLocationNestedInput
   calendarEvents?: Prisma.CalendarEventUpdateManyWithoutLocationNestedInput
   encounters?: Prisma.EncounterUpdateManyWithoutLocationNestedInput
+  shiftTemplates?: Prisma.ShiftTemplateUpdateManyWithoutLocationNestedInput
   shifts?: Prisma.ShiftUpdateManyWithoutLocationNestedInput
+  shiftAttendances?: Prisma.ShiftAttendanceUpdateManyWithoutLocationNestedInput
+  shiftEodReports?: Prisma.ShiftEodReportUpdateManyWithoutLocationNestedInput
   labOrders?: Prisma.LabOrderUpdateManyWithoutLocationNestedInput
   radiologyOrders?: Prisma.RadiologyOrderUpdateManyWithoutLocationNestedInput
   dispenseRecords?: Prisma.DispenseRecordUpdateManyWithoutLocationNestedInput
@@ -2933,7 +3065,10 @@ export type LocationUncheckedUpdateWithoutPrimaryUsersInput = {
   appointments?: Prisma.AppointmentUncheckedUpdateManyWithoutLocationNestedInput
   calendarEvents?: Prisma.CalendarEventUncheckedUpdateManyWithoutLocationNestedInput
   encounters?: Prisma.EncounterUncheckedUpdateManyWithoutLocationNestedInput
+  shiftTemplates?: Prisma.ShiftTemplateUncheckedUpdateManyWithoutLocationNestedInput
   shifts?: Prisma.ShiftUncheckedUpdateManyWithoutLocationNestedInput
+  shiftAttendances?: Prisma.ShiftAttendanceUncheckedUpdateManyWithoutLocationNestedInput
+  shiftEodReports?: Prisma.ShiftEodReportUncheckedUpdateManyWithoutLocationNestedInput
   labOrders?: Prisma.LabOrderUncheckedUpdateManyWithoutLocationNestedInput
   radiologyOrders?: Prisma.RadiologyOrderUncheckedUpdateManyWithoutLocationNestedInput
   dispenseRecords?: Prisma.DispenseRecordUncheckedUpdateManyWithoutLocationNestedInput
@@ -2985,7 +3120,10 @@ export type LocationCreateWithoutSessionsInput = {
   appointments?: Prisma.AppointmentCreateNestedManyWithoutLocationInput
   calendarEvents?: Prisma.CalendarEventCreateNestedManyWithoutLocationInput
   encounters?: Prisma.EncounterCreateNestedManyWithoutLocationInput
+  shiftTemplates?: Prisma.ShiftTemplateCreateNestedManyWithoutLocationInput
   shifts?: Prisma.ShiftCreateNestedManyWithoutLocationInput
+  shiftAttendances?: Prisma.ShiftAttendanceCreateNestedManyWithoutLocationInput
+  shiftEodReports?: Prisma.ShiftEodReportCreateNestedManyWithoutLocationInput
   labOrders?: Prisma.LabOrderCreateNestedManyWithoutLocationInput
   radiologyOrders?: Prisma.RadiologyOrderCreateNestedManyWithoutLocationInput
   dispenseRecords?: Prisma.DispenseRecordCreateNestedManyWithoutLocationInput
@@ -3037,7 +3175,10 @@ export type LocationUncheckedCreateWithoutSessionsInput = {
   appointments?: Prisma.AppointmentUncheckedCreateNestedManyWithoutLocationInput
   calendarEvents?: Prisma.CalendarEventUncheckedCreateNestedManyWithoutLocationInput
   encounters?: Prisma.EncounterUncheckedCreateNestedManyWithoutLocationInput
+  shiftTemplates?: Prisma.ShiftTemplateUncheckedCreateNestedManyWithoutLocationInput
   shifts?: Prisma.ShiftUncheckedCreateNestedManyWithoutLocationInput
+  shiftAttendances?: Prisma.ShiftAttendanceUncheckedCreateNestedManyWithoutLocationInput
+  shiftEodReports?: Prisma.ShiftEodReportUncheckedCreateNestedManyWithoutLocationInput
   labOrders?: Prisma.LabOrderUncheckedCreateNestedManyWithoutLocationInput
   radiologyOrders?: Prisma.RadiologyOrderUncheckedCreateNestedManyWithoutLocationInput
   dispenseRecords?: Prisma.DispenseRecordUncheckedCreateNestedManyWithoutLocationInput
@@ -3105,7 +3246,10 @@ export type LocationUpdateWithoutSessionsInput = {
   appointments?: Prisma.AppointmentUpdateManyWithoutLocationNestedInput
   calendarEvents?: Prisma.CalendarEventUpdateManyWithoutLocationNestedInput
   encounters?: Prisma.EncounterUpdateManyWithoutLocationNestedInput
+  shiftTemplates?: Prisma.ShiftTemplateUpdateManyWithoutLocationNestedInput
   shifts?: Prisma.ShiftUpdateManyWithoutLocationNestedInput
+  shiftAttendances?: Prisma.ShiftAttendanceUpdateManyWithoutLocationNestedInput
+  shiftEodReports?: Prisma.ShiftEodReportUpdateManyWithoutLocationNestedInput
   labOrders?: Prisma.LabOrderUpdateManyWithoutLocationNestedInput
   radiologyOrders?: Prisma.RadiologyOrderUpdateManyWithoutLocationNestedInput
   dispenseRecords?: Prisma.DispenseRecordUpdateManyWithoutLocationNestedInput
@@ -3157,7 +3301,10 @@ export type LocationUncheckedUpdateWithoutSessionsInput = {
   appointments?: Prisma.AppointmentUncheckedUpdateManyWithoutLocationNestedInput
   calendarEvents?: Prisma.CalendarEventUncheckedUpdateManyWithoutLocationNestedInput
   encounters?: Prisma.EncounterUncheckedUpdateManyWithoutLocationNestedInput
+  shiftTemplates?: Prisma.ShiftTemplateUncheckedUpdateManyWithoutLocationNestedInput
   shifts?: Prisma.ShiftUncheckedUpdateManyWithoutLocationNestedInput
+  shiftAttendances?: Prisma.ShiftAttendanceUncheckedUpdateManyWithoutLocationNestedInput
+  shiftEodReports?: Prisma.ShiftEodReportUncheckedUpdateManyWithoutLocationNestedInput
   labOrders?: Prisma.LabOrderUncheckedUpdateManyWithoutLocationNestedInput
   radiologyOrders?: Prisma.RadiologyOrderUncheckedUpdateManyWithoutLocationNestedInput
   dispenseRecords?: Prisma.DispenseRecordUncheckedUpdateManyWithoutLocationNestedInput
@@ -3209,7 +3356,10 @@ export type LocationCreateWithoutAppointmentsInput = {
   primaryInvites?: Prisma.MembershipInviteCreateNestedManyWithoutPrimaryLocationInput
   calendarEvents?: Prisma.CalendarEventCreateNestedManyWithoutLocationInput
   encounters?: Prisma.EncounterCreateNestedManyWithoutLocationInput
+  shiftTemplates?: Prisma.ShiftTemplateCreateNestedManyWithoutLocationInput
   shifts?: Prisma.ShiftCreateNestedManyWithoutLocationInput
+  shiftAttendances?: Prisma.ShiftAttendanceCreateNestedManyWithoutLocationInput
+  shiftEodReports?: Prisma.ShiftEodReportCreateNestedManyWithoutLocationInput
   labOrders?: Prisma.LabOrderCreateNestedManyWithoutLocationInput
   radiologyOrders?: Prisma.RadiologyOrderCreateNestedManyWithoutLocationInput
   dispenseRecords?: Prisma.DispenseRecordCreateNestedManyWithoutLocationInput
@@ -3261,7 +3411,10 @@ export type LocationUncheckedCreateWithoutAppointmentsInput = {
   primaryInvites?: Prisma.MembershipInviteUncheckedCreateNestedManyWithoutPrimaryLocationInput
   calendarEvents?: Prisma.CalendarEventUncheckedCreateNestedManyWithoutLocationInput
   encounters?: Prisma.EncounterUncheckedCreateNestedManyWithoutLocationInput
+  shiftTemplates?: Prisma.ShiftTemplateUncheckedCreateNestedManyWithoutLocationInput
   shifts?: Prisma.ShiftUncheckedCreateNestedManyWithoutLocationInput
+  shiftAttendances?: Prisma.ShiftAttendanceUncheckedCreateNestedManyWithoutLocationInput
+  shiftEodReports?: Prisma.ShiftEodReportUncheckedCreateNestedManyWithoutLocationInput
   labOrders?: Prisma.LabOrderUncheckedCreateNestedManyWithoutLocationInput
   radiologyOrders?: Prisma.RadiologyOrderUncheckedCreateNestedManyWithoutLocationInput
   dispenseRecords?: Prisma.DispenseRecordUncheckedCreateNestedManyWithoutLocationInput
@@ -3329,7 +3482,10 @@ export type LocationUpdateWithoutAppointmentsInput = {
   primaryInvites?: Prisma.MembershipInviteUpdateManyWithoutPrimaryLocationNestedInput
   calendarEvents?: Prisma.CalendarEventUpdateManyWithoutLocationNestedInput
   encounters?: Prisma.EncounterUpdateManyWithoutLocationNestedInput
+  shiftTemplates?: Prisma.ShiftTemplateUpdateManyWithoutLocationNestedInput
   shifts?: Prisma.ShiftUpdateManyWithoutLocationNestedInput
+  shiftAttendances?: Prisma.ShiftAttendanceUpdateManyWithoutLocationNestedInput
+  shiftEodReports?: Prisma.ShiftEodReportUpdateManyWithoutLocationNestedInput
   labOrders?: Prisma.LabOrderUpdateManyWithoutLocationNestedInput
   radiologyOrders?: Prisma.RadiologyOrderUpdateManyWithoutLocationNestedInput
   dispenseRecords?: Prisma.DispenseRecordUpdateManyWithoutLocationNestedInput
@@ -3381,7 +3537,10 @@ export type LocationUncheckedUpdateWithoutAppointmentsInput = {
   primaryInvites?: Prisma.MembershipInviteUncheckedUpdateManyWithoutPrimaryLocationNestedInput
   calendarEvents?: Prisma.CalendarEventUncheckedUpdateManyWithoutLocationNestedInput
   encounters?: Prisma.EncounterUncheckedUpdateManyWithoutLocationNestedInput
+  shiftTemplates?: Prisma.ShiftTemplateUncheckedUpdateManyWithoutLocationNestedInput
   shifts?: Prisma.ShiftUncheckedUpdateManyWithoutLocationNestedInput
+  shiftAttendances?: Prisma.ShiftAttendanceUncheckedUpdateManyWithoutLocationNestedInput
+  shiftEodReports?: Prisma.ShiftEodReportUncheckedUpdateManyWithoutLocationNestedInput
   labOrders?: Prisma.LabOrderUncheckedUpdateManyWithoutLocationNestedInput
   radiologyOrders?: Prisma.RadiologyOrderUncheckedUpdateManyWithoutLocationNestedInput
   dispenseRecords?: Prisma.DispenseRecordUncheckedUpdateManyWithoutLocationNestedInput
@@ -3433,7 +3592,10 @@ export type LocationCreateWithoutEncountersInput = {
   primaryInvites?: Prisma.MembershipInviteCreateNestedManyWithoutPrimaryLocationInput
   appointments?: Prisma.AppointmentCreateNestedManyWithoutLocationInput
   calendarEvents?: Prisma.CalendarEventCreateNestedManyWithoutLocationInput
+  shiftTemplates?: Prisma.ShiftTemplateCreateNestedManyWithoutLocationInput
   shifts?: Prisma.ShiftCreateNestedManyWithoutLocationInput
+  shiftAttendances?: Prisma.ShiftAttendanceCreateNestedManyWithoutLocationInput
+  shiftEodReports?: Prisma.ShiftEodReportCreateNestedManyWithoutLocationInput
   labOrders?: Prisma.LabOrderCreateNestedManyWithoutLocationInput
   radiologyOrders?: Prisma.RadiologyOrderCreateNestedManyWithoutLocationInput
   dispenseRecords?: Prisma.DispenseRecordCreateNestedManyWithoutLocationInput
@@ -3485,7 +3647,10 @@ export type LocationUncheckedCreateWithoutEncountersInput = {
   primaryInvites?: Prisma.MembershipInviteUncheckedCreateNestedManyWithoutPrimaryLocationInput
   appointments?: Prisma.AppointmentUncheckedCreateNestedManyWithoutLocationInput
   calendarEvents?: Prisma.CalendarEventUncheckedCreateNestedManyWithoutLocationInput
+  shiftTemplates?: Prisma.ShiftTemplateUncheckedCreateNestedManyWithoutLocationInput
   shifts?: Prisma.ShiftUncheckedCreateNestedManyWithoutLocationInput
+  shiftAttendances?: Prisma.ShiftAttendanceUncheckedCreateNestedManyWithoutLocationInput
+  shiftEodReports?: Prisma.ShiftEodReportUncheckedCreateNestedManyWithoutLocationInput
   labOrders?: Prisma.LabOrderUncheckedCreateNestedManyWithoutLocationInput
   radiologyOrders?: Prisma.RadiologyOrderUncheckedCreateNestedManyWithoutLocationInput
   dispenseRecords?: Prisma.DispenseRecordUncheckedCreateNestedManyWithoutLocationInput
@@ -3553,7 +3718,10 @@ export type LocationUpdateWithoutEncountersInput = {
   primaryInvites?: Prisma.MembershipInviteUpdateManyWithoutPrimaryLocationNestedInput
   appointments?: Prisma.AppointmentUpdateManyWithoutLocationNestedInput
   calendarEvents?: Prisma.CalendarEventUpdateManyWithoutLocationNestedInput
+  shiftTemplates?: Prisma.ShiftTemplateUpdateManyWithoutLocationNestedInput
   shifts?: Prisma.ShiftUpdateManyWithoutLocationNestedInput
+  shiftAttendances?: Prisma.ShiftAttendanceUpdateManyWithoutLocationNestedInput
+  shiftEodReports?: Prisma.ShiftEodReportUpdateManyWithoutLocationNestedInput
   labOrders?: Prisma.LabOrderUpdateManyWithoutLocationNestedInput
   radiologyOrders?: Prisma.RadiologyOrderUpdateManyWithoutLocationNestedInput
   dispenseRecords?: Prisma.DispenseRecordUpdateManyWithoutLocationNestedInput
@@ -3605,7 +3773,10 @@ export type LocationUncheckedUpdateWithoutEncountersInput = {
   primaryInvites?: Prisma.MembershipInviteUncheckedUpdateManyWithoutPrimaryLocationNestedInput
   appointments?: Prisma.AppointmentUncheckedUpdateManyWithoutLocationNestedInput
   calendarEvents?: Prisma.CalendarEventUncheckedUpdateManyWithoutLocationNestedInput
+  shiftTemplates?: Prisma.ShiftTemplateUncheckedUpdateManyWithoutLocationNestedInput
   shifts?: Prisma.ShiftUncheckedUpdateManyWithoutLocationNestedInput
+  shiftAttendances?: Prisma.ShiftAttendanceUncheckedUpdateManyWithoutLocationNestedInput
+  shiftEodReports?: Prisma.ShiftEodReportUncheckedUpdateManyWithoutLocationNestedInput
   labOrders?: Prisma.LabOrderUncheckedUpdateManyWithoutLocationNestedInput
   radiologyOrders?: Prisma.RadiologyOrderUncheckedUpdateManyWithoutLocationNestedInput
   dispenseRecords?: Prisma.DispenseRecordUncheckedUpdateManyWithoutLocationNestedInput
@@ -3657,7 +3828,10 @@ export type LocationCreateWithoutQueueSequenceInput = {
   appointments?: Prisma.AppointmentCreateNestedManyWithoutLocationInput
   calendarEvents?: Prisma.CalendarEventCreateNestedManyWithoutLocationInput
   encounters?: Prisma.EncounterCreateNestedManyWithoutLocationInput
+  shiftTemplates?: Prisma.ShiftTemplateCreateNestedManyWithoutLocationInput
   shifts?: Prisma.ShiftCreateNestedManyWithoutLocationInput
+  shiftAttendances?: Prisma.ShiftAttendanceCreateNestedManyWithoutLocationInput
+  shiftEodReports?: Prisma.ShiftEodReportCreateNestedManyWithoutLocationInput
   labOrders?: Prisma.LabOrderCreateNestedManyWithoutLocationInput
   radiologyOrders?: Prisma.RadiologyOrderCreateNestedManyWithoutLocationInput
   dispenseRecords?: Prisma.DispenseRecordCreateNestedManyWithoutLocationInput
@@ -3709,7 +3883,10 @@ export type LocationUncheckedCreateWithoutQueueSequenceInput = {
   appointments?: Prisma.AppointmentUncheckedCreateNestedManyWithoutLocationInput
   calendarEvents?: Prisma.CalendarEventUncheckedCreateNestedManyWithoutLocationInput
   encounters?: Prisma.EncounterUncheckedCreateNestedManyWithoutLocationInput
+  shiftTemplates?: Prisma.ShiftTemplateUncheckedCreateNestedManyWithoutLocationInput
   shifts?: Prisma.ShiftUncheckedCreateNestedManyWithoutLocationInput
+  shiftAttendances?: Prisma.ShiftAttendanceUncheckedCreateNestedManyWithoutLocationInput
+  shiftEodReports?: Prisma.ShiftEodReportUncheckedCreateNestedManyWithoutLocationInput
   labOrders?: Prisma.LabOrderUncheckedCreateNestedManyWithoutLocationInput
   radiologyOrders?: Prisma.RadiologyOrderUncheckedCreateNestedManyWithoutLocationInput
   dispenseRecords?: Prisma.DispenseRecordUncheckedCreateNestedManyWithoutLocationInput
@@ -3777,7 +3954,10 @@ export type LocationUpdateWithoutQueueSequenceInput = {
   appointments?: Prisma.AppointmentUpdateManyWithoutLocationNestedInput
   calendarEvents?: Prisma.CalendarEventUpdateManyWithoutLocationNestedInput
   encounters?: Prisma.EncounterUpdateManyWithoutLocationNestedInput
+  shiftTemplates?: Prisma.ShiftTemplateUpdateManyWithoutLocationNestedInput
   shifts?: Prisma.ShiftUpdateManyWithoutLocationNestedInput
+  shiftAttendances?: Prisma.ShiftAttendanceUpdateManyWithoutLocationNestedInput
+  shiftEodReports?: Prisma.ShiftEodReportUpdateManyWithoutLocationNestedInput
   labOrders?: Prisma.LabOrderUpdateManyWithoutLocationNestedInput
   radiologyOrders?: Prisma.RadiologyOrderUpdateManyWithoutLocationNestedInput
   dispenseRecords?: Prisma.DispenseRecordUpdateManyWithoutLocationNestedInput
@@ -3829,7 +4009,10 @@ export type LocationUncheckedUpdateWithoutQueueSequenceInput = {
   appointments?: Prisma.AppointmentUncheckedUpdateManyWithoutLocationNestedInput
   calendarEvents?: Prisma.CalendarEventUncheckedUpdateManyWithoutLocationNestedInput
   encounters?: Prisma.EncounterUncheckedUpdateManyWithoutLocationNestedInput
+  shiftTemplates?: Prisma.ShiftTemplateUncheckedUpdateManyWithoutLocationNestedInput
   shifts?: Prisma.ShiftUncheckedUpdateManyWithoutLocationNestedInput
+  shiftAttendances?: Prisma.ShiftAttendanceUncheckedUpdateManyWithoutLocationNestedInput
+  shiftEodReports?: Prisma.ShiftEodReportUncheckedUpdateManyWithoutLocationNestedInput
   labOrders?: Prisma.LabOrderUncheckedUpdateManyWithoutLocationNestedInput
   radiologyOrders?: Prisma.RadiologyOrderUncheckedUpdateManyWithoutLocationNestedInput
   dispenseRecords?: Prisma.DispenseRecordUncheckedUpdateManyWithoutLocationNestedInput
@@ -3882,7 +4065,10 @@ export type LocationCreateWithoutInvoicesInput = {
   appointments?: Prisma.AppointmentCreateNestedManyWithoutLocationInput
   calendarEvents?: Prisma.CalendarEventCreateNestedManyWithoutLocationInput
   encounters?: Prisma.EncounterCreateNestedManyWithoutLocationInput
+  shiftTemplates?: Prisma.ShiftTemplateCreateNestedManyWithoutLocationInput
   shifts?: Prisma.ShiftCreateNestedManyWithoutLocationInput
+  shiftAttendances?: Prisma.ShiftAttendanceCreateNestedManyWithoutLocationInput
+  shiftEodReports?: Prisma.ShiftEodReportCreateNestedManyWithoutLocationInput
   labOrders?: Prisma.LabOrderCreateNestedManyWithoutLocationInput
   radiologyOrders?: Prisma.RadiologyOrderCreateNestedManyWithoutLocationInput
   dispenseRecords?: Prisma.DispenseRecordCreateNestedManyWithoutLocationInput
@@ -3934,7 +4120,10 @@ export type LocationUncheckedCreateWithoutInvoicesInput = {
   appointments?: Prisma.AppointmentUncheckedCreateNestedManyWithoutLocationInput
   calendarEvents?: Prisma.CalendarEventUncheckedCreateNestedManyWithoutLocationInput
   encounters?: Prisma.EncounterUncheckedCreateNestedManyWithoutLocationInput
+  shiftTemplates?: Prisma.ShiftTemplateUncheckedCreateNestedManyWithoutLocationInput
   shifts?: Prisma.ShiftUncheckedCreateNestedManyWithoutLocationInput
+  shiftAttendances?: Prisma.ShiftAttendanceUncheckedCreateNestedManyWithoutLocationInput
+  shiftEodReports?: Prisma.ShiftEodReportUncheckedCreateNestedManyWithoutLocationInput
   labOrders?: Prisma.LabOrderUncheckedCreateNestedManyWithoutLocationInput
   radiologyOrders?: Prisma.RadiologyOrderUncheckedCreateNestedManyWithoutLocationInput
   dispenseRecords?: Prisma.DispenseRecordUncheckedCreateNestedManyWithoutLocationInput
@@ -4002,7 +4191,10 @@ export type LocationUpdateWithoutInvoicesInput = {
   appointments?: Prisma.AppointmentUpdateManyWithoutLocationNestedInput
   calendarEvents?: Prisma.CalendarEventUpdateManyWithoutLocationNestedInput
   encounters?: Prisma.EncounterUpdateManyWithoutLocationNestedInput
+  shiftTemplates?: Prisma.ShiftTemplateUpdateManyWithoutLocationNestedInput
   shifts?: Prisma.ShiftUpdateManyWithoutLocationNestedInput
+  shiftAttendances?: Prisma.ShiftAttendanceUpdateManyWithoutLocationNestedInput
+  shiftEodReports?: Prisma.ShiftEodReportUpdateManyWithoutLocationNestedInput
   labOrders?: Prisma.LabOrderUpdateManyWithoutLocationNestedInput
   radiologyOrders?: Prisma.RadiologyOrderUpdateManyWithoutLocationNestedInput
   dispenseRecords?: Prisma.DispenseRecordUpdateManyWithoutLocationNestedInput
@@ -4054,7 +4246,10 @@ export type LocationUncheckedUpdateWithoutInvoicesInput = {
   appointments?: Prisma.AppointmentUncheckedUpdateManyWithoutLocationNestedInput
   calendarEvents?: Prisma.CalendarEventUncheckedUpdateManyWithoutLocationNestedInput
   encounters?: Prisma.EncounterUncheckedUpdateManyWithoutLocationNestedInput
+  shiftTemplates?: Prisma.ShiftTemplateUncheckedUpdateManyWithoutLocationNestedInput
   shifts?: Prisma.ShiftUncheckedUpdateManyWithoutLocationNestedInput
+  shiftAttendances?: Prisma.ShiftAttendanceUncheckedUpdateManyWithoutLocationNestedInput
+  shiftEodReports?: Prisma.ShiftEodReportUncheckedUpdateManyWithoutLocationNestedInput
   labOrders?: Prisma.LabOrderUncheckedUpdateManyWithoutLocationNestedInput
   radiologyOrders?: Prisma.RadiologyOrderUncheckedUpdateManyWithoutLocationNestedInput
   dispenseRecords?: Prisma.DispenseRecordUncheckedUpdateManyWithoutLocationNestedInput
@@ -4106,7 +4301,10 @@ export type LocationCreateWithoutPaymentsInput = {
   appointments?: Prisma.AppointmentCreateNestedManyWithoutLocationInput
   calendarEvents?: Prisma.CalendarEventCreateNestedManyWithoutLocationInput
   encounters?: Prisma.EncounterCreateNestedManyWithoutLocationInput
+  shiftTemplates?: Prisma.ShiftTemplateCreateNestedManyWithoutLocationInput
   shifts?: Prisma.ShiftCreateNestedManyWithoutLocationInput
+  shiftAttendances?: Prisma.ShiftAttendanceCreateNestedManyWithoutLocationInput
+  shiftEodReports?: Prisma.ShiftEodReportCreateNestedManyWithoutLocationInput
   labOrders?: Prisma.LabOrderCreateNestedManyWithoutLocationInput
   radiologyOrders?: Prisma.RadiologyOrderCreateNestedManyWithoutLocationInput
   dispenseRecords?: Prisma.DispenseRecordCreateNestedManyWithoutLocationInput
@@ -4158,7 +4356,10 @@ export type LocationUncheckedCreateWithoutPaymentsInput = {
   appointments?: Prisma.AppointmentUncheckedCreateNestedManyWithoutLocationInput
   calendarEvents?: Prisma.CalendarEventUncheckedCreateNestedManyWithoutLocationInput
   encounters?: Prisma.EncounterUncheckedCreateNestedManyWithoutLocationInput
+  shiftTemplates?: Prisma.ShiftTemplateUncheckedCreateNestedManyWithoutLocationInput
   shifts?: Prisma.ShiftUncheckedCreateNestedManyWithoutLocationInput
+  shiftAttendances?: Prisma.ShiftAttendanceUncheckedCreateNestedManyWithoutLocationInput
+  shiftEodReports?: Prisma.ShiftEodReportUncheckedCreateNestedManyWithoutLocationInput
   labOrders?: Prisma.LabOrderUncheckedCreateNestedManyWithoutLocationInput
   radiologyOrders?: Prisma.RadiologyOrderUncheckedCreateNestedManyWithoutLocationInput
   dispenseRecords?: Prisma.DispenseRecordUncheckedCreateNestedManyWithoutLocationInput
@@ -4226,7 +4427,10 @@ export type LocationUpdateWithoutPaymentsInput = {
   appointments?: Prisma.AppointmentUpdateManyWithoutLocationNestedInput
   calendarEvents?: Prisma.CalendarEventUpdateManyWithoutLocationNestedInput
   encounters?: Prisma.EncounterUpdateManyWithoutLocationNestedInput
+  shiftTemplates?: Prisma.ShiftTemplateUpdateManyWithoutLocationNestedInput
   shifts?: Prisma.ShiftUpdateManyWithoutLocationNestedInput
+  shiftAttendances?: Prisma.ShiftAttendanceUpdateManyWithoutLocationNestedInput
+  shiftEodReports?: Prisma.ShiftEodReportUpdateManyWithoutLocationNestedInput
   labOrders?: Prisma.LabOrderUpdateManyWithoutLocationNestedInput
   radiologyOrders?: Prisma.RadiologyOrderUpdateManyWithoutLocationNestedInput
   dispenseRecords?: Prisma.DispenseRecordUpdateManyWithoutLocationNestedInput
@@ -4278,7 +4482,10 @@ export type LocationUncheckedUpdateWithoutPaymentsInput = {
   appointments?: Prisma.AppointmentUncheckedUpdateManyWithoutLocationNestedInput
   calendarEvents?: Prisma.CalendarEventUncheckedUpdateManyWithoutLocationNestedInput
   encounters?: Prisma.EncounterUncheckedUpdateManyWithoutLocationNestedInput
+  shiftTemplates?: Prisma.ShiftTemplateUncheckedUpdateManyWithoutLocationNestedInput
   shifts?: Prisma.ShiftUncheckedUpdateManyWithoutLocationNestedInput
+  shiftAttendances?: Prisma.ShiftAttendanceUncheckedUpdateManyWithoutLocationNestedInput
+  shiftEodReports?: Prisma.ShiftEodReportUncheckedUpdateManyWithoutLocationNestedInput
   labOrders?: Prisma.LabOrderUncheckedUpdateManyWithoutLocationNestedInput
   radiologyOrders?: Prisma.RadiologyOrderUncheckedUpdateManyWithoutLocationNestedInput
   dispenseRecords?: Prisma.DispenseRecordUncheckedUpdateManyWithoutLocationNestedInput
@@ -4330,7 +4537,10 @@ export type LocationCreateWithoutInventoryItemsInput = {
   appointments?: Prisma.AppointmentCreateNestedManyWithoutLocationInput
   calendarEvents?: Prisma.CalendarEventCreateNestedManyWithoutLocationInput
   encounters?: Prisma.EncounterCreateNestedManyWithoutLocationInput
+  shiftTemplates?: Prisma.ShiftTemplateCreateNestedManyWithoutLocationInput
   shifts?: Prisma.ShiftCreateNestedManyWithoutLocationInput
+  shiftAttendances?: Prisma.ShiftAttendanceCreateNestedManyWithoutLocationInput
+  shiftEodReports?: Prisma.ShiftEodReportCreateNestedManyWithoutLocationInput
   labOrders?: Prisma.LabOrderCreateNestedManyWithoutLocationInput
   radiologyOrders?: Prisma.RadiologyOrderCreateNestedManyWithoutLocationInput
   dispenseRecords?: Prisma.DispenseRecordCreateNestedManyWithoutLocationInput
@@ -4382,7 +4592,10 @@ export type LocationUncheckedCreateWithoutInventoryItemsInput = {
   appointments?: Prisma.AppointmentUncheckedCreateNestedManyWithoutLocationInput
   calendarEvents?: Prisma.CalendarEventUncheckedCreateNestedManyWithoutLocationInput
   encounters?: Prisma.EncounterUncheckedCreateNestedManyWithoutLocationInput
+  shiftTemplates?: Prisma.ShiftTemplateUncheckedCreateNestedManyWithoutLocationInput
   shifts?: Prisma.ShiftUncheckedCreateNestedManyWithoutLocationInput
+  shiftAttendances?: Prisma.ShiftAttendanceUncheckedCreateNestedManyWithoutLocationInput
+  shiftEodReports?: Prisma.ShiftEodReportUncheckedCreateNestedManyWithoutLocationInput
   labOrders?: Prisma.LabOrderUncheckedCreateNestedManyWithoutLocationInput
   radiologyOrders?: Prisma.RadiologyOrderUncheckedCreateNestedManyWithoutLocationInput
   dispenseRecords?: Prisma.DispenseRecordUncheckedCreateNestedManyWithoutLocationInput
@@ -4450,7 +4663,10 @@ export type LocationUpdateWithoutInventoryItemsInput = {
   appointments?: Prisma.AppointmentUpdateManyWithoutLocationNestedInput
   calendarEvents?: Prisma.CalendarEventUpdateManyWithoutLocationNestedInput
   encounters?: Prisma.EncounterUpdateManyWithoutLocationNestedInput
+  shiftTemplates?: Prisma.ShiftTemplateUpdateManyWithoutLocationNestedInput
   shifts?: Prisma.ShiftUpdateManyWithoutLocationNestedInput
+  shiftAttendances?: Prisma.ShiftAttendanceUpdateManyWithoutLocationNestedInput
+  shiftEodReports?: Prisma.ShiftEodReportUpdateManyWithoutLocationNestedInput
   labOrders?: Prisma.LabOrderUpdateManyWithoutLocationNestedInput
   radiologyOrders?: Prisma.RadiologyOrderUpdateManyWithoutLocationNestedInput
   dispenseRecords?: Prisma.DispenseRecordUpdateManyWithoutLocationNestedInput
@@ -4502,7 +4718,10 @@ export type LocationUncheckedUpdateWithoutInventoryItemsInput = {
   appointments?: Prisma.AppointmentUncheckedUpdateManyWithoutLocationNestedInput
   calendarEvents?: Prisma.CalendarEventUncheckedUpdateManyWithoutLocationNestedInput
   encounters?: Prisma.EncounterUncheckedUpdateManyWithoutLocationNestedInput
+  shiftTemplates?: Prisma.ShiftTemplateUncheckedUpdateManyWithoutLocationNestedInput
   shifts?: Prisma.ShiftUncheckedUpdateManyWithoutLocationNestedInput
+  shiftAttendances?: Prisma.ShiftAttendanceUncheckedUpdateManyWithoutLocationNestedInput
+  shiftEodReports?: Prisma.ShiftEodReportUncheckedUpdateManyWithoutLocationNestedInput
   labOrders?: Prisma.LabOrderUncheckedUpdateManyWithoutLocationNestedInput
   radiologyOrders?: Prisma.RadiologyOrderUncheckedUpdateManyWithoutLocationNestedInput
   dispenseRecords?: Prisma.DispenseRecordUncheckedUpdateManyWithoutLocationNestedInput
@@ -4554,7 +4773,10 @@ export type LocationCreateWithoutStockMovementsInput = {
   appointments?: Prisma.AppointmentCreateNestedManyWithoutLocationInput
   calendarEvents?: Prisma.CalendarEventCreateNestedManyWithoutLocationInput
   encounters?: Prisma.EncounterCreateNestedManyWithoutLocationInput
+  shiftTemplates?: Prisma.ShiftTemplateCreateNestedManyWithoutLocationInput
   shifts?: Prisma.ShiftCreateNestedManyWithoutLocationInput
+  shiftAttendances?: Prisma.ShiftAttendanceCreateNestedManyWithoutLocationInput
+  shiftEodReports?: Prisma.ShiftEodReportCreateNestedManyWithoutLocationInput
   labOrders?: Prisma.LabOrderCreateNestedManyWithoutLocationInput
   radiologyOrders?: Prisma.RadiologyOrderCreateNestedManyWithoutLocationInput
   dispenseRecords?: Prisma.DispenseRecordCreateNestedManyWithoutLocationInput
@@ -4606,7 +4828,10 @@ export type LocationUncheckedCreateWithoutStockMovementsInput = {
   appointments?: Prisma.AppointmentUncheckedCreateNestedManyWithoutLocationInput
   calendarEvents?: Prisma.CalendarEventUncheckedCreateNestedManyWithoutLocationInput
   encounters?: Prisma.EncounterUncheckedCreateNestedManyWithoutLocationInput
+  shiftTemplates?: Prisma.ShiftTemplateUncheckedCreateNestedManyWithoutLocationInput
   shifts?: Prisma.ShiftUncheckedCreateNestedManyWithoutLocationInput
+  shiftAttendances?: Prisma.ShiftAttendanceUncheckedCreateNestedManyWithoutLocationInput
+  shiftEodReports?: Prisma.ShiftEodReportUncheckedCreateNestedManyWithoutLocationInput
   labOrders?: Prisma.LabOrderUncheckedCreateNestedManyWithoutLocationInput
   radiologyOrders?: Prisma.RadiologyOrderUncheckedCreateNestedManyWithoutLocationInput
   dispenseRecords?: Prisma.DispenseRecordUncheckedCreateNestedManyWithoutLocationInput
@@ -4674,7 +4899,10 @@ export type LocationUpdateWithoutStockMovementsInput = {
   appointments?: Prisma.AppointmentUpdateManyWithoutLocationNestedInput
   calendarEvents?: Prisma.CalendarEventUpdateManyWithoutLocationNestedInput
   encounters?: Prisma.EncounterUpdateManyWithoutLocationNestedInput
+  shiftTemplates?: Prisma.ShiftTemplateUpdateManyWithoutLocationNestedInput
   shifts?: Prisma.ShiftUpdateManyWithoutLocationNestedInput
+  shiftAttendances?: Prisma.ShiftAttendanceUpdateManyWithoutLocationNestedInput
+  shiftEodReports?: Prisma.ShiftEodReportUpdateManyWithoutLocationNestedInput
   labOrders?: Prisma.LabOrderUpdateManyWithoutLocationNestedInput
   radiologyOrders?: Prisma.RadiologyOrderUpdateManyWithoutLocationNestedInput
   dispenseRecords?: Prisma.DispenseRecordUpdateManyWithoutLocationNestedInput
@@ -4726,7 +4954,10 @@ export type LocationUncheckedUpdateWithoutStockMovementsInput = {
   appointments?: Prisma.AppointmentUncheckedUpdateManyWithoutLocationNestedInput
   calendarEvents?: Prisma.CalendarEventUncheckedUpdateManyWithoutLocationNestedInput
   encounters?: Prisma.EncounterUncheckedUpdateManyWithoutLocationNestedInput
+  shiftTemplates?: Prisma.ShiftTemplateUncheckedUpdateManyWithoutLocationNestedInput
   shifts?: Prisma.ShiftUncheckedUpdateManyWithoutLocationNestedInput
+  shiftAttendances?: Prisma.ShiftAttendanceUncheckedUpdateManyWithoutLocationNestedInput
+  shiftEodReports?: Prisma.ShiftEodReportUncheckedUpdateManyWithoutLocationNestedInput
   labOrders?: Prisma.LabOrderUncheckedUpdateManyWithoutLocationNestedInput
   radiologyOrders?: Prisma.RadiologyOrderUncheckedUpdateManyWithoutLocationNestedInput
   dispenseRecords?: Prisma.DispenseRecordUncheckedUpdateManyWithoutLocationNestedInput
@@ -4778,7 +5009,10 @@ export type LocationCreateWithoutLabOrdersInput = {
   appointments?: Prisma.AppointmentCreateNestedManyWithoutLocationInput
   calendarEvents?: Prisma.CalendarEventCreateNestedManyWithoutLocationInput
   encounters?: Prisma.EncounterCreateNestedManyWithoutLocationInput
+  shiftTemplates?: Prisma.ShiftTemplateCreateNestedManyWithoutLocationInput
   shifts?: Prisma.ShiftCreateNestedManyWithoutLocationInput
+  shiftAttendances?: Prisma.ShiftAttendanceCreateNestedManyWithoutLocationInput
+  shiftEodReports?: Prisma.ShiftEodReportCreateNestedManyWithoutLocationInput
   radiologyOrders?: Prisma.RadiologyOrderCreateNestedManyWithoutLocationInput
   dispenseRecords?: Prisma.DispenseRecordCreateNestedManyWithoutLocationInput
   invoices?: Prisma.InvoiceCreateNestedManyWithoutLocationInput
@@ -4830,7 +5064,10 @@ export type LocationUncheckedCreateWithoutLabOrdersInput = {
   appointments?: Prisma.AppointmentUncheckedCreateNestedManyWithoutLocationInput
   calendarEvents?: Prisma.CalendarEventUncheckedCreateNestedManyWithoutLocationInput
   encounters?: Prisma.EncounterUncheckedCreateNestedManyWithoutLocationInput
+  shiftTemplates?: Prisma.ShiftTemplateUncheckedCreateNestedManyWithoutLocationInput
   shifts?: Prisma.ShiftUncheckedCreateNestedManyWithoutLocationInput
+  shiftAttendances?: Prisma.ShiftAttendanceUncheckedCreateNestedManyWithoutLocationInput
+  shiftEodReports?: Prisma.ShiftEodReportUncheckedCreateNestedManyWithoutLocationInput
   radiologyOrders?: Prisma.RadiologyOrderUncheckedCreateNestedManyWithoutLocationInput
   dispenseRecords?: Prisma.DispenseRecordUncheckedCreateNestedManyWithoutLocationInput
   invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutLocationInput
@@ -4898,7 +5135,10 @@ export type LocationUpdateWithoutLabOrdersInput = {
   appointments?: Prisma.AppointmentUpdateManyWithoutLocationNestedInput
   calendarEvents?: Prisma.CalendarEventUpdateManyWithoutLocationNestedInput
   encounters?: Prisma.EncounterUpdateManyWithoutLocationNestedInput
+  shiftTemplates?: Prisma.ShiftTemplateUpdateManyWithoutLocationNestedInput
   shifts?: Prisma.ShiftUpdateManyWithoutLocationNestedInput
+  shiftAttendances?: Prisma.ShiftAttendanceUpdateManyWithoutLocationNestedInput
+  shiftEodReports?: Prisma.ShiftEodReportUpdateManyWithoutLocationNestedInput
   radiologyOrders?: Prisma.RadiologyOrderUpdateManyWithoutLocationNestedInput
   dispenseRecords?: Prisma.DispenseRecordUpdateManyWithoutLocationNestedInput
   invoices?: Prisma.InvoiceUpdateManyWithoutLocationNestedInput
@@ -4950,7 +5190,10 @@ export type LocationUncheckedUpdateWithoutLabOrdersInput = {
   appointments?: Prisma.AppointmentUncheckedUpdateManyWithoutLocationNestedInput
   calendarEvents?: Prisma.CalendarEventUncheckedUpdateManyWithoutLocationNestedInput
   encounters?: Prisma.EncounterUncheckedUpdateManyWithoutLocationNestedInput
+  shiftTemplates?: Prisma.ShiftTemplateUncheckedUpdateManyWithoutLocationNestedInput
   shifts?: Prisma.ShiftUncheckedUpdateManyWithoutLocationNestedInput
+  shiftAttendances?: Prisma.ShiftAttendanceUncheckedUpdateManyWithoutLocationNestedInput
+  shiftEodReports?: Prisma.ShiftEodReportUncheckedUpdateManyWithoutLocationNestedInput
   radiologyOrders?: Prisma.RadiologyOrderUncheckedUpdateManyWithoutLocationNestedInput
   dispenseRecords?: Prisma.DispenseRecordUncheckedUpdateManyWithoutLocationNestedInput
   invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutLocationNestedInput
@@ -5001,7 +5244,10 @@ export type LocationCreateWithoutDepartmentsInput = {
   appointments?: Prisma.AppointmentCreateNestedManyWithoutLocationInput
   calendarEvents?: Prisma.CalendarEventCreateNestedManyWithoutLocationInput
   encounters?: Prisma.EncounterCreateNestedManyWithoutLocationInput
+  shiftTemplates?: Prisma.ShiftTemplateCreateNestedManyWithoutLocationInput
   shifts?: Prisma.ShiftCreateNestedManyWithoutLocationInput
+  shiftAttendances?: Prisma.ShiftAttendanceCreateNestedManyWithoutLocationInput
+  shiftEodReports?: Prisma.ShiftEodReportCreateNestedManyWithoutLocationInput
   labOrders?: Prisma.LabOrderCreateNestedManyWithoutLocationInput
   radiologyOrders?: Prisma.RadiologyOrderCreateNestedManyWithoutLocationInput
   dispenseRecords?: Prisma.DispenseRecordCreateNestedManyWithoutLocationInput
@@ -5053,7 +5299,10 @@ export type LocationUncheckedCreateWithoutDepartmentsInput = {
   appointments?: Prisma.AppointmentUncheckedCreateNestedManyWithoutLocationInput
   calendarEvents?: Prisma.CalendarEventUncheckedCreateNestedManyWithoutLocationInput
   encounters?: Prisma.EncounterUncheckedCreateNestedManyWithoutLocationInput
+  shiftTemplates?: Prisma.ShiftTemplateUncheckedCreateNestedManyWithoutLocationInput
   shifts?: Prisma.ShiftUncheckedCreateNestedManyWithoutLocationInput
+  shiftAttendances?: Prisma.ShiftAttendanceUncheckedCreateNestedManyWithoutLocationInput
+  shiftEodReports?: Prisma.ShiftEodReportUncheckedCreateNestedManyWithoutLocationInput
   labOrders?: Prisma.LabOrderUncheckedCreateNestedManyWithoutLocationInput
   radiologyOrders?: Prisma.RadiologyOrderUncheckedCreateNestedManyWithoutLocationInput
   dispenseRecords?: Prisma.DispenseRecordUncheckedCreateNestedManyWithoutLocationInput
@@ -5121,7 +5370,10 @@ export type LocationUpdateWithoutDepartmentsInput = {
   appointments?: Prisma.AppointmentUpdateManyWithoutLocationNestedInput
   calendarEvents?: Prisma.CalendarEventUpdateManyWithoutLocationNestedInput
   encounters?: Prisma.EncounterUpdateManyWithoutLocationNestedInput
+  shiftTemplates?: Prisma.ShiftTemplateUpdateManyWithoutLocationNestedInput
   shifts?: Prisma.ShiftUpdateManyWithoutLocationNestedInput
+  shiftAttendances?: Prisma.ShiftAttendanceUpdateManyWithoutLocationNestedInput
+  shiftEodReports?: Prisma.ShiftEodReportUpdateManyWithoutLocationNestedInput
   labOrders?: Prisma.LabOrderUpdateManyWithoutLocationNestedInput
   radiologyOrders?: Prisma.RadiologyOrderUpdateManyWithoutLocationNestedInput
   dispenseRecords?: Prisma.DispenseRecordUpdateManyWithoutLocationNestedInput
@@ -5173,7 +5425,10 @@ export type LocationUncheckedUpdateWithoutDepartmentsInput = {
   appointments?: Prisma.AppointmentUncheckedUpdateManyWithoutLocationNestedInput
   calendarEvents?: Prisma.CalendarEventUncheckedUpdateManyWithoutLocationNestedInput
   encounters?: Prisma.EncounterUncheckedUpdateManyWithoutLocationNestedInput
+  shiftTemplates?: Prisma.ShiftTemplateUncheckedUpdateManyWithoutLocationNestedInput
   shifts?: Prisma.ShiftUncheckedUpdateManyWithoutLocationNestedInput
+  shiftAttendances?: Prisma.ShiftAttendanceUncheckedUpdateManyWithoutLocationNestedInput
+  shiftEodReports?: Prisma.ShiftEodReportUncheckedUpdateManyWithoutLocationNestedInput
   labOrders?: Prisma.LabOrderUncheckedUpdateManyWithoutLocationNestedInput
   radiologyOrders?: Prisma.RadiologyOrderUncheckedUpdateManyWithoutLocationNestedInput
   dispenseRecords?: Prisma.DispenseRecordUncheckedUpdateManyWithoutLocationNestedInput
@@ -5225,7 +5480,10 @@ export type LocationCreateWithoutChildLocationsInput = {
   appointments?: Prisma.AppointmentCreateNestedManyWithoutLocationInput
   calendarEvents?: Prisma.CalendarEventCreateNestedManyWithoutLocationInput
   encounters?: Prisma.EncounterCreateNestedManyWithoutLocationInput
+  shiftTemplates?: Prisma.ShiftTemplateCreateNestedManyWithoutLocationInput
   shifts?: Prisma.ShiftCreateNestedManyWithoutLocationInput
+  shiftAttendances?: Prisma.ShiftAttendanceCreateNestedManyWithoutLocationInput
+  shiftEodReports?: Prisma.ShiftEodReportCreateNestedManyWithoutLocationInput
   labOrders?: Prisma.LabOrderCreateNestedManyWithoutLocationInput
   radiologyOrders?: Prisma.RadiologyOrderCreateNestedManyWithoutLocationInput
   dispenseRecords?: Prisma.DispenseRecordCreateNestedManyWithoutLocationInput
@@ -5277,7 +5535,10 @@ export type LocationUncheckedCreateWithoutChildLocationsInput = {
   appointments?: Prisma.AppointmentUncheckedCreateNestedManyWithoutLocationInput
   calendarEvents?: Prisma.CalendarEventUncheckedCreateNestedManyWithoutLocationInput
   encounters?: Prisma.EncounterUncheckedCreateNestedManyWithoutLocationInput
+  shiftTemplates?: Prisma.ShiftTemplateUncheckedCreateNestedManyWithoutLocationInput
   shifts?: Prisma.ShiftUncheckedCreateNestedManyWithoutLocationInput
+  shiftAttendances?: Prisma.ShiftAttendanceUncheckedCreateNestedManyWithoutLocationInput
+  shiftEodReports?: Prisma.ShiftEodReportUncheckedCreateNestedManyWithoutLocationInput
   labOrders?: Prisma.LabOrderUncheckedCreateNestedManyWithoutLocationInput
   radiologyOrders?: Prisma.RadiologyOrderUncheckedCreateNestedManyWithoutLocationInput
   dispenseRecords?: Prisma.DispenseRecordUncheckedCreateNestedManyWithoutLocationInput
@@ -5334,7 +5595,10 @@ export type LocationCreateWithoutParentLocationInput = {
   appointments?: Prisma.AppointmentCreateNestedManyWithoutLocationInput
   calendarEvents?: Prisma.CalendarEventCreateNestedManyWithoutLocationInput
   encounters?: Prisma.EncounterCreateNestedManyWithoutLocationInput
+  shiftTemplates?: Prisma.ShiftTemplateCreateNestedManyWithoutLocationInput
   shifts?: Prisma.ShiftCreateNestedManyWithoutLocationInput
+  shiftAttendances?: Prisma.ShiftAttendanceCreateNestedManyWithoutLocationInput
+  shiftEodReports?: Prisma.ShiftEodReportCreateNestedManyWithoutLocationInput
   labOrders?: Prisma.LabOrderCreateNestedManyWithoutLocationInput
   radiologyOrders?: Prisma.RadiologyOrderCreateNestedManyWithoutLocationInput
   dispenseRecords?: Prisma.DispenseRecordCreateNestedManyWithoutLocationInput
@@ -5386,7 +5650,10 @@ export type LocationUncheckedCreateWithoutParentLocationInput = {
   appointments?: Prisma.AppointmentUncheckedCreateNestedManyWithoutLocationInput
   calendarEvents?: Prisma.CalendarEventUncheckedCreateNestedManyWithoutLocationInput
   encounters?: Prisma.EncounterUncheckedCreateNestedManyWithoutLocationInput
+  shiftTemplates?: Prisma.ShiftTemplateUncheckedCreateNestedManyWithoutLocationInput
   shifts?: Prisma.ShiftUncheckedCreateNestedManyWithoutLocationInput
+  shiftAttendances?: Prisma.ShiftAttendanceUncheckedCreateNestedManyWithoutLocationInput
+  shiftEodReports?: Prisma.ShiftEodReportUncheckedCreateNestedManyWithoutLocationInput
   labOrders?: Prisma.LabOrderUncheckedCreateNestedManyWithoutLocationInput
   radiologyOrders?: Prisma.RadiologyOrderUncheckedCreateNestedManyWithoutLocationInput
   dispenseRecords?: Prisma.DispenseRecordUncheckedCreateNestedManyWithoutLocationInput
@@ -5459,7 +5726,10 @@ export type LocationUpdateWithoutChildLocationsInput = {
   appointments?: Prisma.AppointmentUpdateManyWithoutLocationNestedInput
   calendarEvents?: Prisma.CalendarEventUpdateManyWithoutLocationNestedInput
   encounters?: Prisma.EncounterUpdateManyWithoutLocationNestedInput
+  shiftTemplates?: Prisma.ShiftTemplateUpdateManyWithoutLocationNestedInput
   shifts?: Prisma.ShiftUpdateManyWithoutLocationNestedInput
+  shiftAttendances?: Prisma.ShiftAttendanceUpdateManyWithoutLocationNestedInput
+  shiftEodReports?: Prisma.ShiftEodReportUpdateManyWithoutLocationNestedInput
   labOrders?: Prisma.LabOrderUpdateManyWithoutLocationNestedInput
   radiologyOrders?: Prisma.RadiologyOrderUpdateManyWithoutLocationNestedInput
   dispenseRecords?: Prisma.DispenseRecordUpdateManyWithoutLocationNestedInput
@@ -5511,7 +5781,10 @@ export type LocationUncheckedUpdateWithoutChildLocationsInput = {
   appointments?: Prisma.AppointmentUncheckedUpdateManyWithoutLocationNestedInput
   calendarEvents?: Prisma.CalendarEventUncheckedUpdateManyWithoutLocationNestedInput
   encounters?: Prisma.EncounterUncheckedUpdateManyWithoutLocationNestedInput
+  shiftTemplates?: Prisma.ShiftTemplateUncheckedUpdateManyWithoutLocationNestedInput
   shifts?: Prisma.ShiftUncheckedUpdateManyWithoutLocationNestedInput
+  shiftAttendances?: Prisma.ShiftAttendanceUncheckedUpdateManyWithoutLocationNestedInput
+  shiftEodReports?: Prisma.ShiftEodReportUncheckedUpdateManyWithoutLocationNestedInput
   labOrders?: Prisma.LabOrderUncheckedUpdateManyWithoutLocationNestedInput
   radiologyOrders?: Prisma.RadiologyOrderUncheckedUpdateManyWithoutLocationNestedInput
   dispenseRecords?: Prisma.DispenseRecordUncheckedUpdateManyWithoutLocationNestedInput
@@ -5580,7 +5853,10 @@ export type LocationCreateWithoutLocationImagesInput = {
   appointments?: Prisma.AppointmentCreateNestedManyWithoutLocationInput
   calendarEvents?: Prisma.CalendarEventCreateNestedManyWithoutLocationInput
   encounters?: Prisma.EncounterCreateNestedManyWithoutLocationInput
+  shiftTemplates?: Prisma.ShiftTemplateCreateNestedManyWithoutLocationInput
   shifts?: Prisma.ShiftCreateNestedManyWithoutLocationInput
+  shiftAttendances?: Prisma.ShiftAttendanceCreateNestedManyWithoutLocationInput
+  shiftEodReports?: Prisma.ShiftEodReportCreateNestedManyWithoutLocationInput
   labOrders?: Prisma.LabOrderCreateNestedManyWithoutLocationInput
   radiologyOrders?: Prisma.RadiologyOrderCreateNestedManyWithoutLocationInput
   dispenseRecords?: Prisma.DispenseRecordCreateNestedManyWithoutLocationInput
@@ -5632,7 +5908,10 @@ export type LocationUncheckedCreateWithoutLocationImagesInput = {
   appointments?: Prisma.AppointmentUncheckedCreateNestedManyWithoutLocationInput
   calendarEvents?: Prisma.CalendarEventUncheckedCreateNestedManyWithoutLocationInput
   encounters?: Prisma.EncounterUncheckedCreateNestedManyWithoutLocationInput
+  shiftTemplates?: Prisma.ShiftTemplateUncheckedCreateNestedManyWithoutLocationInput
   shifts?: Prisma.ShiftUncheckedCreateNestedManyWithoutLocationInput
+  shiftAttendances?: Prisma.ShiftAttendanceUncheckedCreateNestedManyWithoutLocationInput
+  shiftEodReports?: Prisma.ShiftEodReportUncheckedCreateNestedManyWithoutLocationInput
   labOrders?: Prisma.LabOrderUncheckedCreateNestedManyWithoutLocationInput
   radiologyOrders?: Prisma.RadiologyOrderUncheckedCreateNestedManyWithoutLocationInput
   dispenseRecords?: Prisma.DispenseRecordUncheckedCreateNestedManyWithoutLocationInput
@@ -5700,7 +5979,10 @@ export type LocationUpdateWithoutLocationImagesInput = {
   appointments?: Prisma.AppointmentUpdateManyWithoutLocationNestedInput
   calendarEvents?: Prisma.CalendarEventUpdateManyWithoutLocationNestedInput
   encounters?: Prisma.EncounterUpdateManyWithoutLocationNestedInput
+  shiftTemplates?: Prisma.ShiftTemplateUpdateManyWithoutLocationNestedInput
   shifts?: Prisma.ShiftUpdateManyWithoutLocationNestedInput
+  shiftAttendances?: Prisma.ShiftAttendanceUpdateManyWithoutLocationNestedInput
+  shiftEodReports?: Prisma.ShiftEodReportUpdateManyWithoutLocationNestedInput
   labOrders?: Prisma.LabOrderUpdateManyWithoutLocationNestedInput
   radiologyOrders?: Prisma.RadiologyOrderUpdateManyWithoutLocationNestedInput
   dispenseRecords?: Prisma.DispenseRecordUpdateManyWithoutLocationNestedInput
@@ -5752,7 +6034,10 @@ export type LocationUncheckedUpdateWithoutLocationImagesInput = {
   appointments?: Prisma.AppointmentUncheckedUpdateManyWithoutLocationNestedInput
   calendarEvents?: Prisma.CalendarEventUncheckedUpdateManyWithoutLocationNestedInput
   encounters?: Prisma.EncounterUncheckedUpdateManyWithoutLocationNestedInput
+  shiftTemplates?: Prisma.ShiftTemplateUncheckedUpdateManyWithoutLocationNestedInput
   shifts?: Prisma.ShiftUncheckedUpdateManyWithoutLocationNestedInput
+  shiftAttendances?: Prisma.ShiftAttendanceUncheckedUpdateManyWithoutLocationNestedInput
+  shiftEodReports?: Prisma.ShiftEodReportUncheckedUpdateManyWithoutLocationNestedInput
   labOrders?: Prisma.LabOrderUncheckedUpdateManyWithoutLocationNestedInput
   radiologyOrders?: Prisma.RadiologyOrderUncheckedUpdateManyWithoutLocationNestedInput
   dispenseRecords?: Prisma.DispenseRecordUncheckedUpdateManyWithoutLocationNestedInput
@@ -5803,7 +6088,10 @@ export type LocationCreateWithoutCalendarEventsInput = {
   primaryInvites?: Prisma.MembershipInviteCreateNestedManyWithoutPrimaryLocationInput
   appointments?: Prisma.AppointmentCreateNestedManyWithoutLocationInput
   encounters?: Prisma.EncounterCreateNestedManyWithoutLocationInput
+  shiftTemplates?: Prisma.ShiftTemplateCreateNestedManyWithoutLocationInput
   shifts?: Prisma.ShiftCreateNestedManyWithoutLocationInput
+  shiftAttendances?: Prisma.ShiftAttendanceCreateNestedManyWithoutLocationInput
+  shiftEodReports?: Prisma.ShiftEodReportCreateNestedManyWithoutLocationInput
   labOrders?: Prisma.LabOrderCreateNestedManyWithoutLocationInput
   radiologyOrders?: Prisma.RadiologyOrderCreateNestedManyWithoutLocationInput
   dispenseRecords?: Prisma.DispenseRecordCreateNestedManyWithoutLocationInput
@@ -5855,7 +6143,10 @@ export type LocationUncheckedCreateWithoutCalendarEventsInput = {
   primaryInvites?: Prisma.MembershipInviteUncheckedCreateNestedManyWithoutPrimaryLocationInput
   appointments?: Prisma.AppointmentUncheckedCreateNestedManyWithoutLocationInput
   encounters?: Prisma.EncounterUncheckedCreateNestedManyWithoutLocationInput
+  shiftTemplates?: Prisma.ShiftTemplateUncheckedCreateNestedManyWithoutLocationInput
   shifts?: Prisma.ShiftUncheckedCreateNestedManyWithoutLocationInput
+  shiftAttendances?: Prisma.ShiftAttendanceUncheckedCreateNestedManyWithoutLocationInput
+  shiftEodReports?: Prisma.ShiftEodReportUncheckedCreateNestedManyWithoutLocationInput
   labOrders?: Prisma.LabOrderUncheckedCreateNestedManyWithoutLocationInput
   radiologyOrders?: Prisma.RadiologyOrderUncheckedCreateNestedManyWithoutLocationInput
   dispenseRecords?: Prisma.DispenseRecordUncheckedCreateNestedManyWithoutLocationInput
@@ -5923,7 +6214,10 @@ export type LocationUpdateWithoutCalendarEventsInput = {
   primaryInvites?: Prisma.MembershipInviteUpdateManyWithoutPrimaryLocationNestedInput
   appointments?: Prisma.AppointmentUpdateManyWithoutLocationNestedInput
   encounters?: Prisma.EncounterUpdateManyWithoutLocationNestedInput
+  shiftTemplates?: Prisma.ShiftTemplateUpdateManyWithoutLocationNestedInput
   shifts?: Prisma.ShiftUpdateManyWithoutLocationNestedInput
+  shiftAttendances?: Prisma.ShiftAttendanceUpdateManyWithoutLocationNestedInput
+  shiftEodReports?: Prisma.ShiftEodReportUpdateManyWithoutLocationNestedInput
   labOrders?: Prisma.LabOrderUpdateManyWithoutLocationNestedInput
   radiologyOrders?: Prisma.RadiologyOrderUpdateManyWithoutLocationNestedInput
   dispenseRecords?: Prisma.DispenseRecordUpdateManyWithoutLocationNestedInput
@@ -5975,7 +6269,246 @@ export type LocationUncheckedUpdateWithoutCalendarEventsInput = {
   primaryInvites?: Prisma.MembershipInviteUncheckedUpdateManyWithoutPrimaryLocationNestedInput
   appointments?: Prisma.AppointmentUncheckedUpdateManyWithoutLocationNestedInput
   encounters?: Prisma.EncounterUncheckedUpdateManyWithoutLocationNestedInput
+  shiftTemplates?: Prisma.ShiftTemplateUncheckedUpdateManyWithoutLocationNestedInput
   shifts?: Prisma.ShiftUncheckedUpdateManyWithoutLocationNestedInput
+  shiftAttendances?: Prisma.ShiftAttendanceUncheckedUpdateManyWithoutLocationNestedInput
+  shiftEodReports?: Prisma.ShiftEodReportUncheckedUpdateManyWithoutLocationNestedInput
+  labOrders?: Prisma.LabOrderUncheckedUpdateManyWithoutLocationNestedInput
+  radiologyOrders?: Prisma.RadiologyOrderUncheckedUpdateManyWithoutLocationNestedInput
+  dispenseRecords?: Prisma.DispenseRecordUncheckedUpdateManyWithoutLocationNestedInput
+  invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutLocationNestedInput
+  payments?: Prisma.PaymentUncheckedUpdateManyWithoutLocationNestedInput
+  inventoryItems?: Prisma.InventoryItemUncheckedUpdateManyWithoutLocationNestedInput
+  stockMovements?: Prisma.StockMovementUncheckedUpdateManyWithoutLocationNestedInput
+  locationImages?: Prisma.LocationImageUncheckedUpdateManyWithoutLocationNestedInput
+}
+
+export type LocationCreateWithoutShiftTemplatesInput = {
+  id?: string
+  status?: $Enums.LocationStatus
+  code: string
+  name: string
+  type: $Enums.LocationType
+  isOperational?: boolean
+  addressLine1?: string | null
+  addressLine2?: string | null
+  postalCode?: string | null
+  timezone?: string
+  latitude?: number | null
+  longitude?: number | null
+  phone?: string | null
+  email?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  deletedAt?: Date | string | null
+  tenant: Prisma.TenantCreateNestedOneWithoutLocationsInput
+  parentLocation?: Prisma.LocationCreateNestedOneWithoutChildLocationsInput
+  childLocations?: Prisma.LocationCreateNestedManyWithoutParentLocationInput
+  patients?: Prisma.PatientCreateNestedManyWithoutPrimaryLocationInput
+  queueSequence?: Prisma.QueueSequenceCreateNestedManyWithoutLocationInput
+  country: Prisma.CountryCreateNestedOneWithoutLocationsInput
+  state?: Prisma.StateCreateNestedOneWithoutLocationsInput
+  city?: Prisma.CityCreateNestedOneWithoutLocationsInput
+  memberCreatedBy: Prisma.MembershipCreateNestedOneWithoutCreatedLocationInput
+  membershipRoles?: Prisma.MembershipRoleCreateNestedManyWithoutLocationInput
+  membershipInviteRoles?: Prisma.MembershipInviteRoleCreateNestedManyWithoutLocationInput
+  sessions?: Prisma.SessionCreateNestedManyWithoutLocationInput
+  patientTransfersFrom?: Prisma.PatientTransferCreateNestedManyWithoutSourceLocationInput
+  patientTransfersTo?: Prisma.PatientTransferCreateNestedManyWithoutDestinationLocationInput
+  departments?: Prisma.DepartmentCreateNestedManyWithoutLocationInput
+  staffProfiles?: Prisma.StaffProfileCreateNestedManyWithoutLocationInput
+  staffAssignments?: Prisma.StaffAssignmentCreateNestedManyWithoutLocationInput
+  wards?: Prisma.WardCreateNestedManyWithoutLocationInput
+  primaryUsers?: Prisma.UserCreateNestedManyWithoutPrimaryLocationInput
+  primaryMemberships?: Prisma.MembershipCreateNestedManyWithoutPrimaryLocationInput
+  primaryInvites?: Prisma.MembershipInviteCreateNestedManyWithoutPrimaryLocationInput
+  appointments?: Prisma.AppointmentCreateNestedManyWithoutLocationInput
+  calendarEvents?: Prisma.CalendarEventCreateNestedManyWithoutLocationInput
+  encounters?: Prisma.EncounterCreateNestedManyWithoutLocationInput
+  shifts?: Prisma.ShiftCreateNestedManyWithoutLocationInput
+  shiftAttendances?: Prisma.ShiftAttendanceCreateNestedManyWithoutLocationInput
+  shiftEodReports?: Prisma.ShiftEodReportCreateNestedManyWithoutLocationInput
+  labOrders?: Prisma.LabOrderCreateNestedManyWithoutLocationInput
+  radiologyOrders?: Prisma.RadiologyOrderCreateNestedManyWithoutLocationInput
+  dispenseRecords?: Prisma.DispenseRecordCreateNestedManyWithoutLocationInput
+  invoices?: Prisma.InvoiceCreateNestedManyWithoutLocationInput
+  payments?: Prisma.PaymentCreateNestedManyWithoutLocationInput
+  inventoryItems?: Prisma.InventoryItemCreateNestedManyWithoutLocationInput
+  stockMovements?: Prisma.StockMovementCreateNestedManyWithoutLocationInput
+  locationImages?: Prisma.LocationImageCreateNestedManyWithoutLocationInput
+}
+
+export type LocationUncheckedCreateWithoutShiftTemplatesInput = {
+  id?: string
+  tenantId: string
+  status?: $Enums.LocationStatus
+  parentLocationId?: string | null
+  code: string
+  name: string
+  type: $Enums.LocationType
+  isOperational?: boolean
+  countryId: string
+  stateId?: string | null
+  cityId?: string | null
+  addressLine1?: string | null
+  addressLine2?: string | null
+  postalCode?: string | null
+  timezone?: string
+  latitude?: number | null
+  longitude?: number | null
+  memberCreatedById: string
+  phone?: string | null
+  email?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  deletedAt?: Date | string | null
+  childLocations?: Prisma.LocationUncheckedCreateNestedManyWithoutParentLocationInput
+  patients?: Prisma.PatientUncheckedCreateNestedManyWithoutPrimaryLocationInput
+  queueSequence?: Prisma.QueueSequenceUncheckedCreateNestedManyWithoutLocationInput
+  membershipRoles?: Prisma.MembershipRoleUncheckedCreateNestedManyWithoutLocationInput
+  membershipInviteRoles?: Prisma.MembershipInviteRoleUncheckedCreateNestedManyWithoutLocationInput
+  sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutLocationInput
+  patientTransfersFrom?: Prisma.PatientTransferUncheckedCreateNestedManyWithoutSourceLocationInput
+  patientTransfersTo?: Prisma.PatientTransferUncheckedCreateNestedManyWithoutDestinationLocationInput
+  departments?: Prisma.DepartmentUncheckedCreateNestedManyWithoutLocationInput
+  staffProfiles?: Prisma.StaffProfileUncheckedCreateNestedManyWithoutLocationInput
+  staffAssignments?: Prisma.StaffAssignmentUncheckedCreateNestedManyWithoutLocationInput
+  wards?: Prisma.WardUncheckedCreateNestedManyWithoutLocationInput
+  primaryUsers?: Prisma.UserUncheckedCreateNestedManyWithoutPrimaryLocationInput
+  primaryMemberships?: Prisma.MembershipUncheckedCreateNestedManyWithoutPrimaryLocationInput
+  primaryInvites?: Prisma.MembershipInviteUncheckedCreateNestedManyWithoutPrimaryLocationInput
+  appointments?: Prisma.AppointmentUncheckedCreateNestedManyWithoutLocationInput
+  calendarEvents?: Prisma.CalendarEventUncheckedCreateNestedManyWithoutLocationInput
+  encounters?: Prisma.EncounterUncheckedCreateNestedManyWithoutLocationInput
+  shifts?: Prisma.ShiftUncheckedCreateNestedManyWithoutLocationInput
+  shiftAttendances?: Prisma.ShiftAttendanceUncheckedCreateNestedManyWithoutLocationInput
+  shiftEodReports?: Prisma.ShiftEodReportUncheckedCreateNestedManyWithoutLocationInput
+  labOrders?: Prisma.LabOrderUncheckedCreateNestedManyWithoutLocationInput
+  radiologyOrders?: Prisma.RadiologyOrderUncheckedCreateNestedManyWithoutLocationInput
+  dispenseRecords?: Prisma.DispenseRecordUncheckedCreateNestedManyWithoutLocationInput
+  invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutLocationInput
+  payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutLocationInput
+  inventoryItems?: Prisma.InventoryItemUncheckedCreateNestedManyWithoutLocationInput
+  stockMovements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutLocationInput
+  locationImages?: Prisma.LocationImageUncheckedCreateNestedManyWithoutLocationInput
+}
+
+export type LocationCreateOrConnectWithoutShiftTemplatesInput = {
+  where: Prisma.LocationWhereUniqueInput
+  create: Prisma.XOR<Prisma.LocationCreateWithoutShiftTemplatesInput, Prisma.LocationUncheckedCreateWithoutShiftTemplatesInput>
+}
+
+export type LocationUpsertWithoutShiftTemplatesInput = {
+  update: Prisma.XOR<Prisma.LocationUpdateWithoutShiftTemplatesInput, Prisma.LocationUncheckedUpdateWithoutShiftTemplatesInput>
+  create: Prisma.XOR<Prisma.LocationCreateWithoutShiftTemplatesInput, Prisma.LocationUncheckedCreateWithoutShiftTemplatesInput>
+  where?: Prisma.LocationWhereInput
+}
+
+export type LocationUpdateToOneWithWhereWithoutShiftTemplatesInput = {
+  where?: Prisma.LocationWhereInput
+  data: Prisma.XOR<Prisma.LocationUpdateWithoutShiftTemplatesInput, Prisma.LocationUncheckedUpdateWithoutShiftTemplatesInput>
+}
+
+export type LocationUpdateWithoutShiftTemplatesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumLocationStatusFieldUpdateOperationsInput | $Enums.LocationStatus
+  code?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  type?: Prisma.EnumLocationTypeFieldUpdateOperationsInput | $Enums.LocationType
+  isOperational?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  addressLine1?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  addressLine2?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  postalCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  timezone?: Prisma.StringFieldUpdateOperationsInput | string
+  latitude?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  longitude?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  tenant?: Prisma.TenantUpdateOneRequiredWithoutLocationsNestedInput
+  parentLocation?: Prisma.LocationUpdateOneWithoutChildLocationsNestedInput
+  childLocations?: Prisma.LocationUpdateManyWithoutParentLocationNestedInput
+  patients?: Prisma.PatientUpdateManyWithoutPrimaryLocationNestedInput
+  queueSequence?: Prisma.QueueSequenceUpdateManyWithoutLocationNestedInput
+  country?: Prisma.CountryUpdateOneRequiredWithoutLocationsNestedInput
+  state?: Prisma.StateUpdateOneWithoutLocationsNestedInput
+  city?: Prisma.CityUpdateOneWithoutLocationsNestedInput
+  memberCreatedBy?: Prisma.MembershipUpdateOneRequiredWithoutCreatedLocationNestedInput
+  membershipRoles?: Prisma.MembershipRoleUpdateManyWithoutLocationNestedInput
+  membershipInviteRoles?: Prisma.MembershipInviteRoleUpdateManyWithoutLocationNestedInput
+  sessions?: Prisma.SessionUpdateManyWithoutLocationNestedInput
+  patientTransfersFrom?: Prisma.PatientTransferUpdateManyWithoutSourceLocationNestedInput
+  patientTransfersTo?: Prisma.PatientTransferUpdateManyWithoutDestinationLocationNestedInput
+  departments?: Prisma.DepartmentUpdateManyWithoutLocationNestedInput
+  staffProfiles?: Prisma.StaffProfileUpdateManyWithoutLocationNestedInput
+  staffAssignments?: Prisma.StaffAssignmentUpdateManyWithoutLocationNestedInput
+  wards?: Prisma.WardUpdateManyWithoutLocationNestedInput
+  primaryUsers?: Prisma.UserUpdateManyWithoutPrimaryLocationNestedInput
+  primaryMemberships?: Prisma.MembershipUpdateManyWithoutPrimaryLocationNestedInput
+  primaryInvites?: Prisma.MembershipInviteUpdateManyWithoutPrimaryLocationNestedInput
+  appointments?: Prisma.AppointmentUpdateManyWithoutLocationNestedInput
+  calendarEvents?: Prisma.CalendarEventUpdateManyWithoutLocationNestedInput
+  encounters?: Prisma.EncounterUpdateManyWithoutLocationNestedInput
+  shifts?: Prisma.ShiftUpdateManyWithoutLocationNestedInput
+  shiftAttendances?: Prisma.ShiftAttendanceUpdateManyWithoutLocationNestedInput
+  shiftEodReports?: Prisma.ShiftEodReportUpdateManyWithoutLocationNestedInput
+  labOrders?: Prisma.LabOrderUpdateManyWithoutLocationNestedInput
+  radiologyOrders?: Prisma.RadiologyOrderUpdateManyWithoutLocationNestedInput
+  dispenseRecords?: Prisma.DispenseRecordUpdateManyWithoutLocationNestedInput
+  invoices?: Prisma.InvoiceUpdateManyWithoutLocationNestedInput
+  payments?: Prisma.PaymentUpdateManyWithoutLocationNestedInput
+  inventoryItems?: Prisma.InventoryItemUpdateManyWithoutLocationNestedInput
+  stockMovements?: Prisma.StockMovementUpdateManyWithoutLocationNestedInput
+  locationImages?: Prisma.LocationImageUpdateManyWithoutLocationNestedInput
+}
+
+export type LocationUncheckedUpdateWithoutShiftTemplatesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  tenantId?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumLocationStatusFieldUpdateOperationsInput | $Enums.LocationStatus
+  parentLocationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  code?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  type?: Prisma.EnumLocationTypeFieldUpdateOperationsInput | $Enums.LocationType
+  isOperational?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  countryId?: Prisma.StringFieldUpdateOperationsInput | string
+  stateId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  cityId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  addressLine1?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  addressLine2?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  postalCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  timezone?: Prisma.StringFieldUpdateOperationsInput | string
+  latitude?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  longitude?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  memberCreatedById?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  childLocations?: Prisma.LocationUncheckedUpdateManyWithoutParentLocationNestedInput
+  patients?: Prisma.PatientUncheckedUpdateManyWithoutPrimaryLocationNestedInput
+  queueSequence?: Prisma.QueueSequenceUncheckedUpdateManyWithoutLocationNestedInput
+  membershipRoles?: Prisma.MembershipRoleUncheckedUpdateManyWithoutLocationNestedInput
+  membershipInviteRoles?: Prisma.MembershipInviteRoleUncheckedUpdateManyWithoutLocationNestedInput
+  sessions?: Prisma.SessionUncheckedUpdateManyWithoutLocationNestedInput
+  patientTransfersFrom?: Prisma.PatientTransferUncheckedUpdateManyWithoutSourceLocationNestedInput
+  patientTransfersTo?: Prisma.PatientTransferUncheckedUpdateManyWithoutDestinationLocationNestedInput
+  departments?: Prisma.DepartmentUncheckedUpdateManyWithoutLocationNestedInput
+  staffProfiles?: Prisma.StaffProfileUncheckedUpdateManyWithoutLocationNestedInput
+  staffAssignments?: Prisma.StaffAssignmentUncheckedUpdateManyWithoutLocationNestedInput
+  wards?: Prisma.WardUncheckedUpdateManyWithoutLocationNestedInput
+  primaryUsers?: Prisma.UserUncheckedUpdateManyWithoutPrimaryLocationNestedInput
+  primaryMemberships?: Prisma.MembershipUncheckedUpdateManyWithoutPrimaryLocationNestedInput
+  primaryInvites?: Prisma.MembershipInviteUncheckedUpdateManyWithoutPrimaryLocationNestedInput
+  appointments?: Prisma.AppointmentUncheckedUpdateManyWithoutLocationNestedInput
+  calendarEvents?: Prisma.CalendarEventUncheckedUpdateManyWithoutLocationNestedInput
+  encounters?: Prisma.EncounterUncheckedUpdateManyWithoutLocationNestedInput
+  shifts?: Prisma.ShiftUncheckedUpdateManyWithoutLocationNestedInput
+  shiftAttendances?: Prisma.ShiftAttendanceUncheckedUpdateManyWithoutLocationNestedInput
+  shiftEodReports?: Prisma.ShiftEodReportUncheckedUpdateManyWithoutLocationNestedInput
   labOrders?: Prisma.LabOrderUncheckedUpdateManyWithoutLocationNestedInput
   radiologyOrders?: Prisma.RadiologyOrderUncheckedUpdateManyWithoutLocationNestedInput
   dispenseRecords?: Prisma.DispenseRecordUncheckedUpdateManyWithoutLocationNestedInput
@@ -6028,6 +6561,9 @@ export type LocationCreateWithoutShiftsInput = {
   appointments?: Prisma.AppointmentCreateNestedManyWithoutLocationInput
   calendarEvents?: Prisma.CalendarEventCreateNestedManyWithoutLocationInput
   encounters?: Prisma.EncounterCreateNestedManyWithoutLocationInput
+  shiftTemplates?: Prisma.ShiftTemplateCreateNestedManyWithoutLocationInput
+  shiftAttendances?: Prisma.ShiftAttendanceCreateNestedManyWithoutLocationInput
+  shiftEodReports?: Prisma.ShiftEodReportCreateNestedManyWithoutLocationInput
   labOrders?: Prisma.LabOrderCreateNestedManyWithoutLocationInput
   radiologyOrders?: Prisma.RadiologyOrderCreateNestedManyWithoutLocationInput
   dispenseRecords?: Prisma.DispenseRecordCreateNestedManyWithoutLocationInput
@@ -6080,6 +6616,9 @@ export type LocationUncheckedCreateWithoutShiftsInput = {
   appointments?: Prisma.AppointmentUncheckedCreateNestedManyWithoutLocationInput
   calendarEvents?: Prisma.CalendarEventUncheckedCreateNestedManyWithoutLocationInput
   encounters?: Prisma.EncounterUncheckedCreateNestedManyWithoutLocationInput
+  shiftTemplates?: Prisma.ShiftTemplateUncheckedCreateNestedManyWithoutLocationInput
+  shiftAttendances?: Prisma.ShiftAttendanceUncheckedCreateNestedManyWithoutLocationInput
+  shiftEodReports?: Prisma.ShiftEodReportUncheckedCreateNestedManyWithoutLocationInput
   labOrders?: Prisma.LabOrderUncheckedCreateNestedManyWithoutLocationInput
   radiologyOrders?: Prisma.RadiologyOrderUncheckedCreateNestedManyWithoutLocationInput
   dispenseRecords?: Prisma.DispenseRecordUncheckedCreateNestedManyWithoutLocationInput
@@ -6148,6 +6687,9 @@ export type LocationUpdateWithoutShiftsInput = {
   appointments?: Prisma.AppointmentUpdateManyWithoutLocationNestedInput
   calendarEvents?: Prisma.CalendarEventUpdateManyWithoutLocationNestedInput
   encounters?: Prisma.EncounterUpdateManyWithoutLocationNestedInput
+  shiftTemplates?: Prisma.ShiftTemplateUpdateManyWithoutLocationNestedInput
+  shiftAttendances?: Prisma.ShiftAttendanceUpdateManyWithoutLocationNestedInput
+  shiftEodReports?: Prisma.ShiftEodReportUpdateManyWithoutLocationNestedInput
   labOrders?: Prisma.LabOrderUpdateManyWithoutLocationNestedInput
   radiologyOrders?: Prisma.RadiologyOrderUpdateManyWithoutLocationNestedInput
   dispenseRecords?: Prisma.DispenseRecordUpdateManyWithoutLocationNestedInput
@@ -6200,6 +6742,481 @@ export type LocationUncheckedUpdateWithoutShiftsInput = {
   appointments?: Prisma.AppointmentUncheckedUpdateManyWithoutLocationNestedInput
   calendarEvents?: Prisma.CalendarEventUncheckedUpdateManyWithoutLocationNestedInput
   encounters?: Prisma.EncounterUncheckedUpdateManyWithoutLocationNestedInput
+  shiftTemplates?: Prisma.ShiftTemplateUncheckedUpdateManyWithoutLocationNestedInput
+  shiftAttendances?: Prisma.ShiftAttendanceUncheckedUpdateManyWithoutLocationNestedInput
+  shiftEodReports?: Prisma.ShiftEodReportUncheckedUpdateManyWithoutLocationNestedInput
+  labOrders?: Prisma.LabOrderUncheckedUpdateManyWithoutLocationNestedInput
+  radiologyOrders?: Prisma.RadiologyOrderUncheckedUpdateManyWithoutLocationNestedInput
+  dispenseRecords?: Prisma.DispenseRecordUncheckedUpdateManyWithoutLocationNestedInput
+  invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutLocationNestedInput
+  payments?: Prisma.PaymentUncheckedUpdateManyWithoutLocationNestedInput
+  inventoryItems?: Prisma.InventoryItemUncheckedUpdateManyWithoutLocationNestedInput
+  stockMovements?: Prisma.StockMovementUncheckedUpdateManyWithoutLocationNestedInput
+  locationImages?: Prisma.LocationImageUncheckedUpdateManyWithoutLocationNestedInput
+}
+
+export type LocationCreateWithoutShiftAttendancesInput = {
+  id?: string
+  status?: $Enums.LocationStatus
+  code: string
+  name: string
+  type: $Enums.LocationType
+  isOperational?: boolean
+  addressLine1?: string | null
+  addressLine2?: string | null
+  postalCode?: string | null
+  timezone?: string
+  latitude?: number | null
+  longitude?: number | null
+  phone?: string | null
+  email?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  deletedAt?: Date | string | null
+  tenant: Prisma.TenantCreateNestedOneWithoutLocationsInput
+  parentLocation?: Prisma.LocationCreateNestedOneWithoutChildLocationsInput
+  childLocations?: Prisma.LocationCreateNestedManyWithoutParentLocationInput
+  patients?: Prisma.PatientCreateNestedManyWithoutPrimaryLocationInput
+  queueSequence?: Prisma.QueueSequenceCreateNestedManyWithoutLocationInput
+  country: Prisma.CountryCreateNestedOneWithoutLocationsInput
+  state?: Prisma.StateCreateNestedOneWithoutLocationsInput
+  city?: Prisma.CityCreateNestedOneWithoutLocationsInput
+  memberCreatedBy: Prisma.MembershipCreateNestedOneWithoutCreatedLocationInput
+  membershipRoles?: Prisma.MembershipRoleCreateNestedManyWithoutLocationInput
+  membershipInviteRoles?: Prisma.MembershipInviteRoleCreateNestedManyWithoutLocationInput
+  sessions?: Prisma.SessionCreateNestedManyWithoutLocationInput
+  patientTransfersFrom?: Prisma.PatientTransferCreateNestedManyWithoutSourceLocationInput
+  patientTransfersTo?: Prisma.PatientTransferCreateNestedManyWithoutDestinationLocationInput
+  departments?: Prisma.DepartmentCreateNestedManyWithoutLocationInput
+  staffProfiles?: Prisma.StaffProfileCreateNestedManyWithoutLocationInput
+  staffAssignments?: Prisma.StaffAssignmentCreateNestedManyWithoutLocationInput
+  wards?: Prisma.WardCreateNestedManyWithoutLocationInput
+  primaryUsers?: Prisma.UserCreateNestedManyWithoutPrimaryLocationInput
+  primaryMemberships?: Prisma.MembershipCreateNestedManyWithoutPrimaryLocationInput
+  primaryInvites?: Prisma.MembershipInviteCreateNestedManyWithoutPrimaryLocationInput
+  appointments?: Prisma.AppointmentCreateNestedManyWithoutLocationInput
+  calendarEvents?: Prisma.CalendarEventCreateNestedManyWithoutLocationInput
+  encounters?: Prisma.EncounterCreateNestedManyWithoutLocationInput
+  shiftTemplates?: Prisma.ShiftTemplateCreateNestedManyWithoutLocationInput
+  shifts?: Prisma.ShiftCreateNestedManyWithoutLocationInput
+  shiftEodReports?: Prisma.ShiftEodReportCreateNestedManyWithoutLocationInput
+  labOrders?: Prisma.LabOrderCreateNestedManyWithoutLocationInput
+  radiologyOrders?: Prisma.RadiologyOrderCreateNestedManyWithoutLocationInput
+  dispenseRecords?: Prisma.DispenseRecordCreateNestedManyWithoutLocationInput
+  invoices?: Prisma.InvoiceCreateNestedManyWithoutLocationInput
+  payments?: Prisma.PaymentCreateNestedManyWithoutLocationInput
+  inventoryItems?: Prisma.InventoryItemCreateNestedManyWithoutLocationInput
+  stockMovements?: Prisma.StockMovementCreateNestedManyWithoutLocationInput
+  locationImages?: Prisma.LocationImageCreateNestedManyWithoutLocationInput
+}
+
+export type LocationUncheckedCreateWithoutShiftAttendancesInput = {
+  id?: string
+  tenantId: string
+  status?: $Enums.LocationStatus
+  parentLocationId?: string | null
+  code: string
+  name: string
+  type: $Enums.LocationType
+  isOperational?: boolean
+  countryId: string
+  stateId?: string | null
+  cityId?: string | null
+  addressLine1?: string | null
+  addressLine2?: string | null
+  postalCode?: string | null
+  timezone?: string
+  latitude?: number | null
+  longitude?: number | null
+  memberCreatedById: string
+  phone?: string | null
+  email?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  deletedAt?: Date | string | null
+  childLocations?: Prisma.LocationUncheckedCreateNestedManyWithoutParentLocationInput
+  patients?: Prisma.PatientUncheckedCreateNestedManyWithoutPrimaryLocationInput
+  queueSequence?: Prisma.QueueSequenceUncheckedCreateNestedManyWithoutLocationInput
+  membershipRoles?: Prisma.MembershipRoleUncheckedCreateNestedManyWithoutLocationInput
+  membershipInviteRoles?: Prisma.MembershipInviteRoleUncheckedCreateNestedManyWithoutLocationInput
+  sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutLocationInput
+  patientTransfersFrom?: Prisma.PatientTransferUncheckedCreateNestedManyWithoutSourceLocationInput
+  patientTransfersTo?: Prisma.PatientTransferUncheckedCreateNestedManyWithoutDestinationLocationInput
+  departments?: Prisma.DepartmentUncheckedCreateNestedManyWithoutLocationInput
+  staffProfiles?: Prisma.StaffProfileUncheckedCreateNestedManyWithoutLocationInput
+  staffAssignments?: Prisma.StaffAssignmentUncheckedCreateNestedManyWithoutLocationInput
+  wards?: Prisma.WardUncheckedCreateNestedManyWithoutLocationInput
+  primaryUsers?: Prisma.UserUncheckedCreateNestedManyWithoutPrimaryLocationInput
+  primaryMemberships?: Prisma.MembershipUncheckedCreateNestedManyWithoutPrimaryLocationInput
+  primaryInvites?: Prisma.MembershipInviteUncheckedCreateNestedManyWithoutPrimaryLocationInput
+  appointments?: Prisma.AppointmentUncheckedCreateNestedManyWithoutLocationInput
+  calendarEvents?: Prisma.CalendarEventUncheckedCreateNestedManyWithoutLocationInput
+  encounters?: Prisma.EncounterUncheckedCreateNestedManyWithoutLocationInput
+  shiftTemplates?: Prisma.ShiftTemplateUncheckedCreateNestedManyWithoutLocationInput
+  shifts?: Prisma.ShiftUncheckedCreateNestedManyWithoutLocationInput
+  shiftEodReports?: Prisma.ShiftEodReportUncheckedCreateNestedManyWithoutLocationInput
+  labOrders?: Prisma.LabOrderUncheckedCreateNestedManyWithoutLocationInput
+  radiologyOrders?: Prisma.RadiologyOrderUncheckedCreateNestedManyWithoutLocationInput
+  dispenseRecords?: Prisma.DispenseRecordUncheckedCreateNestedManyWithoutLocationInput
+  invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutLocationInput
+  payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutLocationInput
+  inventoryItems?: Prisma.InventoryItemUncheckedCreateNestedManyWithoutLocationInput
+  stockMovements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutLocationInput
+  locationImages?: Prisma.LocationImageUncheckedCreateNestedManyWithoutLocationInput
+}
+
+export type LocationCreateOrConnectWithoutShiftAttendancesInput = {
+  where: Prisma.LocationWhereUniqueInput
+  create: Prisma.XOR<Prisma.LocationCreateWithoutShiftAttendancesInput, Prisma.LocationUncheckedCreateWithoutShiftAttendancesInput>
+}
+
+export type LocationUpsertWithoutShiftAttendancesInput = {
+  update: Prisma.XOR<Prisma.LocationUpdateWithoutShiftAttendancesInput, Prisma.LocationUncheckedUpdateWithoutShiftAttendancesInput>
+  create: Prisma.XOR<Prisma.LocationCreateWithoutShiftAttendancesInput, Prisma.LocationUncheckedCreateWithoutShiftAttendancesInput>
+  where?: Prisma.LocationWhereInput
+}
+
+export type LocationUpdateToOneWithWhereWithoutShiftAttendancesInput = {
+  where?: Prisma.LocationWhereInput
+  data: Prisma.XOR<Prisma.LocationUpdateWithoutShiftAttendancesInput, Prisma.LocationUncheckedUpdateWithoutShiftAttendancesInput>
+}
+
+export type LocationUpdateWithoutShiftAttendancesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumLocationStatusFieldUpdateOperationsInput | $Enums.LocationStatus
+  code?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  type?: Prisma.EnumLocationTypeFieldUpdateOperationsInput | $Enums.LocationType
+  isOperational?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  addressLine1?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  addressLine2?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  postalCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  timezone?: Prisma.StringFieldUpdateOperationsInput | string
+  latitude?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  longitude?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  tenant?: Prisma.TenantUpdateOneRequiredWithoutLocationsNestedInput
+  parentLocation?: Prisma.LocationUpdateOneWithoutChildLocationsNestedInput
+  childLocations?: Prisma.LocationUpdateManyWithoutParentLocationNestedInput
+  patients?: Prisma.PatientUpdateManyWithoutPrimaryLocationNestedInput
+  queueSequence?: Prisma.QueueSequenceUpdateManyWithoutLocationNestedInput
+  country?: Prisma.CountryUpdateOneRequiredWithoutLocationsNestedInput
+  state?: Prisma.StateUpdateOneWithoutLocationsNestedInput
+  city?: Prisma.CityUpdateOneWithoutLocationsNestedInput
+  memberCreatedBy?: Prisma.MembershipUpdateOneRequiredWithoutCreatedLocationNestedInput
+  membershipRoles?: Prisma.MembershipRoleUpdateManyWithoutLocationNestedInput
+  membershipInviteRoles?: Prisma.MembershipInviteRoleUpdateManyWithoutLocationNestedInput
+  sessions?: Prisma.SessionUpdateManyWithoutLocationNestedInput
+  patientTransfersFrom?: Prisma.PatientTransferUpdateManyWithoutSourceLocationNestedInput
+  patientTransfersTo?: Prisma.PatientTransferUpdateManyWithoutDestinationLocationNestedInput
+  departments?: Prisma.DepartmentUpdateManyWithoutLocationNestedInput
+  staffProfiles?: Prisma.StaffProfileUpdateManyWithoutLocationNestedInput
+  staffAssignments?: Prisma.StaffAssignmentUpdateManyWithoutLocationNestedInput
+  wards?: Prisma.WardUpdateManyWithoutLocationNestedInput
+  primaryUsers?: Prisma.UserUpdateManyWithoutPrimaryLocationNestedInput
+  primaryMemberships?: Prisma.MembershipUpdateManyWithoutPrimaryLocationNestedInput
+  primaryInvites?: Prisma.MembershipInviteUpdateManyWithoutPrimaryLocationNestedInput
+  appointments?: Prisma.AppointmentUpdateManyWithoutLocationNestedInput
+  calendarEvents?: Prisma.CalendarEventUpdateManyWithoutLocationNestedInput
+  encounters?: Prisma.EncounterUpdateManyWithoutLocationNestedInput
+  shiftTemplates?: Prisma.ShiftTemplateUpdateManyWithoutLocationNestedInput
+  shifts?: Prisma.ShiftUpdateManyWithoutLocationNestedInput
+  shiftEodReports?: Prisma.ShiftEodReportUpdateManyWithoutLocationNestedInput
+  labOrders?: Prisma.LabOrderUpdateManyWithoutLocationNestedInput
+  radiologyOrders?: Prisma.RadiologyOrderUpdateManyWithoutLocationNestedInput
+  dispenseRecords?: Prisma.DispenseRecordUpdateManyWithoutLocationNestedInput
+  invoices?: Prisma.InvoiceUpdateManyWithoutLocationNestedInput
+  payments?: Prisma.PaymentUpdateManyWithoutLocationNestedInput
+  inventoryItems?: Prisma.InventoryItemUpdateManyWithoutLocationNestedInput
+  stockMovements?: Prisma.StockMovementUpdateManyWithoutLocationNestedInput
+  locationImages?: Prisma.LocationImageUpdateManyWithoutLocationNestedInput
+}
+
+export type LocationUncheckedUpdateWithoutShiftAttendancesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  tenantId?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumLocationStatusFieldUpdateOperationsInput | $Enums.LocationStatus
+  parentLocationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  code?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  type?: Prisma.EnumLocationTypeFieldUpdateOperationsInput | $Enums.LocationType
+  isOperational?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  countryId?: Prisma.StringFieldUpdateOperationsInput | string
+  stateId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  cityId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  addressLine1?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  addressLine2?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  postalCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  timezone?: Prisma.StringFieldUpdateOperationsInput | string
+  latitude?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  longitude?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  memberCreatedById?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  childLocations?: Prisma.LocationUncheckedUpdateManyWithoutParentLocationNestedInput
+  patients?: Prisma.PatientUncheckedUpdateManyWithoutPrimaryLocationNestedInput
+  queueSequence?: Prisma.QueueSequenceUncheckedUpdateManyWithoutLocationNestedInput
+  membershipRoles?: Prisma.MembershipRoleUncheckedUpdateManyWithoutLocationNestedInput
+  membershipInviteRoles?: Prisma.MembershipInviteRoleUncheckedUpdateManyWithoutLocationNestedInput
+  sessions?: Prisma.SessionUncheckedUpdateManyWithoutLocationNestedInput
+  patientTransfersFrom?: Prisma.PatientTransferUncheckedUpdateManyWithoutSourceLocationNestedInput
+  patientTransfersTo?: Prisma.PatientTransferUncheckedUpdateManyWithoutDestinationLocationNestedInput
+  departments?: Prisma.DepartmentUncheckedUpdateManyWithoutLocationNestedInput
+  staffProfiles?: Prisma.StaffProfileUncheckedUpdateManyWithoutLocationNestedInput
+  staffAssignments?: Prisma.StaffAssignmentUncheckedUpdateManyWithoutLocationNestedInput
+  wards?: Prisma.WardUncheckedUpdateManyWithoutLocationNestedInput
+  primaryUsers?: Prisma.UserUncheckedUpdateManyWithoutPrimaryLocationNestedInput
+  primaryMemberships?: Prisma.MembershipUncheckedUpdateManyWithoutPrimaryLocationNestedInput
+  primaryInvites?: Prisma.MembershipInviteUncheckedUpdateManyWithoutPrimaryLocationNestedInput
+  appointments?: Prisma.AppointmentUncheckedUpdateManyWithoutLocationNestedInput
+  calendarEvents?: Prisma.CalendarEventUncheckedUpdateManyWithoutLocationNestedInput
+  encounters?: Prisma.EncounterUncheckedUpdateManyWithoutLocationNestedInput
+  shiftTemplates?: Prisma.ShiftTemplateUncheckedUpdateManyWithoutLocationNestedInput
+  shifts?: Prisma.ShiftUncheckedUpdateManyWithoutLocationNestedInput
+  shiftEodReports?: Prisma.ShiftEodReportUncheckedUpdateManyWithoutLocationNestedInput
+  labOrders?: Prisma.LabOrderUncheckedUpdateManyWithoutLocationNestedInput
+  radiologyOrders?: Prisma.RadiologyOrderUncheckedUpdateManyWithoutLocationNestedInput
+  dispenseRecords?: Prisma.DispenseRecordUncheckedUpdateManyWithoutLocationNestedInput
+  invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutLocationNestedInput
+  payments?: Prisma.PaymentUncheckedUpdateManyWithoutLocationNestedInput
+  inventoryItems?: Prisma.InventoryItemUncheckedUpdateManyWithoutLocationNestedInput
+  stockMovements?: Prisma.StockMovementUncheckedUpdateManyWithoutLocationNestedInput
+  locationImages?: Prisma.LocationImageUncheckedUpdateManyWithoutLocationNestedInput
+}
+
+export type LocationCreateWithoutShiftEodReportsInput = {
+  id?: string
+  status?: $Enums.LocationStatus
+  code: string
+  name: string
+  type: $Enums.LocationType
+  isOperational?: boolean
+  addressLine1?: string | null
+  addressLine2?: string | null
+  postalCode?: string | null
+  timezone?: string
+  latitude?: number | null
+  longitude?: number | null
+  phone?: string | null
+  email?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  deletedAt?: Date | string | null
+  tenant: Prisma.TenantCreateNestedOneWithoutLocationsInput
+  parentLocation?: Prisma.LocationCreateNestedOneWithoutChildLocationsInput
+  childLocations?: Prisma.LocationCreateNestedManyWithoutParentLocationInput
+  patients?: Prisma.PatientCreateNestedManyWithoutPrimaryLocationInput
+  queueSequence?: Prisma.QueueSequenceCreateNestedManyWithoutLocationInput
+  country: Prisma.CountryCreateNestedOneWithoutLocationsInput
+  state?: Prisma.StateCreateNestedOneWithoutLocationsInput
+  city?: Prisma.CityCreateNestedOneWithoutLocationsInput
+  memberCreatedBy: Prisma.MembershipCreateNestedOneWithoutCreatedLocationInput
+  membershipRoles?: Prisma.MembershipRoleCreateNestedManyWithoutLocationInput
+  membershipInviteRoles?: Prisma.MembershipInviteRoleCreateNestedManyWithoutLocationInput
+  sessions?: Prisma.SessionCreateNestedManyWithoutLocationInput
+  patientTransfersFrom?: Prisma.PatientTransferCreateNestedManyWithoutSourceLocationInput
+  patientTransfersTo?: Prisma.PatientTransferCreateNestedManyWithoutDestinationLocationInput
+  departments?: Prisma.DepartmentCreateNestedManyWithoutLocationInput
+  staffProfiles?: Prisma.StaffProfileCreateNestedManyWithoutLocationInput
+  staffAssignments?: Prisma.StaffAssignmentCreateNestedManyWithoutLocationInput
+  wards?: Prisma.WardCreateNestedManyWithoutLocationInput
+  primaryUsers?: Prisma.UserCreateNestedManyWithoutPrimaryLocationInput
+  primaryMemberships?: Prisma.MembershipCreateNestedManyWithoutPrimaryLocationInput
+  primaryInvites?: Prisma.MembershipInviteCreateNestedManyWithoutPrimaryLocationInput
+  appointments?: Prisma.AppointmentCreateNestedManyWithoutLocationInput
+  calendarEvents?: Prisma.CalendarEventCreateNestedManyWithoutLocationInput
+  encounters?: Prisma.EncounterCreateNestedManyWithoutLocationInput
+  shiftTemplates?: Prisma.ShiftTemplateCreateNestedManyWithoutLocationInput
+  shifts?: Prisma.ShiftCreateNestedManyWithoutLocationInput
+  shiftAttendances?: Prisma.ShiftAttendanceCreateNestedManyWithoutLocationInput
+  labOrders?: Prisma.LabOrderCreateNestedManyWithoutLocationInput
+  radiologyOrders?: Prisma.RadiologyOrderCreateNestedManyWithoutLocationInput
+  dispenseRecords?: Prisma.DispenseRecordCreateNestedManyWithoutLocationInput
+  invoices?: Prisma.InvoiceCreateNestedManyWithoutLocationInput
+  payments?: Prisma.PaymentCreateNestedManyWithoutLocationInput
+  inventoryItems?: Prisma.InventoryItemCreateNestedManyWithoutLocationInput
+  stockMovements?: Prisma.StockMovementCreateNestedManyWithoutLocationInput
+  locationImages?: Prisma.LocationImageCreateNestedManyWithoutLocationInput
+}
+
+export type LocationUncheckedCreateWithoutShiftEodReportsInput = {
+  id?: string
+  tenantId: string
+  status?: $Enums.LocationStatus
+  parentLocationId?: string | null
+  code: string
+  name: string
+  type: $Enums.LocationType
+  isOperational?: boolean
+  countryId: string
+  stateId?: string | null
+  cityId?: string | null
+  addressLine1?: string | null
+  addressLine2?: string | null
+  postalCode?: string | null
+  timezone?: string
+  latitude?: number | null
+  longitude?: number | null
+  memberCreatedById: string
+  phone?: string | null
+  email?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  deletedAt?: Date | string | null
+  childLocations?: Prisma.LocationUncheckedCreateNestedManyWithoutParentLocationInput
+  patients?: Prisma.PatientUncheckedCreateNestedManyWithoutPrimaryLocationInput
+  queueSequence?: Prisma.QueueSequenceUncheckedCreateNestedManyWithoutLocationInput
+  membershipRoles?: Prisma.MembershipRoleUncheckedCreateNestedManyWithoutLocationInput
+  membershipInviteRoles?: Prisma.MembershipInviteRoleUncheckedCreateNestedManyWithoutLocationInput
+  sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutLocationInput
+  patientTransfersFrom?: Prisma.PatientTransferUncheckedCreateNestedManyWithoutSourceLocationInput
+  patientTransfersTo?: Prisma.PatientTransferUncheckedCreateNestedManyWithoutDestinationLocationInput
+  departments?: Prisma.DepartmentUncheckedCreateNestedManyWithoutLocationInput
+  staffProfiles?: Prisma.StaffProfileUncheckedCreateNestedManyWithoutLocationInput
+  staffAssignments?: Prisma.StaffAssignmentUncheckedCreateNestedManyWithoutLocationInput
+  wards?: Prisma.WardUncheckedCreateNestedManyWithoutLocationInput
+  primaryUsers?: Prisma.UserUncheckedCreateNestedManyWithoutPrimaryLocationInput
+  primaryMemberships?: Prisma.MembershipUncheckedCreateNestedManyWithoutPrimaryLocationInput
+  primaryInvites?: Prisma.MembershipInviteUncheckedCreateNestedManyWithoutPrimaryLocationInput
+  appointments?: Prisma.AppointmentUncheckedCreateNestedManyWithoutLocationInput
+  calendarEvents?: Prisma.CalendarEventUncheckedCreateNestedManyWithoutLocationInput
+  encounters?: Prisma.EncounterUncheckedCreateNestedManyWithoutLocationInput
+  shiftTemplates?: Prisma.ShiftTemplateUncheckedCreateNestedManyWithoutLocationInput
+  shifts?: Prisma.ShiftUncheckedCreateNestedManyWithoutLocationInput
+  shiftAttendances?: Prisma.ShiftAttendanceUncheckedCreateNestedManyWithoutLocationInput
+  labOrders?: Prisma.LabOrderUncheckedCreateNestedManyWithoutLocationInput
+  radiologyOrders?: Prisma.RadiologyOrderUncheckedCreateNestedManyWithoutLocationInput
+  dispenseRecords?: Prisma.DispenseRecordUncheckedCreateNestedManyWithoutLocationInput
+  invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutLocationInput
+  payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutLocationInput
+  inventoryItems?: Prisma.InventoryItemUncheckedCreateNestedManyWithoutLocationInput
+  stockMovements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutLocationInput
+  locationImages?: Prisma.LocationImageUncheckedCreateNestedManyWithoutLocationInput
+}
+
+export type LocationCreateOrConnectWithoutShiftEodReportsInput = {
+  where: Prisma.LocationWhereUniqueInput
+  create: Prisma.XOR<Prisma.LocationCreateWithoutShiftEodReportsInput, Prisma.LocationUncheckedCreateWithoutShiftEodReportsInput>
+}
+
+export type LocationUpsertWithoutShiftEodReportsInput = {
+  update: Prisma.XOR<Prisma.LocationUpdateWithoutShiftEodReportsInput, Prisma.LocationUncheckedUpdateWithoutShiftEodReportsInput>
+  create: Prisma.XOR<Prisma.LocationCreateWithoutShiftEodReportsInput, Prisma.LocationUncheckedCreateWithoutShiftEodReportsInput>
+  where?: Prisma.LocationWhereInput
+}
+
+export type LocationUpdateToOneWithWhereWithoutShiftEodReportsInput = {
+  where?: Prisma.LocationWhereInput
+  data: Prisma.XOR<Prisma.LocationUpdateWithoutShiftEodReportsInput, Prisma.LocationUncheckedUpdateWithoutShiftEodReportsInput>
+}
+
+export type LocationUpdateWithoutShiftEodReportsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumLocationStatusFieldUpdateOperationsInput | $Enums.LocationStatus
+  code?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  type?: Prisma.EnumLocationTypeFieldUpdateOperationsInput | $Enums.LocationType
+  isOperational?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  addressLine1?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  addressLine2?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  postalCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  timezone?: Prisma.StringFieldUpdateOperationsInput | string
+  latitude?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  longitude?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  tenant?: Prisma.TenantUpdateOneRequiredWithoutLocationsNestedInput
+  parentLocation?: Prisma.LocationUpdateOneWithoutChildLocationsNestedInput
+  childLocations?: Prisma.LocationUpdateManyWithoutParentLocationNestedInput
+  patients?: Prisma.PatientUpdateManyWithoutPrimaryLocationNestedInput
+  queueSequence?: Prisma.QueueSequenceUpdateManyWithoutLocationNestedInput
+  country?: Prisma.CountryUpdateOneRequiredWithoutLocationsNestedInput
+  state?: Prisma.StateUpdateOneWithoutLocationsNestedInput
+  city?: Prisma.CityUpdateOneWithoutLocationsNestedInput
+  memberCreatedBy?: Prisma.MembershipUpdateOneRequiredWithoutCreatedLocationNestedInput
+  membershipRoles?: Prisma.MembershipRoleUpdateManyWithoutLocationNestedInput
+  membershipInviteRoles?: Prisma.MembershipInviteRoleUpdateManyWithoutLocationNestedInput
+  sessions?: Prisma.SessionUpdateManyWithoutLocationNestedInput
+  patientTransfersFrom?: Prisma.PatientTransferUpdateManyWithoutSourceLocationNestedInput
+  patientTransfersTo?: Prisma.PatientTransferUpdateManyWithoutDestinationLocationNestedInput
+  departments?: Prisma.DepartmentUpdateManyWithoutLocationNestedInput
+  staffProfiles?: Prisma.StaffProfileUpdateManyWithoutLocationNestedInput
+  staffAssignments?: Prisma.StaffAssignmentUpdateManyWithoutLocationNestedInput
+  wards?: Prisma.WardUpdateManyWithoutLocationNestedInput
+  primaryUsers?: Prisma.UserUpdateManyWithoutPrimaryLocationNestedInput
+  primaryMemberships?: Prisma.MembershipUpdateManyWithoutPrimaryLocationNestedInput
+  primaryInvites?: Prisma.MembershipInviteUpdateManyWithoutPrimaryLocationNestedInput
+  appointments?: Prisma.AppointmentUpdateManyWithoutLocationNestedInput
+  calendarEvents?: Prisma.CalendarEventUpdateManyWithoutLocationNestedInput
+  encounters?: Prisma.EncounterUpdateManyWithoutLocationNestedInput
+  shiftTemplates?: Prisma.ShiftTemplateUpdateManyWithoutLocationNestedInput
+  shifts?: Prisma.ShiftUpdateManyWithoutLocationNestedInput
+  shiftAttendances?: Prisma.ShiftAttendanceUpdateManyWithoutLocationNestedInput
+  labOrders?: Prisma.LabOrderUpdateManyWithoutLocationNestedInput
+  radiologyOrders?: Prisma.RadiologyOrderUpdateManyWithoutLocationNestedInput
+  dispenseRecords?: Prisma.DispenseRecordUpdateManyWithoutLocationNestedInput
+  invoices?: Prisma.InvoiceUpdateManyWithoutLocationNestedInput
+  payments?: Prisma.PaymentUpdateManyWithoutLocationNestedInput
+  inventoryItems?: Prisma.InventoryItemUpdateManyWithoutLocationNestedInput
+  stockMovements?: Prisma.StockMovementUpdateManyWithoutLocationNestedInput
+  locationImages?: Prisma.LocationImageUpdateManyWithoutLocationNestedInput
+}
+
+export type LocationUncheckedUpdateWithoutShiftEodReportsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  tenantId?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumLocationStatusFieldUpdateOperationsInput | $Enums.LocationStatus
+  parentLocationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  code?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  type?: Prisma.EnumLocationTypeFieldUpdateOperationsInput | $Enums.LocationType
+  isOperational?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  countryId?: Prisma.StringFieldUpdateOperationsInput | string
+  stateId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  cityId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  addressLine1?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  addressLine2?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  postalCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  timezone?: Prisma.StringFieldUpdateOperationsInput | string
+  latitude?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  longitude?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  memberCreatedById?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  childLocations?: Prisma.LocationUncheckedUpdateManyWithoutParentLocationNestedInput
+  patients?: Prisma.PatientUncheckedUpdateManyWithoutPrimaryLocationNestedInput
+  queueSequence?: Prisma.QueueSequenceUncheckedUpdateManyWithoutLocationNestedInput
+  membershipRoles?: Prisma.MembershipRoleUncheckedUpdateManyWithoutLocationNestedInput
+  membershipInviteRoles?: Prisma.MembershipInviteRoleUncheckedUpdateManyWithoutLocationNestedInput
+  sessions?: Prisma.SessionUncheckedUpdateManyWithoutLocationNestedInput
+  patientTransfersFrom?: Prisma.PatientTransferUncheckedUpdateManyWithoutSourceLocationNestedInput
+  patientTransfersTo?: Prisma.PatientTransferUncheckedUpdateManyWithoutDestinationLocationNestedInput
+  departments?: Prisma.DepartmentUncheckedUpdateManyWithoutLocationNestedInput
+  staffProfiles?: Prisma.StaffProfileUncheckedUpdateManyWithoutLocationNestedInput
+  staffAssignments?: Prisma.StaffAssignmentUncheckedUpdateManyWithoutLocationNestedInput
+  wards?: Prisma.WardUncheckedUpdateManyWithoutLocationNestedInput
+  primaryUsers?: Prisma.UserUncheckedUpdateManyWithoutPrimaryLocationNestedInput
+  primaryMemberships?: Prisma.MembershipUncheckedUpdateManyWithoutPrimaryLocationNestedInput
+  primaryInvites?: Prisma.MembershipInviteUncheckedUpdateManyWithoutPrimaryLocationNestedInput
+  appointments?: Prisma.AppointmentUncheckedUpdateManyWithoutLocationNestedInput
+  calendarEvents?: Prisma.CalendarEventUncheckedUpdateManyWithoutLocationNestedInput
+  encounters?: Prisma.EncounterUncheckedUpdateManyWithoutLocationNestedInput
+  shiftTemplates?: Prisma.ShiftTemplateUncheckedUpdateManyWithoutLocationNestedInput
+  shifts?: Prisma.ShiftUncheckedUpdateManyWithoutLocationNestedInput
+  shiftAttendances?: Prisma.ShiftAttendanceUncheckedUpdateManyWithoutLocationNestedInput
   labOrders?: Prisma.LabOrderUncheckedUpdateManyWithoutLocationNestedInput
   radiologyOrders?: Prisma.RadiologyOrderUncheckedUpdateManyWithoutLocationNestedInput
   dispenseRecords?: Prisma.DispenseRecordUncheckedUpdateManyWithoutLocationNestedInput
@@ -6251,7 +7268,10 @@ export type LocationCreateWithoutStaffProfilesInput = {
   appointments?: Prisma.AppointmentCreateNestedManyWithoutLocationInput
   calendarEvents?: Prisma.CalendarEventCreateNestedManyWithoutLocationInput
   encounters?: Prisma.EncounterCreateNestedManyWithoutLocationInput
+  shiftTemplates?: Prisma.ShiftTemplateCreateNestedManyWithoutLocationInput
   shifts?: Prisma.ShiftCreateNestedManyWithoutLocationInput
+  shiftAttendances?: Prisma.ShiftAttendanceCreateNestedManyWithoutLocationInput
+  shiftEodReports?: Prisma.ShiftEodReportCreateNestedManyWithoutLocationInput
   labOrders?: Prisma.LabOrderCreateNestedManyWithoutLocationInput
   radiologyOrders?: Prisma.RadiologyOrderCreateNestedManyWithoutLocationInput
   dispenseRecords?: Prisma.DispenseRecordCreateNestedManyWithoutLocationInput
@@ -6303,7 +7323,10 @@ export type LocationUncheckedCreateWithoutStaffProfilesInput = {
   appointments?: Prisma.AppointmentUncheckedCreateNestedManyWithoutLocationInput
   calendarEvents?: Prisma.CalendarEventUncheckedCreateNestedManyWithoutLocationInput
   encounters?: Prisma.EncounterUncheckedCreateNestedManyWithoutLocationInput
+  shiftTemplates?: Prisma.ShiftTemplateUncheckedCreateNestedManyWithoutLocationInput
   shifts?: Prisma.ShiftUncheckedCreateNestedManyWithoutLocationInput
+  shiftAttendances?: Prisma.ShiftAttendanceUncheckedCreateNestedManyWithoutLocationInput
+  shiftEodReports?: Prisma.ShiftEodReportUncheckedCreateNestedManyWithoutLocationInput
   labOrders?: Prisma.LabOrderUncheckedCreateNestedManyWithoutLocationInput
   radiologyOrders?: Prisma.RadiologyOrderUncheckedCreateNestedManyWithoutLocationInput
   dispenseRecords?: Prisma.DispenseRecordUncheckedCreateNestedManyWithoutLocationInput
@@ -6371,7 +7394,10 @@ export type LocationUpdateWithoutStaffProfilesInput = {
   appointments?: Prisma.AppointmentUpdateManyWithoutLocationNestedInput
   calendarEvents?: Prisma.CalendarEventUpdateManyWithoutLocationNestedInput
   encounters?: Prisma.EncounterUpdateManyWithoutLocationNestedInput
+  shiftTemplates?: Prisma.ShiftTemplateUpdateManyWithoutLocationNestedInput
   shifts?: Prisma.ShiftUpdateManyWithoutLocationNestedInput
+  shiftAttendances?: Prisma.ShiftAttendanceUpdateManyWithoutLocationNestedInput
+  shiftEodReports?: Prisma.ShiftEodReportUpdateManyWithoutLocationNestedInput
   labOrders?: Prisma.LabOrderUpdateManyWithoutLocationNestedInput
   radiologyOrders?: Prisma.RadiologyOrderUpdateManyWithoutLocationNestedInput
   dispenseRecords?: Prisma.DispenseRecordUpdateManyWithoutLocationNestedInput
@@ -6423,7 +7449,10 @@ export type LocationUncheckedUpdateWithoutStaffProfilesInput = {
   appointments?: Prisma.AppointmentUncheckedUpdateManyWithoutLocationNestedInput
   calendarEvents?: Prisma.CalendarEventUncheckedUpdateManyWithoutLocationNestedInput
   encounters?: Prisma.EncounterUncheckedUpdateManyWithoutLocationNestedInput
+  shiftTemplates?: Prisma.ShiftTemplateUncheckedUpdateManyWithoutLocationNestedInput
   shifts?: Prisma.ShiftUncheckedUpdateManyWithoutLocationNestedInput
+  shiftAttendances?: Prisma.ShiftAttendanceUncheckedUpdateManyWithoutLocationNestedInput
+  shiftEodReports?: Prisma.ShiftEodReportUncheckedUpdateManyWithoutLocationNestedInput
   labOrders?: Prisma.LabOrderUncheckedUpdateManyWithoutLocationNestedInput
   radiologyOrders?: Prisma.RadiologyOrderUncheckedUpdateManyWithoutLocationNestedInput
   dispenseRecords?: Prisma.DispenseRecordUncheckedUpdateManyWithoutLocationNestedInput
@@ -6475,7 +7504,10 @@ export type LocationCreateWithoutStaffAssignmentsInput = {
   appointments?: Prisma.AppointmentCreateNestedManyWithoutLocationInput
   calendarEvents?: Prisma.CalendarEventCreateNestedManyWithoutLocationInput
   encounters?: Prisma.EncounterCreateNestedManyWithoutLocationInput
+  shiftTemplates?: Prisma.ShiftTemplateCreateNestedManyWithoutLocationInput
   shifts?: Prisma.ShiftCreateNestedManyWithoutLocationInput
+  shiftAttendances?: Prisma.ShiftAttendanceCreateNestedManyWithoutLocationInput
+  shiftEodReports?: Prisma.ShiftEodReportCreateNestedManyWithoutLocationInput
   labOrders?: Prisma.LabOrderCreateNestedManyWithoutLocationInput
   radiologyOrders?: Prisma.RadiologyOrderCreateNestedManyWithoutLocationInput
   dispenseRecords?: Prisma.DispenseRecordCreateNestedManyWithoutLocationInput
@@ -6527,7 +7559,10 @@ export type LocationUncheckedCreateWithoutStaffAssignmentsInput = {
   appointments?: Prisma.AppointmentUncheckedCreateNestedManyWithoutLocationInput
   calendarEvents?: Prisma.CalendarEventUncheckedCreateNestedManyWithoutLocationInput
   encounters?: Prisma.EncounterUncheckedCreateNestedManyWithoutLocationInput
+  shiftTemplates?: Prisma.ShiftTemplateUncheckedCreateNestedManyWithoutLocationInput
   shifts?: Prisma.ShiftUncheckedCreateNestedManyWithoutLocationInput
+  shiftAttendances?: Prisma.ShiftAttendanceUncheckedCreateNestedManyWithoutLocationInput
+  shiftEodReports?: Prisma.ShiftEodReportUncheckedCreateNestedManyWithoutLocationInput
   labOrders?: Prisma.LabOrderUncheckedCreateNestedManyWithoutLocationInput
   radiologyOrders?: Prisma.RadiologyOrderUncheckedCreateNestedManyWithoutLocationInput
   dispenseRecords?: Prisma.DispenseRecordUncheckedCreateNestedManyWithoutLocationInput
@@ -6595,7 +7630,10 @@ export type LocationUpdateWithoutStaffAssignmentsInput = {
   appointments?: Prisma.AppointmentUpdateManyWithoutLocationNestedInput
   calendarEvents?: Prisma.CalendarEventUpdateManyWithoutLocationNestedInput
   encounters?: Prisma.EncounterUpdateManyWithoutLocationNestedInput
+  shiftTemplates?: Prisma.ShiftTemplateUpdateManyWithoutLocationNestedInput
   shifts?: Prisma.ShiftUpdateManyWithoutLocationNestedInput
+  shiftAttendances?: Prisma.ShiftAttendanceUpdateManyWithoutLocationNestedInput
+  shiftEodReports?: Prisma.ShiftEodReportUpdateManyWithoutLocationNestedInput
   labOrders?: Prisma.LabOrderUpdateManyWithoutLocationNestedInput
   radiologyOrders?: Prisma.RadiologyOrderUpdateManyWithoutLocationNestedInput
   dispenseRecords?: Prisma.DispenseRecordUpdateManyWithoutLocationNestedInput
@@ -6647,7 +7685,10 @@ export type LocationUncheckedUpdateWithoutStaffAssignmentsInput = {
   appointments?: Prisma.AppointmentUncheckedUpdateManyWithoutLocationNestedInput
   calendarEvents?: Prisma.CalendarEventUncheckedUpdateManyWithoutLocationNestedInput
   encounters?: Prisma.EncounterUncheckedUpdateManyWithoutLocationNestedInput
+  shiftTemplates?: Prisma.ShiftTemplateUncheckedUpdateManyWithoutLocationNestedInput
   shifts?: Prisma.ShiftUncheckedUpdateManyWithoutLocationNestedInput
+  shiftAttendances?: Prisma.ShiftAttendanceUncheckedUpdateManyWithoutLocationNestedInput
+  shiftEodReports?: Prisma.ShiftEodReportUncheckedUpdateManyWithoutLocationNestedInput
   labOrders?: Prisma.LabOrderUncheckedUpdateManyWithoutLocationNestedInput
   radiologyOrders?: Prisma.RadiologyOrderUncheckedUpdateManyWithoutLocationNestedInput
   dispenseRecords?: Prisma.DispenseRecordUncheckedUpdateManyWithoutLocationNestedInput
@@ -6699,7 +7740,10 @@ export type LocationCreateWithoutWardsInput = {
   appointments?: Prisma.AppointmentCreateNestedManyWithoutLocationInput
   calendarEvents?: Prisma.CalendarEventCreateNestedManyWithoutLocationInput
   encounters?: Prisma.EncounterCreateNestedManyWithoutLocationInput
+  shiftTemplates?: Prisma.ShiftTemplateCreateNestedManyWithoutLocationInput
   shifts?: Prisma.ShiftCreateNestedManyWithoutLocationInput
+  shiftAttendances?: Prisma.ShiftAttendanceCreateNestedManyWithoutLocationInput
+  shiftEodReports?: Prisma.ShiftEodReportCreateNestedManyWithoutLocationInput
   labOrders?: Prisma.LabOrderCreateNestedManyWithoutLocationInput
   radiologyOrders?: Prisma.RadiologyOrderCreateNestedManyWithoutLocationInput
   dispenseRecords?: Prisma.DispenseRecordCreateNestedManyWithoutLocationInput
@@ -6751,7 +7795,10 @@ export type LocationUncheckedCreateWithoutWardsInput = {
   appointments?: Prisma.AppointmentUncheckedCreateNestedManyWithoutLocationInput
   calendarEvents?: Prisma.CalendarEventUncheckedCreateNestedManyWithoutLocationInput
   encounters?: Prisma.EncounterUncheckedCreateNestedManyWithoutLocationInput
+  shiftTemplates?: Prisma.ShiftTemplateUncheckedCreateNestedManyWithoutLocationInput
   shifts?: Prisma.ShiftUncheckedCreateNestedManyWithoutLocationInput
+  shiftAttendances?: Prisma.ShiftAttendanceUncheckedCreateNestedManyWithoutLocationInput
+  shiftEodReports?: Prisma.ShiftEodReportUncheckedCreateNestedManyWithoutLocationInput
   labOrders?: Prisma.LabOrderUncheckedCreateNestedManyWithoutLocationInput
   radiologyOrders?: Prisma.RadiologyOrderUncheckedCreateNestedManyWithoutLocationInput
   dispenseRecords?: Prisma.DispenseRecordUncheckedCreateNestedManyWithoutLocationInput
@@ -6819,7 +7866,10 @@ export type LocationUpdateWithoutWardsInput = {
   appointments?: Prisma.AppointmentUpdateManyWithoutLocationNestedInput
   calendarEvents?: Prisma.CalendarEventUpdateManyWithoutLocationNestedInput
   encounters?: Prisma.EncounterUpdateManyWithoutLocationNestedInput
+  shiftTemplates?: Prisma.ShiftTemplateUpdateManyWithoutLocationNestedInput
   shifts?: Prisma.ShiftUpdateManyWithoutLocationNestedInput
+  shiftAttendances?: Prisma.ShiftAttendanceUpdateManyWithoutLocationNestedInput
+  shiftEodReports?: Prisma.ShiftEodReportUpdateManyWithoutLocationNestedInput
   labOrders?: Prisma.LabOrderUpdateManyWithoutLocationNestedInput
   radiologyOrders?: Prisma.RadiologyOrderUpdateManyWithoutLocationNestedInput
   dispenseRecords?: Prisma.DispenseRecordUpdateManyWithoutLocationNestedInput
@@ -6871,7 +7921,10 @@ export type LocationUncheckedUpdateWithoutWardsInput = {
   appointments?: Prisma.AppointmentUncheckedUpdateManyWithoutLocationNestedInput
   calendarEvents?: Prisma.CalendarEventUncheckedUpdateManyWithoutLocationNestedInput
   encounters?: Prisma.EncounterUncheckedUpdateManyWithoutLocationNestedInput
+  shiftTemplates?: Prisma.ShiftTemplateUncheckedUpdateManyWithoutLocationNestedInput
   shifts?: Prisma.ShiftUncheckedUpdateManyWithoutLocationNestedInput
+  shiftAttendances?: Prisma.ShiftAttendanceUncheckedUpdateManyWithoutLocationNestedInput
+  shiftEodReports?: Prisma.ShiftEodReportUncheckedUpdateManyWithoutLocationNestedInput
   labOrders?: Prisma.LabOrderUncheckedUpdateManyWithoutLocationNestedInput
   radiologyOrders?: Prisma.RadiologyOrderUncheckedUpdateManyWithoutLocationNestedInput
   dispenseRecords?: Prisma.DispenseRecordUncheckedUpdateManyWithoutLocationNestedInput
@@ -6923,7 +7976,10 @@ export type LocationCreateWithoutPatientsInput = {
   appointments?: Prisma.AppointmentCreateNestedManyWithoutLocationInput
   calendarEvents?: Prisma.CalendarEventCreateNestedManyWithoutLocationInput
   encounters?: Prisma.EncounterCreateNestedManyWithoutLocationInput
+  shiftTemplates?: Prisma.ShiftTemplateCreateNestedManyWithoutLocationInput
   shifts?: Prisma.ShiftCreateNestedManyWithoutLocationInput
+  shiftAttendances?: Prisma.ShiftAttendanceCreateNestedManyWithoutLocationInput
+  shiftEodReports?: Prisma.ShiftEodReportCreateNestedManyWithoutLocationInput
   labOrders?: Prisma.LabOrderCreateNestedManyWithoutLocationInput
   radiologyOrders?: Prisma.RadiologyOrderCreateNestedManyWithoutLocationInput
   dispenseRecords?: Prisma.DispenseRecordCreateNestedManyWithoutLocationInput
@@ -6975,7 +8031,10 @@ export type LocationUncheckedCreateWithoutPatientsInput = {
   appointments?: Prisma.AppointmentUncheckedCreateNestedManyWithoutLocationInput
   calendarEvents?: Prisma.CalendarEventUncheckedCreateNestedManyWithoutLocationInput
   encounters?: Prisma.EncounterUncheckedCreateNestedManyWithoutLocationInput
+  shiftTemplates?: Prisma.ShiftTemplateUncheckedCreateNestedManyWithoutLocationInput
   shifts?: Prisma.ShiftUncheckedCreateNestedManyWithoutLocationInput
+  shiftAttendances?: Prisma.ShiftAttendanceUncheckedCreateNestedManyWithoutLocationInput
+  shiftEodReports?: Prisma.ShiftEodReportUncheckedCreateNestedManyWithoutLocationInput
   labOrders?: Prisma.LabOrderUncheckedCreateNestedManyWithoutLocationInput
   radiologyOrders?: Prisma.RadiologyOrderUncheckedCreateNestedManyWithoutLocationInput
   dispenseRecords?: Prisma.DispenseRecordUncheckedCreateNestedManyWithoutLocationInput
@@ -7043,7 +8102,10 @@ export type LocationUpdateWithoutPatientsInput = {
   appointments?: Prisma.AppointmentUpdateManyWithoutLocationNestedInput
   calendarEvents?: Prisma.CalendarEventUpdateManyWithoutLocationNestedInput
   encounters?: Prisma.EncounterUpdateManyWithoutLocationNestedInput
+  shiftTemplates?: Prisma.ShiftTemplateUpdateManyWithoutLocationNestedInput
   shifts?: Prisma.ShiftUpdateManyWithoutLocationNestedInput
+  shiftAttendances?: Prisma.ShiftAttendanceUpdateManyWithoutLocationNestedInput
+  shiftEodReports?: Prisma.ShiftEodReportUpdateManyWithoutLocationNestedInput
   labOrders?: Prisma.LabOrderUpdateManyWithoutLocationNestedInput
   radiologyOrders?: Prisma.RadiologyOrderUpdateManyWithoutLocationNestedInput
   dispenseRecords?: Prisma.DispenseRecordUpdateManyWithoutLocationNestedInput
@@ -7095,7 +8157,10 @@ export type LocationUncheckedUpdateWithoutPatientsInput = {
   appointments?: Prisma.AppointmentUncheckedUpdateManyWithoutLocationNestedInput
   calendarEvents?: Prisma.CalendarEventUncheckedUpdateManyWithoutLocationNestedInput
   encounters?: Prisma.EncounterUncheckedUpdateManyWithoutLocationNestedInput
+  shiftTemplates?: Prisma.ShiftTemplateUncheckedUpdateManyWithoutLocationNestedInput
   shifts?: Prisma.ShiftUncheckedUpdateManyWithoutLocationNestedInput
+  shiftAttendances?: Prisma.ShiftAttendanceUncheckedUpdateManyWithoutLocationNestedInput
+  shiftEodReports?: Prisma.ShiftEodReportUncheckedUpdateManyWithoutLocationNestedInput
   labOrders?: Prisma.LabOrderUncheckedUpdateManyWithoutLocationNestedInput
   radiologyOrders?: Prisma.RadiologyOrderUncheckedUpdateManyWithoutLocationNestedInput
   dispenseRecords?: Prisma.DispenseRecordUncheckedUpdateManyWithoutLocationNestedInput
@@ -7147,7 +8212,10 @@ export type LocationCreateWithoutPatientTransfersFromInput = {
   appointments?: Prisma.AppointmentCreateNestedManyWithoutLocationInput
   calendarEvents?: Prisma.CalendarEventCreateNestedManyWithoutLocationInput
   encounters?: Prisma.EncounterCreateNestedManyWithoutLocationInput
+  shiftTemplates?: Prisma.ShiftTemplateCreateNestedManyWithoutLocationInput
   shifts?: Prisma.ShiftCreateNestedManyWithoutLocationInput
+  shiftAttendances?: Prisma.ShiftAttendanceCreateNestedManyWithoutLocationInput
+  shiftEodReports?: Prisma.ShiftEodReportCreateNestedManyWithoutLocationInput
   labOrders?: Prisma.LabOrderCreateNestedManyWithoutLocationInput
   radiologyOrders?: Prisma.RadiologyOrderCreateNestedManyWithoutLocationInput
   dispenseRecords?: Prisma.DispenseRecordCreateNestedManyWithoutLocationInput
@@ -7199,7 +8267,10 @@ export type LocationUncheckedCreateWithoutPatientTransfersFromInput = {
   appointments?: Prisma.AppointmentUncheckedCreateNestedManyWithoutLocationInput
   calendarEvents?: Prisma.CalendarEventUncheckedCreateNestedManyWithoutLocationInput
   encounters?: Prisma.EncounterUncheckedCreateNestedManyWithoutLocationInput
+  shiftTemplates?: Prisma.ShiftTemplateUncheckedCreateNestedManyWithoutLocationInput
   shifts?: Prisma.ShiftUncheckedCreateNestedManyWithoutLocationInput
+  shiftAttendances?: Prisma.ShiftAttendanceUncheckedCreateNestedManyWithoutLocationInput
+  shiftEodReports?: Prisma.ShiftEodReportUncheckedCreateNestedManyWithoutLocationInput
   labOrders?: Prisma.LabOrderUncheckedCreateNestedManyWithoutLocationInput
   radiologyOrders?: Prisma.RadiologyOrderUncheckedCreateNestedManyWithoutLocationInput
   dispenseRecords?: Prisma.DispenseRecordUncheckedCreateNestedManyWithoutLocationInput
@@ -7256,7 +8327,10 @@ export type LocationCreateWithoutPatientTransfersToInput = {
   appointments?: Prisma.AppointmentCreateNestedManyWithoutLocationInput
   calendarEvents?: Prisma.CalendarEventCreateNestedManyWithoutLocationInput
   encounters?: Prisma.EncounterCreateNestedManyWithoutLocationInput
+  shiftTemplates?: Prisma.ShiftTemplateCreateNestedManyWithoutLocationInput
   shifts?: Prisma.ShiftCreateNestedManyWithoutLocationInput
+  shiftAttendances?: Prisma.ShiftAttendanceCreateNestedManyWithoutLocationInput
+  shiftEodReports?: Prisma.ShiftEodReportCreateNestedManyWithoutLocationInput
   labOrders?: Prisma.LabOrderCreateNestedManyWithoutLocationInput
   radiologyOrders?: Prisma.RadiologyOrderCreateNestedManyWithoutLocationInput
   dispenseRecords?: Prisma.DispenseRecordCreateNestedManyWithoutLocationInput
@@ -7308,7 +8382,10 @@ export type LocationUncheckedCreateWithoutPatientTransfersToInput = {
   appointments?: Prisma.AppointmentUncheckedCreateNestedManyWithoutLocationInput
   calendarEvents?: Prisma.CalendarEventUncheckedCreateNestedManyWithoutLocationInput
   encounters?: Prisma.EncounterUncheckedCreateNestedManyWithoutLocationInput
+  shiftTemplates?: Prisma.ShiftTemplateUncheckedCreateNestedManyWithoutLocationInput
   shifts?: Prisma.ShiftUncheckedCreateNestedManyWithoutLocationInput
+  shiftAttendances?: Prisma.ShiftAttendanceUncheckedCreateNestedManyWithoutLocationInput
+  shiftEodReports?: Prisma.ShiftEodReportUncheckedCreateNestedManyWithoutLocationInput
   labOrders?: Prisma.LabOrderUncheckedCreateNestedManyWithoutLocationInput
   radiologyOrders?: Prisma.RadiologyOrderUncheckedCreateNestedManyWithoutLocationInput
   dispenseRecords?: Prisma.DispenseRecordUncheckedCreateNestedManyWithoutLocationInput
@@ -7376,7 +8453,10 @@ export type LocationUpdateWithoutPatientTransfersFromInput = {
   appointments?: Prisma.AppointmentUpdateManyWithoutLocationNestedInput
   calendarEvents?: Prisma.CalendarEventUpdateManyWithoutLocationNestedInput
   encounters?: Prisma.EncounterUpdateManyWithoutLocationNestedInput
+  shiftTemplates?: Prisma.ShiftTemplateUpdateManyWithoutLocationNestedInput
   shifts?: Prisma.ShiftUpdateManyWithoutLocationNestedInput
+  shiftAttendances?: Prisma.ShiftAttendanceUpdateManyWithoutLocationNestedInput
+  shiftEodReports?: Prisma.ShiftEodReportUpdateManyWithoutLocationNestedInput
   labOrders?: Prisma.LabOrderUpdateManyWithoutLocationNestedInput
   radiologyOrders?: Prisma.RadiologyOrderUpdateManyWithoutLocationNestedInput
   dispenseRecords?: Prisma.DispenseRecordUpdateManyWithoutLocationNestedInput
@@ -7428,7 +8508,10 @@ export type LocationUncheckedUpdateWithoutPatientTransfersFromInput = {
   appointments?: Prisma.AppointmentUncheckedUpdateManyWithoutLocationNestedInput
   calendarEvents?: Prisma.CalendarEventUncheckedUpdateManyWithoutLocationNestedInput
   encounters?: Prisma.EncounterUncheckedUpdateManyWithoutLocationNestedInput
+  shiftTemplates?: Prisma.ShiftTemplateUncheckedUpdateManyWithoutLocationNestedInput
   shifts?: Prisma.ShiftUncheckedUpdateManyWithoutLocationNestedInput
+  shiftAttendances?: Prisma.ShiftAttendanceUncheckedUpdateManyWithoutLocationNestedInput
+  shiftEodReports?: Prisma.ShiftEodReportUncheckedUpdateManyWithoutLocationNestedInput
   labOrders?: Prisma.LabOrderUncheckedUpdateManyWithoutLocationNestedInput
   radiologyOrders?: Prisma.RadiologyOrderUncheckedUpdateManyWithoutLocationNestedInput
   dispenseRecords?: Prisma.DispenseRecordUncheckedUpdateManyWithoutLocationNestedInput
@@ -7491,7 +8574,10 @@ export type LocationUpdateWithoutPatientTransfersToInput = {
   appointments?: Prisma.AppointmentUpdateManyWithoutLocationNestedInput
   calendarEvents?: Prisma.CalendarEventUpdateManyWithoutLocationNestedInput
   encounters?: Prisma.EncounterUpdateManyWithoutLocationNestedInput
+  shiftTemplates?: Prisma.ShiftTemplateUpdateManyWithoutLocationNestedInput
   shifts?: Prisma.ShiftUpdateManyWithoutLocationNestedInput
+  shiftAttendances?: Prisma.ShiftAttendanceUpdateManyWithoutLocationNestedInput
+  shiftEodReports?: Prisma.ShiftEodReportUpdateManyWithoutLocationNestedInput
   labOrders?: Prisma.LabOrderUpdateManyWithoutLocationNestedInput
   radiologyOrders?: Prisma.RadiologyOrderUpdateManyWithoutLocationNestedInput
   dispenseRecords?: Prisma.DispenseRecordUpdateManyWithoutLocationNestedInput
@@ -7543,7 +8629,10 @@ export type LocationUncheckedUpdateWithoutPatientTransfersToInput = {
   appointments?: Prisma.AppointmentUncheckedUpdateManyWithoutLocationNestedInput
   calendarEvents?: Prisma.CalendarEventUncheckedUpdateManyWithoutLocationNestedInput
   encounters?: Prisma.EncounterUncheckedUpdateManyWithoutLocationNestedInput
+  shiftTemplates?: Prisma.ShiftTemplateUncheckedUpdateManyWithoutLocationNestedInput
   shifts?: Prisma.ShiftUncheckedUpdateManyWithoutLocationNestedInput
+  shiftAttendances?: Prisma.ShiftAttendanceUncheckedUpdateManyWithoutLocationNestedInput
+  shiftEodReports?: Prisma.ShiftEodReportUncheckedUpdateManyWithoutLocationNestedInput
   labOrders?: Prisma.LabOrderUncheckedUpdateManyWithoutLocationNestedInput
   radiologyOrders?: Prisma.RadiologyOrderUncheckedUpdateManyWithoutLocationNestedInput
   dispenseRecords?: Prisma.DispenseRecordUncheckedUpdateManyWithoutLocationNestedInput
@@ -7596,7 +8685,10 @@ export type LocationCreateWithoutDispenseRecordsInput = {
   appointments?: Prisma.AppointmentCreateNestedManyWithoutLocationInput
   calendarEvents?: Prisma.CalendarEventCreateNestedManyWithoutLocationInput
   encounters?: Prisma.EncounterCreateNestedManyWithoutLocationInput
+  shiftTemplates?: Prisma.ShiftTemplateCreateNestedManyWithoutLocationInput
   shifts?: Prisma.ShiftCreateNestedManyWithoutLocationInput
+  shiftAttendances?: Prisma.ShiftAttendanceCreateNestedManyWithoutLocationInput
+  shiftEodReports?: Prisma.ShiftEodReportCreateNestedManyWithoutLocationInput
   labOrders?: Prisma.LabOrderCreateNestedManyWithoutLocationInput
   radiologyOrders?: Prisma.RadiologyOrderCreateNestedManyWithoutLocationInput
   invoices?: Prisma.InvoiceCreateNestedManyWithoutLocationInput
@@ -7648,7 +8740,10 @@ export type LocationUncheckedCreateWithoutDispenseRecordsInput = {
   appointments?: Prisma.AppointmentUncheckedCreateNestedManyWithoutLocationInput
   calendarEvents?: Prisma.CalendarEventUncheckedCreateNestedManyWithoutLocationInput
   encounters?: Prisma.EncounterUncheckedCreateNestedManyWithoutLocationInput
+  shiftTemplates?: Prisma.ShiftTemplateUncheckedCreateNestedManyWithoutLocationInput
   shifts?: Prisma.ShiftUncheckedCreateNestedManyWithoutLocationInput
+  shiftAttendances?: Prisma.ShiftAttendanceUncheckedCreateNestedManyWithoutLocationInput
+  shiftEodReports?: Prisma.ShiftEodReportUncheckedCreateNestedManyWithoutLocationInput
   labOrders?: Prisma.LabOrderUncheckedCreateNestedManyWithoutLocationInput
   radiologyOrders?: Prisma.RadiologyOrderUncheckedCreateNestedManyWithoutLocationInput
   invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutLocationInput
@@ -7716,7 +8811,10 @@ export type LocationUpdateWithoutDispenseRecordsInput = {
   appointments?: Prisma.AppointmentUpdateManyWithoutLocationNestedInput
   calendarEvents?: Prisma.CalendarEventUpdateManyWithoutLocationNestedInput
   encounters?: Prisma.EncounterUpdateManyWithoutLocationNestedInput
+  shiftTemplates?: Prisma.ShiftTemplateUpdateManyWithoutLocationNestedInput
   shifts?: Prisma.ShiftUpdateManyWithoutLocationNestedInput
+  shiftAttendances?: Prisma.ShiftAttendanceUpdateManyWithoutLocationNestedInput
+  shiftEodReports?: Prisma.ShiftEodReportUpdateManyWithoutLocationNestedInput
   labOrders?: Prisma.LabOrderUpdateManyWithoutLocationNestedInput
   radiologyOrders?: Prisma.RadiologyOrderUpdateManyWithoutLocationNestedInput
   invoices?: Prisma.InvoiceUpdateManyWithoutLocationNestedInput
@@ -7768,7 +8866,10 @@ export type LocationUncheckedUpdateWithoutDispenseRecordsInput = {
   appointments?: Prisma.AppointmentUncheckedUpdateManyWithoutLocationNestedInput
   calendarEvents?: Prisma.CalendarEventUncheckedUpdateManyWithoutLocationNestedInput
   encounters?: Prisma.EncounterUncheckedUpdateManyWithoutLocationNestedInput
+  shiftTemplates?: Prisma.ShiftTemplateUncheckedUpdateManyWithoutLocationNestedInput
   shifts?: Prisma.ShiftUncheckedUpdateManyWithoutLocationNestedInput
+  shiftAttendances?: Prisma.ShiftAttendanceUncheckedUpdateManyWithoutLocationNestedInput
+  shiftEodReports?: Prisma.ShiftEodReportUncheckedUpdateManyWithoutLocationNestedInput
   labOrders?: Prisma.LabOrderUncheckedUpdateManyWithoutLocationNestedInput
   radiologyOrders?: Prisma.RadiologyOrderUncheckedUpdateManyWithoutLocationNestedInput
   invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutLocationNestedInput
@@ -7820,7 +8921,10 @@ export type LocationCreateWithoutRadiologyOrdersInput = {
   appointments?: Prisma.AppointmentCreateNestedManyWithoutLocationInput
   calendarEvents?: Prisma.CalendarEventCreateNestedManyWithoutLocationInput
   encounters?: Prisma.EncounterCreateNestedManyWithoutLocationInput
+  shiftTemplates?: Prisma.ShiftTemplateCreateNestedManyWithoutLocationInput
   shifts?: Prisma.ShiftCreateNestedManyWithoutLocationInput
+  shiftAttendances?: Prisma.ShiftAttendanceCreateNestedManyWithoutLocationInput
+  shiftEodReports?: Prisma.ShiftEodReportCreateNestedManyWithoutLocationInput
   labOrders?: Prisma.LabOrderCreateNestedManyWithoutLocationInput
   dispenseRecords?: Prisma.DispenseRecordCreateNestedManyWithoutLocationInput
   invoices?: Prisma.InvoiceCreateNestedManyWithoutLocationInput
@@ -7872,7 +8976,10 @@ export type LocationUncheckedCreateWithoutRadiologyOrdersInput = {
   appointments?: Prisma.AppointmentUncheckedCreateNestedManyWithoutLocationInput
   calendarEvents?: Prisma.CalendarEventUncheckedCreateNestedManyWithoutLocationInput
   encounters?: Prisma.EncounterUncheckedCreateNestedManyWithoutLocationInput
+  shiftTemplates?: Prisma.ShiftTemplateUncheckedCreateNestedManyWithoutLocationInput
   shifts?: Prisma.ShiftUncheckedCreateNestedManyWithoutLocationInput
+  shiftAttendances?: Prisma.ShiftAttendanceUncheckedCreateNestedManyWithoutLocationInput
+  shiftEodReports?: Prisma.ShiftEodReportUncheckedCreateNestedManyWithoutLocationInput
   labOrders?: Prisma.LabOrderUncheckedCreateNestedManyWithoutLocationInput
   dispenseRecords?: Prisma.DispenseRecordUncheckedCreateNestedManyWithoutLocationInput
   invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutLocationInput
@@ -7940,7 +9047,10 @@ export type LocationUpdateWithoutRadiologyOrdersInput = {
   appointments?: Prisma.AppointmentUpdateManyWithoutLocationNestedInput
   calendarEvents?: Prisma.CalendarEventUpdateManyWithoutLocationNestedInput
   encounters?: Prisma.EncounterUpdateManyWithoutLocationNestedInput
+  shiftTemplates?: Prisma.ShiftTemplateUpdateManyWithoutLocationNestedInput
   shifts?: Prisma.ShiftUpdateManyWithoutLocationNestedInput
+  shiftAttendances?: Prisma.ShiftAttendanceUpdateManyWithoutLocationNestedInput
+  shiftEodReports?: Prisma.ShiftEodReportUpdateManyWithoutLocationNestedInput
   labOrders?: Prisma.LabOrderUpdateManyWithoutLocationNestedInput
   dispenseRecords?: Prisma.DispenseRecordUpdateManyWithoutLocationNestedInput
   invoices?: Prisma.InvoiceUpdateManyWithoutLocationNestedInput
@@ -7992,7 +9102,10 @@ export type LocationUncheckedUpdateWithoutRadiologyOrdersInput = {
   appointments?: Prisma.AppointmentUncheckedUpdateManyWithoutLocationNestedInput
   calendarEvents?: Prisma.CalendarEventUncheckedUpdateManyWithoutLocationNestedInput
   encounters?: Prisma.EncounterUncheckedUpdateManyWithoutLocationNestedInput
+  shiftTemplates?: Prisma.ShiftTemplateUncheckedUpdateManyWithoutLocationNestedInput
   shifts?: Prisma.ShiftUncheckedUpdateManyWithoutLocationNestedInput
+  shiftAttendances?: Prisma.ShiftAttendanceUncheckedUpdateManyWithoutLocationNestedInput
+  shiftEodReports?: Prisma.ShiftEodReportUncheckedUpdateManyWithoutLocationNestedInput
   labOrders?: Prisma.LabOrderUncheckedUpdateManyWithoutLocationNestedInput
   dispenseRecords?: Prisma.DispenseRecordUncheckedUpdateManyWithoutLocationNestedInput
   invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutLocationNestedInput
@@ -8043,7 +9156,10 @@ export type LocationCreateWithoutCountryInput = {
   appointments?: Prisma.AppointmentCreateNestedManyWithoutLocationInput
   calendarEvents?: Prisma.CalendarEventCreateNestedManyWithoutLocationInput
   encounters?: Prisma.EncounterCreateNestedManyWithoutLocationInput
+  shiftTemplates?: Prisma.ShiftTemplateCreateNestedManyWithoutLocationInput
   shifts?: Prisma.ShiftCreateNestedManyWithoutLocationInput
+  shiftAttendances?: Prisma.ShiftAttendanceCreateNestedManyWithoutLocationInput
+  shiftEodReports?: Prisma.ShiftEodReportCreateNestedManyWithoutLocationInput
   labOrders?: Prisma.LabOrderCreateNestedManyWithoutLocationInput
   radiologyOrders?: Prisma.RadiologyOrderCreateNestedManyWithoutLocationInput
   dispenseRecords?: Prisma.DispenseRecordCreateNestedManyWithoutLocationInput
@@ -8095,7 +9211,10 @@ export type LocationUncheckedCreateWithoutCountryInput = {
   appointments?: Prisma.AppointmentUncheckedCreateNestedManyWithoutLocationInput
   calendarEvents?: Prisma.CalendarEventUncheckedCreateNestedManyWithoutLocationInput
   encounters?: Prisma.EncounterUncheckedCreateNestedManyWithoutLocationInput
+  shiftTemplates?: Prisma.ShiftTemplateUncheckedCreateNestedManyWithoutLocationInput
   shifts?: Prisma.ShiftUncheckedCreateNestedManyWithoutLocationInput
+  shiftAttendances?: Prisma.ShiftAttendanceUncheckedCreateNestedManyWithoutLocationInput
+  shiftEodReports?: Prisma.ShiftEodReportUncheckedCreateNestedManyWithoutLocationInput
   labOrders?: Prisma.LabOrderUncheckedCreateNestedManyWithoutLocationInput
   radiologyOrders?: Prisma.RadiologyOrderUncheckedCreateNestedManyWithoutLocationInput
   dispenseRecords?: Prisma.DispenseRecordUncheckedCreateNestedManyWithoutLocationInput
@@ -8173,7 +9292,10 @@ export type LocationCreateWithoutStateInput = {
   appointments?: Prisma.AppointmentCreateNestedManyWithoutLocationInput
   calendarEvents?: Prisma.CalendarEventCreateNestedManyWithoutLocationInput
   encounters?: Prisma.EncounterCreateNestedManyWithoutLocationInput
+  shiftTemplates?: Prisma.ShiftTemplateCreateNestedManyWithoutLocationInput
   shifts?: Prisma.ShiftCreateNestedManyWithoutLocationInput
+  shiftAttendances?: Prisma.ShiftAttendanceCreateNestedManyWithoutLocationInput
+  shiftEodReports?: Prisma.ShiftEodReportCreateNestedManyWithoutLocationInput
   labOrders?: Prisma.LabOrderCreateNestedManyWithoutLocationInput
   radiologyOrders?: Prisma.RadiologyOrderCreateNestedManyWithoutLocationInput
   dispenseRecords?: Prisma.DispenseRecordCreateNestedManyWithoutLocationInput
@@ -8225,7 +9347,10 @@ export type LocationUncheckedCreateWithoutStateInput = {
   appointments?: Prisma.AppointmentUncheckedCreateNestedManyWithoutLocationInput
   calendarEvents?: Prisma.CalendarEventUncheckedCreateNestedManyWithoutLocationInput
   encounters?: Prisma.EncounterUncheckedCreateNestedManyWithoutLocationInput
+  shiftTemplates?: Prisma.ShiftTemplateUncheckedCreateNestedManyWithoutLocationInput
   shifts?: Prisma.ShiftUncheckedCreateNestedManyWithoutLocationInput
+  shiftAttendances?: Prisma.ShiftAttendanceUncheckedCreateNestedManyWithoutLocationInput
+  shiftEodReports?: Prisma.ShiftEodReportUncheckedCreateNestedManyWithoutLocationInput
   labOrders?: Prisma.LabOrderUncheckedCreateNestedManyWithoutLocationInput
   radiologyOrders?: Prisma.RadiologyOrderUncheckedCreateNestedManyWithoutLocationInput
   dispenseRecords?: Prisma.DispenseRecordUncheckedCreateNestedManyWithoutLocationInput
@@ -8303,7 +9428,10 @@ export type LocationCreateWithoutCityInput = {
   appointments?: Prisma.AppointmentCreateNestedManyWithoutLocationInput
   calendarEvents?: Prisma.CalendarEventCreateNestedManyWithoutLocationInput
   encounters?: Prisma.EncounterCreateNestedManyWithoutLocationInput
+  shiftTemplates?: Prisma.ShiftTemplateCreateNestedManyWithoutLocationInput
   shifts?: Prisma.ShiftCreateNestedManyWithoutLocationInput
+  shiftAttendances?: Prisma.ShiftAttendanceCreateNestedManyWithoutLocationInput
+  shiftEodReports?: Prisma.ShiftEodReportCreateNestedManyWithoutLocationInput
   labOrders?: Prisma.LabOrderCreateNestedManyWithoutLocationInput
   radiologyOrders?: Prisma.RadiologyOrderCreateNestedManyWithoutLocationInput
   dispenseRecords?: Prisma.DispenseRecordCreateNestedManyWithoutLocationInput
@@ -8355,7 +9483,10 @@ export type LocationUncheckedCreateWithoutCityInput = {
   appointments?: Prisma.AppointmentUncheckedCreateNestedManyWithoutLocationInput
   calendarEvents?: Prisma.CalendarEventUncheckedCreateNestedManyWithoutLocationInput
   encounters?: Prisma.EncounterUncheckedCreateNestedManyWithoutLocationInput
+  shiftTemplates?: Prisma.ShiftTemplateUncheckedCreateNestedManyWithoutLocationInput
   shifts?: Prisma.ShiftUncheckedCreateNestedManyWithoutLocationInput
+  shiftAttendances?: Prisma.ShiftAttendanceUncheckedCreateNestedManyWithoutLocationInput
+  shiftEodReports?: Prisma.ShiftEodReportUncheckedCreateNestedManyWithoutLocationInput
   labOrders?: Prisma.LabOrderUncheckedCreateNestedManyWithoutLocationInput
   radiologyOrders?: Prisma.RadiologyOrderUncheckedCreateNestedManyWithoutLocationInput
   dispenseRecords?: Prisma.DispenseRecordUncheckedCreateNestedManyWithoutLocationInput
@@ -8433,7 +9564,10 @@ export type LocationCreateWithoutTenantInput = {
   appointments?: Prisma.AppointmentCreateNestedManyWithoutLocationInput
   calendarEvents?: Prisma.CalendarEventCreateNestedManyWithoutLocationInput
   encounters?: Prisma.EncounterCreateNestedManyWithoutLocationInput
+  shiftTemplates?: Prisma.ShiftTemplateCreateNestedManyWithoutLocationInput
   shifts?: Prisma.ShiftCreateNestedManyWithoutLocationInput
+  shiftAttendances?: Prisma.ShiftAttendanceCreateNestedManyWithoutLocationInput
+  shiftEodReports?: Prisma.ShiftEodReportCreateNestedManyWithoutLocationInput
   labOrders?: Prisma.LabOrderCreateNestedManyWithoutLocationInput
   radiologyOrders?: Prisma.RadiologyOrderCreateNestedManyWithoutLocationInput
   dispenseRecords?: Prisma.DispenseRecordCreateNestedManyWithoutLocationInput
@@ -8485,7 +9619,10 @@ export type LocationUncheckedCreateWithoutTenantInput = {
   appointments?: Prisma.AppointmentUncheckedCreateNestedManyWithoutLocationInput
   calendarEvents?: Prisma.CalendarEventUncheckedCreateNestedManyWithoutLocationInput
   encounters?: Prisma.EncounterUncheckedCreateNestedManyWithoutLocationInput
+  shiftTemplates?: Prisma.ShiftTemplateUncheckedCreateNestedManyWithoutLocationInput
   shifts?: Prisma.ShiftUncheckedCreateNestedManyWithoutLocationInput
+  shiftAttendances?: Prisma.ShiftAttendanceUncheckedCreateNestedManyWithoutLocationInput
+  shiftEodReports?: Prisma.ShiftEodReportUncheckedCreateNestedManyWithoutLocationInput
   labOrders?: Prisma.LabOrderUncheckedCreateNestedManyWithoutLocationInput
   radiologyOrders?: Prisma.RadiologyOrderUncheckedCreateNestedManyWithoutLocationInput
   dispenseRecords?: Prisma.DispenseRecordUncheckedCreateNestedManyWithoutLocationInput
@@ -8588,7 +9725,10 @@ export type LocationUpdateWithoutMemberCreatedByInput = {
   appointments?: Prisma.AppointmentUpdateManyWithoutLocationNestedInput
   calendarEvents?: Prisma.CalendarEventUpdateManyWithoutLocationNestedInput
   encounters?: Prisma.EncounterUpdateManyWithoutLocationNestedInput
+  shiftTemplates?: Prisma.ShiftTemplateUpdateManyWithoutLocationNestedInput
   shifts?: Prisma.ShiftUpdateManyWithoutLocationNestedInput
+  shiftAttendances?: Prisma.ShiftAttendanceUpdateManyWithoutLocationNestedInput
+  shiftEodReports?: Prisma.ShiftEodReportUpdateManyWithoutLocationNestedInput
   labOrders?: Prisma.LabOrderUpdateManyWithoutLocationNestedInput
   radiologyOrders?: Prisma.RadiologyOrderUpdateManyWithoutLocationNestedInput
   dispenseRecords?: Prisma.DispenseRecordUpdateManyWithoutLocationNestedInput
@@ -8640,7 +9780,10 @@ export type LocationUncheckedUpdateWithoutMemberCreatedByInput = {
   appointments?: Prisma.AppointmentUncheckedUpdateManyWithoutLocationNestedInput
   calendarEvents?: Prisma.CalendarEventUncheckedUpdateManyWithoutLocationNestedInput
   encounters?: Prisma.EncounterUncheckedUpdateManyWithoutLocationNestedInput
+  shiftTemplates?: Prisma.ShiftTemplateUncheckedUpdateManyWithoutLocationNestedInput
   shifts?: Prisma.ShiftUncheckedUpdateManyWithoutLocationNestedInput
+  shiftAttendances?: Prisma.ShiftAttendanceUncheckedUpdateManyWithoutLocationNestedInput
+  shiftEodReports?: Prisma.ShiftEodReportUncheckedUpdateManyWithoutLocationNestedInput
   labOrders?: Prisma.LabOrderUncheckedUpdateManyWithoutLocationNestedInput
   radiologyOrders?: Prisma.RadiologyOrderUncheckedUpdateManyWithoutLocationNestedInput
   dispenseRecords?: Prisma.DispenseRecordUncheckedUpdateManyWithoutLocationNestedInput
@@ -8742,7 +9885,10 @@ export type LocationUpdateWithoutParentLocationInput = {
   appointments?: Prisma.AppointmentUpdateManyWithoutLocationNestedInput
   calendarEvents?: Prisma.CalendarEventUpdateManyWithoutLocationNestedInput
   encounters?: Prisma.EncounterUpdateManyWithoutLocationNestedInput
+  shiftTemplates?: Prisma.ShiftTemplateUpdateManyWithoutLocationNestedInput
   shifts?: Prisma.ShiftUpdateManyWithoutLocationNestedInput
+  shiftAttendances?: Prisma.ShiftAttendanceUpdateManyWithoutLocationNestedInput
+  shiftEodReports?: Prisma.ShiftEodReportUpdateManyWithoutLocationNestedInput
   labOrders?: Prisma.LabOrderUpdateManyWithoutLocationNestedInput
   radiologyOrders?: Prisma.RadiologyOrderUpdateManyWithoutLocationNestedInput
   dispenseRecords?: Prisma.DispenseRecordUpdateManyWithoutLocationNestedInput
@@ -8794,7 +9940,10 @@ export type LocationUncheckedUpdateWithoutParentLocationInput = {
   appointments?: Prisma.AppointmentUncheckedUpdateManyWithoutLocationNestedInput
   calendarEvents?: Prisma.CalendarEventUncheckedUpdateManyWithoutLocationNestedInput
   encounters?: Prisma.EncounterUncheckedUpdateManyWithoutLocationNestedInput
+  shiftTemplates?: Prisma.ShiftTemplateUncheckedUpdateManyWithoutLocationNestedInput
   shifts?: Prisma.ShiftUncheckedUpdateManyWithoutLocationNestedInput
+  shiftAttendances?: Prisma.ShiftAttendanceUncheckedUpdateManyWithoutLocationNestedInput
+  shiftEodReports?: Prisma.ShiftEodReportUncheckedUpdateManyWithoutLocationNestedInput
   labOrders?: Prisma.LabOrderUncheckedUpdateManyWithoutLocationNestedInput
   radiologyOrders?: Prisma.RadiologyOrderUncheckedUpdateManyWithoutLocationNestedInput
   dispenseRecords?: Prisma.DispenseRecordUncheckedUpdateManyWithoutLocationNestedInput
@@ -8896,7 +10045,10 @@ export type LocationUpdateWithoutCountryInput = {
   appointments?: Prisma.AppointmentUpdateManyWithoutLocationNestedInput
   calendarEvents?: Prisma.CalendarEventUpdateManyWithoutLocationNestedInput
   encounters?: Prisma.EncounterUpdateManyWithoutLocationNestedInput
+  shiftTemplates?: Prisma.ShiftTemplateUpdateManyWithoutLocationNestedInput
   shifts?: Prisma.ShiftUpdateManyWithoutLocationNestedInput
+  shiftAttendances?: Prisma.ShiftAttendanceUpdateManyWithoutLocationNestedInput
+  shiftEodReports?: Prisma.ShiftEodReportUpdateManyWithoutLocationNestedInput
   labOrders?: Prisma.LabOrderUpdateManyWithoutLocationNestedInput
   radiologyOrders?: Prisma.RadiologyOrderUpdateManyWithoutLocationNestedInput
   dispenseRecords?: Prisma.DispenseRecordUpdateManyWithoutLocationNestedInput
@@ -8948,7 +10100,10 @@ export type LocationUncheckedUpdateWithoutCountryInput = {
   appointments?: Prisma.AppointmentUncheckedUpdateManyWithoutLocationNestedInput
   calendarEvents?: Prisma.CalendarEventUncheckedUpdateManyWithoutLocationNestedInput
   encounters?: Prisma.EncounterUncheckedUpdateManyWithoutLocationNestedInput
+  shiftTemplates?: Prisma.ShiftTemplateUncheckedUpdateManyWithoutLocationNestedInput
   shifts?: Prisma.ShiftUncheckedUpdateManyWithoutLocationNestedInput
+  shiftAttendances?: Prisma.ShiftAttendanceUncheckedUpdateManyWithoutLocationNestedInput
+  shiftEodReports?: Prisma.ShiftEodReportUncheckedUpdateManyWithoutLocationNestedInput
   labOrders?: Prisma.LabOrderUncheckedUpdateManyWithoutLocationNestedInput
   radiologyOrders?: Prisma.RadiologyOrderUncheckedUpdateManyWithoutLocationNestedInput
   dispenseRecords?: Prisma.DispenseRecordUncheckedUpdateManyWithoutLocationNestedInput
@@ -9050,7 +10205,10 @@ export type LocationUpdateWithoutStateInput = {
   appointments?: Prisma.AppointmentUpdateManyWithoutLocationNestedInput
   calendarEvents?: Prisma.CalendarEventUpdateManyWithoutLocationNestedInput
   encounters?: Prisma.EncounterUpdateManyWithoutLocationNestedInput
+  shiftTemplates?: Prisma.ShiftTemplateUpdateManyWithoutLocationNestedInput
   shifts?: Prisma.ShiftUpdateManyWithoutLocationNestedInput
+  shiftAttendances?: Prisma.ShiftAttendanceUpdateManyWithoutLocationNestedInput
+  shiftEodReports?: Prisma.ShiftEodReportUpdateManyWithoutLocationNestedInput
   labOrders?: Prisma.LabOrderUpdateManyWithoutLocationNestedInput
   radiologyOrders?: Prisma.RadiologyOrderUpdateManyWithoutLocationNestedInput
   dispenseRecords?: Prisma.DispenseRecordUpdateManyWithoutLocationNestedInput
@@ -9102,7 +10260,10 @@ export type LocationUncheckedUpdateWithoutStateInput = {
   appointments?: Prisma.AppointmentUncheckedUpdateManyWithoutLocationNestedInput
   calendarEvents?: Prisma.CalendarEventUncheckedUpdateManyWithoutLocationNestedInput
   encounters?: Prisma.EncounterUncheckedUpdateManyWithoutLocationNestedInput
+  shiftTemplates?: Prisma.ShiftTemplateUncheckedUpdateManyWithoutLocationNestedInput
   shifts?: Prisma.ShiftUncheckedUpdateManyWithoutLocationNestedInput
+  shiftAttendances?: Prisma.ShiftAttendanceUncheckedUpdateManyWithoutLocationNestedInput
+  shiftEodReports?: Prisma.ShiftEodReportUncheckedUpdateManyWithoutLocationNestedInput
   labOrders?: Prisma.LabOrderUncheckedUpdateManyWithoutLocationNestedInput
   radiologyOrders?: Prisma.RadiologyOrderUncheckedUpdateManyWithoutLocationNestedInput
   dispenseRecords?: Prisma.DispenseRecordUncheckedUpdateManyWithoutLocationNestedInput
@@ -9204,7 +10365,10 @@ export type LocationUpdateWithoutCityInput = {
   appointments?: Prisma.AppointmentUpdateManyWithoutLocationNestedInput
   calendarEvents?: Prisma.CalendarEventUpdateManyWithoutLocationNestedInput
   encounters?: Prisma.EncounterUpdateManyWithoutLocationNestedInput
+  shiftTemplates?: Prisma.ShiftTemplateUpdateManyWithoutLocationNestedInput
   shifts?: Prisma.ShiftUpdateManyWithoutLocationNestedInput
+  shiftAttendances?: Prisma.ShiftAttendanceUpdateManyWithoutLocationNestedInput
+  shiftEodReports?: Prisma.ShiftEodReportUpdateManyWithoutLocationNestedInput
   labOrders?: Prisma.LabOrderUpdateManyWithoutLocationNestedInput
   radiologyOrders?: Prisma.RadiologyOrderUpdateManyWithoutLocationNestedInput
   dispenseRecords?: Prisma.DispenseRecordUpdateManyWithoutLocationNestedInput
@@ -9256,7 +10420,10 @@ export type LocationUncheckedUpdateWithoutCityInput = {
   appointments?: Prisma.AppointmentUncheckedUpdateManyWithoutLocationNestedInput
   calendarEvents?: Prisma.CalendarEventUncheckedUpdateManyWithoutLocationNestedInput
   encounters?: Prisma.EncounterUncheckedUpdateManyWithoutLocationNestedInput
+  shiftTemplates?: Prisma.ShiftTemplateUncheckedUpdateManyWithoutLocationNestedInput
   shifts?: Prisma.ShiftUncheckedUpdateManyWithoutLocationNestedInput
+  shiftAttendances?: Prisma.ShiftAttendanceUncheckedUpdateManyWithoutLocationNestedInput
+  shiftEodReports?: Prisma.ShiftEodReportUncheckedUpdateManyWithoutLocationNestedInput
   labOrders?: Prisma.LabOrderUncheckedUpdateManyWithoutLocationNestedInput
   radiologyOrders?: Prisma.RadiologyOrderUncheckedUpdateManyWithoutLocationNestedInput
   dispenseRecords?: Prisma.DispenseRecordUncheckedUpdateManyWithoutLocationNestedInput
@@ -9358,7 +10525,10 @@ export type LocationUpdateWithoutTenantInput = {
   appointments?: Prisma.AppointmentUpdateManyWithoutLocationNestedInput
   calendarEvents?: Prisma.CalendarEventUpdateManyWithoutLocationNestedInput
   encounters?: Prisma.EncounterUpdateManyWithoutLocationNestedInput
+  shiftTemplates?: Prisma.ShiftTemplateUpdateManyWithoutLocationNestedInput
   shifts?: Prisma.ShiftUpdateManyWithoutLocationNestedInput
+  shiftAttendances?: Prisma.ShiftAttendanceUpdateManyWithoutLocationNestedInput
+  shiftEodReports?: Prisma.ShiftEodReportUpdateManyWithoutLocationNestedInput
   labOrders?: Prisma.LabOrderUpdateManyWithoutLocationNestedInput
   radiologyOrders?: Prisma.RadiologyOrderUpdateManyWithoutLocationNestedInput
   dispenseRecords?: Prisma.DispenseRecordUpdateManyWithoutLocationNestedInput
@@ -9410,7 +10580,10 @@ export type LocationUncheckedUpdateWithoutTenantInput = {
   appointments?: Prisma.AppointmentUncheckedUpdateManyWithoutLocationNestedInput
   calendarEvents?: Prisma.CalendarEventUncheckedUpdateManyWithoutLocationNestedInput
   encounters?: Prisma.EncounterUncheckedUpdateManyWithoutLocationNestedInput
+  shiftTemplates?: Prisma.ShiftTemplateUncheckedUpdateManyWithoutLocationNestedInput
   shifts?: Prisma.ShiftUncheckedUpdateManyWithoutLocationNestedInput
+  shiftAttendances?: Prisma.ShiftAttendanceUncheckedUpdateManyWithoutLocationNestedInput
+  shiftEodReports?: Prisma.ShiftEodReportUncheckedUpdateManyWithoutLocationNestedInput
   labOrders?: Prisma.LabOrderUncheckedUpdateManyWithoutLocationNestedInput
   radiologyOrders?: Prisma.RadiologyOrderUncheckedUpdateManyWithoutLocationNestedInput
   dispenseRecords?: Prisma.DispenseRecordUncheckedUpdateManyWithoutLocationNestedInput
@@ -9470,7 +10643,10 @@ export type LocationCountOutputType = {
   appointments: number
   calendarEvents: number
   encounters: number
+  shiftTemplates: number
   shifts: number
+  shiftAttendances: number
+  shiftEodReports: number
   labOrders: number
   radiologyOrders: number
   dispenseRecords: number
@@ -9500,7 +10676,10 @@ export type LocationCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensio
   appointments?: boolean | LocationCountOutputTypeCountAppointmentsArgs
   calendarEvents?: boolean | LocationCountOutputTypeCountCalendarEventsArgs
   encounters?: boolean | LocationCountOutputTypeCountEncountersArgs
+  shiftTemplates?: boolean | LocationCountOutputTypeCountShiftTemplatesArgs
   shifts?: boolean | LocationCountOutputTypeCountShiftsArgs
+  shiftAttendances?: boolean | LocationCountOutputTypeCountShiftAttendancesArgs
+  shiftEodReports?: boolean | LocationCountOutputTypeCountShiftEodReportsArgs
   labOrders?: boolean | LocationCountOutputTypeCountLabOrdersArgs
   radiologyOrders?: boolean | LocationCountOutputTypeCountRadiologyOrdersArgs
   dispenseRecords?: boolean | LocationCountOutputTypeCountDispenseRecordsArgs
@@ -9650,8 +10829,29 @@ export type LocationCountOutputTypeCountEncountersArgs<ExtArgs extends runtime.T
 /**
  * LocationCountOutputType without action
  */
+export type LocationCountOutputTypeCountShiftTemplatesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.ShiftTemplateWhereInput
+}
+
+/**
+ * LocationCountOutputType without action
+ */
 export type LocationCountOutputTypeCountShiftsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   where?: Prisma.ShiftWhereInput
+}
+
+/**
+ * LocationCountOutputType without action
+ */
+export type LocationCountOutputTypeCountShiftAttendancesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.ShiftAttendanceWhereInput
+}
+
+/**
+ * LocationCountOutputType without action
+ */
+export type LocationCountOutputTypeCountShiftEodReportsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.ShiftEodReportWhereInput
 }
 
 /**
@@ -9759,7 +10959,10 @@ export type LocationSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs
   appointments?: boolean | Prisma.Location$appointmentsArgs<ExtArgs>
   calendarEvents?: boolean | Prisma.Location$calendarEventsArgs<ExtArgs>
   encounters?: boolean | Prisma.Location$encountersArgs<ExtArgs>
+  shiftTemplates?: boolean | Prisma.Location$shiftTemplatesArgs<ExtArgs>
   shifts?: boolean | Prisma.Location$shiftsArgs<ExtArgs>
+  shiftAttendances?: boolean | Prisma.Location$shiftAttendancesArgs<ExtArgs>
+  shiftEodReports?: boolean | Prisma.Location$shiftEodReportsArgs<ExtArgs>
   labOrders?: boolean | Prisma.Location$labOrdersArgs<ExtArgs>
   radiologyOrders?: boolean | Prisma.Location$radiologyOrdersArgs<ExtArgs>
   dispenseRecords?: boolean | Prisma.Location$dispenseRecordsArgs<ExtArgs>
@@ -9825,7 +11028,10 @@ export type LocationInclude<ExtArgs extends runtime.Types.Extensions.InternalArg
   appointments?: boolean | Prisma.Location$appointmentsArgs<ExtArgs>
   calendarEvents?: boolean | Prisma.Location$calendarEventsArgs<ExtArgs>
   encounters?: boolean | Prisma.Location$encountersArgs<ExtArgs>
+  shiftTemplates?: boolean | Prisma.Location$shiftTemplatesArgs<ExtArgs>
   shifts?: boolean | Prisma.Location$shiftsArgs<ExtArgs>
+  shiftAttendances?: boolean | Prisma.Location$shiftAttendancesArgs<ExtArgs>
+  shiftEodReports?: boolean | Prisma.Location$shiftEodReportsArgs<ExtArgs>
   labOrders?: boolean | Prisma.Location$labOrdersArgs<ExtArgs>
   radiologyOrders?: boolean | Prisma.Location$radiologyOrdersArgs<ExtArgs>
   dispenseRecords?: boolean | Prisma.Location$dispenseRecordsArgs<ExtArgs>
@@ -9864,7 +11070,10 @@ export type $LocationPayload<ExtArgs extends runtime.Types.Extensions.InternalAr
     appointments: Prisma.$AppointmentPayload<ExtArgs>[]
     calendarEvents: Prisma.$CalendarEventPayload<ExtArgs>[]
     encounters: Prisma.$EncounterPayload<ExtArgs>[]
+    shiftTemplates: Prisma.$ShiftTemplatePayload<ExtArgs>[]
     shifts: Prisma.$ShiftPayload<ExtArgs>[]
+    shiftAttendances: Prisma.$ShiftAttendancePayload<ExtArgs>[]
+    shiftEodReports: Prisma.$ShiftEodReportPayload<ExtArgs>[]
     labOrders: Prisma.$LabOrderPayload<ExtArgs>[]
     radiologyOrders: Prisma.$RadiologyOrderPayload<ExtArgs>[]
     dispenseRecords: Prisma.$DispenseRecordPayload<ExtArgs>[]
@@ -10262,7 +11471,10 @@ export interface Prisma__LocationClient<T, Null = never, ExtArgs extends runtime
   appointments<T extends Prisma.Location$appointmentsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Location$appointmentsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AppointmentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   calendarEvents<T extends Prisma.Location$calendarEventsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Location$calendarEventsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$CalendarEventPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   encounters<T extends Prisma.Location$encountersArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Location$encountersArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$EncounterPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  shiftTemplates<T extends Prisma.Location$shiftTemplatesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Location$shiftTemplatesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ShiftTemplatePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   shifts<T extends Prisma.Location$shiftsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Location$shiftsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ShiftPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  shiftAttendances<T extends Prisma.Location$shiftAttendancesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Location$shiftAttendancesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ShiftAttendancePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  shiftEodReports<T extends Prisma.Location$shiftEodReportsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Location$shiftEodReportsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ShiftEodReportPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   labOrders<T extends Prisma.Location$labOrdersArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Location$labOrdersArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$LabOrderPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   radiologyOrders<T extends Prisma.Location$radiologyOrdersArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Location$radiologyOrdersArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$RadiologyOrderPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   dispenseRecords<T extends Prisma.Location$dispenseRecordsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Location$dispenseRecordsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$DispenseRecordPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
@@ -11160,6 +12372,30 @@ export type Location$encountersArgs<ExtArgs extends runtime.Types.Extensions.Int
 }
 
 /**
+ * Location.shiftTemplates
+ */
+export type Location$shiftTemplatesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the ShiftTemplate
+   */
+  select?: Prisma.ShiftTemplateSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the ShiftTemplate
+   */
+  omit?: Prisma.ShiftTemplateOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ShiftTemplateInclude<ExtArgs> | null
+  where?: Prisma.ShiftTemplateWhereInput
+  orderBy?: Prisma.ShiftTemplateOrderByWithRelationInput | Prisma.ShiftTemplateOrderByWithRelationInput[]
+  cursor?: Prisma.ShiftTemplateWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.ShiftTemplateScalarFieldEnum | Prisma.ShiftTemplateScalarFieldEnum[]
+}
+
+/**
  * Location.shifts
  */
 export type Location$shiftsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -11181,6 +12417,54 @@ export type Location$shiftsArgs<ExtArgs extends runtime.Types.Extensions.Interna
   take?: number
   skip?: number
   distinct?: Prisma.ShiftScalarFieldEnum | Prisma.ShiftScalarFieldEnum[]
+}
+
+/**
+ * Location.shiftAttendances
+ */
+export type Location$shiftAttendancesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the ShiftAttendance
+   */
+  select?: Prisma.ShiftAttendanceSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the ShiftAttendance
+   */
+  omit?: Prisma.ShiftAttendanceOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ShiftAttendanceInclude<ExtArgs> | null
+  where?: Prisma.ShiftAttendanceWhereInput
+  orderBy?: Prisma.ShiftAttendanceOrderByWithRelationInput | Prisma.ShiftAttendanceOrderByWithRelationInput[]
+  cursor?: Prisma.ShiftAttendanceWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.ShiftAttendanceScalarFieldEnum | Prisma.ShiftAttendanceScalarFieldEnum[]
+}
+
+/**
+ * Location.shiftEodReports
+ */
+export type Location$shiftEodReportsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the ShiftEodReport
+   */
+  select?: Prisma.ShiftEodReportSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the ShiftEodReport
+   */
+  omit?: Prisma.ShiftEodReportOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ShiftEodReportInclude<ExtArgs> | null
+  where?: Prisma.ShiftEodReportWhereInput
+  orderBy?: Prisma.ShiftEodReportOrderByWithRelationInput | Prisma.ShiftEodReportOrderByWithRelationInput[]
+  cursor?: Prisma.ShiftEodReportWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.ShiftEodReportScalarFieldEnum | Prisma.ShiftEodReportScalarFieldEnum[]
 }
 
 /**

@@ -19,7 +19,7 @@ export interface AcceptInviteInput {
   rawToken: string;
   password: string;
 }
-export interface AcceptInviteResult {}
+export interface AcceptInviteResult { }
 // acceptInvite.usecase.ts
 export class AcceptInviteUseCase {
   constructor(
@@ -30,7 +30,7 @@ export class AcceptInviteUseCase {
     private membershipRole: MembershipRoleRepository,
     private staffProfileRepo: StaffProfileRepository,
     private readonly employeeNoService: EmployeeNoService,
-  ) {}
+  ) { }
 
   async execute(input: AcceptInviteInput): Promise<AcceptInviteResult> {
     const tokenHash = hashToken(input.rawToken);
@@ -51,6 +51,7 @@ export class AcceptInviteUseCase {
           lastName: invite.lastName,
           email: invite.email,
           passwordHash,
+          hasChangePassword: true,
           hasPassword: true,
           ...(invite.primaryLocationId && {
             locationId: invite.primaryLocationId,

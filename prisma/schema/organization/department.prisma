@@ -18,7 +18,10 @@ model Department {
   appointments     Appointment[]
   calendarEvents   CalendarEvent[]
   encounters       Encounter[]
+  shiftTemplates   ShiftTemplate[]
   shifts           Shift[]
+  shiftAttendances ShiftAttendance[]
+  shiftEodReports  ShiftEodReport[]
   departmentImages DepartmentImage[]
   // ── membership primary department back-relations ────────────────────
   primaryMemberships Membership[]       @relation("MembershipPrimaryDepartment")

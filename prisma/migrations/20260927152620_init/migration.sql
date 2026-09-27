@@ -178,6 +178,7 @@ CREATE TABLE `User` (
     `lastLoginAt` DATETIME(3) NULL,
     `primaryLocationId` VARCHAR(191) NULL,
     `profileUrl` VARCHAR(191) NULL,
+    `hasChangePassword` BOOLEAN NOT NULL DEFAULT false,
     `createdAt` DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3),
     `updatedAt` DATETIME(3) NOT NULL,
     `deletedAt` DATETIME(3) NULL,
@@ -268,6 +269,30 @@ CREATE TABLE `Appointment` (
     INDEX `Appointment_tenantId_patientId_scheduledAt_idx`(`tenantId`, `patientId`, `scheduledAt`),
     INDEX `Appointment_tenantId_status_scheduledAt_idx`(`tenantId`, `status`, `scheduledAt`),
     INDEX `Appointment_departmentId_idx`(`departmentId`),
+    PRIMARY KEY (`id`)
+) DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+
+-- CreateTable
+CREATE TABLE `AppointmentChangeRequest` (
+    `id` VARCHAR(191) NOT NULL,
+    `tenantId` VARCHAR(191) NOT NULL,
+    `appointmentId` VARCHAR(191) NOT NULL,
+    `proposedBy` ENUM('PATIENT', 'CLINICIAN') NOT NULL,
+    `proposedByUserId` VARCHAR(191) NULL,
+    `proposedByPatientId` VARCHAR(191) NULL,
+    `proposedAt` DATETIME(3) NOT NULL,
+    `durationMinutes` INTEGER NOT NULL DEFAULT 30,
+    `message` TEXT NULL,
+    `status` ENUM('PENDING', 'ACCEPTED', 'REJECTED') NOT NULL DEFAULT 'PENDING',
+    `respondedAt` DATETIME(3) NULL,
+    `respondedByUserId` VARCHAR(191) NULL,
+    `respondedByPatientId` VARCHAR(191) NULL,
+    `responseMessage` TEXT NULL,
+    `createdAt` DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3),
+    `updatedAt` DATETIME(3) NOT NULL,
+
+    INDEX `AppointmentChangeRequest_tenantId_appointmentId_status_idx`(`tenantId`, `appointmentId`, `status`),
+    INDEX `AppointmentChangeRequest_appointmentId_createdAt_idx`(`appointmentId`, `createdAt`),
     PRIMARY KEY (`id`)
 ) DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 
@@ -764,7 +789,8 @@ CREATE TABLE `Room` (
 CREATE TABLE `Bed` (
     `id` VARCHAR(191) NOT NULL,
     `tenantId` VARCHAR(191) NOT NULL,
-    `roomId` VARCHAR(191) NOT NULL,
+    `wardId` VARCHAR(191) NOT NULL,
+    `roomId` VARCHAR(191) NULL,
     `code` VARCHAR(191) NOT NULL,
     `name` VARCHAR(191) NULL,
     `bedType` VARCHAR(191) NULL,
@@ -775,7 +801,8 @@ CREATE TABLE `Bed` (
 
     INDEX `Bed_tenantId_status_idx`(`tenantId`, `status`),
     INDEX `Bed_roomId_idx`(`roomId`),
-    UNIQUE INDEX `Bed_tenantId_roomId_code_key`(`tenantId`, `roomId`, `code`),
+    INDEX `Bed_wardId_idx`(`wardId`),
+    UNIQUE INDEX `Bed_tenantId_wardId_code_key`(`tenantId`, `wardId`, `code`),
     PRIMARY KEY (`id`)
 ) DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 
@@ -1018,7 +1045,7 @@ CREATE TABLE `Patient` (
     `maritalStatus` VARCHAR(191) NULL,
     `bloodGroup` VARCHAR(191) NULL,
     `genotype` VARCHAR(191) NULL,
-    `status` ENUM('ACTIVE', 'INACTIVE', 'DECEASED') NOT NULL DEFAULT 'ACTIVE',
+    `status` ENUM('ACTIVE', 'INACTIVE', 'DECEASED', 'TRANSFERRED_OUT') NOT NULL DEFAULT 'ACTIVE',
     `email` VARCHAR(191) NULL,
     `phone` VARCHAR(191) NULL,
     `address` VARCHAR(191) NULL,
@@ -1129,6 +1156,7 @@ CREATE TABLE `PatientTransfer` (
     `urgency` ENUM('LOW', 'MEDIUM', 'HIGH', 'EMERGENCY') NOT NULL DEFAULT 'HIGH',
     `status` ENUM('PENDING', 'APPROVED', 'IN_TRANSIT', 'COMPLETED', 'REJECTED', 'CANCELLED') NOT NULL DEFAULT 'PENDING',
     `dispatchedByMembershipId` VARCHAR(191) NULL,
+    `acceptedByMembershipId` VARCHAR(191) NULL,
     `receivingDoctor` VARCHAR(191) NULL,
     `accompanyingNurse` VARCHAR(191) NULL,
     `dispatchedAt` DATETIME(3) NULL,
@@ -1709,6 +1737,9 @@ ALTER TABLE `Appointment` ADD CONSTRAINT `Appointment_departmentId_fkey` FOREIGN
 ALTER TABLE `Appointment` ADD CONSTRAINT `Appointment_clinicianId_fkey` FOREIGN KEY (`clinicianId`) REFERENCES `User`(`id`) ON DELETE SET NULL ON UPDATE CASCADE;
 
 -- AddForeignKey
+ALTER TABLE `AppointmentChangeRequest` ADD CONSTRAINT `AppointmentChangeRequest_appointmentId_fkey` FOREIGN KEY (`appointmentId`) REFERENCES `Appointment`(`id`) ON DELETE CASCADE ON UPDATE CASCADE;
+
+-- AddForeignKey
 ALTER TABLE `Diagnoses` ADD CONSTRAINT `Diagnoses_tenantId_fkey` FOREIGN KEY (`tenantId`) REFERENCES `Tenant`(`id`) ON DELETE RESTRICT ON UPDATE CASCADE;
 
 -- AddForeignKey
@@ -1922,7 +1953,10 @@ ALTER TABLE `Room` ADD CONSTRAINT `Room_wardId_fkey` FOREIGN KEY (`wardId`) REFE
 ALTER TABLE `Bed` ADD CONSTRAINT `Bed_tenantId_fkey` FOREIGN KEY (`tenantId`) REFERENCES `Tenant`(`id`) ON DELETE RESTRICT ON UPDATE CASCADE;
 
 -- AddForeignKey
-ALTER TABLE `Bed` ADD CONSTRAINT `Bed_roomId_fkey` FOREIGN KEY (`roomId`) REFERENCES `Room`(`id`) ON DELETE RESTRICT ON UPDATE CASCADE;
+ALTER TABLE `Bed` ADD CONSTRAINT `Bed_wardId_fkey` FOREIGN KEY (`wardId`) REFERENCES `Ward`(`id`) ON DELETE RESTRICT ON UPDATE CASCADE;
+
+-- AddForeignKey
+ALTER TABLE `Bed` ADD CONSTRAINT `Bed_roomId_fkey` FOREIGN KEY (`roomId`) REFERENCES `Room`(`id`) ON DELETE SET NULL ON UPDATE CASCADE;
 
 -- AddForeignKey
 ALTER TABLE `Calendar` ADD CONSTRAINT `Calendar_tenantId_fkey` FOREIGN KEY (`tenantId`) REFERENCES `Tenant`(`id`) ON DELETE CASCADE ON UPDATE CASCADE;
@@ -2088,6 +2122,9 @@ ALTER TABLE `PatientTransfer` ADD CONSTRAINT `PatientTransfer_patientId_fkey` FO
 
 -- AddForeignKey
 ALTER TABLE `PatientTransfer` ADD CONSTRAINT `PatientTransfer_dispatchedByMembershipId_fkey` FOREIGN KEY (`dispatchedByMembershipId`) REFERENCES `Membership`(`id`) ON DELETE SET NULL ON UPDATE CASCADE;
+
+-- AddForeignKey
+ALTER TABLE `PatientTransfer` ADD CONSTRAINT `PatientTransfer_acceptedByMembershipId_fkey` FOREIGN KEY (`acceptedByMembershipId`) REFERENCES `Membership`(`id`) ON DELETE SET NULL ON UPDATE CASCADE;
 
 -- AddForeignKey
 ALTER TABLE `DispenseRecord` ADD CONSTRAINT `DispenseRecord_tenantId_fkey` FOREIGN KEY (`tenantId`) REFERENCES `Tenant`(`id`) ON DELETE RESTRICT ON UPDATE CASCADE;

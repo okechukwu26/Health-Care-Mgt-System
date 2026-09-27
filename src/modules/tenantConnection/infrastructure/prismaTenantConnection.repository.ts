@@ -137,9 +137,9 @@ export class PrismaTenantConnectionRepository {
 
     if (search) {
       where.OR = [
-        { name: { contains: search } },
-        { slug: { contains: search } },
-        { email: { contains: search } },
+        { name: { contains: search, } },
+        { slug: { contains: search, } },
+        { email: { contains: search, } },
       ];
     }
 
@@ -341,6 +341,10 @@ export class PrismaTenantConnectionRepository {
       where: {
         status: "ACCEPTED",
         OR: [{ requesterTenantId: tenantId }, { receiverTenantId: tenantId }],
+        NOT: {
+          requesterTenantId: tenantId,
+          receiverTenantId: tenantId,
+        },
       },
       include: {
         requesterTenant: {

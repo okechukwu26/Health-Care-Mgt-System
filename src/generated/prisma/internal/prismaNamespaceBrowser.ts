@@ -88,7 +88,10 @@ export const ModelName = {
   Bed: 'Bed',
   Calendar: 'Calendar',
   CalendarEvent: 'CalendarEvent',
+  ShiftTemplate: 'ShiftTemplate',
   Shift: 'Shift',
+  ShiftAttendance: 'ShiftAttendance',
+  ShiftEodReport: 'ShiftEodReport',
   StaffProfile: 'StaffProfile',
   StaffAssignment: 'StaffAssignment',
   Ward: 'Ward',
@@ -852,11 +855,32 @@ export const CalendarEventScalarFieldEnum = {
 export type CalendarEventScalarFieldEnum = (typeof CalendarEventScalarFieldEnum)[keyof typeof CalendarEventScalarFieldEnum]
 
 
+export const ShiftTemplateScalarFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  name: 'name',
+  shiftType: 'shiftType',
+  startTime: 'startTime',
+  endTime: 'endTime',
+  color: 'color',
+  departmentId: 'departmentId',
+  locationId: 'locationId',
+  description: 'description',
+  isActive: 'isActive',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+  deletedAt: 'deletedAt'
+} as const
+
+export type ShiftTemplateScalarFieldEnum = (typeof ShiftTemplateScalarFieldEnum)[keyof typeof ShiftTemplateScalarFieldEnum]
+
+
 export const ShiftScalarFieldEnum = {
   id: 'id',
   tenantId: 'tenantId',
   tenantCalendarId: 'tenantCalendarId',
   staffCalendarId: 'staffCalendarId',
+  shiftTemplateId: 'shiftTemplateId',
   userId: 'userId',
   membershipId: 'membershipId',
   staffProfileId: 'staffProfileId',
@@ -866,6 +890,9 @@ export const ShiftScalarFieldEnum = {
   locationId: 'locationId',
   shiftType: 'shiftType',
   status: 'status',
+  isExtraShift: 'isExtraShift',
+  isOpen: 'isOpen',
+  claimedAt: 'claimedAt',
   shiftDate: 'shiftDate',
   startTime: 'startTime',
   endTime: 'endTime',
@@ -880,6 +907,68 @@ export const ShiftScalarFieldEnum = {
 } as const
 
 export type ShiftScalarFieldEnum = (typeof ShiftScalarFieldEnum)[keyof typeof ShiftScalarFieldEnum]
+
+
+export const ShiftAttendanceScalarFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  shiftId: 'shiftId',
+  userId: 'userId',
+  membershipId: 'membershipId',
+  staffProfileId: 'staffProfileId',
+  shiftTemplateId: 'shiftTemplateId',
+  locationId: 'locationId',
+  departmentId: 'departmentId',
+  clockInTime: 'clockInTime',
+  clockOutTime: 'clockOutTime',
+  clockInMethod: 'clockInMethod',
+  clockOutMethod: 'clockOutMethod',
+  status: 'status',
+  isExtraShift: 'isExtraShift',
+  shiftDate: 'shiftDate',
+  totalMinutes: 'totalMinutes',
+  overtimeMinutes: 'overtimeMinutes',
+  notes: 'notes',
+  ipAddress: 'ipAddress',
+  deviceInfo: 'deviceInfo',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+  deletedAt: 'deletedAt'
+} as const
+
+export type ShiftAttendanceScalarFieldEnum = (typeof ShiftAttendanceScalarFieldEnum)[keyof typeof ShiftAttendanceScalarFieldEnum]
+
+
+export const ShiftEodReportScalarFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  attendanceId: 'attendanceId',
+  shiftId: 'shiftId',
+  userId: 'userId',
+  handoverToUserId: 'handoverToUserId',
+  locationId: 'locationId',
+  departmentId: 'departmentId',
+  summary: 'summary',
+  dutiesCompleted: 'dutiesCompleted',
+  patientsAttendedCount: 'patientsAttendedCount',
+  patientHighlights: 'patientHighlights',
+  incidentsOccurred: 'incidentsOccurred',
+  incidentSeverity: 'incidentSeverity',
+  incidentDescription: 'incidentDescription',
+  incidentActionTaken: 'incidentActionTaken',
+  equipmentOrSupplyIssues: 'equipmentOrSupplyIssues',
+  pendingTasks: 'pendingTasks',
+  handoverNotes: 'handoverNotes',
+  isReviewed: 'isReviewed',
+  reviewedById: 'reviewedById',
+  reviewedAt: 'reviewedAt',
+  supervisorFeedback: 'supervisorFeedback',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+  deletedAt: 'deletedAt'
+} as const
+
+export type ShiftEodReportScalarFieldEnum = (typeof ShiftEodReportScalarFieldEnum)[keyof typeof ShiftEodReportScalarFieldEnum]
 
 
 export const StaffProfileScalarFieldEnum = {
@@ -2047,11 +2136,27 @@ export const CalendarEventOrderByRelevanceFieldEnum = {
 export type CalendarEventOrderByRelevanceFieldEnum = (typeof CalendarEventOrderByRelevanceFieldEnum)[keyof typeof CalendarEventOrderByRelevanceFieldEnum]
 
 
+export const ShiftTemplateOrderByRelevanceFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  name: 'name',
+  startTime: 'startTime',
+  endTime: 'endTime',
+  color: 'color',
+  departmentId: 'departmentId',
+  locationId: 'locationId',
+  description: 'description'
+} as const
+
+export type ShiftTemplateOrderByRelevanceFieldEnum = (typeof ShiftTemplateOrderByRelevanceFieldEnum)[keyof typeof ShiftTemplateOrderByRelevanceFieldEnum]
+
+
 export const ShiftOrderByRelevanceFieldEnum = {
   id: 'id',
   tenantId: 'tenantId',
   tenantCalendarId: 'tenantCalendarId',
   staffCalendarId: 'staffCalendarId',
+  shiftTemplateId: 'shiftTemplateId',
   userId: 'userId',
   membershipId: 'membershipId',
   staffProfileId: 'staffProfileId',
@@ -2067,6 +2172,48 @@ export const ShiftOrderByRelevanceFieldEnum = {
 } as const
 
 export type ShiftOrderByRelevanceFieldEnum = (typeof ShiftOrderByRelevanceFieldEnum)[keyof typeof ShiftOrderByRelevanceFieldEnum]
+
+
+export const ShiftAttendanceOrderByRelevanceFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  shiftId: 'shiftId',
+  userId: 'userId',
+  membershipId: 'membershipId',
+  staffProfileId: 'staffProfileId',
+  shiftTemplateId: 'shiftTemplateId',
+  locationId: 'locationId',
+  departmentId: 'departmentId',
+  notes: 'notes',
+  ipAddress: 'ipAddress',
+  deviceInfo: 'deviceInfo'
+} as const
+
+export type ShiftAttendanceOrderByRelevanceFieldEnum = (typeof ShiftAttendanceOrderByRelevanceFieldEnum)[keyof typeof ShiftAttendanceOrderByRelevanceFieldEnum]
+
+
+export const ShiftEodReportOrderByRelevanceFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  attendanceId: 'attendanceId',
+  shiftId: 'shiftId',
+  userId: 'userId',
+  handoverToUserId: 'handoverToUserId',
+  locationId: 'locationId',
+  departmentId: 'departmentId',
+  summary: 'summary',
+  dutiesCompleted: 'dutiesCompleted',
+  patientHighlights: 'patientHighlights',
+  incidentDescription: 'incidentDescription',
+  incidentActionTaken: 'incidentActionTaken',
+  equipmentOrSupplyIssues: 'equipmentOrSupplyIssues',
+  pendingTasks: 'pendingTasks',
+  handoverNotes: 'handoverNotes',
+  reviewedById: 'reviewedById',
+  supervisorFeedback: 'supervisorFeedback'
+} as const
+
+export type ShiftEodReportOrderByRelevanceFieldEnum = (typeof ShiftEodReportOrderByRelevanceFieldEnum)[keyof typeof ShiftEodReportOrderByRelevanceFieldEnum]
 
 
 export const StaffProfileOrderByRelevanceFieldEnum = {

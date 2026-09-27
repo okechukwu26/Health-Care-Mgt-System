@@ -23,6 +23,7 @@ model StaffProfile {
 
   assignments StaffAssignment[]
   shifts      Shift[]
+  shiftAttendances ShiftAttendance[]
 
   createdAt DateTime  @default(now())
   updatedAt DateTime  @updatedAt

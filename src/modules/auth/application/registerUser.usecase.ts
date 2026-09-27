@@ -32,7 +32,7 @@ export interface RegisterUserResult {
 }
 
 export class RegisterUserUseCase {
-  constructor(private users: UserRepository) {}
+  constructor(private users: UserRepository) { }
 
   async execute(input: RegisterUserInput): Promise<User> {
     let user = await this.users.findByEmail(input.email);
@@ -42,6 +42,7 @@ export class RegisterUserUseCase {
         firstName: input.firstName,
         lastName: input.lastName,
         email: input.email,
+        hasChangePassword: true,
         ...(input.passwordHash && {
           passwordHash: input.passwordHash,
           hasPassword: true,

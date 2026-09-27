@@ -182,7 +182,7 @@ export class BedUseCases {
       );
     }
     const code = await this.generateRoomCode(dto.name, dto.tenantId);
-    console.log({ dto, code });
+   
     return this.repo.createRoom({ ...dto, code });
   }
 

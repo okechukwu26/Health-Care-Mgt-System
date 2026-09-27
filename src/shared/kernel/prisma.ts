@@ -4,8 +4,6 @@ import { PrismaMariaDb } from "@prisma/adapter-mariadb";
 import { AsyncLocalStorage } from "node:async_hooks";
 const dbUrl = new URL(process.env.DATABASE_URL!);
 
-console.log(dbUrl);
-
 // const adapter = new PrismaMariaDb({
 //   host: dbUrl.hostname,
 //   port: Number(dbUrl.port) || 3306,

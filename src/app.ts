@@ -49,6 +49,7 @@ import { WardRouter, RoomRouter, BedRouter } from "./modules/ward/ward.routes";
 import { DiagnosticRouter } from "./modules/diagnostic/diagnostic.routes";
 import { TenantConnectionRouter } from "./modules/tenantConnection/tenantConnection.routes";
 import { PatientTransferRouter } from "./modules/patientTransfer/patientTransfer.routes";
+import { RotaRouter } from "./modules/rota/rota.routes";
 import {
   NursingRouter,
   TheatreRouter,
@@ -57,7 +58,6 @@ import {
   AssetsRouter,
   InsuranceRouter,
   PayrollRouter,
-  RotaRouter,
   AttendanceRouter,
   AuditLogRouter,
   TenantSettingsRouter,

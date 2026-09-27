@@ -66,7 +66,7 @@ export class SendInviteUseCase {
       input.email,
       input.tenantId,
     );
-    console.log({ existing });
+   
     if (existing) throw new DuplicatePendingInviteError(input.email);
     const tenant = await this.tenantRepo.findById(input.tenantId);
     if (!tenant) {

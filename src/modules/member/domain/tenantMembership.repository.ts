@@ -7,6 +7,6 @@ export interface MembershipWithTenant {
   tenantId: string;
   tenantName: string;
   tenantSlug: string;
-  role: string;
+  role: any;
   status: string;
 }

@@ -1,0 +1,129 @@
+// src/modules/rota/application/rotaEmail.service.ts
+import React from "react";
+import { configs } from "../../../config/app.config";
+import { sendMail } from "../../../shared/kernel/mailer";
+import {
+  StaffShiftEmail,
+  StaffShiftEmailProps,
+} from "../../../notification/emails/StaffShiftEmail";
+import {
+  StaffRotaSummaryEmail,
+  ShiftSummaryItem,
+  StaffRotaSummaryEmailProps,
+} from "../../../notification/emails/StaffRotaSummaryEmail";
+import { ShiftProps } from "../domain/rota.entity";
+
+export class RotaEmailService {
+  /**
+   * Sends an email notification to a staff member for an individually scheduled or updated shift.
+   */
+  async sendShiftAssignedEmail(input: {
+    shift: ShiftProps;
+    staffEmail: string;
+    staffName: string;
+    tenantName: string;
+    tenantLogoUrl?: string | undefined;
+  }): Promise<void> {
+    try {
+      const { shift, staffEmail, staffName, tenantName, tenantLogoUrl } = input;
+      if (!staffEmail) return;
+
+      const shiftDateFormatted =
+        typeof shift.shiftDate === "string"
+          ? shift.shiftDate
+          : shift.shiftDate.toISOString().slice(0, 10);
+
+      const emailProps: StaffShiftEmailProps = {
+        staffName,
+        shiftType: shift.shiftType,
+        shiftDate: shiftDateFormatted,
+        startTime: shift.startTime,
+        endTime: shift.endTime,
+        wardOrLocation: shift.wardOrLocation || "Clinical Facility",
+        departmentName: shift.departmentName || undefined,
+        role: shift.role || undefined,
+        notes: shift.notes || undefined,
+        tenantName,
+        tenantLogoUrl: tenantLogoUrl || undefined,
+        dashboardUrl: `${configs.APP_URL || "https://app.vitalcore.io"}/dashboard`,
+      };
+
+      const result = await sendMail({
+        from: configs.FROM,
+        to: staffEmail,
+        subject: `[VitalCore] Duty Shift Scheduled: ${shift.shiftType} on ${shiftDateFormatted}`,
+        react: React.createElement(StaffShiftEmail, emailProps),
+      });
+
+      if (result.error) {
+        console.error(
+          `[rota-email] failed to send shift email to ${staffEmail}:`,
+          result.error,
+        );
+      }
+    } catch (err) {
+      console.error(`[rota-email] error sending shift email:`, err);
+    }
+  }
+
+  /**
+   * Sends a published duty roster summary email to a staff member with all their shifts for the period.
+   */
+  async sendRotaSummaryEmail(input: {
+    staffEmail: string;
+    staffName: string;
+    periodLabel: string;
+    shifts: ShiftProps[];
+    tenantName: string;
+    tenantLogoUrl?: string | undefined;
+  }): Promise<void> {
+    try {
+      const {
+        staffEmail,
+        staffName,
+        periodLabel,
+        shifts,
+        tenantName,
+        tenantLogoUrl,
+      } = input;
+      if (!staffEmail || shifts.length === 0) return;
+
+      const summaryShifts: ShiftSummaryItem[] = shifts.map((s) => ({
+        shiftDate:
+          typeof s.shiftDate === "string"
+            ? s.shiftDate
+            : s.shiftDate.toISOString().slice(0, 10),
+        shiftType: s.shiftType,
+        startTime: s.startTime,
+        endTime: s.endTime,
+        wardOrLocation: s.wardOrLocation || "Clinical Facility",
+        departmentName: s.departmentName || undefined,
+      }));
+
+      const emailProps: StaffRotaSummaryEmailProps = {
+        staffName,
+        periodLabel,
+        shifts: summaryShifts,
+        tenantName,
+        tenantLogoUrl: tenantLogoUrl || undefined,
+        dashboardUrl: `${configs.APP_URL || "https://app.vitalcore.io"}/dashboard`,
+      };
+
+      const result = await sendMail({
+        from: configs.FROM,
+        to: staffEmail,
+        subject: `[VitalCore] Published Duty Roster (${periodLabel}) - ${tenantName}`,
+        react: React.createElement(StaffRotaSummaryEmail, emailProps),
+      });
+
+      if (result.error) {
+        console.error(
+          `[rota-email] failed to send rota summary to ${staffEmail}:`,
+          result.error,
+        );
+      }
+    } catch (err) {
+      console.error(`[rota-email] error sending rota summary:`, err);
+    }
+  }
+}

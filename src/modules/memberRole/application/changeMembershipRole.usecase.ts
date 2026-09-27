@@ -28,8 +28,7 @@ export class ChangeMembershipRoleUseCase {
   ): Promise<void> {
     if (fromRoleId === toRoleId) return;
 
-    console.log(fromRoleId, toRoleId);
-
+  
     const [fromRole, toRole] = await Promise.all([
       this.roles.findById(fromRoleId, tenantId),
       this.roles.findById(toRoleId, tenantId),

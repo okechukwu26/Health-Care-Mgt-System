@@ -16,6 +16,15 @@ export class PrismaTenantMembershipRepository implements TenantMemberShipReposit
       },
       distinct: ["tenantId"],
       include: {
+        roles: {
+          select: {
+            role: {
+              select: {
+                name: true,
+              },
+            },
+          },
+        },
         tenant: {
           select: { id: true, name: true, slug: true },
         },
@@ -28,7 +37,7 @@ export class PrismaTenantMembershipRepository implements TenantMemberShipReposit
       tenantId: row.tenant.id,
       tenantName: row.tenant.name,
       tenantSlug: row.tenant.slug,
-      role: row.role,
+      role: row.roles,
       status: row.status,
     }));
   }
