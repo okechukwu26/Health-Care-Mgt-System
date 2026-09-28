@@ -37,6 +37,7 @@ model Tenant {
   shiftTemplates   ShiftTemplate[]
   shifts           Shift[]
   shiftAttendances ShiftAttendance[]
+  shiftAttendanceBreaks ShiftAttendanceBreak[]
   shiftEodReports  ShiftEodReport[]
   wards            Ward[]
   rooms            Room[]
@@ -94,4 +95,3 @@ model MrnSequence {
 
   updatedAt DateTime @updatedAt
 }
-

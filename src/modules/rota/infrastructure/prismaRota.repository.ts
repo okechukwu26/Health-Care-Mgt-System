@@ -392,7 +392,6 @@ export class PrismaRotaRepository implements RotaRepository {
       ];
     }
 
-
     const records = await prisma.shift.findMany({
       where,
       include: {
@@ -874,6 +873,62 @@ export class PrismaRotaRepository implements RotaRepository {
     return true;
   }
 
+  async startAttendanceBreak(
+    tenantId: string,
+    attendanceId: string,
+    userId: string,
+    reason?: string,
+  ): Promise<ShiftAttendanceProps> {
+    const startedAt = new Date();
+    await prisma.$transaction([
+      prisma.shiftAttendanceBreak.create({
+        data: {
+          tenantId,
+          attendanceId,
+          userId,
+          startedAt,
+          reason: reason || null,
+        },
+      }),
+      prisma.shiftAttendance.update({
+        where: { id: attendanceId },
+        data: { breakStartedAt: startedAt },
+      }),
+    ]);
+    return (await this.findAttendanceById(tenantId, attendanceId))!;
+  }
+
+  async endAttendanceBreak(
+    tenantId: string,
+    attendanceId: string,
+    userId: string,
+  ): Promise<ShiftAttendanceProps> {
+    const openBreak = await prisma.shiftAttendanceBreak.findFirst({
+      where: { tenantId, attendanceId, userId, endedAt: null },
+      orderBy: { startedAt: "desc" },
+    });
+    if (!openBreak) throw new Error("No active break found");
+    const endedAt = new Date();
+    const durationMinutes = Math.max(
+      1,
+      Math.round((endedAt.getTime() - openBreak.startedAt.getTime()) / 60_000),
+    );
+    await prisma.$transaction([
+      prisma.shiftAttendanceBreak.update({
+        where: { id: openBreak.id },
+        data: { endedAt, durationMinutes },
+      }),
+      prisma.shiftAttendance.update({
+        where: { id: attendanceId },
+        data: {
+          breakStartedAt: null,
+          totalBreakMinutes: { increment: durationMinutes },
+        },
+      }),
+    ]);
+    return (await this.findAttendanceById(tenantId, attendanceId))!;
+  }
+
   async findEodReports(
     filter: EodReportFilterInput,
   ): Promise<ShiftEodReportProps[]> {
@@ -890,6 +945,31 @@ export class PrismaRotaRepository implements RotaRepository {
       "isReviewed",
     ] as const)
       if (filter[key] !== undefined) where[key] = filter[key];
+    if (filter.search) {
+      const q = filter.search.trim();
+      where.OR = [
+        { summary: { contains: q } },
+        { dutiesCompleted: { contains: q } },
+        { pendingTasks: { contains: q } },
+        { handoverNotes: { contains: q } },
+        {
+          user: {
+            OR: [
+              { firstName: { contains: q } },
+              { lastName: { contains: q } },
+              { email: { contains: q } },
+            ],
+          },
+        },
+        { department: { name: { contains: q } } },
+        { location: { name: { contains: q } } },
+      ];
+    }
+    if (filter.startDate || filter.endDate)
+      where.createdAt = {
+        ...(filter.startDate ? { gte: new Date(filter.startDate) } : {}),
+        ...(filter.endDate ? { lte: new Date(filter.endDate) } : {}),
+      };
     const records = await prisma.shiftEodReport.findMany({
       where,
       include: this.eodInclude,
@@ -973,6 +1053,7 @@ export class PrismaRotaRepository implements RotaRepository {
     shiftTemplate: { select: { name: true } },
     shift: { select: { shiftType: true, startsAt: true, endsAt: true } },
     eodReport: true,
+    breaks: { orderBy: { startedAt: "desc" } },
   } as const;
   private readonly eodInclude = {
     user: { select: { firstName: true, lastName: true, email: true } },

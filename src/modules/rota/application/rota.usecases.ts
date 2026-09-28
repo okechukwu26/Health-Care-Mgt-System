@@ -34,6 +34,10 @@ import {
 } from "../domain/rota.repository";
 import { RotaEmailService } from "./rotaEmail.service";
 
+// Attendance may be opened shortly before a scheduled duty begins, but never
+// before the assigned shift's clock-in window.
+const CLOCK_IN_EARLY_ALLOWANCE_MS = 5 * 60 * 1000;
+
 export class RotaUseCases {
   constructor(
     private readonly repo: RotaRepository,
@@ -898,6 +902,20 @@ export class RotaUseCases {
         );
       }
 
+      const clockInOpensAt = new Date(
+        linkedShift.startsAt.getTime() - CLOCK_IN_EARLY_ALLOWANCE_MS,
+      );
+      if (now < clockInOpensAt) {
+        throw new BadRequestError(
+          `Clock-in opens five minutes before your shift begins at ${linkedShift.startTime}.`,
+        );
+      }
+      if (now > linkedShift.endsAt) {
+        throw new BadRequestError(
+          "This shift has already ended and can no longer be clocked into.",
+        );
+      }
+
       shiftTemplateId = linkedShift.shiftTemplateId || shiftTemplateId;
       locationId = linkedShift.locationId || locationId;
       departmentId = linkedShift.departmentId || departmentId;
@@ -991,6 +1009,9 @@ export class RotaUseCases {
       throw new BadRequestError(
         `This attendance record is already marked as ${attendance.status}.`,
       );
+    }
+    if (attendance.breakStartedAt) {
+      throw new BadRequestError("Resume your shift before clocking out.");
     }
 
     const now = new Date();
@@ -1117,6 +1138,21 @@ export class RotaUseCases {
       throw new NotFoundError("Attendance record not found.");
     }
     return record;
+  }
+
+  async startAttendanceBreak(tenantId: string, userId: string, attendanceId: string, reason?: string): Promise<ShiftAttendanceProps> {
+    const attendance = await this.repo.findAttendanceById(tenantId, attendanceId);
+    if (!attendance || attendance.userId !== userId) throw new NotFoundError("Active attendance session not found.");
+    if (attendance.status !== "CLOCKED_IN") throw new BadRequestError("Only an active shift can be put on break.");
+    if (attendance.breakStartedAt) throw new BadRequestError("You are already on a break. Resume your shift first.");
+    return this.repo.startAttendanceBreak(tenantId, attendanceId, userId, reason);
+  }
+
+  async endAttendanceBreak(tenantId: string, userId: string, attendanceId: string): Promise<ShiftAttendanceProps> {
+    const attendance = await this.repo.findAttendanceById(tenantId, attendanceId);
+    if (!attendance || attendance.userId !== userId) throw new NotFoundError("Active attendance session not found.");
+    if (!attendance.breakStartedAt) throw new BadRequestError("There is no active break to resume from.");
+    return this.repo.endAttendanceBreak(tenantId, attendanceId, userId);
   }
 
   // ==========================================

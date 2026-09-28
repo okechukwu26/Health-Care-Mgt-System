@@ -175,6 +175,8 @@ export interface UpdateAttendanceInput {
   status?: AttendanceStatus | undefined;
   totalMinutes?: number | null | undefined;
   overtimeMinutes?: number | null | undefined;
+  breakStartedAt?: Date | null | undefined;
+  totalBreakMinutes?: number | undefined;
   notes?: string | null | undefined;
 }
 
@@ -295,6 +297,8 @@ export interface RotaRepository {
     data: UpdateAttendanceInput,
   ): Promise<ShiftAttendanceProps>;
   deleteAttendance(tenantId: string, id: string): Promise<boolean>;
+  startAttendanceBreak(tenantId: string, attendanceId: string, userId: string, reason?: string): Promise<ShiftAttendanceProps>;
+  endAttendanceBreak(tenantId: string, attendanceId: string, userId: string): Promise<ShiftAttendanceProps>;
 
   // EOD Handover & Incident Reports
   findEodReports(filter: EodReportFilterInput): Promise<ShiftEodReportProps[]>;

@@ -297,6 +297,7 @@ export type UserWhereInput = {
   assignedShiftsCreated?: Prisma.ShiftListRelationFilter
   swappedFromShifts?: Prisma.ShiftListRelationFilter
   shiftAttendances?: Prisma.ShiftAttendanceListRelationFilter
+  shiftAttendanceBreaks?: Prisma.ShiftAttendanceBreakListRelationFilter
   eodReportsAuthored?: Prisma.ShiftEodReportListRelationFilter
   eodReportsHandedOver?: Prisma.ShiftEodReportListRelationFilter
   eodReportsReviewed?: Prisma.ShiftEodReportListRelationFilter
@@ -349,6 +350,7 @@ export type UserOrderByWithRelationInput = {
   assignedShiftsCreated?: Prisma.ShiftOrderByRelationAggregateInput
   swappedFromShifts?: Prisma.ShiftOrderByRelationAggregateInput
   shiftAttendances?: Prisma.ShiftAttendanceOrderByRelationAggregateInput
+  shiftAttendanceBreaks?: Prisma.ShiftAttendanceBreakOrderByRelationAggregateInput
   eodReportsAuthored?: Prisma.ShiftEodReportOrderByRelationAggregateInput
   eodReportsHandedOver?: Prisma.ShiftEodReportOrderByRelationAggregateInput
   eodReportsReviewed?: Prisma.ShiftEodReportOrderByRelationAggregateInput
@@ -405,6 +407,7 @@ export type UserWhereUniqueInput = Prisma.AtLeast<{
   assignedShiftsCreated?: Prisma.ShiftListRelationFilter
   swappedFromShifts?: Prisma.ShiftListRelationFilter
   shiftAttendances?: Prisma.ShiftAttendanceListRelationFilter
+  shiftAttendanceBreaks?: Prisma.ShiftAttendanceBreakListRelationFilter
   eodReportsAuthored?: Prisma.ShiftEodReportListRelationFilter
   eodReportsHandedOver?: Prisma.ShiftEodReportListRelationFilter
   eodReportsReviewed?: Prisma.ShiftEodReportListRelationFilter
@@ -500,6 +503,7 @@ export type UserCreateInput = {
   assignedShiftsCreated?: Prisma.ShiftCreateNestedManyWithoutAssignedByInput
   swappedFromShifts?: Prisma.ShiftCreateNestedManyWithoutSwappedFromInput
   shiftAttendances?: Prisma.ShiftAttendanceCreateNestedManyWithoutUserInput
+  shiftAttendanceBreaks?: Prisma.ShiftAttendanceBreakCreateNestedManyWithoutUserInput
   eodReportsAuthored?: Prisma.ShiftEodReportCreateNestedManyWithoutUserInput
   eodReportsHandedOver?: Prisma.ShiftEodReportCreateNestedManyWithoutHandoverToInput
   eodReportsReviewed?: Prisma.ShiftEodReportCreateNestedManyWithoutReviewedByInput
@@ -551,6 +555,7 @@ export type UserUncheckedCreateInput = {
   assignedShiftsCreated?: Prisma.ShiftUncheckedCreateNestedManyWithoutAssignedByInput
   swappedFromShifts?: Prisma.ShiftUncheckedCreateNestedManyWithoutSwappedFromInput
   shiftAttendances?: Prisma.ShiftAttendanceUncheckedCreateNestedManyWithoutUserInput
+  shiftAttendanceBreaks?: Prisma.ShiftAttendanceBreakUncheckedCreateNestedManyWithoutUserInput
   eodReportsAuthored?: Prisma.ShiftEodReportUncheckedCreateNestedManyWithoutUserInput
   eodReportsHandedOver?: Prisma.ShiftEodReportUncheckedCreateNestedManyWithoutHandoverToInput
   eodReportsReviewed?: Prisma.ShiftEodReportUncheckedCreateNestedManyWithoutReviewedByInput
@@ -602,6 +607,7 @@ export type UserUpdateInput = {
   assignedShiftsCreated?: Prisma.ShiftUpdateManyWithoutAssignedByNestedInput
   swappedFromShifts?: Prisma.ShiftUpdateManyWithoutSwappedFromNestedInput
   shiftAttendances?: Prisma.ShiftAttendanceUpdateManyWithoutUserNestedInput
+  shiftAttendanceBreaks?: Prisma.ShiftAttendanceBreakUpdateManyWithoutUserNestedInput
   eodReportsAuthored?: Prisma.ShiftEodReportUpdateManyWithoutUserNestedInput
   eodReportsHandedOver?: Prisma.ShiftEodReportUpdateManyWithoutHandoverToNestedInput
   eodReportsReviewed?: Prisma.ShiftEodReportUpdateManyWithoutReviewedByNestedInput
@@ -653,6 +659,7 @@ export type UserUncheckedUpdateInput = {
   assignedShiftsCreated?: Prisma.ShiftUncheckedUpdateManyWithoutAssignedByNestedInput
   swappedFromShifts?: Prisma.ShiftUncheckedUpdateManyWithoutSwappedFromNestedInput
   shiftAttendances?: Prisma.ShiftAttendanceUncheckedUpdateManyWithoutUserNestedInput
+  shiftAttendanceBreaks?: Prisma.ShiftAttendanceBreakUncheckedUpdateManyWithoutUserNestedInput
   eodReportsAuthored?: Prisma.ShiftEodReportUncheckedUpdateManyWithoutUserNestedInput
   eodReportsHandedOver?: Prisma.ShiftEodReportUncheckedUpdateManyWithoutHandoverToNestedInput
   eodReportsReviewed?: Prisma.ShiftEodReportUncheckedUpdateManyWithoutReviewedByNestedInput
@@ -1218,6 +1225,20 @@ export type UserUpdateOneRequiredWithoutShiftAttendancesNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutShiftAttendancesInput, Prisma.UserUpdateWithoutShiftAttendancesInput>, Prisma.UserUncheckedUpdateWithoutShiftAttendancesInput>
 }
 
+export type UserCreateNestedOneWithoutShiftAttendanceBreaksInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutShiftAttendanceBreaksInput, Prisma.UserUncheckedCreateWithoutShiftAttendanceBreaksInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutShiftAttendanceBreaksInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutShiftAttendanceBreaksNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutShiftAttendanceBreaksInput, Prisma.UserUncheckedCreateWithoutShiftAttendanceBreaksInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutShiftAttendanceBreaksInput
+  upsert?: Prisma.UserUpsertWithoutShiftAttendanceBreaksInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutShiftAttendanceBreaksInput, Prisma.UserUpdateWithoutShiftAttendanceBreaksInput>, Prisma.UserUncheckedUpdateWithoutShiftAttendanceBreaksInput>
+}
+
 export type UserCreateNestedOneWithoutEodReportsAuthoredInput = {
   create?: Prisma.XOR<Prisma.UserCreateWithoutEodReportsAuthoredInput, Prisma.UserUncheckedCreateWithoutEodReportsAuthoredInput>
   connectOrCreate?: Prisma.UserCreateOrConnectWithoutEodReportsAuthoredInput
@@ -1386,6 +1407,7 @@ export type UserCreateWithoutMembershipsInput = {
   assignedShiftsCreated?: Prisma.ShiftCreateNestedManyWithoutAssignedByInput
   swappedFromShifts?: Prisma.ShiftCreateNestedManyWithoutSwappedFromInput
   shiftAttendances?: Prisma.ShiftAttendanceCreateNestedManyWithoutUserInput
+  shiftAttendanceBreaks?: Prisma.ShiftAttendanceBreakCreateNestedManyWithoutUserInput
   eodReportsAuthored?: Prisma.ShiftEodReportCreateNestedManyWithoutUserInput
   eodReportsHandedOver?: Prisma.ShiftEodReportCreateNestedManyWithoutHandoverToInput
   eodReportsReviewed?: Prisma.ShiftEodReportCreateNestedManyWithoutReviewedByInput
@@ -1436,6 +1458,7 @@ export type UserUncheckedCreateWithoutMembershipsInput = {
   assignedShiftsCreated?: Prisma.ShiftUncheckedCreateNestedManyWithoutAssignedByInput
   swappedFromShifts?: Prisma.ShiftUncheckedCreateNestedManyWithoutSwappedFromInput
   shiftAttendances?: Prisma.ShiftAttendanceUncheckedCreateNestedManyWithoutUserInput
+  shiftAttendanceBreaks?: Prisma.ShiftAttendanceBreakUncheckedCreateNestedManyWithoutUserInput
   eodReportsAuthored?: Prisma.ShiftEodReportUncheckedCreateNestedManyWithoutUserInput
   eodReportsHandedOver?: Prisma.ShiftEodReportUncheckedCreateNestedManyWithoutHandoverToInput
   eodReportsReviewed?: Prisma.ShiftEodReportUncheckedCreateNestedManyWithoutReviewedByInput
@@ -1491,6 +1514,7 @@ export type UserCreateWithoutDeactivatedMemberInput = {
   assignedShiftsCreated?: Prisma.ShiftCreateNestedManyWithoutAssignedByInput
   swappedFromShifts?: Prisma.ShiftCreateNestedManyWithoutSwappedFromInput
   shiftAttendances?: Prisma.ShiftAttendanceCreateNestedManyWithoutUserInput
+  shiftAttendanceBreaks?: Prisma.ShiftAttendanceBreakCreateNestedManyWithoutUserInput
   eodReportsAuthored?: Prisma.ShiftEodReportCreateNestedManyWithoutUserInput
   eodReportsHandedOver?: Prisma.ShiftEodReportCreateNestedManyWithoutHandoverToInput
   eodReportsReviewed?: Prisma.ShiftEodReportCreateNestedManyWithoutReviewedByInput
@@ -1541,6 +1565,7 @@ export type UserUncheckedCreateWithoutDeactivatedMemberInput = {
   assignedShiftsCreated?: Prisma.ShiftUncheckedCreateNestedManyWithoutAssignedByInput
   swappedFromShifts?: Prisma.ShiftUncheckedCreateNestedManyWithoutSwappedFromInput
   shiftAttendances?: Prisma.ShiftAttendanceUncheckedCreateNestedManyWithoutUserInput
+  shiftAttendanceBreaks?: Prisma.ShiftAttendanceBreakUncheckedCreateNestedManyWithoutUserInput
   eodReportsAuthored?: Prisma.ShiftEodReportUncheckedCreateNestedManyWithoutUserInput
   eodReportsHandedOver?: Prisma.ShiftEodReportUncheckedCreateNestedManyWithoutHandoverToInput
   eodReportsReviewed?: Prisma.ShiftEodReportUncheckedCreateNestedManyWithoutReviewedByInput
@@ -1607,6 +1632,7 @@ export type UserUpdateWithoutMembershipsInput = {
   assignedShiftsCreated?: Prisma.ShiftUpdateManyWithoutAssignedByNestedInput
   swappedFromShifts?: Prisma.ShiftUpdateManyWithoutSwappedFromNestedInput
   shiftAttendances?: Prisma.ShiftAttendanceUpdateManyWithoutUserNestedInput
+  shiftAttendanceBreaks?: Prisma.ShiftAttendanceBreakUpdateManyWithoutUserNestedInput
   eodReportsAuthored?: Prisma.ShiftEodReportUpdateManyWithoutUserNestedInput
   eodReportsHandedOver?: Prisma.ShiftEodReportUpdateManyWithoutHandoverToNestedInput
   eodReportsReviewed?: Prisma.ShiftEodReportUpdateManyWithoutReviewedByNestedInput
@@ -1657,6 +1683,7 @@ export type UserUncheckedUpdateWithoutMembershipsInput = {
   assignedShiftsCreated?: Prisma.ShiftUncheckedUpdateManyWithoutAssignedByNestedInput
   swappedFromShifts?: Prisma.ShiftUncheckedUpdateManyWithoutSwappedFromNestedInput
   shiftAttendances?: Prisma.ShiftAttendanceUncheckedUpdateManyWithoutUserNestedInput
+  shiftAttendanceBreaks?: Prisma.ShiftAttendanceBreakUncheckedUpdateManyWithoutUserNestedInput
   eodReportsAuthored?: Prisma.ShiftEodReportUncheckedUpdateManyWithoutUserNestedInput
   eodReportsHandedOver?: Prisma.ShiftEodReportUncheckedUpdateManyWithoutHandoverToNestedInput
   eodReportsReviewed?: Prisma.ShiftEodReportUncheckedUpdateManyWithoutReviewedByNestedInput
@@ -1718,6 +1745,7 @@ export type UserUpdateWithoutDeactivatedMemberInput = {
   assignedShiftsCreated?: Prisma.ShiftUpdateManyWithoutAssignedByNestedInput
   swappedFromShifts?: Prisma.ShiftUpdateManyWithoutSwappedFromNestedInput
   shiftAttendances?: Prisma.ShiftAttendanceUpdateManyWithoutUserNestedInput
+  shiftAttendanceBreaks?: Prisma.ShiftAttendanceBreakUpdateManyWithoutUserNestedInput
   eodReportsAuthored?: Prisma.ShiftEodReportUpdateManyWithoutUserNestedInput
   eodReportsHandedOver?: Prisma.ShiftEodReportUpdateManyWithoutHandoverToNestedInput
   eodReportsReviewed?: Prisma.ShiftEodReportUpdateManyWithoutReviewedByNestedInput
@@ -1768,6 +1796,7 @@ export type UserUncheckedUpdateWithoutDeactivatedMemberInput = {
   assignedShiftsCreated?: Prisma.ShiftUncheckedUpdateManyWithoutAssignedByNestedInput
   swappedFromShifts?: Prisma.ShiftUncheckedUpdateManyWithoutSwappedFromNestedInput
   shiftAttendances?: Prisma.ShiftAttendanceUncheckedUpdateManyWithoutUserNestedInput
+  shiftAttendanceBreaks?: Prisma.ShiftAttendanceBreakUncheckedUpdateManyWithoutUserNestedInput
   eodReportsAuthored?: Prisma.ShiftEodReportUncheckedUpdateManyWithoutUserNestedInput
   eodReportsHandedOver?: Prisma.ShiftEodReportUncheckedUpdateManyWithoutHandoverToNestedInput
   eodReportsReviewed?: Prisma.ShiftEodReportUncheckedUpdateManyWithoutReviewedByNestedInput
@@ -1818,6 +1847,7 @@ export type UserCreateWithoutInvitesSentInput = {
   assignedShiftsCreated?: Prisma.ShiftCreateNestedManyWithoutAssignedByInput
   swappedFromShifts?: Prisma.ShiftCreateNestedManyWithoutSwappedFromInput
   shiftAttendances?: Prisma.ShiftAttendanceCreateNestedManyWithoutUserInput
+  shiftAttendanceBreaks?: Prisma.ShiftAttendanceBreakCreateNestedManyWithoutUserInput
   eodReportsAuthored?: Prisma.ShiftEodReportCreateNestedManyWithoutUserInput
   eodReportsHandedOver?: Prisma.ShiftEodReportCreateNestedManyWithoutHandoverToInput
   eodReportsReviewed?: Prisma.ShiftEodReportCreateNestedManyWithoutReviewedByInput
@@ -1868,6 +1898,7 @@ export type UserUncheckedCreateWithoutInvitesSentInput = {
   assignedShiftsCreated?: Prisma.ShiftUncheckedCreateNestedManyWithoutAssignedByInput
   swappedFromShifts?: Prisma.ShiftUncheckedCreateNestedManyWithoutSwappedFromInput
   shiftAttendances?: Prisma.ShiftAttendanceUncheckedCreateNestedManyWithoutUserInput
+  shiftAttendanceBreaks?: Prisma.ShiftAttendanceBreakUncheckedCreateNestedManyWithoutUserInput
   eodReportsAuthored?: Prisma.ShiftEodReportUncheckedCreateNestedManyWithoutUserInput
   eodReportsHandedOver?: Prisma.ShiftEodReportUncheckedCreateNestedManyWithoutHandoverToInput
   eodReportsReviewed?: Prisma.ShiftEodReportUncheckedCreateNestedManyWithoutReviewedByInput
@@ -1923,6 +1954,7 @@ export type UserCreateWithoutInvitesAcceptedInput = {
   assignedShiftsCreated?: Prisma.ShiftCreateNestedManyWithoutAssignedByInput
   swappedFromShifts?: Prisma.ShiftCreateNestedManyWithoutSwappedFromInput
   shiftAttendances?: Prisma.ShiftAttendanceCreateNestedManyWithoutUserInput
+  shiftAttendanceBreaks?: Prisma.ShiftAttendanceBreakCreateNestedManyWithoutUserInput
   eodReportsAuthored?: Prisma.ShiftEodReportCreateNestedManyWithoutUserInput
   eodReportsHandedOver?: Prisma.ShiftEodReportCreateNestedManyWithoutHandoverToInput
   eodReportsReviewed?: Prisma.ShiftEodReportCreateNestedManyWithoutReviewedByInput
@@ -1973,6 +2005,7 @@ export type UserUncheckedCreateWithoutInvitesAcceptedInput = {
   assignedShiftsCreated?: Prisma.ShiftUncheckedCreateNestedManyWithoutAssignedByInput
   swappedFromShifts?: Prisma.ShiftUncheckedCreateNestedManyWithoutSwappedFromInput
   shiftAttendances?: Prisma.ShiftAttendanceUncheckedCreateNestedManyWithoutUserInput
+  shiftAttendanceBreaks?: Prisma.ShiftAttendanceBreakUncheckedCreateNestedManyWithoutUserInput
   eodReportsAuthored?: Prisma.ShiftEodReportUncheckedCreateNestedManyWithoutUserInput
   eodReportsHandedOver?: Prisma.ShiftEodReportUncheckedCreateNestedManyWithoutHandoverToInput
   eodReportsReviewed?: Prisma.ShiftEodReportUncheckedCreateNestedManyWithoutReviewedByInput
@@ -2028,6 +2061,7 @@ export type UserCreateWithoutInviteRevokedInput = {
   assignedShiftsCreated?: Prisma.ShiftCreateNestedManyWithoutAssignedByInput
   swappedFromShifts?: Prisma.ShiftCreateNestedManyWithoutSwappedFromInput
   shiftAttendances?: Prisma.ShiftAttendanceCreateNestedManyWithoutUserInput
+  shiftAttendanceBreaks?: Prisma.ShiftAttendanceBreakCreateNestedManyWithoutUserInput
   eodReportsAuthored?: Prisma.ShiftEodReportCreateNestedManyWithoutUserInput
   eodReportsHandedOver?: Prisma.ShiftEodReportCreateNestedManyWithoutHandoverToInput
   eodReportsReviewed?: Prisma.ShiftEodReportCreateNestedManyWithoutReviewedByInput
@@ -2078,6 +2112,7 @@ export type UserUncheckedCreateWithoutInviteRevokedInput = {
   assignedShiftsCreated?: Prisma.ShiftUncheckedCreateNestedManyWithoutAssignedByInput
   swappedFromShifts?: Prisma.ShiftUncheckedCreateNestedManyWithoutSwappedFromInput
   shiftAttendances?: Prisma.ShiftAttendanceUncheckedCreateNestedManyWithoutUserInput
+  shiftAttendanceBreaks?: Prisma.ShiftAttendanceBreakUncheckedCreateNestedManyWithoutUserInput
   eodReportsAuthored?: Prisma.ShiftEodReportUncheckedCreateNestedManyWithoutUserInput
   eodReportsHandedOver?: Prisma.ShiftEodReportUncheckedCreateNestedManyWithoutHandoverToInput
   eodReportsReviewed?: Prisma.ShiftEodReportUncheckedCreateNestedManyWithoutReviewedByInput
@@ -2144,6 +2179,7 @@ export type UserUpdateWithoutInvitesSentInput = {
   assignedShiftsCreated?: Prisma.ShiftUpdateManyWithoutAssignedByNestedInput
   swappedFromShifts?: Prisma.ShiftUpdateManyWithoutSwappedFromNestedInput
   shiftAttendances?: Prisma.ShiftAttendanceUpdateManyWithoutUserNestedInput
+  shiftAttendanceBreaks?: Prisma.ShiftAttendanceBreakUpdateManyWithoutUserNestedInput
   eodReportsAuthored?: Prisma.ShiftEodReportUpdateManyWithoutUserNestedInput
   eodReportsHandedOver?: Prisma.ShiftEodReportUpdateManyWithoutHandoverToNestedInput
   eodReportsReviewed?: Prisma.ShiftEodReportUpdateManyWithoutReviewedByNestedInput
@@ -2194,6 +2230,7 @@ export type UserUncheckedUpdateWithoutInvitesSentInput = {
   assignedShiftsCreated?: Prisma.ShiftUncheckedUpdateManyWithoutAssignedByNestedInput
   swappedFromShifts?: Prisma.ShiftUncheckedUpdateManyWithoutSwappedFromNestedInput
   shiftAttendances?: Prisma.ShiftAttendanceUncheckedUpdateManyWithoutUserNestedInput
+  shiftAttendanceBreaks?: Prisma.ShiftAttendanceBreakUncheckedUpdateManyWithoutUserNestedInput
   eodReportsAuthored?: Prisma.ShiftEodReportUncheckedUpdateManyWithoutUserNestedInput
   eodReportsHandedOver?: Prisma.ShiftEodReportUncheckedUpdateManyWithoutHandoverToNestedInput
   eodReportsReviewed?: Prisma.ShiftEodReportUncheckedUpdateManyWithoutReviewedByNestedInput
@@ -2255,6 +2292,7 @@ export type UserUpdateWithoutInvitesAcceptedInput = {
   assignedShiftsCreated?: Prisma.ShiftUpdateManyWithoutAssignedByNestedInput
   swappedFromShifts?: Prisma.ShiftUpdateManyWithoutSwappedFromNestedInput
   shiftAttendances?: Prisma.ShiftAttendanceUpdateManyWithoutUserNestedInput
+  shiftAttendanceBreaks?: Prisma.ShiftAttendanceBreakUpdateManyWithoutUserNestedInput
   eodReportsAuthored?: Prisma.ShiftEodReportUpdateManyWithoutUserNestedInput
   eodReportsHandedOver?: Prisma.ShiftEodReportUpdateManyWithoutHandoverToNestedInput
   eodReportsReviewed?: Prisma.ShiftEodReportUpdateManyWithoutReviewedByNestedInput
@@ -2305,6 +2343,7 @@ export type UserUncheckedUpdateWithoutInvitesAcceptedInput = {
   assignedShiftsCreated?: Prisma.ShiftUncheckedUpdateManyWithoutAssignedByNestedInput
   swappedFromShifts?: Prisma.ShiftUncheckedUpdateManyWithoutSwappedFromNestedInput
   shiftAttendances?: Prisma.ShiftAttendanceUncheckedUpdateManyWithoutUserNestedInput
+  shiftAttendanceBreaks?: Prisma.ShiftAttendanceBreakUncheckedUpdateManyWithoutUserNestedInput
   eodReportsAuthored?: Prisma.ShiftEodReportUncheckedUpdateManyWithoutUserNestedInput
   eodReportsHandedOver?: Prisma.ShiftEodReportUncheckedUpdateManyWithoutHandoverToNestedInput
   eodReportsReviewed?: Prisma.ShiftEodReportUncheckedUpdateManyWithoutReviewedByNestedInput
@@ -2366,6 +2405,7 @@ export type UserUpdateWithoutInviteRevokedInput = {
   assignedShiftsCreated?: Prisma.ShiftUpdateManyWithoutAssignedByNestedInput
   swappedFromShifts?: Prisma.ShiftUpdateManyWithoutSwappedFromNestedInput
   shiftAttendances?: Prisma.ShiftAttendanceUpdateManyWithoutUserNestedInput
+  shiftAttendanceBreaks?: Prisma.ShiftAttendanceBreakUpdateManyWithoutUserNestedInput
   eodReportsAuthored?: Prisma.ShiftEodReportUpdateManyWithoutUserNestedInput
   eodReportsHandedOver?: Prisma.ShiftEodReportUpdateManyWithoutHandoverToNestedInput
   eodReportsReviewed?: Prisma.ShiftEodReportUpdateManyWithoutReviewedByNestedInput
@@ -2416,6 +2456,7 @@ export type UserUncheckedUpdateWithoutInviteRevokedInput = {
   assignedShiftsCreated?: Prisma.ShiftUncheckedUpdateManyWithoutAssignedByNestedInput
   swappedFromShifts?: Prisma.ShiftUncheckedUpdateManyWithoutSwappedFromNestedInput
   shiftAttendances?: Prisma.ShiftAttendanceUncheckedUpdateManyWithoutUserNestedInput
+  shiftAttendanceBreaks?: Prisma.ShiftAttendanceBreakUncheckedUpdateManyWithoutUserNestedInput
   eodReportsAuthored?: Prisma.ShiftEodReportUncheckedUpdateManyWithoutUserNestedInput
   eodReportsHandedOver?: Prisma.ShiftEodReportUncheckedUpdateManyWithoutHandoverToNestedInput
   eodReportsReviewed?: Prisma.ShiftEodReportUncheckedUpdateManyWithoutReviewedByNestedInput
@@ -2466,6 +2507,7 @@ export type UserCreateWithoutOtpInput = {
   assignedShiftsCreated?: Prisma.ShiftCreateNestedManyWithoutAssignedByInput
   swappedFromShifts?: Prisma.ShiftCreateNestedManyWithoutSwappedFromInput
   shiftAttendances?: Prisma.ShiftAttendanceCreateNestedManyWithoutUserInput
+  shiftAttendanceBreaks?: Prisma.ShiftAttendanceBreakCreateNestedManyWithoutUserInput
   eodReportsAuthored?: Prisma.ShiftEodReportCreateNestedManyWithoutUserInput
   eodReportsHandedOver?: Prisma.ShiftEodReportCreateNestedManyWithoutHandoverToInput
   eodReportsReviewed?: Prisma.ShiftEodReportCreateNestedManyWithoutReviewedByInput
@@ -2516,6 +2558,7 @@ export type UserUncheckedCreateWithoutOtpInput = {
   assignedShiftsCreated?: Prisma.ShiftUncheckedCreateNestedManyWithoutAssignedByInput
   swappedFromShifts?: Prisma.ShiftUncheckedCreateNestedManyWithoutSwappedFromInput
   shiftAttendances?: Prisma.ShiftAttendanceUncheckedCreateNestedManyWithoutUserInput
+  shiftAttendanceBreaks?: Prisma.ShiftAttendanceBreakUncheckedCreateNestedManyWithoutUserInput
   eodReportsAuthored?: Prisma.ShiftEodReportUncheckedCreateNestedManyWithoutUserInput
   eodReportsHandedOver?: Prisma.ShiftEodReportUncheckedCreateNestedManyWithoutHandoverToInput
   eodReportsReviewed?: Prisma.ShiftEodReportUncheckedCreateNestedManyWithoutReviewedByInput
@@ -2582,6 +2625,7 @@ export type UserUpdateWithoutOtpInput = {
   assignedShiftsCreated?: Prisma.ShiftUpdateManyWithoutAssignedByNestedInput
   swappedFromShifts?: Prisma.ShiftUpdateManyWithoutSwappedFromNestedInput
   shiftAttendances?: Prisma.ShiftAttendanceUpdateManyWithoutUserNestedInput
+  shiftAttendanceBreaks?: Prisma.ShiftAttendanceBreakUpdateManyWithoutUserNestedInput
   eodReportsAuthored?: Prisma.ShiftEodReportUpdateManyWithoutUserNestedInput
   eodReportsHandedOver?: Prisma.ShiftEodReportUpdateManyWithoutHandoverToNestedInput
   eodReportsReviewed?: Prisma.ShiftEodReportUpdateManyWithoutReviewedByNestedInput
@@ -2632,6 +2676,7 @@ export type UserUncheckedUpdateWithoutOtpInput = {
   assignedShiftsCreated?: Prisma.ShiftUncheckedUpdateManyWithoutAssignedByNestedInput
   swappedFromShifts?: Prisma.ShiftUncheckedUpdateManyWithoutSwappedFromNestedInput
   shiftAttendances?: Prisma.ShiftAttendanceUncheckedUpdateManyWithoutUserNestedInput
+  shiftAttendanceBreaks?: Prisma.ShiftAttendanceBreakUncheckedUpdateManyWithoutUserNestedInput
   eodReportsAuthored?: Prisma.ShiftEodReportUncheckedUpdateManyWithoutUserNestedInput
   eodReportsHandedOver?: Prisma.ShiftEodReportUncheckedUpdateManyWithoutHandoverToNestedInput
   eodReportsReviewed?: Prisma.ShiftEodReportUncheckedUpdateManyWithoutReviewedByNestedInput
@@ -2682,6 +2727,7 @@ export type UserCreateWithoutSessionsInput = {
   assignedShiftsCreated?: Prisma.ShiftCreateNestedManyWithoutAssignedByInput
   swappedFromShifts?: Prisma.ShiftCreateNestedManyWithoutSwappedFromInput
   shiftAttendances?: Prisma.ShiftAttendanceCreateNestedManyWithoutUserInput
+  shiftAttendanceBreaks?: Prisma.ShiftAttendanceBreakCreateNestedManyWithoutUserInput
   eodReportsAuthored?: Prisma.ShiftEodReportCreateNestedManyWithoutUserInput
   eodReportsHandedOver?: Prisma.ShiftEodReportCreateNestedManyWithoutHandoverToInput
   eodReportsReviewed?: Prisma.ShiftEodReportCreateNestedManyWithoutReviewedByInput
@@ -2732,6 +2778,7 @@ export type UserUncheckedCreateWithoutSessionsInput = {
   assignedShiftsCreated?: Prisma.ShiftUncheckedCreateNestedManyWithoutAssignedByInput
   swappedFromShifts?: Prisma.ShiftUncheckedCreateNestedManyWithoutSwappedFromInput
   shiftAttendances?: Prisma.ShiftAttendanceUncheckedCreateNestedManyWithoutUserInput
+  shiftAttendanceBreaks?: Prisma.ShiftAttendanceBreakUncheckedCreateNestedManyWithoutUserInput
   eodReportsAuthored?: Prisma.ShiftEodReportUncheckedCreateNestedManyWithoutUserInput
   eodReportsHandedOver?: Prisma.ShiftEodReportUncheckedCreateNestedManyWithoutHandoverToInput
   eodReportsReviewed?: Prisma.ShiftEodReportUncheckedCreateNestedManyWithoutReviewedByInput
@@ -2798,6 +2845,7 @@ export type UserUpdateWithoutSessionsInput = {
   assignedShiftsCreated?: Prisma.ShiftUpdateManyWithoutAssignedByNestedInput
   swappedFromShifts?: Prisma.ShiftUpdateManyWithoutSwappedFromNestedInput
   shiftAttendances?: Prisma.ShiftAttendanceUpdateManyWithoutUserNestedInput
+  shiftAttendanceBreaks?: Prisma.ShiftAttendanceBreakUpdateManyWithoutUserNestedInput
   eodReportsAuthored?: Prisma.ShiftEodReportUpdateManyWithoutUserNestedInput
   eodReportsHandedOver?: Prisma.ShiftEodReportUpdateManyWithoutHandoverToNestedInput
   eodReportsReviewed?: Prisma.ShiftEodReportUpdateManyWithoutReviewedByNestedInput
@@ -2848,6 +2896,7 @@ export type UserUncheckedUpdateWithoutSessionsInput = {
   assignedShiftsCreated?: Prisma.ShiftUncheckedUpdateManyWithoutAssignedByNestedInput
   swappedFromShifts?: Prisma.ShiftUncheckedUpdateManyWithoutSwappedFromNestedInput
   shiftAttendances?: Prisma.ShiftAttendanceUncheckedUpdateManyWithoutUserNestedInput
+  shiftAttendanceBreaks?: Prisma.ShiftAttendanceBreakUncheckedUpdateManyWithoutUserNestedInput
   eodReportsAuthored?: Prisma.ShiftEodReportUncheckedUpdateManyWithoutUserNestedInput
   eodReportsHandedOver?: Prisma.ShiftEodReportUncheckedUpdateManyWithoutHandoverToNestedInput
   eodReportsReviewed?: Prisma.ShiftEodReportUncheckedUpdateManyWithoutReviewedByNestedInput
@@ -2898,6 +2947,7 @@ export type UserCreateWithoutAdmissionsAdmittedInput = {
   assignedShiftsCreated?: Prisma.ShiftCreateNestedManyWithoutAssignedByInput
   swappedFromShifts?: Prisma.ShiftCreateNestedManyWithoutSwappedFromInput
   shiftAttendances?: Prisma.ShiftAttendanceCreateNestedManyWithoutUserInput
+  shiftAttendanceBreaks?: Prisma.ShiftAttendanceBreakCreateNestedManyWithoutUserInput
   eodReportsAuthored?: Prisma.ShiftEodReportCreateNestedManyWithoutUserInput
   eodReportsHandedOver?: Prisma.ShiftEodReportCreateNestedManyWithoutHandoverToInput
   eodReportsReviewed?: Prisma.ShiftEodReportCreateNestedManyWithoutReviewedByInput
@@ -2948,6 +2998,7 @@ export type UserUncheckedCreateWithoutAdmissionsAdmittedInput = {
   assignedShiftsCreated?: Prisma.ShiftUncheckedCreateNestedManyWithoutAssignedByInput
   swappedFromShifts?: Prisma.ShiftUncheckedCreateNestedManyWithoutSwappedFromInput
   shiftAttendances?: Prisma.ShiftAttendanceUncheckedCreateNestedManyWithoutUserInput
+  shiftAttendanceBreaks?: Prisma.ShiftAttendanceBreakUncheckedCreateNestedManyWithoutUserInput
   eodReportsAuthored?: Prisma.ShiftEodReportUncheckedCreateNestedManyWithoutUserInput
   eodReportsHandedOver?: Prisma.ShiftEodReportUncheckedCreateNestedManyWithoutHandoverToInput
   eodReportsReviewed?: Prisma.ShiftEodReportUncheckedCreateNestedManyWithoutReviewedByInput
@@ -3003,6 +3054,7 @@ export type UserCreateWithoutAdmissionsDischargedInput = {
   assignedShiftsCreated?: Prisma.ShiftCreateNestedManyWithoutAssignedByInput
   swappedFromShifts?: Prisma.ShiftCreateNestedManyWithoutSwappedFromInput
   shiftAttendances?: Prisma.ShiftAttendanceCreateNestedManyWithoutUserInput
+  shiftAttendanceBreaks?: Prisma.ShiftAttendanceBreakCreateNestedManyWithoutUserInput
   eodReportsAuthored?: Prisma.ShiftEodReportCreateNestedManyWithoutUserInput
   eodReportsHandedOver?: Prisma.ShiftEodReportCreateNestedManyWithoutHandoverToInput
   eodReportsReviewed?: Prisma.ShiftEodReportCreateNestedManyWithoutReviewedByInput
@@ -3053,6 +3105,7 @@ export type UserUncheckedCreateWithoutAdmissionsDischargedInput = {
   assignedShiftsCreated?: Prisma.ShiftUncheckedCreateNestedManyWithoutAssignedByInput
   swappedFromShifts?: Prisma.ShiftUncheckedCreateNestedManyWithoutSwappedFromInput
   shiftAttendances?: Prisma.ShiftAttendanceUncheckedCreateNestedManyWithoutUserInput
+  shiftAttendanceBreaks?: Prisma.ShiftAttendanceBreakUncheckedCreateNestedManyWithoutUserInput
   eodReportsAuthored?: Prisma.ShiftEodReportUncheckedCreateNestedManyWithoutUserInput
   eodReportsHandedOver?: Prisma.ShiftEodReportUncheckedCreateNestedManyWithoutHandoverToInput
   eodReportsReviewed?: Prisma.ShiftEodReportUncheckedCreateNestedManyWithoutReviewedByInput
@@ -3119,6 +3172,7 @@ export type UserUpdateWithoutAdmissionsAdmittedInput = {
   assignedShiftsCreated?: Prisma.ShiftUpdateManyWithoutAssignedByNestedInput
   swappedFromShifts?: Prisma.ShiftUpdateManyWithoutSwappedFromNestedInput
   shiftAttendances?: Prisma.ShiftAttendanceUpdateManyWithoutUserNestedInput
+  shiftAttendanceBreaks?: Prisma.ShiftAttendanceBreakUpdateManyWithoutUserNestedInput
   eodReportsAuthored?: Prisma.ShiftEodReportUpdateManyWithoutUserNestedInput
   eodReportsHandedOver?: Prisma.ShiftEodReportUpdateManyWithoutHandoverToNestedInput
   eodReportsReviewed?: Prisma.ShiftEodReportUpdateManyWithoutReviewedByNestedInput
@@ -3169,6 +3223,7 @@ export type UserUncheckedUpdateWithoutAdmissionsAdmittedInput = {
   assignedShiftsCreated?: Prisma.ShiftUncheckedUpdateManyWithoutAssignedByNestedInput
   swappedFromShifts?: Prisma.ShiftUncheckedUpdateManyWithoutSwappedFromNestedInput
   shiftAttendances?: Prisma.ShiftAttendanceUncheckedUpdateManyWithoutUserNestedInput
+  shiftAttendanceBreaks?: Prisma.ShiftAttendanceBreakUncheckedUpdateManyWithoutUserNestedInput
   eodReportsAuthored?: Prisma.ShiftEodReportUncheckedUpdateManyWithoutUserNestedInput
   eodReportsHandedOver?: Prisma.ShiftEodReportUncheckedUpdateManyWithoutHandoverToNestedInput
   eodReportsReviewed?: Prisma.ShiftEodReportUncheckedUpdateManyWithoutReviewedByNestedInput
@@ -3230,6 +3285,7 @@ export type UserUpdateWithoutAdmissionsDischargedInput = {
   assignedShiftsCreated?: Prisma.ShiftUpdateManyWithoutAssignedByNestedInput
   swappedFromShifts?: Prisma.ShiftUpdateManyWithoutSwappedFromNestedInput
   shiftAttendances?: Prisma.ShiftAttendanceUpdateManyWithoutUserNestedInput
+  shiftAttendanceBreaks?: Prisma.ShiftAttendanceBreakUpdateManyWithoutUserNestedInput
   eodReportsAuthored?: Prisma.ShiftEodReportUpdateManyWithoutUserNestedInput
   eodReportsHandedOver?: Prisma.ShiftEodReportUpdateManyWithoutHandoverToNestedInput
   eodReportsReviewed?: Prisma.ShiftEodReportUpdateManyWithoutReviewedByNestedInput
@@ -3280,6 +3336,7 @@ export type UserUncheckedUpdateWithoutAdmissionsDischargedInput = {
   assignedShiftsCreated?: Prisma.ShiftUncheckedUpdateManyWithoutAssignedByNestedInput
   swappedFromShifts?: Prisma.ShiftUncheckedUpdateManyWithoutSwappedFromNestedInput
   shiftAttendances?: Prisma.ShiftAttendanceUncheckedUpdateManyWithoutUserNestedInput
+  shiftAttendanceBreaks?: Prisma.ShiftAttendanceBreakUncheckedUpdateManyWithoutUserNestedInput
   eodReportsAuthored?: Prisma.ShiftEodReportUncheckedUpdateManyWithoutUserNestedInput
   eodReportsHandedOver?: Prisma.ShiftEodReportUncheckedUpdateManyWithoutHandoverToNestedInput
   eodReportsReviewed?: Prisma.ShiftEodReportUncheckedUpdateManyWithoutReviewedByNestedInput
@@ -3330,6 +3387,7 @@ export type UserCreateWithoutAppointmentsAsClinicianInput = {
   assignedShiftsCreated?: Prisma.ShiftCreateNestedManyWithoutAssignedByInput
   swappedFromShifts?: Prisma.ShiftCreateNestedManyWithoutSwappedFromInput
   shiftAttendances?: Prisma.ShiftAttendanceCreateNestedManyWithoutUserInput
+  shiftAttendanceBreaks?: Prisma.ShiftAttendanceBreakCreateNestedManyWithoutUserInput
   eodReportsAuthored?: Prisma.ShiftEodReportCreateNestedManyWithoutUserInput
   eodReportsHandedOver?: Prisma.ShiftEodReportCreateNestedManyWithoutHandoverToInput
   eodReportsReviewed?: Prisma.ShiftEodReportCreateNestedManyWithoutReviewedByInput
@@ -3380,6 +3438,7 @@ export type UserUncheckedCreateWithoutAppointmentsAsClinicianInput = {
   assignedShiftsCreated?: Prisma.ShiftUncheckedCreateNestedManyWithoutAssignedByInput
   swappedFromShifts?: Prisma.ShiftUncheckedCreateNestedManyWithoutSwappedFromInput
   shiftAttendances?: Prisma.ShiftAttendanceUncheckedCreateNestedManyWithoutUserInput
+  shiftAttendanceBreaks?: Prisma.ShiftAttendanceBreakUncheckedCreateNestedManyWithoutUserInput
   eodReportsAuthored?: Prisma.ShiftEodReportUncheckedCreateNestedManyWithoutUserInput
   eodReportsHandedOver?: Prisma.ShiftEodReportUncheckedCreateNestedManyWithoutHandoverToInput
   eodReportsReviewed?: Prisma.ShiftEodReportUncheckedCreateNestedManyWithoutReviewedByInput
@@ -3446,6 +3505,7 @@ export type UserUpdateWithoutAppointmentsAsClinicianInput = {
   assignedShiftsCreated?: Prisma.ShiftUpdateManyWithoutAssignedByNestedInput
   swappedFromShifts?: Prisma.ShiftUpdateManyWithoutSwappedFromNestedInput
   shiftAttendances?: Prisma.ShiftAttendanceUpdateManyWithoutUserNestedInput
+  shiftAttendanceBreaks?: Prisma.ShiftAttendanceBreakUpdateManyWithoutUserNestedInput
   eodReportsAuthored?: Prisma.ShiftEodReportUpdateManyWithoutUserNestedInput
   eodReportsHandedOver?: Prisma.ShiftEodReportUpdateManyWithoutHandoverToNestedInput
   eodReportsReviewed?: Prisma.ShiftEodReportUpdateManyWithoutReviewedByNestedInput
@@ -3496,6 +3556,7 @@ export type UserUncheckedUpdateWithoutAppointmentsAsClinicianInput = {
   assignedShiftsCreated?: Prisma.ShiftUncheckedUpdateManyWithoutAssignedByNestedInput
   swappedFromShifts?: Prisma.ShiftUncheckedUpdateManyWithoutSwappedFromNestedInput
   shiftAttendances?: Prisma.ShiftAttendanceUncheckedUpdateManyWithoutUserNestedInput
+  shiftAttendanceBreaks?: Prisma.ShiftAttendanceBreakUncheckedUpdateManyWithoutUserNestedInput
   eodReportsAuthored?: Prisma.ShiftEodReportUncheckedUpdateManyWithoutUserNestedInput
   eodReportsHandedOver?: Prisma.ShiftEodReportUncheckedUpdateManyWithoutHandoverToNestedInput
   eodReportsReviewed?: Prisma.ShiftEodReportUncheckedUpdateManyWithoutReviewedByNestedInput
@@ -3546,6 +3607,7 @@ export type UserCreateWithoutEncountersAsClinicianInput = {
   assignedShiftsCreated?: Prisma.ShiftCreateNestedManyWithoutAssignedByInput
   swappedFromShifts?: Prisma.ShiftCreateNestedManyWithoutSwappedFromInput
   shiftAttendances?: Prisma.ShiftAttendanceCreateNestedManyWithoutUserInput
+  shiftAttendanceBreaks?: Prisma.ShiftAttendanceBreakCreateNestedManyWithoutUserInput
   eodReportsAuthored?: Prisma.ShiftEodReportCreateNestedManyWithoutUserInput
   eodReportsHandedOver?: Prisma.ShiftEodReportCreateNestedManyWithoutHandoverToInput
   eodReportsReviewed?: Prisma.ShiftEodReportCreateNestedManyWithoutReviewedByInput
@@ -3596,6 +3658,7 @@ export type UserUncheckedCreateWithoutEncountersAsClinicianInput = {
   assignedShiftsCreated?: Prisma.ShiftUncheckedCreateNestedManyWithoutAssignedByInput
   swappedFromShifts?: Prisma.ShiftUncheckedCreateNestedManyWithoutSwappedFromInput
   shiftAttendances?: Prisma.ShiftAttendanceUncheckedCreateNestedManyWithoutUserInput
+  shiftAttendanceBreaks?: Prisma.ShiftAttendanceBreakUncheckedCreateNestedManyWithoutUserInput
   eodReportsAuthored?: Prisma.ShiftEodReportUncheckedCreateNestedManyWithoutUserInput
   eodReportsHandedOver?: Prisma.ShiftEodReportUncheckedCreateNestedManyWithoutHandoverToInput
   eodReportsReviewed?: Prisma.ShiftEodReportUncheckedCreateNestedManyWithoutReviewedByInput
@@ -3662,6 +3725,7 @@ export type UserUpdateWithoutEncountersAsClinicianInput = {
   assignedShiftsCreated?: Prisma.ShiftUpdateManyWithoutAssignedByNestedInput
   swappedFromShifts?: Prisma.ShiftUpdateManyWithoutSwappedFromNestedInput
   shiftAttendances?: Prisma.ShiftAttendanceUpdateManyWithoutUserNestedInput
+  shiftAttendanceBreaks?: Prisma.ShiftAttendanceBreakUpdateManyWithoutUserNestedInput
   eodReportsAuthored?: Prisma.ShiftEodReportUpdateManyWithoutUserNestedInput
   eodReportsHandedOver?: Prisma.ShiftEodReportUpdateManyWithoutHandoverToNestedInput
   eodReportsReviewed?: Prisma.ShiftEodReportUpdateManyWithoutReviewedByNestedInput
@@ -3712,6 +3776,7 @@ export type UserUncheckedUpdateWithoutEncountersAsClinicianInput = {
   assignedShiftsCreated?: Prisma.ShiftUncheckedUpdateManyWithoutAssignedByNestedInput
   swappedFromShifts?: Prisma.ShiftUncheckedUpdateManyWithoutSwappedFromNestedInput
   shiftAttendances?: Prisma.ShiftAttendanceUncheckedUpdateManyWithoutUserNestedInput
+  shiftAttendanceBreaks?: Prisma.ShiftAttendanceBreakUncheckedUpdateManyWithoutUserNestedInput
   eodReportsAuthored?: Prisma.ShiftEodReportUncheckedUpdateManyWithoutUserNestedInput
   eodReportsHandedOver?: Prisma.ShiftEodReportUncheckedUpdateManyWithoutHandoverToNestedInput
   eodReportsReviewed?: Prisma.ShiftEodReportUncheckedUpdateManyWithoutReviewedByNestedInput
@@ -3762,6 +3827,7 @@ export type UserCreateWithoutPrescriptionsWrittenInput = {
   assignedShiftsCreated?: Prisma.ShiftCreateNestedManyWithoutAssignedByInput
   swappedFromShifts?: Prisma.ShiftCreateNestedManyWithoutSwappedFromInput
   shiftAttendances?: Prisma.ShiftAttendanceCreateNestedManyWithoutUserInput
+  shiftAttendanceBreaks?: Prisma.ShiftAttendanceBreakCreateNestedManyWithoutUserInput
   eodReportsAuthored?: Prisma.ShiftEodReportCreateNestedManyWithoutUserInput
   eodReportsHandedOver?: Prisma.ShiftEodReportCreateNestedManyWithoutHandoverToInput
   eodReportsReviewed?: Prisma.ShiftEodReportCreateNestedManyWithoutReviewedByInput
@@ -3812,6 +3878,7 @@ export type UserUncheckedCreateWithoutPrescriptionsWrittenInput = {
   assignedShiftsCreated?: Prisma.ShiftUncheckedCreateNestedManyWithoutAssignedByInput
   swappedFromShifts?: Prisma.ShiftUncheckedCreateNestedManyWithoutSwappedFromInput
   shiftAttendances?: Prisma.ShiftAttendanceUncheckedCreateNestedManyWithoutUserInput
+  shiftAttendanceBreaks?: Prisma.ShiftAttendanceBreakUncheckedCreateNestedManyWithoutUserInput
   eodReportsAuthored?: Prisma.ShiftEodReportUncheckedCreateNestedManyWithoutUserInput
   eodReportsHandedOver?: Prisma.ShiftEodReportUncheckedCreateNestedManyWithoutHandoverToInput
   eodReportsReviewed?: Prisma.ShiftEodReportUncheckedCreateNestedManyWithoutReviewedByInput
@@ -3878,6 +3945,7 @@ export type UserUpdateWithoutPrescriptionsWrittenInput = {
   assignedShiftsCreated?: Prisma.ShiftUpdateManyWithoutAssignedByNestedInput
   swappedFromShifts?: Prisma.ShiftUpdateManyWithoutSwappedFromNestedInput
   shiftAttendances?: Prisma.ShiftAttendanceUpdateManyWithoutUserNestedInput
+  shiftAttendanceBreaks?: Prisma.ShiftAttendanceBreakUpdateManyWithoutUserNestedInput
   eodReportsAuthored?: Prisma.ShiftEodReportUpdateManyWithoutUserNestedInput
   eodReportsHandedOver?: Prisma.ShiftEodReportUpdateManyWithoutHandoverToNestedInput
   eodReportsReviewed?: Prisma.ShiftEodReportUpdateManyWithoutReviewedByNestedInput
@@ -3928,6 +3996,7 @@ export type UserUncheckedUpdateWithoutPrescriptionsWrittenInput = {
   assignedShiftsCreated?: Prisma.ShiftUncheckedUpdateManyWithoutAssignedByNestedInput
   swappedFromShifts?: Prisma.ShiftUncheckedUpdateManyWithoutSwappedFromNestedInput
   shiftAttendances?: Prisma.ShiftAttendanceUncheckedUpdateManyWithoutUserNestedInput
+  shiftAttendanceBreaks?: Prisma.ShiftAttendanceBreakUncheckedUpdateManyWithoutUserNestedInput
   eodReportsAuthored?: Prisma.ShiftEodReportUncheckedUpdateManyWithoutUserNestedInput
   eodReportsHandedOver?: Prisma.ShiftEodReportUncheckedUpdateManyWithoutHandoverToNestedInput
   eodReportsReviewed?: Prisma.ShiftEodReportUncheckedUpdateManyWithoutReviewedByNestedInput
@@ -3978,6 +4047,7 @@ export type UserCreateWithoutCreatedInvoicesInput = {
   assignedShiftsCreated?: Prisma.ShiftCreateNestedManyWithoutAssignedByInput
   swappedFromShifts?: Prisma.ShiftCreateNestedManyWithoutSwappedFromInput
   shiftAttendances?: Prisma.ShiftAttendanceCreateNestedManyWithoutUserInput
+  shiftAttendanceBreaks?: Prisma.ShiftAttendanceBreakCreateNestedManyWithoutUserInput
   eodReportsAuthored?: Prisma.ShiftEodReportCreateNestedManyWithoutUserInput
   eodReportsHandedOver?: Prisma.ShiftEodReportCreateNestedManyWithoutHandoverToInput
   eodReportsReviewed?: Prisma.ShiftEodReportCreateNestedManyWithoutReviewedByInput
@@ -4028,6 +4098,7 @@ export type UserUncheckedCreateWithoutCreatedInvoicesInput = {
   assignedShiftsCreated?: Prisma.ShiftUncheckedCreateNestedManyWithoutAssignedByInput
   swappedFromShifts?: Prisma.ShiftUncheckedCreateNestedManyWithoutSwappedFromInput
   shiftAttendances?: Prisma.ShiftAttendanceUncheckedCreateNestedManyWithoutUserInput
+  shiftAttendanceBreaks?: Prisma.ShiftAttendanceBreakUncheckedCreateNestedManyWithoutUserInput
   eodReportsAuthored?: Prisma.ShiftEodReportUncheckedCreateNestedManyWithoutUserInput
   eodReportsHandedOver?: Prisma.ShiftEodReportUncheckedCreateNestedManyWithoutHandoverToInput
   eodReportsReviewed?: Prisma.ShiftEodReportUncheckedCreateNestedManyWithoutReviewedByInput
@@ -4094,6 +4165,7 @@ export type UserUpdateWithoutCreatedInvoicesInput = {
   assignedShiftsCreated?: Prisma.ShiftUpdateManyWithoutAssignedByNestedInput
   swappedFromShifts?: Prisma.ShiftUpdateManyWithoutSwappedFromNestedInput
   shiftAttendances?: Prisma.ShiftAttendanceUpdateManyWithoutUserNestedInput
+  shiftAttendanceBreaks?: Prisma.ShiftAttendanceBreakUpdateManyWithoutUserNestedInput
   eodReportsAuthored?: Prisma.ShiftEodReportUpdateManyWithoutUserNestedInput
   eodReportsHandedOver?: Prisma.ShiftEodReportUpdateManyWithoutHandoverToNestedInput
   eodReportsReviewed?: Prisma.ShiftEodReportUpdateManyWithoutReviewedByNestedInput
@@ -4144,6 +4216,7 @@ export type UserUncheckedUpdateWithoutCreatedInvoicesInput = {
   assignedShiftsCreated?: Prisma.ShiftUncheckedUpdateManyWithoutAssignedByNestedInput
   swappedFromShifts?: Prisma.ShiftUncheckedUpdateManyWithoutSwappedFromNestedInput
   shiftAttendances?: Prisma.ShiftAttendanceUncheckedUpdateManyWithoutUserNestedInput
+  shiftAttendanceBreaks?: Prisma.ShiftAttendanceBreakUncheckedUpdateManyWithoutUserNestedInput
   eodReportsAuthored?: Prisma.ShiftEodReportUncheckedUpdateManyWithoutUserNestedInput
   eodReportsHandedOver?: Prisma.ShiftEodReportUncheckedUpdateManyWithoutHandoverToNestedInput
   eodReportsReviewed?: Prisma.ShiftEodReportUncheckedUpdateManyWithoutReviewedByNestedInput
@@ -4194,6 +4267,7 @@ export type UserCreateWithoutCreatedPaymentsInput = {
   assignedShiftsCreated?: Prisma.ShiftCreateNestedManyWithoutAssignedByInput
   swappedFromShifts?: Prisma.ShiftCreateNestedManyWithoutSwappedFromInput
   shiftAttendances?: Prisma.ShiftAttendanceCreateNestedManyWithoutUserInput
+  shiftAttendanceBreaks?: Prisma.ShiftAttendanceBreakCreateNestedManyWithoutUserInput
   eodReportsAuthored?: Prisma.ShiftEodReportCreateNestedManyWithoutUserInput
   eodReportsHandedOver?: Prisma.ShiftEodReportCreateNestedManyWithoutHandoverToInput
   eodReportsReviewed?: Prisma.ShiftEodReportCreateNestedManyWithoutReviewedByInput
@@ -4244,6 +4318,7 @@ export type UserUncheckedCreateWithoutCreatedPaymentsInput = {
   assignedShiftsCreated?: Prisma.ShiftUncheckedCreateNestedManyWithoutAssignedByInput
   swappedFromShifts?: Prisma.ShiftUncheckedCreateNestedManyWithoutSwappedFromInput
   shiftAttendances?: Prisma.ShiftAttendanceUncheckedCreateNestedManyWithoutUserInput
+  shiftAttendanceBreaks?: Prisma.ShiftAttendanceBreakUncheckedCreateNestedManyWithoutUserInput
   eodReportsAuthored?: Prisma.ShiftEodReportUncheckedCreateNestedManyWithoutUserInput
   eodReportsHandedOver?: Prisma.ShiftEodReportUncheckedCreateNestedManyWithoutHandoverToInput
   eodReportsReviewed?: Prisma.ShiftEodReportUncheckedCreateNestedManyWithoutReviewedByInput
@@ -4310,6 +4385,7 @@ export type UserUpdateWithoutCreatedPaymentsInput = {
   assignedShiftsCreated?: Prisma.ShiftUpdateManyWithoutAssignedByNestedInput
   swappedFromShifts?: Prisma.ShiftUpdateManyWithoutSwappedFromNestedInput
   shiftAttendances?: Prisma.ShiftAttendanceUpdateManyWithoutUserNestedInput
+  shiftAttendanceBreaks?: Prisma.ShiftAttendanceBreakUpdateManyWithoutUserNestedInput
   eodReportsAuthored?: Prisma.ShiftEodReportUpdateManyWithoutUserNestedInput
   eodReportsHandedOver?: Prisma.ShiftEodReportUpdateManyWithoutHandoverToNestedInput
   eodReportsReviewed?: Prisma.ShiftEodReportUpdateManyWithoutReviewedByNestedInput
@@ -4360,6 +4436,7 @@ export type UserUncheckedUpdateWithoutCreatedPaymentsInput = {
   assignedShiftsCreated?: Prisma.ShiftUncheckedUpdateManyWithoutAssignedByNestedInput
   swappedFromShifts?: Prisma.ShiftUncheckedUpdateManyWithoutSwappedFromNestedInput
   shiftAttendances?: Prisma.ShiftAttendanceUncheckedUpdateManyWithoutUserNestedInput
+  shiftAttendanceBreaks?: Prisma.ShiftAttendanceBreakUncheckedUpdateManyWithoutUserNestedInput
   eodReportsAuthored?: Prisma.ShiftEodReportUncheckedUpdateManyWithoutUserNestedInput
   eodReportsHandedOver?: Prisma.ShiftEodReportUncheckedUpdateManyWithoutHandoverToNestedInput
   eodReportsReviewed?: Prisma.ShiftEodReportUncheckedUpdateManyWithoutReviewedByNestedInput
@@ -4410,6 +4487,7 @@ export type UserCreateWithoutStockMovementsCreatedInput = {
   assignedShiftsCreated?: Prisma.ShiftCreateNestedManyWithoutAssignedByInput
   swappedFromShifts?: Prisma.ShiftCreateNestedManyWithoutSwappedFromInput
   shiftAttendances?: Prisma.ShiftAttendanceCreateNestedManyWithoutUserInput
+  shiftAttendanceBreaks?: Prisma.ShiftAttendanceBreakCreateNestedManyWithoutUserInput
   eodReportsAuthored?: Prisma.ShiftEodReportCreateNestedManyWithoutUserInput
   eodReportsHandedOver?: Prisma.ShiftEodReportCreateNestedManyWithoutHandoverToInput
   eodReportsReviewed?: Prisma.ShiftEodReportCreateNestedManyWithoutReviewedByInput
@@ -4460,6 +4538,7 @@ export type UserUncheckedCreateWithoutStockMovementsCreatedInput = {
   assignedShiftsCreated?: Prisma.ShiftUncheckedCreateNestedManyWithoutAssignedByInput
   swappedFromShifts?: Prisma.ShiftUncheckedCreateNestedManyWithoutSwappedFromInput
   shiftAttendances?: Prisma.ShiftAttendanceUncheckedCreateNestedManyWithoutUserInput
+  shiftAttendanceBreaks?: Prisma.ShiftAttendanceBreakUncheckedCreateNestedManyWithoutUserInput
   eodReportsAuthored?: Prisma.ShiftEodReportUncheckedCreateNestedManyWithoutUserInput
   eodReportsHandedOver?: Prisma.ShiftEodReportUncheckedCreateNestedManyWithoutHandoverToInput
   eodReportsReviewed?: Prisma.ShiftEodReportUncheckedCreateNestedManyWithoutReviewedByInput
@@ -4526,6 +4605,7 @@ export type UserUpdateWithoutStockMovementsCreatedInput = {
   assignedShiftsCreated?: Prisma.ShiftUpdateManyWithoutAssignedByNestedInput
   swappedFromShifts?: Prisma.ShiftUpdateManyWithoutSwappedFromNestedInput
   shiftAttendances?: Prisma.ShiftAttendanceUpdateManyWithoutUserNestedInput
+  shiftAttendanceBreaks?: Prisma.ShiftAttendanceBreakUpdateManyWithoutUserNestedInput
   eodReportsAuthored?: Prisma.ShiftEodReportUpdateManyWithoutUserNestedInput
   eodReportsHandedOver?: Prisma.ShiftEodReportUpdateManyWithoutHandoverToNestedInput
   eodReportsReviewed?: Prisma.ShiftEodReportUpdateManyWithoutReviewedByNestedInput
@@ -4576,6 +4656,7 @@ export type UserUncheckedUpdateWithoutStockMovementsCreatedInput = {
   assignedShiftsCreated?: Prisma.ShiftUncheckedUpdateManyWithoutAssignedByNestedInput
   swappedFromShifts?: Prisma.ShiftUncheckedUpdateManyWithoutSwappedFromNestedInput
   shiftAttendances?: Prisma.ShiftAttendanceUncheckedUpdateManyWithoutUserNestedInput
+  shiftAttendanceBreaks?: Prisma.ShiftAttendanceBreakUncheckedUpdateManyWithoutUserNestedInput
   eodReportsAuthored?: Prisma.ShiftEodReportUncheckedUpdateManyWithoutUserNestedInput
   eodReportsHandedOver?: Prisma.ShiftEodReportUncheckedUpdateManyWithoutHandoverToNestedInput
   eodReportsReviewed?: Prisma.ShiftEodReportUncheckedUpdateManyWithoutReviewedByNestedInput
@@ -4626,6 +4707,7 @@ export type UserCreateWithoutLabOrdersOrderedInput = {
   assignedShiftsCreated?: Prisma.ShiftCreateNestedManyWithoutAssignedByInput
   swappedFromShifts?: Prisma.ShiftCreateNestedManyWithoutSwappedFromInput
   shiftAttendances?: Prisma.ShiftAttendanceCreateNestedManyWithoutUserInput
+  shiftAttendanceBreaks?: Prisma.ShiftAttendanceBreakCreateNestedManyWithoutUserInput
   eodReportsAuthored?: Prisma.ShiftEodReportCreateNestedManyWithoutUserInput
   eodReportsHandedOver?: Prisma.ShiftEodReportCreateNestedManyWithoutHandoverToInput
   eodReportsReviewed?: Prisma.ShiftEodReportCreateNestedManyWithoutReviewedByInput
@@ -4676,6 +4758,7 @@ export type UserUncheckedCreateWithoutLabOrdersOrderedInput = {
   assignedShiftsCreated?: Prisma.ShiftUncheckedCreateNestedManyWithoutAssignedByInput
   swappedFromShifts?: Prisma.ShiftUncheckedCreateNestedManyWithoutSwappedFromInput
   shiftAttendances?: Prisma.ShiftAttendanceUncheckedCreateNestedManyWithoutUserInput
+  shiftAttendanceBreaks?: Prisma.ShiftAttendanceBreakUncheckedCreateNestedManyWithoutUserInput
   eodReportsAuthored?: Prisma.ShiftEodReportUncheckedCreateNestedManyWithoutUserInput
   eodReportsHandedOver?: Prisma.ShiftEodReportUncheckedCreateNestedManyWithoutHandoverToInput
   eodReportsReviewed?: Prisma.ShiftEodReportUncheckedCreateNestedManyWithoutReviewedByInput
@@ -4742,6 +4825,7 @@ export type UserUpdateWithoutLabOrdersOrderedInput = {
   assignedShiftsCreated?: Prisma.ShiftUpdateManyWithoutAssignedByNestedInput
   swappedFromShifts?: Prisma.ShiftUpdateManyWithoutSwappedFromNestedInput
   shiftAttendances?: Prisma.ShiftAttendanceUpdateManyWithoutUserNestedInput
+  shiftAttendanceBreaks?: Prisma.ShiftAttendanceBreakUpdateManyWithoutUserNestedInput
   eodReportsAuthored?: Prisma.ShiftEodReportUpdateManyWithoutUserNestedInput
   eodReportsHandedOver?: Prisma.ShiftEodReportUpdateManyWithoutHandoverToNestedInput
   eodReportsReviewed?: Prisma.ShiftEodReportUpdateManyWithoutReviewedByNestedInput
@@ -4792,6 +4876,7 @@ export type UserUncheckedUpdateWithoutLabOrdersOrderedInput = {
   assignedShiftsCreated?: Prisma.ShiftUncheckedUpdateManyWithoutAssignedByNestedInput
   swappedFromShifts?: Prisma.ShiftUncheckedUpdateManyWithoutSwappedFromNestedInput
   shiftAttendances?: Prisma.ShiftAttendanceUncheckedUpdateManyWithoutUserNestedInput
+  shiftAttendanceBreaks?: Prisma.ShiftAttendanceBreakUncheckedUpdateManyWithoutUserNestedInput
   eodReportsAuthored?: Prisma.ShiftEodReportUncheckedUpdateManyWithoutUserNestedInput
   eodReportsHandedOver?: Prisma.ShiftEodReportUncheckedUpdateManyWithoutHandoverToNestedInput
   eodReportsReviewed?: Prisma.ShiftEodReportUncheckedUpdateManyWithoutReviewedByNestedInput
@@ -4842,6 +4927,7 @@ export type UserCreateWithoutBedOccupanciesCheckedInInput = {
   assignedShiftsCreated?: Prisma.ShiftCreateNestedManyWithoutAssignedByInput
   swappedFromShifts?: Prisma.ShiftCreateNestedManyWithoutSwappedFromInput
   shiftAttendances?: Prisma.ShiftAttendanceCreateNestedManyWithoutUserInput
+  shiftAttendanceBreaks?: Prisma.ShiftAttendanceBreakCreateNestedManyWithoutUserInput
   eodReportsAuthored?: Prisma.ShiftEodReportCreateNestedManyWithoutUserInput
   eodReportsHandedOver?: Prisma.ShiftEodReportCreateNestedManyWithoutHandoverToInput
   eodReportsReviewed?: Prisma.ShiftEodReportCreateNestedManyWithoutReviewedByInput
@@ -4892,6 +4978,7 @@ export type UserUncheckedCreateWithoutBedOccupanciesCheckedInInput = {
   assignedShiftsCreated?: Prisma.ShiftUncheckedCreateNestedManyWithoutAssignedByInput
   swappedFromShifts?: Prisma.ShiftUncheckedCreateNestedManyWithoutSwappedFromInput
   shiftAttendances?: Prisma.ShiftAttendanceUncheckedCreateNestedManyWithoutUserInput
+  shiftAttendanceBreaks?: Prisma.ShiftAttendanceBreakUncheckedCreateNestedManyWithoutUserInput
   eodReportsAuthored?: Prisma.ShiftEodReportUncheckedCreateNestedManyWithoutUserInput
   eodReportsHandedOver?: Prisma.ShiftEodReportUncheckedCreateNestedManyWithoutHandoverToInput
   eodReportsReviewed?: Prisma.ShiftEodReportUncheckedCreateNestedManyWithoutReviewedByInput
@@ -4947,6 +5034,7 @@ export type UserCreateWithoutBedOccupanciesCheckedOutInput = {
   assignedShiftsCreated?: Prisma.ShiftCreateNestedManyWithoutAssignedByInput
   swappedFromShifts?: Prisma.ShiftCreateNestedManyWithoutSwappedFromInput
   shiftAttendances?: Prisma.ShiftAttendanceCreateNestedManyWithoutUserInput
+  shiftAttendanceBreaks?: Prisma.ShiftAttendanceBreakCreateNestedManyWithoutUserInput
   eodReportsAuthored?: Prisma.ShiftEodReportCreateNestedManyWithoutUserInput
   eodReportsHandedOver?: Prisma.ShiftEodReportCreateNestedManyWithoutHandoverToInput
   eodReportsReviewed?: Prisma.ShiftEodReportCreateNestedManyWithoutReviewedByInput
@@ -4997,6 +5085,7 @@ export type UserUncheckedCreateWithoutBedOccupanciesCheckedOutInput = {
   assignedShiftsCreated?: Prisma.ShiftUncheckedCreateNestedManyWithoutAssignedByInput
   swappedFromShifts?: Prisma.ShiftUncheckedCreateNestedManyWithoutSwappedFromInput
   shiftAttendances?: Prisma.ShiftAttendanceUncheckedCreateNestedManyWithoutUserInput
+  shiftAttendanceBreaks?: Prisma.ShiftAttendanceBreakUncheckedCreateNestedManyWithoutUserInput
   eodReportsAuthored?: Prisma.ShiftEodReportUncheckedCreateNestedManyWithoutUserInput
   eodReportsHandedOver?: Prisma.ShiftEodReportUncheckedCreateNestedManyWithoutHandoverToInput
   eodReportsReviewed?: Prisma.ShiftEodReportUncheckedCreateNestedManyWithoutReviewedByInput
@@ -5063,6 +5152,7 @@ export type UserUpdateWithoutBedOccupanciesCheckedInInput = {
   assignedShiftsCreated?: Prisma.ShiftUpdateManyWithoutAssignedByNestedInput
   swappedFromShifts?: Prisma.ShiftUpdateManyWithoutSwappedFromNestedInput
   shiftAttendances?: Prisma.ShiftAttendanceUpdateManyWithoutUserNestedInput
+  shiftAttendanceBreaks?: Prisma.ShiftAttendanceBreakUpdateManyWithoutUserNestedInput
   eodReportsAuthored?: Prisma.ShiftEodReportUpdateManyWithoutUserNestedInput
   eodReportsHandedOver?: Prisma.ShiftEodReportUpdateManyWithoutHandoverToNestedInput
   eodReportsReviewed?: Prisma.ShiftEodReportUpdateManyWithoutReviewedByNestedInput
@@ -5113,6 +5203,7 @@ export type UserUncheckedUpdateWithoutBedOccupanciesCheckedInInput = {
   assignedShiftsCreated?: Prisma.ShiftUncheckedUpdateManyWithoutAssignedByNestedInput
   swappedFromShifts?: Prisma.ShiftUncheckedUpdateManyWithoutSwappedFromNestedInput
   shiftAttendances?: Prisma.ShiftAttendanceUncheckedUpdateManyWithoutUserNestedInput
+  shiftAttendanceBreaks?: Prisma.ShiftAttendanceBreakUncheckedUpdateManyWithoutUserNestedInput
   eodReportsAuthored?: Prisma.ShiftEodReportUncheckedUpdateManyWithoutUserNestedInput
   eodReportsHandedOver?: Prisma.ShiftEodReportUncheckedUpdateManyWithoutHandoverToNestedInput
   eodReportsReviewed?: Prisma.ShiftEodReportUncheckedUpdateManyWithoutReviewedByNestedInput
@@ -5174,6 +5265,7 @@ export type UserUpdateWithoutBedOccupanciesCheckedOutInput = {
   assignedShiftsCreated?: Prisma.ShiftUpdateManyWithoutAssignedByNestedInput
   swappedFromShifts?: Prisma.ShiftUpdateManyWithoutSwappedFromNestedInput
   shiftAttendances?: Prisma.ShiftAttendanceUpdateManyWithoutUserNestedInput
+  shiftAttendanceBreaks?: Prisma.ShiftAttendanceBreakUpdateManyWithoutUserNestedInput
   eodReportsAuthored?: Prisma.ShiftEodReportUpdateManyWithoutUserNestedInput
   eodReportsHandedOver?: Prisma.ShiftEodReportUpdateManyWithoutHandoverToNestedInput
   eodReportsReviewed?: Prisma.ShiftEodReportUpdateManyWithoutReviewedByNestedInput
@@ -5224,6 +5316,7 @@ export type UserUncheckedUpdateWithoutBedOccupanciesCheckedOutInput = {
   assignedShiftsCreated?: Prisma.ShiftUncheckedUpdateManyWithoutAssignedByNestedInput
   swappedFromShifts?: Prisma.ShiftUncheckedUpdateManyWithoutSwappedFromNestedInput
   shiftAttendances?: Prisma.ShiftAttendanceUncheckedUpdateManyWithoutUserNestedInput
+  shiftAttendanceBreaks?: Prisma.ShiftAttendanceBreakUncheckedUpdateManyWithoutUserNestedInput
   eodReportsAuthored?: Prisma.ShiftEodReportUncheckedUpdateManyWithoutUserNestedInput
   eodReportsHandedOver?: Prisma.ShiftEodReportUncheckedUpdateManyWithoutHandoverToNestedInput
   eodReportsReviewed?: Prisma.ShiftEodReportUncheckedUpdateManyWithoutReviewedByNestedInput
@@ -5274,6 +5367,7 @@ export type UserCreateWithoutPrimaryLocationInput = {
   assignedShiftsCreated?: Prisma.ShiftCreateNestedManyWithoutAssignedByInput
   swappedFromShifts?: Prisma.ShiftCreateNestedManyWithoutSwappedFromInput
   shiftAttendances?: Prisma.ShiftAttendanceCreateNestedManyWithoutUserInput
+  shiftAttendanceBreaks?: Prisma.ShiftAttendanceBreakCreateNestedManyWithoutUserInput
   eodReportsAuthored?: Prisma.ShiftEodReportCreateNestedManyWithoutUserInput
   eodReportsHandedOver?: Prisma.ShiftEodReportCreateNestedManyWithoutHandoverToInput
   eodReportsReviewed?: Prisma.ShiftEodReportCreateNestedManyWithoutReviewedByInput
@@ -5324,6 +5418,7 @@ export type UserUncheckedCreateWithoutPrimaryLocationInput = {
   assignedShiftsCreated?: Prisma.ShiftUncheckedCreateNestedManyWithoutAssignedByInput
   swappedFromShifts?: Prisma.ShiftUncheckedCreateNestedManyWithoutSwappedFromInput
   shiftAttendances?: Prisma.ShiftAttendanceUncheckedCreateNestedManyWithoutUserInput
+  shiftAttendanceBreaks?: Prisma.ShiftAttendanceBreakUncheckedCreateNestedManyWithoutUserInput
   eodReportsAuthored?: Prisma.ShiftEodReportUncheckedCreateNestedManyWithoutUserInput
   eodReportsHandedOver?: Prisma.ShiftEodReportUncheckedCreateNestedManyWithoutHandoverToInput
   eodReportsReviewed?: Prisma.ShiftEodReportUncheckedCreateNestedManyWithoutReviewedByInput
@@ -5422,6 +5517,7 @@ export type UserCreateWithoutStaffCalendarsInput = {
   assignedShiftsCreated?: Prisma.ShiftCreateNestedManyWithoutAssignedByInput
   swappedFromShifts?: Prisma.ShiftCreateNestedManyWithoutSwappedFromInput
   shiftAttendances?: Prisma.ShiftAttendanceCreateNestedManyWithoutUserInput
+  shiftAttendanceBreaks?: Prisma.ShiftAttendanceBreakCreateNestedManyWithoutUserInput
   eodReportsAuthored?: Prisma.ShiftEodReportCreateNestedManyWithoutUserInput
   eodReportsHandedOver?: Prisma.ShiftEodReportCreateNestedManyWithoutHandoverToInput
   eodReportsReviewed?: Prisma.ShiftEodReportCreateNestedManyWithoutReviewedByInput
@@ -5472,6 +5568,7 @@ export type UserUncheckedCreateWithoutStaffCalendarsInput = {
   assignedShiftsCreated?: Prisma.ShiftUncheckedCreateNestedManyWithoutAssignedByInput
   swappedFromShifts?: Prisma.ShiftUncheckedCreateNestedManyWithoutSwappedFromInput
   shiftAttendances?: Prisma.ShiftAttendanceUncheckedCreateNestedManyWithoutUserInput
+  shiftAttendanceBreaks?: Prisma.ShiftAttendanceBreakUncheckedCreateNestedManyWithoutUserInput
   eodReportsAuthored?: Prisma.ShiftEodReportUncheckedCreateNestedManyWithoutUserInput
   eodReportsHandedOver?: Prisma.ShiftEodReportUncheckedCreateNestedManyWithoutHandoverToInput
   eodReportsReviewed?: Prisma.ShiftEodReportUncheckedCreateNestedManyWithoutReviewedByInput
@@ -5538,6 +5635,7 @@ export type UserUpdateWithoutStaffCalendarsInput = {
   assignedShiftsCreated?: Prisma.ShiftUpdateManyWithoutAssignedByNestedInput
   swappedFromShifts?: Prisma.ShiftUpdateManyWithoutSwappedFromNestedInput
   shiftAttendances?: Prisma.ShiftAttendanceUpdateManyWithoutUserNestedInput
+  shiftAttendanceBreaks?: Prisma.ShiftAttendanceBreakUpdateManyWithoutUserNestedInput
   eodReportsAuthored?: Prisma.ShiftEodReportUpdateManyWithoutUserNestedInput
   eodReportsHandedOver?: Prisma.ShiftEodReportUpdateManyWithoutHandoverToNestedInput
   eodReportsReviewed?: Prisma.ShiftEodReportUpdateManyWithoutReviewedByNestedInput
@@ -5588,6 +5686,7 @@ export type UserUncheckedUpdateWithoutStaffCalendarsInput = {
   assignedShiftsCreated?: Prisma.ShiftUncheckedUpdateManyWithoutAssignedByNestedInput
   swappedFromShifts?: Prisma.ShiftUncheckedUpdateManyWithoutSwappedFromNestedInput
   shiftAttendances?: Prisma.ShiftAttendanceUncheckedUpdateManyWithoutUserNestedInput
+  shiftAttendanceBreaks?: Prisma.ShiftAttendanceBreakUncheckedUpdateManyWithoutUserNestedInput
   eodReportsAuthored?: Prisma.ShiftEodReportUncheckedUpdateManyWithoutUserNestedInput
   eodReportsHandedOver?: Prisma.ShiftEodReportUncheckedUpdateManyWithoutHandoverToNestedInput
   eodReportsReviewed?: Prisma.ShiftEodReportUncheckedUpdateManyWithoutReviewedByNestedInput
@@ -5638,6 +5737,7 @@ export type UserCreateWithoutCalendarEventsInput = {
   assignedShiftsCreated?: Prisma.ShiftCreateNestedManyWithoutAssignedByInput
   swappedFromShifts?: Prisma.ShiftCreateNestedManyWithoutSwappedFromInput
   shiftAttendances?: Prisma.ShiftAttendanceCreateNestedManyWithoutUserInput
+  shiftAttendanceBreaks?: Prisma.ShiftAttendanceBreakCreateNestedManyWithoutUserInput
   eodReportsAuthored?: Prisma.ShiftEodReportCreateNestedManyWithoutUserInput
   eodReportsHandedOver?: Prisma.ShiftEodReportCreateNestedManyWithoutHandoverToInput
   eodReportsReviewed?: Prisma.ShiftEodReportCreateNestedManyWithoutReviewedByInput
@@ -5688,6 +5788,7 @@ export type UserUncheckedCreateWithoutCalendarEventsInput = {
   assignedShiftsCreated?: Prisma.ShiftUncheckedCreateNestedManyWithoutAssignedByInput
   swappedFromShifts?: Prisma.ShiftUncheckedCreateNestedManyWithoutSwappedFromInput
   shiftAttendances?: Prisma.ShiftAttendanceUncheckedCreateNestedManyWithoutUserInput
+  shiftAttendanceBreaks?: Prisma.ShiftAttendanceBreakUncheckedCreateNestedManyWithoutUserInput
   eodReportsAuthored?: Prisma.ShiftEodReportUncheckedCreateNestedManyWithoutUserInput
   eodReportsHandedOver?: Prisma.ShiftEodReportUncheckedCreateNestedManyWithoutHandoverToInput
   eodReportsReviewed?: Prisma.ShiftEodReportUncheckedCreateNestedManyWithoutReviewedByInput
@@ -5754,6 +5855,7 @@ export type UserUpdateWithoutCalendarEventsInput = {
   assignedShiftsCreated?: Prisma.ShiftUpdateManyWithoutAssignedByNestedInput
   swappedFromShifts?: Prisma.ShiftUpdateManyWithoutSwappedFromNestedInput
   shiftAttendances?: Prisma.ShiftAttendanceUpdateManyWithoutUserNestedInput
+  shiftAttendanceBreaks?: Prisma.ShiftAttendanceBreakUpdateManyWithoutUserNestedInput
   eodReportsAuthored?: Prisma.ShiftEodReportUpdateManyWithoutUserNestedInput
   eodReportsHandedOver?: Prisma.ShiftEodReportUpdateManyWithoutHandoverToNestedInput
   eodReportsReviewed?: Prisma.ShiftEodReportUpdateManyWithoutReviewedByNestedInput
@@ -5804,6 +5906,7 @@ export type UserUncheckedUpdateWithoutCalendarEventsInput = {
   assignedShiftsCreated?: Prisma.ShiftUncheckedUpdateManyWithoutAssignedByNestedInput
   swappedFromShifts?: Prisma.ShiftUncheckedUpdateManyWithoutSwappedFromNestedInput
   shiftAttendances?: Prisma.ShiftAttendanceUncheckedUpdateManyWithoutUserNestedInput
+  shiftAttendanceBreaks?: Prisma.ShiftAttendanceBreakUncheckedUpdateManyWithoutUserNestedInput
   eodReportsAuthored?: Prisma.ShiftEodReportUncheckedUpdateManyWithoutUserNestedInput
   eodReportsHandedOver?: Prisma.ShiftEodReportUncheckedUpdateManyWithoutHandoverToNestedInput
   eodReportsReviewed?: Prisma.ShiftEodReportUncheckedUpdateManyWithoutReviewedByNestedInput
@@ -5854,6 +5957,7 @@ export type UserCreateWithoutAssignedShiftsInput = {
   assignedShiftsCreated?: Prisma.ShiftCreateNestedManyWithoutAssignedByInput
   swappedFromShifts?: Prisma.ShiftCreateNestedManyWithoutSwappedFromInput
   shiftAttendances?: Prisma.ShiftAttendanceCreateNestedManyWithoutUserInput
+  shiftAttendanceBreaks?: Prisma.ShiftAttendanceBreakCreateNestedManyWithoutUserInput
   eodReportsAuthored?: Prisma.ShiftEodReportCreateNestedManyWithoutUserInput
   eodReportsHandedOver?: Prisma.ShiftEodReportCreateNestedManyWithoutHandoverToInput
   eodReportsReviewed?: Prisma.ShiftEodReportCreateNestedManyWithoutReviewedByInput
@@ -5904,6 +6008,7 @@ export type UserUncheckedCreateWithoutAssignedShiftsInput = {
   assignedShiftsCreated?: Prisma.ShiftUncheckedCreateNestedManyWithoutAssignedByInput
   swappedFromShifts?: Prisma.ShiftUncheckedCreateNestedManyWithoutSwappedFromInput
   shiftAttendances?: Prisma.ShiftAttendanceUncheckedCreateNestedManyWithoutUserInput
+  shiftAttendanceBreaks?: Prisma.ShiftAttendanceBreakUncheckedCreateNestedManyWithoutUserInput
   eodReportsAuthored?: Prisma.ShiftEodReportUncheckedCreateNestedManyWithoutUserInput
   eodReportsHandedOver?: Prisma.ShiftEodReportUncheckedCreateNestedManyWithoutHandoverToInput
   eodReportsReviewed?: Prisma.ShiftEodReportUncheckedCreateNestedManyWithoutReviewedByInput
@@ -5959,6 +6064,7 @@ export type UserCreateWithoutAssignedShiftsCreatedInput = {
   assignedShifts?: Prisma.ShiftCreateNestedManyWithoutUserInput
   swappedFromShifts?: Prisma.ShiftCreateNestedManyWithoutSwappedFromInput
   shiftAttendances?: Prisma.ShiftAttendanceCreateNestedManyWithoutUserInput
+  shiftAttendanceBreaks?: Prisma.ShiftAttendanceBreakCreateNestedManyWithoutUserInput
   eodReportsAuthored?: Prisma.ShiftEodReportCreateNestedManyWithoutUserInput
   eodReportsHandedOver?: Prisma.ShiftEodReportCreateNestedManyWithoutHandoverToInput
   eodReportsReviewed?: Prisma.ShiftEodReportCreateNestedManyWithoutReviewedByInput
@@ -6009,6 +6115,7 @@ export type UserUncheckedCreateWithoutAssignedShiftsCreatedInput = {
   assignedShifts?: Prisma.ShiftUncheckedCreateNestedManyWithoutUserInput
   swappedFromShifts?: Prisma.ShiftUncheckedCreateNestedManyWithoutSwappedFromInput
   shiftAttendances?: Prisma.ShiftAttendanceUncheckedCreateNestedManyWithoutUserInput
+  shiftAttendanceBreaks?: Prisma.ShiftAttendanceBreakUncheckedCreateNestedManyWithoutUserInput
   eodReportsAuthored?: Prisma.ShiftEodReportUncheckedCreateNestedManyWithoutUserInput
   eodReportsHandedOver?: Prisma.ShiftEodReportUncheckedCreateNestedManyWithoutHandoverToInput
   eodReportsReviewed?: Prisma.ShiftEodReportUncheckedCreateNestedManyWithoutReviewedByInput
@@ -6064,6 +6171,7 @@ export type UserCreateWithoutSwappedFromShiftsInput = {
   assignedShifts?: Prisma.ShiftCreateNestedManyWithoutUserInput
   assignedShiftsCreated?: Prisma.ShiftCreateNestedManyWithoutAssignedByInput
   shiftAttendances?: Prisma.ShiftAttendanceCreateNestedManyWithoutUserInput
+  shiftAttendanceBreaks?: Prisma.ShiftAttendanceBreakCreateNestedManyWithoutUserInput
   eodReportsAuthored?: Prisma.ShiftEodReportCreateNestedManyWithoutUserInput
   eodReportsHandedOver?: Prisma.ShiftEodReportCreateNestedManyWithoutHandoverToInput
   eodReportsReviewed?: Prisma.ShiftEodReportCreateNestedManyWithoutReviewedByInput
@@ -6114,6 +6222,7 @@ export type UserUncheckedCreateWithoutSwappedFromShiftsInput = {
   assignedShifts?: Prisma.ShiftUncheckedCreateNestedManyWithoutUserInput
   assignedShiftsCreated?: Prisma.ShiftUncheckedCreateNestedManyWithoutAssignedByInput
   shiftAttendances?: Prisma.ShiftAttendanceUncheckedCreateNestedManyWithoutUserInput
+  shiftAttendanceBreaks?: Prisma.ShiftAttendanceBreakUncheckedCreateNestedManyWithoutUserInput
   eodReportsAuthored?: Prisma.ShiftEodReportUncheckedCreateNestedManyWithoutUserInput
   eodReportsHandedOver?: Prisma.ShiftEodReportUncheckedCreateNestedManyWithoutHandoverToInput
   eodReportsReviewed?: Prisma.ShiftEodReportUncheckedCreateNestedManyWithoutReviewedByInput
@@ -6180,6 +6289,7 @@ export type UserUpdateWithoutAssignedShiftsInput = {
   assignedShiftsCreated?: Prisma.ShiftUpdateManyWithoutAssignedByNestedInput
   swappedFromShifts?: Prisma.ShiftUpdateManyWithoutSwappedFromNestedInput
   shiftAttendances?: Prisma.ShiftAttendanceUpdateManyWithoutUserNestedInput
+  shiftAttendanceBreaks?: Prisma.ShiftAttendanceBreakUpdateManyWithoutUserNestedInput
   eodReportsAuthored?: Prisma.ShiftEodReportUpdateManyWithoutUserNestedInput
   eodReportsHandedOver?: Prisma.ShiftEodReportUpdateManyWithoutHandoverToNestedInput
   eodReportsReviewed?: Prisma.ShiftEodReportUpdateManyWithoutReviewedByNestedInput
@@ -6230,6 +6340,7 @@ export type UserUncheckedUpdateWithoutAssignedShiftsInput = {
   assignedShiftsCreated?: Prisma.ShiftUncheckedUpdateManyWithoutAssignedByNestedInput
   swappedFromShifts?: Prisma.ShiftUncheckedUpdateManyWithoutSwappedFromNestedInput
   shiftAttendances?: Prisma.ShiftAttendanceUncheckedUpdateManyWithoutUserNestedInput
+  shiftAttendanceBreaks?: Prisma.ShiftAttendanceBreakUncheckedUpdateManyWithoutUserNestedInput
   eodReportsAuthored?: Prisma.ShiftEodReportUncheckedUpdateManyWithoutUserNestedInput
   eodReportsHandedOver?: Prisma.ShiftEodReportUncheckedUpdateManyWithoutHandoverToNestedInput
   eodReportsReviewed?: Prisma.ShiftEodReportUncheckedUpdateManyWithoutReviewedByNestedInput
@@ -6291,6 +6402,7 @@ export type UserUpdateWithoutAssignedShiftsCreatedInput = {
   assignedShifts?: Prisma.ShiftUpdateManyWithoutUserNestedInput
   swappedFromShifts?: Prisma.ShiftUpdateManyWithoutSwappedFromNestedInput
   shiftAttendances?: Prisma.ShiftAttendanceUpdateManyWithoutUserNestedInput
+  shiftAttendanceBreaks?: Prisma.ShiftAttendanceBreakUpdateManyWithoutUserNestedInput
   eodReportsAuthored?: Prisma.ShiftEodReportUpdateManyWithoutUserNestedInput
   eodReportsHandedOver?: Prisma.ShiftEodReportUpdateManyWithoutHandoverToNestedInput
   eodReportsReviewed?: Prisma.ShiftEodReportUpdateManyWithoutReviewedByNestedInput
@@ -6341,6 +6453,7 @@ export type UserUncheckedUpdateWithoutAssignedShiftsCreatedInput = {
   assignedShifts?: Prisma.ShiftUncheckedUpdateManyWithoutUserNestedInput
   swappedFromShifts?: Prisma.ShiftUncheckedUpdateManyWithoutSwappedFromNestedInput
   shiftAttendances?: Prisma.ShiftAttendanceUncheckedUpdateManyWithoutUserNestedInput
+  shiftAttendanceBreaks?: Prisma.ShiftAttendanceBreakUncheckedUpdateManyWithoutUserNestedInput
   eodReportsAuthored?: Prisma.ShiftEodReportUncheckedUpdateManyWithoutUserNestedInput
   eodReportsHandedOver?: Prisma.ShiftEodReportUncheckedUpdateManyWithoutHandoverToNestedInput
   eodReportsReviewed?: Prisma.ShiftEodReportUncheckedUpdateManyWithoutReviewedByNestedInput
@@ -6402,6 +6515,7 @@ export type UserUpdateWithoutSwappedFromShiftsInput = {
   assignedShifts?: Prisma.ShiftUpdateManyWithoutUserNestedInput
   assignedShiftsCreated?: Prisma.ShiftUpdateManyWithoutAssignedByNestedInput
   shiftAttendances?: Prisma.ShiftAttendanceUpdateManyWithoutUserNestedInput
+  shiftAttendanceBreaks?: Prisma.ShiftAttendanceBreakUpdateManyWithoutUserNestedInput
   eodReportsAuthored?: Prisma.ShiftEodReportUpdateManyWithoutUserNestedInput
   eodReportsHandedOver?: Prisma.ShiftEodReportUpdateManyWithoutHandoverToNestedInput
   eodReportsReviewed?: Prisma.ShiftEodReportUpdateManyWithoutReviewedByNestedInput
@@ -6452,6 +6566,7 @@ export type UserUncheckedUpdateWithoutSwappedFromShiftsInput = {
   assignedShifts?: Prisma.ShiftUncheckedUpdateManyWithoutUserNestedInput
   assignedShiftsCreated?: Prisma.ShiftUncheckedUpdateManyWithoutAssignedByNestedInput
   shiftAttendances?: Prisma.ShiftAttendanceUncheckedUpdateManyWithoutUserNestedInput
+  shiftAttendanceBreaks?: Prisma.ShiftAttendanceBreakUncheckedUpdateManyWithoutUserNestedInput
   eodReportsAuthored?: Prisma.ShiftEodReportUncheckedUpdateManyWithoutUserNestedInput
   eodReportsHandedOver?: Prisma.ShiftEodReportUncheckedUpdateManyWithoutHandoverToNestedInput
   eodReportsReviewed?: Prisma.ShiftEodReportUncheckedUpdateManyWithoutReviewedByNestedInput
@@ -6502,6 +6617,7 @@ export type UserCreateWithoutShiftAttendancesInput = {
   assignedShifts?: Prisma.ShiftCreateNestedManyWithoutUserInput
   assignedShiftsCreated?: Prisma.ShiftCreateNestedManyWithoutAssignedByInput
   swappedFromShifts?: Prisma.ShiftCreateNestedManyWithoutSwappedFromInput
+  shiftAttendanceBreaks?: Prisma.ShiftAttendanceBreakCreateNestedManyWithoutUserInput
   eodReportsAuthored?: Prisma.ShiftEodReportCreateNestedManyWithoutUserInput
   eodReportsHandedOver?: Prisma.ShiftEodReportCreateNestedManyWithoutHandoverToInput
   eodReportsReviewed?: Prisma.ShiftEodReportCreateNestedManyWithoutReviewedByInput
@@ -6552,6 +6668,7 @@ export type UserUncheckedCreateWithoutShiftAttendancesInput = {
   assignedShifts?: Prisma.ShiftUncheckedCreateNestedManyWithoutUserInput
   assignedShiftsCreated?: Prisma.ShiftUncheckedCreateNestedManyWithoutAssignedByInput
   swappedFromShifts?: Prisma.ShiftUncheckedCreateNestedManyWithoutSwappedFromInput
+  shiftAttendanceBreaks?: Prisma.ShiftAttendanceBreakUncheckedCreateNestedManyWithoutUserInput
   eodReportsAuthored?: Prisma.ShiftEodReportUncheckedCreateNestedManyWithoutUserInput
   eodReportsHandedOver?: Prisma.ShiftEodReportUncheckedCreateNestedManyWithoutHandoverToInput
   eodReportsReviewed?: Prisma.ShiftEodReportUncheckedCreateNestedManyWithoutReviewedByInput
@@ -6618,6 +6735,7 @@ export type UserUpdateWithoutShiftAttendancesInput = {
   assignedShifts?: Prisma.ShiftUpdateManyWithoutUserNestedInput
   assignedShiftsCreated?: Prisma.ShiftUpdateManyWithoutAssignedByNestedInput
   swappedFromShifts?: Prisma.ShiftUpdateManyWithoutSwappedFromNestedInput
+  shiftAttendanceBreaks?: Prisma.ShiftAttendanceBreakUpdateManyWithoutUserNestedInput
   eodReportsAuthored?: Prisma.ShiftEodReportUpdateManyWithoutUserNestedInput
   eodReportsHandedOver?: Prisma.ShiftEodReportUpdateManyWithoutHandoverToNestedInput
   eodReportsReviewed?: Prisma.ShiftEodReportUpdateManyWithoutReviewedByNestedInput
@@ -6668,6 +6786,227 @@ export type UserUncheckedUpdateWithoutShiftAttendancesInput = {
   assignedShifts?: Prisma.ShiftUncheckedUpdateManyWithoutUserNestedInput
   assignedShiftsCreated?: Prisma.ShiftUncheckedUpdateManyWithoutAssignedByNestedInput
   swappedFromShifts?: Prisma.ShiftUncheckedUpdateManyWithoutSwappedFromNestedInput
+  shiftAttendanceBreaks?: Prisma.ShiftAttendanceBreakUncheckedUpdateManyWithoutUserNestedInput
+  eodReportsAuthored?: Prisma.ShiftEodReportUncheckedUpdateManyWithoutUserNestedInput
+  eodReportsHandedOver?: Prisma.ShiftEodReportUncheckedUpdateManyWithoutHandoverToNestedInput
+  eodReportsReviewed?: Prisma.ShiftEodReportUncheckedUpdateManyWithoutReviewedByNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorUserNestedInput
+  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
+  uploadedFiles?: Prisma.FileAttachmentUncheckedUpdateManyWithoutUploadedByNestedInput
+}
+
+export type UserCreateWithoutShiftAttendanceBreaksInput = {
+  id?: string
+  firstName: string
+  lastName: string
+  otherNames?: string | null
+  email: string
+  phone?: string | null
+  passwordHash?: string | null
+  hasPassword?: boolean
+  status?: $Enums.UserStatus
+  lastLoginAt?: Date | string | null
+  profileUrl?: string | null
+  hasChangePassword?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  deletedAt?: Date | string | null
+  primaryLocation?: Prisma.LocationCreateNestedOneWithoutPrimaryUsersInput
+  deactivatedMember?: Prisma.MembershipCreateNestedManyWithoutDeactivatedByInput
+  otp?: Prisma.OtpCreateNestedOneWithoutUserInput
+  sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
+  memberships?: Prisma.MembershipCreateNestedManyWithoutUserInput
+  invitesSent?: Prisma.MembershipInviteCreateNestedManyWithoutInvitedByInput
+  invitesAccepted?: Prisma.MembershipInviteCreateNestedManyWithoutAcceptedByInput
+  inviteRevoked?: Prisma.MembershipInviteCreateNestedManyWithoutRevokedByInput
+  appointmentsAsClinician?: Prisma.AppointmentCreateNestedManyWithoutClinicianInput
+  encountersAsClinician?: Prisma.EncounterCreateNestedManyWithoutClinicianInput
+  prescriptionsWritten?: Prisma.PrescriptionCreateNestedManyWithoutPrescribedByInput
+  labOrdersOrdered?: Prisma.LabOrderCreateNestedManyWithoutOrderedByInput
+  radiologyOrdersOrdered?: Prisma.RadiologyOrderCreateNestedManyWithoutOrderedByInput
+  admissionsAdmitted?: Prisma.AdmissionCreateNestedManyWithoutAdmittedByInput
+  admissionsDischarged?: Prisma.AdmissionCreateNestedManyWithoutDischargedByInput
+  bedOccupanciesCheckedIn?: Prisma.BedOccupancyCreateNestedManyWithoutCheckedInByInput
+  bedOccupanciesCheckedOut?: Prisma.BedOccupancyCreateNestedManyWithoutCheckedOutByInput
+  dispenseRecordsHandled?: Prisma.DispenseRecordCreateNestedManyWithoutDispensedByInput
+  stockMovementsCreated?: Prisma.StockMovementCreateNestedManyWithoutCreatedByInput
+  createdInvoices?: Prisma.InvoiceCreateNestedManyWithoutCreatedByInput
+  createdPayments?: Prisma.PaymentCreateNestedManyWithoutCreatedByInput
+  staffCalendars?: Prisma.CalendarCreateNestedManyWithoutUserInput
+  calendarEvents?: Prisma.CalendarEventCreateNestedManyWithoutUserInput
+  assignedShifts?: Prisma.ShiftCreateNestedManyWithoutUserInput
+  assignedShiftsCreated?: Prisma.ShiftCreateNestedManyWithoutAssignedByInput
+  swappedFromShifts?: Prisma.ShiftCreateNestedManyWithoutSwappedFromInput
+  shiftAttendances?: Prisma.ShiftAttendanceCreateNestedManyWithoutUserInput
+  eodReportsAuthored?: Prisma.ShiftEodReportCreateNestedManyWithoutUserInput
+  eodReportsHandedOver?: Prisma.ShiftEodReportCreateNestedManyWithoutHandoverToInput
+  eodReportsReviewed?: Prisma.ShiftEodReportCreateNestedManyWithoutReviewedByInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorUserInput
+  notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
+  uploadedFiles?: Prisma.FileAttachmentCreateNestedManyWithoutUploadedByInput
+}
+
+export type UserUncheckedCreateWithoutShiftAttendanceBreaksInput = {
+  id?: string
+  firstName: string
+  lastName: string
+  otherNames?: string | null
+  email: string
+  phone?: string | null
+  passwordHash?: string | null
+  hasPassword?: boolean
+  status?: $Enums.UserStatus
+  lastLoginAt?: Date | string | null
+  primaryLocationId?: string | null
+  profileUrl?: string | null
+  hasChangePassword?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  deletedAt?: Date | string | null
+  deactivatedMember?: Prisma.MembershipUncheckedCreateNestedManyWithoutDeactivatedByInput
+  otp?: Prisma.OtpUncheckedCreateNestedOneWithoutUserInput
+  sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
+  memberships?: Prisma.MembershipUncheckedCreateNestedManyWithoutUserInput
+  invitesSent?: Prisma.MembershipInviteUncheckedCreateNestedManyWithoutInvitedByInput
+  invitesAccepted?: Prisma.MembershipInviteUncheckedCreateNestedManyWithoutAcceptedByInput
+  inviteRevoked?: Prisma.MembershipInviteUncheckedCreateNestedManyWithoutRevokedByInput
+  appointmentsAsClinician?: Prisma.AppointmentUncheckedCreateNestedManyWithoutClinicianInput
+  encountersAsClinician?: Prisma.EncounterUncheckedCreateNestedManyWithoutClinicianInput
+  prescriptionsWritten?: Prisma.PrescriptionUncheckedCreateNestedManyWithoutPrescribedByInput
+  labOrdersOrdered?: Prisma.LabOrderUncheckedCreateNestedManyWithoutOrderedByInput
+  radiologyOrdersOrdered?: Prisma.RadiologyOrderUncheckedCreateNestedManyWithoutOrderedByInput
+  admissionsAdmitted?: Prisma.AdmissionUncheckedCreateNestedManyWithoutAdmittedByInput
+  admissionsDischarged?: Prisma.AdmissionUncheckedCreateNestedManyWithoutDischargedByInput
+  bedOccupanciesCheckedIn?: Prisma.BedOccupancyUncheckedCreateNestedManyWithoutCheckedInByInput
+  bedOccupanciesCheckedOut?: Prisma.BedOccupancyUncheckedCreateNestedManyWithoutCheckedOutByInput
+  dispenseRecordsHandled?: Prisma.DispenseRecordUncheckedCreateNestedManyWithoutDispensedByInput
+  stockMovementsCreated?: Prisma.StockMovementUncheckedCreateNestedManyWithoutCreatedByInput
+  createdInvoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutCreatedByInput
+  createdPayments?: Prisma.PaymentUncheckedCreateNestedManyWithoutCreatedByInput
+  staffCalendars?: Prisma.CalendarUncheckedCreateNestedManyWithoutUserInput
+  calendarEvents?: Prisma.CalendarEventUncheckedCreateNestedManyWithoutUserInput
+  assignedShifts?: Prisma.ShiftUncheckedCreateNestedManyWithoutUserInput
+  assignedShiftsCreated?: Prisma.ShiftUncheckedCreateNestedManyWithoutAssignedByInput
+  swappedFromShifts?: Prisma.ShiftUncheckedCreateNestedManyWithoutSwappedFromInput
+  shiftAttendances?: Prisma.ShiftAttendanceUncheckedCreateNestedManyWithoutUserInput
+  eodReportsAuthored?: Prisma.ShiftEodReportUncheckedCreateNestedManyWithoutUserInput
+  eodReportsHandedOver?: Prisma.ShiftEodReportUncheckedCreateNestedManyWithoutHandoverToInput
+  eodReportsReviewed?: Prisma.ShiftEodReportUncheckedCreateNestedManyWithoutReviewedByInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorUserInput
+  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
+  uploadedFiles?: Prisma.FileAttachmentUncheckedCreateNestedManyWithoutUploadedByInput
+}
+
+export type UserCreateOrConnectWithoutShiftAttendanceBreaksInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutShiftAttendanceBreaksInput, Prisma.UserUncheckedCreateWithoutShiftAttendanceBreaksInput>
+}
+
+export type UserUpsertWithoutShiftAttendanceBreaksInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutShiftAttendanceBreaksInput, Prisma.UserUncheckedUpdateWithoutShiftAttendanceBreaksInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutShiftAttendanceBreaksInput, Prisma.UserUncheckedCreateWithoutShiftAttendanceBreaksInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutShiftAttendanceBreaksInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutShiftAttendanceBreaksInput, Prisma.UserUncheckedUpdateWithoutShiftAttendanceBreaksInput>
+}
+
+export type UserUpdateWithoutShiftAttendanceBreaksInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  firstName?: Prisma.StringFieldUpdateOperationsInput | string
+  lastName?: Prisma.StringFieldUpdateOperationsInput | string
+  otherNames?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  hasPassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+  lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  profileUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  hasChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  primaryLocation?: Prisma.LocationUpdateOneWithoutPrimaryUsersNestedInput
+  deactivatedMember?: Prisma.MembershipUpdateManyWithoutDeactivatedByNestedInput
+  otp?: Prisma.OtpUpdateOneWithoutUserNestedInput
+  sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
+  memberships?: Prisma.MembershipUpdateManyWithoutUserNestedInput
+  invitesSent?: Prisma.MembershipInviteUpdateManyWithoutInvitedByNestedInput
+  invitesAccepted?: Prisma.MembershipInviteUpdateManyWithoutAcceptedByNestedInput
+  inviteRevoked?: Prisma.MembershipInviteUpdateManyWithoutRevokedByNestedInput
+  appointmentsAsClinician?: Prisma.AppointmentUpdateManyWithoutClinicianNestedInput
+  encountersAsClinician?: Prisma.EncounterUpdateManyWithoutClinicianNestedInput
+  prescriptionsWritten?: Prisma.PrescriptionUpdateManyWithoutPrescribedByNestedInput
+  labOrdersOrdered?: Prisma.LabOrderUpdateManyWithoutOrderedByNestedInput
+  radiologyOrdersOrdered?: Prisma.RadiologyOrderUpdateManyWithoutOrderedByNestedInput
+  admissionsAdmitted?: Prisma.AdmissionUpdateManyWithoutAdmittedByNestedInput
+  admissionsDischarged?: Prisma.AdmissionUpdateManyWithoutDischargedByNestedInput
+  bedOccupanciesCheckedIn?: Prisma.BedOccupancyUpdateManyWithoutCheckedInByNestedInput
+  bedOccupanciesCheckedOut?: Prisma.BedOccupancyUpdateManyWithoutCheckedOutByNestedInput
+  dispenseRecordsHandled?: Prisma.DispenseRecordUpdateManyWithoutDispensedByNestedInput
+  stockMovementsCreated?: Prisma.StockMovementUpdateManyWithoutCreatedByNestedInput
+  createdInvoices?: Prisma.InvoiceUpdateManyWithoutCreatedByNestedInput
+  createdPayments?: Prisma.PaymentUpdateManyWithoutCreatedByNestedInput
+  staffCalendars?: Prisma.CalendarUpdateManyWithoutUserNestedInput
+  calendarEvents?: Prisma.CalendarEventUpdateManyWithoutUserNestedInput
+  assignedShifts?: Prisma.ShiftUpdateManyWithoutUserNestedInput
+  assignedShiftsCreated?: Prisma.ShiftUpdateManyWithoutAssignedByNestedInput
+  swappedFromShifts?: Prisma.ShiftUpdateManyWithoutSwappedFromNestedInput
+  shiftAttendances?: Prisma.ShiftAttendanceUpdateManyWithoutUserNestedInput
+  eodReportsAuthored?: Prisma.ShiftEodReportUpdateManyWithoutUserNestedInput
+  eodReportsHandedOver?: Prisma.ShiftEodReportUpdateManyWithoutHandoverToNestedInput
+  eodReportsReviewed?: Prisma.ShiftEodReportUpdateManyWithoutReviewedByNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutActorUserNestedInput
+  notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
+  uploadedFiles?: Prisma.FileAttachmentUpdateManyWithoutUploadedByNestedInput
+}
+
+export type UserUncheckedUpdateWithoutShiftAttendanceBreaksInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  firstName?: Prisma.StringFieldUpdateOperationsInput | string
+  lastName?: Prisma.StringFieldUpdateOperationsInput | string
+  otherNames?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  hasPassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+  lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  primaryLocationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  profileUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  hasChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deactivatedMember?: Prisma.MembershipUncheckedUpdateManyWithoutDeactivatedByNestedInput
+  otp?: Prisma.OtpUncheckedUpdateOneWithoutUserNestedInput
+  sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
+  memberships?: Prisma.MembershipUncheckedUpdateManyWithoutUserNestedInput
+  invitesSent?: Prisma.MembershipInviteUncheckedUpdateManyWithoutInvitedByNestedInput
+  invitesAccepted?: Prisma.MembershipInviteUncheckedUpdateManyWithoutAcceptedByNestedInput
+  inviteRevoked?: Prisma.MembershipInviteUncheckedUpdateManyWithoutRevokedByNestedInput
+  appointmentsAsClinician?: Prisma.AppointmentUncheckedUpdateManyWithoutClinicianNestedInput
+  encountersAsClinician?: Prisma.EncounterUncheckedUpdateManyWithoutClinicianNestedInput
+  prescriptionsWritten?: Prisma.PrescriptionUncheckedUpdateManyWithoutPrescribedByNestedInput
+  labOrdersOrdered?: Prisma.LabOrderUncheckedUpdateManyWithoutOrderedByNestedInput
+  radiologyOrdersOrdered?: Prisma.RadiologyOrderUncheckedUpdateManyWithoutOrderedByNestedInput
+  admissionsAdmitted?: Prisma.AdmissionUncheckedUpdateManyWithoutAdmittedByNestedInput
+  admissionsDischarged?: Prisma.AdmissionUncheckedUpdateManyWithoutDischargedByNestedInput
+  bedOccupanciesCheckedIn?: Prisma.BedOccupancyUncheckedUpdateManyWithoutCheckedInByNestedInput
+  bedOccupanciesCheckedOut?: Prisma.BedOccupancyUncheckedUpdateManyWithoutCheckedOutByNestedInput
+  dispenseRecordsHandled?: Prisma.DispenseRecordUncheckedUpdateManyWithoutDispensedByNestedInput
+  stockMovementsCreated?: Prisma.StockMovementUncheckedUpdateManyWithoutCreatedByNestedInput
+  createdInvoices?: Prisma.InvoiceUncheckedUpdateManyWithoutCreatedByNestedInput
+  createdPayments?: Prisma.PaymentUncheckedUpdateManyWithoutCreatedByNestedInput
+  staffCalendars?: Prisma.CalendarUncheckedUpdateManyWithoutUserNestedInput
+  calendarEvents?: Prisma.CalendarEventUncheckedUpdateManyWithoutUserNestedInput
+  assignedShifts?: Prisma.ShiftUncheckedUpdateManyWithoutUserNestedInput
+  assignedShiftsCreated?: Prisma.ShiftUncheckedUpdateManyWithoutAssignedByNestedInput
+  swappedFromShifts?: Prisma.ShiftUncheckedUpdateManyWithoutSwappedFromNestedInput
+  shiftAttendances?: Prisma.ShiftAttendanceUncheckedUpdateManyWithoutUserNestedInput
   eodReportsAuthored?: Prisma.ShiftEodReportUncheckedUpdateManyWithoutUserNestedInput
   eodReportsHandedOver?: Prisma.ShiftEodReportUncheckedUpdateManyWithoutHandoverToNestedInput
   eodReportsReviewed?: Prisma.ShiftEodReportUncheckedUpdateManyWithoutReviewedByNestedInput
@@ -6719,6 +7058,7 @@ export type UserCreateWithoutEodReportsAuthoredInput = {
   assignedShiftsCreated?: Prisma.ShiftCreateNestedManyWithoutAssignedByInput
   swappedFromShifts?: Prisma.ShiftCreateNestedManyWithoutSwappedFromInput
   shiftAttendances?: Prisma.ShiftAttendanceCreateNestedManyWithoutUserInput
+  shiftAttendanceBreaks?: Prisma.ShiftAttendanceBreakCreateNestedManyWithoutUserInput
   eodReportsHandedOver?: Prisma.ShiftEodReportCreateNestedManyWithoutHandoverToInput
   eodReportsReviewed?: Prisma.ShiftEodReportCreateNestedManyWithoutReviewedByInput
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorUserInput
@@ -6769,6 +7109,7 @@ export type UserUncheckedCreateWithoutEodReportsAuthoredInput = {
   assignedShiftsCreated?: Prisma.ShiftUncheckedCreateNestedManyWithoutAssignedByInput
   swappedFromShifts?: Prisma.ShiftUncheckedCreateNestedManyWithoutSwappedFromInput
   shiftAttendances?: Prisma.ShiftAttendanceUncheckedCreateNestedManyWithoutUserInput
+  shiftAttendanceBreaks?: Prisma.ShiftAttendanceBreakUncheckedCreateNestedManyWithoutUserInput
   eodReportsHandedOver?: Prisma.ShiftEodReportUncheckedCreateNestedManyWithoutHandoverToInput
   eodReportsReviewed?: Prisma.ShiftEodReportUncheckedCreateNestedManyWithoutReviewedByInput
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorUserInput
@@ -6824,6 +7165,7 @@ export type UserCreateWithoutEodReportsHandedOverInput = {
   assignedShiftsCreated?: Prisma.ShiftCreateNestedManyWithoutAssignedByInput
   swappedFromShifts?: Prisma.ShiftCreateNestedManyWithoutSwappedFromInput
   shiftAttendances?: Prisma.ShiftAttendanceCreateNestedManyWithoutUserInput
+  shiftAttendanceBreaks?: Prisma.ShiftAttendanceBreakCreateNestedManyWithoutUserInput
   eodReportsAuthored?: Prisma.ShiftEodReportCreateNestedManyWithoutUserInput
   eodReportsReviewed?: Prisma.ShiftEodReportCreateNestedManyWithoutReviewedByInput
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorUserInput
@@ -6874,6 +7216,7 @@ export type UserUncheckedCreateWithoutEodReportsHandedOverInput = {
   assignedShiftsCreated?: Prisma.ShiftUncheckedCreateNestedManyWithoutAssignedByInput
   swappedFromShifts?: Prisma.ShiftUncheckedCreateNestedManyWithoutSwappedFromInput
   shiftAttendances?: Prisma.ShiftAttendanceUncheckedCreateNestedManyWithoutUserInput
+  shiftAttendanceBreaks?: Prisma.ShiftAttendanceBreakUncheckedCreateNestedManyWithoutUserInput
   eodReportsAuthored?: Prisma.ShiftEodReportUncheckedCreateNestedManyWithoutUserInput
   eodReportsReviewed?: Prisma.ShiftEodReportUncheckedCreateNestedManyWithoutReviewedByInput
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorUserInput
@@ -6929,6 +7272,7 @@ export type UserCreateWithoutEodReportsReviewedInput = {
   assignedShiftsCreated?: Prisma.ShiftCreateNestedManyWithoutAssignedByInput
   swappedFromShifts?: Prisma.ShiftCreateNestedManyWithoutSwappedFromInput
   shiftAttendances?: Prisma.ShiftAttendanceCreateNestedManyWithoutUserInput
+  shiftAttendanceBreaks?: Prisma.ShiftAttendanceBreakCreateNestedManyWithoutUserInput
   eodReportsAuthored?: Prisma.ShiftEodReportCreateNestedManyWithoutUserInput
   eodReportsHandedOver?: Prisma.ShiftEodReportCreateNestedManyWithoutHandoverToInput
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorUserInput
@@ -6979,6 +7323,7 @@ export type UserUncheckedCreateWithoutEodReportsReviewedInput = {
   assignedShiftsCreated?: Prisma.ShiftUncheckedCreateNestedManyWithoutAssignedByInput
   swappedFromShifts?: Prisma.ShiftUncheckedCreateNestedManyWithoutSwappedFromInput
   shiftAttendances?: Prisma.ShiftAttendanceUncheckedCreateNestedManyWithoutUserInput
+  shiftAttendanceBreaks?: Prisma.ShiftAttendanceBreakUncheckedCreateNestedManyWithoutUserInput
   eodReportsAuthored?: Prisma.ShiftEodReportUncheckedCreateNestedManyWithoutUserInput
   eodReportsHandedOver?: Prisma.ShiftEodReportUncheckedCreateNestedManyWithoutHandoverToInput
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorUserInput
@@ -7045,6 +7390,7 @@ export type UserUpdateWithoutEodReportsAuthoredInput = {
   assignedShiftsCreated?: Prisma.ShiftUpdateManyWithoutAssignedByNestedInput
   swappedFromShifts?: Prisma.ShiftUpdateManyWithoutSwappedFromNestedInput
   shiftAttendances?: Prisma.ShiftAttendanceUpdateManyWithoutUserNestedInput
+  shiftAttendanceBreaks?: Prisma.ShiftAttendanceBreakUpdateManyWithoutUserNestedInput
   eodReportsHandedOver?: Prisma.ShiftEodReportUpdateManyWithoutHandoverToNestedInput
   eodReportsReviewed?: Prisma.ShiftEodReportUpdateManyWithoutReviewedByNestedInput
   auditLogs?: Prisma.AuditLogUpdateManyWithoutActorUserNestedInput
@@ -7095,6 +7441,7 @@ export type UserUncheckedUpdateWithoutEodReportsAuthoredInput = {
   assignedShiftsCreated?: Prisma.ShiftUncheckedUpdateManyWithoutAssignedByNestedInput
   swappedFromShifts?: Prisma.ShiftUncheckedUpdateManyWithoutSwappedFromNestedInput
   shiftAttendances?: Prisma.ShiftAttendanceUncheckedUpdateManyWithoutUserNestedInput
+  shiftAttendanceBreaks?: Prisma.ShiftAttendanceBreakUncheckedUpdateManyWithoutUserNestedInput
   eodReportsHandedOver?: Prisma.ShiftEodReportUncheckedUpdateManyWithoutHandoverToNestedInput
   eodReportsReviewed?: Prisma.ShiftEodReportUncheckedUpdateManyWithoutReviewedByNestedInput
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorUserNestedInput
@@ -7156,6 +7503,7 @@ export type UserUpdateWithoutEodReportsHandedOverInput = {
   assignedShiftsCreated?: Prisma.ShiftUpdateManyWithoutAssignedByNestedInput
   swappedFromShifts?: Prisma.ShiftUpdateManyWithoutSwappedFromNestedInput
   shiftAttendances?: Prisma.ShiftAttendanceUpdateManyWithoutUserNestedInput
+  shiftAttendanceBreaks?: Prisma.ShiftAttendanceBreakUpdateManyWithoutUserNestedInput
   eodReportsAuthored?: Prisma.ShiftEodReportUpdateManyWithoutUserNestedInput
   eodReportsReviewed?: Prisma.ShiftEodReportUpdateManyWithoutReviewedByNestedInput
   auditLogs?: Prisma.AuditLogUpdateManyWithoutActorUserNestedInput
@@ -7206,6 +7554,7 @@ export type UserUncheckedUpdateWithoutEodReportsHandedOverInput = {
   assignedShiftsCreated?: Prisma.ShiftUncheckedUpdateManyWithoutAssignedByNestedInput
   swappedFromShifts?: Prisma.ShiftUncheckedUpdateManyWithoutSwappedFromNestedInput
   shiftAttendances?: Prisma.ShiftAttendanceUncheckedUpdateManyWithoutUserNestedInput
+  shiftAttendanceBreaks?: Prisma.ShiftAttendanceBreakUncheckedUpdateManyWithoutUserNestedInput
   eodReportsAuthored?: Prisma.ShiftEodReportUncheckedUpdateManyWithoutUserNestedInput
   eodReportsReviewed?: Prisma.ShiftEodReportUncheckedUpdateManyWithoutReviewedByNestedInput
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorUserNestedInput
@@ -7267,6 +7616,7 @@ export type UserUpdateWithoutEodReportsReviewedInput = {
   assignedShiftsCreated?: Prisma.ShiftUpdateManyWithoutAssignedByNestedInput
   swappedFromShifts?: Prisma.ShiftUpdateManyWithoutSwappedFromNestedInput
   shiftAttendances?: Prisma.ShiftAttendanceUpdateManyWithoutUserNestedInput
+  shiftAttendanceBreaks?: Prisma.ShiftAttendanceBreakUpdateManyWithoutUserNestedInput
   eodReportsAuthored?: Prisma.ShiftEodReportUpdateManyWithoutUserNestedInput
   eodReportsHandedOver?: Prisma.ShiftEodReportUpdateManyWithoutHandoverToNestedInput
   auditLogs?: Prisma.AuditLogUpdateManyWithoutActorUserNestedInput
@@ -7317,6 +7667,7 @@ export type UserUncheckedUpdateWithoutEodReportsReviewedInput = {
   assignedShiftsCreated?: Prisma.ShiftUncheckedUpdateManyWithoutAssignedByNestedInput
   swappedFromShifts?: Prisma.ShiftUncheckedUpdateManyWithoutSwappedFromNestedInput
   shiftAttendances?: Prisma.ShiftAttendanceUncheckedUpdateManyWithoutUserNestedInput
+  shiftAttendanceBreaks?: Prisma.ShiftAttendanceBreakUncheckedUpdateManyWithoutUserNestedInput
   eodReportsAuthored?: Prisma.ShiftEodReportUncheckedUpdateManyWithoutUserNestedInput
   eodReportsHandedOver?: Prisma.ShiftEodReportUncheckedUpdateManyWithoutHandoverToNestedInput
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorUserNestedInput
@@ -7366,6 +7717,7 @@ export type UserCreateWithoutDispenseRecordsHandledInput = {
   assignedShiftsCreated?: Prisma.ShiftCreateNestedManyWithoutAssignedByInput
   swappedFromShifts?: Prisma.ShiftCreateNestedManyWithoutSwappedFromInput
   shiftAttendances?: Prisma.ShiftAttendanceCreateNestedManyWithoutUserInput
+  shiftAttendanceBreaks?: Prisma.ShiftAttendanceBreakCreateNestedManyWithoutUserInput
   eodReportsAuthored?: Prisma.ShiftEodReportCreateNestedManyWithoutUserInput
   eodReportsHandedOver?: Prisma.ShiftEodReportCreateNestedManyWithoutHandoverToInput
   eodReportsReviewed?: Prisma.ShiftEodReportCreateNestedManyWithoutReviewedByInput
@@ -7416,6 +7768,7 @@ export type UserUncheckedCreateWithoutDispenseRecordsHandledInput = {
   assignedShiftsCreated?: Prisma.ShiftUncheckedCreateNestedManyWithoutAssignedByInput
   swappedFromShifts?: Prisma.ShiftUncheckedCreateNestedManyWithoutSwappedFromInput
   shiftAttendances?: Prisma.ShiftAttendanceUncheckedCreateNestedManyWithoutUserInput
+  shiftAttendanceBreaks?: Prisma.ShiftAttendanceBreakUncheckedCreateNestedManyWithoutUserInput
   eodReportsAuthored?: Prisma.ShiftEodReportUncheckedCreateNestedManyWithoutUserInput
   eodReportsHandedOver?: Prisma.ShiftEodReportUncheckedCreateNestedManyWithoutHandoverToInput
   eodReportsReviewed?: Prisma.ShiftEodReportUncheckedCreateNestedManyWithoutReviewedByInput
@@ -7482,6 +7835,7 @@ export type UserUpdateWithoutDispenseRecordsHandledInput = {
   assignedShiftsCreated?: Prisma.ShiftUpdateManyWithoutAssignedByNestedInput
   swappedFromShifts?: Prisma.ShiftUpdateManyWithoutSwappedFromNestedInput
   shiftAttendances?: Prisma.ShiftAttendanceUpdateManyWithoutUserNestedInput
+  shiftAttendanceBreaks?: Prisma.ShiftAttendanceBreakUpdateManyWithoutUserNestedInput
   eodReportsAuthored?: Prisma.ShiftEodReportUpdateManyWithoutUserNestedInput
   eodReportsHandedOver?: Prisma.ShiftEodReportUpdateManyWithoutHandoverToNestedInput
   eodReportsReviewed?: Prisma.ShiftEodReportUpdateManyWithoutReviewedByNestedInput
@@ -7532,6 +7886,7 @@ export type UserUncheckedUpdateWithoutDispenseRecordsHandledInput = {
   assignedShiftsCreated?: Prisma.ShiftUncheckedUpdateManyWithoutAssignedByNestedInput
   swappedFromShifts?: Prisma.ShiftUncheckedUpdateManyWithoutSwappedFromNestedInput
   shiftAttendances?: Prisma.ShiftAttendanceUncheckedUpdateManyWithoutUserNestedInput
+  shiftAttendanceBreaks?: Prisma.ShiftAttendanceBreakUncheckedUpdateManyWithoutUserNestedInput
   eodReportsAuthored?: Prisma.ShiftEodReportUncheckedUpdateManyWithoutUserNestedInput
   eodReportsHandedOver?: Prisma.ShiftEodReportUncheckedUpdateManyWithoutHandoverToNestedInput
   eodReportsReviewed?: Prisma.ShiftEodReportUncheckedUpdateManyWithoutReviewedByNestedInput
@@ -7582,6 +7937,7 @@ export type UserCreateWithoutRadiologyOrdersOrderedInput = {
   assignedShiftsCreated?: Prisma.ShiftCreateNestedManyWithoutAssignedByInput
   swappedFromShifts?: Prisma.ShiftCreateNestedManyWithoutSwappedFromInput
   shiftAttendances?: Prisma.ShiftAttendanceCreateNestedManyWithoutUserInput
+  shiftAttendanceBreaks?: Prisma.ShiftAttendanceBreakCreateNestedManyWithoutUserInput
   eodReportsAuthored?: Prisma.ShiftEodReportCreateNestedManyWithoutUserInput
   eodReportsHandedOver?: Prisma.ShiftEodReportCreateNestedManyWithoutHandoverToInput
   eodReportsReviewed?: Prisma.ShiftEodReportCreateNestedManyWithoutReviewedByInput
@@ -7632,6 +7988,7 @@ export type UserUncheckedCreateWithoutRadiologyOrdersOrderedInput = {
   assignedShiftsCreated?: Prisma.ShiftUncheckedCreateNestedManyWithoutAssignedByInput
   swappedFromShifts?: Prisma.ShiftUncheckedCreateNestedManyWithoutSwappedFromInput
   shiftAttendances?: Prisma.ShiftAttendanceUncheckedCreateNestedManyWithoutUserInput
+  shiftAttendanceBreaks?: Prisma.ShiftAttendanceBreakUncheckedCreateNestedManyWithoutUserInput
   eodReportsAuthored?: Prisma.ShiftEodReportUncheckedCreateNestedManyWithoutUserInput
   eodReportsHandedOver?: Prisma.ShiftEodReportUncheckedCreateNestedManyWithoutHandoverToInput
   eodReportsReviewed?: Prisma.ShiftEodReportUncheckedCreateNestedManyWithoutReviewedByInput
@@ -7698,6 +8055,7 @@ export type UserUpdateWithoutRadiologyOrdersOrderedInput = {
   assignedShiftsCreated?: Prisma.ShiftUpdateManyWithoutAssignedByNestedInput
   swappedFromShifts?: Prisma.ShiftUpdateManyWithoutSwappedFromNestedInput
   shiftAttendances?: Prisma.ShiftAttendanceUpdateManyWithoutUserNestedInput
+  shiftAttendanceBreaks?: Prisma.ShiftAttendanceBreakUpdateManyWithoutUserNestedInput
   eodReportsAuthored?: Prisma.ShiftEodReportUpdateManyWithoutUserNestedInput
   eodReportsHandedOver?: Prisma.ShiftEodReportUpdateManyWithoutHandoverToNestedInput
   eodReportsReviewed?: Prisma.ShiftEodReportUpdateManyWithoutReviewedByNestedInput
@@ -7748,6 +8106,7 @@ export type UserUncheckedUpdateWithoutRadiologyOrdersOrderedInput = {
   assignedShiftsCreated?: Prisma.ShiftUncheckedUpdateManyWithoutAssignedByNestedInput
   swappedFromShifts?: Prisma.ShiftUncheckedUpdateManyWithoutSwappedFromNestedInput
   shiftAttendances?: Prisma.ShiftAttendanceUncheckedUpdateManyWithoutUserNestedInput
+  shiftAttendanceBreaks?: Prisma.ShiftAttendanceBreakUncheckedUpdateManyWithoutUserNestedInput
   eodReportsAuthored?: Prisma.ShiftEodReportUncheckedUpdateManyWithoutUserNestedInput
   eodReportsHandedOver?: Prisma.ShiftEodReportUncheckedUpdateManyWithoutHandoverToNestedInput
   eodReportsReviewed?: Prisma.ShiftEodReportUncheckedUpdateManyWithoutReviewedByNestedInput
@@ -7799,6 +8158,7 @@ export type UserCreateWithoutAuditLogsInput = {
   assignedShiftsCreated?: Prisma.ShiftCreateNestedManyWithoutAssignedByInput
   swappedFromShifts?: Prisma.ShiftCreateNestedManyWithoutSwappedFromInput
   shiftAttendances?: Prisma.ShiftAttendanceCreateNestedManyWithoutUserInput
+  shiftAttendanceBreaks?: Prisma.ShiftAttendanceBreakCreateNestedManyWithoutUserInput
   eodReportsAuthored?: Prisma.ShiftEodReportCreateNestedManyWithoutUserInput
   eodReportsHandedOver?: Prisma.ShiftEodReportCreateNestedManyWithoutHandoverToInput
   eodReportsReviewed?: Prisma.ShiftEodReportCreateNestedManyWithoutReviewedByInput
@@ -7849,6 +8209,7 @@ export type UserUncheckedCreateWithoutAuditLogsInput = {
   assignedShiftsCreated?: Prisma.ShiftUncheckedCreateNestedManyWithoutAssignedByInput
   swappedFromShifts?: Prisma.ShiftUncheckedCreateNestedManyWithoutSwappedFromInput
   shiftAttendances?: Prisma.ShiftAttendanceUncheckedCreateNestedManyWithoutUserInput
+  shiftAttendanceBreaks?: Prisma.ShiftAttendanceBreakUncheckedCreateNestedManyWithoutUserInput
   eodReportsAuthored?: Prisma.ShiftEodReportUncheckedCreateNestedManyWithoutUserInput
   eodReportsHandedOver?: Prisma.ShiftEodReportUncheckedCreateNestedManyWithoutHandoverToInput
   eodReportsReviewed?: Prisma.ShiftEodReportUncheckedCreateNestedManyWithoutReviewedByInput
@@ -7915,6 +8276,7 @@ export type UserUpdateWithoutAuditLogsInput = {
   assignedShiftsCreated?: Prisma.ShiftUpdateManyWithoutAssignedByNestedInput
   swappedFromShifts?: Prisma.ShiftUpdateManyWithoutSwappedFromNestedInput
   shiftAttendances?: Prisma.ShiftAttendanceUpdateManyWithoutUserNestedInput
+  shiftAttendanceBreaks?: Prisma.ShiftAttendanceBreakUpdateManyWithoutUserNestedInput
   eodReportsAuthored?: Prisma.ShiftEodReportUpdateManyWithoutUserNestedInput
   eodReportsHandedOver?: Prisma.ShiftEodReportUpdateManyWithoutHandoverToNestedInput
   eodReportsReviewed?: Prisma.ShiftEodReportUpdateManyWithoutReviewedByNestedInput
@@ -7965,6 +8327,7 @@ export type UserUncheckedUpdateWithoutAuditLogsInput = {
   assignedShiftsCreated?: Prisma.ShiftUncheckedUpdateManyWithoutAssignedByNestedInput
   swappedFromShifts?: Prisma.ShiftUncheckedUpdateManyWithoutSwappedFromNestedInput
   shiftAttendances?: Prisma.ShiftAttendanceUncheckedUpdateManyWithoutUserNestedInput
+  shiftAttendanceBreaks?: Prisma.ShiftAttendanceBreakUncheckedUpdateManyWithoutUserNestedInput
   eodReportsAuthored?: Prisma.ShiftEodReportUncheckedUpdateManyWithoutUserNestedInput
   eodReportsHandedOver?: Prisma.ShiftEodReportUncheckedUpdateManyWithoutHandoverToNestedInput
   eodReportsReviewed?: Prisma.ShiftEodReportUncheckedUpdateManyWithoutReviewedByNestedInput
@@ -8015,6 +8378,7 @@ export type UserCreateWithoutNotificationsInput = {
   assignedShiftsCreated?: Prisma.ShiftCreateNestedManyWithoutAssignedByInput
   swappedFromShifts?: Prisma.ShiftCreateNestedManyWithoutSwappedFromInput
   shiftAttendances?: Prisma.ShiftAttendanceCreateNestedManyWithoutUserInput
+  shiftAttendanceBreaks?: Prisma.ShiftAttendanceBreakCreateNestedManyWithoutUserInput
   eodReportsAuthored?: Prisma.ShiftEodReportCreateNestedManyWithoutUserInput
   eodReportsHandedOver?: Prisma.ShiftEodReportCreateNestedManyWithoutHandoverToInput
   eodReportsReviewed?: Prisma.ShiftEodReportCreateNestedManyWithoutReviewedByInput
@@ -8065,6 +8429,7 @@ export type UserUncheckedCreateWithoutNotificationsInput = {
   assignedShiftsCreated?: Prisma.ShiftUncheckedCreateNestedManyWithoutAssignedByInput
   swappedFromShifts?: Prisma.ShiftUncheckedCreateNestedManyWithoutSwappedFromInput
   shiftAttendances?: Prisma.ShiftAttendanceUncheckedCreateNestedManyWithoutUserInput
+  shiftAttendanceBreaks?: Prisma.ShiftAttendanceBreakUncheckedCreateNestedManyWithoutUserInput
   eodReportsAuthored?: Prisma.ShiftEodReportUncheckedCreateNestedManyWithoutUserInput
   eodReportsHandedOver?: Prisma.ShiftEodReportUncheckedCreateNestedManyWithoutHandoverToInput
   eodReportsReviewed?: Prisma.ShiftEodReportUncheckedCreateNestedManyWithoutReviewedByInput
@@ -8131,6 +8496,7 @@ export type UserUpdateWithoutNotificationsInput = {
   assignedShiftsCreated?: Prisma.ShiftUpdateManyWithoutAssignedByNestedInput
   swappedFromShifts?: Prisma.ShiftUpdateManyWithoutSwappedFromNestedInput
   shiftAttendances?: Prisma.ShiftAttendanceUpdateManyWithoutUserNestedInput
+  shiftAttendanceBreaks?: Prisma.ShiftAttendanceBreakUpdateManyWithoutUserNestedInput
   eodReportsAuthored?: Prisma.ShiftEodReportUpdateManyWithoutUserNestedInput
   eodReportsHandedOver?: Prisma.ShiftEodReportUpdateManyWithoutHandoverToNestedInput
   eodReportsReviewed?: Prisma.ShiftEodReportUpdateManyWithoutReviewedByNestedInput
@@ -8181,6 +8547,7 @@ export type UserUncheckedUpdateWithoutNotificationsInput = {
   assignedShiftsCreated?: Prisma.ShiftUncheckedUpdateManyWithoutAssignedByNestedInput
   swappedFromShifts?: Prisma.ShiftUncheckedUpdateManyWithoutSwappedFromNestedInput
   shiftAttendances?: Prisma.ShiftAttendanceUncheckedUpdateManyWithoutUserNestedInput
+  shiftAttendanceBreaks?: Prisma.ShiftAttendanceBreakUncheckedUpdateManyWithoutUserNestedInput
   eodReportsAuthored?: Prisma.ShiftEodReportUncheckedUpdateManyWithoutUserNestedInput
   eodReportsHandedOver?: Prisma.ShiftEodReportUncheckedUpdateManyWithoutHandoverToNestedInput
   eodReportsReviewed?: Prisma.ShiftEodReportUncheckedUpdateManyWithoutReviewedByNestedInput
@@ -8231,6 +8598,7 @@ export type UserCreateWithoutUploadedFilesInput = {
   assignedShiftsCreated?: Prisma.ShiftCreateNestedManyWithoutAssignedByInput
   swappedFromShifts?: Prisma.ShiftCreateNestedManyWithoutSwappedFromInput
   shiftAttendances?: Prisma.ShiftAttendanceCreateNestedManyWithoutUserInput
+  shiftAttendanceBreaks?: Prisma.ShiftAttendanceBreakCreateNestedManyWithoutUserInput
   eodReportsAuthored?: Prisma.ShiftEodReportCreateNestedManyWithoutUserInput
   eodReportsHandedOver?: Prisma.ShiftEodReportCreateNestedManyWithoutHandoverToInput
   eodReportsReviewed?: Prisma.ShiftEodReportCreateNestedManyWithoutReviewedByInput
@@ -8281,6 +8649,7 @@ export type UserUncheckedCreateWithoutUploadedFilesInput = {
   assignedShiftsCreated?: Prisma.ShiftUncheckedCreateNestedManyWithoutAssignedByInput
   swappedFromShifts?: Prisma.ShiftUncheckedCreateNestedManyWithoutSwappedFromInput
   shiftAttendances?: Prisma.ShiftAttendanceUncheckedCreateNestedManyWithoutUserInput
+  shiftAttendanceBreaks?: Prisma.ShiftAttendanceBreakUncheckedCreateNestedManyWithoutUserInput
   eodReportsAuthored?: Prisma.ShiftEodReportUncheckedCreateNestedManyWithoutUserInput
   eodReportsHandedOver?: Prisma.ShiftEodReportUncheckedCreateNestedManyWithoutHandoverToInput
   eodReportsReviewed?: Prisma.ShiftEodReportUncheckedCreateNestedManyWithoutReviewedByInput
@@ -8347,6 +8716,7 @@ export type UserUpdateWithoutUploadedFilesInput = {
   assignedShiftsCreated?: Prisma.ShiftUpdateManyWithoutAssignedByNestedInput
   swappedFromShifts?: Prisma.ShiftUpdateManyWithoutSwappedFromNestedInput
   shiftAttendances?: Prisma.ShiftAttendanceUpdateManyWithoutUserNestedInput
+  shiftAttendanceBreaks?: Prisma.ShiftAttendanceBreakUpdateManyWithoutUserNestedInput
   eodReportsAuthored?: Prisma.ShiftEodReportUpdateManyWithoutUserNestedInput
   eodReportsHandedOver?: Prisma.ShiftEodReportUpdateManyWithoutHandoverToNestedInput
   eodReportsReviewed?: Prisma.ShiftEodReportUpdateManyWithoutReviewedByNestedInput
@@ -8397,6 +8767,7 @@ export type UserUncheckedUpdateWithoutUploadedFilesInput = {
   assignedShiftsCreated?: Prisma.ShiftUncheckedUpdateManyWithoutAssignedByNestedInput
   swappedFromShifts?: Prisma.ShiftUncheckedUpdateManyWithoutSwappedFromNestedInput
   shiftAttendances?: Prisma.ShiftAttendanceUncheckedUpdateManyWithoutUserNestedInput
+  shiftAttendanceBreaks?: Prisma.ShiftAttendanceBreakUncheckedUpdateManyWithoutUserNestedInput
   eodReportsAuthored?: Prisma.ShiftEodReportUncheckedUpdateManyWithoutUserNestedInput
   eodReportsHandedOver?: Prisma.ShiftEodReportUncheckedUpdateManyWithoutHandoverToNestedInput
   eodReportsReviewed?: Prisma.ShiftEodReportUncheckedUpdateManyWithoutReviewedByNestedInput
@@ -8464,6 +8835,7 @@ export type UserUpdateWithoutPrimaryLocationInput = {
   assignedShiftsCreated?: Prisma.ShiftUpdateManyWithoutAssignedByNestedInput
   swappedFromShifts?: Prisma.ShiftUpdateManyWithoutSwappedFromNestedInput
   shiftAttendances?: Prisma.ShiftAttendanceUpdateManyWithoutUserNestedInput
+  shiftAttendanceBreaks?: Prisma.ShiftAttendanceBreakUpdateManyWithoutUserNestedInput
   eodReportsAuthored?: Prisma.ShiftEodReportUpdateManyWithoutUserNestedInput
   eodReportsHandedOver?: Prisma.ShiftEodReportUpdateManyWithoutHandoverToNestedInput
   eodReportsReviewed?: Prisma.ShiftEodReportUpdateManyWithoutReviewedByNestedInput
@@ -8514,6 +8886,7 @@ export type UserUncheckedUpdateWithoutPrimaryLocationInput = {
   assignedShiftsCreated?: Prisma.ShiftUncheckedUpdateManyWithoutAssignedByNestedInput
   swappedFromShifts?: Prisma.ShiftUncheckedUpdateManyWithoutSwappedFromNestedInput
   shiftAttendances?: Prisma.ShiftAttendanceUncheckedUpdateManyWithoutUserNestedInput
+  shiftAttendanceBreaks?: Prisma.ShiftAttendanceBreakUncheckedUpdateManyWithoutUserNestedInput
   eodReportsAuthored?: Prisma.ShiftEodReportUncheckedUpdateManyWithoutUserNestedInput
   eodReportsHandedOver?: Prisma.ShiftEodReportUncheckedUpdateManyWithoutHandoverToNestedInput
   eodReportsReviewed?: Prisma.ShiftEodReportUncheckedUpdateManyWithoutReviewedByNestedInput
@@ -8571,6 +8944,7 @@ export type UserCountOutputType = {
   assignedShiftsCreated: number
   swappedFromShifts: number
   shiftAttendances: number
+  shiftAttendanceBreaks: number
   eodReportsAuthored: number
   eodReportsHandedOver: number
   eodReportsReviewed: number
@@ -8605,6 +8979,7 @@ export type UserCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.I
   assignedShiftsCreated?: boolean | UserCountOutputTypeCountAssignedShiftsCreatedArgs
   swappedFromShifts?: boolean | UserCountOutputTypeCountSwappedFromShiftsArgs
   shiftAttendances?: boolean | UserCountOutputTypeCountShiftAttendancesArgs
+  shiftAttendanceBreaks?: boolean | UserCountOutputTypeCountShiftAttendanceBreaksArgs
   eodReportsAuthored?: boolean | UserCountOutputTypeCountEodReportsAuthoredArgs
   eodReportsHandedOver?: boolean | UserCountOutputTypeCountEodReportsHandedOverArgs
   eodReportsReviewed?: boolean | UserCountOutputTypeCountEodReportsReviewedArgs
@@ -8801,6 +9176,13 @@ export type UserCountOutputTypeCountShiftAttendancesArgs<ExtArgs extends runtime
 /**
  * UserCountOutputType without action
  */
+export type UserCountOutputTypeCountShiftAttendanceBreaksArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.ShiftAttendanceBreakWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
 export type UserCountOutputTypeCountEodReportsAuthoredArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   where?: Prisma.ShiftEodReportWhereInput
 }
@@ -8885,6 +9267,7 @@ export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   assignedShiftsCreated?: boolean | Prisma.User$assignedShiftsCreatedArgs<ExtArgs>
   swappedFromShifts?: boolean | Prisma.User$swappedFromShiftsArgs<ExtArgs>
   shiftAttendances?: boolean | Prisma.User$shiftAttendancesArgs<ExtArgs>
+  shiftAttendanceBreaks?: boolean | Prisma.User$shiftAttendanceBreaksArgs<ExtArgs>
   eodReportsAuthored?: boolean | Prisma.User$eodReportsAuthoredArgs<ExtArgs>
   eodReportsHandedOver?: boolean | Prisma.User$eodReportsHandedOverArgs<ExtArgs>
   eodReportsReviewed?: boolean | Prisma.User$eodReportsReviewedArgs<ExtArgs>
@@ -8944,6 +9327,7 @@ export type UserInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   assignedShiftsCreated?: boolean | Prisma.User$assignedShiftsCreatedArgs<ExtArgs>
   swappedFromShifts?: boolean | Prisma.User$swappedFromShiftsArgs<ExtArgs>
   shiftAttendances?: boolean | Prisma.User$shiftAttendancesArgs<ExtArgs>
+  shiftAttendanceBreaks?: boolean | Prisma.User$shiftAttendanceBreaksArgs<ExtArgs>
   eodReportsAuthored?: boolean | Prisma.User$eodReportsAuthoredArgs<ExtArgs>
   eodReportsHandedOver?: boolean | Prisma.User$eodReportsHandedOverArgs<ExtArgs>
   eodReportsReviewed?: boolean | Prisma.User$eodReportsReviewedArgs<ExtArgs>
@@ -8983,6 +9367,7 @@ export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     assignedShiftsCreated: Prisma.$ShiftPayload<ExtArgs>[]
     swappedFromShifts: Prisma.$ShiftPayload<ExtArgs>[]
     shiftAttendances: Prisma.$ShiftAttendancePayload<ExtArgs>[]
+    shiftAttendanceBreaks: Prisma.$ShiftAttendanceBreakPayload<ExtArgs>[]
     eodReportsAuthored: Prisma.$ShiftEodReportPayload<ExtArgs>[]
     eodReportsHandedOver: Prisma.$ShiftEodReportPayload<ExtArgs>[]
     eodReportsReviewed: Prisma.$ShiftEodReportPayload<ExtArgs>[]
@@ -9374,6 +9759,7 @@ export interface Prisma__UserClient<T, Null = never, ExtArgs extends runtime.Typ
   assignedShiftsCreated<T extends Prisma.User$assignedShiftsCreatedArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$assignedShiftsCreatedArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ShiftPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   swappedFromShifts<T extends Prisma.User$swappedFromShiftsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$swappedFromShiftsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ShiftPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   shiftAttendances<T extends Prisma.User$shiftAttendancesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$shiftAttendancesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ShiftAttendancePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  shiftAttendanceBreaks<T extends Prisma.User$shiftAttendanceBreaksArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$shiftAttendanceBreaksArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ShiftAttendanceBreakPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   eodReportsAuthored<T extends Prisma.User$eodReportsAuthoredArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$eodReportsAuthoredArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ShiftEodReportPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   eodReportsHandedOver<T extends Prisma.User$eodReportsHandedOverArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$eodReportsHandedOverArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ShiftEodReportPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   eodReportsReviewed<T extends Prisma.User$eodReportsReviewedArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$eodReportsReviewedArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ShiftEodReportPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
@@ -10408,6 +10794,30 @@ export type User$shiftAttendancesArgs<ExtArgs extends runtime.Types.Extensions.I
   take?: number
   skip?: number
   distinct?: Prisma.ShiftAttendanceScalarFieldEnum | Prisma.ShiftAttendanceScalarFieldEnum[]
+}
+
+/**
+ * User.shiftAttendanceBreaks
+ */
+export type User$shiftAttendanceBreaksArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the ShiftAttendanceBreak
+   */
+  select?: Prisma.ShiftAttendanceBreakSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the ShiftAttendanceBreak
+   */
+  omit?: Prisma.ShiftAttendanceBreakOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ShiftAttendanceBreakInclude<ExtArgs> | null
+  where?: Prisma.ShiftAttendanceBreakWhereInput
+  orderBy?: Prisma.ShiftAttendanceBreakOrderByWithRelationInput | Prisma.ShiftAttendanceBreakOrderByWithRelationInput[]
+  cursor?: Prisma.ShiftAttendanceBreakWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.ShiftAttendanceBreakScalarFieldEnum | Prisma.ShiftAttendanceBreakScalarFieldEnum[]
 }
 
 /**

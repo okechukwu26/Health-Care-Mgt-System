@@ -225,6 +225,12 @@ export type Shift = Prisma.ShiftModel
  */
 export type ShiftAttendance = Prisma.ShiftAttendanceModel
 /**
+ * Model ShiftAttendanceBreak
+ * A pause within an active attendance session. An attendance can have many
+ * completed breaks but only one open break at a time (enforced by the use case).
+ */
+export type ShiftAttendanceBreak = Prisma.ShiftAttendanceBreakModel
+/**
  * Model ShiftEodReport
  * End of Day / End of Duty (EOD) Handover & Incident Report.
  * Submitted by clinical staff at the end of their shift to report duties performed,

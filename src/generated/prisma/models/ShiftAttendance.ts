@@ -30,11 +30,13 @@ export type AggregateShiftAttendance = {
 export type ShiftAttendanceAvgAggregateOutputType = {
   totalMinutes: number | null
   overtimeMinutes: number | null
+  totalBreakMinutes: number | null
 }
 
 export type ShiftAttendanceSumAggregateOutputType = {
   totalMinutes: number | null
   overtimeMinutes: number | null
+  totalBreakMinutes: number | null
 }
 
 export type ShiftAttendanceMinAggregateOutputType = {
@@ -56,6 +58,8 @@ export type ShiftAttendanceMinAggregateOutputType = {
   shiftDate: Date | null
   totalMinutes: number | null
   overtimeMinutes: number | null
+  breakStartedAt: Date | null
+  totalBreakMinutes: number | null
   notes: string | null
   ipAddress: string | null
   deviceInfo: string | null
@@ -83,6 +87,8 @@ export type ShiftAttendanceMaxAggregateOutputType = {
   shiftDate: Date | null
   totalMinutes: number | null
   overtimeMinutes: number | null
+  breakStartedAt: Date | null
+  totalBreakMinutes: number | null
   notes: string | null
   ipAddress: string | null
   deviceInfo: string | null
@@ -110,6 +116,8 @@ export type ShiftAttendanceCountAggregateOutputType = {
   shiftDate: number
   totalMinutes: number
   overtimeMinutes: number
+  breakStartedAt: number
+  totalBreakMinutes: number
   notes: number
   ipAddress: number
   deviceInfo: number
@@ -123,11 +131,13 @@ export type ShiftAttendanceCountAggregateOutputType = {
 export type ShiftAttendanceAvgAggregateInputType = {
   totalMinutes?: true
   overtimeMinutes?: true
+  totalBreakMinutes?: true
 }
 
 export type ShiftAttendanceSumAggregateInputType = {
   totalMinutes?: true
   overtimeMinutes?: true
+  totalBreakMinutes?: true
 }
 
 export type ShiftAttendanceMinAggregateInputType = {
@@ -149,6 +159,8 @@ export type ShiftAttendanceMinAggregateInputType = {
   shiftDate?: true
   totalMinutes?: true
   overtimeMinutes?: true
+  breakStartedAt?: true
+  totalBreakMinutes?: true
   notes?: true
   ipAddress?: true
   deviceInfo?: true
@@ -176,6 +188,8 @@ export type ShiftAttendanceMaxAggregateInputType = {
   shiftDate?: true
   totalMinutes?: true
   overtimeMinutes?: true
+  breakStartedAt?: true
+  totalBreakMinutes?: true
   notes?: true
   ipAddress?: true
   deviceInfo?: true
@@ -203,6 +217,8 @@ export type ShiftAttendanceCountAggregateInputType = {
   shiftDate?: true
   totalMinutes?: true
   overtimeMinutes?: true
+  breakStartedAt?: true
+  totalBreakMinutes?: true
   notes?: true
   ipAddress?: true
   deviceInfo?: true
@@ -317,6 +333,8 @@ export type ShiftAttendanceGroupByOutputType = {
   shiftDate: Date
   totalMinutes: number | null
   overtimeMinutes: number | null
+  breakStartedAt: Date | null
+  totalBreakMinutes: number
   notes: string | null
   ipAddress: string | null
   deviceInfo: string | null
@@ -367,6 +385,8 @@ export type ShiftAttendanceWhereInput = {
   shiftDate?: Prisma.DateTimeFilter<"ShiftAttendance"> | Date | string
   totalMinutes?: Prisma.IntNullableFilter<"ShiftAttendance"> | number | null
   overtimeMinutes?: Prisma.IntNullableFilter<"ShiftAttendance"> | number | null
+  breakStartedAt?: Prisma.DateTimeNullableFilter<"ShiftAttendance"> | Date | string | null
+  totalBreakMinutes?: Prisma.IntFilter<"ShiftAttendance"> | number
   notes?: Prisma.StringNullableFilter<"ShiftAttendance"> | string | null
   ipAddress?: Prisma.StringNullableFilter<"ShiftAttendance"> | string | null
   deviceInfo?: Prisma.StringNullableFilter<"ShiftAttendance"> | string | null
@@ -382,6 +402,7 @@ export type ShiftAttendanceWhereInput = {
   location?: Prisma.XOR<Prisma.LocationNullableScalarRelationFilter, Prisma.LocationWhereInput> | null
   department?: Prisma.XOR<Prisma.DepartmentNullableScalarRelationFilter, Prisma.DepartmentWhereInput> | null
   eodReport?: Prisma.XOR<Prisma.ShiftEodReportNullableScalarRelationFilter, Prisma.ShiftEodReportWhereInput> | null
+  breaks?: Prisma.ShiftAttendanceBreakListRelationFilter
 }
 
 export type ShiftAttendanceOrderByWithRelationInput = {
@@ -403,6 +424,8 @@ export type ShiftAttendanceOrderByWithRelationInput = {
   shiftDate?: Prisma.SortOrder
   totalMinutes?: Prisma.SortOrderInput | Prisma.SortOrder
   overtimeMinutes?: Prisma.SortOrderInput | Prisma.SortOrder
+  breakStartedAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  totalBreakMinutes?: Prisma.SortOrder
   notes?: Prisma.SortOrderInput | Prisma.SortOrder
   ipAddress?: Prisma.SortOrderInput | Prisma.SortOrder
   deviceInfo?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -418,6 +441,7 @@ export type ShiftAttendanceOrderByWithRelationInput = {
   location?: Prisma.LocationOrderByWithRelationInput
   department?: Prisma.DepartmentOrderByWithRelationInput
   eodReport?: Prisma.ShiftEodReportOrderByWithRelationInput
+  breaks?: Prisma.ShiftAttendanceBreakOrderByRelationAggregateInput
   _relevance?: Prisma.ShiftAttendanceOrderByRelevanceInput
 }
 
@@ -443,6 +467,8 @@ export type ShiftAttendanceWhereUniqueInput = Prisma.AtLeast<{
   shiftDate?: Prisma.DateTimeFilter<"ShiftAttendance"> | Date | string
   totalMinutes?: Prisma.IntNullableFilter<"ShiftAttendance"> | number | null
   overtimeMinutes?: Prisma.IntNullableFilter<"ShiftAttendance"> | number | null
+  breakStartedAt?: Prisma.DateTimeNullableFilter<"ShiftAttendance"> | Date | string | null
+  totalBreakMinutes?: Prisma.IntFilter<"ShiftAttendance"> | number
   notes?: Prisma.StringNullableFilter<"ShiftAttendance"> | string | null
   ipAddress?: Prisma.StringNullableFilter<"ShiftAttendance"> | string | null
   deviceInfo?: Prisma.StringNullableFilter<"ShiftAttendance"> | string | null
@@ -458,6 +484,7 @@ export type ShiftAttendanceWhereUniqueInput = Prisma.AtLeast<{
   location?: Prisma.XOR<Prisma.LocationNullableScalarRelationFilter, Prisma.LocationWhereInput> | null
   department?: Prisma.XOR<Prisma.DepartmentNullableScalarRelationFilter, Prisma.DepartmentWhereInput> | null
   eodReport?: Prisma.XOR<Prisma.ShiftEodReportNullableScalarRelationFilter, Prisma.ShiftEodReportWhereInput> | null
+  breaks?: Prisma.ShiftAttendanceBreakListRelationFilter
 }, "id">
 
 export type ShiftAttendanceOrderByWithAggregationInput = {
@@ -479,6 +506,8 @@ export type ShiftAttendanceOrderByWithAggregationInput = {
   shiftDate?: Prisma.SortOrder
   totalMinutes?: Prisma.SortOrderInput | Prisma.SortOrder
   overtimeMinutes?: Prisma.SortOrderInput | Prisma.SortOrder
+  breakStartedAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  totalBreakMinutes?: Prisma.SortOrder
   notes?: Prisma.SortOrderInput | Prisma.SortOrder
   ipAddress?: Prisma.SortOrderInput | Prisma.SortOrder
   deviceInfo?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -514,6 +543,8 @@ export type ShiftAttendanceScalarWhereWithAggregatesInput = {
   shiftDate?: Prisma.DateTimeWithAggregatesFilter<"ShiftAttendance"> | Date | string
   totalMinutes?: Prisma.IntNullableWithAggregatesFilter<"ShiftAttendance"> | number | null
   overtimeMinutes?: Prisma.IntNullableWithAggregatesFilter<"ShiftAttendance"> | number | null
+  breakStartedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"ShiftAttendance"> | Date | string | null
+  totalBreakMinutes?: Prisma.IntWithAggregatesFilter<"ShiftAttendance"> | number
   notes?: Prisma.StringNullableWithAggregatesFilter<"ShiftAttendance"> | string | null
   ipAddress?: Prisma.StringNullableWithAggregatesFilter<"ShiftAttendance"> | string | null
   deviceInfo?: Prisma.StringNullableWithAggregatesFilter<"ShiftAttendance"> | string | null
@@ -533,6 +564,8 @@ export type ShiftAttendanceCreateInput = {
   shiftDate: Date | string
   totalMinutes?: number | null
   overtimeMinutes?: number | null
+  breakStartedAt?: Date | string | null
+  totalBreakMinutes?: number
   notes?: string | null
   ipAddress?: string | null
   deviceInfo?: string | null
@@ -548,6 +581,7 @@ export type ShiftAttendanceCreateInput = {
   location?: Prisma.LocationCreateNestedOneWithoutShiftAttendancesInput
   department?: Prisma.DepartmentCreateNestedOneWithoutShiftAttendancesInput
   eodReport?: Prisma.ShiftEodReportCreateNestedOneWithoutAttendanceInput
+  breaks?: Prisma.ShiftAttendanceBreakCreateNestedManyWithoutAttendanceInput
 }
 
 export type ShiftAttendanceUncheckedCreateInput = {
@@ -569,6 +603,8 @@ export type ShiftAttendanceUncheckedCreateInput = {
   shiftDate: Date | string
   totalMinutes?: number | null
   overtimeMinutes?: number | null
+  breakStartedAt?: Date | string | null
+  totalBreakMinutes?: number
   notes?: string | null
   ipAddress?: string | null
   deviceInfo?: string | null
@@ -576,6 +612,7 @@ export type ShiftAttendanceUncheckedCreateInput = {
   updatedAt?: Date | string
   deletedAt?: Date | string | null
   eodReport?: Prisma.ShiftEodReportUncheckedCreateNestedOneWithoutAttendanceInput
+  breaks?: Prisma.ShiftAttendanceBreakUncheckedCreateNestedManyWithoutAttendanceInput
 }
 
 export type ShiftAttendanceUpdateInput = {
@@ -589,6 +626,8 @@ export type ShiftAttendanceUpdateInput = {
   shiftDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   totalMinutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   overtimeMinutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  breakStartedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  totalBreakMinutes?: Prisma.IntFieldUpdateOperationsInput | number
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   ipAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   deviceInfo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -604,6 +643,7 @@ export type ShiftAttendanceUpdateInput = {
   location?: Prisma.LocationUpdateOneWithoutShiftAttendancesNestedInput
   department?: Prisma.DepartmentUpdateOneWithoutShiftAttendancesNestedInput
   eodReport?: Prisma.ShiftEodReportUpdateOneWithoutAttendanceNestedInput
+  breaks?: Prisma.ShiftAttendanceBreakUpdateManyWithoutAttendanceNestedInput
 }
 
 export type ShiftAttendanceUncheckedUpdateInput = {
@@ -625,6 +665,8 @@ export type ShiftAttendanceUncheckedUpdateInput = {
   shiftDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   totalMinutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   overtimeMinutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  breakStartedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  totalBreakMinutes?: Prisma.IntFieldUpdateOperationsInput | number
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   ipAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   deviceInfo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -632,6 +674,7 @@ export type ShiftAttendanceUncheckedUpdateInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   eodReport?: Prisma.ShiftEodReportUncheckedUpdateOneWithoutAttendanceNestedInput
+  breaks?: Prisma.ShiftAttendanceBreakUncheckedUpdateManyWithoutAttendanceNestedInput
 }
 
 export type ShiftAttendanceCreateManyInput = {
@@ -653,6 +696,8 @@ export type ShiftAttendanceCreateManyInput = {
   shiftDate: Date | string
   totalMinutes?: number | null
   overtimeMinutes?: number | null
+  breakStartedAt?: Date | string | null
+  totalBreakMinutes?: number
   notes?: string | null
   ipAddress?: string | null
   deviceInfo?: string | null
@@ -672,6 +717,8 @@ export type ShiftAttendanceUpdateManyMutationInput = {
   shiftDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   totalMinutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   overtimeMinutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  breakStartedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  totalBreakMinutes?: Prisma.IntFieldUpdateOperationsInput | number
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   ipAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   deviceInfo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -699,6 +746,8 @@ export type ShiftAttendanceUncheckedUpdateManyInput = {
   shiftDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   totalMinutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   overtimeMinutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  breakStartedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  totalBreakMinutes?: Prisma.IntFieldUpdateOperationsInput | number
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   ipAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   deviceInfo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -742,6 +791,8 @@ export type ShiftAttendanceCountOrderByAggregateInput = {
   shiftDate?: Prisma.SortOrder
   totalMinutes?: Prisma.SortOrder
   overtimeMinutes?: Prisma.SortOrder
+  breakStartedAt?: Prisma.SortOrder
+  totalBreakMinutes?: Prisma.SortOrder
   notes?: Prisma.SortOrder
   ipAddress?: Prisma.SortOrder
   deviceInfo?: Prisma.SortOrder
@@ -753,6 +804,7 @@ export type ShiftAttendanceCountOrderByAggregateInput = {
 export type ShiftAttendanceAvgOrderByAggregateInput = {
   totalMinutes?: Prisma.SortOrder
   overtimeMinutes?: Prisma.SortOrder
+  totalBreakMinutes?: Prisma.SortOrder
 }
 
 export type ShiftAttendanceMaxOrderByAggregateInput = {
@@ -774,6 +826,8 @@ export type ShiftAttendanceMaxOrderByAggregateInput = {
   shiftDate?: Prisma.SortOrder
   totalMinutes?: Prisma.SortOrder
   overtimeMinutes?: Prisma.SortOrder
+  breakStartedAt?: Prisma.SortOrder
+  totalBreakMinutes?: Prisma.SortOrder
   notes?: Prisma.SortOrder
   ipAddress?: Prisma.SortOrder
   deviceInfo?: Prisma.SortOrder
@@ -801,6 +855,8 @@ export type ShiftAttendanceMinOrderByAggregateInput = {
   shiftDate?: Prisma.SortOrder
   totalMinutes?: Prisma.SortOrder
   overtimeMinutes?: Prisma.SortOrder
+  breakStartedAt?: Prisma.SortOrder
+  totalBreakMinutes?: Prisma.SortOrder
   notes?: Prisma.SortOrder
   ipAddress?: Prisma.SortOrder
   deviceInfo?: Prisma.SortOrder
@@ -812,6 +868,7 @@ export type ShiftAttendanceMinOrderByAggregateInput = {
 export type ShiftAttendanceSumOrderByAggregateInput = {
   totalMinutes?: Prisma.SortOrder
   overtimeMinutes?: Prisma.SortOrder
+  totalBreakMinutes?: Prisma.SortOrder
 }
 
 export type ShiftAttendanceScalarRelationFilter = {
@@ -1083,6 +1140,20 @@ export type EnumAttendanceStatusFieldUpdateOperationsInput = {
   set?: $Enums.AttendanceStatus
 }
 
+export type ShiftAttendanceCreateNestedOneWithoutBreaksInput = {
+  create?: Prisma.XOR<Prisma.ShiftAttendanceCreateWithoutBreaksInput, Prisma.ShiftAttendanceUncheckedCreateWithoutBreaksInput>
+  connectOrCreate?: Prisma.ShiftAttendanceCreateOrConnectWithoutBreaksInput
+  connect?: Prisma.ShiftAttendanceWhereUniqueInput
+}
+
+export type ShiftAttendanceUpdateOneRequiredWithoutBreaksNestedInput = {
+  create?: Prisma.XOR<Prisma.ShiftAttendanceCreateWithoutBreaksInput, Prisma.ShiftAttendanceUncheckedCreateWithoutBreaksInput>
+  connectOrCreate?: Prisma.ShiftAttendanceCreateOrConnectWithoutBreaksInput
+  upsert?: Prisma.ShiftAttendanceUpsertWithoutBreaksInput
+  connect?: Prisma.ShiftAttendanceWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.ShiftAttendanceUpdateToOneWithWhereWithoutBreaksInput, Prisma.ShiftAttendanceUpdateWithoutBreaksInput>, Prisma.ShiftAttendanceUncheckedUpdateWithoutBreaksInput>
+}
+
 export type ShiftAttendanceCreateNestedOneWithoutEodReportInput = {
   create?: Prisma.XOR<Prisma.ShiftAttendanceCreateWithoutEodReportInput, Prisma.ShiftAttendanceUncheckedCreateWithoutEodReportInput>
   connectOrCreate?: Prisma.ShiftAttendanceCreateOrConnectWithoutEodReportInput
@@ -1192,6 +1263,8 @@ export type ShiftAttendanceCreateWithoutMembershipInput = {
   shiftDate: Date | string
   totalMinutes?: number | null
   overtimeMinutes?: number | null
+  breakStartedAt?: Date | string | null
+  totalBreakMinutes?: number
   notes?: string | null
   ipAddress?: string | null
   deviceInfo?: string | null
@@ -1206,6 +1279,7 @@ export type ShiftAttendanceCreateWithoutMembershipInput = {
   location?: Prisma.LocationCreateNestedOneWithoutShiftAttendancesInput
   department?: Prisma.DepartmentCreateNestedOneWithoutShiftAttendancesInput
   eodReport?: Prisma.ShiftEodReportCreateNestedOneWithoutAttendanceInput
+  breaks?: Prisma.ShiftAttendanceBreakCreateNestedManyWithoutAttendanceInput
 }
 
 export type ShiftAttendanceUncheckedCreateWithoutMembershipInput = {
@@ -1226,6 +1300,8 @@ export type ShiftAttendanceUncheckedCreateWithoutMembershipInput = {
   shiftDate: Date | string
   totalMinutes?: number | null
   overtimeMinutes?: number | null
+  breakStartedAt?: Date | string | null
+  totalBreakMinutes?: number
   notes?: string | null
   ipAddress?: string | null
   deviceInfo?: string | null
@@ -1233,6 +1309,7 @@ export type ShiftAttendanceUncheckedCreateWithoutMembershipInput = {
   updatedAt?: Date | string
   deletedAt?: Date | string | null
   eodReport?: Prisma.ShiftEodReportUncheckedCreateNestedOneWithoutAttendanceInput
+  breaks?: Prisma.ShiftAttendanceBreakUncheckedCreateNestedManyWithoutAttendanceInput
 }
 
 export type ShiftAttendanceCreateOrConnectWithoutMembershipInput = {
@@ -1283,6 +1360,8 @@ export type ShiftAttendanceScalarWhereInput = {
   shiftDate?: Prisma.DateTimeFilter<"ShiftAttendance"> | Date | string
   totalMinutes?: Prisma.IntNullableFilter<"ShiftAttendance"> | number | null
   overtimeMinutes?: Prisma.IntNullableFilter<"ShiftAttendance"> | number | null
+  breakStartedAt?: Prisma.DateTimeNullableFilter<"ShiftAttendance"> | Date | string | null
+  totalBreakMinutes?: Prisma.IntFilter<"ShiftAttendance"> | number
   notes?: Prisma.StringNullableFilter<"ShiftAttendance"> | string | null
   ipAddress?: Prisma.StringNullableFilter<"ShiftAttendance"> | string | null
   deviceInfo?: Prisma.StringNullableFilter<"ShiftAttendance"> | string | null
@@ -1302,6 +1381,8 @@ export type ShiftAttendanceCreateWithoutUserInput = {
   shiftDate: Date | string
   totalMinutes?: number | null
   overtimeMinutes?: number | null
+  breakStartedAt?: Date | string | null
+  totalBreakMinutes?: number
   notes?: string | null
   ipAddress?: string | null
   deviceInfo?: string | null
@@ -1316,6 +1397,7 @@ export type ShiftAttendanceCreateWithoutUserInput = {
   location?: Prisma.LocationCreateNestedOneWithoutShiftAttendancesInput
   department?: Prisma.DepartmentCreateNestedOneWithoutShiftAttendancesInput
   eodReport?: Prisma.ShiftEodReportCreateNestedOneWithoutAttendanceInput
+  breaks?: Prisma.ShiftAttendanceBreakCreateNestedManyWithoutAttendanceInput
 }
 
 export type ShiftAttendanceUncheckedCreateWithoutUserInput = {
@@ -1336,6 +1418,8 @@ export type ShiftAttendanceUncheckedCreateWithoutUserInput = {
   shiftDate: Date | string
   totalMinutes?: number | null
   overtimeMinutes?: number | null
+  breakStartedAt?: Date | string | null
+  totalBreakMinutes?: number
   notes?: string | null
   ipAddress?: string | null
   deviceInfo?: string | null
@@ -1343,6 +1427,7 @@ export type ShiftAttendanceUncheckedCreateWithoutUserInput = {
   updatedAt?: Date | string
   deletedAt?: Date | string | null
   eodReport?: Prisma.ShiftEodReportUncheckedCreateNestedOneWithoutAttendanceInput
+  breaks?: Prisma.ShiftAttendanceBreakUncheckedCreateNestedManyWithoutAttendanceInput
 }
 
 export type ShiftAttendanceCreateOrConnectWithoutUserInput = {
@@ -1382,6 +1467,8 @@ export type ShiftAttendanceCreateWithoutDepartmentInput = {
   shiftDate: Date | string
   totalMinutes?: number | null
   overtimeMinutes?: number | null
+  breakStartedAt?: Date | string | null
+  totalBreakMinutes?: number
   notes?: string | null
   ipAddress?: string | null
   deviceInfo?: string | null
@@ -1396,6 +1483,7 @@ export type ShiftAttendanceCreateWithoutDepartmentInput = {
   shiftTemplate?: Prisma.ShiftTemplateCreateNestedOneWithoutShiftAttendancesInput
   location?: Prisma.LocationCreateNestedOneWithoutShiftAttendancesInput
   eodReport?: Prisma.ShiftEodReportCreateNestedOneWithoutAttendanceInput
+  breaks?: Prisma.ShiftAttendanceBreakCreateNestedManyWithoutAttendanceInput
 }
 
 export type ShiftAttendanceUncheckedCreateWithoutDepartmentInput = {
@@ -1416,6 +1504,8 @@ export type ShiftAttendanceUncheckedCreateWithoutDepartmentInput = {
   shiftDate: Date | string
   totalMinutes?: number | null
   overtimeMinutes?: number | null
+  breakStartedAt?: Date | string | null
+  totalBreakMinutes?: number
   notes?: string | null
   ipAddress?: string | null
   deviceInfo?: string | null
@@ -1423,6 +1513,7 @@ export type ShiftAttendanceUncheckedCreateWithoutDepartmentInput = {
   updatedAt?: Date | string
   deletedAt?: Date | string | null
   eodReport?: Prisma.ShiftEodReportUncheckedCreateNestedOneWithoutAttendanceInput
+  breaks?: Prisma.ShiftAttendanceBreakUncheckedCreateNestedManyWithoutAttendanceInput
 }
 
 export type ShiftAttendanceCreateOrConnectWithoutDepartmentInput = {
@@ -1462,6 +1553,8 @@ export type ShiftAttendanceCreateWithoutLocationInput = {
   shiftDate: Date | string
   totalMinutes?: number | null
   overtimeMinutes?: number | null
+  breakStartedAt?: Date | string | null
+  totalBreakMinutes?: number
   notes?: string | null
   ipAddress?: string | null
   deviceInfo?: string | null
@@ -1476,6 +1569,7 @@ export type ShiftAttendanceCreateWithoutLocationInput = {
   shiftTemplate?: Prisma.ShiftTemplateCreateNestedOneWithoutShiftAttendancesInput
   department?: Prisma.DepartmentCreateNestedOneWithoutShiftAttendancesInput
   eodReport?: Prisma.ShiftEodReportCreateNestedOneWithoutAttendanceInput
+  breaks?: Prisma.ShiftAttendanceBreakCreateNestedManyWithoutAttendanceInput
 }
 
 export type ShiftAttendanceUncheckedCreateWithoutLocationInput = {
@@ -1496,6 +1590,8 @@ export type ShiftAttendanceUncheckedCreateWithoutLocationInput = {
   shiftDate: Date | string
   totalMinutes?: number | null
   overtimeMinutes?: number | null
+  breakStartedAt?: Date | string | null
+  totalBreakMinutes?: number
   notes?: string | null
   ipAddress?: string | null
   deviceInfo?: string | null
@@ -1503,6 +1599,7 @@ export type ShiftAttendanceUncheckedCreateWithoutLocationInput = {
   updatedAt?: Date | string
   deletedAt?: Date | string | null
   eodReport?: Prisma.ShiftEodReportUncheckedCreateNestedOneWithoutAttendanceInput
+  breaks?: Prisma.ShiftAttendanceBreakUncheckedCreateNestedManyWithoutAttendanceInput
 }
 
 export type ShiftAttendanceCreateOrConnectWithoutLocationInput = {
@@ -1542,6 +1639,8 @@ export type ShiftAttendanceCreateWithoutShiftTemplateInput = {
   shiftDate: Date | string
   totalMinutes?: number | null
   overtimeMinutes?: number | null
+  breakStartedAt?: Date | string | null
+  totalBreakMinutes?: number
   notes?: string | null
   ipAddress?: string | null
   deviceInfo?: string | null
@@ -1556,6 +1655,7 @@ export type ShiftAttendanceCreateWithoutShiftTemplateInput = {
   location?: Prisma.LocationCreateNestedOneWithoutShiftAttendancesInput
   department?: Prisma.DepartmentCreateNestedOneWithoutShiftAttendancesInput
   eodReport?: Prisma.ShiftEodReportCreateNestedOneWithoutAttendanceInput
+  breaks?: Prisma.ShiftAttendanceBreakCreateNestedManyWithoutAttendanceInput
 }
 
 export type ShiftAttendanceUncheckedCreateWithoutShiftTemplateInput = {
@@ -1576,6 +1676,8 @@ export type ShiftAttendanceUncheckedCreateWithoutShiftTemplateInput = {
   shiftDate: Date | string
   totalMinutes?: number | null
   overtimeMinutes?: number | null
+  breakStartedAt?: Date | string | null
+  totalBreakMinutes?: number
   notes?: string | null
   ipAddress?: string | null
   deviceInfo?: string | null
@@ -1583,6 +1685,7 @@ export type ShiftAttendanceUncheckedCreateWithoutShiftTemplateInput = {
   updatedAt?: Date | string
   deletedAt?: Date | string | null
   eodReport?: Prisma.ShiftEodReportUncheckedCreateNestedOneWithoutAttendanceInput
+  breaks?: Prisma.ShiftAttendanceBreakUncheckedCreateNestedManyWithoutAttendanceInput
 }
 
 export type ShiftAttendanceCreateOrConnectWithoutShiftTemplateInput = {
@@ -1622,6 +1725,8 @@ export type ShiftAttendanceCreateWithoutShiftInput = {
   shiftDate: Date | string
   totalMinutes?: number | null
   overtimeMinutes?: number | null
+  breakStartedAt?: Date | string | null
+  totalBreakMinutes?: number
   notes?: string | null
   ipAddress?: string | null
   deviceInfo?: string | null
@@ -1636,6 +1741,7 @@ export type ShiftAttendanceCreateWithoutShiftInput = {
   location?: Prisma.LocationCreateNestedOneWithoutShiftAttendancesInput
   department?: Prisma.DepartmentCreateNestedOneWithoutShiftAttendancesInput
   eodReport?: Prisma.ShiftEodReportCreateNestedOneWithoutAttendanceInput
+  breaks?: Prisma.ShiftAttendanceBreakCreateNestedManyWithoutAttendanceInput
 }
 
 export type ShiftAttendanceUncheckedCreateWithoutShiftInput = {
@@ -1656,6 +1762,8 @@ export type ShiftAttendanceUncheckedCreateWithoutShiftInput = {
   shiftDate: Date | string
   totalMinutes?: number | null
   overtimeMinutes?: number | null
+  breakStartedAt?: Date | string | null
+  totalBreakMinutes?: number
   notes?: string | null
   ipAddress?: string | null
   deviceInfo?: string | null
@@ -1663,6 +1771,7 @@ export type ShiftAttendanceUncheckedCreateWithoutShiftInput = {
   updatedAt?: Date | string
   deletedAt?: Date | string | null
   eodReport?: Prisma.ShiftEodReportUncheckedCreateNestedOneWithoutAttendanceInput
+  breaks?: Prisma.ShiftAttendanceBreakUncheckedCreateNestedManyWithoutAttendanceInput
 }
 
 export type ShiftAttendanceCreateOrConnectWithoutShiftInput = {
@@ -1691,7 +1800,7 @@ export type ShiftAttendanceUpdateManyWithWhereWithoutShiftInput = {
   data: Prisma.XOR<Prisma.ShiftAttendanceUpdateManyMutationInput, Prisma.ShiftAttendanceUncheckedUpdateManyWithoutShiftInput>
 }
 
-export type ShiftAttendanceCreateWithoutEodReportInput = {
+export type ShiftAttendanceCreateWithoutBreaksInput = {
   id?: string
   clockInTime?: Date | string
   clockOutTime?: Date | string | null
@@ -1702,6 +1811,8 @@ export type ShiftAttendanceCreateWithoutEodReportInput = {
   shiftDate: Date | string
   totalMinutes?: number | null
   overtimeMinutes?: number | null
+  breakStartedAt?: Date | string | null
+  totalBreakMinutes?: number
   notes?: string | null
   ipAddress?: string | null
   deviceInfo?: string | null
@@ -1716,6 +1827,143 @@ export type ShiftAttendanceCreateWithoutEodReportInput = {
   shiftTemplate?: Prisma.ShiftTemplateCreateNestedOneWithoutShiftAttendancesInput
   location?: Prisma.LocationCreateNestedOneWithoutShiftAttendancesInput
   department?: Prisma.DepartmentCreateNestedOneWithoutShiftAttendancesInput
+  eodReport?: Prisma.ShiftEodReportCreateNestedOneWithoutAttendanceInput
+}
+
+export type ShiftAttendanceUncheckedCreateWithoutBreaksInput = {
+  id?: string
+  tenantId: string
+  shiftId?: string | null
+  userId: string
+  membershipId?: string | null
+  staffProfileId?: string | null
+  shiftTemplateId?: string | null
+  locationId?: string | null
+  departmentId?: string | null
+  clockInTime?: Date | string
+  clockOutTime?: Date | string | null
+  clockInMethod?: $Enums.AttendanceClockMethod
+  clockOutMethod?: $Enums.AttendanceClockMethod | null
+  status?: $Enums.AttendanceStatus
+  isExtraShift?: boolean
+  shiftDate: Date | string
+  totalMinutes?: number | null
+  overtimeMinutes?: number | null
+  breakStartedAt?: Date | string | null
+  totalBreakMinutes?: number
+  notes?: string | null
+  ipAddress?: string | null
+  deviceInfo?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  deletedAt?: Date | string | null
+  eodReport?: Prisma.ShiftEodReportUncheckedCreateNestedOneWithoutAttendanceInput
+}
+
+export type ShiftAttendanceCreateOrConnectWithoutBreaksInput = {
+  where: Prisma.ShiftAttendanceWhereUniqueInput
+  create: Prisma.XOR<Prisma.ShiftAttendanceCreateWithoutBreaksInput, Prisma.ShiftAttendanceUncheckedCreateWithoutBreaksInput>
+}
+
+export type ShiftAttendanceUpsertWithoutBreaksInput = {
+  update: Prisma.XOR<Prisma.ShiftAttendanceUpdateWithoutBreaksInput, Prisma.ShiftAttendanceUncheckedUpdateWithoutBreaksInput>
+  create: Prisma.XOR<Prisma.ShiftAttendanceCreateWithoutBreaksInput, Prisma.ShiftAttendanceUncheckedCreateWithoutBreaksInput>
+  where?: Prisma.ShiftAttendanceWhereInput
+}
+
+export type ShiftAttendanceUpdateToOneWithWhereWithoutBreaksInput = {
+  where?: Prisma.ShiftAttendanceWhereInput
+  data: Prisma.XOR<Prisma.ShiftAttendanceUpdateWithoutBreaksInput, Prisma.ShiftAttendanceUncheckedUpdateWithoutBreaksInput>
+}
+
+export type ShiftAttendanceUpdateWithoutBreaksInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  clockInTime?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  clockOutTime?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  clockInMethod?: Prisma.EnumAttendanceClockMethodFieldUpdateOperationsInput | $Enums.AttendanceClockMethod
+  clockOutMethod?: Prisma.NullableEnumAttendanceClockMethodFieldUpdateOperationsInput | $Enums.AttendanceClockMethod | null
+  status?: Prisma.EnumAttendanceStatusFieldUpdateOperationsInput | $Enums.AttendanceStatus
+  isExtraShift?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  shiftDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  totalMinutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  overtimeMinutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  breakStartedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  totalBreakMinutes?: Prisma.IntFieldUpdateOperationsInput | number
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  ipAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  deviceInfo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  tenant?: Prisma.TenantUpdateOneRequiredWithoutShiftAttendancesNestedInput
+  shift?: Prisma.ShiftUpdateOneWithoutAttendancesNestedInput
+  user?: Prisma.UserUpdateOneRequiredWithoutShiftAttendancesNestedInput
+  membership?: Prisma.MembershipUpdateOneWithoutShiftAttendancesNestedInput
+  staffProfile?: Prisma.StaffProfileUpdateOneWithoutShiftAttendancesNestedInput
+  shiftTemplate?: Prisma.ShiftTemplateUpdateOneWithoutShiftAttendancesNestedInput
+  location?: Prisma.LocationUpdateOneWithoutShiftAttendancesNestedInput
+  department?: Prisma.DepartmentUpdateOneWithoutShiftAttendancesNestedInput
+  eodReport?: Prisma.ShiftEodReportUpdateOneWithoutAttendanceNestedInput
+}
+
+export type ShiftAttendanceUncheckedUpdateWithoutBreaksInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  tenantId?: Prisma.StringFieldUpdateOperationsInput | string
+  shiftId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  userId?: Prisma.StringFieldUpdateOperationsInput | string
+  membershipId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  staffProfileId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  shiftTemplateId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  locationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  departmentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  clockInTime?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  clockOutTime?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  clockInMethod?: Prisma.EnumAttendanceClockMethodFieldUpdateOperationsInput | $Enums.AttendanceClockMethod
+  clockOutMethod?: Prisma.NullableEnumAttendanceClockMethodFieldUpdateOperationsInput | $Enums.AttendanceClockMethod | null
+  status?: Prisma.EnumAttendanceStatusFieldUpdateOperationsInput | $Enums.AttendanceStatus
+  isExtraShift?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  shiftDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  totalMinutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  overtimeMinutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  breakStartedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  totalBreakMinutes?: Prisma.IntFieldUpdateOperationsInput | number
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  ipAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  deviceInfo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  eodReport?: Prisma.ShiftEodReportUncheckedUpdateOneWithoutAttendanceNestedInput
+}
+
+export type ShiftAttendanceCreateWithoutEodReportInput = {
+  id?: string
+  clockInTime?: Date | string
+  clockOutTime?: Date | string | null
+  clockInMethod?: $Enums.AttendanceClockMethod
+  clockOutMethod?: $Enums.AttendanceClockMethod | null
+  status?: $Enums.AttendanceStatus
+  isExtraShift?: boolean
+  shiftDate: Date | string
+  totalMinutes?: number | null
+  overtimeMinutes?: number | null
+  breakStartedAt?: Date | string | null
+  totalBreakMinutes?: number
+  notes?: string | null
+  ipAddress?: string | null
+  deviceInfo?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  deletedAt?: Date | string | null
+  tenant: Prisma.TenantCreateNestedOneWithoutShiftAttendancesInput
+  shift?: Prisma.ShiftCreateNestedOneWithoutAttendancesInput
+  user: Prisma.UserCreateNestedOneWithoutShiftAttendancesInput
+  membership?: Prisma.MembershipCreateNestedOneWithoutShiftAttendancesInput
+  staffProfile?: Prisma.StaffProfileCreateNestedOneWithoutShiftAttendancesInput
+  shiftTemplate?: Prisma.ShiftTemplateCreateNestedOneWithoutShiftAttendancesInput
+  location?: Prisma.LocationCreateNestedOneWithoutShiftAttendancesInput
+  department?: Prisma.DepartmentCreateNestedOneWithoutShiftAttendancesInput
+  breaks?: Prisma.ShiftAttendanceBreakCreateNestedManyWithoutAttendanceInput
 }
 
 export type ShiftAttendanceUncheckedCreateWithoutEodReportInput = {
@@ -1737,12 +1985,15 @@ export type ShiftAttendanceUncheckedCreateWithoutEodReportInput = {
   shiftDate: Date | string
   totalMinutes?: number | null
   overtimeMinutes?: number | null
+  breakStartedAt?: Date | string | null
+  totalBreakMinutes?: number
   notes?: string | null
   ipAddress?: string | null
   deviceInfo?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
+  breaks?: Prisma.ShiftAttendanceBreakUncheckedCreateNestedManyWithoutAttendanceInput
 }
 
 export type ShiftAttendanceCreateOrConnectWithoutEodReportInput = {
@@ -1772,6 +2023,8 @@ export type ShiftAttendanceUpdateWithoutEodReportInput = {
   shiftDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   totalMinutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   overtimeMinutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  breakStartedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  totalBreakMinutes?: Prisma.IntFieldUpdateOperationsInput | number
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   ipAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   deviceInfo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1786,6 +2039,7 @@ export type ShiftAttendanceUpdateWithoutEodReportInput = {
   shiftTemplate?: Prisma.ShiftTemplateUpdateOneWithoutShiftAttendancesNestedInput
   location?: Prisma.LocationUpdateOneWithoutShiftAttendancesNestedInput
   department?: Prisma.DepartmentUpdateOneWithoutShiftAttendancesNestedInput
+  breaks?: Prisma.ShiftAttendanceBreakUpdateManyWithoutAttendanceNestedInput
 }
 
 export type ShiftAttendanceUncheckedUpdateWithoutEodReportInput = {
@@ -1807,12 +2061,15 @@ export type ShiftAttendanceUncheckedUpdateWithoutEodReportInput = {
   shiftDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   totalMinutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   overtimeMinutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  breakStartedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  totalBreakMinutes?: Prisma.IntFieldUpdateOperationsInput | number
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   ipAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   deviceInfo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  breaks?: Prisma.ShiftAttendanceBreakUncheckedUpdateManyWithoutAttendanceNestedInput
 }
 
 export type ShiftAttendanceCreateWithoutStaffProfileInput = {
@@ -1826,6 +2083,8 @@ export type ShiftAttendanceCreateWithoutStaffProfileInput = {
   shiftDate: Date | string
   totalMinutes?: number | null
   overtimeMinutes?: number | null
+  breakStartedAt?: Date | string | null
+  totalBreakMinutes?: number
   notes?: string | null
   ipAddress?: string | null
   deviceInfo?: string | null
@@ -1840,6 +2099,7 @@ export type ShiftAttendanceCreateWithoutStaffProfileInput = {
   location?: Prisma.LocationCreateNestedOneWithoutShiftAttendancesInput
   department?: Prisma.DepartmentCreateNestedOneWithoutShiftAttendancesInput
   eodReport?: Prisma.ShiftEodReportCreateNestedOneWithoutAttendanceInput
+  breaks?: Prisma.ShiftAttendanceBreakCreateNestedManyWithoutAttendanceInput
 }
 
 export type ShiftAttendanceUncheckedCreateWithoutStaffProfileInput = {
@@ -1860,6 +2120,8 @@ export type ShiftAttendanceUncheckedCreateWithoutStaffProfileInput = {
   shiftDate: Date | string
   totalMinutes?: number | null
   overtimeMinutes?: number | null
+  breakStartedAt?: Date | string | null
+  totalBreakMinutes?: number
   notes?: string | null
   ipAddress?: string | null
   deviceInfo?: string | null
@@ -1867,6 +2129,7 @@ export type ShiftAttendanceUncheckedCreateWithoutStaffProfileInput = {
   updatedAt?: Date | string
   deletedAt?: Date | string | null
   eodReport?: Prisma.ShiftEodReportUncheckedCreateNestedOneWithoutAttendanceInput
+  breaks?: Prisma.ShiftAttendanceBreakUncheckedCreateNestedManyWithoutAttendanceInput
 }
 
 export type ShiftAttendanceCreateOrConnectWithoutStaffProfileInput = {
@@ -1906,6 +2169,8 @@ export type ShiftAttendanceCreateWithoutTenantInput = {
   shiftDate: Date | string
   totalMinutes?: number | null
   overtimeMinutes?: number | null
+  breakStartedAt?: Date | string | null
+  totalBreakMinutes?: number
   notes?: string | null
   ipAddress?: string | null
   deviceInfo?: string | null
@@ -1920,6 +2185,7 @@ export type ShiftAttendanceCreateWithoutTenantInput = {
   location?: Prisma.LocationCreateNestedOneWithoutShiftAttendancesInput
   department?: Prisma.DepartmentCreateNestedOneWithoutShiftAttendancesInput
   eodReport?: Prisma.ShiftEodReportCreateNestedOneWithoutAttendanceInput
+  breaks?: Prisma.ShiftAttendanceBreakCreateNestedManyWithoutAttendanceInput
 }
 
 export type ShiftAttendanceUncheckedCreateWithoutTenantInput = {
@@ -1940,6 +2206,8 @@ export type ShiftAttendanceUncheckedCreateWithoutTenantInput = {
   shiftDate: Date | string
   totalMinutes?: number | null
   overtimeMinutes?: number | null
+  breakStartedAt?: Date | string | null
+  totalBreakMinutes?: number
   notes?: string | null
   ipAddress?: string | null
   deviceInfo?: string | null
@@ -1947,6 +2215,7 @@ export type ShiftAttendanceUncheckedCreateWithoutTenantInput = {
   updatedAt?: Date | string
   deletedAt?: Date | string | null
   eodReport?: Prisma.ShiftEodReportUncheckedCreateNestedOneWithoutAttendanceInput
+  breaks?: Prisma.ShiftAttendanceBreakUncheckedCreateNestedManyWithoutAttendanceInput
 }
 
 export type ShiftAttendanceCreateOrConnectWithoutTenantInput = {
@@ -1993,6 +2262,8 @@ export type ShiftAttendanceCreateManyMembershipInput = {
   shiftDate: Date | string
   totalMinutes?: number | null
   overtimeMinutes?: number | null
+  breakStartedAt?: Date | string | null
+  totalBreakMinutes?: number
   notes?: string | null
   ipAddress?: string | null
   deviceInfo?: string | null
@@ -2012,6 +2283,8 @@ export type ShiftAttendanceUpdateWithoutMembershipInput = {
   shiftDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   totalMinutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   overtimeMinutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  breakStartedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  totalBreakMinutes?: Prisma.IntFieldUpdateOperationsInput | number
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   ipAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   deviceInfo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -2026,6 +2299,7 @@ export type ShiftAttendanceUpdateWithoutMembershipInput = {
   location?: Prisma.LocationUpdateOneWithoutShiftAttendancesNestedInput
   department?: Prisma.DepartmentUpdateOneWithoutShiftAttendancesNestedInput
   eodReport?: Prisma.ShiftEodReportUpdateOneWithoutAttendanceNestedInput
+  breaks?: Prisma.ShiftAttendanceBreakUpdateManyWithoutAttendanceNestedInput
 }
 
 export type ShiftAttendanceUncheckedUpdateWithoutMembershipInput = {
@@ -2046,6 +2320,8 @@ export type ShiftAttendanceUncheckedUpdateWithoutMembershipInput = {
   shiftDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   totalMinutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   overtimeMinutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  breakStartedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  totalBreakMinutes?: Prisma.IntFieldUpdateOperationsInput | number
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   ipAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   deviceInfo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -2053,6 +2329,7 @@ export type ShiftAttendanceUncheckedUpdateWithoutMembershipInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   eodReport?: Prisma.ShiftEodReportUncheckedUpdateOneWithoutAttendanceNestedInput
+  breaks?: Prisma.ShiftAttendanceBreakUncheckedUpdateManyWithoutAttendanceNestedInput
 }
 
 export type ShiftAttendanceUncheckedUpdateManyWithoutMembershipInput = {
@@ -2073,6 +2350,8 @@ export type ShiftAttendanceUncheckedUpdateManyWithoutMembershipInput = {
   shiftDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   totalMinutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   overtimeMinutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  breakStartedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  totalBreakMinutes?: Prisma.IntFieldUpdateOperationsInput | number
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   ipAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   deviceInfo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -2099,6 +2378,8 @@ export type ShiftAttendanceCreateManyUserInput = {
   shiftDate: Date | string
   totalMinutes?: number | null
   overtimeMinutes?: number | null
+  breakStartedAt?: Date | string | null
+  totalBreakMinutes?: number
   notes?: string | null
   ipAddress?: string | null
   deviceInfo?: string | null
@@ -2118,6 +2399,8 @@ export type ShiftAttendanceUpdateWithoutUserInput = {
   shiftDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   totalMinutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   overtimeMinutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  breakStartedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  totalBreakMinutes?: Prisma.IntFieldUpdateOperationsInput | number
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   ipAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   deviceInfo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -2132,6 +2415,7 @@ export type ShiftAttendanceUpdateWithoutUserInput = {
   location?: Prisma.LocationUpdateOneWithoutShiftAttendancesNestedInput
   department?: Prisma.DepartmentUpdateOneWithoutShiftAttendancesNestedInput
   eodReport?: Prisma.ShiftEodReportUpdateOneWithoutAttendanceNestedInput
+  breaks?: Prisma.ShiftAttendanceBreakUpdateManyWithoutAttendanceNestedInput
 }
 
 export type ShiftAttendanceUncheckedUpdateWithoutUserInput = {
@@ -2152,6 +2436,8 @@ export type ShiftAttendanceUncheckedUpdateWithoutUserInput = {
   shiftDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   totalMinutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   overtimeMinutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  breakStartedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  totalBreakMinutes?: Prisma.IntFieldUpdateOperationsInput | number
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   ipAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   deviceInfo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -2159,6 +2445,7 @@ export type ShiftAttendanceUncheckedUpdateWithoutUserInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   eodReport?: Prisma.ShiftEodReportUncheckedUpdateOneWithoutAttendanceNestedInput
+  breaks?: Prisma.ShiftAttendanceBreakUncheckedUpdateManyWithoutAttendanceNestedInput
 }
 
 export type ShiftAttendanceUncheckedUpdateManyWithoutUserInput = {
@@ -2179,6 +2466,8 @@ export type ShiftAttendanceUncheckedUpdateManyWithoutUserInput = {
   shiftDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   totalMinutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   overtimeMinutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  breakStartedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  totalBreakMinutes?: Prisma.IntFieldUpdateOperationsInput | number
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   ipAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   deviceInfo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -2205,6 +2494,8 @@ export type ShiftAttendanceCreateManyDepartmentInput = {
   shiftDate: Date | string
   totalMinutes?: number | null
   overtimeMinutes?: number | null
+  breakStartedAt?: Date | string | null
+  totalBreakMinutes?: number
   notes?: string | null
   ipAddress?: string | null
   deviceInfo?: string | null
@@ -2224,6 +2515,8 @@ export type ShiftAttendanceUpdateWithoutDepartmentInput = {
   shiftDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   totalMinutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   overtimeMinutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  breakStartedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  totalBreakMinutes?: Prisma.IntFieldUpdateOperationsInput | number
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   ipAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   deviceInfo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -2238,6 +2531,7 @@ export type ShiftAttendanceUpdateWithoutDepartmentInput = {
   shiftTemplate?: Prisma.ShiftTemplateUpdateOneWithoutShiftAttendancesNestedInput
   location?: Prisma.LocationUpdateOneWithoutShiftAttendancesNestedInput
   eodReport?: Prisma.ShiftEodReportUpdateOneWithoutAttendanceNestedInput
+  breaks?: Prisma.ShiftAttendanceBreakUpdateManyWithoutAttendanceNestedInput
 }
 
 export type ShiftAttendanceUncheckedUpdateWithoutDepartmentInput = {
@@ -2258,6 +2552,8 @@ export type ShiftAttendanceUncheckedUpdateWithoutDepartmentInput = {
   shiftDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   totalMinutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   overtimeMinutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  breakStartedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  totalBreakMinutes?: Prisma.IntFieldUpdateOperationsInput | number
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   ipAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   deviceInfo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -2265,6 +2561,7 @@ export type ShiftAttendanceUncheckedUpdateWithoutDepartmentInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   eodReport?: Prisma.ShiftEodReportUncheckedUpdateOneWithoutAttendanceNestedInput
+  breaks?: Prisma.ShiftAttendanceBreakUncheckedUpdateManyWithoutAttendanceNestedInput
 }
 
 export type ShiftAttendanceUncheckedUpdateManyWithoutDepartmentInput = {
@@ -2285,6 +2582,8 @@ export type ShiftAttendanceUncheckedUpdateManyWithoutDepartmentInput = {
   shiftDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   totalMinutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   overtimeMinutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  breakStartedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  totalBreakMinutes?: Prisma.IntFieldUpdateOperationsInput | number
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   ipAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   deviceInfo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -2311,6 +2610,8 @@ export type ShiftAttendanceCreateManyLocationInput = {
   shiftDate: Date | string
   totalMinutes?: number | null
   overtimeMinutes?: number | null
+  breakStartedAt?: Date | string | null
+  totalBreakMinutes?: number
   notes?: string | null
   ipAddress?: string | null
   deviceInfo?: string | null
@@ -2330,6 +2631,8 @@ export type ShiftAttendanceUpdateWithoutLocationInput = {
   shiftDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   totalMinutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   overtimeMinutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  breakStartedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  totalBreakMinutes?: Prisma.IntFieldUpdateOperationsInput | number
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   ipAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   deviceInfo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -2344,6 +2647,7 @@ export type ShiftAttendanceUpdateWithoutLocationInput = {
   shiftTemplate?: Prisma.ShiftTemplateUpdateOneWithoutShiftAttendancesNestedInput
   department?: Prisma.DepartmentUpdateOneWithoutShiftAttendancesNestedInput
   eodReport?: Prisma.ShiftEodReportUpdateOneWithoutAttendanceNestedInput
+  breaks?: Prisma.ShiftAttendanceBreakUpdateManyWithoutAttendanceNestedInput
 }
 
 export type ShiftAttendanceUncheckedUpdateWithoutLocationInput = {
@@ -2364,6 +2668,8 @@ export type ShiftAttendanceUncheckedUpdateWithoutLocationInput = {
   shiftDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   totalMinutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   overtimeMinutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  breakStartedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  totalBreakMinutes?: Prisma.IntFieldUpdateOperationsInput | number
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   ipAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   deviceInfo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -2371,6 +2677,7 @@ export type ShiftAttendanceUncheckedUpdateWithoutLocationInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   eodReport?: Prisma.ShiftEodReportUncheckedUpdateOneWithoutAttendanceNestedInput
+  breaks?: Prisma.ShiftAttendanceBreakUncheckedUpdateManyWithoutAttendanceNestedInput
 }
 
 export type ShiftAttendanceUncheckedUpdateManyWithoutLocationInput = {
@@ -2391,6 +2698,8 @@ export type ShiftAttendanceUncheckedUpdateManyWithoutLocationInput = {
   shiftDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   totalMinutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   overtimeMinutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  breakStartedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  totalBreakMinutes?: Prisma.IntFieldUpdateOperationsInput | number
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   ipAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   deviceInfo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -2417,6 +2726,8 @@ export type ShiftAttendanceCreateManyShiftTemplateInput = {
   shiftDate: Date | string
   totalMinutes?: number | null
   overtimeMinutes?: number | null
+  breakStartedAt?: Date | string | null
+  totalBreakMinutes?: number
   notes?: string | null
   ipAddress?: string | null
   deviceInfo?: string | null
@@ -2436,6 +2747,8 @@ export type ShiftAttendanceUpdateWithoutShiftTemplateInput = {
   shiftDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   totalMinutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   overtimeMinutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  breakStartedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  totalBreakMinutes?: Prisma.IntFieldUpdateOperationsInput | number
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   ipAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   deviceInfo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -2450,6 +2763,7 @@ export type ShiftAttendanceUpdateWithoutShiftTemplateInput = {
   location?: Prisma.LocationUpdateOneWithoutShiftAttendancesNestedInput
   department?: Prisma.DepartmentUpdateOneWithoutShiftAttendancesNestedInput
   eodReport?: Prisma.ShiftEodReportUpdateOneWithoutAttendanceNestedInput
+  breaks?: Prisma.ShiftAttendanceBreakUpdateManyWithoutAttendanceNestedInput
 }
 
 export type ShiftAttendanceUncheckedUpdateWithoutShiftTemplateInput = {
@@ -2470,6 +2784,8 @@ export type ShiftAttendanceUncheckedUpdateWithoutShiftTemplateInput = {
   shiftDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   totalMinutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   overtimeMinutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  breakStartedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  totalBreakMinutes?: Prisma.IntFieldUpdateOperationsInput | number
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   ipAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   deviceInfo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -2477,6 +2793,7 @@ export type ShiftAttendanceUncheckedUpdateWithoutShiftTemplateInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   eodReport?: Prisma.ShiftEodReportUncheckedUpdateOneWithoutAttendanceNestedInput
+  breaks?: Prisma.ShiftAttendanceBreakUncheckedUpdateManyWithoutAttendanceNestedInput
 }
 
 export type ShiftAttendanceUncheckedUpdateManyWithoutShiftTemplateInput = {
@@ -2497,6 +2814,8 @@ export type ShiftAttendanceUncheckedUpdateManyWithoutShiftTemplateInput = {
   shiftDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   totalMinutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   overtimeMinutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  breakStartedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  totalBreakMinutes?: Prisma.IntFieldUpdateOperationsInput | number
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   ipAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   deviceInfo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -2523,6 +2842,8 @@ export type ShiftAttendanceCreateManyShiftInput = {
   shiftDate: Date | string
   totalMinutes?: number | null
   overtimeMinutes?: number | null
+  breakStartedAt?: Date | string | null
+  totalBreakMinutes?: number
   notes?: string | null
   ipAddress?: string | null
   deviceInfo?: string | null
@@ -2542,6 +2863,8 @@ export type ShiftAttendanceUpdateWithoutShiftInput = {
   shiftDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   totalMinutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   overtimeMinutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  breakStartedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  totalBreakMinutes?: Prisma.IntFieldUpdateOperationsInput | number
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   ipAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   deviceInfo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -2556,6 +2879,7 @@ export type ShiftAttendanceUpdateWithoutShiftInput = {
   location?: Prisma.LocationUpdateOneWithoutShiftAttendancesNestedInput
   department?: Prisma.DepartmentUpdateOneWithoutShiftAttendancesNestedInput
   eodReport?: Prisma.ShiftEodReportUpdateOneWithoutAttendanceNestedInput
+  breaks?: Prisma.ShiftAttendanceBreakUpdateManyWithoutAttendanceNestedInput
 }
 
 export type ShiftAttendanceUncheckedUpdateWithoutShiftInput = {
@@ -2576,6 +2900,8 @@ export type ShiftAttendanceUncheckedUpdateWithoutShiftInput = {
   shiftDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   totalMinutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   overtimeMinutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  breakStartedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  totalBreakMinutes?: Prisma.IntFieldUpdateOperationsInput | number
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   ipAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   deviceInfo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -2583,6 +2909,7 @@ export type ShiftAttendanceUncheckedUpdateWithoutShiftInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   eodReport?: Prisma.ShiftEodReportUncheckedUpdateOneWithoutAttendanceNestedInput
+  breaks?: Prisma.ShiftAttendanceBreakUncheckedUpdateManyWithoutAttendanceNestedInput
 }
 
 export type ShiftAttendanceUncheckedUpdateManyWithoutShiftInput = {
@@ -2603,6 +2930,8 @@ export type ShiftAttendanceUncheckedUpdateManyWithoutShiftInput = {
   shiftDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   totalMinutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   overtimeMinutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  breakStartedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  totalBreakMinutes?: Prisma.IntFieldUpdateOperationsInput | number
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   ipAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   deviceInfo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -2629,6 +2958,8 @@ export type ShiftAttendanceCreateManyStaffProfileInput = {
   shiftDate: Date | string
   totalMinutes?: number | null
   overtimeMinutes?: number | null
+  breakStartedAt?: Date | string | null
+  totalBreakMinutes?: number
   notes?: string | null
   ipAddress?: string | null
   deviceInfo?: string | null
@@ -2648,6 +2979,8 @@ export type ShiftAttendanceUpdateWithoutStaffProfileInput = {
   shiftDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   totalMinutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   overtimeMinutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  breakStartedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  totalBreakMinutes?: Prisma.IntFieldUpdateOperationsInput | number
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   ipAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   deviceInfo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -2662,6 +2995,7 @@ export type ShiftAttendanceUpdateWithoutStaffProfileInput = {
   location?: Prisma.LocationUpdateOneWithoutShiftAttendancesNestedInput
   department?: Prisma.DepartmentUpdateOneWithoutShiftAttendancesNestedInput
   eodReport?: Prisma.ShiftEodReportUpdateOneWithoutAttendanceNestedInput
+  breaks?: Prisma.ShiftAttendanceBreakUpdateManyWithoutAttendanceNestedInput
 }
 
 export type ShiftAttendanceUncheckedUpdateWithoutStaffProfileInput = {
@@ -2682,6 +3016,8 @@ export type ShiftAttendanceUncheckedUpdateWithoutStaffProfileInput = {
   shiftDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   totalMinutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   overtimeMinutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  breakStartedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  totalBreakMinutes?: Prisma.IntFieldUpdateOperationsInput | number
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   ipAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   deviceInfo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -2689,6 +3025,7 @@ export type ShiftAttendanceUncheckedUpdateWithoutStaffProfileInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   eodReport?: Prisma.ShiftEodReportUncheckedUpdateOneWithoutAttendanceNestedInput
+  breaks?: Prisma.ShiftAttendanceBreakUncheckedUpdateManyWithoutAttendanceNestedInput
 }
 
 export type ShiftAttendanceUncheckedUpdateManyWithoutStaffProfileInput = {
@@ -2709,6 +3046,8 @@ export type ShiftAttendanceUncheckedUpdateManyWithoutStaffProfileInput = {
   shiftDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   totalMinutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   overtimeMinutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  breakStartedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  totalBreakMinutes?: Prisma.IntFieldUpdateOperationsInput | number
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   ipAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   deviceInfo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -2735,6 +3074,8 @@ export type ShiftAttendanceCreateManyTenantInput = {
   shiftDate: Date | string
   totalMinutes?: number | null
   overtimeMinutes?: number | null
+  breakStartedAt?: Date | string | null
+  totalBreakMinutes?: number
   notes?: string | null
   ipAddress?: string | null
   deviceInfo?: string | null
@@ -2754,6 +3095,8 @@ export type ShiftAttendanceUpdateWithoutTenantInput = {
   shiftDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   totalMinutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   overtimeMinutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  breakStartedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  totalBreakMinutes?: Prisma.IntFieldUpdateOperationsInput | number
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   ipAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   deviceInfo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -2768,6 +3111,7 @@ export type ShiftAttendanceUpdateWithoutTenantInput = {
   location?: Prisma.LocationUpdateOneWithoutShiftAttendancesNestedInput
   department?: Prisma.DepartmentUpdateOneWithoutShiftAttendancesNestedInput
   eodReport?: Prisma.ShiftEodReportUpdateOneWithoutAttendanceNestedInput
+  breaks?: Prisma.ShiftAttendanceBreakUpdateManyWithoutAttendanceNestedInput
 }
 
 export type ShiftAttendanceUncheckedUpdateWithoutTenantInput = {
@@ -2788,6 +3132,8 @@ export type ShiftAttendanceUncheckedUpdateWithoutTenantInput = {
   shiftDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   totalMinutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   overtimeMinutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  breakStartedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  totalBreakMinutes?: Prisma.IntFieldUpdateOperationsInput | number
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   ipAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   deviceInfo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -2795,6 +3141,7 @@ export type ShiftAttendanceUncheckedUpdateWithoutTenantInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   eodReport?: Prisma.ShiftEodReportUncheckedUpdateOneWithoutAttendanceNestedInput
+  breaks?: Prisma.ShiftAttendanceBreakUncheckedUpdateManyWithoutAttendanceNestedInput
 }
 
 export type ShiftAttendanceUncheckedUpdateManyWithoutTenantInput = {
@@ -2815,6 +3162,8 @@ export type ShiftAttendanceUncheckedUpdateManyWithoutTenantInput = {
   shiftDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   totalMinutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   overtimeMinutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  breakStartedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  totalBreakMinutes?: Prisma.IntFieldUpdateOperationsInput | number
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   ipAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   deviceInfo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -2823,6 +3172,35 @@ export type ShiftAttendanceUncheckedUpdateManyWithoutTenantInput = {
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
 
+
+/**
+ * Count Type ShiftAttendanceCountOutputType
+ */
+
+export type ShiftAttendanceCountOutputType = {
+  breaks: number
+}
+
+export type ShiftAttendanceCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  breaks?: boolean | ShiftAttendanceCountOutputTypeCountBreaksArgs
+}
+
+/**
+ * ShiftAttendanceCountOutputType without action
+ */
+export type ShiftAttendanceCountOutputTypeDefaultArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the ShiftAttendanceCountOutputType
+   */
+  select?: Prisma.ShiftAttendanceCountOutputTypeSelect<ExtArgs> | null
+}
+
+/**
+ * ShiftAttendanceCountOutputType without action
+ */
+export type ShiftAttendanceCountOutputTypeCountBreaksArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.ShiftAttendanceBreakWhereInput
+}
 
 
 export type ShiftAttendanceSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -2844,6 +3222,8 @@ export type ShiftAttendanceSelect<ExtArgs extends runtime.Types.Extensions.Inter
   shiftDate?: boolean
   totalMinutes?: boolean
   overtimeMinutes?: boolean
+  breakStartedAt?: boolean
+  totalBreakMinutes?: boolean
   notes?: boolean
   ipAddress?: boolean
   deviceInfo?: boolean
@@ -2859,6 +3239,8 @@ export type ShiftAttendanceSelect<ExtArgs extends runtime.Types.Extensions.Inter
   location?: boolean | Prisma.ShiftAttendance$locationArgs<ExtArgs>
   department?: boolean | Prisma.ShiftAttendance$departmentArgs<ExtArgs>
   eodReport?: boolean | Prisma.ShiftAttendance$eodReportArgs<ExtArgs>
+  breaks?: boolean | Prisma.ShiftAttendance$breaksArgs<ExtArgs>
+  _count?: boolean | Prisma.ShiftAttendanceCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["shiftAttendance"]>
 
 
@@ -2882,6 +3264,8 @@ export type ShiftAttendanceSelectScalar = {
   shiftDate?: boolean
   totalMinutes?: boolean
   overtimeMinutes?: boolean
+  breakStartedAt?: boolean
+  totalBreakMinutes?: boolean
   notes?: boolean
   ipAddress?: boolean
   deviceInfo?: boolean
@@ -2890,7 +3274,7 @@ export type ShiftAttendanceSelectScalar = {
   deletedAt?: boolean
 }
 
-export type ShiftAttendanceOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "tenantId" | "shiftId" | "userId" | "membershipId" | "staffProfileId" | "shiftTemplateId" | "locationId" | "departmentId" | "clockInTime" | "clockOutTime" | "clockInMethod" | "clockOutMethod" | "status" | "isExtraShift" | "shiftDate" | "totalMinutes" | "overtimeMinutes" | "notes" | "ipAddress" | "deviceInfo" | "createdAt" | "updatedAt" | "deletedAt", ExtArgs["result"]["shiftAttendance"]>
+export type ShiftAttendanceOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "tenantId" | "shiftId" | "userId" | "membershipId" | "staffProfileId" | "shiftTemplateId" | "locationId" | "departmentId" | "clockInTime" | "clockOutTime" | "clockInMethod" | "clockOutMethod" | "status" | "isExtraShift" | "shiftDate" | "totalMinutes" | "overtimeMinutes" | "breakStartedAt" | "totalBreakMinutes" | "notes" | "ipAddress" | "deviceInfo" | "createdAt" | "updatedAt" | "deletedAt", ExtArgs["result"]["shiftAttendance"]>
 export type ShiftAttendanceInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   tenant?: boolean | Prisma.TenantDefaultArgs<ExtArgs>
   shift?: boolean | Prisma.ShiftAttendance$shiftArgs<ExtArgs>
@@ -2901,6 +3285,8 @@ export type ShiftAttendanceInclude<ExtArgs extends runtime.Types.Extensions.Inte
   location?: boolean | Prisma.ShiftAttendance$locationArgs<ExtArgs>
   department?: boolean | Prisma.ShiftAttendance$departmentArgs<ExtArgs>
   eodReport?: boolean | Prisma.ShiftAttendance$eodReportArgs<ExtArgs>
+  breaks?: boolean | Prisma.ShiftAttendance$breaksArgs<ExtArgs>
+  _count?: boolean | Prisma.ShiftAttendanceCountOutputTypeDefaultArgs<ExtArgs>
 }
 
 export type $ShiftAttendancePayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -2915,6 +3301,7 @@ export type $ShiftAttendancePayload<ExtArgs extends runtime.Types.Extensions.Int
     location: Prisma.$LocationPayload<ExtArgs> | null
     department: Prisma.$DepartmentPayload<ExtArgs> | null
     eodReport: Prisma.$ShiftEodReportPayload<ExtArgs> | null
+    breaks: Prisma.$ShiftAttendanceBreakPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -2935,6 +3322,8 @@ export type $ShiftAttendancePayload<ExtArgs extends runtime.Types.Extensions.Int
     shiftDate: Date
     totalMinutes: number | null
     overtimeMinutes: number | null
+    breakStartedAt: Date | null
+    totalBreakMinutes: number
     notes: string | null
     ipAddress: string | null
     deviceInfo: string | null
@@ -3290,6 +3679,7 @@ export interface Prisma__ShiftAttendanceClient<T, Null = never, ExtArgs extends 
   location<T extends Prisma.ShiftAttendance$locationArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.ShiftAttendance$locationArgs<ExtArgs>>): Prisma.Prisma__LocationClient<runtime.Types.Result.GetResult<Prisma.$LocationPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   department<T extends Prisma.ShiftAttendance$departmentArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.ShiftAttendance$departmentArgs<ExtArgs>>): Prisma.Prisma__DepartmentClient<runtime.Types.Result.GetResult<Prisma.$DepartmentPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   eodReport<T extends Prisma.ShiftAttendance$eodReportArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.ShiftAttendance$eodReportArgs<ExtArgs>>): Prisma.Prisma__ShiftEodReportClient<runtime.Types.Result.GetResult<Prisma.$ShiftEodReportPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  breaks<T extends Prisma.ShiftAttendance$breaksArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.ShiftAttendance$breaksArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ShiftAttendanceBreakPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -3337,6 +3727,8 @@ export interface ShiftAttendanceFieldRefs {
   readonly shiftDate: Prisma.FieldRef<"ShiftAttendance", 'DateTime'>
   readonly totalMinutes: Prisma.FieldRef<"ShiftAttendance", 'Int'>
   readonly overtimeMinutes: Prisma.FieldRef<"ShiftAttendance", 'Int'>
+  readonly breakStartedAt: Prisma.FieldRef<"ShiftAttendance", 'DateTime'>
+  readonly totalBreakMinutes: Prisma.FieldRef<"ShiftAttendance", 'Int'>
   readonly notes: Prisma.FieldRef<"ShiftAttendance", 'String'>
   readonly ipAddress: Prisma.FieldRef<"ShiftAttendance", 'String'>
   readonly deviceInfo: Prisma.FieldRef<"ShiftAttendance", 'String'>
@@ -3821,6 +4213,30 @@ export type ShiftAttendance$eodReportArgs<ExtArgs extends runtime.Types.Extensio
    */
   include?: Prisma.ShiftEodReportInclude<ExtArgs> | null
   where?: Prisma.ShiftEodReportWhereInput
+}
+
+/**
+ * ShiftAttendance.breaks
+ */
+export type ShiftAttendance$breaksArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the ShiftAttendanceBreak
+   */
+  select?: Prisma.ShiftAttendanceBreakSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the ShiftAttendanceBreak
+   */
+  omit?: Prisma.ShiftAttendanceBreakOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ShiftAttendanceBreakInclude<ExtArgs> | null
+  where?: Prisma.ShiftAttendanceBreakWhereInput
+  orderBy?: Prisma.ShiftAttendanceBreakOrderByWithRelationInput | Prisma.ShiftAttendanceBreakOrderByWithRelationInput[]
+  cursor?: Prisma.ShiftAttendanceBreakWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.ShiftAttendanceBreakScalarFieldEnum | Prisma.ShiftAttendanceBreakScalarFieldEnum[]
 }
 
 /**

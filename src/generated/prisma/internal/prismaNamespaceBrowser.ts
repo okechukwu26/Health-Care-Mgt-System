@@ -91,6 +91,7 @@ export const ModelName = {
   ShiftTemplate: 'ShiftTemplate',
   Shift: 'Shift',
   ShiftAttendance: 'ShiftAttendance',
+  ShiftAttendanceBreak: 'ShiftAttendanceBreak',
   ShiftEodReport: 'ShiftEodReport',
   StaffProfile: 'StaffProfile',
   StaffAssignment: 'StaffAssignment',
@@ -928,6 +929,8 @@ export const ShiftAttendanceScalarFieldEnum = {
   shiftDate: 'shiftDate',
   totalMinutes: 'totalMinutes',
   overtimeMinutes: 'overtimeMinutes',
+  breakStartedAt: 'breakStartedAt',
+  totalBreakMinutes: 'totalBreakMinutes',
   notes: 'notes',
   ipAddress: 'ipAddress',
   deviceInfo: 'deviceInfo',
@@ -937,6 +940,22 @@ export const ShiftAttendanceScalarFieldEnum = {
 } as const
 
 export type ShiftAttendanceScalarFieldEnum = (typeof ShiftAttendanceScalarFieldEnum)[keyof typeof ShiftAttendanceScalarFieldEnum]
+
+
+export const ShiftAttendanceBreakScalarFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  attendanceId: 'attendanceId',
+  userId: 'userId',
+  startedAt: 'startedAt',
+  endedAt: 'endedAt',
+  durationMinutes: 'durationMinutes',
+  reason: 'reason',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type ShiftAttendanceBreakScalarFieldEnum = (typeof ShiftAttendanceBreakScalarFieldEnum)[keyof typeof ShiftAttendanceBreakScalarFieldEnum]
 
 
 export const ShiftEodReportScalarFieldEnum = {
@@ -2190,6 +2209,17 @@ export const ShiftAttendanceOrderByRelevanceFieldEnum = {
 } as const
 
 export type ShiftAttendanceOrderByRelevanceFieldEnum = (typeof ShiftAttendanceOrderByRelevanceFieldEnum)[keyof typeof ShiftAttendanceOrderByRelevanceFieldEnum]
+
+
+export const ShiftAttendanceBreakOrderByRelevanceFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  attendanceId: 'attendanceId',
+  userId: 'userId',
+  reason: 'reason'
+} as const
+
+export type ShiftAttendanceBreakOrderByRelevanceFieldEnum = (typeof ShiftAttendanceBreakOrderByRelevanceFieldEnum)[keyof typeof ShiftAttendanceBreakOrderByRelevanceFieldEnum]
 
 
 export const ShiftEodReportOrderByRelevanceFieldEnum = {

@@ -862,11 +862,36 @@ CREATE TABLE `CalendarEvent` (
 ) DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 
 -- CreateTable
+CREATE TABLE `ShiftTemplate` (
+    `id` VARCHAR(191) NOT NULL,
+    `tenantId` VARCHAR(191) NOT NULL,
+    `name` VARCHAR(191) NOT NULL,
+    `shiftType` ENUM('MORNING', 'AFTERNOON', 'NIGHT', 'ON_CALL') NOT NULL DEFAULT 'MORNING',
+    `startTime` VARCHAR(191) NOT NULL,
+    `endTime` VARCHAR(191) NOT NULL,
+    `color` VARCHAR(191) NOT NULL DEFAULT '#3B82F6',
+    `departmentId` VARCHAR(191) NULL,
+    `locationId` VARCHAR(191) NULL,
+    `description` TEXT NULL,
+    `isActive` BOOLEAN NOT NULL DEFAULT true,
+    `createdAt` DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3),
+    `updatedAt` DATETIME(3) NOT NULL,
+    `deletedAt` DATETIME(3) NULL,
+
+    INDEX `ShiftTemplate_tenantId_isActive_idx`(`tenantId`, `isActive`),
+    INDEX `ShiftTemplate_tenantId_shiftType_idx`(`tenantId`, `shiftType`),
+    INDEX `ShiftTemplate_departmentId_idx`(`departmentId`),
+    INDEX `ShiftTemplate_locationId_idx`(`locationId`),
+    PRIMARY KEY (`id`)
+) DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+
+-- CreateTable
 CREATE TABLE `Shift` (
     `id` VARCHAR(191) NOT NULL,
     `tenantId` VARCHAR(191) NOT NULL,
     `tenantCalendarId` VARCHAR(191) NOT NULL,
     `staffCalendarId` VARCHAR(191) NOT NULL,
+    `shiftTemplateId` VARCHAR(191) NULL,
     `userId` VARCHAR(191) NOT NULL,
     `membershipId` VARCHAR(191) NULL,
     `staffProfileId` VARCHAR(191) NULL,
@@ -876,6 +901,9 @@ CREATE TABLE `Shift` (
     `locationId` VARCHAR(191) NULL,
     `shiftType` ENUM('MORNING', 'AFTERNOON', 'NIGHT', 'ON_CALL') NOT NULL,
     `status` ENUM('SCHEDULED', 'CONFIRMED', 'SWAP_REQUESTED', 'COMPLETED', 'ABSENT', 'SWAPPED', 'CANCELLED') NOT NULL DEFAULT 'SCHEDULED',
+    `isExtraShift` BOOLEAN NOT NULL DEFAULT false,
+    `isOpen` BOOLEAN NOT NULL DEFAULT false,
+    `claimedAt` DATETIME(3) NULL,
     `shiftDate` DATE NOT NULL,
     `startTime` VARCHAR(191) NOT NULL,
     `endTime` VARCHAR(191) NOT NULL,
@@ -892,12 +920,109 @@ CREATE TABLE `Shift` (
     INDEX `Shift_tenantId_status_idx`(`tenantId`, `status`),
     INDEX `Shift_tenantId_userId_startsAt_idx`(`tenantId`, `userId`, `startsAt`),
     INDEX `Shift_tenantId_shiftType_idx`(`tenantId`, `shiftType`),
+    INDEX `Shift_tenantId_isOpen_idx`(`tenantId`, `isOpen`),
     INDEX `Shift_tenantCalendarId_startsAt_idx`(`tenantCalendarId`, `startsAt`),
     INDEX `Shift_staffCalendarId_startsAt_idx`(`staffCalendarId`, `startsAt`),
+    INDEX `Shift_shiftTemplateId_idx`(`shiftTemplateId`),
     INDEX `Shift_departmentId_idx`(`departmentId`),
     INDEX `Shift_locationId_idx`(`locationId`),
     INDEX `Shift_membershipId_idx`(`membershipId`),
     INDEX `Shift_staffProfileId_idx`(`staffProfileId`),
+    PRIMARY KEY (`id`)
+) DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+
+-- CreateTable
+CREATE TABLE `ShiftAttendance` (
+    `id` VARCHAR(191) NOT NULL,
+    `tenantId` VARCHAR(191) NOT NULL,
+    `shiftId` VARCHAR(191) NULL,
+    `userId` VARCHAR(191) NOT NULL,
+    `membershipId` VARCHAR(191) NULL,
+    `staffProfileId` VARCHAR(191) NULL,
+    `shiftTemplateId` VARCHAR(191) NULL,
+    `locationId` VARCHAR(191) NULL,
+    `departmentId` VARCHAR(191) NULL,
+    `clockInTime` DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3),
+    `clockOutTime` DATETIME(3) NULL,
+    `clockInMethod` ENUM('WEB', 'MOBILE', 'SYSTEM_AUTO', 'MANUAL', 'QR_CODE') NOT NULL DEFAULT 'WEB',
+    `clockOutMethod` ENUM('WEB', 'MOBILE', 'SYSTEM_AUTO', 'MANUAL', 'QR_CODE') NULL,
+    `status` ENUM('CLOCKED_IN', 'CLOCKED_OUT', 'AUTO_CLOCKED_OUT', 'LATE', 'EARLY_DEPARTURE', 'MISSED') NOT NULL DEFAULT 'CLOCKED_IN',
+    `isExtraShift` BOOLEAN NOT NULL DEFAULT false,
+    `shiftDate` DATE NOT NULL,
+    `totalMinutes` INTEGER NULL,
+    `overtimeMinutes` INTEGER NULL,
+    `breakStartedAt` DATETIME(3) NULL,
+    `totalBreakMinutes` INTEGER NOT NULL DEFAULT 0,
+    `notes` TEXT NULL,
+    `ipAddress` VARCHAR(191) NULL,
+    `deviceInfo` VARCHAR(191) NULL,
+    `createdAt` DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3),
+    `updatedAt` DATETIME(3) NOT NULL,
+    `deletedAt` DATETIME(3) NULL,
+
+    INDEX `ShiftAttendance_tenantId_shiftDate_idx`(`tenantId`, `shiftDate`),
+    INDEX `ShiftAttendance_tenantId_userId_status_idx`(`tenantId`, `userId`, `status`),
+    INDEX `ShiftAttendance_shiftId_idx`(`shiftId`),
+    INDEX `ShiftAttendance_userId_idx`(`userId`),
+    INDEX `ShiftAttendance_status_idx`(`status`),
+    INDEX `ShiftAttendance_locationId_idx`(`locationId`),
+    INDEX `ShiftAttendance_departmentId_idx`(`departmentId`),
+    PRIMARY KEY (`id`)
+) DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+
+-- CreateTable
+CREATE TABLE `ShiftAttendanceBreak` (
+    `id` VARCHAR(191) NOT NULL,
+    `tenantId` VARCHAR(191) NOT NULL,
+    `attendanceId` VARCHAR(191) NOT NULL,
+    `userId` VARCHAR(191) NOT NULL,
+    `startedAt` DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3),
+    `endedAt` DATETIME(3) NULL,
+    `durationMinutes` INTEGER NULL,
+    `reason` TEXT NULL,
+    `createdAt` DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3),
+    `updatedAt` DATETIME(3) NOT NULL,
+
+    INDEX `ShiftAttendanceBreak_tenantId_attendanceId_idx`(`tenantId`, `attendanceId`),
+    INDEX `ShiftAttendanceBreak_tenantId_userId_endedAt_idx`(`tenantId`, `userId`, `endedAt`),
+    PRIMARY KEY (`id`)
+) DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+
+-- CreateTable
+CREATE TABLE `ShiftEodReport` (
+    `id` VARCHAR(191) NOT NULL,
+    `tenantId` VARCHAR(191) NOT NULL,
+    `attendanceId` VARCHAR(191) NOT NULL,
+    `shiftId` VARCHAR(191) NULL,
+    `userId` VARCHAR(191) NOT NULL,
+    `handoverToUserId` VARCHAR(191) NULL,
+    `locationId` VARCHAR(191) NULL,
+    `departmentId` VARCHAR(191) NULL,
+    `summary` TEXT NOT NULL,
+    `dutiesCompleted` TEXT NULL,
+    `patientsAttendedCount` INTEGER NOT NULL DEFAULT 0,
+    `patientHighlights` TEXT NULL,
+    `incidentsOccurred` BOOLEAN NOT NULL DEFAULT false,
+    `incidentSeverity` ENUM('NONE', 'LOW', 'MEDIUM', 'HIGH', 'CRITICAL') NOT NULL DEFAULT 'NONE',
+    `incidentDescription` TEXT NULL,
+    `incidentActionTaken` TEXT NULL,
+    `equipmentOrSupplyIssues` TEXT NULL,
+    `pendingTasks` TEXT NULL,
+    `handoverNotes` TEXT NULL,
+    `isReviewed` BOOLEAN NOT NULL DEFAULT false,
+    `reviewedById` VARCHAR(191) NULL,
+    `reviewedAt` DATETIME(3) NULL,
+    `supervisorFeedback` TEXT NULL,
+    `createdAt` DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3),
+    `updatedAt` DATETIME(3) NOT NULL,
+    `deletedAt` DATETIME(3) NULL,
+
+    UNIQUE INDEX `ShiftEodReport_attendanceId_key`(`attendanceId`),
+    INDEX `ShiftEodReport_tenantId_createdAt_idx`(`tenantId`, `createdAt`),
+    INDEX `ShiftEodReport_tenantId_userId_idx`(`tenantId`, `userId`),
+    INDEX `ShiftEodReport_shiftId_idx`(`shiftId`),
+    INDEX `ShiftEodReport_handoverToUserId_idx`(`handoverToUserId`),
+    INDEX `ShiftEodReport_incidentsOccurred_idx`(`incidentsOccurred`),
     PRIMARY KEY (`id`)
 ) DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 
@@ -1989,6 +2114,15 @@ ALTER TABLE `CalendarEvent` ADD CONSTRAINT `CalendarEvent_locationId_fkey` FOREI
 ALTER TABLE `CalendarEvent` ADD CONSTRAINT `CalendarEvent_departmentId_fkey` FOREIGN KEY (`departmentId`) REFERENCES `Department`(`id`) ON DELETE SET NULL ON UPDATE CASCADE;
 
 -- AddForeignKey
+ALTER TABLE `ShiftTemplate` ADD CONSTRAINT `ShiftTemplate_tenantId_fkey` FOREIGN KEY (`tenantId`) REFERENCES `Tenant`(`id`) ON DELETE CASCADE ON UPDATE CASCADE;
+
+-- AddForeignKey
+ALTER TABLE `ShiftTemplate` ADD CONSTRAINT `ShiftTemplate_departmentId_fkey` FOREIGN KEY (`departmentId`) REFERENCES `Department`(`id`) ON DELETE SET NULL ON UPDATE CASCADE;
+
+-- AddForeignKey
+ALTER TABLE `ShiftTemplate` ADD CONSTRAINT `ShiftTemplate_locationId_fkey` FOREIGN KEY (`locationId`) REFERENCES `Location`(`id`) ON DELETE SET NULL ON UPDATE CASCADE;
+
+-- AddForeignKey
 ALTER TABLE `Shift` ADD CONSTRAINT `Shift_tenantId_fkey` FOREIGN KEY (`tenantId`) REFERENCES `Tenant`(`id`) ON DELETE CASCADE ON UPDATE CASCADE;
 
 -- AddForeignKey
@@ -1996,6 +2130,9 @@ ALTER TABLE `Shift` ADD CONSTRAINT `Shift_tenantCalendarId_fkey` FOREIGN KEY (`t
 
 -- AddForeignKey
 ALTER TABLE `Shift` ADD CONSTRAINT `Shift_staffCalendarId_fkey` FOREIGN KEY (`staffCalendarId`) REFERENCES `Calendar`(`id`) ON DELETE CASCADE ON UPDATE CASCADE;
+
+-- AddForeignKey
+ALTER TABLE `Shift` ADD CONSTRAINT `Shift_shiftTemplateId_fkey` FOREIGN KEY (`shiftTemplateId`) REFERENCES `ShiftTemplate`(`id`) ON DELETE SET NULL ON UPDATE CASCADE;
 
 -- AddForeignKey
 ALTER TABLE `Shift` ADD CONSTRAINT `Shift_userId_fkey` FOREIGN KEY (`userId`) REFERENCES `User`(`id`) ON DELETE CASCADE ON UPDATE CASCADE;
@@ -2017,6 +2154,63 @@ ALTER TABLE `Shift` ADD CONSTRAINT `Shift_departmentId_fkey` FOREIGN KEY (`depar
 
 -- AddForeignKey
 ALTER TABLE `Shift` ADD CONSTRAINT `Shift_locationId_fkey` FOREIGN KEY (`locationId`) REFERENCES `Location`(`id`) ON DELETE SET NULL ON UPDATE CASCADE;
+
+-- AddForeignKey
+ALTER TABLE `ShiftAttendance` ADD CONSTRAINT `ShiftAttendance_tenantId_fkey` FOREIGN KEY (`tenantId`) REFERENCES `Tenant`(`id`) ON DELETE CASCADE ON UPDATE CASCADE;
+
+-- AddForeignKey
+ALTER TABLE `ShiftAttendance` ADD CONSTRAINT `ShiftAttendance_shiftId_fkey` FOREIGN KEY (`shiftId`) REFERENCES `Shift`(`id`) ON DELETE SET NULL ON UPDATE CASCADE;
+
+-- AddForeignKey
+ALTER TABLE `ShiftAttendance` ADD CONSTRAINT `ShiftAttendance_userId_fkey` FOREIGN KEY (`userId`) REFERENCES `User`(`id`) ON DELETE CASCADE ON UPDATE CASCADE;
+
+-- AddForeignKey
+ALTER TABLE `ShiftAttendance` ADD CONSTRAINT `ShiftAttendance_membershipId_fkey` FOREIGN KEY (`membershipId`) REFERENCES `Membership`(`id`) ON DELETE SET NULL ON UPDATE CASCADE;
+
+-- AddForeignKey
+ALTER TABLE `ShiftAttendance` ADD CONSTRAINT `ShiftAttendance_staffProfileId_fkey` FOREIGN KEY (`staffProfileId`) REFERENCES `StaffProfile`(`id`) ON DELETE SET NULL ON UPDATE CASCADE;
+
+-- AddForeignKey
+ALTER TABLE `ShiftAttendance` ADD CONSTRAINT `ShiftAttendance_shiftTemplateId_fkey` FOREIGN KEY (`shiftTemplateId`) REFERENCES `ShiftTemplate`(`id`) ON DELETE SET NULL ON UPDATE CASCADE;
+
+-- AddForeignKey
+ALTER TABLE `ShiftAttendance` ADD CONSTRAINT `ShiftAttendance_locationId_fkey` FOREIGN KEY (`locationId`) REFERENCES `Location`(`id`) ON DELETE SET NULL ON UPDATE CASCADE;
+
+-- AddForeignKey
+ALTER TABLE `ShiftAttendance` ADD CONSTRAINT `ShiftAttendance_departmentId_fkey` FOREIGN KEY (`departmentId`) REFERENCES `Department`(`id`) ON DELETE SET NULL ON UPDATE CASCADE;
+
+-- AddForeignKey
+ALTER TABLE `ShiftAttendanceBreak` ADD CONSTRAINT `ShiftAttendanceBreak_tenantId_fkey` FOREIGN KEY (`tenantId`) REFERENCES `Tenant`(`id`) ON DELETE CASCADE ON UPDATE CASCADE;
+
+-- AddForeignKey
+ALTER TABLE `ShiftAttendanceBreak` ADD CONSTRAINT `ShiftAttendanceBreak_attendanceId_fkey` FOREIGN KEY (`attendanceId`) REFERENCES `ShiftAttendance`(`id`) ON DELETE CASCADE ON UPDATE CASCADE;
+
+-- AddForeignKey
+ALTER TABLE `ShiftAttendanceBreak` ADD CONSTRAINT `ShiftAttendanceBreak_userId_fkey` FOREIGN KEY (`userId`) REFERENCES `User`(`id`) ON DELETE CASCADE ON UPDATE CASCADE;
+
+-- AddForeignKey
+ALTER TABLE `ShiftEodReport` ADD CONSTRAINT `ShiftEodReport_tenantId_fkey` FOREIGN KEY (`tenantId`) REFERENCES `Tenant`(`id`) ON DELETE CASCADE ON UPDATE CASCADE;
+
+-- AddForeignKey
+ALTER TABLE `ShiftEodReport` ADD CONSTRAINT `ShiftEodReport_attendanceId_fkey` FOREIGN KEY (`attendanceId`) REFERENCES `ShiftAttendance`(`id`) ON DELETE CASCADE ON UPDATE CASCADE;
+
+-- AddForeignKey
+ALTER TABLE `ShiftEodReport` ADD CONSTRAINT `ShiftEodReport_shiftId_fkey` FOREIGN KEY (`shiftId`) REFERENCES `Shift`(`id`) ON DELETE SET NULL ON UPDATE CASCADE;
+
+-- AddForeignKey
+ALTER TABLE `ShiftEodReport` ADD CONSTRAINT `ShiftEodReport_userId_fkey` FOREIGN KEY (`userId`) REFERENCES `User`(`id`) ON DELETE CASCADE ON UPDATE CASCADE;
+
+-- AddForeignKey
+ALTER TABLE `ShiftEodReport` ADD CONSTRAINT `ShiftEodReport_handoverToUserId_fkey` FOREIGN KEY (`handoverToUserId`) REFERENCES `User`(`id`) ON DELETE SET NULL ON UPDATE CASCADE;
+
+-- AddForeignKey
+ALTER TABLE `ShiftEodReport` ADD CONSTRAINT `ShiftEodReport_reviewedById_fkey` FOREIGN KEY (`reviewedById`) REFERENCES `User`(`id`) ON DELETE SET NULL ON UPDATE CASCADE;
+
+-- AddForeignKey
+ALTER TABLE `ShiftEodReport` ADD CONSTRAINT `ShiftEodReport_locationId_fkey` FOREIGN KEY (`locationId`) REFERENCES `Location`(`id`) ON DELETE SET NULL ON UPDATE CASCADE;
+
+-- AddForeignKey
+ALTER TABLE `ShiftEodReport` ADD CONSTRAINT `ShiftEodReport_departmentId_fkey` FOREIGN KEY (`departmentId`) REFERENCES `Department`(`id`) ON DELETE SET NULL ON UPDATE CASCADE;
 
 -- AddForeignKey
 ALTER TABLE `StaffProfile` ADD CONSTRAINT `StaffProfile_tenantId_fkey` FOREIGN KEY (`tenantId`) REFERENCES `Tenant`(`id`) ON DELETE CASCADE ON UPDATE CASCADE;

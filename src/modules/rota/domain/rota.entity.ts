@@ -115,6 +115,8 @@ export interface ShiftAttendanceProps {
   shiftDate: Date | string;
   totalMinutes?: number | null | undefined;
   overtimeMinutes?: number | null | undefined;
+  breakStartedAt?: Date | null | undefined;
+  totalBreakMinutes?: number | undefined;
 
   notes?: string | null | undefined;
   ipAddress?: string | null | undefined;

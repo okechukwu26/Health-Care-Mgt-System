@@ -582,6 +582,22 @@ RotaRouter.get("/attendance", async (req: Request, res: Response, next: NextFunc
   }
 });
 
+RotaRouter.post("/attendance/:id/breaks/start", async (req: Request, res: Response, next: NextFunction) => {
+  try {
+    const auth = req.auth as AuthContext;
+    const attendance = await rotaUseCases.startAttendanceBreak(auth.tenantId, auth.userId, String(req.params.id), req.body.reason);
+    successHandler(res, { data: attendance, message: "Break started. Your shift timer is paused.", statusCode: 200 });
+  } catch (error) { next(error); }
+});
+
+RotaRouter.post("/attendance/:id/breaks/end", async (req: Request, res: Response, next: NextFunction) => {
+  try {
+    const auth = req.auth as AuthContext;
+    const attendance = await rotaUseCases.endAttendanceBreak(auth.tenantId, auth.userId, String(req.params.id));
+    successHandler(res, { data: attendance, message: "Break ended. Your live shift timer has resumed.", statusCode: 200 });
+  } catch (error) { next(error); }
+});
+
 /**
  * @openapi
  * /api/v1/rota/attendance/:id:
@@ -669,6 +685,44 @@ RotaRouter.get("/eod-reports", async (req: Request, res: Response, next: NextFun
   } catch (error) {
     next(error);
   }
+});
+
+RotaRouter.get("/my-eod-reports", async (req: Request, res: Response, next: NextFunction) => {
+  try {
+    const auth = req.auth as AuthContext;
+    const page = Math.max(1, Number(req.query.page) || 1);
+    const pageSize = Math.min(100, Math.max(1, Number(req.query.pageSize) || 20));
+    const reports = await rotaUseCases.getEodReports(auth.tenantId, {
+      userId: auth.userId,
+      search: req.query.search ? String(req.query.search) : undefined,
+      startDate: req.query.startDate ? String(req.query.startDate) : undefined,
+      endDate: req.query.endDate ? String(req.query.endDate) : undefined,
+    });
+    successHandler(res, { data: { items: reports.slice((page - 1) * pageSize, page * pageSize), total: reports.length, page, pageSize }, message: "My EOD reports retrieved successfully", statusCode: 200 });
+  } catch (error) { next(error); }
+});
+
+RotaRouter.get("/my-attendance", async (req: Request, res: Response, next: NextFunction) => {
+  try {
+    const auth = req.auth as AuthContext;
+    const attendances = await rotaUseCases.getAttendances(auth.tenantId, { userId: auth.userId, startDate: req.query.startDate ? String(req.query.startDate) : undefined, endDate: req.query.endDate ? String(req.query.endDate) : undefined });
+    successHandler(res, { data: attendances, message: "My attendance retrieved successfully", statusCode: 200 });
+  } catch (error) { next(error); }
+});
+
+RotaRouter.get("/eod-reports/page", async (req: Request, res: Response, next: NextFunction) => {
+  try {
+    const auth = req.auth as AuthContext;
+    const page = Math.max(1, Number(req.query.page) || 1);
+    const pageSize = Math.min(100, Math.max(1, Number(req.query.pageSize) || 20));
+    const reports = await rotaUseCases.getEodReports(auth.tenantId, {
+      search: req.query.search ? String(req.query.search) : undefined,
+      userId: req.query.userId ? String(req.query.userId) : undefined,
+      departmentId: req.query.departmentId ? String(req.query.departmentId) : undefined,
+      locationId: req.query.locationId ? String(req.query.locationId) : undefined,
+    });
+    successHandler(res, { data: { items: reports.slice((page - 1) * pageSize, page * pageSize), total: reports.length, page, pageSize }, message: "EOD reports retrieved successfully", statusCode: 200 });
+  } catch (error) { next(error); }
 });
 
 /**

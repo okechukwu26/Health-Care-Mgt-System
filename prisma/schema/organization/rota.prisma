@@ -253,6 +253,8 @@ model ShiftAttendance {
   shiftDate       DateTime @db.Date
   totalMinutes    Int?
   overtimeMinutes Int?
+  breakStartedAt    DateTime?
+  totalBreakMinutes Int      @default(0)
 
   notes      String? @db.Text
   ipAddress  String?
@@ -268,6 +270,7 @@ model ShiftAttendance {
   department    Department?    @relation(fields: [departmentId], references: [id], onDelete: SetNull)
 
   eodReport ShiftEodReport?
+  breaks    ShiftAttendanceBreak[]
 
   createdAt DateTime  @default(now())
   updatedAt DateTime  @updatedAt
@@ -280,6 +283,28 @@ model ShiftAttendance {
   @@index([status])
   @@index([locationId])
   @@index([departmentId])
+}
+
+/// A pause within an active attendance session. An attendance can have many
+/// completed breaks but only one open break at a time (enforced by the use case).
+model ShiftAttendanceBreak {
+  id           String   @id @default(uuid())
+  tenantId     String
+  attendanceId String
+  userId       String
+  startedAt    DateTime @default(now())
+  endedAt      DateTime?
+  durationMinutes Int?
+  reason       String?  @db.Text
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  tenant     Tenant          @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  attendance ShiftAttendance @relation(fields: [attendanceId], references: [id], onDelete: Cascade)
+  user       User            @relation("UserShiftAttendanceBreaks", fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([tenantId, attendanceId])
+  @@index([tenantId, userId, endedAt])
 }
 
 /// End of Day / End of Duty (EOD) Handover & Incident Report.

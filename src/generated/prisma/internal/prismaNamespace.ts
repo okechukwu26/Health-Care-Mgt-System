@@ -424,6 +424,7 @@ export const ModelName = {
   ShiftTemplate: 'ShiftTemplate',
   Shift: 'Shift',
   ShiftAttendance: 'ShiftAttendance',
+  ShiftAttendanceBreak: 'ShiftAttendanceBreak',
   ShiftEodReport: 'ShiftEodReport',
   StaffProfile: 'StaffProfile',
   StaffAssignment: 'StaffAssignment',
@@ -475,7 +476,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "membership" | "membershipRole" | "membershipInvite" | "membershipInviteRole" | "otp" | "rolePermission" | "permission" | "role" | "user" | "session" | "admission" | "appointment" | "appointmentChangeRequest" | "diagnoses" | "encounter" | "prescription" | "prescriptionItem" | "queueSequence" | "vitalSign" | "invoice" | "invoiceItem" | "payment" | "inventoryItem" | "stockImage" | "stockMovement" | "labOrder" | "labOrderItem" | "labTestCatalog" | "bedOccupancy" | "department" | "departmentImage" | "location" | "locationImage" | "room" | "bed" | "calendar" | "calendarEvent" | "shiftTemplate" | "shift" | "shiftAttendance" | "shiftEodReport" | "staffProfile" | "staffAssignment" | "ward" | "allergy" | "emergencyContact" | "insurancePolicy" | "patient" | "patientAccount" | "patientSession" | "tenantConnection" | "patientTransfer" | "dispenseRecord" | "dispenseItem" | "medication" | "radiologyOrder" | "radiologyOrderItem" | "radiologyTestCatalog" | "country" | "state" | "city" | "auditLog" | "notification" | "fileAttachment" | "tenantSetting" | "subscriptionPlan" | "planPrice" | "planPriceProvider" | "planLimit" | "planFeature" | "tenantSubscription" | "subscriptionProvider" | "paymentWebhookEvent" | "tenantSubscriptionEvent" | "tenant" | "mrnSequence"
+    modelProps: "membership" | "membershipRole" | "membershipInvite" | "membershipInviteRole" | "otp" | "rolePermission" | "permission" | "role" | "user" | "session" | "admission" | "appointment" | "appointmentChangeRequest" | "diagnoses" | "encounter" | "prescription" | "prescriptionItem" | "queueSequence" | "vitalSign" | "invoice" | "invoiceItem" | "payment" | "inventoryItem" | "stockImage" | "stockMovement" | "labOrder" | "labOrderItem" | "labTestCatalog" | "bedOccupancy" | "department" | "departmentImage" | "location" | "locationImage" | "room" | "bed" | "calendar" | "calendarEvent" | "shiftTemplate" | "shift" | "shiftAttendance" | "shiftAttendanceBreak" | "shiftEodReport" | "staffProfile" | "staffAssignment" | "ward" | "allergy" | "emergencyContact" | "insurancePolicy" | "patient" | "patientAccount" | "patientSession" | "tenantConnection" | "patientTransfer" | "dispenseRecord" | "dispenseItem" | "medication" | "radiologyOrder" | "radiologyOrderItem" | "radiologyTestCatalog" | "country" | "state" | "city" | "auditLog" | "notification" | "fileAttachment" | "tenantSetting" | "subscriptionPlan" | "planPrice" | "planPriceProvider" | "planLimit" | "planFeature" | "tenantSubscription" | "subscriptionProvider" | "paymentWebhookEvent" | "tenantSubscriptionEvent" | "tenant" | "mrnSequence"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -3116,6 +3117,72 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         count: {
           args: Prisma.ShiftAttendanceCountArgs<ExtArgs>
           result: runtime.Types.Utils.Optional<Prisma.ShiftAttendanceCountAggregateOutputType> | number
+        }
+      }
+    }
+    ShiftAttendanceBreak: {
+      payload: Prisma.$ShiftAttendanceBreakPayload<ExtArgs>
+      fields: Prisma.ShiftAttendanceBreakFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.ShiftAttendanceBreakFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ShiftAttendanceBreakPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.ShiftAttendanceBreakFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ShiftAttendanceBreakPayload>
+        }
+        findFirst: {
+          args: Prisma.ShiftAttendanceBreakFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ShiftAttendanceBreakPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.ShiftAttendanceBreakFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ShiftAttendanceBreakPayload>
+        }
+        findMany: {
+          args: Prisma.ShiftAttendanceBreakFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ShiftAttendanceBreakPayload>[]
+        }
+        create: {
+          args: Prisma.ShiftAttendanceBreakCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ShiftAttendanceBreakPayload>
+        }
+        createMany: {
+          args: Prisma.ShiftAttendanceBreakCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        delete: {
+          args: Prisma.ShiftAttendanceBreakDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ShiftAttendanceBreakPayload>
+        }
+        update: {
+          args: Prisma.ShiftAttendanceBreakUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ShiftAttendanceBreakPayload>
+        }
+        deleteMany: {
+          args: Prisma.ShiftAttendanceBreakDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.ShiftAttendanceBreakUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        upsert: {
+          args: Prisma.ShiftAttendanceBreakUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ShiftAttendanceBreakPayload>
+        }
+        aggregate: {
+          args: Prisma.ShiftAttendanceBreakAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateShiftAttendanceBreak>
+        }
+        groupBy: {
+          args: Prisma.ShiftAttendanceBreakGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.ShiftAttendanceBreakGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.ShiftAttendanceBreakCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.ShiftAttendanceBreakCountAggregateOutputType> | number
         }
       }
     }
@@ -6317,6 +6384,8 @@ export const ShiftAttendanceScalarFieldEnum = {
   shiftDate: 'shiftDate',
   totalMinutes: 'totalMinutes',
   overtimeMinutes: 'overtimeMinutes',
+  breakStartedAt: 'breakStartedAt',
+  totalBreakMinutes: 'totalBreakMinutes',
   notes: 'notes',
   ipAddress: 'ipAddress',
   deviceInfo: 'deviceInfo',
@@ -6326,6 +6395,22 @@ export const ShiftAttendanceScalarFieldEnum = {
 } as const
 
 export type ShiftAttendanceScalarFieldEnum = (typeof ShiftAttendanceScalarFieldEnum)[keyof typeof ShiftAttendanceScalarFieldEnum]
+
+
+export const ShiftAttendanceBreakScalarFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  attendanceId: 'attendanceId',
+  userId: 'userId',
+  startedAt: 'startedAt',
+  endedAt: 'endedAt',
+  durationMinutes: 'durationMinutes',
+  reason: 'reason',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type ShiftAttendanceBreakScalarFieldEnum = (typeof ShiftAttendanceBreakScalarFieldEnum)[keyof typeof ShiftAttendanceBreakScalarFieldEnum]
 
 
 export const ShiftEodReportScalarFieldEnum = {
@@ -7581,6 +7666,17 @@ export const ShiftAttendanceOrderByRelevanceFieldEnum = {
 export type ShiftAttendanceOrderByRelevanceFieldEnum = (typeof ShiftAttendanceOrderByRelevanceFieldEnum)[keyof typeof ShiftAttendanceOrderByRelevanceFieldEnum]
 
 
+export const ShiftAttendanceBreakOrderByRelevanceFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  attendanceId: 'attendanceId',
+  userId: 'userId',
+  reason: 'reason'
+} as const
+
+export type ShiftAttendanceBreakOrderByRelevanceFieldEnum = (typeof ShiftAttendanceBreakOrderByRelevanceFieldEnum)[keyof typeof ShiftAttendanceBreakOrderByRelevanceFieldEnum]
+
+
 export const ShiftEodReportOrderByRelevanceFieldEnum = {
   id: 'id',
   tenantId: 'tenantId',
@@ -8629,6 +8725,7 @@ export type GlobalOmitConfig = {
   shiftTemplate?: Prisma.ShiftTemplateOmit
   shift?: Prisma.ShiftOmit
   shiftAttendance?: Prisma.ShiftAttendanceOmit
+  shiftAttendanceBreak?: Prisma.ShiftAttendanceBreakOmit
   shiftEodReport?: Prisma.ShiftEodReportOmit
   staffProfile?: Prisma.StaffProfileOmit
   staffAssignment?: Prisma.StaffAssignmentOmit

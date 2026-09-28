@@ -60,6 +60,7 @@ export class PrismaUserRepository implements UserRepository {
         create: {
           id: props.id,
           firstName: props.firstName,
+          hasChangePassword: props.hasChangePassword,
           lastName: props.lastName,
           email: props.email,
           ...(props.hasPassword && {
