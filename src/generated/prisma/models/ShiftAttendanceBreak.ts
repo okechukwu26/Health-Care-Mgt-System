@@ -14,8 +14,8 @@ import type * as Prisma from "../internal/prismaNamespace"
 
 /**
  * Model ShiftAttendanceBreak
- * A pause within an active attendance session. An attendance can have many
- * completed breaks but only one open break at a time (enforced by the use case).
+ * A pause inside an attendance session. "On break" = a row with endedAt NULL.
+ * Attendance.status = ON_BREAK is set and cleared in the same transaction.
  */
 export type ShiftAttendanceBreakModel = runtime.Types.Result.DefaultSelection<Prisma.$ShiftAttendanceBreakPayload>
 
@@ -28,11 +28,11 @@ export type AggregateShiftAttendanceBreak = {
 }
 
 export type ShiftAttendanceBreakAvgAggregateOutputType = {
-  durationMinutes: number | null
+  durationSeconds: number | null
 }
 
 export type ShiftAttendanceBreakSumAggregateOutputType = {
-  durationMinutes: number | null
+  durationSeconds: number | null
 }
 
 export type ShiftAttendanceBreakMinAggregateOutputType = {
@@ -42,7 +42,8 @@ export type ShiftAttendanceBreakMinAggregateOutputType = {
   userId: string | null
   startedAt: Date | null
   endedAt: Date | null
-  durationMinutes: number | null
+  durationSeconds: number | null
+  openKey: string | null
   reason: string | null
   createdAt: Date | null
   updatedAt: Date | null
@@ -55,7 +56,8 @@ export type ShiftAttendanceBreakMaxAggregateOutputType = {
   userId: string | null
   startedAt: Date | null
   endedAt: Date | null
-  durationMinutes: number | null
+  durationSeconds: number | null
+  openKey: string | null
   reason: string | null
   createdAt: Date | null
   updatedAt: Date | null
@@ -68,7 +70,8 @@ export type ShiftAttendanceBreakCountAggregateOutputType = {
   userId: number
   startedAt: number
   endedAt: number
-  durationMinutes: number
+  durationSeconds: number
+  openKey: number
   reason: number
   createdAt: number
   updatedAt: number
@@ -77,11 +80,11 @@ export type ShiftAttendanceBreakCountAggregateOutputType = {
 
 
 export type ShiftAttendanceBreakAvgAggregateInputType = {
-  durationMinutes?: true
+  durationSeconds?: true
 }
 
 export type ShiftAttendanceBreakSumAggregateInputType = {
-  durationMinutes?: true
+  durationSeconds?: true
 }
 
 export type ShiftAttendanceBreakMinAggregateInputType = {
@@ -91,7 +94,8 @@ export type ShiftAttendanceBreakMinAggregateInputType = {
   userId?: true
   startedAt?: true
   endedAt?: true
-  durationMinutes?: true
+  durationSeconds?: true
+  openKey?: true
   reason?: true
   createdAt?: true
   updatedAt?: true
@@ -104,7 +108,8 @@ export type ShiftAttendanceBreakMaxAggregateInputType = {
   userId?: true
   startedAt?: true
   endedAt?: true
-  durationMinutes?: true
+  durationSeconds?: true
+  openKey?: true
   reason?: true
   createdAt?: true
   updatedAt?: true
@@ -117,7 +122,8 @@ export type ShiftAttendanceBreakCountAggregateInputType = {
   userId?: true
   startedAt?: true
   endedAt?: true
-  durationMinutes?: true
+  durationSeconds?: true
+  openKey?: true
   reason?: true
   createdAt?: true
   updatedAt?: true
@@ -217,7 +223,8 @@ export type ShiftAttendanceBreakGroupByOutputType = {
   userId: string
   startedAt: Date
   endedAt: Date | null
-  durationMinutes: number | null
+  durationSeconds: number | null
+  openKey: string | null
   reason: string | null
   createdAt: Date
   updatedAt: Date
@@ -253,7 +260,8 @@ export type ShiftAttendanceBreakWhereInput = {
   userId?: Prisma.StringFilter<"ShiftAttendanceBreak"> | string
   startedAt?: Prisma.DateTimeFilter<"ShiftAttendanceBreak"> | Date | string
   endedAt?: Prisma.DateTimeNullableFilter<"ShiftAttendanceBreak"> | Date | string | null
-  durationMinutes?: Prisma.IntNullableFilter<"ShiftAttendanceBreak"> | number | null
+  durationSeconds?: Prisma.IntNullableFilter<"ShiftAttendanceBreak"> | number | null
+  openKey?: Prisma.StringNullableFilter<"ShiftAttendanceBreak"> | string | null
   reason?: Prisma.StringNullableFilter<"ShiftAttendanceBreak"> | string | null
   createdAt?: Prisma.DateTimeFilter<"ShiftAttendanceBreak"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"ShiftAttendanceBreak"> | Date | string
@@ -269,7 +277,8 @@ export type ShiftAttendanceBreakOrderByWithRelationInput = {
   userId?: Prisma.SortOrder
   startedAt?: Prisma.SortOrder
   endedAt?: Prisma.SortOrderInput | Prisma.SortOrder
-  durationMinutes?: Prisma.SortOrderInput | Prisma.SortOrder
+  durationSeconds?: Prisma.SortOrderInput | Prisma.SortOrder
+  openKey?: Prisma.SortOrderInput | Prisma.SortOrder
   reason?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -281,6 +290,7 @@ export type ShiftAttendanceBreakOrderByWithRelationInput = {
 
 export type ShiftAttendanceBreakWhereUniqueInput = Prisma.AtLeast<{
   id?: string
+  openKey?: string
   AND?: Prisma.ShiftAttendanceBreakWhereInput | Prisma.ShiftAttendanceBreakWhereInput[]
   OR?: Prisma.ShiftAttendanceBreakWhereInput[]
   NOT?: Prisma.ShiftAttendanceBreakWhereInput | Prisma.ShiftAttendanceBreakWhereInput[]
@@ -289,14 +299,14 @@ export type ShiftAttendanceBreakWhereUniqueInput = Prisma.AtLeast<{
   userId?: Prisma.StringFilter<"ShiftAttendanceBreak"> | string
   startedAt?: Prisma.DateTimeFilter<"ShiftAttendanceBreak"> | Date | string
   endedAt?: Prisma.DateTimeNullableFilter<"ShiftAttendanceBreak"> | Date | string | null
-  durationMinutes?: Prisma.IntNullableFilter<"ShiftAttendanceBreak"> | number | null
+  durationSeconds?: Prisma.IntNullableFilter<"ShiftAttendanceBreak"> | number | null
   reason?: Prisma.StringNullableFilter<"ShiftAttendanceBreak"> | string | null
   createdAt?: Prisma.DateTimeFilter<"ShiftAttendanceBreak"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"ShiftAttendanceBreak"> | Date | string
   tenant?: Prisma.XOR<Prisma.TenantScalarRelationFilter, Prisma.TenantWhereInput>
   attendance?: Prisma.XOR<Prisma.ShiftAttendanceScalarRelationFilter, Prisma.ShiftAttendanceWhereInput>
   user?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
-}, "id">
+}, "id" | "openKey">
 
 export type ShiftAttendanceBreakOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
@@ -305,7 +315,8 @@ export type ShiftAttendanceBreakOrderByWithAggregationInput = {
   userId?: Prisma.SortOrder
   startedAt?: Prisma.SortOrder
   endedAt?: Prisma.SortOrderInput | Prisma.SortOrder
-  durationMinutes?: Prisma.SortOrderInput | Prisma.SortOrder
+  durationSeconds?: Prisma.SortOrderInput | Prisma.SortOrder
+  openKey?: Prisma.SortOrderInput | Prisma.SortOrder
   reason?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -326,7 +337,8 @@ export type ShiftAttendanceBreakScalarWhereWithAggregatesInput = {
   userId?: Prisma.StringWithAggregatesFilter<"ShiftAttendanceBreak"> | string
   startedAt?: Prisma.DateTimeWithAggregatesFilter<"ShiftAttendanceBreak"> | Date | string
   endedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"ShiftAttendanceBreak"> | Date | string | null
-  durationMinutes?: Prisma.IntNullableWithAggregatesFilter<"ShiftAttendanceBreak"> | number | null
+  durationSeconds?: Prisma.IntNullableWithAggregatesFilter<"ShiftAttendanceBreak"> | number | null
+  openKey?: Prisma.StringNullableWithAggregatesFilter<"ShiftAttendanceBreak"> | string | null
   reason?: Prisma.StringNullableWithAggregatesFilter<"ShiftAttendanceBreak"> | string | null
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"ShiftAttendanceBreak"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"ShiftAttendanceBreak"> | Date | string
@@ -336,7 +348,8 @@ export type ShiftAttendanceBreakCreateInput = {
   id?: string
   startedAt?: Date | string
   endedAt?: Date | string | null
-  durationMinutes?: number | null
+  durationSeconds?: number | null
+  openKey?: string | null
   reason?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -352,7 +365,8 @@ export type ShiftAttendanceBreakUncheckedCreateInput = {
   userId: string
   startedAt?: Date | string
   endedAt?: Date | string | null
-  durationMinutes?: number | null
+  durationSeconds?: number | null
+  openKey?: string | null
   reason?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -362,7 +376,8 @@ export type ShiftAttendanceBreakUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   startedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   endedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  durationMinutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  durationSeconds?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  openKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   reason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -378,7 +393,8 @@ export type ShiftAttendanceBreakUncheckedUpdateInput = {
   userId?: Prisma.StringFieldUpdateOperationsInput | string
   startedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   endedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  durationMinutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  durationSeconds?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  openKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   reason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -391,7 +407,8 @@ export type ShiftAttendanceBreakCreateManyInput = {
   userId: string
   startedAt?: Date | string
   endedAt?: Date | string | null
-  durationMinutes?: number | null
+  durationSeconds?: number | null
+  openKey?: string | null
   reason?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -401,7 +418,8 @@ export type ShiftAttendanceBreakUpdateManyMutationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   startedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   endedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  durationMinutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  durationSeconds?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  openKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   reason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -414,7 +432,8 @@ export type ShiftAttendanceBreakUncheckedUpdateManyInput = {
   userId?: Prisma.StringFieldUpdateOperationsInput | string
   startedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   endedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  durationMinutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  durationSeconds?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  openKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   reason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -443,14 +462,15 @@ export type ShiftAttendanceBreakCountOrderByAggregateInput = {
   userId?: Prisma.SortOrder
   startedAt?: Prisma.SortOrder
   endedAt?: Prisma.SortOrder
-  durationMinutes?: Prisma.SortOrder
+  durationSeconds?: Prisma.SortOrder
+  openKey?: Prisma.SortOrder
   reason?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
 
 export type ShiftAttendanceBreakAvgOrderByAggregateInput = {
-  durationMinutes?: Prisma.SortOrder
+  durationSeconds?: Prisma.SortOrder
 }
 
 export type ShiftAttendanceBreakMaxOrderByAggregateInput = {
@@ -460,7 +480,8 @@ export type ShiftAttendanceBreakMaxOrderByAggregateInput = {
   userId?: Prisma.SortOrder
   startedAt?: Prisma.SortOrder
   endedAt?: Prisma.SortOrder
-  durationMinutes?: Prisma.SortOrder
+  durationSeconds?: Prisma.SortOrder
+  openKey?: Prisma.SortOrder
   reason?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -473,14 +494,15 @@ export type ShiftAttendanceBreakMinOrderByAggregateInput = {
   userId?: Prisma.SortOrder
   startedAt?: Prisma.SortOrder
   endedAt?: Prisma.SortOrder
-  durationMinutes?: Prisma.SortOrder
+  durationSeconds?: Prisma.SortOrder
+  openKey?: Prisma.SortOrder
   reason?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
 
 export type ShiftAttendanceBreakSumOrderByAggregateInput = {
-  durationMinutes?: Prisma.SortOrder
+  durationSeconds?: Prisma.SortOrder
 }
 
 export type ShiftAttendanceBreakCreateNestedManyWithoutUserInput = {
@@ -613,7 +635,8 @@ export type ShiftAttendanceBreakCreateWithoutUserInput = {
   id?: string
   startedAt?: Date | string
   endedAt?: Date | string | null
-  durationMinutes?: number | null
+  durationSeconds?: number | null
+  openKey?: string | null
   reason?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -627,7 +650,8 @@ export type ShiftAttendanceBreakUncheckedCreateWithoutUserInput = {
   attendanceId: string
   startedAt?: Date | string
   endedAt?: Date | string | null
-  durationMinutes?: number | null
+  durationSeconds?: number | null
+  openKey?: string | null
   reason?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -669,7 +693,8 @@ export type ShiftAttendanceBreakScalarWhereInput = {
   userId?: Prisma.StringFilter<"ShiftAttendanceBreak"> | string
   startedAt?: Prisma.DateTimeFilter<"ShiftAttendanceBreak"> | Date | string
   endedAt?: Prisma.DateTimeNullableFilter<"ShiftAttendanceBreak"> | Date | string | null
-  durationMinutes?: Prisma.IntNullableFilter<"ShiftAttendanceBreak"> | number | null
+  durationSeconds?: Prisma.IntNullableFilter<"ShiftAttendanceBreak"> | number | null
+  openKey?: Prisma.StringNullableFilter<"ShiftAttendanceBreak"> | string | null
   reason?: Prisma.StringNullableFilter<"ShiftAttendanceBreak"> | string | null
   createdAt?: Prisma.DateTimeFilter<"ShiftAttendanceBreak"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"ShiftAttendanceBreak"> | Date | string
@@ -679,7 +704,8 @@ export type ShiftAttendanceBreakCreateWithoutAttendanceInput = {
   id?: string
   startedAt?: Date | string
   endedAt?: Date | string | null
-  durationMinutes?: number | null
+  durationSeconds?: number | null
+  openKey?: string | null
   reason?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -693,7 +719,8 @@ export type ShiftAttendanceBreakUncheckedCreateWithoutAttendanceInput = {
   userId: string
   startedAt?: Date | string
   endedAt?: Date | string | null
-  durationMinutes?: number | null
+  durationSeconds?: number | null
+  openKey?: string | null
   reason?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -729,7 +756,8 @@ export type ShiftAttendanceBreakCreateWithoutTenantInput = {
   id?: string
   startedAt?: Date | string
   endedAt?: Date | string | null
-  durationMinutes?: number | null
+  durationSeconds?: number | null
+  openKey?: string | null
   reason?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -743,7 +771,8 @@ export type ShiftAttendanceBreakUncheckedCreateWithoutTenantInput = {
   userId: string
   startedAt?: Date | string
   endedAt?: Date | string | null
-  durationMinutes?: number | null
+  durationSeconds?: number | null
+  openKey?: string | null
   reason?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -781,7 +810,8 @@ export type ShiftAttendanceBreakCreateManyUserInput = {
   attendanceId: string
   startedAt?: Date | string
   endedAt?: Date | string | null
-  durationMinutes?: number | null
+  durationSeconds?: number | null
+  openKey?: string | null
   reason?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -791,7 +821,8 @@ export type ShiftAttendanceBreakUpdateWithoutUserInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   startedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   endedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  durationMinutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  durationSeconds?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  openKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   reason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -805,7 +836,8 @@ export type ShiftAttendanceBreakUncheckedUpdateWithoutUserInput = {
   attendanceId?: Prisma.StringFieldUpdateOperationsInput | string
   startedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   endedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  durationMinutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  durationSeconds?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  openKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   reason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -817,7 +849,8 @@ export type ShiftAttendanceBreakUncheckedUpdateManyWithoutUserInput = {
   attendanceId?: Prisma.StringFieldUpdateOperationsInput | string
   startedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   endedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  durationMinutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  durationSeconds?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  openKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   reason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -829,7 +862,8 @@ export type ShiftAttendanceBreakCreateManyAttendanceInput = {
   userId: string
   startedAt?: Date | string
   endedAt?: Date | string | null
-  durationMinutes?: number | null
+  durationSeconds?: number | null
+  openKey?: string | null
   reason?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -839,7 +873,8 @@ export type ShiftAttendanceBreakUpdateWithoutAttendanceInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   startedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   endedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  durationMinutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  durationSeconds?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  openKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   reason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -853,7 +888,8 @@ export type ShiftAttendanceBreakUncheckedUpdateWithoutAttendanceInput = {
   userId?: Prisma.StringFieldUpdateOperationsInput | string
   startedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   endedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  durationMinutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  durationSeconds?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  openKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   reason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -865,7 +901,8 @@ export type ShiftAttendanceBreakUncheckedUpdateManyWithoutAttendanceInput = {
   userId?: Prisma.StringFieldUpdateOperationsInput | string
   startedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   endedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  durationMinutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  durationSeconds?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  openKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   reason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -877,7 +914,8 @@ export type ShiftAttendanceBreakCreateManyTenantInput = {
   userId: string
   startedAt?: Date | string
   endedAt?: Date | string | null
-  durationMinutes?: number | null
+  durationSeconds?: number | null
+  openKey?: string | null
   reason?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -887,7 +925,8 @@ export type ShiftAttendanceBreakUpdateWithoutTenantInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   startedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   endedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  durationMinutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  durationSeconds?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  openKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   reason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -901,7 +940,8 @@ export type ShiftAttendanceBreakUncheckedUpdateWithoutTenantInput = {
   userId?: Prisma.StringFieldUpdateOperationsInput | string
   startedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   endedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  durationMinutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  durationSeconds?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  openKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   reason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -913,7 +953,8 @@ export type ShiftAttendanceBreakUncheckedUpdateManyWithoutTenantInput = {
   userId?: Prisma.StringFieldUpdateOperationsInput | string
   startedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   endedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  durationMinutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  durationSeconds?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  openKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   reason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -928,7 +969,8 @@ export type ShiftAttendanceBreakSelect<ExtArgs extends runtime.Types.Extensions.
   userId?: boolean
   startedAt?: boolean
   endedAt?: boolean
-  durationMinutes?: boolean
+  durationSeconds?: boolean
+  openKey?: boolean
   reason?: boolean
   createdAt?: boolean
   updatedAt?: boolean
@@ -946,13 +988,14 @@ export type ShiftAttendanceBreakSelectScalar = {
   userId?: boolean
   startedAt?: boolean
   endedAt?: boolean
-  durationMinutes?: boolean
+  durationSeconds?: boolean
+  openKey?: boolean
   reason?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }
 
-export type ShiftAttendanceBreakOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "tenantId" | "attendanceId" | "userId" | "startedAt" | "endedAt" | "durationMinutes" | "reason" | "createdAt" | "updatedAt", ExtArgs["result"]["shiftAttendanceBreak"]>
+export type ShiftAttendanceBreakOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "tenantId" | "attendanceId" | "userId" | "startedAt" | "endedAt" | "durationSeconds" | "openKey" | "reason" | "createdAt" | "updatedAt", ExtArgs["result"]["shiftAttendanceBreak"]>
 export type ShiftAttendanceBreakInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   tenant?: boolean | Prisma.TenantDefaultArgs<ExtArgs>
   attendance?: boolean | Prisma.ShiftAttendanceDefaultArgs<ExtArgs>
@@ -973,7 +1016,15 @@ export type $ShiftAttendanceBreakPayload<ExtArgs extends runtime.Types.Extension
     userId: string
     startedAt: Date
     endedAt: Date | null
-    durationMinutes: number | null
+    /**
+     * Real elapsed seconds, set when the break ends.
+     */
+    durationSeconds: number | null
+    /**
+     * = attendanceId while the break is open, NULL once ended.
+     * The unique index guarantees one open break per attendance.
+     */
+    openKey: string | null
     reason: string | null
     createdAt: Date
     updatedAt: Date
@@ -1355,7 +1406,8 @@ export interface ShiftAttendanceBreakFieldRefs {
   readonly userId: Prisma.FieldRef<"ShiftAttendanceBreak", 'String'>
   readonly startedAt: Prisma.FieldRef<"ShiftAttendanceBreak", 'DateTime'>
   readonly endedAt: Prisma.FieldRef<"ShiftAttendanceBreak", 'DateTime'>
-  readonly durationMinutes: Prisma.FieldRef<"ShiftAttendanceBreak", 'Int'>
+  readonly durationSeconds: Prisma.FieldRef<"ShiftAttendanceBreak", 'Int'>
+  readonly openKey: Prisma.FieldRef<"ShiftAttendanceBreak", 'String'>
   readonly reason: Prisma.FieldRef<"ShiftAttendanceBreak", 'String'>
   readonly createdAt: Prisma.FieldRef<"ShiftAttendanceBreak", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"ShiftAttendanceBreak", 'DateTime'>

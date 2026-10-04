@@ -1,14 +1,15 @@
 model Country {
-  id             String  @id @default(uuid())
+  id             String @id @default(uuid())
   name           String
-  normalizedName String  @unique
-  isoCode        String  @unique // e.g. "NG"
+  normalizedName String @unique
+  isoCode        String @unique // e.g. "NG"
 
   states    State[]
   locations Location[]
 
   createdAt DateTime @default(now())
 }
+
 model State {
   id             String  @id @default(uuid())
   countryId      String

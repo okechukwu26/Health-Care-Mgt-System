@@ -59,8 +59,8 @@ enum LimitKey {
   MAX_API_REQUESTS_PER_MONTH
   MAX_EMAILS_PER_MONTH
   MAX_SMS_PER_MONTH
-  MAX_INVENTORY_ITEMS         // capacity — distinct SKUs in stock
-  MAX_LAB_TESTS_PER_MONTH     // volume — mirrors MAX_APPOINTMENTS_PER_MONTH
+  MAX_INVENTORY_ITEMS // capacity — distinct SKUs in stock
+  MAX_LAB_TESTS_PER_MONTH // volume — mirrors MAX_APPOINTMENTS_PER_MONTH
   MAX_RADIOLOGY_ORDERS_PER_MONTH // volume
 }
 
@@ -78,6 +78,7 @@ enum FeatureKey {
   LABORATORY
   RADIOLOGY
 }
+
 enum PendingChangeType {
   NONE
   RENEWAL
@@ -93,11 +94,11 @@ model SubscriptionPlan {
   isActive    Boolean  @default(true)
   sortOrder   Int      @default(0)
 
-  prices   PlanPrice[]
-  limits   PlanLimit[]
-  features PlanFeature[]
-  eventsFrom TenantSubscriptionEvent[] @relation("EventFromPlan")
-  eventsTo   TenantSubscriptionEvent[] @relation("EventToPlan")
+  prices        PlanPrice[]
+  limits        PlanLimit[]
+  features      PlanFeature[]
+  eventsFrom    TenantSubscriptionEvent[] @relation("EventFromPlan")
+  eventsTo      TenantSubscriptionEvent[] @relation("EventToPlan")
   subscriptions TenantSubscription[]
 
   createdAt DateTime @default(now())
@@ -120,9 +121,9 @@ model PlanPrice {
 
   isActive Boolean @default(true)
 
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
-   eventsFrom TenantSubscriptionEvent[] @relation("EventFromPlanPrice")
+  createdAt  DateTime                  @default(now())
+  updatedAt  DateTime                  @updatedAt
+  eventsFrom TenantSubscriptionEvent[] @relation("EventFromPlanPrice")
   eventsTo   TenantSubscriptionEvent[] @relation("EventToPlanPrice")
 
   providerPrices PlanPriceProvider[]
@@ -209,17 +210,16 @@ model TenantSubscription {
   cancelAtPeriodEnd Boolean   @default(false)
   cancelAt          DateTime?
 
+  gracePeriodEndsAt DateTime?
 
-  gracePeriodEndsAt      DateTime?
+  renewalAttempts Int @default(0)
 
-  renewalAttempts        Int       @default(0)
+  nextRenewalAttemptAt DateTime?
 
-  nextRenewalAttemptAt   DateTime?
-
-  canceledAt    DateTime?
-  deactivatedAt DateTime?
-  endedAt       DateTime?
-    pendingPlanId      String?
+  canceledAt         DateTime?
+  deactivatedAt      DateTime?
+  endedAt            DateTime?
+  pendingPlanId      String?
   pendingPlanPriceId String?
   pendingChangeType  PendingChangeType @default(NONE)
   pendingEffectiveAt DateTime?
@@ -232,9 +232,9 @@ model TenantSubscription {
    */
   paymentProvider PaymentProvider
 
-  providerSubscription SubscriptionProvider?
- tenantSubscriptionEvent TenantSubscriptionEvent[]
-  payments Payment[]
+  providerSubscription    SubscriptionProvider?
+  tenantSubscriptionEvent TenantSubscriptionEvent[]
+  payments                Payment[]
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
@@ -250,10 +250,10 @@ model TenantSubscription {
 model SubscriptionProvider {
   id String @id @default(uuid())
 
-  subscriptionId String             @unique
-  subscription   TenantSubscription @relation(fields: [subscriptionId], references: [id], onDelete: Cascade)
+  subscriptionId    String             @unique
+  subscription      TenantSubscription @relation(fields: [subscriptionId], references: [id], onDelete: Cascade)
   authorizationCode String?
-  provider PaymentProvider
+  provider          PaymentProvider
 
   /**
    * Provider's subscription ID.
@@ -344,13 +344,13 @@ enum SubscriptionEventType {
 }
 
 model TenantSubscriptionEvent {
-  id             String   @id @default(uuid())
+  id String @id @default(uuid())
 
   subscriptionId String
-  subscription   TenantSubscription @relation(fields: [subscriptionId], references: [id], onDelete: Cascade)
+  subscription   TenantSubscription    @relation(fields: [subscriptionId], references: [id], onDelete: Cascade)
   tenantId       String
-  tenant   Tenant  @relation(fields: [tenantId], references: [id], onDelete:Cascade)
-  eventType SubscriptionEventType
+  tenant         Tenant                @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  eventType      SubscriptionEventType
 
   fromPlanId String?
   fromPlan   SubscriptionPlan? @relation("EventFromPlan", fields: [fromPlanId], references: [id])

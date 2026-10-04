@@ -416,7 +416,6 @@ export type PaymentWhereUniqueInput = Prisma.AtLeast<{
   id?: string
   webhookEventId?: string
   tenantId_internalRef?: Prisma.PaymentTenantIdInternalRefCompoundUniqueInput
-  provider_providerTransactionRef?: Prisma.PaymentProviderProviderTransactionRefCompoundUniqueInput
   subscriptionId_renewalKey?: Prisma.PaymentSubscriptionIdRenewalKeyCompoundUniqueInput
   AND?: Prisma.PaymentWhereInput | Prisma.PaymentWhereInput[]
   OR?: Prisma.PaymentWhereInput[]
@@ -450,7 +449,7 @@ export type PaymentWhereUniqueInput = Prisma.AtLeast<{
   subscription?: Prisma.XOR<Prisma.TenantSubscriptionNullableScalarRelationFilter, Prisma.TenantSubscriptionWhereInput> | null
   webhookEvent?: Prisma.XOR<Prisma.PaymentWebhookEventNullableScalarRelationFilter, Prisma.PaymentWebhookEventWhereInput> | null
   createdBy?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
-}, "id" | "webhookEventId" | "tenantId_internalRef" | "provider_providerTransactionRef" | "subscriptionId_renewalKey">
+}, "id" | "webhookEventId" | "tenantId_internalRef" | "subscriptionId_renewalKey">
 
 export type PaymentOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
@@ -715,11 +714,6 @@ export type PaymentOrderByRelevanceInput = {
 export type PaymentTenantIdInternalRefCompoundUniqueInput = {
   tenantId: string
   internalRef: string
-}
-
-export type PaymentProviderProviderTransactionRefCompoundUniqueInput = {
-  provider: $Enums.PaymentProvider
-  providerTransactionRef: string
 }
 
 export type PaymentSubscriptionIdRenewalKeyCompoundUniqueInput = {

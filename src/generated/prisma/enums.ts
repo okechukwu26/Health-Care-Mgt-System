@@ -291,7 +291,6 @@ export type ShiftStatus = (typeof ShiftStatus)[keyof typeof ShiftStatus]
 
 export const CalendarEventType = {
   APPOINTMENT: 'APPOINTMENT',
-  SHIFT: 'SHIFT',
   PROCEDURE: 'PROCEDURE',
   CONSULTATION: 'CONSULTATION',
   MEETING: 'MEETING',
@@ -303,11 +302,9 @@ export type CalendarEventType = (typeof CalendarEventType)[keyof typeof Calendar
 
 export const AttendanceStatus = {
   CLOCKED_IN: 'CLOCKED_IN',
+  ON_BREAK: 'ON_BREAK',
   CLOCKED_OUT: 'CLOCKED_OUT',
-  AUTO_CLOCKED_OUT: 'AUTO_CLOCKED_OUT',
-  LATE: 'LATE',
-  EARLY_DEPARTURE: 'EARLY_DEPARTURE',
-  MISSED: 'MISSED'
+  AUTO_CLOCKED_OUT: 'AUTO_CLOCKED_OUT'
 } as const
 
 export type AttendanceStatus = (typeof AttendanceStatus)[keyof typeof AttendanceStatus]
@@ -325,7 +322,6 @@ export type AttendanceClockMethod = (typeof AttendanceClockMethod)[keyof typeof 
 
 
 export const IncidentSeverity = {
-  NONE: 'NONE',
   LOW: 'LOW',
   MEDIUM: 'MEDIUM',
   HIGH: 'HIGH',
@@ -333,6 +329,71 @@ export const IncidentSeverity = {
 } as const
 
 export type IncidentSeverity = (typeof IncidentSeverity)[keyof typeof IncidentSeverity]
+
+
+export const IncidentStatus = {
+  OPEN: 'OPEN',
+  INVESTIGATING: 'INVESTIGATING',
+  RESOLVED: 'RESOLVED',
+  CLOSED: 'CLOSED'
+} as const
+
+export type IncidentStatus = (typeof IncidentStatus)[keyof typeof IncidentStatus]
+
+
+export const SwapStatus = {
+  PENDING_PEER: 'PENDING_PEER',
+  PENDING_APPROVAL: 'PENDING_APPROVAL',
+  APPROVED: 'APPROVED',
+  REJECTED: 'REJECTED',
+  CANCELLED: 'CANCELLED',
+  EXPIRED: 'EXPIRED'
+} as const
+
+export type SwapStatus = (typeof SwapStatus)[keyof typeof SwapStatus]
+
+
+export const EodReviewStatus = {
+  PENDING: 'PENDING',
+  APPROVED: 'APPROVED',
+  CHANGES_REQUESTED: 'CHANGES_REQUESTED'
+} as const
+
+export type EodReviewStatus = (typeof EodReviewStatus)[keyof typeof EodReviewStatus]
+
+
+export const TimesheetStatus = {
+  OPEN: 'OPEN',
+  SUBMITTED: 'SUBMITTED',
+  APPROVED: 'APPROVED',
+  REJECTED: 'REJECTED'
+} as const
+
+export type TimesheetStatus = (typeof TimesheetStatus)[keyof typeof TimesheetStatus]
+
+
+export const LeaveType = {
+  ANNUAL: 'ANNUAL',
+  SICK: 'SICK',
+  MATERNITY: 'MATERNITY',
+  PATERNITY: 'PATERNITY',
+  UNPAID: 'UNPAID',
+  COMPASSIONATE: 'COMPASSIONATE',
+  STUDY: 'STUDY',
+  OTHER: 'OTHER'
+} as const
+
+export type LeaveType = (typeof LeaveType)[keyof typeof LeaveType]
+
+
+export const LeaveStatus = {
+  PENDING: 'PENDING',
+  APPROVED: 'APPROVED',
+  REJECTED: 'REJECTED',
+  CANCELLED: 'CANCELLED'
+} as const
+
+export type LeaveStatus = (typeof LeaveStatus)[keyof typeof LeaveStatus]
 
 
 export const AllergySeverity = {

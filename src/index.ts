@@ -6,6 +6,8 @@ import { scheduleDowngradeSweep } from "./helper/downgradeQueue";
 import { downgradeWorker } from "./helper/downgradeWorker";
 import { scheduleRenewalSweep } from "./helper/renewalQueue";
 import { renewalWorker } from "./helper/renewalWorker";
+import { scheduleAutoClockOutSweep } from "./helper/autoClockOutQueue";
+import { autoClockOutWorker } from "./helper/autoClockOutWorker";
 import { verifyMailerConnection } from "./shared/kernel/mailer";
 
 const port = process.env.PORT || 8081;
@@ -21,10 +23,13 @@ const startApplication = async () => {
 
   await scheduleRenewalSweep();
 
+  await scheduleAutoClockOutSweep();
+
   const shutdown = async () => {
     await webhookWorker.close();
     await downgradeWorker.close();
     await renewalWorker.close();
+    await autoClockOutWorker.close();
     server.close(() => process.exit(0));
   };
 

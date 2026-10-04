@@ -11,7 +11,7 @@ import {
   ShiftSummaryItem,
   StaffRotaSummaryEmailProps,
 } from "../../../notification/emails/StaffRotaSummaryEmail";
-import { ShiftProps } from "../domain/rota.entity";
+import { ShiftProps } from "../../shift/domain/shift.entity";
 
 export class RotaEmailService {
   /**
@@ -37,8 +37,9 @@ export class RotaEmailService {
         staffName,
         shiftType: shift.shiftType,
         shiftDate: shiftDateFormatted,
-        startTime: shift.startTime,
-        endTime: shift.endTime,
+        startTime:
+          shift.startTime || shift.startsAt.toISOString().slice(11, 16),
+        endTime: shift.endTime || shift.endsAt.toISOString().slice(11, 16),
         wardOrLocation: shift.wardOrLocation || "Clinical Facility",
         departmentName: shift.departmentName || undefined,
         role: shift.role || undefined,
@@ -94,8 +95,8 @@ export class RotaEmailService {
             ? s.shiftDate
             : s.shiftDate.toISOString().slice(0, 10),
         shiftType: s.shiftType,
-        startTime: s.startTime,
-        endTime: s.endTime,
+        startTime: s.startTime || s.startsAt.toISOString().slice(11, 16),
+        endTime: s.endTime || s.endsAt.toISOString().slice(11, 16),
         wardOrLocation: s.wardOrLocation || "Clinical Facility",
         departmentName: s.departmentName || undefined,
       }));

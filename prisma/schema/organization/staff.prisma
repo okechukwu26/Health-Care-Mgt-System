@@ -21,8 +21,8 @@ model StaffProfile {
   terminationDate DateTime?
   isActive        Boolean   @default(true)
 
-  assignments StaffAssignment[]
-  shifts      Shift[]
+  assignments      StaffAssignment[]
+  shifts           Shift[]
   shiftAttendances ShiftAttendance[]
 
   createdAt DateTime  @default(now())

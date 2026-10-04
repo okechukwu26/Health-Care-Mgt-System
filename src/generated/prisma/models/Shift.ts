@@ -14,9 +14,14 @@ import type * as Prisma from "../internal/prismaNamespace"
 
 /**
  * Model Shift
- * A duty assignment for a staff member (Rota). Appears on the tenant rota calendar
- * and on the assigned staff member's personal calendar. Combines a time-specific shift
- * (or custom shift times) with a specific rota date to produce exact startsAt and endsAt datetimes.
+ * A duty assignment. Build startsAt/endsAt from the template (or custom times) in
+ * `timezone`, converting to UTC, and add a day to endsAt when end <= start.
+ * startTime/endTime are not stored: derive them from startsAt/endsAt in `timezone`
+ * in the API mapper if the frontend still needs them.
+ * 
+ * Never hard-delete a shift that has attendance. Set status = CANCELLED.
+ * Overlap prevention is not expressible in MySQL: lock the member's shifts for the
+ * date range inside a transaction (SELECT ... FOR UPDATE) and check before insert.
  */
 export type ShiftModel = runtime.Types.Result.DefaultSelection<Prisma.$ShiftPayload>
 
@@ -29,14 +34,11 @@ export type AggregateShift = {
 export type ShiftMinAggregateOutputType = {
   id: string | null
   tenantId: string | null
-  tenantCalendarId: string | null
-  staffCalendarId: string | null
   shiftTemplateId: string | null
   userId: string | null
   membershipId: string | null
   staffProfileId: string | null
   assignedById: string | null
-  swappedFromUserId: string | null
   departmentId: string | null
   locationId: string | null
   shiftType: $Enums.ShiftType | null
@@ -45,8 +47,7 @@ export type ShiftMinAggregateOutputType = {
   isOpen: boolean | null
   claimedAt: Date | null
   shiftDate: Date | null
-  startTime: string | null
-  endTime: string | null
+  timezone: string | null
   startsAt: Date | null
   endsAt: Date | null
   role: string | null
@@ -60,14 +61,11 @@ export type ShiftMinAggregateOutputType = {
 export type ShiftMaxAggregateOutputType = {
   id: string | null
   tenantId: string | null
-  tenantCalendarId: string | null
-  staffCalendarId: string | null
   shiftTemplateId: string | null
   userId: string | null
   membershipId: string | null
   staffProfileId: string | null
   assignedById: string | null
-  swappedFromUserId: string | null
   departmentId: string | null
   locationId: string | null
   shiftType: $Enums.ShiftType | null
@@ -76,8 +74,7 @@ export type ShiftMaxAggregateOutputType = {
   isOpen: boolean | null
   claimedAt: Date | null
   shiftDate: Date | null
-  startTime: string | null
-  endTime: string | null
+  timezone: string | null
   startsAt: Date | null
   endsAt: Date | null
   role: string | null
@@ -91,14 +88,11 @@ export type ShiftMaxAggregateOutputType = {
 export type ShiftCountAggregateOutputType = {
   id: number
   tenantId: number
-  tenantCalendarId: number
-  staffCalendarId: number
   shiftTemplateId: number
   userId: number
   membershipId: number
   staffProfileId: number
   assignedById: number
-  swappedFromUserId: number
   departmentId: number
   locationId: number
   shiftType: number
@@ -107,8 +101,7 @@ export type ShiftCountAggregateOutputType = {
   isOpen: number
   claimedAt: number
   shiftDate: number
-  startTime: number
-  endTime: number
+  timezone: number
   startsAt: number
   endsAt: number
   role: number
@@ -124,14 +117,11 @@ export type ShiftCountAggregateOutputType = {
 export type ShiftMinAggregateInputType = {
   id?: true
   tenantId?: true
-  tenantCalendarId?: true
-  staffCalendarId?: true
   shiftTemplateId?: true
   userId?: true
   membershipId?: true
   staffProfileId?: true
   assignedById?: true
-  swappedFromUserId?: true
   departmentId?: true
   locationId?: true
   shiftType?: true
@@ -140,8 +130,7 @@ export type ShiftMinAggregateInputType = {
   isOpen?: true
   claimedAt?: true
   shiftDate?: true
-  startTime?: true
-  endTime?: true
+  timezone?: true
   startsAt?: true
   endsAt?: true
   role?: true
@@ -155,14 +144,11 @@ export type ShiftMinAggregateInputType = {
 export type ShiftMaxAggregateInputType = {
   id?: true
   tenantId?: true
-  tenantCalendarId?: true
-  staffCalendarId?: true
   shiftTemplateId?: true
   userId?: true
   membershipId?: true
   staffProfileId?: true
   assignedById?: true
-  swappedFromUserId?: true
   departmentId?: true
   locationId?: true
   shiftType?: true
@@ -171,8 +157,7 @@ export type ShiftMaxAggregateInputType = {
   isOpen?: true
   claimedAt?: true
   shiftDate?: true
-  startTime?: true
-  endTime?: true
+  timezone?: true
   startsAt?: true
   endsAt?: true
   role?: true
@@ -186,14 +171,11 @@ export type ShiftMaxAggregateInputType = {
 export type ShiftCountAggregateInputType = {
   id?: true
   tenantId?: true
-  tenantCalendarId?: true
-  staffCalendarId?: true
   shiftTemplateId?: true
   userId?: true
   membershipId?: true
   staffProfileId?: true
   assignedById?: true
-  swappedFromUserId?: true
   departmentId?: true
   locationId?: true
   shiftType?: true
@@ -202,8 +184,7 @@ export type ShiftCountAggregateInputType = {
   isOpen?: true
   claimedAt?: true
   shiftDate?: true
-  startTime?: true
-  endTime?: true
+  timezone?: true
   startsAt?: true
   endsAt?: true
   role?: true
@@ -290,14 +271,11 @@ export type ShiftGroupByArgs<ExtArgs extends runtime.Types.Extensions.InternalAr
 export type ShiftGroupByOutputType = {
   id: string
   tenantId: string
-  tenantCalendarId: string
-  staffCalendarId: string
   shiftTemplateId: string | null
   userId: string
-  membershipId: string | null
+  membershipId: string
   staffProfileId: string | null
   assignedById: string | null
-  swappedFromUserId: string | null
   departmentId: string | null
   locationId: string | null
   shiftType: $Enums.ShiftType
@@ -306,8 +284,7 @@ export type ShiftGroupByOutputType = {
   isOpen: boolean
   claimedAt: Date | null
   shiftDate: Date
-  startTime: string
-  endTime: string
+  timezone: string
   startsAt: Date
   endsAt: Date
   role: string | null
@@ -342,14 +319,11 @@ export type ShiftWhereInput = {
   NOT?: Prisma.ShiftWhereInput | Prisma.ShiftWhereInput[]
   id?: Prisma.StringFilter<"Shift"> | string
   tenantId?: Prisma.StringFilter<"Shift"> | string
-  tenantCalendarId?: Prisma.StringFilter<"Shift"> | string
-  staffCalendarId?: Prisma.StringFilter<"Shift"> | string
   shiftTemplateId?: Prisma.StringNullableFilter<"Shift"> | string | null
   userId?: Prisma.StringFilter<"Shift"> | string
-  membershipId?: Prisma.StringNullableFilter<"Shift"> | string | null
+  membershipId?: Prisma.StringFilter<"Shift"> | string
   staffProfileId?: Prisma.StringNullableFilter<"Shift"> | string | null
   assignedById?: Prisma.StringNullableFilter<"Shift"> | string | null
-  swappedFromUserId?: Prisma.StringNullableFilter<"Shift"> | string | null
   departmentId?: Prisma.StringNullableFilter<"Shift"> | string | null
   locationId?: Prisma.StringNullableFilter<"Shift"> | string | null
   shiftType?: Prisma.EnumShiftTypeFilter<"Shift"> | $Enums.ShiftType
@@ -358,8 +332,7 @@ export type ShiftWhereInput = {
   isOpen?: Prisma.BoolFilter<"Shift"> | boolean
   claimedAt?: Prisma.DateTimeNullableFilter<"Shift"> | Date | string | null
   shiftDate?: Prisma.DateTimeFilter<"Shift"> | Date | string
-  startTime?: Prisma.StringFilter<"Shift"> | string
-  endTime?: Prisma.StringFilter<"Shift"> | string
+  timezone?: Prisma.StringFilter<"Shift"> | string
   startsAt?: Prisma.DateTimeFilter<"Shift"> | Date | string
   endsAt?: Prisma.DateTimeFilter<"Shift"> | Date | string
   role?: Prisma.StringNullableFilter<"Shift"> | string | null
@@ -369,31 +342,27 @@ export type ShiftWhereInput = {
   updatedAt?: Prisma.DateTimeFilter<"Shift"> | Date | string
   deletedAt?: Prisma.DateTimeNullableFilter<"Shift"> | Date | string | null
   tenant?: Prisma.XOR<Prisma.TenantScalarRelationFilter, Prisma.TenantWhereInput>
-  tenantCalendar?: Prisma.XOR<Prisma.CalendarScalarRelationFilter, Prisma.CalendarWhereInput>
-  staffCalendar?: Prisma.XOR<Prisma.CalendarScalarRelationFilter, Prisma.CalendarWhereInput>
   shiftTemplate?: Prisma.XOR<Prisma.ShiftTemplateNullableScalarRelationFilter, Prisma.ShiftTemplateWhereInput> | null
   user?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
-  membership?: Prisma.XOR<Prisma.MembershipNullableScalarRelationFilter, Prisma.MembershipWhereInput> | null
+  membership?: Prisma.XOR<Prisma.MembershipScalarRelationFilter, Prisma.MembershipWhereInput>
   staffProfile?: Prisma.XOR<Prisma.StaffProfileNullableScalarRelationFilter, Prisma.StaffProfileWhereInput> | null
   assignedBy?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
-  swappedFrom?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
   department?: Prisma.XOR<Prisma.DepartmentNullableScalarRelationFilter, Prisma.DepartmentWhereInput> | null
   location?: Prisma.XOR<Prisma.LocationNullableScalarRelationFilter, Prisma.LocationWhereInput> | null
   attendances?: Prisma.ShiftAttendanceListRelationFilter
   eodReports?: Prisma.ShiftEodReportListRelationFilter
+  incidents?: Prisma.IncidentListRelationFilter
+  swapRequests?: Prisma.ShiftSwapRequestListRelationFilter
 }
 
 export type ShiftOrderByWithRelationInput = {
   id?: Prisma.SortOrder
   tenantId?: Prisma.SortOrder
-  tenantCalendarId?: Prisma.SortOrder
-  staffCalendarId?: Prisma.SortOrder
   shiftTemplateId?: Prisma.SortOrderInput | Prisma.SortOrder
   userId?: Prisma.SortOrder
-  membershipId?: Prisma.SortOrderInput | Prisma.SortOrder
+  membershipId?: Prisma.SortOrder
   staffProfileId?: Prisma.SortOrderInput | Prisma.SortOrder
   assignedById?: Prisma.SortOrderInput | Prisma.SortOrder
-  swappedFromUserId?: Prisma.SortOrderInput | Prisma.SortOrder
   departmentId?: Prisma.SortOrderInput | Prisma.SortOrder
   locationId?: Prisma.SortOrderInput | Prisma.SortOrder
   shiftType?: Prisma.SortOrder
@@ -402,8 +371,7 @@ export type ShiftOrderByWithRelationInput = {
   isOpen?: Prisma.SortOrder
   claimedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   shiftDate?: Prisma.SortOrder
-  startTime?: Prisma.SortOrder
-  endTime?: Prisma.SortOrder
+  timezone?: Prisma.SortOrder
   startsAt?: Prisma.SortOrder
   endsAt?: Prisma.SortOrder
   role?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -413,18 +381,17 @@ export type ShiftOrderByWithRelationInput = {
   updatedAt?: Prisma.SortOrder
   deletedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   tenant?: Prisma.TenantOrderByWithRelationInput
-  tenantCalendar?: Prisma.CalendarOrderByWithRelationInput
-  staffCalendar?: Prisma.CalendarOrderByWithRelationInput
   shiftTemplate?: Prisma.ShiftTemplateOrderByWithRelationInput
   user?: Prisma.UserOrderByWithRelationInput
   membership?: Prisma.MembershipOrderByWithRelationInput
   staffProfile?: Prisma.StaffProfileOrderByWithRelationInput
   assignedBy?: Prisma.UserOrderByWithRelationInput
-  swappedFrom?: Prisma.UserOrderByWithRelationInput
   department?: Prisma.DepartmentOrderByWithRelationInput
   location?: Prisma.LocationOrderByWithRelationInput
   attendances?: Prisma.ShiftAttendanceOrderByRelationAggregateInput
   eodReports?: Prisma.ShiftEodReportOrderByRelationAggregateInput
+  incidents?: Prisma.IncidentOrderByRelationAggregateInput
+  swapRequests?: Prisma.ShiftSwapRequestOrderByRelationAggregateInput
   _relevance?: Prisma.ShiftOrderByRelevanceInput
 }
 
@@ -434,14 +401,11 @@ export type ShiftWhereUniqueInput = Prisma.AtLeast<{
   OR?: Prisma.ShiftWhereInput[]
   NOT?: Prisma.ShiftWhereInput | Prisma.ShiftWhereInput[]
   tenantId?: Prisma.StringFilter<"Shift"> | string
-  tenantCalendarId?: Prisma.StringFilter<"Shift"> | string
-  staffCalendarId?: Prisma.StringFilter<"Shift"> | string
   shiftTemplateId?: Prisma.StringNullableFilter<"Shift"> | string | null
   userId?: Prisma.StringFilter<"Shift"> | string
-  membershipId?: Prisma.StringNullableFilter<"Shift"> | string | null
+  membershipId?: Prisma.StringFilter<"Shift"> | string
   staffProfileId?: Prisma.StringNullableFilter<"Shift"> | string | null
   assignedById?: Prisma.StringNullableFilter<"Shift"> | string | null
-  swappedFromUserId?: Prisma.StringNullableFilter<"Shift"> | string | null
   departmentId?: Prisma.StringNullableFilter<"Shift"> | string | null
   locationId?: Prisma.StringNullableFilter<"Shift"> | string | null
   shiftType?: Prisma.EnumShiftTypeFilter<"Shift"> | $Enums.ShiftType
@@ -450,8 +414,7 @@ export type ShiftWhereUniqueInput = Prisma.AtLeast<{
   isOpen?: Prisma.BoolFilter<"Shift"> | boolean
   claimedAt?: Prisma.DateTimeNullableFilter<"Shift"> | Date | string | null
   shiftDate?: Prisma.DateTimeFilter<"Shift"> | Date | string
-  startTime?: Prisma.StringFilter<"Shift"> | string
-  endTime?: Prisma.StringFilter<"Shift"> | string
+  timezone?: Prisma.StringFilter<"Shift"> | string
   startsAt?: Prisma.DateTimeFilter<"Shift"> | Date | string
   endsAt?: Prisma.DateTimeFilter<"Shift"> | Date | string
   role?: Prisma.StringNullableFilter<"Shift"> | string | null
@@ -461,31 +424,27 @@ export type ShiftWhereUniqueInput = Prisma.AtLeast<{
   updatedAt?: Prisma.DateTimeFilter<"Shift"> | Date | string
   deletedAt?: Prisma.DateTimeNullableFilter<"Shift"> | Date | string | null
   tenant?: Prisma.XOR<Prisma.TenantScalarRelationFilter, Prisma.TenantWhereInput>
-  tenantCalendar?: Prisma.XOR<Prisma.CalendarScalarRelationFilter, Prisma.CalendarWhereInput>
-  staffCalendar?: Prisma.XOR<Prisma.CalendarScalarRelationFilter, Prisma.CalendarWhereInput>
   shiftTemplate?: Prisma.XOR<Prisma.ShiftTemplateNullableScalarRelationFilter, Prisma.ShiftTemplateWhereInput> | null
   user?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
-  membership?: Prisma.XOR<Prisma.MembershipNullableScalarRelationFilter, Prisma.MembershipWhereInput> | null
+  membership?: Prisma.XOR<Prisma.MembershipScalarRelationFilter, Prisma.MembershipWhereInput>
   staffProfile?: Prisma.XOR<Prisma.StaffProfileNullableScalarRelationFilter, Prisma.StaffProfileWhereInput> | null
   assignedBy?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
-  swappedFrom?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
   department?: Prisma.XOR<Prisma.DepartmentNullableScalarRelationFilter, Prisma.DepartmentWhereInput> | null
   location?: Prisma.XOR<Prisma.LocationNullableScalarRelationFilter, Prisma.LocationWhereInput> | null
   attendances?: Prisma.ShiftAttendanceListRelationFilter
   eodReports?: Prisma.ShiftEodReportListRelationFilter
+  incidents?: Prisma.IncidentListRelationFilter
+  swapRequests?: Prisma.ShiftSwapRequestListRelationFilter
 }, "id">
 
 export type ShiftOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
   tenantId?: Prisma.SortOrder
-  tenantCalendarId?: Prisma.SortOrder
-  staffCalendarId?: Prisma.SortOrder
   shiftTemplateId?: Prisma.SortOrderInput | Prisma.SortOrder
   userId?: Prisma.SortOrder
-  membershipId?: Prisma.SortOrderInput | Prisma.SortOrder
+  membershipId?: Prisma.SortOrder
   staffProfileId?: Prisma.SortOrderInput | Prisma.SortOrder
   assignedById?: Prisma.SortOrderInput | Prisma.SortOrder
-  swappedFromUserId?: Prisma.SortOrderInput | Prisma.SortOrder
   departmentId?: Prisma.SortOrderInput | Prisma.SortOrder
   locationId?: Prisma.SortOrderInput | Prisma.SortOrder
   shiftType?: Prisma.SortOrder
@@ -494,8 +453,7 @@ export type ShiftOrderByWithAggregationInput = {
   isOpen?: Prisma.SortOrder
   claimedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   shiftDate?: Prisma.SortOrder
-  startTime?: Prisma.SortOrder
-  endTime?: Prisma.SortOrder
+  timezone?: Prisma.SortOrder
   startsAt?: Prisma.SortOrder
   endsAt?: Prisma.SortOrder
   role?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -515,14 +473,11 @@ export type ShiftScalarWhereWithAggregatesInput = {
   NOT?: Prisma.ShiftScalarWhereWithAggregatesInput | Prisma.ShiftScalarWhereWithAggregatesInput[]
   id?: Prisma.StringWithAggregatesFilter<"Shift"> | string
   tenantId?: Prisma.StringWithAggregatesFilter<"Shift"> | string
-  tenantCalendarId?: Prisma.StringWithAggregatesFilter<"Shift"> | string
-  staffCalendarId?: Prisma.StringWithAggregatesFilter<"Shift"> | string
   shiftTemplateId?: Prisma.StringNullableWithAggregatesFilter<"Shift"> | string | null
   userId?: Prisma.StringWithAggregatesFilter<"Shift"> | string
-  membershipId?: Prisma.StringNullableWithAggregatesFilter<"Shift"> | string | null
+  membershipId?: Prisma.StringWithAggregatesFilter<"Shift"> | string
   staffProfileId?: Prisma.StringNullableWithAggregatesFilter<"Shift"> | string | null
   assignedById?: Prisma.StringNullableWithAggregatesFilter<"Shift"> | string | null
-  swappedFromUserId?: Prisma.StringNullableWithAggregatesFilter<"Shift"> | string | null
   departmentId?: Prisma.StringNullableWithAggregatesFilter<"Shift"> | string | null
   locationId?: Prisma.StringNullableWithAggregatesFilter<"Shift"> | string | null
   shiftType?: Prisma.EnumShiftTypeWithAggregatesFilter<"Shift"> | $Enums.ShiftType
@@ -531,8 +486,7 @@ export type ShiftScalarWhereWithAggregatesInput = {
   isOpen?: Prisma.BoolWithAggregatesFilter<"Shift"> | boolean
   claimedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"Shift"> | Date | string | null
   shiftDate?: Prisma.DateTimeWithAggregatesFilter<"Shift"> | Date | string
-  startTime?: Prisma.StringWithAggregatesFilter<"Shift"> | string
-  endTime?: Prisma.StringWithAggregatesFilter<"Shift"> | string
+  timezone?: Prisma.StringWithAggregatesFilter<"Shift"> | string
   startsAt?: Prisma.DateTimeWithAggregatesFilter<"Shift"> | Date | string
   endsAt?: Prisma.DateTimeWithAggregatesFilter<"Shift"> | Date | string
   role?: Prisma.StringNullableWithAggregatesFilter<"Shift"> | string | null
@@ -551,8 +505,7 @@ export type ShiftCreateInput = {
   isOpen?: boolean
   claimedAt?: Date | string | null
   shiftDate: Date | string
-  startTime: string
-  endTime: string
+  timezone?: string
   startsAt: Date | string
   endsAt: Date | string
   role?: string | null
@@ -562,31 +515,27 @@ export type ShiftCreateInput = {
   updatedAt?: Date | string
   deletedAt?: Date | string | null
   tenant: Prisma.TenantCreateNestedOneWithoutShiftsInput
-  tenantCalendar: Prisma.CalendarCreateNestedOneWithoutTenantShiftsInput
-  staffCalendar: Prisma.CalendarCreateNestedOneWithoutStaffShiftsInput
   shiftTemplate?: Prisma.ShiftTemplateCreateNestedOneWithoutShiftsInput
   user: Prisma.UserCreateNestedOneWithoutAssignedShiftsInput
-  membership?: Prisma.MembershipCreateNestedOneWithoutShiftsInput
+  membership: Prisma.MembershipCreateNestedOneWithoutShiftsInput
   staffProfile?: Prisma.StaffProfileCreateNestedOneWithoutShiftsInput
   assignedBy?: Prisma.UserCreateNestedOneWithoutAssignedShiftsCreatedInput
-  swappedFrom?: Prisma.UserCreateNestedOneWithoutSwappedFromShiftsInput
   department?: Prisma.DepartmentCreateNestedOneWithoutShiftsInput
   location?: Prisma.LocationCreateNestedOneWithoutShiftsInput
   attendances?: Prisma.ShiftAttendanceCreateNestedManyWithoutShiftInput
   eodReports?: Prisma.ShiftEodReportCreateNestedManyWithoutShiftInput
+  incidents?: Prisma.IncidentCreateNestedManyWithoutShiftInput
+  swapRequests?: Prisma.ShiftSwapRequestCreateNestedManyWithoutShiftInput
 }
 
 export type ShiftUncheckedCreateInput = {
   id?: string
   tenantId: string
-  tenantCalendarId: string
-  staffCalendarId: string
   shiftTemplateId?: string | null
   userId: string
-  membershipId?: string | null
+  membershipId: string
   staffProfileId?: string | null
   assignedById?: string | null
-  swappedFromUserId?: string | null
   departmentId?: string | null
   locationId?: string | null
   shiftType: $Enums.ShiftType
@@ -595,8 +544,7 @@ export type ShiftUncheckedCreateInput = {
   isOpen?: boolean
   claimedAt?: Date | string | null
   shiftDate: Date | string
-  startTime: string
-  endTime: string
+  timezone?: string
   startsAt: Date | string
   endsAt: Date | string
   role?: string | null
@@ -607,6 +555,8 @@ export type ShiftUncheckedCreateInput = {
   deletedAt?: Date | string | null
   attendances?: Prisma.ShiftAttendanceUncheckedCreateNestedManyWithoutShiftInput
   eodReports?: Prisma.ShiftEodReportUncheckedCreateNestedManyWithoutShiftInput
+  incidents?: Prisma.IncidentUncheckedCreateNestedManyWithoutShiftInput
+  swapRequests?: Prisma.ShiftSwapRequestUncheckedCreateNestedManyWithoutShiftInput
 }
 
 export type ShiftUpdateInput = {
@@ -617,8 +567,7 @@ export type ShiftUpdateInput = {
   isOpen?: Prisma.BoolFieldUpdateOperationsInput | boolean
   claimedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   shiftDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  startTime?: Prisma.StringFieldUpdateOperationsInput | string
-  endTime?: Prisma.StringFieldUpdateOperationsInput | string
+  timezone?: Prisma.StringFieldUpdateOperationsInput | string
   startsAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   endsAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   role?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -628,31 +577,27 @@ export type ShiftUpdateInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   tenant?: Prisma.TenantUpdateOneRequiredWithoutShiftsNestedInput
-  tenantCalendar?: Prisma.CalendarUpdateOneRequiredWithoutTenantShiftsNestedInput
-  staffCalendar?: Prisma.CalendarUpdateOneRequiredWithoutStaffShiftsNestedInput
   shiftTemplate?: Prisma.ShiftTemplateUpdateOneWithoutShiftsNestedInput
   user?: Prisma.UserUpdateOneRequiredWithoutAssignedShiftsNestedInput
-  membership?: Prisma.MembershipUpdateOneWithoutShiftsNestedInput
+  membership?: Prisma.MembershipUpdateOneRequiredWithoutShiftsNestedInput
   staffProfile?: Prisma.StaffProfileUpdateOneWithoutShiftsNestedInput
   assignedBy?: Prisma.UserUpdateOneWithoutAssignedShiftsCreatedNestedInput
-  swappedFrom?: Prisma.UserUpdateOneWithoutSwappedFromShiftsNestedInput
   department?: Prisma.DepartmentUpdateOneWithoutShiftsNestedInput
   location?: Prisma.LocationUpdateOneWithoutShiftsNestedInput
   attendances?: Prisma.ShiftAttendanceUpdateManyWithoutShiftNestedInput
   eodReports?: Prisma.ShiftEodReportUpdateManyWithoutShiftNestedInput
+  incidents?: Prisma.IncidentUpdateManyWithoutShiftNestedInput
+  swapRequests?: Prisma.ShiftSwapRequestUpdateManyWithoutShiftNestedInput
 }
 
 export type ShiftUncheckedUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   tenantId?: Prisma.StringFieldUpdateOperationsInput | string
-  tenantCalendarId?: Prisma.StringFieldUpdateOperationsInput | string
-  staffCalendarId?: Prisma.StringFieldUpdateOperationsInput | string
   shiftTemplateId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   userId?: Prisma.StringFieldUpdateOperationsInput | string
-  membershipId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  membershipId?: Prisma.StringFieldUpdateOperationsInput | string
   staffProfileId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   assignedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  swappedFromUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   departmentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   locationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   shiftType?: Prisma.EnumShiftTypeFieldUpdateOperationsInput | $Enums.ShiftType
@@ -661,8 +606,7 @@ export type ShiftUncheckedUpdateInput = {
   isOpen?: Prisma.BoolFieldUpdateOperationsInput | boolean
   claimedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   shiftDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  startTime?: Prisma.StringFieldUpdateOperationsInput | string
-  endTime?: Prisma.StringFieldUpdateOperationsInput | string
+  timezone?: Prisma.StringFieldUpdateOperationsInput | string
   startsAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   endsAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   role?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -673,19 +617,18 @@ export type ShiftUncheckedUpdateInput = {
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   attendances?: Prisma.ShiftAttendanceUncheckedUpdateManyWithoutShiftNestedInput
   eodReports?: Prisma.ShiftEodReportUncheckedUpdateManyWithoutShiftNestedInput
+  incidents?: Prisma.IncidentUncheckedUpdateManyWithoutShiftNestedInput
+  swapRequests?: Prisma.ShiftSwapRequestUncheckedUpdateManyWithoutShiftNestedInput
 }
 
 export type ShiftCreateManyInput = {
   id?: string
   tenantId: string
-  tenantCalendarId: string
-  staffCalendarId: string
   shiftTemplateId?: string | null
   userId: string
-  membershipId?: string | null
+  membershipId: string
   staffProfileId?: string | null
   assignedById?: string | null
-  swappedFromUserId?: string | null
   departmentId?: string | null
   locationId?: string | null
   shiftType: $Enums.ShiftType
@@ -694,8 +637,7 @@ export type ShiftCreateManyInput = {
   isOpen?: boolean
   claimedAt?: Date | string | null
   shiftDate: Date | string
-  startTime: string
-  endTime: string
+  timezone?: string
   startsAt: Date | string
   endsAt: Date | string
   role?: string | null
@@ -714,8 +656,7 @@ export type ShiftUpdateManyMutationInput = {
   isOpen?: Prisma.BoolFieldUpdateOperationsInput | boolean
   claimedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   shiftDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  startTime?: Prisma.StringFieldUpdateOperationsInput | string
-  endTime?: Prisma.StringFieldUpdateOperationsInput | string
+  timezone?: Prisma.StringFieldUpdateOperationsInput | string
   startsAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   endsAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   role?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -729,14 +670,11 @@ export type ShiftUpdateManyMutationInput = {
 export type ShiftUncheckedUpdateManyInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   tenantId?: Prisma.StringFieldUpdateOperationsInput | string
-  tenantCalendarId?: Prisma.StringFieldUpdateOperationsInput | string
-  staffCalendarId?: Prisma.StringFieldUpdateOperationsInput | string
   shiftTemplateId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   userId?: Prisma.StringFieldUpdateOperationsInput | string
-  membershipId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  membershipId?: Prisma.StringFieldUpdateOperationsInput | string
   staffProfileId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   assignedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  swappedFromUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   departmentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   locationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   shiftType?: Prisma.EnumShiftTypeFieldUpdateOperationsInput | $Enums.ShiftType
@@ -745,8 +683,7 @@ export type ShiftUncheckedUpdateManyInput = {
   isOpen?: Prisma.BoolFieldUpdateOperationsInput | boolean
   claimedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   shiftDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  startTime?: Prisma.StringFieldUpdateOperationsInput | string
-  endTime?: Prisma.StringFieldUpdateOperationsInput | string
+  timezone?: Prisma.StringFieldUpdateOperationsInput | string
   startsAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   endsAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   role?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -776,14 +713,11 @@ export type ShiftOrderByRelevanceInput = {
 export type ShiftCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
   tenantId?: Prisma.SortOrder
-  tenantCalendarId?: Prisma.SortOrder
-  staffCalendarId?: Prisma.SortOrder
   shiftTemplateId?: Prisma.SortOrder
   userId?: Prisma.SortOrder
   membershipId?: Prisma.SortOrder
   staffProfileId?: Prisma.SortOrder
   assignedById?: Prisma.SortOrder
-  swappedFromUserId?: Prisma.SortOrder
   departmentId?: Prisma.SortOrder
   locationId?: Prisma.SortOrder
   shiftType?: Prisma.SortOrder
@@ -792,8 +726,7 @@ export type ShiftCountOrderByAggregateInput = {
   isOpen?: Prisma.SortOrder
   claimedAt?: Prisma.SortOrder
   shiftDate?: Prisma.SortOrder
-  startTime?: Prisma.SortOrder
-  endTime?: Prisma.SortOrder
+  timezone?: Prisma.SortOrder
   startsAt?: Prisma.SortOrder
   endsAt?: Prisma.SortOrder
   role?: Prisma.SortOrder
@@ -807,14 +740,11 @@ export type ShiftCountOrderByAggregateInput = {
 export type ShiftMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder
   tenantId?: Prisma.SortOrder
-  tenantCalendarId?: Prisma.SortOrder
-  staffCalendarId?: Prisma.SortOrder
   shiftTemplateId?: Prisma.SortOrder
   userId?: Prisma.SortOrder
   membershipId?: Prisma.SortOrder
   staffProfileId?: Prisma.SortOrder
   assignedById?: Prisma.SortOrder
-  swappedFromUserId?: Prisma.SortOrder
   departmentId?: Prisma.SortOrder
   locationId?: Prisma.SortOrder
   shiftType?: Prisma.SortOrder
@@ -823,8 +753,7 @@ export type ShiftMaxOrderByAggregateInput = {
   isOpen?: Prisma.SortOrder
   claimedAt?: Prisma.SortOrder
   shiftDate?: Prisma.SortOrder
-  startTime?: Prisma.SortOrder
-  endTime?: Prisma.SortOrder
+  timezone?: Prisma.SortOrder
   startsAt?: Prisma.SortOrder
   endsAt?: Prisma.SortOrder
   role?: Prisma.SortOrder
@@ -838,14 +767,11 @@ export type ShiftMaxOrderByAggregateInput = {
 export type ShiftMinOrderByAggregateInput = {
   id?: Prisma.SortOrder
   tenantId?: Prisma.SortOrder
-  tenantCalendarId?: Prisma.SortOrder
-  staffCalendarId?: Prisma.SortOrder
   shiftTemplateId?: Prisma.SortOrder
   userId?: Prisma.SortOrder
   membershipId?: Prisma.SortOrder
   staffProfileId?: Prisma.SortOrder
   assignedById?: Prisma.SortOrder
-  swappedFromUserId?: Prisma.SortOrder
   departmentId?: Prisma.SortOrder
   locationId?: Prisma.SortOrder
   shiftType?: Prisma.SortOrder
@@ -854,8 +780,7 @@ export type ShiftMinOrderByAggregateInput = {
   isOpen?: Prisma.SortOrder
   claimedAt?: Prisma.SortOrder
   shiftDate?: Prisma.SortOrder
-  startTime?: Prisma.SortOrder
-  endTime?: Prisma.SortOrder
+  timezone?: Prisma.SortOrder
   startsAt?: Prisma.SortOrder
   endsAt?: Prisma.SortOrder
   role?: Prisma.SortOrder
@@ -864,6 +789,11 @@ export type ShiftMinOrderByAggregateInput = {
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   deletedAt?: Prisma.SortOrder
+}
+
+export type ShiftScalarRelationFilter = {
+  is?: Prisma.ShiftWhereInput
+  isNot?: Prisma.ShiftWhereInput
 }
 
 export type ShiftNullableScalarRelationFilter = {
@@ -927,13 +857,6 @@ export type ShiftCreateNestedManyWithoutAssignedByInput = {
   connect?: Prisma.ShiftWhereUniqueInput | Prisma.ShiftWhereUniqueInput[]
 }
 
-export type ShiftCreateNestedManyWithoutSwappedFromInput = {
-  create?: Prisma.XOR<Prisma.ShiftCreateWithoutSwappedFromInput, Prisma.ShiftUncheckedCreateWithoutSwappedFromInput> | Prisma.ShiftCreateWithoutSwappedFromInput[] | Prisma.ShiftUncheckedCreateWithoutSwappedFromInput[]
-  connectOrCreate?: Prisma.ShiftCreateOrConnectWithoutSwappedFromInput | Prisma.ShiftCreateOrConnectWithoutSwappedFromInput[]
-  createMany?: Prisma.ShiftCreateManySwappedFromInputEnvelope
-  connect?: Prisma.ShiftWhereUniqueInput | Prisma.ShiftWhereUniqueInput[]
-}
-
 export type ShiftUncheckedCreateNestedManyWithoutUserInput = {
   create?: Prisma.XOR<Prisma.ShiftCreateWithoutUserInput, Prisma.ShiftUncheckedCreateWithoutUserInput> | Prisma.ShiftCreateWithoutUserInput[] | Prisma.ShiftUncheckedCreateWithoutUserInput[]
   connectOrCreate?: Prisma.ShiftCreateOrConnectWithoutUserInput | Prisma.ShiftCreateOrConnectWithoutUserInput[]
@@ -945,13 +868,6 @@ export type ShiftUncheckedCreateNestedManyWithoutAssignedByInput = {
   create?: Prisma.XOR<Prisma.ShiftCreateWithoutAssignedByInput, Prisma.ShiftUncheckedCreateWithoutAssignedByInput> | Prisma.ShiftCreateWithoutAssignedByInput[] | Prisma.ShiftUncheckedCreateWithoutAssignedByInput[]
   connectOrCreate?: Prisma.ShiftCreateOrConnectWithoutAssignedByInput | Prisma.ShiftCreateOrConnectWithoutAssignedByInput[]
   createMany?: Prisma.ShiftCreateManyAssignedByInputEnvelope
-  connect?: Prisma.ShiftWhereUniqueInput | Prisma.ShiftWhereUniqueInput[]
-}
-
-export type ShiftUncheckedCreateNestedManyWithoutSwappedFromInput = {
-  create?: Prisma.XOR<Prisma.ShiftCreateWithoutSwappedFromInput, Prisma.ShiftUncheckedCreateWithoutSwappedFromInput> | Prisma.ShiftCreateWithoutSwappedFromInput[] | Prisma.ShiftUncheckedCreateWithoutSwappedFromInput[]
-  connectOrCreate?: Prisma.ShiftCreateOrConnectWithoutSwappedFromInput | Prisma.ShiftCreateOrConnectWithoutSwappedFromInput[]
-  createMany?: Prisma.ShiftCreateManySwappedFromInputEnvelope
   connect?: Prisma.ShiftWhereUniqueInput | Prisma.ShiftWhereUniqueInput[]
 }
 
@@ -983,20 +899,6 @@ export type ShiftUpdateManyWithoutAssignedByNestedInput = {
   deleteMany?: Prisma.ShiftScalarWhereInput | Prisma.ShiftScalarWhereInput[]
 }
 
-export type ShiftUpdateManyWithoutSwappedFromNestedInput = {
-  create?: Prisma.XOR<Prisma.ShiftCreateWithoutSwappedFromInput, Prisma.ShiftUncheckedCreateWithoutSwappedFromInput> | Prisma.ShiftCreateWithoutSwappedFromInput[] | Prisma.ShiftUncheckedCreateWithoutSwappedFromInput[]
-  connectOrCreate?: Prisma.ShiftCreateOrConnectWithoutSwappedFromInput | Prisma.ShiftCreateOrConnectWithoutSwappedFromInput[]
-  upsert?: Prisma.ShiftUpsertWithWhereUniqueWithoutSwappedFromInput | Prisma.ShiftUpsertWithWhereUniqueWithoutSwappedFromInput[]
-  createMany?: Prisma.ShiftCreateManySwappedFromInputEnvelope
-  set?: Prisma.ShiftWhereUniqueInput | Prisma.ShiftWhereUniqueInput[]
-  disconnect?: Prisma.ShiftWhereUniqueInput | Prisma.ShiftWhereUniqueInput[]
-  delete?: Prisma.ShiftWhereUniqueInput | Prisma.ShiftWhereUniqueInput[]
-  connect?: Prisma.ShiftWhereUniqueInput | Prisma.ShiftWhereUniqueInput[]
-  update?: Prisma.ShiftUpdateWithWhereUniqueWithoutSwappedFromInput | Prisma.ShiftUpdateWithWhereUniqueWithoutSwappedFromInput[]
-  updateMany?: Prisma.ShiftUpdateManyWithWhereWithoutSwappedFromInput | Prisma.ShiftUpdateManyWithWhereWithoutSwappedFromInput[]
-  deleteMany?: Prisma.ShiftScalarWhereInput | Prisma.ShiftScalarWhereInput[]
-}
-
 export type ShiftUncheckedUpdateManyWithoutUserNestedInput = {
   create?: Prisma.XOR<Prisma.ShiftCreateWithoutUserInput, Prisma.ShiftUncheckedCreateWithoutUserInput> | Prisma.ShiftCreateWithoutUserInput[] | Prisma.ShiftUncheckedCreateWithoutUserInput[]
   connectOrCreate?: Prisma.ShiftCreateOrConnectWithoutUserInput | Prisma.ShiftCreateOrConnectWithoutUserInput[]
@@ -1022,20 +924,6 @@ export type ShiftUncheckedUpdateManyWithoutAssignedByNestedInput = {
   connect?: Prisma.ShiftWhereUniqueInput | Prisma.ShiftWhereUniqueInput[]
   update?: Prisma.ShiftUpdateWithWhereUniqueWithoutAssignedByInput | Prisma.ShiftUpdateWithWhereUniqueWithoutAssignedByInput[]
   updateMany?: Prisma.ShiftUpdateManyWithWhereWithoutAssignedByInput | Prisma.ShiftUpdateManyWithWhereWithoutAssignedByInput[]
-  deleteMany?: Prisma.ShiftScalarWhereInput | Prisma.ShiftScalarWhereInput[]
-}
-
-export type ShiftUncheckedUpdateManyWithoutSwappedFromNestedInput = {
-  create?: Prisma.XOR<Prisma.ShiftCreateWithoutSwappedFromInput, Prisma.ShiftUncheckedCreateWithoutSwappedFromInput> | Prisma.ShiftCreateWithoutSwappedFromInput[] | Prisma.ShiftUncheckedCreateWithoutSwappedFromInput[]
-  connectOrCreate?: Prisma.ShiftCreateOrConnectWithoutSwappedFromInput | Prisma.ShiftCreateOrConnectWithoutSwappedFromInput[]
-  upsert?: Prisma.ShiftUpsertWithWhereUniqueWithoutSwappedFromInput | Prisma.ShiftUpsertWithWhereUniqueWithoutSwappedFromInput[]
-  createMany?: Prisma.ShiftCreateManySwappedFromInputEnvelope
-  set?: Prisma.ShiftWhereUniqueInput | Prisma.ShiftWhereUniqueInput[]
-  disconnect?: Prisma.ShiftWhereUniqueInput | Prisma.ShiftWhereUniqueInput[]
-  delete?: Prisma.ShiftWhereUniqueInput | Prisma.ShiftWhereUniqueInput[]
-  connect?: Prisma.ShiftWhereUniqueInput | Prisma.ShiftWhereUniqueInput[]
-  update?: Prisma.ShiftUpdateWithWhereUniqueWithoutSwappedFromInput | Prisma.ShiftUpdateWithWhereUniqueWithoutSwappedFromInput[]
-  updateMany?: Prisma.ShiftUpdateManyWithWhereWithoutSwappedFromInput | Prisma.ShiftUpdateManyWithWhereWithoutSwappedFromInput[]
   deleteMany?: Prisma.ShiftScalarWhereInput | Prisma.ShiftScalarWhereInput[]
 }
 
@@ -1123,90 +1011,6 @@ export type ShiftUncheckedUpdateManyWithoutLocationNestedInput = {
   deleteMany?: Prisma.ShiftScalarWhereInput | Prisma.ShiftScalarWhereInput[]
 }
 
-export type ShiftCreateNestedManyWithoutTenantCalendarInput = {
-  create?: Prisma.XOR<Prisma.ShiftCreateWithoutTenantCalendarInput, Prisma.ShiftUncheckedCreateWithoutTenantCalendarInput> | Prisma.ShiftCreateWithoutTenantCalendarInput[] | Prisma.ShiftUncheckedCreateWithoutTenantCalendarInput[]
-  connectOrCreate?: Prisma.ShiftCreateOrConnectWithoutTenantCalendarInput | Prisma.ShiftCreateOrConnectWithoutTenantCalendarInput[]
-  createMany?: Prisma.ShiftCreateManyTenantCalendarInputEnvelope
-  connect?: Prisma.ShiftWhereUniqueInput | Prisma.ShiftWhereUniqueInput[]
-}
-
-export type ShiftCreateNestedManyWithoutStaffCalendarInput = {
-  create?: Prisma.XOR<Prisma.ShiftCreateWithoutStaffCalendarInput, Prisma.ShiftUncheckedCreateWithoutStaffCalendarInput> | Prisma.ShiftCreateWithoutStaffCalendarInput[] | Prisma.ShiftUncheckedCreateWithoutStaffCalendarInput[]
-  connectOrCreate?: Prisma.ShiftCreateOrConnectWithoutStaffCalendarInput | Prisma.ShiftCreateOrConnectWithoutStaffCalendarInput[]
-  createMany?: Prisma.ShiftCreateManyStaffCalendarInputEnvelope
-  connect?: Prisma.ShiftWhereUniqueInput | Prisma.ShiftWhereUniqueInput[]
-}
-
-export type ShiftUncheckedCreateNestedManyWithoutTenantCalendarInput = {
-  create?: Prisma.XOR<Prisma.ShiftCreateWithoutTenantCalendarInput, Prisma.ShiftUncheckedCreateWithoutTenantCalendarInput> | Prisma.ShiftCreateWithoutTenantCalendarInput[] | Prisma.ShiftUncheckedCreateWithoutTenantCalendarInput[]
-  connectOrCreate?: Prisma.ShiftCreateOrConnectWithoutTenantCalendarInput | Prisma.ShiftCreateOrConnectWithoutTenantCalendarInput[]
-  createMany?: Prisma.ShiftCreateManyTenantCalendarInputEnvelope
-  connect?: Prisma.ShiftWhereUniqueInput | Prisma.ShiftWhereUniqueInput[]
-}
-
-export type ShiftUncheckedCreateNestedManyWithoutStaffCalendarInput = {
-  create?: Prisma.XOR<Prisma.ShiftCreateWithoutStaffCalendarInput, Prisma.ShiftUncheckedCreateWithoutStaffCalendarInput> | Prisma.ShiftCreateWithoutStaffCalendarInput[] | Prisma.ShiftUncheckedCreateWithoutStaffCalendarInput[]
-  connectOrCreate?: Prisma.ShiftCreateOrConnectWithoutStaffCalendarInput | Prisma.ShiftCreateOrConnectWithoutStaffCalendarInput[]
-  createMany?: Prisma.ShiftCreateManyStaffCalendarInputEnvelope
-  connect?: Prisma.ShiftWhereUniqueInput | Prisma.ShiftWhereUniqueInput[]
-}
-
-export type ShiftUpdateManyWithoutTenantCalendarNestedInput = {
-  create?: Prisma.XOR<Prisma.ShiftCreateWithoutTenantCalendarInput, Prisma.ShiftUncheckedCreateWithoutTenantCalendarInput> | Prisma.ShiftCreateWithoutTenantCalendarInput[] | Prisma.ShiftUncheckedCreateWithoutTenantCalendarInput[]
-  connectOrCreate?: Prisma.ShiftCreateOrConnectWithoutTenantCalendarInput | Prisma.ShiftCreateOrConnectWithoutTenantCalendarInput[]
-  upsert?: Prisma.ShiftUpsertWithWhereUniqueWithoutTenantCalendarInput | Prisma.ShiftUpsertWithWhereUniqueWithoutTenantCalendarInput[]
-  createMany?: Prisma.ShiftCreateManyTenantCalendarInputEnvelope
-  set?: Prisma.ShiftWhereUniqueInput | Prisma.ShiftWhereUniqueInput[]
-  disconnect?: Prisma.ShiftWhereUniqueInput | Prisma.ShiftWhereUniqueInput[]
-  delete?: Prisma.ShiftWhereUniqueInput | Prisma.ShiftWhereUniqueInput[]
-  connect?: Prisma.ShiftWhereUniqueInput | Prisma.ShiftWhereUniqueInput[]
-  update?: Prisma.ShiftUpdateWithWhereUniqueWithoutTenantCalendarInput | Prisma.ShiftUpdateWithWhereUniqueWithoutTenantCalendarInput[]
-  updateMany?: Prisma.ShiftUpdateManyWithWhereWithoutTenantCalendarInput | Prisma.ShiftUpdateManyWithWhereWithoutTenantCalendarInput[]
-  deleteMany?: Prisma.ShiftScalarWhereInput | Prisma.ShiftScalarWhereInput[]
-}
-
-export type ShiftUpdateManyWithoutStaffCalendarNestedInput = {
-  create?: Prisma.XOR<Prisma.ShiftCreateWithoutStaffCalendarInput, Prisma.ShiftUncheckedCreateWithoutStaffCalendarInput> | Prisma.ShiftCreateWithoutStaffCalendarInput[] | Prisma.ShiftUncheckedCreateWithoutStaffCalendarInput[]
-  connectOrCreate?: Prisma.ShiftCreateOrConnectWithoutStaffCalendarInput | Prisma.ShiftCreateOrConnectWithoutStaffCalendarInput[]
-  upsert?: Prisma.ShiftUpsertWithWhereUniqueWithoutStaffCalendarInput | Prisma.ShiftUpsertWithWhereUniqueWithoutStaffCalendarInput[]
-  createMany?: Prisma.ShiftCreateManyStaffCalendarInputEnvelope
-  set?: Prisma.ShiftWhereUniqueInput | Prisma.ShiftWhereUniqueInput[]
-  disconnect?: Prisma.ShiftWhereUniqueInput | Prisma.ShiftWhereUniqueInput[]
-  delete?: Prisma.ShiftWhereUniqueInput | Prisma.ShiftWhereUniqueInput[]
-  connect?: Prisma.ShiftWhereUniqueInput | Prisma.ShiftWhereUniqueInput[]
-  update?: Prisma.ShiftUpdateWithWhereUniqueWithoutStaffCalendarInput | Prisma.ShiftUpdateWithWhereUniqueWithoutStaffCalendarInput[]
-  updateMany?: Prisma.ShiftUpdateManyWithWhereWithoutStaffCalendarInput | Prisma.ShiftUpdateManyWithWhereWithoutStaffCalendarInput[]
-  deleteMany?: Prisma.ShiftScalarWhereInput | Prisma.ShiftScalarWhereInput[]
-}
-
-export type ShiftUncheckedUpdateManyWithoutTenantCalendarNestedInput = {
-  create?: Prisma.XOR<Prisma.ShiftCreateWithoutTenantCalendarInput, Prisma.ShiftUncheckedCreateWithoutTenantCalendarInput> | Prisma.ShiftCreateWithoutTenantCalendarInput[] | Prisma.ShiftUncheckedCreateWithoutTenantCalendarInput[]
-  connectOrCreate?: Prisma.ShiftCreateOrConnectWithoutTenantCalendarInput | Prisma.ShiftCreateOrConnectWithoutTenantCalendarInput[]
-  upsert?: Prisma.ShiftUpsertWithWhereUniqueWithoutTenantCalendarInput | Prisma.ShiftUpsertWithWhereUniqueWithoutTenantCalendarInput[]
-  createMany?: Prisma.ShiftCreateManyTenantCalendarInputEnvelope
-  set?: Prisma.ShiftWhereUniqueInput | Prisma.ShiftWhereUniqueInput[]
-  disconnect?: Prisma.ShiftWhereUniqueInput | Prisma.ShiftWhereUniqueInput[]
-  delete?: Prisma.ShiftWhereUniqueInput | Prisma.ShiftWhereUniqueInput[]
-  connect?: Prisma.ShiftWhereUniqueInput | Prisma.ShiftWhereUniqueInput[]
-  update?: Prisma.ShiftUpdateWithWhereUniqueWithoutTenantCalendarInput | Prisma.ShiftUpdateWithWhereUniqueWithoutTenantCalendarInput[]
-  updateMany?: Prisma.ShiftUpdateManyWithWhereWithoutTenantCalendarInput | Prisma.ShiftUpdateManyWithWhereWithoutTenantCalendarInput[]
-  deleteMany?: Prisma.ShiftScalarWhereInput | Prisma.ShiftScalarWhereInput[]
-}
-
-export type ShiftUncheckedUpdateManyWithoutStaffCalendarNestedInput = {
-  create?: Prisma.XOR<Prisma.ShiftCreateWithoutStaffCalendarInput, Prisma.ShiftUncheckedCreateWithoutStaffCalendarInput> | Prisma.ShiftCreateWithoutStaffCalendarInput[] | Prisma.ShiftUncheckedCreateWithoutStaffCalendarInput[]
-  connectOrCreate?: Prisma.ShiftCreateOrConnectWithoutStaffCalendarInput | Prisma.ShiftCreateOrConnectWithoutStaffCalendarInput[]
-  upsert?: Prisma.ShiftUpsertWithWhereUniqueWithoutStaffCalendarInput | Prisma.ShiftUpsertWithWhereUniqueWithoutStaffCalendarInput[]
-  createMany?: Prisma.ShiftCreateManyStaffCalendarInputEnvelope
-  set?: Prisma.ShiftWhereUniqueInput | Prisma.ShiftWhereUniqueInput[]
-  disconnect?: Prisma.ShiftWhereUniqueInput | Prisma.ShiftWhereUniqueInput[]
-  delete?: Prisma.ShiftWhereUniqueInput | Prisma.ShiftWhereUniqueInput[]
-  connect?: Prisma.ShiftWhereUniqueInput | Prisma.ShiftWhereUniqueInput[]
-  update?: Prisma.ShiftUpdateWithWhereUniqueWithoutStaffCalendarInput | Prisma.ShiftUpdateWithWhereUniqueWithoutStaffCalendarInput[]
-  updateMany?: Prisma.ShiftUpdateManyWithWhereWithoutStaffCalendarInput | Prisma.ShiftUpdateManyWithWhereWithoutStaffCalendarInput[]
-  deleteMany?: Prisma.ShiftScalarWhereInput | Prisma.ShiftScalarWhereInput[]
-}
-
 export type ShiftCreateNestedManyWithoutShiftTemplateInput = {
   create?: Prisma.XOR<Prisma.ShiftCreateWithoutShiftTemplateInput, Prisma.ShiftUncheckedCreateWithoutShiftTemplateInput> | Prisma.ShiftCreateWithoutShiftTemplateInput[] | Prisma.ShiftUncheckedCreateWithoutShiftTemplateInput[]
   connectOrCreate?: Prisma.ShiftCreateOrConnectWithoutShiftTemplateInput | Prisma.ShiftCreateOrConnectWithoutShiftTemplateInput[]
@@ -1253,6 +1057,20 @@ export type EnumShiftStatusFieldUpdateOperationsInput = {
   set?: $Enums.ShiftStatus
 }
 
+export type ShiftCreateNestedOneWithoutSwapRequestsInput = {
+  create?: Prisma.XOR<Prisma.ShiftCreateWithoutSwapRequestsInput, Prisma.ShiftUncheckedCreateWithoutSwapRequestsInput>
+  connectOrCreate?: Prisma.ShiftCreateOrConnectWithoutSwapRequestsInput
+  connect?: Prisma.ShiftWhereUniqueInput
+}
+
+export type ShiftUpdateOneRequiredWithoutSwapRequestsNestedInput = {
+  create?: Prisma.XOR<Prisma.ShiftCreateWithoutSwapRequestsInput, Prisma.ShiftUncheckedCreateWithoutSwapRequestsInput>
+  connectOrCreate?: Prisma.ShiftCreateOrConnectWithoutSwapRequestsInput
+  upsert?: Prisma.ShiftUpsertWithoutSwapRequestsInput
+  connect?: Prisma.ShiftWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.ShiftUpdateToOneWithWhereWithoutSwapRequestsInput, Prisma.ShiftUpdateWithoutSwapRequestsInput>, Prisma.ShiftUncheckedUpdateWithoutSwapRequestsInput>
+}
+
 export type ShiftCreateNestedOneWithoutAttendancesInput = {
   create?: Prisma.XOR<Prisma.ShiftCreateWithoutAttendancesInput, Prisma.ShiftUncheckedCreateWithoutAttendancesInput>
   connectOrCreate?: Prisma.ShiftCreateOrConnectWithoutAttendancesInput
@@ -1283,6 +1101,22 @@ export type ShiftUpdateOneWithoutEodReportsNestedInput = {
   delete?: Prisma.ShiftWhereInput | boolean
   connect?: Prisma.ShiftWhereUniqueInput
   update?: Prisma.XOR<Prisma.XOR<Prisma.ShiftUpdateToOneWithWhereWithoutEodReportsInput, Prisma.ShiftUpdateWithoutEodReportsInput>, Prisma.ShiftUncheckedUpdateWithoutEodReportsInput>
+}
+
+export type ShiftCreateNestedOneWithoutIncidentsInput = {
+  create?: Prisma.XOR<Prisma.ShiftCreateWithoutIncidentsInput, Prisma.ShiftUncheckedCreateWithoutIncidentsInput>
+  connectOrCreate?: Prisma.ShiftCreateOrConnectWithoutIncidentsInput
+  connect?: Prisma.ShiftWhereUniqueInput
+}
+
+export type ShiftUpdateOneWithoutIncidentsNestedInput = {
+  create?: Prisma.XOR<Prisma.ShiftCreateWithoutIncidentsInput, Prisma.ShiftUncheckedCreateWithoutIncidentsInput>
+  connectOrCreate?: Prisma.ShiftCreateOrConnectWithoutIncidentsInput
+  upsert?: Prisma.ShiftUpsertWithoutIncidentsInput
+  disconnect?: Prisma.ShiftWhereInput | boolean
+  delete?: Prisma.ShiftWhereInput | boolean
+  connect?: Prisma.ShiftWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.ShiftUpdateToOneWithWhereWithoutIncidentsInput, Prisma.ShiftUpdateWithoutIncidentsInput>, Prisma.ShiftUncheckedUpdateWithoutIncidentsInput>
 }
 
 export type ShiftCreateNestedManyWithoutStaffProfileInput = {
@@ -1377,8 +1211,7 @@ export type ShiftCreateWithoutMembershipInput = {
   isOpen?: boolean
   claimedAt?: Date | string | null
   shiftDate: Date | string
-  startTime: string
-  endTime: string
+  timezone?: string
   startsAt: Date | string
   endsAt: Date | string
   role?: string | null
@@ -1388,29 +1221,25 @@ export type ShiftCreateWithoutMembershipInput = {
   updatedAt?: Date | string
   deletedAt?: Date | string | null
   tenant: Prisma.TenantCreateNestedOneWithoutShiftsInput
-  tenantCalendar: Prisma.CalendarCreateNestedOneWithoutTenantShiftsInput
-  staffCalendar: Prisma.CalendarCreateNestedOneWithoutStaffShiftsInput
   shiftTemplate?: Prisma.ShiftTemplateCreateNestedOneWithoutShiftsInput
   user: Prisma.UserCreateNestedOneWithoutAssignedShiftsInput
   staffProfile?: Prisma.StaffProfileCreateNestedOneWithoutShiftsInput
   assignedBy?: Prisma.UserCreateNestedOneWithoutAssignedShiftsCreatedInput
-  swappedFrom?: Prisma.UserCreateNestedOneWithoutSwappedFromShiftsInput
   department?: Prisma.DepartmentCreateNestedOneWithoutShiftsInput
   location?: Prisma.LocationCreateNestedOneWithoutShiftsInput
   attendances?: Prisma.ShiftAttendanceCreateNestedManyWithoutShiftInput
   eodReports?: Prisma.ShiftEodReportCreateNestedManyWithoutShiftInput
+  incidents?: Prisma.IncidentCreateNestedManyWithoutShiftInput
+  swapRequests?: Prisma.ShiftSwapRequestCreateNestedManyWithoutShiftInput
 }
 
 export type ShiftUncheckedCreateWithoutMembershipInput = {
   id?: string
   tenantId: string
-  tenantCalendarId: string
-  staffCalendarId: string
   shiftTemplateId?: string | null
   userId: string
   staffProfileId?: string | null
   assignedById?: string | null
-  swappedFromUserId?: string | null
   departmentId?: string | null
   locationId?: string | null
   shiftType: $Enums.ShiftType
@@ -1419,8 +1248,7 @@ export type ShiftUncheckedCreateWithoutMembershipInput = {
   isOpen?: boolean
   claimedAt?: Date | string | null
   shiftDate: Date | string
-  startTime: string
-  endTime: string
+  timezone?: string
   startsAt: Date | string
   endsAt: Date | string
   role?: string | null
@@ -1431,6 +1259,8 @@ export type ShiftUncheckedCreateWithoutMembershipInput = {
   deletedAt?: Date | string | null
   attendances?: Prisma.ShiftAttendanceUncheckedCreateNestedManyWithoutShiftInput
   eodReports?: Prisma.ShiftEodReportUncheckedCreateNestedManyWithoutShiftInput
+  incidents?: Prisma.IncidentUncheckedCreateNestedManyWithoutShiftInput
+  swapRequests?: Prisma.ShiftSwapRequestUncheckedCreateNestedManyWithoutShiftInput
 }
 
 export type ShiftCreateOrConnectWithoutMembershipInput = {
@@ -1465,14 +1295,11 @@ export type ShiftScalarWhereInput = {
   NOT?: Prisma.ShiftScalarWhereInput | Prisma.ShiftScalarWhereInput[]
   id?: Prisma.StringFilter<"Shift"> | string
   tenantId?: Prisma.StringFilter<"Shift"> | string
-  tenantCalendarId?: Prisma.StringFilter<"Shift"> | string
-  staffCalendarId?: Prisma.StringFilter<"Shift"> | string
   shiftTemplateId?: Prisma.StringNullableFilter<"Shift"> | string | null
   userId?: Prisma.StringFilter<"Shift"> | string
-  membershipId?: Prisma.StringNullableFilter<"Shift"> | string | null
+  membershipId?: Prisma.StringFilter<"Shift"> | string
   staffProfileId?: Prisma.StringNullableFilter<"Shift"> | string | null
   assignedById?: Prisma.StringNullableFilter<"Shift"> | string | null
-  swappedFromUserId?: Prisma.StringNullableFilter<"Shift"> | string | null
   departmentId?: Prisma.StringNullableFilter<"Shift"> | string | null
   locationId?: Prisma.StringNullableFilter<"Shift"> | string | null
   shiftType?: Prisma.EnumShiftTypeFilter<"Shift"> | $Enums.ShiftType
@@ -1481,8 +1308,7 @@ export type ShiftScalarWhereInput = {
   isOpen?: Prisma.BoolFilter<"Shift"> | boolean
   claimedAt?: Prisma.DateTimeNullableFilter<"Shift"> | Date | string | null
   shiftDate?: Prisma.DateTimeFilter<"Shift"> | Date | string
-  startTime?: Prisma.StringFilter<"Shift"> | string
-  endTime?: Prisma.StringFilter<"Shift"> | string
+  timezone?: Prisma.StringFilter<"Shift"> | string
   startsAt?: Prisma.DateTimeFilter<"Shift"> | Date | string
   endsAt?: Prisma.DateTimeFilter<"Shift"> | Date | string
   role?: Prisma.StringNullableFilter<"Shift"> | string | null
@@ -1501,8 +1327,7 @@ export type ShiftCreateWithoutUserInput = {
   isOpen?: boolean
   claimedAt?: Date | string | null
   shiftDate: Date | string
-  startTime: string
-  endTime: string
+  timezone?: string
   startsAt: Date | string
   endsAt: Date | string
   role?: string | null
@@ -1512,29 +1337,25 @@ export type ShiftCreateWithoutUserInput = {
   updatedAt?: Date | string
   deletedAt?: Date | string | null
   tenant: Prisma.TenantCreateNestedOneWithoutShiftsInput
-  tenantCalendar: Prisma.CalendarCreateNestedOneWithoutTenantShiftsInput
-  staffCalendar: Prisma.CalendarCreateNestedOneWithoutStaffShiftsInput
   shiftTemplate?: Prisma.ShiftTemplateCreateNestedOneWithoutShiftsInput
-  membership?: Prisma.MembershipCreateNestedOneWithoutShiftsInput
+  membership: Prisma.MembershipCreateNestedOneWithoutShiftsInput
   staffProfile?: Prisma.StaffProfileCreateNestedOneWithoutShiftsInput
   assignedBy?: Prisma.UserCreateNestedOneWithoutAssignedShiftsCreatedInput
-  swappedFrom?: Prisma.UserCreateNestedOneWithoutSwappedFromShiftsInput
   department?: Prisma.DepartmentCreateNestedOneWithoutShiftsInput
   location?: Prisma.LocationCreateNestedOneWithoutShiftsInput
   attendances?: Prisma.ShiftAttendanceCreateNestedManyWithoutShiftInput
   eodReports?: Prisma.ShiftEodReportCreateNestedManyWithoutShiftInput
+  incidents?: Prisma.IncidentCreateNestedManyWithoutShiftInput
+  swapRequests?: Prisma.ShiftSwapRequestCreateNestedManyWithoutShiftInput
 }
 
 export type ShiftUncheckedCreateWithoutUserInput = {
   id?: string
   tenantId: string
-  tenantCalendarId: string
-  staffCalendarId: string
   shiftTemplateId?: string | null
-  membershipId?: string | null
+  membershipId: string
   staffProfileId?: string | null
   assignedById?: string | null
-  swappedFromUserId?: string | null
   departmentId?: string | null
   locationId?: string | null
   shiftType: $Enums.ShiftType
@@ -1543,8 +1364,7 @@ export type ShiftUncheckedCreateWithoutUserInput = {
   isOpen?: boolean
   claimedAt?: Date | string | null
   shiftDate: Date | string
-  startTime: string
-  endTime: string
+  timezone?: string
   startsAt: Date | string
   endsAt: Date | string
   role?: string | null
@@ -1555,6 +1375,8 @@ export type ShiftUncheckedCreateWithoutUserInput = {
   deletedAt?: Date | string | null
   attendances?: Prisma.ShiftAttendanceUncheckedCreateNestedManyWithoutShiftInput
   eodReports?: Prisma.ShiftEodReportUncheckedCreateNestedManyWithoutShiftInput
+  incidents?: Prisma.IncidentUncheckedCreateNestedManyWithoutShiftInput
+  swapRequests?: Prisma.ShiftSwapRequestUncheckedCreateNestedManyWithoutShiftInput
 }
 
 export type ShiftCreateOrConnectWithoutUserInput = {
@@ -1575,8 +1397,7 @@ export type ShiftCreateWithoutAssignedByInput = {
   isOpen?: boolean
   claimedAt?: Date | string | null
   shiftDate: Date | string
-  startTime: string
-  endTime: string
+  timezone?: string
   startsAt: Date | string
   endsAt: Date | string
   role?: string | null
@@ -1586,29 +1407,25 @@ export type ShiftCreateWithoutAssignedByInput = {
   updatedAt?: Date | string
   deletedAt?: Date | string | null
   tenant: Prisma.TenantCreateNestedOneWithoutShiftsInput
-  tenantCalendar: Prisma.CalendarCreateNestedOneWithoutTenantShiftsInput
-  staffCalendar: Prisma.CalendarCreateNestedOneWithoutStaffShiftsInput
   shiftTemplate?: Prisma.ShiftTemplateCreateNestedOneWithoutShiftsInput
   user: Prisma.UserCreateNestedOneWithoutAssignedShiftsInput
-  membership?: Prisma.MembershipCreateNestedOneWithoutShiftsInput
+  membership: Prisma.MembershipCreateNestedOneWithoutShiftsInput
   staffProfile?: Prisma.StaffProfileCreateNestedOneWithoutShiftsInput
-  swappedFrom?: Prisma.UserCreateNestedOneWithoutSwappedFromShiftsInput
   department?: Prisma.DepartmentCreateNestedOneWithoutShiftsInput
   location?: Prisma.LocationCreateNestedOneWithoutShiftsInput
   attendances?: Prisma.ShiftAttendanceCreateNestedManyWithoutShiftInput
   eodReports?: Prisma.ShiftEodReportCreateNestedManyWithoutShiftInput
+  incidents?: Prisma.IncidentCreateNestedManyWithoutShiftInput
+  swapRequests?: Prisma.ShiftSwapRequestCreateNestedManyWithoutShiftInput
 }
 
 export type ShiftUncheckedCreateWithoutAssignedByInput = {
   id?: string
   tenantId: string
-  tenantCalendarId: string
-  staffCalendarId: string
   shiftTemplateId?: string | null
   userId: string
-  membershipId?: string | null
+  membershipId: string
   staffProfileId?: string | null
-  swappedFromUserId?: string | null
   departmentId?: string | null
   locationId?: string | null
   shiftType: $Enums.ShiftType
@@ -1617,8 +1434,7 @@ export type ShiftUncheckedCreateWithoutAssignedByInput = {
   isOpen?: boolean
   claimedAt?: Date | string | null
   shiftDate: Date | string
-  startTime: string
-  endTime: string
+  timezone?: string
   startsAt: Date | string
   endsAt: Date | string
   role?: string | null
@@ -1629,6 +1445,8 @@ export type ShiftUncheckedCreateWithoutAssignedByInput = {
   deletedAt?: Date | string | null
   attendances?: Prisma.ShiftAttendanceUncheckedCreateNestedManyWithoutShiftInput
   eodReports?: Prisma.ShiftEodReportUncheckedCreateNestedManyWithoutShiftInput
+  incidents?: Prisma.IncidentUncheckedCreateNestedManyWithoutShiftInput
+  swapRequests?: Prisma.ShiftSwapRequestUncheckedCreateNestedManyWithoutShiftInput
 }
 
 export type ShiftCreateOrConnectWithoutAssignedByInput = {
@@ -1638,80 +1456,6 @@ export type ShiftCreateOrConnectWithoutAssignedByInput = {
 
 export type ShiftCreateManyAssignedByInputEnvelope = {
   data: Prisma.ShiftCreateManyAssignedByInput | Prisma.ShiftCreateManyAssignedByInput[]
-  skipDuplicates?: boolean
-}
-
-export type ShiftCreateWithoutSwappedFromInput = {
-  id?: string
-  shiftType: $Enums.ShiftType
-  status?: $Enums.ShiftStatus
-  isExtraShift?: boolean
-  isOpen?: boolean
-  claimedAt?: Date | string | null
-  shiftDate: Date | string
-  startTime: string
-  endTime: string
-  startsAt: Date | string
-  endsAt: Date | string
-  role?: string | null
-  wardOrLocation?: string | null
-  notes?: string | null
-  createdAt?: Date | string
-  updatedAt?: Date | string
-  deletedAt?: Date | string | null
-  tenant: Prisma.TenantCreateNestedOneWithoutShiftsInput
-  tenantCalendar: Prisma.CalendarCreateNestedOneWithoutTenantShiftsInput
-  staffCalendar: Prisma.CalendarCreateNestedOneWithoutStaffShiftsInput
-  shiftTemplate?: Prisma.ShiftTemplateCreateNestedOneWithoutShiftsInput
-  user: Prisma.UserCreateNestedOneWithoutAssignedShiftsInput
-  membership?: Prisma.MembershipCreateNestedOneWithoutShiftsInput
-  staffProfile?: Prisma.StaffProfileCreateNestedOneWithoutShiftsInput
-  assignedBy?: Prisma.UserCreateNestedOneWithoutAssignedShiftsCreatedInput
-  department?: Prisma.DepartmentCreateNestedOneWithoutShiftsInput
-  location?: Prisma.LocationCreateNestedOneWithoutShiftsInput
-  attendances?: Prisma.ShiftAttendanceCreateNestedManyWithoutShiftInput
-  eodReports?: Prisma.ShiftEodReportCreateNestedManyWithoutShiftInput
-}
-
-export type ShiftUncheckedCreateWithoutSwappedFromInput = {
-  id?: string
-  tenantId: string
-  tenantCalendarId: string
-  staffCalendarId: string
-  shiftTemplateId?: string | null
-  userId: string
-  membershipId?: string | null
-  staffProfileId?: string | null
-  assignedById?: string | null
-  departmentId?: string | null
-  locationId?: string | null
-  shiftType: $Enums.ShiftType
-  status?: $Enums.ShiftStatus
-  isExtraShift?: boolean
-  isOpen?: boolean
-  claimedAt?: Date | string | null
-  shiftDate: Date | string
-  startTime: string
-  endTime: string
-  startsAt: Date | string
-  endsAt: Date | string
-  role?: string | null
-  wardOrLocation?: string | null
-  notes?: string | null
-  createdAt?: Date | string
-  updatedAt?: Date | string
-  deletedAt?: Date | string | null
-  attendances?: Prisma.ShiftAttendanceUncheckedCreateNestedManyWithoutShiftInput
-  eodReports?: Prisma.ShiftEodReportUncheckedCreateNestedManyWithoutShiftInput
-}
-
-export type ShiftCreateOrConnectWithoutSwappedFromInput = {
-  where: Prisma.ShiftWhereUniqueInput
-  create: Prisma.XOR<Prisma.ShiftCreateWithoutSwappedFromInput, Prisma.ShiftUncheckedCreateWithoutSwappedFromInput>
-}
-
-export type ShiftCreateManySwappedFromInputEnvelope = {
-  data: Prisma.ShiftCreateManySwappedFromInput | Prisma.ShiftCreateManySwappedFromInput[]
   skipDuplicates?: boolean
 }
 
@@ -1747,22 +1491,6 @@ export type ShiftUpdateManyWithWhereWithoutAssignedByInput = {
   data: Prisma.XOR<Prisma.ShiftUpdateManyMutationInput, Prisma.ShiftUncheckedUpdateManyWithoutAssignedByInput>
 }
 
-export type ShiftUpsertWithWhereUniqueWithoutSwappedFromInput = {
-  where: Prisma.ShiftWhereUniqueInput
-  update: Prisma.XOR<Prisma.ShiftUpdateWithoutSwappedFromInput, Prisma.ShiftUncheckedUpdateWithoutSwappedFromInput>
-  create: Prisma.XOR<Prisma.ShiftCreateWithoutSwappedFromInput, Prisma.ShiftUncheckedCreateWithoutSwappedFromInput>
-}
-
-export type ShiftUpdateWithWhereUniqueWithoutSwappedFromInput = {
-  where: Prisma.ShiftWhereUniqueInput
-  data: Prisma.XOR<Prisma.ShiftUpdateWithoutSwappedFromInput, Prisma.ShiftUncheckedUpdateWithoutSwappedFromInput>
-}
-
-export type ShiftUpdateManyWithWhereWithoutSwappedFromInput = {
-  where: Prisma.ShiftScalarWhereInput
-  data: Prisma.XOR<Prisma.ShiftUpdateManyMutationInput, Prisma.ShiftUncheckedUpdateManyWithoutSwappedFromInput>
-}
-
 export type ShiftCreateWithoutDepartmentInput = {
   id?: string
   shiftType: $Enums.ShiftType
@@ -1771,8 +1499,7 @@ export type ShiftCreateWithoutDepartmentInput = {
   isOpen?: boolean
   claimedAt?: Date | string | null
   shiftDate: Date | string
-  startTime: string
-  endTime: string
+  timezone?: string
   startsAt: Date | string
   endsAt: Date | string
   role?: string | null
@@ -1782,30 +1509,26 @@ export type ShiftCreateWithoutDepartmentInput = {
   updatedAt?: Date | string
   deletedAt?: Date | string | null
   tenant: Prisma.TenantCreateNestedOneWithoutShiftsInput
-  tenantCalendar: Prisma.CalendarCreateNestedOneWithoutTenantShiftsInput
-  staffCalendar: Prisma.CalendarCreateNestedOneWithoutStaffShiftsInput
   shiftTemplate?: Prisma.ShiftTemplateCreateNestedOneWithoutShiftsInput
   user: Prisma.UserCreateNestedOneWithoutAssignedShiftsInput
-  membership?: Prisma.MembershipCreateNestedOneWithoutShiftsInput
+  membership: Prisma.MembershipCreateNestedOneWithoutShiftsInput
   staffProfile?: Prisma.StaffProfileCreateNestedOneWithoutShiftsInput
   assignedBy?: Prisma.UserCreateNestedOneWithoutAssignedShiftsCreatedInput
-  swappedFrom?: Prisma.UserCreateNestedOneWithoutSwappedFromShiftsInput
   location?: Prisma.LocationCreateNestedOneWithoutShiftsInput
   attendances?: Prisma.ShiftAttendanceCreateNestedManyWithoutShiftInput
   eodReports?: Prisma.ShiftEodReportCreateNestedManyWithoutShiftInput
+  incidents?: Prisma.IncidentCreateNestedManyWithoutShiftInput
+  swapRequests?: Prisma.ShiftSwapRequestCreateNestedManyWithoutShiftInput
 }
 
 export type ShiftUncheckedCreateWithoutDepartmentInput = {
   id?: string
   tenantId: string
-  tenantCalendarId: string
-  staffCalendarId: string
   shiftTemplateId?: string | null
   userId: string
-  membershipId?: string | null
+  membershipId: string
   staffProfileId?: string | null
   assignedById?: string | null
-  swappedFromUserId?: string | null
   locationId?: string | null
   shiftType: $Enums.ShiftType
   status?: $Enums.ShiftStatus
@@ -1813,8 +1536,7 @@ export type ShiftUncheckedCreateWithoutDepartmentInput = {
   isOpen?: boolean
   claimedAt?: Date | string | null
   shiftDate: Date | string
-  startTime: string
-  endTime: string
+  timezone?: string
   startsAt: Date | string
   endsAt: Date | string
   role?: string | null
@@ -1825,6 +1547,8 @@ export type ShiftUncheckedCreateWithoutDepartmentInput = {
   deletedAt?: Date | string | null
   attendances?: Prisma.ShiftAttendanceUncheckedCreateNestedManyWithoutShiftInput
   eodReports?: Prisma.ShiftEodReportUncheckedCreateNestedManyWithoutShiftInput
+  incidents?: Prisma.IncidentUncheckedCreateNestedManyWithoutShiftInput
+  swapRequests?: Prisma.ShiftSwapRequestUncheckedCreateNestedManyWithoutShiftInput
 }
 
 export type ShiftCreateOrConnectWithoutDepartmentInput = {
@@ -1861,8 +1585,7 @@ export type ShiftCreateWithoutLocationInput = {
   isOpen?: boolean
   claimedAt?: Date | string | null
   shiftDate: Date | string
-  startTime: string
-  endTime: string
+  timezone?: string
   startsAt: Date | string
   endsAt: Date | string
   role?: string | null
@@ -1872,30 +1595,26 @@ export type ShiftCreateWithoutLocationInput = {
   updatedAt?: Date | string
   deletedAt?: Date | string | null
   tenant: Prisma.TenantCreateNestedOneWithoutShiftsInput
-  tenantCalendar: Prisma.CalendarCreateNestedOneWithoutTenantShiftsInput
-  staffCalendar: Prisma.CalendarCreateNestedOneWithoutStaffShiftsInput
   shiftTemplate?: Prisma.ShiftTemplateCreateNestedOneWithoutShiftsInput
   user: Prisma.UserCreateNestedOneWithoutAssignedShiftsInput
-  membership?: Prisma.MembershipCreateNestedOneWithoutShiftsInput
+  membership: Prisma.MembershipCreateNestedOneWithoutShiftsInput
   staffProfile?: Prisma.StaffProfileCreateNestedOneWithoutShiftsInput
   assignedBy?: Prisma.UserCreateNestedOneWithoutAssignedShiftsCreatedInput
-  swappedFrom?: Prisma.UserCreateNestedOneWithoutSwappedFromShiftsInput
   department?: Prisma.DepartmentCreateNestedOneWithoutShiftsInput
   attendances?: Prisma.ShiftAttendanceCreateNestedManyWithoutShiftInput
   eodReports?: Prisma.ShiftEodReportCreateNestedManyWithoutShiftInput
+  incidents?: Prisma.IncidentCreateNestedManyWithoutShiftInput
+  swapRequests?: Prisma.ShiftSwapRequestCreateNestedManyWithoutShiftInput
 }
 
 export type ShiftUncheckedCreateWithoutLocationInput = {
   id?: string
   tenantId: string
-  tenantCalendarId: string
-  staffCalendarId: string
   shiftTemplateId?: string | null
   userId: string
-  membershipId?: string | null
+  membershipId: string
   staffProfileId?: string | null
   assignedById?: string | null
-  swappedFromUserId?: string | null
   departmentId?: string | null
   shiftType: $Enums.ShiftType
   status?: $Enums.ShiftStatus
@@ -1903,8 +1622,7 @@ export type ShiftUncheckedCreateWithoutLocationInput = {
   isOpen?: boolean
   claimedAt?: Date | string | null
   shiftDate: Date | string
-  startTime: string
-  endTime: string
+  timezone?: string
   startsAt: Date | string
   endsAt: Date | string
   role?: string | null
@@ -1915,6 +1633,8 @@ export type ShiftUncheckedCreateWithoutLocationInput = {
   deletedAt?: Date | string | null
   attendances?: Prisma.ShiftAttendanceUncheckedCreateNestedManyWithoutShiftInput
   eodReports?: Prisma.ShiftEodReportUncheckedCreateNestedManyWithoutShiftInput
+  incidents?: Prisma.IncidentUncheckedCreateNestedManyWithoutShiftInput
+  swapRequests?: Prisma.ShiftSwapRequestUncheckedCreateNestedManyWithoutShiftInput
 }
 
 export type ShiftCreateOrConnectWithoutLocationInput = {
@@ -1943,186 +1663,6 @@ export type ShiftUpdateManyWithWhereWithoutLocationInput = {
   data: Prisma.XOR<Prisma.ShiftUpdateManyMutationInput, Prisma.ShiftUncheckedUpdateManyWithoutLocationInput>
 }
 
-export type ShiftCreateWithoutTenantCalendarInput = {
-  id?: string
-  shiftType: $Enums.ShiftType
-  status?: $Enums.ShiftStatus
-  isExtraShift?: boolean
-  isOpen?: boolean
-  claimedAt?: Date | string | null
-  shiftDate: Date | string
-  startTime: string
-  endTime: string
-  startsAt: Date | string
-  endsAt: Date | string
-  role?: string | null
-  wardOrLocation?: string | null
-  notes?: string | null
-  createdAt?: Date | string
-  updatedAt?: Date | string
-  deletedAt?: Date | string | null
-  tenant: Prisma.TenantCreateNestedOneWithoutShiftsInput
-  staffCalendar: Prisma.CalendarCreateNestedOneWithoutStaffShiftsInput
-  shiftTemplate?: Prisma.ShiftTemplateCreateNestedOneWithoutShiftsInput
-  user: Prisma.UserCreateNestedOneWithoutAssignedShiftsInput
-  membership?: Prisma.MembershipCreateNestedOneWithoutShiftsInput
-  staffProfile?: Prisma.StaffProfileCreateNestedOneWithoutShiftsInput
-  assignedBy?: Prisma.UserCreateNestedOneWithoutAssignedShiftsCreatedInput
-  swappedFrom?: Prisma.UserCreateNestedOneWithoutSwappedFromShiftsInput
-  department?: Prisma.DepartmentCreateNestedOneWithoutShiftsInput
-  location?: Prisma.LocationCreateNestedOneWithoutShiftsInput
-  attendances?: Prisma.ShiftAttendanceCreateNestedManyWithoutShiftInput
-  eodReports?: Prisma.ShiftEodReportCreateNestedManyWithoutShiftInput
-}
-
-export type ShiftUncheckedCreateWithoutTenantCalendarInput = {
-  id?: string
-  tenantId: string
-  staffCalendarId: string
-  shiftTemplateId?: string | null
-  userId: string
-  membershipId?: string | null
-  staffProfileId?: string | null
-  assignedById?: string | null
-  swappedFromUserId?: string | null
-  departmentId?: string | null
-  locationId?: string | null
-  shiftType: $Enums.ShiftType
-  status?: $Enums.ShiftStatus
-  isExtraShift?: boolean
-  isOpen?: boolean
-  claimedAt?: Date | string | null
-  shiftDate: Date | string
-  startTime: string
-  endTime: string
-  startsAt: Date | string
-  endsAt: Date | string
-  role?: string | null
-  wardOrLocation?: string | null
-  notes?: string | null
-  createdAt?: Date | string
-  updatedAt?: Date | string
-  deletedAt?: Date | string | null
-  attendances?: Prisma.ShiftAttendanceUncheckedCreateNestedManyWithoutShiftInput
-  eodReports?: Prisma.ShiftEodReportUncheckedCreateNestedManyWithoutShiftInput
-}
-
-export type ShiftCreateOrConnectWithoutTenantCalendarInput = {
-  where: Prisma.ShiftWhereUniqueInput
-  create: Prisma.XOR<Prisma.ShiftCreateWithoutTenantCalendarInput, Prisma.ShiftUncheckedCreateWithoutTenantCalendarInput>
-}
-
-export type ShiftCreateManyTenantCalendarInputEnvelope = {
-  data: Prisma.ShiftCreateManyTenantCalendarInput | Prisma.ShiftCreateManyTenantCalendarInput[]
-  skipDuplicates?: boolean
-}
-
-export type ShiftCreateWithoutStaffCalendarInput = {
-  id?: string
-  shiftType: $Enums.ShiftType
-  status?: $Enums.ShiftStatus
-  isExtraShift?: boolean
-  isOpen?: boolean
-  claimedAt?: Date | string | null
-  shiftDate: Date | string
-  startTime: string
-  endTime: string
-  startsAt: Date | string
-  endsAt: Date | string
-  role?: string | null
-  wardOrLocation?: string | null
-  notes?: string | null
-  createdAt?: Date | string
-  updatedAt?: Date | string
-  deletedAt?: Date | string | null
-  tenant: Prisma.TenantCreateNestedOneWithoutShiftsInput
-  tenantCalendar: Prisma.CalendarCreateNestedOneWithoutTenantShiftsInput
-  shiftTemplate?: Prisma.ShiftTemplateCreateNestedOneWithoutShiftsInput
-  user: Prisma.UserCreateNestedOneWithoutAssignedShiftsInput
-  membership?: Prisma.MembershipCreateNestedOneWithoutShiftsInput
-  staffProfile?: Prisma.StaffProfileCreateNestedOneWithoutShiftsInput
-  assignedBy?: Prisma.UserCreateNestedOneWithoutAssignedShiftsCreatedInput
-  swappedFrom?: Prisma.UserCreateNestedOneWithoutSwappedFromShiftsInput
-  department?: Prisma.DepartmentCreateNestedOneWithoutShiftsInput
-  location?: Prisma.LocationCreateNestedOneWithoutShiftsInput
-  attendances?: Prisma.ShiftAttendanceCreateNestedManyWithoutShiftInput
-  eodReports?: Prisma.ShiftEodReportCreateNestedManyWithoutShiftInput
-}
-
-export type ShiftUncheckedCreateWithoutStaffCalendarInput = {
-  id?: string
-  tenantId: string
-  tenantCalendarId: string
-  shiftTemplateId?: string | null
-  userId: string
-  membershipId?: string | null
-  staffProfileId?: string | null
-  assignedById?: string | null
-  swappedFromUserId?: string | null
-  departmentId?: string | null
-  locationId?: string | null
-  shiftType: $Enums.ShiftType
-  status?: $Enums.ShiftStatus
-  isExtraShift?: boolean
-  isOpen?: boolean
-  claimedAt?: Date | string | null
-  shiftDate: Date | string
-  startTime: string
-  endTime: string
-  startsAt: Date | string
-  endsAt: Date | string
-  role?: string | null
-  wardOrLocation?: string | null
-  notes?: string | null
-  createdAt?: Date | string
-  updatedAt?: Date | string
-  deletedAt?: Date | string | null
-  attendances?: Prisma.ShiftAttendanceUncheckedCreateNestedManyWithoutShiftInput
-  eodReports?: Prisma.ShiftEodReportUncheckedCreateNestedManyWithoutShiftInput
-}
-
-export type ShiftCreateOrConnectWithoutStaffCalendarInput = {
-  where: Prisma.ShiftWhereUniqueInput
-  create: Prisma.XOR<Prisma.ShiftCreateWithoutStaffCalendarInput, Prisma.ShiftUncheckedCreateWithoutStaffCalendarInput>
-}
-
-export type ShiftCreateManyStaffCalendarInputEnvelope = {
-  data: Prisma.ShiftCreateManyStaffCalendarInput | Prisma.ShiftCreateManyStaffCalendarInput[]
-  skipDuplicates?: boolean
-}
-
-export type ShiftUpsertWithWhereUniqueWithoutTenantCalendarInput = {
-  where: Prisma.ShiftWhereUniqueInput
-  update: Prisma.XOR<Prisma.ShiftUpdateWithoutTenantCalendarInput, Prisma.ShiftUncheckedUpdateWithoutTenantCalendarInput>
-  create: Prisma.XOR<Prisma.ShiftCreateWithoutTenantCalendarInput, Prisma.ShiftUncheckedCreateWithoutTenantCalendarInput>
-}
-
-export type ShiftUpdateWithWhereUniqueWithoutTenantCalendarInput = {
-  where: Prisma.ShiftWhereUniqueInput
-  data: Prisma.XOR<Prisma.ShiftUpdateWithoutTenantCalendarInput, Prisma.ShiftUncheckedUpdateWithoutTenantCalendarInput>
-}
-
-export type ShiftUpdateManyWithWhereWithoutTenantCalendarInput = {
-  where: Prisma.ShiftScalarWhereInput
-  data: Prisma.XOR<Prisma.ShiftUpdateManyMutationInput, Prisma.ShiftUncheckedUpdateManyWithoutTenantCalendarInput>
-}
-
-export type ShiftUpsertWithWhereUniqueWithoutStaffCalendarInput = {
-  where: Prisma.ShiftWhereUniqueInput
-  update: Prisma.XOR<Prisma.ShiftUpdateWithoutStaffCalendarInput, Prisma.ShiftUncheckedUpdateWithoutStaffCalendarInput>
-  create: Prisma.XOR<Prisma.ShiftCreateWithoutStaffCalendarInput, Prisma.ShiftUncheckedCreateWithoutStaffCalendarInput>
-}
-
-export type ShiftUpdateWithWhereUniqueWithoutStaffCalendarInput = {
-  where: Prisma.ShiftWhereUniqueInput
-  data: Prisma.XOR<Prisma.ShiftUpdateWithoutStaffCalendarInput, Prisma.ShiftUncheckedUpdateWithoutStaffCalendarInput>
-}
-
-export type ShiftUpdateManyWithWhereWithoutStaffCalendarInput = {
-  where: Prisma.ShiftScalarWhereInput
-  data: Prisma.XOR<Prisma.ShiftUpdateManyMutationInput, Prisma.ShiftUncheckedUpdateManyWithoutStaffCalendarInput>
-}
-
 export type ShiftCreateWithoutShiftTemplateInput = {
   id?: string
   shiftType: $Enums.ShiftType
@@ -2131,8 +1671,7 @@ export type ShiftCreateWithoutShiftTemplateInput = {
   isOpen?: boolean
   claimedAt?: Date | string | null
   shiftDate: Date | string
-  startTime: string
-  endTime: string
+  timezone?: string
   startsAt: Date | string
   endsAt: Date | string
   role?: string | null
@@ -2142,29 +1681,25 @@ export type ShiftCreateWithoutShiftTemplateInput = {
   updatedAt?: Date | string
   deletedAt?: Date | string | null
   tenant: Prisma.TenantCreateNestedOneWithoutShiftsInput
-  tenantCalendar: Prisma.CalendarCreateNestedOneWithoutTenantShiftsInput
-  staffCalendar: Prisma.CalendarCreateNestedOneWithoutStaffShiftsInput
   user: Prisma.UserCreateNestedOneWithoutAssignedShiftsInput
-  membership?: Prisma.MembershipCreateNestedOneWithoutShiftsInput
+  membership: Prisma.MembershipCreateNestedOneWithoutShiftsInput
   staffProfile?: Prisma.StaffProfileCreateNestedOneWithoutShiftsInput
   assignedBy?: Prisma.UserCreateNestedOneWithoutAssignedShiftsCreatedInput
-  swappedFrom?: Prisma.UserCreateNestedOneWithoutSwappedFromShiftsInput
   department?: Prisma.DepartmentCreateNestedOneWithoutShiftsInput
   location?: Prisma.LocationCreateNestedOneWithoutShiftsInput
   attendances?: Prisma.ShiftAttendanceCreateNestedManyWithoutShiftInput
   eodReports?: Prisma.ShiftEodReportCreateNestedManyWithoutShiftInput
+  incidents?: Prisma.IncidentCreateNestedManyWithoutShiftInput
+  swapRequests?: Prisma.ShiftSwapRequestCreateNestedManyWithoutShiftInput
 }
 
 export type ShiftUncheckedCreateWithoutShiftTemplateInput = {
   id?: string
   tenantId: string
-  tenantCalendarId: string
-  staffCalendarId: string
   userId: string
-  membershipId?: string | null
+  membershipId: string
   staffProfileId?: string | null
   assignedById?: string | null
-  swappedFromUserId?: string | null
   departmentId?: string | null
   locationId?: string | null
   shiftType: $Enums.ShiftType
@@ -2173,8 +1708,7 @@ export type ShiftUncheckedCreateWithoutShiftTemplateInput = {
   isOpen?: boolean
   claimedAt?: Date | string | null
   shiftDate: Date | string
-  startTime: string
-  endTime: string
+  timezone?: string
   startsAt: Date | string
   endsAt: Date | string
   role?: string | null
@@ -2185,6 +1719,8 @@ export type ShiftUncheckedCreateWithoutShiftTemplateInput = {
   deletedAt?: Date | string | null
   attendances?: Prisma.ShiftAttendanceUncheckedCreateNestedManyWithoutShiftInput
   eodReports?: Prisma.ShiftEodReportUncheckedCreateNestedManyWithoutShiftInput
+  incidents?: Prisma.IncidentUncheckedCreateNestedManyWithoutShiftInput
+  swapRequests?: Prisma.ShiftSwapRequestUncheckedCreateNestedManyWithoutShiftInput
 }
 
 export type ShiftCreateOrConnectWithoutShiftTemplateInput = {
@@ -2213,7 +1749,7 @@ export type ShiftUpdateManyWithWhereWithoutShiftTemplateInput = {
   data: Prisma.XOR<Prisma.ShiftUpdateManyMutationInput, Prisma.ShiftUncheckedUpdateManyWithoutShiftTemplateInput>
 }
 
-export type ShiftCreateWithoutAttendancesInput = {
+export type ShiftCreateWithoutSwapRequestsInput = {
   id?: string
   shiftType: $Enums.ShiftType
   status?: $Enums.ShiftStatus
@@ -2221,8 +1757,7 @@ export type ShiftCreateWithoutAttendancesInput = {
   isOpen?: boolean
   claimedAt?: Date | string | null
   shiftDate: Date | string
-  startTime: string
-  endTime: string
+  timezone?: string
   startsAt: Date | string
   endsAt: Date | string
   role?: string | null
@@ -2232,30 +1767,26 @@ export type ShiftCreateWithoutAttendancesInput = {
   updatedAt?: Date | string
   deletedAt?: Date | string | null
   tenant: Prisma.TenantCreateNestedOneWithoutShiftsInput
-  tenantCalendar: Prisma.CalendarCreateNestedOneWithoutTenantShiftsInput
-  staffCalendar: Prisma.CalendarCreateNestedOneWithoutStaffShiftsInput
   shiftTemplate?: Prisma.ShiftTemplateCreateNestedOneWithoutShiftsInput
   user: Prisma.UserCreateNestedOneWithoutAssignedShiftsInput
-  membership?: Prisma.MembershipCreateNestedOneWithoutShiftsInput
+  membership: Prisma.MembershipCreateNestedOneWithoutShiftsInput
   staffProfile?: Prisma.StaffProfileCreateNestedOneWithoutShiftsInput
   assignedBy?: Prisma.UserCreateNestedOneWithoutAssignedShiftsCreatedInput
-  swappedFrom?: Prisma.UserCreateNestedOneWithoutSwappedFromShiftsInput
   department?: Prisma.DepartmentCreateNestedOneWithoutShiftsInput
   location?: Prisma.LocationCreateNestedOneWithoutShiftsInput
+  attendances?: Prisma.ShiftAttendanceCreateNestedManyWithoutShiftInput
   eodReports?: Prisma.ShiftEodReportCreateNestedManyWithoutShiftInput
+  incidents?: Prisma.IncidentCreateNestedManyWithoutShiftInput
 }
 
-export type ShiftUncheckedCreateWithoutAttendancesInput = {
+export type ShiftUncheckedCreateWithoutSwapRequestsInput = {
   id?: string
   tenantId: string
-  tenantCalendarId: string
-  staffCalendarId: string
   shiftTemplateId?: string | null
   userId: string
-  membershipId?: string | null
+  membershipId: string
   staffProfileId?: string | null
   assignedById?: string | null
-  swappedFromUserId?: string | null
   departmentId?: string | null
   locationId?: string | null
   shiftType: $Enums.ShiftType
@@ -2264,8 +1795,143 @@ export type ShiftUncheckedCreateWithoutAttendancesInput = {
   isOpen?: boolean
   claimedAt?: Date | string | null
   shiftDate: Date | string
-  startTime: string
-  endTime: string
+  timezone?: string
+  startsAt: Date | string
+  endsAt: Date | string
+  role?: string | null
+  wardOrLocation?: string | null
+  notes?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  deletedAt?: Date | string | null
+  attendances?: Prisma.ShiftAttendanceUncheckedCreateNestedManyWithoutShiftInput
+  eodReports?: Prisma.ShiftEodReportUncheckedCreateNestedManyWithoutShiftInput
+  incidents?: Prisma.IncidentUncheckedCreateNestedManyWithoutShiftInput
+}
+
+export type ShiftCreateOrConnectWithoutSwapRequestsInput = {
+  where: Prisma.ShiftWhereUniqueInput
+  create: Prisma.XOR<Prisma.ShiftCreateWithoutSwapRequestsInput, Prisma.ShiftUncheckedCreateWithoutSwapRequestsInput>
+}
+
+export type ShiftUpsertWithoutSwapRequestsInput = {
+  update: Prisma.XOR<Prisma.ShiftUpdateWithoutSwapRequestsInput, Prisma.ShiftUncheckedUpdateWithoutSwapRequestsInput>
+  create: Prisma.XOR<Prisma.ShiftCreateWithoutSwapRequestsInput, Prisma.ShiftUncheckedCreateWithoutSwapRequestsInput>
+  where?: Prisma.ShiftWhereInput
+}
+
+export type ShiftUpdateToOneWithWhereWithoutSwapRequestsInput = {
+  where?: Prisma.ShiftWhereInput
+  data: Prisma.XOR<Prisma.ShiftUpdateWithoutSwapRequestsInput, Prisma.ShiftUncheckedUpdateWithoutSwapRequestsInput>
+}
+
+export type ShiftUpdateWithoutSwapRequestsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  shiftType?: Prisma.EnumShiftTypeFieldUpdateOperationsInput | $Enums.ShiftType
+  status?: Prisma.EnumShiftStatusFieldUpdateOperationsInput | $Enums.ShiftStatus
+  isExtraShift?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isOpen?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  claimedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  shiftDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  timezone?: Prisma.StringFieldUpdateOperationsInput | string
+  startsAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  endsAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  role?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  wardOrLocation?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  tenant?: Prisma.TenantUpdateOneRequiredWithoutShiftsNestedInput
+  shiftTemplate?: Prisma.ShiftTemplateUpdateOneWithoutShiftsNestedInput
+  user?: Prisma.UserUpdateOneRequiredWithoutAssignedShiftsNestedInput
+  membership?: Prisma.MembershipUpdateOneRequiredWithoutShiftsNestedInput
+  staffProfile?: Prisma.StaffProfileUpdateOneWithoutShiftsNestedInput
+  assignedBy?: Prisma.UserUpdateOneWithoutAssignedShiftsCreatedNestedInput
+  department?: Prisma.DepartmentUpdateOneWithoutShiftsNestedInput
+  location?: Prisma.LocationUpdateOneWithoutShiftsNestedInput
+  attendances?: Prisma.ShiftAttendanceUpdateManyWithoutShiftNestedInput
+  eodReports?: Prisma.ShiftEodReportUpdateManyWithoutShiftNestedInput
+  incidents?: Prisma.IncidentUpdateManyWithoutShiftNestedInput
+}
+
+export type ShiftUncheckedUpdateWithoutSwapRequestsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  tenantId?: Prisma.StringFieldUpdateOperationsInput | string
+  shiftTemplateId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  userId?: Prisma.StringFieldUpdateOperationsInput | string
+  membershipId?: Prisma.StringFieldUpdateOperationsInput | string
+  staffProfileId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  assignedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  departmentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  locationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  shiftType?: Prisma.EnumShiftTypeFieldUpdateOperationsInput | $Enums.ShiftType
+  status?: Prisma.EnumShiftStatusFieldUpdateOperationsInput | $Enums.ShiftStatus
+  isExtraShift?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isOpen?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  claimedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  shiftDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  timezone?: Prisma.StringFieldUpdateOperationsInput | string
+  startsAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  endsAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  role?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  wardOrLocation?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  attendances?: Prisma.ShiftAttendanceUncheckedUpdateManyWithoutShiftNestedInput
+  eodReports?: Prisma.ShiftEodReportUncheckedUpdateManyWithoutShiftNestedInput
+  incidents?: Prisma.IncidentUncheckedUpdateManyWithoutShiftNestedInput
+}
+
+export type ShiftCreateWithoutAttendancesInput = {
+  id?: string
+  shiftType: $Enums.ShiftType
+  status?: $Enums.ShiftStatus
+  isExtraShift?: boolean
+  isOpen?: boolean
+  claimedAt?: Date | string | null
+  shiftDate: Date | string
+  timezone?: string
+  startsAt: Date | string
+  endsAt: Date | string
+  role?: string | null
+  wardOrLocation?: string | null
+  notes?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  deletedAt?: Date | string | null
+  tenant: Prisma.TenantCreateNestedOneWithoutShiftsInput
+  shiftTemplate?: Prisma.ShiftTemplateCreateNestedOneWithoutShiftsInput
+  user: Prisma.UserCreateNestedOneWithoutAssignedShiftsInput
+  membership: Prisma.MembershipCreateNestedOneWithoutShiftsInput
+  staffProfile?: Prisma.StaffProfileCreateNestedOneWithoutShiftsInput
+  assignedBy?: Prisma.UserCreateNestedOneWithoutAssignedShiftsCreatedInput
+  department?: Prisma.DepartmentCreateNestedOneWithoutShiftsInput
+  location?: Prisma.LocationCreateNestedOneWithoutShiftsInput
+  eodReports?: Prisma.ShiftEodReportCreateNestedManyWithoutShiftInput
+  incidents?: Prisma.IncidentCreateNestedManyWithoutShiftInput
+  swapRequests?: Prisma.ShiftSwapRequestCreateNestedManyWithoutShiftInput
+}
+
+export type ShiftUncheckedCreateWithoutAttendancesInput = {
+  id?: string
+  tenantId: string
+  shiftTemplateId?: string | null
+  userId: string
+  membershipId: string
+  staffProfileId?: string | null
+  assignedById?: string | null
+  departmentId?: string | null
+  locationId?: string | null
+  shiftType: $Enums.ShiftType
+  status?: $Enums.ShiftStatus
+  isExtraShift?: boolean
+  isOpen?: boolean
+  claimedAt?: Date | string | null
+  shiftDate: Date | string
+  timezone?: string
   startsAt: Date | string
   endsAt: Date | string
   role?: string | null
@@ -2275,6 +1941,8 @@ export type ShiftUncheckedCreateWithoutAttendancesInput = {
   updatedAt?: Date | string
   deletedAt?: Date | string | null
   eodReports?: Prisma.ShiftEodReportUncheckedCreateNestedManyWithoutShiftInput
+  incidents?: Prisma.IncidentUncheckedCreateNestedManyWithoutShiftInput
+  swapRequests?: Prisma.ShiftSwapRequestUncheckedCreateNestedManyWithoutShiftInput
 }
 
 export type ShiftCreateOrConnectWithoutAttendancesInput = {
@@ -2301,8 +1969,7 @@ export type ShiftUpdateWithoutAttendancesInput = {
   isOpen?: Prisma.BoolFieldUpdateOperationsInput | boolean
   claimedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   shiftDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  startTime?: Prisma.StringFieldUpdateOperationsInput | string
-  endTime?: Prisma.StringFieldUpdateOperationsInput | string
+  timezone?: Prisma.StringFieldUpdateOperationsInput | string
   startsAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   endsAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   role?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -2312,30 +1979,26 @@ export type ShiftUpdateWithoutAttendancesInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   tenant?: Prisma.TenantUpdateOneRequiredWithoutShiftsNestedInput
-  tenantCalendar?: Prisma.CalendarUpdateOneRequiredWithoutTenantShiftsNestedInput
-  staffCalendar?: Prisma.CalendarUpdateOneRequiredWithoutStaffShiftsNestedInput
   shiftTemplate?: Prisma.ShiftTemplateUpdateOneWithoutShiftsNestedInput
   user?: Prisma.UserUpdateOneRequiredWithoutAssignedShiftsNestedInput
-  membership?: Prisma.MembershipUpdateOneWithoutShiftsNestedInput
+  membership?: Prisma.MembershipUpdateOneRequiredWithoutShiftsNestedInput
   staffProfile?: Prisma.StaffProfileUpdateOneWithoutShiftsNestedInput
   assignedBy?: Prisma.UserUpdateOneWithoutAssignedShiftsCreatedNestedInput
-  swappedFrom?: Prisma.UserUpdateOneWithoutSwappedFromShiftsNestedInput
   department?: Prisma.DepartmentUpdateOneWithoutShiftsNestedInput
   location?: Prisma.LocationUpdateOneWithoutShiftsNestedInput
   eodReports?: Prisma.ShiftEodReportUpdateManyWithoutShiftNestedInput
+  incidents?: Prisma.IncidentUpdateManyWithoutShiftNestedInput
+  swapRequests?: Prisma.ShiftSwapRequestUpdateManyWithoutShiftNestedInput
 }
 
 export type ShiftUncheckedUpdateWithoutAttendancesInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   tenantId?: Prisma.StringFieldUpdateOperationsInput | string
-  tenantCalendarId?: Prisma.StringFieldUpdateOperationsInput | string
-  staffCalendarId?: Prisma.StringFieldUpdateOperationsInput | string
   shiftTemplateId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   userId?: Prisma.StringFieldUpdateOperationsInput | string
-  membershipId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  membershipId?: Prisma.StringFieldUpdateOperationsInput | string
   staffProfileId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   assignedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  swappedFromUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   departmentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   locationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   shiftType?: Prisma.EnumShiftTypeFieldUpdateOperationsInput | $Enums.ShiftType
@@ -2344,8 +2007,7 @@ export type ShiftUncheckedUpdateWithoutAttendancesInput = {
   isOpen?: Prisma.BoolFieldUpdateOperationsInput | boolean
   claimedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   shiftDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  startTime?: Prisma.StringFieldUpdateOperationsInput | string
-  endTime?: Prisma.StringFieldUpdateOperationsInput | string
+  timezone?: Prisma.StringFieldUpdateOperationsInput | string
   startsAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   endsAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   role?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -2355,6 +2017,8 @@ export type ShiftUncheckedUpdateWithoutAttendancesInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   eodReports?: Prisma.ShiftEodReportUncheckedUpdateManyWithoutShiftNestedInput
+  incidents?: Prisma.IncidentUncheckedUpdateManyWithoutShiftNestedInput
+  swapRequests?: Prisma.ShiftSwapRequestUncheckedUpdateManyWithoutShiftNestedInput
 }
 
 export type ShiftCreateWithoutEodReportsInput = {
@@ -2365,8 +2029,7 @@ export type ShiftCreateWithoutEodReportsInput = {
   isOpen?: boolean
   claimedAt?: Date | string | null
   shiftDate: Date | string
-  startTime: string
-  endTime: string
+  timezone?: string
   startsAt: Date | string
   endsAt: Date | string
   role?: string | null
@@ -2376,30 +2039,26 @@ export type ShiftCreateWithoutEodReportsInput = {
   updatedAt?: Date | string
   deletedAt?: Date | string | null
   tenant: Prisma.TenantCreateNestedOneWithoutShiftsInput
-  tenantCalendar: Prisma.CalendarCreateNestedOneWithoutTenantShiftsInput
-  staffCalendar: Prisma.CalendarCreateNestedOneWithoutStaffShiftsInput
   shiftTemplate?: Prisma.ShiftTemplateCreateNestedOneWithoutShiftsInput
   user: Prisma.UserCreateNestedOneWithoutAssignedShiftsInput
-  membership?: Prisma.MembershipCreateNestedOneWithoutShiftsInput
+  membership: Prisma.MembershipCreateNestedOneWithoutShiftsInput
   staffProfile?: Prisma.StaffProfileCreateNestedOneWithoutShiftsInput
   assignedBy?: Prisma.UserCreateNestedOneWithoutAssignedShiftsCreatedInput
-  swappedFrom?: Prisma.UserCreateNestedOneWithoutSwappedFromShiftsInput
   department?: Prisma.DepartmentCreateNestedOneWithoutShiftsInput
   location?: Prisma.LocationCreateNestedOneWithoutShiftsInput
   attendances?: Prisma.ShiftAttendanceCreateNestedManyWithoutShiftInput
+  incidents?: Prisma.IncidentCreateNestedManyWithoutShiftInput
+  swapRequests?: Prisma.ShiftSwapRequestCreateNestedManyWithoutShiftInput
 }
 
 export type ShiftUncheckedCreateWithoutEodReportsInput = {
   id?: string
   tenantId: string
-  tenantCalendarId: string
-  staffCalendarId: string
   shiftTemplateId?: string | null
   userId: string
-  membershipId?: string | null
+  membershipId: string
   staffProfileId?: string | null
   assignedById?: string | null
-  swappedFromUserId?: string | null
   departmentId?: string | null
   locationId?: string | null
   shiftType: $Enums.ShiftType
@@ -2408,8 +2067,7 @@ export type ShiftUncheckedCreateWithoutEodReportsInput = {
   isOpen?: boolean
   claimedAt?: Date | string | null
   shiftDate: Date | string
-  startTime: string
-  endTime: string
+  timezone?: string
   startsAt: Date | string
   endsAt: Date | string
   role?: string | null
@@ -2419,6 +2077,8 @@ export type ShiftUncheckedCreateWithoutEodReportsInput = {
   updatedAt?: Date | string
   deletedAt?: Date | string | null
   attendances?: Prisma.ShiftAttendanceUncheckedCreateNestedManyWithoutShiftInput
+  incidents?: Prisma.IncidentUncheckedCreateNestedManyWithoutShiftInput
+  swapRequests?: Prisma.ShiftSwapRequestUncheckedCreateNestedManyWithoutShiftInput
 }
 
 export type ShiftCreateOrConnectWithoutEodReportsInput = {
@@ -2445,8 +2105,7 @@ export type ShiftUpdateWithoutEodReportsInput = {
   isOpen?: Prisma.BoolFieldUpdateOperationsInput | boolean
   claimedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   shiftDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  startTime?: Prisma.StringFieldUpdateOperationsInput | string
-  endTime?: Prisma.StringFieldUpdateOperationsInput | string
+  timezone?: Prisma.StringFieldUpdateOperationsInput | string
   startsAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   endsAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   role?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -2456,30 +2115,26 @@ export type ShiftUpdateWithoutEodReportsInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   tenant?: Prisma.TenantUpdateOneRequiredWithoutShiftsNestedInput
-  tenantCalendar?: Prisma.CalendarUpdateOneRequiredWithoutTenantShiftsNestedInput
-  staffCalendar?: Prisma.CalendarUpdateOneRequiredWithoutStaffShiftsNestedInput
   shiftTemplate?: Prisma.ShiftTemplateUpdateOneWithoutShiftsNestedInput
   user?: Prisma.UserUpdateOneRequiredWithoutAssignedShiftsNestedInput
-  membership?: Prisma.MembershipUpdateOneWithoutShiftsNestedInput
+  membership?: Prisma.MembershipUpdateOneRequiredWithoutShiftsNestedInput
   staffProfile?: Prisma.StaffProfileUpdateOneWithoutShiftsNestedInput
   assignedBy?: Prisma.UserUpdateOneWithoutAssignedShiftsCreatedNestedInput
-  swappedFrom?: Prisma.UserUpdateOneWithoutSwappedFromShiftsNestedInput
   department?: Prisma.DepartmentUpdateOneWithoutShiftsNestedInput
   location?: Prisma.LocationUpdateOneWithoutShiftsNestedInput
   attendances?: Prisma.ShiftAttendanceUpdateManyWithoutShiftNestedInput
+  incidents?: Prisma.IncidentUpdateManyWithoutShiftNestedInput
+  swapRequests?: Prisma.ShiftSwapRequestUpdateManyWithoutShiftNestedInput
 }
 
 export type ShiftUncheckedUpdateWithoutEodReportsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   tenantId?: Prisma.StringFieldUpdateOperationsInput | string
-  tenantCalendarId?: Prisma.StringFieldUpdateOperationsInput | string
-  staffCalendarId?: Prisma.StringFieldUpdateOperationsInput | string
   shiftTemplateId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   userId?: Prisma.StringFieldUpdateOperationsInput | string
-  membershipId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  membershipId?: Prisma.StringFieldUpdateOperationsInput | string
   staffProfileId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   assignedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  swappedFromUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   departmentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   locationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   shiftType?: Prisma.EnumShiftTypeFieldUpdateOperationsInput | $Enums.ShiftType
@@ -2488,8 +2143,7 @@ export type ShiftUncheckedUpdateWithoutEodReportsInput = {
   isOpen?: Prisma.BoolFieldUpdateOperationsInput | boolean
   claimedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   shiftDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  startTime?: Prisma.StringFieldUpdateOperationsInput | string
-  endTime?: Prisma.StringFieldUpdateOperationsInput | string
+  timezone?: Prisma.StringFieldUpdateOperationsInput | string
   startsAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   endsAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   role?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -2499,9 +2153,11 @@ export type ShiftUncheckedUpdateWithoutEodReportsInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   attendances?: Prisma.ShiftAttendanceUncheckedUpdateManyWithoutShiftNestedInput
+  incidents?: Prisma.IncidentUncheckedUpdateManyWithoutShiftNestedInput
+  swapRequests?: Prisma.ShiftSwapRequestUncheckedUpdateManyWithoutShiftNestedInput
 }
 
-export type ShiftCreateWithoutStaffProfileInput = {
+export type ShiftCreateWithoutIncidentsInput = {
   id?: string
   shiftType: $Enums.ShiftType
   status?: $Enums.ShiftStatus
@@ -2509,8 +2165,7 @@ export type ShiftCreateWithoutStaffProfileInput = {
   isOpen?: boolean
   claimedAt?: Date | string | null
   shiftDate: Date | string
-  startTime: string
-  endTime: string
+  timezone?: string
   startsAt: Date | string
   endsAt: Date | string
   role?: string | null
@@ -2520,29 +2175,26 @@ export type ShiftCreateWithoutStaffProfileInput = {
   updatedAt?: Date | string
   deletedAt?: Date | string | null
   tenant: Prisma.TenantCreateNestedOneWithoutShiftsInput
-  tenantCalendar: Prisma.CalendarCreateNestedOneWithoutTenantShiftsInput
-  staffCalendar: Prisma.CalendarCreateNestedOneWithoutStaffShiftsInput
   shiftTemplate?: Prisma.ShiftTemplateCreateNestedOneWithoutShiftsInput
   user: Prisma.UserCreateNestedOneWithoutAssignedShiftsInput
-  membership?: Prisma.MembershipCreateNestedOneWithoutShiftsInput
+  membership: Prisma.MembershipCreateNestedOneWithoutShiftsInput
+  staffProfile?: Prisma.StaffProfileCreateNestedOneWithoutShiftsInput
   assignedBy?: Prisma.UserCreateNestedOneWithoutAssignedShiftsCreatedInput
-  swappedFrom?: Prisma.UserCreateNestedOneWithoutSwappedFromShiftsInput
   department?: Prisma.DepartmentCreateNestedOneWithoutShiftsInput
   location?: Prisma.LocationCreateNestedOneWithoutShiftsInput
   attendances?: Prisma.ShiftAttendanceCreateNestedManyWithoutShiftInput
   eodReports?: Prisma.ShiftEodReportCreateNestedManyWithoutShiftInput
+  swapRequests?: Prisma.ShiftSwapRequestCreateNestedManyWithoutShiftInput
 }
 
-export type ShiftUncheckedCreateWithoutStaffProfileInput = {
+export type ShiftUncheckedCreateWithoutIncidentsInput = {
   id?: string
   tenantId: string
-  tenantCalendarId: string
-  staffCalendarId: string
   shiftTemplateId?: string | null
   userId: string
-  membershipId?: string | null
+  membershipId: string
+  staffProfileId?: string | null
   assignedById?: string | null
-  swappedFromUserId?: string | null
   departmentId?: string | null
   locationId?: string | null
   shiftType: $Enums.ShiftType
@@ -2551,8 +2203,7 @@ export type ShiftUncheckedCreateWithoutStaffProfileInput = {
   isOpen?: boolean
   claimedAt?: Date | string | null
   shiftDate: Date | string
-  startTime: string
-  endTime: string
+  timezone?: string
   startsAt: Date | string
   endsAt: Date | string
   role?: string | null
@@ -2563,6 +2214,143 @@ export type ShiftUncheckedCreateWithoutStaffProfileInput = {
   deletedAt?: Date | string | null
   attendances?: Prisma.ShiftAttendanceUncheckedCreateNestedManyWithoutShiftInput
   eodReports?: Prisma.ShiftEodReportUncheckedCreateNestedManyWithoutShiftInput
+  swapRequests?: Prisma.ShiftSwapRequestUncheckedCreateNestedManyWithoutShiftInput
+}
+
+export type ShiftCreateOrConnectWithoutIncidentsInput = {
+  where: Prisma.ShiftWhereUniqueInput
+  create: Prisma.XOR<Prisma.ShiftCreateWithoutIncidentsInput, Prisma.ShiftUncheckedCreateWithoutIncidentsInput>
+}
+
+export type ShiftUpsertWithoutIncidentsInput = {
+  update: Prisma.XOR<Prisma.ShiftUpdateWithoutIncidentsInput, Prisma.ShiftUncheckedUpdateWithoutIncidentsInput>
+  create: Prisma.XOR<Prisma.ShiftCreateWithoutIncidentsInput, Prisma.ShiftUncheckedCreateWithoutIncidentsInput>
+  where?: Prisma.ShiftWhereInput
+}
+
+export type ShiftUpdateToOneWithWhereWithoutIncidentsInput = {
+  where?: Prisma.ShiftWhereInput
+  data: Prisma.XOR<Prisma.ShiftUpdateWithoutIncidentsInput, Prisma.ShiftUncheckedUpdateWithoutIncidentsInput>
+}
+
+export type ShiftUpdateWithoutIncidentsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  shiftType?: Prisma.EnumShiftTypeFieldUpdateOperationsInput | $Enums.ShiftType
+  status?: Prisma.EnumShiftStatusFieldUpdateOperationsInput | $Enums.ShiftStatus
+  isExtraShift?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isOpen?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  claimedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  shiftDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  timezone?: Prisma.StringFieldUpdateOperationsInput | string
+  startsAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  endsAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  role?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  wardOrLocation?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  tenant?: Prisma.TenantUpdateOneRequiredWithoutShiftsNestedInput
+  shiftTemplate?: Prisma.ShiftTemplateUpdateOneWithoutShiftsNestedInput
+  user?: Prisma.UserUpdateOneRequiredWithoutAssignedShiftsNestedInput
+  membership?: Prisma.MembershipUpdateOneRequiredWithoutShiftsNestedInput
+  staffProfile?: Prisma.StaffProfileUpdateOneWithoutShiftsNestedInput
+  assignedBy?: Prisma.UserUpdateOneWithoutAssignedShiftsCreatedNestedInput
+  department?: Prisma.DepartmentUpdateOneWithoutShiftsNestedInput
+  location?: Prisma.LocationUpdateOneWithoutShiftsNestedInput
+  attendances?: Prisma.ShiftAttendanceUpdateManyWithoutShiftNestedInput
+  eodReports?: Prisma.ShiftEodReportUpdateManyWithoutShiftNestedInput
+  swapRequests?: Prisma.ShiftSwapRequestUpdateManyWithoutShiftNestedInput
+}
+
+export type ShiftUncheckedUpdateWithoutIncidentsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  tenantId?: Prisma.StringFieldUpdateOperationsInput | string
+  shiftTemplateId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  userId?: Prisma.StringFieldUpdateOperationsInput | string
+  membershipId?: Prisma.StringFieldUpdateOperationsInput | string
+  staffProfileId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  assignedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  departmentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  locationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  shiftType?: Prisma.EnumShiftTypeFieldUpdateOperationsInput | $Enums.ShiftType
+  status?: Prisma.EnumShiftStatusFieldUpdateOperationsInput | $Enums.ShiftStatus
+  isExtraShift?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isOpen?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  claimedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  shiftDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  timezone?: Prisma.StringFieldUpdateOperationsInput | string
+  startsAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  endsAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  role?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  wardOrLocation?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  attendances?: Prisma.ShiftAttendanceUncheckedUpdateManyWithoutShiftNestedInput
+  eodReports?: Prisma.ShiftEodReportUncheckedUpdateManyWithoutShiftNestedInput
+  swapRequests?: Prisma.ShiftSwapRequestUncheckedUpdateManyWithoutShiftNestedInput
+}
+
+export type ShiftCreateWithoutStaffProfileInput = {
+  id?: string
+  shiftType: $Enums.ShiftType
+  status?: $Enums.ShiftStatus
+  isExtraShift?: boolean
+  isOpen?: boolean
+  claimedAt?: Date | string | null
+  shiftDate: Date | string
+  timezone?: string
+  startsAt: Date | string
+  endsAt: Date | string
+  role?: string | null
+  wardOrLocation?: string | null
+  notes?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  deletedAt?: Date | string | null
+  tenant: Prisma.TenantCreateNestedOneWithoutShiftsInput
+  shiftTemplate?: Prisma.ShiftTemplateCreateNestedOneWithoutShiftsInput
+  user: Prisma.UserCreateNestedOneWithoutAssignedShiftsInput
+  membership: Prisma.MembershipCreateNestedOneWithoutShiftsInput
+  assignedBy?: Prisma.UserCreateNestedOneWithoutAssignedShiftsCreatedInput
+  department?: Prisma.DepartmentCreateNestedOneWithoutShiftsInput
+  location?: Prisma.LocationCreateNestedOneWithoutShiftsInput
+  attendances?: Prisma.ShiftAttendanceCreateNestedManyWithoutShiftInput
+  eodReports?: Prisma.ShiftEodReportCreateNestedManyWithoutShiftInput
+  incidents?: Prisma.IncidentCreateNestedManyWithoutShiftInput
+  swapRequests?: Prisma.ShiftSwapRequestCreateNestedManyWithoutShiftInput
+}
+
+export type ShiftUncheckedCreateWithoutStaffProfileInput = {
+  id?: string
+  tenantId: string
+  shiftTemplateId?: string | null
+  userId: string
+  membershipId: string
+  assignedById?: string | null
+  departmentId?: string | null
+  locationId?: string | null
+  shiftType: $Enums.ShiftType
+  status?: $Enums.ShiftStatus
+  isExtraShift?: boolean
+  isOpen?: boolean
+  claimedAt?: Date | string | null
+  shiftDate: Date | string
+  timezone?: string
+  startsAt: Date | string
+  endsAt: Date | string
+  role?: string | null
+  wardOrLocation?: string | null
+  notes?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  deletedAt?: Date | string | null
+  attendances?: Prisma.ShiftAttendanceUncheckedCreateNestedManyWithoutShiftInput
+  eodReports?: Prisma.ShiftEodReportUncheckedCreateNestedManyWithoutShiftInput
+  incidents?: Prisma.IncidentUncheckedCreateNestedManyWithoutShiftInput
+  swapRequests?: Prisma.ShiftSwapRequestUncheckedCreateNestedManyWithoutShiftInput
 }
 
 export type ShiftCreateOrConnectWithoutStaffProfileInput = {
@@ -2599,8 +2387,7 @@ export type ShiftCreateWithoutTenantInput = {
   isOpen?: boolean
   claimedAt?: Date | string | null
   shiftDate: Date | string
-  startTime: string
-  endTime: string
+  timezone?: string
   startsAt: Date | string
   endsAt: Date | string
   role?: string | null
@@ -2609,30 +2396,26 @@ export type ShiftCreateWithoutTenantInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
-  tenantCalendar: Prisma.CalendarCreateNestedOneWithoutTenantShiftsInput
-  staffCalendar: Prisma.CalendarCreateNestedOneWithoutStaffShiftsInput
   shiftTemplate?: Prisma.ShiftTemplateCreateNestedOneWithoutShiftsInput
   user: Prisma.UserCreateNestedOneWithoutAssignedShiftsInput
-  membership?: Prisma.MembershipCreateNestedOneWithoutShiftsInput
+  membership: Prisma.MembershipCreateNestedOneWithoutShiftsInput
   staffProfile?: Prisma.StaffProfileCreateNestedOneWithoutShiftsInput
   assignedBy?: Prisma.UserCreateNestedOneWithoutAssignedShiftsCreatedInput
-  swappedFrom?: Prisma.UserCreateNestedOneWithoutSwappedFromShiftsInput
   department?: Prisma.DepartmentCreateNestedOneWithoutShiftsInput
   location?: Prisma.LocationCreateNestedOneWithoutShiftsInput
   attendances?: Prisma.ShiftAttendanceCreateNestedManyWithoutShiftInput
   eodReports?: Prisma.ShiftEodReportCreateNestedManyWithoutShiftInput
+  incidents?: Prisma.IncidentCreateNestedManyWithoutShiftInput
+  swapRequests?: Prisma.ShiftSwapRequestCreateNestedManyWithoutShiftInput
 }
 
 export type ShiftUncheckedCreateWithoutTenantInput = {
   id?: string
-  tenantCalendarId: string
-  staffCalendarId: string
   shiftTemplateId?: string | null
   userId: string
-  membershipId?: string | null
+  membershipId: string
   staffProfileId?: string | null
   assignedById?: string | null
-  swappedFromUserId?: string | null
   departmentId?: string | null
   locationId?: string | null
   shiftType: $Enums.ShiftType
@@ -2641,8 +2424,7 @@ export type ShiftUncheckedCreateWithoutTenantInput = {
   isOpen?: boolean
   claimedAt?: Date | string | null
   shiftDate: Date | string
-  startTime: string
-  endTime: string
+  timezone?: string
   startsAt: Date | string
   endsAt: Date | string
   role?: string | null
@@ -2653,6 +2435,8 @@ export type ShiftUncheckedCreateWithoutTenantInput = {
   deletedAt?: Date | string | null
   attendances?: Prisma.ShiftAttendanceUncheckedCreateNestedManyWithoutShiftInput
   eodReports?: Prisma.ShiftEodReportUncheckedCreateNestedManyWithoutShiftInput
+  incidents?: Prisma.IncidentUncheckedCreateNestedManyWithoutShiftInput
+  swapRequests?: Prisma.ShiftSwapRequestUncheckedCreateNestedManyWithoutShiftInput
 }
 
 export type ShiftCreateOrConnectWithoutTenantInput = {
@@ -2684,13 +2468,10 @@ export type ShiftUpdateManyWithWhereWithoutTenantInput = {
 export type ShiftCreateManyMembershipInput = {
   id?: string
   tenantId: string
-  tenantCalendarId: string
-  staffCalendarId: string
   shiftTemplateId?: string | null
   userId: string
   staffProfileId?: string | null
   assignedById?: string | null
-  swappedFromUserId?: string | null
   departmentId?: string | null
   locationId?: string | null
   shiftType: $Enums.ShiftType
@@ -2699,8 +2480,7 @@ export type ShiftCreateManyMembershipInput = {
   isOpen?: boolean
   claimedAt?: Date | string | null
   shiftDate: Date | string
-  startTime: string
-  endTime: string
+  timezone?: string
   startsAt: Date | string
   endsAt: Date | string
   role?: string | null
@@ -2719,8 +2499,7 @@ export type ShiftUpdateWithoutMembershipInput = {
   isOpen?: Prisma.BoolFieldUpdateOperationsInput | boolean
   claimedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   shiftDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  startTime?: Prisma.StringFieldUpdateOperationsInput | string
-  endTime?: Prisma.StringFieldUpdateOperationsInput | string
+  timezone?: Prisma.StringFieldUpdateOperationsInput | string
   startsAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   endsAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   role?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -2730,29 +2509,25 @@ export type ShiftUpdateWithoutMembershipInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   tenant?: Prisma.TenantUpdateOneRequiredWithoutShiftsNestedInput
-  tenantCalendar?: Prisma.CalendarUpdateOneRequiredWithoutTenantShiftsNestedInput
-  staffCalendar?: Prisma.CalendarUpdateOneRequiredWithoutStaffShiftsNestedInput
   shiftTemplate?: Prisma.ShiftTemplateUpdateOneWithoutShiftsNestedInput
   user?: Prisma.UserUpdateOneRequiredWithoutAssignedShiftsNestedInput
   staffProfile?: Prisma.StaffProfileUpdateOneWithoutShiftsNestedInput
   assignedBy?: Prisma.UserUpdateOneWithoutAssignedShiftsCreatedNestedInput
-  swappedFrom?: Prisma.UserUpdateOneWithoutSwappedFromShiftsNestedInput
   department?: Prisma.DepartmentUpdateOneWithoutShiftsNestedInput
   location?: Prisma.LocationUpdateOneWithoutShiftsNestedInput
   attendances?: Prisma.ShiftAttendanceUpdateManyWithoutShiftNestedInput
   eodReports?: Prisma.ShiftEodReportUpdateManyWithoutShiftNestedInput
+  incidents?: Prisma.IncidentUpdateManyWithoutShiftNestedInput
+  swapRequests?: Prisma.ShiftSwapRequestUpdateManyWithoutShiftNestedInput
 }
 
 export type ShiftUncheckedUpdateWithoutMembershipInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   tenantId?: Prisma.StringFieldUpdateOperationsInput | string
-  tenantCalendarId?: Prisma.StringFieldUpdateOperationsInput | string
-  staffCalendarId?: Prisma.StringFieldUpdateOperationsInput | string
   shiftTemplateId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   userId?: Prisma.StringFieldUpdateOperationsInput | string
   staffProfileId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   assignedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  swappedFromUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   departmentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   locationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   shiftType?: Prisma.EnumShiftTypeFieldUpdateOperationsInput | $Enums.ShiftType
@@ -2761,8 +2536,7 @@ export type ShiftUncheckedUpdateWithoutMembershipInput = {
   isOpen?: Prisma.BoolFieldUpdateOperationsInput | boolean
   claimedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   shiftDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  startTime?: Prisma.StringFieldUpdateOperationsInput | string
-  endTime?: Prisma.StringFieldUpdateOperationsInput | string
+  timezone?: Prisma.StringFieldUpdateOperationsInput | string
   startsAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   endsAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   role?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -2773,18 +2547,17 @@ export type ShiftUncheckedUpdateWithoutMembershipInput = {
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   attendances?: Prisma.ShiftAttendanceUncheckedUpdateManyWithoutShiftNestedInput
   eodReports?: Prisma.ShiftEodReportUncheckedUpdateManyWithoutShiftNestedInput
+  incidents?: Prisma.IncidentUncheckedUpdateManyWithoutShiftNestedInput
+  swapRequests?: Prisma.ShiftSwapRequestUncheckedUpdateManyWithoutShiftNestedInput
 }
 
 export type ShiftUncheckedUpdateManyWithoutMembershipInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   tenantId?: Prisma.StringFieldUpdateOperationsInput | string
-  tenantCalendarId?: Prisma.StringFieldUpdateOperationsInput | string
-  staffCalendarId?: Prisma.StringFieldUpdateOperationsInput | string
   shiftTemplateId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   userId?: Prisma.StringFieldUpdateOperationsInput | string
   staffProfileId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   assignedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  swappedFromUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   departmentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   locationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   shiftType?: Prisma.EnumShiftTypeFieldUpdateOperationsInput | $Enums.ShiftType
@@ -2793,8 +2566,7 @@ export type ShiftUncheckedUpdateManyWithoutMembershipInput = {
   isOpen?: Prisma.BoolFieldUpdateOperationsInput | boolean
   claimedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   shiftDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  startTime?: Prisma.StringFieldUpdateOperationsInput | string
-  endTime?: Prisma.StringFieldUpdateOperationsInput | string
+  timezone?: Prisma.StringFieldUpdateOperationsInput | string
   startsAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   endsAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   role?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -2808,13 +2580,10 @@ export type ShiftUncheckedUpdateManyWithoutMembershipInput = {
 export type ShiftCreateManyUserInput = {
   id?: string
   tenantId: string
-  tenantCalendarId: string
-  staffCalendarId: string
   shiftTemplateId?: string | null
-  membershipId?: string | null
+  membershipId: string
   staffProfileId?: string | null
   assignedById?: string | null
-  swappedFromUserId?: string | null
   departmentId?: string | null
   locationId?: string | null
   shiftType: $Enums.ShiftType
@@ -2823,8 +2592,7 @@ export type ShiftCreateManyUserInput = {
   isOpen?: boolean
   claimedAt?: Date | string | null
   shiftDate: Date | string
-  startTime: string
-  endTime: string
+  timezone?: string
   startsAt: Date | string
   endsAt: Date | string
   role?: string | null
@@ -2838,13 +2606,10 @@ export type ShiftCreateManyUserInput = {
 export type ShiftCreateManyAssignedByInput = {
   id?: string
   tenantId: string
-  tenantCalendarId: string
-  staffCalendarId: string
   shiftTemplateId?: string | null
   userId: string
-  membershipId?: string | null
+  membershipId: string
   staffProfileId?: string | null
-  swappedFromUserId?: string | null
   departmentId?: string | null
   locationId?: string | null
   shiftType: $Enums.ShiftType
@@ -2853,38 +2618,7 @@ export type ShiftCreateManyAssignedByInput = {
   isOpen?: boolean
   claimedAt?: Date | string | null
   shiftDate: Date | string
-  startTime: string
-  endTime: string
-  startsAt: Date | string
-  endsAt: Date | string
-  role?: string | null
-  wardOrLocation?: string | null
-  notes?: string | null
-  createdAt?: Date | string
-  updatedAt?: Date | string
-  deletedAt?: Date | string | null
-}
-
-export type ShiftCreateManySwappedFromInput = {
-  id?: string
-  tenantId: string
-  tenantCalendarId: string
-  staffCalendarId: string
-  shiftTemplateId?: string | null
-  userId: string
-  membershipId?: string | null
-  staffProfileId?: string | null
-  assignedById?: string | null
-  departmentId?: string | null
-  locationId?: string | null
-  shiftType: $Enums.ShiftType
-  status?: $Enums.ShiftStatus
-  isExtraShift?: boolean
-  isOpen?: boolean
-  claimedAt?: Date | string | null
-  shiftDate: Date | string
-  startTime: string
-  endTime: string
+  timezone?: string
   startsAt: Date | string
   endsAt: Date | string
   role?: string | null
@@ -2903,8 +2637,7 @@ export type ShiftUpdateWithoutUserInput = {
   isOpen?: Prisma.BoolFieldUpdateOperationsInput | boolean
   claimedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   shiftDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  startTime?: Prisma.StringFieldUpdateOperationsInput | string
-  endTime?: Prisma.StringFieldUpdateOperationsInput | string
+  timezone?: Prisma.StringFieldUpdateOperationsInput | string
   startsAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   endsAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   role?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -2914,29 +2647,25 @@ export type ShiftUpdateWithoutUserInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   tenant?: Prisma.TenantUpdateOneRequiredWithoutShiftsNestedInput
-  tenantCalendar?: Prisma.CalendarUpdateOneRequiredWithoutTenantShiftsNestedInput
-  staffCalendar?: Prisma.CalendarUpdateOneRequiredWithoutStaffShiftsNestedInput
   shiftTemplate?: Prisma.ShiftTemplateUpdateOneWithoutShiftsNestedInput
-  membership?: Prisma.MembershipUpdateOneWithoutShiftsNestedInput
+  membership?: Prisma.MembershipUpdateOneRequiredWithoutShiftsNestedInput
   staffProfile?: Prisma.StaffProfileUpdateOneWithoutShiftsNestedInput
   assignedBy?: Prisma.UserUpdateOneWithoutAssignedShiftsCreatedNestedInput
-  swappedFrom?: Prisma.UserUpdateOneWithoutSwappedFromShiftsNestedInput
   department?: Prisma.DepartmentUpdateOneWithoutShiftsNestedInput
   location?: Prisma.LocationUpdateOneWithoutShiftsNestedInput
   attendances?: Prisma.ShiftAttendanceUpdateManyWithoutShiftNestedInput
   eodReports?: Prisma.ShiftEodReportUpdateManyWithoutShiftNestedInput
+  incidents?: Prisma.IncidentUpdateManyWithoutShiftNestedInput
+  swapRequests?: Prisma.ShiftSwapRequestUpdateManyWithoutShiftNestedInput
 }
 
 export type ShiftUncheckedUpdateWithoutUserInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   tenantId?: Prisma.StringFieldUpdateOperationsInput | string
-  tenantCalendarId?: Prisma.StringFieldUpdateOperationsInput | string
-  staffCalendarId?: Prisma.StringFieldUpdateOperationsInput | string
   shiftTemplateId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  membershipId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  membershipId?: Prisma.StringFieldUpdateOperationsInput | string
   staffProfileId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   assignedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  swappedFromUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   departmentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   locationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   shiftType?: Prisma.EnumShiftTypeFieldUpdateOperationsInput | $Enums.ShiftType
@@ -2945,8 +2674,7 @@ export type ShiftUncheckedUpdateWithoutUserInput = {
   isOpen?: Prisma.BoolFieldUpdateOperationsInput | boolean
   claimedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   shiftDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  startTime?: Prisma.StringFieldUpdateOperationsInput | string
-  endTime?: Prisma.StringFieldUpdateOperationsInput | string
+  timezone?: Prisma.StringFieldUpdateOperationsInput | string
   startsAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   endsAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   role?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -2957,18 +2685,17 @@ export type ShiftUncheckedUpdateWithoutUserInput = {
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   attendances?: Prisma.ShiftAttendanceUncheckedUpdateManyWithoutShiftNestedInput
   eodReports?: Prisma.ShiftEodReportUncheckedUpdateManyWithoutShiftNestedInput
+  incidents?: Prisma.IncidentUncheckedUpdateManyWithoutShiftNestedInput
+  swapRequests?: Prisma.ShiftSwapRequestUncheckedUpdateManyWithoutShiftNestedInput
 }
 
 export type ShiftUncheckedUpdateManyWithoutUserInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   tenantId?: Prisma.StringFieldUpdateOperationsInput | string
-  tenantCalendarId?: Prisma.StringFieldUpdateOperationsInput | string
-  staffCalendarId?: Prisma.StringFieldUpdateOperationsInput | string
   shiftTemplateId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  membershipId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  membershipId?: Prisma.StringFieldUpdateOperationsInput | string
   staffProfileId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   assignedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  swappedFromUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   departmentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   locationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   shiftType?: Prisma.EnumShiftTypeFieldUpdateOperationsInput | $Enums.ShiftType
@@ -2977,8 +2704,7 @@ export type ShiftUncheckedUpdateManyWithoutUserInput = {
   isOpen?: Prisma.BoolFieldUpdateOperationsInput | boolean
   claimedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   shiftDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  startTime?: Prisma.StringFieldUpdateOperationsInput | string
-  endTime?: Prisma.StringFieldUpdateOperationsInput | string
+  timezone?: Prisma.StringFieldUpdateOperationsInput | string
   startsAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   endsAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   role?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -2997,8 +2723,7 @@ export type ShiftUpdateWithoutAssignedByInput = {
   isOpen?: Prisma.BoolFieldUpdateOperationsInput | boolean
   claimedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   shiftDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  startTime?: Prisma.StringFieldUpdateOperationsInput | string
-  endTime?: Prisma.StringFieldUpdateOperationsInput | string
+  timezone?: Prisma.StringFieldUpdateOperationsInput | string
   startsAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   endsAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   role?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -3008,29 +2733,25 @@ export type ShiftUpdateWithoutAssignedByInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   tenant?: Prisma.TenantUpdateOneRequiredWithoutShiftsNestedInput
-  tenantCalendar?: Prisma.CalendarUpdateOneRequiredWithoutTenantShiftsNestedInput
-  staffCalendar?: Prisma.CalendarUpdateOneRequiredWithoutStaffShiftsNestedInput
   shiftTemplate?: Prisma.ShiftTemplateUpdateOneWithoutShiftsNestedInput
   user?: Prisma.UserUpdateOneRequiredWithoutAssignedShiftsNestedInput
-  membership?: Prisma.MembershipUpdateOneWithoutShiftsNestedInput
+  membership?: Prisma.MembershipUpdateOneRequiredWithoutShiftsNestedInput
   staffProfile?: Prisma.StaffProfileUpdateOneWithoutShiftsNestedInput
-  swappedFrom?: Prisma.UserUpdateOneWithoutSwappedFromShiftsNestedInput
   department?: Prisma.DepartmentUpdateOneWithoutShiftsNestedInput
   location?: Prisma.LocationUpdateOneWithoutShiftsNestedInput
   attendances?: Prisma.ShiftAttendanceUpdateManyWithoutShiftNestedInput
   eodReports?: Prisma.ShiftEodReportUpdateManyWithoutShiftNestedInput
+  incidents?: Prisma.IncidentUpdateManyWithoutShiftNestedInput
+  swapRequests?: Prisma.ShiftSwapRequestUpdateManyWithoutShiftNestedInput
 }
 
 export type ShiftUncheckedUpdateWithoutAssignedByInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   tenantId?: Prisma.StringFieldUpdateOperationsInput | string
-  tenantCalendarId?: Prisma.StringFieldUpdateOperationsInput | string
-  staffCalendarId?: Prisma.StringFieldUpdateOperationsInput | string
   shiftTemplateId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   userId?: Prisma.StringFieldUpdateOperationsInput | string
-  membershipId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  membershipId?: Prisma.StringFieldUpdateOperationsInput | string
   staffProfileId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  swappedFromUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   departmentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   locationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   shiftType?: Prisma.EnumShiftTypeFieldUpdateOperationsInput | $Enums.ShiftType
@@ -3039,8 +2760,7 @@ export type ShiftUncheckedUpdateWithoutAssignedByInput = {
   isOpen?: Prisma.BoolFieldUpdateOperationsInput | boolean
   claimedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   shiftDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  startTime?: Prisma.StringFieldUpdateOperationsInput | string
-  endTime?: Prisma.StringFieldUpdateOperationsInput | string
+  timezone?: Prisma.StringFieldUpdateOperationsInput | string
   startsAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   endsAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   role?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -3051,18 +2771,17 @@ export type ShiftUncheckedUpdateWithoutAssignedByInput = {
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   attendances?: Prisma.ShiftAttendanceUncheckedUpdateManyWithoutShiftNestedInput
   eodReports?: Prisma.ShiftEodReportUncheckedUpdateManyWithoutShiftNestedInput
+  incidents?: Prisma.IncidentUncheckedUpdateManyWithoutShiftNestedInput
+  swapRequests?: Prisma.ShiftSwapRequestUncheckedUpdateManyWithoutShiftNestedInput
 }
 
 export type ShiftUncheckedUpdateManyWithoutAssignedByInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   tenantId?: Prisma.StringFieldUpdateOperationsInput | string
-  tenantCalendarId?: Prisma.StringFieldUpdateOperationsInput | string
-  staffCalendarId?: Prisma.StringFieldUpdateOperationsInput | string
   shiftTemplateId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   userId?: Prisma.StringFieldUpdateOperationsInput | string
-  membershipId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  membershipId?: Prisma.StringFieldUpdateOperationsInput | string
   staffProfileId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  swappedFromUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   departmentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   locationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   shiftType?: Prisma.EnumShiftTypeFieldUpdateOperationsInput | $Enums.ShiftType
@@ -3071,102 +2790,7 @@ export type ShiftUncheckedUpdateManyWithoutAssignedByInput = {
   isOpen?: Prisma.BoolFieldUpdateOperationsInput | boolean
   claimedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   shiftDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  startTime?: Prisma.StringFieldUpdateOperationsInput | string
-  endTime?: Prisma.StringFieldUpdateOperationsInput | string
-  startsAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  endsAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  role?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  wardOrLocation?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-}
-
-export type ShiftUpdateWithoutSwappedFromInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  shiftType?: Prisma.EnumShiftTypeFieldUpdateOperationsInput | $Enums.ShiftType
-  status?: Prisma.EnumShiftStatusFieldUpdateOperationsInput | $Enums.ShiftStatus
-  isExtraShift?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  isOpen?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  claimedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  shiftDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  startTime?: Prisma.StringFieldUpdateOperationsInput | string
-  endTime?: Prisma.StringFieldUpdateOperationsInput | string
-  startsAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  endsAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  role?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  wardOrLocation?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  tenant?: Prisma.TenantUpdateOneRequiredWithoutShiftsNestedInput
-  tenantCalendar?: Prisma.CalendarUpdateOneRequiredWithoutTenantShiftsNestedInput
-  staffCalendar?: Prisma.CalendarUpdateOneRequiredWithoutStaffShiftsNestedInput
-  shiftTemplate?: Prisma.ShiftTemplateUpdateOneWithoutShiftsNestedInput
-  user?: Prisma.UserUpdateOneRequiredWithoutAssignedShiftsNestedInput
-  membership?: Prisma.MembershipUpdateOneWithoutShiftsNestedInput
-  staffProfile?: Prisma.StaffProfileUpdateOneWithoutShiftsNestedInput
-  assignedBy?: Prisma.UserUpdateOneWithoutAssignedShiftsCreatedNestedInput
-  department?: Prisma.DepartmentUpdateOneWithoutShiftsNestedInput
-  location?: Prisma.LocationUpdateOneWithoutShiftsNestedInput
-  attendances?: Prisma.ShiftAttendanceUpdateManyWithoutShiftNestedInput
-  eodReports?: Prisma.ShiftEodReportUpdateManyWithoutShiftNestedInput
-}
-
-export type ShiftUncheckedUpdateWithoutSwappedFromInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  tenantId?: Prisma.StringFieldUpdateOperationsInput | string
-  tenantCalendarId?: Prisma.StringFieldUpdateOperationsInput | string
-  staffCalendarId?: Prisma.StringFieldUpdateOperationsInput | string
-  shiftTemplateId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  userId?: Prisma.StringFieldUpdateOperationsInput | string
-  membershipId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  staffProfileId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  assignedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  departmentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  locationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  shiftType?: Prisma.EnumShiftTypeFieldUpdateOperationsInput | $Enums.ShiftType
-  status?: Prisma.EnumShiftStatusFieldUpdateOperationsInput | $Enums.ShiftStatus
-  isExtraShift?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  isOpen?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  claimedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  shiftDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  startTime?: Prisma.StringFieldUpdateOperationsInput | string
-  endTime?: Prisma.StringFieldUpdateOperationsInput | string
-  startsAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  endsAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  role?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  wardOrLocation?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  attendances?: Prisma.ShiftAttendanceUncheckedUpdateManyWithoutShiftNestedInput
-  eodReports?: Prisma.ShiftEodReportUncheckedUpdateManyWithoutShiftNestedInput
-}
-
-export type ShiftUncheckedUpdateManyWithoutSwappedFromInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  tenantId?: Prisma.StringFieldUpdateOperationsInput | string
-  tenantCalendarId?: Prisma.StringFieldUpdateOperationsInput | string
-  staffCalendarId?: Prisma.StringFieldUpdateOperationsInput | string
-  shiftTemplateId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  userId?: Prisma.StringFieldUpdateOperationsInput | string
-  membershipId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  staffProfileId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  assignedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  departmentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  locationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  shiftType?: Prisma.EnumShiftTypeFieldUpdateOperationsInput | $Enums.ShiftType
-  status?: Prisma.EnumShiftStatusFieldUpdateOperationsInput | $Enums.ShiftStatus
-  isExtraShift?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  isOpen?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  claimedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  shiftDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  startTime?: Prisma.StringFieldUpdateOperationsInput | string
-  endTime?: Prisma.StringFieldUpdateOperationsInput | string
+  timezone?: Prisma.StringFieldUpdateOperationsInput | string
   startsAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   endsAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   role?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -3180,14 +2804,11 @@ export type ShiftUncheckedUpdateManyWithoutSwappedFromInput = {
 export type ShiftCreateManyDepartmentInput = {
   id?: string
   tenantId: string
-  tenantCalendarId: string
-  staffCalendarId: string
   shiftTemplateId?: string | null
   userId: string
-  membershipId?: string | null
+  membershipId: string
   staffProfileId?: string | null
   assignedById?: string | null
-  swappedFromUserId?: string | null
   locationId?: string | null
   shiftType: $Enums.ShiftType
   status?: $Enums.ShiftStatus
@@ -3195,8 +2816,7 @@ export type ShiftCreateManyDepartmentInput = {
   isOpen?: boolean
   claimedAt?: Date | string | null
   shiftDate: Date | string
-  startTime: string
-  endTime: string
+  timezone?: string
   startsAt: Date | string
   endsAt: Date | string
   role?: string | null
@@ -3215,8 +2835,7 @@ export type ShiftUpdateWithoutDepartmentInput = {
   isOpen?: Prisma.BoolFieldUpdateOperationsInput | boolean
   claimedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   shiftDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  startTime?: Prisma.StringFieldUpdateOperationsInput | string
-  endTime?: Prisma.StringFieldUpdateOperationsInput | string
+  timezone?: Prisma.StringFieldUpdateOperationsInput | string
   startsAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   endsAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   role?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -3226,30 +2845,26 @@ export type ShiftUpdateWithoutDepartmentInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   tenant?: Prisma.TenantUpdateOneRequiredWithoutShiftsNestedInput
-  tenantCalendar?: Prisma.CalendarUpdateOneRequiredWithoutTenantShiftsNestedInput
-  staffCalendar?: Prisma.CalendarUpdateOneRequiredWithoutStaffShiftsNestedInput
   shiftTemplate?: Prisma.ShiftTemplateUpdateOneWithoutShiftsNestedInput
   user?: Prisma.UserUpdateOneRequiredWithoutAssignedShiftsNestedInput
-  membership?: Prisma.MembershipUpdateOneWithoutShiftsNestedInput
+  membership?: Prisma.MembershipUpdateOneRequiredWithoutShiftsNestedInput
   staffProfile?: Prisma.StaffProfileUpdateOneWithoutShiftsNestedInput
   assignedBy?: Prisma.UserUpdateOneWithoutAssignedShiftsCreatedNestedInput
-  swappedFrom?: Prisma.UserUpdateOneWithoutSwappedFromShiftsNestedInput
   location?: Prisma.LocationUpdateOneWithoutShiftsNestedInput
   attendances?: Prisma.ShiftAttendanceUpdateManyWithoutShiftNestedInput
   eodReports?: Prisma.ShiftEodReportUpdateManyWithoutShiftNestedInput
+  incidents?: Prisma.IncidentUpdateManyWithoutShiftNestedInput
+  swapRequests?: Prisma.ShiftSwapRequestUpdateManyWithoutShiftNestedInput
 }
 
 export type ShiftUncheckedUpdateWithoutDepartmentInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   tenantId?: Prisma.StringFieldUpdateOperationsInput | string
-  tenantCalendarId?: Prisma.StringFieldUpdateOperationsInput | string
-  staffCalendarId?: Prisma.StringFieldUpdateOperationsInput | string
   shiftTemplateId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   userId?: Prisma.StringFieldUpdateOperationsInput | string
-  membershipId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  membershipId?: Prisma.StringFieldUpdateOperationsInput | string
   staffProfileId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   assignedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  swappedFromUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   locationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   shiftType?: Prisma.EnumShiftTypeFieldUpdateOperationsInput | $Enums.ShiftType
   status?: Prisma.EnumShiftStatusFieldUpdateOperationsInput | $Enums.ShiftStatus
@@ -3257,8 +2872,7 @@ export type ShiftUncheckedUpdateWithoutDepartmentInput = {
   isOpen?: Prisma.BoolFieldUpdateOperationsInput | boolean
   claimedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   shiftDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  startTime?: Prisma.StringFieldUpdateOperationsInput | string
-  endTime?: Prisma.StringFieldUpdateOperationsInput | string
+  timezone?: Prisma.StringFieldUpdateOperationsInput | string
   startsAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   endsAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   role?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -3269,19 +2883,18 @@ export type ShiftUncheckedUpdateWithoutDepartmentInput = {
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   attendances?: Prisma.ShiftAttendanceUncheckedUpdateManyWithoutShiftNestedInput
   eodReports?: Prisma.ShiftEodReportUncheckedUpdateManyWithoutShiftNestedInput
+  incidents?: Prisma.IncidentUncheckedUpdateManyWithoutShiftNestedInput
+  swapRequests?: Prisma.ShiftSwapRequestUncheckedUpdateManyWithoutShiftNestedInput
 }
 
 export type ShiftUncheckedUpdateManyWithoutDepartmentInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   tenantId?: Prisma.StringFieldUpdateOperationsInput | string
-  tenantCalendarId?: Prisma.StringFieldUpdateOperationsInput | string
-  staffCalendarId?: Prisma.StringFieldUpdateOperationsInput | string
   shiftTemplateId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   userId?: Prisma.StringFieldUpdateOperationsInput | string
-  membershipId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  membershipId?: Prisma.StringFieldUpdateOperationsInput | string
   staffProfileId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   assignedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  swappedFromUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   locationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   shiftType?: Prisma.EnumShiftTypeFieldUpdateOperationsInput | $Enums.ShiftType
   status?: Prisma.EnumShiftStatusFieldUpdateOperationsInput | $Enums.ShiftStatus
@@ -3289,8 +2902,7 @@ export type ShiftUncheckedUpdateManyWithoutDepartmentInput = {
   isOpen?: Prisma.BoolFieldUpdateOperationsInput | boolean
   claimedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   shiftDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  startTime?: Prisma.StringFieldUpdateOperationsInput | string
-  endTime?: Prisma.StringFieldUpdateOperationsInput | string
+  timezone?: Prisma.StringFieldUpdateOperationsInput | string
   startsAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   endsAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   role?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -3304,14 +2916,11 @@ export type ShiftUncheckedUpdateManyWithoutDepartmentInput = {
 export type ShiftCreateManyLocationInput = {
   id?: string
   tenantId: string
-  tenantCalendarId: string
-  staffCalendarId: string
   shiftTemplateId?: string | null
   userId: string
-  membershipId?: string | null
+  membershipId: string
   staffProfileId?: string | null
   assignedById?: string | null
-  swappedFromUserId?: string | null
   departmentId?: string | null
   shiftType: $Enums.ShiftType
   status?: $Enums.ShiftStatus
@@ -3319,8 +2928,7 @@ export type ShiftCreateManyLocationInput = {
   isOpen?: boolean
   claimedAt?: Date | string | null
   shiftDate: Date | string
-  startTime: string
-  endTime: string
+  timezone?: string
   startsAt: Date | string
   endsAt: Date | string
   role?: string | null
@@ -3339,8 +2947,7 @@ export type ShiftUpdateWithoutLocationInput = {
   isOpen?: Prisma.BoolFieldUpdateOperationsInput | boolean
   claimedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   shiftDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  startTime?: Prisma.StringFieldUpdateOperationsInput | string
-  endTime?: Prisma.StringFieldUpdateOperationsInput | string
+  timezone?: Prisma.StringFieldUpdateOperationsInput | string
   startsAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   endsAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   role?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -3350,30 +2957,26 @@ export type ShiftUpdateWithoutLocationInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   tenant?: Prisma.TenantUpdateOneRequiredWithoutShiftsNestedInput
-  tenantCalendar?: Prisma.CalendarUpdateOneRequiredWithoutTenantShiftsNestedInput
-  staffCalendar?: Prisma.CalendarUpdateOneRequiredWithoutStaffShiftsNestedInput
   shiftTemplate?: Prisma.ShiftTemplateUpdateOneWithoutShiftsNestedInput
   user?: Prisma.UserUpdateOneRequiredWithoutAssignedShiftsNestedInput
-  membership?: Prisma.MembershipUpdateOneWithoutShiftsNestedInput
+  membership?: Prisma.MembershipUpdateOneRequiredWithoutShiftsNestedInput
   staffProfile?: Prisma.StaffProfileUpdateOneWithoutShiftsNestedInput
   assignedBy?: Prisma.UserUpdateOneWithoutAssignedShiftsCreatedNestedInput
-  swappedFrom?: Prisma.UserUpdateOneWithoutSwappedFromShiftsNestedInput
   department?: Prisma.DepartmentUpdateOneWithoutShiftsNestedInput
   attendances?: Prisma.ShiftAttendanceUpdateManyWithoutShiftNestedInput
   eodReports?: Prisma.ShiftEodReportUpdateManyWithoutShiftNestedInput
+  incidents?: Prisma.IncidentUpdateManyWithoutShiftNestedInput
+  swapRequests?: Prisma.ShiftSwapRequestUpdateManyWithoutShiftNestedInput
 }
 
 export type ShiftUncheckedUpdateWithoutLocationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   tenantId?: Prisma.StringFieldUpdateOperationsInput | string
-  tenantCalendarId?: Prisma.StringFieldUpdateOperationsInput | string
-  staffCalendarId?: Prisma.StringFieldUpdateOperationsInput | string
   shiftTemplateId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   userId?: Prisma.StringFieldUpdateOperationsInput | string
-  membershipId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  membershipId?: Prisma.StringFieldUpdateOperationsInput | string
   staffProfileId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   assignedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  swappedFromUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   departmentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   shiftType?: Prisma.EnumShiftTypeFieldUpdateOperationsInput | $Enums.ShiftType
   status?: Prisma.EnumShiftStatusFieldUpdateOperationsInput | $Enums.ShiftStatus
@@ -3381,8 +2984,7 @@ export type ShiftUncheckedUpdateWithoutLocationInput = {
   isOpen?: Prisma.BoolFieldUpdateOperationsInput | boolean
   claimedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   shiftDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  startTime?: Prisma.StringFieldUpdateOperationsInput | string
-  endTime?: Prisma.StringFieldUpdateOperationsInput | string
+  timezone?: Prisma.StringFieldUpdateOperationsInput | string
   startsAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   endsAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   role?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -3393,19 +2995,18 @@ export type ShiftUncheckedUpdateWithoutLocationInput = {
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   attendances?: Prisma.ShiftAttendanceUncheckedUpdateManyWithoutShiftNestedInput
   eodReports?: Prisma.ShiftEodReportUncheckedUpdateManyWithoutShiftNestedInput
+  incidents?: Prisma.IncidentUncheckedUpdateManyWithoutShiftNestedInput
+  swapRequests?: Prisma.ShiftSwapRequestUncheckedUpdateManyWithoutShiftNestedInput
 }
 
 export type ShiftUncheckedUpdateManyWithoutLocationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   tenantId?: Prisma.StringFieldUpdateOperationsInput | string
-  tenantCalendarId?: Prisma.StringFieldUpdateOperationsInput | string
-  staffCalendarId?: Prisma.StringFieldUpdateOperationsInput | string
   shiftTemplateId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   userId?: Prisma.StringFieldUpdateOperationsInput | string
-  membershipId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  membershipId?: Prisma.StringFieldUpdateOperationsInput | string
   staffProfileId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   assignedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  swappedFromUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   departmentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   shiftType?: Prisma.EnumShiftTypeFieldUpdateOperationsInput | $Enums.ShiftType
   status?: Prisma.EnumShiftStatusFieldUpdateOperationsInput | $Enums.ShiftStatus
@@ -3413,256 +3014,7 @@ export type ShiftUncheckedUpdateManyWithoutLocationInput = {
   isOpen?: Prisma.BoolFieldUpdateOperationsInput | boolean
   claimedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   shiftDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  startTime?: Prisma.StringFieldUpdateOperationsInput | string
-  endTime?: Prisma.StringFieldUpdateOperationsInput | string
-  startsAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  endsAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  role?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  wardOrLocation?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-}
-
-export type ShiftCreateManyTenantCalendarInput = {
-  id?: string
-  tenantId: string
-  staffCalendarId: string
-  shiftTemplateId?: string | null
-  userId: string
-  membershipId?: string | null
-  staffProfileId?: string | null
-  assignedById?: string | null
-  swappedFromUserId?: string | null
-  departmentId?: string | null
-  locationId?: string | null
-  shiftType: $Enums.ShiftType
-  status?: $Enums.ShiftStatus
-  isExtraShift?: boolean
-  isOpen?: boolean
-  claimedAt?: Date | string | null
-  shiftDate: Date | string
-  startTime: string
-  endTime: string
-  startsAt: Date | string
-  endsAt: Date | string
-  role?: string | null
-  wardOrLocation?: string | null
-  notes?: string | null
-  createdAt?: Date | string
-  updatedAt?: Date | string
-  deletedAt?: Date | string | null
-}
-
-export type ShiftCreateManyStaffCalendarInput = {
-  id?: string
-  tenantId: string
-  tenantCalendarId: string
-  shiftTemplateId?: string | null
-  userId: string
-  membershipId?: string | null
-  staffProfileId?: string | null
-  assignedById?: string | null
-  swappedFromUserId?: string | null
-  departmentId?: string | null
-  locationId?: string | null
-  shiftType: $Enums.ShiftType
-  status?: $Enums.ShiftStatus
-  isExtraShift?: boolean
-  isOpen?: boolean
-  claimedAt?: Date | string | null
-  shiftDate: Date | string
-  startTime: string
-  endTime: string
-  startsAt: Date | string
-  endsAt: Date | string
-  role?: string | null
-  wardOrLocation?: string | null
-  notes?: string | null
-  createdAt?: Date | string
-  updatedAt?: Date | string
-  deletedAt?: Date | string | null
-}
-
-export type ShiftUpdateWithoutTenantCalendarInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  shiftType?: Prisma.EnumShiftTypeFieldUpdateOperationsInput | $Enums.ShiftType
-  status?: Prisma.EnumShiftStatusFieldUpdateOperationsInput | $Enums.ShiftStatus
-  isExtraShift?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  isOpen?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  claimedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  shiftDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  startTime?: Prisma.StringFieldUpdateOperationsInput | string
-  endTime?: Prisma.StringFieldUpdateOperationsInput | string
-  startsAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  endsAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  role?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  wardOrLocation?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  tenant?: Prisma.TenantUpdateOneRequiredWithoutShiftsNestedInput
-  staffCalendar?: Prisma.CalendarUpdateOneRequiredWithoutStaffShiftsNestedInput
-  shiftTemplate?: Prisma.ShiftTemplateUpdateOneWithoutShiftsNestedInput
-  user?: Prisma.UserUpdateOneRequiredWithoutAssignedShiftsNestedInput
-  membership?: Prisma.MembershipUpdateOneWithoutShiftsNestedInput
-  staffProfile?: Prisma.StaffProfileUpdateOneWithoutShiftsNestedInput
-  assignedBy?: Prisma.UserUpdateOneWithoutAssignedShiftsCreatedNestedInput
-  swappedFrom?: Prisma.UserUpdateOneWithoutSwappedFromShiftsNestedInput
-  department?: Prisma.DepartmentUpdateOneWithoutShiftsNestedInput
-  location?: Prisma.LocationUpdateOneWithoutShiftsNestedInput
-  attendances?: Prisma.ShiftAttendanceUpdateManyWithoutShiftNestedInput
-  eodReports?: Prisma.ShiftEodReportUpdateManyWithoutShiftNestedInput
-}
-
-export type ShiftUncheckedUpdateWithoutTenantCalendarInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  tenantId?: Prisma.StringFieldUpdateOperationsInput | string
-  staffCalendarId?: Prisma.StringFieldUpdateOperationsInput | string
-  shiftTemplateId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  userId?: Prisma.StringFieldUpdateOperationsInput | string
-  membershipId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  staffProfileId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  assignedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  swappedFromUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  departmentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  locationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  shiftType?: Prisma.EnumShiftTypeFieldUpdateOperationsInput | $Enums.ShiftType
-  status?: Prisma.EnumShiftStatusFieldUpdateOperationsInput | $Enums.ShiftStatus
-  isExtraShift?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  isOpen?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  claimedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  shiftDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  startTime?: Prisma.StringFieldUpdateOperationsInput | string
-  endTime?: Prisma.StringFieldUpdateOperationsInput | string
-  startsAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  endsAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  role?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  wardOrLocation?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  attendances?: Prisma.ShiftAttendanceUncheckedUpdateManyWithoutShiftNestedInput
-  eodReports?: Prisma.ShiftEodReportUncheckedUpdateManyWithoutShiftNestedInput
-}
-
-export type ShiftUncheckedUpdateManyWithoutTenantCalendarInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  tenantId?: Prisma.StringFieldUpdateOperationsInput | string
-  staffCalendarId?: Prisma.StringFieldUpdateOperationsInput | string
-  shiftTemplateId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  userId?: Prisma.StringFieldUpdateOperationsInput | string
-  membershipId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  staffProfileId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  assignedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  swappedFromUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  departmentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  locationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  shiftType?: Prisma.EnumShiftTypeFieldUpdateOperationsInput | $Enums.ShiftType
-  status?: Prisma.EnumShiftStatusFieldUpdateOperationsInput | $Enums.ShiftStatus
-  isExtraShift?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  isOpen?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  claimedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  shiftDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  startTime?: Prisma.StringFieldUpdateOperationsInput | string
-  endTime?: Prisma.StringFieldUpdateOperationsInput | string
-  startsAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  endsAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  role?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  wardOrLocation?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-}
-
-export type ShiftUpdateWithoutStaffCalendarInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  shiftType?: Prisma.EnumShiftTypeFieldUpdateOperationsInput | $Enums.ShiftType
-  status?: Prisma.EnumShiftStatusFieldUpdateOperationsInput | $Enums.ShiftStatus
-  isExtraShift?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  isOpen?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  claimedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  shiftDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  startTime?: Prisma.StringFieldUpdateOperationsInput | string
-  endTime?: Prisma.StringFieldUpdateOperationsInput | string
-  startsAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  endsAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  role?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  wardOrLocation?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  tenant?: Prisma.TenantUpdateOneRequiredWithoutShiftsNestedInput
-  tenantCalendar?: Prisma.CalendarUpdateOneRequiredWithoutTenantShiftsNestedInput
-  shiftTemplate?: Prisma.ShiftTemplateUpdateOneWithoutShiftsNestedInput
-  user?: Prisma.UserUpdateOneRequiredWithoutAssignedShiftsNestedInput
-  membership?: Prisma.MembershipUpdateOneWithoutShiftsNestedInput
-  staffProfile?: Prisma.StaffProfileUpdateOneWithoutShiftsNestedInput
-  assignedBy?: Prisma.UserUpdateOneWithoutAssignedShiftsCreatedNestedInput
-  swappedFrom?: Prisma.UserUpdateOneWithoutSwappedFromShiftsNestedInput
-  department?: Prisma.DepartmentUpdateOneWithoutShiftsNestedInput
-  location?: Prisma.LocationUpdateOneWithoutShiftsNestedInput
-  attendances?: Prisma.ShiftAttendanceUpdateManyWithoutShiftNestedInput
-  eodReports?: Prisma.ShiftEodReportUpdateManyWithoutShiftNestedInput
-}
-
-export type ShiftUncheckedUpdateWithoutStaffCalendarInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  tenantId?: Prisma.StringFieldUpdateOperationsInput | string
-  tenantCalendarId?: Prisma.StringFieldUpdateOperationsInput | string
-  shiftTemplateId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  userId?: Prisma.StringFieldUpdateOperationsInput | string
-  membershipId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  staffProfileId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  assignedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  swappedFromUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  departmentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  locationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  shiftType?: Prisma.EnumShiftTypeFieldUpdateOperationsInput | $Enums.ShiftType
-  status?: Prisma.EnumShiftStatusFieldUpdateOperationsInput | $Enums.ShiftStatus
-  isExtraShift?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  isOpen?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  claimedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  shiftDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  startTime?: Prisma.StringFieldUpdateOperationsInput | string
-  endTime?: Prisma.StringFieldUpdateOperationsInput | string
-  startsAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  endsAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  role?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  wardOrLocation?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  attendances?: Prisma.ShiftAttendanceUncheckedUpdateManyWithoutShiftNestedInput
-  eodReports?: Prisma.ShiftEodReportUncheckedUpdateManyWithoutShiftNestedInput
-}
-
-export type ShiftUncheckedUpdateManyWithoutStaffCalendarInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  tenantId?: Prisma.StringFieldUpdateOperationsInput | string
-  tenantCalendarId?: Prisma.StringFieldUpdateOperationsInput | string
-  shiftTemplateId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  userId?: Prisma.StringFieldUpdateOperationsInput | string
-  membershipId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  staffProfileId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  assignedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  swappedFromUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  departmentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  locationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  shiftType?: Prisma.EnumShiftTypeFieldUpdateOperationsInput | $Enums.ShiftType
-  status?: Prisma.EnumShiftStatusFieldUpdateOperationsInput | $Enums.ShiftStatus
-  isExtraShift?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  isOpen?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  claimedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  shiftDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  startTime?: Prisma.StringFieldUpdateOperationsInput | string
-  endTime?: Prisma.StringFieldUpdateOperationsInput | string
+  timezone?: Prisma.StringFieldUpdateOperationsInput | string
   startsAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   endsAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   role?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -3676,13 +3028,10 @@ export type ShiftUncheckedUpdateManyWithoutStaffCalendarInput = {
 export type ShiftCreateManyShiftTemplateInput = {
   id?: string
   tenantId: string
-  tenantCalendarId: string
-  staffCalendarId: string
   userId: string
-  membershipId?: string | null
+  membershipId: string
   staffProfileId?: string | null
   assignedById?: string | null
-  swappedFromUserId?: string | null
   departmentId?: string | null
   locationId?: string | null
   shiftType: $Enums.ShiftType
@@ -3691,8 +3040,7 @@ export type ShiftCreateManyShiftTemplateInput = {
   isOpen?: boolean
   claimedAt?: Date | string | null
   shiftDate: Date | string
-  startTime: string
-  endTime: string
+  timezone?: string
   startsAt: Date | string
   endsAt: Date | string
   role?: string | null
@@ -3711,8 +3059,7 @@ export type ShiftUpdateWithoutShiftTemplateInput = {
   isOpen?: Prisma.BoolFieldUpdateOperationsInput | boolean
   claimedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   shiftDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  startTime?: Prisma.StringFieldUpdateOperationsInput | string
-  endTime?: Prisma.StringFieldUpdateOperationsInput | string
+  timezone?: Prisma.StringFieldUpdateOperationsInput | string
   startsAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   endsAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   role?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -3722,29 +3069,25 @@ export type ShiftUpdateWithoutShiftTemplateInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   tenant?: Prisma.TenantUpdateOneRequiredWithoutShiftsNestedInput
-  tenantCalendar?: Prisma.CalendarUpdateOneRequiredWithoutTenantShiftsNestedInput
-  staffCalendar?: Prisma.CalendarUpdateOneRequiredWithoutStaffShiftsNestedInput
   user?: Prisma.UserUpdateOneRequiredWithoutAssignedShiftsNestedInput
-  membership?: Prisma.MembershipUpdateOneWithoutShiftsNestedInput
+  membership?: Prisma.MembershipUpdateOneRequiredWithoutShiftsNestedInput
   staffProfile?: Prisma.StaffProfileUpdateOneWithoutShiftsNestedInput
   assignedBy?: Prisma.UserUpdateOneWithoutAssignedShiftsCreatedNestedInput
-  swappedFrom?: Prisma.UserUpdateOneWithoutSwappedFromShiftsNestedInput
   department?: Prisma.DepartmentUpdateOneWithoutShiftsNestedInput
   location?: Prisma.LocationUpdateOneWithoutShiftsNestedInput
   attendances?: Prisma.ShiftAttendanceUpdateManyWithoutShiftNestedInput
   eodReports?: Prisma.ShiftEodReportUpdateManyWithoutShiftNestedInput
+  incidents?: Prisma.IncidentUpdateManyWithoutShiftNestedInput
+  swapRequests?: Prisma.ShiftSwapRequestUpdateManyWithoutShiftNestedInput
 }
 
 export type ShiftUncheckedUpdateWithoutShiftTemplateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   tenantId?: Prisma.StringFieldUpdateOperationsInput | string
-  tenantCalendarId?: Prisma.StringFieldUpdateOperationsInput | string
-  staffCalendarId?: Prisma.StringFieldUpdateOperationsInput | string
   userId?: Prisma.StringFieldUpdateOperationsInput | string
-  membershipId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  membershipId?: Prisma.StringFieldUpdateOperationsInput | string
   staffProfileId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   assignedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  swappedFromUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   departmentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   locationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   shiftType?: Prisma.EnumShiftTypeFieldUpdateOperationsInput | $Enums.ShiftType
@@ -3753,8 +3096,7 @@ export type ShiftUncheckedUpdateWithoutShiftTemplateInput = {
   isOpen?: Prisma.BoolFieldUpdateOperationsInput | boolean
   claimedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   shiftDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  startTime?: Prisma.StringFieldUpdateOperationsInput | string
-  endTime?: Prisma.StringFieldUpdateOperationsInput | string
+  timezone?: Prisma.StringFieldUpdateOperationsInput | string
   startsAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   endsAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   role?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -3765,18 +3107,17 @@ export type ShiftUncheckedUpdateWithoutShiftTemplateInput = {
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   attendances?: Prisma.ShiftAttendanceUncheckedUpdateManyWithoutShiftNestedInput
   eodReports?: Prisma.ShiftEodReportUncheckedUpdateManyWithoutShiftNestedInput
+  incidents?: Prisma.IncidentUncheckedUpdateManyWithoutShiftNestedInput
+  swapRequests?: Prisma.ShiftSwapRequestUncheckedUpdateManyWithoutShiftNestedInput
 }
 
 export type ShiftUncheckedUpdateManyWithoutShiftTemplateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   tenantId?: Prisma.StringFieldUpdateOperationsInput | string
-  tenantCalendarId?: Prisma.StringFieldUpdateOperationsInput | string
-  staffCalendarId?: Prisma.StringFieldUpdateOperationsInput | string
   userId?: Prisma.StringFieldUpdateOperationsInput | string
-  membershipId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  membershipId?: Prisma.StringFieldUpdateOperationsInput | string
   staffProfileId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   assignedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  swappedFromUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   departmentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   locationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   shiftType?: Prisma.EnumShiftTypeFieldUpdateOperationsInput | $Enums.ShiftType
@@ -3785,8 +3126,7 @@ export type ShiftUncheckedUpdateManyWithoutShiftTemplateInput = {
   isOpen?: Prisma.BoolFieldUpdateOperationsInput | boolean
   claimedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   shiftDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  startTime?: Prisma.StringFieldUpdateOperationsInput | string
-  endTime?: Prisma.StringFieldUpdateOperationsInput | string
+  timezone?: Prisma.StringFieldUpdateOperationsInput | string
   startsAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   endsAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   role?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -3800,13 +3140,10 @@ export type ShiftUncheckedUpdateManyWithoutShiftTemplateInput = {
 export type ShiftCreateManyStaffProfileInput = {
   id?: string
   tenantId: string
-  tenantCalendarId: string
-  staffCalendarId: string
   shiftTemplateId?: string | null
   userId: string
-  membershipId?: string | null
+  membershipId: string
   assignedById?: string | null
-  swappedFromUserId?: string | null
   departmentId?: string | null
   locationId?: string | null
   shiftType: $Enums.ShiftType
@@ -3815,8 +3152,7 @@ export type ShiftCreateManyStaffProfileInput = {
   isOpen?: boolean
   claimedAt?: Date | string | null
   shiftDate: Date | string
-  startTime: string
-  endTime: string
+  timezone?: string
   startsAt: Date | string
   endsAt: Date | string
   role?: string | null
@@ -3835,8 +3171,7 @@ export type ShiftUpdateWithoutStaffProfileInput = {
   isOpen?: Prisma.BoolFieldUpdateOperationsInput | boolean
   claimedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   shiftDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  startTime?: Prisma.StringFieldUpdateOperationsInput | string
-  endTime?: Prisma.StringFieldUpdateOperationsInput | string
+  timezone?: Prisma.StringFieldUpdateOperationsInput | string
   startsAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   endsAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   role?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -3846,29 +3181,25 @@ export type ShiftUpdateWithoutStaffProfileInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   tenant?: Prisma.TenantUpdateOneRequiredWithoutShiftsNestedInput
-  tenantCalendar?: Prisma.CalendarUpdateOneRequiredWithoutTenantShiftsNestedInput
-  staffCalendar?: Prisma.CalendarUpdateOneRequiredWithoutStaffShiftsNestedInput
   shiftTemplate?: Prisma.ShiftTemplateUpdateOneWithoutShiftsNestedInput
   user?: Prisma.UserUpdateOneRequiredWithoutAssignedShiftsNestedInput
-  membership?: Prisma.MembershipUpdateOneWithoutShiftsNestedInput
+  membership?: Prisma.MembershipUpdateOneRequiredWithoutShiftsNestedInput
   assignedBy?: Prisma.UserUpdateOneWithoutAssignedShiftsCreatedNestedInput
-  swappedFrom?: Prisma.UserUpdateOneWithoutSwappedFromShiftsNestedInput
   department?: Prisma.DepartmentUpdateOneWithoutShiftsNestedInput
   location?: Prisma.LocationUpdateOneWithoutShiftsNestedInput
   attendances?: Prisma.ShiftAttendanceUpdateManyWithoutShiftNestedInput
   eodReports?: Prisma.ShiftEodReportUpdateManyWithoutShiftNestedInput
+  incidents?: Prisma.IncidentUpdateManyWithoutShiftNestedInput
+  swapRequests?: Prisma.ShiftSwapRequestUpdateManyWithoutShiftNestedInput
 }
 
 export type ShiftUncheckedUpdateWithoutStaffProfileInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   tenantId?: Prisma.StringFieldUpdateOperationsInput | string
-  tenantCalendarId?: Prisma.StringFieldUpdateOperationsInput | string
-  staffCalendarId?: Prisma.StringFieldUpdateOperationsInput | string
   shiftTemplateId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   userId?: Prisma.StringFieldUpdateOperationsInput | string
-  membershipId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  membershipId?: Prisma.StringFieldUpdateOperationsInput | string
   assignedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  swappedFromUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   departmentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   locationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   shiftType?: Prisma.EnumShiftTypeFieldUpdateOperationsInput | $Enums.ShiftType
@@ -3877,8 +3208,7 @@ export type ShiftUncheckedUpdateWithoutStaffProfileInput = {
   isOpen?: Prisma.BoolFieldUpdateOperationsInput | boolean
   claimedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   shiftDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  startTime?: Prisma.StringFieldUpdateOperationsInput | string
-  endTime?: Prisma.StringFieldUpdateOperationsInput | string
+  timezone?: Prisma.StringFieldUpdateOperationsInput | string
   startsAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   endsAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   role?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -3889,18 +3219,17 @@ export type ShiftUncheckedUpdateWithoutStaffProfileInput = {
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   attendances?: Prisma.ShiftAttendanceUncheckedUpdateManyWithoutShiftNestedInput
   eodReports?: Prisma.ShiftEodReportUncheckedUpdateManyWithoutShiftNestedInput
+  incidents?: Prisma.IncidentUncheckedUpdateManyWithoutShiftNestedInput
+  swapRequests?: Prisma.ShiftSwapRequestUncheckedUpdateManyWithoutShiftNestedInput
 }
 
 export type ShiftUncheckedUpdateManyWithoutStaffProfileInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   tenantId?: Prisma.StringFieldUpdateOperationsInput | string
-  tenantCalendarId?: Prisma.StringFieldUpdateOperationsInput | string
-  staffCalendarId?: Prisma.StringFieldUpdateOperationsInput | string
   shiftTemplateId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   userId?: Prisma.StringFieldUpdateOperationsInput | string
-  membershipId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  membershipId?: Prisma.StringFieldUpdateOperationsInput | string
   assignedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  swappedFromUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   departmentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   locationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   shiftType?: Prisma.EnumShiftTypeFieldUpdateOperationsInput | $Enums.ShiftType
@@ -3909,8 +3238,7 @@ export type ShiftUncheckedUpdateManyWithoutStaffProfileInput = {
   isOpen?: Prisma.BoolFieldUpdateOperationsInput | boolean
   claimedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   shiftDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  startTime?: Prisma.StringFieldUpdateOperationsInput | string
-  endTime?: Prisma.StringFieldUpdateOperationsInput | string
+  timezone?: Prisma.StringFieldUpdateOperationsInput | string
   startsAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   endsAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   role?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -3923,14 +3251,11 @@ export type ShiftUncheckedUpdateManyWithoutStaffProfileInput = {
 
 export type ShiftCreateManyTenantInput = {
   id?: string
-  tenantCalendarId: string
-  staffCalendarId: string
   shiftTemplateId?: string | null
   userId: string
-  membershipId?: string | null
+  membershipId: string
   staffProfileId?: string | null
   assignedById?: string | null
-  swappedFromUserId?: string | null
   departmentId?: string | null
   locationId?: string | null
   shiftType: $Enums.ShiftType
@@ -3939,8 +3264,7 @@ export type ShiftCreateManyTenantInput = {
   isOpen?: boolean
   claimedAt?: Date | string | null
   shiftDate: Date | string
-  startTime: string
-  endTime: string
+  timezone?: string
   startsAt: Date | string
   endsAt: Date | string
   role?: string | null
@@ -3959,8 +3283,7 @@ export type ShiftUpdateWithoutTenantInput = {
   isOpen?: Prisma.BoolFieldUpdateOperationsInput | boolean
   claimedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   shiftDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  startTime?: Prisma.StringFieldUpdateOperationsInput | string
-  endTime?: Prisma.StringFieldUpdateOperationsInput | string
+  timezone?: Prisma.StringFieldUpdateOperationsInput | string
   startsAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   endsAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   role?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -3969,30 +3292,26 @@ export type ShiftUpdateWithoutTenantInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  tenantCalendar?: Prisma.CalendarUpdateOneRequiredWithoutTenantShiftsNestedInput
-  staffCalendar?: Prisma.CalendarUpdateOneRequiredWithoutStaffShiftsNestedInput
   shiftTemplate?: Prisma.ShiftTemplateUpdateOneWithoutShiftsNestedInput
   user?: Prisma.UserUpdateOneRequiredWithoutAssignedShiftsNestedInput
-  membership?: Prisma.MembershipUpdateOneWithoutShiftsNestedInput
+  membership?: Prisma.MembershipUpdateOneRequiredWithoutShiftsNestedInput
   staffProfile?: Prisma.StaffProfileUpdateOneWithoutShiftsNestedInput
   assignedBy?: Prisma.UserUpdateOneWithoutAssignedShiftsCreatedNestedInput
-  swappedFrom?: Prisma.UserUpdateOneWithoutSwappedFromShiftsNestedInput
   department?: Prisma.DepartmentUpdateOneWithoutShiftsNestedInput
   location?: Prisma.LocationUpdateOneWithoutShiftsNestedInput
   attendances?: Prisma.ShiftAttendanceUpdateManyWithoutShiftNestedInput
   eodReports?: Prisma.ShiftEodReportUpdateManyWithoutShiftNestedInput
+  incidents?: Prisma.IncidentUpdateManyWithoutShiftNestedInput
+  swapRequests?: Prisma.ShiftSwapRequestUpdateManyWithoutShiftNestedInput
 }
 
 export type ShiftUncheckedUpdateWithoutTenantInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  tenantCalendarId?: Prisma.StringFieldUpdateOperationsInput | string
-  staffCalendarId?: Prisma.StringFieldUpdateOperationsInput | string
   shiftTemplateId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   userId?: Prisma.StringFieldUpdateOperationsInput | string
-  membershipId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  membershipId?: Prisma.StringFieldUpdateOperationsInput | string
   staffProfileId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   assignedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  swappedFromUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   departmentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   locationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   shiftType?: Prisma.EnumShiftTypeFieldUpdateOperationsInput | $Enums.ShiftType
@@ -4001,8 +3320,7 @@ export type ShiftUncheckedUpdateWithoutTenantInput = {
   isOpen?: Prisma.BoolFieldUpdateOperationsInput | boolean
   claimedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   shiftDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  startTime?: Prisma.StringFieldUpdateOperationsInput | string
-  endTime?: Prisma.StringFieldUpdateOperationsInput | string
+  timezone?: Prisma.StringFieldUpdateOperationsInput | string
   startsAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   endsAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   role?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -4013,18 +3331,17 @@ export type ShiftUncheckedUpdateWithoutTenantInput = {
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   attendances?: Prisma.ShiftAttendanceUncheckedUpdateManyWithoutShiftNestedInput
   eodReports?: Prisma.ShiftEodReportUncheckedUpdateManyWithoutShiftNestedInput
+  incidents?: Prisma.IncidentUncheckedUpdateManyWithoutShiftNestedInput
+  swapRequests?: Prisma.ShiftSwapRequestUncheckedUpdateManyWithoutShiftNestedInput
 }
 
 export type ShiftUncheckedUpdateManyWithoutTenantInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  tenantCalendarId?: Prisma.StringFieldUpdateOperationsInput | string
-  staffCalendarId?: Prisma.StringFieldUpdateOperationsInput | string
   shiftTemplateId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   userId?: Prisma.StringFieldUpdateOperationsInput | string
-  membershipId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  membershipId?: Prisma.StringFieldUpdateOperationsInput | string
   staffProfileId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   assignedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  swappedFromUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   departmentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   locationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   shiftType?: Prisma.EnumShiftTypeFieldUpdateOperationsInput | $Enums.ShiftType
@@ -4033,8 +3350,7 @@ export type ShiftUncheckedUpdateManyWithoutTenantInput = {
   isOpen?: Prisma.BoolFieldUpdateOperationsInput | boolean
   claimedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   shiftDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  startTime?: Prisma.StringFieldUpdateOperationsInput | string
-  endTime?: Prisma.StringFieldUpdateOperationsInput | string
+  timezone?: Prisma.StringFieldUpdateOperationsInput | string
   startsAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   endsAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   role?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -4053,11 +3369,15 @@ export type ShiftUncheckedUpdateManyWithoutTenantInput = {
 export type ShiftCountOutputType = {
   attendances: number
   eodReports: number
+  incidents: number
+  swapRequests: number
 }
 
 export type ShiftCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   attendances?: boolean | ShiftCountOutputTypeCountAttendancesArgs
   eodReports?: boolean | ShiftCountOutputTypeCountEodReportsArgs
+  incidents?: boolean | ShiftCountOutputTypeCountIncidentsArgs
+  swapRequests?: boolean | ShiftCountOutputTypeCountSwapRequestsArgs
 }
 
 /**
@@ -4084,18 +3404,29 @@ export type ShiftCountOutputTypeCountEodReportsArgs<ExtArgs extends runtime.Type
   where?: Prisma.ShiftEodReportWhereInput
 }
 
+/**
+ * ShiftCountOutputType without action
+ */
+export type ShiftCountOutputTypeCountIncidentsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.IncidentWhereInput
+}
+
+/**
+ * ShiftCountOutputType without action
+ */
+export type ShiftCountOutputTypeCountSwapRequestsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.ShiftSwapRequestWhereInput
+}
+
 
 export type ShiftSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   tenantId?: boolean
-  tenantCalendarId?: boolean
-  staffCalendarId?: boolean
   shiftTemplateId?: boolean
   userId?: boolean
   membershipId?: boolean
   staffProfileId?: boolean
   assignedById?: boolean
-  swappedFromUserId?: boolean
   departmentId?: boolean
   locationId?: boolean
   shiftType?: boolean
@@ -4104,8 +3435,7 @@ export type ShiftSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   isOpen?: boolean
   claimedAt?: boolean
   shiftDate?: boolean
-  startTime?: boolean
-  endTime?: boolean
+  timezone?: boolean
   startsAt?: boolean
   endsAt?: boolean
   role?: boolean
@@ -4115,18 +3445,17 @@ export type ShiftSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   updatedAt?: boolean
   deletedAt?: boolean
   tenant?: boolean | Prisma.TenantDefaultArgs<ExtArgs>
-  tenantCalendar?: boolean | Prisma.CalendarDefaultArgs<ExtArgs>
-  staffCalendar?: boolean | Prisma.CalendarDefaultArgs<ExtArgs>
   shiftTemplate?: boolean | Prisma.Shift$shiftTemplateArgs<ExtArgs>
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
-  membership?: boolean | Prisma.Shift$membershipArgs<ExtArgs>
+  membership?: boolean | Prisma.MembershipDefaultArgs<ExtArgs>
   staffProfile?: boolean | Prisma.Shift$staffProfileArgs<ExtArgs>
   assignedBy?: boolean | Prisma.Shift$assignedByArgs<ExtArgs>
-  swappedFrom?: boolean | Prisma.Shift$swappedFromArgs<ExtArgs>
   department?: boolean | Prisma.Shift$departmentArgs<ExtArgs>
   location?: boolean | Prisma.Shift$locationArgs<ExtArgs>
   attendances?: boolean | Prisma.Shift$attendancesArgs<ExtArgs>
   eodReports?: boolean | Prisma.Shift$eodReportsArgs<ExtArgs>
+  incidents?: boolean | Prisma.Shift$incidentsArgs<ExtArgs>
+  swapRequests?: boolean | Prisma.Shift$swapRequestsArgs<ExtArgs>
   _count?: boolean | Prisma.ShiftCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["shift"]>
 
@@ -4135,14 +3464,11 @@ export type ShiftSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
 export type ShiftSelectScalar = {
   id?: boolean
   tenantId?: boolean
-  tenantCalendarId?: boolean
-  staffCalendarId?: boolean
   shiftTemplateId?: boolean
   userId?: boolean
   membershipId?: boolean
   staffProfileId?: boolean
   assignedById?: boolean
-  swappedFromUserId?: boolean
   departmentId?: boolean
   locationId?: boolean
   shiftType?: boolean
@@ -4151,8 +3477,7 @@ export type ShiftSelectScalar = {
   isOpen?: boolean
   claimedAt?: boolean
   shiftDate?: boolean
-  startTime?: boolean
-  endTime?: boolean
+  timezone?: boolean
   startsAt?: boolean
   endsAt?: boolean
   role?: boolean
@@ -4163,21 +3488,20 @@ export type ShiftSelectScalar = {
   deletedAt?: boolean
 }
 
-export type ShiftOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "tenantId" | "tenantCalendarId" | "staffCalendarId" | "shiftTemplateId" | "userId" | "membershipId" | "staffProfileId" | "assignedById" | "swappedFromUserId" | "departmentId" | "locationId" | "shiftType" | "status" | "isExtraShift" | "isOpen" | "claimedAt" | "shiftDate" | "startTime" | "endTime" | "startsAt" | "endsAt" | "role" | "wardOrLocation" | "notes" | "createdAt" | "updatedAt" | "deletedAt", ExtArgs["result"]["shift"]>
+export type ShiftOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "tenantId" | "shiftTemplateId" | "userId" | "membershipId" | "staffProfileId" | "assignedById" | "departmentId" | "locationId" | "shiftType" | "status" | "isExtraShift" | "isOpen" | "claimedAt" | "shiftDate" | "timezone" | "startsAt" | "endsAt" | "role" | "wardOrLocation" | "notes" | "createdAt" | "updatedAt" | "deletedAt", ExtArgs["result"]["shift"]>
 export type ShiftInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   tenant?: boolean | Prisma.TenantDefaultArgs<ExtArgs>
-  tenantCalendar?: boolean | Prisma.CalendarDefaultArgs<ExtArgs>
-  staffCalendar?: boolean | Prisma.CalendarDefaultArgs<ExtArgs>
   shiftTemplate?: boolean | Prisma.Shift$shiftTemplateArgs<ExtArgs>
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
-  membership?: boolean | Prisma.Shift$membershipArgs<ExtArgs>
+  membership?: boolean | Prisma.MembershipDefaultArgs<ExtArgs>
   staffProfile?: boolean | Prisma.Shift$staffProfileArgs<ExtArgs>
   assignedBy?: boolean | Prisma.Shift$assignedByArgs<ExtArgs>
-  swappedFrom?: boolean | Prisma.Shift$swappedFromArgs<ExtArgs>
   department?: boolean | Prisma.Shift$departmentArgs<ExtArgs>
   location?: boolean | Prisma.Shift$locationArgs<ExtArgs>
   attendances?: boolean | Prisma.Shift$attendancesArgs<ExtArgs>
   eodReports?: boolean | Prisma.Shift$eodReportsArgs<ExtArgs>
+  incidents?: boolean | Prisma.Shift$incidentsArgs<ExtArgs>
+  swapRequests?: boolean | Prisma.Shift$swapRequestsArgs<ExtArgs>
   _count?: boolean | Prisma.ShiftCountOutputTypeDefaultArgs<ExtArgs>
 }
 
@@ -4185,30 +3509,26 @@ export type $ShiftPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   name: "Shift"
   objects: {
     tenant: Prisma.$TenantPayload<ExtArgs>
-    tenantCalendar: Prisma.$CalendarPayload<ExtArgs>
-    staffCalendar: Prisma.$CalendarPayload<ExtArgs>
     shiftTemplate: Prisma.$ShiftTemplatePayload<ExtArgs> | null
     user: Prisma.$UserPayload<ExtArgs>
-    membership: Prisma.$MembershipPayload<ExtArgs> | null
+    membership: Prisma.$MembershipPayload<ExtArgs>
     staffProfile: Prisma.$StaffProfilePayload<ExtArgs> | null
     assignedBy: Prisma.$UserPayload<ExtArgs> | null
-    swappedFrom: Prisma.$UserPayload<ExtArgs> | null
     department: Prisma.$DepartmentPayload<ExtArgs> | null
     location: Prisma.$LocationPayload<ExtArgs> | null
     attendances: Prisma.$ShiftAttendancePayload<ExtArgs>[]
     eodReports: Prisma.$ShiftEodReportPayload<ExtArgs>[]
+    incidents: Prisma.$IncidentPayload<ExtArgs>[]
+    swapRequests: Prisma.$ShiftSwapRequestPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
     tenantId: string
-    tenantCalendarId: string
-    staffCalendarId: string
     shiftTemplateId: string | null
     userId: string
-    membershipId: string | null
+    membershipId: string
     staffProfileId: string | null
     assignedById: string | null
-    swappedFromUserId: string | null
     departmentId: string | null
     locationId: string | null
     shiftType: $Enums.ShiftType
@@ -4216,9 +3536,14 @@ export type $ShiftPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs 
     isExtraShift: boolean
     isOpen: boolean
     claimedAt: Date | null
+    /**
+     * Facility-local calendar date. Used for grouping and range queries.
+     */
     shiftDate: Date
-    startTime: string
-    endTime: string
+    /**
+     * IANA zone the shift was built in. Snapshot, so a later location change can't shift history.
+     */
+    timezone: string
     startsAt: Date
     endsAt: Date
     role: string | null
@@ -4568,18 +3893,17 @@ readonly fields: ShiftFieldRefs;
 export interface Prisma__ShiftClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
   tenant<T extends Prisma.TenantDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.TenantDefaultArgs<ExtArgs>>): Prisma.Prisma__TenantClient<runtime.Types.Result.GetResult<Prisma.$TenantPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
-  tenantCalendar<T extends Prisma.CalendarDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.CalendarDefaultArgs<ExtArgs>>): Prisma.Prisma__CalendarClient<runtime.Types.Result.GetResult<Prisma.$CalendarPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
-  staffCalendar<T extends Prisma.CalendarDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.CalendarDefaultArgs<ExtArgs>>): Prisma.Prisma__CalendarClient<runtime.Types.Result.GetResult<Prisma.$CalendarPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   shiftTemplate<T extends Prisma.Shift$shiftTemplateArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Shift$shiftTemplateArgs<ExtArgs>>): Prisma.Prisma__ShiftTemplateClient<runtime.Types.Result.GetResult<Prisma.$ShiftTemplatePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   user<T extends Prisma.UserDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.UserDefaultArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
-  membership<T extends Prisma.Shift$membershipArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Shift$membershipArgs<ExtArgs>>): Prisma.Prisma__MembershipClient<runtime.Types.Result.GetResult<Prisma.$MembershipPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  membership<T extends Prisma.MembershipDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.MembershipDefaultArgs<ExtArgs>>): Prisma.Prisma__MembershipClient<runtime.Types.Result.GetResult<Prisma.$MembershipPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   staffProfile<T extends Prisma.Shift$staffProfileArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Shift$staffProfileArgs<ExtArgs>>): Prisma.Prisma__StaffProfileClient<runtime.Types.Result.GetResult<Prisma.$StaffProfilePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   assignedBy<T extends Prisma.Shift$assignedByArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Shift$assignedByArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
-  swappedFrom<T extends Prisma.Shift$swappedFromArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Shift$swappedFromArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   department<T extends Prisma.Shift$departmentArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Shift$departmentArgs<ExtArgs>>): Prisma.Prisma__DepartmentClient<runtime.Types.Result.GetResult<Prisma.$DepartmentPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   location<T extends Prisma.Shift$locationArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Shift$locationArgs<ExtArgs>>): Prisma.Prisma__LocationClient<runtime.Types.Result.GetResult<Prisma.$LocationPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   attendances<T extends Prisma.Shift$attendancesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Shift$attendancesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ShiftAttendancePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   eodReports<T extends Prisma.Shift$eodReportsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Shift$eodReportsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ShiftEodReportPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  incidents<T extends Prisma.Shift$incidentsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Shift$incidentsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$IncidentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  swapRequests<T extends Prisma.Shift$swapRequestsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Shift$swapRequestsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ShiftSwapRequestPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -4611,14 +3935,11 @@ export interface Prisma__ShiftClient<T, Null = never, ExtArgs extends runtime.Ty
 export interface ShiftFieldRefs {
   readonly id: Prisma.FieldRef<"Shift", 'String'>
   readonly tenantId: Prisma.FieldRef<"Shift", 'String'>
-  readonly tenantCalendarId: Prisma.FieldRef<"Shift", 'String'>
-  readonly staffCalendarId: Prisma.FieldRef<"Shift", 'String'>
   readonly shiftTemplateId: Prisma.FieldRef<"Shift", 'String'>
   readonly userId: Prisma.FieldRef<"Shift", 'String'>
   readonly membershipId: Prisma.FieldRef<"Shift", 'String'>
   readonly staffProfileId: Prisma.FieldRef<"Shift", 'String'>
   readonly assignedById: Prisma.FieldRef<"Shift", 'String'>
-  readonly swappedFromUserId: Prisma.FieldRef<"Shift", 'String'>
   readonly departmentId: Prisma.FieldRef<"Shift", 'String'>
   readonly locationId: Prisma.FieldRef<"Shift", 'String'>
   readonly shiftType: Prisma.FieldRef<"Shift", 'ShiftType'>
@@ -4627,8 +3948,7 @@ export interface ShiftFieldRefs {
   readonly isOpen: Prisma.FieldRef<"Shift", 'Boolean'>
   readonly claimedAt: Prisma.FieldRef<"Shift", 'DateTime'>
   readonly shiftDate: Prisma.FieldRef<"Shift", 'DateTime'>
-  readonly startTime: Prisma.FieldRef<"Shift", 'String'>
-  readonly endTime: Prisma.FieldRef<"Shift", 'String'>
+  readonly timezone: Prisma.FieldRef<"Shift", 'String'>
   readonly startsAt: Prisma.FieldRef<"Shift", 'DateTime'>
   readonly endsAt: Prisma.FieldRef<"Shift", 'DateTime'>
   readonly role: Prisma.FieldRef<"Shift", 'String'>
@@ -5004,25 +4324,6 @@ export type Shift$shiftTemplateArgs<ExtArgs extends runtime.Types.Extensions.Int
 }
 
 /**
- * Shift.membership
- */
-export type Shift$membershipArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  /**
-   * Select specific fields to fetch from the Membership
-   */
-  select?: Prisma.MembershipSelect<ExtArgs> | null
-  /**
-   * Omit specific fields from the Membership
-   */
-  omit?: Prisma.MembershipOmit<ExtArgs> | null
-  /**
-   * Choose, which related nodes to fetch as well
-   */
-  include?: Prisma.MembershipInclude<ExtArgs> | null
-  where?: Prisma.MembershipWhereInput
-}
-
-/**
  * Shift.staffProfile
  */
 export type Shift$staffProfileArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -5045,25 +4346,6 @@ export type Shift$staffProfileArgs<ExtArgs extends runtime.Types.Extensions.Inte
  * Shift.assignedBy
  */
 export type Shift$assignedByArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  /**
-   * Select specific fields to fetch from the User
-   */
-  select?: Prisma.UserSelect<ExtArgs> | null
-  /**
-   * Omit specific fields from the User
-   */
-  omit?: Prisma.UserOmit<ExtArgs> | null
-  /**
-   * Choose, which related nodes to fetch as well
-   */
-  include?: Prisma.UserInclude<ExtArgs> | null
-  where?: Prisma.UserWhereInput
-}
-
-/**
- * Shift.swappedFrom
- */
-export type Shift$swappedFromArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   /**
    * Select specific fields to fetch from the User
    */
@@ -5163,6 +4445,54 @@ export type Shift$eodReportsArgs<ExtArgs extends runtime.Types.Extensions.Intern
   take?: number
   skip?: number
   distinct?: Prisma.ShiftEodReportScalarFieldEnum | Prisma.ShiftEodReportScalarFieldEnum[]
+}
+
+/**
+ * Shift.incidents
+ */
+export type Shift$incidentsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Incident
+   */
+  select?: Prisma.IncidentSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Incident
+   */
+  omit?: Prisma.IncidentOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.IncidentInclude<ExtArgs> | null
+  where?: Prisma.IncidentWhereInput
+  orderBy?: Prisma.IncidentOrderByWithRelationInput | Prisma.IncidentOrderByWithRelationInput[]
+  cursor?: Prisma.IncidentWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.IncidentScalarFieldEnum | Prisma.IncidentScalarFieldEnum[]
+}
+
+/**
+ * Shift.swapRequests
+ */
+export type Shift$swapRequestsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the ShiftSwapRequest
+   */
+  select?: Prisma.ShiftSwapRequestSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the ShiftSwapRequest
+   */
+  omit?: Prisma.ShiftSwapRequestOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ShiftSwapRequestInclude<ExtArgs> | null
+  where?: Prisma.ShiftSwapRequestWhereInput
+  orderBy?: Prisma.ShiftSwapRequestOrderByWithRelationInput | Prisma.ShiftSwapRequestOrderByWithRelationInput[]
+  cursor?: Prisma.ShiftSwapRequestWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.ShiftSwapRequestScalarFieldEnum | Prisma.ShiftSwapRequestScalarFieldEnum[]
 }
 
 /**

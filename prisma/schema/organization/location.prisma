@@ -39,12 +39,12 @@ model Location {
   isOperational     Boolean         @default(true)
   queueSequence     QueueSequence[]
   // Address
-  countryId String
-  country   Country @relation(fields: [countryId], references: [id])
-  stateId   String?
-  state     State?  @relation(fields: [stateId], references: [id])
-  cityId    String?
-  city      City?   @relation(fields: [cityId], references: [id])
+  countryId         String
+  country           Country         @relation(fields: [countryId], references: [id])
+  stateId           String?
+  state             State?          @relation(fields: [stateId], references: [id])
+  cityId            String?
+  city              City?           @relation(fields: [cityId], references: [id])
   addressLine1      String?
   addressLine2      String?
   postalCode        String?
@@ -60,41 +60,43 @@ model Location {
   membershipRoles       MembershipRole[]       @relation("MembershipRoleLocation")
   membershipInviteRoles MembershipInviteRole[] @relation("MembershipInviteRoleLocation")
   sessions              Session[]              @relation("SessionLocation")
-  patientTransfersFrom PatientTransfer[] @relation("PatientTransferSourceLocation")
-  patientTransfersTo   PatientTransfer[] @relation("PatientTransferDestinationLocation")
-  departments      Department[]
-  staffProfiles    StaffProfile[]
-  staffAssignments StaffAssignment[]
-  wards            Ward[]
+  patientTransfersFrom  PatientTransfer[]      @relation("PatientTransferSourceLocation")
+  patientTransfersTo    PatientTransfer[]      @relation("PatientTransferDestinationLocation")
+  departments           Department[]
+  staffProfiles         StaffProfile[]
+  staffAssignments      StaffAssignment[]
+  wards                 Ward[]
 
   primaryUsers       User[]             @relation("UserPrimaryLocation")
   primaryMemberships Membership[]       @relation("MembershipPrimaryLocation")
   primaryInvites     MembershipInvite[] @relation("InvitePrimaryLocation")
 
-  appointments    Appointment[]
-  calendarEvents  CalendarEvent[]
-  encounters      Encounter[]
-  shiftTemplates  ShiftTemplate[]
-  shifts          Shift[]
+  appointments     Appointment[]
+  calendarEvents   CalendarEvent[]
+  encounters       Encounter[]
+  shiftTemplates   ShiftTemplate[]
+  shifts           Shift[]
   shiftAttendances ShiftAttendance[]
   shiftEodReports  ShiftEodReport[]
-  labOrders       LabOrder[]
-  radiologyOrders RadiologyOrder[]
-  dispenseRecords DispenseRecord[]
+  leaveRequests    LeaveRequest[]
+  labOrders        LabOrder[]
+  radiologyOrders  RadiologyOrder[]
+  dispenseRecords  DispenseRecord[]
 
+  incidents      Incident[]
   invoices       Invoice[]
   payments       Payment[]
   inventoryItems InventoryItem[]
   stockMovements StockMovement[]
   locationImages LocationImage[]
-  createdAt DateTime  @default(now())
-  updatedAt DateTime  @updatedAt
-  deletedAt DateTime?
+  createdAt      DateTime        @default(now())
+  updatedAt      DateTime        @updatedAt
+  deletedAt      DateTime?
 
   @@unique([tenantId, code])
   @@index([tenantId, type])
   @@index([tenantId, isOperational])
-   @@index([countryId])
+  @@index([countryId])
   @@index([stateId])
   @@index([cityId])
   @@index([tenantId, countryId, stateId, cityId])
@@ -102,10 +104,10 @@ model Location {
 }
 
 model LocationImage {
-  id         String   @id @default(uuid())
+  id         String @id @default(uuid())
   locationId String
 
-  location Location @relation( fields: [locationId], references: [id],onDelete: Cascade)
+  location Location @relation(fields: [locationId], references: [id], onDelete: Cascade)
 
   url       String
   fileName  String?

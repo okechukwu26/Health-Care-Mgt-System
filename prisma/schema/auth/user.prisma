@@ -28,42 +28,50 @@ model User {
   lastLoginAt  DateTime?
 
   primaryLocationId String?
-  primaryLocation   Location? @relation("UserPrimaryLocation", fields: [primaryLocationId], references: [id], onDelete: SetNull)
-  deactivatedMember    Membership[]  @relation("deactivatedBy")
-  otp      Otp?
-  sessions Session[]
-  profileUrl   String?
-  memberships Membership[]
-  hasChangePassword    Boolean @default(false)
-  invitesSent     MembershipInvite[] @relation("InvitesSent")
-  invitesAccepted MembershipInvite[] @relation("InvitesAccepted")
-  inviteRevoked MembershipInvite[] @relation("InvitesRevoked")
+  primaryLocation   Location?          @relation("UserPrimaryLocation", fields: [primaryLocationId], references: [id], onDelete: SetNull)
+  deactivatedMember Membership[]       @relation("deactivatedBy")
+  otp               Otp?
+  sessions          Session[]
+  profileUrl        String?
+  memberships       Membership[]
+  hasChangePassword Boolean            @default(false)
+  invitesSent       MembershipInvite[] @relation("InvitesSent")
+  invitesAccepted   MembershipInvite[] @relation("InvitesAccepted")
+  inviteRevoked     MembershipInvite[] @relation("InvitesRevoked")
 
-  appointmentsAsClinician Appointment[]
-  encountersAsClinician   Encounter[]
-  prescriptionsWritten    Prescription[]
-  labOrdersOrdered        LabOrder[]
-  radiologyOrdersOrdered  RadiologyOrder[]
-  admissionsAdmitted      Admission[]      @relation("AdmissionAdmittedBy")
-  admissionsDischarged    Admission[]      @relation("AdmissionDischargedBy")
-  bedOccupanciesCheckedIn  BedOccupancy[]   @relation("BedOccupancyCheckedInBy")
-  bedOccupanciesCheckedOut BedOccupancy[]   @relation("BedOccupancyCheckedOutBy")
-  dispenseRecordsHandled  DispenseRecord[]
-
-  stockMovementsCreated StockMovement[]
-  createdInvoices       Invoice[]       @relation("InvoiceCreatedBy")
-  createdPayments       Payment[]       @relation("PaymentCreatedBy")
+  appointmentsAsClinician  Appointment[]
+  encountersAsClinician    Encounter[]
+  prescriptionsWritten     Prescription[]
+  labOrdersOrdered         LabOrder[]
+  radiologyOrdersOrdered   RadiologyOrder[]
+  admissionsAdmitted       Admission[]        @relation("AdmissionAdmittedBy")
+  admissionsDischarged     Admission[]        @relation("AdmissionDischargedBy")
+  bedOccupanciesCheckedIn  BedOccupancy[]     @relation("BedOccupancyCheckedInBy")
+  bedOccupanciesCheckedOut BedOccupancy[]     @relation("BedOccupancyCheckedOutBy")
+  dispenseRecordsHandled   DispenseRecord[]
+  swapsRequested           ShiftSwapRequest[] @relation("UserSwapsRequested")
+  swapsTargeted            ShiftSwapRequest[] @relation("UserSwapsTargeted")
+  swapsApproved            ShiftSwapRequest[] @relation("UserSwapsApproved")
+  attendancesAdjusted      ShiftAttendance[]  @relation("UserAttendanceAdjusted")
+  incidentsReported        Incident[]         @relation("UserIncidentsReported")
+  incidentsAssigned        Incident[]         @relation("UserIncidentsAssigned")
+  timesheetsReviewed       Timesheet[]        @relation("TimesheetReviewer")
+  stockMovementsCreated    StockMovement[]
+  createdInvoices          Invoice[]          @relation("InvoiceCreatedBy")
+  createdPayments          Payment[]          @relation("PaymentCreatedBy")
 
   staffCalendars        Calendar[]      @relation("UserStaffCalendar")
   calendarEvents        CalendarEvent[] @relation("UserCalendarEvents")
   assignedShifts        Shift[]         @relation("ShiftAssignedTo")
   assignedShiftsCreated Shift[]         @relation("ShiftAssignedBy")
-  swappedFromShifts     Shift[]         @relation("ShiftSwappedFrom")
-  shiftAttendances      ShiftAttendance[] @relation("UserShiftAttendances")
+
+  shiftAttendances      ShiftAttendance[]      @relation("UserShiftAttendances")
   shiftAttendanceBreaks ShiftAttendanceBreak[] @relation("UserShiftAttendanceBreaks")
-  eodReportsAuthored    ShiftEodReport[]  @relation("UserEodReportsAuthored")
-  eodReportsHandedOver  ShiftEodReport[]  @relation("UserEodReportsHandedOver")
-  eodReportsReviewed    ShiftEodReport[]  @relation("UserEodReportsReviewed")
+  eodReportsAuthored    ShiftEodReport[]       @relation("UserEodReportsAuthored")
+  eodReportsHandedOver  ShiftEodReport[]       @relation("UserEodReportsHandedOver")
+  eodReportsReviewed    ShiftEodReport[]       @relation("UserEodReportsReviewed")
+  leaveRequestsAuthored LeaveRequest[]         @relation("UserLeaveRequestsAuthored")
+  leaveRequestsReviewed LeaveRequest[]         @relation("UserLeaveRequestsReviewed")
 
   auditLogs     AuditLog[]
   notifications Notification[]

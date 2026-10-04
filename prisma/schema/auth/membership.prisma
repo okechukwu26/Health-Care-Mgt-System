@@ -17,28 +17,28 @@ enum MembershipStatus {
 /// belong to two hospitals" possible: User is the identity, Membership is
 /// the (tenant, access-level) pair — a person can have many.
 model Membership {
-  id                  String       @id @default(uuid())
-  userId              String
-  tenantId            String
-  createdLocation     Location[]
-  createdDepartment   Department[]
-  user                User         @relation(fields: [userId], references: [id], onDelete: Cascade)
-  tenant              Tenant       @relation(fields: [tenantId], references: [id], onDelete: Cascade)
-  lastKnownRoles      Json?
-  type                MembershipType   @default(STANDARD)
-  status              MembershipStatus @default(INVITED)
-  patients            Patient[]        @relation("PatientRegisteredBy")
+  id                String           @id @default(uuid())
+  userId            String
+  tenantId          String
+  createdLocation   Location[]
+  createdDepartment Department[]
+  user              User             @relation(fields: [userId], references: [id], onDelete: Cascade)
+  tenant            Tenant           @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  lastKnownRoles    Json?
+  type              MembershipType   @default(STANDARD)
+  status            MembershipStatus @default(INVITED)
+  patients          Patient[]        @relation("PatientRegisteredBy")
   patientAccount    PatientAccount[] @relation("PatientAccountRegisteredBy")
-
-  deactivatedAt   DateTime?
-  deactivatedById String?
-  deactivatedBy   User?  @relation("deactivatedBy", fields: [deactivatedById], references: [id])
+  timesheets        Timesheet[]
+  deactivatedAt     DateTime?
+  deactivatedById   String?
+  deactivatedBy     User?            @relation("deactivatedBy", fields: [deactivatedById], references: [id])
 
   // Links a rehired membership back to the employment period it followed.
   // Null for a member's first-ever membership at this tenant.
   previousMembershipId String?     @unique
   previousMembership   Membership? @relation("MembershipRehire", fields: [previousMembershipId], references: [id], onDelete: SetNull)
-  rehiredAs             Membership? @relation("MembershipRehire")
+  rehiredAs            Membership? @relation("MembershipRehire")
 
   // Back-reference for MembershipInvite.previousMembership — lets a
   // deactivated Membership look up the invite that was sent to rehire it,
@@ -55,19 +55,20 @@ model Membership {
   primaryLocation   Location?   @relation("MembershipPrimaryLocation", fields: [primaryLocationId], references: [id], onDelete: SetNull)
   primaryDepartment Department? @relation("MembershipPrimaryDepartment", fields: [primaryDepartmentId], references: [id], onDelete: SetNull)
 
-  roles        MembershipRole[]
-  sessions     Session[]
-  invite       MembershipInvite? @relation("MembershipToInvite")
-  staffProfile StaffProfile?
-  shifts       Shift[]
-  shiftAttendances ShiftAttendance[]
+  roles                MembershipRole[]
+  sessions             Session[]
+  invite               MembershipInvite?  @relation("MembershipToInvite")
+  staffProfile         StaffProfile?
+  shifts               Shift[]
+  shiftAttendances     ShiftAttendance[]
+  leaveRequests        LeaveRequest[]
   initiatedConnections TenantConnection[] @relation("TenantConnectionInitiator")
   respondedConnections TenantConnection[] @relation("TenantConnectionResponder")
   dispatchedTransfers  PatientTransfer[]  @relation("TransferDispatchedBy")
-  acceptedTransfers   PatientTransfer[] @relation("TransferAcceptedBy")
-  createdAt DateTime  @default(now())
-  updatedAt DateTime  @updatedAt
-  deletedAt DateTime?
+  acceptedTransfers    PatientTransfer[]  @relation("TransferAcceptedBy")
+  createdAt            DateTime           @default(now())
+  updatedAt            DateTime           @updatedAt
+  deletedAt            DateTime?
 
   @@index([tenantId, status])
   @@index([userId])
@@ -75,6 +76,7 @@ model Membership {
   @@index([primaryDepartmentId])
   @@index([previousMembershipId])
 }
+
 model MembershipRole {
   id String @id @default(uuid())
 
@@ -94,7 +96,6 @@ model MembershipRole {
 
   createdAt DateTime @default(now())
 
-  
   @@unique([membershipId, roleId])
   @@index([membershipId])
   @@index([roleId])

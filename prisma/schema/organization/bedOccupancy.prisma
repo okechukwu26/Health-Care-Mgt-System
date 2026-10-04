@@ -6,7 +6,7 @@ enum BedOccupancyStatus {
 }
 
 model BedOccupancy {
-  id        String  @id @default(uuid())
+  id        String @id @default(uuid())
   tenantId  String
   bedId     String
   patientId String
@@ -17,9 +17,9 @@ model BedOccupancy {
   checkedInById  String?
   checkedOutById String?
 
-  checkInAt           DateTime  @default(now())
+  checkInAt          DateTime  @default(now())
   expectedCheckOutAt DateTime?
-  checkOutAt          DateTime?
+  checkOutAt         DateTime?
 
   status         BedOccupancyStatus @default(OCCUPIED)
   notes          String?            @db.Text

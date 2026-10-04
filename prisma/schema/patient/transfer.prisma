@@ -30,26 +30,26 @@ enum PatientTransferStatus {
 }
 
 model TenantConnection {
-  id                 String                 @id @default(uuid())
-  requesterTenantId  String
-  requesterTenant    Tenant                 @relation("TenantConnectionRequester", fields: [requesterTenantId], references: [id], onDelete: Cascade)
-  receiverTenantId   String
-  receiverTenant     Tenant                 @relation("TenantConnectionReceiver", fields: [receiverTenantId], references: [id], onDelete: Cascade)
-  
-  status             TenantConnectionStatus @default(PENDING)
-  notes              String?                @db.Text
-  
+  id                String @id @default(uuid())
+  requesterTenantId String
+  requesterTenant   Tenant @relation("TenantConnectionRequester", fields: [requesterTenantId], references: [id], onDelete: Cascade)
+  receiverTenantId  String
+  receiverTenant    Tenant @relation("TenantConnectionReceiver", fields: [receiverTenantId], references: [id], onDelete: Cascade)
+
+  status TenantConnectionStatus @default(PENDING)
+  notes  String?                @db.Text
+
   initiatedByMembershipId String?
-  initiatedByMembership   Membership?          @relation("TenantConnectionInitiator", fields: [initiatedByMembershipId], references: [id], onDelete: SetNull)
-  
+  initiatedByMembership   Membership? @relation("TenantConnectionInitiator", fields: [initiatedByMembershipId], references: [id], onDelete: SetNull)
+
   respondedByMembershipId String?
-  respondedByMembership   Membership?          @relation("TenantConnectionResponder", fields: [respondedByMembershipId], references: [id], onDelete: SetNull)
+  respondedByMembership   Membership? @relation("TenantConnectionResponder", fields: [respondedByMembershipId], references: [id], onDelete: SetNull)
 
-  respondedAt        DateTime?
-  createdAt          DateTime               @default(now())
-  updatedAt          DateTime               @updatedAt
+  respondedAt DateTime?
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
 
-  transfers          PatientTransfer[]
+  transfers PatientTransfer[]
 
   @@unique([requesterTenantId, receiverTenantId])
   @@index([requesterTenantId, status])
@@ -57,63 +57,63 @@ model TenantConnection {
 }
 
 model PatientTransfer {
-  id                    String                @id @default(uuid())
-  
+  id String @id @default(uuid())
+
   // Source Tenant (Sender)
-  sourceTenantId        String
-  sourceTenant          Tenant                @relation("PatientTransfersSent", fields: [sourceTenantId], references: [id], onDelete: Cascade)
-    sourceLocationId      String
-  sourceLocation        Location              @relation("PatientTransferSourceLocation", fields: [sourceLocationId], references: [id], onDelete: Restrict)
+  sourceTenantId   String
+  sourceTenant     Tenant   @relation("PatientTransfersSent", fields: [sourceTenantId], references: [id], onDelete: Cascade)
+  sourceLocationId String
+  sourceLocation   Location @relation("PatientTransferSourceLocation", fields: [sourceLocationId], references: [id], onDelete: Restrict)
 
   // Destination Tenant (Receiver) - optional if sending to an external facility without VitalCore tenant
   destinationTenantId   String?
-  destinationTenant     Tenant?               @relation("PatientTransfersReceived", fields: [destinationTenantId], references: [id], onDelete: SetNull)
-    destinationLocationId String?
-  destinationLocation   Location?             @relation("PatientTransferDestinationLocation", fields: [destinationLocationId], references: [id], onDelete: SetNull)
-   destinationPatientId  String?               @unique
-  destinationPatient    Patient?              @relation("PatientTransferDestinationPatient", fields: [destinationPatientId], references: [id], onDelete: SetNull)
+  destinationTenant     Tenant?   @relation("PatientTransfersReceived", fields: [destinationTenantId], references: [id], onDelete: SetNull)
+  destinationLocationId String?
+  destinationLocation   Location? @relation("PatientTransferDestinationLocation", fields: [destinationLocationId], references: [id], onDelete: SetNull)
+  destinationPatientId  String?   @unique
+  destinationPatient    Patient?  @relation("PatientTransferDestinationPatient", fields: [destinationPatientId], references: [id], onDelete: SetNull)
 
-  tenantConnectionId    String?
-  tenantConnection      TenantConnection?     @relation(fields: [tenantConnectionId], references: [id], onDelete: SetNull)
-  
+  tenantConnectionId String?
+  tenantConnection   TenantConnection? @relation(fields: [tenantConnectionId], references: [id], onDelete: SetNull)
+
   // Destination facility name
-  destinationFacility   String
-  
+  destinationFacility String
+
   // Patient link in source tenant
-  patientId             String?
-  patient               Patient?              @relation("PatientTransfers", fields: [patientId], references: [id], onDelete: SetNull)
-  
+  patientId String?
+  patient   Patient? @relation("PatientTransfers", fields: [patientId], references: [id], onDelete: SetNull)
+
   // Snapshot fields in case patient is transferred across tenants
-  patientName           String
-  mrn                   String
-  gender                Gender?               @default(UNKNOWN)
-  dateOfBirth           DateTime?
-  bloodGroup            String?
-  
+  patientName String
+  mrn         String
+  gender      Gender?   @default(UNKNOWN)
+  dateOfBirth DateTime?
+  bloodGroup  String?
+
   // Clinical details
-  transferReason        String                @db.Text
-  clinicalSummary       String?               @db.Text
-  transportMode         TransportMode         @default(ALS_AMBULANCE)
-  urgency               TransferUrgency       @default(HIGH)
-  status                PatientTransferStatus @default(PENDING)
-  
+  transferReason  String                @db.Text
+  clinicalSummary String?               @db.Text
+  transportMode   TransportMode         @default(ALS_AMBULANCE)
+  urgency         TransferUrgency       @default(HIGH)
+  status          PatientTransferStatus @default(PENDING)
+
   // Staff involvement
   dispatchedByMembershipId String?
-  dispatchedByMembership   Membership?        @relation("TransferDispatchedBy", fields: [dispatchedByMembershipId], references: [id], onDelete: SetNull)
-  acceptedByMembershipId    String?
-  acceptedByMembership    Membership?  @relation("TransferAcceptedBy", fields: [acceptedByMembershipId], references: [id], onDelete: SetNull)
-  receivingDoctor       String?
-  accompanyingNurse     String?
-  
-  dispatchedAt          DateTime?
-  receivedAt            DateTime?
-  completedAt           DateTime?
-  
-  notes                 String?               @db.Text
-  
-  createdAt             DateTime              @default(now())
-  updatedAt             DateTime              @updatedAt
-  deletedAt             DateTime?
+  dispatchedByMembership   Membership? @relation("TransferDispatchedBy", fields: [dispatchedByMembershipId], references: [id], onDelete: SetNull)
+  acceptedByMembershipId   String?
+  acceptedByMembership     Membership? @relation("TransferAcceptedBy", fields: [acceptedByMembershipId], references: [id], onDelete: SetNull)
+  receivingDoctor          String?
+  accompanyingNurse        String?
+
+  dispatchedAt DateTime?
+  receivedAt   DateTime?
+  completedAt  DateTime?
+
+  notes String? @db.Text
+
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+  deletedAt DateTime?
 
   @@index([sourceTenantId, status])
   @@index([destinationTenantId, status])

@@ -24,30 +24,30 @@ model Patient {
   tenantId String
   tenant   Tenant @relation(fields: [tenantId], references: [id])
 
-  medicalRecordNo String
-  firstName       String
-  lastName        String
-  otherNames      String?
-  dateOfBirth     DateTime?
-  sex             Sex           @default(UNKNOWN)
-  gender          Gender        @default(UNKNOWN)
-  maritalStatus   String?
-  bloodGroup      String?
-  genotype        String?
-  status          PatientStatus @default(ACTIVE)
-  email           String?
-  phone           String?
-  address         String?
-  country         String?
-  stateProvince   String?
-  city            String?
-  postalCode      String?
+  medicalRecordNo          String
+  firstName                String
+  lastName                 String
+  otherNames               String?
+  dateOfBirth              DateTime?
+  sex                      Sex                @default(UNKNOWN)
+  gender                   Gender             @default(UNKNOWN)
+  maritalStatus            String?
+  bloodGroup               String?
+  genotype                 String?
+  status                   PatientStatus      @default(ACTIVE)
+  email                    String?
+  phone                    String?
+  address                  String?
+  country                  String?
+  stateProvince            String?
+  city                     String?
+  postalCode               String?
   // transferSourceOf      PatientTransfer[] @relation("PatientTransfers")
-  createdFromTransfer   PatientTransfer?  @relation("PatientTransferDestinationPatient")
-  nationality String?
-  language    String?
-  religion    String?
-  patientImage  String?
+  createdFromTransfer      PatientTransfer?   @relation("PatientTransferDestinationPatient")
+  nationality              String?
+  language                 String?
+  religion                 String?
+  patientImage             String?
   emergencyContacts        EmergencyContact[]
   insurancePolicies        InsurancePolicy[]
   allergies                Allergy[]
@@ -67,9 +67,9 @@ model Patient {
   transfers                PatientTransfer[]  @relation("PatientTransfers")
   calendars                Calendar[]         @relation("PatientCalendar")
   calendarEvents           CalendarEvent[]
-  createdAt DateTime  @default(now())
-  updatedAt DateTime  @updatedAt
-  deletedAt DateTime?
+  createdAt                DateTime           @default(now())
+  updatedAt                DateTime           @updatedAt
+  deletedAt                DateTime?
 
   @@unique([tenantId, medicalRecordNo])
   @@index([tenantId, lastName, firstName])
@@ -86,26 +86,26 @@ enum PatientAccountStatus {
 }
 
 model PatientAccount {
-  id        String  @id @default(uuid())
-  patientId String  @unique
-  tenantId  String
-  hasChangePassword    Boolean @default(false)
-  patient Patient @relation( fields: [patientId],references: [id],onDelete: Cascade)
+  id                String  @id @default(uuid())
+  patientId         String  @unique
+  tenantId          String
+  hasChangePassword Boolean @default(false)
+  patient           Patient @relation(fields: [patientId], references: [id], onDelete: Cascade)
 
-  tenant Tenant @relation(fields: [tenantId],references: [id], onDelete: Cascade )
+  tenant                   Tenant               @relation(fields: [tenantId], references: [id], onDelete: Cascade)
   registeredByMembershipId String?
-  registeredByMembership   Membership?        @relation("PatientAccountRegisteredBy", fields: [registeredByMembershipId], references: [id], onDelete: SetNull)
-  email         String?
-  passwordHash  String?
-  status        PatientAccountStatus @default(PENDING)
+  registeredByMembership   Membership?          @relation("PatientAccountRegisteredBy", fields: [registeredByMembershipId], references: [id], onDelete: SetNull)
+  email                    String?
+  passwordHash             String?
+  status                   PatientAccountStatus @default(PENDING)
 
-  emailVerifiedAt DateTime?
-  lastLoginAt     DateTime?
-  failedLoginAttempts Int @default(0)
-  lockedUntil     DateTime?
+  emailVerifiedAt     DateTime?
+  lastLoginAt         DateTime?
+  failedLoginAttempts Int       @default(0)
+  lockedUntil         DateTime?
 
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
   deletedAt DateTime?
 
   sessions PatientSession[]

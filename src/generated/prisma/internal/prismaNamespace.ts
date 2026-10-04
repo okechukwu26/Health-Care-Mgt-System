@@ -419,13 +419,17 @@ export const ModelName = {
   LocationImage: 'LocationImage',
   Room: 'Room',
   Bed: 'Bed',
+  LeaveRequest: 'LeaveRequest',
   Calendar: 'Calendar',
   CalendarEvent: 'CalendarEvent',
   ShiftTemplate: 'ShiftTemplate',
   Shift: 'Shift',
+  ShiftSwapRequest: 'ShiftSwapRequest',
   ShiftAttendance: 'ShiftAttendance',
   ShiftAttendanceBreak: 'ShiftAttendanceBreak',
   ShiftEodReport: 'ShiftEodReport',
+  Incident: 'Incident',
+  Timesheet: 'Timesheet',
   StaffProfile: 'StaffProfile',
   StaffAssignment: 'StaffAssignment',
   Ward: 'Ward',
@@ -476,7 +480,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "membership" | "membershipRole" | "membershipInvite" | "membershipInviteRole" | "otp" | "rolePermission" | "permission" | "role" | "user" | "session" | "admission" | "appointment" | "appointmentChangeRequest" | "diagnoses" | "encounter" | "prescription" | "prescriptionItem" | "queueSequence" | "vitalSign" | "invoice" | "invoiceItem" | "payment" | "inventoryItem" | "stockImage" | "stockMovement" | "labOrder" | "labOrderItem" | "labTestCatalog" | "bedOccupancy" | "department" | "departmentImage" | "location" | "locationImage" | "room" | "bed" | "calendar" | "calendarEvent" | "shiftTemplate" | "shift" | "shiftAttendance" | "shiftAttendanceBreak" | "shiftEodReport" | "staffProfile" | "staffAssignment" | "ward" | "allergy" | "emergencyContact" | "insurancePolicy" | "patient" | "patientAccount" | "patientSession" | "tenantConnection" | "patientTransfer" | "dispenseRecord" | "dispenseItem" | "medication" | "radiologyOrder" | "radiologyOrderItem" | "radiologyTestCatalog" | "country" | "state" | "city" | "auditLog" | "notification" | "fileAttachment" | "tenantSetting" | "subscriptionPlan" | "planPrice" | "planPriceProvider" | "planLimit" | "planFeature" | "tenantSubscription" | "subscriptionProvider" | "paymentWebhookEvent" | "tenantSubscriptionEvent" | "tenant" | "mrnSequence"
+    modelProps: "membership" | "membershipRole" | "membershipInvite" | "membershipInviteRole" | "otp" | "rolePermission" | "permission" | "role" | "user" | "session" | "admission" | "appointment" | "appointmentChangeRequest" | "diagnoses" | "encounter" | "prescription" | "prescriptionItem" | "queueSequence" | "vitalSign" | "invoice" | "invoiceItem" | "payment" | "inventoryItem" | "stockImage" | "stockMovement" | "labOrder" | "labOrderItem" | "labTestCatalog" | "bedOccupancy" | "department" | "departmentImage" | "location" | "locationImage" | "room" | "bed" | "leaveRequest" | "calendar" | "calendarEvent" | "shiftTemplate" | "shift" | "shiftSwapRequest" | "shiftAttendance" | "shiftAttendanceBreak" | "shiftEodReport" | "incident" | "timesheet" | "staffProfile" | "staffAssignment" | "ward" | "allergy" | "emergencyContact" | "insurancePolicy" | "patient" | "patientAccount" | "patientSession" | "tenantConnection" | "patientTransfer" | "dispenseRecord" | "dispenseItem" | "medication" | "radiologyOrder" | "radiologyOrderItem" | "radiologyTestCatalog" | "country" | "state" | "city" | "auditLog" | "notification" | "fileAttachment" | "tenantSetting" | "subscriptionPlan" | "planPrice" | "planPriceProvider" | "planLimit" | "planFeature" | "tenantSubscription" | "subscriptionProvider" | "paymentWebhookEvent" | "tenantSubscriptionEvent" | "tenant" | "mrnSequence"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -2790,6 +2794,72 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    LeaveRequest: {
+      payload: Prisma.$LeaveRequestPayload<ExtArgs>
+      fields: Prisma.LeaveRequestFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.LeaveRequestFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LeaveRequestPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.LeaveRequestFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LeaveRequestPayload>
+        }
+        findFirst: {
+          args: Prisma.LeaveRequestFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LeaveRequestPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.LeaveRequestFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LeaveRequestPayload>
+        }
+        findMany: {
+          args: Prisma.LeaveRequestFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LeaveRequestPayload>[]
+        }
+        create: {
+          args: Prisma.LeaveRequestCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LeaveRequestPayload>
+        }
+        createMany: {
+          args: Prisma.LeaveRequestCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        delete: {
+          args: Prisma.LeaveRequestDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LeaveRequestPayload>
+        }
+        update: {
+          args: Prisma.LeaveRequestUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LeaveRequestPayload>
+        }
+        deleteMany: {
+          args: Prisma.LeaveRequestDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.LeaveRequestUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        upsert: {
+          args: Prisma.LeaveRequestUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LeaveRequestPayload>
+        }
+        aggregate: {
+          args: Prisma.LeaveRequestAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateLeaveRequest>
+        }
+        groupBy: {
+          args: Prisma.LeaveRequestGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.LeaveRequestGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.LeaveRequestCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.LeaveRequestCountAggregateOutputType> | number
+        }
+      }
+    }
     Calendar: {
       payload: Prisma.$CalendarPayload<ExtArgs>
       fields: Prisma.CalendarFieldRefs
@@ -3054,6 +3124,72 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    ShiftSwapRequest: {
+      payload: Prisma.$ShiftSwapRequestPayload<ExtArgs>
+      fields: Prisma.ShiftSwapRequestFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.ShiftSwapRequestFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ShiftSwapRequestPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.ShiftSwapRequestFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ShiftSwapRequestPayload>
+        }
+        findFirst: {
+          args: Prisma.ShiftSwapRequestFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ShiftSwapRequestPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.ShiftSwapRequestFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ShiftSwapRequestPayload>
+        }
+        findMany: {
+          args: Prisma.ShiftSwapRequestFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ShiftSwapRequestPayload>[]
+        }
+        create: {
+          args: Prisma.ShiftSwapRequestCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ShiftSwapRequestPayload>
+        }
+        createMany: {
+          args: Prisma.ShiftSwapRequestCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        delete: {
+          args: Prisma.ShiftSwapRequestDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ShiftSwapRequestPayload>
+        }
+        update: {
+          args: Prisma.ShiftSwapRequestUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ShiftSwapRequestPayload>
+        }
+        deleteMany: {
+          args: Prisma.ShiftSwapRequestDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.ShiftSwapRequestUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        upsert: {
+          args: Prisma.ShiftSwapRequestUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ShiftSwapRequestPayload>
+        }
+        aggregate: {
+          args: Prisma.ShiftSwapRequestAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateShiftSwapRequest>
+        }
+        groupBy: {
+          args: Prisma.ShiftSwapRequestGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.ShiftSwapRequestGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.ShiftSwapRequestCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.ShiftSwapRequestCountAggregateOutputType> | number
+        }
+      }
+    }
     ShiftAttendance: {
       payload: Prisma.$ShiftAttendancePayload<ExtArgs>
       fields: Prisma.ShiftAttendanceFieldRefs
@@ -3249,6 +3385,138 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         count: {
           args: Prisma.ShiftEodReportCountArgs<ExtArgs>
           result: runtime.Types.Utils.Optional<Prisma.ShiftEodReportCountAggregateOutputType> | number
+        }
+      }
+    }
+    Incident: {
+      payload: Prisma.$IncidentPayload<ExtArgs>
+      fields: Prisma.IncidentFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.IncidentFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$IncidentPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.IncidentFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$IncidentPayload>
+        }
+        findFirst: {
+          args: Prisma.IncidentFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$IncidentPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.IncidentFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$IncidentPayload>
+        }
+        findMany: {
+          args: Prisma.IncidentFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$IncidentPayload>[]
+        }
+        create: {
+          args: Prisma.IncidentCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$IncidentPayload>
+        }
+        createMany: {
+          args: Prisma.IncidentCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        delete: {
+          args: Prisma.IncidentDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$IncidentPayload>
+        }
+        update: {
+          args: Prisma.IncidentUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$IncidentPayload>
+        }
+        deleteMany: {
+          args: Prisma.IncidentDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.IncidentUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        upsert: {
+          args: Prisma.IncidentUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$IncidentPayload>
+        }
+        aggregate: {
+          args: Prisma.IncidentAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateIncident>
+        }
+        groupBy: {
+          args: Prisma.IncidentGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.IncidentGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.IncidentCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.IncidentCountAggregateOutputType> | number
+        }
+      }
+    }
+    Timesheet: {
+      payload: Prisma.$TimesheetPayload<ExtArgs>
+      fields: Prisma.TimesheetFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.TimesheetFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TimesheetPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.TimesheetFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TimesheetPayload>
+        }
+        findFirst: {
+          args: Prisma.TimesheetFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TimesheetPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.TimesheetFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TimesheetPayload>
+        }
+        findMany: {
+          args: Prisma.TimesheetFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TimesheetPayload>[]
+        }
+        create: {
+          args: Prisma.TimesheetCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TimesheetPayload>
+        }
+        createMany: {
+          args: Prisma.TimesheetCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        delete: {
+          args: Prisma.TimesheetDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TimesheetPayload>
+        }
+        update: {
+          args: Prisma.TimesheetUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TimesheetPayload>
+        }
+        deleteMany: {
+          args: Prisma.TimesheetDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.TimesheetUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        upsert: {
+          args: Prisma.TimesheetUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TimesheetPayload>
+        }
+        aggregate: {
+          args: Prisma.TimesheetAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateTimesheet>
+        }
+        groupBy: {
+          args: Prisma.TimesheetGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.TimesheetGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.TimesheetCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.TimesheetCountAggregateOutputType> | number
         }
       }
     }
@@ -6268,6 +6536,30 @@ export const BedScalarFieldEnum = {
 export type BedScalarFieldEnum = (typeof BedScalarFieldEnum)[keyof typeof BedScalarFieldEnum]
 
 
+export const LeaveRequestScalarFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  membershipId: 'membershipId',
+  userId: 'userId',
+  departmentId: 'departmentId',
+  locationId: 'locationId',
+  leaveType: 'leaveType',
+  status: 'status',
+  startDate: 'startDate',
+  endDate: 'endDate',
+  daysCount: 'daysCount',
+  reason: 'reason',
+  reviewedById: 'reviewedById',
+  reviewedAt: 'reviewedAt',
+  reviewNote: 'reviewNote',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+  deletedAt: 'deletedAt'
+} as const
+
+export type LeaveRequestScalarFieldEnum = (typeof LeaveRequestScalarFieldEnum)[keyof typeof LeaveRequestScalarFieldEnum]
+
+
 export const CalendarScalarFieldEnum = {
   id: 'id',
   tenantId: 'tenantId',
@@ -6334,14 +6626,11 @@ export type ShiftTemplateScalarFieldEnum = (typeof ShiftTemplateScalarFieldEnum)
 export const ShiftScalarFieldEnum = {
   id: 'id',
   tenantId: 'tenantId',
-  tenantCalendarId: 'tenantCalendarId',
-  staffCalendarId: 'staffCalendarId',
   shiftTemplateId: 'shiftTemplateId',
   userId: 'userId',
   membershipId: 'membershipId',
   staffProfileId: 'staffProfileId',
   assignedById: 'assignedById',
-  swappedFromUserId: 'swappedFromUserId',
   departmentId: 'departmentId',
   locationId: 'locationId',
   shiftType: 'shiftType',
@@ -6350,8 +6639,7 @@ export const ShiftScalarFieldEnum = {
   isOpen: 'isOpen',
   claimedAt: 'claimedAt',
   shiftDate: 'shiftDate',
-  startTime: 'startTime',
-  endTime: 'endTime',
+  timezone: 'timezone',
   startsAt: 'startsAt',
   endsAt: 'endsAt',
   role: 'role',
@@ -6365,6 +6653,26 @@ export const ShiftScalarFieldEnum = {
 export type ShiftScalarFieldEnum = (typeof ShiftScalarFieldEnum)[keyof typeof ShiftScalarFieldEnum]
 
 
+export const ShiftSwapRequestScalarFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  shiftId: 'shiftId',
+  requestedById: 'requestedById',
+  targetUserId: 'targetUserId',
+  status: 'status',
+  reason: 'reason',
+  acceptedAt: 'acceptedAt',
+  approvedById: 'approvedById',
+  decidedAt: 'decidedAt',
+  rejectionReason: 'rejectionReason',
+  expiresAt: 'expiresAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type ShiftSwapRequestScalarFieldEnum = (typeof ShiftSwapRequestScalarFieldEnum)[keyof typeof ShiftSwapRequestScalarFieldEnum]
+
+
 export const ShiftAttendanceScalarFieldEnum = {
   id: 'id',
   tenantId: 'tenantId',
@@ -6375,17 +6683,22 @@ export const ShiftAttendanceScalarFieldEnum = {
   shiftTemplateId: 'shiftTemplateId',
   locationId: 'locationId',
   departmentId: 'departmentId',
+  timesheetId: 'timesheetId',
   clockInTime: 'clockInTime',
   clockOutTime: 'clockOutTime',
   clockInMethod: 'clockInMethod',
   clockOutMethod: 'clockOutMethod',
   status: 'status',
+  activeKey: 'activeKey',
   isExtraShift: 'isExtraShift',
   shiftDate: 'shiftDate',
-  totalMinutes: 'totalMinutes',
-  overtimeMinutes: 'overtimeMinutes',
-  breakStartedAt: 'breakStartedAt',
-  totalBreakMinutes: 'totalBreakMinutes',
+  totalSeconds: 'totalSeconds',
+  totalBreakSeconds: 'totalBreakSeconds',
+  overtimeSeconds: 'overtimeSeconds',
+  lateSeconds: 'lateSeconds',
+  earlyDepartureSeconds: 'earlyDepartureSeconds',
+  adjustedById: 'adjustedById',
+  adjustmentReason: 'adjustmentReason',
   notes: 'notes',
   ipAddress: 'ipAddress',
   deviceInfo: 'deviceInfo',
@@ -6404,7 +6717,8 @@ export const ShiftAttendanceBreakScalarFieldEnum = {
   userId: 'userId',
   startedAt: 'startedAt',
   endedAt: 'endedAt',
-  durationMinutes: 'durationMinutes',
+  durationSeconds: 'durationSeconds',
+  openKey: 'openKey',
   reason: 'reason',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
@@ -6426,23 +6740,69 @@ export const ShiftEodReportScalarFieldEnum = {
   dutiesCompleted: 'dutiesCompleted',
   patientsAttendedCount: 'patientsAttendedCount',
   patientHighlights: 'patientHighlights',
-  incidentsOccurred: 'incidentsOccurred',
-  incidentSeverity: 'incidentSeverity',
-  incidentDescription: 'incidentDescription',
-  incidentActionTaken: 'incidentActionTaken',
   equipmentOrSupplyIssues: 'equipmentOrSupplyIssues',
   pendingTasks: 'pendingTasks',
   handoverNotes: 'handoverNotes',
-  isReviewed: 'isReviewed',
+  reviewStatus: 'reviewStatus',
   reviewedById: 'reviewedById',
   reviewedAt: 'reviewedAt',
   supervisorFeedback: 'supervisorFeedback',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type ShiftEodReportScalarFieldEnum = (typeof ShiftEodReportScalarFieldEnum)[keyof typeof ShiftEodReportScalarFieldEnum]
+
+
+export const IncidentScalarFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  shiftId: 'shiftId',
+  attendanceId: 'attendanceId',
+  eodReportId: 'eodReportId',
+  locationId: 'locationId',
+  departmentId: 'departmentId',
+  reportedById: 'reportedById',
+  assigneeId: 'assigneeId',
+  severity: 'severity',
+  status: 'status',
+  occurredAt: 'occurredAt',
+  description: 'description',
+  actionTaken: 'actionTaken',
+  resolution: 'resolution',
+  resolvedAt: 'resolvedAt',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt',
   deletedAt: 'deletedAt'
 } as const
 
-export type ShiftEodReportScalarFieldEnum = (typeof ShiftEodReportScalarFieldEnum)[keyof typeof ShiftEodReportScalarFieldEnum]
+export type IncidentScalarFieldEnum = (typeof IncidentScalarFieldEnum)[keyof typeof IncidentScalarFieldEnum]
+
+
+export const TimesheetScalarFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  membershipId: 'membershipId',
+  periodStart: 'periodStart',
+  periodEnd: 'periodEnd',
+  status: 'status',
+  shiftsWorked: 'shiftsWorked',
+  absentShifts: 'absentShifts',
+  workedSeconds: 'workedSeconds',
+  breakSeconds: 'breakSeconds',
+  overtimeSeconds: 'overtimeSeconds',
+  lateSeconds: 'lateSeconds',
+  earlyDepartureSeconds: 'earlyDepartureSeconds',
+  exceptionCount: 'exceptionCount',
+  submittedAt: 'submittedAt',
+  reviewedById: 'reviewedById',
+  reviewedAt: 'reviewedAt',
+  reviewNote: 'reviewNote',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type TimesheetScalarFieldEnum = (typeof TimesheetScalarFieldEnum)[keyof typeof TimesheetScalarFieldEnum]
 
 
 export const StaffProfileScalarFieldEnum = {
@@ -7051,6 +7411,7 @@ export const TenantScalarFieldEnum = {
   defaultTimezone: 'defaultTimezone',
   defaultLocale: 'defaultLocale',
   currentSubscriptionId: 'currentSubscriptionId',
+  timezone: 'timezone',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt',
   deletedAt: 'deletedAt'
@@ -7579,6 +7940,21 @@ export const BedOrderByRelevanceFieldEnum = {
 export type BedOrderByRelevanceFieldEnum = (typeof BedOrderByRelevanceFieldEnum)[keyof typeof BedOrderByRelevanceFieldEnum]
 
 
+export const LeaveRequestOrderByRelevanceFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  membershipId: 'membershipId',
+  userId: 'userId',
+  departmentId: 'departmentId',
+  locationId: 'locationId',
+  reason: 'reason',
+  reviewedById: 'reviewedById',
+  reviewNote: 'reviewNote'
+} as const
+
+export type LeaveRequestOrderByRelevanceFieldEnum = (typeof LeaveRequestOrderByRelevanceFieldEnum)[keyof typeof LeaveRequestOrderByRelevanceFieldEnum]
+
+
 export const CalendarOrderByRelevanceFieldEnum = {
   id: 'id',
   tenantId: 'tenantId',
@@ -7628,24 +8004,34 @@ export type ShiftTemplateOrderByRelevanceFieldEnum = (typeof ShiftTemplateOrderB
 export const ShiftOrderByRelevanceFieldEnum = {
   id: 'id',
   tenantId: 'tenantId',
-  tenantCalendarId: 'tenantCalendarId',
-  staffCalendarId: 'staffCalendarId',
   shiftTemplateId: 'shiftTemplateId',
   userId: 'userId',
   membershipId: 'membershipId',
   staffProfileId: 'staffProfileId',
   assignedById: 'assignedById',
-  swappedFromUserId: 'swappedFromUserId',
   departmentId: 'departmentId',
   locationId: 'locationId',
-  startTime: 'startTime',
-  endTime: 'endTime',
+  timezone: 'timezone',
   role: 'role',
   wardOrLocation: 'wardOrLocation',
   notes: 'notes'
 } as const
 
 export type ShiftOrderByRelevanceFieldEnum = (typeof ShiftOrderByRelevanceFieldEnum)[keyof typeof ShiftOrderByRelevanceFieldEnum]
+
+
+export const ShiftSwapRequestOrderByRelevanceFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  shiftId: 'shiftId',
+  requestedById: 'requestedById',
+  targetUserId: 'targetUserId',
+  reason: 'reason',
+  approvedById: 'approvedById',
+  rejectionReason: 'rejectionReason'
+} as const
+
+export type ShiftSwapRequestOrderByRelevanceFieldEnum = (typeof ShiftSwapRequestOrderByRelevanceFieldEnum)[keyof typeof ShiftSwapRequestOrderByRelevanceFieldEnum]
 
 
 export const ShiftAttendanceOrderByRelevanceFieldEnum = {
@@ -7658,6 +8044,10 @@ export const ShiftAttendanceOrderByRelevanceFieldEnum = {
   shiftTemplateId: 'shiftTemplateId',
   locationId: 'locationId',
   departmentId: 'departmentId',
+  timesheetId: 'timesheetId',
+  activeKey: 'activeKey',
+  adjustedById: 'adjustedById',
+  adjustmentReason: 'adjustmentReason',
   notes: 'notes',
   ipAddress: 'ipAddress',
   deviceInfo: 'deviceInfo'
@@ -7671,6 +8061,7 @@ export const ShiftAttendanceBreakOrderByRelevanceFieldEnum = {
   tenantId: 'tenantId',
   attendanceId: 'attendanceId',
   userId: 'userId',
+  openKey: 'openKey',
   reason: 'reason'
 } as const
 
@@ -7689,8 +8080,6 @@ export const ShiftEodReportOrderByRelevanceFieldEnum = {
   summary: 'summary',
   dutiesCompleted: 'dutiesCompleted',
   patientHighlights: 'patientHighlights',
-  incidentDescription: 'incidentDescription',
-  incidentActionTaken: 'incidentActionTaken',
   equipmentOrSupplyIssues: 'equipmentOrSupplyIssues',
   pendingTasks: 'pendingTasks',
   handoverNotes: 'handoverNotes',
@@ -7699,6 +8088,35 @@ export const ShiftEodReportOrderByRelevanceFieldEnum = {
 } as const
 
 export type ShiftEodReportOrderByRelevanceFieldEnum = (typeof ShiftEodReportOrderByRelevanceFieldEnum)[keyof typeof ShiftEodReportOrderByRelevanceFieldEnum]
+
+
+export const IncidentOrderByRelevanceFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  shiftId: 'shiftId',
+  attendanceId: 'attendanceId',
+  eodReportId: 'eodReportId',
+  locationId: 'locationId',
+  departmentId: 'departmentId',
+  reportedById: 'reportedById',
+  assigneeId: 'assigneeId',
+  description: 'description',
+  actionTaken: 'actionTaken',
+  resolution: 'resolution'
+} as const
+
+export type IncidentOrderByRelevanceFieldEnum = (typeof IncidentOrderByRelevanceFieldEnum)[keyof typeof IncidentOrderByRelevanceFieldEnum]
+
+
+export const TimesheetOrderByRelevanceFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  membershipId: 'membershipId',
+  reviewedById: 'reviewedById',
+  reviewNote: 'reviewNote'
+} as const
+
+export type TimesheetOrderByRelevanceFieldEnum = (typeof TimesheetOrderByRelevanceFieldEnum)[keyof typeof TimesheetOrderByRelevanceFieldEnum]
 
 
 export const StaffProfileOrderByRelevanceFieldEnum = {
@@ -8131,7 +8549,8 @@ export const TenantOrderByRelevanceFieldEnum = {
   website: 'website',
   defaultTimezone: 'defaultTimezone',
   defaultLocale: 'defaultLocale',
-  currentSubscriptionId: 'currentSubscriptionId'
+  currentSubscriptionId: 'currentSubscriptionId',
+  timezone: 'timezone'
 } as const
 
 export type TenantOrderByRelevanceFieldEnum = (typeof TenantOrderByRelevanceFieldEnum)[keyof typeof TenantOrderByRelevanceFieldEnum]
@@ -8382,6 +8801,20 @@ export type EnumBedStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$Prisma
 
 
 /**
+ * Reference to a field of type 'LeaveType'
+ */
+export type EnumLeaveTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'LeaveType'>
+    
+
+
+/**
+ * Reference to a field of type 'LeaveStatus'
+ */
+export type EnumLeaveStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'LeaveStatus'>
+    
+
+
+/**
  * Reference to a field of type 'CalendarType'
  */
 export type EnumCalendarTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'CalendarType'>
@@ -8410,6 +8843,13 @@ export type EnumShiftStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$Pris
 
 
 /**
+ * Reference to a field of type 'SwapStatus'
+ */
+export type EnumSwapStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'SwapStatus'>
+    
+
+
+/**
  * Reference to a field of type 'AttendanceClockMethod'
  */
 export type EnumAttendanceClockMethodFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'AttendanceClockMethod'>
@@ -8424,9 +8864,30 @@ export type EnumAttendanceStatusFieldRefInput<$PrismaModel> = FieldRefInputType<
 
 
 /**
+ * Reference to a field of type 'EodReviewStatus'
+ */
+export type EnumEodReviewStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'EodReviewStatus'>
+    
+
+
+/**
  * Reference to a field of type 'IncidentSeverity'
  */
 export type EnumIncidentSeverityFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'IncidentSeverity'>
+    
+
+
+/**
+ * Reference to a field of type 'IncidentStatus'
+ */
+export type EnumIncidentStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'IncidentStatus'>
+    
+
+
+/**
+ * Reference to a field of type 'TimesheetStatus'
+ */
+export type EnumTimesheetStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'TimesheetStatus'>
     
 
 
@@ -8720,13 +9181,17 @@ export type GlobalOmitConfig = {
   locationImage?: Prisma.LocationImageOmit
   room?: Prisma.RoomOmit
   bed?: Prisma.BedOmit
+  leaveRequest?: Prisma.LeaveRequestOmit
   calendar?: Prisma.CalendarOmit
   calendarEvent?: Prisma.CalendarEventOmit
   shiftTemplate?: Prisma.ShiftTemplateOmit
   shift?: Prisma.ShiftOmit
+  shiftSwapRequest?: Prisma.ShiftSwapRequestOmit
   shiftAttendance?: Prisma.ShiftAttendanceOmit
   shiftAttendanceBreak?: Prisma.ShiftAttendanceBreakOmit
   shiftEodReport?: Prisma.ShiftEodReportOmit
+  incident?: Prisma.IncidentOmit
+  timesheet?: Prisma.TimesheetOmit
   staffProfile?: Prisma.StaffProfileOmit
   staffAssignment?: Prisma.StaffAssignmentOmit
   ward?: Prisma.WardOmit

@@ -6,82 +6,86 @@ enum TenantStatus {
 }
 
 model Tenant {
-  id        String       @id @default(uuid())
-  name      String
-  slug      String       @unique
-  legalName String?
-  logoUrl   String?
-  email     String?
-  phone     String?
-  website   String?
-  status    TenantStatus @default(PENDING)
-  patientAccount PatientAccount[]
-  defaultCurrency       Currency             @default(USD)
-  defaultTimezone       String               @default("UTC")
-  defaultLocale         String               @default("en")
-  queueSequence         QueueSequence[]
+  id              String           @id @default(uuid())
+  name            String
+  slug            String           @unique
+  legalName       String?
+  logoUrl         String?
+  email           String?
+  phone           String?
+  website         String?
+  status          TenantStatus     @default(PENDING)
+  patientAccount  PatientAccount[]
+  defaultCurrency Currency         @default(USD)
+  defaultTimezone String           @default("UTC")
+  defaultLocale   String           @default("en")
+  queueSequence   QueueSequence[]
 
-  currentSubscriptionId String?              @unique
-  currentSubscription   TenantSubscription?  @relation("TenantCurrentSubscription", fields: [currentSubscriptionId], references: [id])
+  currentSubscriptionId String?                @unique
+  currentSubscription   TenantSubscription?    @relation("TenantCurrentSubscription", fields: [currentSubscriptionId], references: [id])
   subscriptions         TenantSubscription[]
-  settings TenantSetting[]
-  memberships       Membership[]
-  membershipInvites MembershipInvite[]
-  roles             Role[]
-  locations        Location[]
-  departments      Department[]
-  staffProfiles    StaffProfile[]
-  staffAssignments StaffAssignment[]
-  calendars        Calendar[]
-  calendarEvents   CalendarEvent[]
-  shiftTemplates   ShiftTemplate[]
-  shifts           Shift[]
-  shiftAttendances ShiftAttendance[]
+  settings              TenantSetting[]
+  memberships           Membership[]
+  membershipInvites     MembershipInvite[]
+  roles                 Role[]
+  locations             Location[]
+  departments           Department[]
+  staffProfiles         StaffProfile[]
+  staffAssignments      StaffAssignment[]
+  calendars             Calendar[]
+  calendarEvents        CalendarEvent[]
+  shiftTemplates        ShiftTemplate[]
+  shifts                Shift[]
+  shiftAttendances      ShiftAttendance[]
   shiftAttendanceBreaks ShiftAttendanceBreak[]
-  shiftEodReports  ShiftEodReport[]
-  wards            Ward[]
-  rooms            Room[]
-  beds             Bed[]
-  bedOccupancies   BedOccupancy[]
-  patients          Patient[]
-  allergies         Allergy[]
-  insurancePolicies InsurancePolicy[]
-  emergencyContacts EmergencyContact[]
-  appointments      Appointment[]
-  encounters        Encounter[]
-  admissions        Admission[]
-  vitalSigns        VitalSign[]
-  diagnoses         Diagnoses[]
-  prescriptions     Prescription[]
-  prescriptionItems PrescriptionItem[]
-  medications     Medication[]
-  dispenseRecords DispenseRecord[]
-  dispenseItems   DispenseItem[]
+  shiftEodReports       ShiftEodReport[]
+  wards                 Ward[]
+  rooms                 Room[]
+  beds                  Bed[]
+  bedOccupancies        BedOccupancy[]
+  patients              Patient[]
+  allergies             Allergy[]
+  insurancePolicies     InsurancePolicy[]
+  emergencyContacts     EmergencyContact[]
+  appointments          Appointment[]
+  encounters            Encounter[]
+  admissions            Admission[]
+  vitalSigns            VitalSign[]
+  diagnoses             Diagnoses[]
+  prescriptions         Prescription[]
+  prescriptionItems     PrescriptionItem[]
+  medications           Medication[]
+  dispenseRecords       DispenseRecord[]
+  dispenseItems         DispenseItem[]
+  timezone              String                 @default("UTC") // default for new locations
+  shiftSwapRequests     ShiftSwapRequest[]
+  incidents             Incident[]
+  timesheets            Timesheet[]
+  leaveRequests         LeaveRequest[]
 
-
-  labTestCatalogs LabTestCatalog[]
-  labOrders       LabOrder[]
-  labOrderItems   LabOrderItem[]
-  radiologyTestCatalogs RadiologyTestCatalog[]
-  radiologyOrders       RadiologyOrder[]
-  radiologyOrderItems   RadiologyOrderItem[]
-  inventoryItems InventoryItem[]
-  stockMovements StockMovement[]
-  invoices     Invoice[]
-  invoiceItems InvoiceItem[]
-  payments     Payment[]
-  tenantSubscriptionEvent TenantSubscriptionEvent[]
-  auditLogs     AuditLog[]
-  notifications Notification[]
-  files         FileAttachment[]
-  mrnSequences  MrnSequence[]
-  sentConnectionRequests     TenantConnection[] @relation("TenantConnectionRequester")
-  receivedConnectionRequests TenantConnection[] @relation("TenantConnectionReceiver")
-  transfersSent              PatientTransfer[]  @relation("PatientTransfersSent")
-  transfersReceived          PatientTransfer[]  @relation("PatientTransfersReceived")
-  createdAt     DateTime         @default(now())
-  updatedAt     DateTime         @updatedAt
-  deletedAt     DateTime?
+  labTestCatalogs            LabTestCatalog[]
+  labOrders                  LabOrder[]
+  labOrderItems              LabOrderItem[]
+  radiologyTestCatalogs      RadiologyTestCatalog[]
+  radiologyOrders            RadiologyOrder[]
+  radiologyOrderItems        RadiologyOrderItem[]
+  inventoryItems             InventoryItem[]
+  stockMovements             StockMovement[]
+  invoices                   Invoice[]
+  invoiceItems               InvoiceItem[]
+  payments                   Payment[]
+  tenantSubscriptionEvent    TenantSubscriptionEvent[]
+  auditLogs                  AuditLog[]
+  notifications              Notification[]
+  files                      FileAttachment[]
+  mrnSequences               MrnSequence[]
+  sentConnectionRequests     TenantConnection[]        @relation("TenantConnectionRequester")
+  receivedConnectionRequests TenantConnection[]        @relation("TenantConnectionReceiver")
+  transfersSent              PatientTransfer[]         @relation("PatientTransfersSent")
+  transfersReceived          PatientTransfer[]         @relation("PatientTransfersReceived")
+  createdAt                  DateTime                  @default(now())
+  updatedAt                  DateTime                  @updatedAt
+  deletedAt                  DateTime?
 
   @@index([status])
   @@index([slug])

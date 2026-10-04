@@ -77,10 +77,21 @@ const patientAccountRepo = new PrismaPatientAccountRepository();
 const patientSessionRepo = new PrismaPatientSessionRepository();
 const patientToken = new JwtPatientTokenService();
 const dashboardAnalyticRepo = new PrismaDashboardAnalyticsRepository();
+import { PrismaRotaRepository } from "./rota/infrastructure/prismaRota.repository";
+import { PrismaShiftRepository } from "./shift/infrastructure/prismaShift.repository";
+import { PrismaAttendanceRepository } from "./attendance/infrastructure/prismaAttendance.repository";
+import { PrismaEodRepository } from "./eod/infrastructure/prismaEod.repository";
+import { PrismaTimesheetRepository } from "./timesheet/infrastructure/prismaTimesheet.repository";
+
 const regionRepo = new PrismaRegionRepository();
 const bedOccupancyRepo = new PrismaBedOccupancyRepository();
 const admissionRepo = new PrismaAdmissionRepository();
 const invoiceRepo = new PrismaInvoiceRepository();
+const rotaRepo = new PrismaRotaRepository();
+const shiftRepo = new PrismaShiftRepository();
+const attendanceRepo = new PrismaAttendanceRepository();
+const eodRepo = new PrismaEodRepository();
+const timesheetRepo = new PrismaTimesheetRepository();
 
 export {
   regionRepo,
@@ -123,4 +134,9 @@ export {
   bedOccupancyRepo,
   admissionRepo,
   invoiceRepo,
+  rotaRepo,
+  shiftRepo,
+  attendanceRepo,
+  eodRepo,
+  timesheetRepo,
 };

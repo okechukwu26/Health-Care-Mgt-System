@@ -42,9 +42,9 @@ model Payment {
   amount   Int
   currency Currency         @default(NGN)
 
-  status PaymentStatus  @default(PENDING)
-  method PaymentMethod?
-    renewalKey       String?
+  status     PaymentStatus  @default(PENDING)
+  method     PaymentMethod?
+  renewalKey String?
 
   paidAt         DateTime?
   metadata       Json?
@@ -63,12 +63,10 @@ model Payment {
   deletedAt DateTime?
 
   @@unique([tenantId, internalRef])
-  @@unique([provider, providerTransactionRef])
+  @@unique([subscriptionId, renewalKey])
   @@index([tenantId, status])
   @@index([tenantId, invoiceId])
   @@index([tenantId, patientId])
   @@index([tenantId, subscriptionId])
   @@index([tenantId, status, paidAt])
-
-    @@unique([subscriptionId, renewalKey])
 }

@@ -195,9 +195,20 @@ export type Room = Prisma.RoomModel
  */
 export type Bed = Prisma.BedModel
 /**
+ * Model LeaveRequest
+ * 
+ */
+export type LeaveRequest = Prisma.LeaveRequestModel
+/**
  * Model Calendar
- * Facility-wide rota calendar (one per tenant), staff personal duty calendar,
- * or patient personal appointment calendar.
+ * Facility-wide calendar (one per tenant), staff personal calendar,
+ * or patient appointment calendar. Shifts are NOT linked here.
+ * 
+ * Add in a raw migration so `type` agrees with the owner columns:
+ * ALTER TABLE Calendar ADD CONSTRAINT calendar_type_owner CHECK (
+ * (type = 'TENANT'  AND userId IS NULL     AND patientId IS NULL) OR
+ * (type = 'STAFF'   AND userId IS NOT NULL AND patientId IS NULL) OR
+ * (type = 'PATIENT' AND patientId IS NOT NULL AND userId IS NULL));
  */
 export type Calendar = Prisma.CalendarModel
 /**
@@ -207,36 +218,77 @@ export type Calendar = Prisma.CalendarModel
 export type CalendarEvent = Prisma.CalendarEventModel
 /**
  * Model ShiftTemplate
- * Time-specific shift definition (e.g. "Morning Shift: 08:00 - 16:00", "Night Duty: 20:00 - 08:00")
- * Configured by facility administrators with specific start and end times.
+ * Wall-clock shift definition in the facility timezone ("Night: 20:00 to 08:00").
+ * endTime <= startTime means the shift ends the next day.
  */
 export type ShiftTemplate = Prisma.ShiftTemplateModel
 /**
  * Model Shift
- * A duty assignment for a staff member (Rota). Appears on the tenant rota calendar
- * and on the assigned staff member's personal calendar. Combines a time-specific shift
- * (or custom shift times) with a specific rota date to produce exact startsAt and endsAt datetimes.
+ * A duty assignment. Build startsAt/endsAt from the template (or custom times) in
+ * `timezone`, converting to UTC, and add a day to endsAt when end <= start.
+ * startTime/endTime are not stored: derive them from startsAt/endsAt in `timezone`
+ * in the API mapper if the frontend still needs them.
+ * 
+ * Never hard-delete a shift that has attendance. Set status = CANCELLED.
+ * Overlap prevention is not expressible in MySQL: lock the member's shifts for the
+ * date range inside a transaction (SELECT ... FOR UPDATE) and check before insert.
  */
 export type Shift = Prisma.ShiftModel
 /**
+ * Model ShiftSwapRequest
+ * Swap workflow: requester -> peer accepts -> supervisor approves.
+ * On APPROVED, the use case reassigns Shift.userId AND Shift.membershipId (from the
+ * target's Membership) and updates Shift.status, all in the same transaction.
+ */
+export type ShiftSwapRequest = Prisma.ShiftSwapRequestModel
+/**
  * Model ShiftAttendance
- * Attendance log for a scheduled or extra shift. Tracks clock in/out times,
- * methods (web, auto, mobile, manual), overtime, and linkage to shift.
+ * One clock-in/out session. Timestamps are the source of truth; *Seconds are caches.
+ * Once timesheetId is set the record is locked: reject edits, adjustments and deletes
+ * in the use case until the timesheet is rejected (which clears timesheetId).
  */
 export type ShiftAttendance = Prisma.ShiftAttendanceModel
 /**
  * Model ShiftAttendanceBreak
- * A pause within an active attendance session. An attendance can have many
- * completed breaks but only one open break at a time (enforced by the use case).
+ * A pause inside an attendance session. "On break" = a row with endedAt NULL.
+ * Attendance.status = ON_BREAK is set and cleared in the same transaction.
  */
 export type ShiftAttendanceBreak = Prisma.ShiftAttendanceBreakModel
 /**
  * Model ShiftEodReport
- * End of Day / End of Duty (EOD) Handover & Incident Report.
- * Submitted by clinical staff at the end of their shift to report duties performed,
- * handover details to incoming staff, and any critical or non-critical incidents.
+ * End-of-duty handover, one per attendance. Incidents live in their own table.
+ * 
+ * Review: PENDING -> APPROVED | CHANGES_REQUESTED. The author may edit while PENDING or
+ * CHANGES_REQUESTED; saving an edit resets reviewStatus to PENDING and clears the
+ * reviewer fields. Reviewers cannot review their own report, and the review itself is a
+ * conditional update (WHERE reviewStatus = PENDING) so two reviewers cannot both win.
+ * Backfill: isReviewed = true -> APPROVED, otherwise PENDING.
+ * 
+ * Not soft-deleted: attendanceId is unique, so a soft-deleted row would block resubmission.
+ * patientHighlights / handoverNotes may contain PHI: restrict reads by role and audit them.
  */
 export type ShiftEodReport = Prisma.ShiftEodReportModel
+/**
+ * Model Incident
+ * A reportable incident with its own lifecycle. A shift can have many.
+ * May contain PHI: restrict reads by role and audit them.
+ */
+export type Incident = Prisma.IncidentModel
+/**
+ * Model Timesheet
+ * One membership's attendance for one pay period, submitted and approved as a unit.
+ * 
+ * - Get-or-create the period's OPEN timesheet when the member opens it (upsert on the
+ * unique key). Compute the period range server-side; never trust arbitrary ranges.
+ * - Submit (member): block while any session is open, claim with a conditional update
+ * (status OPEN or REJECTED -> SUBMITTED), snapshot the totals below, then set
+ * ShiftAttendance.timesheetId on the period's sessions. That is the lock.
+ * - Review (supervisor, not the owner): conditional update WHERE status = SUBMITTED.
+ * REJECTED clears timesheetId on the attendance so it can be corrected and resubmitted.
+ * - Only APPROVED timesheets feed payroll. Block clock-ins and manual entries dated
+ * inside an APPROVED period.
+ */
+export type Timesheet = Prisma.TimesheetModel
 /**
  * Model StaffProfile
  * 

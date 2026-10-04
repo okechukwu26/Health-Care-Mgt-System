@@ -3,26 +3,27 @@ model Department {
   tenantId   String
   locationId String?
 
-  tenant   Tenant    @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  tenant             Tenant             @relation(fields: [tenantId], references: [id], onDelete: Cascade)
   // SetNull: deleting a location does not delete the department, just detaches it.
-  location Location? @relation(fields: [locationId], references: [id], onDelete: SetNull)
-
-  code        String
-  name        String
-  description String?
-  isActive    Boolean @default(true)
-   memberCreatedById String
-  memberCreatedBy   Membership      @relation(fields: [memberCreatedById], references: [id])
-  staffProfiles    StaffProfile[]
-  staffAssignments StaffAssignment[]
-  appointments     Appointment[]
-  calendarEvents   CalendarEvent[]
-  encounters       Encounter[]
-  shiftTemplates   ShiftTemplate[]
-  shifts           Shift[]
-  shiftAttendances ShiftAttendance[]
-  shiftEodReports  ShiftEodReport[]
-  departmentImages DepartmentImage[]
+  location           Location?          @relation(fields: [locationId], references: [id], onDelete: SetNull)
+  incidents          Incident[]
+  code               String
+  name               String
+  description        String?
+  isActive           Boolean            @default(true)
+  memberCreatedById  String
+  memberCreatedBy    Membership         @relation(fields: [memberCreatedById], references: [id])
+  staffProfiles      StaffProfile[]
+  staffAssignments   StaffAssignment[]
+  appointments       Appointment[]
+  calendarEvents     CalendarEvent[]
+  encounters         Encounter[]
+  shiftTemplates     ShiftTemplate[]
+  shifts             Shift[]
+  shiftAttendances   ShiftAttendance[]
+  shiftEodReports    ShiftEodReport[]
+  leaveRequests      LeaveRequest[]
+  departmentImages   DepartmentImage[]
   // ── membership primary department back-relations ────────────────────
   primaryMemberships Membership[]       @relation("MembershipPrimaryDepartment")
   primaryInvites     MembershipInvite[] @relation("InvitePrimaryDepartment")
@@ -37,10 +38,10 @@ model Department {
 }
 
 model DepartmentImage {
-  id           String     @id @default(uuid())
+  id           String @id @default(uuid())
   departmentId String
 
-  department Department @relation(fields: [departmentId],references: [id], onDelete: Cascade)
+  department Department @relation(fields: [departmentId], references: [id], onDelete: Cascade)
 
   url       String
   fileName  String?

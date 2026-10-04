@@ -49,7 +49,13 @@ import { WardRouter, RoomRouter, BedRouter } from "./modules/ward/ward.routes";
 import { DiagnosticRouter } from "./modules/diagnostic/diagnostic.routes";
 import { TenantConnectionRouter } from "./modules/tenantConnection/tenantConnection.routes";
 import { PatientTransferRouter } from "./modules/patientTransfer/patientTransfer.routes";
-import { RotaRouter } from "./modules/rota/rota.routes";
+import { RotaRouter } from "./modules/rota";
+import { ShiftRouter } from "./modules/shift";
+import { AttendanceRouter } from "./modules/attendance";
+import { EodRouter } from "./modules/eod";
+import { TimesheetRouter } from "./modules/timesheet";
+import { LeaveRouter } from "./modules/leave";
+import { CalendarRouter } from "./modules/calendar";
 import {
   NursingRouter,
   TheatreRouter,
@@ -58,7 +64,6 @@ import {
   AssetsRouter,
   InsuranceRouter,
   PayrollRouter,
-  AttendanceRouter,
   AuditLogRouter,
   TenantSettingsRouter,
 } from "./modules/operations/operations.routes";
@@ -110,7 +115,12 @@ app.use("/api/v1/assets", AssetsRouter);
 app.use("/api/v1/insurance", InsuranceRouter);
 app.use("/api/v1/payroll", PayrollRouter);
 app.use("/api/v1/rota", RotaRouter);
+app.use("/api/v1/shifts", ShiftRouter);
 app.use("/api/v1/attendance", AttendanceRouter);
+app.use("/api/v1/eod", EodRouter);
+app.use("/api/v1/timesheets", TimesheetRouter);
+app.use("/api/v1/leave", LeaveRouter);
+app.use("/api/v1/calendar", CalendarRouter);
 app.use("/api/v1/audit-logs", AuditLogRouter);
 app.use("/api/v1/tenant-settings", TenantSettingsRouter);
 app.use("/api/v1/invite", InviteRouter);

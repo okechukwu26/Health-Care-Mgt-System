@@ -14,8 +14,8 @@ import type * as Prisma from "../internal/prismaNamespace"
 
 /**
  * Model ShiftTemplate
- * Time-specific shift definition (e.g. "Morning Shift: 08:00 - 16:00", "Night Duty: 20:00 - 08:00")
- * Configured by facility administrators with specific start and end times.
+ * Wall-clock shift definition in the facility timezone ("Night: 20:00 to 08:00").
+ * endTime <= startTime means the shift ends the next day.
  */
 export type ShiftTemplateModel = runtime.Types.Result.DefaultSelection<Prisma.$ShiftTemplatePayload>
 

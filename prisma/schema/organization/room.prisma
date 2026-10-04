@@ -29,7 +29,7 @@ enum BedStatus {
 }
 
 model Bed {
-  id       String @id @default(uuid())
+  id       String  @id @default(uuid())
   tenantId String
   wardId   String
   roomId   String?
@@ -38,10 +38,10 @@ model Bed {
   ward   Ward   @relation("WardBeds", fields: [wardId], references: [id])
   room   Room?  @relation(fields: [roomId], references: [id])
 
-  code     String
-  name     String?
-  bedType  String? // e.g. STANDARD, ICU, ELECTRIC, PEDIATRIC
-  status   BedStatus @default(AVAILABLE)
+  code    String
+  name    String?
+  bedType String? // e.g. STANDARD, ICU, ELECTRIC, PEDIATRIC
+  status  BedStatus @default(AVAILABLE)
 
   admissions  Admission[]
   occupancies BedOccupancy[]

@@ -14,9 +14,16 @@ import type * as Prisma from "../internal/prismaNamespace"
 
 /**
  * Model ShiftEodReport
- * End of Day / End of Duty (EOD) Handover & Incident Report.
- * Submitted by clinical staff at the end of their shift to report duties performed,
- * handover details to incoming staff, and any critical or non-critical incidents.
+ * End-of-duty handover, one per attendance. Incidents live in their own table.
+ * 
+ * Review: PENDING -> APPROVED | CHANGES_REQUESTED. The author may edit while PENDING or
+ * CHANGES_REQUESTED; saving an edit resets reviewStatus to PENDING and clears the
+ * reviewer fields. Reviewers cannot review their own report, and the review itself is a
+ * conditional update (WHERE reviewStatus = PENDING) so two reviewers cannot both win.
+ * Backfill: isReviewed = true -> APPROVED, otherwise PENDING.
+ * 
+ * Not soft-deleted: attendanceId is unique, so a soft-deleted row would block resubmission.
+ * patientHighlights / handoverNotes may contain PHI: restrict reads by role and audit them.
  */
 export type ShiftEodReportModel = runtime.Types.Result.DefaultSelection<Prisma.$ShiftEodReportPayload>
 
@@ -49,20 +56,15 @@ export type ShiftEodReportMinAggregateOutputType = {
   dutiesCompleted: string | null
   patientsAttendedCount: number | null
   patientHighlights: string | null
-  incidentsOccurred: boolean | null
-  incidentSeverity: $Enums.IncidentSeverity | null
-  incidentDescription: string | null
-  incidentActionTaken: string | null
   equipmentOrSupplyIssues: string | null
   pendingTasks: string | null
   handoverNotes: string | null
-  isReviewed: boolean | null
+  reviewStatus: $Enums.EodReviewStatus | null
   reviewedById: string | null
   reviewedAt: Date | null
   supervisorFeedback: string | null
   createdAt: Date | null
   updatedAt: Date | null
-  deletedAt: Date | null
 }
 
 export type ShiftEodReportMaxAggregateOutputType = {
@@ -78,20 +80,15 @@ export type ShiftEodReportMaxAggregateOutputType = {
   dutiesCompleted: string | null
   patientsAttendedCount: number | null
   patientHighlights: string | null
-  incidentsOccurred: boolean | null
-  incidentSeverity: $Enums.IncidentSeverity | null
-  incidentDescription: string | null
-  incidentActionTaken: string | null
   equipmentOrSupplyIssues: string | null
   pendingTasks: string | null
   handoverNotes: string | null
-  isReviewed: boolean | null
+  reviewStatus: $Enums.EodReviewStatus | null
   reviewedById: string | null
   reviewedAt: Date | null
   supervisorFeedback: string | null
   createdAt: Date | null
   updatedAt: Date | null
-  deletedAt: Date | null
 }
 
 export type ShiftEodReportCountAggregateOutputType = {
@@ -107,20 +104,15 @@ export type ShiftEodReportCountAggregateOutputType = {
   dutiesCompleted: number
   patientsAttendedCount: number
   patientHighlights: number
-  incidentsOccurred: number
-  incidentSeverity: number
-  incidentDescription: number
-  incidentActionTaken: number
   equipmentOrSupplyIssues: number
   pendingTasks: number
   handoverNotes: number
-  isReviewed: number
+  reviewStatus: number
   reviewedById: number
   reviewedAt: number
   supervisorFeedback: number
   createdAt: number
   updatedAt: number
-  deletedAt: number
   _all: number
 }
 
@@ -146,20 +138,15 @@ export type ShiftEodReportMinAggregateInputType = {
   dutiesCompleted?: true
   patientsAttendedCount?: true
   patientHighlights?: true
-  incidentsOccurred?: true
-  incidentSeverity?: true
-  incidentDescription?: true
-  incidentActionTaken?: true
   equipmentOrSupplyIssues?: true
   pendingTasks?: true
   handoverNotes?: true
-  isReviewed?: true
+  reviewStatus?: true
   reviewedById?: true
   reviewedAt?: true
   supervisorFeedback?: true
   createdAt?: true
   updatedAt?: true
-  deletedAt?: true
 }
 
 export type ShiftEodReportMaxAggregateInputType = {
@@ -175,20 +162,15 @@ export type ShiftEodReportMaxAggregateInputType = {
   dutiesCompleted?: true
   patientsAttendedCount?: true
   patientHighlights?: true
-  incidentsOccurred?: true
-  incidentSeverity?: true
-  incidentDescription?: true
-  incidentActionTaken?: true
   equipmentOrSupplyIssues?: true
   pendingTasks?: true
   handoverNotes?: true
-  isReviewed?: true
+  reviewStatus?: true
   reviewedById?: true
   reviewedAt?: true
   supervisorFeedback?: true
   createdAt?: true
   updatedAt?: true
-  deletedAt?: true
 }
 
 export type ShiftEodReportCountAggregateInputType = {
@@ -204,20 +186,15 @@ export type ShiftEodReportCountAggregateInputType = {
   dutiesCompleted?: true
   patientsAttendedCount?: true
   patientHighlights?: true
-  incidentsOccurred?: true
-  incidentSeverity?: true
-  incidentDescription?: true
-  incidentActionTaken?: true
   equipmentOrSupplyIssues?: true
   pendingTasks?: true
   handoverNotes?: true
-  isReviewed?: true
+  reviewStatus?: true
   reviewedById?: true
   reviewedAt?: true
   supervisorFeedback?: true
   createdAt?: true
   updatedAt?: true
-  deletedAt?: true
   _all?: true
 }
 
@@ -320,20 +297,15 @@ export type ShiftEodReportGroupByOutputType = {
   dutiesCompleted: string | null
   patientsAttendedCount: number
   patientHighlights: string | null
-  incidentsOccurred: boolean
-  incidentSeverity: $Enums.IncidentSeverity
-  incidentDescription: string | null
-  incidentActionTaken: string | null
   equipmentOrSupplyIssues: string | null
   pendingTasks: string | null
   handoverNotes: string | null
-  isReviewed: boolean
+  reviewStatus: $Enums.EodReviewStatus
   reviewedById: string | null
   reviewedAt: Date | null
   supervisorFeedback: string | null
   createdAt: Date
   updatedAt: Date
-  deletedAt: Date | null
   _count: ShiftEodReportCountAggregateOutputType | null
   _avg: ShiftEodReportAvgAggregateOutputType | null
   _sum: ShiftEodReportSumAggregateOutputType | null
@@ -372,20 +344,15 @@ export type ShiftEodReportWhereInput = {
   dutiesCompleted?: Prisma.StringNullableFilter<"ShiftEodReport"> | string | null
   patientsAttendedCount?: Prisma.IntFilter<"ShiftEodReport"> | number
   patientHighlights?: Prisma.StringNullableFilter<"ShiftEodReport"> | string | null
-  incidentsOccurred?: Prisma.BoolFilter<"ShiftEodReport"> | boolean
-  incidentSeverity?: Prisma.EnumIncidentSeverityFilter<"ShiftEodReport"> | $Enums.IncidentSeverity
-  incidentDescription?: Prisma.StringNullableFilter<"ShiftEodReport"> | string | null
-  incidentActionTaken?: Prisma.StringNullableFilter<"ShiftEodReport"> | string | null
   equipmentOrSupplyIssues?: Prisma.StringNullableFilter<"ShiftEodReport"> | string | null
   pendingTasks?: Prisma.StringNullableFilter<"ShiftEodReport"> | string | null
   handoverNotes?: Prisma.StringNullableFilter<"ShiftEodReport"> | string | null
-  isReviewed?: Prisma.BoolFilter<"ShiftEodReport"> | boolean
+  reviewStatus?: Prisma.EnumEodReviewStatusFilter<"ShiftEodReport"> | $Enums.EodReviewStatus
   reviewedById?: Prisma.StringNullableFilter<"ShiftEodReport"> | string | null
   reviewedAt?: Prisma.DateTimeNullableFilter<"ShiftEodReport"> | Date | string | null
   supervisorFeedback?: Prisma.StringNullableFilter<"ShiftEodReport"> | string | null
   createdAt?: Prisma.DateTimeFilter<"ShiftEodReport"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"ShiftEodReport"> | Date | string
-  deletedAt?: Prisma.DateTimeNullableFilter<"ShiftEodReport"> | Date | string | null
   tenant?: Prisma.XOR<Prisma.TenantScalarRelationFilter, Prisma.TenantWhereInput>
   attendance?: Prisma.XOR<Prisma.ShiftAttendanceScalarRelationFilter, Prisma.ShiftAttendanceWhereInput>
   shift?: Prisma.XOR<Prisma.ShiftNullableScalarRelationFilter, Prisma.ShiftWhereInput> | null
@@ -394,6 +361,7 @@ export type ShiftEodReportWhereInput = {
   reviewedBy?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
   location?: Prisma.XOR<Prisma.LocationNullableScalarRelationFilter, Prisma.LocationWhereInput> | null
   department?: Prisma.XOR<Prisma.DepartmentNullableScalarRelationFilter, Prisma.DepartmentWhereInput> | null
+  incidents?: Prisma.IncidentListRelationFilter
 }
 
 export type ShiftEodReportOrderByWithRelationInput = {
@@ -409,20 +377,15 @@ export type ShiftEodReportOrderByWithRelationInput = {
   dutiesCompleted?: Prisma.SortOrderInput | Prisma.SortOrder
   patientsAttendedCount?: Prisma.SortOrder
   patientHighlights?: Prisma.SortOrderInput | Prisma.SortOrder
-  incidentsOccurred?: Prisma.SortOrder
-  incidentSeverity?: Prisma.SortOrder
-  incidentDescription?: Prisma.SortOrderInput | Prisma.SortOrder
-  incidentActionTaken?: Prisma.SortOrderInput | Prisma.SortOrder
   equipmentOrSupplyIssues?: Prisma.SortOrderInput | Prisma.SortOrder
   pendingTasks?: Prisma.SortOrderInput | Prisma.SortOrder
   handoverNotes?: Prisma.SortOrderInput | Prisma.SortOrder
-  isReviewed?: Prisma.SortOrder
+  reviewStatus?: Prisma.SortOrder
   reviewedById?: Prisma.SortOrderInput | Prisma.SortOrder
   reviewedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   supervisorFeedback?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
-  deletedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   tenant?: Prisma.TenantOrderByWithRelationInput
   attendance?: Prisma.ShiftAttendanceOrderByWithRelationInput
   shift?: Prisma.ShiftOrderByWithRelationInput
@@ -431,6 +394,7 @@ export type ShiftEodReportOrderByWithRelationInput = {
   reviewedBy?: Prisma.UserOrderByWithRelationInput
   location?: Prisma.LocationOrderByWithRelationInput
   department?: Prisma.DepartmentOrderByWithRelationInput
+  incidents?: Prisma.IncidentOrderByRelationAggregateInput
   _relevance?: Prisma.ShiftEodReportOrderByRelevanceInput
 }
 
@@ -450,20 +414,15 @@ export type ShiftEodReportWhereUniqueInput = Prisma.AtLeast<{
   dutiesCompleted?: Prisma.StringNullableFilter<"ShiftEodReport"> | string | null
   patientsAttendedCount?: Prisma.IntFilter<"ShiftEodReport"> | number
   patientHighlights?: Prisma.StringNullableFilter<"ShiftEodReport"> | string | null
-  incidentsOccurred?: Prisma.BoolFilter<"ShiftEodReport"> | boolean
-  incidentSeverity?: Prisma.EnumIncidentSeverityFilter<"ShiftEodReport"> | $Enums.IncidentSeverity
-  incidentDescription?: Prisma.StringNullableFilter<"ShiftEodReport"> | string | null
-  incidentActionTaken?: Prisma.StringNullableFilter<"ShiftEodReport"> | string | null
   equipmentOrSupplyIssues?: Prisma.StringNullableFilter<"ShiftEodReport"> | string | null
   pendingTasks?: Prisma.StringNullableFilter<"ShiftEodReport"> | string | null
   handoverNotes?: Prisma.StringNullableFilter<"ShiftEodReport"> | string | null
-  isReviewed?: Prisma.BoolFilter<"ShiftEodReport"> | boolean
+  reviewStatus?: Prisma.EnumEodReviewStatusFilter<"ShiftEodReport"> | $Enums.EodReviewStatus
   reviewedById?: Prisma.StringNullableFilter<"ShiftEodReport"> | string | null
   reviewedAt?: Prisma.DateTimeNullableFilter<"ShiftEodReport"> | Date | string | null
   supervisorFeedback?: Prisma.StringNullableFilter<"ShiftEodReport"> | string | null
   createdAt?: Prisma.DateTimeFilter<"ShiftEodReport"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"ShiftEodReport"> | Date | string
-  deletedAt?: Prisma.DateTimeNullableFilter<"ShiftEodReport"> | Date | string | null
   tenant?: Prisma.XOR<Prisma.TenantScalarRelationFilter, Prisma.TenantWhereInput>
   attendance?: Prisma.XOR<Prisma.ShiftAttendanceScalarRelationFilter, Prisma.ShiftAttendanceWhereInput>
   shift?: Prisma.XOR<Prisma.ShiftNullableScalarRelationFilter, Prisma.ShiftWhereInput> | null
@@ -472,6 +431,7 @@ export type ShiftEodReportWhereUniqueInput = Prisma.AtLeast<{
   reviewedBy?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
   location?: Prisma.XOR<Prisma.LocationNullableScalarRelationFilter, Prisma.LocationWhereInput> | null
   department?: Prisma.XOR<Prisma.DepartmentNullableScalarRelationFilter, Prisma.DepartmentWhereInput> | null
+  incidents?: Prisma.IncidentListRelationFilter
 }, "id" | "attendanceId">
 
 export type ShiftEodReportOrderByWithAggregationInput = {
@@ -487,20 +447,15 @@ export type ShiftEodReportOrderByWithAggregationInput = {
   dutiesCompleted?: Prisma.SortOrderInput | Prisma.SortOrder
   patientsAttendedCount?: Prisma.SortOrder
   patientHighlights?: Prisma.SortOrderInput | Prisma.SortOrder
-  incidentsOccurred?: Prisma.SortOrder
-  incidentSeverity?: Prisma.SortOrder
-  incidentDescription?: Prisma.SortOrderInput | Prisma.SortOrder
-  incidentActionTaken?: Prisma.SortOrderInput | Prisma.SortOrder
   equipmentOrSupplyIssues?: Prisma.SortOrderInput | Prisma.SortOrder
   pendingTasks?: Prisma.SortOrderInput | Prisma.SortOrder
   handoverNotes?: Prisma.SortOrderInput | Prisma.SortOrder
-  isReviewed?: Prisma.SortOrder
+  reviewStatus?: Prisma.SortOrder
   reviewedById?: Prisma.SortOrderInput | Prisma.SortOrder
   reviewedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   supervisorFeedback?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
-  deletedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   _count?: Prisma.ShiftEodReportCountOrderByAggregateInput
   _avg?: Prisma.ShiftEodReportAvgOrderByAggregateInput
   _max?: Prisma.ShiftEodReportMaxOrderByAggregateInput
@@ -524,20 +479,15 @@ export type ShiftEodReportScalarWhereWithAggregatesInput = {
   dutiesCompleted?: Prisma.StringNullableWithAggregatesFilter<"ShiftEodReport"> | string | null
   patientsAttendedCount?: Prisma.IntWithAggregatesFilter<"ShiftEodReport"> | number
   patientHighlights?: Prisma.StringNullableWithAggregatesFilter<"ShiftEodReport"> | string | null
-  incidentsOccurred?: Prisma.BoolWithAggregatesFilter<"ShiftEodReport"> | boolean
-  incidentSeverity?: Prisma.EnumIncidentSeverityWithAggregatesFilter<"ShiftEodReport"> | $Enums.IncidentSeverity
-  incidentDescription?: Prisma.StringNullableWithAggregatesFilter<"ShiftEodReport"> | string | null
-  incidentActionTaken?: Prisma.StringNullableWithAggregatesFilter<"ShiftEodReport"> | string | null
   equipmentOrSupplyIssues?: Prisma.StringNullableWithAggregatesFilter<"ShiftEodReport"> | string | null
   pendingTasks?: Prisma.StringNullableWithAggregatesFilter<"ShiftEodReport"> | string | null
   handoverNotes?: Prisma.StringNullableWithAggregatesFilter<"ShiftEodReport"> | string | null
-  isReviewed?: Prisma.BoolWithAggregatesFilter<"ShiftEodReport"> | boolean
+  reviewStatus?: Prisma.EnumEodReviewStatusWithAggregatesFilter<"ShiftEodReport"> | $Enums.EodReviewStatus
   reviewedById?: Prisma.StringNullableWithAggregatesFilter<"ShiftEodReport"> | string | null
   reviewedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"ShiftEodReport"> | Date | string | null
   supervisorFeedback?: Prisma.StringNullableWithAggregatesFilter<"ShiftEodReport"> | string | null
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"ShiftEodReport"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"ShiftEodReport"> | Date | string
-  deletedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"ShiftEodReport"> | Date | string | null
 }
 
 export type ShiftEodReportCreateInput = {
@@ -546,19 +496,14 @@ export type ShiftEodReportCreateInput = {
   dutiesCompleted?: string | null
   patientsAttendedCount?: number
   patientHighlights?: string | null
-  incidentsOccurred?: boolean
-  incidentSeverity?: $Enums.IncidentSeverity
-  incidentDescription?: string | null
-  incidentActionTaken?: string | null
   equipmentOrSupplyIssues?: string | null
   pendingTasks?: string | null
   handoverNotes?: string | null
-  isReviewed?: boolean
+  reviewStatus?: $Enums.EodReviewStatus
   reviewedAt?: Date | string | null
   supervisorFeedback?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
-  deletedAt?: Date | string | null
   tenant: Prisma.TenantCreateNestedOneWithoutShiftEodReportsInput
   attendance: Prisma.ShiftAttendanceCreateNestedOneWithoutEodReportInput
   shift?: Prisma.ShiftCreateNestedOneWithoutEodReportsInput
@@ -567,6 +512,7 @@ export type ShiftEodReportCreateInput = {
   reviewedBy?: Prisma.UserCreateNestedOneWithoutEodReportsReviewedInput
   location?: Prisma.LocationCreateNestedOneWithoutShiftEodReportsInput
   department?: Prisma.DepartmentCreateNestedOneWithoutShiftEodReportsInput
+  incidents?: Prisma.IncidentCreateNestedManyWithoutEodReportInput
 }
 
 export type ShiftEodReportUncheckedCreateInput = {
@@ -582,20 +528,16 @@ export type ShiftEodReportUncheckedCreateInput = {
   dutiesCompleted?: string | null
   patientsAttendedCount?: number
   patientHighlights?: string | null
-  incidentsOccurred?: boolean
-  incidentSeverity?: $Enums.IncidentSeverity
-  incidentDescription?: string | null
-  incidentActionTaken?: string | null
   equipmentOrSupplyIssues?: string | null
   pendingTasks?: string | null
   handoverNotes?: string | null
-  isReviewed?: boolean
+  reviewStatus?: $Enums.EodReviewStatus
   reviewedById?: string | null
   reviewedAt?: Date | string | null
   supervisorFeedback?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
-  deletedAt?: Date | string | null
+  incidents?: Prisma.IncidentUncheckedCreateNestedManyWithoutEodReportInput
 }
 
 export type ShiftEodReportUpdateInput = {
@@ -604,19 +546,14 @@ export type ShiftEodReportUpdateInput = {
   dutiesCompleted?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   patientsAttendedCount?: Prisma.IntFieldUpdateOperationsInput | number
   patientHighlights?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  incidentsOccurred?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  incidentSeverity?: Prisma.EnumIncidentSeverityFieldUpdateOperationsInput | $Enums.IncidentSeverity
-  incidentDescription?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  incidentActionTaken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   equipmentOrSupplyIssues?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   pendingTasks?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   handoverNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  isReviewed?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  reviewStatus?: Prisma.EnumEodReviewStatusFieldUpdateOperationsInput | $Enums.EodReviewStatus
   reviewedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   supervisorFeedback?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   tenant?: Prisma.TenantUpdateOneRequiredWithoutShiftEodReportsNestedInput
   attendance?: Prisma.ShiftAttendanceUpdateOneRequiredWithoutEodReportNestedInput
   shift?: Prisma.ShiftUpdateOneWithoutEodReportsNestedInput
@@ -625,6 +562,7 @@ export type ShiftEodReportUpdateInput = {
   reviewedBy?: Prisma.UserUpdateOneWithoutEodReportsReviewedNestedInput
   location?: Prisma.LocationUpdateOneWithoutShiftEodReportsNestedInput
   department?: Prisma.DepartmentUpdateOneWithoutShiftEodReportsNestedInput
+  incidents?: Prisma.IncidentUpdateManyWithoutEodReportNestedInput
 }
 
 export type ShiftEodReportUncheckedUpdateInput = {
@@ -640,20 +578,16 @@ export type ShiftEodReportUncheckedUpdateInput = {
   dutiesCompleted?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   patientsAttendedCount?: Prisma.IntFieldUpdateOperationsInput | number
   patientHighlights?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  incidentsOccurred?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  incidentSeverity?: Prisma.EnumIncidentSeverityFieldUpdateOperationsInput | $Enums.IncidentSeverity
-  incidentDescription?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  incidentActionTaken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   equipmentOrSupplyIssues?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   pendingTasks?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   handoverNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  isReviewed?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  reviewStatus?: Prisma.EnumEodReviewStatusFieldUpdateOperationsInput | $Enums.EodReviewStatus
   reviewedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   reviewedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   supervisorFeedback?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  incidents?: Prisma.IncidentUncheckedUpdateManyWithoutEodReportNestedInput
 }
 
 export type ShiftEodReportCreateManyInput = {
@@ -669,20 +603,15 @@ export type ShiftEodReportCreateManyInput = {
   dutiesCompleted?: string | null
   patientsAttendedCount?: number
   patientHighlights?: string | null
-  incidentsOccurred?: boolean
-  incidentSeverity?: $Enums.IncidentSeverity
-  incidentDescription?: string | null
-  incidentActionTaken?: string | null
   equipmentOrSupplyIssues?: string | null
   pendingTasks?: string | null
   handoverNotes?: string | null
-  isReviewed?: boolean
+  reviewStatus?: $Enums.EodReviewStatus
   reviewedById?: string | null
   reviewedAt?: Date | string | null
   supervisorFeedback?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
-  deletedAt?: Date | string | null
 }
 
 export type ShiftEodReportUpdateManyMutationInput = {
@@ -691,19 +620,14 @@ export type ShiftEodReportUpdateManyMutationInput = {
   dutiesCompleted?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   patientsAttendedCount?: Prisma.IntFieldUpdateOperationsInput | number
   patientHighlights?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  incidentsOccurred?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  incidentSeverity?: Prisma.EnumIncidentSeverityFieldUpdateOperationsInput | $Enums.IncidentSeverity
-  incidentDescription?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  incidentActionTaken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   equipmentOrSupplyIssues?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   pendingTasks?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   handoverNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  isReviewed?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  reviewStatus?: Prisma.EnumEodReviewStatusFieldUpdateOperationsInput | $Enums.EodReviewStatus
   reviewedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   supervisorFeedback?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
 
 export type ShiftEodReportUncheckedUpdateManyInput = {
@@ -719,20 +643,15 @@ export type ShiftEodReportUncheckedUpdateManyInput = {
   dutiesCompleted?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   patientsAttendedCount?: Prisma.IntFieldUpdateOperationsInput | number
   patientHighlights?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  incidentsOccurred?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  incidentSeverity?: Prisma.EnumIncidentSeverityFieldUpdateOperationsInput | $Enums.IncidentSeverity
-  incidentDescription?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  incidentActionTaken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   equipmentOrSupplyIssues?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   pendingTasks?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   handoverNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  isReviewed?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  reviewStatus?: Prisma.EnumEodReviewStatusFieldUpdateOperationsInput | $Enums.EodReviewStatus
   reviewedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   reviewedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   supervisorFeedback?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
 
 export type ShiftEodReportListRelationFilter = {
@@ -769,20 +688,15 @@ export type ShiftEodReportCountOrderByAggregateInput = {
   dutiesCompleted?: Prisma.SortOrder
   patientsAttendedCount?: Prisma.SortOrder
   patientHighlights?: Prisma.SortOrder
-  incidentsOccurred?: Prisma.SortOrder
-  incidentSeverity?: Prisma.SortOrder
-  incidentDescription?: Prisma.SortOrder
-  incidentActionTaken?: Prisma.SortOrder
   equipmentOrSupplyIssues?: Prisma.SortOrder
   pendingTasks?: Prisma.SortOrder
   handoverNotes?: Prisma.SortOrder
-  isReviewed?: Prisma.SortOrder
+  reviewStatus?: Prisma.SortOrder
   reviewedById?: Prisma.SortOrder
   reviewedAt?: Prisma.SortOrder
   supervisorFeedback?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
-  deletedAt?: Prisma.SortOrder
 }
 
 export type ShiftEodReportAvgOrderByAggregateInput = {
@@ -802,20 +716,15 @@ export type ShiftEodReportMaxOrderByAggregateInput = {
   dutiesCompleted?: Prisma.SortOrder
   patientsAttendedCount?: Prisma.SortOrder
   patientHighlights?: Prisma.SortOrder
-  incidentsOccurred?: Prisma.SortOrder
-  incidentSeverity?: Prisma.SortOrder
-  incidentDescription?: Prisma.SortOrder
-  incidentActionTaken?: Prisma.SortOrder
   equipmentOrSupplyIssues?: Prisma.SortOrder
   pendingTasks?: Prisma.SortOrder
   handoverNotes?: Prisma.SortOrder
-  isReviewed?: Prisma.SortOrder
+  reviewStatus?: Prisma.SortOrder
   reviewedById?: Prisma.SortOrder
   reviewedAt?: Prisma.SortOrder
   supervisorFeedback?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
-  deletedAt?: Prisma.SortOrder
 }
 
 export type ShiftEodReportMinOrderByAggregateInput = {
@@ -831,20 +740,15 @@ export type ShiftEodReportMinOrderByAggregateInput = {
   dutiesCompleted?: Prisma.SortOrder
   patientsAttendedCount?: Prisma.SortOrder
   patientHighlights?: Prisma.SortOrder
-  incidentsOccurred?: Prisma.SortOrder
-  incidentSeverity?: Prisma.SortOrder
-  incidentDescription?: Prisma.SortOrder
-  incidentActionTaken?: Prisma.SortOrder
   equipmentOrSupplyIssues?: Prisma.SortOrder
   pendingTasks?: Prisma.SortOrder
   handoverNotes?: Prisma.SortOrder
-  isReviewed?: Prisma.SortOrder
+  reviewStatus?: Prisma.SortOrder
   reviewedById?: Prisma.SortOrder
   reviewedAt?: Prisma.SortOrder
   supervisorFeedback?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
-  deletedAt?: Prisma.SortOrder
 }
 
 export type ShiftEodReportSumOrderByAggregateInput = {
@@ -1135,8 +1039,24 @@ export type ShiftEodReportUncheckedUpdateOneWithoutAttendanceNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.ShiftEodReportUpdateToOneWithWhereWithoutAttendanceInput, Prisma.ShiftEodReportUpdateWithoutAttendanceInput>, Prisma.ShiftEodReportUncheckedUpdateWithoutAttendanceInput>
 }
 
-export type EnumIncidentSeverityFieldUpdateOperationsInput = {
-  set?: $Enums.IncidentSeverity
+export type EnumEodReviewStatusFieldUpdateOperationsInput = {
+  set?: $Enums.EodReviewStatus
+}
+
+export type ShiftEodReportCreateNestedOneWithoutIncidentsInput = {
+  create?: Prisma.XOR<Prisma.ShiftEodReportCreateWithoutIncidentsInput, Prisma.ShiftEodReportUncheckedCreateWithoutIncidentsInput>
+  connectOrCreate?: Prisma.ShiftEodReportCreateOrConnectWithoutIncidentsInput
+  connect?: Prisma.ShiftEodReportWhereUniqueInput
+}
+
+export type ShiftEodReportUpdateOneWithoutIncidentsNestedInput = {
+  create?: Prisma.XOR<Prisma.ShiftEodReportCreateWithoutIncidentsInput, Prisma.ShiftEodReportUncheckedCreateWithoutIncidentsInput>
+  connectOrCreate?: Prisma.ShiftEodReportCreateOrConnectWithoutIncidentsInput
+  upsert?: Prisma.ShiftEodReportUpsertWithoutIncidentsInput
+  disconnect?: Prisma.ShiftEodReportWhereInput | boolean
+  delete?: Prisma.ShiftEodReportWhereInput | boolean
+  connect?: Prisma.ShiftEodReportWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.ShiftEodReportUpdateToOneWithWhereWithoutIncidentsInput, Prisma.ShiftEodReportUpdateWithoutIncidentsInput>, Prisma.ShiftEodReportUncheckedUpdateWithoutIncidentsInput>
 }
 
 export type ShiftEodReportCreateNestedManyWithoutTenantInput = {
@@ -1187,19 +1107,14 @@ export type ShiftEodReportCreateWithoutUserInput = {
   dutiesCompleted?: string | null
   patientsAttendedCount?: number
   patientHighlights?: string | null
-  incidentsOccurred?: boolean
-  incidentSeverity?: $Enums.IncidentSeverity
-  incidentDescription?: string | null
-  incidentActionTaken?: string | null
   equipmentOrSupplyIssues?: string | null
   pendingTasks?: string | null
   handoverNotes?: string | null
-  isReviewed?: boolean
+  reviewStatus?: $Enums.EodReviewStatus
   reviewedAt?: Date | string | null
   supervisorFeedback?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
-  deletedAt?: Date | string | null
   tenant: Prisma.TenantCreateNestedOneWithoutShiftEodReportsInput
   attendance: Prisma.ShiftAttendanceCreateNestedOneWithoutEodReportInput
   shift?: Prisma.ShiftCreateNestedOneWithoutEodReportsInput
@@ -1207,6 +1122,7 @@ export type ShiftEodReportCreateWithoutUserInput = {
   reviewedBy?: Prisma.UserCreateNestedOneWithoutEodReportsReviewedInput
   location?: Prisma.LocationCreateNestedOneWithoutShiftEodReportsInput
   department?: Prisma.DepartmentCreateNestedOneWithoutShiftEodReportsInput
+  incidents?: Prisma.IncidentCreateNestedManyWithoutEodReportInput
 }
 
 export type ShiftEodReportUncheckedCreateWithoutUserInput = {
@@ -1221,20 +1137,16 @@ export type ShiftEodReportUncheckedCreateWithoutUserInput = {
   dutiesCompleted?: string | null
   patientsAttendedCount?: number
   patientHighlights?: string | null
-  incidentsOccurred?: boolean
-  incidentSeverity?: $Enums.IncidentSeverity
-  incidentDescription?: string | null
-  incidentActionTaken?: string | null
   equipmentOrSupplyIssues?: string | null
   pendingTasks?: string | null
   handoverNotes?: string | null
-  isReviewed?: boolean
+  reviewStatus?: $Enums.EodReviewStatus
   reviewedById?: string | null
   reviewedAt?: Date | string | null
   supervisorFeedback?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
-  deletedAt?: Date | string | null
+  incidents?: Prisma.IncidentUncheckedCreateNestedManyWithoutEodReportInput
 }
 
 export type ShiftEodReportCreateOrConnectWithoutUserInput = {
@@ -1253,19 +1165,14 @@ export type ShiftEodReportCreateWithoutHandoverToInput = {
   dutiesCompleted?: string | null
   patientsAttendedCount?: number
   patientHighlights?: string | null
-  incidentsOccurred?: boolean
-  incidentSeverity?: $Enums.IncidentSeverity
-  incidentDescription?: string | null
-  incidentActionTaken?: string | null
   equipmentOrSupplyIssues?: string | null
   pendingTasks?: string | null
   handoverNotes?: string | null
-  isReviewed?: boolean
+  reviewStatus?: $Enums.EodReviewStatus
   reviewedAt?: Date | string | null
   supervisorFeedback?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
-  deletedAt?: Date | string | null
   tenant: Prisma.TenantCreateNestedOneWithoutShiftEodReportsInput
   attendance: Prisma.ShiftAttendanceCreateNestedOneWithoutEodReportInput
   shift?: Prisma.ShiftCreateNestedOneWithoutEodReportsInput
@@ -1273,6 +1180,7 @@ export type ShiftEodReportCreateWithoutHandoverToInput = {
   reviewedBy?: Prisma.UserCreateNestedOneWithoutEodReportsReviewedInput
   location?: Prisma.LocationCreateNestedOneWithoutShiftEodReportsInput
   department?: Prisma.DepartmentCreateNestedOneWithoutShiftEodReportsInput
+  incidents?: Prisma.IncidentCreateNestedManyWithoutEodReportInput
 }
 
 export type ShiftEodReportUncheckedCreateWithoutHandoverToInput = {
@@ -1287,20 +1195,16 @@ export type ShiftEodReportUncheckedCreateWithoutHandoverToInput = {
   dutiesCompleted?: string | null
   patientsAttendedCount?: number
   patientHighlights?: string | null
-  incidentsOccurred?: boolean
-  incidentSeverity?: $Enums.IncidentSeverity
-  incidentDescription?: string | null
-  incidentActionTaken?: string | null
   equipmentOrSupplyIssues?: string | null
   pendingTasks?: string | null
   handoverNotes?: string | null
-  isReviewed?: boolean
+  reviewStatus?: $Enums.EodReviewStatus
   reviewedById?: string | null
   reviewedAt?: Date | string | null
   supervisorFeedback?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
-  deletedAt?: Date | string | null
+  incidents?: Prisma.IncidentUncheckedCreateNestedManyWithoutEodReportInput
 }
 
 export type ShiftEodReportCreateOrConnectWithoutHandoverToInput = {
@@ -1319,19 +1223,14 @@ export type ShiftEodReportCreateWithoutReviewedByInput = {
   dutiesCompleted?: string | null
   patientsAttendedCount?: number
   patientHighlights?: string | null
-  incidentsOccurred?: boolean
-  incidentSeverity?: $Enums.IncidentSeverity
-  incidentDescription?: string | null
-  incidentActionTaken?: string | null
   equipmentOrSupplyIssues?: string | null
   pendingTasks?: string | null
   handoverNotes?: string | null
-  isReviewed?: boolean
+  reviewStatus?: $Enums.EodReviewStatus
   reviewedAt?: Date | string | null
   supervisorFeedback?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
-  deletedAt?: Date | string | null
   tenant: Prisma.TenantCreateNestedOneWithoutShiftEodReportsInput
   attendance: Prisma.ShiftAttendanceCreateNestedOneWithoutEodReportInput
   shift?: Prisma.ShiftCreateNestedOneWithoutEodReportsInput
@@ -1339,6 +1238,7 @@ export type ShiftEodReportCreateWithoutReviewedByInput = {
   handoverTo?: Prisma.UserCreateNestedOneWithoutEodReportsHandedOverInput
   location?: Prisma.LocationCreateNestedOneWithoutShiftEodReportsInput
   department?: Prisma.DepartmentCreateNestedOneWithoutShiftEodReportsInput
+  incidents?: Prisma.IncidentCreateNestedManyWithoutEodReportInput
 }
 
 export type ShiftEodReportUncheckedCreateWithoutReviewedByInput = {
@@ -1354,19 +1254,15 @@ export type ShiftEodReportUncheckedCreateWithoutReviewedByInput = {
   dutiesCompleted?: string | null
   patientsAttendedCount?: number
   patientHighlights?: string | null
-  incidentsOccurred?: boolean
-  incidentSeverity?: $Enums.IncidentSeverity
-  incidentDescription?: string | null
-  incidentActionTaken?: string | null
   equipmentOrSupplyIssues?: string | null
   pendingTasks?: string | null
   handoverNotes?: string | null
-  isReviewed?: boolean
+  reviewStatus?: $Enums.EodReviewStatus
   reviewedAt?: Date | string | null
   supervisorFeedback?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
-  deletedAt?: Date | string | null
+  incidents?: Prisma.IncidentUncheckedCreateNestedManyWithoutEodReportInput
 }
 
 export type ShiftEodReportCreateOrConnectWithoutReviewedByInput = {
@@ -1411,20 +1307,15 @@ export type ShiftEodReportScalarWhereInput = {
   dutiesCompleted?: Prisma.StringNullableFilter<"ShiftEodReport"> | string | null
   patientsAttendedCount?: Prisma.IntFilter<"ShiftEodReport"> | number
   patientHighlights?: Prisma.StringNullableFilter<"ShiftEodReport"> | string | null
-  incidentsOccurred?: Prisma.BoolFilter<"ShiftEodReport"> | boolean
-  incidentSeverity?: Prisma.EnumIncidentSeverityFilter<"ShiftEodReport"> | $Enums.IncidentSeverity
-  incidentDescription?: Prisma.StringNullableFilter<"ShiftEodReport"> | string | null
-  incidentActionTaken?: Prisma.StringNullableFilter<"ShiftEodReport"> | string | null
   equipmentOrSupplyIssues?: Prisma.StringNullableFilter<"ShiftEodReport"> | string | null
   pendingTasks?: Prisma.StringNullableFilter<"ShiftEodReport"> | string | null
   handoverNotes?: Prisma.StringNullableFilter<"ShiftEodReport"> | string | null
-  isReviewed?: Prisma.BoolFilter<"ShiftEodReport"> | boolean
+  reviewStatus?: Prisma.EnumEodReviewStatusFilter<"ShiftEodReport"> | $Enums.EodReviewStatus
   reviewedById?: Prisma.StringNullableFilter<"ShiftEodReport"> | string | null
   reviewedAt?: Prisma.DateTimeNullableFilter<"ShiftEodReport"> | Date | string | null
   supervisorFeedback?: Prisma.StringNullableFilter<"ShiftEodReport"> | string | null
   createdAt?: Prisma.DateTimeFilter<"ShiftEodReport"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"ShiftEodReport"> | Date | string
-  deletedAt?: Prisma.DateTimeNullableFilter<"ShiftEodReport"> | Date | string | null
 }
 
 export type ShiftEodReportUpsertWithWhereUniqueWithoutHandoverToInput = {
@@ -1465,19 +1356,14 @@ export type ShiftEodReportCreateWithoutDepartmentInput = {
   dutiesCompleted?: string | null
   patientsAttendedCount?: number
   patientHighlights?: string | null
-  incidentsOccurred?: boolean
-  incidentSeverity?: $Enums.IncidentSeverity
-  incidentDescription?: string | null
-  incidentActionTaken?: string | null
   equipmentOrSupplyIssues?: string | null
   pendingTasks?: string | null
   handoverNotes?: string | null
-  isReviewed?: boolean
+  reviewStatus?: $Enums.EodReviewStatus
   reviewedAt?: Date | string | null
   supervisorFeedback?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
-  deletedAt?: Date | string | null
   tenant: Prisma.TenantCreateNestedOneWithoutShiftEodReportsInput
   attendance: Prisma.ShiftAttendanceCreateNestedOneWithoutEodReportInput
   shift?: Prisma.ShiftCreateNestedOneWithoutEodReportsInput
@@ -1485,6 +1371,7 @@ export type ShiftEodReportCreateWithoutDepartmentInput = {
   handoverTo?: Prisma.UserCreateNestedOneWithoutEodReportsHandedOverInput
   reviewedBy?: Prisma.UserCreateNestedOneWithoutEodReportsReviewedInput
   location?: Prisma.LocationCreateNestedOneWithoutShiftEodReportsInput
+  incidents?: Prisma.IncidentCreateNestedManyWithoutEodReportInput
 }
 
 export type ShiftEodReportUncheckedCreateWithoutDepartmentInput = {
@@ -1499,20 +1386,16 @@ export type ShiftEodReportUncheckedCreateWithoutDepartmentInput = {
   dutiesCompleted?: string | null
   patientsAttendedCount?: number
   patientHighlights?: string | null
-  incidentsOccurred?: boolean
-  incidentSeverity?: $Enums.IncidentSeverity
-  incidentDescription?: string | null
-  incidentActionTaken?: string | null
   equipmentOrSupplyIssues?: string | null
   pendingTasks?: string | null
   handoverNotes?: string | null
-  isReviewed?: boolean
+  reviewStatus?: $Enums.EodReviewStatus
   reviewedById?: string | null
   reviewedAt?: Date | string | null
   supervisorFeedback?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
-  deletedAt?: Date | string | null
+  incidents?: Prisma.IncidentUncheckedCreateNestedManyWithoutEodReportInput
 }
 
 export type ShiftEodReportCreateOrConnectWithoutDepartmentInput = {
@@ -1547,19 +1430,14 @@ export type ShiftEodReportCreateWithoutLocationInput = {
   dutiesCompleted?: string | null
   patientsAttendedCount?: number
   patientHighlights?: string | null
-  incidentsOccurred?: boolean
-  incidentSeverity?: $Enums.IncidentSeverity
-  incidentDescription?: string | null
-  incidentActionTaken?: string | null
   equipmentOrSupplyIssues?: string | null
   pendingTasks?: string | null
   handoverNotes?: string | null
-  isReviewed?: boolean
+  reviewStatus?: $Enums.EodReviewStatus
   reviewedAt?: Date | string | null
   supervisorFeedback?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
-  deletedAt?: Date | string | null
   tenant: Prisma.TenantCreateNestedOneWithoutShiftEodReportsInput
   attendance: Prisma.ShiftAttendanceCreateNestedOneWithoutEodReportInput
   shift?: Prisma.ShiftCreateNestedOneWithoutEodReportsInput
@@ -1567,6 +1445,7 @@ export type ShiftEodReportCreateWithoutLocationInput = {
   handoverTo?: Prisma.UserCreateNestedOneWithoutEodReportsHandedOverInput
   reviewedBy?: Prisma.UserCreateNestedOneWithoutEodReportsReviewedInput
   department?: Prisma.DepartmentCreateNestedOneWithoutShiftEodReportsInput
+  incidents?: Prisma.IncidentCreateNestedManyWithoutEodReportInput
 }
 
 export type ShiftEodReportUncheckedCreateWithoutLocationInput = {
@@ -1581,20 +1460,16 @@ export type ShiftEodReportUncheckedCreateWithoutLocationInput = {
   dutiesCompleted?: string | null
   patientsAttendedCount?: number
   patientHighlights?: string | null
-  incidentsOccurred?: boolean
-  incidentSeverity?: $Enums.IncidentSeverity
-  incidentDescription?: string | null
-  incidentActionTaken?: string | null
   equipmentOrSupplyIssues?: string | null
   pendingTasks?: string | null
   handoverNotes?: string | null
-  isReviewed?: boolean
+  reviewStatus?: $Enums.EodReviewStatus
   reviewedById?: string | null
   reviewedAt?: Date | string | null
   supervisorFeedback?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
-  deletedAt?: Date | string | null
+  incidents?: Prisma.IncidentUncheckedCreateNestedManyWithoutEodReportInput
 }
 
 export type ShiftEodReportCreateOrConnectWithoutLocationInput = {
@@ -1629,19 +1504,14 @@ export type ShiftEodReportCreateWithoutShiftInput = {
   dutiesCompleted?: string | null
   patientsAttendedCount?: number
   patientHighlights?: string | null
-  incidentsOccurred?: boolean
-  incidentSeverity?: $Enums.IncidentSeverity
-  incidentDescription?: string | null
-  incidentActionTaken?: string | null
   equipmentOrSupplyIssues?: string | null
   pendingTasks?: string | null
   handoverNotes?: string | null
-  isReviewed?: boolean
+  reviewStatus?: $Enums.EodReviewStatus
   reviewedAt?: Date | string | null
   supervisorFeedback?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
-  deletedAt?: Date | string | null
   tenant: Prisma.TenantCreateNestedOneWithoutShiftEodReportsInput
   attendance: Prisma.ShiftAttendanceCreateNestedOneWithoutEodReportInput
   user: Prisma.UserCreateNestedOneWithoutEodReportsAuthoredInput
@@ -1649,6 +1519,7 @@ export type ShiftEodReportCreateWithoutShiftInput = {
   reviewedBy?: Prisma.UserCreateNestedOneWithoutEodReportsReviewedInput
   location?: Prisma.LocationCreateNestedOneWithoutShiftEodReportsInput
   department?: Prisma.DepartmentCreateNestedOneWithoutShiftEodReportsInput
+  incidents?: Prisma.IncidentCreateNestedManyWithoutEodReportInput
 }
 
 export type ShiftEodReportUncheckedCreateWithoutShiftInput = {
@@ -1663,20 +1534,16 @@ export type ShiftEodReportUncheckedCreateWithoutShiftInput = {
   dutiesCompleted?: string | null
   patientsAttendedCount?: number
   patientHighlights?: string | null
-  incidentsOccurred?: boolean
-  incidentSeverity?: $Enums.IncidentSeverity
-  incidentDescription?: string | null
-  incidentActionTaken?: string | null
   equipmentOrSupplyIssues?: string | null
   pendingTasks?: string | null
   handoverNotes?: string | null
-  isReviewed?: boolean
+  reviewStatus?: $Enums.EodReviewStatus
   reviewedById?: string | null
   reviewedAt?: Date | string | null
   supervisorFeedback?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
-  deletedAt?: Date | string | null
+  incidents?: Prisma.IncidentUncheckedCreateNestedManyWithoutEodReportInput
 }
 
 export type ShiftEodReportCreateOrConnectWithoutShiftInput = {
@@ -1711,19 +1578,14 @@ export type ShiftEodReportCreateWithoutAttendanceInput = {
   dutiesCompleted?: string | null
   patientsAttendedCount?: number
   patientHighlights?: string | null
-  incidentsOccurred?: boolean
-  incidentSeverity?: $Enums.IncidentSeverity
-  incidentDescription?: string | null
-  incidentActionTaken?: string | null
   equipmentOrSupplyIssues?: string | null
   pendingTasks?: string | null
   handoverNotes?: string | null
-  isReviewed?: boolean
+  reviewStatus?: $Enums.EodReviewStatus
   reviewedAt?: Date | string | null
   supervisorFeedback?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
-  deletedAt?: Date | string | null
   tenant: Prisma.TenantCreateNestedOneWithoutShiftEodReportsInput
   shift?: Prisma.ShiftCreateNestedOneWithoutEodReportsInput
   user: Prisma.UserCreateNestedOneWithoutEodReportsAuthoredInput
@@ -1731,6 +1593,7 @@ export type ShiftEodReportCreateWithoutAttendanceInput = {
   reviewedBy?: Prisma.UserCreateNestedOneWithoutEodReportsReviewedInput
   location?: Prisma.LocationCreateNestedOneWithoutShiftEodReportsInput
   department?: Prisma.DepartmentCreateNestedOneWithoutShiftEodReportsInput
+  incidents?: Prisma.IncidentCreateNestedManyWithoutEodReportInput
 }
 
 export type ShiftEodReportUncheckedCreateWithoutAttendanceInput = {
@@ -1745,20 +1608,16 @@ export type ShiftEodReportUncheckedCreateWithoutAttendanceInput = {
   dutiesCompleted?: string | null
   patientsAttendedCount?: number
   patientHighlights?: string | null
-  incidentsOccurred?: boolean
-  incidentSeverity?: $Enums.IncidentSeverity
-  incidentDescription?: string | null
-  incidentActionTaken?: string | null
   equipmentOrSupplyIssues?: string | null
   pendingTasks?: string | null
   handoverNotes?: string | null
-  isReviewed?: boolean
+  reviewStatus?: $Enums.EodReviewStatus
   reviewedById?: string | null
   reviewedAt?: Date | string | null
   supervisorFeedback?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
-  deletedAt?: Date | string | null
+  incidents?: Prisma.IncidentUncheckedCreateNestedManyWithoutEodReportInput
 }
 
 export type ShiftEodReportCreateOrConnectWithoutAttendanceInput = {
@@ -1783,19 +1642,14 @@ export type ShiftEodReportUpdateWithoutAttendanceInput = {
   dutiesCompleted?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   patientsAttendedCount?: Prisma.IntFieldUpdateOperationsInput | number
   patientHighlights?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  incidentsOccurred?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  incidentSeverity?: Prisma.EnumIncidentSeverityFieldUpdateOperationsInput | $Enums.IncidentSeverity
-  incidentDescription?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  incidentActionTaken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   equipmentOrSupplyIssues?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   pendingTasks?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   handoverNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  isReviewed?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  reviewStatus?: Prisma.EnumEodReviewStatusFieldUpdateOperationsInput | $Enums.EodReviewStatus
   reviewedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   supervisorFeedback?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   tenant?: Prisma.TenantUpdateOneRequiredWithoutShiftEodReportsNestedInput
   shift?: Prisma.ShiftUpdateOneWithoutEodReportsNestedInput
   user?: Prisma.UserUpdateOneRequiredWithoutEodReportsAuthoredNestedInput
@@ -1803,6 +1657,7 @@ export type ShiftEodReportUpdateWithoutAttendanceInput = {
   reviewedBy?: Prisma.UserUpdateOneWithoutEodReportsReviewedNestedInput
   location?: Prisma.LocationUpdateOneWithoutShiftEodReportsNestedInput
   department?: Prisma.DepartmentUpdateOneWithoutShiftEodReportsNestedInput
+  incidents?: Prisma.IncidentUpdateManyWithoutEodReportNestedInput
 }
 
 export type ShiftEodReportUncheckedUpdateWithoutAttendanceInput = {
@@ -1817,20 +1672,128 @@ export type ShiftEodReportUncheckedUpdateWithoutAttendanceInput = {
   dutiesCompleted?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   patientsAttendedCount?: Prisma.IntFieldUpdateOperationsInput | number
   patientHighlights?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  incidentsOccurred?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  incidentSeverity?: Prisma.EnumIncidentSeverityFieldUpdateOperationsInput | $Enums.IncidentSeverity
-  incidentDescription?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  incidentActionTaken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   equipmentOrSupplyIssues?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   pendingTasks?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   handoverNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  isReviewed?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  reviewStatus?: Prisma.EnumEodReviewStatusFieldUpdateOperationsInput | $Enums.EodReviewStatus
   reviewedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   reviewedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   supervisorFeedback?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  incidents?: Prisma.IncidentUncheckedUpdateManyWithoutEodReportNestedInput
+}
+
+export type ShiftEodReportCreateWithoutIncidentsInput = {
+  id?: string
+  summary: string
+  dutiesCompleted?: string | null
+  patientsAttendedCount?: number
+  patientHighlights?: string | null
+  equipmentOrSupplyIssues?: string | null
+  pendingTasks?: string | null
+  handoverNotes?: string | null
+  reviewStatus?: $Enums.EodReviewStatus
+  reviewedAt?: Date | string | null
+  supervisorFeedback?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  tenant: Prisma.TenantCreateNestedOneWithoutShiftEodReportsInput
+  attendance: Prisma.ShiftAttendanceCreateNestedOneWithoutEodReportInput
+  shift?: Prisma.ShiftCreateNestedOneWithoutEodReportsInput
+  user: Prisma.UserCreateNestedOneWithoutEodReportsAuthoredInput
+  handoverTo?: Prisma.UserCreateNestedOneWithoutEodReportsHandedOverInput
+  reviewedBy?: Prisma.UserCreateNestedOneWithoutEodReportsReviewedInput
+  location?: Prisma.LocationCreateNestedOneWithoutShiftEodReportsInput
+  department?: Prisma.DepartmentCreateNestedOneWithoutShiftEodReportsInput
+}
+
+export type ShiftEodReportUncheckedCreateWithoutIncidentsInput = {
+  id?: string
+  tenantId: string
+  attendanceId: string
+  shiftId?: string | null
+  userId: string
+  handoverToUserId?: string | null
+  locationId?: string | null
+  departmentId?: string | null
+  summary: string
+  dutiesCompleted?: string | null
+  patientsAttendedCount?: number
+  patientHighlights?: string | null
+  equipmentOrSupplyIssues?: string | null
+  pendingTasks?: string | null
+  handoverNotes?: string | null
+  reviewStatus?: $Enums.EodReviewStatus
+  reviewedById?: string | null
+  reviewedAt?: Date | string | null
+  supervisorFeedback?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+}
+
+export type ShiftEodReportCreateOrConnectWithoutIncidentsInput = {
+  where: Prisma.ShiftEodReportWhereUniqueInput
+  create: Prisma.XOR<Prisma.ShiftEodReportCreateWithoutIncidentsInput, Prisma.ShiftEodReportUncheckedCreateWithoutIncidentsInput>
+}
+
+export type ShiftEodReportUpsertWithoutIncidentsInput = {
+  update: Prisma.XOR<Prisma.ShiftEodReportUpdateWithoutIncidentsInput, Prisma.ShiftEodReportUncheckedUpdateWithoutIncidentsInput>
+  create: Prisma.XOR<Prisma.ShiftEodReportCreateWithoutIncidentsInput, Prisma.ShiftEodReportUncheckedCreateWithoutIncidentsInput>
+  where?: Prisma.ShiftEodReportWhereInput
+}
+
+export type ShiftEodReportUpdateToOneWithWhereWithoutIncidentsInput = {
+  where?: Prisma.ShiftEodReportWhereInput
+  data: Prisma.XOR<Prisma.ShiftEodReportUpdateWithoutIncidentsInput, Prisma.ShiftEodReportUncheckedUpdateWithoutIncidentsInput>
+}
+
+export type ShiftEodReportUpdateWithoutIncidentsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  summary?: Prisma.StringFieldUpdateOperationsInput | string
+  dutiesCompleted?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  patientsAttendedCount?: Prisma.IntFieldUpdateOperationsInput | number
+  patientHighlights?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  equipmentOrSupplyIssues?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  pendingTasks?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  handoverNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reviewStatus?: Prisma.EnumEodReviewStatusFieldUpdateOperationsInput | $Enums.EodReviewStatus
+  reviewedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  supervisorFeedback?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  tenant?: Prisma.TenantUpdateOneRequiredWithoutShiftEodReportsNestedInput
+  attendance?: Prisma.ShiftAttendanceUpdateOneRequiredWithoutEodReportNestedInput
+  shift?: Prisma.ShiftUpdateOneWithoutEodReportsNestedInput
+  user?: Prisma.UserUpdateOneRequiredWithoutEodReportsAuthoredNestedInput
+  handoverTo?: Prisma.UserUpdateOneWithoutEodReportsHandedOverNestedInput
+  reviewedBy?: Prisma.UserUpdateOneWithoutEodReportsReviewedNestedInput
+  location?: Prisma.LocationUpdateOneWithoutShiftEodReportsNestedInput
+  department?: Prisma.DepartmentUpdateOneWithoutShiftEodReportsNestedInput
+}
+
+export type ShiftEodReportUncheckedUpdateWithoutIncidentsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  tenantId?: Prisma.StringFieldUpdateOperationsInput | string
+  attendanceId?: Prisma.StringFieldUpdateOperationsInput | string
+  shiftId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  userId?: Prisma.StringFieldUpdateOperationsInput | string
+  handoverToUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  locationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  departmentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  summary?: Prisma.StringFieldUpdateOperationsInput | string
+  dutiesCompleted?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  patientsAttendedCount?: Prisma.IntFieldUpdateOperationsInput | number
+  patientHighlights?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  equipmentOrSupplyIssues?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  pendingTasks?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  handoverNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reviewStatus?: Prisma.EnumEodReviewStatusFieldUpdateOperationsInput | $Enums.EodReviewStatus
+  reviewedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reviewedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  supervisorFeedback?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 export type ShiftEodReportCreateWithoutTenantInput = {
@@ -1839,19 +1802,14 @@ export type ShiftEodReportCreateWithoutTenantInput = {
   dutiesCompleted?: string | null
   patientsAttendedCount?: number
   patientHighlights?: string | null
-  incidentsOccurred?: boolean
-  incidentSeverity?: $Enums.IncidentSeverity
-  incidentDescription?: string | null
-  incidentActionTaken?: string | null
   equipmentOrSupplyIssues?: string | null
   pendingTasks?: string | null
   handoverNotes?: string | null
-  isReviewed?: boolean
+  reviewStatus?: $Enums.EodReviewStatus
   reviewedAt?: Date | string | null
   supervisorFeedback?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
-  deletedAt?: Date | string | null
   attendance: Prisma.ShiftAttendanceCreateNestedOneWithoutEodReportInput
   shift?: Prisma.ShiftCreateNestedOneWithoutEodReportsInput
   user: Prisma.UserCreateNestedOneWithoutEodReportsAuthoredInput
@@ -1859,6 +1817,7 @@ export type ShiftEodReportCreateWithoutTenantInput = {
   reviewedBy?: Prisma.UserCreateNestedOneWithoutEodReportsReviewedInput
   location?: Prisma.LocationCreateNestedOneWithoutShiftEodReportsInput
   department?: Prisma.DepartmentCreateNestedOneWithoutShiftEodReportsInput
+  incidents?: Prisma.IncidentCreateNestedManyWithoutEodReportInput
 }
 
 export type ShiftEodReportUncheckedCreateWithoutTenantInput = {
@@ -1873,20 +1832,16 @@ export type ShiftEodReportUncheckedCreateWithoutTenantInput = {
   dutiesCompleted?: string | null
   patientsAttendedCount?: number
   patientHighlights?: string | null
-  incidentsOccurred?: boolean
-  incidentSeverity?: $Enums.IncidentSeverity
-  incidentDescription?: string | null
-  incidentActionTaken?: string | null
   equipmentOrSupplyIssues?: string | null
   pendingTasks?: string | null
   handoverNotes?: string | null
-  isReviewed?: boolean
+  reviewStatus?: $Enums.EodReviewStatus
   reviewedById?: string | null
   reviewedAt?: Date | string | null
   supervisorFeedback?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
-  deletedAt?: Date | string | null
+  incidents?: Prisma.IncidentUncheckedCreateNestedManyWithoutEodReportInput
 }
 
 export type ShiftEodReportCreateOrConnectWithoutTenantInput = {
@@ -1927,20 +1882,15 @@ export type ShiftEodReportCreateManyUserInput = {
   dutiesCompleted?: string | null
   patientsAttendedCount?: number
   patientHighlights?: string | null
-  incidentsOccurred?: boolean
-  incidentSeverity?: $Enums.IncidentSeverity
-  incidentDescription?: string | null
-  incidentActionTaken?: string | null
   equipmentOrSupplyIssues?: string | null
   pendingTasks?: string | null
   handoverNotes?: string | null
-  isReviewed?: boolean
+  reviewStatus?: $Enums.EodReviewStatus
   reviewedById?: string | null
   reviewedAt?: Date | string | null
   supervisorFeedback?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
-  deletedAt?: Date | string | null
 }
 
 export type ShiftEodReportCreateManyHandoverToInput = {
@@ -1955,20 +1905,15 @@ export type ShiftEodReportCreateManyHandoverToInput = {
   dutiesCompleted?: string | null
   patientsAttendedCount?: number
   patientHighlights?: string | null
-  incidentsOccurred?: boolean
-  incidentSeverity?: $Enums.IncidentSeverity
-  incidentDescription?: string | null
-  incidentActionTaken?: string | null
   equipmentOrSupplyIssues?: string | null
   pendingTasks?: string | null
   handoverNotes?: string | null
-  isReviewed?: boolean
+  reviewStatus?: $Enums.EodReviewStatus
   reviewedById?: string | null
   reviewedAt?: Date | string | null
   supervisorFeedback?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
-  deletedAt?: Date | string | null
 }
 
 export type ShiftEodReportCreateManyReviewedByInput = {
@@ -1984,19 +1929,14 @@ export type ShiftEodReportCreateManyReviewedByInput = {
   dutiesCompleted?: string | null
   patientsAttendedCount?: number
   patientHighlights?: string | null
-  incidentsOccurred?: boolean
-  incidentSeverity?: $Enums.IncidentSeverity
-  incidentDescription?: string | null
-  incidentActionTaken?: string | null
   equipmentOrSupplyIssues?: string | null
   pendingTasks?: string | null
   handoverNotes?: string | null
-  isReviewed?: boolean
+  reviewStatus?: $Enums.EodReviewStatus
   reviewedAt?: Date | string | null
   supervisorFeedback?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
-  deletedAt?: Date | string | null
 }
 
 export type ShiftEodReportUpdateWithoutUserInput = {
@@ -2005,19 +1945,14 @@ export type ShiftEodReportUpdateWithoutUserInput = {
   dutiesCompleted?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   patientsAttendedCount?: Prisma.IntFieldUpdateOperationsInput | number
   patientHighlights?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  incidentsOccurred?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  incidentSeverity?: Prisma.EnumIncidentSeverityFieldUpdateOperationsInput | $Enums.IncidentSeverity
-  incidentDescription?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  incidentActionTaken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   equipmentOrSupplyIssues?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   pendingTasks?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   handoverNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  isReviewed?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  reviewStatus?: Prisma.EnumEodReviewStatusFieldUpdateOperationsInput | $Enums.EodReviewStatus
   reviewedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   supervisorFeedback?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   tenant?: Prisma.TenantUpdateOneRequiredWithoutShiftEodReportsNestedInput
   attendance?: Prisma.ShiftAttendanceUpdateOneRequiredWithoutEodReportNestedInput
   shift?: Prisma.ShiftUpdateOneWithoutEodReportsNestedInput
@@ -2025,6 +1960,7 @@ export type ShiftEodReportUpdateWithoutUserInput = {
   reviewedBy?: Prisma.UserUpdateOneWithoutEodReportsReviewedNestedInput
   location?: Prisma.LocationUpdateOneWithoutShiftEodReportsNestedInput
   department?: Prisma.DepartmentUpdateOneWithoutShiftEodReportsNestedInput
+  incidents?: Prisma.IncidentUpdateManyWithoutEodReportNestedInput
 }
 
 export type ShiftEodReportUncheckedUpdateWithoutUserInput = {
@@ -2039,20 +1975,16 @@ export type ShiftEodReportUncheckedUpdateWithoutUserInput = {
   dutiesCompleted?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   patientsAttendedCount?: Prisma.IntFieldUpdateOperationsInput | number
   patientHighlights?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  incidentsOccurred?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  incidentSeverity?: Prisma.EnumIncidentSeverityFieldUpdateOperationsInput | $Enums.IncidentSeverity
-  incidentDescription?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  incidentActionTaken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   equipmentOrSupplyIssues?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   pendingTasks?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   handoverNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  isReviewed?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  reviewStatus?: Prisma.EnumEodReviewStatusFieldUpdateOperationsInput | $Enums.EodReviewStatus
   reviewedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   reviewedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   supervisorFeedback?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  incidents?: Prisma.IncidentUncheckedUpdateManyWithoutEodReportNestedInput
 }
 
 export type ShiftEodReportUncheckedUpdateManyWithoutUserInput = {
@@ -2067,20 +1999,15 @@ export type ShiftEodReportUncheckedUpdateManyWithoutUserInput = {
   dutiesCompleted?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   patientsAttendedCount?: Prisma.IntFieldUpdateOperationsInput | number
   patientHighlights?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  incidentsOccurred?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  incidentSeverity?: Prisma.EnumIncidentSeverityFieldUpdateOperationsInput | $Enums.IncidentSeverity
-  incidentDescription?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  incidentActionTaken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   equipmentOrSupplyIssues?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   pendingTasks?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   handoverNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  isReviewed?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  reviewStatus?: Prisma.EnumEodReviewStatusFieldUpdateOperationsInput | $Enums.EodReviewStatus
   reviewedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   reviewedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   supervisorFeedback?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
 
 export type ShiftEodReportUpdateWithoutHandoverToInput = {
@@ -2089,19 +2016,14 @@ export type ShiftEodReportUpdateWithoutHandoverToInput = {
   dutiesCompleted?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   patientsAttendedCount?: Prisma.IntFieldUpdateOperationsInput | number
   patientHighlights?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  incidentsOccurred?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  incidentSeverity?: Prisma.EnumIncidentSeverityFieldUpdateOperationsInput | $Enums.IncidentSeverity
-  incidentDescription?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  incidentActionTaken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   equipmentOrSupplyIssues?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   pendingTasks?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   handoverNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  isReviewed?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  reviewStatus?: Prisma.EnumEodReviewStatusFieldUpdateOperationsInput | $Enums.EodReviewStatus
   reviewedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   supervisorFeedback?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   tenant?: Prisma.TenantUpdateOneRequiredWithoutShiftEodReportsNestedInput
   attendance?: Prisma.ShiftAttendanceUpdateOneRequiredWithoutEodReportNestedInput
   shift?: Prisma.ShiftUpdateOneWithoutEodReportsNestedInput
@@ -2109,6 +2031,7 @@ export type ShiftEodReportUpdateWithoutHandoverToInput = {
   reviewedBy?: Prisma.UserUpdateOneWithoutEodReportsReviewedNestedInput
   location?: Prisma.LocationUpdateOneWithoutShiftEodReportsNestedInput
   department?: Prisma.DepartmentUpdateOneWithoutShiftEodReportsNestedInput
+  incidents?: Prisma.IncidentUpdateManyWithoutEodReportNestedInput
 }
 
 export type ShiftEodReportUncheckedUpdateWithoutHandoverToInput = {
@@ -2123,20 +2046,16 @@ export type ShiftEodReportUncheckedUpdateWithoutHandoverToInput = {
   dutiesCompleted?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   patientsAttendedCount?: Prisma.IntFieldUpdateOperationsInput | number
   patientHighlights?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  incidentsOccurred?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  incidentSeverity?: Prisma.EnumIncidentSeverityFieldUpdateOperationsInput | $Enums.IncidentSeverity
-  incidentDescription?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  incidentActionTaken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   equipmentOrSupplyIssues?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   pendingTasks?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   handoverNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  isReviewed?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  reviewStatus?: Prisma.EnumEodReviewStatusFieldUpdateOperationsInput | $Enums.EodReviewStatus
   reviewedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   reviewedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   supervisorFeedback?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  incidents?: Prisma.IncidentUncheckedUpdateManyWithoutEodReportNestedInput
 }
 
 export type ShiftEodReportUncheckedUpdateManyWithoutHandoverToInput = {
@@ -2151,20 +2070,15 @@ export type ShiftEodReportUncheckedUpdateManyWithoutHandoverToInput = {
   dutiesCompleted?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   patientsAttendedCount?: Prisma.IntFieldUpdateOperationsInput | number
   patientHighlights?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  incidentsOccurred?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  incidentSeverity?: Prisma.EnumIncidentSeverityFieldUpdateOperationsInput | $Enums.IncidentSeverity
-  incidentDescription?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  incidentActionTaken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   equipmentOrSupplyIssues?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   pendingTasks?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   handoverNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  isReviewed?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  reviewStatus?: Prisma.EnumEodReviewStatusFieldUpdateOperationsInput | $Enums.EodReviewStatus
   reviewedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   reviewedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   supervisorFeedback?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
 
 export type ShiftEodReportUpdateWithoutReviewedByInput = {
@@ -2173,19 +2087,14 @@ export type ShiftEodReportUpdateWithoutReviewedByInput = {
   dutiesCompleted?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   patientsAttendedCount?: Prisma.IntFieldUpdateOperationsInput | number
   patientHighlights?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  incidentsOccurred?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  incidentSeverity?: Prisma.EnumIncidentSeverityFieldUpdateOperationsInput | $Enums.IncidentSeverity
-  incidentDescription?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  incidentActionTaken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   equipmentOrSupplyIssues?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   pendingTasks?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   handoverNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  isReviewed?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  reviewStatus?: Prisma.EnumEodReviewStatusFieldUpdateOperationsInput | $Enums.EodReviewStatus
   reviewedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   supervisorFeedback?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   tenant?: Prisma.TenantUpdateOneRequiredWithoutShiftEodReportsNestedInput
   attendance?: Prisma.ShiftAttendanceUpdateOneRequiredWithoutEodReportNestedInput
   shift?: Prisma.ShiftUpdateOneWithoutEodReportsNestedInput
@@ -2193,6 +2102,7 @@ export type ShiftEodReportUpdateWithoutReviewedByInput = {
   handoverTo?: Prisma.UserUpdateOneWithoutEodReportsHandedOverNestedInput
   location?: Prisma.LocationUpdateOneWithoutShiftEodReportsNestedInput
   department?: Prisma.DepartmentUpdateOneWithoutShiftEodReportsNestedInput
+  incidents?: Prisma.IncidentUpdateManyWithoutEodReportNestedInput
 }
 
 export type ShiftEodReportUncheckedUpdateWithoutReviewedByInput = {
@@ -2208,19 +2118,15 @@ export type ShiftEodReportUncheckedUpdateWithoutReviewedByInput = {
   dutiesCompleted?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   patientsAttendedCount?: Prisma.IntFieldUpdateOperationsInput | number
   patientHighlights?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  incidentsOccurred?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  incidentSeverity?: Prisma.EnumIncidentSeverityFieldUpdateOperationsInput | $Enums.IncidentSeverity
-  incidentDescription?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  incidentActionTaken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   equipmentOrSupplyIssues?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   pendingTasks?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   handoverNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  isReviewed?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  reviewStatus?: Prisma.EnumEodReviewStatusFieldUpdateOperationsInput | $Enums.EodReviewStatus
   reviewedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   supervisorFeedback?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  incidents?: Prisma.IncidentUncheckedUpdateManyWithoutEodReportNestedInput
 }
 
 export type ShiftEodReportUncheckedUpdateManyWithoutReviewedByInput = {
@@ -2236,19 +2142,14 @@ export type ShiftEodReportUncheckedUpdateManyWithoutReviewedByInput = {
   dutiesCompleted?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   patientsAttendedCount?: Prisma.IntFieldUpdateOperationsInput | number
   patientHighlights?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  incidentsOccurred?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  incidentSeverity?: Prisma.EnumIncidentSeverityFieldUpdateOperationsInput | $Enums.IncidentSeverity
-  incidentDescription?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  incidentActionTaken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   equipmentOrSupplyIssues?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   pendingTasks?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   handoverNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  isReviewed?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  reviewStatus?: Prisma.EnumEodReviewStatusFieldUpdateOperationsInput | $Enums.EodReviewStatus
   reviewedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   supervisorFeedback?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
 
 export type ShiftEodReportCreateManyDepartmentInput = {
@@ -2263,20 +2164,15 @@ export type ShiftEodReportCreateManyDepartmentInput = {
   dutiesCompleted?: string | null
   patientsAttendedCount?: number
   patientHighlights?: string | null
-  incidentsOccurred?: boolean
-  incidentSeverity?: $Enums.IncidentSeverity
-  incidentDescription?: string | null
-  incidentActionTaken?: string | null
   equipmentOrSupplyIssues?: string | null
   pendingTasks?: string | null
   handoverNotes?: string | null
-  isReviewed?: boolean
+  reviewStatus?: $Enums.EodReviewStatus
   reviewedById?: string | null
   reviewedAt?: Date | string | null
   supervisorFeedback?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
-  deletedAt?: Date | string | null
 }
 
 export type ShiftEodReportUpdateWithoutDepartmentInput = {
@@ -2285,19 +2181,14 @@ export type ShiftEodReportUpdateWithoutDepartmentInput = {
   dutiesCompleted?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   patientsAttendedCount?: Prisma.IntFieldUpdateOperationsInput | number
   patientHighlights?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  incidentsOccurred?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  incidentSeverity?: Prisma.EnumIncidentSeverityFieldUpdateOperationsInput | $Enums.IncidentSeverity
-  incidentDescription?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  incidentActionTaken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   equipmentOrSupplyIssues?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   pendingTasks?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   handoverNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  isReviewed?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  reviewStatus?: Prisma.EnumEodReviewStatusFieldUpdateOperationsInput | $Enums.EodReviewStatus
   reviewedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   supervisorFeedback?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   tenant?: Prisma.TenantUpdateOneRequiredWithoutShiftEodReportsNestedInput
   attendance?: Prisma.ShiftAttendanceUpdateOneRequiredWithoutEodReportNestedInput
   shift?: Prisma.ShiftUpdateOneWithoutEodReportsNestedInput
@@ -2305,6 +2196,7 @@ export type ShiftEodReportUpdateWithoutDepartmentInput = {
   handoverTo?: Prisma.UserUpdateOneWithoutEodReportsHandedOverNestedInput
   reviewedBy?: Prisma.UserUpdateOneWithoutEodReportsReviewedNestedInput
   location?: Prisma.LocationUpdateOneWithoutShiftEodReportsNestedInput
+  incidents?: Prisma.IncidentUpdateManyWithoutEodReportNestedInput
 }
 
 export type ShiftEodReportUncheckedUpdateWithoutDepartmentInput = {
@@ -2319,20 +2211,16 @@ export type ShiftEodReportUncheckedUpdateWithoutDepartmentInput = {
   dutiesCompleted?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   patientsAttendedCount?: Prisma.IntFieldUpdateOperationsInput | number
   patientHighlights?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  incidentsOccurred?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  incidentSeverity?: Prisma.EnumIncidentSeverityFieldUpdateOperationsInput | $Enums.IncidentSeverity
-  incidentDescription?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  incidentActionTaken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   equipmentOrSupplyIssues?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   pendingTasks?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   handoverNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  isReviewed?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  reviewStatus?: Prisma.EnumEodReviewStatusFieldUpdateOperationsInput | $Enums.EodReviewStatus
   reviewedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   reviewedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   supervisorFeedback?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  incidents?: Prisma.IncidentUncheckedUpdateManyWithoutEodReportNestedInput
 }
 
 export type ShiftEodReportUncheckedUpdateManyWithoutDepartmentInput = {
@@ -2347,20 +2235,15 @@ export type ShiftEodReportUncheckedUpdateManyWithoutDepartmentInput = {
   dutiesCompleted?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   patientsAttendedCount?: Prisma.IntFieldUpdateOperationsInput | number
   patientHighlights?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  incidentsOccurred?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  incidentSeverity?: Prisma.EnumIncidentSeverityFieldUpdateOperationsInput | $Enums.IncidentSeverity
-  incidentDescription?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  incidentActionTaken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   equipmentOrSupplyIssues?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   pendingTasks?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   handoverNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  isReviewed?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  reviewStatus?: Prisma.EnumEodReviewStatusFieldUpdateOperationsInput | $Enums.EodReviewStatus
   reviewedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   reviewedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   supervisorFeedback?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
 
 export type ShiftEodReportCreateManyLocationInput = {
@@ -2375,20 +2258,15 @@ export type ShiftEodReportCreateManyLocationInput = {
   dutiesCompleted?: string | null
   patientsAttendedCount?: number
   patientHighlights?: string | null
-  incidentsOccurred?: boolean
-  incidentSeverity?: $Enums.IncidentSeverity
-  incidentDescription?: string | null
-  incidentActionTaken?: string | null
   equipmentOrSupplyIssues?: string | null
   pendingTasks?: string | null
   handoverNotes?: string | null
-  isReviewed?: boolean
+  reviewStatus?: $Enums.EodReviewStatus
   reviewedById?: string | null
   reviewedAt?: Date | string | null
   supervisorFeedback?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
-  deletedAt?: Date | string | null
 }
 
 export type ShiftEodReportUpdateWithoutLocationInput = {
@@ -2397,19 +2275,14 @@ export type ShiftEodReportUpdateWithoutLocationInput = {
   dutiesCompleted?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   patientsAttendedCount?: Prisma.IntFieldUpdateOperationsInput | number
   patientHighlights?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  incidentsOccurred?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  incidentSeverity?: Prisma.EnumIncidentSeverityFieldUpdateOperationsInput | $Enums.IncidentSeverity
-  incidentDescription?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  incidentActionTaken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   equipmentOrSupplyIssues?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   pendingTasks?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   handoverNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  isReviewed?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  reviewStatus?: Prisma.EnumEodReviewStatusFieldUpdateOperationsInput | $Enums.EodReviewStatus
   reviewedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   supervisorFeedback?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   tenant?: Prisma.TenantUpdateOneRequiredWithoutShiftEodReportsNestedInput
   attendance?: Prisma.ShiftAttendanceUpdateOneRequiredWithoutEodReportNestedInput
   shift?: Prisma.ShiftUpdateOneWithoutEodReportsNestedInput
@@ -2417,6 +2290,7 @@ export type ShiftEodReportUpdateWithoutLocationInput = {
   handoverTo?: Prisma.UserUpdateOneWithoutEodReportsHandedOverNestedInput
   reviewedBy?: Prisma.UserUpdateOneWithoutEodReportsReviewedNestedInput
   department?: Prisma.DepartmentUpdateOneWithoutShiftEodReportsNestedInput
+  incidents?: Prisma.IncidentUpdateManyWithoutEodReportNestedInput
 }
 
 export type ShiftEodReportUncheckedUpdateWithoutLocationInput = {
@@ -2431,20 +2305,16 @@ export type ShiftEodReportUncheckedUpdateWithoutLocationInput = {
   dutiesCompleted?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   patientsAttendedCount?: Prisma.IntFieldUpdateOperationsInput | number
   patientHighlights?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  incidentsOccurred?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  incidentSeverity?: Prisma.EnumIncidentSeverityFieldUpdateOperationsInput | $Enums.IncidentSeverity
-  incidentDescription?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  incidentActionTaken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   equipmentOrSupplyIssues?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   pendingTasks?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   handoverNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  isReviewed?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  reviewStatus?: Prisma.EnumEodReviewStatusFieldUpdateOperationsInput | $Enums.EodReviewStatus
   reviewedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   reviewedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   supervisorFeedback?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  incidents?: Prisma.IncidentUncheckedUpdateManyWithoutEodReportNestedInput
 }
 
 export type ShiftEodReportUncheckedUpdateManyWithoutLocationInput = {
@@ -2459,20 +2329,15 @@ export type ShiftEodReportUncheckedUpdateManyWithoutLocationInput = {
   dutiesCompleted?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   patientsAttendedCount?: Prisma.IntFieldUpdateOperationsInput | number
   patientHighlights?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  incidentsOccurred?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  incidentSeverity?: Prisma.EnumIncidentSeverityFieldUpdateOperationsInput | $Enums.IncidentSeverity
-  incidentDescription?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  incidentActionTaken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   equipmentOrSupplyIssues?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   pendingTasks?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   handoverNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  isReviewed?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  reviewStatus?: Prisma.EnumEodReviewStatusFieldUpdateOperationsInput | $Enums.EodReviewStatus
   reviewedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   reviewedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   supervisorFeedback?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
 
 export type ShiftEodReportCreateManyShiftInput = {
@@ -2487,20 +2352,15 @@ export type ShiftEodReportCreateManyShiftInput = {
   dutiesCompleted?: string | null
   patientsAttendedCount?: number
   patientHighlights?: string | null
-  incidentsOccurred?: boolean
-  incidentSeverity?: $Enums.IncidentSeverity
-  incidentDescription?: string | null
-  incidentActionTaken?: string | null
   equipmentOrSupplyIssues?: string | null
   pendingTasks?: string | null
   handoverNotes?: string | null
-  isReviewed?: boolean
+  reviewStatus?: $Enums.EodReviewStatus
   reviewedById?: string | null
   reviewedAt?: Date | string | null
   supervisorFeedback?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
-  deletedAt?: Date | string | null
 }
 
 export type ShiftEodReportUpdateWithoutShiftInput = {
@@ -2509,19 +2369,14 @@ export type ShiftEodReportUpdateWithoutShiftInput = {
   dutiesCompleted?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   patientsAttendedCount?: Prisma.IntFieldUpdateOperationsInput | number
   patientHighlights?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  incidentsOccurred?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  incidentSeverity?: Prisma.EnumIncidentSeverityFieldUpdateOperationsInput | $Enums.IncidentSeverity
-  incidentDescription?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  incidentActionTaken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   equipmentOrSupplyIssues?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   pendingTasks?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   handoverNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  isReviewed?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  reviewStatus?: Prisma.EnumEodReviewStatusFieldUpdateOperationsInput | $Enums.EodReviewStatus
   reviewedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   supervisorFeedback?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   tenant?: Prisma.TenantUpdateOneRequiredWithoutShiftEodReportsNestedInput
   attendance?: Prisma.ShiftAttendanceUpdateOneRequiredWithoutEodReportNestedInput
   user?: Prisma.UserUpdateOneRequiredWithoutEodReportsAuthoredNestedInput
@@ -2529,6 +2384,7 @@ export type ShiftEodReportUpdateWithoutShiftInput = {
   reviewedBy?: Prisma.UserUpdateOneWithoutEodReportsReviewedNestedInput
   location?: Prisma.LocationUpdateOneWithoutShiftEodReportsNestedInput
   department?: Prisma.DepartmentUpdateOneWithoutShiftEodReportsNestedInput
+  incidents?: Prisma.IncidentUpdateManyWithoutEodReportNestedInput
 }
 
 export type ShiftEodReportUncheckedUpdateWithoutShiftInput = {
@@ -2543,20 +2399,16 @@ export type ShiftEodReportUncheckedUpdateWithoutShiftInput = {
   dutiesCompleted?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   patientsAttendedCount?: Prisma.IntFieldUpdateOperationsInput | number
   patientHighlights?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  incidentsOccurred?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  incidentSeverity?: Prisma.EnumIncidentSeverityFieldUpdateOperationsInput | $Enums.IncidentSeverity
-  incidentDescription?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  incidentActionTaken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   equipmentOrSupplyIssues?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   pendingTasks?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   handoverNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  isReviewed?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  reviewStatus?: Prisma.EnumEodReviewStatusFieldUpdateOperationsInput | $Enums.EodReviewStatus
   reviewedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   reviewedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   supervisorFeedback?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  incidents?: Prisma.IncidentUncheckedUpdateManyWithoutEodReportNestedInput
 }
 
 export type ShiftEodReportUncheckedUpdateManyWithoutShiftInput = {
@@ -2571,20 +2423,15 @@ export type ShiftEodReportUncheckedUpdateManyWithoutShiftInput = {
   dutiesCompleted?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   patientsAttendedCount?: Prisma.IntFieldUpdateOperationsInput | number
   patientHighlights?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  incidentsOccurred?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  incidentSeverity?: Prisma.EnumIncidentSeverityFieldUpdateOperationsInput | $Enums.IncidentSeverity
-  incidentDescription?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  incidentActionTaken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   equipmentOrSupplyIssues?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   pendingTasks?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   handoverNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  isReviewed?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  reviewStatus?: Prisma.EnumEodReviewStatusFieldUpdateOperationsInput | $Enums.EodReviewStatus
   reviewedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   reviewedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   supervisorFeedback?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
 
 export type ShiftEodReportCreateManyTenantInput = {
@@ -2599,20 +2446,15 @@ export type ShiftEodReportCreateManyTenantInput = {
   dutiesCompleted?: string | null
   patientsAttendedCount?: number
   patientHighlights?: string | null
-  incidentsOccurred?: boolean
-  incidentSeverity?: $Enums.IncidentSeverity
-  incidentDescription?: string | null
-  incidentActionTaken?: string | null
   equipmentOrSupplyIssues?: string | null
   pendingTasks?: string | null
   handoverNotes?: string | null
-  isReviewed?: boolean
+  reviewStatus?: $Enums.EodReviewStatus
   reviewedById?: string | null
   reviewedAt?: Date | string | null
   supervisorFeedback?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
-  deletedAt?: Date | string | null
 }
 
 export type ShiftEodReportUpdateWithoutTenantInput = {
@@ -2621,19 +2463,14 @@ export type ShiftEodReportUpdateWithoutTenantInput = {
   dutiesCompleted?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   patientsAttendedCount?: Prisma.IntFieldUpdateOperationsInput | number
   patientHighlights?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  incidentsOccurred?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  incidentSeverity?: Prisma.EnumIncidentSeverityFieldUpdateOperationsInput | $Enums.IncidentSeverity
-  incidentDescription?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  incidentActionTaken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   equipmentOrSupplyIssues?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   pendingTasks?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   handoverNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  isReviewed?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  reviewStatus?: Prisma.EnumEodReviewStatusFieldUpdateOperationsInput | $Enums.EodReviewStatus
   reviewedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   supervisorFeedback?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   attendance?: Prisma.ShiftAttendanceUpdateOneRequiredWithoutEodReportNestedInput
   shift?: Prisma.ShiftUpdateOneWithoutEodReportsNestedInput
   user?: Prisma.UserUpdateOneRequiredWithoutEodReportsAuthoredNestedInput
@@ -2641,6 +2478,7 @@ export type ShiftEodReportUpdateWithoutTenantInput = {
   reviewedBy?: Prisma.UserUpdateOneWithoutEodReportsReviewedNestedInput
   location?: Prisma.LocationUpdateOneWithoutShiftEodReportsNestedInput
   department?: Prisma.DepartmentUpdateOneWithoutShiftEodReportsNestedInput
+  incidents?: Prisma.IncidentUpdateManyWithoutEodReportNestedInput
 }
 
 export type ShiftEodReportUncheckedUpdateWithoutTenantInput = {
@@ -2655,20 +2493,16 @@ export type ShiftEodReportUncheckedUpdateWithoutTenantInput = {
   dutiesCompleted?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   patientsAttendedCount?: Prisma.IntFieldUpdateOperationsInput | number
   patientHighlights?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  incidentsOccurred?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  incidentSeverity?: Prisma.EnumIncidentSeverityFieldUpdateOperationsInput | $Enums.IncidentSeverity
-  incidentDescription?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  incidentActionTaken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   equipmentOrSupplyIssues?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   pendingTasks?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   handoverNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  isReviewed?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  reviewStatus?: Prisma.EnumEodReviewStatusFieldUpdateOperationsInput | $Enums.EodReviewStatus
   reviewedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   reviewedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   supervisorFeedback?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  incidents?: Prisma.IncidentUncheckedUpdateManyWithoutEodReportNestedInput
 }
 
 export type ShiftEodReportUncheckedUpdateManyWithoutTenantInput = {
@@ -2683,22 +2517,46 @@ export type ShiftEodReportUncheckedUpdateManyWithoutTenantInput = {
   dutiesCompleted?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   patientsAttendedCount?: Prisma.IntFieldUpdateOperationsInput | number
   patientHighlights?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  incidentsOccurred?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  incidentSeverity?: Prisma.EnumIncidentSeverityFieldUpdateOperationsInput | $Enums.IncidentSeverity
-  incidentDescription?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  incidentActionTaken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   equipmentOrSupplyIssues?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   pendingTasks?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   handoverNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  isReviewed?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  reviewStatus?: Prisma.EnumEodReviewStatusFieldUpdateOperationsInput | $Enums.EodReviewStatus
   reviewedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   reviewedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   supervisorFeedback?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
 
+
+/**
+ * Count Type ShiftEodReportCountOutputType
+ */
+
+export type ShiftEodReportCountOutputType = {
+  incidents: number
+}
+
+export type ShiftEodReportCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  incidents?: boolean | ShiftEodReportCountOutputTypeCountIncidentsArgs
+}
+
+/**
+ * ShiftEodReportCountOutputType without action
+ */
+export type ShiftEodReportCountOutputTypeDefaultArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the ShiftEodReportCountOutputType
+   */
+  select?: Prisma.ShiftEodReportCountOutputTypeSelect<ExtArgs> | null
+}
+
+/**
+ * ShiftEodReportCountOutputType without action
+ */
+export type ShiftEodReportCountOutputTypeCountIncidentsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.IncidentWhereInput
+}
 
 
 export type ShiftEodReportSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -2714,20 +2572,15 @@ export type ShiftEodReportSelect<ExtArgs extends runtime.Types.Extensions.Intern
   dutiesCompleted?: boolean
   patientsAttendedCount?: boolean
   patientHighlights?: boolean
-  incidentsOccurred?: boolean
-  incidentSeverity?: boolean
-  incidentDescription?: boolean
-  incidentActionTaken?: boolean
   equipmentOrSupplyIssues?: boolean
   pendingTasks?: boolean
   handoverNotes?: boolean
-  isReviewed?: boolean
+  reviewStatus?: boolean
   reviewedById?: boolean
   reviewedAt?: boolean
   supervisorFeedback?: boolean
   createdAt?: boolean
   updatedAt?: boolean
-  deletedAt?: boolean
   tenant?: boolean | Prisma.TenantDefaultArgs<ExtArgs>
   attendance?: boolean | Prisma.ShiftAttendanceDefaultArgs<ExtArgs>
   shift?: boolean | Prisma.ShiftEodReport$shiftArgs<ExtArgs>
@@ -2736,6 +2589,8 @@ export type ShiftEodReportSelect<ExtArgs extends runtime.Types.Extensions.Intern
   reviewedBy?: boolean | Prisma.ShiftEodReport$reviewedByArgs<ExtArgs>
   location?: boolean | Prisma.ShiftEodReport$locationArgs<ExtArgs>
   department?: boolean | Prisma.ShiftEodReport$departmentArgs<ExtArgs>
+  incidents?: boolean | Prisma.ShiftEodReport$incidentsArgs<ExtArgs>
+  _count?: boolean | Prisma.ShiftEodReportCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["shiftEodReport"]>
 
 
@@ -2753,23 +2608,18 @@ export type ShiftEodReportSelectScalar = {
   dutiesCompleted?: boolean
   patientsAttendedCount?: boolean
   patientHighlights?: boolean
-  incidentsOccurred?: boolean
-  incidentSeverity?: boolean
-  incidentDescription?: boolean
-  incidentActionTaken?: boolean
   equipmentOrSupplyIssues?: boolean
   pendingTasks?: boolean
   handoverNotes?: boolean
-  isReviewed?: boolean
+  reviewStatus?: boolean
   reviewedById?: boolean
   reviewedAt?: boolean
   supervisorFeedback?: boolean
   createdAt?: boolean
   updatedAt?: boolean
-  deletedAt?: boolean
 }
 
-export type ShiftEodReportOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "tenantId" | "attendanceId" | "shiftId" | "userId" | "handoverToUserId" | "locationId" | "departmentId" | "summary" | "dutiesCompleted" | "patientsAttendedCount" | "patientHighlights" | "incidentsOccurred" | "incidentSeverity" | "incidentDescription" | "incidentActionTaken" | "equipmentOrSupplyIssues" | "pendingTasks" | "handoverNotes" | "isReviewed" | "reviewedById" | "reviewedAt" | "supervisorFeedback" | "createdAt" | "updatedAt" | "deletedAt", ExtArgs["result"]["shiftEodReport"]>
+export type ShiftEodReportOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "tenantId" | "attendanceId" | "shiftId" | "userId" | "handoverToUserId" | "locationId" | "departmentId" | "summary" | "dutiesCompleted" | "patientsAttendedCount" | "patientHighlights" | "equipmentOrSupplyIssues" | "pendingTasks" | "handoverNotes" | "reviewStatus" | "reviewedById" | "reviewedAt" | "supervisorFeedback" | "createdAt" | "updatedAt", ExtArgs["result"]["shiftEodReport"]>
 export type ShiftEodReportInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   tenant?: boolean | Prisma.TenantDefaultArgs<ExtArgs>
   attendance?: boolean | Prisma.ShiftAttendanceDefaultArgs<ExtArgs>
@@ -2779,6 +2629,8 @@ export type ShiftEodReportInclude<ExtArgs extends runtime.Types.Extensions.Inter
   reviewedBy?: boolean | Prisma.ShiftEodReport$reviewedByArgs<ExtArgs>
   location?: boolean | Prisma.ShiftEodReport$locationArgs<ExtArgs>
   department?: boolean | Prisma.ShiftEodReport$departmentArgs<ExtArgs>
+  incidents?: boolean | Prisma.ShiftEodReport$incidentsArgs<ExtArgs>
+  _count?: boolean | Prisma.ShiftEodReportCountOutputTypeDefaultArgs<ExtArgs>
 }
 
 export type $ShiftEodReportPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -2792,6 +2644,11 @@ export type $ShiftEodReportPayload<ExtArgs extends runtime.Types.Extensions.Inte
     reviewedBy: Prisma.$UserPayload<ExtArgs> | null
     location: Prisma.$LocationPayload<ExtArgs> | null
     department: Prisma.$DepartmentPayload<ExtArgs> | null
+    /**
+     * API: incidentsOccurred = incidents.length > 0, incidentSeverity = highest severity,
+     * isReviewed = reviewStatus === "APPROVED" (if the frontend still reads it).
+     */
+    incidents: Prisma.$IncidentPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -2806,20 +2663,15 @@ export type $ShiftEodReportPayload<ExtArgs extends runtime.Types.Extensions.Inte
     dutiesCompleted: string | null
     patientsAttendedCount: number
     patientHighlights: string | null
-    incidentsOccurred: boolean
-    incidentSeverity: $Enums.IncidentSeverity
-    incidentDescription: string | null
-    incidentActionTaken: string | null
     equipmentOrSupplyIssues: string | null
     pendingTasks: string | null
     handoverNotes: string | null
-    isReviewed: boolean
+    reviewStatus: $Enums.EodReviewStatus
     reviewedById: string | null
     reviewedAt: Date | null
     supervisorFeedback: string | null
     createdAt: Date
     updatedAt: Date
-    deletedAt: Date | null
   }, ExtArgs["result"]["shiftEodReport"]>
   composites: {}
 }
@@ -3168,6 +3020,7 @@ export interface Prisma__ShiftEodReportClient<T, Null = never, ExtArgs extends r
   reviewedBy<T extends Prisma.ShiftEodReport$reviewedByArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.ShiftEodReport$reviewedByArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   location<T extends Prisma.ShiftEodReport$locationArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.ShiftEodReport$locationArgs<ExtArgs>>): Prisma.Prisma__LocationClient<runtime.Types.Result.GetResult<Prisma.$LocationPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   department<T extends Prisma.ShiftEodReport$departmentArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.ShiftEodReport$departmentArgs<ExtArgs>>): Prisma.Prisma__DepartmentClient<runtime.Types.Result.GetResult<Prisma.$DepartmentPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  incidents<T extends Prisma.ShiftEodReport$incidentsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.ShiftEodReport$incidentsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$IncidentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -3209,20 +3062,15 @@ export interface ShiftEodReportFieldRefs {
   readonly dutiesCompleted: Prisma.FieldRef<"ShiftEodReport", 'String'>
   readonly patientsAttendedCount: Prisma.FieldRef<"ShiftEodReport", 'Int'>
   readonly patientHighlights: Prisma.FieldRef<"ShiftEodReport", 'String'>
-  readonly incidentsOccurred: Prisma.FieldRef<"ShiftEodReport", 'Boolean'>
-  readonly incidentSeverity: Prisma.FieldRef<"ShiftEodReport", 'IncidentSeverity'>
-  readonly incidentDescription: Prisma.FieldRef<"ShiftEodReport", 'String'>
-  readonly incidentActionTaken: Prisma.FieldRef<"ShiftEodReport", 'String'>
   readonly equipmentOrSupplyIssues: Prisma.FieldRef<"ShiftEodReport", 'String'>
   readonly pendingTasks: Prisma.FieldRef<"ShiftEodReport", 'String'>
   readonly handoverNotes: Prisma.FieldRef<"ShiftEodReport", 'String'>
-  readonly isReviewed: Prisma.FieldRef<"ShiftEodReport", 'Boolean'>
+  readonly reviewStatus: Prisma.FieldRef<"ShiftEodReport", 'EodReviewStatus'>
   readonly reviewedById: Prisma.FieldRef<"ShiftEodReport", 'String'>
   readonly reviewedAt: Prisma.FieldRef<"ShiftEodReport", 'DateTime'>
   readonly supervisorFeedback: Prisma.FieldRef<"ShiftEodReport", 'String'>
   readonly createdAt: Prisma.FieldRef<"ShiftEodReport", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"ShiftEodReport", 'DateTime'>
-  readonly deletedAt: Prisma.FieldRef<"ShiftEodReport", 'DateTime'>
 }
     
 
@@ -3663,6 +3511,30 @@ export type ShiftEodReport$departmentArgs<ExtArgs extends runtime.Types.Extensio
    */
   include?: Prisma.DepartmentInclude<ExtArgs> | null
   where?: Prisma.DepartmentWhereInput
+}
+
+/**
+ * ShiftEodReport.incidents
+ */
+export type ShiftEodReport$incidentsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Incident
+   */
+  select?: Prisma.IncidentSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Incident
+   */
+  omit?: Prisma.IncidentOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.IncidentInclude<ExtArgs> | null
+  where?: Prisma.IncidentWhereInput
+  orderBy?: Prisma.IncidentOrderByWithRelationInput | Prisma.IncidentOrderByWithRelationInput[]
+  cursor?: Prisma.IncidentWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.IncidentScalarFieldEnum | Prisma.IncidentScalarFieldEnum[]
 }
 
 /**

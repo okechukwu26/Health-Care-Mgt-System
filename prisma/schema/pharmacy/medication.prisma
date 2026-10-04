@@ -11,6 +11,7 @@ enum MedicationForm {
   PATCH
   OTHER
 }
+
 model Medication {
   id       String @id @default(uuid())
   tenantId String
@@ -22,7 +23,7 @@ model Medication {
   form                MedicationForm? // TABLET, SYRUP, INJECTION, etc.
   strength            String? // e.g. "500mg"
   unit                String?
-  controlledSubstance Boolean @default(false)
+  controlledSubstance Boolean         @default(false)
 
   // Phase 4 roadmap item ("drug interaction alerts") needs *something*
   // structured to match against. A flat tag array is a placeholder, not
@@ -35,7 +36,7 @@ model Medication {
 
   prescriptionItems PrescriptionItem[]
   dispenseItems     DispenseItem[]
-    inventoryItems InventoryItem[]
+  inventoryItems    InventoryItem[]
 
   createdAt DateTime  @default(now())
   updatedAt DateTime  @updatedAt
