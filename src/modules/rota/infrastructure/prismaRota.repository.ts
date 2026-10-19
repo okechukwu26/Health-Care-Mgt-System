@@ -11,6 +11,7 @@ import {
   ShiftTemplateFilterInput,
   UpdateShiftTemplateInput,
 } from "../domain/rota.repository";
+import { resolveStaffClinicalInfo } from "../../shift/domain/clinicalRole.helper";
 
 export class PrismaRotaRepository implements RotaRepository {
   private readonly templateInclude = {
@@ -252,12 +253,15 @@ export class PrismaRotaRepository implements RotaRepository {
       },
     });
 
-    return memberships.map((m: any) => {
-      const primaryRole =
-        m.roles?.[0]?.role?.name ||
-        m.staffProfile?.jobTitle ||
-        "Clinical Staff";
-      return {
+    const activeStaff: ActiveStaffDto[] = [];
+
+    for (const m of memberships) {
+      const { isEligibleForShift, clinicalRole } = resolveStaffClinicalInfo(m);
+      if (!isEligibleForShift) {
+        continue;
+      }
+
+      activeStaff.push({
         userId: m.user.id,
         membershipId: m.id,
         staffProfileId: m.staffProfile?.id || undefined,
@@ -265,7 +269,7 @@ export class PrismaRotaRepository implements RotaRepository {
         lastName: m.user.lastName,
         email: m.user.email,
         phone: m.user.phone || undefined,
-        role: primaryRole,
+        role: clinicalRole,
         departmentId:
           m.primaryDepartmentId || m.staffProfile?.departmentId || undefined,
         departmentName: m.primaryDepartment?.name || undefined,
@@ -274,8 +278,10 @@ export class PrismaRotaRepository implements RotaRepository {
         locationName: m.primaryLocation?.name || undefined,
         jobTitle: m.staffProfile?.jobTitle || undefined,
         specialty: m.staffProfile?.specialty || undefined,
-      };
-    });
+      });
+    }
+
+    return activeStaff;
   }
 
   private mapTemplate(record: any): ShiftTemplateProps {

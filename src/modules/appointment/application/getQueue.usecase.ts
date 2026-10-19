@@ -5,9 +5,9 @@ export class GetQueueUsecase {
 
   async execute(input: {
     tenantId: string;
-    locationId: string;
-    departmentId?: string;
-    date?: Date;
+    locationId?: string | undefined;
+    departmentId?: string | undefined;
+    date?: Date | undefined;
   }) {
     const all = await this.appointmentRepo.findQueueForLocation(
       input.tenantId,
@@ -21,9 +21,18 @@ export class GetQueueUsecase {
       ? all.filter((a) => a.departmentId === input.departmentId)
       : all;
 
+    const waiting = filtered.filter(
+      (a) => a.status === "CONFIRMED" || a.status === "PENDING",
+    );
+    const triage = filtered.filter((a) => a.status === "CHECKED_IN");
+    const inProgress = filtered.filter((a) => a.status === "IN_PROGRESS");
+
     return {
-      waiting: filtered.filter((a) => a.status === "CHECKED_IN"),
-      inProgress: filtered.filter((a) => a.status === "IN_PROGRESS"),
+      waiting,
+      triage,
+      inProgress,
+      result: filtered,
+      all: filtered,
     };
   }
 }

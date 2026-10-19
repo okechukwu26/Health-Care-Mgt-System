@@ -18,6 +18,15 @@ export class GetEncounterUsecase {
     return encounter;
   }
 
+  async getByAppointmentId(appointmentId: string, tenantId: string) {
+    const encounter = await this.encounterRepo.findByAppointmentId(
+      appointmentId,
+      tenantId,
+    );
+    if (!encounter) return null;
+    return this.encounterRepo.find(encounter.id, tenantId);
+  }
+
   async getForPatient(patientId: string, tenantId: string) {
     return this.encounterRepo.getPatientEncounters(patientId, tenantId);
   }
@@ -26,23 +35,47 @@ export class GetEncounterUsecase {
     tenantId: string;
     page: number;
     limit: number;
-    locationId?: string;
-    departmentId?: string;
-    clinicianId?: string;
-    status?: string;
-    type?: string;
+    locationId?: string | undefined;
+    departmentId?: string | undefined;
+    clinicianId?: string | undefined;
+    status?: string | undefined;
+    type?: string | undefined;
+    search?: string | undefined;
   }) {
-    let where: Prisma.EncounterWhereInput = { tenantId: input.tenantId };
+    let where: Prisma.EncounterWhereInput = {
+      tenantId: input.tenantId,
+      deletedAt: null,
+    };
     if (input.locationId) where.locationId = input.locationId;
     if (input.departmentId) where.departmentId = input.departmentId;
     if (input.clinicianId) where.clinicianId = input.clinicianId;
     if (input.status) where.status = input.status as any;
     if (input.type) where.type = input.type as any;
+    if (input.search) {
+      where.OR = [
+        { patient: { firstName: { contains: input.search } } },
+        { patient: { lastName: { contains: input.search } } },
+        { patient: { medicalRecordNo: { contains: input.search } } },
+        { chiefComplaint: { contains: input.search } },
+      ];
+    }
     const include: Prisma.EncounterInclude = {
       location: true,
       department: true,
       appointment: true,
       patient: true,
+      clinician: {
+        select: {
+          id: true,
+          firstName: true,
+          lastName: true,
+          email: true,
+        },
+      },
+      vitalSigns: {
+        orderBy: { recordedAt: "desc" },
+      },
+      diagnoses: true,
     };
 
     if (!input.page || !input.limit) {

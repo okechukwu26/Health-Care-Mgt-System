@@ -1012,6 +1012,7 @@ CREATE TABLE `ShiftAttendance` (
     `updatedAt` DATETIME(3) NOT NULL,
     `deletedAt` DATETIME(3) NULL,
 
+    UNIQUE INDEX `ShiftAttendance_shiftId_key`(`shiftId`),
     UNIQUE INDEX `ShiftAttendance_activeKey_key`(`activeKey`),
     INDEX `ShiftAttendance_tenantId_shiftDate_idx`(`tenantId`, `shiftDate`),
     INDEX `ShiftAttendance_tenantId_membershipId_shiftDate_idx`(`tenantId`, `membershipId`, `shiftDate`),
@@ -1023,6 +1024,25 @@ CREATE TABLE `ShiftAttendance` (
     INDEX `ShiftAttendance_locationId_idx`(`locationId`),
     INDEX `ShiftAttendance_departmentId_idx`(`departmentId`),
     INDEX `ShiftAttendance_timesheetId_idx`(`timesheetId`),
+    PRIMARY KEY (`id`)
+) DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+
+-- CreateTable
+CREATE TABLE `AttendanceEvent` (
+    `id` VARCHAR(191) NOT NULL,
+    `tenantId` VARCHAR(191) NOT NULL,
+    `attendanceId` VARCHAR(191) NOT NULL,
+    `userId` VARCHAR(191) NOT NULL,
+    `eventType` ENUM('CLOCK_IN', 'BREAK_START', 'BREAK_END', 'CLOCK_OUT', 'AUTO_CLOCK_OUT', 'ADJUSTMENT') NOT NULL,
+    `timestamp` DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3),
+    `reason` TEXT NULL,
+    `ipAddress` VARCHAR(191) NULL,
+    `deviceInfo` VARCHAR(191) NULL,
+    `metadata` JSON NULL,
+    `createdAt` DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3),
+
+    INDEX `AttendanceEvent_tenantId_attendanceId_timestamp_idx`(`tenantId`, `attendanceId`, `timestamp`),
+    INDEX `AttendanceEvent_tenantId_userId_timestamp_idx`(`tenantId`, `userId`, `timestamp`),
     PRIMARY KEY (`id`)
 ) DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 
@@ -1050,9 +1070,11 @@ CREATE TABLE `ShiftAttendanceBreak` (
 CREATE TABLE `ShiftEodReport` (
     `id` VARCHAR(191) NOT NULL,
     `tenantId` VARCHAR(191) NOT NULL,
-    `attendanceId` VARCHAR(191) NOT NULL,
-    `shiftId` VARCHAR(191) NULL,
+    `membershipId` VARCHAR(191) NOT NULL,
     `userId` VARCHAR(191) NOT NULL,
+    `reportDate` DATE NOT NULL,
+    `attendanceId` VARCHAR(191) NULL,
+    `shiftId` VARCHAR(191) NULL,
     `handoverToUserId` VARCHAR(191) NULL,
     `locationId` VARCHAR(191) NULL,
     `departmentId` VARCHAR(191) NULL,
@@ -1070,12 +1092,13 @@ CREATE TABLE `ShiftEodReport` (
     `createdAt` DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3),
     `updatedAt` DATETIME(3) NOT NULL,
 
-    UNIQUE INDEX `ShiftEodReport_attendanceId_key`(`attendanceId`),
+    INDEX `ShiftEodReport_tenantId_reportDate_idx`(`tenantId`, `reportDate`),
     INDEX `ShiftEodReport_tenantId_createdAt_idx`(`tenantId`, `createdAt`),
     INDEX `ShiftEodReport_tenantId_reviewStatus_createdAt_idx`(`tenantId`, `reviewStatus`, `createdAt`),
     INDEX `ShiftEodReport_tenantId_userId_idx`(`tenantId`, `userId`),
     INDEX `ShiftEodReport_shiftId_idx`(`shiftId`),
     INDEX `ShiftEodReport_handoverToUserId_idx`(`handoverToUserId`),
+    UNIQUE INDEX `ShiftEodReport_tenantId_membershipId_reportDate_key`(`tenantId`, `membershipId`, `reportDate`),
     PRIMARY KEY (`id`)
 ) DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 
@@ -1111,6 +1134,56 @@ CREATE TABLE `Incident` (
 ) DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 
 -- CreateTable
+CREATE TABLE `TimesheetContainer` (
+    `id` VARCHAR(191) NOT NULL,
+    `tenantId` VARCHAR(191) NOT NULL,
+    `name` VARCHAR(191) NOT NULL,
+    `periodStart` DATE NOT NULL,
+    `periodEnd` DATE NOT NULL,
+    `status` ENUM('OPEN', 'SUBMITTED', 'APPROVED', 'LOCKED') NOT NULL DEFAULT 'OPEN',
+    `isLocked` BOOLEAN NOT NULL DEFAULT false,
+    `totalWorkedSeconds` INTEGER NOT NULL DEFAULT 0,
+    `totalBreakSeconds` INTEGER NOT NULL DEFAULT 0,
+    `totalOvertimeSeconds` INTEGER NOT NULL DEFAULT 0,
+    `totalEntriesCount` INTEGER NOT NULL DEFAULT 0,
+    `calculatedAt` DATETIME(3) NULL,
+    `createdAt` DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3),
+    `updatedAt` DATETIME(3) NOT NULL,
+
+    INDEX `TimesheetContainer_tenantId_status_periodStart_idx`(`tenantId`, `status`, `periodStart`),
+    UNIQUE INDEX `TimesheetContainer_tenantId_periodStart_periodEnd_key`(`tenantId`, `periodStart`, `periodEnd`),
+    PRIMARY KEY (`id`)
+) DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+
+-- CreateTable
+CREATE TABLE `TimesheetEntry` (
+    `id` VARCHAR(191) NOT NULL,
+    `tenantId` VARCHAR(191) NOT NULL,
+    `containerId` VARCHAR(191) NOT NULL,
+    `membershipId` VARCHAR(191) NOT NULL,
+    `userId` VARCHAR(191) NOT NULL,
+    `attendanceId` VARCHAR(191) NULL,
+    `shiftId` VARCHAR(191) NULL,
+    `entryDate` DATE NOT NULL,
+    `workSeconds` INTEGER NOT NULL DEFAULT 0,
+    `breakSeconds` INTEGER NOT NULL DEFAULT 0,
+    `overtimeSeconds` INTEGER NOT NULL DEFAULT 0,
+    `status` ENUM('PENDING', 'APPROVED', 'REJECTED') NOT NULL DEFAULT 'PENDING',
+    `isManual` BOOLEAN NOT NULL DEFAULT false,
+    `notes` TEXT NULL,
+    `reviewedById` VARCHAR(191) NULL,
+    `reviewedAt` DATETIME(3) NULL,
+    `createdAt` DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3),
+    `updatedAt` DATETIME(3) NOT NULL,
+
+    UNIQUE INDEX `TimesheetEntry_attendanceId_key`(`attendanceId`),
+    INDEX `TimesheetEntry_containerId_membershipId_idx`(`containerId`, `membershipId`),
+    INDEX `TimesheetEntry_tenantId_membershipId_entryDate_idx`(`tenantId`, `membershipId`, `entryDate`),
+    INDEX `TimesheetEntry_tenantId_status_idx`(`tenantId`, `status`),
+    PRIMARY KEY (`id`)
+) DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+
+-- CreateTable
 CREATE TABLE `Timesheet` (
     `id` VARCHAR(191) NOT NULL,
     `tenantId` VARCHAR(191) NOT NULL,
@@ -1136,6 +1209,44 @@ CREATE TABLE `Timesheet` (
     INDEX `Timesheet_tenantId_status_periodStart_idx`(`tenantId`, `status`, `periodStart`),
     INDEX `Timesheet_membershipId_periodStart_idx`(`membershipId`, `periodStart`),
     UNIQUE INDEX `Timesheet_tenantId_membershipId_periodStart_key`(`tenantId`, `membershipId`, `periodStart`),
+    PRIMARY KEY (`id`)
+) DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+
+-- CreateTable
+CREATE TABLE `RotaNotificationBatch` (
+    `id` VARCHAR(191) NOT NULL,
+    `tenantId` VARCHAR(191) NOT NULL,
+    `createdById` VARCHAR(191) NULL,
+    `periodLabel` VARCHAR(191) NOT NULL,
+    `tenantName` VARCHAR(191) NOT NULL,
+    `tenantLogoUrl` VARCHAR(191) NULL,
+    `createdAt` DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3),
+
+    INDEX `RotaNotificationBatch_tenantId_createdAt_idx`(`tenantId`, `createdAt`),
+    PRIMARY KEY (`id`)
+) DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+
+-- CreateTable
+CREATE TABLE `RotaNotificationDelivery` (
+    `id` VARCHAR(191) NOT NULL,
+    `batchId` VARCHAR(191) NOT NULL,
+    `tenantId` VARCHAR(191) NOT NULL,
+    `userId` VARCHAR(191) NOT NULL,
+    `email` VARCHAR(191) NOT NULL,
+    `name` VARCHAR(191) NOT NULL,
+    `shiftIds` JSON NOT NULL,
+    `status` ENUM('QUEUED', 'SENDING', 'SENT', 'FAILED', 'SKIPPED') NOT NULL DEFAULT 'QUEUED',
+    `attempts` INTEGER NOT NULL DEFAULT 0,
+    `queuedCount` INTEGER NOT NULL DEFAULT 1,
+    `lastError` TEXT NULL,
+    `providerMessageId` VARCHAR(191) NULL,
+    `sentAt` DATETIME(3) NULL,
+    `createdAt` DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3),
+    `updatedAt` DATETIME(3) NOT NULL,
+
+    INDEX `RotaNotificationDelivery_batchId_status_idx`(`batchId`, `status`),
+    INDEX `RotaNotificationDelivery_tenantId_status_idx`(`tenantId`, `status`),
+    UNIQUE INDEX `RotaNotificationDelivery_batchId_userId_key`(`batchId`, `userId`),
     PRIMARY KEY (`id`)
 ) DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 
@@ -2324,6 +2435,15 @@ ALTER TABLE `ShiftAttendance` ADD CONSTRAINT `ShiftAttendance_adjustedById_fkey`
 ALTER TABLE `ShiftAttendance` ADD CONSTRAINT `ShiftAttendance_timesheetId_fkey` FOREIGN KEY (`timesheetId`) REFERENCES `Timesheet`(`id`) ON DELETE SET NULL ON UPDATE CASCADE;
 
 -- AddForeignKey
+ALTER TABLE `AttendanceEvent` ADD CONSTRAINT `AttendanceEvent_tenantId_fkey` FOREIGN KEY (`tenantId`) REFERENCES `Tenant`(`id`) ON DELETE CASCADE ON UPDATE CASCADE;
+
+-- AddForeignKey
+ALTER TABLE `AttendanceEvent` ADD CONSTRAINT `AttendanceEvent_attendanceId_fkey` FOREIGN KEY (`attendanceId`) REFERENCES `ShiftAttendance`(`id`) ON DELETE CASCADE ON UPDATE CASCADE;
+
+-- AddForeignKey
+ALTER TABLE `AttendanceEvent` ADD CONSTRAINT `AttendanceEvent_userId_fkey` FOREIGN KEY (`userId`) REFERENCES `User`(`id`) ON DELETE RESTRICT ON UPDATE CASCADE;
+
+-- AddForeignKey
 ALTER TABLE `ShiftAttendanceBreak` ADD CONSTRAINT `ShiftAttendanceBreak_tenantId_fkey` FOREIGN KEY (`tenantId`) REFERENCES `Tenant`(`id`) ON DELETE CASCADE ON UPDATE CASCADE;
 
 -- AddForeignKey
@@ -2336,7 +2456,10 @@ ALTER TABLE `ShiftAttendanceBreak` ADD CONSTRAINT `ShiftAttendanceBreak_userId_f
 ALTER TABLE `ShiftEodReport` ADD CONSTRAINT `ShiftEodReport_tenantId_fkey` FOREIGN KEY (`tenantId`) REFERENCES `Tenant`(`id`) ON DELETE CASCADE ON UPDATE CASCADE;
 
 -- AddForeignKey
-ALTER TABLE `ShiftEodReport` ADD CONSTRAINT `ShiftEodReport_attendanceId_fkey` FOREIGN KEY (`attendanceId`) REFERENCES `ShiftAttendance`(`id`) ON DELETE RESTRICT ON UPDATE CASCADE;
+ALTER TABLE `ShiftEodReport` ADD CONSTRAINT `ShiftEodReport_membershipId_fkey` FOREIGN KEY (`membershipId`) REFERENCES `Membership`(`id`) ON DELETE RESTRICT ON UPDATE CASCADE;
+
+-- AddForeignKey
+ALTER TABLE `ShiftEodReport` ADD CONSTRAINT `ShiftEodReport_attendanceId_fkey` FOREIGN KEY (`attendanceId`) REFERENCES `ShiftAttendance`(`id`) ON DELETE SET NULL ON UPDATE CASCADE;
 
 -- AddForeignKey
 ALTER TABLE `ShiftEodReport` ADD CONSTRAINT `ShiftEodReport_shiftId_fkey` FOREIGN KEY (`shiftId`) REFERENCES `Shift`(`id`) ON DELETE SET NULL ON UPDATE CASCADE;
@@ -2381,6 +2504,30 @@ ALTER TABLE `Incident` ADD CONSTRAINT `Incident_reportedById_fkey` FOREIGN KEY (
 ALTER TABLE `Incident` ADD CONSTRAINT `Incident_assigneeId_fkey` FOREIGN KEY (`assigneeId`) REFERENCES `User`(`id`) ON DELETE SET NULL ON UPDATE CASCADE;
 
 -- AddForeignKey
+ALTER TABLE `TimesheetContainer` ADD CONSTRAINT `TimesheetContainer_tenantId_fkey` FOREIGN KEY (`tenantId`) REFERENCES `Tenant`(`id`) ON DELETE CASCADE ON UPDATE CASCADE;
+
+-- AddForeignKey
+ALTER TABLE `TimesheetEntry` ADD CONSTRAINT `TimesheetEntry_tenantId_fkey` FOREIGN KEY (`tenantId`) REFERENCES `Tenant`(`id`) ON DELETE CASCADE ON UPDATE CASCADE;
+
+-- AddForeignKey
+ALTER TABLE `TimesheetEntry` ADD CONSTRAINT `TimesheetEntry_containerId_fkey` FOREIGN KEY (`containerId`) REFERENCES `TimesheetContainer`(`id`) ON DELETE CASCADE ON UPDATE CASCADE;
+
+-- AddForeignKey
+ALTER TABLE `TimesheetEntry` ADD CONSTRAINT `TimesheetEntry_attendanceId_fkey` FOREIGN KEY (`attendanceId`) REFERENCES `ShiftAttendance`(`id`) ON DELETE SET NULL ON UPDATE CASCADE;
+
+-- AddForeignKey
+ALTER TABLE `TimesheetEntry` ADD CONSTRAINT `TimesheetEntry_shiftId_fkey` FOREIGN KEY (`shiftId`) REFERENCES `Shift`(`id`) ON DELETE SET NULL ON UPDATE CASCADE;
+
+-- AddForeignKey
+ALTER TABLE `TimesheetEntry` ADD CONSTRAINT `TimesheetEntry_membershipId_fkey` FOREIGN KEY (`membershipId`) REFERENCES `Membership`(`id`) ON DELETE RESTRICT ON UPDATE CASCADE;
+
+-- AddForeignKey
+ALTER TABLE `TimesheetEntry` ADD CONSTRAINT `TimesheetEntry_userId_fkey` FOREIGN KEY (`userId`) REFERENCES `User`(`id`) ON DELETE RESTRICT ON UPDATE CASCADE;
+
+-- AddForeignKey
+ALTER TABLE `TimesheetEntry` ADD CONSTRAINT `TimesheetEntry_reviewedById_fkey` FOREIGN KEY (`reviewedById`) REFERENCES `User`(`id`) ON DELETE SET NULL ON UPDATE CASCADE;
+
+-- AddForeignKey
 ALTER TABLE `Timesheet` ADD CONSTRAINT `Timesheet_tenantId_fkey` FOREIGN KEY (`tenantId`) REFERENCES `Tenant`(`id`) ON DELETE CASCADE ON UPDATE CASCADE;
 
 -- AddForeignKey
@@ -2388,6 +2535,9 @@ ALTER TABLE `Timesheet` ADD CONSTRAINT `Timesheet_membershipId_fkey` FOREIGN KEY
 
 -- AddForeignKey
 ALTER TABLE `Timesheet` ADD CONSTRAINT `Timesheet_reviewedById_fkey` FOREIGN KEY (`reviewedById`) REFERENCES `User`(`id`) ON DELETE SET NULL ON UPDATE CASCADE;
+
+-- AddForeignKey
+ALTER TABLE `RotaNotificationDelivery` ADD CONSTRAINT `RotaNotificationDelivery_batchId_fkey` FOREIGN KEY (`batchId`) REFERENCES `RotaNotificationBatch`(`id`) ON DELETE CASCADE ON UPDATE CASCADE;
 
 -- AddForeignKey
 ALTER TABLE `StaffProfile` ADD CONSTRAINT `StaffProfile_tenantId_fkey` FOREIGN KEY (`tenantId`) REFERENCES `Tenant`(`id`) ON DELETE CASCADE ON UPDATE CASCADE;

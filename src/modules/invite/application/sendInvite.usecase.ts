@@ -138,6 +138,7 @@ export class SendInviteUseCase {
           departmentId: input.departmentId,
         }),
       });
+    
       await this.invites.save(invite);
       const memberInviteRole = MembershipInviteRole.create({
         membershipInviteId: invite.id,

@@ -39,7 +39,19 @@ export interface BedOccupancyProps {
     name?: string | null;
     bedType?: string | null;
     status: string;
-    roomId: string;
+    wardId?: string | null;
+    ward?: {
+      id: string;
+      code: string;
+      name: string;
+      wardType?: string | null;
+      locationId: string;
+      location?: {
+        id: string;
+        name: string;
+      };
+    };
+    roomId?: string | null;
     room?: {
       id: string;
       code: string;

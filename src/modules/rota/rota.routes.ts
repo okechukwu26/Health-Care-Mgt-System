@@ -7,13 +7,15 @@ import { RotaUseCases } from "./application/rota.usecases";
 import { ShiftType } from "./domain/rota.entity";
 import { RotaEmailService } from "./application/rotaEmail.service";
 import { shiftRepository } from "../shift";
+import { RotaNotificationService } from "./application/rotaNotification.service";
 
 const RotaRouter = Router();
 const rotaRepository = new PrismaRotaRepository();
 const rotaUseCases = new RotaUseCases(
   rotaRepository,
   shiftRepository,
-  new RotaEmailService(),
+
+  new RotaNotificationService(),
 );
 
 // GET /api/v1/rota/shift-templates/presets
@@ -248,7 +250,7 @@ RotaRouter.post(
 
       successHandler(res, {
         data: result,
-        message: `Duty roster notifications sent to ${result.sentCount} staff members.`,
+        message: `Duty roster notifications sent successfully`,
         statusCode: 200,
       });
     } catch (error) {

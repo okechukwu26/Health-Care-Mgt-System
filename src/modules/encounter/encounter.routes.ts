@@ -299,6 +299,7 @@ router.get("/", async (req: Request, res: Response, next: NextFunction) => {
       locationId: parsed.locationId!,
       status: parsed.status!,
       type: parsed.type!,
+      search: parsed.search,
       tenantId,
     });
     successHandler(res, { data, message: "okay", statusCode: 200 });
@@ -431,6 +432,20 @@ router.get("/", async (req: Request, res: Response, next: NextFunction) => {
  *       "404":
  *         description: Encounter not found
  */
+
+router.get(
+  "/appointment/:appointmentId",
+  async (req: Request, res: Response, next: NextFunction) => {
+    try {
+      const { appointmentId } = req.params as { appointmentId: string };
+      const { tenantId } = req.auth as AuthContext;
+      const data = await getEncounterUsecase.getByAppointmentId(appointmentId, tenantId);
+      successHandler(res, { data, message: "okay", statusCode: 200 });
+    } catch (error) {
+      next(error);
+    }
+  },
+);
 
 router.get("/:id", async (req: Request, res: Response, next: NextFunction) => {
   try {

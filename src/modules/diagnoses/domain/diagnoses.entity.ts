@@ -54,12 +54,40 @@ export class Diagnoses {
   get id(): string {
     return this.props.id;
   }
+  get encounterId(): string {
+    return this.props.encounterId;
+  }
+  get patientId(): string {
+    return this.props.patientId;
+  }
+  get code(): string | null {
+    return this.props.code;
+  }
+  get name(): string {
+    return this.props.name;
+  }
+  get notes(): string | null {
+    return this.props.notes;
+  }
+  get isPrimary(): boolean {
+    return this.props.isPrimary;
+  }
+  get type(): DiagnosesType {
+    return this.props.type;
+  }
+  get diagnosedAt(): Date {
+    return this.props.diagnosedAt;
+  }
 
   softDelete(): void {
     this.props.deletedAt = new Date();
   }
 
   toProps(): Readonly<DiagnosesProps> {
+    return this.props;
+  }
+
+  toJSON(): DiagnosesProps {
     return this.props;
   }
 }

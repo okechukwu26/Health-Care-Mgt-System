@@ -195,6 +195,8 @@ export class PrismaMembershipInviteRepository implements MembershipInviteReposit
       updatedAt: row.updatedAt,
       deletedAt: row.deletedAt,
       primaryLocation: row.primaryLocation,
+      primaryLocationId: row.primaryLocationId,
+      primaryDepartmentId: row.primaryDepartmentId,
       invitedBy: row.invitedBy,
       tenant: row.tenant,
       revokedBy: row.revokedBy,

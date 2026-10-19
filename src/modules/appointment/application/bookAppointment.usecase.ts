@@ -1,7 +1,8 @@
 import { AppointmentRepository } from "../domain/appointment.repository";
 import { Appointment } from "../domain/appointment.entity";
 import { ClinicianDoubleBookedError } from "../domain/appointment.errors";
-import { runInTransaction } from "../../../shared/kernel/prisma";
+import { runInTransaction, prisma } from "../../../shared/kernel/prisma";
+import { resolveStaffClinicalInfo } from "../../shift/domain/clinicalRole.helper";
 import { UserRepository } from "../../auth/domain/user.repository";
 import { DepartmentRepository } from "../../department/domain/department.repository";
 import { LocationRepository } from "../../location/domain/location.repository";
@@ -67,6 +68,23 @@ export class BookAppointmentUsecase {
       const clinic = await this.userRepo.findById(clinicianId);
       if (!clinic) {
         throw new BadRequestError("clinical staff not found");
+      }
+
+      const membership = await prisma.membership.findFirst({
+        where: { tenantId, userId: clinicianId, status: "ACTIVE" },
+        include: {
+          roles: { include: { role: true } },
+          staffProfile: true,
+        },
+      });
+
+      if (membership) {
+        const { isClinicianForPatient } = resolveStaffClinicalInfo(membership);
+        if (!isClinicianForPatient) {
+          throw new BadRequestError(
+            "Selected staff member is not a licensed clinician (Doctor, Specialist, or Nurse Practitioner) eligible for patient appointment assignment.",
+          );
+        }
       }
     }
 

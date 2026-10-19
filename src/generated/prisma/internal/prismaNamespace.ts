@@ -426,10 +426,15 @@ export const ModelName = {
   Shift: 'Shift',
   ShiftSwapRequest: 'ShiftSwapRequest',
   ShiftAttendance: 'ShiftAttendance',
+  AttendanceEvent: 'AttendanceEvent',
   ShiftAttendanceBreak: 'ShiftAttendanceBreak',
   ShiftEodReport: 'ShiftEodReport',
   Incident: 'Incident',
+  TimesheetContainer: 'TimesheetContainer',
+  TimesheetEntry: 'TimesheetEntry',
   Timesheet: 'Timesheet',
+  RotaNotificationBatch: 'RotaNotificationBatch',
+  RotaNotificationDelivery: 'RotaNotificationDelivery',
   StaffProfile: 'StaffProfile',
   StaffAssignment: 'StaffAssignment',
   Ward: 'Ward',
@@ -480,7 +485,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "membership" | "membershipRole" | "membershipInvite" | "membershipInviteRole" | "otp" | "rolePermission" | "permission" | "role" | "user" | "session" | "admission" | "appointment" | "appointmentChangeRequest" | "diagnoses" | "encounter" | "prescription" | "prescriptionItem" | "queueSequence" | "vitalSign" | "invoice" | "invoiceItem" | "payment" | "inventoryItem" | "stockImage" | "stockMovement" | "labOrder" | "labOrderItem" | "labTestCatalog" | "bedOccupancy" | "department" | "departmentImage" | "location" | "locationImage" | "room" | "bed" | "leaveRequest" | "calendar" | "calendarEvent" | "shiftTemplate" | "shift" | "shiftSwapRequest" | "shiftAttendance" | "shiftAttendanceBreak" | "shiftEodReport" | "incident" | "timesheet" | "staffProfile" | "staffAssignment" | "ward" | "allergy" | "emergencyContact" | "insurancePolicy" | "patient" | "patientAccount" | "patientSession" | "tenantConnection" | "patientTransfer" | "dispenseRecord" | "dispenseItem" | "medication" | "radiologyOrder" | "radiologyOrderItem" | "radiologyTestCatalog" | "country" | "state" | "city" | "auditLog" | "notification" | "fileAttachment" | "tenantSetting" | "subscriptionPlan" | "planPrice" | "planPriceProvider" | "planLimit" | "planFeature" | "tenantSubscription" | "subscriptionProvider" | "paymentWebhookEvent" | "tenantSubscriptionEvent" | "tenant" | "mrnSequence"
+    modelProps: "membership" | "membershipRole" | "membershipInvite" | "membershipInviteRole" | "otp" | "rolePermission" | "permission" | "role" | "user" | "session" | "admission" | "appointment" | "appointmentChangeRequest" | "diagnoses" | "encounter" | "prescription" | "prescriptionItem" | "queueSequence" | "vitalSign" | "invoice" | "invoiceItem" | "payment" | "inventoryItem" | "stockImage" | "stockMovement" | "labOrder" | "labOrderItem" | "labTestCatalog" | "bedOccupancy" | "department" | "departmentImage" | "location" | "locationImage" | "room" | "bed" | "leaveRequest" | "calendar" | "calendarEvent" | "shiftTemplate" | "shift" | "shiftSwapRequest" | "shiftAttendance" | "attendanceEvent" | "shiftAttendanceBreak" | "shiftEodReport" | "incident" | "timesheetContainer" | "timesheetEntry" | "timesheet" | "rotaNotificationBatch" | "rotaNotificationDelivery" | "staffProfile" | "staffAssignment" | "ward" | "allergy" | "emergencyContact" | "insurancePolicy" | "patient" | "patientAccount" | "patientSession" | "tenantConnection" | "patientTransfer" | "dispenseRecord" | "dispenseItem" | "medication" | "radiologyOrder" | "radiologyOrderItem" | "radiologyTestCatalog" | "country" | "state" | "city" | "auditLog" | "notification" | "fileAttachment" | "tenantSetting" | "subscriptionPlan" | "planPrice" | "planPriceProvider" | "planLimit" | "planFeature" | "tenantSubscription" | "subscriptionProvider" | "paymentWebhookEvent" | "tenantSubscriptionEvent" | "tenant" | "mrnSequence"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -3256,6 +3261,72 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    AttendanceEvent: {
+      payload: Prisma.$AttendanceEventPayload<ExtArgs>
+      fields: Prisma.AttendanceEventFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.AttendanceEventFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AttendanceEventPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.AttendanceEventFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AttendanceEventPayload>
+        }
+        findFirst: {
+          args: Prisma.AttendanceEventFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AttendanceEventPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.AttendanceEventFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AttendanceEventPayload>
+        }
+        findMany: {
+          args: Prisma.AttendanceEventFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AttendanceEventPayload>[]
+        }
+        create: {
+          args: Prisma.AttendanceEventCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AttendanceEventPayload>
+        }
+        createMany: {
+          args: Prisma.AttendanceEventCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        delete: {
+          args: Prisma.AttendanceEventDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AttendanceEventPayload>
+        }
+        update: {
+          args: Prisma.AttendanceEventUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AttendanceEventPayload>
+        }
+        deleteMany: {
+          args: Prisma.AttendanceEventDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.AttendanceEventUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        upsert: {
+          args: Prisma.AttendanceEventUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AttendanceEventPayload>
+        }
+        aggregate: {
+          args: Prisma.AttendanceEventAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateAttendanceEvent>
+        }
+        groupBy: {
+          args: Prisma.AttendanceEventGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AttendanceEventGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.AttendanceEventCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AttendanceEventCountAggregateOutputType> | number
+        }
+      }
+    }
     ShiftAttendanceBreak: {
       payload: Prisma.$ShiftAttendanceBreakPayload<ExtArgs>
       fields: Prisma.ShiftAttendanceBreakFieldRefs
@@ -3454,6 +3525,138 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    TimesheetContainer: {
+      payload: Prisma.$TimesheetContainerPayload<ExtArgs>
+      fields: Prisma.TimesheetContainerFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.TimesheetContainerFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TimesheetContainerPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.TimesheetContainerFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TimesheetContainerPayload>
+        }
+        findFirst: {
+          args: Prisma.TimesheetContainerFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TimesheetContainerPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.TimesheetContainerFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TimesheetContainerPayload>
+        }
+        findMany: {
+          args: Prisma.TimesheetContainerFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TimesheetContainerPayload>[]
+        }
+        create: {
+          args: Prisma.TimesheetContainerCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TimesheetContainerPayload>
+        }
+        createMany: {
+          args: Prisma.TimesheetContainerCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        delete: {
+          args: Prisma.TimesheetContainerDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TimesheetContainerPayload>
+        }
+        update: {
+          args: Prisma.TimesheetContainerUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TimesheetContainerPayload>
+        }
+        deleteMany: {
+          args: Prisma.TimesheetContainerDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.TimesheetContainerUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        upsert: {
+          args: Prisma.TimesheetContainerUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TimesheetContainerPayload>
+        }
+        aggregate: {
+          args: Prisma.TimesheetContainerAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateTimesheetContainer>
+        }
+        groupBy: {
+          args: Prisma.TimesheetContainerGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.TimesheetContainerGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.TimesheetContainerCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.TimesheetContainerCountAggregateOutputType> | number
+        }
+      }
+    }
+    TimesheetEntry: {
+      payload: Prisma.$TimesheetEntryPayload<ExtArgs>
+      fields: Prisma.TimesheetEntryFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.TimesheetEntryFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TimesheetEntryPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.TimesheetEntryFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TimesheetEntryPayload>
+        }
+        findFirst: {
+          args: Prisma.TimesheetEntryFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TimesheetEntryPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.TimesheetEntryFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TimesheetEntryPayload>
+        }
+        findMany: {
+          args: Prisma.TimesheetEntryFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TimesheetEntryPayload>[]
+        }
+        create: {
+          args: Prisma.TimesheetEntryCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TimesheetEntryPayload>
+        }
+        createMany: {
+          args: Prisma.TimesheetEntryCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        delete: {
+          args: Prisma.TimesheetEntryDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TimesheetEntryPayload>
+        }
+        update: {
+          args: Prisma.TimesheetEntryUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TimesheetEntryPayload>
+        }
+        deleteMany: {
+          args: Prisma.TimesheetEntryDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.TimesheetEntryUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        upsert: {
+          args: Prisma.TimesheetEntryUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TimesheetEntryPayload>
+        }
+        aggregate: {
+          args: Prisma.TimesheetEntryAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateTimesheetEntry>
+        }
+        groupBy: {
+          args: Prisma.TimesheetEntryGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.TimesheetEntryGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.TimesheetEntryCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.TimesheetEntryCountAggregateOutputType> | number
+        }
+      }
+    }
     Timesheet: {
       payload: Prisma.$TimesheetPayload<ExtArgs>
       fields: Prisma.TimesheetFieldRefs
@@ -3517,6 +3720,138 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         count: {
           args: Prisma.TimesheetCountArgs<ExtArgs>
           result: runtime.Types.Utils.Optional<Prisma.TimesheetCountAggregateOutputType> | number
+        }
+      }
+    }
+    RotaNotificationBatch: {
+      payload: Prisma.$RotaNotificationBatchPayload<ExtArgs>
+      fields: Prisma.RotaNotificationBatchFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.RotaNotificationBatchFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RotaNotificationBatchPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.RotaNotificationBatchFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RotaNotificationBatchPayload>
+        }
+        findFirst: {
+          args: Prisma.RotaNotificationBatchFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RotaNotificationBatchPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.RotaNotificationBatchFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RotaNotificationBatchPayload>
+        }
+        findMany: {
+          args: Prisma.RotaNotificationBatchFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RotaNotificationBatchPayload>[]
+        }
+        create: {
+          args: Prisma.RotaNotificationBatchCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RotaNotificationBatchPayload>
+        }
+        createMany: {
+          args: Prisma.RotaNotificationBatchCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        delete: {
+          args: Prisma.RotaNotificationBatchDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RotaNotificationBatchPayload>
+        }
+        update: {
+          args: Prisma.RotaNotificationBatchUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RotaNotificationBatchPayload>
+        }
+        deleteMany: {
+          args: Prisma.RotaNotificationBatchDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.RotaNotificationBatchUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        upsert: {
+          args: Prisma.RotaNotificationBatchUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RotaNotificationBatchPayload>
+        }
+        aggregate: {
+          args: Prisma.RotaNotificationBatchAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateRotaNotificationBatch>
+        }
+        groupBy: {
+          args: Prisma.RotaNotificationBatchGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.RotaNotificationBatchGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.RotaNotificationBatchCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.RotaNotificationBatchCountAggregateOutputType> | number
+        }
+      }
+    }
+    RotaNotificationDelivery: {
+      payload: Prisma.$RotaNotificationDeliveryPayload<ExtArgs>
+      fields: Prisma.RotaNotificationDeliveryFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.RotaNotificationDeliveryFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RotaNotificationDeliveryPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.RotaNotificationDeliveryFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RotaNotificationDeliveryPayload>
+        }
+        findFirst: {
+          args: Prisma.RotaNotificationDeliveryFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RotaNotificationDeliveryPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.RotaNotificationDeliveryFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RotaNotificationDeliveryPayload>
+        }
+        findMany: {
+          args: Prisma.RotaNotificationDeliveryFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RotaNotificationDeliveryPayload>[]
+        }
+        create: {
+          args: Prisma.RotaNotificationDeliveryCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RotaNotificationDeliveryPayload>
+        }
+        createMany: {
+          args: Prisma.RotaNotificationDeliveryCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        delete: {
+          args: Prisma.RotaNotificationDeliveryDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RotaNotificationDeliveryPayload>
+        }
+        update: {
+          args: Prisma.RotaNotificationDeliveryUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RotaNotificationDeliveryPayload>
+        }
+        deleteMany: {
+          args: Prisma.RotaNotificationDeliveryDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.RotaNotificationDeliveryUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        upsert: {
+          args: Prisma.RotaNotificationDeliveryUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RotaNotificationDeliveryPayload>
+        }
+        aggregate: {
+          args: Prisma.RotaNotificationDeliveryAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateRotaNotificationDelivery>
+        }
+        groupBy: {
+          args: Prisma.RotaNotificationDeliveryGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.RotaNotificationDeliveryGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.RotaNotificationDeliveryCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.RotaNotificationDeliveryCountAggregateOutputType> | number
         }
       }
     }
@@ -6710,6 +7045,23 @@ export const ShiftAttendanceScalarFieldEnum = {
 export type ShiftAttendanceScalarFieldEnum = (typeof ShiftAttendanceScalarFieldEnum)[keyof typeof ShiftAttendanceScalarFieldEnum]
 
 
+export const AttendanceEventScalarFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  attendanceId: 'attendanceId',
+  userId: 'userId',
+  eventType: 'eventType',
+  timestamp: 'timestamp',
+  reason: 'reason',
+  ipAddress: 'ipAddress',
+  deviceInfo: 'deviceInfo',
+  metadata: 'metadata',
+  createdAt: 'createdAt'
+} as const
+
+export type AttendanceEventScalarFieldEnum = (typeof AttendanceEventScalarFieldEnum)[keyof typeof AttendanceEventScalarFieldEnum]
+
+
 export const ShiftAttendanceBreakScalarFieldEnum = {
   id: 'id',
   tenantId: 'tenantId',
@@ -6730,9 +7082,11 @@ export type ShiftAttendanceBreakScalarFieldEnum = (typeof ShiftAttendanceBreakSc
 export const ShiftEodReportScalarFieldEnum = {
   id: 'id',
   tenantId: 'tenantId',
+  membershipId: 'membershipId',
+  userId: 'userId',
+  reportDate: 'reportDate',
   attendanceId: 'attendanceId',
   shiftId: 'shiftId',
-  userId: 'userId',
   handoverToUserId: 'handoverToUserId',
   locationId: 'locationId',
   departmentId: 'departmentId',
@@ -6779,6 +7133,50 @@ export const IncidentScalarFieldEnum = {
 export type IncidentScalarFieldEnum = (typeof IncidentScalarFieldEnum)[keyof typeof IncidentScalarFieldEnum]
 
 
+export const TimesheetContainerScalarFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  name: 'name',
+  periodStart: 'periodStart',
+  periodEnd: 'periodEnd',
+  status: 'status',
+  isLocked: 'isLocked',
+  totalWorkedSeconds: 'totalWorkedSeconds',
+  totalBreakSeconds: 'totalBreakSeconds',
+  totalOvertimeSeconds: 'totalOvertimeSeconds',
+  totalEntriesCount: 'totalEntriesCount',
+  calculatedAt: 'calculatedAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type TimesheetContainerScalarFieldEnum = (typeof TimesheetContainerScalarFieldEnum)[keyof typeof TimesheetContainerScalarFieldEnum]
+
+
+export const TimesheetEntryScalarFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  containerId: 'containerId',
+  membershipId: 'membershipId',
+  userId: 'userId',
+  attendanceId: 'attendanceId',
+  shiftId: 'shiftId',
+  entryDate: 'entryDate',
+  workSeconds: 'workSeconds',
+  breakSeconds: 'breakSeconds',
+  overtimeSeconds: 'overtimeSeconds',
+  status: 'status',
+  isManual: 'isManual',
+  notes: 'notes',
+  reviewedById: 'reviewedById',
+  reviewedAt: 'reviewedAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type TimesheetEntryScalarFieldEnum = (typeof TimesheetEntryScalarFieldEnum)[keyof typeof TimesheetEntryScalarFieldEnum]
+
+
 export const TimesheetScalarFieldEnum = {
   id: 'id',
   tenantId: 'tenantId',
@@ -6803,6 +7201,40 @@ export const TimesheetScalarFieldEnum = {
 } as const
 
 export type TimesheetScalarFieldEnum = (typeof TimesheetScalarFieldEnum)[keyof typeof TimesheetScalarFieldEnum]
+
+
+export const RotaNotificationBatchScalarFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  createdById: 'createdById',
+  periodLabel: 'periodLabel',
+  tenantName: 'tenantName',
+  tenantLogoUrl: 'tenantLogoUrl',
+  createdAt: 'createdAt'
+} as const
+
+export type RotaNotificationBatchScalarFieldEnum = (typeof RotaNotificationBatchScalarFieldEnum)[keyof typeof RotaNotificationBatchScalarFieldEnum]
+
+
+export const RotaNotificationDeliveryScalarFieldEnum = {
+  id: 'id',
+  batchId: 'batchId',
+  tenantId: 'tenantId',
+  userId: 'userId',
+  email: 'email',
+  name: 'name',
+  shiftIds: 'shiftIds',
+  status: 'status',
+  attempts: 'attempts',
+  queuedCount: 'queuedCount',
+  lastError: 'lastError',
+  providerMessageId: 'providerMessageId',
+  sentAt: 'sentAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type RotaNotificationDeliveryScalarFieldEnum = (typeof RotaNotificationDeliveryScalarFieldEnum)[keyof typeof RotaNotificationDeliveryScalarFieldEnum]
 
 
 export const StaffProfileScalarFieldEnum = {
@@ -8056,6 +8488,19 @@ export const ShiftAttendanceOrderByRelevanceFieldEnum = {
 export type ShiftAttendanceOrderByRelevanceFieldEnum = (typeof ShiftAttendanceOrderByRelevanceFieldEnum)[keyof typeof ShiftAttendanceOrderByRelevanceFieldEnum]
 
 
+export const AttendanceEventOrderByRelevanceFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  attendanceId: 'attendanceId',
+  userId: 'userId',
+  reason: 'reason',
+  ipAddress: 'ipAddress',
+  deviceInfo: 'deviceInfo'
+} as const
+
+export type AttendanceEventOrderByRelevanceFieldEnum = (typeof AttendanceEventOrderByRelevanceFieldEnum)[keyof typeof AttendanceEventOrderByRelevanceFieldEnum]
+
+
 export const ShiftAttendanceBreakOrderByRelevanceFieldEnum = {
   id: 'id',
   tenantId: 'tenantId',
@@ -8071,9 +8516,10 @@ export type ShiftAttendanceBreakOrderByRelevanceFieldEnum = (typeof ShiftAttenda
 export const ShiftEodReportOrderByRelevanceFieldEnum = {
   id: 'id',
   tenantId: 'tenantId',
+  membershipId: 'membershipId',
+  userId: 'userId',
   attendanceId: 'attendanceId',
   shiftId: 'shiftId',
-  userId: 'userId',
   handoverToUserId: 'handoverToUserId',
   locationId: 'locationId',
   departmentId: 'departmentId',
@@ -8108,6 +8554,30 @@ export const IncidentOrderByRelevanceFieldEnum = {
 export type IncidentOrderByRelevanceFieldEnum = (typeof IncidentOrderByRelevanceFieldEnum)[keyof typeof IncidentOrderByRelevanceFieldEnum]
 
 
+export const TimesheetContainerOrderByRelevanceFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  name: 'name'
+} as const
+
+export type TimesheetContainerOrderByRelevanceFieldEnum = (typeof TimesheetContainerOrderByRelevanceFieldEnum)[keyof typeof TimesheetContainerOrderByRelevanceFieldEnum]
+
+
+export const TimesheetEntryOrderByRelevanceFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  containerId: 'containerId',
+  membershipId: 'membershipId',
+  userId: 'userId',
+  attendanceId: 'attendanceId',
+  shiftId: 'shiftId',
+  notes: 'notes',
+  reviewedById: 'reviewedById'
+} as const
+
+export type TimesheetEntryOrderByRelevanceFieldEnum = (typeof TimesheetEntryOrderByRelevanceFieldEnum)[keyof typeof TimesheetEntryOrderByRelevanceFieldEnum]
+
+
 export const TimesheetOrderByRelevanceFieldEnum = {
   id: 'id',
   tenantId: 'tenantId',
@@ -8117,6 +8587,32 @@ export const TimesheetOrderByRelevanceFieldEnum = {
 } as const
 
 export type TimesheetOrderByRelevanceFieldEnum = (typeof TimesheetOrderByRelevanceFieldEnum)[keyof typeof TimesheetOrderByRelevanceFieldEnum]
+
+
+export const RotaNotificationBatchOrderByRelevanceFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  createdById: 'createdById',
+  periodLabel: 'periodLabel',
+  tenantName: 'tenantName',
+  tenantLogoUrl: 'tenantLogoUrl'
+} as const
+
+export type RotaNotificationBatchOrderByRelevanceFieldEnum = (typeof RotaNotificationBatchOrderByRelevanceFieldEnum)[keyof typeof RotaNotificationBatchOrderByRelevanceFieldEnum]
+
+
+export const RotaNotificationDeliveryOrderByRelevanceFieldEnum = {
+  id: 'id',
+  batchId: 'batchId',
+  tenantId: 'tenantId',
+  userId: 'userId',
+  email: 'email',
+  name: 'name',
+  lastError: 'lastError',
+  providerMessageId: 'providerMessageId'
+} as const
+
+export type RotaNotificationDeliveryOrderByRelevanceFieldEnum = (typeof RotaNotificationDeliveryOrderByRelevanceFieldEnum)[keyof typeof RotaNotificationDeliveryOrderByRelevanceFieldEnum]
 
 
 export const StaffProfileOrderByRelevanceFieldEnum = {
@@ -8864,6 +9360,13 @@ export type EnumAttendanceStatusFieldRefInput<$PrismaModel> = FieldRefInputType<
 
 
 /**
+ * Reference to a field of type 'AttendanceEventType'
+ */
+export type EnumAttendanceEventTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'AttendanceEventType'>
+    
+
+
+/**
  * Reference to a field of type 'EodReviewStatus'
  */
 export type EnumEodReviewStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'EodReviewStatus'>
@@ -8885,9 +9388,30 @@ export type EnumIncidentStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$P
 
 
 /**
+ * Reference to a field of type 'TimesheetContainerStatus'
+ */
+export type EnumTimesheetContainerStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'TimesheetContainerStatus'>
+    
+
+
+/**
+ * Reference to a field of type 'TimesheetEntryStatus'
+ */
+export type EnumTimesheetEntryStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'TimesheetEntryStatus'>
+    
+
+
+/**
  * Reference to a field of type 'TimesheetStatus'
  */
 export type EnumTimesheetStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'TimesheetStatus'>
+    
+
+
+/**
+ * Reference to a field of type 'DeliveryStatus'
+ */
+export type EnumDeliveryStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'DeliveryStatus'>
     
 
 
@@ -9188,10 +9712,15 @@ export type GlobalOmitConfig = {
   shift?: Prisma.ShiftOmit
   shiftSwapRequest?: Prisma.ShiftSwapRequestOmit
   shiftAttendance?: Prisma.ShiftAttendanceOmit
+  attendanceEvent?: Prisma.AttendanceEventOmit
   shiftAttendanceBreak?: Prisma.ShiftAttendanceBreakOmit
   shiftEodReport?: Prisma.ShiftEodReportOmit
   incident?: Prisma.IncidentOmit
+  timesheetContainer?: Prisma.TimesheetContainerOmit
+  timesheetEntry?: Prisma.TimesheetEntryOmit
   timesheet?: Prisma.TimesheetOmit
+  rotaNotificationBatch?: Prisma.RotaNotificationBatchOmit
+  rotaNotificationDelivery?: Prisma.RotaNotificationDeliveryOmit
   staffProfile?: Prisma.StaffProfileOmit
   staffAssignment?: Prisma.StaffAssignmentOmit
   ward?: Prisma.WardOmit

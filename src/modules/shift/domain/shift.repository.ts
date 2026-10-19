@@ -80,6 +80,7 @@ export interface CreateSwapRequestInput {
 export interface ShiftRepository {
   findShifts(filter: ShiftFilterInput): Promise<ShiftProps[]>;
   findShiftById(tenantId: string, id: string): Promise<ShiftProps | null>;
+  findShiftsByIds(tenantId: string, id: string[]): Promise<ShiftProps[] | []>;
   findConflictingShifts(
     tenantId: string,
     userId: string,
@@ -100,6 +101,12 @@ export interface ShiftRepository {
     tenantId: string,
     shiftId: string,
     userId: string,
+  ): Promise<ShiftProps>;
+  transferShift(
+    tenantId: string,
+    shiftId: string,
+    targetUserId: string,
+    transferNotes?: string,
   ): Promise<ShiftProps>;
 
   // Swaps

@@ -55,7 +55,10 @@ export async function authenticate(
     // ── 1. Extract bearer token ──────────────────────────────────────────────
 
     const header = req.header("authorization") ?? "";
-    const rawToken = header.startsWith("Bearer ") ? header.slice(7) : "";
+    let rawToken = header.startsWith("Bearer ") ? header.slice(7) : "";
+    if (!rawToken && typeof req.query.token === "string") {
+      rawToken = req.query.token;
+    }
     if (!rawToken) throw new UnauthorizedError("Missing bearer token");
 
     const payload = tokenService.verify(rawToken);

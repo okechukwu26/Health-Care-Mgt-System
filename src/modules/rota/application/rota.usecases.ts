@@ -16,15 +16,32 @@ import {
   ShiftTemplateFilterInput,
   UpdateShiftTemplateInput,
 } from "../domain/rota.repository";
-import { RotaEmailService } from "./rotaEmail.service";
 import { ShiftRepository } from "../../shift/domain/shift.repository";
 import { ShiftProps } from "../../shift/domain/shift.entity";
+
+// Move these next to your notifications service if it already exports equivalents.
+export interface NotificationRecipient {
+  userId: string;
+  email: string;
+  name: string;
+  shiftIds: string[];
+}
+
+export interface RotaNotificationService {
+  enqueueBatch(input: {
+    tenantId: string;
+    createdById?: string | undefined;
+    periodLabel: string;
+    tenantName: string;
+    recipients: NotificationRecipient[];
+  }): Promise<{ batchId: string | null; queuedCount: number }>;
+}
 
 export class RotaUseCases {
   constructor(
     private readonly rotaRepo: RotaRepository,
     private readonly shiftRepo: ShiftRepository,
-    private readonly emailService: RotaEmailService,
+    private readonly notifications: RotaNotificationService,
   ) {}
 
   getPresetShiftTemplates(): ShiftTemplatePreset[] {
@@ -140,7 +157,7 @@ export class RotaUseCases {
     assignedById: string,
     input: Omit<AutoGenerateRotaInput, "tenantId">,
     tenantName = "Healthcare Network",
-  ): Promise<AutoGenerateRotaResult> {
+  ): Promise<AutoGenerateRotaResult & { notificationBatchId: string | null }> {
     let staffList = await this.rotaRepo.getActiveStaffForRota(
       tenantId,
       input.departmentId || undefined,
@@ -186,11 +203,7 @@ export class RotaUseCases {
     };
     let unassignedSlots = 0;
     let staffIndex = 0;
-
-    const staffShiftsCount: Record<string, number> = {};
-    staffList.forEach((s) => {
-      staffShiftsCount[s.userId] = 0;
-    });
+    let notificationBatchId: string | null = null;
 
     const currentDate = new Date(startDate);
     while (currentDate <= endDate) {
@@ -225,7 +238,7 @@ export class RotaUseCases {
 
             if (!candidate) continue;
 
-            // Check overlap
+            // Check overlap (created shifts are persisted, so they're included)
             const conflicts = await this.shiftRepo.findConflictingShifts(
               tenantId,
               candidate.userId,
@@ -235,8 +248,6 @@ export class RotaUseCases {
 
             if (conflicts.length === 0) {
               assignedStaff = candidate;
-              staffShiftsCount[candidate.userId] =
-                (staffShiftsCount[candidate.userId] || 0) + 1;
               break;
             }
           }
@@ -273,20 +284,46 @@ export class RotaUseCases {
         }
       }
 
-      currentDate.setDate(currentDate.getDate() + 1);
+      // UTC to match the toISOString() above (local setDate can skip/repeat days around DST)
+      currentDate.setUTCDate(currentDate.getUTCDate() + 1);
     }
 
     if (input.notifyStaff && createdShifts.length > 0) {
-      await this.sendRotaNotifications(
-        tenantId,
-        {
-          tenantId,
-          startDate: input.startDate,
-          endDate: input.endDate,
-          departmentId: input.departmentId || undefined,
-        },
-        tenantName,
-      );
+      const staffById = new Map(staffList.map((s) => [s.userId, s]));
+      const shiftIdsByUser = new Map<string, string[]>();
+      for (const s of createdShifts) {
+        const ids = shiftIdsByUser.get(s.userId) ?? [];
+        ids.push(s.id);
+        shiftIdsByUser.set(s.userId, ids);
+      }
+
+      const recipients: NotificationRecipient[] = [];
+      for (const [userId, shiftIds] of shiftIdsByUser) {
+        const st = staffById.get(userId);
+        if (!st?.email) continue; // nothing to send to
+        recipients.push({
+          userId,
+          email: st.email,
+          name: `${st.firstName} ${st.lastName}`.trim() || "Staff Member",
+          shiftIds,
+        });
+      }
+
+      // The shifts already exist; a notification failure must not fail the whole generation.
+      if (recipients.length > 0) {
+        try {
+          const batch = await this.notifications.enqueueBatch({
+            tenantId,
+            createdById: assignedById,
+            periodLabel: `${input.startDate} to ${input.endDate}`,
+            tenantName,
+            recipients,
+          });
+          notificationBatchId = batch.batchId;
+        } catch (err) {
+          console.error("[rota] failed to enqueue notifications:", err);
+        }
+      }
     }
 
     return {
@@ -296,6 +333,7 @@ export class RotaUseCases {
       staffCount: staffList.length,
       shiftTypeBreakdown,
       unassignedSlots,
+      notificationBatchId,
     };
   }
 
@@ -303,61 +341,39 @@ export class RotaUseCases {
     tenantId: string,
     filter: SendRotaNotificationInput,
     tenantName = "Healthcare Facility",
-  ): Promise<{ sentCount: number }> {
-    const shifts = await this.shiftRepo.findShifts({
-      tenantId,
-      startDate: filter.startDate || undefined,
-      endDate: filter.endDate || undefined,
-      departmentId: filter.departmentId || undefined,
-    });
+    createdById?: string,
+  ): Promise<{ batchId: string | null; queuedCount: number }> {
+    const shifts = filter.shiftIds?.length
+      ? await this.shiftRepo.findShiftsByIds(tenantId, filter.shiftIds)
+      : await this.shiftRepo.findShifts({
+          tenantId,
+          startDate: filter.startDate || undefined,
+          endDate: filter.endDate || undefined,
+          departmentId: filter.departmentId || undefined,
+        });
 
-    if (shifts.length === 0) {
-      return { sentCount: 0 };
-    }
-
-    const staffMap = new Map<
-      string,
-      {
-        email: string;
-        name: string;
-        shifts: ShiftProps[];
-      }
-    >();
-
+    const byUser = new Map<string, NotificationRecipient>();
     for (const shift of shifts) {
       if (!shift.staffEmail) continue;
-
-      const existing = staffMap.get(shift.userId) || {
+      const r = byUser.get(shift.userId) ?? {
+        userId: shift.userId,
         email: shift.staffEmail,
         name: shift.staffName || "Staff Member",
-        shifts: [],
+        shiftIds: [],
       };
-
-      existing.shifts.push(shift);
-      staffMap.set(shift.userId, existing);
+      r.shiftIds.push(shift.id);
+      byUser.set(shift.userId, r);
     }
 
-    let sentCount = 0;
-    const periodLabel = filter.startDate && filter.endDate ? `${filter.startDate} to ${filter.endDate}` : "Upcoming Schedule";
-
-    for (const [, recipient] of staffMap.entries()) {
-      try {
-        await this.emailService.sendRotaSummaryEmail({
-          staffEmail: recipient.email,
-          staffName: recipient.name,
-          periodLabel,
-          shifts: recipient.shifts,
-          tenantName,
-        });
-        sentCount++;
-      } catch (err) {
-        console.error(
-          `[Rota] Failed to send email to ${recipient.email}:`,
-          err,
-        );
-      }
-    }
-
-    return { sentCount };
+    return this.notifications.enqueueBatch({
+      tenantId,
+      createdById,
+      periodLabel:
+        filter.startDate && filter.endDate
+          ? `${filter.startDate} to ${filter.endDate}`
+          : "Upcoming Schedule",
+      tenantName,
+      recipients: [...byUser.values()],
+    });
   }
 }

@@ -177,9 +177,42 @@ ShiftRouter.post(
   },
 );
 
+// POST /api/v1/shifts/:id/transfer
+ShiftRouter.post(
+  "/:id/transfer",
+  async (req: Request, res: Response, next: NextFunction) => {
+    try {
+      const auth = req.auth as AuthContext;
+      const id = String(req.params.id);
+      const { targetUserId, notes } = req.body;
+
+      if (!targetUserId) {
+        throw new Error(
+          "Target staff member (targetUserId) is required to transfer shift.",
+        );
+      }
+
+      const transferred = await shiftUseCases.transferShift(
+        auth.tenantId,
+        id,
+        String(targetUserId),
+        notes,
+      );
+
+      successHandler(res, {
+        data: transferred,
+        message: "Shift transferred successfully to the staff member.",
+        statusCode: 200,
+      });
+    } catch (error) {
+      next(error);
+    }
+  },
+);
+
 // GET /api/v1/shifts/swaps
 ShiftRouter.get(
-  "/swaps/requests",
+  ["/swaps", "/swaps/requests"],
   async (req: Request, res: Response, next: NextFunction) => {
     try {
       const auth = req.auth as AuthContext;

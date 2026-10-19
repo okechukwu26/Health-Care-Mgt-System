@@ -11,5 +11,6 @@ export * from "./application/getActiveOccupancies.usecase";
 export * from "./application/getBedOccupancyStats.usecase";
 export * from "./application/getAvailableBeds.usecase";
 export * from "./application/getBedOccupancy.usecase";
+export * from "./application/getBedOccupancyHistory.usecase";
 export * from "./bedOccupancy.validation";
 export * from "./bedOccupancy.routes";

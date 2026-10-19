@@ -23,6 +23,7 @@ import { GetActiveOccupanciesUseCase } from "./application/getActiveOccupancies.
 import { GetBedOccupancyStatsUseCase } from "./application/getBedOccupancyStats.usecase";
 import { GetAvailableBedsUseCase } from "./application/getAvailableBeds.usecase";
 import { GetBedOccupancyUseCase } from "./application/getBedOccupancy.usecase";
+import { GetBedOccupancyHistoryUseCase } from "./application/getBedOccupancyHistory.usecase";
 
 const router = Router();
 
@@ -33,6 +34,7 @@ const transferUsecase = new TransferBedUseCase(bedOccupancyRepo);
 const getBedHistoryUsecase = new GetBedHistoryUseCase(bedOccupancyRepo);
 const getPatientHistoryUsecase = new GetPatientBedHistoryUseCase(bedOccupancyRepo);
 const getActiveOccupanciesUsecase = new GetActiveOccupanciesUseCase(bedOccupancyRepo);
+const getOccupancyHistoryUsecase = new GetBedOccupancyHistoryUseCase(bedOccupancyRepo);
 const getStatsUsecase = new GetBedOccupancyStatsUseCase(bedOccupancyRepo);
 const getAvailableBedsUsecase = new GetAvailableBedsUseCase(bedOccupancyRepo);
 const getOccupancyDetailUsecase = new GetBedOccupancyUseCase(bedOccupancyRepo);
@@ -311,6 +313,40 @@ router.get(
 
 /**
  * @openapi
+ * /api/v1/bed-occupancies/history:
+ *   get:
+ *     tags:
+ *       - Bed Occupancy
+ *     summary: Get overall bed occupancy history
+ *     description: Returns paginated historical occupancy records for all beds, filterable by location, ward, room, bed, patient, status, search, and date range.
+ *     security:
+ *       - bearerAuth: []
+ */
+router.get(
+  "/history",
+  validatePermission(PermissionCode.BedRead),
+  validate({ query: getOccupanciesQuerySchema }),
+  async (req: Request, res: Response, next: NextFunction) => {
+    try {
+      const { tenantId } = req.auth as AuthContext;
+      const data = await getOccupancyHistoryUsecase.execute({
+        ...req.query,
+        tenantId,
+      });
+
+      successHandler(res, {
+        data,
+        message: "Bed occupancy history retrieved successfully",
+        statusCode: 200,
+      });
+    } catch (error) {
+      next(error);
+    }
+  },
+);
+
+/**
+ * @openapi
  * /api/v1/bed-occupancies/history/bed/{bedId}:
  *   get:
  *     tags:
@@ -321,7 +357,7 @@ router.get(
  *       - bearerAuth: []
  */
 router.get(
-  "/history/bed/:bedId",
+  ["/history/bed/:bedId", "/bed/:bedId/history"],
   validatePermission(PermissionCode.BedRead),
   validate({ query: paginationQuerySchema }),
   async (req: Request, res: Response, next: NextFunction) => {

@@ -188,37 +188,82 @@ export class PrismaEodRepository implements EodRepository {
       );
     }
 
-    const attendance = await prisma.shiftAttendance.findFirst({
-      where: { tenantId: data.tenantId, id: data.attendanceId },
-    });
-
-    if (!attendance) {
-      throw new Error("Attendance record not found");
+    let membershipId = data.membershipId;
+    if (!membershipId) {
+      const member = await prisma.membership.findFirst({
+        where: { tenantId: data.tenantId, userId: data.userId, status: "ACTIVE" },
+      });
+      membershipId = member?.id;
     }
 
-    if (attendance.userId !== data.userId) {
-      throw new Error(
-        "You can only submit an End of Day report for your own attendance session",
-      );
+    if (!membershipId) {
+      throw new Error(`Active membership not found for user ${data.userId}`);
     }
 
-    if (
-      attendance.status === "CLOCKED_IN" ||
-      attendance.status === "ON_BREAK" ||
-      (!attendance.clockOutTime && attendance.status !== "AUTO_CLOCKED_OUT")
-    ) {
-      throw new Error(
-        "Cannot submit End of Day report: You must clock out of your duty shift before submitting your handover report.",
-      );
+    let reportDate: Date;
+    if (data.reportDate) {
+      reportDate = typeof data.reportDate === "string"
+        ? new Date(data.reportDate.slice(0, 10))
+        : data.reportDate;
+    } else {
+      const todayStr = new Date().toISOString().slice(0, 10);
+      reportDate = new Date(todayStr);
     }
 
-    const existingEod = await prisma.shiftEodReport.findFirst({
-      where: { tenantId: data.tenantId, attendanceId: data.attendanceId },
+    // 1. Guard: EOD report is strictly once a day per staff member
+    const existingEod = await prisma.shiftEodReport.findUnique({
+      where: {
+        tenantId_membershipId_reportDate: {
+          tenantId: data.tenantId,
+          membershipId,
+          reportDate,
+        },
+      },
     });
 
     if (existingEod) {
       throw new Error(
-        "An End of Day report has already been submitted for this attendance session.",
+        "You have already submitted an End of Day report for today. Only one EOD report is permitted per day.",
+      );
+    }
+
+    // 2. Guard: Cannot submit EOD if any session is still ongoing
+    const ongoingSession = await prisma.shiftAttendance.findFirst({
+      where: {
+        tenantId: data.tenantId,
+        membershipId,
+        status: { in: ["CLOCKED_IN", "ON_BREAK"] },
+        deletedAt: null,
+      },
+    });
+
+    if (ongoingSession) {
+      throw new Error(
+        "Cannot submit End of Day report: You have an active attendance session ongoing. Please clock out of all shifts first.",
+      );
+    }
+
+    // 3. Guard: Cannot submit EOD if staff still has shifts to clock into today
+    const todayShifts = await prisma.shift.findMany({
+      where: {
+        tenantId: data.tenantId,
+        membershipId,
+        shiftDate: reportDate,
+        status: { in: ["SCHEDULED", "CONFIRMED"] },
+        deletedAt: null,
+      },
+      include: {
+        attendance: true,
+      },
+    });
+
+    const pendingShifts = todayShifts.filter(
+      (s) => !s.attendance || s.attendance.status !== "CLOCKED_OUT",
+    );
+
+    if (pendingShifts.length > 0) {
+      throw new Error(
+        `Cannot submit End of Day report: You still have ${pendingShifts.length} scheduled shift(s) today that have not been completed.`,
       );
     }
 
@@ -226,12 +271,14 @@ export class PrismaEodRepository implements EodRepository {
       const report = await tx.shiftEodReport.create({
         data: {
           tenantId: data.tenantId,
-          attendanceId: data.attendanceId,
-          shiftId: data.shiftId || attendance.shiftId || null,
+          membershipId,
           userId: data.userId,
+          reportDate,
+          attendanceId: data.attendanceId || null,
+          shiftId: data.shiftId || (todayShifts[0]?.id ?? null),
           handoverToUserId: data.handoverToUserId || null,
-          locationId: data.locationId || attendance.locationId || null,
-          departmentId: data.departmentId || attendance.departmentId || null,
+          locationId: data.locationId || (todayShifts[0]?.locationId ?? null),
+          departmentId: data.departmentId || (todayShifts[0]?.departmentId ?? null),
           summary: data.summary.trim(),
           dutiesCompleted: data.dutiesCompleted ? data.dutiesCompleted.trim() : null,
           patientsAttendedCount: data.patientsAttendedCount || 0,
@@ -250,7 +297,7 @@ export class PrismaEodRepository implements EodRepository {
             data: {
               tenantId: data.tenantId,
               eodReportId: report.id,
-              attendanceId: data.attendanceId,
+              attendanceId: data.attendanceId || null,
               shiftId: data.shiftId || null,
               locationId: data.locationId || null,
               departmentId: data.departmentId || null,
@@ -386,6 +433,121 @@ export class PrismaEodRepository implements EodRepository {
       where: { id },
     });
     return true;
+  }
+
+  async canSubmitEod(
+    tenantId: string,
+    userId: string,
+    date?: string | Date,
+  ): Promise<{
+    canSubmit: boolean;
+    reason?: string;
+    hasActiveSession: boolean;
+    hasPendingShifts: boolean;
+    alreadySubmitted: boolean;
+  }> {
+    const member = await prisma.membership.findFirst({
+      where: { tenantId, userId, status: "ACTIVE" },
+    });
+
+    if (!member) {
+      return {
+        canSubmit: false,
+        reason: "Active membership not found in this organization.",
+        hasActiveSession: false,
+        hasPendingShifts: false,
+        alreadySubmitted: false,
+      };
+    }
+
+    const membershipId = member.id;
+
+    let reportDate: Date;
+    if (date) {
+      reportDate =
+        typeof date === "string" ? new Date(date.slice(0, 10)) : date;
+    } else {
+      const todayStr = new Date().toISOString().slice(0, 10);
+      reportDate = new Date(todayStr);
+    }
+
+    // 1. Guard: Already submitted EOD today
+    const existingEod = await prisma.shiftEodReport.findUnique({
+      where: {
+        tenantId_membershipId_reportDate: {
+          tenantId,
+          membershipId,
+          reportDate,
+        },
+      },
+    });
+
+    if (existingEod) {
+      return {
+        canSubmit: false,
+        reason:
+          "You have already submitted an End of Day report for today. Only one EOD report is permitted per day.",
+        hasActiveSession: false,
+        hasPendingShifts: false,
+        alreadySubmitted: true,
+      };
+    }
+
+    // 2. Guard: Active attendance session ongoing
+    const ongoingSession = await prisma.shiftAttendance.findFirst({
+      where: {
+        tenantId,
+        membershipId,
+        status: { in: ["CLOCKED_IN", "ON_BREAK"] },
+        deletedAt: null,
+      },
+    });
+
+    if (ongoingSession) {
+      return {
+        canSubmit: false,
+        reason:
+          "You have an active attendance session ongoing. Please clock out of your shift before submitting EOD.",
+        hasActiveSession: true,
+        hasPendingShifts: false,
+        alreadySubmitted: false,
+      };
+    }
+
+    // 3. Guard: Scheduled shifts remaining today not completed
+    const todayShifts = await prisma.shift.findMany({
+      where: {
+        tenantId,
+        membershipId,
+        shiftDate: reportDate,
+        status: { in: ["SCHEDULED", "CONFIRMED"] },
+        deletedAt: null,
+      },
+      include: {
+        attendance: true,
+      },
+    });
+
+    const pendingShifts = todayShifts.filter(
+      (s) => !s.attendance || s.attendance.status !== "CLOCKED_OUT",
+    );
+
+    if (pendingShifts.length > 0) {
+      return {
+        canSubmit: false,
+        reason: `You still have ${pendingShifts.length} scheduled shift(s) today that have not been completed.`,
+        hasActiveSession: false,
+        hasPendingShifts: true,
+        alreadySubmitted: false,
+      };
+    }
+
+    return {
+      canSubmit: true,
+      hasActiveSession: false,
+      hasPendingShifts: false,
+      alreadySubmitted: false,
+    };
   }
 
   private mapEod(record: any): ShiftEodReportProps {

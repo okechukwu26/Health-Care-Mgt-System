@@ -172,7 +172,7 @@ const revokeIvite = new Revokeinvite(inviteRepo);
  */
 router.post(
   "",
-  validatePermission(PermissionCode.UserInvite),
+  // validatePermission(PermissionCode.UserInvite),
   validate({ body: sendInviteSchema }),
   async (req: Request, res: Response, next: NextFunction) => {
     try {

@@ -19,7 +19,7 @@ export interface AcceptInviteInput {
   rawToken: string;
   password: string;
 }
-export interface AcceptInviteResult { }
+export interface AcceptInviteResult {}
 // acceptInvite.usecase.ts
 export class AcceptInviteUseCase {
   constructor(
@@ -30,7 +30,7 @@ export class AcceptInviteUseCase {
     private membershipRole: MembershipRoleRepository,
     private staffProfileRepo: StaffProfileRepository,
     private readonly employeeNoService: EmployeeNoService,
-  ) { }
+  ) {}
 
   async execute(input: AcceptInviteInput): Promise<AcceptInviteResult> {
     const tokenHash = hashToken(input.rawToken);
@@ -41,6 +41,8 @@ export class AcceptInviteUseCase {
     invite.assertRedeemable(new Date());
 
     const passwordHash = await this.hasher.hash(input.password);
+
+
 
     const { user, membership } = await runInTransaction(async () => {
       let user = await this.users.findByEmail(invite.email);
@@ -85,9 +87,10 @@ export class AcceptInviteUseCase {
         ...(previousMembershipId && { previousMembershipId }),
 
         ...(invite.primaryLocationId && {
-          primaryLocationId: invite.primaryDepartmentId,
+          primaryLocationId: invite.primaryLocationId,
         }),
       });
+      
       await this.memberships.save(membership);
 
       invite.accept(user.id, membership.id, new Date());

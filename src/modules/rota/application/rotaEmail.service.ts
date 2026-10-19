@@ -11,7 +11,12 @@ import {
   ShiftSummaryItem,
   StaffRotaSummaryEmailProps,
 } from "../../../notification/emails/StaffRotaSummaryEmail";
+import {
+  ShiftSwappedEmail,
+  ShiftSwappedEmailProps,
+} from "../../../notification/emails/ShiftSwappedEmail";
 import { ShiftProps } from "../../shift/domain/shift.entity";
+import { EmailSendError } from "../domain/emailSendError";
 
 export class RotaEmailService {
   /**
@@ -77,7 +82,7 @@ export class RotaEmailService {
     shifts: ShiftProps[];
     tenantName: string;
     tenantLogoUrl?: string | undefined;
-  }): Promise<void> {
+  }): Promise<string | undefined> {
     try {
       const {
         staffEmail,
@@ -87,7 +92,9 @@ export class RotaEmailService {
         tenantName,
         tenantLogoUrl,
       } = input;
-      if (!staffEmail || shifts.length === 0) return;
+      if (!staffEmail || shifts.length === 0) {
+        throw new EmailSendError("Missing recipient or shifts", 400);
+      }
 
       const summaryShifts: ShiftSummaryItem[] = shifts.map((s) => ({
         shiftDate:
@@ -118,13 +125,121 @@ export class RotaEmailService {
       });
 
       if (result.error) {
-        console.error(
-          `[rota-email] failed to send rota summary to ${staffEmail}:`,
-          result.error,
+        throw new EmailSendError(
+          result.error.message ?? "Email provider rejected the message",
+          (result.error as { statusCode?: number }).statusCode,
         );
       }
+      return result.messageId;
     } catch (err) {
       console.error(`[rota-email] error sending rota summary:`, err);
+    }
+  }
+
+  /**
+   * Sends notifications to both parties when a shift swap is accepted and confirmed.
+   */
+  async sendShiftSwappedEmails(input: {
+    shift: ShiftProps;
+    requesterName: string;
+    requesterEmail: string;
+    targetName: string;
+    targetEmail: string;
+    tenantName: string;
+    tenantLogoUrl?: string | undefined;
+  }): Promise<void> {
+    try {
+      const {
+        shift,
+        requesterName,
+        requesterEmail,
+        targetName,
+        targetEmail,
+        tenantName,
+        tenantLogoUrl,
+      } = input;
+
+      const shiftDateFormatted =
+        typeof shift.shiftDate === "string"
+          ? shift.shiftDate
+          : shift.shiftDate.toISOString().slice(0, 10);
+
+      const startTime =
+        shift.startTime || shift.startsAt.toISOString().slice(11, 16);
+      const endTime =
+        shift.endTime || shift.endsAt.toISOString().slice(11, 16);
+
+      const dashboardUrl = `${configs.APP_URL || "https://app.vitalcore.io"}/dashboard`;
+
+      // 1. Send to Requester (telling them their shift was swapped to colleague)
+      if (requesterEmail) {
+        const requesterProps: ShiftSwappedEmailProps = {
+          recipientName: requesterName,
+          roleType: "REQUESTER",
+          otherPartyName: targetName,
+          shiftType: shift.shiftType,
+          shiftDate: shiftDateFormatted,
+          startTime,
+          endTime,
+          wardOrLocation: shift.wardOrLocation || "Clinical Facility",
+          departmentName: shift.departmentName || undefined,
+          role: shift.role || undefined,
+          notes: shift.notes || undefined,
+          tenantName,
+          tenantLogoUrl: tenantLogoUrl || undefined,
+          dashboardUrl,
+        };
+
+        const res1 = await sendMail({
+          from: configs.FROM,
+          to: requesterEmail,
+          subject: `[VitalCore] Shift Swapped Successfully: ${shift.shiftType} on ${shiftDateFormatted}`,
+          react: React.createElement(ShiftSwappedEmail, requesterProps),
+        });
+
+        if (res1.error) {
+          console.error(
+            `[rota-email] failed to send swap email to requester ${requesterEmail}:`,
+            res1.error,
+          );
+        }
+      }
+
+      // 2. Send to Target colleague (telling them a shift was swapped to them)
+      if (targetEmail) {
+        const targetProps: ShiftSwappedEmailProps = {
+          recipientName: targetName,
+          roleType: "TARGET",
+          otherPartyName: requesterName,
+          shiftType: shift.shiftType,
+          shiftDate: shiftDateFormatted,
+          startTime,
+          endTime,
+          wardOrLocation: shift.wardOrLocation || "Clinical Facility",
+          departmentName: shift.departmentName || undefined,
+          role: shift.role || undefined,
+          notes: shift.notes || undefined,
+          tenantName,
+          tenantLogoUrl: tenantLogoUrl || undefined,
+          dashboardUrl,
+        };
+
+        const res2 = await sendMail({
+          from: configs.FROM,
+          to: targetEmail,
+          subject: `[VitalCore] Shift Swapped to You: ${shift.shiftType} on ${shiftDateFormatted}`,
+          react: React.createElement(ShiftSwappedEmail, targetProps),
+        });
+
+        if (res2.error) {
+          console.error(
+            `[rota-email] failed to send swap email to target ${targetEmail}:`,
+            res2.error,
+          );
+        }
+      }
+    } catch (err) {
+      console.error(`[rota-email] error sending shift swap emails:`, err);
     }
   }
 }

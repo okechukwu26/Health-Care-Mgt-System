@@ -198,6 +198,188 @@ TimesheetRouter.patch(
   },
 );
 
+// GET /api/v1/timesheets/containers (List tenant period containers)
+TimesheetRouter.get(
+  "/containers",
+  async (req: Request, res: Response, next: NextFunction) => {
+    try {
+      const auth = req.auth as AuthContext;
+      const containers = await timesheetUseCases.getContainers(auth.tenantId);
+      successHandler(res, {
+        data: containers,
+        message: "Timesheet containers retrieved successfully",
+        statusCode: 200,
+      });
+    } catch (error) {
+      next(error);
+    }
+  },
+);
+
+// GET /api/v1/timesheets/containers/current (Get or initialize current cycle container)
+TimesheetRouter.get(
+  "/containers/current",
+  async (req: Request, res: Response, next: NextFunction) => {
+    try {
+      const auth = req.auth as AuthContext;
+      const container = await timesheetUseCases.getOrCreateCurrentPeriodContainer(
+        auth.tenantId,
+        req.query.periodStart as string | undefined,
+        req.query.periodEnd as string | undefined,
+        req.query.name as string | undefined,
+      );
+      successHandler(res, {
+        data: container,
+        message: "Current timesheet container retrieved",
+        statusCode: 200,
+      });
+    } catch (error) {
+      next(error);
+    }
+  },
+);
+
+// GET /api/v1/timesheets/containers/:id (Container details with entries and staff summaries)
+TimesheetRouter.get(
+  "/containers/:id",
+  async (req: Request, res: Response, next: NextFunction) => {
+    try {
+      const auth = req.auth as AuthContext;
+      const id = String(req.params.id);
+      const container = await timesheetUseCases.getContainerById(
+        auth.tenantId,
+        id,
+      );
+      successHandler(res, {
+        data: container,
+        message: "Timesheet container details retrieved",
+        statusCode: 200,
+      });
+    } catch (error) {
+      next(error);
+    }
+  },
+);
+
+// POST /api/v1/timesheets/containers/:id/calculate (Recompute total time entry hours at end of month/week)
+TimesheetRouter.post(
+  "/containers/:id/calculate",
+  async (req: Request, res: Response, next: NextFunction) => {
+    try {
+      const auth = req.auth as AuthContext;
+      const id = String(req.params.id);
+      const updated = await timesheetUseCases.calculateContainerTotals(
+        auth.tenantId,
+        id,
+      );
+      successHandler(res, {
+        data: updated,
+        message: `Calculated total time entries: ${updated.totalWorkedHours} hours worked across ${updated.totalEntriesCount} entries.`,
+        statusCode: 200,
+      });
+    } catch (error) {
+      next(error);
+    }
+  },
+);
+
+// GET /api/v1/timesheets/containers/:id/entries
+TimesheetRouter.get(
+  "/containers/:id/entries",
+  async (req: Request, res: Response, next: NextFunction) => {
+    try {
+      const auth = req.auth as AuthContext;
+      const id = String(req.params.id);
+      const membershipId = req.query.membershipId as string | undefined;
+      const entries = await timesheetUseCases.getContainerEntries(
+        auth.tenantId,
+        id,
+        membershipId,
+      );
+      successHandler(res, {
+        data: entries,
+        message: "Container timesheet entries retrieved",
+        statusCode: 200,
+      });
+    } catch (error) {
+      next(error);
+    }
+  },
+);
+
+// POST /api/v1/timesheets/entries (Manual entry mapped to container)
+TimesheetRouter.post(
+  "/entries",
+  async (req: Request, res: Response, next: NextFunction) => {
+    try {
+      const auth = req.auth as AuthContext;
+      const membershipId = req.body.membershipId || auth.membershipId;
+      if (!membershipId) {
+        throw new Error("Active membership is required to log a timesheet entry");
+      }
+
+      const { entryDate, workSeconds, breakSeconds, overtimeSeconds, notes } =
+        req.body;
+
+      if (!entryDate || workSeconds === undefined) {
+        throw new Error("entryDate and workSeconds are required for timesheet entry");
+      }
+
+      const entry = await timesheetUseCases.createManualEntry(
+        auth.tenantId,
+        auth.userId,
+        membershipId,
+        {
+          entryDate,
+          workSeconds: Number(workSeconds),
+          breakSeconds: breakSeconds ? Number(breakSeconds) : 0,
+          overtimeSeconds: overtimeSeconds ? Number(overtimeSeconds) : 0,
+          notes,
+        },
+      );
+
+      successHandler(res, {
+        data: entry,
+        message: "Timesheet entry created and submitted for supervisor review",
+        statusCode: 201,
+      });
+    } catch (error) {
+      next(error);
+    }
+  },
+);
+
+// PATCH /api/v1/timesheets/entries/:id/review (Supervisor approval of manual timesheet entry)
+TimesheetRouter.patch(
+  "/entries/:id/review",
+  async (req: Request, res: Response, next: NextFunction) => {
+    try {
+      const auth = req.auth as AuthContext;
+      const id = String(req.params.id);
+      const { status } = req.body;
+
+      if (status !== "APPROVED" && status !== "REJECTED") {
+        throw new Error("Status must be 'APPROVED' or 'REJECTED'");
+      }
+
+      const reviewed = await timesheetUseCases.reviewEntry(
+        auth.tenantId,
+        auth.userId,
+        id,
+        status,
+      );
+
+      successHandler(res, {
+        data: reviewed,
+        message: `Timesheet entry ${status.toLowerCase()} successfully`,
+        statusCode: 200,
+      });
+    } catch (error) {
+      next(error);
+    }
+  },
+);
+
 // GET /api/v1/timesheets/:id
 TimesheetRouter.get(
   "/:id",

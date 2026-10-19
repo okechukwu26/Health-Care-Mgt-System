@@ -22,7 +22,8 @@ export class PrismaAttendanceRepository implements AttendanceRepository {
     location: { select: { name: true } },
     shiftTemplate: { select: { name: true } },
     shift: { select: { shiftType: true, startsAt: true, endsAt: true } },
-    eodReport: true,
+    eodReports: { orderBy: { createdAt: "desc" } },
+    events: { orderBy: { timestamp: "asc" } },
     breaks: { orderBy: { startedAt: "desc" } },
   } as const;
 
@@ -226,7 +227,10 @@ export class PrismaAttendanceRepository implements AttendanceRepository {
           shiftId: data.shiftId,
           deletedAt: null,
         },
-        include: { shift: true },
+        include: {
+          shift: true,
+          eodReports: { orderBy: { createdAt: "desc" } },
+        },
         orderBy: { clockInTime: "desc" },
       });
 
@@ -238,16 +242,74 @@ export class PrismaAttendanceRepository implements AttendanceRepository {
           return this.mapAttendance(existingForShift);
         }
 
+        // Accidental clock-out recovery:
+        // If the shift has not ended yet (or is within 2 hours of scheduled end time for handover,
+        // or shift date is today), and has not been locked in a submitted timesheet or approved by supervisor:
+        // seamlessly resume the existing session!
         const now = new Date();
-        const shiftEndsAt = existingForShift.shift?.endsAt;
-        if (
-          existingForShift.status === "CLOCKED_OUT" &&
-          (!shiftEndsAt || shiftEndsAt > now)
-        ) {
-          // Resume existing attendance session seamlessly
+        const shift = existingForShift.shift;
+        const shiftHasNotFinished = shift
+          ? now.getTime() <= shift.endsAt.getTime() + 2 * 60 * 60 * 1000
+          : existingForShift.shiftDate.toISOString().slice(0, 10) ===
+            now.toISOString().slice(0, 10);
+
+        const latestEod = existingForShift.eodReports?.[0];
+        const isEodApproved = latestEod?.reviewStatus === "APPROVED";
+        const isLockedInTimesheet = Boolean(existingForShift.timesheetId);
+
+        if (shiftHasNotFinished && !isLockedInTimesheet && !isEodApproved) {
           return this.reopenAttendance(
             data.tenantId,
             existingForShift.id,
+            data.userId,
+          );
+        }
+
+        if (isLockedInTimesheet) {
+          throw new Error(
+            "An attendance session for this shift is locked in a submitted timesheet.",
+          );
+        }
+
+        if (isEodApproved) {
+          throw new Error(
+            "An attendance session has been completed and its End-of-Day handover report was already approved by a supervisor.",
+          );
+        }
+
+        throw new Error(
+          "The scheduled duty hours for this shift entry have already concluded. Attendance can no longer be resumed.",
+        );
+      }
+    } else {
+      // Unscheduled clock-in: if user recently clocked out within the last 45 minutes today, resume session
+      const existingToday = await prisma.shiftAttendance.findFirst({
+        where: {
+          tenantId: data.tenantId,
+          userId: data.userId,
+          shiftDate: new Date(data.shiftDate),
+          deletedAt: null,
+          status: { in: ["CLOCKED_OUT", "AUTO_CLOCKED_OUT"] },
+          timesheetId: null,
+        },
+        include: {
+          shift: true,
+          eodReports: { orderBy: { createdAt: "desc" } },
+        },
+        orderBy: { clockOutTime: "desc" },
+      });
+
+      if (existingToday && existingToday.clockOutTime) {
+        const diffMinutes =
+          (new Date().getTime() - existingToday.clockOutTime.getTime()) /
+          (1000 * 60);
+        const latestEod = existingToday.eodReports?.[0];
+        const isEodApproved = latestEod?.reviewStatus === "APPROVED";
+
+        if (diffMinutes <= 45 && !isEodApproved) {
+          return this.reopenAttendance(
+            data.tenantId,
+            existingToday.id,
             data.userId,
           );
         }
@@ -267,34 +329,51 @@ export class PrismaAttendanceRepository implements AttendanceRepository {
       }
     }
 
-    const record = await prisma.shiftAttendance.create({
-      data: {
-        tenantId: data.tenantId,
-        userId: data.userId,
-        membershipId,
-        staffProfileId: staffProfileId || null,
-        shiftId: data.shiftId || null,
-        shiftTemplateId: data.shiftTemplateId || null,
-        locationId: data.locationId || null,
-        departmentId: data.departmentId || null,
-        clockInTime,
-        clockInMethod: data.clockInMethod || "WEB",
-        status: data.status || "CLOCKED_IN",
-        activeKey: membershipId, // Guards one active session per membership
-        isExtraShift: data.isExtraShift || false,
-        shiftDate: new Date(data.shiftDate),
-        totalBreakSeconds: 0,
-        lateSeconds,
-        earlyDepartureSeconds: 0,
-        overtimeSeconds: 0,
-        notes: data.notes || null,
-        ipAddress: data.ipAddress || null,
-        deviceInfo: data.deviceInfo || null,
-      },
-      include: this.attendanceInclude,
+    const record = await prisma.$transaction(async (tx) => {
+      const created = await tx.shiftAttendance.create({
+        data: {
+          tenantId: data.tenantId,
+          userId: data.userId,
+          membershipId,
+          staffProfileId: staffProfileId || null,
+          shiftId: data.shiftId || null,
+          shiftTemplateId: data.shiftTemplateId || null,
+          locationId: data.locationId || null,
+          departmentId: data.departmentId || null,
+          clockInTime,
+          clockInMethod: data.clockInMethod || "WEB",
+          status: data.status || "CLOCKED_IN",
+          activeKey: membershipId, // Guards one active session per membership
+          isExtraShift: data.isExtraShift || false,
+          shiftDate: new Date(data.shiftDate),
+          totalBreakSeconds: 0,
+          lateSeconds,
+          earlyDepartureSeconds: 0,
+          overtimeSeconds: 0,
+          notes: data.notes || null,
+          ipAddress: data.ipAddress || null,
+          deviceInfo: data.deviceInfo || null,
+        },
+      });
+
+      await tx.attendanceEvent.create({
+        data: {
+          tenantId: data.tenantId,
+          attendanceId: created.id,
+          userId: data.userId,
+          eventType: "CLOCK_IN",
+          ipAddress: data.ipAddress || null,
+          deviceInfo: data.deviceInfo || null,
+        },
+      });
+
+      return tx.shiftAttendance.findUnique({
+        where: { id: created.id },
+        include: this.attendanceInclude,
+      });
     });
 
-    return this.mapAttendance(record);
+    return this.mapAttendance(record!);
   }
 
   async updateAttendance(
@@ -312,6 +391,22 @@ export class PrismaAttendanceRepository implements AttendanceRepository {
     });
 
     if (!result.count) throw new Error("Attendance record not found");
+
+    if (data.status === "CLOCKED_OUT" || data.status === "AUTO_CLOCKED_OUT") {
+      const existing = await prisma.shiftAttendance.findUnique({ where: { id } });
+      if (existing) {
+        await prisma.attendanceEvent.create({
+          data: {
+            tenantId,
+            attendanceId: id,
+            userId: existing.userId,
+            eventType: data.status === "AUTO_CLOCKED_OUT" ? "AUTO_CLOCK_OUT" : "CLOCK_OUT",
+            reason: data.notes || null,
+          },
+        });
+      }
+    }
+
     return (await this.findAttendanceById(tenantId, id))!;
   }
 
@@ -358,6 +453,16 @@ export class PrismaAttendanceRepository implements AttendanceRepository {
         where: { id: attendanceId },
         data: { status: "ON_BREAK" },
       });
+
+      await tx.attendanceEvent.create({
+        data: {
+          tenantId,
+          attendanceId,
+          userId,
+          eventType: "BREAK_START",
+          reason: reason || null,
+        },
+      });
     });
 
     return (await this.findAttendanceById(tenantId, attendanceId))!;
@@ -399,6 +504,15 @@ export class PrismaAttendanceRepository implements AttendanceRepository {
           totalBreakSeconds: { increment: durationSeconds },
         },
       });
+
+      await tx.attendanceEvent.create({
+        data: {
+          tenantId,
+          attendanceId,
+          userId,
+          eventType: "BREAK_END",
+        },
+      });
     });
 
     return (await this.findAttendanceById(tenantId, attendanceId))!;
@@ -413,7 +527,7 @@ export class PrismaAttendanceRepository implements AttendanceRepository {
       where: { tenantId, id: attendanceId, userId, deletedAt: null },
       include: {
         shift: true,
-        eodReport: true,
+        eodReports: { orderBy: { createdAt: "desc" } },
       },
     });
 
@@ -427,9 +541,10 @@ export class PrismaAttendanceRepository implements AttendanceRepository {
       );
     }
 
+    const latestEod = attendance.eodReports?.[0];
     if (
-      attendance.eodReport &&
-      attendance.eodReport.reviewStatus === "APPROVED"
+      latestEod &&
+      latestEod.reviewStatus === "APPROVED"
     ) {
       throw new Error(
         "Cannot reopen attendance: End-of-Day handover report has already been approved by a supervisor.",
@@ -465,11 +580,11 @@ export class PrismaAttendanceRepository implements AttendanceRepository {
     await prisma.$transaction(async (tx) => {
       // If an unreviewed EOD report was submitted on accidental clockout, remove it so author can do proper handover when really finishing
       if (
-        attendance.eodReport &&
-        attendance.eodReport.reviewStatus !== "APPROVED"
+        latestEod &&
+        latestEod.reviewStatus !== "APPROVED"
       ) {
         await tx.shiftEodReport.delete({
-          where: { attendanceId },
+          where: { id: latestEod.id },
         });
       }
 
@@ -488,6 +603,11 @@ export class PrismaAttendanceRepository implements AttendanceRepository {
         });
       }
 
+      // If a temporary timesheet entry was synced on clock-out, remove it while session is active again
+      await tx.timesheetEntry.deleteMany({
+        where: { attendanceId },
+      });
+
       await tx.shiftAttendance.update({
         where: { id: attendanceId },
         data: {
@@ -498,6 +618,16 @@ export class PrismaAttendanceRepository implements AttendanceRepository {
           totalSeconds: null,
           earlyDepartureSeconds: 0,
           totalBreakSeconds: { increment: interimBreakSeconds },
+        },
+      });
+
+      await tx.attendanceEvent.create({
+        data: {
+          tenantId,
+          attendanceId,
+          userId,
+          eventType: "CLOCK_IN",
+          reason: "Resumed duty session after clock-out",
         },
       });
     });
@@ -597,6 +727,30 @@ export class PrismaAttendanceRepository implements AttendanceRepository {
     return this.mapAttendance(updated);
   }
 
+  async findAttendanceEvents(
+    tenantId: string,
+    attendanceId: string,
+  ): Promise<import("../domain/attendance.entity").AttendanceEventProps[]> {
+    const events = await prisma.attendanceEvent.findMany({
+      where: { tenantId, attendanceId },
+      orderBy: { timestamp: "asc" },
+    });
+
+    return events.map((ev) => ({
+      id: ev.id,
+      tenantId: ev.tenantId,
+      attendanceId: ev.attendanceId,
+      userId: ev.userId,
+      eventType: ev.eventType,
+      timestamp: ev.timestamp,
+      reason: ev.reason,
+      ipAddress: ev.ipAddress,
+      deviceInfo: ev.deviceInfo,
+      metadata: ev.metadata,
+      createdAt: ev.createdAt,
+    }));
+  }
+
   private mapAttendance(record: any): ShiftAttendanceProps {
     const staffName = record.user
       ? `${record.user.firstName} ${record.user.lastName}`.trim()
@@ -663,7 +817,20 @@ export class PrismaAttendanceRepository implements AttendanceRepository {
         createdAt: b.createdAt,
         updatedAt: b.updatedAt,
       })),
-      eodReport: record.eodReport || undefined,
+      events: (record.events || []).map((ev: any) => ({
+        id: ev.id,
+        tenantId: ev.tenantId,
+        attendanceId: ev.attendanceId,
+        userId: ev.userId,
+        eventType: ev.eventType,
+        timestamp: ev.timestamp,
+        reason: ev.reason,
+        ipAddress: ev.ipAddress,
+        deviceInfo: ev.deviceInfo,
+        metadata: ev.metadata,
+        createdAt: ev.createdAt,
+      })),
+      eodReport: record.eodReports?.[0] || undefined,
       createdAt: record.createdAt,
       updatedAt: record.updatedAt,
       deletedAt: record.deletedAt,

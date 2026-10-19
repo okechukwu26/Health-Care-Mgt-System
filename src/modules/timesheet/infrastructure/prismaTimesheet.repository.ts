@@ -4,6 +4,11 @@ import {
   PaginatedTimesheetProps,
   TimesheetProps,
   TimesheetStatus,
+  TimesheetContainerProps,
+  TimesheetContainerStatus,
+  TimesheetEntryProps,
+  TimesheetEntryStatus,
+  StaffContainerSummary,
 } from "../domain/timesheet.entity";
 import {
   GetOrCreateTimesheetInput,
@@ -31,7 +36,7 @@ export class PrismaTimesheetRepository implements TimesheetRepository {
       include: {
         breaks: { orderBy: { startedAt: "desc" } },
         shift: { select: { shiftType: true, startsAt: true, endsAt: true } },
-        eodReport: {
+        eodReports: {
           select: {
             id: true,
             reviewStatus: true,
@@ -143,7 +148,7 @@ export class PrismaTimesheetRepository implements TimesheetRepository {
         include: {
           breaks: { orderBy: { startedAt: "desc" } },
           shift: { select: { shiftType: true, startsAt: true, endsAt: true } },
-          eodReport: {
+          eodReports: {
             select: {
               id: true,
               reviewStatus: true,
@@ -232,7 +237,7 @@ export class PrismaTimesheetRepository implements TimesheetRepository {
         include: {
           breaks: { orderBy: { startedAt: "desc" } },
           shift: { select: { shiftType: true, startsAt: true, endsAt: true } },
-          eodReport: {
+          eodReports: {
             select: {
               id: true,
               reviewStatus: true,
@@ -332,7 +337,7 @@ export class PrismaTimesheetRepository implements TimesheetRepository {
         deletedAt: null,
       },
       include: {
-        eodReport: true,
+        eodReports: { orderBy: { createdAt: "desc" } },
       },
     });
 
@@ -343,7 +348,9 @@ export class PrismaTimesheetRepository implements TimesheetRepository {
     }
 
     // Condition 3: Ensure all completed duty sessions have an EOD handover report
-    const missingEodSessions = sessions.filter((s) => !s.eodReport);
+    const missingEodSessions = sessions.filter(
+      (s) => !s.eodReports || s.eodReports.length === 0,
+    );
     if (missingEodSessions.length > 0) {
       throw new Error(
         `Cannot submit timesheet: ${missingEodSessions.length} duty shift(s) are missing End-of-Day (EOD) handover reports. All completed shifts must have an EOD report submitted before timesheet submission.`,
@@ -352,7 +359,7 @@ export class PrismaTimesheetRepository implements TimesheetRepository {
 
     // Condition 4: Ensure no EOD report has unresolved supervisor requested changes
     const changesRequestedCount = sessions.filter(
-      (s) => s.eodReport?.reviewStatus === "CHANGES_REQUESTED",
+      (s) => s.eodReports?.[0]?.reviewStatus === "CHANGES_REQUESTED",
     ).length;
     if (changesRequestedCount > 0) {
       throw new Error(
@@ -502,6 +509,388 @@ export class PrismaTimesheetRepository implements TimesheetRepository {
       locationName: record.membership?.primaryLocation?.name,
       reviewedByName,
       attendances: record.attendances,
+      createdAt: record.createdAt,
+      updatedAt: record.updatedAt,
+    };
+  }
+
+  // ==========================================
+  // TIMESHEET CONTAINERS & ENTRIES (OPTION A)
+  // ==========================================
+  async getOrCreateCurrentPeriodContainer(
+    tenantId: string,
+    periodStart: Date,
+    periodEnd: Date,
+    name?: string,
+  ): Promise<TimesheetContainerProps> {
+    const formattedName =
+      name ||
+      `Pay Period ${periodStart.toISOString().slice(0, 10)} to ${periodEnd.toISOString().slice(0, 10)}`;
+
+    const container = await prisma.timesheetContainer.upsert({
+      where: {
+        tenantId_periodStart_periodEnd: {
+          tenantId,
+          periodStart,
+          periodEnd,
+        },
+      },
+      update: {},
+      create: {
+        tenantId,
+        name: formattedName,
+        periodStart,
+        periodEnd,
+        status: "OPEN",
+      },
+      include: {
+        entries: {
+          include: {
+            user: { select: { firstName: true, lastName: true, email: true } },
+            reviewedBy: { select: { firstName: true, lastName: true } },
+          },
+        },
+      },
+    });
+
+    return this.mapContainer(container);
+  }
+
+  async findContainers(tenantId: string): Promise<TimesheetContainerProps[]> {
+    const records = await prisma.timesheetContainer.findMany({
+      where: { tenantId },
+      orderBy: { periodStart: "desc" },
+      include: {
+        entries: {
+          include: {
+            user: { select: { firstName: true, lastName: true, email: true } },
+            reviewedBy: { select: { firstName: true, lastName: true } },
+          },
+        },
+      },
+    });
+
+    return records.map((r) => this.mapContainer(r));
+  }
+
+  async findContainerById(
+    tenantId: string,
+    id: string,
+  ): Promise<TimesheetContainerProps | null> {
+    const record = await prisma.timesheetContainer.findFirst({
+      where: { tenantId, id },
+      include: {
+        entries: {
+          include: {
+            user: { select: { firstName: true, lastName: true, email: true } },
+            reviewedBy: { select: { firstName: true, lastName: true } },
+          },
+          orderBy: { entryDate: "desc" },
+        },
+      },
+    });
+
+    if (!record) return null;
+    return this.mapContainer(record);
+  }
+
+  async calculateContainerTotals(
+    tenantId: string,
+    id: string,
+  ): Promise<TimesheetContainerProps> {
+    const container = await prisma.timesheetContainer.findFirst({
+      where: { tenantId, id },
+      include: { entries: true },
+    });
+
+    if (!container) throw new Error("Timesheet container not found");
+
+    let totalWorkedSeconds = 0;
+    let totalBreakSeconds = 0;
+    let totalOvertimeSeconds = 0;
+    const totalEntriesCount = container.entries.length;
+
+    for (const entry of container.entries) {
+      totalWorkedSeconds += entry.workSeconds || 0;
+      totalBreakSeconds += entry.breakSeconds || 0;
+      totalOvertimeSeconds += entry.overtimeSeconds || 0;
+    }
+
+    const updated = await prisma.timesheetContainer.update({
+      where: { id },
+      data: {
+        totalWorkedSeconds,
+        totalBreakSeconds,
+        totalOvertimeSeconds,
+        totalEntriesCount,
+        calculatedAt: new Date(),
+      },
+      include: {
+        entries: {
+          include: {
+            user: { select: { firstName: true, lastName: true, email: true } },
+            reviewedBy: { select: { firstName: true, lastName: true } },
+          },
+        },
+      },
+    });
+
+    return this.mapContainer(updated);
+  }
+
+  async findContainerEntries(
+    tenantId: string,
+    containerId: string,
+    membershipId?: string,
+  ): Promise<TimesheetEntryProps[]> {
+    const where: any = { tenantId, containerId };
+    if (membershipId) where.membershipId = membershipId;
+
+    const entries = await prisma.timesheetEntry.findMany({
+      where,
+      include: {
+        user: { select: { firstName: true, lastName: true, email: true } },
+        reviewedBy: { select: { firstName: true, lastName: true } },
+      },
+      orderBy: { entryDate: "desc" },
+    });
+
+    return entries.map((e) => this.mapEntry(e));
+  }
+
+  async createManualEntry(
+    tenantId: string,
+    data: {
+      membershipId: string;
+      userId: string;
+      entryDate: Date;
+      workSeconds: number;
+      breakSeconds?: number;
+      overtimeSeconds?: number;
+      notes?: string;
+    },
+  ): Promise<TimesheetEntryProps> {
+    // Resolve container for this entryDate (e.g. monthly)
+    const year = data.entryDate.getUTCFullYear();
+    const month = data.entryDate.getUTCMonth();
+    const periodStart = new Date(Date.UTC(year, month, 1));
+    const periodEnd = new Date(Date.UTC(year, month + 1, 0));
+
+    const container = await this.getOrCreateCurrentPeriodContainer(
+      tenantId,
+      periodStart,
+      periodEnd,
+    );
+
+    if (container.isLocked) {
+      throw new Error(
+        "Cannot add entry: This pay period container is locked and finalized for payroll.",
+      );
+    }
+
+    const created = await prisma.timesheetEntry.create({
+      data: {
+        tenantId,
+        containerId: container.id,
+        membershipId: data.membershipId,
+        userId: data.userId,
+        entryDate: data.entryDate,
+        workSeconds: data.workSeconds,
+        breakSeconds: data.breakSeconds || 0,
+        overtimeSeconds: data.overtimeSeconds || 0,
+        status: "PENDING",
+        isManual: true,
+        notes: data.notes || null,
+      },
+      include: {
+        user: { select: { firstName: true, lastName: true, email: true } },
+        reviewedBy: { select: { firstName: true, lastName: true } },
+      },
+    });
+
+    // Recompute container totals
+    await this.calculateContainerTotals(tenantId, container.id);
+
+    return this.mapEntry(created);
+  }
+
+  async reviewEntry(
+    tenantId: string,
+    entryId: string,
+    reviewerUserId: string,
+    status: "APPROVED" | "REJECTED",
+  ): Promise<TimesheetEntryProps> {
+    const entry = await prisma.timesheetEntry.findFirst({
+      where: { tenantId, id: entryId },
+    });
+
+    if (!entry) throw new Error("Timesheet entry not found");
+
+    const updated = await prisma.timesheetEntry.update({
+      where: { id: entryId },
+      data: {
+        status,
+        reviewedById: reviewerUserId,
+        reviewedAt: new Date(),
+      },
+      include: {
+        user: { select: { firstName: true, lastName: true, email: true } },
+        reviewedBy: { select: { firstName: true, lastName: true } },
+      },
+    });
+
+    // Recompute container totals
+    await this.calculateContainerTotals(tenantId, entry.containerId);
+
+    return this.mapEntry(updated);
+  }
+
+  async syncSessionToTimesheetEntry(
+    tenantId: string,
+    attendanceSessionId: string,
+  ): Promise<TimesheetEntryProps | null> {
+    const session = await prisma.shiftAttendance.findFirst({
+      where: { tenantId, id: attendanceSessionId },
+    });
+
+    if (!session || !session.clockOutTime) {
+      return null;
+    }
+
+    const sessionDate = new Date(session.shiftDate);
+    const year = sessionDate.getUTCFullYear();
+    const month = sessionDate.getUTCMonth();
+    const periodStart = new Date(Date.UTC(year, month, 1));
+    const periodEnd = new Date(Date.UTC(year, month + 1, 0));
+
+    const container = await this.getOrCreateCurrentPeriodContainer(
+      tenantId,
+      periodStart,
+      periodEnd,
+    );
+
+    const grossSeconds = session.totalSeconds || 0;
+    const breakSeconds = session.totalBreakSeconds || 0;
+    const workSeconds = Math.max(0, grossSeconds - breakSeconds);
+
+    const entry = await prisma.timesheetEntry.upsert({
+      where: { attendanceId: session.id },
+      update: {
+        workSeconds,
+        breakSeconds,
+        overtimeSeconds: session.overtimeSeconds || 0,
+        status: "APPROVED",
+        entryDate: sessionDate,
+      },
+      create: {
+        tenantId,
+        containerId: container.id,
+        membershipId: session.membershipId,
+        userId: session.userId,
+        attendanceId: session.id,
+        shiftId: session.shiftId || null,
+        entryDate: sessionDate,
+        workSeconds,
+        breakSeconds,
+        overtimeSeconds: session.overtimeSeconds || 0,
+        status: "APPROVED",
+        isManual: false,
+      },
+      include: {
+        user: { select: { firstName: true, lastName: true, email: true } },
+        reviewedBy: { select: { firstName: true, lastName: true } },
+      },
+    });
+
+    // Recompute container totals
+    await this.calculateContainerTotals(tenantId, container.id);
+
+    return this.mapEntry(entry);
+  }
+
+  private mapEntry(record: any): TimesheetEntryProps {
+    const staffName = record.user
+      ? `${record.user.firstName} ${record.user.lastName}`.trim()
+      : undefined;
+    const reviewedByName = record.reviewedBy
+      ? `${record.reviewedBy.firstName} ${record.reviewedBy.lastName}`.trim()
+      : undefined;
+
+    return {
+      id: record.id,
+      tenantId: record.tenantId,
+      containerId: record.containerId,
+      membershipId: record.membershipId,
+      userId: record.userId,
+      attendanceId: record.attendanceId,
+      shiftId: record.shiftId,
+      entryDate: record.entryDate,
+      workSeconds: record.workSeconds,
+      breakSeconds: record.breakSeconds,
+      overtimeSeconds: record.overtimeSeconds,
+      status: record.status as TimesheetEntryStatus,
+      isManual: record.isManual,
+      notes: record.notes,
+      reviewedById: record.reviewedById,
+      reviewedAt: record.reviewedAt,
+      staffName,
+      staffEmail: record.user?.email,
+      reviewedByName,
+      createdAt: record.createdAt,
+      updatedAt: record.updatedAt,
+    };
+  }
+
+  private mapContainer(record: any): TimesheetContainerProps {
+    const entries = (record.entries || []).map((e: any) => this.mapEntry(e));
+
+    // Aggregate staff summaries for management reporting
+    const staffMap = new Map<string, StaffContainerSummary>();
+    for (const e of entries) {
+      let staff = staffMap.get(e.membershipId);
+      if (!staff) {
+        staff = {
+          membershipId: e.membershipId,
+          userId: e.userId,
+          staffName: e.staffName,
+          staffEmail: e.staffEmail,
+          totalWorkedSeconds: 0,
+          totalWorkedHours: 0,
+          totalBreakSeconds: 0,
+          totalOvertimeSeconds: 0,
+          entriesCount: 0,
+        };
+        staffMap.set(e.membershipId, staff);
+      }
+      staff.totalWorkedSeconds += e.workSeconds || 0;
+      staff.totalBreakSeconds += e.breakSeconds || 0;
+      staff.totalOvertimeSeconds += e.overtimeSeconds || 0;
+      staff.entriesCount += 1;
+    }
+
+    const staffSummaries = Array.from(staffMap.values()).map((s) => ({
+      ...s,
+      totalWorkedHours: Number((s.totalWorkedSeconds / 3600).toFixed(2)),
+    }));
+
+    return {
+      id: record.id,
+      tenantId: record.tenantId,
+      name: record.name,
+      periodStart: record.periodStart,
+      periodEnd: record.periodEnd,
+      status: record.status as TimesheetContainerStatus,
+      isLocked: record.isLocked,
+      totalWorkedSeconds: record.totalWorkedSeconds,
+      totalWorkedHours: Number(
+        ((record.totalWorkedSeconds || 0) / 3600).toFixed(2),
+      ),
+      totalBreakSeconds: record.totalBreakSeconds,
+      totalOvertimeSeconds: record.totalOvertimeSeconds,
+      totalEntriesCount: record.totalEntriesCount,
+      calculatedAt: record.calculatedAt,
+      entries,
+      staffSummaries,
       createdAt: record.createdAt,
       updatedAt: record.updatedAt,
     };

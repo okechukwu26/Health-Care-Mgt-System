@@ -9,32 +9,68 @@ import { renewalWorker } from "./helper/renewalWorker";
 import { scheduleAutoClockOutSweep } from "./helper/autoClockOutQueue";
 import { autoClockOutWorker } from "./helper/autoClockOutWorker";
 import { verifyMailerConnection } from "./shared/kernel/mailer";
+import { startRotaEmailWorker } from "./helper/rota-email.worker";
+import { rotaEmailQueue } from "./helper/rota-email.queue";
 
 const port = process.env.PORT || 8081;
+
 const startApplication = async () => {
   checkConfigs();
-  server.listen(port, () => console.log(`Server running on port ${port}`));
+  void verifyMailerConnection()
+    .then(() => console.log("[mailer] SMTP connection verified"))
+    .catch((err) =>
+      console.error(
+        "[mailer] SMTP unavailable, emails will retry:",
+        err.message,
+      ),
+    );
+
+  const rotaEmailWorker = startRotaEmailWorker();
 
   webhookWorker.on("failed", (job, err) => {
     console.error(`Webhook job ${job?.id} failed:`, err.message);
   });
 
-  await scheduleDowngradeSweep();
+  await Promise.all([
+    scheduleDowngradeSweep(),
+    scheduleRenewalSweep(),
+    scheduleAutoClockOutSweep(),
+  ]);
 
-  await scheduleRenewalSweep();
+  server.listen(port, () => console.log(`Server running on port ${port}`));
 
-  await scheduleAutoClockOutSweep();
-
+  let shuttingDown = false;
   const shutdown = async () => {
-    await webhookWorker.close();
-    await downgradeWorker.close();
-    await renewalWorker.close();
-    await autoClockOutWorker.close();
-    server.close(() => process.exit(0));
+    if (shuttingDown) return;
+    shuttingDown = true;
+
+    // backstop: don't hang forever if a job never finishes
+    const force = setTimeout(() => {
+      console.error("Shutdown timed out, forcing exit");
+      process.exit(1);
+    }, 25_000);
+    force.unref();
+
+    // stop taking HTTP traffic, and let workers drain in-flight jobs
+    const results = await Promise.allSettled([
+      new Promise<void>((resolve) => server.close(() => resolve())),
+      webhookWorker.close(),
+      downgradeWorker.close(),
+      renewalWorker.close(),
+      rotaEmailWorker.close(),
+      autoClockOutWorker.close(),
+    ]);
+    await rotaEmailQueue.close().catch(() => {}); // after workers/server are done
+
+    const failed = results.some((r) => r.status === "rejected");
+    process.exit(failed ? 1 : 0);
   };
 
   process.on("SIGTERM", shutdown);
   process.on("SIGINT", shutdown);
 };
 
-startApplication();
+startApplication().catch((err) => {
+  console.error("Failed to start application:", err);
+  process.exit(1);
+});

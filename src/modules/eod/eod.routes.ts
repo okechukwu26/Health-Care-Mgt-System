@@ -116,6 +116,29 @@ EodRouter.post("/", async (req: Request, res: Response, next: NextFunction) => {
   }
 });
 
+// GET /api/v1/eod/can-submit (Check if user can submit EOD report today)
+EodRouter.get(
+  "/can-submit",
+  async (req: Request, res: Response, next: NextFunction) => {
+    try {
+      const auth = req.auth as AuthContext;
+      const date = req.query.date ? String(req.query.date) : undefined;
+      const status = await eodUseCases.canSubmitEod(
+        auth.tenantId,
+        auth.userId,
+        date,
+      );
+      successHandler(res, {
+        data: status,
+        message: "EOD submission eligibility checked",
+        statusCode: 200,
+      });
+    } catch (error) {
+      next(error);
+    }
+  },
+);
+
 // GET /api/v1/eod/:id
 EodRouter.get(
   "/:id",

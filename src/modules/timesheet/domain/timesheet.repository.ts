@@ -49,4 +49,57 @@ export interface TimesheetRepository {
     status: "APPROVED" | "REJECTED",
     reviewNote?: string | undefined,
   ): Promise<TimesheetProps>;
+
+  // Containers & Entries
+  getOrCreateCurrentPeriodContainer(
+    tenantId: string,
+    periodStart: Date,
+    periodEnd: Date,
+    name?: string | undefined,
+  ): Promise<import("./timesheet.entity").TimesheetContainerProps>;
+
+  findContainers(
+    tenantId: string,
+  ): Promise<import("./timesheet.entity").TimesheetContainerProps[]>;
+
+  findContainerById(
+    tenantId: string,
+    id: string,
+  ): Promise<import("./timesheet.entity").TimesheetContainerProps | null>;
+
+  calculateContainerTotals(
+    tenantId: string,
+    id: string,
+  ): Promise<import("./timesheet.entity").TimesheetContainerProps>;
+
+  findContainerEntries(
+    tenantId: string,
+    containerId: string,
+    membershipId?: string | undefined,
+  ): Promise<import("./timesheet.entity").TimesheetEntryProps[]>;
+
+  createManualEntry(
+    tenantId: string,
+    data: {
+      membershipId: string;
+      userId: string;
+      entryDate: Date;
+      workSeconds: number;
+      breakSeconds?: number | undefined;
+      overtimeSeconds?: number | undefined;
+      notes?: string | undefined;
+    },
+  ): Promise<import("./timesheet.entity").TimesheetEntryProps>;
+
+  reviewEntry(
+    tenantId: string,
+    entryId: string,
+    reviewerUserId: string,
+    status: "APPROVED" | "REJECTED",
+  ): Promise<import("./timesheet.entity").TimesheetEntryProps>;
+
+  syncSessionToTimesheetEntry(
+    tenantId: string,
+    attendanceSessionId: string,
+  ): Promise<import("./timesheet.entity").TimesheetEntryProps | null>;
 }

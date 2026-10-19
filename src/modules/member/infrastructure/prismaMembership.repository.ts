@@ -95,6 +95,7 @@ export class PrismaMembershipRepository implements MembershipRepository {
   }
   async save(membership: Membership): Promise<Membership> {
     const props = membership.toProps();
+
     try {
       const member = await db().membership.upsert({
         where: { id: props.id },

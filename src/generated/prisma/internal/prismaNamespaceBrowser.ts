@@ -93,10 +93,15 @@ export const ModelName = {
   Shift: 'Shift',
   ShiftSwapRequest: 'ShiftSwapRequest',
   ShiftAttendance: 'ShiftAttendance',
+  AttendanceEvent: 'AttendanceEvent',
   ShiftAttendanceBreak: 'ShiftAttendanceBreak',
   ShiftEodReport: 'ShiftEodReport',
   Incident: 'Incident',
+  TimesheetContainer: 'TimesheetContainer',
+  TimesheetEntry: 'TimesheetEntry',
   Timesheet: 'Timesheet',
+  RotaNotificationBatch: 'RotaNotificationBatch',
+  RotaNotificationDelivery: 'RotaNotificationDelivery',
   StaffProfile: 'StaffProfile',
   StaffAssignment: 'StaffAssignment',
   Ward: 'Ward',
@@ -991,6 +996,23 @@ export const ShiftAttendanceScalarFieldEnum = {
 export type ShiftAttendanceScalarFieldEnum = (typeof ShiftAttendanceScalarFieldEnum)[keyof typeof ShiftAttendanceScalarFieldEnum]
 
 
+export const AttendanceEventScalarFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  attendanceId: 'attendanceId',
+  userId: 'userId',
+  eventType: 'eventType',
+  timestamp: 'timestamp',
+  reason: 'reason',
+  ipAddress: 'ipAddress',
+  deviceInfo: 'deviceInfo',
+  metadata: 'metadata',
+  createdAt: 'createdAt'
+} as const
+
+export type AttendanceEventScalarFieldEnum = (typeof AttendanceEventScalarFieldEnum)[keyof typeof AttendanceEventScalarFieldEnum]
+
+
 export const ShiftAttendanceBreakScalarFieldEnum = {
   id: 'id',
   tenantId: 'tenantId',
@@ -1011,9 +1033,11 @@ export type ShiftAttendanceBreakScalarFieldEnum = (typeof ShiftAttendanceBreakSc
 export const ShiftEodReportScalarFieldEnum = {
   id: 'id',
   tenantId: 'tenantId',
+  membershipId: 'membershipId',
+  userId: 'userId',
+  reportDate: 'reportDate',
   attendanceId: 'attendanceId',
   shiftId: 'shiftId',
-  userId: 'userId',
   handoverToUserId: 'handoverToUserId',
   locationId: 'locationId',
   departmentId: 'departmentId',
@@ -1060,6 +1084,50 @@ export const IncidentScalarFieldEnum = {
 export type IncidentScalarFieldEnum = (typeof IncidentScalarFieldEnum)[keyof typeof IncidentScalarFieldEnum]
 
 
+export const TimesheetContainerScalarFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  name: 'name',
+  periodStart: 'periodStart',
+  periodEnd: 'periodEnd',
+  status: 'status',
+  isLocked: 'isLocked',
+  totalWorkedSeconds: 'totalWorkedSeconds',
+  totalBreakSeconds: 'totalBreakSeconds',
+  totalOvertimeSeconds: 'totalOvertimeSeconds',
+  totalEntriesCount: 'totalEntriesCount',
+  calculatedAt: 'calculatedAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type TimesheetContainerScalarFieldEnum = (typeof TimesheetContainerScalarFieldEnum)[keyof typeof TimesheetContainerScalarFieldEnum]
+
+
+export const TimesheetEntryScalarFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  containerId: 'containerId',
+  membershipId: 'membershipId',
+  userId: 'userId',
+  attendanceId: 'attendanceId',
+  shiftId: 'shiftId',
+  entryDate: 'entryDate',
+  workSeconds: 'workSeconds',
+  breakSeconds: 'breakSeconds',
+  overtimeSeconds: 'overtimeSeconds',
+  status: 'status',
+  isManual: 'isManual',
+  notes: 'notes',
+  reviewedById: 'reviewedById',
+  reviewedAt: 'reviewedAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type TimesheetEntryScalarFieldEnum = (typeof TimesheetEntryScalarFieldEnum)[keyof typeof TimesheetEntryScalarFieldEnum]
+
+
 export const TimesheetScalarFieldEnum = {
   id: 'id',
   tenantId: 'tenantId',
@@ -1084,6 +1152,40 @@ export const TimesheetScalarFieldEnum = {
 } as const
 
 export type TimesheetScalarFieldEnum = (typeof TimesheetScalarFieldEnum)[keyof typeof TimesheetScalarFieldEnum]
+
+
+export const RotaNotificationBatchScalarFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  createdById: 'createdById',
+  periodLabel: 'periodLabel',
+  tenantName: 'tenantName',
+  tenantLogoUrl: 'tenantLogoUrl',
+  createdAt: 'createdAt'
+} as const
+
+export type RotaNotificationBatchScalarFieldEnum = (typeof RotaNotificationBatchScalarFieldEnum)[keyof typeof RotaNotificationBatchScalarFieldEnum]
+
+
+export const RotaNotificationDeliveryScalarFieldEnum = {
+  id: 'id',
+  batchId: 'batchId',
+  tenantId: 'tenantId',
+  userId: 'userId',
+  email: 'email',
+  name: 'name',
+  shiftIds: 'shiftIds',
+  status: 'status',
+  attempts: 'attempts',
+  queuedCount: 'queuedCount',
+  lastError: 'lastError',
+  providerMessageId: 'providerMessageId',
+  sentAt: 'sentAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type RotaNotificationDeliveryScalarFieldEnum = (typeof RotaNotificationDeliveryScalarFieldEnum)[keyof typeof RotaNotificationDeliveryScalarFieldEnum]
 
 
 export const StaffProfileScalarFieldEnum = {
@@ -2337,6 +2439,19 @@ export const ShiftAttendanceOrderByRelevanceFieldEnum = {
 export type ShiftAttendanceOrderByRelevanceFieldEnum = (typeof ShiftAttendanceOrderByRelevanceFieldEnum)[keyof typeof ShiftAttendanceOrderByRelevanceFieldEnum]
 
 
+export const AttendanceEventOrderByRelevanceFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  attendanceId: 'attendanceId',
+  userId: 'userId',
+  reason: 'reason',
+  ipAddress: 'ipAddress',
+  deviceInfo: 'deviceInfo'
+} as const
+
+export type AttendanceEventOrderByRelevanceFieldEnum = (typeof AttendanceEventOrderByRelevanceFieldEnum)[keyof typeof AttendanceEventOrderByRelevanceFieldEnum]
+
+
 export const ShiftAttendanceBreakOrderByRelevanceFieldEnum = {
   id: 'id',
   tenantId: 'tenantId',
@@ -2352,9 +2467,10 @@ export type ShiftAttendanceBreakOrderByRelevanceFieldEnum = (typeof ShiftAttenda
 export const ShiftEodReportOrderByRelevanceFieldEnum = {
   id: 'id',
   tenantId: 'tenantId',
+  membershipId: 'membershipId',
+  userId: 'userId',
   attendanceId: 'attendanceId',
   shiftId: 'shiftId',
-  userId: 'userId',
   handoverToUserId: 'handoverToUserId',
   locationId: 'locationId',
   departmentId: 'departmentId',
@@ -2389,6 +2505,30 @@ export const IncidentOrderByRelevanceFieldEnum = {
 export type IncidentOrderByRelevanceFieldEnum = (typeof IncidentOrderByRelevanceFieldEnum)[keyof typeof IncidentOrderByRelevanceFieldEnum]
 
 
+export const TimesheetContainerOrderByRelevanceFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  name: 'name'
+} as const
+
+export type TimesheetContainerOrderByRelevanceFieldEnum = (typeof TimesheetContainerOrderByRelevanceFieldEnum)[keyof typeof TimesheetContainerOrderByRelevanceFieldEnum]
+
+
+export const TimesheetEntryOrderByRelevanceFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  containerId: 'containerId',
+  membershipId: 'membershipId',
+  userId: 'userId',
+  attendanceId: 'attendanceId',
+  shiftId: 'shiftId',
+  notes: 'notes',
+  reviewedById: 'reviewedById'
+} as const
+
+export type TimesheetEntryOrderByRelevanceFieldEnum = (typeof TimesheetEntryOrderByRelevanceFieldEnum)[keyof typeof TimesheetEntryOrderByRelevanceFieldEnum]
+
+
 export const TimesheetOrderByRelevanceFieldEnum = {
   id: 'id',
   tenantId: 'tenantId',
@@ -2398,6 +2538,32 @@ export const TimesheetOrderByRelevanceFieldEnum = {
 } as const
 
 export type TimesheetOrderByRelevanceFieldEnum = (typeof TimesheetOrderByRelevanceFieldEnum)[keyof typeof TimesheetOrderByRelevanceFieldEnum]
+
+
+export const RotaNotificationBatchOrderByRelevanceFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  createdById: 'createdById',
+  periodLabel: 'periodLabel',
+  tenantName: 'tenantName',
+  tenantLogoUrl: 'tenantLogoUrl'
+} as const
+
+export type RotaNotificationBatchOrderByRelevanceFieldEnum = (typeof RotaNotificationBatchOrderByRelevanceFieldEnum)[keyof typeof RotaNotificationBatchOrderByRelevanceFieldEnum]
+
+
+export const RotaNotificationDeliveryOrderByRelevanceFieldEnum = {
+  id: 'id',
+  batchId: 'batchId',
+  tenantId: 'tenantId',
+  userId: 'userId',
+  email: 'email',
+  name: 'name',
+  lastError: 'lastError',
+  providerMessageId: 'providerMessageId'
+} as const
+
+export type RotaNotificationDeliveryOrderByRelevanceFieldEnum = (typeof RotaNotificationDeliveryOrderByRelevanceFieldEnum)[keyof typeof RotaNotificationDeliveryOrderByRelevanceFieldEnum]
 
 
 export const StaffProfileOrderByRelevanceFieldEnum = {

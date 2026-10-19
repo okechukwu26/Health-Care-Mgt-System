@@ -80,6 +80,7 @@ export interface ShiftSwapRequestProps {
   requestedByName?: string | undefined;
   requestedByEmail?: string | undefined;
   targetUserName?: string | undefined;
+  targetUserEmail?: string | undefined;
   approvedByName?: string | undefined;
   shift?: ShiftProps | undefined;
 

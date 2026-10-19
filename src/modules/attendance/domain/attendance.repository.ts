@@ -115,4 +115,9 @@ export interface AttendanceRepository {
       notes?: string | undefined;
     },
   ): Promise<ShiftAttendanceProps>;
+
+  findAttendanceEvents(
+    tenantId: string,
+    attendanceId: string,
+  ): Promise<import("./attendance.entity").AttendanceEventProps[]>;
 }

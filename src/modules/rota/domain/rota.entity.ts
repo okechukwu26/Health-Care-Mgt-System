@@ -57,18 +57,18 @@ export interface CalendarProps {
 export interface ActiveStaffDto {
   userId: string;
   membershipId: string;
-  staffProfileId?: string | null;
+  staffProfileId?: string | null | undefined;
   firstName: string;
   lastName: string;
   email: string;
-  phone?: string | null;
+  phone?: string | null | undefined;
   role: string;
-  departmentId?: string | null;
-  departmentName?: string | null;
-  locationId?: string | null;
-  locationName?: string | null;
-  jobTitle?: string | null;
-  specialty?: string | null;
+  departmentId?: string | null | undefined;
+  departmentName?: string | null | undefined;
+  locationId?: string | null | undefined;
+  locationName?: string | null | undefined;
+  jobTitle?: string | null | undefined;
+  specialty?: string | null | undefined;
 }
 
 export const DEFAULT_SHIFT_TIMES: Record<

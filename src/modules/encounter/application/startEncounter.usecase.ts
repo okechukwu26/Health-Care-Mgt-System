@@ -7,6 +7,12 @@ import { AppointmentNotFoundError } from "../../appointment/domain/appointment.e
 import { PatientRepository } from "../../patient/domain/patient.repository";
 import { PatientNotFoundError } from "../../patient/domain/patient.errors";
 
+import { generateQueueNumber } from "../../appointment/queue.generator";
+
+import { BadRequestError } from "../../../errors";
+import { prisma } from "../../../shared/kernel/prisma";
+import { resolveStaffClinicalInfo } from "../../shift/domain/clinicalRole.helper";
+
 export class StartEncounterUsecase {
   constructor(
     private encounterRepo: EncounterRepository,
@@ -28,6 +34,25 @@ export class StartEncounterUsecase {
     if (!patient) throw new PatientNotFoundError();
     patient.assertNotTransferredOut();
 
+    if (input.clinicianId) {
+      const membership = await prisma.membership.findFirst({
+        where: { tenantId: input.tenantId, userId: input.clinicianId, status: "ACTIVE" },
+        include: {
+          roles: { include: { role: true } },
+          staffProfile: true,
+        },
+      });
+
+      if (membership) {
+        const { isClinicianForPatient } = resolveStaffClinicalInfo(membership);
+        if (!isClinicianForPatient) {
+          throw new BadRequestError(
+            "Selected staff member is not a licensed clinician (Doctor, Specialist, or Nurse Practitioner) eligible for patient encounter assignment.",
+          );
+        }
+      }
+    }
+
     if (input.appointmentId) {
       const appointment = await this.appointmentRepo.findById(
         input.appointmentId,
@@ -42,9 +67,19 @@ export class StartEncounterUsecase {
       );
       if (existing) return existing;
 
-      if (appointment && appointment.status === "CHECKED_IN") {
-        appointment.start();
-        await this.appointmentRepo.save(appointment);
+      if (appointment) {
+        if (appointment.status === "PENDING" || appointment.status === "CONFIRMED") {
+          const queueNumber = await generateQueueNumber(
+            input.tenantId,
+            appointment.locationId,
+          );
+          appointment.checkIn(queueNumber);
+          appointment.start();
+          await this.appointmentRepo.save(appointment);
+        } else if (appointment.status === "CHECKED_IN") {
+          appointment.start();
+          await this.appointmentRepo.save(appointment);
+        }
       }
     }
 

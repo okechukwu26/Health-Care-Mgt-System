@@ -15,16 +15,6 @@ import type * as Prisma from "../internal/prismaNamespace"
 /**
  * Model Timesheet
  * One membership's attendance for one pay period, submitted and approved as a unit.
- * 
- * - Get-or-create the period's OPEN timesheet when the member opens it (upsert on the
- * unique key). Compute the period range server-side; never trust arbitrary ranges.
- * - Submit (member): block while any session is open, claim with a conditional update
- * (status OPEN or REJECTED -> SUBMITTED), snapshot the totals below, then set
- * ShiftAttendance.timesheetId on the period's sessions. That is the lock.
- * - Review (supervisor, not the owner): conditional update WHERE status = SUBMITTED.
- * REJECTED clears timesheetId on the attendance so it can be corrected and resubmitted.
- * - Only APPROVED timesheets feed payroll. Block clock-ins and manual entries dated
- * inside an APPROVED period.
  */
 export type TimesheetModel = runtime.Types.Result.DefaultSelection<Prisma.$TimesheetPayload>
 

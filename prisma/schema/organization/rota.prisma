@@ -310,10 +310,11 @@ model Shift {
   department    Department?    @relation(fields: [departmentId], references: [id], onDelete: SetNull)
   location      Location?      @relation(fields: [locationId], references: [id], onDelete: SetNull)
 
-  attendances  ShiftAttendance[]
+  attendance   ShiftAttendance?
   eodReports   ShiftEodReport[]
   incidents    Incident[]
   swapRequests ShiftSwapRequest[]
+  timesheetEntries TimesheetEntry[]
 
   createdAt DateTime  @default(now())
   updatedAt DateTime  @updatedAt
@@ -370,10 +371,11 @@ model ShiftSwapRequest {
 /// One clock-in/out session. Timestamps are the source of truth; *Seconds are caches.
 /// Once timesheetId is set the record is locked: reject edits, adjustments and deletes
 /// in the use case until the timesheet is rejected (which clears timesheetId).
+/// Exactly ONE attendance session per shift entry is guaranteed by shiftId @unique.
 model ShiftAttendance {
   id              String  @id @default(uuid())
   tenantId        String
-  shiftId         String?
+  shiftId         String? @unique
   userId          String
   membershipId    String
   staffProfileId  String?
@@ -423,9 +425,11 @@ model ShiftAttendance {
   adjustedBy    User?          @relation("UserAttendanceAdjusted", fields: [adjustedById], references: [id], onDelete: SetNull)
   timesheet     Timesheet?     @relation(fields: [timesheetId], references: [id], onDelete: SetNull)
 
-  eodReport ShiftEodReport?
-  breaks    ShiftAttendanceBreak[]
-  incidents Incident[]
+  eodReports     ShiftEodReport[]
+  breaks         ShiftAttendanceBreak[]
+  events         AttendanceEvent[]
+  incidents      Incident[]
+  timesheetEntry TimesheetEntry?
 
   createdAt DateTime  @default(now())
   updatedAt DateTime  @updatedAt
@@ -441,6 +445,38 @@ model ShiftAttendance {
   @@index([locationId])
   @@index([departmentId])
   @@index([timesheetId])
+}
+
+enum AttendanceEventType {
+  CLOCK_IN
+  BREAK_START
+  BREAK_END
+  CLOCK_OUT
+  AUTO_CLOCK_OUT
+  ADJUSTMENT
+}
+
+/// Event stream recording all actions during an attendance session.
+model AttendanceEvent {
+  id           String              @id @default(uuid())
+  tenantId     String
+  attendanceId String
+  userId       String
+  eventType    AttendanceEventType
+  timestamp    DateTime            @default(now())
+  reason       String?             @db.Text
+  ipAddress    String?
+  deviceInfo   String?
+  metadata     Json?
+
+  tenant     Tenant          @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  attendance ShiftAttendance @relation(fields: [attendanceId], references: [id], onDelete: Cascade)
+  user       User            @relation("UserAttendanceEvents", fields: [userId], references: [id], onDelete: Restrict)
+
+  createdAt DateTime @default(now())
+
+  @@index([tenantId, attendanceId, timestamp])
+  @@index([tenantId, userId, timestamp])
 }
 
 /// A pause inside an attendance session. "On break" = a row with endedAt NULL.
@@ -470,22 +506,15 @@ model ShiftAttendanceBreak {
   @@index([tenantId, userId, endedAt])
 }
 
-/// End-of-duty handover, one per attendance. Incidents live in their own table.
-///
-/// Review: PENDING -> APPROVED | CHANGES_REQUESTED. The author may edit while PENDING or
-/// CHANGES_REQUESTED; saving an edit resets reviewStatus to PENDING and clears the
-/// reviewer fields. Reviewers cannot review their own report, and the review itself is a
-/// conditional update (WHERE reviewStatus = PENDING) so two reviewers cannot both win.
-/// Backfill: isReviewed = true -> APPROVED, otherwise PENDING.
-///
-/// Not soft-deleted: attendanceId is unique, so a soft-deleted row would block resubmission.
-/// patientHighlights / handoverNotes may contain PHI: restrict reads by role and audit them.
+/// End-of-duty daily handover, strictly once per day per staff member.
 model ShiftEodReport {
-  id               String  @id @default(uuid())
+  id               String          @id @default(uuid())
   tenantId         String
-  attendanceId     String  @unique
-  shiftId          String?
+  membershipId     String
   userId           String
+  reportDate       DateTime        @db.Date
+  attendanceId     String?
+  shiftId          String?
   handoverToUserId String?
   locationId       String?
   departmentId     String?
@@ -504,22 +533,23 @@ model ShiftEodReport {
   reviewedAt         DateTime?
   supervisorFeedback String?         @db.Text
 
-  tenant     Tenant          @relation(fields: [tenantId], references: [id], onDelete: Cascade)
-  attendance ShiftAttendance @relation(fields: [attendanceId], references: [id], onDelete: Restrict)
-  shift      Shift?          @relation(fields: [shiftId], references: [id], onDelete: SetNull)
-  user       User            @relation("UserEodReportsAuthored", fields: [userId], references: [id], onDelete: Restrict)
-  handoverTo User?           @relation("UserEodReportsHandedOver", fields: [handoverToUserId], references: [id], onDelete: SetNull)
-  reviewedBy User?           @relation("UserEodReportsReviewed", fields: [reviewedById], references: [id], onDelete: SetNull)
-  location   Location?       @relation(fields: [locationId], references: [id], onDelete: SetNull)
-  department Department?     @relation(fields: [departmentId], references: [id], onDelete: SetNull)
+  tenant     Tenant           @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  membership Membership       @relation(fields: [membershipId], references: [id], onDelete: Restrict)
+  attendance ShiftAttendance? @relation(fields: [attendanceId], references: [id], onDelete: SetNull)
+  shift      Shift?           @relation(fields: [shiftId], references: [id], onDelete: SetNull)
+  user       User             @relation("UserEodReportsAuthored", fields: [userId], references: [id], onDelete: Restrict)
+  handoverTo User?            @relation("UserEodReportsHandedOver", fields: [handoverToUserId], references: [id], onDelete: SetNull)
+  reviewedBy User?            @relation("UserEodReportsReviewed", fields: [reviewedById], references: [id], onDelete: SetNull)
+  location   Location?        @relation(fields: [locationId], references: [id], onDelete: SetNull)
+  department Department?      @relation(fields: [departmentId], references: [id], onDelete: SetNull)
 
-  /// API: incidentsOccurred = incidents.length > 0, incidentSeverity = highest severity,
-  /// isReviewed = reviewStatus === "APPROVED" (if the frontend still reads it).
   incidents Incident[]
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
+  @@unique([tenantId, membershipId, reportDate])
+  @@index([tenantId, reportDate])
   @@index([tenantId, createdAt])
   @@index([tenantId, reviewStatus, createdAt])
   @@index([tenantId, userId])
@@ -570,17 +600,84 @@ model Incident {
   @@index([assigneeId, status])
 }
 
+enum TimesheetContainerStatus {
+  OPEN
+  SUBMITTED
+  APPROVED
+  LOCKED
+}
+
+enum TimesheetEntryStatus {
+  PENDING
+  APPROVED
+  REJECTED
+}
+
+/// Timesheet container representing a pay period (e.g. monthly or weekly) for a tenant.
+model TimesheetContainer {
+  id           String                   @id @default(uuid())
+  tenantId     String
+  name         String                   // e.g. "October 2026 Pay Period"
+  periodStart  DateTime                 @db.Date
+  periodEnd    DateTime                 @db.Date
+  status       TimesheetContainerStatus @default(OPEN)
+  isLocked     Boolean                  @default(false)
+
+  // Aggregated totals calculated at the end of the monthly/weekly cycle
+  totalWorkedSeconds   Int              @default(0)
+  totalBreakSeconds    Int              @default(0)
+  totalOvertimeSeconds Int              @default(0)
+  totalEntriesCount    Int              @default(0)
+  calculatedAt         DateTime?
+
+  tenant   Tenant           @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  entries  TimesheetEntry[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@unique([tenantId, periodStart, periodEnd])
+  @@index([tenantId, status, periodStart])
+}
+
+/// Individual timesheet entry, auto-generated from an attendance session or created for manual adjustment.
+model TimesheetEntry {
+  id                  String               @id @default(uuid())
+  tenantId            String
+  containerId         String
+  membershipId        String
+  userId              String
+  attendanceId        String?              @unique
+  shiftId             String?
+
+  entryDate           DateTime             @db.Date
+  workSeconds         Int                  @default(0)
+  breakSeconds        Int                  @default(0)
+  overtimeSeconds     Int                  @default(0)
+  status              TimesheetEntryStatus @default(PENDING)
+  isManual            Boolean              @default(false)
+  notes               String?              @db.Text
+
+  reviewedById        String?
+  reviewedAt          DateTime?
+
+  tenant     Tenant             @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  container  TimesheetContainer @relation(fields: [containerId], references: [id], onDelete: Cascade)
+  attendance ShiftAttendance?   @relation(fields: [attendanceId], references: [id], onDelete: SetNull)
+  shift      Shift?             @relation(fields: [shiftId], references: [id], onDelete: SetNull)
+  membership Membership         @relation(fields: [membershipId], references: [id], onDelete: Restrict)
+  user       User               @relation("UserTimesheetEntries", fields: [userId], references: [id], onDelete: Restrict)
+  reviewedBy User?              @relation("TimesheetEntryReviewer", fields: [reviewedById], references: [id], onDelete: SetNull)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([containerId, membershipId])
+  @@index([tenantId, membershipId, entryDate])
+  @@index([tenantId, status])
+}
+
 /// One membership's attendance for one pay period, submitted and approved as a unit.
-///
-///  - Get-or-create the period's OPEN timesheet when the member opens it (upsert on the
-///    unique key). Compute the period range server-side; never trust arbitrary ranges.
-///  - Submit (member): block while any session is open, claim with a conditional update
-///    (status OPEN or REJECTED -> SUBMITTED), snapshot the totals below, then set
-///    ShiftAttendance.timesheetId on the period's sessions. That is the lock.
-///  - Review (supervisor, not the owner): conditional update WHERE status = SUBMITTED.
-///    REJECTED clears timesheetId on the attendance so it can be corrected and resubmitted.
-///  - Only APPROVED timesheets feed payroll. Block clock-ins and manual entries dated
-///    inside an APPROVED period.
 model Timesheet {
   id           String @id @default(uuid())
   tenantId     String
@@ -649,3 +746,55 @@ model Timesheet {
 //   incidentsAssigned   Incident[]         @relation("UserIncidentsAssigned")
 //   timesheetsReviewed  Timesheet[]        @relation("TimesheetReviewer")
 // ─────────────────────────────────────────────────────────────────────────────
+enum DeliveryStatus {
+  QUEUED
+  SENDING
+  SENT
+  FAILED
+  SKIPPED // every shift was cancelled before the send
+}
+
+/// One publish action. Snapshots what the email needs so the worker doesn't depend on the request.
+model RotaNotificationBatch {
+  id            String   @id @default(uuid())
+  tenantId      String
+  createdById   String?
+  periodLabel   String
+  tenantName    String
+  tenantLogoUrl String?
+  createdAt     DateTime @default(now())
+
+  deliveries RotaNotificationDelivery[]
+
+  @@index([tenantId, createdAt])
+}
+
+/// One email to one person.
+model RotaNotificationDelivery {
+  id       String @id @default(uuid())
+  batchId  String
+  tenantId String
+  userId   String
+  email    String
+  name     String
+  /// string[] of Shift ids. The worker loads the shifts at send time and skips cancelled ones.
+  shiftIds Json
+
+  status            DeliveryStatus @default(QUEUED)
+  attempts          Int            @default(0) // sends tried, across all queueings
+  /// Bumped on every (re)enqueue and used in the BullMQ jobId, so a resend never collides
+  /// with the old failed job and a double-clicked resend is deduped.
+  queuedCount       Int            @default(1)
+  lastError         String?        @db.Text
+  providerMessageId String?
+  sentAt            DateTime?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  batch RotaNotificationBatch @relation(fields: [batchId], references: [id], onDelete: Cascade)
+
+  @@unique([batchId, userId])
+  @@index([batchId, status])
+  @@index([tenantId, status])
+}

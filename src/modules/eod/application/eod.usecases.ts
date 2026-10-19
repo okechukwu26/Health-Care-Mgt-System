@@ -59,16 +59,17 @@ export class EodUseCases {
     userId: string,
     data: Omit<CreateEodReportInput, "tenantId" | "userId">,
   ): Promise<ShiftEodReportProps> {
-    const existing = await this.eodRepo.findEodReportByAttendanceId(
-      tenantId,
-      data.attendanceId,
-    );
-    if (existing) {
-      throw new Error(
-        "An End of Day report has already been submitted for this attendance session.",
+    if (data.attendanceId) {
+      const existing = await this.eodRepo.findEodReportByAttendanceId(
+        tenantId,
+        data.attendanceId,
       );
+      if (existing) {
+        throw new Error(
+          "An End of Day report has already been submitted for this attendance session.",
+        );
+      }
     }
-    console.log({ existing })
 
     return this.eodRepo.createEodReport({
       ...data,
@@ -117,5 +118,19 @@ export class EodUseCases {
 
   async deleteEodReport(tenantId: string, id: string): Promise<boolean> {
     return this.eodRepo.deleteEodReport(tenantId, id);
+  }
+
+  async canSubmitEod(
+    tenantId: string,
+    userId: string,
+    date?: string | Date,
+  ): Promise<{
+    canSubmit: boolean;
+    reason?: string | undefined;
+    hasActiveSession: boolean;
+    hasPendingShifts: boolean;
+    alreadySubmitted: boolean;
+  }> {
+    return this.eodRepo.canSubmitEod(tenantId, userId, date);
   }
 }

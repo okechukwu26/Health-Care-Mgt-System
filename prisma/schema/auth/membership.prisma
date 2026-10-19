@@ -61,6 +61,8 @@ model Membership {
   staffProfile         StaffProfile?
   shifts               Shift[]
   shiftAttendances     ShiftAttendance[]
+  eodReports           ShiftEodReport[]
+  timesheetEntries     TimesheetEntry[]
   leaveRequests        LeaveRequest[]
   initiatedConnections TenantConnection[] @relation("TenantConnectionInitiator")
   respondedConnections TenantConnection[] @relation("TenantConnectionResponder")

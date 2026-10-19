@@ -10,6 +10,7 @@ import {
   ShiftType,
   SwapStatus,
 } from "../domain/shift.entity";
+import { resolveStaffClinicalInfo } from "../domain/clinicalRole.helper";
 import {
   CreateShiftInput,
   CreateSwapRequestInput,
@@ -85,12 +86,33 @@ export class PrismaShiftRepository implements ShiftRepository {
     return records.map((r: any) => this.mapPrismaShift(r));
   }
 
-  async findShiftById(tenantId: string, id: string): Promise<ShiftProps | null> {
+  async findShiftById(
+    tenantId: string,
+    id: string,
+  ): Promise<ShiftProps | null> {
     const record = await prisma.shift.findFirst({
       where: { tenantId, id, deletedAt: null },
       include: this.shiftInclude,
     });
     return record ? this.mapPrismaShift(record) : null;
+  }
+  async findShiftsByIds(
+    tenantId: string,
+    id: string[],
+  ): Promise<ShiftProps[] | []> {
+    const records = await prisma.shift.findMany({
+      where: {
+        tenantId,
+        id: {
+          in: id,
+        },
+        deletedAt: null,
+      },
+      include: this.shiftInclude,
+    });
+    return records.length
+      ? records.map((record) => this.mapPrismaShift(record))
+      : [];
   }
 
   async findConflictingShifts(
@@ -112,7 +134,9 @@ export class PrismaShiftRepository implements ShiftRepository {
     });
 
     return records
-      .filter((r: any) => checkIntervalOverlap(startsAt, endsAt, r.startsAt, r.endsAt))
+      .filter((r: any) =>
+        checkIntervalOverlap(startsAt, endsAt, r.startsAt, r.endsAt),
+      )
       .map((r: any) => this.mapPrismaShift(r));
   }
 
@@ -122,11 +146,16 @@ export class PrismaShiftRepository implements ShiftRepository {
 
     if (!membershipId) {
       const membership = await prisma.membership.findFirst({
-        where: { tenantId: data.tenantId, userId: data.userId, status: "ACTIVE" },
+        where: {
+          tenantId: data.tenantId,
+          userId: data.userId,
+          status: "ACTIVE",
+        },
         include: { staffProfile: true },
       });
       membershipId = membership?.id || undefined;
-      staffProfileId = staffProfileId || membership?.staffProfile?.id || undefined;
+      staffProfileId =
+        staffProfileId || membership?.staffProfile?.id || undefined;
     }
 
     if (!membershipId) {
@@ -140,7 +169,11 @@ export class PrismaShiftRepository implements ShiftRepository {
 
     if (data.shiftTemplateId) {
       template = await prisma.shiftTemplate.findFirst({
-        where: { tenantId: data.tenantId, id: data.shiftTemplateId, deletedAt: null },
+        where: {
+          tenantId: data.tenantId,
+          id: data.shiftTemplateId,
+          deletedAt: null,
+        },
       });
       if (template) {
         shiftType = template.shiftType as ShiftType;
@@ -333,6 +366,51 @@ export class PrismaShiftRepository implements ShiftRepository {
     return (await this.findShiftById(tenantId, shiftId))!;
   }
 
+  async transferShift(
+    tenantId: string,
+    shiftId: string,
+    targetUserId: string,
+    transferNotes?: string,
+  ): Promise<ShiftProps> {
+    const shift = await prisma.shift.findFirst({
+      where: { tenantId, id: shiftId, deletedAt: null },
+    });
+
+    if (!shift) {
+      throw new Error("Shift entry not found");
+    }
+
+    const targetMembership = await prisma.membership.findFirst({
+      where: { tenantId, userId: targetUserId, status: "ACTIVE" },
+      include: { staffProfile: true },
+    });
+
+    if (!targetMembership) {
+      throw new Error(
+        "Target staff member does not have an active membership in this facility",
+      );
+    }
+
+    const updatedNotes = transferNotes
+      ? shift.notes
+        ? `${shift.notes}\n[Transferred: ${transferNotes}]`
+        : `[Transferred: ${transferNotes}]`
+      : shift.notes;
+
+    await prisma.shift.update({
+      where: { id: shiftId },
+      data: {
+        userId: targetUserId,
+        membershipId: targetMembership.id,
+        staffProfileId: targetMembership.staffProfile?.id ?? null,
+        status: "SCHEDULED",
+        notes: updatedNotes,
+      },
+    });
+
+    return (await this.findShiftById(tenantId, shiftId))!;
+  }
+
   // ==========================================
   // SWAP REQUESTS
   // ==========================================
@@ -443,7 +521,8 @@ export class PrismaShiftRepository implements ShiftRepository {
     const swap = await prisma.shiftSwapRequest.findFirst({
       where: { tenantId, id, status: "PENDING_PEER" },
     });
-    if (!swap) throw new Error("Swap request not found or not in pending peer status");
+    if (!swap)
+      throw new Error("Swap request not found or not in pending peer status");
 
     const updated = await prisma.shiftSwapRequest.update({
       where: { id },
@@ -481,12 +560,16 @@ export class PrismaShiftRepository implements ShiftRepository {
     });
 
     if (!swap) {
-      throw new Error("Swap request not found or not in pending supervisor approval status");
+      throw new Error(
+        "Swap request not found or not in pending supervisor approval status",
+      );
     }
 
     if (decision === "APPROVED") {
       if (!swap.targetUserId) {
-        throw new Error("Cannot approve swap request without a designated target user");
+        throw new Error(
+          "Cannot approve swap request without a designated target user",
+        );
       }
 
       const targetMembership = await prisma.membership.findFirst({
@@ -702,12 +785,15 @@ export class PrismaShiftRepository implements ShiftRepository {
       },
     });
 
-    return memberships.map((m: any) => {
-      const primaryRole =
-        m.roles?.[0]?.role?.name ||
-        m.staffProfile?.jobTitle ||
-        "Clinical Staff";
-      return {
+    const activeStaff: ActiveStaffDto[] = [];
+
+    for (const m of memberships) {
+      const { isEligibleForShift, clinicalRole } = resolveStaffClinicalInfo(m);
+      if (!isEligibleForShift) {
+        continue;
+      }
+
+      activeStaff.push({
         userId: m.user.id,
         membershipId: m.id,
         staffProfileId: m.staffProfile?.id || undefined,
@@ -715,7 +801,7 @@ export class PrismaShiftRepository implements ShiftRepository {
         lastName: m.user.lastName,
         email: m.user.email,
         phone: m.user.phone || undefined,
-        role: primaryRole,
+        role: clinicalRole,
         departmentId:
           m.primaryDepartmentId || m.staffProfile?.departmentId || undefined,
         departmentName: m.primaryDepartment?.name || undefined,
@@ -724,8 +810,10 @@ export class PrismaShiftRepository implements ShiftRepository {
         locationName: m.primaryLocation?.name || undefined,
         jobTitle: m.staffProfile?.jobTitle || undefined,
         specialty: m.staffProfile?.specialty || undefined,
-      };
-    });
+      });
+    }
+
+    return activeStaff;
   }
 
   private mapPrismaShift(record: any): ShiftProps {
@@ -799,6 +887,7 @@ export class PrismaShiftRepository implements ShiftRepository {
       targetUserName: record.targetUser
         ? `${record.targetUser.firstName} ${record.targetUser.lastName}`.trim()
         : undefined,
+      targetUserEmail: record.targetUser?.email,
       approvedByName: record.approvedBy
         ? `${record.approvedBy.firstName} ${record.approvedBy.lastName}`.trim()
         : undefined,

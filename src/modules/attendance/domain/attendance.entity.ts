@@ -13,6 +13,28 @@ export type AttendanceClockMethod =
   | "MANUAL"
   | "QR_CODE";
 
+export type AttendanceEventType =
+  | "CLOCK_IN"
+  | "BREAK_START"
+  | "BREAK_END"
+  | "CLOCK_OUT"
+  | "AUTO_CLOCK_OUT"
+  | "ADJUSTMENT";
+
+export interface AttendanceEventProps {
+  id: string;
+  tenantId: string;
+  attendanceId: string;
+  userId: string;
+  eventType: AttendanceEventType;
+  timestamp: Date;
+  reason?: string | null | undefined;
+  ipAddress?: string | null | undefined;
+  deviceInfo?: string | null | undefined;
+  metadata?: any;
+  createdAt?: Date | undefined;
+}
+
 export interface AttendanceBreakProps {
   id: string;
   tenantId: string;
@@ -73,6 +95,7 @@ export interface ShiftAttendanceProps {
   shiftEndsAt?: Date | undefined;
   breakStartedAt?: Date | string | undefined;
   breaks: AttendanceBreakProps[];
+  events?: AttendanceEventProps[] | undefined;
   eodReport?: any;
 
   createdAt?: Date | undefined;

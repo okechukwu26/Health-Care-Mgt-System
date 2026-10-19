@@ -246,8 +246,14 @@ export type ShiftSwapRequest = Prisma.ShiftSwapRequestModel
  * One clock-in/out session. Timestamps are the source of truth; *Seconds are caches.
  * Once timesheetId is set the record is locked: reject edits, adjustments and deletes
  * in the use case until the timesheet is rejected (which clears timesheetId).
+ * Exactly ONE attendance session per shift entry is guaranteed by shiftId @unique.
  */
 export type ShiftAttendance = Prisma.ShiftAttendanceModel
+/**
+ * Model AttendanceEvent
+ * Event stream recording all actions during an attendance session.
+ */
+export type AttendanceEvent = Prisma.AttendanceEventModel
 /**
  * Model ShiftAttendanceBreak
  * A pause inside an attendance session. "On break" = a row with endedAt NULL.
@@ -256,16 +262,7 @@ export type ShiftAttendance = Prisma.ShiftAttendanceModel
 export type ShiftAttendanceBreak = Prisma.ShiftAttendanceBreakModel
 /**
  * Model ShiftEodReport
- * End-of-duty handover, one per attendance. Incidents live in their own table.
- * 
- * Review: PENDING -> APPROVED | CHANGES_REQUESTED. The author may edit while PENDING or
- * CHANGES_REQUESTED; saving an edit resets reviewStatus to PENDING and clears the
- * reviewer fields. Reviewers cannot review their own report, and the review itself is a
- * conditional update (WHERE reviewStatus = PENDING) so two reviewers cannot both win.
- * Backfill: isReviewed = true -> APPROVED, otherwise PENDING.
- * 
- * Not soft-deleted: attendanceId is unique, so a soft-deleted row would block resubmission.
- * patientHighlights / handoverNotes may contain PHI: restrict reads by role and audit them.
+ * End-of-duty daily handover, strictly once per day per staff member.
  */
 export type ShiftEodReport = Prisma.ShiftEodReportModel
 /**
@@ -275,20 +272,30 @@ export type ShiftEodReport = Prisma.ShiftEodReportModel
  */
 export type Incident = Prisma.IncidentModel
 /**
+ * Model TimesheetContainer
+ * Timesheet container representing a pay period (e.g. monthly or weekly) for a tenant.
+ */
+export type TimesheetContainer = Prisma.TimesheetContainerModel
+/**
+ * Model TimesheetEntry
+ * Individual timesheet entry, auto-generated from an attendance session or created for manual adjustment.
+ */
+export type TimesheetEntry = Prisma.TimesheetEntryModel
+/**
  * Model Timesheet
  * One membership's attendance for one pay period, submitted and approved as a unit.
- * 
- * - Get-or-create the period's OPEN timesheet when the member opens it (upsert on the
- * unique key). Compute the period range server-side; never trust arbitrary ranges.
- * - Submit (member): block while any session is open, claim with a conditional update
- * (status OPEN or REJECTED -> SUBMITTED), snapshot the totals below, then set
- * ShiftAttendance.timesheetId on the period's sessions. That is the lock.
- * - Review (supervisor, not the owner): conditional update WHERE status = SUBMITTED.
- * REJECTED clears timesheetId on the attendance so it can be corrected and resubmitted.
- * - Only APPROVED timesheets feed payroll. Block clock-ins and manual entries dated
- * inside an APPROVED period.
  */
 export type Timesheet = Prisma.TimesheetModel
+/**
+ * Model RotaNotificationBatch
+ * One publish action. Snapshots what the email needs so the worker doesn't depend on the request.
+ */
+export type RotaNotificationBatch = Prisma.RotaNotificationBatchModel
+/**
+ * Model RotaNotificationDelivery
+ * One email to one person.
+ */
+export type RotaNotificationDelivery = Prisma.RotaNotificationDeliveryModel
 /**
  * Model StaffProfile
  * 

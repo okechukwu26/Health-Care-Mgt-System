@@ -42,6 +42,29 @@ export class PrismaAppointmentRepository implements AppointmentRepository {
         deletedAt: props.deletedAt,
         updatedAt: props.updatedAt,
       },
+      include: {
+        patient: {
+          select: {
+            id: true,
+            firstName: true,
+            lastName: true,
+            medicalRecordNo: true,
+            phone: true,
+            gender: true,
+            dateOfBirth: true,
+          },
+        },
+        location: true,
+        department: true,
+        clinician: {
+          select: {
+            id: true,
+            firstName: true,
+            lastName: true,
+            email: true,
+          },
+        },
+      },
     });
     return this.toDomain(row);
   }
@@ -49,6 +72,29 @@ export class PrismaAppointmentRepository implements AppointmentRepository {
   async findById(id: string, tenantId: string): Promise<Appointment | null> {
     const row = await db().appointment.findFirst({
       where: { id, tenantId, deletedAt: null },
+      include: {
+        patient: {
+          select: {
+            id: true,
+            firstName: true,
+            lastName: true,
+            medicalRecordNo: true,
+            phone: true,
+            gender: true,
+            dateOfBirth: true,
+          },
+        },
+        location: true,
+        department: true,
+        clinician: {
+          select: {
+            id: true,
+            firstName: true,
+            lastName: true,
+            email: true,
+          },
+        },
+      },
     });
     return row ? this.toDomain(row) : null;
   }
@@ -176,10 +222,32 @@ export class PrismaAppointmentRepository implements AppointmentRepository {
           locationId,
         }),
         deletedAt: null,
-        status: { in: ["CHECKED_IN", "IN_PROGRESS"] },
-        checkInAt: { gte: start, lt: end },
+        OR: [
+          {
+            status: { in: ["PENDING", "CONFIRMED"] },
+            scheduledAt: { gte: start, lt: end },
+          },
+          {
+            status: { in: ["CHECKED_IN", "IN_PROGRESS"] },
+            OR: [
+              { checkInAt: { gte: start, lt: end } },
+              { scheduledAt: { gte: start, lt: end } },
+            ],
+          },
+        ],
       },
       include: {
+        patient: {
+          select: {
+            id: true,
+            firstName: true,
+            lastName: true,
+            medicalRecordNo: true,
+            phone: true,
+            gender: true,
+            dateOfBirth: true,
+          },
+        },
         location: true,
         department: true,
         clinician: {
@@ -191,7 +259,7 @@ export class PrismaAppointmentRepository implements AppointmentRepository {
           },
         },
       },
-      orderBy: { queueNumber: "asc" },
+      orderBy: [{ queueNumber: "asc" }, { scheduledAt: "asc" }],
     });
     return rows.map((row) => this.toDomain(row).toProps());
   }
@@ -202,6 +270,17 @@ export class PrismaAppointmentRepository implements AppointmentRepository {
     const rows = await db().appointment.findMany({
       where: { patientId, tenantId, deletedAt: null },
       include: {
+        patient: {
+          select: {
+            id: true,
+            firstName: true,
+            lastName: true,
+            medicalRecordNo: true,
+            phone: true,
+            gender: true,
+            dateOfBirth: true,
+          },
+        },
         location: true,
         department: true,
         clinician: {
@@ -241,6 +320,7 @@ export class PrismaAppointmentRepository implements AppointmentRepository {
       location: row.location,
       department: row.department,
       clinician: row.clinician,
+      patient: row.patient ?? null,
     };
     return Appointment.reconstitute(props);
   }

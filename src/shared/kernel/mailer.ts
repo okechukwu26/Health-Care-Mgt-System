@@ -154,13 +154,14 @@ export async function sendMail(input: SendMailInput): Promise<SendMailResult> {
 
     try {
       const info = await active.sendMail({
-        from: input.from ?? configs.FROM,
+        from: input.from || configs.FROM,
         to: input.to,
         subject: input.subject,
         html,
         text,
       });
       console.log(
+        info,
         `[mailer] sent "${input.subject}" to ${input.to} at ${new Date().toISOString()} (messageId: ${info.messageId})`,
       );
       return { error: null, messageId: info.messageId };

@@ -31,4 +31,5 @@ export const getEncountersQuerySchema = z.object({
   type: z
     .enum(["OUTPATIENT", "INPATIENT", "EMERGENCY", "FOLLOW_UP", "TELEMEDICINE"])
     .optional(),
+  search: z.string().trim().optional(),
 });

@@ -61,6 +61,9 @@ model Tenant {
   shiftSwapRequests     ShiftSwapRequest[]
   incidents             Incident[]
   timesheets            Timesheet[]
+  timesheetContainers   TimesheetContainer[]
+  timesheetEntries      TimesheetEntry[]
+  attendanceEvents      AttendanceEvent[]
   leaveRequests         LeaveRequest[]
 
   labTestCatalogs            LabTestCatalog[]

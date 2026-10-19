@@ -31,9 +31,11 @@ export interface CreateIncidentInput {
 
 export interface CreateEodReportInput {
   tenantId: string;
-  attendanceId: string;
-  shiftId?: string | null | undefined;
+  membershipId?: string | undefined;
   userId: string;
+  reportDate?: string | Date | undefined;
+  attendanceId?: string | null | undefined;
+  shiftId?: string | null | undefined;
   handoverToUserId?: string | null | undefined;
   locationId?: string | null | undefined;
   departmentId?: string | null | undefined;
@@ -91,4 +93,16 @@ export interface EodRepository {
     supervisorFeedback?: string | undefined,
   ): Promise<ShiftEodReportProps>;
   deleteEodReport(tenantId: string, id: string): Promise<boolean>;
+
+  canSubmitEod(
+    tenantId: string,
+    userId: string,
+    date?: string | Date | undefined,
+  ): Promise<{
+    canSubmit: boolean;
+    reason?: string | undefined;
+    hasActiveSession: boolean;
+    hasPendingShifts: boolean;
+    alreadySubmitted: boolean;
+  }>;
 }

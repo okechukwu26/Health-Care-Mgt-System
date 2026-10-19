@@ -1,7 +1,7 @@
 import { Worker, Job } from "bullmq";
 import { AutoClockOutJobData } from "./autoClockOutQueue";
 import { redisConnection } from "../shared/kernel/redis";
-import { attendanceUseCases } from "../modules/attendance";
+import { attendanceUseCases, attendanceBroadcaster } from "../modules/attendance";
 
 export const autoClockOutWorker = new Worker<AutoClockOutJobData>(
   "attendance-auto-clock-out",
@@ -11,6 +11,16 @@ export const autoClockOutWorker = new Worker<AutoClockOutJobData>(
       console.log(
         `[AutoClockOutWorker] Successfully auto-clocked out ${result.autoClockedOutCount} expired attendance sessions.`,
       );
+      for (const session of result.sessions) {
+        attendanceBroadcaster.broadcast({
+          action: "AUTO_CLOCK_OUT",
+          tenantId: session.tenantId,
+          userId: session.userId,
+          attendanceId: session.id,
+          timestamp: new Date().toISOString(),
+          data: session,
+        });
+      }
     }
   },
   {

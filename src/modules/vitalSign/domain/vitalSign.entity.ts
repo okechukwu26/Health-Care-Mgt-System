@@ -38,11 +38,14 @@ export class VitalSign {
   }): VitalSign {
     const now = new Date();
     // BMI computed and persisted at write time, matching the schema
-    // (bmi is a stored column, not a view/getter).
+    // (bmi is a stored column db.Decimal(5, 2), maximum value 999.99).
     let bmi: number | null = null;
-    if (input.weightKg && input.heightCm) {
+    if (input.weightKg && input.heightCm && input.heightCm > 0) {
       const heightM = input.heightCm / 100;
-      bmi = Number((input.weightKg / (heightM * heightM)).toFixed(2));
+      const rawBmi = input.weightKg / (heightM * heightM);
+      if (Number.isFinite(rawBmi) && rawBmi > 0) {
+        bmi = rawBmi > 999.99 ? 999.99 : Number(rawBmi.toFixed(2));
+      }
     }
 
     return new VitalSign({
@@ -75,8 +78,45 @@ export class VitalSign {
   get encounterId(): string {
     return this.props.encounterId;
   }
+  get patientId(): string {
+    return this.props.patientId;
+  }
+  get temperature(): number | null {
+    return this.props.temperature;
+  }
+  get pulse(): number | null {
+    return this.props.pulse;
+  }
+  get respiration(): number | null {
+    return this.props.respiration;
+  }
+  get systolic(): number | null {
+    return this.props.systolic;
+  }
+  get diastolic(): number | null {
+    return this.props.diastolic;
+  }
+  get spo2(): number | null {
+    return this.props.spo2;
+  }
+  get weightKg(): number | null {
+    return this.props.weightKg;
+  }
+  get heightCm(): number | null {
+    return this.props.heightCm;
+  }
+  get bmi(): number | null {
+    return this.props.bmi;
+  }
+  get recordedAt(): Date {
+    return this.props.recordedAt;
+  }
 
   toProps(): Readonly<VitalSignProps> {
+    return this.props;
+  }
+
+  toJSON(): VitalSignProps {
     return this.props;
   }
 }

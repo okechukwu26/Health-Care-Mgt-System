@@ -26,7 +26,10 @@ export class PrismaVitalSignRepository implements VitalSignRepository {
           props.weightKg !== null ? new Prisma.Decimal(props.weightKg) : null,
         heightCm:
           props.heightCm !== null ? new Prisma.Decimal(props.heightCm) : null,
-        bmi: props.bmi !== null ? new Prisma.Decimal(props.bmi) : null,
+        bmi:
+          props.bmi !== null
+            ? new Prisma.Decimal(Math.min(999.99, Math.max(0, props.bmi)))
+            : null,
         recordedAt: props.recordedAt,
       },
     });

@@ -8,6 +8,7 @@ import {
   AttendanceRepository,
   CreateAttendanceInput,
 } from "../domain/attendance.repository";
+import { timesheetRepository } from "../../timesheet";
 
 export class AttendanceUseCases {
   constructor(private readonly attendanceRepo: AttendanceRepository) {}
@@ -79,6 +80,9 @@ export class AttendanceUseCases {
       userId,
     );
     if (active) {
+      if (data.shiftId && active.shiftId === data.shiftId) {
+        return active;
+      }
       throw new Error(
         "You already have an active duty session. Please clock out of your current shift before clocking in again.",
       );
@@ -170,18 +174,36 @@ export class AttendanceUseCases {
       }
     }
 
-    return this.attendanceRepo.updateAttendance(tenantId, attendance.id, {
-      clockOutTime,
-      clockOutMethod: data?.clockOutMethod || "WEB",
-      status: "CLOCKED_OUT",
-      activeKey: null,
-      totalSeconds,
-      overtimeSeconds,
-      earlyDepartureSeconds,
-      notes: data?.notes
-        ? `${attendance.notes ? attendance.notes + " | " : ""}${data.notes}`
-        : (attendance.notes || undefined),
-    });
+    const clockedOut = await this.attendanceRepo.updateAttendance(
+      tenantId,
+      attendance.id,
+      {
+        clockOutTime,
+        clockOutMethod: data?.clockOutMethod || "WEB",
+        status: "CLOCKED_OUT",
+        activeKey: null,
+        totalSeconds,
+        overtimeSeconds,
+        earlyDepartureSeconds,
+        notes: data?.notes
+          ? `${attendance.notes ? attendance.notes + " | " : ""}${data.notes}`
+          : (attendance.notes || undefined),
+      },
+    );
+
+    try {
+      await timesheetRepository.syncSessionToTimesheetEntry(
+        tenantId,
+        attendance.id,
+      );
+    } catch (err) {
+      console.error(
+        `[clockOut] Failed to sync session ${attendance.id} to timesheet entry:`,
+        err,
+      );
+    }
+
+    return clockedOut;
   }
 
   async startAttendanceBreak(
@@ -310,5 +332,12 @@ export class AttendanceUseCases {
       autoClockedOutCount: sessions.length,
       sessions,
     };
+  }
+
+  async getAttendanceEvents(
+    tenantId: string,
+    attendanceId: string,
+  ): Promise<import("../domain/attendance.entity").AttendanceEventProps[]> {
+    return this.attendanceRepo.findAttendanceEvents(tenantId, attendanceId);
   }
 }

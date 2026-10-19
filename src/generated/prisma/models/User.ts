@@ -295,6 +295,9 @@ export type UserWhereInput = {
   incidentsReported?: Prisma.IncidentListRelationFilter
   incidentsAssigned?: Prisma.IncidentListRelationFilter
   timesheetsReviewed?: Prisma.TimesheetListRelationFilter
+  timesheetEntriesReviewed?: Prisma.TimesheetEntryListRelationFilter
+  timesheetEntries?: Prisma.TimesheetEntryListRelationFilter
+  attendanceEvents?: Prisma.AttendanceEventListRelationFilter
   stockMovementsCreated?: Prisma.StockMovementListRelationFilter
   createdInvoices?: Prisma.InvoiceListRelationFilter
   createdPayments?: Prisma.PaymentListRelationFilter
@@ -356,6 +359,9 @@ export type UserOrderByWithRelationInput = {
   incidentsReported?: Prisma.IncidentOrderByRelationAggregateInput
   incidentsAssigned?: Prisma.IncidentOrderByRelationAggregateInput
   timesheetsReviewed?: Prisma.TimesheetOrderByRelationAggregateInput
+  timesheetEntriesReviewed?: Prisma.TimesheetEntryOrderByRelationAggregateInput
+  timesheetEntries?: Prisma.TimesheetEntryOrderByRelationAggregateInput
+  attendanceEvents?: Prisma.AttendanceEventOrderByRelationAggregateInput
   stockMovementsCreated?: Prisma.StockMovementOrderByRelationAggregateInput
   createdInvoices?: Prisma.InvoiceOrderByRelationAggregateInput
   createdPayments?: Prisma.PaymentOrderByRelationAggregateInput
@@ -421,6 +427,9 @@ export type UserWhereUniqueInput = Prisma.AtLeast<{
   incidentsReported?: Prisma.IncidentListRelationFilter
   incidentsAssigned?: Prisma.IncidentListRelationFilter
   timesheetsReviewed?: Prisma.TimesheetListRelationFilter
+  timesheetEntriesReviewed?: Prisma.TimesheetEntryListRelationFilter
+  timesheetEntries?: Prisma.TimesheetEntryListRelationFilter
+  attendanceEvents?: Prisma.AttendanceEventListRelationFilter
   stockMovementsCreated?: Prisma.StockMovementListRelationFilter
   createdInvoices?: Prisma.InvoiceListRelationFilter
   createdPayments?: Prisma.PaymentListRelationFilter
@@ -525,6 +534,9 @@ export type UserCreateInput = {
   incidentsReported?: Prisma.IncidentCreateNestedManyWithoutReportedByInput
   incidentsAssigned?: Prisma.IncidentCreateNestedManyWithoutAssigneeInput
   timesheetsReviewed?: Prisma.TimesheetCreateNestedManyWithoutReviewedByInput
+  timesheetEntriesReviewed?: Prisma.TimesheetEntryCreateNestedManyWithoutReviewedByInput
+  timesheetEntries?: Prisma.TimesheetEntryCreateNestedManyWithoutUserInput
+  attendanceEvents?: Prisma.AttendanceEventCreateNestedManyWithoutUserInput
   stockMovementsCreated?: Prisma.StockMovementCreateNestedManyWithoutCreatedByInput
   createdInvoices?: Prisma.InvoiceCreateNestedManyWithoutCreatedByInput
   createdPayments?: Prisma.PaymentCreateNestedManyWithoutCreatedByInput
@@ -585,6 +597,9 @@ export type UserUncheckedCreateInput = {
   incidentsReported?: Prisma.IncidentUncheckedCreateNestedManyWithoutReportedByInput
   incidentsAssigned?: Prisma.IncidentUncheckedCreateNestedManyWithoutAssigneeInput
   timesheetsReviewed?: Prisma.TimesheetUncheckedCreateNestedManyWithoutReviewedByInput
+  timesheetEntriesReviewed?: Prisma.TimesheetEntryUncheckedCreateNestedManyWithoutReviewedByInput
+  timesheetEntries?: Prisma.TimesheetEntryUncheckedCreateNestedManyWithoutUserInput
+  attendanceEvents?: Prisma.AttendanceEventUncheckedCreateNestedManyWithoutUserInput
   stockMovementsCreated?: Prisma.StockMovementUncheckedCreateNestedManyWithoutCreatedByInput
   createdInvoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutCreatedByInput
   createdPayments?: Prisma.PaymentUncheckedCreateNestedManyWithoutCreatedByInput
@@ -645,6 +660,9 @@ export type UserUpdateInput = {
   incidentsReported?: Prisma.IncidentUpdateManyWithoutReportedByNestedInput
   incidentsAssigned?: Prisma.IncidentUpdateManyWithoutAssigneeNestedInput
   timesheetsReviewed?: Prisma.TimesheetUpdateManyWithoutReviewedByNestedInput
+  timesheetEntriesReviewed?: Prisma.TimesheetEntryUpdateManyWithoutReviewedByNestedInput
+  timesheetEntries?: Prisma.TimesheetEntryUpdateManyWithoutUserNestedInput
+  attendanceEvents?: Prisma.AttendanceEventUpdateManyWithoutUserNestedInput
   stockMovementsCreated?: Prisma.StockMovementUpdateManyWithoutCreatedByNestedInput
   createdInvoices?: Prisma.InvoiceUpdateManyWithoutCreatedByNestedInput
   createdPayments?: Prisma.PaymentUpdateManyWithoutCreatedByNestedInput
@@ -705,6 +723,9 @@ export type UserUncheckedUpdateInput = {
   incidentsReported?: Prisma.IncidentUncheckedUpdateManyWithoutReportedByNestedInput
   incidentsAssigned?: Prisma.IncidentUncheckedUpdateManyWithoutAssigneeNestedInput
   timesheetsReviewed?: Prisma.TimesheetUncheckedUpdateManyWithoutReviewedByNestedInput
+  timesheetEntriesReviewed?: Prisma.TimesheetEntryUncheckedUpdateManyWithoutReviewedByNestedInput
+  timesheetEntries?: Prisma.TimesheetEntryUncheckedUpdateManyWithoutUserNestedInput
+  attendanceEvents?: Prisma.AttendanceEventUncheckedUpdateManyWithoutUserNestedInput
   stockMovementsCreated?: Prisma.StockMovementUncheckedUpdateManyWithoutCreatedByNestedInput
   createdInvoices?: Prisma.InvoiceUncheckedUpdateManyWithoutCreatedByNestedInput
   createdPayments?: Prisma.PaymentUncheckedUpdateManyWithoutCreatedByNestedInput
@@ -1357,6 +1378,20 @@ export type UserUpdateOneWithoutAttendancesAdjustedNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutAttendancesAdjustedInput, Prisma.UserUpdateWithoutAttendancesAdjustedInput>, Prisma.UserUncheckedUpdateWithoutAttendancesAdjustedInput>
 }
 
+export type UserCreateNestedOneWithoutAttendanceEventsInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutAttendanceEventsInput, Prisma.UserUncheckedCreateWithoutAttendanceEventsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutAttendanceEventsInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutAttendanceEventsNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutAttendanceEventsInput, Prisma.UserUncheckedCreateWithoutAttendanceEventsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutAttendanceEventsInput
+  upsert?: Prisma.UserUpsertWithoutAttendanceEventsInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutAttendanceEventsInput, Prisma.UserUpdateWithoutAttendanceEventsInput>, Prisma.UserUncheckedUpdateWithoutAttendanceEventsInput>
+}
+
 export type UserCreateNestedOneWithoutShiftAttendanceBreaksInput = {
   create?: Prisma.XOR<Prisma.UserCreateWithoutShiftAttendanceBreaksInput, Prisma.UserUncheckedCreateWithoutShiftAttendanceBreaksInput>
   connectOrCreate?: Prisma.UserCreateOrConnectWithoutShiftAttendanceBreaksInput
@@ -1445,6 +1480,36 @@ export type UserUpdateOneWithoutIncidentsAssignedNestedInput = {
   delete?: Prisma.UserWhereInput | boolean
   connect?: Prisma.UserWhereUniqueInput
   update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutIncidentsAssignedInput, Prisma.UserUpdateWithoutIncidentsAssignedInput>, Prisma.UserUncheckedUpdateWithoutIncidentsAssignedInput>
+}
+
+export type UserCreateNestedOneWithoutTimesheetEntriesInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutTimesheetEntriesInput, Prisma.UserUncheckedCreateWithoutTimesheetEntriesInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutTimesheetEntriesInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserCreateNestedOneWithoutTimesheetEntriesReviewedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutTimesheetEntriesReviewedInput, Prisma.UserUncheckedCreateWithoutTimesheetEntriesReviewedInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutTimesheetEntriesReviewedInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutTimesheetEntriesNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutTimesheetEntriesInput, Prisma.UserUncheckedCreateWithoutTimesheetEntriesInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutTimesheetEntriesInput
+  upsert?: Prisma.UserUpsertWithoutTimesheetEntriesInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutTimesheetEntriesInput, Prisma.UserUpdateWithoutTimesheetEntriesInput>, Prisma.UserUncheckedUpdateWithoutTimesheetEntriesInput>
+}
+
+export type UserUpdateOneWithoutTimesheetEntriesReviewedNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutTimesheetEntriesReviewedInput, Prisma.UserUncheckedCreateWithoutTimesheetEntriesReviewedInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutTimesheetEntriesReviewedInput
+  upsert?: Prisma.UserUpsertWithoutTimesheetEntriesReviewedInput
+  disconnect?: Prisma.UserWhereInput | boolean
+  delete?: Prisma.UserWhereInput | boolean
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutTimesheetEntriesReviewedInput, Prisma.UserUpdateWithoutTimesheetEntriesReviewedInput>, Prisma.UserUncheckedUpdateWithoutTimesheetEntriesReviewedInput>
 }
 
 export type UserCreateNestedOneWithoutTimesheetsReviewedInput = {
@@ -1583,6 +1648,9 @@ export type UserCreateWithoutMembershipsInput = {
   incidentsReported?: Prisma.IncidentCreateNestedManyWithoutReportedByInput
   incidentsAssigned?: Prisma.IncidentCreateNestedManyWithoutAssigneeInput
   timesheetsReviewed?: Prisma.TimesheetCreateNestedManyWithoutReviewedByInput
+  timesheetEntriesReviewed?: Prisma.TimesheetEntryCreateNestedManyWithoutReviewedByInput
+  timesheetEntries?: Prisma.TimesheetEntryCreateNestedManyWithoutUserInput
+  attendanceEvents?: Prisma.AttendanceEventCreateNestedManyWithoutUserInput
   stockMovementsCreated?: Prisma.StockMovementCreateNestedManyWithoutCreatedByInput
   createdInvoices?: Prisma.InvoiceCreateNestedManyWithoutCreatedByInput
   createdPayments?: Prisma.PaymentCreateNestedManyWithoutCreatedByInput
@@ -1642,6 +1710,9 @@ export type UserUncheckedCreateWithoutMembershipsInput = {
   incidentsReported?: Prisma.IncidentUncheckedCreateNestedManyWithoutReportedByInput
   incidentsAssigned?: Prisma.IncidentUncheckedCreateNestedManyWithoutAssigneeInput
   timesheetsReviewed?: Prisma.TimesheetUncheckedCreateNestedManyWithoutReviewedByInput
+  timesheetEntriesReviewed?: Prisma.TimesheetEntryUncheckedCreateNestedManyWithoutReviewedByInput
+  timesheetEntries?: Prisma.TimesheetEntryUncheckedCreateNestedManyWithoutUserInput
+  attendanceEvents?: Prisma.AttendanceEventUncheckedCreateNestedManyWithoutUserInput
   stockMovementsCreated?: Prisma.StockMovementUncheckedCreateNestedManyWithoutCreatedByInput
   createdInvoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutCreatedByInput
   createdPayments?: Prisma.PaymentUncheckedCreateNestedManyWithoutCreatedByInput
@@ -1706,6 +1777,9 @@ export type UserCreateWithoutDeactivatedMemberInput = {
   incidentsReported?: Prisma.IncidentCreateNestedManyWithoutReportedByInput
   incidentsAssigned?: Prisma.IncidentCreateNestedManyWithoutAssigneeInput
   timesheetsReviewed?: Prisma.TimesheetCreateNestedManyWithoutReviewedByInput
+  timesheetEntriesReviewed?: Prisma.TimesheetEntryCreateNestedManyWithoutReviewedByInput
+  timesheetEntries?: Prisma.TimesheetEntryCreateNestedManyWithoutUserInput
+  attendanceEvents?: Prisma.AttendanceEventCreateNestedManyWithoutUserInput
   stockMovementsCreated?: Prisma.StockMovementCreateNestedManyWithoutCreatedByInput
   createdInvoices?: Prisma.InvoiceCreateNestedManyWithoutCreatedByInput
   createdPayments?: Prisma.PaymentCreateNestedManyWithoutCreatedByInput
@@ -1765,6 +1839,9 @@ export type UserUncheckedCreateWithoutDeactivatedMemberInput = {
   incidentsReported?: Prisma.IncidentUncheckedCreateNestedManyWithoutReportedByInput
   incidentsAssigned?: Prisma.IncidentUncheckedCreateNestedManyWithoutAssigneeInput
   timesheetsReviewed?: Prisma.TimesheetUncheckedCreateNestedManyWithoutReviewedByInput
+  timesheetEntriesReviewed?: Prisma.TimesheetEntryUncheckedCreateNestedManyWithoutReviewedByInput
+  timesheetEntries?: Prisma.TimesheetEntryUncheckedCreateNestedManyWithoutUserInput
+  attendanceEvents?: Prisma.AttendanceEventUncheckedCreateNestedManyWithoutUserInput
   stockMovementsCreated?: Prisma.StockMovementUncheckedCreateNestedManyWithoutCreatedByInput
   createdInvoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutCreatedByInput
   createdPayments?: Prisma.PaymentUncheckedCreateNestedManyWithoutCreatedByInput
@@ -1840,6 +1917,9 @@ export type UserUpdateWithoutMembershipsInput = {
   incidentsReported?: Prisma.IncidentUpdateManyWithoutReportedByNestedInput
   incidentsAssigned?: Prisma.IncidentUpdateManyWithoutAssigneeNestedInput
   timesheetsReviewed?: Prisma.TimesheetUpdateManyWithoutReviewedByNestedInput
+  timesheetEntriesReviewed?: Prisma.TimesheetEntryUpdateManyWithoutReviewedByNestedInput
+  timesheetEntries?: Prisma.TimesheetEntryUpdateManyWithoutUserNestedInput
+  attendanceEvents?: Prisma.AttendanceEventUpdateManyWithoutUserNestedInput
   stockMovementsCreated?: Prisma.StockMovementUpdateManyWithoutCreatedByNestedInput
   createdInvoices?: Prisma.InvoiceUpdateManyWithoutCreatedByNestedInput
   createdPayments?: Prisma.PaymentUpdateManyWithoutCreatedByNestedInput
@@ -1899,6 +1979,9 @@ export type UserUncheckedUpdateWithoutMembershipsInput = {
   incidentsReported?: Prisma.IncidentUncheckedUpdateManyWithoutReportedByNestedInput
   incidentsAssigned?: Prisma.IncidentUncheckedUpdateManyWithoutAssigneeNestedInput
   timesheetsReviewed?: Prisma.TimesheetUncheckedUpdateManyWithoutReviewedByNestedInput
+  timesheetEntriesReviewed?: Prisma.TimesheetEntryUncheckedUpdateManyWithoutReviewedByNestedInput
+  timesheetEntries?: Prisma.TimesheetEntryUncheckedUpdateManyWithoutUserNestedInput
+  attendanceEvents?: Prisma.AttendanceEventUncheckedUpdateManyWithoutUserNestedInput
   stockMovementsCreated?: Prisma.StockMovementUncheckedUpdateManyWithoutCreatedByNestedInput
   createdInvoices?: Prisma.InvoiceUncheckedUpdateManyWithoutCreatedByNestedInput
   createdPayments?: Prisma.PaymentUncheckedUpdateManyWithoutCreatedByNestedInput
@@ -1969,6 +2052,9 @@ export type UserUpdateWithoutDeactivatedMemberInput = {
   incidentsReported?: Prisma.IncidentUpdateManyWithoutReportedByNestedInput
   incidentsAssigned?: Prisma.IncidentUpdateManyWithoutAssigneeNestedInput
   timesheetsReviewed?: Prisma.TimesheetUpdateManyWithoutReviewedByNestedInput
+  timesheetEntriesReviewed?: Prisma.TimesheetEntryUpdateManyWithoutReviewedByNestedInput
+  timesheetEntries?: Prisma.TimesheetEntryUpdateManyWithoutUserNestedInput
+  attendanceEvents?: Prisma.AttendanceEventUpdateManyWithoutUserNestedInput
   stockMovementsCreated?: Prisma.StockMovementUpdateManyWithoutCreatedByNestedInput
   createdInvoices?: Prisma.InvoiceUpdateManyWithoutCreatedByNestedInput
   createdPayments?: Prisma.PaymentUpdateManyWithoutCreatedByNestedInput
@@ -2028,6 +2114,9 @@ export type UserUncheckedUpdateWithoutDeactivatedMemberInput = {
   incidentsReported?: Prisma.IncidentUncheckedUpdateManyWithoutReportedByNestedInput
   incidentsAssigned?: Prisma.IncidentUncheckedUpdateManyWithoutAssigneeNestedInput
   timesheetsReviewed?: Prisma.TimesheetUncheckedUpdateManyWithoutReviewedByNestedInput
+  timesheetEntriesReviewed?: Prisma.TimesheetEntryUncheckedUpdateManyWithoutReviewedByNestedInput
+  timesheetEntries?: Prisma.TimesheetEntryUncheckedUpdateManyWithoutUserNestedInput
+  attendanceEvents?: Prisma.AttendanceEventUncheckedUpdateManyWithoutUserNestedInput
   stockMovementsCreated?: Prisma.StockMovementUncheckedUpdateManyWithoutCreatedByNestedInput
   createdInvoices?: Prisma.InvoiceUncheckedUpdateManyWithoutCreatedByNestedInput
   createdPayments?: Prisma.PaymentUncheckedUpdateManyWithoutCreatedByNestedInput
@@ -2087,6 +2176,9 @@ export type UserCreateWithoutInvitesSentInput = {
   incidentsReported?: Prisma.IncidentCreateNestedManyWithoutReportedByInput
   incidentsAssigned?: Prisma.IncidentCreateNestedManyWithoutAssigneeInput
   timesheetsReviewed?: Prisma.TimesheetCreateNestedManyWithoutReviewedByInput
+  timesheetEntriesReviewed?: Prisma.TimesheetEntryCreateNestedManyWithoutReviewedByInput
+  timesheetEntries?: Prisma.TimesheetEntryCreateNestedManyWithoutUserInput
+  attendanceEvents?: Prisma.AttendanceEventCreateNestedManyWithoutUserInput
   stockMovementsCreated?: Prisma.StockMovementCreateNestedManyWithoutCreatedByInput
   createdInvoices?: Prisma.InvoiceCreateNestedManyWithoutCreatedByInput
   createdPayments?: Prisma.PaymentCreateNestedManyWithoutCreatedByInput
@@ -2146,6 +2238,9 @@ export type UserUncheckedCreateWithoutInvitesSentInput = {
   incidentsReported?: Prisma.IncidentUncheckedCreateNestedManyWithoutReportedByInput
   incidentsAssigned?: Prisma.IncidentUncheckedCreateNestedManyWithoutAssigneeInput
   timesheetsReviewed?: Prisma.TimesheetUncheckedCreateNestedManyWithoutReviewedByInput
+  timesheetEntriesReviewed?: Prisma.TimesheetEntryUncheckedCreateNestedManyWithoutReviewedByInput
+  timesheetEntries?: Prisma.TimesheetEntryUncheckedCreateNestedManyWithoutUserInput
+  attendanceEvents?: Prisma.AttendanceEventUncheckedCreateNestedManyWithoutUserInput
   stockMovementsCreated?: Prisma.StockMovementUncheckedCreateNestedManyWithoutCreatedByInput
   createdInvoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutCreatedByInput
   createdPayments?: Prisma.PaymentUncheckedCreateNestedManyWithoutCreatedByInput
@@ -2210,6 +2305,9 @@ export type UserCreateWithoutInvitesAcceptedInput = {
   incidentsReported?: Prisma.IncidentCreateNestedManyWithoutReportedByInput
   incidentsAssigned?: Prisma.IncidentCreateNestedManyWithoutAssigneeInput
   timesheetsReviewed?: Prisma.TimesheetCreateNestedManyWithoutReviewedByInput
+  timesheetEntriesReviewed?: Prisma.TimesheetEntryCreateNestedManyWithoutReviewedByInput
+  timesheetEntries?: Prisma.TimesheetEntryCreateNestedManyWithoutUserInput
+  attendanceEvents?: Prisma.AttendanceEventCreateNestedManyWithoutUserInput
   stockMovementsCreated?: Prisma.StockMovementCreateNestedManyWithoutCreatedByInput
   createdInvoices?: Prisma.InvoiceCreateNestedManyWithoutCreatedByInput
   createdPayments?: Prisma.PaymentCreateNestedManyWithoutCreatedByInput
@@ -2269,6 +2367,9 @@ export type UserUncheckedCreateWithoutInvitesAcceptedInput = {
   incidentsReported?: Prisma.IncidentUncheckedCreateNestedManyWithoutReportedByInput
   incidentsAssigned?: Prisma.IncidentUncheckedCreateNestedManyWithoutAssigneeInput
   timesheetsReviewed?: Prisma.TimesheetUncheckedCreateNestedManyWithoutReviewedByInput
+  timesheetEntriesReviewed?: Prisma.TimesheetEntryUncheckedCreateNestedManyWithoutReviewedByInput
+  timesheetEntries?: Prisma.TimesheetEntryUncheckedCreateNestedManyWithoutUserInput
+  attendanceEvents?: Prisma.AttendanceEventUncheckedCreateNestedManyWithoutUserInput
   stockMovementsCreated?: Prisma.StockMovementUncheckedCreateNestedManyWithoutCreatedByInput
   createdInvoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutCreatedByInput
   createdPayments?: Prisma.PaymentUncheckedCreateNestedManyWithoutCreatedByInput
@@ -2333,6 +2434,9 @@ export type UserCreateWithoutInviteRevokedInput = {
   incidentsReported?: Prisma.IncidentCreateNestedManyWithoutReportedByInput
   incidentsAssigned?: Prisma.IncidentCreateNestedManyWithoutAssigneeInput
   timesheetsReviewed?: Prisma.TimesheetCreateNestedManyWithoutReviewedByInput
+  timesheetEntriesReviewed?: Prisma.TimesheetEntryCreateNestedManyWithoutReviewedByInput
+  timesheetEntries?: Prisma.TimesheetEntryCreateNestedManyWithoutUserInput
+  attendanceEvents?: Prisma.AttendanceEventCreateNestedManyWithoutUserInput
   stockMovementsCreated?: Prisma.StockMovementCreateNestedManyWithoutCreatedByInput
   createdInvoices?: Prisma.InvoiceCreateNestedManyWithoutCreatedByInput
   createdPayments?: Prisma.PaymentCreateNestedManyWithoutCreatedByInput
@@ -2392,6 +2496,9 @@ export type UserUncheckedCreateWithoutInviteRevokedInput = {
   incidentsReported?: Prisma.IncidentUncheckedCreateNestedManyWithoutReportedByInput
   incidentsAssigned?: Prisma.IncidentUncheckedCreateNestedManyWithoutAssigneeInput
   timesheetsReviewed?: Prisma.TimesheetUncheckedCreateNestedManyWithoutReviewedByInput
+  timesheetEntriesReviewed?: Prisma.TimesheetEntryUncheckedCreateNestedManyWithoutReviewedByInput
+  timesheetEntries?: Prisma.TimesheetEntryUncheckedCreateNestedManyWithoutUserInput
+  attendanceEvents?: Prisma.AttendanceEventUncheckedCreateNestedManyWithoutUserInput
   stockMovementsCreated?: Prisma.StockMovementUncheckedCreateNestedManyWithoutCreatedByInput
   createdInvoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutCreatedByInput
   createdPayments?: Prisma.PaymentUncheckedCreateNestedManyWithoutCreatedByInput
@@ -2467,6 +2574,9 @@ export type UserUpdateWithoutInvitesSentInput = {
   incidentsReported?: Prisma.IncidentUpdateManyWithoutReportedByNestedInput
   incidentsAssigned?: Prisma.IncidentUpdateManyWithoutAssigneeNestedInput
   timesheetsReviewed?: Prisma.TimesheetUpdateManyWithoutReviewedByNestedInput
+  timesheetEntriesReviewed?: Prisma.TimesheetEntryUpdateManyWithoutReviewedByNestedInput
+  timesheetEntries?: Prisma.TimesheetEntryUpdateManyWithoutUserNestedInput
+  attendanceEvents?: Prisma.AttendanceEventUpdateManyWithoutUserNestedInput
   stockMovementsCreated?: Prisma.StockMovementUpdateManyWithoutCreatedByNestedInput
   createdInvoices?: Prisma.InvoiceUpdateManyWithoutCreatedByNestedInput
   createdPayments?: Prisma.PaymentUpdateManyWithoutCreatedByNestedInput
@@ -2526,6 +2636,9 @@ export type UserUncheckedUpdateWithoutInvitesSentInput = {
   incidentsReported?: Prisma.IncidentUncheckedUpdateManyWithoutReportedByNestedInput
   incidentsAssigned?: Prisma.IncidentUncheckedUpdateManyWithoutAssigneeNestedInput
   timesheetsReviewed?: Prisma.TimesheetUncheckedUpdateManyWithoutReviewedByNestedInput
+  timesheetEntriesReviewed?: Prisma.TimesheetEntryUncheckedUpdateManyWithoutReviewedByNestedInput
+  timesheetEntries?: Prisma.TimesheetEntryUncheckedUpdateManyWithoutUserNestedInput
+  attendanceEvents?: Prisma.AttendanceEventUncheckedUpdateManyWithoutUserNestedInput
   stockMovementsCreated?: Prisma.StockMovementUncheckedUpdateManyWithoutCreatedByNestedInput
   createdInvoices?: Prisma.InvoiceUncheckedUpdateManyWithoutCreatedByNestedInput
   createdPayments?: Prisma.PaymentUncheckedUpdateManyWithoutCreatedByNestedInput
@@ -2596,6 +2709,9 @@ export type UserUpdateWithoutInvitesAcceptedInput = {
   incidentsReported?: Prisma.IncidentUpdateManyWithoutReportedByNestedInput
   incidentsAssigned?: Prisma.IncidentUpdateManyWithoutAssigneeNestedInput
   timesheetsReviewed?: Prisma.TimesheetUpdateManyWithoutReviewedByNestedInput
+  timesheetEntriesReviewed?: Prisma.TimesheetEntryUpdateManyWithoutReviewedByNestedInput
+  timesheetEntries?: Prisma.TimesheetEntryUpdateManyWithoutUserNestedInput
+  attendanceEvents?: Prisma.AttendanceEventUpdateManyWithoutUserNestedInput
   stockMovementsCreated?: Prisma.StockMovementUpdateManyWithoutCreatedByNestedInput
   createdInvoices?: Prisma.InvoiceUpdateManyWithoutCreatedByNestedInput
   createdPayments?: Prisma.PaymentUpdateManyWithoutCreatedByNestedInput
@@ -2655,6 +2771,9 @@ export type UserUncheckedUpdateWithoutInvitesAcceptedInput = {
   incidentsReported?: Prisma.IncidentUncheckedUpdateManyWithoutReportedByNestedInput
   incidentsAssigned?: Prisma.IncidentUncheckedUpdateManyWithoutAssigneeNestedInput
   timesheetsReviewed?: Prisma.TimesheetUncheckedUpdateManyWithoutReviewedByNestedInput
+  timesheetEntriesReviewed?: Prisma.TimesheetEntryUncheckedUpdateManyWithoutReviewedByNestedInput
+  timesheetEntries?: Prisma.TimesheetEntryUncheckedUpdateManyWithoutUserNestedInput
+  attendanceEvents?: Prisma.AttendanceEventUncheckedUpdateManyWithoutUserNestedInput
   stockMovementsCreated?: Prisma.StockMovementUncheckedUpdateManyWithoutCreatedByNestedInput
   createdInvoices?: Prisma.InvoiceUncheckedUpdateManyWithoutCreatedByNestedInput
   createdPayments?: Prisma.PaymentUncheckedUpdateManyWithoutCreatedByNestedInput
@@ -2725,6 +2844,9 @@ export type UserUpdateWithoutInviteRevokedInput = {
   incidentsReported?: Prisma.IncidentUpdateManyWithoutReportedByNestedInput
   incidentsAssigned?: Prisma.IncidentUpdateManyWithoutAssigneeNestedInput
   timesheetsReviewed?: Prisma.TimesheetUpdateManyWithoutReviewedByNestedInput
+  timesheetEntriesReviewed?: Prisma.TimesheetEntryUpdateManyWithoutReviewedByNestedInput
+  timesheetEntries?: Prisma.TimesheetEntryUpdateManyWithoutUserNestedInput
+  attendanceEvents?: Prisma.AttendanceEventUpdateManyWithoutUserNestedInput
   stockMovementsCreated?: Prisma.StockMovementUpdateManyWithoutCreatedByNestedInput
   createdInvoices?: Prisma.InvoiceUpdateManyWithoutCreatedByNestedInput
   createdPayments?: Prisma.PaymentUpdateManyWithoutCreatedByNestedInput
@@ -2784,6 +2906,9 @@ export type UserUncheckedUpdateWithoutInviteRevokedInput = {
   incidentsReported?: Prisma.IncidentUncheckedUpdateManyWithoutReportedByNestedInput
   incidentsAssigned?: Prisma.IncidentUncheckedUpdateManyWithoutAssigneeNestedInput
   timesheetsReviewed?: Prisma.TimesheetUncheckedUpdateManyWithoutReviewedByNestedInput
+  timesheetEntriesReviewed?: Prisma.TimesheetEntryUncheckedUpdateManyWithoutReviewedByNestedInput
+  timesheetEntries?: Prisma.TimesheetEntryUncheckedUpdateManyWithoutUserNestedInput
+  attendanceEvents?: Prisma.AttendanceEventUncheckedUpdateManyWithoutUserNestedInput
   stockMovementsCreated?: Prisma.StockMovementUncheckedUpdateManyWithoutCreatedByNestedInput
   createdInvoices?: Prisma.InvoiceUncheckedUpdateManyWithoutCreatedByNestedInput
   createdPayments?: Prisma.PaymentUncheckedUpdateManyWithoutCreatedByNestedInput
@@ -2843,6 +2968,9 @@ export type UserCreateWithoutOtpInput = {
   incidentsReported?: Prisma.IncidentCreateNestedManyWithoutReportedByInput
   incidentsAssigned?: Prisma.IncidentCreateNestedManyWithoutAssigneeInput
   timesheetsReviewed?: Prisma.TimesheetCreateNestedManyWithoutReviewedByInput
+  timesheetEntriesReviewed?: Prisma.TimesheetEntryCreateNestedManyWithoutReviewedByInput
+  timesheetEntries?: Prisma.TimesheetEntryCreateNestedManyWithoutUserInput
+  attendanceEvents?: Prisma.AttendanceEventCreateNestedManyWithoutUserInput
   stockMovementsCreated?: Prisma.StockMovementCreateNestedManyWithoutCreatedByInput
   createdInvoices?: Prisma.InvoiceCreateNestedManyWithoutCreatedByInput
   createdPayments?: Prisma.PaymentCreateNestedManyWithoutCreatedByInput
@@ -2902,6 +3030,9 @@ export type UserUncheckedCreateWithoutOtpInput = {
   incidentsReported?: Prisma.IncidentUncheckedCreateNestedManyWithoutReportedByInput
   incidentsAssigned?: Prisma.IncidentUncheckedCreateNestedManyWithoutAssigneeInput
   timesheetsReviewed?: Prisma.TimesheetUncheckedCreateNestedManyWithoutReviewedByInput
+  timesheetEntriesReviewed?: Prisma.TimesheetEntryUncheckedCreateNestedManyWithoutReviewedByInput
+  timesheetEntries?: Prisma.TimesheetEntryUncheckedCreateNestedManyWithoutUserInput
+  attendanceEvents?: Prisma.AttendanceEventUncheckedCreateNestedManyWithoutUserInput
   stockMovementsCreated?: Prisma.StockMovementUncheckedCreateNestedManyWithoutCreatedByInput
   createdInvoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutCreatedByInput
   createdPayments?: Prisma.PaymentUncheckedCreateNestedManyWithoutCreatedByInput
@@ -2977,6 +3108,9 @@ export type UserUpdateWithoutOtpInput = {
   incidentsReported?: Prisma.IncidentUpdateManyWithoutReportedByNestedInput
   incidentsAssigned?: Prisma.IncidentUpdateManyWithoutAssigneeNestedInput
   timesheetsReviewed?: Prisma.TimesheetUpdateManyWithoutReviewedByNestedInput
+  timesheetEntriesReviewed?: Prisma.TimesheetEntryUpdateManyWithoutReviewedByNestedInput
+  timesheetEntries?: Prisma.TimesheetEntryUpdateManyWithoutUserNestedInput
+  attendanceEvents?: Prisma.AttendanceEventUpdateManyWithoutUserNestedInput
   stockMovementsCreated?: Prisma.StockMovementUpdateManyWithoutCreatedByNestedInput
   createdInvoices?: Prisma.InvoiceUpdateManyWithoutCreatedByNestedInput
   createdPayments?: Prisma.PaymentUpdateManyWithoutCreatedByNestedInput
@@ -3036,6 +3170,9 @@ export type UserUncheckedUpdateWithoutOtpInput = {
   incidentsReported?: Prisma.IncidentUncheckedUpdateManyWithoutReportedByNestedInput
   incidentsAssigned?: Prisma.IncidentUncheckedUpdateManyWithoutAssigneeNestedInput
   timesheetsReviewed?: Prisma.TimesheetUncheckedUpdateManyWithoutReviewedByNestedInput
+  timesheetEntriesReviewed?: Prisma.TimesheetEntryUncheckedUpdateManyWithoutReviewedByNestedInput
+  timesheetEntries?: Prisma.TimesheetEntryUncheckedUpdateManyWithoutUserNestedInput
+  attendanceEvents?: Prisma.AttendanceEventUncheckedUpdateManyWithoutUserNestedInput
   stockMovementsCreated?: Prisma.StockMovementUncheckedUpdateManyWithoutCreatedByNestedInput
   createdInvoices?: Prisma.InvoiceUncheckedUpdateManyWithoutCreatedByNestedInput
   createdPayments?: Prisma.PaymentUncheckedUpdateManyWithoutCreatedByNestedInput
@@ -3095,6 +3232,9 @@ export type UserCreateWithoutSessionsInput = {
   incidentsReported?: Prisma.IncidentCreateNestedManyWithoutReportedByInput
   incidentsAssigned?: Prisma.IncidentCreateNestedManyWithoutAssigneeInput
   timesheetsReviewed?: Prisma.TimesheetCreateNestedManyWithoutReviewedByInput
+  timesheetEntriesReviewed?: Prisma.TimesheetEntryCreateNestedManyWithoutReviewedByInput
+  timesheetEntries?: Prisma.TimesheetEntryCreateNestedManyWithoutUserInput
+  attendanceEvents?: Prisma.AttendanceEventCreateNestedManyWithoutUserInput
   stockMovementsCreated?: Prisma.StockMovementCreateNestedManyWithoutCreatedByInput
   createdInvoices?: Prisma.InvoiceCreateNestedManyWithoutCreatedByInput
   createdPayments?: Prisma.PaymentCreateNestedManyWithoutCreatedByInput
@@ -3154,6 +3294,9 @@ export type UserUncheckedCreateWithoutSessionsInput = {
   incidentsReported?: Prisma.IncidentUncheckedCreateNestedManyWithoutReportedByInput
   incidentsAssigned?: Prisma.IncidentUncheckedCreateNestedManyWithoutAssigneeInput
   timesheetsReviewed?: Prisma.TimesheetUncheckedCreateNestedManyWithoutReviewedByInput
+  timesheetEntriesReviewed?: Prisma.TimesheetEntryUncheckedCreateNestedManyWithoutReviewedByInput
+  timesheetEntries?: Prisma.TimesheetEntryUncheckedCreateNestedManyWithoutUserInput
+  attendanceEvents?: Prisma.AttendanceEventUncheckedCreateNestedManyWithoutUserInput
   stockMovementsCreated?: Prisma.StockMovementUncheckedCreateNestedManyWithoutCreatedByInput
   createdInvoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutCreatedByInput
   createdPayments?: Prisma.PaymentUncheckedCreateNestedManyWithoutCreatedByInput
@@ -3229,6 +3372,9 @@ export type UserUpdateWithoutSessionsInput = {
   incidentsReported?: Prisma.IncidentUpdateManyWithoutReportedByNestedInput
   incidentsAssigned?: Prisma.IncidentUpdateManyWithoutAssigneeNestedInput
   timesheetsReviewed?: Prisma.TimesheetUpdateManyWithoutReviewedByNestedInput
+  timesheetEntriesReviewed?: Prisma.TimesheetEntryUpdateManyWithoutReviewedByNestedInput
+  timesheetEntries?: Prisma.TimesheetEntryUpdateManyWithoutUserNestedInput
+  attendanceEvents?: Prisma.AttendanceEventUpdateManyWithoutUserNestedInput
   stockMovementsCreated?: Prisma.StockMovementUpdateManyWithoutCreatedByNestedInput
   createdInvoices?: Prisma.InvoiceUpdateManyWithoutCreatedByNestedInput
   createdPayments?: Prisma.PaymentUpdateManyWithoutCreatedByNestedInput
@@ -3288,6 +3434,9 @@ export type UserUncheckedUpdateWithoutSessionsInput = {
   incidentsReported?: Prisma.IncidentUncheckedUpdateManyWithoutReportedByNestedInput
   incidentsAssigned?: Prisma.IncidentUncheckedUpdateManyWithoutAssigneeNestedInput
   timesheetsReviewed?: Prisma.TimesheetUncheckedUpdateManyWithoutReviewedByNestedInput
+  timesheetEntriesReviewed?: Prisma.TimesheetEntryUncheckedUpdateManyWithoutReviewedByNestedInput
+  timesheetEntries?: Prisma.TimesheetEntryUncheckedUpdateManyWithoutUserNestedInput
+  attendanceEvents?: Prisma.AttendanceEventUncheckedUpdateManyWithoutUserNestedInput
   stockMovementsCreated?: Prisma.StockMovementUncheckedUpdateManyWithoutCreatedByNestedInput
   createdInvoices?: Prisma.InvoiceUncheckedUpdateManyWithoutCreatedByNestedInput
   createdPayments?: Prisma.PaymentUncheckedUpdateManyWithoutCreatedByNestedInput
@@ -3347,6 +3496,9 @@ export type UserCreateWithoutAdmissionsAdmittedInput = {
   incidentsReported?: Prisma.IncidentCreateNestedManyWithoutReportedByInput
   incidentsAssigned?: Prisma.IncidentCreateNestedManyWithoutAssigneeInput
   timesheetsReviewed?: Prisma.TimesheetCreateNestedManyWithoutReviewedByInput
+  timesheetEntriesReviewed?: Prisma.TimesheetEntryCreateNestedManyWithoutReviewedByInput
+  timesheetEntries?: Prisma.TimesheetEntryCreateNestedManyWithoutUserInput
+  attendanceEvents?: Prisma.AttendanceEventCreateNestedManyWithoutUserInput
   stockMovementsCreated?: Prisma.StockMovementCreateNestedManyWithoutCreatedByInput
   createdInvoices?: Prisma.InvoiceCreateNestedManyWithoutCreatedByInput
   createdPayments?: Prisma.PaymentCreateNestedManyWithoutCreatedByInput
@@ -3406,6 +3558,9 @@ export type UserUncheckedCreateWithoutAdmissionsAdmittedInput = {
   incidentsReported?: Prisma.IncidentUncheckedCreateNestedManyWithoutReportedByInput
   incidentsAssigned?: Prisma.IncidentUncheckedCreateNestedManyWithoutAssigneeInput
   timesheetsReviewed?: Prisma.TimesheetUncheckedCreateNestedManyWithoutReviewedByInput
+  timesheetEntriesReviewed?: Prisma.TimesheetEntryUncheckedCreateNestedManyWithoutReviewedByInput
+  timesheetEntries?: Prisma.TimesheetEntryUncheckedCreateNestedManyWithoutUserInput
+  attendanceEvents?: Prisma.AttendanceEventUncheckedCreateNestedManyWithoutUserInput
   stockMovementsCreated?: Prisma.StockMovementUncheckedCreateNestedManyWithoutCreatedByInput
   createdInvoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutCreatedByInput
   createdPayments?: Prisma.PaymentUncheckedCreateNestedManyWithoutCreatedByInput
@@ -3470,6 +3625,9 @@ export type UserCreateWithoutAdmissionsDischargedInput = {
   incidentsReported?: Prisma.IncidentCreateNestedManyWithoutReportedByInput
   incidentsAssigned?: Prisma.IncidentCreateNestedManyWithoutAssigneeInput
   timesheetsReviewed?: Prisma.TimesheetCreateNestedManyWithoutReviewedByInput
+  timesheetEntriesReviewed?: Prisma.TimesheetEntryCreateNestedManyWithoutReviewedByInput
+  timesheetEntries?: Prisma.TimesheetEntryCreateNestedManyWithoutUserInput
+  attendanceEvents?: Prisma.AttendanceEventCreateNestedManyWithoutUserInput
   stockMovementsCreated?: Prisma.StockMovementCreateNestedManyWithoutCreatedByInput
   createdInvoices?: Prisma.InvoiceCreateNestedManyWithoutCreatedByInput
   createdPayments?: Prisma.PaymentCreateNestedManyWithoutCreatedByInput
@@ -3529,6 +3687,9 @@ export type UserUncheckedCreateWithoutAdmissionsDischargedInput = {
   incidentsReported?: Prisma.IncidentUncheckedCreateNestedManyWithoutReportedByInput
   incidentsAssigned?: Prisma.IncidentUncheckedCreateNestedManyWithoutAssigneeInput
   timesheetsReviewed?: Prisma.TimesheetUncheckedCreateNestedManyWithoutReviewedByInput
+  timesheetEntriesReviewed?: Prisma.TimesheetEntryUncheckedCreateNestedManyWithoutReviewedByInput
+  timesheetEntries?: Prisma.TimesheetEntryUncheckedCreateNestedManyWithoutUserInput
+  attendanceEvents?: Prisma.AttendanceEventUncheckedCreateNestedManyWithoutUserInput
   stockMovementsCreated?: Prisma.StockMovementUncheckedCreateNestedManyWithoutCreatedByInput
   createdInvoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutCreatedByInput
   createdPayments?: Prisma.PaymentUncheckedCreateNestedManyWithoutCreatedByInput
@@ -3604,6 +3765,9 @@ export type UserUpdateWithoutAdmissionsAdmittedInput = {
   incidentsReported?: Prisma.IncidentUpdateManyWithoutReportedByNestedInput
   incidentsAssigned?: Prisma.IncidentUpdateManyWithoutAssigneeNestedInput
   timesheetsReviewed?: Prisma.TimesheetUpdateManyWithoutReviewedByNestedInput
+  timesheetEntriesReviewed?: Prisma.TimesheetEntryUpdateManyWithoutReviewedByNestedInput
+  timesheetEntries?: Prisma.TimesheetEntryUpdateManyWithoutUserNestedInput
+  attendanceEvents?: Prisma.AttendanceEventUpdateManyWithoutUserNestedInput
   stockMovementsCreated?: Prisma.StockMovementUpdateManyWithoutCreatedByNestedInput
   createdInvoices?: Prisma.InvoiceUpdateManyWithoutCreatedByNestedInput
   createdPayments?: Prisma.PaymentUpdateManyWithoutCreatedByNestedInput
@@ -3663,6 +3827,9 @@ export type UserUncheckedUpdateWithoutAdmissionsAdmittedInput = {
   incidentsReported?: Prisma.IncidentUncheckedUpdateManyWithoutReportedByNestedInput
   incidentsAssigned?: Prisma.IncidentUncheckedUpdateManyWithoutAssigneeNestedInput
   timesheetsReviewed?: Prisma.TimesheetUncheckedUpdateManyWithoutReviewedByNestedInput
+  timesheetEntriesReviewed?: Prisma.TimesheetEntryUncheckedUpdateManyWithoutReviewedByNestedInput
+  timesheetEntries?: Prisma.TimesheetEntryUncheckedUpdateManyWithoutUserNestedInput
+  attendanceEvents?: Prisma.AttendanceEventUncheckedUpdateManyWithoutUserNestedInput
   stockMovementsCreated?: Prisma.StockMovementUncheckedUpdateManyWithoutCreatedByNestedInput
   createdInvoices?: Prisma.InvoiceUncheckedUpdateManyWithoutCreatedByNestedInput
   createdPayments?: Prisma.PaymentUncheckedUpdateManyWithoutCreatedByNestedInput
@@ -3733,6 +3900,9 @@ export type UserUpdateWithoutAdmissionsDischargedInput = {
   incidentsReported?: Prisma.IncidentUpdateManyWithoutReportedByNestedInput
   incidentsAssigned?: Prisma.IncidentUpdateManyWithoutAssigneeNestedInput
   timesheetsReviewed?: Prisma.TimesheetUpdateManyWithoutReviewedByNestedInput
+  timesheetEntriesReviewed?: Prisma.TimesheetEntryUpdateManyWithoutReviewedByNestedInput
+  timesheetEntries?: Prisma.TimesheetEntryUpdateManyWithoutUserNestedInput
+  attendanceEvents?: Prisma.AttendanceEventUpdateManyWithoutUserNestedInput
   stockMovementsCreated?: Prisma.StockMovementUpdateManyWithoutCreatedByNestedInput
   createdInvoices?: Prisma.InvoiceUpdateManyWithoutCreatedByNestedInput
   createdPayments?: Prisma.PaymentUpdateManyWithoutCreatedByNestedInput
@@ -3792,6 +3962,9 @@ export type UserUncheckedUpdateWithoutAdmissionsDischargedInput = {
   incidentsReported?: Prisma.IncidentUncheckedUpdateManyWithoutReportedByNestedInput
   incidentsAssigned?: Prisma.IncidentUncheckedUpdateManyWithoutAssigneeNestedInput
   timesheetsReviewed?: Prisma.TimesheetUncheckedUpdateManyWithoutReviewedByNestedInput
+  timesheetEntriesReviewed?: Prisma.TimesheetEntryUncheckedUpdateManyWithoutReviewedByNestedInput
+  timesheetEntries?: Prisma.TimesheetEntryUncheckedUpdateManyWithoutUserNestedInput
+  attendanceEvents?: Prisma.AttendanceEventUncheckedUpdateManyWithoutUserNestedInput
   stockMovementsCreated?: Prisma.StockMovementUncheckedUpdateManyWithoutCreatedByNestedInput
   createdInvoices?: Prisma.InvoiceUncheckedUpdateManyWithoutCreatedByNestedInput
   createdPayments?: Prisma.PaymentUncheckedUpdateManyWithoutCreatedByNestedInput
@@ -3851,6 +4024,9 @@ export type UserCreateWithoutAppointmentsAsClinicianInput = {
   incidentsReported?: Prisma.IncidentCreateNestedManyWithoutReportedByInput
   incidentsAssigned?: Prisma.IncidentCreateNestedManyWithoutAssigneeInput
   timesheetsReviewed?: Prisma.TimesheetCreateNestedManyWithoutReviewedByInput
+  timesheetEntriesReviewed?: Prisma.TimesheetEntryCreateNestedManyWithoutReviewedByInput
+  timesheetEntries?: Prisma.TimesheetEntryCreateNestedManyWithoutUserInput
+  attendanceEvents?: Prisma.AttendanceEventCreateNestedManyWithoutUserInput
   stockMovementsCreated?: Prisma.StockMovementCreateNestedManyWithoutCreatedByInput
   createdInvoices?: Prisma.InvoiceCreateNestedManyWithoutCreatedByInput
   createdPayments?: Prisma.PaymentCreateNestedManyWithoutCreatedByInput
@@ -3910,6 +4086,9 @@ export type UserUncheckedCreateWithoutAppointmentsAsClinicianInput = {
   incidentsReported?: Prisma.IncidentUncheckedCreateNestedManyWithoutReportedByInput
   incidentsAssigned?: Prisma.IncidentUncheckedCreateNestedManyWithoutAssigneeInput
   timesheetsReviewed?: Prisma.TimesheetUncheckedCreateNestedManyWithoutReviewedByInput
+  timesheetEntriesReviewed?: Prisma.TimesheetEntryUncheckedCreateNestedManyWithoutReviewedByInput
+  timesheetEntries?: Prisma.TimesheetEntryUncheckedCreateNestedManyWithoutUserInput
+  attendanceEvents?: Prisma.AttendanceEventUncheckedCreateNestedManyWithoutUserInput
   stockMovementsCreated?: Prisma.StockMovementUncheckedCreateNestedManyWithoutCreatedByInput
   createdInvoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutCreatedByInput
   createdPayments?: Prisma.PaymentUncheckedCreateNestedManyWithoutCreatedByInput
@@ -3985,6 +4164,9 @@ export type UserUpdateWithoutAppointmentsAsClinicianInput = {
   incidentsReported?: Prisma.IncidentUpdateManyWithoutReportedByNestedInput
   incidentsAssigned?: Prisma.IncidentUpdateManyWithoutAssigneeNestedInput
   timesheetsReviewed?: Prisma.TimesheetUpdateManyWithoutReviewedByNestedInput
+  timesheetEntriesReviewed?: Prisma.TimesheetEntryUpdateManyWithoutReviewedByNestedInput
+  timesheetEntries?: Prisma.TimesheetEntryUpdateManyWithoutUserNestedInput
+  attendanceEvents?: Prisma.AttendanceEventUpdateManyWithoutUserNestedInput
   stockMovementsCreated?: Prisma.StockMovementUpdateManyWithoutCreatedByNestedInput
   createdInvoices?: Prisma.InvoiceUpdateManyWithoutCreatedByNestedInput
   createdPayments?: Prisma.PaymentUpdateManyWithoutCreatedByNestedInput
@@ -4044,6 +4226,9 @@ export type UserUncheckedUpdateWithoutAppointmentsAsClinicianInput = {
   incidentsReported?: Prisma.IncidentUncheckedUpdateManyWithoutReportedByNestedInput
   incidentsAssigned?: Prisma.IncidentUncheckedUpdateManyWithoutAssigneeNestedInput
   timesheetsReviewed?: Prisma.TimesheetUncheckedUpdateManyWithoutReviewedByNestedInput
+  timesheetEntriesReviewed?: Prisma.TimesheetEntryUncheckedUpdateManyWithoutReviewedByNestedInput
+  timesheetEntries?: Prisma.TimesheetEntryUncheckedUpdateManyWithoutUserNestedInput
+  attendanceEvents?: Prisma.AttendanceEventUncheckedUpdateManyWithoutUserNestedInput
   stockMovementsCreated?: Prisma.StockMovementUncheckedUpdateManyWithoutCreatedByNestedInput
   createdInvoices?: Prisma.InvoiceUncheckedUpdateManyWithoutCreatedByNestedInput
   createdPayments?: Prisma.PaymentUncheckedUpdateManyWithoutCreatedByNestedInput
@@ -4103,6 +4288,9 @@ export type UserCreateWithoutEncountersAsClinicianInput = {
   incidentsReported?: Prisma.IncidentCreateNestedManyWithoutReportedByInput
   incidentsAssigned?: Prisma.IncidentCreateNestedManyWithoutAssigneeInput
   timesheetsReviewed?: Prisma.TimesheetCreateNestedManyWithoutReviewedByInput
+  timesheetEntriesReviewed?: Prisma.TimesheetEntryCreateNestedManyWithoutReviewedByInput
+  timesheetEntries?: Prisma.TimesheetEntryCreateNestedManyWithoutUserInput
+  attendanceEvents?: Prisma.AttendanceEventCreateNestedManyWithoutUserInput
   stockMovementsCreated?: Prisma.StockMovementCreateNestedManyWithoutCreatedByInput
   createdInvoices?: Prisma.InvoiceCreateNestedManyWithoutCreatedByInput
   createdPayments?: Prisma.PaymentCreateNestedManyWithoutCreatedByInput
@@ -4162,6 +4350,9 @@ export type UserUncheckedCreateWithoutEncountersAsClinicianInput = {
   incidentsReported?: Prisma.IncidentUncheckedCreateNestedManyWithoutReportedByInput
   incidentsAssigned?: Prisma.IncidentUncheckedCreateNestedManyWithoutAssigneeInput
   timesheetsReviewed?: Prisma.TimesheetUncheckedCreateNestedManyWithoutReviewedByInput
+  timesheetEntriesReviewed?: Prisma.TimesheetEntryUncheckedCreateNestedManyWithoutReviewedByInput
+  timesheetEntries?: Prisma.TimesheetEntryUncheckedCreateNestedManyWithoutUserInput
+  attendanceEvents?: Prisma.AttendanceEventUncheckedCreateNestedManyWithoutUserInput
   stockMovementsCreated?: Prisma.StockMovementUncheckedCreateNestedManyWithoutCreatedByInput
   createdInvoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutCreatedByInput
   createdPayments?: Prisma.PaymentUncheckedCreateNestedManyWithoutCreatedByInput
@@ -4237,6 +4428,9 @@ export type UserUpdateWithoutEncountersAsClinicianInput = {
   incidentsReported?: Prisma.IncidentUpdateManyWithoutReportedByNestedInput
   incidentsAssigned?: Prisma.IncidentUpdateManyWithoutAssigneeNestedInput
   timesheetsReviewed?: Prisma.TimesheetUpdateManyWithoutReviewedByNestedInput
+  timesheetEntriesReviewed?: Prisma.TimesheetEntryUpdateManyWithoutReviewedByNestedInput
+  timesheetEntries?: Prisma.TimesheetEntryUpdateManyWithoutUserNestedInput
+  attendanceEvents?: Prisma.AttendanceEventUpdateManyWithoutUserNestedInput
   stockMovementsCreated?: Prisma.StockMovementUpdateManyWithoutCreatedByNestedInput
   createdInvoices?: Prisma.InvoiceUpdateManyWithoutCreatedByNestedInput
   createdPayments?: Prisma.PaymentUpdateManyWithoutCreatedByNestedInput
@@ -4296,6 +4490,9 @@ export type UserUncheckedUpdateWithoutEncountersAsClinicianInput = {
   incidentsReported?: Prisma.IncidentUncheckedUpdateManyWithoutReportedByNestedInput
   incidentsAssigned?: Prisma.IncidentUncheckedUpdateManyWithoutAssigneeNestedInput
   timesheetsReviewed?: Prisma.TimesheetUncheckedUpdateManyWithoutReviewedByNestedInput
+  timesheetEntriesReviewed?: Prisma.TimesheetEntryUncheckedUpdateManyWithoutReviewedByNestedInput
+  timesheetEntries?: Prisma.TimesheetEntryUncheckedUpdateManyWithoutUserNestedInput
+  attendanceEvents?: Prisma.AttendanceEventUncheckedUpdateManyWithoutUserNestedInput
   stockMovementsCreated?: Prisma.StockMovementUncheckedUpdateManyWithoutCreatedByNestedInput
   createdInvoices?: Prisma.InvoiceUncheckedUpdateManyWithoutCreatedByNestedInput
   createdPayments?: Prisma.PaymentUncheckedUpdateManyWithoutCreatedByNestedInput
@@ -4355,6 +4552,9 @@ export type UserCreateWithoutPrescriptionsWrittenInput = {
   incidentsReported?: Prisma.IncidentCreateNestedManyWithoutReportedByInput
   incidentsAssigned?: Prisma.IncidentCreateNestedManyWithoutAssigneeInput
   timesheetsReviewed?: Prisma.TimesheetCreateNestedManyWithoutReviewedByInput
+  timesheetEntriesReviewed?: Prisma.TimesheetEntryCreateNestedManyWithoutReviewedByInput
+  timesheetEntries?: Prisma.TimesheetEntryCreateNestedManyWithoutUserInput
+  attendanceEvents?: Prisma.AttendanceEventCreateNestedManyWithoutUserInput
   stockMovementsCreated?: Prisma.StockMovementCreateNestedManyWithoutCreatedByInput
   createdInvoices?: Prisma.InvoiceCreateNestedManyWithoutCreatedByInput
   createdPayments?: Prisma.PaymentCreateNestedManyWithoutCreatedByInput
@@ -4414,6 +4614,9 @@ export type UserUncheckedCreateWithoutPrescriptionsWrittenInput = {
   incidentsReported?: Prisma.IncidentUncheckedCreateNestedManyWithoutReportedByInput
   incidentsAssigned?: Prisma.IncidentUncheckedCreateNestedManyWithoutAssigneeInput
   timesheetsReviewed?: Prisma.TimesheetUncheckedCreateNestedManyWithoutReviewedByInput
+  timesheetEntriesReviewed?: Prisma.TimesheetEntryUncheckedCreateNestedManyWithoutReviewedByInput
+  timesheetEntries?: Prisma.TimesheetEntryUncheckedCreateNestedManyWithoutUserInput
+  attendanceEvents?: Prisma.AttendanceEventUncheckedCreateNestedManyWithoutUserInput
   stockMovementsCreated?: Prisma.StockMovementUncheckedCreateNestedManyWithoutCreatedByInput
   createdInvoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutCreatedByInput
   createdPayments?: Prisma.PaymentUncheckedCreateNestedManyWithoutCreatedByInput
@@ -4489,6 +4692,9 @@ export type UserUpdateWithoutPrescriptionsWrittenInput = {
   incidentsReported?: Prisma.IncidentUpdateManyWithoutReportedByNestedInput
   incidentsAssigned?: Prisma.IncidentUpdateManyWithoutAssigneeNestedInput
   timesheetsReviewed?: Prisma.TimesheetUpdateManyWithoutReviewedByNestedInput
+  timesheetEntriesReviewed?: Prisma.TimesheetEntryUpdateManyWithoutReviewedByNestedInput
+  timesheetEntries?: Prisma.TimesheetEntryUpdateManyWithoutUserNestedInput
+  attendanceEvents?: Prisma.AttendanceEventUpdateManyWithoutUserNestedInput
   stockMovementsCreated?: Prisma.StockMovementUpdateManyWithoutCreatedByNestedInput
   createdInvoices?: Prisma.InvoiceUpdateManyWithoutCreatedByNestedInput
   createdPayments?: Prisma.PaymentUpdateManyWithoutCreatedByNestedInput
@@ -4548,6 +4754,9 @@ export type UserUncheckedUpdateWithoutPrescriptionsWrittenInput = {
   incidentsReported?: Prisma.IncidentUncheckedUpdateManyWithoutReportedByNestedInput
   incidentsAssigned?: Prisma.IncidentUncheckedUpdateManyWithoutAssigneeNestedInput
   timesheetsReviewed?: Prisma.TimesheetUncheckedUpdateManyWithoutReviewedByNestedInput
+  timesheetEntriesReviewed?: Prisma.TimesheetEntryUncheckedUpdateManyWithoutReviewedByNestedInput
+  timesheetEntries?: Prisma.TimesheetEntryUncheckedUpdateManyWithoutUserNestedInput
+  attendanceEvents?: Prisma.AttendanceEventUncheckedUpdateManyWithoutUserNestedInput
   stockMovementsCreated?: Prisma.StockMovementUncheckedUpdateManyWithoutCreatedByNestedInput
   createdInvoices?: Prisma.InvoiceUncheckedUpdateManyWithoutCreatedByNestedInput
   createdPayments?: Prisma.PaymentUncheckedUpdateManyWithoutCreatedByNestedInput
@@ -4608,6 +4817,9 @@ export type UserCreateWithoutCreatedInvoicesInput = {
   incidentsReported?: Prisma.IncidentCreateNestedManyWithoutReportedByInput
   incidentsAssigned?: Prisma.IncidentCreateNestedManyWithoutAssigneeInput
   timesheetsReviewed?: Prisma.TimesheetCreateNestedManyWithoutReviewedByInput
+  timesheetEntriesReviewed?: Prisma.TimesheetEntryCreateNestedManyWithoutReviewedByInput
+  timesheetEntries?: Prisma.TimesheetEntryCreateNestedManyWithoutUserInput
+  attendanceEvents?: Prisma.AttendanceEventCreateNestedManyWithoutUserInput
   stockMovementsCreated?: Prisma.StockMovementCreateNestedManyWithoutCreatedByInput
   createdPayments?: Prisma.PaymentCreateNestedManyWithoutCreatedByInput
   staffCalendars?: Prisma.CalendarCreateNestedManyWithoutUserInput
@@ -4667,6 +4879,9 @@ export type UserUncheckedCreateWithoutCreatedInvoicesInput = {
   incidentsReported?: Prisma.IncidentUncheckedCreateNestedManyWithoutReportedByInput
   incidentsAssigned?: Prisma.IncidentUncheckedCreateNestedManyWithoutAssigneeInput
   timesheetsReviewed?: Prisma.TimesheetUncheckedCreateNestedManyWithoutReviewedByInput
+  timesheetEntriesReviewed?: Prisma.TimesheetEntryUncheckedCreateNestedManyWithoutReviewedByInput
+  timesheetEntries?: Prisma.TimesheetEntryUncheckedCreateNestedManyWithoutUserInput
+  attendanceEvents?: Prisma.AttendanceEventUncheckedCreateNestedManyWithoutUserInput
   stockMovementsCreated?: Prisma.StockMovementUncheckedCreateNestedManyWithoutCreatedByInput
   createdPayments?: Prisma.PaymentUncheckedCreateNestedManyWithoutCreatedByInput
   staffCalendars?: Prisma.CalendarUncheckedCreateNestedManyWithoutUserInput
@@ -4742,6 +4957,9 @@ export type UserUpdateWithoutCreatedInvoicesInput = {
   incidentsReported?: Prisma.IncidentUpdateManyWithoutReportedByNestedInput
   incidentsAssigned?: Prisma.IncidentUpdateManyWithoutAssigneeNestedInput
   timesheetsReviewed?: Prisma.TimesheetUpdateManyWithoutReviewedByNestedInput
+  timesheetEntriesReviewed?: Prisma.TimesheetEntryUpdateManyWithoutReviewedByNestedInput
+  timesheetEntries?: Prisma.TimesheetEntryUpdateManyWithoutUserNestedInput
+  attendanceEvents?: Prisma.AttendanceEventUpdateManyWithoutUserNestedInput
   stockMovementsCreated?: Prisma.StockMovementUpdateManyWithoutCreatedByNestedInput
   createdPayments?: Prisma.PaymentUpdateManyWithoutCreatedByNestedInput
   staffCalendars?: Prisma.CalendarUpdateManyWithoutUserNestedInput
@@ -4801,6 +5019,9 @@ export type UserUncheckedUpdateWithoutCreatedInvoicesInput = {
   incidentsReported?: Prisma.IncidentUncheckedUpdateManyWithoutReportedByNestedInput
   incidentsAssigned?: Prisma.IncidentUncheckedUpdateManyWithoutAssigneeNestedInput
   timesheetsReviewed?: Prisma.TimesheetUncheckedUpdateManyWithoutReviewedByNestedInput
+  timesheetEntriesReviewed?: Prisma.TimesheetEntryUncheckedUpdateManyWithoutReviewedByNestedInput
+  timesheetEntries?: Prisma.TimesheetEntryUncheckedUpdateManyWithoutUserNestedInput
+  attendanceEvents?: Prisma.AttendanceEventUncheckedUpdateManyWithoutUserNestedInput
   stockMovementsCreated?: Prisma.StockMovementUncheckedUpdateManyWithoutCreatedByNestedInput
   createdPayments?: Prisma.PaymentUncheckedUpdateManyWithoutCreatedByNestedInput
   staffCalendars?: Prisma.CalendarUncheckedUpdateManyWithoutUserNestedInput
@@ -4860,6 +5081,9 @@ export type UserCreateWithoutCreatedPaymentsInput = {
   incidentsReported?: Prisma.IncidentCreateNestedManyWithoutReportedByInput
   incidentsAssigned?: Prisma.IncidentCreateNestedManyWithoutAssigneeInput
   timesheetsReviewed?: Prisma.TimesheetCreateNestedManyWithoutReviewedByInput
+  timesheetEntriesReviewed?: Prisma.TimesheetEntryCreateNestedManyWithoutReviewedByInput
+  timesheetEntries?: Prisma.TimesheetEntryCreateNestedManyWithoutUserInput
+  attendanceEvents?: Prisma.AttendanceEventCreateNestedManyWithoutUserInput
   stockMovementsCreated?: Prisma.StockMovementCreateNestedManyWithoutCreatedByInput
   createdInvoices?: Prisma.InvoiceCreateNestedManyWithoutCreatedByInput
   staffCalendars?: Prisma.CalendarCreateNestedManyWithoutUserInput
@@ -4919,6 +5143,9 @@ export type UserUncheckedCreateWithoutCreatedPaymentsInput = {
   incidentsReported?: Prisma.IncidentUncheckedCreateNestedManyWithoutReportedByInput
   incidentsAssigned?: Prisma.IncidentUncheckedCreateNestedManyWithoutAssigneeInput
   timesheetsReviewed?: Prisma.TimesheetUncheckedCreateNestedManyWithoutReviewedByInput
+  timesheetEntriesReviewed?: Prisma.TimesheetEntryUncheckedCreateNestedManyWithoutReviewedByInput
+  timesheetEntries?: Prisma.TimesheetEntryUncheckedCreateNestedManyWithoutUserInput
+  attendanceEvents?: Prisma.AttendanceEventUncheckedCreateNestedManyWithoutUserInput
   stockMovementsCreated?: Prisma.StockMovementUncheckedCreateNestedManyWithoutCreatedByInput
   createdInvoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutCreatedByInput
   staffCalendars?: Prisma.CalendarUncheckedCreateNestedManyWithoutUserInput
@@ -4994,6 +5221,9 @@ export type UserUpdateWithoutCreatedPaymentsInput = {
   incidentsReported?: Prisma.IncidentUpdateManyWithoutReportedByNestedInput
   incidentsAssigned?: Prisma.IncidentUpdateManyWithoutAssigneeNestedInput
   timesheetsReviewed?: Prisma.TimesheetUpdateManyWithoutReviewedByNestedInput
+  timesheetEntriesReviewed?: Prisma.TimesheetEntryUpdateManyWithoutReviewedByNestedInput
+  timesheetEntries?: Prisma.TimesheetEntryUpdateManyWithoutUserNestedInput
+  attendanceEvents?: Prisma.AttendanceEventUpdateManyWithoutUserNestedInput
   stockMovementsCreated?: Prisma.StockMovementUpdateManyWithoutCreatedByNestedInput
   createdInvoices?: Prisma.InvoiceUpdateManyWithoutCreatedByNestedInput
   staffCalendars?: Prisma.CalendarUpdateManyWithoutUserNestedInput
@@ -5053,6 +5283,9 @@ export type UserUncheckedUpdateWithoutCreatedPaymentsInput = {
   incidentsReported?: Prisma.IncidentUncheckedUpdateManyWithoutReportedByNestedInput
   incidentsAssigned?: Prisma.IncidentUncheckedUpdateManyWithoutAssigneeNestedInput
   timesheetsReviewed?: Prisma.TimesheetUncheckedUpdateManyWithoutReviewedByNestedInput
+  timesheetEntriesReviewed?: Prisma.TimesheetEntryUncheckedUpdateManyWithoutReviewedByNestedInput
+  timesheetEntries?: Prisma.TimesheetEntryUncheckedUpdateManyWithoutUserNestedInput
+  attendanceEvents?: Prisma.AttendanceEventUncheckedUpdateManyWithoutUserNestedInput
   stockMovementsCreated?: Prisma.StockMovementUncheckedUpdateManyWithoutCreatedByNestedInput
   createdInvoices?: Prisma.InvoiceUncheckedUpdateManyWithoutCreatedByNestedInput
   staffCalendars?: Prisma.CalendarUncheckedUpdateManyWithoutUserNestedInput
@@ -5112,6 +5345,9 @@ export type UserCreateWithoutStockMovementsCreatedInput = {
   incidentsReported?: Prisma.IncidentCreateNestedManyWithoutReportedByInput
   incidentsAssigned?: Prisma.IncidentCreateNestedManyWithoutAssigneeInput
   timesheetsReviewed?: Prisma.TimesheetCreateNestedManyWithoutReviewedByInput
+  timesheetEntriesReviewed?: Prisma.TimesheetEntryCreateNestedManyWithoutReviewedByInput
+  timesheetEntries?: Prisma.TimesheetEntryCreateNestedManyWithoutUserInput
+  attendanceEvents?: Prisma.AttendanceEventCreateNestedManyWithoutUserInput
   createdInvoices?: Prisma.InvoiceCreateNestedManyWithoutCreatedByInput
   createdPayments?: Prisma.PaymentCreateNestedManyWithoutCreatedByInput
   staffCalendars?: Prisma.CalendarCreateNestedManyWithoutUserInput
@@ -5171,6 +5407,9 @@ export type UserUncheckedCreateWithoutStockMovementsCreatedInput = {
   incidentsReported?: Prisma.IncidentUncheckedCreateNestedManyWithoutReportedByInput
   incidentsAssigned?: Prisma.IncidentUncheckedCreateNestedManyWithoutAssigneeInput
   timesheetsReviewed?: Prisma.TimesheetUncheckedCreateNestedManyWithoutReviewedByInput
+  timesheetEntriesReviewed?: Prisma.TimesheetEntryUncheckedCreateNestedManyWithoutReviewedByInput
+  timesheetEntries?: Prisma.TimesheetEntryUncheckedCreateNestedManyWithoutUserInput
+  attendanceEvents?: Prisma.AttendanceEventUncheckedCreateNestedManyWithoutUserInput
   createdInvoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutCreatedByInput
   createdPayments?: Prisma.PaymentUncheckedCreateNestedManyWithoutCreatedByInput
   staffCalendars?: Prisma.CalendarUncheckedCreateNestedManyWithoutUserInput
@@ -5246,6 +5485,9 @@ export type UserUpdateWithoutStockMovementsCreatedInput = {
   incidentsReported?: Prisma.IncidentUpdateManyWithoutReportedByNestedInput
   incidentsAssigned?: Prisma.IncidentUpdateManyWithoutAssigneeNestedInput
   timesheetsReviewed?: Prisma.TimesheetUpdateManyWithoutReviewedByNestedInput
+  timesheetEntriesReviewed?: Prisma.TimesheetEntryUpdateManyWithoutReviewedByNestedInput
+  timesheetEntries?: Prisma.TimesheetEntryUpdateManyWithoutUserNestedInput
+  attendanceEvents?: Prisma.AttendanceEventUpdateManyWithoutUserNestedInput
   createdInvoices?: Prisma.InvoiceUpdateManyWithoutCreatedByNestedInput
   createdPayments?: Prisma.PaymentUpdateManyWithoutCreatedByNestedInput
   staffCalendars?: Prisma.CalendarUpdateManyWithoutUserNestedInput
@@ -5305,6 +5547,9 @@ export type UserUncheckedUpdateWithoutStockMovementsCreatedInput = {
   incidentsReported?: Prisma.IncidentUncheckedUpdateManyWithoutReportedByNestedInput
   incidentsAssigned?: Prisma.IncidentUncheckedUpdateManyWithoutAssigneeNestedInput
   timesheetsReviewed?: Prisma.TimesheetUncheckedUpdateManyWithoutReviewedByNestedInput
+  timesheetEntriesReviewed?: Prisma.TimesheetEntryUncheckedUpdateManyWithoutReviewedByNestedInput
+  timesheetEntries?: Prisma.TimesheetEntryUncheckedUpdateManyWithoutUserNestedInput
+  attendanceEvents?: Prisma.AttendanceEventUncheckedUpdateManyWithoutUserNestedInput
   createdInvoices?: Prisma.InvoiceUncheckedUpdateManyWithoutCreatedByNestedInput
   createdPayments?: Prisma.PaymentUncheckedUpdateManyWithoutCreatedByNestedInput
   staffCalendars?: Prisma.CalendarUncheckedUpdateManyWithoutUserNestedInput
@@ -5363,6 +5608,9 @@ export type UserCreateWithoutLabOrdersOrderedInput = {
   incidentsReported?: Prisma.IncidentCreateNestedManyWithoutReportedByInput
   incidentsAssigned?: Prisma.IncidentCreateNestedManyWithoutAssigneeInput
   timesheetsReviewed?: Prisma.TimesheetCreateNestedManyWithoutReviewedByInput
+  timesheetEntriesReviewed?: Prisma.TimesheetEntryCreateNestedManyWithoutReviewedByInput
+  timesheetEntries?: Prisma.TimesheetEntryCreateNestedManyWithoutUserInput
+  attendanceEvents?: Prisma.AttendanceEventCreateNestedManyWithoutUserInput
   stockMovementsCreated?: Prisma.StockMovementCreateNestedManyWithoutCreatedByInput
   createdInvoices?: Prisma.InvoiceCreateNestedManyWithoutCreatedByInput
   createdPayments?: Prisma.PaymentCreateNestedManyWithoutCreatedByInput
@@ -5422,6 +5670,9 @@ export type UserUncheckedCreateWithoutLabOrdersOrderedInput = {
   incidentsReported?: Prisma.IncidentUncheckedCreateNestedManyWithoutReportedByInput
   incidentsAssigned?: Prisma.IncidentUncheckedCreateNestedManyWithoutAssigneeInput
   timesheetsReviewed?: Prisma.TimesheetUncheckedCreateNestedManyWithoutReviewedByInput
+  timesheetEntriesReviewed?: Prisma.TimesheetEntryUncheckedCreateNestedManyWithoutReviewedByInput
+  timesheetEntries?: Prisma.TimesheetEntryUncheckedCreateNestedManyWithoutUserInput
+  attendanceEvents?: Prisma.AttendanceEventUncheckedCreateNestedManyWithoutUserInput
   stockMovementsCreated?: Prisma.StockMovementUncheckedCreateNestedManyWithoutCreatedByInput
   createdInvoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutCreatedByInput
   createdPayments?: Prisma.PaymentUncheckedCreateNestedManyWithoutCreatedByInput
@@ -5497,6 +5748,9 @@ export type UserUpdateWithoutLabOrdersOrderedInput = {
   incidentsReported?: Prisma.IncidentUpdateManyWithoutReportedByNestedInput
   incidentsAssigned?: Prisma.IncidentUpdateManyWithoutAssigneeNestedInput
   timesheetsReviewed?: Prisma.TimesheetUpdateManyWithoutReviewedByNestedInput
+  timesheetEntriesReviewed?: Prisma.TimesheetEntryUpdateManyWithoutReviewedByNestedInput
+  timesheetEntries?: Prisma.TimesheetEntryUpdateManyWithoutUserNestedInput
+  attendanceEvents?: Prisma.AttendanceEventUpdateManyWithoutUserNestedInput
   stockMovementsCreated?: Prisma.StockMovementUpdateManyWithoutCreatedByNestedInput
   createdInvoices?: Prisma.InvoiceUpdateManyWithoutCreatedByNestedInput
   createdPayments?: Prisma.PaymentUpdateManyWithoutCreatedByNestedInput
@@ -5556,6 +5810,9 @@ export type UserUncheckedUpdateWithoutLabOrdersOrderedInput = {
   incidentsReported?: Prisma.IncidentUncheckedUpdateManyWithoutReportedByNestedInput
   incidentsAssigned?: Prisma.IncidentUncheckedUpdateManyWithoutAssigneeNestedInput
   timesheetsReviewed?: Prisma.TimesheetUncheckedUpdateManyWithoutReviewedByNestedInput
+  timesheetEntriesReviewed?: Prisma.TimesheetEntryUncheckedUpdateManyWithoutReviewedByNestedInput
+  timesheetEntries?: Prisma.TimesheetEntryUncheckedUpdateManyWithoutUserNestedInput
+  attendanceEvents?: Prisma.AttendanceEventUncheckedUpdateManyWithoutUserNestedInput
   stockMovementsCreated?: Prisma.StockMovementUncheckedUpdateManyWithoutCreatedByNestedInput
   createdInvoices?: Prisma.InvoiceUncheckedUpdateManyWithoutCreatedByNestedInput
   createdPayments?: Prisma.PaymentUncheckedUpdateManyWithoutCreatedByNestedInput
@@ -5615,6 +5872,9 @@ export type UserCreateWithoutBedOccupanciesCheckedInInput = {
   incidentsReported?: Prisma.IncidentCreateNestedManyWithoutReportedByInput
   incidentsAssigned?: Prisma.IncidentCreateNestedManyWithoutAssigneeInput
   timesheetsReviewed?: Prisma.TimesheetCreateNestedManyWithoutReviewedByInput
+  timesheetEntriesReviewed?: Prisma.TimesheetEntryCreateNestedManyWithoutReviewedByInput
+  timesheetEntries?: Prisma.TimesheetEntryCreateNestedManyWithoutUserInput
+  attendanceEvents?: Prisma.AttendanceEventCreateNestedManyWithoutUserInput
   stockMovementsCreated?: Prisma.StockMovementCreateNestedManyWithoutCreatedByInput
   createdInvoices?: Prisma.InvoiceCreateNestedManyWithoutCreatedByInput
   createdPayments?: Prisma.PaymentCreateNestedManyWithoutCreatedByInput
@@ -5674,6 +5934,9 @@ export type UserUncheckedCreateWithoutBedOccupanciesCheckedInInput = {
   incidentsReported?: Prisma.IncidentUncheckedCreateNestedManyWithoutReportedByInput
   incidentsAssigned?: Prisma.IncidentUncheckedCreateNestedManyWithoutAssigneeInput
   timesheetsReviewed?: Prisma.TimesheetUncheckedCreateNestedManyWithoutReviewedByInput
+  timesheetEntriesReviewed?: Prisma.TimesheetEntryUncheckedCreateNestedManyWithoutReviewedByInput
+  timesheetEntries?: Prisma.TimesheetEntryUncheckedCreateNestedManyWithoutUserInput
+  attendanceEvents?: Prisma.AttendanceEventUncheckedCreateNestedManyWithoutUserInput
   stockMovementsCreated?: Prisma.StockMovementUncheckedCreateNestedManyWithoutCreatedByInput
   createdInvoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutCreatedByInput
   createdPayments?: Prisma.PaymentUncheckedCreateNestedManyWithoutCreatedByInput
@@ -5738,6 +6001,9 @@ export type UserCreateWithoutBedOccupanciesCheckedOutInput = {
   incidentsReported?: Prisma.IncidentCreateNestedManyWithoutReportedByInput
   incidentsAssigned?: Prisma.IncidentCreateNestedManyWithoutAssigneeInput
   timesheetsReviewed?: Prisma.TimesheetCreateNestedManyWithoutReviewedByInput
+  timesheetEntriesReviewed?: Prisma.TimesheetEntryCreateNestedManyWithoutReviewedByInput
+  timesheetEntries?: Prisma.TimesheetEntryCreateNestedManyWithoutUserInput
+  attendanceEvents?: Prisma.AttendanceEventCreateNestedManyWithoutUserInput
   stockMovementsCreated?: Prisma.StockMovementCreateNestedManyWithoutCreatedByInput
   createdInvoices?: Prisma.InvoiceCreateNestedManyWithoutCreatedByInput
   createdPayments?: Prisma.PaymentCreateNestedManyWithoutCreatedByInput
@@ -5797,6 +6063,9 @@ export type UserUncheckedCreateWithoutBedOccupanciesCheckedOutInput = {
   incidentsReported?: Prisma.IncidentUncheckedCreateNestedManyWithoutReportedByInput
   incidentsAssigned?: Prisma.IncidentUncheckedCreateNestedManyWithoutAssigneeInput
   timesheetsReviewed?: Prisma.TimesheetUncheckedCreateNestedManyWithoutReviewedByInput
+  timesheetEntriesReviewed?: Prisma.TimesheetEntryUncheckedCreateNestedManyWithoutReviewedByInput
+  timesheetEntries?: Prisma.TimesheetEntryUncheckedCreateNestedManyWithoutUserInput
+  attendanceEvents?: Prisma.AttendanceEventUncheckedCreateNestedManyWithoutUserInput
   stockMovementsCreated?: Prisma.StockMovementUncheckedCreateNestedManyWithoutCreatedByInput
   createdInvoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutCreatedByInput
   createdPayments?: Prisma.PaymentUncheckedCreateNestedManyWithoutCreatedByInput
@@ -5872,6 +6141,9 @@ export type UserUpdateWithoutBedOccupanciesCheckedInInput = {
   incidentsReported?: Prisma.IncidentUpdateManyWithoutReportedByNestedInput
   incidentsAssigned?: Prisma.IncidentUpdateManyWithoutAssigneeNestedInput
   timesheetsReviewed?: Prisma.TimesheetUpdateManyWithoutReviewedByNestedInput
+  timesheetEntriesReviewed?: Prisma.TimesheetEntryUpdateManyWithoutReviewedByNestedInput
+  timesheetEntries?: Prisma.TimesheetEntryUpdateManyWithoutUserNestedInput
+  attendanceEvents?: Prisma.AttendanceEventUpdateManyWithoutUserNestedInput
   stockMovementsCreated?: Prisma.StockMovementUpdateManyWithoutCreatedByNestedInput
   createdInvoices?: Prisma.InvoiceUpdateManyWithoutCreatedByNestedInput
   createdPayments?: Prisma.PaymentUpdateManyWithoutCreatedByNestedInput
@@ -5931,6 +6203,9 @@ export type UserUncheckedUpdateWithoutBedOccupanciesCheckedInInput = {
   incidentsReported?: Prisma.IncidentUncheckedUpdateManyWithoutReportedByNestedInput
   incidentsAssigned?: Prisma.IncidentUncheckedUpdateManyWithoutAssigneeNestedInput
   timesheetsReviewed?: Prisma.TimesheetUncheckedUpdateManyWithoutReviewedByNestedInput
+  timesheetEntriesReviewed?: Prisma.TimesheetEntryUncheckedUpdateManyWithoutReviewedByNestedInput
+  timesheetEntries?: Prisma.TimesheetEntryUncheckedUpdateManyWithoutUserNestedInput
+  attendanceEvents?: Prisma.AttendanceEventUncheckedUpdateManyWithoutUserNestedInput
   stockMovementsCreated?: Prisma.StockMovementUncheckedUpdateManyWithoutCreatedByNestedInput
   createdInvoices?: Prisma.InvoiceUncheckedUpdateManyWithoutCreatedByNestedInput
   createdPayments?: Prisma.PaymentUncheckedUpdateManyWithoutCreatedByNestedInput
@@ -6001,6 +6276,9 @@ export type UserUpdateWithoutBedOccupanciesCheckedOutInput = {
   incidentsReported?: Prisma.IncidentUpdateManyWithoutReportedByNestedInput
   incidentsAssigned?: Prisma.IncidentUpdateManyWithoutAssigneeNestedInput
   timesheetsReviewed?: Prisma.TimesheetUpdateManyWithoutReviewedByNestedInput
+  timesheetEntriesReviewed?: Prisma.TimesheetEntryUpdateManyWithoutReviewedByNestedInput
+  timesheetEntries?: Prisma.TimesheetEntryUpdateManyWithoutUserNestedInput
+  attendanceEvents?: Prisma.AttendanceEventUpdateManyWithoutUserNestedInput
   stockMovementsCreated?: Prisma.StockMovementUpdateManyWithoutCreatedByNestedInput
   createdInvoices?: Prisma.InvoiceUpdateManyWithoutCreatedByNestedInput
   createdPayments?: Prisma.PaymentUpdateManyWithoutCreatedByNestedInput
@@ -6060,6 +6338,9 @@ export type UserUncheckedUpdateWithoutBedOccupanciesCheckedOutInput = {
   incidentsReported?: Prisma.IncidentUncheckedUpdateManyWithoutReportedByNestedInput
   incidentsAssigned?: Prisma.IncidentUncheckedUpdateManyWithoutAssigneeNestedInput
   timesheetsReviewed?: Prisma.TimesheetUncheckedUpdateManyWithoutReviewedByNestedInput
+  timesheetEntriesReviewed?: Prisma.TimesheetEntryUncheckedUpdateManyWithoutReviewedByNestedInput
+  timesheetEntries?: Prisma.TimesheetEntryUncheckedUpdateManyWithoutUserNestedInput
+  attendanceEvents?: Prisma.AttendanceEventUncheckedUpdateManyWithoutUserNestedInput
   stockMovementsCreated?: Prisma.StockMovementUncheckedUpdateManyWithoutCreatedByNestedInput
   createdInvoices?: Prisma.InvoiceUncheckedUpdateManyWithoutCreatedByNestedInput
   createdPayments?: Prisma.PaymentUncheckedUpdateManyWithoutCreatedByNestedInput
@@ -6119,6 +6400,9 @@ export type UserCreateWithoutPrimaryLocationInput = {
   incidentsReported?: Prisma.IncidentCreateNestedManyWithoutReportedByInput
   incidentsAssigned?: Prisma.IncidentCreateNestedManyWithoutAssigneeInput
   timesheetsReviewed?: Prisma.TimesheetCreateNestedManyWithoutReviewedByInput
+  timesheetEntriesReviewed?: Prisma.TimesheetEntryCreateNestedManyWithoutReviewedByInput
+  timesheetEntries?: Prisma.TimesheetEntryCreateNestedManyWithoutUserInput
+  attendanceEvents?: Prisma.AttendanceEventCreateNestedManyWithoutUserInput
   stockMovementsCreated?: Prisma.StockMovementCreateNestedManyWithoutCreatedByInput
   createdInvoices?: Prisma.InvoiceCreateNestedManyWithoutCreatedByInput
   createdPayments?: Prisma.PaymentCreateNestedManyWithoutCreatedByInput
@@ -6178,6 +6462,9 @@ export type UserUncheckedCreateWithoutPrimaryLocationInput = {
   incidentsReported?: Prisma.IncidentUncheckedCreateNestedManyWithoutReportedByInput
   incidentsAssigned?: Prisma.IncidentUncheckedCreateNestedManyWithoutAssigneeInput
   timesheetsReviewed?: Prisma.TimesheetUncheckedCreateNestedManyWithoutReviewedByInput
+  timesheetEntriesReviewed?: Prisma.TimesheetEntryUncheckedCreateNestedManyWithoutReviewedByInput
+  timesheetEntries?: Prisma.TimesheetEntryUncheckedCreateNestedManyWithoutUserInput
+  attendanceEvents?: Prisma.AttendanceEventUncheckedCreateNestedManyWithoutUserInput
   stockMovementsCreated?: Prisma.StockMovementUncheckedCreateNestedManyWithoutCreatedByInput
   createdInvoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutCreatedByInput
   createdPayments?: Prisma.PaymentUncheckedCreateNestedManyWithoutCreatedByInput
@@ -6286,6 +6573,9 @@ export type UserCreateWithoutLeaveRequestsAuthoredInput = {
   incidentsReported?: Prisma.IncidentCreateNestedManyWithoutReportedByInput
   incidentsAssigned?: Prisma.IncidentCreateNestedManyWithoutAssigneeInput
   timesheetsReviewed?: Prisma.TimesheetCreateNestedManyWithoutReviewedByInput
+  timesheetEntriesReviewed?: Prisma.TimesheetEntryCreateNestedManyWithoutReviewedByInput
+  timesheetEntries?: Prisma.TimesheetEntryCreateNestedManyWithoutUserInput
+  attendanceEvents?: Prisma.AttendanceEventCreateNestedManyWithoutUserInput
   stockMovementsCreated?: Prisma.StockMovementCreateNestedManyWithoutCreatedByInput
   createdInvoices?: Prisma.InvoiceCreateNestedManyWithoutCreatedByInput
   createdPayments?: Prisma.PaymentCreateNestedManyWithoutCreatedByInput
@@ -6345,6 +6635,9 @@ export type UserUncheckedCreateWithoutLeaveRequestsAuthoredInput = {
   incidentsReported?: Prisma.IncidentUncheckedCreateNestedManyWithoutReportedByInput
   incidentsAssigned?: Prisma.IncidentUncheckedCreateNestedManyWithoutAssigneeInput
   timesheetsReviewed?: Prisma.TimesheetUncheckedCreateNestedManyWithoutReviewedByInput
+  timesheetEntriesReviewed?: Prisma.TimesheetEntryUncheckedCreateNestedManyWithoutReviewedByInput
+  timesheetEntries?: Prisma.TimesheetEntryUncheckedCreateNestedManyWithoutUserInput
+  attendanceEvents?: Prisma.AttendanceEventUncheckedCreateNestedManyWithoutUserInput
   stockMovementsCreated?: Prisma.StockMovementUncheckedCreateNestedManyWithoutCreatedByInput
   createdInvoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutCreatedByInput
   createdPayments?: Prisma.PaymentUncheckedCreateNestedManyWithoutCreatedByInput
@@ -6409,6 +6702,9 @@ export type UserCreateWithoutLeaveRequestsReviewedInput = {
   incidentsReported?: Prisma.IncidentCreateNestedManyWithoutReportedByInput
   incidentsAssigned?: Prisma.IncidentCreateNestedManyWithoutAssigneeInput
   timesheetsReviewed?: Prisma.TimesheetCreateNestedManyWithoutReviewedByInput
+  timesheetEntriesReviewed?: Prisma.TimesheetEntryCreateNestedManyWithoutReviewedByInput
+  timesheetEntries?: Prisma.TimesheetEntryCreateNestedManyWithoutUserInput
+  attendanceEvents?: Prisma.AttendanceEventCreateNestedManyWithoutUserInput
   stockMovementsCreated?: Prisma.StockMovementCreateNestedManyWithoutCreatedByInput
   createdInvoices?: Prisma.InvoiceCreateNestedManyWithoutCreatedByInput
   createdPayments?: Prisma.PaymentCreateNestedManyWithoutCreatedByInput
@@ -6468,6 +6764,9 @@ export type UserUncheckedCreateWithoutLeaveRequestsReviewedInput = {
   incidentsReported?: Prisma.IncidentUncheckedCreateNestedManyWithoutReportedByInput
   incidentsAssigned?: Prisma.IncidentUncheckedCreateNestedManyWithoutAssigneeInput
   timesheetsReviewed?: Prisma.TimesheetUncheckedCreateNestedManyWithoutReviewedByInput
+  timesheetEntriesReviewed?: Prisma.TimesheetEntryUncheckedCreateNestedManyWithoutReviewedByInput
+  timesheetEntries?: Prisma.TimesheetEntryUncheckedCreateNestedManyWithoutUserInput
+  attendanceEvents?: Prisma.AttendanceEventUncheckedCreateNestedManyWithoutUserInput
   stockMovementsCreated?: Prisma.StockMovementUncheckedCreateNestedManyWithoutCreatedByInput
   createdInvoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutCreatedByInput
   createdPayments?: Prisma.PaymentUncheckedCreateNestedManyWithoutCreatedByInput
@@ -6543,6 +6842,9 @@ export type UserUpdateWithoutLeaveRequestsAuthoredInput = {
   incidentsReported?: Prisma.IncidentUpdateManyWithoutReportedByNestedInput
   incidentsAssigned?: Prisma.IncidentUpdateManyWithoutAssigneeNestedInput
   timesheetsReviewed?: Prisma.TimesheetUpdateManyWithoutReviewedByNestedInput
+  timesheetEntriesReviewed?: Prisma.TimesheetEntryUpdateManyWithoutReviewedByNestedInput
+  timesheetEntries?: Prisma.TimesheetEntryUpdateManyWithoutUserNestedInput
+  attendanceEvents?: Prisma.AttendanceEventUpdateManyWithoutUserNestedInput
   stockMovementsCreated?: Prisma.StockMovementUpdateManyWithoutCreatedByNestedInput
   createdInvoices?: Prisma.InvoiceUpdateManyWithoutCreatedByNestedInput
   createdPayments?: Prisma.PaymentUpdateManyWithoutCreatedByNestedInput
@@ -6602,6 +6904,9 @@ export type UserUncheckedUpdateWithoutLeaveRequestsAuthoredInput = {
   incidentsReported?: Prisma.IncidentUncheckedUpdateManyWithoutReportedByNestedInput
   incidentsAssigned?: Prisma.IncidentUncheckedUpdateManyWithoutAssigneeNestedInput
   timesheetsReviewed?: Prisma.TimesheetUncheckedUpdateManyWithoutReviewedByNestedInput
+  timesheetEntriesReviewed?: Prisma.TimesheetEntryUncheckedUpdateManyWithoutReviewedByNestedInput
+  timesheetEntries?: Prisma.TimesheetEntryUncheckedUpdateManyWithoutUserNestedInput
+  attendanceEvents?: Prisma.AttendanceEventUncheckedUpdateManyWithoutUserNestedInput
   stockMovementsCreated?: Prisma.StockMovementUncheckedUpdateManyWithoutCreatedByNestedInput
   createdInvoices?: Prisma.InvoiceUncheckedUpdateManyWithoutCreatedByNestedInput
   createdPayments?: Prisma.PaymentUncheckedUpdateManyWithoutCreatedByNestedInput
@@ -6672,6 +6977,9 @@ export type UserUpdateWithoutLeaveRequestsReviewedInput = {
   incidentsReported?: Prisma.IncidentUpdateManyWithoutReportedByNestedInput
   incidentsAssigned?: Prisma.IncidentUpdateManyWithoutAssigneeNestedInput
   timesheetsReviewed?: Prisma.TimesheetUpdateManyWithoutReviewedByNestedInput
+  timesheetEntriesReviewed?: Prisma.TimesheetEntryUpdateManyWithoutReviewedByNestedInput
+  timesheetEntries?: Prisma.TimesheetEntryUpdateManyWithoutUserNestedInput
+  attendanceEvents?: Prisma.AttendanceEventUpdateManyWithoutUserNestedInput
   stockMovementsCreated?: Prisma.StockMovementUpdateManyWithoutCreatedByNestedInput
   createdInvoices?: Prisma.InvoiceUpdateManyWithoutCreatedByNestedInput
   createdPayments?: Prisma.PaymentUpdateManyWithoutCreatedByNestedInput
@@ -6731,6 +7039,9 @@ export type UserUncheckedUpdateWithoutLeaveRequestsReviewedInput = {
   incidentsReported?: Prisma.IncidentUncheckedUpdateManyWithoutReportedByNestedInput
   incidentsAssigned?: Prisma.IncidentUncheckedUpdateManyWithoutAssigneeNestedInput
   timesheetsReviewed?: Prisma.TimesheetUncheckedUpdateManyWithoutReviewedByNestedInput
+  timesheetEntriesReviewed?: Prisma.TimesheetEntryUncheckedUpdateManyWithoutReviewedByNestedInput
+  timesheetEntries?: Prisma.TimesheetEntryUncheckedUpdateManyWithoutUserNestedInput
+  attendanceEvents?: Prisma.AttendanceEventUncheckedUpdateManyWithoutUserNestedInput
   stockMovementsCreated?: Prisma.StockMovementUncheckedUpdateManyWithoutCreatedByNestedInput
   createdInvoices?: Prisma.InvoiceUncheckedUpdateManyWithoutCreatedByNestedInput
   createdPayments?: Prisma.PaymentUncheckedUpdateManyWithoutCreatedByNestedInput
@@ -6790,6 +7101,9 @@ export type UserCreateWithoutStaffCalendarsInput = {
   incidentsReported?: Prisma.IncidentCreateNestedManyWithoutReportedByInput
   incidentsAssigned?: Prisma.IncidentCreateNestedManyWithoutAssigneeInput
   timesheetsReviewed?: Prisma.TimesheetCreateNestedManyWithoutReviewedByInput
+  timesheetEntriesReviewed?: Prisma.TimesheetEntryCreateNestedManyWithoutReviewedByInput
+  timesheetEntries?: Prisma.TimesheetEntryCreateNestedManyWithoutUserInput
+  attendanceEvents?: Prisma.AttendanceEventCreateNestedManyWithoutUserInput
   stockMovementsCreated?: Prisma.StockMovementCreateNestedManyWithoutCreatedByInput
   createdInvoices?: Prisma.InvoiceCreateNestedManyWithoutCreatedByInput
   createdPayments?: Prisma.PaymentCreateNestedManyWithoutCreatedByInput
@@ -6849,6 +7163,9 @@ export type UserUncheckedCreateWithoutStaffCalendarsInput = {
   incidentsReported?: Prisma.IncidentUncheckedCreateNestedManyWithoutReportedByInput
   incidentsAssigned?: Prisma.IncidentUncheckedCreateNestedManyWithoutAssigneeInput
   timesheetsReviewed?: Prisma.TimesheetUncheckedCreateNestedManyWithoutReviewedByInput
+  timesheetEntriesReviewed?: Prisma.TimesheetEntryUncheckedCreateNestedManyWithoutReviewedByInput
+  timesheetEntries?: Prisma.TimesheetEntryUncheckedCreateNestedManyWithoutUserInput
+  attendanceEvents?: Prisma.AttendanceEventUncheckedCreateNestedManyWithoutUserInput
   stockMovementsCreated?: Prisma.StockMovementUncheckedCreateNestedManyWithoutCreatedByInput
   createdInvoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutCreatedByInput
   createdPayments?: Prisma.PaymentUncheckedCreateNestedManyWithoutCreatedByInput
@@ -6924,6 +7241,9 @@ export type UserUpdateWithoutStaffCalendarsInput = {
   incidentsReported?: Prisma.IncidentUpdateManyWithoutReportedByNestedInput
   incidentsAssigned?: Prisma.IncidentUpdateManyWithoutAssigneeNestedInput
   timesheetsReviewed?: Prisma.TimesheetUpdateManyWithoutReviewedByNestedInput
+  timesheetEntriesReviewed?: Prisma.TimesheetEntryUpdateManyWithoutReviewedByNestedInput
+  timesheetEntries?: Prisma.TimesheetEntryUpdateManyWithoutUserNestedInput
+  attendanceEvents?: Prisma.AttendanceEventUpdateManyWithoutUserNestedInput
   stockMovementsCreated?: Prisma.StockMovementUpdateManyWithoutCreatedByNestedInput
   createdInvoices?: Prisma.InvoiceUpdateManyWithoutCreatedByNestedInput
   createdPayments?: Prisma.PaymentUpdateManyWithoutCreatedByNestedInput
@@ -6983,6 +7303,9 @@ export type UserUncheckedUpdateWithoutStaffCalendarsInput = {
   incidentsReported?: Prisma.IncidentUncheckedUpdateManyWithoutReportedByNestedInput
   incidentsAssigned?: Prisma.IncidentUncheckedUpdateManyWithoutAssigneeNestedInput
   timesheetsReviewed?: Prisma.TimesheetUncheckedUpdateManyWithoutReviewedByNestedInput
+  timesheetEntriesReviewed?: Prisma.TimesheetEntryUncheckedUpdateManyWithoutReviewedByNestedInput
+  timesheetEntries?: Prisma.TimesheetEntryUncheckedUpdateManyWithoutUserNestedInput
+  attendanceEvents?: Prisma.AttendanceEventUncheckedUpdateManyWithoutUserNestedInput
   stockMovementsCreated?: Prisma.StockMovementUncheckedUpdateManyWithoutCreatedByNestedInput
   createdInvoices?: Prisma.InvoiceUncheckedUpdateManyWithoutCreatedByNestedInput
   createdPayments?: Prisma.PaymentUncheckedUpdateManyWithoutCreatedByNestedInput
@@ -7042,6 +7365,9 @@ export type UserCreateWithoutCalendarEventsInput = {
   incidentsReported?: Prisma.IncidentCreateNestedManyWithoutReportedByInput
   incidentsAssigned?: Prisma.IncidentCreateNestedManyWithoutAssigneeInput
   timesheetsReviewed?: Prisma.TimesheetCreateNestedManyWithoutReviewedByInput
+  timesheetEntriesReviewed?: Prisma.TimesheetEntryCreateNestedManyWithoutReviewedByInput
+  timesheetEntries?: Prisma.TimesheetEntryCreateNestedManyWithoutUserInput
+  attendanceEvents?: Prisma.AttendanceEventCreateNestedManyWithoutUserInput
   stockMovementsCreated?: Prisma.StockMovementCreateNestedManyWithoutCreatedByInput
   createdInvoices?: Prisma.InvoiceCreateNestedManyWithoutCreatedByInput
   createdPayments?: Prisma.PaymentCreateNestedManyWithoutCreatedByInput
@@ -7101,6 +7427,9 @@ export type UserUncheckedCreateWithoutCalendarEventsInput = {
   incidentsReported?: Prisma.IncidentUncheckedCreateNestedManyWithoutReportedByInput
   incidentsAssigned?: Prisma.IncidentUncheckedCreateNestedManyWithoutAssigneeInput
   timesheetsReviewed?: Prisma.TimesheetUncheckedCreateNestedManyWithoutReviewedByInput
+  timesheetEntriesReviewed?: Prisma.TimesheetEntryUncheckedCreateNestedManyWithoutReviewedByInput
+  timesheetEntries?: Prisma.TimesheetEntryUncheckedCreateNestedManyWithoutUserInput
+  attendanceEvents?: Prisma.AttendanceEventUncheckedCreateNestedManyWithoutUserInput
   stockMovementsCreated?: Prisma.StockMovementUncheckedCreateNestedManyWithoutCreatedByInput
   createdInvoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutCreatedByInput
   createdPayments?: Prisma.PaymentUncheckedCreateNestedManyWithoutCreatedByInput
@@ -7176,6 +7505,9 @@ export type UserUpdateWithoutCalendarEventsInput = {
   incidentsReported?: Prisma.IncidentUpdateManyWithoutReportedByNestedInput
   incidentsAssigned?: Prisma.IncidentUpdateManyWithoutAssigneeNestedInput
   timesheetsReviewed?: Prisma.TimesheetUpdateManyWithoutReviewedByNestedInput
+  timesheetEntriesReviewed?: Prisma.TimesheetEntryUpdateManyWithoutReviewedByNestedInput
+  timesheetEntries?: Prisma.TimesheetEntryUpdateManyWithoutUserNestedInput
+  attendanceEvents?: Prisma.AttendanceEventUpdateManyWithoutUserNestedInput
   stockMovementsCreated?: Prisma.StockMovementUpdateManyWithoutCreatedByNestedInput
   createdInvoices?: Prisma.InvoiceUpdateManyWithoutCreatedByNestedInput
   createdPayments?: Prisma.PaymentUpdateManyWithoutCreatedByNestedInput
@@ -7235,6 +7567,9 @@ export type UserUncheckedUpdateWithoutCalendarEventsInput = {
   incidentsReported?: Prisma.IncidentUncheckedUpdateManyWithoutReportedByNestedInput
   incidentsAssigned?: Prisma.IncidentUncheckedUpdateManyWithoutAssigneeNestedInput
   timesheetsReviewed?: Prisma.TimesheetUncheckedUpdateManyWithoutReviewedByNestedInput
+  timesheetEntriesReviewed?: Prisma.TimesheetEntryUncheckedUpdateManyWithoutReviewedByNestedInput
+  timesheetEntries?: Prisma.TimesheetEntryUncheckedUpdateManyWithoutUserNestedInput
+  attendanceEvents?: Prisma.AttendanceEventUncheckedUpdateManyWithoutUserNestedInput
   stockMovementsCreated?: Prisma.StockMovementUncheckedUpdateManyWithoutCreatedByNestedInput
   createdInvoices?: Prisma.InvoiceUncheckedUpdateManyWithoutCreatedByNestedInput
   createdPayments?: Prisma.PaymentUncheckedUpdateManyWithoutCreatedByNestedInput
@@ -7294,6 +7629,9 @@ export type UserCreateWithoutAssignedShiftsInput = {
   incidentsReported?: Prisma.IncidentCreateNestedManyWithoutReportedByInput
   incidentsAssigned?: Prisma.IncidentCreateNestedManyWithoutAssigneeInput
   timesheetsReviewed?: Prisma.TimesheetCreateNestedManyWithoutReviewedByInput
+  timesheetEntriesReviewed?: Prisma.TimesheetEntryCreateNestedManyWithoutReviewedByInput
+  timesheetEntries?: Prisma.TimesheetEntryCreateNestedManyWithoutUserInput
+  attendanceEvents?: Prisma.AttendanceEventCreateNestedManyWithoutUserInput
   stockMovementsCreated?: Prisma.StockMovementCreateNestedManyWithoutCreatedByInput
   createdInvoices?: Prisma.InvoiceCreateNestedManyWithoutCreatedByInput
   createdPayments?: Prisma.PaymentCreateNestedManyWithoutCreatedByInput
@@ -7353,6 +7691,9 @@ export type UserUncheckedCreateWithoutAssignedShiftsInput = {
   incidentsReported?: Prisma.IncidentUncheckedCreateNestedManyWithoutReportedByInput
   incidentsAssigned?: Prisma.IncidentUncheckedCreateNestedManyWithoutAssigneeInput
   timesheetsReviewed?: Prisma.TimesheetUncheckedCreateNestedManyWithoutReviewedByInput
+  timesheetEntriesReviewed?: Prisma.TimesheetEntryUncheckedCreateNestedManyWithoutReviewedByInput
+  timesheetEntries?: Prisma.TimesheetEntryUncheckedCreateNestedManyWithoutUserInput
+  attendanceEvents?: Prisma.AttendanceEventUncheckedCreateNestedManyWithoutUserInput
   stockMovementsCreated?: Prisma.StockMovementUncheckedCreateNestedManyWithoutCreatedByInput
   createdInvoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutCreatedByInput
   createdPayments?: Prisma.PaymentUncheckedCreateNestedManyWithoutCreatedByInput
@@ -7417,6 +7758,9 @@ export type UserCreateWithoutAssignedShiftsCreatedInput = {
   incidentsReported?: Prisma.IncidentCreateNestedManyWithoutReportedByInput
   incidentsAssigned?: Prisma.IncidentCreateNestedManyWithoutAssigneeInput
   timesheetsReviewed?: Prisma.TimesheetCreateNestedManyWithoutReviewedByInput
+  timesheetEntriesReviewed?: Prisma.TimesheetEntryCreateNestedManyWithoutReviewedByInput
+  timesheetEntries?: Prisma.TimesheetEntryCreateNestedManyWithoutUserInput
+  attendanceEvents?: Prisma.AttendanceEventCreateNestedManyWithoutUserInput
   stockMovementsCreated?: Prisma.StockMovementCreateNestedManyWithoutCreatedByInput
   createdInvoices?: Prisma.InvoiceCreateNestedManyWithoutCreatedByInput
   createdPayments?: Prisma.PaymentCreateNestedManyWithoutCreatedByInput
@@ -7476,6 +7820,9 @@ export type UserUncheckedCreateWithoutAssignedShiftsCreatedInput = {
   incidentsReported?: Prisma.IncidentUncheckedCreateNestedManyWithoutReportedByInput
   incidentsAssigned?: Prisma.IncidentUncheckedCreateNestedManyWithoutAssigneeInput
   timesheetsReviewed?: Prisma.TimesheetUncheckedCreateNestedManyWithoutReviewedByInput
+  timesheetEntriesReviewed?: Prisma.TimesheetEntryUncheckedCreateNestedManyWithoutReviewedByInput
+  timesheetEntries?: Prisma.TimesheetEntryUncheckedCreateNestedManyWithoutUserInput
+  attendanceEvents?: Prisma.AttendanceEventUncheckedCreateNestedManyWithoutUserInput
   stockMovementsCreated?: Prisma.StockMovementUncheckedCreateNestedManyWithoutCreatedByInput
   createdInvoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutCreatedByInput
   createdPayments?: Prisma.PaymentUncheckedCreateNestedManyWithoutCreatedByInput
@@ -7551,6 +7898,9 @@ export type UserUpdateWithoutAssignedShiftsInput = {
   incidentsReported?: Prisma.IncidentUpdateManyWithoutReportedByNestedInput
   incidentsAssigned?: Prisma.IncidentUpdateManyWithoutAssigneeNestedInput
   timesheetsReviewed?: Prisma.TimesheetUpdateManyWithoutReviewedByNestedInput
+  timesheetEntriesReviewed?: Prisma.TimesheetEntryUpdateManyWithoutReviewedByNestedInput
+  timesheetEntries?: Prisma.TimesheetEntryUpdateManyWithoutUserNestedInput
+  attendanceEvents?: Prisma.AttendanceEventUpdateManyWithoutUserNestedInput
   stockMovementsCreated?: Prisma.StockMovementUpdateManyWithoutCreatedByNestedInput
   createdInvoices?: Prisma.InvoiceUpdateManyWithoutCreatedByNestedInput
   createdPayments?: Prisma.PaymentUpdateManyWithoutCreatedByNestedInput
@@ -7610,6 +7960,9 @@ export type UserUncheckedUpdateWithoutAssignedShiftsInput = {
   incidentsReported?: Prisma.IncidentUncheckedUpdateManyWithoutReportedByNestedInput
   incidentsAssigned?: Prisma.IncidentUncheckedUpdateManyWithoutAssigneeNestedInput
   timesheetsReviewed?: Prisma.TimesheetUncheckedUpdateManyWithoutReviewedByNestedInput
+  timesheetEntriesReviewed?: Prisma.TimesheetEntryUncheckedUpdateManyWithoutReviewedByNestedInput
+  timesheetEntries?: Prisma.TimesheetEntryUncheckedUpdateManyWithoutUserNestedInput
+  attendanceEvents?: Prisma.AttendanceEventUncheckedUpdateManyWithoutUserNestedInput
   stockMovementsCreated?: Prisma.StockMovementUncheckedUpdateManyWithoutCreatedByNestedInput
   createdInvoices?: Prisma.InvoiceUncheckedUpdateManyWithoutCreatedByNestedInput
   createdPayments?: Prisma.PaymentUncheckedUpdateManyWithoutCreatedByNestedInput
@@ -7680,6 +8033,9 @@ export type UserUpdateWithoutAssignedShiftsCreatedInput = {
   incidentsReported?: Prisma.IncidentUpdateManyWithoutReportedByNestedInput
   incidentsAssigned?: Prisma.IncidentUpdateManyWithoutAssigneeNestedInput
   timesheetsReviewed?: Prisma.TimesheetUpdateManyWithoutReviewedByNestedInput
+  timesheetEntriesReviewed?: Prisma.TimesheetEntryUpdateManyWithoutReviewedByNestedInput
+  timesheetEntries?: Prisma.TimesheetEntryUpdateManyWithoutUserNestedInput
+  attendanceEvents?: Prisma.AttendanceEventUpdateManyWithoutUserNestedInput
   stockMovementsCreated?: Prisma.StockMovementUpdateManyWithoutCreatedByNestedInput
   createdInvoices?: Prisma.InvoiceUpdateManyWithoutCreatedByNestedInput
   createdPayments?: Prisma.PaymentUpdateManyWithoutCreatedByNestedInput
@@ -7739,6 +8095,9 @@ export type UserUncheckedUpdateWithoutAssignedShiftsCreatedInput = {
   incidentsReported?: Prisma.IncidentUncheckedUpdateManyWithoutReportedByNestedInput
   incidentsAssigned?: Prisma.IncidentUncheckedUpdateManyWithoutAssigneeNestedInput
   timesheetsReviewed?: Prisma.TimesheetUncheckedUpdateManyWithoutReviewedByNestedInput
+  timesheetEntriesReviewed?: Prisma.TimesheetEntryUncheckedUpdateManyWithoutReviewedByNestedInput
+  timesheetEntries?: Prisma.TimesheetEntryUncheckedUpdateManyWithoutUserNestedInput
+  attendanceEvents?: Prisma.AttendanceEventUncheckedUpdateManyWithoutUserNestedInput
   stockMovementsCreated?: Prisma.StockMovementUncheckedUpdateManyWithoutCreatedByNestedInput
   createdInvoices?: Prisma.InvoiceUncheckedUpdateManyWithoutCreatedByNestedInput
   createdPayments?: Prisma.PaymentUncheckedUpdateManyWithoutCreatedByNestedInput
@@ -7797,6 +8156,9 @@ export type UserCreateWithoutSwapsRequestedInput = {
   incidentsReported?: Prisma.IncidentCreateNestedManyWithoutReportedByInput
   incidentsAssigned?: Prisma.IncidentCreateNestedManyWithoutAssigneeInput
   timesheetsReviewed?: Prisma.TimesheetCreateNestedManyWithoutReviewedByInput
+  timesheetEntriesReviewed?: Prisma.TimesheetEntryCreateNestedManyWithoutReviewedByInput
+  timesheetEntries?: Prisma.TimesheetEntryCreateNestedManyWithoutUserInput
+  attendanceEvents?: Prisma.AttendanceEventCreateNestedManyWithoutUserInput
   stockMovementsCreated?: Prisma.StockMovementCreateNestedManyWithoutCreatedByInput
   createdInvoices?: Prisma.InvoiceCreateNestedManyWithoutCreatedByInput
   createdPayments?: Prisma.PaymentCreateNestedManyWithoutCreatedByInput
@@ -7856,6 +8218,9 @@ export type UserUncheckedCreateWithoutSwapsRequestedInput = {
   incidentsReported?: Prisma.IncidentUncheckedCreateNestedManyWithoutReportedByInput
   incidentsAssigned?: Prisma.IncidentUncheckedCreateNestedManyWithoutAssigneeInput
   timesheetsReviewed?: Prisma.TimesheetUncheckedCreateNestedManyWithoutReviewedByInput
+  timesheetEntriesReviewed?: Prisma.TimesheetEntryUncheckedCreateNestedManyWithoutReviewedByInput
+  timesheetEntries?: Prisma.TimesheetEntryUncheckedCreateNestedManyWithoutUserInput
+  attendanceEvents?: Prisma.AttendanceEventUncheckedCreateNestedManyWithoutUserInput
   stockMovementsCreated?: Prisma.StockMovementUncheckedCreateNestedManyWithoutCreatedByInput
   createdInvoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutCreatedByInput
   createdPayments?: Prisma.PaymentUncheckedCreateNestedManyWithoutCreatedByInput
@@ -7920,6 +8285,9 @@ export type UserCreateWithoutSwapsTargetedInput = {
   incidentsReported?: Prisma.IncidentCreateNestedManyWithoutReportedByInput
   incidentsAssigned?: Prisma.IncidentCreateNestedManyWithoutAssigneeInput
   timesheetsReviewed?: Prisma.TimesheetCreateNestedManyWithoutReviewedByInput
+  timesheetEntriesReviewed?: Prisma.TimesheetEntryCreateNestedManyWithoutReviewedByInput
+  timesheetEntries?: Prisma.TimesheetEntryCreateNestedManyWithoutUserInput
+  attendanceEvents?: Prisma.AttendanceEventCreateNestedManyWithoutUserInput
   stockMovementsCreated?: Prisma.StockMovementCreateNestedManyWithoutCreatedByInput
   createdInvoices?: Prisma.InvoiceCreateNestedManyWithoutCreatedByInput
   createdPayments?: Prisma.PaymentCreateNestedManyWithoutCreatedByInput
@@ -7979,6 +8347,9 @@ export type UserUncheckedCreateWithoutSwapsTargetedInput = {
   incidentsReported?: Prisma.IncidentUncheckedCreateNestedManyWithoutReportedByInput
   incidentsAssigned?: Prisma.IncidentUncheckedCreateNestedManyWithoutAssigneeInput
   timesheetsReviewed?: Prisma.TimesheetUncheckedCreateNestedManyWithoutReviewedByInput
+  timesheetEntriesReviewed?: Prisma.TimesheetEntryUncheckedCreateNestedManyWithoutReviewedByInput
+  timesheetEntries?: Prisma.TimesheetEntryUncheckedCreateNestedManyWithoutUserInput
+  attendanceEvents?: Prisma.AttendanceEventUncheckedCreateNestedManyWithoutUserInput
   stockMovementsCreated?: Prisma.StockMovementUncheckedCreateNestedManyWithoutCreatedByInput
   createdInvoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutCreatedByInput
   createdPayments?: Prisma.PaymentUncheckedCreateNestedManyWithoutCreatedByInput
@@ -8043,6 +8414,9 @@ export type UserCreateWithoutSwapsApprovedInput = {
   incidentsReported?: Prisma.IncidentCreateNestedManyWithoutReportedByInput
   incidentsAssigned?: Prisma.IncidentCreateNestedManyWithoutAssigneeInput
   timesheetsReviewed?: Prisma.TimesheetCreateNestedManyWithoutReviewedByInput
+  timesheetEntriesReviewed?: Prisma.TimesheetEntryCreateNestedManyWithoutReviewedByInput
+  timesheetEntries?: Prisma.TimesheetEntryCreateNestedManyWithoutUserInput
+  attendanceEvents?: Prisma.AttendanceEventCreateNestedManyWithoutUserInput
   stockMovementsCreated?: Prisma.StockMovementCreateNestedManyWithoutCreatedByInput
   createdInvoices?: Prisma.InvoiceCreateNestedManyWithoutCreatedByInput
   createdPayments?: Prisma.PaymentCreateNestedManyWithoutCreatedByInput
@@ -8102,6 +8476,9 @@ export type UserUncheckedCreateWithoutSwapsApprovedInput = {
   incidentsReported?: Prisma.IncidentUncheckedCreateNestedManyWithoutReportedByInput
   incidentsAssigned?: Prisma.IncidentUncheckedCreateNestedManyWithoutAssigneeInput
   timesheetsReviewed?: Prisma.TimesheetUncheckedCreateNestedManyWithoutReviewedByInput
+  timesheetEntriesReviewed?: Prisma.TimesheetEntryUncheckedCreateNestedManyWithoutReviewedByInput
+  timesheetEntries?: Prisma.TimesheetEntryUncheckedCreateNestedManyWithoutUserInput
+  attendanceEvents?: Prisma.AttendanceEventUncheckedCreateNestedManyWithoutUserInput
   stockMovementsCreated?: Prisma.StockMovementUncheckedCreateNestedManyWithoutCreatedByInput
   createdInvoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutCreatedByInput
   createdPayments?: Prisma.PaymentUncheckedCreateNestedManyWithoutCreatedByInput
@@ -8177,6 +8554,9 @@ export type UserUpdateWithoutSwapsRequestedInput = {
   incidentsReported?: Prisma.IncidentUpdateManyWithoutReportedByNestedInput
   incidentsAssigned?: Prisma.IncidentUpdateManyWithoutAssigneeNestedInput
   timesheetsReviewed?: Prisma.TimesheetUpdateManyWithoutReviewedByNestedInput
+  timesheetEntriesReviewed?: Prisma.TimesheetEntryUpdateManyWithoutReviewedByNestedInput
+  timesheetEntries?: Prisma.TimesheetEntryUpdateManyWithoutUserNestedInput
+  attendanceEvents?: Prisma.AttendanceEventUpdateManyWithoutUserNestedInput
   stockMovementsCreated?: Prisma.StockMovementUpdateManyWithoutCreatedByNestedInput
   createdInvoices?: Prisma.InvoiceUpdateManyWithoutCreatedByNestedInput
   createdPayments?: Prisma.PaymentUpdateManyWithoutCreatedByNestedInput
@@ -8236,6 +8616,9 @@ export type UserUncheckedUpdateWithoutSwapsRequestedInput = {
   incidentsReported?: Prisma.IncidentUncheckedUpdateManyWithoutReportedByNestedInput
   incidentsAssigned?: Prisma.IncidentUncheckedUpdateManyWithoutAssigneeNestedInput
   timesheetsReviewed?: Prisma.TimesheetUncheckedUpdateManyWithoutReviewedByNestedInput
+  timesheetEntriesReviewed?: Prisma.TimesheetEntryUncheckedUpdateManyWithoutReviewedByNestedInput
+  timesheetEntries?: Prisma.TimesheetEntryUncheckedUpdateManyWithoutUserNestedInput
+  attendanceEvents?: Prisma.AttendanceEventUncheckedUpdateManyWithoutUserNestedInput
   stockMovementsCreated?: Prisma.StockMovementUncheckedUpdateManyWithoutCreatedByNestedInput
   createdInvoices?: Prisma.InvoiceUncheckedUpdateManyWithoutCreatedByNestedInput
   createdPayments?: Prisma.PaymentUncheckedUpdateManyWithoutCreatedByNestedInput
@@ -8306,6 +8689,9 @@ export type UserUpdateWithoutSwapsTargetedInput = {
   incidentsReported?: Prisma.IncidentUpdateManyWithoutReportedByNestedInput
   incidentsAssigned?: Prisma.IncidentUpdateManyWithoutAssigneeNestedInput
   timesheetsReviewed?: Prisma.TimesheetUpdateManyWithoutReviewedByNestedInput
+  timesheetEntriesReviewed?: Prisma.TimesheetEntryUpdateManyWithoutReviewedByNestedInput
+  timesheetEntries?: Prisma.TimesheetEntryUpdateManyWithoutUserNestedInput
+  attendanceEvents?: Prisma.AttendanceEventUpdateManyWithoutUserNestedInput
   stockMovementsCreated?: Prisma.StockMovementUpdateManyWithoutCreatedByNestedInput
   createdInvoices?: Prisma.InvoiceUpdateManyWithoutCreatedByNestedInput
   createdPayments?: Prisma.PaymentUpdateManyWithoutCreatedByNestedInput
@@ -8365,6 +8751,9 @@ export type UserUncheckedUpdateWithoutSwapsTargetedInput = {
   incidentsReported?: Prisma.IncidentUncheckedUpdateManyWithoutReportedByNestedInput
   incidentsAssigned?: Prisma.IncidentUncheckedUpdateManyWithoutAssigneeNestedInput
   timesheetsReviewed?: Prisma.TimesheetUncheckedUpdateManyWithoutReviewedByNestedInput
+  timesheetEntriesReviewed?: Prisma.TimesheetEntryUncheckedUpdateManyWithoutReviewedByNestedInput
+  timesheetEntries?: Prisma.TimesheetEntryUncheckedUpdateManyWithoutUserNestedInput
+  attendanceEvents?: Prisma.AttendanceEventUncheckedUpdateManyWithoutUserNestedInput
   stockMovementsCreated?: Prisma.StockMovementUncheckedUpdateManyWithoutCreatedByNestedInput
   createdInvoices?: Prisma.InvoiceUncheckedUpdateManyWithoutCreatedByNestedInput
   createdPayments?: Prisma.PaymentUncheckedUpdateManyWithoutCreatedByNestedInput
@@ -8435,6 +8824,9 @@ export type UserUpdateWithoutSwapsApprovedInput = {
   incidentsReported?: Prisma.IncidentUpdateManyWithoutReportedByNestedInput
   incidentsAssigned?: Prisma.IncidentUpdateManyWithoutAssigneeNestedInput
   timesheetsReviewed?: Prisma.TimesheetUpdateManyWithoutReviewedByNestedInput
+  timesheetEntriesReviewed?: Prisma.TimesheetEntryUpdateManyWithoutReviewedByNestedInput
+  timesheetEntries?: Prisma.TimesheetEntryUpdateManyWithoutUserNestedInput
+  attendanceEvents?: Prisma.AttendanceEventUpdateManyWithoutUserNestedInput
   stockMovementsCreated?: Prisma.StockMovementUpdateManyWithoutCreatedByNestedInput
   createdInvoices?: Prisma.InvoiceUpdateManyWithoutCreatedByNestedInput
   createdPayments?: Prisma.PaymentUpdateManyWithoutCreatedByNestedInput
@@ -8494,6 +8886,9 @@ export type UserUncheckedUpdateWithoutSwapsApprovedInput = {
   incidentsReported?: Prisma.IncidentUncheckedUpdateManyWithoutReportedByNestedInput
   incidentsAssigned?: Prisma.IncidentUncheckedUpdateManyWithoutAssigneeNestedInput
   timesheetsReviewed?: Prisma.TimesheetUncheckedUpdateManyWithoutReviewedByNestedInput
+  timesheetEntriesReviewed?: Prisma.TimesheetEntryUncheckedUpdateManyWithoutReviewedByNestedInput
+  timesheetEntries?: Prisma.TimesheetEntryUncheckedUpdateManyWithoutUserNestedInput
+  attendanceEvents?: Prisma.AttendanceEventUncheckedUpdateManyWithoutUserNestedInput
   stockMovementsCreated?: Prisma.StockMovementUncheckedUpdateManyWithoutCreatedByNestedInput
   createdInvoices?: Prisma.InvoiceUncheckedUpdateManyWithoutCreatedByNestedInput
   createdPayments?: Prisma.PaymentUncheckedUpdateManyWithoutCreatedByNestedInput
@@ -8554,6 +8949,9 @@ export type UserCreateWithoutShiftAttendancesInput = {
   incidentsReported?: Prisma.IncidentCreateNestedManyWithoutReportedByInput
   incidentsAssigned?: Prisma.IncidentCreateNestedManyWithoutAssigneeInput
   timesheetsReviewed?: Prisma.TimesheetCreateNestedManyWithoutReviewedByInput
+  timesheetEntriesReviewed?: Prisma.TimesheetEntryCreateNestedManyWithoutReviewedByInput
+  timesheetEntries?: Prisma.TimesheetEntryCreateNestedManyWithoutUserInput
+  attendanceEvents?: Prisma.AttendanceEventCreateNestedManyWithoutUserInput
   stockMovementsCreated?: Prisma.StockMovementCreateNestedManyWithoutCreatedByInput
   createdInvoices?: Prisma.InvoiceCreateNestedManyWithoutCreatedByInput
   createdPayments?: Prisma.PaymentCreateNestedManyWithoutCreatedByInput
@@ -8613,6 +9011,9 @@ export type UserUncheckedCreateWithoutShiftAttendancesInput = {
   incidentsReported?: Prisma.IncidentUncheckedCreateNestedManyWithoutReportedByInput
   incidentsAssigned?: Prisma.IncidentUncheckedCreateNestedManyWithoutAssigneeInput
   timesheetsReviewed?: Prisma.TimesheetUncheckedCreateNestedManyWithoutReviewedByInput
+  timesheetEntriesReviewed?: Prisma.TimesheetEntryUncheckedCreateNestedManyWithoutReviewedByInput
+  timesheetEntries?: Prisma.TimesheetEntryUncheckedCreateNestedManyWithoutUserInput
+  attendanceEvents?: Prisma.AttendanceEventUncheckedCreateNestedManyWithoutUserInput
   stockMovementsCreated?: Prisma.StockMovementUncheckedCreateNestedManyWithoutCreatedByInput
   createdInvoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutCreatedByInput
   createdPayments?: Prisma.PaymentUncheckedCreateNestedManyWithoutCreatedByInput
@@ -8676,6 +9077,9 @@ export type UserCreateWithoutAttendancesAdjustedInput = {
   incidentsReported?: Prisma.IncidentCreateNestedManyWithoutReportedByInput
   incidentsAssigned?: Prisma.IncidentCreateNestedManyWithoutAssigneeInput
   timesheetsReviewed?: Prisma.TimesheetCreateNestedManyWithoutReviewedByInput
+  timesheetEntriesReviewed?: Prisma.TimesheetEntryCreateNestedManyWithoutReviewedByInput
+  timesheetEntries?: Prisma.TimesheetEntryCreateNestedManyWithoutUserInput
+  attendanceEvents?: Prisma.AttendanceEventCreateNestedManyWithoutUserInput
   stockMovementsCreated?: Prisma.StockMovementCreateNestedManyWithoutCreatedByInput
   createdInvoices?: Prisma.InvoiceCreateNestedManyWithoutCreatedByInput
   createdPayments?: Prisma.PaymentCreateNestedManyWithoutCreatedByInput
@@ -8735,6 +9139,9 @@ export type UserUncheckedCreateWithoutAttendancesAdjustedInput = {
   incidentsReported?: Prisma.IncidentUncheckedCreateNestedManyWithoutReportedByInput
   incidentsAssigned?: Prisma.IncidentUncheckedCreateNestedManyWithoutAssigneeInput
   timesheetsReviewed?: Prisma.TimesheetUncheckedCreateNestedManyWithoutReviewedByInput
+  timesheetEntriesReviewed?: Prisma.TimesheetEntryUncheckedCreateNestedManyWithoutReviewedByInput
+  timesheetEntries?: Prisma.TimesheetEntryUncheckedCreateNestedManyWithoutUserInput
+  attendanceEvents?: Prisma.AttendanceEventUncheckedCreateNestedManyWithoutUserInput
   stockMovementsCreated?: Prisma.StockMovementUncheckedCreateNestedManyWithoutCreatedByInput
   createdInvoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutCreatedByInput
   createdPayments?: Prisma.PaymentUncheckedCreateNestedManyWithoutCreatedByInput
@@ -8811,6 +9218,9 @@ export type UserUpdateWithoutShiftAttendancesInput = {
   incidentsReported?: Prisma.IncidentUpdateManyWithoutReportedByNestedInput
   incidentsAssigned?: Prisma.IncidentUpdateManyWithoutAssigneeNestedInput
   timesheetsReviewed?: Prisma.TimesheetUpdateManyWithoutReviewedByNestedInput
+  timesheetEntriesReviewed?: Prisma.TimesheetEntryUpdateManyWithoutReviewedByNestedInput
+  timesheetEntries?: Prisma.TimesheetEntryUpdateManyWithoutUserNestedInput
+  attendanceEvents?: Prisma.AttendanceEventUpdateManyWithoutUserNestedInput
   stockMovementsCreated?: Prisma.StockMovementUpdateManyWithoutCreatedByNestedInput
   createdInvoices?: Prisma.InvoiceUpdateManyWithoutCreatedByNestedInput
   createdPayments?: Prisma.PaymentUpdateManyWithoutCreatedByNestedInput
@@ -8870,6 +9280,9 @@ export type UserUncheckedUpdateWithoutShiftAttendancesInput = {
   incidentsReported?: Prisma.IncidentUncheckedUpdateManyWithoutReportedByNestedInput
   incidentsAssigned?: Prisma.IncidentUncheckedUpdateManyWithoutAssigneeNestedInput
   timesheetsReviewed?: Prisma.TimesheetUncheckedUpdateManyWithoutReviewedByNestedInput
+  timesheetEntriesReviewed?: Prisma.TimesheetEntryUncheckedUpdateManyWithoutReviewedByNestedInput
+  timesheetEntries?: Prisma.TimesheetEntryUncheckedUpdateManyWithoutUserNestedInput
+  attendanceEvents?: Prisma.AttendanceEventUncheckedUpdateManyWithoutUserNestedInput
   stockMovementsCreated?: Prisma.StockMovementUncheckedUpdateManyWithoutCreatedByNestedInput
   createdInvoices?: Prisma.InvoiceUncheckedUpdateManyWithoutCreatedByNestedInput
   createdPayments?: Prisma.PaymentUncheckedUpdateManyWithoutCreatedByNestedInput
@@ -8939,6 +9352,9 @@ export type UserUpdateWithoutAttendancesAdjustedInput = {
   incidentsReported?: Prisma.IncidentUpdateManyWithoutReportedByNestedInput
   incidentsAssigned?: Prisma.IncidentUpdateManyWithoutAssigneeNestedInput
   timesheetsReviewed?: Prisma.TimesheetUpdateManyWithoutReviewedByNestedInput
+  timesheetEntriesReviewed?: Prisma.TimesheetEntryUpdateManyWithoutReviewedByNestedInput
+  timesheetEntries?: Prisma.TimesheetEntryUpdateManyWithoutUserNestedInput
+  attendanceEvents?: Prisma.AttendanceEventUpdateManyWithoutUserNestedInput
   stockMovementsCreated?: Prisma.StockMovementUpdateManyWithoutCreatedByNestedInput
   createdInvoices?: Prisma.InvoiceUpdateManyWithoutCreatedByNestedInput
   createdPayments?: Prisma.PaymentUpdateManyWithoutCreatedByNestedInput
@@ -8998,6 +9414,273 @@ export type UserUncheckedUpdateWithoutAttendancesAdjustedInput = {
   incidentsReported?: Prisma.IncidentUncheckedUpdateManyWithoutReportedByNestedInput
   incidentsAssigned?: Prisma.IncidentUncheckedUpdateManyWithoutAssigneeNestedInput
   timesheetsReviewed?: Prisma.TimesheetUncheckedUpdateManyWithoutReviewedByNestedInput
+  timesheetEntriesReviewed?: Prisma.TimesheetEntryUncheckedUpdateManyWithoutReviewedByNestedInput
+  timesheetEntries?: Prisma.TimesheetEntryUncheckedUpdateManyWithoutUserNestedInput
+  attendanceEvents?: Prisma.AttendanceEventUncheckedUpdateManyWithoutUserNestedInput
+  stockMovementsCreated?: Prisma.StockMovementUncheckedUpdateManyWithoutCreatedByNestedInput
+  createdInvoices?: Prisma.InvoiceUncheckedUpdateManyWithoutCreatedByNestedInput
+  createdPayments?: Prisma.PaymentUncheckedUpdateManyWithoutCreatedByNestedInput
+  staffCalendars?: Prisma.CalendarUncheckedUpdateManyWithoutUserNestedInput
+  calendarEvents?: Prisma.CalendarEventUncheckedUpdateManyWithoutUserNestedInput
+  assignedShifts?: Prisma.ShiftUncheckedUpdateManyWithoutUserNestedInput
+  assignedShiftsCreated?: Prisma.ShiftUncheckedUpdateManyWithoutAssignedByNestedInput
+  shiftAttendances?: Prisma.ShiftAttendanceUncheckedUpdateManyWithoutUserNestedInput
+  shiftAttendanceBreaks?: Prisma.ShiftAttendanceBreakUncheckedUpdateManyWithoutUserNestedInput
+  eodReportsAuthored?: Prisma.ShiftEodReportUncheckedUpdateManyWithoutUserNestedInput
+  eodReportsHandedOver?: Prisma.ShiftEodReportUncheckedUpdateManyWithoutHandoverToNestedInput
+  eodReportsReviewed?: Prisma.ShiftEodReportUncheckedUpdateManyWithoutReviewedByNestedInput
+  leaveRequestsAuthored?: Prisma.LeaveRequestUncheckedUpdateManyWithoutUserNestedInput
+  leaveRequestsReviewed?: Prisma.LeaveRequestUncheckedUpdateManyWithoutReviewedByNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorUserNestedInput
+  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
+  uploadedFiles?: Prisma.FileAttachmentUncheckedUpdateManyWithoutUploadedByNestedInput
+}
+
+export type UserCreateWithoutAttendanceEventsInput = {
+  id?: string
+  firstName: string
+  lastName: string
+  otherNames?: string | null
+  email: string
+  phone?: string | null
+  passwordHash?: string | null
+  hasPassword?: boolean
+  status?: $Enums.UserStatus
+  lastLoginAt?: Date | string | null
+  profileUrl?: string | null
+  hasChangePassword?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  deletedAt?: Date | string | null
+  primaryLocation?: Prisma.LocationCreateNestedOneWithoutPrimaryUsersInput
+  deactivatedMember?: Prisma.MembershipCreateNestedManyWithoutDeactivatedByInput
+  otp?: Prisma.OtpCreateNestedOneWithoutUserInput
+  sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
+  memberships?: Prisma.MembershipCreateNestedManyWithoutUserInput
+  invitesSent?: Prisma.MembershipInviteCreateNestedManyWithoutInvitedByInput
+  invitesAccepted?: Prisma.MembershipInviteCreateNestedManyWithoutAcceptedByInput
+  inviteRevoked?: Prisma.MembershipInviteCreateNestedManyWithoutRevokedByInput
+  appointmentsAsClinician?: Prisma.AppointmentCreateNestedManyWithoutClinicianInput
+  encountersAsClinician?: Prisma.EncounterCreateNestedManyWithoutClinicianInput
+  prescriptionsWritten?: Prisma.PrescriptionCreateNestedManyWithoutPrescribedByInput
+  labOrdersOrdered?: Prisma.LabOrderCreateNestedManyWithoutOrderedByInput
+  radiologyOrdersOrdered?: Prisma.RadiologyOrderCreateNestedManyWithoutOrderedByInput
+  admissionsAdmitted?: Prisma.AdmissionCreateNestedManyWithoutAdmittedByInput
+  admissionsDischarged?: Prisma.AdmissionCreateNestedManyWithoutDischargedByInput
+  bedOccupanciesCheckedIn?: Prisma.BedOccupancyCreateNestedManyWithoutCheckedInByInput
+  bedOccupanciesCheckedOut?: Prisma.BedOccupancyCreateNestedManyWithoutCheckedOutByInput
+  dispenseRecordsHandled?: Prisma.DispenseRecordCreateNestedManyWithoutDispensedByInput
+  swapsRequested?: Prisma.ShiftSwapRequestCreateNestedManyWithoutRequestedByInput
+  swapsTargeted?: Prisma.ShiftSwapRequestCreateNestedManyWithoutTargetUserInput
+  swapsApproved?: Prisma.ShiftSwapRequestCreateNestedManyWithoutApprovedByInput
+  attendancesAdjusted?: Prisma.ShiftAttendanceCreateNestedManyWithoutAdjustedByInput
+  incidentsReported?: Prisma.IncidentCreateNestedManyWithoutReportedByInput
+  incidentsAssigned?: Prisma.IncidentCreateNestedManyWithoutAssigneeInput
+  timesheetsReviewed?: Prisma.TimesheetCreateNestedManyWithoutReviewedByInput
+  timesheetEntriesReviewed?: Prisma.TimesheetEntryCreateNestedManyWithoutReviewedByInput
+  timesheetEntries?: Prisma.TimesheetEntryCreateNestedManyWithoutUserInput
+  stockMovementsCreated?: Prisma.StockMovementCreateNestedManyWithoutCreatedByInput
+  createdInvoices?: Prisma.InvoiceCreateNestedManyWithoutCreatedByInput
+  createdPayments?: Prisma.PaymentCreateNestedManyWithoutCreatedByInput
+  staffCalendars?: Prisma.CalendarCreateNestedManyWithoutUserInput
+  calendarEvents?: Prisma.CalendarEventCreateNestedManyWithoutUserInput
+  assignedShifts?: Prisma.ShiftCreateNestedManyWithoutUserInput
+  assignedShiftsCreated?: Prisma.ShiftCreateNestedManyWithoutAssignedByInput
+  shiftAttendances?: Prisma.ShiftAttendanceCreateNestedManyWithoutUserInput
+  shiftAttendanceBreaks?: Prisma.ShiftAttendanceBreakCreateNestedManyWithoutUserInput
+  eodReportsAuthored?: Prisma.ShiftEodReportCreateNestedManyWithoutUserInput
+  eodReportsHandedOver?: Prisma.ShiftEodReportCreateNestedManyWithoutHandoverToInput
+  eodReportsReviewed?: Prisma.ShiftEodReportCreateNestedManyWithoutReviewedByInput
+  leaveRequestsAuthored?: Prisma.LeaveRequestCreateNestedManyWithoutUserInput
+  leaveRequestsReviewed?: Prisma.LeaveRequestCreateNestedManyWithoutReviewedByInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorUserInput
+  notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
+  uploadedFiles?: Prisma.FileAttachmentCreateNestedManyWithoutUploadedByInput
+}
+
+export type UserUncheckedCreateWithoutAttendanceEventsInput = {
+  id?: string
+  firstName: string
+  lastName: string
+  otherNames?: string | null
+  email: string
+  phone?: string | null
+  passwordHash?: string | null
+  hasPassword?: boolean
+  status?: $Enums.UserStatus
+  lastLoginAt?: Date | string | null
+  primaryLocationId?: string | null
+  profileUrl?: string | null
+  hasChangePassword?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  deletedAt?: Date | string | null
+  deactivatedMember?: Prisma.MembershipUncheckedCreateNestedManyWithoutDeactivatedByInput
+  otp?: Prisma.OtpUncheckedCreateNestedOneWithoutUserInput
+  sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
+  memberships?: Prisma.MembershipUncheckedCreateNestedManyWithoutUserInput
+  invitesSent?: Prisma.MembershipInviteUncheckedCreateNestedManyWithoutInvitedByInput
+  invitesAccepted?: Prisma.MembershipInviteUncheckedCreateNestedManyWithoutAcceptedByInput
+  inviteRevoked?: Prisma.MembershipInviteUncheckedCreateNestedManyWithoutRevokedByInput
+  appointmentsAsClinician?: Prisma.AppointmentUncheckedCreateNestedManyWithoutClinicianInput
+  encountersAsClinician?: Prisma.EncounterUncheckedCreateNestedManyWithoutClinicianInput
+  prescriptionsWritten?: Prisma.PrescriptionUncheckedCreateNestedManyWithoutPrescribedByInput
+  labOrdersOrdered?: Prisma.LabOrderUncheckedCreateNestedManyWithoutOrderedByInput
+  radiologyOrdersOrdered?: Prisma.RadiologyOrderUncheckedCreateNestedManyWithoutOrderedByInput
+  admissionsAdmitted?: Prisma.AdmissionUncheckedCreateNestedManyWithoutAdmittedByInput
+  admissionsDischarged?: Prisma.AdmissionUncheckedCreateNestedManyWithoutDischargedByInput
+  bedOccupanciesCheckedIn?: Prisma.BedOccupancyUncheckedCreateNestedManyWithoutCheckedInByInput
+  bedOccupanciesCheckedOut?: Prisma.BedOccupancyUncheckedCreateNestedManyWithoutCheckedOutByInput
+  dispenseRecordsHandled?: Prisma.DispenseRecordUncheckedCreateNestedManyWithoutDispensedByInput
+  swapsRequested?: Prisma.ShiftSwapRequestUncheckedCreateNestedManyWithoutRequestedByInput
+  swapsTargeted?: Prisma.ShiftSwapRequestUncheckedCreateNestedManyWithoutTargetUserInput
+  swapsApproved?: Prisma.ShiftSwapRequestUncheckedCreateNestedManyWithoutApprovedByInput
+  attendancesAdjusted?: Prisma.ShiftAttendanceUncheckedCreateNestedManyWithoutAdjustedByInput
+  incidentsReported?: Prisma.IncidentUncheckedCreateNestedManyWithoutReportedByInput
+  incidentsAssigned?: Prisma.IncidentUncheckedCreateNestedManyWithoutAssigneeInput
+  timesheetsReviewed?: Prisma.TimesheetUncheckedCreateNestedManyWithoutReviewedByInput
+  timesheetEntriesReviewed?: Prisma.TimesheetEntryUncheckedCreateNestedManyWithoutReviewedByInput
+  timesheetEntries?: Prisma.TimesheetEntryUncheckedCreateNestedManyWithoutUserInput
+  stockMovementsCreated?: Prisma.StockMovementUncheckedCreateNestedManyWithoutCreatedByInput
+  createdInvoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutCreatedByInput
+  createdPayments?: Prisma.PaymentUncheckedCreateNestedManyWithoutCreatedByInput
+  staffCalendars?: Prisma.CalendarUncheckedCreateNestedManyWithoutUserInput
+  calendarEvents?: Prisma.CalendarEventUncheckedCreateNestedManyWithoutUserInput
+  assignedShifts?: Prisma.ShiftUncheckedCreateNestedManyWithoutUserInput
+  assignedShiftsCreated?: Prisma.ShiftUncheckedCreateNestedManyWithoutAssignedByInput
+  shiftAttendances?: Prisma.ShiftAttendanceUncheckedCreateNestedManyWithoutUserInput
+  shiftAttendanceBreaks?: Prisma.ShiftAttendanceBreakUncheckedCreateNestedManyWithoutUserInput
+  eodReportsAuthored?: Prisma.ShiftEodReportUncheckedCreateNestedManyWithoutUserInput
+  eodReportsHandedOver?: Prisma.ShiftEodReportUncheckedCreateNestedManyWithoutHandoverToInput
+  eodReportsReviewed?: Prisma.ShiftEodReportUncheckedCreateNestedManyWithoutReviewedByInput
+  leaveRequestsAuthored?: Prisma.LeaveRequestUncheckedCreateNestedManyWithoutUserInput
+  leaveRequestsReviewed?: Prisma.LeaveRequestUncheckedCreateNestedManyWithoutReviewedByInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorUserInput
+  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
+  uploadedFiles?: Prisma.FileAttachmentUncheckedCreateNestedManyWithoutUploadedByInput
+}
+
+export type UserCreateOrConnectWithoutAttendanceEventsInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutAttendanceEventsInput, Prisma.UserUncheckedCreateWithoutAttendanceEventsInput>
+}
+
+export type UserUpsertWithoutAttendanceEventsInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutAttendanceEventsInput, Prisma.UserUncheckedUpdateWithoutAttendanceEventsInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutAttendanceEventsInput, Prisma.UserUncheckedCreateWithoutAttendanceEventsInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutAttendanceEventsInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutAttendanceEventsInput, Prisma.UserUncheckedUpdateWithoutAttendanceEventsInput>
+}
+
+export type UserUpdateWithoutAttendanceEventsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  firstName?: Prisma.StringFieldUpdateOperationsInput | string
+  lastName?: Prisma.StringFieldUpdateOperationsInput | string
+  otherNames?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  hasPassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+  lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  profileUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  hasChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  primaryLocation?: Prisma.LocationUpdateOneWithoutPrimaryUsersNestedInput
+  deactivatedMember?: Prisma.MembershipUpdateManyWithoutDeactivatedByNestedInput
+  otp?: Prisma.OtpUpdateOneWithoutUserNestedInput
+  sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
+  memberships?: Prisma.MembershipUpdateManyWithoutUserNestedInput
+  invitesSent?: Prisma.MembershipInviteUpdateManyWithoutInvitedByNestedInput
+  invitesAccepted?: Prisma.MembershipInviteUpdateManyWithoutAcceptedByNestedInput
+  inviteRevoked?: Prisma.MembershipInviteUpdateManyWithoutRevokedByNestedInput
+  appointmentsAsClinician?: Prisma.AppointmentUpdateManyWithoutClinicianNestedInput
+  encountersAsClinician?: Prisma.EncounterUpdateManyWithoutClinicianNestedInput
+  prescriptionsWritten?: Prisma.PrescriptionUpdateManyWithoutPrescribedByNestedInput
+  labOrdersOrdered?: Prisma.LabOrderUpdateManyWithoutOrderedByNestedInput
+  radiologyOrdersOrdered?: Prisma.RadiologyOrderUpdateManyWithoutOrderedByNestedInput
+  admissionsAdmitted?: Prisma.AdmissionUpdateManyWithoutAdmittedByNestedInput
+  admissionsDischarged?: Prisma.AdmissionUpdateManyWithoutDischargedByNestedInput
+  bedOccupanciesCheckedIn?: Prisma.BedOccupancyUpdateManyWithoutCheckedInByNestedInput
+  bedOccupanciesCheckedOut?: Prisma.BedOccupancyUpdateManyWithoutCheckedOutByNestedInput
+  dispenseRecordsHandled?: Prisma.DispenseRecordUpdateManyWithoutDispensedByNestedInput
+  swapsRequested?: Prisma.ShiftSwapRequestUpdateManyWithoutRequestedByNestedInput
+  swapsTargeted?: Prisma.ShiftSwapRequestUpdateManyWithoutTargetUserNestedInput
+  swapsApproved?: Prisma.ShiftSwapRequestUpdateManyWithoutApprovedByNestedInput
+  attendancesAdjusted?: Prisma.ShiftAttendanceUpdateManyWithoutAdjustedByNestedInput
+  incidentsReported?: Prisma.IncidentUpdateManyWithoutReportedByNestedInput
+  incidentsAssigned?: Prisma.IncidentUpdateManyWithoutAssigneeNestedInput
+  timesheetsReviewed?: Prisma.TimesheetUpdateManyWithoutReviewedByNestedInput
+  timesheetEntriesReviewed?: Prisma.TimesheetEntryUpdateManyWithoutReviewedByNestedInput
+  timesheetEntries?: Prisma.TimesheetEntryUpdateManyWithoutUserNestedInput
+  stockMovementsCreated?: Prisma.StockMovementUpdateManyWithoutCreatedByNestedInput
+  createdInvoices?: Prisma.InvoiceUpdateManyWithoutCreatedByNestedInput
+  createdPayments?: Prisma.PaymentUpdateManyWithoutCreatedByNestedInput
+  staffCalendars?: Prisma.CalendarUpdateManyWithoutUserNestedInput
+  calendarEvents?: Prisma.CalendarEventUpdateManyWithoutUserNestedInput
+  assignedShifts?: Prisma.ShiftUpdateManyWithoutUserNestedInput
+  assignedShiftsCreated?: Prisma.ShiftUpdateManyWithoutAssignedByNestedInput
+  shiftAttendances?: Prisma.ShiftAttendanceUpdateManyWithoutUserNestedInput
+  shiftAttendanceBreaks?: Prisma.ShiftAttendanceBreakUpdateManyWithoutUserNestedInput
+  eodReportsAuthored?: Prisma.ShiftEodReportUpdateManyWithoutUserNestedInput
+  eodReportsHandedOver?: Prisma.ShiftEodReportUpdateManyWithoutHandoverToNestedInput
+  eodReportsReviewed?: Prisma.ShiftEodReportUpdateManyWithoutReviewedByNestedInput
+  leaveRequestsAuthored?: Prisma.LeaveRequestUpdateManyWithoutUserNestedInput
+  leaveRequestsReviewed?: Prisma.LeaveRequestUpdateManyWithoutReviewedByNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutActorUserNestedInput
+  notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
+  uploadedFiles?: Prisma.FileAttachmentUpdateManyWithoutUploadedByNestedInput
+}
+
+export type UserUncheckedUpdateWithoutAttendanceEventsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  firstName?: Prisma.StringFieldUpdateOperationsInput | string
+  lastName?: Prisma.StringFieldUpdateOperationsInput | string
+  otherNames?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  hasPassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+  lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  primaryLocationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  profileUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  hasChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deactivatedMember?: Prisma.MembershipUncheckedUpdateManyWithoutDeactivatedByNestedInput
+  otp?: Prisma.OtpUncheckedUpdateOneWithoutUserNestedInput
+  sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
+  memberships?: Prisma.MembershipUncheckedUpdateManyWithoutUserNestedInput
+  invitesSent?: Prisma.MembershipInviteUncheckedUpdateManyWithoutInvitedByNestedInput
+  invitesAccepted?: Prisma.MembershipInviteUncheckedUpdateManyWithoutAcceptedByNestedInput
+  inviteRevoked?: Prisma.MembershipInviteUncheckedUpdateManyWithoutRevokedByNestedInput
+  appointmentsAsClinician?: Prisma.AppointmentUncheckedUpdateManyWithoutClinicianNestedInput
+  encountersAsClinician?: Prisma.EncounterUncheckedUpdateManyWithoutClinicianNestedInput
+  prescriptionsWritten?: Prisma.PrescriptionUncheckedUpdateManyWithoutPrescribedByNestedInput
+  labOrdersOrdered?: Prisma.LabOrderUncheckedUpdateManyWithoutOrderedByNestedInput
+  radiologyOrdersOrdered?: Prisma.RadiologyOrderUncheckedUpdateManyWithoutOrderedByNestedInput
+  admissionsAdmitted?: Prisma.AdmissionUncheckedUpdateManyWithoutAdmittedByNestedInput
+  admissionsDischarged?: Prisma.AdmissionUncheckedUpdateManyWithoutDischargedByNestedInput
+  bedOccupanciesCheckedIn?: Prisma.BedOccupancyUncheckedUpdateManyWithoutCheckedInByNestedInput
+  bedOccupanciesCheckedOut?: Prisma.BedOccupancyUncheckedUpdateManyWithoutCheckedOutByNestedInput
+  dispenseRecordsHandled?: Prisma.DispenseRecordUncheckedUpdateManyWithoutDispensedByNestedInput
+  swapsRequested?: Prisma.ShiftSwapRequestUncheckedUpdateManyWithoutRequestedByNestedInput
+  swapsTargeted?: Prisma.ShiftSwapRequestUncheckedUpdateManyWithoutTargetUserNestedInput
+  swapsApproved?: Prisma.ShiftSwapRequestUncheckedUpdateManyWithoutApprovedByNestedInput
+  attendancesAdjusted?: Prisma.ShiftAttendanceUncheckedUpdateManyWithoutAdjustedByNestedInput
+  incidentsReported?: Prisma.IncidentUncheckedUpdateManyWithoutReportedByNestedInput
+  incidentsAssigned?: Prisma.IncidentUncheckedUpdateManyWithoutAssigneeNestedInput
+  timesheetsReviewed?: Prisma.TimesheetUncheckedUpdateManyWithoutReviewedByNestedInput
+  timesheetEntriesReviewed?: Prisma.TimesheetEntryUncheckedUpdateManyWithoutReviewedByNestedInput
+  timesheetEntries?: Prisma.TimesheetEntryUncheckedUpdateManyWithoutUserNestedInput
   stockMovementsCreated?: Prisma.StockMovementUncheckedUpdateManyWithoutCreatedByNestedInput
   createdInvoices?: Prisma.InvoiceUncheckedUpdateManyWithoutCreatedByNestedInput
   createdPayments?: Prisma.PaymentUncheckedUpdateManyWithoutCreatedByNestedInput
@@ -9058,6 +9741,9 @@ export type UserCreateWithoutShiftAttendanceBreaksInput = {
   incidentsReported?: Prisma.IncidentCreateNestedManyWithoutReportedByInput
   incidentsAssigned?: Prisma.IncidentCreateNestedManyWithoutAssigneeInput
   timesheetsReviewed?: Prisma.TimesheetCreateNestedManyWithoutReviewedByInput
+  timesheetEntriesReviewed?: Prisma.TimesheetEntryCreateNestedManyWithoutReviewedByInput
+  timesheetEntries?: Prisma.TimesheetEntryCreateNestedManyWithoutUserInput
+  attendanceEvents?: Prisma.AttendanceEventCreateNestedManyWithoutUserInput
   stockMovementsCreated?: Prisma.StockMovementCreateNestedManyWithoutCreatedByInput
   createdInvoices?: Prisma.InvoiceCreateNestedManyWithoutCreatedByInput
   createdPayments?: Prisma.PaymentCreateNestedManyWithoutCreatedByInput
@@ -9117,6 +9803,9 @@ export type UserUncheckedCreateWithoutShiftAttendanceBreaksInput = {
   incidentsReported?: Prisma.IncidentUncheckedCreateNestedManyWithoutReportedByInput
   incidentsAssigned?: Prisma.IncidentUncheckedCreateNestedManyWithoutAssigneeInput
   timesheetsReviewed?: Prisma.TimesheetUncheckedCreateNestedManyWithoutReviewedByInput
+  timesheetEntriesReviewed?: Prisma.TimesheetEntryUncheckedCreateNestedManyWithoutReviewedByInput
+  timesheetEntries?: Prisma.TimesheetEntryUncheckedCreateNestedManyWithoutUserInput
+  attendanceEvents?: Prisma.AttendanceEventUncheckedCreateNestedManyWithoutUserInput
   stockMovementsCreated?: Prisma.StockMovementUncheckedCreateNestedManyWithoutCreatedByInput
   createdInvoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutCreatedByInput
   createdPayments?: Prisma.PaymentUncheckedCreateNestedManyWithoutCreatedByInput
@@ -9192,6 +9881,9 @@ export type UserUpdateWithoutShiftAttendanceBreaksInput = {
   incidentsReported?: Prisma.IncidentUpdateManyWithoutReportedByNestedInput
   incidentsAssigned?: Prisma.IncidentUpdateManyWithoutAssigneeNestedInput
   timesheetsReviewed?: Prisma.TimesheetUpdateManyWithoutReviewedByNestedInput
+  timesheetEntriesReviewed?: Prisma.TimesheetEntryUpdateManyWithoutReviewedByNestedInput
+  timesheetEntries?: Prisma.TimesheetEntryUpdateManyWithoutUserNestedInput
+  attendanceEvents?: Prisma.AttendanceEventUpdateManyWithoutUserNestedInput
   stockMovementsCreated?: Prisma.StockMovementUpdateManyWithoutCreatedByNestedInput
   createdInvoices?: Prisma.InvoiceUpdateManyWithoutCreatedByNestedInput
   createdPayments?: Prisma.PaymentUpdateManyWithoutCreatedByNestedInput
@@ -9251,6 +9943,9 @@ export type UserUncheckedUpdateWithoutShiftAttendanceBreaksInput = {
   incidentsReported?: Prisma.IncidentUncheckedUpdateManyWithoutReportedByNestedInput
   incidentsAssigned?: Prisma.IncidentUncheckedUpdateManyWithoutAssigneeNestedInput
   timesheetsReviewed?: Prisma.TimesheetUncheckedUpdateManyWithoutReviewedByNestedInput
+  timesheetEntriesReviewed?: Prisma.TimesheetEntryUncheckedUpdateManyWithoutReviewedByNestedInput
+  timesheetEntries?: Prisma.TimesheetEntryUncheckedUpdateManyWithoutUserNestedInput
+  attendanceEvents?: Prisma.AttendanceEventUncheckedUpdateManyWithoutUserNestedInput
   stockMovementsCreated?: Prisma.StockMovementUncheckedUpdateManyWithoutCreatedByNestedInput
   createdInvoices?: Prisma.InvoiceUncheckedUpdateManyWithoutCreatedByNestedInput
   createdPayments?: Prisma.PaymentUncheckedUpdateManyWithoutCreatedByNestedInput
@@ -9310,6 +10005,9 @@ export type UserCreateWithoutEodReportsAuthoredInput = {
   incidentsReported?: Prisma.IncidentCreateNestedManyWithoutReportedByInput
   incidentsAssigned?: Prisma.IncidentCreateNestedManyWithoutAssigneeInput
   timesheetsReviewed?: Prisma.TimesheetCreateNestedManyWithoutReviewedByInput
+  timesheetEntriesReviewed?: Prisma.TimesheetEntryCreateNestedManyWithoutReviewedByInput
+  timesheetEntries?: Prisma.TimesheetEntryCreateNestedManyWithoutUserInput
+  attendanceEvents?: Prisma.AttendanceEventCreateNestedManyWithoutUserInput
   stockMovementsCreated?: Prisma.StockMovementCreateNestedManyWithoutCreatedByInput
   createdInvoices?: Prisma.InvoiceCreateNestedManyWithoutCreatedByInput
   createdPayments?: Prisma.PaymentCreateNestedManyWithoutCreatedByInput
@@ -9369,6 +10067,9 @@ export type UserUncheckedCreateWithoutEodReportsAuthoredInput = {
   incidentsReported?: Prisma.IncidentUncheckedCreateNestedManyWithoutReportedByInput
   incidentsAssigned?: Prisma.IncidentUncheckedCreateNestedManyWithoutAssigneeInput
   timesheetsReviewed?: Prisma.TimesheetUncheckedCreateNestedManyWithoutReviewedByInput
+  timesheetEntriesReviewed?: Prisma.TimesheetEntryUncheckedCreateNestedManyWithoutReviewedByInput
+  timesheetEntries?: Prisma.TimesheetEntryUncheckedCreateNestedManyWithoutUserInput
+  attendanceEvents?: Prisma.AttendanceEventUncheckedCreateNestedManyWithoutUserInput
   stockMovementsCreated?: Prisma.StockMovementUncheckedCreateNestedManyWithoutCreatedByInput
   createdInvoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutCreatedByInput
   createdPayments?: Prisma.PaymentUncheckedCreateNestedManyWithoutCreatedByInput
@@ -9433,6 +10134,9 @@ export type UserCreateWithoutEodReportsHandedOverInput = {
   incidentsReported?: Prisma.IncidentCreateNestedManyWithoutReportedByInput
   incidentsAssigned?: Prisma.IncidentCreateNestedManyWithoutAssigneeInput
   timesheetsReviewed?: Prisma.TimesheetCreateNestedManyWithoutReviewedByInput
+  timesheetEntriesReviewed?: Prisma.TimesheetEntryCreateNestedManyWithoutReviewedByInput
+  timesheetEntries?: Prisma.TimesheetEntryCreateNestedManyWithoutUserInput
+  attendanceEvents?: Prisma.AttendanceEventCreateNestedManyWithoutUserInput
   stockMovementsCreated?: Prisma.StockMovementCreateNestedManyWithoutCreatedByInput
   createdInvoices?: Prisma.InvoiceCreateNestedManyWithoutCreatedByInput
   createdPayments?: Prisma.PaymentCreateNestedManyWithoutCreatedByInput
@@ -9492,6 +10196,9 @@ export type UserUncheckedCreateWithoutEodReportsHandedOverInput = {
   incidentsReported?: Prisma.IncidentUncheckedCreateNestedManyWithoutReportedByInput
   incidentsAssigned?: Prisma.IncidentUncheckedCreateNestedManyWithoutAssigneeInput
   timesheetsReviewed?: Prisma.TimesheetUncheckedCreateNestedManyWithoutReviewedByInput
+  timesheetEntriesReviewed?: Prisma.TimesheetEntryUncheckedCreateNestedManyWithoutReviewedByInput
+  timesheetEntries?: Prisma.TimesheetEntryUncheckedCreateNestedManyWithoutUserInput
+  attendanceEvents?: Prisma.AttendanceEventUncheckedCreateNestedManyWithoutUserInput
   stockMovementsCreated?: Prisma.StockMovementUncheckedCreateNestedManyWithoutCreatedByInput
   createdInvoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutCreatedByInput
   createdPayments?: Prisma.PaymentUncheckedCreateNestedManyWithoutCreatedByInput
@@ -9556,6 +10263,9 @@ export type UserCreateWithoutEodReportsReviewedInput = {
   incidentsReported?: Prisma.IncidentCreateNestedManyWithoutReportedByInput
   incidentsAssigned?: Prisma.IncidentCreateNestedManyWithoutAssigneeInput
   timesheetsReviewed?: Prisma.TimesheetCreateNestedManyWithoutReviewedByInput
+  timesheetEntriesReviewed?: Prisma.TimesheetEntryCreateNestedManyWithoutReviewedByInput
+  timesheetEntries?: Prisma.TimesheetEntryCreateNestedManyWithoutUserInput
+  attendanceEvents?: Prisma.AttendanceEventCreateNestedManyWithoutUserInput
   stockMovementsCreated?: Prisma.StockMovementCreateNestedManyWithoutCreatedByInput
   createdInvoices?: Prisma.InvoiceCreateNestedManyWithoutCreatedByInput
   createdPayments?: Prisma.PaymentCreateNestedManyWithoutCreatedByInput
@@ -9615,6 +10325,9 @@ export type UserUncheckedCreateWithoutEodReportsReviewedInput = {
   incidentsReported?: Prisma.IncidentUncheckedCreateNestedManyWithoutReportedByInput
   incidentsAssigned?: Prisma.IncidentUncheckedCreateNestedManyWithoutAssigneeInput
   timesheetsReviewed?: Prisma.TimesheetUncheckedCreateNestedManyWithoutReviewedByInput
+  timesheetEntriesReviewed?: Prisma.TimesheetEntryUncheckedCreateNestedManyWithoutReviewedByInput
+  timesheetEntries?: Prisma.TimesheetEntryUncheckedCreateNestedManyWithoutUserInput
+  attendanceEvents?: Prisma.AttendanceEventUncheckedCreateNestedManyWithoutUserInput
   stockMovementsCreated?: Prisma.StockMovementUncheckedCreateNestedManyWithoutCreatedByInput
   createdInvoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutCreatedByInput
   createdPayments?: Prisma.PaymentUncheckedCreateNestedManyWithoutCreatedByInput
@@ -9690,6 +10403,9 @@ export type UserUpdateWithoutEodReportsAuthoredInput = {
   incidentsReported?: Prisma.IncidentUpdateManyWithoutReportedByNestedInput
   incidentsAssigned?: Prisma.IncidentUpdateManyWithoutAssigneeNestedInput
   timesheetsReviewed?: Prisma.TimesheetUpdateManyWithoutReviewedByNestedInput
+  timesheetEntriesReviewed?: Prisma.TimesheetEntryUpdateManyWithoutReviewedByNestedInput
+  timesheetEntries?: Prisma.TimesheetEntryUpdateManyWithoutUserNestedInput
+  attendanceEvents?: Prisma.AttendanceEventUpdateManyWithoutUserNestedInput
   stockMovementsCreated?: Prisma.StockMovementUpdateManyWithoutCreatedByNestedInput
   createdInvoices?: Prisma.InvoiceUpdateManyWithoutCreatedByNestedInput
   createdPayments?: Prisma.PaymentUpdateManyWithoutCreatedByNestedInput
@@ -9749,6 +10465,9 @@ export type UserUncheckedUpdateWithoutEodReportsAuthoredInput = {
   incidentsReported?: Prisma.IncidentUncheckedUpdateManyWithoutReportedByNestedInput
   incidentsAssigned?: Prisma.IncidentUncheckedUpdateManyWithoutAssigneeNestedInput
   timesheetsReviewed?: Prisma.TimesheetUncheckedUpdateManyWithoutReviewedByNestedInput
+  timesheetEntriesReviewed?: Prisma.TimesheetEntryUncheckedUpdateManyWithoutReviewedByNestedInput
+  timesheetEntries?: Prisma.TimesheetEntryUncheckedUpdateManyWithoutUserNestedInput
+  attendanceEvents?: Prisma.AttendanceEventUncheckedUpdateManyWithoutUserNestedInput
   stockMovementsCreated?: Prisma.StockMovementUncheckedUpdateManyWithoutCreatedByNestedInput
   createdInvoices?: Prisma.InvoiceUncheckedUpdateManyWithoutCreatedByNestedInput
   createdPayments?: Prisma.PaymentUncheckedUpdateManyWithoutCreatedByNestedInput
@@ -9819,6 +10538,9 @@ export type UserUpdateWithoutEodReportsHandedOverInput = {
   incidentsReported?: Prisma.IncidentUpdateManyWithoutReportedByNestedInput
   incidentsAssigned?: Prisma.IncidentUpdateManyWithoutAssigneeNestedInput
   timesheetsReviewed?: Prisma.TimesheetUpdateManyWithoutReviewedByNestedInput
+  timesheetEntriesReviewed?: Prisma.TimesheetEntryUpdateManyWithoutReviewedByNestedInput
+  timesheetEntries?: Prisma.TimesheetEntryUpdateManyWithoutUserNestedInput
+  attendanceEvents?: Prisma.AttendanceEventUpdateManyWithoutUserNestedInput
   stockMovementsCreated?: Prisma.StockMovementUpdateManyWithoutCreatedByNestedInput
   createdInvoices?: Prisma.InvoiceUpdateManyWithoutCreatedByNestedInput
   createdPayments?: Prisma.PaymentUpdateManyWithoutCreatedByNestedInput
@@ -9878,6 +10600,9 @@ export type UserUncheckedUpdateWithoutEodReportsHandedOverInput = {
   incidentsReported?: Prisma.IncidentUncheckedUpdateManyWithoutReportedByNestedInput
   incidentsAssigned?: Prisma.IncidentUncheckedUpdateManyWithoutAssigneeNestedInput
   timesheetsReviewed?: Prisma.TimesheetUncheckedUpdateManyWithoutReviewedByNestedInput
+  timesheetEntriesReviewed?: Prisma.TimesheetEntryUncheckedUpdateManyWithoutReviewedByNestedInput
+  timesheetEntries?: Prisma.TimesheetEntryUncheckedUpdateManyWithoutUserNestedInput
+  attendanceEvents?: Prisma.AttendanceEventUncheckedUpdateManyWithoutUserNestedInput
   stockMovementsCreated?: Prisma.StockMovementUncheckedUpdateManyWithoutCreatedByNestedInput
   createdInvoices?: Prisma.InvoiceUncheckedUpdateManyWithoutCreatedByNestedInput
   createdPayments?: Prisma.PaymentUncheckedUpdateManyWithoutCreatedByNestedInput
@@ -9948,6 +10673,9 @@ export type UserUpdateWithoutEodReportsReviewedInput = {
   incidentsReported?: Prisma.IncidentUpdateManyWithoutReportedByNestedInput
   incidentsAssigned?: Prisma.IncidentUpdateManyWithoutAssigneeNestedInput
   timesheetsReviewed?: Prisma.TimesheetUpdateManyWithoutReviewedByNestedInput
+  timesheetEntriesReviewed?: Prisma.TimesheetEntryUpdateManyWithoutReviewedByNestedInput
+  timesheetEntries?: Prisma.TimesheetEntryUpdateManyWithoutUserNestedInput
+  attendanceEvents?: Prisma.AttendanceEventUpdateManyWithoutUserNestedInput
   stockMovementsCreated?: Prisma.StockMovementUpdateManyWithoutCreatedByNestedInput
   createdInvoices?: Prisma.InvoiceUpdateManyWithoutCreatedByNestedInput
   createdPayments?: Prisma.PaymentUpdateManyWithoutCreatedByNestedInput
@@ -10007,6 +10735,9 @@ export type UserUncheckedUpdateWithoutEodReportsReviewedInput = {
   incidentsReported?: Prisma.IncidentUncheckedUpdateManyWithoutReportedByNestedInput
   incidentsAssigned?: Prisma.IncidentUncheckedUpdateManyWithoutAssigneeNestedInput
   timesheetsReviewed?: Prisma.TimesheetUncheckedUpdateManyWithoutReviewedByNestedInput
+  timesheetEntriesReviewed?: Prisma.TimesheetEntryUncheckedUpdateManyWithoutReviewedByNestedInput
+  timesheetEntries?: Prisma.TimesheetEntryUncheckedUpdateManyWithoutUserNestedInput
+  attendanceEvents?: Prisma.AttendanceEventUncheckedUpdateManyWithoutUserNestedInput
   stockMovementsCreated?: Prisma.StockMovementUncheckedUpdateManyWithoutCreatedByNestedInput
   createdInvoices?: Prisma.InvoiceUncheckedUpdateManyWithoutCreatedByNestedInput
   createdPayments?: Prisma.PaymentUncheckedUpdateManyWithoutCreatedByNestedInput
@@ -10065,6 +10796,9 @@ export type UserCreateWithoutIncidentsReportedInput = {
   attendancesAdjusted?: Prisma.ShiftAttendanceCreateNestedManyWithoutAdjustedByInput
   incidentsAssigned?: Prisma.IncidentCreateNestedManyWithoutAssigneeInput
   timesheetsReviewed?: Prisma.TimesheetCreateNestedManyWithoutReviewedByInput
+  timesheetEntriesReviewed?: Prisma.TimesheetEntryCreateNestedManyWithoutReviewedByInput
+  timesheetEntries?: Prisma.TimesheetEntryCreateNestedManyWithoutUserInput
+  attendanceEvents?: Prisma.AttendanceEventCreateNestedManyWithoutUserInput
   stockMovementsCreated?: Prisma.StockMovementCreateNestedManyWithoutCreatedByInput
   createdInvoices?: Prisma.InvoiceCreateNestedManyWithoutCreatedByInput
   createdPayments?: Prisma.PaymentCreateNestedManyWithoutCreatedByInput
@@ -10124,6 +10858,9 @@ export type UserUncheckedCreateWithoutIncidentsReportedInput = {
   attendancesAdjusted?: Prisma.ShiftAttendanceUncheckedCreateNestedManyWithoutAdjustedByInput
   incidentsAssigned?: Prisma.IncidentUncheckedCreateNestedManyWithoutAssigneeInput
   timesheetsReviewed?: Prisma.TimesheetUncheckedCreateNestedManyWithoutReviewedByInput
+  timesheetEntriesReviewed?: Prisma.TimesheetEntryUncheckedCreateNestedManyWithoutReviewedByInput
+  timesheetEntries?: Prisma.TimesheetEntryUncheckedCreateNestedManyWithoutUserInput
+  attendanceEvents?: Prisma.AttendanceEventUncheckedCreateNestedManyWithoutUserInput
   stockMovementsCreated?: Prisma.StockMovementUncheckedCreateNestedManyWithoutCreatedByInput
   createdInvoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutCreatedByInput
   createdPayments?: Prisma.PaymentUncheckedCreateNestedManyWithoutCreatedByInput
@@ -10188,6 +10925,9 @@ export type UserCreateWithoutIncidentsAssignedInput = {
   attendancesAdjusted?: Prisma.ShiftAttendanceCreateNestedManyWithoutAdjustedByInput
   incidentsReported?: Prisma.IncidentCreateNestedManyWithoutReportedByInput
   timesheetsReviewed?: Prisma.TimesheetCreateNestedManyWithoutReviewedByInput
+  timesheetEntriesReviewed?: Prisma.TimesheetEntryCreateNestedManyWithoutReviewedByInput
+  timesheetEntries?: Prisma.TimesheetEntryCreateNestedManyWithoutUserInput
+  attendanceEvents?: Prisma.AttendanceEventCreateNestedManyWithoutUserInput
   stockMovementsCreated?: Prisma.StockMovementCreateNestedManyWithoutCreatedByInput
   createdInvoices?: Prisma.InvoiceCreateNestedManyWithoutCreatedByInput
   createdPayments?: Prisma.PaymentCreateNestedManyWithoutCreatedByInput
@@ -10247,6 +10987,9 @@ export type UserUncheckedCreateWithoutIncidentsAssignedInput = {
   attendancesAdjusted?: Prisma.ShiftAttendanceUncheckedCreateNestedManyWithoutAdjustedByInput
   incidentsReported?: Prisma.IncidentUncheckedCreateNestedManyWithoutReportedByInput
   timesheetsReviewed?: Prisma.TimesheetUncheckedCreateNestedManyWithoutReviewedByInput
+  timesheetEntriesReviewed?: Prisma.TimesheetEntryUncheckedCreateNestedManyWithoutReviewedByInput
+  timesheetEntries?: Prisma.TimesheetEntryUncheckedCreateNestedManyWithoutUserInput
+  attendanceEvents?: Prisma.AttendanceEventUncheckedCreateNestedManyWithoutUserInput
   stockMovementsCreated?: Prisma.StockMovementUncheckedCreateNestedManyWithoutCreatedByInput
   createdInvoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutCreatedByInput
   createdPayments?: Prisma.PaymentUncheckedCreateNestedManyWithoutCreatedByInput
@@ -10322,6 +11065,9 @@ export type UserUpdateWithoutIncidentsReportedInput = {
   attendancesAdjusted?: Prisma.ShiftAttendanceUpdateManyWithoutAdjustedByNestedInput
   incidentsAssigned?: Prisma.IncidentUpdateManyWithoutAssigneeNestedInput
   timesheetsReviewed?: Prisma.TimesheetUpdateManyWithoutReviewedByNestedInput
+  timesheetEntriesReviewed?: Prisma.TimesheetEntryUpdateManyWithoutReviewedByNestedInput
+  timesheetEntries?: Prisma.TimesheetEntryUpdateManyWithoutUserNestedInput
+  attendanceEvents?: Prisma.AttendanceEventUpdateManyWithoutUserNestedInput
   stockMovementsCreated?: Prisma.StockMovementUpdateManyWithoutCreatedByNestedInput
   createdInvoices?: Prisma.InvoiceUpdateManyWithoutCreatedByNestedInput
   createdPayments?: Prisma.PaymentUpdateManyWithoutCreatedByNestedInput
@@ -10381,6 +11127,9 @@ export type UserUncheckedUpdateWithoutIncidentsReportedInput = {
   attendancesAdjusted?: Prisma.ShiftAttendanceUncheckedUpdateManyWithoutAdjustedByNestedInput
   incidentsAssigned?: Prisma.IncidentUncheckedUpdateManyWithoutAssigneeNestedInput
   timesheetsReviewed?: Prisma.TimesheetUncheckedUpdateManyWithoutReviewedByNestedInput
+  timesheetEntriesReviewed?: Prisma.TimesheetEntryUncheckedUpdateManyWithoutReviewedByNestedInput
+  timesheetEntries?: Prisma.TimesheetEntryUncheckedUpdateManyWithoutUserNestedInput
+  attendanceEvents?: Prisma.AttendanceEventUncheckedUpdateManyWithoutUserNestedInput
   stockMovementsCreated?: Prisma.StockMovementUncheckedUpdateManyWithoutCreatedByNestedInput
   createdInvoices?: Prisma.InvoiceUncheckedUpdateManyWithoutCreatedByNestedInput
   createdPayments?: Prisma.PaymentUncheckedUpdateManyWithoutCreatedByNestedInput
@@ -10451,6 +11200,9 @@ export type UserUpdateWithoutIncidentsAssignedInput = {
   attendancesAdjusted?: Prisma.ShiftAttendanceUpdateManyWithoutAdjustedByNestedInput
   incidentsReported?: Prisma.IncidentUpdateManyWithoutReportedByNestedInput
   timesheetsReviewed?: Prisma.TimesheetUpdateManyWithoutReviewedByNestedInput
+  timesheetEntriesReviewed?: Prisma.TimesheetEntryUpdateManyWithoutReviewedByNestedInput
+  timesheetEntries?: Prisma.TimesheetEntryUpdateManyWithoutUserNestedInput
+  attendanceEvents?: Prisma.AttendanceEventUpdateManyWithoutUserNestedInput
   stockMovementsCreated?: Prisma.StockMovementUpdateManyWithoutCreatedByNestedInput
   createdInvoices?: Prisma.InvoiceUpdateManyWithoutCreatedByNestedInput
   createdPayments?: Prisma.PaymentUpdateManyWithoutCreatedByNestedInput
@@ -10510,6 +11262,537 @@ export type UserUncheckedUpdateWithoutIncidentsAssignedInput = {
   attendancesAdjusted?: Prisma.ShiftAttendanceUncheckedUpdateManyWithoutAdjustedByNestedInput
   incidentsReported?: Prisma.IncidentUncheckedUpdateManyWithoutReportedByNestedInput
   timesheetsReviewed?: Prisma.TimesheetUncheckedUpdateManyWithoutReviewedByNestedInput
+  timesheetEntriesReviewed?: Prisma.TimesheetEntryUncheckedUpdateManyWithoutReviewedByNestedInput
+  timesheetEntries?: Prisma.TimesheetEntryUncheckedUpdateManyWithoutUserNestedInput
+  attendanceEvents?: Prisma.AttendanceEventUncheckedUpdateManyWithoutUserNestedInput
+  stockMovementsCreated?: Prisma.StockMovementUncheckedUpdateManyWithoutCreatedByNestedInput
+  createdInvoices?: Prisma.InvoiceUncheckedUpdateManyWithoutCreatedByNestedInput
+  createdPayments?: Prisma.PaymentUncheckedUpdateManyWithoutCreatedByNestedInput
+  staffCalendars?: Prisma.CalendarUncheckedUpdateManyWithoutUserNestedInput
+  calendarEvents?: Prisma.CalendarEventUncheckedUpdateManyWithoutUserNestedInput
+  assignedShifts?: Prisma.ShiftUncheckedUpdateManyWithoutUserNestedInput
+  assignedShiftsCreated?: Prisma.ShiftUncheckedUpdateManyWithoutAssignedByNestedInput
+  shiftAttendances?: Prisma.ShiftAttendanceUncheckedUpdateManyWithoutUserNestedInput
+  shiftAttendanceBreaks?: Prisma.ShiftAttendanceBreakUncheckedUpdateManyWithoutUserNestedInput
+  eodReportsAuthored?: Prisma.ShiftEodReportUncheckedUpdateManyWithoutUserNestedInput
+  eodReportsHandedOver?: Prisma.ShiftEodReportUncheckedUpdateManyWithoutHandoverToNestedInput
+  eodReportsReviewed?: Prisma.ShiftEodReportUncheckedUpdateManyWithoutReviewedByNestedInput
+  leaveRequestsAuthored?: Prisma.LeaveRequestUncheckedUpdateManyWithoutUserNestedInput
+  leaveRequestsReviewed?: Prisma.LeaveRequestUncheckedUpdateManyWithoutReviewedByNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorUserNestedInput
+  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
+  uploadedFiles?: Prisma.FileAttachmentUncheckedUpdateManyWithoutUploadedByNestedInput
+}
+
+export type UserCreateWithoutTimesheetEntriesInput = {
+  id?: string
+  firstName: string
+  lastName: string
+  otherNames?: string | null
+  email: string
+  phone?: string | null
+  passwordHash?: string | null
+  hasPassword?: boolean
+  status?: $Enums.UserStatus
+  lastLoginAt?: Date | string | null
+  profileUrl?: string | null
+  hasChangePassword?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  deletedAt?: Date | string | null
+  primaryLocation?: Prisma.LocationCreateNestedOneWithoutPrimaryUsersInput
+  deactivatedMember?: Prisma.MembershipCreateNestedManyWithoutDeactivatedByInput
+  otp?: Prisma.OtpCreateNestedOneWithoutUserInput
+  sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
+  memberships?: Prisma.MembershipCreateNestedManyWithoutUserInput
+  invitesSent?: Prisma.MembershipInviteCreateNestedManyWithoutInvitedByInput
+  invitesAccepted?: Prisma.MembershipInviteCreateNestedManyWithoutAcceptedByInput
+  inviteRevoked?: Prisma.MembershipInviteCreateNestedManyWithoutRevokedByInput
+  appointmentsAsClinician?: Prisma.AppointmentCreateNestedManyWithoutClinicianInput
+  encountersAsClinician?: Prisma.EncounterCreateNestedManyWithoutClinicianInput
+  prescriptionsWritten?: Prisma.PrescriptionCreateNestedManyWithoutPrescribedByInput
+  labOrdersOrdered?: Prisma.LabOrderCreateNestedManyWithoutOrderedByInput
+  radiologyOrdersOrdered?: Prisma.RadiologyOrderCreateNestedManyWithoutOrderedByInput
+  admissionsAdmitted?: Prisma.AdmissionCreateNestedManyWithoutAdmittedByInput
+  admissionsDischarged?: Prisma.AdmissionCreateNestedManyWithoutDischargedByInput
+  bedOccupanciesCheckedIn?: Prisma.BedOccupancyCreateNestedManyWithoutCheckedInByInput
+  bedOccupanciesCheckedOut?: Prisma.BedOccupancyCreateNestedManyWithoutCheckedOutByInput
+  dispenseRecordsHandled?: Prisma.DispenseRecordCreateNestedManyWithoutDispensedByInput
+  swapsRequested?: Prisma.ShiftSwapRequestCreateNestedManyWithoutRequestedByInput
+  swapsTargeted?: Prisma.ShiftSwapRequestCreateNestedManyWithoutTargetUserInput
+  swapsApproved?: Prisma.ShiftSwapRequestCreateNestedManyWithoutApprovedByInput
+  attendancesAdjusted?: Prisma.ShiftAttendanceCreateNestedManyWithoutAdjustedByInput
+  incidentsReported?: Prisma.IncidentCreateNestedManyWithoutReportedByInput
+  incidentsAssigned?: Prisma.IncidentCreateNestedManyWithoutAssigneeInput
+  timesheetsReviewed?: Prisma.TimesheetCreateNestedManyWithoutReviewedByInput
+  timesheetEntriesReviewed?: Prisma.TimesheetEntryCreateNestedManyWithoutReviewedByInput
+  attendanceEvents?: Prisma.AttendanceEventCreateNestedManyWithoutUserInput
+  stockMovementsCreated?: Prisma.StockMovementCreateNestedManyWithoutCreatedByInput
+  createdInvoices?: Prisma.InvoiceCreateNestedManyWithoutCreatedByInput
+  createdPayments?: Prisma.PaymentCreateNestedManyWithoutCreatedByInput
+  staffCalendars?: Prisma.CalendarCreateNestedManyWithoutUserInput
+  calendarEvents?: Prisma.CalendarEventCreateNestedManyWithoutUserInput
+  assignedShifts?: Prisma.ShiftCreateNestedManyWithoutUserInput
+  assignedShiftsCreated?: Prisma.ShiftCreateNestedManyWithoutAssignedByInput
+  shiftAttendances?: Prisma.ShiftAttendanceCreateNestedManyWithoutUserInput
+  shiftAttendanceBreaks?: Prisma.ShiftAttendanceBreakCreateNestedManyWithoutUserInput
+  eodReportsAuthored?: Prisma.ShiftEodReportCreateNestedManyWithoutUserInput
+  eodReportsHandedOver?: Prisma.ShiftEodReportCreateNestedManyWithoutHandoverToInput
+  eodReportsReviewed?: Prisma.ShiftEodReportCreateNestedManyWithoutReviewedByInput
+  leaveRequestsAuthored?: Prisma.LeaveRequestCreateNestedManyWithoutUserInput
+  leaveRequestsReviewed?: Prisma.LeaveRequestCreateNestedManyWithoutReviewedByInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorUserInput
+  notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
+  uploadedFiles?: Prisma.FileAttachmentCreateNestedManyWithoutUploadedByInput
+}
+
+export type UserUncheckedCreateWithoutTimesheetEntriesInput = {
+  id?: string
+  firstName: string
+  lastName: string
+  otherNames?: string | null
+  email: string
+  phone?: string | null
+  passwordHash?: string | null
+  hasPassword?: boolean
+  status?: $Enums.UserStatus
+  lastLoginAt?: Date | string | null
+  primaryLocationId?: string | null
+  profileUrl?: string | null
+  hasChangePassword?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  deletedAt?: Date | string | null
+  deactivatedMember?: Prisma.MembershipUncheckedCreateNestedManyWithoutDeactivatedByInput
+  otp?: Prisma.OtpUncheckedCreateNestedOneWithoutUserInput
+  sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
+  memberships?: Prisma.MembershipUncheckedCreateNestedManyWithoutUserInput
+  invitesSent?: Prisma.MembershipInviteUncheckedCreateNestedManyWithoutInvitedByInput
+  invitesAccepted?: Prisma.MembershipInviteUncheckedCreateNestedManyWithoutAcceptedByInput
+  inviteRevoked?: Prisma.MembershipInviteUncheckedCreateNestedManyWithoutRevokedByInput
+  appointmentsAsClinician?: Prisma.AppointmentUncheckedCreateNestedManyWithoutClinicianInput
+  encountersAsClinician?: Prisma.EncounterUncheckedCreateNestedManyWithoutClinicianInput
+  prescriptionsWritten?: Prisma.PrescriptionUncheckedCreateNestedManyWithoutPrescribedByInput
+  labOrdersOrdered?: Prisma.LabOrderUncheckedCreateNestedManyWithoutOrderedByInput
+  radiologyOrdersOrdered?: Prisma.RadiologyOrderUncheckedCreateNestedManyWithoutOrderedByInput
+  admissionsAdmitted?: Prisma.AdmissionUncheckedCreateNestedManyWithoutAdmittedByInput
+  admissionsDischarged?: Prisma.AdmissionUncheckedCreateNestedManyWithoutDischargedByInput
+  bedOccupanciesCheckedIn?: Prisma.BedOccupancyUncheckedCreateNestedManyWithoutCheckedInByInput
+  bedOccupanciesCheckedOut?: Prisma.BedOccupancyUncheckedCreateNestedManyWithoutCheckedOutByInput
+  dispenseRecordsHandled?: Prisma.DispenseRecordUncheckedCreateNestedManyWithoutDispensedByInput
+  swapsRequested?: Prisma.ShiftSwapRequestUncheckedCreateNestedManyWithoutRequestedByInput
+  swapsTargeted?: Prisma.ShiftSwapRequestUncheckedCreateNestedManyWithoutTargetUserInput
+  swapsApproved?: Prisma.ShiftSwapRequestUncheckedCreateNestedManyWithoutApprovedByInput
+  attendancesAdjusted?: Prisma.ShiftAttendanceUncheckedCreateNestedManyWithoutAdjustedByInput
+  incidentsReported?: Prisma.IncidentUncheckedCreateNestedManyWithoutReportedByInput
+  incidentsAssigned?: Prisma.IncidentUncheckedCreateNestedManyWithoutAssigneeInput
+  timesheetsReviewed?: Prisma.TimesheetUncheckedCreateNestedManyWithoutReviewedByInput
+  timesheetEntriesReviewed?: Prisma.TimesheetEntryUncheckedCreateNestedManyWithoutReviewedByInput
+  attendanceEvents?: Prisma.AttendanceEventUncheckedCreateNestedManyWithoutUserInput
+  stockMovementsCreated?: Prisma.StockMovementUncheckedCreateNestedManyWithoutCreatedByInput
+  createdInvoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutCreatedByInput
+  createdPayments?: Prisma.PaymentUncheckedCreateNestedManyWithoutCreatedByInput
+  staffCalendars?: Prisma.CalendarUncheckedCreateNestedManyWithoutUserInput
+  calendarEvents?: Prisma.CalendarEventUncheckedCreateNestedManyWithoutUserInput
+  assignedShifts?: Prisma.ShiftUncheckedCreateNestedManyWithoutUserInput
+  assignedShiftsCreated?: Prisma.ShiftUncheckedCreateNestedManyWithoutAssignedByInput
+  shiftAttendances?: Prisma.ShiftAttendanceUncheckedCreateNestedManyWithoutUserInput
+  shiftAttendanceBreaks?: Prisma.ShiftAttendanceBreakUncheckedCreateNestedManyWithoutUserInput
+  eodReportsAuthored?: Prisma.ShiftEodReportUncheckedCreateNestedManyWithoutUserInput
+  eodReportsHandedOver?: Prisma.ShiftEodReportUncheckedCreateNestedManyWithoutHandoverToInput
+  eodReportsReviewed?: Prisma.ShiftEodReportUncheckedCreateNestedManyWithoutReviewedByInput
+  leaveRequestsAuthored?: Prisma.LeaveRequestUncheckedCreateNestedManyWithoutUserInput
+  leaveRequestsReviewed?: Prisma.LeaveRequestUncheckedCreateNestedManyWithoutReviewedByInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorUserInput
+  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
+  uploadedFiles?: Prisma.FileAttachmentUncheckedCreateNestedManyWithoutUploadedByInput
+}
+
+export type UserCreateOrConnectWithoutTimesheetEntriesInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutTimesheetEntriesInput, Prisma.UserUncheckedCreateWithoutTimesheetEntriesInput>
+}
+
+export type UserCreateWithoutTimesheetEntriesReviewedInput = {
+  id?: string
+  firstName: string
+  lastName: string
+  otherNames?: string | null
+  email: string
+  phone?: string | null
+  passwordHash?: string | null
+  hasPassword?: boolean
+  status?: $Enums.UserStatus
+  lastLoginAt?: Date | string | null
+  profileUrl?: string | null
+  hasChangePassword?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  deletedAt?: Date | string | null
+  primaryLocation?: Prisma.LocationCreateNestedOneWithoutPrimaryUsersInput
+  deactivatedMember?: Prisma.MembershipCreateNestedManyWithoutDeactivatedByInput
+  otp?: Prisma.OtpCreateNestedOneWithoutUserInput
+  sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
+  memberships?: Prisma.MembershipCreateNestedManyWithoutUserInput
+  invitesSent?: Prisma.MembershipInviteCreateNestedManyWithoutInvitedByInput
+  invitesAccepted?: Prisma.MembershipInviteCreateNestedManyWithoutAcceptedByInput
+  inviteRevoked?: Prisma.MembershipInviteCreateNestedManyWithoutRevokedByInput
+  appointmentsAsClinician?: Prisma.AppointmentCreateNestedManyWithoutClinicianInput
+  encountersAsClinician?: Prisma.EncounterCreateNestedManyWithoutClinicianInput
+  prescriptionsWritten?: Prisma.PrescriptionCreateNestedManyWithoutPrescribedByInput
+  labOrdersOrdered?: Prisma.LabOrderCreateNestedManyWithoutOrderedByInput
+  radiologyOrdersOrdered?: Prisma.RadiologyOrderCreateNestedManyWithoutOrderedByInput
+  admissionsAdmitted?: Prisma.AdmissionCreateNestedManyWithoutAdmittedByInput
+  admissionsDischarged?: Prisma.AdmissionCreateNestedManyWithoutDischargedByInput
+  bedOccupanciesCheckedIn?: Prisma.BedOccupancyCreateNestedManyWithoutCheckedInByInput
+  bedOccupanciesCheckedOut?: Prisma.BedOccupancyCreateNestedManyWithoutCheckedOutByInput
+  dispenseRecordsHandled?: Prisma.DispenseRecordCreateNestedManyWithoutDispensedByInput
+  swapsRequested?: Prisma.ShiftSwapRequestCreateNestedManyWithoutRequestedByInput
+  swapsTargeted?: Prisma.ShiftSwapRequestCreateNestedManyWithoutTargetUserInput
+  swapsApproved?: Prisma.ShiftSwapRequestCreateNestedManyWithoutApprovedByInput
+  attendancesAdjusted?: Prisma.ShiftAttendanceCreateNestedManyWithoutAdjustedByInput
+  incidentsReported?: Prisma.IncidentCreateNestedManyWithoutReportedByInput
+  incidentsAssigned?: Prisma.IncidentCreateNestedManyWithoutAssigneeInput
+  timesheetsReviewed?: Prisma.TimesheetCreateNestedManyWithoutReviewedByInput
+  timesheetEntries?: Prisma.TimesheetEntryCreateNestedManyWithoutUserInput
+  attendanceEvents?: Prisma.AttendanceEventCreateNestedManyWithoutUserInput
+  stockMovementsCreated?: Prisma.StockMovementCreateNestedManyWithoutCreatedByInput
+  createdInvoices?: Prisma.InvoiceCreateNestedManyWithoutCreatedByInput
+  createdPayments?: Prisma.PaymentCreateNestedManyWithoutCreatedByInput
+  staffCalendars?: Prisma.CalendarCreateNestedManyWithoutUserInput
+  calendarEvents?: Prisma.CalendarEventCreateNestedManyWithoutUserInput
+  assignedShifts?: Prisma.ShiftCreateNestedManyWithoutUserInput
+  assignedShiftsCreated?: Prisma.ShiftCreateNestedManyWithoutAssignedByInput
+  shiftAttendances?: Prisma.ShiftAttendanceCreateNestedManyWithoutUserInput
+  shiftAttendanceBreaks?: Prisma.ShiftAttendanceBreakCreateNestedManyWithoutUserInput
+  eodReportsAuthored?: Prisma.ShiftEodReportCreateNestedManyWithoutUserInput
+  eodReportsHandedOver?: Prisma.ShiftEodReportCreateNestedManyWithoutHandoverToInput
+  eodReportsReviewed?: Prisma.ShiftEodReportCreateNestedManyWithoutReviewedByInput
+  leaveRequestsAuthored?: Prisma.LeaveRequestCreateNestedManyWithoutUserInput
+  leaveRequestsReviewed?: Prisma.LeaveRequestCreateNestedManyWithoutReviewedByInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorUserInput
+  notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
+  uploadedFiles?: Prisma.FileAttachmentCreateNestedManyWithoutUploadedByInput
+}
+
+export type UserUncheckedCreateWithoutTimesheetEntriesReviewedInput = {
+  id?: string
+  firstName: string
+  lastName: string
+  otherNames?: string | null
+  email: string
+  phone?: string | null
+  passwordHash?: string | null
+  hasPassword?: boolean
+  status?: $Enums.UserStatus
+  lastLoginAt?: Date | string | null
+  primaryLocationId?: string | null
+  profileUrl?: string | null
+  hasChangePassword?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  deletedAt?: Date | string | null
+  deactivatedMember?: Prisma.MembershipUncheckedCreateNestedManyWithoutDeactivatedByInput
+  otp?: Prisma.OtpUncheckedCreateNestedOneWithoutUserInput
+  sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
+  memberships?: Prisma.MembershipUncheckedCreateNestedManyWithoutUserInput
+  invitesSent?: Prisma.MembershipInviteUncheckedCreateNestedManyWithoutInvitedByInput
+  invitesAccepted?: Prisma.MembershipInviteUncheckedCreateNestedManyWithoutAcceptedByInput
+  inviteRevoked?: Prisma.MembershipInviteUncheckedCreateNestedManyWithoutRevokedByInput
+  appointmentsAsClinician?: Prisma.AppointmentUncheckedCreateNestedManyWithoutClinicianInput
+  encountersAsClinician?: Prisma.EncounterUncheckedCreateNestedManyWithoutClinicianInput
+  prescriptionsWritten?: Prisma.PrescriptionUncheckedCreateNestedManyWithoutPrescribedByInput
+  labOrdersOrdered?: Prisma.LabOrderUncheckedCreateNestedManyWithoutOrderedByInput
+  radiologyOrdersOrdered?: Prisma.RadiologyOrderUncheckedCreateNestedManyWithoutOrderedByInput
+  admissionsAdmitted?: Prisma.AdmissionUncheckedCreateNestedManyWithoutAdmittedByInput
+  admissionsDischarged?: Prisma.AdmissionUncheckedCreateNestedManyWithoutDischargedByInput
+  bedOccupanciesCheckedIn?: Prisma.BedOccupancyUncheckedCreateNestedManyWithoutCheckedInByInput
+  bedOccupanciesCheckedOut?: Prisma.BedOccupancyUncheckedCreateNestedManyWithoutCheckedOutByInput
+  dispenseRecordsHandled?: Prisma.DispenseRecordUncheckedCreateNestedManyWithoutDispensedByInput
+  swapsRequested?: Prisma.ShiftSwapRequestUncheckedCreateNestedManyWithoutRequestedByInput
+  swapsTargeted?: Prisma.ShiftSwapRequestUncheckedCreateNestedManyWithoutTargetUserInput
+  swapsApproved?: Prisma.ShiftSwapRequestUncheckedCreateNestedManyWithoutApprovedByInput
+  attendancesAdjusted?: Prisma.ShiftAttendanceUncheckedCreateNestedManyWithoutAdjustedByInput
+  incidentsReported?: Prisma.IncidentUncheckedCreateNestedManyWithoutReportedByInput
+  incidentsAssigned?: Prisma.IncidentUncheckedCreateNestedManyWithoutAssigneeInput
+  timesheetsReviewed?: Prisma.TimesheetUncheckedCreateNestedManyWithoutReviewedByInput
+  timesheetEntries?: Prisma.TimesheetEntryUncheckedCreateNestedManyWithoutUserInput
+  attendanceEvents?: Prisma.AttendanceEventUncheckedCreateNestedManyWithoutUserInput
+  stockMovementsCreated?: Prisma.StockMovementUncheckedCreateNestedManyWithoutCreatedByInput
+  createdInvoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutCreatedByInput
+  createdPayments?: Prisma.PaymentUncheckedCreateNestedManyWithoutCreatedByInput
+  staffCalendars?: Prisma.CalendarUncheckedCreateNestedManyWithoutUserInput
+  calendarEvents?: Prisma.CalendarEventUncheckedCreateNestedManyWithoutUserInput
+  assignedShifts?: Prisma.ShiftUncheckedCreateNestedManyWithoutUserInput
+  assignedShiftsCreated?: Prisma.ShiftUncheckedCreateNestedManyWithoutAssignedByInput
+  shiftAttendances?: Prisma.ShiftAttendanceUncheckedCreateNestedManyWithoutUserInput
+  shiftAttendanceBreaks?: Prisma.ShiftAttendanceBreakUncheckedCreateNestedManyWithoutUserInput
+  eodReportsAuthored?: Prisma.ShiftEodReportUncheckedCreateNestedManyWithoutUserInput
+  eodReportsHandedOver?: Prisma.ShiftEodReportUncheckedCreateNestedManyWithoutHandoverToInput
+  eodReportsReviewed?: Prisma.ShiftEodReportUncheckedCreateNestedManyWithoutReviewedByInput
+  leaveRequestsAuthored?: Prisma.LeaveRequestUncheckedCreateNestedManyWithoutUserInput
+  leaveRequestsReviewed?: Prisma.LeaveRequestUncheckedCreateNestedManyWithoutReviewedByInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorUserInput
+  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
+  uploadedFiles?: Prisma.FileAttachmentUncheckedCreateNestedManyWithoutUploadedByInput
+}
+
+export type UserCreateOrConnectWithoutTimesheetEntriesReviewedInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutTimesheetEntriesReviewedInput, Prisma.UserUncheckedCreateWithoutTimesheetEntriesReviewedInput>
+}
+
+export type UserUpsertWithoutTimesheetEntriesInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutTimesheetEntriesInput, Prisma.UserUncheckedUpdateWithoutTimesheetEntriesInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutTimesheetEntriesInput, Prisma.UserUncheckedCreateWithoutTimesheetEntriesInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutTimesheetEntriesInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutTimesheetEntriesInput, Prisma.UserUncheckedUpdateWithoutTimesheetEntriesInput>
+}
+
+export type UserUpdateWithoutTimesheetEntriesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  firstName?: Prisma.StringFieldUpdateOperationsInput | string
+  lastName?: Prisma.StringFieldUpdateOperationsInput | string
+  otherNames?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  hasPassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+  lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  profileUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  hasChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  primaryLocation?: Prisma.LocationUpdateOneWithoutPrimaryUsersNestedInput
+  deactivatedMember?: Prisma.MembershipUpdateManyWithoutDeactivatedByNestedInput
+  otp?: Prisma.OtpUpdateOneWithoutUserNestedInput
+  sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
+  memberships?: Prisma.MembershipUpdateManyWithoutUserNestedInput
+  invitesSent?: Prisma.MembershipInviteUpdateManyWithoutInvitedByNestedInput
+  invitesAccepted?: Prisma.MembershipInviteUpdateManyWithoutAcceptedByNestedInput
+  inviteRevoked?: Prisma.MembershipInviteUpdateManyWithoutRevokedByNestedInput
+  appointmentsAsClinician?: Prisma.AppointmentUpdateManyWithoutClinicianNestedInput
+  encountersAsClinician?: Prisma.EncounterUpdateManyWithoutClinicianNestedInput
+  prescriptionsWritten?: Prisma.PrescriptionUpdateManyWithoutPrescribedByNestedInput
+  labOrdersOrdered?: Prisma.LabOrderUpdateManyWithoutOrderedByNestedInput
+  radiologyOrdersOrdered?: Prisma.RadiologyOrderUpdateManyWithoutOrderedByNestedInput
+  admissionsAdmitted?: Prisma.AdmissionUpdateManyWithoutAdmittedByNestedInput
+  admissionsDischarged?: Prisma.AdmissionUpdateManyWithoutDischargedByNestedInput
+  bedOccupanciesCheckedIn?: Prisma.BedOccupancyUpdateManyWithoutCheckedInByNestedInput
+  bedOccupanciesCheckedOut?: Prisma.BedOccupancyUpdateManyWithoutCheckedOutByNestedInput
+  dispenseRecordsHandled?: Prisma.DispenseRecordUpdateManyWithoutDispensedByNestedInput
+  swapsRequested?: Prisma.ShiftSwapRequestUpdateManyWithoutRequestedByNestedInput
+  swapsTargeted?: Prisma.ShiftSwapRequestUpdateManyWithoutTargetUserNestedInput
+  swapsApproved?: Prisma.ShiftSwapRequestUpdateManyWithoutApprovedByNestedInput
+  attendancesAdjusted?: Prisma.ShiftAttendanceUpdateManyWithoutAdjustedByNestedInput
+  incidentsReported?: Prisma.IncidentUpdateManyWithoutReportedByNestedInput
+  incidentsAssigned?: Prisma.IncidentUpdateManyWithoutAssigneeNestedInput
+  timesheetsReviewed?: Prisma.TimesheetUpdateManyWithoutReviewedByNestedInput
+  timesheetEntriesReviewed?: Prisma.TimesheetEntryUpdateManyWithoutReviewedByNestedInput
+  attendanceEvents?: Prisma.AttendanceEventUpdateManyWithoutUserNestedInput
+  stockMovementsCreated?: Prisma.StockMovementUpdateManyWithoutCreatedByNestedInput
+  createdInvoices?: Prisma.InvoiceUpdateManyWithoutCreatedByNestedInput
+  createdPayments?: Prisma.PaymentUpdateManyWithoutCreatedByNestedInput
+  staffCalendars?: Prisma.CalendarUpdateManyWithoutUserNestedInput
+  calendarEvents?: Prisma.CalendarEventUpdateManyWithoutUserNestedInput
+  assignedShifts?: Prisma.ShiftUpdateManyWithoutUserNestedInput
+  assignedShiftsCreated?: Prisma.ShiftUpdateManyWithoutAssignedByNestedInput
+  shiftAttendances?: Prisma.ShiftAttendanceUpdateManyWithoutUserNestedInput
+  shiftAttendanceBreaks?: Prisma.ShiftAttendanceBreakUpdateManyWithoutUserNestedInput
+  eodReportsAuthored?: Prisma.ShiftEodReportUpdateManyWithoutUserNestedInput
+  eodReportsHandedOver?: Prisma.ShiftEodReportUpdateManyWithoutHandoverToNestedInput
+  eodReportsReviewed?: Prisma.ShiftEodReportUpdateManyWithoutReviewedByNestedInput
+  leaveRequestsAuthored?: Prisma.LeaveRequestUpdateManyWithoutUserNestedInput
+  leaveRequestsReviewed?: Prisma.LeaveRequestUpdateManyWithoutReviewedByNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutActorUserNestedInput
+  notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
+  uploadedFiles?: Prisma.FileAttachmentUpdateManyWithoutUploadedByNestedInput
+}
+
+export type UserUncheckedUpdateWithoutTimesheetEntriesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  firstName?: Prisma.StringFieldUpdateOperationsInput | string
+  lastName?: Prisma.StringFieldUpdateOperationsInput | string
+  otherNames?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  hasPassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+  lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  primaryLocationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  profileUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  hasChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deactivatedMember?: Prisma.MembershipUncheckedUpdateManyWithoutDeactivatedByNestedInput
+  otp?: Prisma.OtpUncheckedUpdateOneWithoutUserNestedInput
+  sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
+  memberships?: Prisma.MembershipUncheckedUpdateManyWithoutUserNestedInput
+  invitesSent?: Prisma.MembershipInviteUncheckedUpdateManyWithoutInvitedByNestedInput
+  invitesAccepted?: Prisma.MembershipInviteUncheckedUpdateManyWithoutAcceptedByNestedInput
+  inviteRevoked?: Prisma.MembershipInviteUncheckedUpdateManyWithoutRevokedByNestedInput
+  appointmentsAsClinician?: Prisma.AppointmentUncheckedUpdateManyWithoutClinicianNestedInput
+  encountersAsClinician?: Prisma.EncounterUncheckedUpdateManyWithoutClinicianNestedInput
+  prescriptionsWritten?: Prisma.PrescriptionUncheckedUpdateManyWithoutPrescribedByNestedInput
+  labOrdersOrdered?: Prisma.LabOrderUncheckedUpdateManyWithoutOrderedByNestedInput
+  radiologyOrdersOrdered?: Prisma.RadiologyOrderUncheckedUpdateManyWithoutOrderedByNestedInput
+  admissionsAdmitted?: Prisma.AdmissionUncheckedUpdateManyWithoutAdmittedByNestedInput
+  admissionsDischarged?: Prisma.AdmissionUncheckedUpdateManyWithoutDischargedByNestedInput
+  bedOccupanciesCheckedIn?: Prisma.BedOccupancyUncheckedUpdateManyWithoutCheckedInByNestedInput
+  bedOccupanciesCheckedOut?: Prisma.BedOccupancyUncheckedUpdateManyWithoutCheckedOutByNestedInput
+  dispenseRecordsHandled?: Prisma.DispenseRecordUncheckedUpdateManyWithoutDispensedByNestedInput
+  swapsRequested?: Prisma.ShiftSwapRequestUncheckedUpdateManyWithoutRequestedByNestedInput
+  swapsTargeted?: Prisma.ShiftSwapRequestUncheckedUpdateManyWithoutTargetUserNestedInput
+  swapsApproved?: Prisma.ShiftSwapRequestUncheckedUpdateManyWithoutApprovedByNestedInput
+  attendancesAdjusted?: Prisma.ShiftAttendanceUncheckedUpdateManyWithoutAdjustedByNestedInput
+  incidentsReported?: Prisma.IncidentUncheckedUpdateManyWithoutReportedByNestedInput
+  incidentsAssigned?: Prisma.IncidentUncheckedUpdateManyWithoutAssigneeNestedInput
+  timesheetsReviewed?: Prisma.TimesheetUncheckedUpdateManyWithoutReviewedByNestedInput
+  timesheetEntriesReviewed?: Prisma.TimesheetEntryUncheckedUpdateManyWithoutReviewedByNestedInput
+  attendanceEvents?: Prisma.AttendanceEventUncheckedUpdateManyWithoutUserNestedInput
+  stockMovementsCreated?: Prisma.StockMovementUncheckedUpdateManyWithoutCreatedByNestedInput
+  createdInvoices?: Prisma.InvoiceUncheckedUpdateManyWithoutCreatedByNestedInput
+  createdPayments?: Prisma.PaymentUncheckedUpdateManyWithoutCreatedByNestedInput
+  staffCalendars?: Prisma.CalendarUncheckedUpdateManyWithoutUserNestedInput
+  calendarEvents?: Prisma.CalendarEventUncheckedUpdateManyWithoutUserNestedInput
+  assignedShifts?: Prisma.ShiftUncheckedUpdateManyWithoutUserNestedInput
+  assignedShiftsCreated?: Prisma.ShiftUncheckedUpdateManyWithoutAssignedByNestedInput
+  shiftAttendances?: Prisma.ShiftAttendanceUncheckedUpdateManyWithoutUserNestedInput
+  shiftAttendanceBreaks?: Prisma.ShiftAttendanceBreakUncheckedUpdateManyWithoutUserNestedInput
+  eodReportsAuthored?: Prisma.ShiftEodReportUncheckedUpdateManyWithoutUserNestedInput
+  eodReportsHandedOver?: Prisma.ShiftEodReportUncheckedUpdateManyWithoutHandoverToNestedInput
+  eodReportsReviewed?: Prisma.ShiftEodReportUncheckedUpdateManyWithoutReviewedByNestedInput
+  leaveRequestsAuthored?: Prisma.LeaveRequestUncheckedUpdateManyWithoutUserNestedInput
+  leaveRequestsReviewed?: Prisma.LeaveRequestUncheckedUpdateManyWithoutReviewedByNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorUserNestedInput
+  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
+  uploadedFiles?: Prisma.FileAttachmentUncheckedUpdateManyWithoutUploadedByNestedInput
+}
+
+export type UserUpsertWithoutTimesheetEntriesReviewedInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutTimesheetEntriesReviewedInput, Prisma.UserUncheckedUpdateWithoutTimesheetEntriesReviewedInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutTimesheetEntriesReviewedInput, Prisma.UserUncheckedCreateWithoutTimesheetEntriesReviewedInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutTimesheetEntriesReviewedInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutTimesheetEntriesReviewedInput, Prisma.UserUncheckedUpdateWithoutTimesheetEntriesReviewedInput>
+}
+
+export type UserUpdateWithoutTimesheetEntriesReviewedInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  firstName?: Prisma.StringFieldUpdateOperationsInput | string
+  lastName?: Prisma.StringFieldUpdateOperationsInput | string
+  otherNames?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  hasPassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+  lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  profileUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  hasChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  primaryLocation?: Prisma.LocationUpdateOneWithoutPrimaryUsersNestedInput
+  deactivatedMember?: Prisma.MembershipUpdateManyWithoutDeactivatedByNestedInput
+  otp?: Prisma.OtpUpdateOneWithoutUserNestedInput
+  sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
+  memberships?: Prisma.MembershipUpdateManyWithoutUserNestedInput
+  invitesSent?: Prisma.MembershipInviteUpdateManyWithoutInvitedByNestedInput
+  invitesAccepted?: Prisma.MembershipInviteUpdateManyWithoutAcceptedByNestedInput
+  inviteRevoked?: Prisma.MembershipInviteUpdateManyWithoutRevokedByNestedInput
+  appointmentsAsClinician?: Prisma.AppointmentUpdateManyWithoutClinicianNestedInput
+  encountersAsClinician?: Prisma.EncounterUpdateManyWithoutClinicianNestedInput
+  prescriptionsWritten?: Prisma.PrescriptionUpdateManyWithoutPrescribedByNestedInput
+  labOrdersOrdered?: Prisma.LabOrderUpdateManyWithoutOrderedByNestedInput
+  radiologyOrdersOrdered?: Prisma.RadiologyOrderUpdateManyWithoutOrderedByNestedInput
+  admissionsAdmitted?: Prisma.AdmissionUpdateManyWithoutAdmittedByNestedInput
+  admissionsDischarged?: Prisma.AdmissionUpdateManyWithoutDischargedByNestedInput
+  bedOccupanciesCheckedIn?: Prisma.BedOccupancyUpdateManyWithoutCheckedInByNestedInput
+  bedOccupanciesCheckedOut?: Prisma.BedOccupancyUpdateManyWithoutCheckedOutByNestedInput
+  dispenseRecordsHandled?: Prisma.DispenseRecordUpdateManyWithoutDispensedByNestedInput
+  swapsRequested?: Prisma.ShiftSwapRequestUpdateManyWithoutRequestedByNestedInput
+  swapsTargeted?: Prisma.ShiftSwapRequestUpdateManyWithoutTargetUserNestedInput
+  swapsApproved?: Prisma.ShiftSwapRequestUpdateManyWithoutApprovedByNestedInput
+  attendancesAdjusted?: Prisma.ShiftAttendanceUpdateManyWithoutAdjustedByNestedInput
+  incidentsReported?: Prisma.IncidentUpdateManyWithoutReportedByNestedInput
+  incidentsAssigned?: Prisma.IncidentUpdateManyWithoutAssigneeNestedInput
+  timesheetsReviewed?: Prisma.TimesheetUpdateManyWithoutReviewedByNestedInput
+  timesheetEntries?: Prisma.TimesheetEntryUpdateManyWithoutUserNestedInput
+  attendanceEvents?: Prisma.AttendanceEventUpdateManyWithoutUserNestedInput
+  stockMovementsCreated?: Prisma.StockMovementUpdateManyWithoutCreatedByNestedInput
+  createdInvoices?: Prisma.InvoiceUpdateManyWithoutCreatedByNestedInput
+  createdPayments?: Prisma.PaymentUpdateManyWithoutCreatedByNestedInput
+  staffCalendars?: Prisma.CalendarUpdateManyWithoutUserNestedInput
+  calendarEvents?: Prisma.CalendarEventUpdateManyWithoutUserNestedInput
+  assignedShifts?: Prisma.ShiftUpdateManyWithoutUserNestedInput
+  assignedShiftsCreated?: Prisma.ShiftUpdateManyWithoutAssignedByNestedInput
+  shiftAttendances?: Prisma.ShiftAttendanceUpdateManyWithoutUserNestedInput
+  shiftAttendanceBreaks?: Prisma.ShiftAttendanceBreakUpdateManyWithoutUserNestedInput
+  eodReportsAuthored?: Prisma.ShiftEodReportUpdateManyWithoutUserNestedInput
+  eodReportsHandedOver?: Prisma.ShiftEodReportUpdateManyWithoutHandoverToNestedInput
+  eodReportsReviewed?: Prisma.ShiftEodReportUpdateManyWithoutReviewedByNestedInput
+  leaveRequestsAuthored?: Prisma.LeaveRequestUpdateManyWithoutUserNestedInput
+  leaveRequestsReviewed?: Prisma.LeaveRequestUpdateManyWithoutReviewedByNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutActorUserNestedInput
+  notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
+  uploadedFiles?: Prisma.FileAttachmentUpdateManyWithoutUploadedByNestedInput
+}
+
+export type UserUncheckedUpdateWithoutTimesheetEntriesReviewedInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  firstName?: Prisma.StringFieldUpdateOperationsInput | string
+  lastName?: Prisma.StringFieldUpdateOperationsInput | string
+  otherNames?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  hasPassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+  lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  primaryLocationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  profileUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  hasChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deactivatedMember?: Prisma.MembershipUncheckedUpdateManyWithoutDeactivatedByNestedInput
+  otp?: Prisma.OtpUncheckedUpdateOneWithoutUserNestedInput
+  sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
+  memberships?: Prisma.MembershipUncheckedUpdateManyWithoutUserNestedInput
+  invitesSent?: Prisma.MembershipInviteUncheckedUpdateManyWithoutInvitedByNestedInput
+  invitesAccepted?: Prisma.MembershipInviteUncheckedUpdateManyWithoutAcceptedByNestedInput
+  inviteRevoked?: Prisma.MembershipInviteUncheckedUpdateManyWithoutRevokedByNestedInput
+  appointmentsAsClinician?: Prisma.AppointmentUncheckedUpdateManyWithoutClinicianNestedInput
+  encountersAsClinician?: Prisma.EncounterUncheckedUpdateManyWithoutClinicianNestedInput
+  prescriptionsWritten?: Prisma.PrescriptionUncheckedUpdateManyWithoutPrescribedByNestedInput
+  labOrdersOrdered?: Prisma.LabOrderUncheckedUpdateManyWithoutOrderedByNestedInput
+  radiologyOrdersOrdered?: Prisma.RadiologyOrderUncheckedUpdateManyWithoutOrderedByNestedInput
+  admissionsAdmitted?: Prisma.AdmissionUncheckedUpdateManyWithoutAdmittedByNestedInput
+  admissionsDischarged?: Prisma.AdmissionUncheckedUpdateManyWithoutDischargedByNestedInput
+  bedOccupanciesCheckedIn?: Prisma.BedOccupancyUncheckedUpdateManyWithoutCheckedInByNestedInput
+  bedOccupanciesCheckedOut?: Prisma.BedOccupancyUncheckedUpdateManyWithoutCheckedOutByNestedInput
+  dispenseRecordsHandled?: Prisma.DispenseRecordUncheckedUpdateManyWithoutDispensedByNestedInput
+  swapsRequested?: Prisma.ShiftSwapRequestUncheckedUpdateManyWithoutRequestedByNestedInput
+  swapsTargeted?: Prisma.ShiftSwapRequestUncheckedUpdateManyWithoutTargetUserNestedInput
+  swapsApproved?: Prisma.ShiftSwapRequestUncheckedUpdateManyWithoutApprovedByNestedInput
+  attendancesAdjusted?: Prisma.ShiftAttendanceUncheckedUpdateManyWithoutAdjustedByNestedInput
+  incidentsReported?: Prisma.IncidentUncheckedUpdateManyWithoutReportedByNestedInput
+  incidentsAssigned?: Prisma.IncidentUncheckedUpdateManyWithoutAssigneeNestedInput
+  timesheetsReviewed?: Prisma.TimesheetUncheckedUpdateManyWithoutReviewedByNestedInput
+  timesheetEntries?: Prisma.TimesheetEntryUncheckedUpdateManyWithoutUserNestedInput
+  attendanceEvents?: Prisma.AttendanceEventUncheckedUpdateManyWithoutUserNestedInput
   stockMovementsCreated?: Prisma.StockMovementUncheckedUpdateManyWithoutCreatedByNestedInput
   createdInvoices?: Prisma.InvoiceUncheckedUpdateManyWithoutCreatedByNestedInput
   createdPayments?: Prisma.PaymentUncheckedUpdateManyWithoutCreatedByNestedInput
@@ -10569,6 +11852,9 @@ export type UserCreateWithoutTimesheetsReviewedInput = {
   attendancesAdjusted?: Prisma.ShiftAttendanceCreateNestedManyWithoutAdjustedByInput
   incidentsReported?: Prisma.IncidentCreateNestedManyWithoutReportedByInput
   incidentsAssigned?: Prisma.IncidentCreateNestedManyWithoutAssigneeInput
+  timesheetEntriesReviewed?: Prisma.TimesheetEntryCreateNestedManyWithoutReviewedByInput
+  timesheetEntries?: Prisma.TimesheetEntryCreateNestedManyWithoutUserInput
+  attendanceEvents?: Prisma.AttendanceEventCreateNestedManyWithoutUserInput
   stockMovementsCreated?: Prisma.StockMovementCreateNestedManyWithoutCreatedByInput
   createdInvoices?: Prisma.InvoiceCreateNestedManyWithoutCreatedByInput
   createdPayments?: Prisma.PaymentCreateNestedManyWithoutCreatedByInput
@@ -10628,6 +11914,9 @@ export type UserUncheckedCreateWithoutTimesheetsReviewedInput = {
   attendancesAdjusted?: Prisma.ShiftAttendanceUncheckedCreateNestedManyWithoutAdjustedByInput
   incidentsReported?: Prisma.IncidentUncheckedCreateNestedManyWithoutReportedByInput
   incidentsAssigned?: Prisma.IncidentUncheckedCreateNestedManyWithoutAssigneeInput
+  timesheetEntriesReviewed?: Prisma.TimesheetEntryUncheckedCreateNestedManyWithoutReviewedByInput
+  timesheetEntries?: Prisma.TimesheetEntryUncheckedCreateNestedManyWithoutUserInput
+  attendanceEvents?: Prisma.AttendanceEventUncheckedCreateNestedManyWithoutUserInput
   stockMovementsCreated?: Prisma.StockMovementUncheckedCreateNestedManyWithoutCreatedByInput
   createdInvoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutCreatedByInput
   createdPayments?: Prisma.PaymentUncheckedCreateNestedManyWithoutCreatedByInput
@@ -10703,6 +11992,9 @@ export type UserUpdateWithoutTimesheetsReviewedInput = {
   attendancesAdjusted?: Prisma.ShiftAttendanceUpdateManyWithoutAdjustedByNestedInput
   incidentsReported?: Prisma.IncidentUpdateManyWithoutReportedByNestedInput
   incidentsAssigned?: Prisma.IncidentUpdateManyWithoutAssigneeNestedInput
+  timesheetEntriesReviewed?: Prisma.TimesheetEntryUpdateManyWithoutReviewedByNestedInput
+  timesheetEntries?: Prisma.TimesheetEntryUpdateManyWithoutUserNestedInput
+  attendanceEvents?: Prisma.AttendanceEventUpdateManyWithoutUserNestedInput
   stockMovementsCreated?: Prisma.StockMovementUpdateManyWithoutCreatedByNestedInput
   createdInvoices?: Prisma.InvoiceUpdateManyWithoutCreatedByNestedInput
   createdPayments?: Prisma.PaymentUpdateManyWithoutCreatedByNestedInput
@@ -10762,6 +12054,9 @@ export type UserUncheckedUpdateWithoutTimesheetsReviewedInput = {
   attendancesAdjusted?: Prisma.ShiftAttendanceUncheckedUpdateManyWithoutAdjustedByNestedInput
   incidentsReported?: Prisma.IncidentUncheckedUpdateManyWithoutReportedByNestedInput
   incidentsAssigned?: Prisma.IncidentUncheckedUpdateManyWithoutAssigneeNestedInput
+  timesheetEntriesReviewed?: Prisma.TimesheetEntryUncheckedUpdateManyWithoutReviewedByNestedInput
+  timesheetEntries?: Prisma.TimesheetEntryUncheckedUpdateManyWithoutUserNestedInput
+  attendanceEvents?: Prisma.AttendanceEventUncheckedUpdateManyWithoutUserNestedInput
   stockMovementsCreated?: Prisma.StockMovementUncheckedUpdateManyWithoutCreatedByNestedInput
   createdInvoices?: Prisma.InvoiceUncheckedUpdateManyWithoutCreatedByNestedInput
   createdPayments?: Prisma.PaymentUncheckedUpdateManyWithoutCreatedByNestedInput
@@ -10821,6 +12116,9 @@ export type UserCreateWithoutDispenseRecordsHandledInput = {
   incidentsReported?: Prisma.IncidentCreateNestedManyWithoutReportedByInput
   incidentsAssigned?: Prisma.IncidentCreateNestedManyWithoutAssigneeInput
   timesheetsReviewed?: Prisma.TimesheetCreateNestedManyWithoutReviewedByInput
+  timesheetEntriesReviewed?: Prisma.TimesheetEntryCreateNestedManyWithoutReviewedByInput
+  timesheetEntries?: Prisma.TimesheetEntryCreateNestedManyWithoutUserInput
+  attendanceEvents?: Prisma.AttendanceEventCreateNestedManyWithoutUserInput
   stockMovementsCreated?: Prisma.StockMovementCreateNestedManyWithoutCreatedByInput
   createdInvoices?: Prisma.InvoiceCreateNestedManyWithoutCreatedByInput
   createdPayments?: Prisma.PaymentCreateNestedManyWithoutCreatedByInput
@@ -10880,6 +12178,9 @@ export type UserUncheckedCreateWithoutDispenseRecordsHandledInput = {
   incidentsReported?: Prisma.IncidentUncheckedCreateNestedManyWithoutReportedByInput
   incidentsAssigned?: Prisma.IncidentUncheckedCreateNestedManyWithoutAssigneeInput
   timesheetsReviewed?: Prisma.TimesheetUncheckedCreateNestedManyWithoutReviewedByInput
+  timesheetEntriesReviewed?: Prisma.TimesheetEntryUncheckedCreateNestedManyWithoutReviewedByInput
+  timesheetEntries?: Prisma.TimesheetEntryUncheckedCreateNestedManyWithoutUserInput
+  attendanceEvents?: Prisma.AttendanceEventUncheckedCreateNestedManyWithoutUserInput
   stockMovementsCreated?: Prisma.StockMovementUncheckedCreateNestedManyWithoutCreatedByInput
   createdInvoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutCreatedByInput
   createdPayments?: Prisma.PaymentUncheckedCreateNestedManyWithoutCreatedByInput
@@ -10955,6 +12256,9 @@ export type UserUpdateWithoutDispenseRecordsHandledInput = {
   incidentsReported?: Prisma.IncidentUpdateManyWithoutReportedByNestedInput
   incidentsAssigned?: Prisma.IncidentUpdateManyWithoutAssigneeNestedInput
   timesheetsReviewed?: Prisma.TimesheetUpdateManyWithoutReviewedByNestedInput
+  timesheetEntriesReviewed?: Prisma.TimesheetEntryUpdateManyWithoutReviewedByNestedInput
+  timesheetEntries?: Prisma.TimesheetEntryUpdateManyWithoutUserNestedInput
+  attendanceEvents?: Prisma.AttendanceEventUpdateManyWithoutUserNestedInput
   stockMovementsCreated?: Prisma.StockMovementUpdateManyWithoutCreatedByNestedInput
   createdInvoices?: Prisma.InvoiceUpdateManyWithoutCreatedByNestedInput
   createdPayments?: Prisma.PaymentUpdateManyWithoutCreatedByNestedInput
@@ -11014,6 +12318,9 @@ export type UserUncheckedUpdateWithoutDispenseRecordsHandledInput = {
   incidentsReported?: Prisma.IncidentUncheckedUpdateManyWithoutReportedByNestedInput
   incidentsAssigned?: Prisma.IncidentUncheckedUpdateManyWithoutAssigneeNestedInput
   timesheetsReviewed?: Prisma.TimesheetUncheckedUpdateManyWithoutReviewedByNestedInput
+  timesheetEntriesReviewed?: Prisma.TimesheetEntryUncheckedUpdateManyWithoutReviewedByNestedInput
+  timesheetEntries?: Prisma.TimesheetEntryUncheckedUpdateManyWithoutUserNestedInput
+  attendanceEvents?: Prisma.AttendanceEventUncheckedUpdateManyWithoutUserNestedInput
   stockMovementsCreated?: Prisma.StockMovementUncheckedUpdateManyWithoutCreatedByNestedInput
   createdInvoices?: Prisma.InvoiceUncheckedUpdateManyWithoutCreatedByNestedInput
   createdPayments?: Prisma.PaymentUncheckedUpdateManyWithoutCreatedByNestedInput
@@ -11073,6 +12380,9 @@ export type UserCreateWithoutRadiologyOrdersOrderedInput = {
   incidentsReported?: Prisma.IncidentCreateNestedManyWithoutReportedByInput
   incidentsAssigned?: Prisma.IncidentCreateNestedManyWithoutAssigneeInput
   timesheetsReviewed?: Prisma.TimesheetCreateNestedManyWithoutReviewedByInput
+  timesheetEntriesReviewed?: Prisma.TimesheetEntryCreateNestedManyWithoutReviewedByInput
+  timesheetEntries?: Prisma.TimesheetEntryCreateNestedManyWithoutUserInput
+  attendanceEvents?: Prisma.AttendanceEventCreateNestedManyWithoutUserInput
   stockMovementsCreated?: Prisma.StockMovementCreateNestedManyWithoutCreatedByInput
   createdInvoices?: Prisma.InvoiceCreateNestedManyWithoutCreatedByInput
   createdPayments?: Prisma.PaymentCreateNestedManyWithoutCreatedByInput
@@ -11132,6 +12442,9 @@ export type UserUncheckedCreateWithoutRadiologyOrdersOrderedInput = {
   incidentsReported?: Prisma.IncidentUncheckedCreateNestedManyWithoutReportedByInput
   incidentsAssigned?: Prisma.IncidentUncheckedCreateNestedManyWithoutAssigneeInput
   timesheetsReviewed?: Prisma.TimesheetUncheckedCreateNestedManyWithoutReviewedByInput
+  timesheetEntriesReviewed?: Prisma.TimesheetEntryUncheckedCreateNestedManyWithoutReviewedByInput
+  timesheetEntries?: Prisma.TimesheetEntryUncheckedCreateNestedManyWithoutUserInput
+  attendanceEvents?: Prisma.AttendanceEventUncheckedCreateNestedManyWithoutUserInput
   stockMovementsCreated?: Prisma.StockMovementUncheckedCreateNestedManyWithoutCreatedByInput
   createdInvoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutCreatedByInput
   createdPayments?: Prisma.PaymentUncheckedCreateNestedManyWithoutCreatedByInput
@@ -11207,6 +12520,9 @@ export type UserUpdateWithoutRadiologyOrdersOrderedInput = {
   incidentsReported?: Prisma.IncidentUpdateManyWithoutReportedByNestedInput
   incidentsAssigned?: Prisma.IncidentUpdateManyWithoutAssigneeNestedInput
   timesheetsReviewed?: Prisma.TimesheetUpdateManyWithoutReviewedByNestedInput
+  timesheetEntriesReviewed?: Prisma.TimesheetEntryUpdateManyWithoutReviewedByNestedInput
+  timesheetEntries?: Prisma.TimesheetEntryUpdateManyWithoutUserNestedInput
+  attendanceEvents?: Prisma.AttendanceEventUpdateManyWithoutUserNestedInput
   stockMovementsCreated?: Prisma.StockMovementUpdateManyWithoutCreatedByNestedInput
   createdInvoices?: Prisma.InvoiceUpdateManyWithoutCreatedByNestedInput
   createdPayments?: Prisma.PaymentUpdateManyWithoutCreatedByNestedInput
@@ -11266,6 +12582,9 @@ export type UserUncheckedUpdateWithoutRadiologyOrdersOrderedInput = {
   incidentsReported?: Prisma.IncidentUncheckedUpdateManyWithoutReportedByNestedInput
   incidentsAssigned?: Prisma.IncidentUncheckedUpdateManyWithoutAssigneeNestedInput
   timesheetsReviewed?: Prisma.TimesheetUncheckedUpdateManyWithoutReviewedByNestedInput
+  timesheetEntriesReviewed?: Prisma.TimesheetEntryUncheckedUpdateManyWithoutReviewedByNestedInput
+  timesheetEntries?: Prisma.TimesheetEntryUncheckedUpdateManyWithoutUserNestedInput
+  attendanceEvents?: Prisma.AttendanceEventUncheckedUpdateManyWithoutUserNestedInput
   stockMovementsCreated?: Prisma.StockMovementUncheckedUpdateManyWithoutCreatedByNestedInput
   createdInvoices?: Prisma.InvoiceUncheckedUpdateManyWithoutCreatedByNestedInput
   createdPayments?: Prisma.PaymentUncheckedUpdateManyWithoutCreatedByNestedInput
@@ -11326,6 +12645,9 @@ export type UserCreateWithoutAuditLogsInput = {
   incidentsReported?: Prisma.IncidentCreateNestedManyWithoutReportedByInput
   incidentsAssigned?: Prisma.IncidentCreateNestedManyWithoutAssigneeInput
   timesheetsReviewed?: Prisma.TimesheetCreateNestedManyWithoutReviewedByInput
+  timesheetEntriesReviewed?: Prisma.TimesheetEntryCreateNestedManyWithoutReviewedByInput
+  timesheetEntries?: Prisma.TimesheetEntryCreateNestedManyWithoutUserInput
+  attendanceEvents?: Prisma.AttendanceEventCreateNestedManyWithoutUserInput
   stockMovementsCreated?: Prisma.StockMovementCreateNestedManyWithoutCreatedByInput
   createdInvoices?: Prisma.InvoiceCreateNestedManyWithoutCreatedByInput
   createdPayments?: Prisma.PaymentCreateNestedManyWithoutCreatedByInput
@@ -11385,6 +12707,9 @@ export type UserUncheckedCreateWithoutAuditLogsInput = {
   incidentsReported?: Prisma.IncidentUncheckedCreateNestedManyWithoutReportedByInput
   incidentsAssigned?: Prisma.IncidentUncheckedCreateNestedManyWithoutAssigneeInput
   timesheetsReviewed?: Prisma.TimesheetUncheckedCreateNestedManyWithoutReviewedByInput
+  timesheetEntriesReviewed?: Prisma.TimesheetEntryUncheckedCreateNestedManyWithoutReviewedByInput
+  timesheetEntries?: Prisma.TimesheetEntryUncheckedCreateNestedManyWithoutUserInput
+  attendanceEvents?: Prisma.AttendanceEventUncheckedCreateNestedManyWithoutUserInput
   stockMovementsCreated?: Prisma.StockMovementUncheckedCreateNestedManyWithoutCreatedByInput
   createdInvoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutCreatedByInput
   createdPayments?: Prisma.PaymentUncheckedCreateNestedManyWithoutCreatedByInput
@@ -11460,6 +12785,9 @@ export type UserUpdateWithoutAuditLogsInput = {
   incidentsReported?: Prisma.IncidentUpdateManyWithoutReportedByNestedInput
   incidentsAssigned?: Prisma.IncidentUpdateManyWithoutAssigneeNestedInput
   timesheetsReviewed?: Prisma.TimesheetUpdateManyWithoutReviewedByNestedInput
+  timesheetEntriesReviewed?: Prisma.TimesheetEntryUpdateManyWithoutReviewedByNestedInput
+  timesheetEntries?: Prisma.TimesheetEntryUpdateManyWithoutUserNestedInput
+  attendanceEvents?: Prisma.AttendanceEventUpdateManyWithoutUserNestedInput
   stockMovementsCreated?: Prisma.StockMovementUpdateManyWithoutCreatedByNestedInput
   createdInvoices?: Prisma.InvoiceUpdateManyWithoutCreatedByNestedInput
   createdPayments?: Prisma.PaymentUpdateManyWithoutCreatedByNestedInput
@@ -11519,6 +12847,9 @@ export type UserUncheckedUpdateWithoutAuditLogsInput = {
   incidentsReported?: Prisma.IncidentUncheckedUpdateManyWithoutReportedByNestedInput
   incidentsAssigned?: Prisma.IncidentUncheckedUpdateManyWithoutAssigneeNestedInput
   timesheetsReviewed?: Prisma.TimesheetUncheckedUpdateManyWithoutReviewedByNestedInput
+  timesheetEntriesReviewed?: Prisma.TimesheetEntryUncheckedUpdateManyWithoutReviewedByNestedInput
+  timesheetEntries?: Prisma.TimesheetEntryUncheckedUpdateManyWithoutUserNestedInput
+  attendanceEvents?: Prisma.AttendanceEventUncheckedUpdateManyWithoutUserNestedInput
   stockMovementsCreated?: Prisma.StockMovementUncheckedUpdateManyWithoutCreatedByNestedInput
   createdInvoices?: Prisma.InvoiceUncheckedUpdateManyWithoutCreatedByNestedInput
   createdPayments?: Prisma.PaymentUncheckedUpdateManyWithoutCreatedByNestedInput
@@ -11578,6 +12909,9 @@ export type UserCreateWithoutNotificationsInput = {
   incidentsReported?: Prisma.IncidentCreateNestedManyWithoutReportedByInput
   incidentsAssigned?: Prisma.IncidentCreateNestedManyWithoutAssigneeInput
   timesheetsReviewed?: Prisma.TimesheetCreateNestedManyWithoutReviewedByInput
+  timesheetEntriesReviewed?: Prisma.TimesheetEntryCreateNestedManyWithoutReviewedByInput
+  timesheetEntries?: Prisma.TimesheetEntryCreateNestedManyWithoutUserInput
+  attendanceEvents?: Prisma.AttendanceEventCreateNestedManyWithoutUserInput
   stockMovementsCreated?: Prisma.StockMovementCreateNestedManyWithoutCreatedByInput
   createdInvoices?: Prisma.InvoiceCreateNestedManyWithoutCreatedByInput
   createdPayments?: Prisma.PaymentCreateNestedManyWithoutCreatedByInput
@@ -11637,6 +12971,9 @@ export type UserUncheckedCreateWithoutNotificationsInput = {
   incidentsReported?: Prisma.IncidentUncheckedCreateNestedManyWithoutReportedByInput
   incidentsAssigned?: Prisma.IncidentUncheckedCreateNestedManyWithoutAssigneeInput
   timesheetsReviewed?: Prisma.TimesheetUncheckedCreateNestedManyWithoutReviewedByInput
+  timesheetEntriesReviewed?: Prisma.TimesheetEntryUncheckedCreateNestedManyWithoutReviewedByInput
+  timesheetEntries?: Prisma.TimesheetEntryUncheckedCreateNestedManyWithoutUserInput
+  attendanceEvents?: Prisma.AttendanceEventUncheckedCreateNestedManyWithoutUserInput
   stockMovementsCreated?: Prisma.StockMovementUncheckedCreateNestedManyWithoutCreatedByInput
   createdInvoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutCreatedByInput
   createdPayments?: Prisma.PaymentUncheckedCreateNestedManyWithoutCreatedByInput
@@ -11712,6 +13049,9 @@ export type UserUpdateWithoutNotificationsInput = {
   incidentsReported?: Prisma.IncidentUpdateManyWithoutReportedByNestedInput
   incidentsAssigned?: Prisma.IncidentUpdateManyWithoutAssigneeNestedInput
   timesheetsReviewed?: Prisma.TimesheetUpdateManyWithoutReviewedByNestedInput
+  timesheetEntriesReviewed?: Prisma.TimesheetEntryUpdateManyWithoutReviewedByNestedInput
+  timesheetEntries?: Prisma.TimesheetEntryUpdateManyWithoutUserNestedInput
+  attendanceEvents?: Prisma.AttendanceEventUpdateManyWithoutUserNestedInput
   stockMovementsCreated?: Prisma.StockMovementUpdateManyWithoutCreatedByNestedInput
   createdInvoices?: Prisma.InvoiceUpdateManyWithoutCreatedByNestedInput
   createdPayments?: Prisma.PaymentUpdateManyWithoutCreatedByNestedInput
@@ -11771,6 +13111,9 @@ export type UserUncheckedUpdateWithoutNotificationsInput = {
   incidentsReported?: Prisma.IncidentUncheckedUpdateManyWithoutReportedByNestedInput
   incidentsAssigned?: Prisma.IncidentUncheckedUpdateManyWithoutAssigneeNestedInput
   timesheetsReviewed?: Prisma.TimesheetUncheckedUpdateManyWithoutReviewedByNestedInput
+  timesheetEntriesReviewed?: Prisma.TimesheetEntryUncheckedUpdateManyWithoutReviewedByNestedInput
+  timesheetEntries?: Prisma.TimesheetEntryUncheckedUpdateManyWithoutUserNestedInput
+  attendanceEvents?: Prisma.AttendanceEventUncheckedUpdateManyWithoutUserNestedInput
   stockMovementsCreated?: Prisma.StockMovementUncheckedUpdateManyWithoutCreatedByNestedInput
   createdInvoices?: Prisma.InvoiceUncheckedUpdateManyWithoutCreatedByNestedInput
   createdPayments?: Prisma.PaymentUncheckedUpdateManyWithoutCreatedByNestedInput
@@ -11830,6 +13173,9 @@ export type UserCreateWithoutUploadedFilesInput = {
   incidentsReported?: Prisma.IncidentCreateNestedManyWithoutReportedByInput
   incidentsAssigned?: Prisma.IncidentCreateNestedManyWithoutAssigneeInput
   timesheetsReviewed?: Prisma.TimesheetCreateNestedManyWithoutReviewedByInput
+  timesheetEntriesReviewed?: Prisma.TimesheetEntryCreateNestedManyWithoutReviewedByInput
+  timesheetEntries?: Prisma.TimesheetEntryCreateNestedManyWithoutUserInput
+  attendanceEvents?: Prisma.AttendanceEventCreateNestedManyWithoutUserInput
   stockMovementsCreated?: Prisma.StockMovementCreateNestedManyWithoutCreatedByInput
   createdInvoices?: Prisma.InvoiceCreateNestedManyWithoutCreatedByInput
   createdPayments?: Prisma.PaymentCreateNestedManyWithoutCreatedByInput
@@ -11889,6 +13235,9 @@ export type UserUncheckedCreateWithoutUploadedFilesInput = {
   incidentsReported?: Prisma.IncidentUncheckedCreateNestedManyWithoutReportedByInput
   incidentsAssigned?: Prisma.IncidentUncheckedCreateNestedManyWithoutAssigneeInput
   timesheetsReviewed?: Prisma.TimesheetUncheckedCreateNestedManyWithoutReviewedByInput
+  timesheetEntriesReviewed?: Prisma.TimesheetEntryUncheckedCreateNestedManyWithoutReviewedByInput
+  timesheetEntries?: Prisma.TimesheetEntryUncheckedCreateNestedManyWithoutUserInput
+  attendanceEvents?: Prisma.AttendanceEventUncheckedCreateNestedManyWithoutUserInput
   stockMovementsCreated?: Prisma.StockMovementUncheckedCreateNestedManyWithoutCreatedByInput
   createdInvoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutCreatedByInput
   createdPayments?: Prisma.PaymentUncheckedCreateNestedManyWithoutCreatedByInput
@@ -11964,6 +13313,9 @@ export type UserUpdateWithoutUploadedFilesInput = {
   incidentsReported?: Prisma.IncidentUpdateManyWithoutReportedByNestedInput
   incidentsAssigned?: Prisma.IncidentUpdateManyWithoutAssigneeNestedInput
   timesheetsReviewed?: Prisma.TimesheetUpdateManyWithoutReviewedByNestedInput
+  timesheetEntriesReviewed?: Prisma.TimesheetEntryUpdateManyWithoutReviewedByNestedInput
+  timesheetEntries?: Prisma.TimesheetEntryUpdateManyWithoutUserNestedInput
+  attendanceEvents?: Prisma.AttendanceEventUpdateManyWithoutUserNestedInput
   stockMovementsCreated?: Prisma.StockMovementUpdateManyWithoutCreatedByNestedInput
   createdInvoices?: Prisma.InvoiceUpdateManyWithoutCreatedByNestedInput
   createdPayments?: Prisma.PaymentUpdateManyWithoutCreatedByNestedInput
@@ -12023,6 +13375,9 @@ export type UserUncheckedUpdateWithoutUploadedFilesInput = {
   incidentsReported?: Prisma.IncidentUncheckedUpdateManyWithoutReportedByNestedInput
   incidentsAssigned?: Prisma.IncidentUncheckedUpdateManyWithoutAssigneeNestedInput
   timesheetsReviewed?: Prisma.TimesheetUncheckedUpdateManyWithoutReviewedByNestedInput
+  timesheetEntriesReviewed?: Prisma.TimesheetEntryUncheckedUpdateManyWithoutReviewedByNestedInput
+  timesheetEntries?: Prisma.TimesheetEntryUncheckedUpdateManyWithoutUserNestedInput
+  attendanceEvents?: Prisma.AttendanceEventUncheckedUpdateManyWithoutUserNestedInput
   stockMovementsCreated?: Prisma.StockMovementUncheckedUpdateManyWithoutCreatedByNestedInput
   createdInvoices?: Prisma.InvoiceUncheckedUpdateManyWithoutCreatedByNestedInput
   createdPayments?: Prisma.PaymentUncheckedUpdateManyWithoutCreatedByNestedInput
@@ -12099,6 +13454,9 @@ export type UserUpdateWithoutPrimaryLocationInput = {
   incidentsReported?: Prisma.IncidentUpdateManyWithoutReportedByNestedInput
   incidentsAssigned?: Prisma.IncidentUpdateManyWithoutAssigneeNestedInput
   timesheetsReviewed?: Prisma.TimesheetUpdateManyWithoutReviewedByNestedInput
+  timesheetEntriesReviewed?: Prisma.TimesheetEntryUpdateManyWithoutReviewedByNestedInput
+  timesheetEntries?: Prisma.TimesheetEntryUpdateManyWithoutUserNestedInput
+  attendanceEvents?: Prisma.AttendanceEventUpdateManyWithoutUserNestedInput
   stockMovementsCreated?: Prisma.StockMovementUpdateManyWithoutCreatedByNestedInput
   createdInvoices?: Prisma.InvoiceUpdateManyWithoutCreatedByNestedInput
   createdPayments?: Prisma.PaymentUpdateManyWithoutCreatedByNestedInput
@@ -12158,6 +13516,9 @@ export type UserUncheckedUpdateWithoutPrimaryLocationInput = {
   incidentsReported?: Prisma.IncidentUncheckedUpdateManyWithoutReportedByNestedInput
   incidentsAssigned?: Prisma.IncidentUncheckedUpdateManyWithoutAssigneeNestedInput
   timesheetsReviewed?: Prisma.TimesheetUncheckedUpdateManyWithoutReviewedByNestedInput
+  timesheetEntriesReviewed?: Prisma.TimesheetEntryUncheckedUpdateManyWithoutReviewedByNestedInput
+  timesheetEntries?: Prisma.TimesheetEntryUncheckedUpdateManyWithoutUserNestedInput
+  attendanceEvents?: Prisma.AttendanceEventUncheckedUpdateManyWithoutUserNestedInput
   stockMovementsCreated?: Prisma.StockMovementUncheckedUpdateManyWithoutCreatedByNestedInput
   createdInvoices?: Prisma.InvoiceUncheckedUpdateManyWithoutCreatedByNestedInput
   createdPayments?: Prisma.PaymentUncheckedUpdateManyWithoutCreatedByNestedInput
@@ -12224,6 +13585,9 @@ export type UserCountOutputType = {
   incidentsReported: number
   incidentsAssigned: number
   timesheetsReviewed: number
+  timesheetEntriesReviewed: number
+  timesheetEntries: number
+  attendanceEvents: number
   stockMovementsCreated: number
   createdInvoices: number
   createdPayments: number
@@ -12267,6 +13631,9 @@ export type UserCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.I
   incidentsReported?: boolean | UserCountOutputTypeCountIncidentsReportedArgs
   incidentsAssigned?: boolean | UserCountOutputTypeCountIncidentsAssignedArgs
   timesheetsReviewed?: boolean | UserCountOutputTypeCountTimesheetsReviewedArgs
+  timesheetEntriesReviewed?: boolean | UserCountOutputTypeCountTimesheetEntriesReviewedArgs
+  timesheetEntries?: boolean | UserCountOutputTypeCountTimesheetEntriesArgs
+  attendanceEvents?: boolean | UserCountOutputTypeCountAttendanceEventsArgs
   stockMovementsCreated?: boolean | UserCountOutputTypeCountStockMovementsCreatedArgs
   createdInvoices?: boolean | UserCountOutputTypeCountCreatedInvoicesArgs
   createdPayments?: boolean | UserCountOutputTypeCountCreatedPaymentsArgs
@@ -12460,6 +13827,27 @@ export type UserCountOutputTypeCountTimesheetsReviewedArgs<ExtArgs extends runti
 /**
  * UserCountOutputType without action
  */
+export type UserCountOutputTypeCountTimesheetEntriesReviewedArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.TimesheetEntryWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountTimesheetEntriesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.TimesheetEntryWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountAttendanceEventsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.AttendanceEventWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
 export type UserCountOutputTypeCountStockMovementsCreatedArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   where?: Prisma.StockMovementWhereInput
 }
@@ -12619,6 +14007,9 @@ export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   incidentsReported?: boolean | Prisma.User$incidentsReportedArgs<ExtArgs>
   incidentsAssigned?: boolean | Prisma.User$incidentsAssignedArgs<ExtArgs>
   timesheetsReviewed?: boolean | Prisma.User$timesheetsReviewedArgs<ExtArgs>
+  timesheetEntriesReviewed?: boolean | Prisma.User$timesheetEntriesReviewedArgs<ExtArgs>
+  timesheetEntries?: boolean | Prisma.User$timesheetEntriesArgs<ExtArgs>
+  attendanceEvents?: boolean | Prisma.User$attendanceEventsArgs<ExtArgs>
   stockMovementsCreated?: boolean | Prisma.User$stockMovementsCreatedArgs<ExtArgs>
   createdInvoices?: boolean | Prisma.User$createdInvoicesArgs<ExtArgs>
   createdPayments?: boolean | Prisma.User$createdPaymentsArgs<ExtArgs>
@@ -12687,6 +14078,9 @@ export type UserInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   incidentsReported?: boolean | Prisma.User$incidentsReportedArgs<ExtArgs>
   incidentsAssigned?: boolean | Prisma.User$incidentsAssignedArgs<ExtArgs>
   timesheetsReviewed?: boolean | Prisma.User$timesheetsReviewedArgs<ExtArgs>
+  timesheetEntriesReviewed?: boolean | Prisma.User$timesheetEntriesReviewedArgs<ExtArgs>
+  timesheetEntries?: boolean | Prisma.User$timesheetEntriesArgs<ExtArgs>
+  attendanceEvents?: boolean | Prisma.User$attendanceEventsArgs<ExtArgs>
   stockMovementsCreated?: boolean | Prisma.User$stockMovementsCreatedArgs<ExtArgs>
   createdInvoices?: boolean | Prisma.User$createdInvoicesArgs<ExtArgs>
   createdPayments?: boolean | Prisma.User$createdPaymentsArgs<ExtArgs>
@@ -12735,6 +14129,9 @@ export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     incidentsReported: Prisma.$IncidentPayload<ExtArgs>[]
     incidentsAssigned: Prisma.$IncidentPayload<ExtArgs>[]
     timesheetsReviewed: Prisma.$TimesheetPayload<ExtArgs>[]
+    timesheetEntriesReviewed: Prisma.$TimesheetEntryPayload<ExtArgs>[]
+    timesheetEntries: Prisma.$TimesheetEntryPayload<ExtArgs>[]
+    attendanceEvents: Prisma.$AttendanceEventPayload<ExtArgs>[]
     stockMovementsCreated: Prisma.$StockMovementPayload<ExtArgs>[]
     createdInvoices: Prisma.$InvoicePayload<ExtArgs>[]
     createdPayments: Prisma.$PaymentPayload<ExtArgs>[]
@@ -13135,6 +14532,9 @@ export interface Prisma__UserClient<T, Null = never, ExtArgs extends runtime.Typ
   incidentsReported<T extends Prisma.User$incidentsReportedArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$incidentsReportedArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$IncidentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   incidentsAssigned<T extends Prisma.User$incidentsAssignedArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$incidentsAssignedArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$IncidentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   timesheetsReviewed<T extends Prisma.User$timesheetsReviewedArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$timesheetsReviewedArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$TimesheetPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  timesheetEntriesReviewed<T extends Prisma.User$timesheetEntriesReviewedArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$timesheetEntriesReviewedArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$TimesheetEntryPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  timesheetEntries<T extends Prisma.User$timesheetEntriesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$timesheetEntriesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$TimesheetEntryPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  attendanceEvents<T extends Prisma.User$attendanceEventsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$attendanceEventsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AttendanceEventPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   stockMovementsCreated<T extends Prisma.User$stockMovementsCreatedArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$stockMovementsCreatedArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$StockMovementPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   createdInvoices<T extends Prisma.User$createdInvoicesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$createdInvoicesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$InvoicePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   createdPayments<T extends Prisma.User$createdPaymentsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$createdPaymentsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PaymentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
@@ -14132,6 +15532,78 @@ export type User$timesheetsReviewedArgs<ExtArgs extends runtime.Types.Extensions
   take?: number
   skip?: number
   distinct?: Prisma.TimesheetScalarFieldEnum | Prisma.TimesheetScalarFieldEnum[]
+}
+
+/**
+ * User.timesheetEntriesReviewed
+ */
+export type User$timesheetEntriesReviewedArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the TimesheetEntry
+   */
+  select?: Prisma.TimesheetEntrySelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the TimesheetEntry
+   */
+  omit?: Prisma.TimesheetEntryOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.TimesheetEntryInclude<ExtArgs> | null
+  where?: Prisma.TimesheetEntryWhereInput
+  orderBy?: Prisma.TimesheetEntryOrderByWithRelationInput | Prisma.TimesheetEntryOrderByWithRelationInput[]
+  cursor?: Prisma.TimesheetEntryWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.TimesheetEntryScalarFieldEnum | Prisma.TimesheetEntryScalarFieldEnum[]
+}
+
+/**
+ * User.timesheetEntries
+ */
+export type User$timesheetEntriesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the TimesheetEntry
+   */
+  select?: Prisma.TimesheetEntrySelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the TimesheetEntry
+   */
+  omit?: Prisma.TimesheetEntryOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.TimesheetEntryInclude<ExtArgs> | null
+  where?: Prisma.TimesheetEntryWhereInput
+  orderBy?: Prisma.TimesheetEntryOrderByWithRelationInput | Prisma.TimesheetEntryOrderByWithRelationInput[]
+  cursor?: Prisma.TimesheetEntryWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.TimesheetEntryScalarFieldEnum | Prisma.TimesheetEntryScalarFieldEnum[]
+}
+
+/**
+ * User.attendanceEvents
+ */
+export type User$attendanceEventsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the AttendanceEvent
+   */
+  select?: Prisma.AttendanceEventSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the AttendanceEvent
+   */
+  omit?: Prisma.AttendanceEventOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.AttendanceEventInclude<ExtArgs> | null
+  where?: Prisma.AttendanceEventWhereInput
+  orderBy?: Prisma.AttendanceEventOrderByWithRelationInput | Prisma.AttendanceEventOrderByWithRelationInput[]
+  cursor?: Prisma.AttendanceEventWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.AttendanceEventScalarFieldEnum | Prisma.AttendanceEventScalarFieldEnum[]
 }
 
 /**

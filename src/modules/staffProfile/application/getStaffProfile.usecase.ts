@@ -44,6 +44,27 @@ export class GetStaffProfileUsecase {
         select: {
           id: true,
           type: true,
+          primaryLocation:{
+            select:{
+              id:true,
+              name:true
+            }
+          },
+          primaryDepartment:{
+            select:{
+              id:true,
+              name:true
+            }
+          },
+          roles: {
+            select:{
+              role:{
+                select:{
+                  name:true
+                }
+              }
+            }
+          },
           user: {
             select: {
               id: true,

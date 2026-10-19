@@ -37,12 +37,13 @@ export interface EncounterProps {
   department: departmentProps | null;
   patient: PatientProps | null;
   appointment: AppointmentProps | null;
-  vitalSign: VitalSignProps | null;
+  vitalSigns: VitalSignProps | null;
   diagnoses: DiagnosesProps | null;
+  clinician?: any | null;
 }
 
 export class Encounter {
-  private constructor(private props: EncounterProps) {}
+  private constructor(private props: EncounterProps) { }
 
   static create(input: {
     tenantId: string;
@@ -89,7 +90,7 @@ export class Encounter {
       department: null,
       location: null,
       patient: null,
-      vitalSign: null,
+      vitalSigns: null,
       diagnoses: null,
     });
   }
@@ -134,8 +135,38 @@ export class Encounter {
   get diagnoses(): DiagnosesProps | null {
     return this.props.diagnoses;
   }
-  get vitalSign(): VitalSignProps | null {
-    return this.props.vitalSign;
+  get vitalSigns(): VitalSignProps | null {
+    return this.props.vitalSigns;
+  }
+  get chiefComplaint(): string | null | undefined {
+    return this.props.chiefComplaint;
+  }
+  get history(): string | null {
+    return this.props.history;
+  }
+  get examinationNotes(): string | null {
+    return this.props.examinationNotes;
+  }
+  get assessment(): string | null {
+    return this.props.assessment;
+  }
+  get plan(): string | null {
+    return this.props.plan;
+  }
+  get followUpDate(): Date | null {
+    return this.props.followUpDate;
+  }
+  get startedAt(): Date {
+    return this.props.startedAt;
+  }
+  get endedAt(): Date | null {
+    return this.props.endedAt;
+  }
+  get createdAt(): Date {
+    return this.props.createdAt;
+  }
+  get updatedAt(): Date {
+    return this.props.updatedAt;
   }
 
   assertOpen(): void {
@@ -177,6 +208,10 @@ export class Encounter {
   }
 
   toProps(): Readonly<EncounterProps> {
+    return this.props;
+  }
+
+  toJSON(): EncounterProps {
     return this.props;
   }
 }

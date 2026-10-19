@@ -396,6 +396,48 @@ export const LeaveStatus = {
 export type LeaveStatus = (typeof LeaveStatus)[keyof typeof LeaveStatus]
 
 
+export const AttendanceEventType = {
+  CLOCK_IN: 'CLOCK_IN',
+  BREAK_START: 'BREAK_START',
+  BREAK_END: 'BREAK_END',
+  CLOCK_OUT: 'CLOCK_OUT',
+  AUTO_CLOCK_OUT: 'AUTO_CLOCK_OUT',
+  ADJUSTMENT: 'ADJUSTMENT'
+} as const
+
+export type AttendanceEventType = (typeof AttendanceEventType)[keyof typeof AttendanceEventType]
+
+
+export const TimesheetContainerStatus = {
+  OPEN: 'OPEN',
+  SUBMITTED: 'SUBMITTED',
+  APPROVED: 'APPROVED',
+  LOCKED: 'LOCKED'
+} as const
+
+export type TimesheetContainerStatus = (typeof TimesheetContainerStatus)[keyof typeof TimesheetContainerStatus]
+
+
+export const TimesheetEntryStatus = {
+  PENDING: 'PENDING',
+  APPROVED: 'APPROVED',
+  REJECTED: 'REJECTED'
+} as const
+
+export type TimesheetEntryStatus = (typeof TimesheetEntryStatus)[keyof typeof TimesheetEntryStatus]
+
+
+export const DeliveryStatus = {
+  QUEUED: 'QUEUED',
+  SENDING: 'SENDING',
+  SENT: 'SENT',
+  FAILED: 'FAILED',
+  SKIPPED: 'SKIPPED'
+} as const
+
+export type DeliveryStatus = (typeof DeliveryStatus)[keyof typeof DeliveryStatus]
+
+
 export const AllergySeverity = {
   MILD: 'MILD',
   MODERATE: 'MODERATE',

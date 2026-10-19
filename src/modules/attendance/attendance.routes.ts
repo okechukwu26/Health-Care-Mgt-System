@@ -6,10 +6,42 @@ import { PrismaAttendanceRepository } from "./infrastructure/prismaAttendance.re
 import { AttendanceUseCases } from "./application/attendance.usecases";
 import { AttendanceFilterInput } from "./domain/attendance.repository";
 import { AttendanceStatus } from "./domain/attendance.entity";
+import { attendanceBroadcaster } from "./infrastructure/attendanceBroadcaster";
 
 const AttendanceRouter = Router();
 const attendanceRepository = new PrismaAttendanceRepository();
 const attendanceUseCases = new AttendanceUseCases(attendanceRepository);
+
+// GET /api/v1/attendance/stream (SSE real-time event stream)
+AttendanceRouter.get(
+  "/stream",
+  (req: Request, res: Response) => {
+    const auth = req.auth as AuthContext;
+    if (!auth?.tenantId || !auth?.userId) {
+      res.status(401).json({ message: "Unauthorized SSE subscription" });
+      return;
+    }
+
+    res.writeHead(200, {
+      "Content-Type": "text/event-stream",
+      "Cache-Control": "no-cache, no-transform",
+      Connection: "keep-alive",
+      "X-Accel-Buffering": "no",
+    });
+
+    const clientId = `${auth.tenantId}:${auth.userId}:${Date.now()}:${Math.random().toString(36).slice(2)}`;
+    attendanceBroadcaster.addClient({
+      id: clientId,
+      tenantId: auth.tenantId,
+      userId: auth.userId,
+      res,
+    });
+
+    req.on("close", () => {
+      attendanceBroadcaster.removeClient(clientId);
+    });
+  },
+);
 
 // GET /api/v1/attendance (Paginated logs with filters)
 AttendanceRouter.get(
@@ -147,6 +179,15 @@ AttendanceRouter.post(
         },
       );
 
+      attendanceBroadcaster.broadcast({
+        action: "CLOCK_IN",
+        tenantId: auth.tenantId,
+        userId: auth.userId,
+        attendanceId: attendance.id,
+        timestamp: new Date().toISOString(),
+        data: attendance,
+      });
+
       successHandler(res, {
         data: attendance,
         message: attendance.isExtraShift
@@ -171,6 +212,16 @@ AttendanceRouter.post(
         auth.userId,
         req.body,
       );
+
+      attendanceBroadcaster.broadcast({
+        action: "CLOCK_OUT",
+        tenantId: auth.tenantId,
+        userId: auth.userId,
+        attendanceId: attendance.id,
+        timestamp: new Date().toISOString(),
+        data: attendance,
+      });
+
       successHandler(res, {
         data: attendance,
         message:
@@ -195,6 +246,16 @@ AttendanceRouter.post(
         String(req.params.id),
         req.body.reason,
       );
+
+      attendanceBroadcaster.broadcast({
+        action: "BREAK_START",
+        tenantId: auth.tenantId,
+        userId: auth.userId,
+        attendanceId: attendance.id,
+        timestamp: new Date().toISOString(),
+        data: attendance,
+      });
+
       successHandler(res, {
         data: attendance,
         message: "Break started. Your shift timer is paused.",
@@ -217,6 +278,16 @@ AttendanceRouter.post(
         auth.userId,
         String(req.params.id),
       );
+
+      attendanceBroadcaster.broadcast({
+        action: "BREAK_END",
+        tenantId: auth.tenantId,
+        userId: auth.userId,
+        attendanceId: attendance.id,
+        timestamp: new Date().toISOString(),
+        data: attendance,
+      });
+
       successHandler(res, {
         data: attendance,
         message:
@@ -240,6 +311,16 @@ AttendanceRouter.post(
         auth.userId,
         String(req.params.id),
       );
+
+      attendanceBroadcaster.broadcast({
+        action: "REOPEN",
+        tenantId: auth.tenantId,
+        userId: auth.userId,
+        attendanceId: attendance.id,
+        timestamp: new Date().toISOString(),
+        data: attendance,
+      });
+
       successHandler(res, {
         data: attendance,
         message: "Shift attendance session reopened successfully. You are now clocked in.",
@@ -260,6 +341,15 @@ AttendanceRouter.post(
       const result = await attendanceUseCases.autoClockOutExpiredAttendances(
         auth.tenantId,
       );
+
+      attendanceBroadcaster.broadcast({
+        action: "AUTO_CLOCK_OUT",
+        tenantId: auth.tenantId,
+        userId: auth.userId,
+        timestamp: new Date().toISOString(),
+        data: result,
+      });
+
       successHandler(res, {
         data: result,
         message: `System auto-clocked out ${result.autoClockedOutCount} expired shifts.`,
@@ -297,6 +387,16 @@ AttendanceRouter.patch(
           notes: req.body.notes || undefined,
         },
       );
+
+      attendanceBroadcaster.broadcast({
+        action: "ADJUSTMENT",
+        tenantId: auth.tenantId,
+        userId: auth.userId,
+        attendanceId: adjusted.id,
+        timestamp: new Date().toISOString(),
+        data: adjusted,
+      });
+
       successHandler(res, {
         data: adjusted,
         message: "Attendance manually adjusted successfully",
@@ -322,6 +422,28 @@ AttendanceRouter.get(
       successHandler(res, {
         data: attendance,
         message: "Attendance record retrieved",
+        statusCode: 200,
+      });
+    } catch (error) {
+      next(error);
+    }
+  },
+);
+
+// GET /api/v1/attendance/:id/events (Event audit log)
+AttendanceRouter.get(
+  "/:id/events",
+  async (req: Request, res: Response, next: NextFunction) => {
+    try {
+      const auth = req.auth as AuthContext;
+      const id = String(req.params.id);
+      const events = await attendanceUseCases.getAttendanceEvents(
+        auth.tenantId,
+        id,
+      );
+      successHandler(res, {
+        data: events,
+        message: "Attendance session events retrieved successfully",
         statusCode: 200,
       });
     } catch (error) {

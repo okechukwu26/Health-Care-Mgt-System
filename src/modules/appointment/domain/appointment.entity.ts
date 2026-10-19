@@ -8,7 +8,7 @@ import { UserProps } from "../../auth/domain/user.entity";
 // Only these forward transitions are allowed. Anything not listed here
 // (e.g. COMPLETED -> CHECKED_IN) is rejected by assertTransition().
 const ALLOWED_TRANSITIONS: Record<AppointmentStatus, AppointmentStatus[]> = {
-  PENDING: ["CONFIRMED", "CANCELLED"],
+  PENDING: ["CONFIRMED", "CHECKED_IN", "CANCELLED"],
   CONFIRMED: ["CHECKED_IN", "CANCELLED", "NO_SHOW"],
   CHECKED_IN: ["IN_PROGRESS", "CANCELLED"],
   IN_PROGRESS: ["COMPLETED", "CANCELLED"],
@@ -39,6 +39,7 @@ export interface AppointmentProps {
   location: LocationProps | null;
   department: departmentProps | null;
   clinician: UserProps | null;
+  patient?: any;
 }
 
 export class Appointment {
@@ -79,6 +80,7 @@ export class Appointment {
       location: null,
       department: null,
       clinician: null,
+      patient: null,
     });
   }
 
@@ -124,6 +126,9 @@ export class Appointment {
   }
   get clinician(): UserProps | null {
     return this.props.clinician;
+  }
+  get patient(): any {
+    return this.props.patient;
   }
   get endsAt(): Date {
     return new Date(
@@ -214,6 +219,10 @@ export class Appointment {
   }
 
   toProps(): Readonly<AppointmentProps> {
+    return this.props;
+  }
+
+  toJSON(): AppointmentProps {
     return this.props;
   }
 }

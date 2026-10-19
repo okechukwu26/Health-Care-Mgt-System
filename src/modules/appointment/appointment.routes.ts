@@ -313,6 +313,54 @@ router.get(
   },
 );
 
+router.get(
+  "/location/queue",
+  async (req: Request, res: Response, next: NextFunction) => {
+    try {
+      const parsed = getQueueQuerySchema.parse(req.query);
+      const { tenantId } = req.auth as AuthContext;
+
+      const data = await getQueueUsecase.execute({
+        date: parsed.date,
+        locationId: parsed.locationId,
+        departmentId: parsed.departmentId,
+        tenantId,
+      });
+      successHandler(res, {
+        data,
+        message: "okay",
+        statusCode: 200,
+      });
+    } catch (error) {
+      next(error);
+    }
+  },
+);
+
+router.get(
+  "/queue",
+  async (req: Request, res: Response, next: NextFunction) => {
+    try {
+      const parsed = getQueueQuerySchema.parse(req.query);
+      const { tenantId } = req.auth as AuthContext;
+
+      const data = await getQueueUsecase.execute({
+        date: parsed.date,
+        locationId: parsed.locationId,
+        departmentId: parsed.departmentId,
+        tenantId,
+      });
+      successHandler(res, {
+        data,
+        message: "okay",
+        statusCode: 200,
+      });
+    } catch (error) {
+      next(error);
+    }
+  },
+);
+
 /**
  * @openapi
  * /api/v1/appointments/{id}:
@@ -950,113 +998,7 @@ router.post(
   },
 );
 
-/**
- * @openapi
- * /api/v1/appointments/location/queue:
- *   get:
- *     tags:
- *       - Appointments
- *     summary: Get the current queue for a location
- *     description: >
- *       Returns patients currently waiting (CHECKED_IN) and in progress
- *       (IN_PROGRESS) for a location on a given day, ordered by queue
- *       number. Department is applied as a display filter over the
- *       location-wide queue, not a separate queue.
- *     operationId: getQueue
- *     security:
- *       - bearerAuth: []
- *     parameters:
- *       - in: query
- *         name: locationId
- *         required: true
- *         schema:
- *           type: string
- *           format: uuid
- *       - in: query
- *         name: departmentId
- *         required: false
- *         schema:
- *           type: string
- *           format: uuid
- *       - in: query
- *         name: date
- *         required: false
- *         schema:
- *           type: string
- *           format: date-time
- *         description: Defaults to today if omitted.
- *     responses:
- *       "200":
- *         description: Queue retrieved successfully
- *         content:
- *           application/json:
- *             schema:
- *               type: object
- *               properties:
- *                 message:
- *                   type: string
- *                   example: okay
- *                 data:
- *                   type: object
- *                   properties:
- *                     waiting:
- *                       type: array
- *                       items:
- *                         type: object
- *                         properties:
- *                           id:
- *                             type: string
- *                             format: uuid
- *                           patientId:
- *                             type: string
- *                             format: uuid
- *                           queueNumber:
- *                             type: integer
- *                             example: 14
- *                           checkInAt:
- *                             type: string
- *                             format: date-time
- *                     inProgress:
- *                       type: array
- *                       items:
- *                         type: object
- *                         properties:
- *                           id:
- *                             type: string
- *                             format: uuid
- *                           patientId:
- *                             type: string
- *                             format: uuid
- *                           queueNumber:
- *                             type: integer
- *       "400":
- *         description: Invalid query parameters
- *       "401":
- *         description: Unauthorized
- */
-router.get(
-  "/location/queue",
-  async (req: Request, res: Response, next: NextFunction) => {
-    try {
-      const parsed = getQueueQuerySchema.parse(req.query);
-      const { tenantId } = req.auth as AuthContext;
 
-      const data = await getQueueUsecase.execute({
-        date: parsed.date!,
-        locationId: parsed.locationId!,
-        departmentId: parsed.departmentId!,
-        tenantId,
-      });
-      successHandler(res, {
-        data,
-        message: "okay",
-        statusCode: 200,
-      });
-    } catch (error) {
-      next(error);
-    }
-  },
-);
 
 // The current slot remains intact until the other party answers this request.
 router.post(

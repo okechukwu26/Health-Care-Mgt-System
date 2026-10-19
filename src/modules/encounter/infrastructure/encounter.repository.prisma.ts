@@ -75,6 +75,7 @@ export class PrismaEncounterRepository implements EncounterRepository {
         vitalSigns: true,
       },
     });
+    console.log(row);
     return row ? this.toDomain(row).toProps() : null;
   }
 
@@ -154,8 +155,9 @@ export class PrismaEncounterRepository implements EncounterRepository {
       department: row.department,
       patient: row.patient,
       location: row.location,
-      vitalSign: row.vitalSign,
+      vitalSigns: row.vitalSigns,
       diagnoses: row.diagnoses,
+      clinician: row.clinician,
     };
     return Encounter.reconstitute(props);
   }
