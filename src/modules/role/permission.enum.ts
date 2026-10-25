@@ -59,7 +59,7 @@ export enum PermissionCode {
   // ============================================================
 
   AppointmentRead = "appointment:read",
-  AppointmentWrite = "appointment:write",
+
   AppointmentCreate = "appointment:create",
 
   AppointmentUpdate = "appointment:update",

@@ -258,7 +258,9 @@ export class PrismaEodRepository implements EodRepository {
     });
 
     const pendingShifts = todayShifts.filter(
-      (s) => !s.attendance || s.attendance.status !== "CLOCKED_OUT",
+      (s) =>
+        !s.attendance ||
+        !["CLOCKED_OUT", "AUTO_CLOCKED_OUT"].includes(s.attendance.status),
     );
 
     if (pendingShifts.length > 0) {
@@ -529,7 +531,9 @@ export class PrismaEodRepository implements EodRepository {
     });
 
     const pendingShifts = todayShifts.filter(
-      (s) => !s.attendance || s.attendance.status !== "CLOCKED_OUT",
+      (s) =>
+        !s.attendance ||
+        !["CLOCKED_OUT", "AUTO_CLOCKED_OUT"].includes(s.attendance.status),
     );
 
     if (pendingShifts.length > 0) {

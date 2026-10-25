@@ -1,5 +1,5 @@
 import { db } from "../../../shared/kernel/prisma";
-import { Prisma } from "../../../generated/prisma/client";
+import { AppointmentStatus, Prisma } from "../../../generated/prisma/client";
 import { paginate, PaginatedResult } from "../../../shared/pagination";
 import { Appointment, AppointmentProps } from "../domain/appointment.entity";
 import { AppointmentRepository } from "../domain/appointment.repository";
@@ -158,7 +158,13 @@ export class PrismaAppointmentRepository implements AppointmentRepository {
         tenantId,
         clinicianId,
         deletedAt: null,
-        status: { notIn: ["CANCELLED", "NO_SHOW"] },
+        status: {
+          notIn: [
+            AppointmentStatus.CANCELLED,
+            AppointmentStatus.NO_SHOW,
+            AppointmentStatus.COMPLETED,
+          ],
+        },
         scheduledAt: { lt: endsAt },
         ...(excludeAppointmentId && { id: { not: excludeAppointmentId } }),
       },

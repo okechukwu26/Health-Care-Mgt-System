@@ -30,6 +30,7 @@ import {
 import { UpdateAppointmentStatusUsecase } from "../appointment/application/updateAppointmentStatus.usecase";
 import { eventBus } from "../../shared/kernel/eventBus";
 import { IdentifyPatientAccountUsecase } from "./application/identifyPatientAccount.usecase";
+import { PatientRecordQueriesService } from "../patient/application/patientRecordQueries.service";
 
 const router = Router();
 const protectedRouter = Router();
@@ -59,6 +60,7 @@ const updateAppointmentStatusUsecase = new UpdateAppointmentStatusUsecase(
   appointmentRepo,
 );
 const identifyPatientAccountUsecase = new IdentifyPatientAccountUsecase(hasher);
+const patientRecordQueries = new PatientRecordQueriesService();
 
 /**
  * @openapi
@@ -360,18 +362,7 @@ protectedRouter.get(
   async (req: Request, res: Response, next: NextFunction) => {
     try {
       const { patientId, tenantId } = req.patientAuth as PatientAuthContext;
-      const data = await db().prescription.findMany({
-        where: {
-          tenantId,
-          deletedAt: null,
-          encounter: { patientId, tenantId, deletedAt: null },
-        },
-        include: {
-          prescribedBy: { select: { firstName: true, lastName: true } },
-          items: { where: { deletedAt: null } },
-        },
-        orderBy: { createdAt: "desc" },
-      });
+      const data = await patientRecordQueries.getPrescriptions(patientId, tenantId);
       successHandler(res, { data, message: "prescriptions returned", statusCode: 200 });
     } catch (error) {
       next(error);
@@ -384,21 +375,7 @@ protectedRouter.get(
   async (req: Request, res: Response, next: NextFunction) => {
     try {
       const { patientId, tenantId } = req.patientAuth as PatientAuthContext;
-      const data = await db().labOrder.findMany({
-        where: {
-          tenantId,
-          deletedAt: null,
-          encounter: { patientId, tenantId, deletedAt: null },
-        },
-        include: {
-          orderedBy: { select: { firstName: true, lastName: true } },
-          items: {
-            where: { deletedAt: null, result: { not: null } },
-            include: { labTestCatalog: { select: { name: true } } },
-          },
-        },
-        orderBy: { createdAt: "desc" },
-      });
+      const data = await patientRecordQueries.getLabResults(patientId, tenantId);
       successHandler(res, { data, message: "lab results returned", statusCode: 200 });
     } catch (error) {
       next(error);
@@ -411,25 +388,7 @@ protectedRouter.get(
   async (req: Request, res: Response, next: NextFunction) => {
     try {
       const { patientId, tenantId } = req.patientAuth as PatientAuthContext;
-      const data = await db().appointment.findMany({
-        where: { patientId, tenantId, deletedAt: null },
-        include: {
-          clinician: { select: { id: true, firstName: true, lastName: true, email: true } },
-          location: { select: { id: true, name: true } },
-          department: { select: { id: true, name: true } },
-          changeRequests: {
-            where: { status: "PENDING" },
-            select: {
-              id: true,
-              proposedBy: true,
-              proposedAt: true,
-              durationMinutes: true,
-              message: true,
-            },
-          },
-        },
-        orderBy: { scheduledAt: "asc" },
-      });
+      const data = await patientRecordQueries.getAppointments(patientId, tenantId);
       successHandler(res, { data, message: "appointments returned", statusCode: 200 });
     } catch (error) {
       next(error);

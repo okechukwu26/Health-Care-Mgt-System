@@ -14,6 +14,7 @@ export class UpdateStaffProfileUsecase {
       employmentType?: string;
       locationId?: string;
       departmentId?: string;
+      hireDate?: Date;
     },
   ) {
     const profile = await this.staffProfileRepo.findById(id, tenantId);

@@ -6,15 +6,16 @@ export interface AuthTokenPayload {
 
 export interface RefreshTokenPayload extends AuthTokenPayload {
   jti: string;
+  tokenType: "access" | "refresh";
 }
 // Port for issuing/verifying session tokens — implementation (JWT, opaque
 // token + Redis, whatever) lives in infrastructure.
 export interface TokenService {
-  signAccess(payload: RefreshTokenPayload): string;
-  signRefresh(payload: RefreshTokenPayload): string;
+  signAccess(payload: Omit<RefreshTokenPayload, "tokenType">): string;
+  signRefresh(payload: Omit<RefreshTokenPayload, "tokenType">): string;
 
-  /** Verifies a refresh token's signature/expiry and returns its claims, including jti. */
-  verify(token: string): RefreshTokenPayload;
+  verifyAccess(token: string): RefreshTokenPayload;
+  verifyRefresh(token: string): RefreshTokenPayload;
 
   getRefreshExpiry(): Date;
 }

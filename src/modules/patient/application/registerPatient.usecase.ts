@@ -39,6 +39,7 @@ import {
   Gender,
   LimitKey,
   PatientStatus,
+  Sex,
 } from "../../../generated/prisma/enums";
 import { generateMrn } from "../domain/mrn.generator";
 import { LocationRepository } from "../../location/domain/location.repository";
@@ -60,8 +61,9 @@ export class RegisterPatientUsecase {
     medicalRecordNo: string;
     firstName: string;
     lastName: string;
-    dateOfBirth: Date;
-    gender: Gender;
+    dateOfBirth?: Date;
+    sex?: Sex;
+    gender?: Gender;
     bloodGroup?: string;
     otherNames?: string;
     maritalStatus?: string;
@@ -76,9 +78,10 @@ export class RegisterPatientUsecase {
     stateProvince?: string;
     postalCode?: string;
     country?: string;
-    primaryLocationId: string;
+    patientImage?: string;
+    primaryLocationId?: string;
     registeredByMembershipId: string;
-    status: PatientStatus;
+    status?: PatientStatus;
   }): Promise<RegisterPatientResult> {
     await this.subscriptionEntitlementServiceRepo.check({
       tenantId: input.tenantId,
@@ -94,12 +97,14 @@ export class RegisterPatientUsecase {
       possibleDuplicateEmail = !!existingByEmail;
     }
     try {
-      const location = await this.locationRepo.findLocationById(
-        input.primaryLocationId,
-        input.tenantId,
-      );
-      if (!location) {
-        throw new BadRequestError("location not found");
+      if (input.primaryLocationId) {
+        const location = await this.locationRepo.findLocationById(
+          input.primaryLocationId,
+          input.tenantId,
+        );
+        if (!location) {
+          throw new BadRequestError("location not found");
+        }
       }
 
       const patient = Patient.create({ ...input, medicalRecordNo: mrn });

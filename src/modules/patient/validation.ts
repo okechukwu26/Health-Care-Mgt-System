@@ -10,11 +10,11 @@ export const registerPatientSchema = z.object({
 
   otherNames: z.string().trim().optional(),
 
-  dateOfBirth: z.coerce.date().max(new Date(), "cannot be in the future"),
+  dateOfBirth: z.coerce.date().max(new Date(), "cannot be in the future").optional(),
 
-  gender: z.enum(["MALE", "FEMALE", "OTHER", "UNDISCLOSED"], {
-    error: "is required or invalid",
-  }),
+  sex: z.enum(["MALE", "FEMALE", "INTERSEX", "UNKNOWN"]).optional(),
+
+  gender: z.enum(["MALE", "FEMALE", "OTHER", "UNKNOWN"]).optional(),
 
   maritalStatus: z.string().trim().optional(),
 
@@ -42,9 +42,9 @@ export const registerPatientSchema = z.object({
 
   country: z.string().trim().optional(),
 
-  primaryLocationId: z
-    .string({ error: "is required" })
-    .min(1, "cannot be empty"),
+  patientImage: z.string().url("must be a valid URL").optional(),
+
+  primaryLocationId: z.string().min(1, "cannot be empty").optional(),
 });
 export const updatePatientSchema = z.object({
   firstName: z.string().min(1, "cannot be empty").trim().optional(),
@@ -53,7 +53,9 @@ export const updatePatientSchema = z.object({
 
   dateOfBirth: z.coerce.date().optional(),
 
-  gender: z.enum(["MALE", "FEMALE", "OTHER", "UNDISCLOSED"]).optional(),
+  sex: z.enum(["MALE", "FEMALE", "INTERSEX", "UNKNOWN"]).optional(),
+
+  gender: z.enum(["MALE", "FEMALE", "OTHER", "UNKNOWN"]).optional(),
 
   bloodGroup: z.string().trim().optional(),
 
@@ -79,6 +81,8 @@ export const updatePatientSchema = z.object({
 
   religion: z.string().trim().optional(),
 
+  patientImage: z.string().url("must be a valid URL").optional(),
+
   primaryLocationId: z.string().min(1, "cannot be empty").optional(),
 
   otherNames: z.string().trim().optional(),
@@ -93,4 +97,3 @@ export const updatePatientSchema = z.object({
 export const updatePatientStatusSchema = z.object({
   status: z.enum(["ACTIVE", "INACTIVE", "DECEASED"]),
 });
-

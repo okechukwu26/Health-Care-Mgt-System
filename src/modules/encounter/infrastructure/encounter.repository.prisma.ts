@@ -1,4 +1,4 @@
-import { Prisma } from "../../../generated/prisma/client";
+import { EncounterStatus, Prisma } from "../../../generated/prisma/client";
 import { db } from "../../../shared/kernel/prisma";
 import { paginate, PaginatedResult } from "../../../shared/pagination";
 import { Encounter, EncounterProps } from "../domain/encounter.entity";
@@ -87,6 +87,19 @@ export class PrismaEncounterRepository implements EncounterRepository {
       where: { appointmentId, tenantId, deletedAt: null },
     });
     return row ? this.toDomain(row) : null;
+  }
+  async getEcounterStats(
+    tenantId: string,
+    userId: string,
+    status: EncounterStatus,
+  ): Promise<Number> {
+    return db().encounter.count({
+      where: {
+        tenantId,
+        clinicianId: userId,
+        status,
+      },
+    });
   }
 
   async getPatientEncounters(

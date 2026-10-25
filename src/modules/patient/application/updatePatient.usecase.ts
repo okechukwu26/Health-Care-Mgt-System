@@ -1,6 +1,6 @@
 import { PatientRepository } from "../domain/patient.repository";
 import { PatientNotFoundError } from "../domain/patient.errors";
-import { Gender } from "../../../generated/prisma/enums";
+import { Gender, Sex } from "../../../generated/prisma/enums";
 
 export class UpdatePatientUsecase {
   constructor(private patientRepo: PatientRepository) {}
@@ -12,6 +12,7 @@ export class UpdatePatientUsecase {
       firstName?: string;
       lastName?: string;
       dateOfBirth?: Date;
+      sex?: Sex;
       gender?: Gender;
       bloodGroup?: string;
       phone?: string;
@@ -25,6 +26,7 @@ export class UpdatePatientUsecase {
       nationality?: string;
       language?: string;
       religion?: string;
+      patientImage?: string;
       primaryLocationId?: string;
       otherNames?: string;
       maritalStatus?: string;

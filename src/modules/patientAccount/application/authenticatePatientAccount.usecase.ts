@@ -77,6 +77,7 @@ export class AuthenticatePatientAccountUsecase {
     const jti = crypto.randomUUID();
     const tokenPayload = {
       type: "patient" as const,
+      tokenType: "refresh" as const,
       tenantId: savedAccount.tenantId,
       patientAccountId: savedAccount.id,
       patientId: savedAccount.patientId,
@@ -89,7 +90,7 @@ export class AuthenticatePatientAccountUsecase {
     await this.sessions.createWithEviction({
       jti,
       patientAccountId: savedAccount.id,
-      currentTokenHash: hashToken(accessToken),
+      currentTokenHash: hashToken(refreshToken),
       expiresAt: new Date(Date.now() + SESSION_TTL_DAYS * 24 * 60 * 60 * 1000),
       maxConcurrent: MAX_CONCURRENT_SESSIONS,
     });

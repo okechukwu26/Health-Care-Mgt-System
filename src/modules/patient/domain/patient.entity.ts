@@ -3,7 +3,7 @@ import {
   PatientAlreadyDeceasedError,
   PatientTransferredOutError,
 } from "./patient.errors";
-import { Gender, PatientStatus } from "../../../generated/prisma/enums";
+import { Gender, PatientStatus, Sex } from "../../../generated/prisma/enums";
 import { MembershipProps } from "../../member/domain/membership.entity";
 import { LocationProps } from "../../location/domain/location.entity";
 import { PatientAccountProps } from "../../patientAccount/domain/patientAccount.entity";
@@ -15,7 +15,8 @@ export interface PatientProps {
   firstName: string;
   lastName: string;
   otherNames: string | null;
-  dateOfBirth: Date;
+  dateOfBirth: Date | null;
+  sex: Sex;
   gender: Gender;
   bloodGroup: string | null;
   maritalStatus?: string;
@@ -27,6 +28,7 @@ export interface PatientProps {
   nationality: string | null;
   language: string | null;
   religion: string | null;
+  patientImage: string | null;
   stateProvince: string | null;
   postalCode: string | null;
   country: string | null;
@@ -50,8 +52,9 @@ export class Patient {
     firstName: string;
     lastName: string;
     otherNames?: string;
-    dateOfBirth: Date;
-    gender: Gender;
+    dateOfBirth?: Date;
+    sex?: Sex;
+    gender?: Gender;
     bloodGroup?: string | null;
     maritalStatus?: string;
     genotype?: string;
@@ -62,12 +65,13 @@ export class Patient {
     nationality?: string | null;
     language?: string | null;
     religion?: string | null;
+    patientImage?: string | null;
     stateProvince?: string | null;
     postalCode?: string | null;
     country?: string | null;
-    primaryLocationId: string;
+    primaryLocationId?: string;
     registeredByMembershipId: string;
-    status: PatientStatus;
+    status?: PatientStatus;
   }): Patient {
     const now = new Date();
     return new Patient({
@@ -77,8 +81,9 @@ export class Patient {
       firstName: input.firstName,
       lastName: input.lastName,
       otherNames: input.otherNames ?? null,
-      dateOfBirth: input.dateOfBirth,
-      gender: input.gender,
+      dateOfBirth: input.dateOfBirth ?? null,
+      sex: input.sex ?? "UNKNOWN",
+      gender: input.gender ?? "UNKNOWN",
       bloodGroup: input.bloodGroup ?? null,
       phone: input.phone ?? null,
       email: input.email ?? null,
@@ -96,10 +101,11 @@ export class Patient {
       }),
       primaryLocationId: input.primaryLocationId ?? null,
       registeredByMembershipId: input.registeredByMembershipId ?? null,
-      status: input.status,
+      status: input.status ?? "ACTIVE",
       nationality: input.nationality ?? null,
       religion: input.religion ?? null,
       language: input.language ?? null,
+      patientImage: input.patientImage ?? null,
       createdAt: now,
       updatedAt: now,
       deletedAt: null,
@@ -130,10 +136,13 @@ export class Patient {
   get otherNames(): string | null {
     return this.props.otherNames;
   }
-  get gender(): Gender | null {
+  get sex(): Sex {
+    return this.props.sex;
+  }
+  get gender(): Gender {
     return this.props.gender;
   }
-  get dateOfBirth(): Date {
+  get dateOfBirth(): Date | null {
     return this.props.dateOfBirth;
   }
   get maritalStatus(): string | undefined {
@@ -195,6 +204,7 @@ export class Patient {
     firstName?: string;
     lastName?: string;
     dateOfBirth?: Date;
+    sex?: Sex;
     gender?: Gender;
     bloodGroup?: string;
     phone?: string;
@@ -202,6 +212,7 @@ export class Patient {
     address?: string;
     nationality?: string;
     religion?: string;
+    patientImage?: string;
     language?: string;
     otherNames?: string;
     maritalStatus?: string;
@@ -218,6 +229,7 @@ export class Patient {
     if (input.otherNames !== undefined) this.props.otherNames = input.otherNames;
     if (input.dateOfBirth !== undefined)
       this.props.dateOfBirth = input.dateOfBirth;
+    if (input.sex !== undefined) this.props.sex = input.sex;
     if (input.gender !== undefined) this.props.gender = input.gender;
     if (input.bloodGroup !== undefined)
       this.props.bloodGroup = input.bloodGroup;
@@ -226,6 +238,8 @@ export class Patient {
     if (input.phone !== undefined) this.props.phone = input.phone;
     if (input.email !== undefined) this.props.email = input.email;
     if (input.address !== undefined) this.props.address = input.address;
+    if (input.patientImage !== undefined)
+      this.props.patientImage = input.patientImage;
 
     if (input.city !== undefined) this.props.city = input.city;
     if (input.stateProvince !== undefined)

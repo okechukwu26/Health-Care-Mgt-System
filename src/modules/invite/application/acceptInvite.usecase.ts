@@ -42,8 +42,6 @@ export class AcceptInviteUseCase {
 
     const passwordHash = await this.hasher.hash(input.password);
 
-
-
     const { user, membership } = await runInTransaction(async () => {
       let user = await this.users.findByEmail(invite.email);
 
@@ -90,7 +88,7 @@ export class AcceptInviteUseCase {
           primaryLocationId: invite.primaryLocationId,
         }),
       });
-      
+
       await this.memberships.save(membership);
 
       invite.accept(user.id, membership.id, new Date());
@@ -119,6 +117,8 @@ export class AcceptInviteUseCase {
         tenantId: invite.tenantId,
         membershipId: membership.id,
         employeeNo,
+        locationId: invite.primaryLocationId!,
+        departmentId: invite.primaryDepartmentId!,
       });
 
       await this.staffProfileRepo.save(staffProfile);

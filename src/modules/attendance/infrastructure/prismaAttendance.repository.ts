@@ -579,14 +579,19 @@ export class PrismaAttendanceRepository implements AttendanceRepository {
 
     await prisma.$transaction(async (tx) => {
       // If an unreviewed EOD report was submitted on accidental clockout, remove it so author can do proper handover when really finishing
-      if (
-        latestEod &&
-        latestEod.reviewStatus !== "APPROVED"
-      ) {
-        await tx.shiftEodReport.delete({
-          where: { id: latestEod.id },
-        });
-      }
+      await tx.shiftEodReport.deleteMany({
+        where: {
+          tenantId,
+          OR: [
+            { attendanceId },
+            {
+              membershipId: attendance.membershipId,
+              reportDate: attendance.shiftDate,
+            },
+          ],
+          reviewStatus: { not: "APPROVED" },
+        },
+      });
 
       // If there was an interim gap between clockout and resumption, save it as a break so timer resumes from exact stopped point
       if (interimBreakSeconds > 0 && attendance.clockOutTime) {

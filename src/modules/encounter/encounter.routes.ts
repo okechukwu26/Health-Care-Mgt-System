@@ -33,6 +33,7 @@ const startEncounterUsecase = new StartEncounterUsecase(
 );
 const updateEncounterNotesUsecase = new UpdateEncounterNotesUsecase(
   encounterRepo,
+  appointmentRepo,
 );
 const closeEncounterUsecase = new CloseEncounterUsecase(
   encounterRepo,
@@ -168,8 +169,12 @@ const recordDiagnosesUsecase = new RecordDiagnosesUsecase(
 router.post("/", async (req: Request, res: Response, next: NextFunction) => {
   try {
     const parsed = startEncounterSchema.parse(req.body);
-    const { tenantId } = req.auth as AuthContext;
-    const data = await startEncounterUsecase.execute({ ...parsed, tenantId });
+    const { tenantId, userId } = req.auth as AuthContext;
+    const data = await startEncounterUsecase.execute({
+      ...parsed,
+      tenantId,
+      actorUserId: userId,
+    });
     successHandler(res, {
       data,
       message: "encounter started",
@@ -552,15 +557,20 @@ router.patch(
     try {
       const { id } = req.params as { id: string };
       const parsed = updateEncounterNotesSchema.parse(req.body);
-      const { tenantId } = req.auth as AuthContext;
-      const data = await updateEncounterNotesUsecase.execute(id, tenantId, {
-        assessment: parsed.assessment!,
-        chiefComplaint: parsed.chiefComplaint!,
-        examinationNotes: parsed.examinationNotes!,
-        followUpDate: parsed.followUpDate!,
-        history: parsed.history!,
-        plan: parsed.plan!,
-      });
+      const { tenantId, userId } = req.auth as AuthContext;
+      const data = await updateEncounterNotesUsecase.execute(
+        id,
+        tenantId,
+        {
+          assessment: parsed.assessment!,
+          chiefComplaint: parsed.chiefComplaint!,
+          examinationNotes: parsed.examinationNotes!,
+          followUpDate: parsed.followUpDate!,
+          history: parsed.history!,
+          plan: parsed.plan!,
+        },
+        userId,
+      );
       successHandler(res, {
         data,
         message: "encounter notes updated",
@@ -608,8 +618,8 @@ router.patch(
   async (req: Request, res: Response, next: NextFunction) => {
     try {
       const { id } = req.params as { id: string };
-      const { tenantId } = req.auth as AuthContext;
-      const data = await closeEncounterUsecase.execute(id, tenantId);
+      const { tenantId, userId } = req.auth as AuthContext;
+      const data = await closeEncounterUsecase.execute(id, tenantId, userId);
       successHandler(res, {
         data,
         message: "encounter closed",

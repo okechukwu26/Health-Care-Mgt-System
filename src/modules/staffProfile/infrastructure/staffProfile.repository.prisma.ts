@@ -40,6 +40,7 @@ export class PrismaStaffProfileRepository implements StaffProfileRepository {
           terminationDate: props.terminationDate,
           deletedAt: props.deletedAt,
           updatedAt: props.updatedAt,
+          hireDate: props.hireDate,
         },
       });
       return this.toDomain(row);

@@ -1,4 +1,4 @@
-import { Prisma } from "../../../generated/prisma/client";
+import { EncounterStatus, Prisma } from "../../../generated/prisma/client";
 import { PaginatedResult } from "../../../shared/pagination";
 import { Encounter, EncounterProps } from "./encounter.entity";
 
@@ -14,6 +14,11 @@ export interface EncounterRepository {
     patientId: string,
     tenantId: string,
   ): Promise<Encounter[]>;
+  getEcounterStats(
+    tenantId: string,
+    userId: string,
+    status: EncounterStatus,
+  ): Promise<Number>;
   getPaginatedTenantEncounters(
     page: number,
     limit: number,

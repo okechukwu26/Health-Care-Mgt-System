@@ -3,7 +3,7 @@ import { AppointmentRepository } from "../domain/appointment.repository";
 import { AppointmentNotFoundError } from "../domain/appointment.errors";
 
 export class GetAppointmentUsecase {
-  constructor(private appointmentRepo: AppointmentRepository) { }
+  constructor(private appointmentRepo: AppointmentRepository) {}
 
   async getById(id: string, tenantId: string) {
     const appointment = await this.appointmentRepo.findById(id, tenantId);
@@ -43,7 +43,7 @@ export class GetAppointmentUsecase {
       where.OR = [
         {
           patient: {
-            firstName: { contains: input.search, },
+            firstName: { contains: input.search },
           },
         },
         {
@@ -53,11 +53,11 @@ export class GetAppointmentUsecase {
         },
         {
           patient: {
-            medicalRecordNo: { contains: input.search, },
+            medicalRecordNo: { contains: input.search },
           },
         },
         {
-          reason: { contains: input.search, },
+          reason: { contains: input.search },
         },
       ];
     }

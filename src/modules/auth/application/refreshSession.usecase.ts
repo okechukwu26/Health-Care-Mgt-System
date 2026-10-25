@@ -17,7 +17,7 @@ export class RefreshSessionUseCase {
   async execute(
     incomingRefreshToken: string,
   ): Promise<{ refreshToken: string; accessToken: string }> {
-    const claims = this.tokens.verify(incomingRefreshToken);
+    const claims = this.tokens.verifyRefresh(incomingRefreshToken);
     const session = await this.sessions.findByJti(claims.jti);
 
     if (!session || !session.isActive) {

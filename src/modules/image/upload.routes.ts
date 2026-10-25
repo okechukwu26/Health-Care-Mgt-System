@@ -3,9 +3,11 @@ import {
   getUploader,
   extractFileUrl,
   extractFileKey,
+  UploadProvider,
 } from "../../config/upload";
 import { configs } from "../../config/app.config";
 import { successHandler } from "../../shared/middleware/successHandler";
+import { uploadFilesToCloudinary } from "../../config/upload/cloudinaryUpload";
 
 const router = Router();
 
@@ -68,20 +70,40 @@ const uploader = getUploader();
  *         description: File exceeds the 5MB size limit
  */
 
-router.post("/", uploader.single("image"), (req: Request, res: Response) => {
-  if (!req.file) return res.status(400).json({ error: "No file uploaded" });
+router.post(
+  "/",
+  uploader.single("image"),
+  async (req: Request, res: Response) => {
+    if (!req.file) return res.status(400).json({ error: "No file uploaded" });
+    const files = req.file as Express.Multer.File;
+    const provider = (configs.UPLOAD_PROVIDER as UploadProvider) || "s3";
+    const images = await (async () => {
+      if (provider === "cloudinary") {
+        // Files are memory-buffered — push to Cloudinary now
+        const uploaded = await uploadFilesToCloudinary([files]);
+        return uploaded.map((f) => ({
+          url: f.url,
+          fileName: f.originalName,
+          mimeType: f.mimeType,
+          size: f.size,
+        }));
+      }
 
-  const data = {
-    url: extractFileUrl(req.file),
-    key: extractFileKey(req.file),
-    provider: configs.UPLOAD_PROVIDER || "s3",
-  };
+      // S3: multer-s3 has already uploaded, files have `location` + `key`
+      return [files].map((file) => ({
+        url: extractFileUrl(file),
+        fileName: file.originalname,
+        mimeType: file.mimetype,
+        size: file.size,
+      }));
+    })();
 
-  successHandler(res, {
-    data,
-    message: "file uploaded",
-    statusCode: 201,
-  });
-});
+    successHandler(res, {
+      data: images[0],
+      message: "file uploaded",
+      statusCode: 201,
+    });
+  },
+);
 
 export { router as UploadRouter };

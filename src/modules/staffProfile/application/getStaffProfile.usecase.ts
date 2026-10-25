@@ -19,11 +19,14 @@ export class GetStaffProfileUsecase {
     isActive?: string;
     locationId?: string;
     departmentId?: string;
+    search?: string;
   }) {
+    const { page, limit, isActive, departmentId, locationId, search } = input;
     let where: Prisma.StaffProfileWhereInput = {
       tenantId: input.tenantId,
       deletedAt: null,
     };
+    console.log(search);
 
     if (input.isActive !== undefined) {
       where.isActive = input.isActive === "true";
@@ -33,6 +36,33 @@ export class GetStaffProfileUsecase {
     }
     if (input.departmentId) {
       where.departmentId = input.departmentId;
+    }
+    if (search) {
+      where.OR = [
+        {
+          employeeNo: {
+            contains: search,
+          },
+        },
+        {
+          membership: {
+            user: {
+              firstName: {
+                contains: search,
+              },
+            },
+          },
+        },
+        {
+          membership: {
+            user: {
+              lastName: {
+                contains: search,
+              },
+            },
+          },
+        },
+      ];
     }
     const select: Prisma.StaffProfileSelect = {
       id: true,
@@ -44,26 +74,26 @@ export class GetStaffProfileUsecase {
         select: {
           id: true,
           type: true,
-          primaryLocation:{
-            select:{
-              id:true,
-              name:true
-            }
+          primaryLocation: {
+            select: {
+              id: true,
+              name: true,
+            },
           },
-          primaryDepartment:{
-            select:{
-              id:true,
-              name:true
-            }
+          primaryDepartment: {
+            select: {
+              id: true,
+              name: true,
+            },
           },
           roles: {
-            select:{
-              role:{
-                select:{
-                  name:true
-                }
-              }
-            }
+            select: {
+              role: {
+                select: {
+                  name: true,
+                },
+              },
+            },
           },
           user: {
             select: {

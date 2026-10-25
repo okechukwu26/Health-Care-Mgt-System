@@ -11,18 +11,33 @@ const REFRESH_TOKEN_EXPIRES_IN = "30d";
 const REFRESH_TOKEN_EXPIRES_MS = 30 * 24 * 60 * 60 * 1000;
 
 export class JwtPatientTokenService implements PatientTokenService {
-  signAccess(payload: PatientAuthTokenPayload): string {
-    return jwt.sign(payload, SECRET, { expiresIn: ACCESS_TOKEN_EXPIRES_IN });
+  signAccess(payload: Omit<PatientAuthTokenPayload, "tokenType">): string {
+    return jwt.sign({ ...payload, tokenType: "access" }, SECRET, {
+      expiresIn: ACCESS_TOKEN_EXPIRES_IN,
+    });
   }
 
-  signRefresh(payload: PatientAuthTokenPayload): string {
-    return jwt.sign(payload, SECRET, { expiresIn: REFRESH_TOKEN_EXPIRES_IN });
+  signRefresh(payload: Omit<PatientAuthTokenPayload, "tokenType">): string {
+    return jwt.sign({ ...payload, tokenType: "refresh" }, SECRET, {
+      expiresIn: REFRESH_TOKEN_EXPIRES_IN,
+    });
   }
 
-  verify(token: string): PatientAuthTokenPayload {
+  verifyAccess(token: string): PatientAuthTokenPayload {
+    return this.verify(token, "access");
+  }
+
+  verifyRefresh(token: string): PatientAuthTokenPayload {
+    return this.verify(token, "refresh");
+  }
+
+  private verify(
+    token: string,
+    expectedTokenType: PatientAuthTokenPayload["tokenType"],
+  ): PatientAuthTokenPayload {
     try {
       const payload = jwt.verify(token, SECRET) as PatientAuthTokenPayload;
-      if (payload.type !== "patient") {
+      if (payload.type !== "patient" || payload.tokenType !== expectedTokenType) {
         throw new InvalidCredentialsError();
       }
       return payload;

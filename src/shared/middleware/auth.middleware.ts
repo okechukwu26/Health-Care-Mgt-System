@@ -61,7 +61,7 @@ export async function authenticate(
     }
     if (!rawToken) throw new UnauthorizedError("Missing bearer token");
 
-    const payload = tokenService.verify(rawToken);
+    const payload = tokenService.verifyAccess(rawToken);
 
     const { jti, tenantId, userId } = payload as RefreshTokenPayload;
     if (!jti) throw new UnauthorizedError("Token missing jti claim");

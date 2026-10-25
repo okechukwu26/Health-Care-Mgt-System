@@ -22,19 +22,16 @@ export const createStaffProfileSchema = z
     message: "locationId is required when departmentId is provided",
     path: ["locationId"],
   });
+const optionalText = z.string().trim().nullish();
 
 export const updateStaffProfileSchema = z.object({
-  jobTitle: z.string().trim().optional(),
-
-  specialty: z.string().trim().optional(),
-
-  licenseNumber: z.string().trim().optional(),
-
-  employmentType: z.string().trim().optional(),
-
-  locationId: z.string().optional(),
-
-  departmentId: z.string().optional(),
+  jobTitle: optionalText.default(""),
+  specialty: optionalText,
+  licenseNumber: optionalText,
+  employmentType: optionalText,
+  locationId: z.string().nullish(),
+  departmentId: z.string().nullish(),
+  hireDate: z.string().nullish(),
 });
 
 export const terminateStaffProfileSchema = z.object({
@@ -51,4 +48,5 @@ export const getStaffQuerySchema = z.object({
   locationId: z.string().optional(),
 
   departmentId: z.string().optional(),
+  search: z.string().optional(),
 });

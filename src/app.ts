@@ -56,17 +56,6 @@ import { EodRouter } from "./modules/eod";
 import { TimesheetRouter } from "./modules/timesheet";
 import { LeaveRouter } from "./modules/leave";
 import { CalendarRouter } from "./modules/calendar";
-import {
-  NursingRouter,
-  TheatreRouter,
-  BloodBankRouter,
-  ProcurementRouter,
-  AssetsRouter,
-  InsuranceRouter,
-  PayrollRouter,
-  AuditLogRouter,
-  TenantSettingsRouter,
-} from "./modules/operations/operations.routes";
 
 const app = express();
 const server = http.createServer(app);
@@ -83,7 +72,19 @@ app.use(
 );
 registerEventHandlers();
 swaggerDocs(app, Number(process.env.PORT || 5005));
-app.use(cors());
+const corsOrigins = process.env.CORS_ORIGIN?.split(",")
+  .map((origin) => origin.trim())
+  .filter(Boolean);
+app.use(
+  cors({
+    origin:
+      process.env.NODE_ENV === "production"
+        ? corsOrigins && corsOrigins.length > 0
+          ? corsOrigins
+          : false
+        : true,
+  }),
+);
 app.use(
   "/webhook/paystack",
   express.raw({ type: "application/json" }),
@@ -107,13 +108,9 @@ app.use("/api/v1/beds", BedRouter);
 app.use("/api/v1/diagnostics", DiagnosticRouter);
 app.use("/api/v1/transfers", PatientTransferRouter);
 app.use("/api/v1/tenant-connections", TenantConnectionRouter);
-app.use("/api/v1/nursing", NursingRouter);
-app.use("/api/v1/theatre", TheatreRouter);
-app.use("/api/v1/blood-bank", BloodBankRouter);
-app.use("/api/v1/procurement", ProcurementRouter);
-app.use("/api/v1/assets", AssetsRouter);
-app.use("/api/v1/insurance", InsuranceRouter);
-app.use("/api/v1/payroll", PayrollRouter);
+// Operations routes backed by in-process demo arrays are deliberately not
+// mounted. Re-enable each route only after its tenant-scoped Prisma model and
+// repository are implemented.
 app.use("/api/v1/rota", RotaRouter);
 app.use("/api/v1/shifts", ShiftRouter);
 app.use("/api/v1/attendance", AttendanceRouter);
@@ -121,8 +118,6 @@ app.use("/api/v1/eod", EodRouter);
 app.use("/api/v1/timesheets", TimesheetRouter);
 app.use("/api/v1/leave", LeaveRouter);
 app.use("/api/v1/calendar", CalendarRouter);
-app.use("/api/v1/audit-logs", AuditLogRouter);
-app.use("/api/v1/tenant-settings", TenantSettingsRouter);
 app.use("/api/v1/invite", InviteRouter);
 app.use("/api/v1/membership", MembershipRouter);
 app.use("/api/v1/membershipRole", MembershipRoleRouter);

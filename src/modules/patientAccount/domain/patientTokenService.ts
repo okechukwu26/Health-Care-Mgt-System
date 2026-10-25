@@ -1,5 +1,6 @@
 export interface PatientAuthTokenPayload {
   type: "patient";
+  tokenType: "access" | "refresh";
   tenantId: string;
   patientAccountId: string;
   patientId: string;
@@ -7,8 +8,9 @@ export interface PatientAuthTokenPayload {
 }
 
 export interface PatientTokenService {
-  signAccess(payload: PatientAuthTokenPayload): string;
-  signRefresh(payload: PatientAuthTokenPayload): string;
-  verify(token: string): PatientAuthTokenPayload;
+  signAccess(payload: Omit<PatientAuthTokenPayload, "tokenType">): string;
+  signRefresh(payload: Omit<PatientAuthTokenPayload, "tokenType">): string;
+  verifyAccess(token: string): PatientAuthTokenPayload;
+  verifyRefresh(token: string): PatientAuthTokenPayload;
   getRefreshExpiry(): Date;
 }

@@ -135,9 +135,12 @@ export class StaffProfile {
     employmentType?: string;
     locationId?: string;
     departmentId?: string;
+    hireDate?: Date;
   }): void {
     if (input.jobTitle !== undefined) this.props.jobTitle = input.jobTitle;
     if (input.specialty !== undefined) this.props.specialty = input.specialty;
+    if (input.hireDate !== undefined)
+      this.props.hireDate = new Date(input.hireDate);
     if (input.licenseNumber !== undefined)
       this.props.licenseNumber = input.licenseNumber;
     if (input.employmentType !== undefined)

@@ -1,5 +1,5 @@
 // getEncounter.usecase.ts
-import { Prisma } from "../../../generated/prisma/client";
+import { EncounterStatus, Prisma } from "../../../generated/prisma/client";
 import { EncounterRepository } from "../domain/encounter.repository";
 import { VitalSignRepository } from "../../vitalSign/domain/vitalSign.repository";
 import { DiagnosesRepository } from "../../diagnoses/domain/diagnoses.repository";
@@ -86,6 +86,18 @@ export class GetEncounterUsecase {
       input.limit,
       where,
       include,
+    );
+  }
+  async getUserEncounterStats(input: { tenantId: string; userId: string }) {
+    const open = await this.encounterRepo.getEcounterStats(
+      input.tenantId,
+      input.userId,
+      EncounterStatus.OPEN,
+    );
+    const closed = await this.encounterRepo.getEcounterStats(
+      input.tenantId,
+      input.userId,
+      EncounterStatus.CLOSED,
     );
   }
 }

@@ -9,7 +9,7 @@ import { PatientNotFoundError } from "../../patient/domain/patient.errors";
 
 import { generateQueueNumber } from "../../appointment/queue.generator";
 
-import { BadRequestError } from "../../../errors";
+import { BadRequestError, ForbiddenError } from "../../../errors";
 import { prisma } from "../../../shared/kernel/prisma";
 import { resolveStaffClinicalInfo } from "../../shift/domain/clinicalRole.helper";
 
@@ -29,6 +29,7 @@ export class StartEncounterUsecase {
     clinicianId?: string | undefined;
     type?: EncounterType | undefined;
     chiefComplaint?: string | undefined;
+    actorUserId?: string | undefined;
   }): Promise<Encounter> {
     const patient = await this.patientRepo.findById(input.patientId, input.tenantId);
     if (!patient) throw new PatientNotFoundError();
@@ -61,6 +62,17 @@ export class StartEncounterUsecase {
       if (!appointment) {
         throw new AppointmentNotFoundError();
       }
+
+      if (
+        appointment.clinicianId &&
+        input.actorUserId &&
+        appointment.clinicianId !== input.actorUserId
+      ) {
+        throw new ForbiddenError(
+          "Only the clinician assigned to this appointment can start its consultation session",
+        );
+      }
+
       const existing = await this.encounterRepo.findByAppointmentId(
         input.appointmentId,
         input.tenantId,

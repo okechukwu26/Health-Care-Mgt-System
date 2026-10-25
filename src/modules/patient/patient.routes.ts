@@ -19,6 +19,7 @@ import { UpdatePatientUsecase } from "./application/updatePatient.usecase";
 import { ChangePatientStatusUsecase } from "./application/changePatientStatus.usecase";
 import { validatePermission } from "../../shared/middleware/permission";
 import { PermissionCode } from "../role/permission.enum";
+import { PatientRecordQueriesService } from "./application/patientRecordQueries.service";
 const router = Router();
 
 const registerPatient = new RegisterPatientUsecase(
@@ -29,6 +30,7 @@ const registerPatient = new RegisterPatientUsecase(
 const getPatient = new GetPatientUseCase(patientRepo);
 const updatePatient = new UpdatePatientUsecase(patientRepo);
 const changePatientStatus = new ChangePatientStatusUsecase(patientRepo);
+const patientRecordQueries = new PatientRecordQueriesService();
 
 /**
  * @openapi
@@ -324,6 +326,51 @@ router.get("/:id", async (req: Request, res: Response, next: NextFunction) => {
     next(err);
   }
 });
+
+router.get(
+  "/:id/appointments",
+  validatePermission(PermissionCode.PatientRead),
+  async (req: Request, res: Response, next: NextFunction) => {
+    try {
+      const { id } = req.params as { id: string };
+      const { tenantId } = req.auth as AuthContext;
+      const data = await patientRecordQueries.getAppointments(id, tenantId);
+      successHandler(res, { data, message: "patient appointments returned", statusCode: 200 });
+    } catch (error) {
+      next(error);
+    }
+  },
+);
+
+router.get(
+  "/:id/prescriptions",
+  validatePermission(PermissionCode.PatientRead),
+  async (req: Request, res: Response, next: NextFunction) => {
+    try {
+      const { id } = req.params as { id: string };
+      const { tenantId } = req.auth as AuthContext;
+      const data = await patientRecordQueries.getPrescriptions(id, tenantId);
+      successHandler(res, { data, message: "patient prescriptions returned", statusCode: 200 });
+    } catch (error) {
+      next(error);
+    }
+  },
+);
+
+router.get(
+  "/:id/lab-results",
+  validatePermission(PermissionCode.PatientRead),
+  async (req: Request, res: Response, next: NextFunction) => {
+    try {
+      const { id } = req.params as { id: string };
+      const { tenantId } = req.auth as AuthContext;
+      const data = await patientRecordQueries.getLabResults(id, tenantId);
+      successHandler(res, { data, message: "patient lab results returned", statusCode: 200 });
+    } catch (error) {
+      next(error);
+    }
+  },
+);
 
 /**
  * @openapi

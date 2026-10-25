@@ -14,10 +14,18 @@ export class RefreshPatientSessionUseCase {
   async execute(
     incomingRefreshToken: string,
   ): Promise<{ accessToken: string; refreshToken: string }> {
-    const claims = this.tokens.verify(incomingRefreshToken);
+    const claims = this.tokens.verifyRefresh(incomingRefreshToken);
     const session = await this.sessions.findByJti(claims.jti);
 
     if (!session || !session.isActive) {
+      throw new SessionRevokedError();
+    }
+
+    if (!session.matchesTokenHash(hashToken(incomingRefreshToken))) {
+      await this.sessions.revokeAllForAccount(
+        session.patientAccountId,
+        SessionRevokedReason.TOKEN_REUSE_DETECTED,
+      );
       throw new SessionRevokedError();
     }
 
@@ -33,6 +41,7 @@ export class RefreshPatientSessionUseCase {
       const newJti = crypto.randomUUID();
       const tokenPayload = {
         type: "patient" as const,
+        tokenType: "refresh" as const,
         tenantId: claims.tenantId,
         patientAccountId: claims.patientAccountId,
         patientId: claims.patientId,
@@ -45,7 +54,7 @@ export class RefreshPatientSessionUseCase {
       await this.sessions.rotate({
         sessionId: session.id,
         newJti,
-        newTokenHash: hashToken(accessToken),
+        newTokenHash: hashToken(refreshToken),
         newExpiresAt: this.tokens.getRefreshExpiry(),
       });
 

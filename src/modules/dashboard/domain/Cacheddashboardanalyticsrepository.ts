@@ -24,7 +24,7 @@ export class CachedDashboardAnalyticsRepository implements IDashboardAnalyticsRe
     const cached = await this.cache.get<DashboardOverviewMetrics>(key);
     if (cached) return cached;
 
-    const fresh = await this.inner.getOverview(tenantId);
+    // const fresh = await this.inner.getOverview(tenantId);
     return this.getOverviewWithLock(tenantId, key);
   }
   private async getOverviewWithLock(

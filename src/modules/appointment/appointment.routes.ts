@@ -168,7 +168,7 @@ const manageAppointmentChangeRequestUsecase =
  */
 router.post(
   "/",
-  validatePermission(PermissionCode.AppointmentWrite),
+  validatePermission(PermissionCode.AppointmentCreate),
   async (req: Request, res: Response, next: NextFunction) => {
     try {
       const parsed = bookAppointmentSchema.parse(req.body);
@@ -272,7 +272,7 @@ router.post(
  */
 router.get(
   "/",
-  validatePermission(PermissionCode.AppointmentRead),
+  // validatePermission(PermissionCode.AppointmentRead),
   async (req: Request, res: Response, next: NextFunction) => {
     try {
       const parsed = getAppointmentsQuerySchema.parse(req.query);
@@ -501,7 +501,7 @@ router.get(
  */
 router.patch(
   "/:id",
-  validatePermission(PermissionCode.AppointmentWrite),
+  validatePermission(PermissionCode.AppointmentCreate),
   async (req: Request, res: Response, next: NextFunction) => {
     try {
       const { id } = req.params as { id: string };
@@ -578,7 +578,7 @@ router.patch(
  */
 router.patch(
   "/:id/reschedule",
-  validatePermission(PermissionCode.AppointmentWrite),
+  validatePermission(PermissionCode.AppointmentCreate),
   async (req: Request, res: Response, next: NextFunction) => {
     try {
       const { id } = req.params as { id: string };
@@ -633,7 +633,7 @@ router.patch(
  */
 router.patch(
   "/:id/confirm",
-  validatePermission(PermissionCode.AppointmentWrite),
+  validatePermission(PermissionCode.AppointmentCreate),
   async (req: Request, res: Response, next: NextFunction) => {
     try {
       const { id } = req.params as { id: string };
@@ -680,7 +680,7 @@ router.patch(
  */
 router.patch(
   "/:id/check-in",
-  validatePermission(PermissionCode.AppointmentWrite),
+  validatePermission(PermissionCode.AppointmentCreate),
   async (req: Request, res: Response, next: NextFunction) => {
     try {
       const { id } = req.params as { id: string };
@@ -727,13 +727,17 @@ router.patch(
  */
 router.patch(
   "/:id/start",
-  validatePermission(PermissionCode.AppointmentWrite),
+  validatePermission(PermissionCode.AppointmentCreate),
   async (req: Request, res: Response, next: NextFunction) => {
     try {
       const { id } = req.params as { id: string };
-      const { tenantId } = req.auth as AuthContext;
+      const { tenantId, userId } = req.auth as AuthContext;
 
-      const data = await updateAppointmentStatusUsecase.start(id, tenantId);
+      const data = await updateAppointmentStatusUsecase.start(
+        id,
+        tenantId,
+        userId,
+      );
       successHandler(res, {
         data,
         message: "appointment started successfully",
@@ -774,13 +778,17 @@ router.patch(
  */
 router.patch(
   "/:id/complete",
-  validatePermission(PermissionCode.AppointmentWrite),
+  validatePermission(PermissionCode.AppointmentCreate),
   async (req: Request, res: Response, next: NextFunction) => {
     try {
       const { id } = req.params as { id: string };
-      const { tenantId } = req.auth as AuthContext;
+      const { tenantId, userId } = req.auth as AuthContext;
 
-      const data = await updateAppointmentStatusUsecase.complete(id, tenantId);
+      const data = await updateAppointmentStatusUsecase.complete(
+        id,
+        tenantId,
+        userId,
+      );
       successHandler(res, {
         data,
         message: "appointment completed successfully",
@@ -998,12 +1006,10 @@ router.post(
   },
 );
 
-
-
 // The current slot remains intact until the other party answers this request.
 router.post(
   "/:id/change-requests",
-  validatePermission(PermissionCode.AppointmentWrite),
+  validatePermission(PermissionCode.AppointmentCreate),
   async (req: Request, res: Response, next: NextFunction) => {
     try {
       const { id } = req.params as { id: string };
@@ -1055,7 +1061,7 @@ router.get(
 
 router.patch(
   "/:id/change-requests/:requestId/respond",
-  validatePermission(PermissionCode.AppointmentWrite),
+  validatePermission(PermissionCode.AppointmentCreate),
   async (req: Request, res: Response, next: NextFunction) => {
     try {
       const { id, requestId } = req.params as {
