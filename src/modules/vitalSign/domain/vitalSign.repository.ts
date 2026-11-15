@@ -17,11 +17,11 @@ export interface VitalSignRepository {
   findAllVital(
     where: Prisma.VitalSignWhereInput,
     include: Prisma.VitalSignInclude,
-  ): Promise<VitalSignProps[] | []>;
+  ): Promise<any[]>;
   getPaginatedVitals(
     page: number,
     limit: number,
     where: Prisma.VitalSignWhereInput,
     include: Prisma.VitalSignInclude,
-  ): Promise<PaginatedResult<VitalSignProps[] | []>>;
+  ): Promise<PaginatedResult<any>>;
 }

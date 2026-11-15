@@ -2,13 +2,28 @@ import { NextFunction, Request, Response, Router } from "express";
 import { initializeTransactionSchema } from "./validation";
 import { AuthContext } from "../../types/express";
 import { InitializeTransactionUsecase } from "../subscription/application/initializeTransaction.usecase";
-import { paymentRepo, subscriptionRepo, tenantSubEventRepo } from "../repo";
+import { ProcessWebhookEventUsecase } from "./application/processWebhookEvent.usecase";
+import {
+  paymentRepo,
+  paymentWebhookEventRepo,
+  subscriptionRepo,
+  tenantRepo,
+  tenantSubEventRepo,
+} from "../repo";
 import { successHandler } from "../../shared/middleware/successHandler";
 
 const router = Router();
 const initializeTransactionUsecase = new InitializeTransactionUsecase(
   paymentRepo,
   subscriptionRepo,
+  tenantSubEventRepo,
+);
+
+const processWebhookEventUsecase = new ProcessWebhookEventUsecase(
+  paymentRepo,
+  paymentWebhookEventRepo,
+  subscriptionRepo,
+  tenantRepo,
   tenantSubEventRepo,
 );
 /**
@@ -98,4 +113,50 @@ router.post(
   },
 );
 
+/**
+ * @openapi
+ * /api/v1/payment/verify/{reference}:
+ *   get:
+ *     tags:
+ *       - Subscriptions
+ *     summary: Verify payment status and activate subscription
+ *     description: >
+ *       Verifies the transaction with the payment provider, marks the payment as succeeded,
+ *       and immediately activates or updates the tenant workspace subscription.
+ *     operationId: verifyPayment
+ *     security:
+ *       - bearerAuth: []
+ *     parameters:
+ *       - in: path
+ *         name: reference
+ *         required: true
+ *         schema:
+ *           type: string
+ *         description: Internal reference (PAY-SUB-...) or payment gateway reference
+ *     responses:
+ *       "200":
+ *         description: Verification complete with payment and subscription status
+ */
+router.get(
+  "/verify/:reference",
+  async (req: Request, res: Response, next: NextFunction) => {
+    try {
+      const reference = String(req.params.reference || "");
+      const { tenantId } = req.auth as AuthContext;
+      const result = await processWebhookEventUsecase.verifyAndProcessPayment(
+        reference,
+        tenantId,
+      );
+      successHandler(res, {
+        data: result,
+        message: result.message,
+        statusCode: 200,
+      });
+    } catch (error) {
+      next(error);
+    }
+  },
+);
+
 export { router as PaymentRouter };
+

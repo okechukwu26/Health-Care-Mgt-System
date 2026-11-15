@@ -26,15 +26,15 @@ export class VitalSign {
     tenantId: string;
     encounterId: string;
     patientId: string;
-    temperature?: number;
-    pulse?: number;
-    respiration?: number;
-    systolic?: number;
-    diastolic?: number;
-    spo2?: number;
-    weightKg?: number;
-    heightCm?: number;
-    recordedAt?: Date;
+    temperature?: number | undefined;
+    pulse?: number | undefined;
+    respiration?: number | undefined;
+    systolic?: number | undefined;
+    diastolic?: number | undefined;
+    spo2?: number | undefined;
+    weightKg?: number | undefined;
+    heightCm?: number | undefined;
+    recordedAt?: Date | undefined;
   }): VitalSign {
     const now = new Date();
     // BMI computed and persisted at write time, matching the schema

@@ -6,12 +6,14 @@ import { db } from "../kernel/prisma";
 import { DomainError } from "../kernel/domainError";
 import {
   MembershipStatus,
+  MembershipType,
   SessionRevokedReason,
   SubscriptionStatus,
 } from "../../generated/prisma/enums";
 import { RefreshTokenPayload } from "../../modules/auth/domain/tokenService";
 import { AuthContext } from "../../types/express";
 import { hashToken } from "../kernel/hashToken";
+import { RoleCode } from "../../modules/role/roleEnum";
 
 const tokenService = new JwtTokenService();
 const sessionRepo = new PrismaSessionRepository();
@@ -84,8 +86,21 @@ export async function authenticate(
         select: {
           id: true,
           tenantId: true,
+          type: true,
+          primaryLocationId: true,
+          staffProfile: {
+            select: {
+              id: true,
+              locationId: true,
+              assignments: {
+                where: { isActive: true },
+                select: { locationId: true, isPrimary: true },
+              },
+            },
+          },
           roles: {
             select: {
+              locationId: true,
               role: {
                 select: {
                   id: true,
@@ -131,17 +146,21 @@ export async function authenticate(
       throw new ForbiddenError("Token tenant does not match membership");
     }
     const subscription = membership.tenant.currentSubscription;
-    const isSubscriptionInitializationRoute =
-      req.originalUrl.split("?")[0] ===
-      "/api/v1/payment/subscriptions/initialize";
+
+    console.log(subscription);
+    const urlPath = (req.originalUrl || "").split("?")[0] || "";
+    const isSubscriptionExemptRoute =
+      urlPath.startsWith("/api/v1/payment/") ||
+      urlPath.startsWith("/api/v1/subscription-event/") ||
+      urlPath.startsWith("/api/v1/plans");
     if (!subscription) {
       throw new ForbiddenError(
-        "This tenant doe not have a subscription record",
+        "This tenant does not have a subscription record",
       );
     }
 
     if (
-      !isSubscriptionInitializationRoute &&
+      !isSubscriptionExemptRoute &&
       subscription?.status === SubscriptionStatus.TRIALING &&
       subscription.trialEndsAt &&
       subscription.trialEndsAt <= new Date()
@@ -152,13 +171,13 @@ export async function authenticate(
     }
 
     if (
-      !isSubscriptionInitializationRoute &&
+      !isSubscriptionExemptRoute &&
       subscription.status === SubscriptionStatus.DEACTIVATED
     ) {
       throw new ForbiddenError("your tenant subscription has been deactivated");
     }
     if (
-      !isSubscriptionInitializationRoute &&
+      !isSubscriptionExemptRoute &&
       subscription.status === SubscriptionStatus.PAST_DUE &&
       subscription.gracePeriodEndsAt &&
       subscription.gracePeriodEndsAt <= new Date()
@@ -178,13 +197,35 @@ export async function authenticate(
     });
 
     const roles = membership.roles.flatMap((item) => item.role);
+    const roleCodes = roles.map((r) => r.code);
+    const isSuperAdmin =
+      membership.type === MembershipType.OWNER ||
+      roleCodes.includes(RoleCode.SUPER_ADMIN) ||
+      roleCodes.includes("SUPER_ADMIN" as any) ||
+      roleCodes.includes("OWNER" as any);
+
+    // Primary or active assigned location for staff member
+    const primaryAssignment = membership.staffProfile?.assignments.find(
+      (a) => a.isPrimary,
+    );
+    const anyAssignment = membership.staffProfile?.assignments[0];
+    const assignedLocationId = isSuperAdmin
+      ? null
+      : (membership.staffProfile?.locationId ||
+        primaryAssignment?.locationId ||
+        anyAssignment?.locationId ||
+        membership.primaryLocationId ||
+        null);
 
     req.auth = {
       userId: user.id,
       tenantId: membership.tenantId,
       membershipId: membership.id,
+      membershipType: membership.type,
       roles: roles,
       sessionId: session.id,
+      isSuperAdmin,
+      assignedLocationId,
       currentSubscription: membership.tenant.currentSubscription,
       tenantName: membership.tenant.name,
     } as AuthContext;

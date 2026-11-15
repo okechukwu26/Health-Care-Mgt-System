@@ -49,6 +49,14 @@ import { WardRouter, RoomRouter, BedRouter } from "./modules/ward/ward.routes";
 import { DiagnosticRouter } from "./modules/diagnostic/diagnostic.routes";
 import { TenantConnectionRouter } from "./modules/tenantConnection/tenantConnection.routes";
 import { PatientTransferRouter } from "./modules/patientTransfer/patientTransfer.routes";
+import {
+  NursingRouter,
+  TheatreRouter,
+  BloodBankRouter,
+  ProcurementRouter,
+  AssetsRouter,
+  PayrollRouter,
+} from "./modules/operations/operations.routes";
 import { RotaRouter } from "./modules/rota";
 import { ShiftRouter } from "./modules/shift";
 import { AttendanceRouter } from "./modules/attendance";
@@ -108,6 +116,12 @@ app.use("/api/v1/beds", BedRouter);
 app.use("/api/v1/diagnostics", DiagnosticRouter);
 app.use("/api/v1/transfers", PatientTransferRouter);
 app.use("/api/v1/tenant-connections", TenantConnectionRouter);
+app.use("/api/v1/nursing", NursingRouter);
+app.use("/api/v1/theatre", TheatreRouter);
+app.use("/api/v1/blood-bank", BloodBankRouter);
+app.use("/api/v1/procurement", ProcurementRouter);
+app.use("/api/v1/assets", AssetsRouter);
+app.use("/api/v1/payroll", PayrollRouter);
 // Operations routes backed by in-process demo arrays are deliberately not
 // mounted. Re-enable each route only after its tenant-scoped Prisma model and
 // repository are implemented.

@@ -58,6 +58,24 @@ export class PrismaInsurancePolicyRepository implements InsurancePolicyRepositor
     return row ? this.toDomain(row) : null;
   }
 
+  async findByPolicyNumber(
+    patientId: string,
+    providerName: string,
+    policyNumber: string,
+    tenantId: string,
+  ): Promise<InsurancePolicy | null> {
+    const row = await db().insurancePolicy.findFirst({
+      where: {
+        tenantId,
+        patientId,
+        providerName,
+        policyNumber,
+        deletedAt: null,
+      },
+    });
+    return row ? this.toDomain(row) : null;
+  }
+
   async findByPatientId(
     patientId: string,
     tenantId: string,

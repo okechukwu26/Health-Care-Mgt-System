@@ -7,6 +7,8 @@ import {
 } from "../domain/bedOccupancy.errors";
 import { PatientRepository } from "../../patient/domain/patient.repository";
 import { NotFoundError } from "../../../errors";
+import { db } from "../../../shared/kernel/prisma";
+import { v7 as uuidv7 } from "uuid";
 
 export interface CheckInPatientInput {
   tenantId: string;
@@ -65,20 +67,103 @@ export class CheckInPatientUseCase {
       );
     }
 
-    // 4. Create domain entity
+    // 4. Resolve admission and encounter if not provided
+    const prisma = db();
+    let admissionId = input.admissionId;
+    let encounterId = input.encounterId;
+
+    if (!admissionId) {
+      const activeAdmission = await prisma.admission.findFirst({
+        where: {
+          patientId: input.patientId,
+          tenantId: input.tenantId,
+          status: "ADMITTED",
+          deletedAt: null,
+        },
+      });
+
+      if (activeAdmission) {
+        admissionId = activeAdmission.id;
+        encounterId = encounterId || activeAdmission.encounterId;
+      } else {
+        // Resolve or create open inpatient encounter
+        if (!encounterId) {
+          const openEncounter = await prisma.encounter.findFirst({
+            where: {
+              patientId: input.patientId,
+              tenantId: input.tenantId,
+              status: "OPEN",
+              admission: null,
+              deletedAt: null,
+            },
+            orderBy: { startedAt: "desc" },
+          });
+
+          if (openEncounter) {
+            encounterId = openEncounter.id;
+          } else {
+            const locationId =
+              bed.ward?.locationId ||
+              bed.ward?.location?.id ||
+              bed.room?.ward?.location?.id ||
+              (
+                await prisma.location.findFirst({
+                  where: { tenantId: input.tenantId, deletedAt: null },
+                })
+              )?.id;
+
+            if (locationId) {
+              const newEncounter = await prisma.encounter.create({
+                data: {
+                  id: uuidv7(),
+                  tenantId: input.tenantId,
+                  patientId: input.patientId,
+                  locationId,
+                  type: "INPATIENT",
+                  status: "OPEN",
+                  chiefComplaint: input.notes || "Ward Bed Admission",
+                  clinicianId: input.checkedInById || null,
+                },
+              });
+              encounterId = newEncounter.id;
+            }
+          }
+        }
+
+        if (encounterId) {
+          const newAdmission = await prisma.admission.create({
+            data: {
+              id: uuidv7(),
+              tenantId: input.tenantId,
+              patientId: input.patientId,
+              encounterId,
+              bedId: input.bedId,
+              admittedById: input.checkedInById || null,
+              status: "ADMITTED",
+              admissionReason: input.notes || "Ward Bed Admission",
+              admittedAt: input.checkInAt ? new Date(input.checkInAt) : new Date(),
+              expectedDischargeAt: input.expectedCheckOutAt ?? null,
+            },
+          });
+          admissionId = newAdmission.id;
+        }
+      }
+    }
+
+    // 5. Create domain entity
     const occupancy = BedOccupancy.create({
       tenantId: input.tenantId,
       bedId: input.bedId,
       patientId: input.patientId,
-      admissionId: input.admissionId,
-      encounterId: input.encounterId,
+      admissionId: admissionId || null,
+      encounterId: encounterId || null,
       checkedInById: input.checkedInById,
       checkInAt: input.checkInAt,
       expectedCheckOutAt: input.expectedCheckOutAt,
       notes: input.notes,
     });
 
-    // 5. Execute check-in atomically
+    // 6. Execute check-in atomically
     const saved = await this.bedOccupancyRepo.executeCheckIn(
       occupancy,
       input.bedId,

@@ -44,6 +44,7 @@ export interface InventoryItemRepository {
   findByCode(
     code: string,
     tenantId: string,
+    locationId?: string | null,
   ): Promise<InventoryItemEntity | null>;
   findItems(
     where: Prisma.InventoryItemWhereInput,

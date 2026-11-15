@@ -29,12 +29,14 @@ export const paginate = async <T = any>(
 ): Promise<PaginatedResult<T>> => {
   const prisma = db();
   const { where, include, select, page, limit, orderBy } = options;
-  const skip = (page - 1) * limit;
-  const take = limit;
+  const safePage = Number.isFinite(Number(page)) && Number(page) > 0 ? Math.floor(Number(page)) : 1;
+  const safeLimit = Number.isFinite(Number(limit)) && Number(limit) > 0 ? Math.floor(Number(limit)) : 10;
+  const skip = (safePage - 1) * safeLimit;
+  const take = safeLimit;
 
   // @ts-expect-error: dynamic prisma model access via index signature
   const totalInDb = await prisma[modelName].count({ where });
-  const totalPages = Math.ceil(totalInDb / limit);
+  const totalPages = Math.max(1, Math.ceil(totalInDb / safeLimit));
 
   // @ts-expect-error: dynamic prisma model access via index signature
   const result: T[] = await prisma[modelName].findMany({
@@ -45,6 +47,7 @@ export const paginate = async <T = any>(
     include,
     select,
   });
+
 
   return {
     result,

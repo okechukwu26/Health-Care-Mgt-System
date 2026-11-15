@@ -44,6 +44,8 @@ model Invoice {
 
   @@unique([tenantId, invoiceNo])
   @@index([tenantId, status])
+  @@index([tenantId, locationId, status])
+  @@index([tenantId, locationId, issuedAt])
   @@index([tenantId, patientId])
   // Overdue sweep / AR aging report: unpaid invoices past their due date.
   @@index([tenantId, status, dueAt])

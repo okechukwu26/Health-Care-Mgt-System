@@ -4,6 +4,7 @@ import {
   CreateLabCatalogDto,
   CreateLabOrderDto,
   RecordLabResultDto,
+  CreateRadiologyCatalogDto,
   CreateRadiologyOrderDto,
   RecordRadiologyReportDto,
   LabWorklistItem,
@@ -13,6 +14,7 @@ import {
   LabTestCatalogEntity,
   RadiologyTestCatalogEntity,
 } from "../domain/diagnostic.entity";
+import { DiagnosticValidationError } from "../domain/diagnostic.errors";
 
 export class PrismaDiagnosticRepository implements IDiagnosticRepository {
   async getLabCatalogs(tenantId: string): Promise<LabTestCatalogEntity[]> {
@@ -39,7 +41,7 @@ export class PrismaDiagnosticRepository implements IDiagnosticRepository {
 
   async getLabWorklist(
     tenantId: string,
-    filter?: { status?: string | undefined; encounterId?: string | undefined; patientId?: string | undefined } | undefined
+    filter?: { status?: string | undefined; encounterId?: string | undefined; patientId?: string | undefined; search?: string | undefined } | undefined
   ): Promise<LabWorklistItem[]> {
     const where: any = { tenantId, deletedAt: null };
     if (filter?.status) where.status = String(filter.status);
@@ -76,7 +78,7 @@ export class PrismaDiagnosticRepository implements IDiagnosticRepository {
       orderBy: { createdAt: "desc" },
     });
 
-    return orders.flatMap((order: any) =>
+    const items = orders.flatMap((order: any) =>
       order.items.map((item: any) => {
         const docFirst = order.orderedBy?.firstName || "";
         const docLast = order.orderedBy?.lastName || "";
@@ -101,16 +103,54 @@ export class PrismaDiagnosticRepository implements IDiagnosticRepository {
         };
       })
     );
+
+    if (!filter?.search) return items;
+    const q = filter.search.toLowerCase().trim();
+    return items.filter(
+      (item: any) =>
+        item.patient.toLowerCase().includes(q) ||
+        item.mrn.toLowerCase().includes(q) ||
+        item.test.toLowerCase().includes(q) ||
+        item.doctor.toLowerCase().includes(q)
+    );
   }
 
   async createLabOrder(dto: CreateLabOrderDto): Promise<any> {
-    let locId = dto.locationId;
+    const enc = await db().encounter.findFirst({
+      where: { id: dto.encounterId, tenantId: dto.tenantId, deletedAt: null },
+      select: { locationId: true },
+    });
+    if (!enc) {
+      throw new DiagnosticValidationError(`Encounter with ID '${dto.encounterId}' does not exist.`);
+    }
+
+    let locId = dto.locationId || enc.locationId;
     if (!locId) {
-      const enc = await db().encounter.findFirst({
-        where: { id: dto.encounterId },
-        select: { locationId: true },
+      const loc = await db().location.findFirst({
+        where: { tenantId: dto.tenantId, deletedAt: null },
+        select: { id: true },
       });
-      locId = enc?.locationId || "default";
+      locId = loc?.id!;
+    }
+    if (!locId) {
+      throw new DiagnosticValidationError("A valid hospital location is required to place a lab order.");
+    }
+
+    // Validate that every testCatalogId exists in the database for this tenant
+    const existingCatalogs = await db().labTestCatalog.findMany({
+      where: {
+        id: { in: dto.testCatalogIds },
+        tenantId: dto.tenantId,
+        deletedAt: null,
+      },
+      select: { id: true },
+    });
+    const foundIds = new Set(existingCatalogs.map((c) => c.id));
+    const missingIds = dto.testCatalogIds.filter((id) => !foundIds.has(id));
+    if (missingIds.length > 0) {
+      throw new DiagnosticValidationError(
+        `The following lab test catalog ID(s) do not exist in the database: ${missingIds.join(", ")}`
+      );
     }
 
     return db().labOrder.create({
@@ -122,7 +162,7 @@ export class PrismaDiagnosticRepository implements IDiagnosticRepository {
         notes: dto.notes ?? null,
         status: "ORDERED",
         items: {
-          create: (dto.testCatalogIds || []).map((catalogId: string) => ({
+          create: dto.testCatalogIds.map((catalogId: string) => ({
             tenantId: dto.tenantId,
             labTestCatalogId: catalogId,
             status: "PENDING",
@@ -147,22 +187,68 @@ export class PrismaDiagnosticRepository implements IDiagnosticRepository {
       updateData.resultValue = String(dto.resultValue);
     }
 
-    await db().labOrderItem.updateMany({
-      where: { id: String(dto.itemId), tenantId: dto.tenantId },
-      data: updateData,
+    const item = await db().labOrderItem.findFirst({
+      where: {
+        OR: [
+          { id: String(dto.itemId), tenantId: dto.tenantId },
+          { labOrderId: String(dto.itemId), tenantId: dto.tenantId },
+        ],
+      },
     });
 
-    const item = await db().labOrderItem.findFirst({ where: { id: String(dto.itemId) } });
-    if (item?.labOrderId) {
-      const pendingItems = await db().labOrderItem.count({
-        where: { labOrderId: item.labOrderId, status: { not: "COMPLETED" } },
+    if (item) {
+      await db().labOrderItem.update({
+        where: { id: item.id },
+        data: updateData,
       });
-      if (pendingItems === 0) {
+
+      if (item.labOrderId) {
+        const pendingItems = await db().labOrderItem.count({
+          where: { labOrderId: item.labOrderId, status: { not: "COMPLETED" } },
+        });
+        if (pendingItems === 0) {
+          await db().labOrder.updateMany({
+            where: { id: item.labOrderId, tenantId: dto.tenantId },
+            data: { status: "COMPLETED" },
+          });
+        }
+      }
+    } else {
+      await db().labOrderItem.updateMany({
+        where: { id: String(dto.itemId), tenantId: dto.tenantId },
+        data: updateData,
+      });
+    }
+
+    return true;
+  }
+
+  async updateLabItemStatus(tenantId: string, itemId: string, status: string): Promise<boolean> {
+    const item = await db().labOrderItem.findFirst({
+      where: {
+        OR: [
+          { id: String(itemId), tenantId },
+          { labOrderId: String(itemId), tenantId },
+        ],
+      },
+    });
+
+    if (item) {
+      await db().labOrderItem.update({
+        where: { id: item.id },
+        data: { status },
+      });
+      if (item.labOrderId) {
         await db().labOrder.updateMany({
-          where: { id: item.labOrderId, tenantId: dto.tenantId },
-          data: { status: "COMPLETED" },
+          where: { id: item.labOrderId, tenantId },
+          data: { status: status === "COMPLETED" ? "COMPLETED" : "IN_PROGRESS" },
         });
       }
+    } else {
+      await db().labOrderItem.updateMany({
+        where: { id: String(itemId), tenantId },
+        data: { status },
+      });
     }
 
     return true;
@@ -176,9 +262,23 @@ export class PrismaDiagnosticRepository implements IDiagnosticRepository {
     return catalogs.map((c) => new RadiologyTestCatalogEntity(c as any));
   }
 
+  async createRadiologyCatalog(dto: CreateRadiologyCatalogDto): Promise<RadiologyTestCatalogEntity> {
+    const catalog = await db().radiologyTestCatalog.create({
+      data: {
+        tenantId: dto.tenantId,
+        code: dto.code,
+        name: dto.name,
+        modality: dto.modality ?? null,
+        description: dto.description ?? null,
+        price: Number(dto.price) || 0,
+      },
+    });
+    return new RadiologyTestCatalogEntity(catalog as any);
+  }
+
   async getRadiologyWorklist(
     tenantId: string,
-    filter?: { status?: string | undefined; encounterId?: string | undefined; patientId?: string | undefined } | undefined
+    filter?: { status?: string | undefined; encounterId?: string | undefined; patientId?: string | undefined; search?: string | undefined } | undefined
   ): Promise<RadiologyWorklistItem[]> {
     const where: any = { tenantId, deletedAt: null };
     if (filter?.status) where.status = String(filter.status);
@@ -215,7 +315,7 @@ export class PrismaDiagnosticRepository implements IDiagnosticRepository {
       orderBy: { createdAt: "desc" },
     });
 
-    return orders.flatMap((order: any) =>
+    const items = orders.flatMap((order: any) =>
       order.items.map((item: any) => {
         const docFirst = order.orderedBy?.firstName || "";
         const docLast = order.orderedBy?.lastName || "";
@@ -237,16 +337,54 @@ export class PrismaDiagnosticRepository implements IDiagnosticRepository {
         };
       })
     );
+
+    if (!filter?.search) return items;
+    const q = filter.search.toLowerCase().trim();
+    return items.filter(
+      (item: any) =>
+        item.patient.toLowerCase().includes(q) ||
+        item.mrn.toLowerCase().includes(q) ||
+        item.modality.toLowerCase().includes(q) ||
+        item.doctor.toLowerCase().includes(q)
+    );
   }
 
   async createRadiologyOrder(dto: CreateRadiologyOrderDto): Promise<any> {
-    let locId = dto.locationId;
+    const enc = await db().encounter.findFirst({
+      where: { id: dto.encounterId, tenantId: dto.tenantId, deletedAt: null },
+      select: { locationId: true },
+    });
+    if (!enc) {
+      throw new DiagnosticValidationError(`Encounter with ID '${dto.encounterId}' does not exist.`);
+    }
+
+    let locId = dto.locationId || enc.locationId;
     if (!locId) {
-      const enc = await db().encounter.findFirst({
-        where: { id: dto.encounterId },
-        select: { locationId: true },
+      const loc = await db().location.findFirst({
+        where: { tenantId: dto.tenantId, deletedAt: null },
+        select: { id: true },
       });
-      locId = enc?.locationId || "default";
+      locId = loc?.id!;
+    }
+    if (!locId) {
+      throw new DiagnosticValidationError("A valid hospital location is required to place a radiology order.");
+    }
+
+    // Validate that every testCatalogId exists in the database for this tenant
+    const existingCatalogs = await db().radiologyTestCatalog.findMany({
+      where: {
+        id: { in: dto.testCatalogIds },
+        tenantId: dto.tenantId,
+        deletedAt: null,
+      },
+      select: { id: true },
+    });
+    const foundIds = new Set(existingCatalogs.map((c) => c.id));
+    const missingIds = dto.testCatalogIds.filter((id) => !foundIds.has(id));
+    if (missingIds.length > 0) {
+      throw new DiagnosticValidationError(
+        `The following radiology examination catalog ID(s) do not exist in the database: ${missingIds.join(", ")}`
+      );
     }
 
     return db().radiologyOrder.create({
@@ -258,7 +396,7 @@ export class PrismaDiagnosticRepository implements IDiagnosticRepository {
         notes: dto.notes ?? null,
         status: "ORDERED",
         items: {
-          create: (dto.testCatalogIds || []).map((catalogId: string) => ({
+          create: dto.testCatalogIds.map((catalogId: string) => ({
             tenantId: dto.tenantId,
             radiologyTestCatalogId: catalogId,
             status: "PENDING",
@@ -272,27 +410,75 @@ export class PrismaDiagnosticRepository implements IDiagnosticRepository {
   }
 
   async recordRadiologyReport(dto: RecordRadiologyReportDto): Promise<boolean> {
-    await db().radiologyOrderItem.updateMany({
-      where: { id: String(dto.itemId), tenantId: dto.tenantId },
-      data: {
-        resultSummary: dto.resultSummary || dto.reportNotes || null,
-        reportUrl: dto.reportUrl || null,
-        status: "COMPLETED",
-        reportedAt: new Date(),
+    const item = await db().radiologyOrderItem.findFirst({
+      where: {
+        OR: [
+          { id: String(dto.itemId), tenantId: dto.tenantId },
+          { radiologyOrderId: String(dto.itemId), tenantId: dto.tenantId },
+        ],
       },
     });
 
-    const item = await db().radiologyOrderItem.findFirst({ where: { id: String(dto.itemId) } });
-    if (item?.radiologyOrderId) {
-      const pendingItems = await db().radiologyOrderItem.count({
-        where: { radiologyOrderId: item.radiologyOrderId, status: { not: "COMPLETED" } },
+    const updateData = {
+      resultSummary: dto.resultSummary || dto.reportNotes || null,
+      reportUrl: dto.reportUrl || null,
+      status: "COMPLETED",
+      reportedAt: new Date(),
+    };
+
+    if (item) {
+      await db().radiologyOrderItem.update({
+        where: { id: item.id },
+        data: updateData,
       });
-      if (pendingItems === 0) {
+
+      if (item.radiologyOrderId) {
+        const pendingItems = await db().radiologyOrderItem.count({
+          where: { radiologyOrderId: item.radiologyOrderId, status: { not: "COMPLETED" } },
+        });
+        if (pendingItems === 0) {
+          await db().radiologyOrder.updateMany({
+            where: { id: item.radiologyOrderId, tenantId: dto.tenantId },
+            data: { status: "COMPLETED" },
+          });
+        }
+      }
+    } else {
+      await db().radiologyOrderItem.updateMany({
+        where: { id: String(dto.itemId), tenantId: dto.tenantId },
+        data: updateData,
+      });
+    }
+
+    return true;
+  }
+
+  async updateRadiologyItemStatus(tenantId: string, itemId: string, status: string): Promise<boolean> {
+    const item = await db().radiologyOrderItem.findFirst({
+      where: {
+        OR: [
+          { id: String(itemId), tenantId },
+          { radiologyOrderId: String(itemId), tenantId },
+        ],
+      },
+    });
+
+    if (item) {
+      await db().radiologyOrderItem.update({
+        where: { id: item.id },
+        data: { status },
+      });
+      if (item.radiologyOrderId) {
         await db().radiologyOrder.updateMany({
-          where: { id: item.radiologyOrderId, tenantId: dto.tenantId },
-          data: { status: "COMPLETED" },
+          where: { id: item.radiologyOrderId, tenantId },
+          data: { status: status === "COMPLETED" ? "COMPLETED" : "IN_PROGRESS" },
         });
       }
+    } else {
+      await db().radiologyOrderItem.updateMany({
+        where: { id: String(itemId), tenantId },
+        data: { status },
+      });
     }
 
     return true;

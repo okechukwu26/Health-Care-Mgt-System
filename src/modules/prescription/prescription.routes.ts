@@ -208,14 +208,21 @@ router.get(
   async (req: Request, res: Response, next: NextFunction) => {
     try {
       const { tenantId } = req.auth as AuthContext;
-      const query = req.query as unknown as ListPrescriptionsQuery;
+      const pageNum = req.query.page ? Math.max(1, parseInt(String(req.query.page), 10) || 1) : undefined;
+      const limitNum = req.query.limit ? Math.max(1, parseInt(String(req.query.limit), 10) || 10) : undefined;
+      const searchStr = req.query.search ? String(req.query.search).trim() : undefined;
+      const statusStr = req.query.status ? String(req.query.status).trim() : undefined;
+      const encounterIdStr = req.query.encounterId ? String(req.query.encounterId).trim() : undefined;
 
       const data = await listPrescriptions.execute({
         tenantId,
-        ...query,
-        page: Number(query.page),
-        limit: Number(query.limit),
+        encounterId: encounterIdStr,
+        status: statusStr as any,
+        search: searchStr,
+        page: pageNum,
+        limit: limitNum,
       });
+
 
       successHandler(res, {
         data,

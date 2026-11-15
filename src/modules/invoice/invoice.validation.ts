@@ -30,6 +30,7 @@ export const voidInvoiceSchema = z.object({
 
 export const recordPaymentOnInvoiceSchema = z.object({
   amount: z.coerce.number().positive("Payment amount must be positive"),
+  paymentMethod: z.string().trim().optional(),
 });
 
 export const listInvoicesQuerySchema = z.object({

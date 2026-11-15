@@ -7,28 +7,38 @@ export interface ListPrescriptionsInput {
   encounterId?: string | undefined;
   status?: PrescriptionStatus | undefined;
   search?: string | undefined; // matches against item medicationName
-  page?: number;
-  limit?: number;
+  page?: number | undefined;
+  limit?: number | undefined;
 }
 
+
 export class ListPrescriptionsUsecase {
-  constructor(private prescriptionRepo: PrescriptionRepository) {}
+  constructor(private prescriptionRepo: PrescriptionRepository) { }
 
   async execute(input: ListPrescriptionsInput) {
+    const validStatus =
+      input.status && Object.values(PrescriptionStatus).includes(input.status as any)
+        ? (input.status as PrescriptionStatus)
+        : undefined;
+
+    const searchConditions: Prisma.PrescriptionWhereInput[] = [];
+    if (input.search && input.search.trim()) {
+      const q = input.search.trim();
+      searchConditions.push(
+        { items: { some: { medicationName: { contains: q, } } } },
+        { encounter: { patient: { firstName: { contains: q, } } } },
+        { encounter: { patient: { lastName: { contains: q, } } } },
+        { encounter: { clinician: { firstName: { contains: q, } } } },
+        { encounter: { clinician: { lastName: { contains: q, } } } },
+      );
+    }
+
     const where: Prisma.PrescriptionWhereInput = {
       tenantId: input.tenantId,
       deletedAt: null,
       ...(input.encounterId ? { encounterId: input.encounterId } : {}),
-      ...(input.status ? { status: input.status } : {}),
-      ...(input.search
-        ? {
-            items: {
-              some: {
-                medicationName: { contains: input.search },
-              },
-            },
-          }
-        : {}),
+      ...(validStatus ? { status: validStatus } : {}),
+      ...(searchConditions.length > 0 ? { OR: searchConditions } : {}),
     };
 
     const include: Prisma.PrescriptionInclude = {
@@ -59,15 +69,25 @@ export class ListPrescriptionsUsecase {
       },
     };
 
-    if (!input.page || !input.limit) {
+    const safePage =
+      Number.isFinite(Number(input.page)) && Number(input.page) > 0
+        ? Math.floor(Number(input.page))
+        : undefined;
+    const safeLimit =
+      Number.isFinite(Number(input.limit)) && Number(input.limit) > 0
+        ? Math.floor(Number(input.limit))
+        : undefined;
+
+    if (!safePage || !safeLimit) {
       return this.prescriptionRepo.listByEncounter(where, include);
     }
 
     return this.prescriptionRepo.listPaginatedEncounter(
-      input.page,
-      input.limit,
+      safePage,
+      safeLimit,
       where,
       include,
     );
   }
 }
+

@@ -176,7 +176,8 @@ export const PaymentMethod = {
   WALLET: 'WALLET',
   MOBILE_MONEY: 'MOBILE_MONEY',
   CASH: 'CASH',
-  OTHER: 'OTHER'
+  OTHER: 'OTHER',
+  POS: 'POS'
 } as const
 
 export type PaymentMethod = (typeof PaymentMethod)[keyof typeof PaymentMethod]

@@ -47,7 +47,15 @@ export class PrismaInvoiceRepository implements IInvoiceRepository {
         : [],
       patient: row.patient ?? null,
       location: row.location ?? null,
-      payments: row.payments ?? [],
+      payments: row.payments
+        ? row.payments.map((p: any) => ({
+            id: p.id,
+            amount: Number(p.amount),
+            status: p.status,
+            paymentMethod: p.method,
+            paidAt: p.paidAt,
+          }))
+        : [],
       createdBy: row.createdBy ?? null,
     });
   }
@@ -77,7 +85,7 @@ export class PrismaInvoiceRepository implements IInvoiceRepository {
           id: true,
           amount: true,
           status: true,
-          paymentMethod: true,
+          method: true,
           paidAt: true,
         },
       },
@@ -203,18 +211,19 @@ export class PrismaInvoiceRepository implements IInvoiceRepository {
     }
     if (filters.search) {
       where.OR = [
-        { invoiceNo: { contains: filters.search } },
+        { invoiceNo: { contains: filters.search, mode: "insensitive" } },
         {
           patient: {
             OR: [
-              { firstName: { contains: filters.search } },
-              { lastName: { contains: filters.search } },
-              { medicalRecordNo: { contains: filters.search } },
+              { firstName: { contains: filters.search, mode: "insensitive" } },
+              { lastName: { contains: filters.search, mode: "insensitive" } },
+              { medicalRecordNo: { contains: filters.search, mode: "insensitive" } },
             ],
           },
         },
       ];
     }
+
 
     const paginated = await paginate<any>("invoice", {
       where,

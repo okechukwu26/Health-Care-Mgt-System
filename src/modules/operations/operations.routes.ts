@@ -1,6 +1,8 @@
 import { Router, Request, Response, NextFunction } from "express";
 import { AuthContext } from "../../types/express";
 import { successHandler } from "../../shared/middleware/successHandler";
+import { validatePermission } from "../../shared/middleware/permission";
+import { PermissionCode } from "../role/permission.enum";
 import { operationsUseCases } from "./index";
 
 const OperationsRouter = Router();
@@ -8,81 +10,147 @@ const OperationsRouter = Router();
 // ================= TRANSFERS =================
 const TransfersRouter = Router();
 
-TransfersRouter.get("/", async (req: Request, res: Response, next: NextFunction) => {
-  try {
-    const { tenantId } = (req.auth as AuthContext) || { tenantId: "default" };
-    const transfers = await operationsUseCases.getTransfers(tenantId);
-    successHandler(res, { data: transfers, message: "Transfers retrieved", statusCode: 200 });
-  } catch (error) {
-    next(error);
-  }
-});
+TransfersRouter.get(
+  "/",
+  validatePermission(PermissionCode.PatientTransferRead),
+  async (req: Request, res: Response, next: NextFunction) => {
+    try {
+      const { tenantId } = (req.auth as AuthContext) || { tenantId: "default" };
+      const search = req.query.search ? String(req.query.search).trim() : undefined;
+      const status = req.query.status ? String(req.query.status).trim() : undefined;
+      const transfers = await operationsUseCases.getTransfers(tenantId, search, status);
+      successHandler(res, { data: transfers, message: "Transfers retrieved", statusCode: 200 });
+    } catch (error) {
+      next(error);
+    }
+  },
+);
 
-TransfersRouter.post("/", async (req: Request, res: Response, next: NextFunction) => {
-  try {
-    const { tenantId } = (req.auth as AuthContext) || { tenantId: "default" };
-    const transfer = await operationsUseCases.createTransfer(tenantId, req.body);
-    successHandler(res, { data: transfer, message: "Transfer initiated successfully", statusCode: 201 });
-  } catch (error) {
-    next(error);
-  }
-});
+TransfersRouter.post(
+  "/",
+  validatePermission(PermissionCode.PatientTransferCreate),
+  async (req: Request, res: Response, next: NextFunction) => {
+    try {
+      const { tenantId } = (req.auth as AuthContext) || { tenantId: "default" };
+      const transfer = await operationsUseCases.createTransfer(tenantId, req.body);
+      successHandler(res, { data: transfer, message: "Transfer initiated successfully", statusCode: 201 });
+    } catch (error) {
+      next(error);
+    }
+  },
+);
 
-TransfersRouter.patch("/:id/status", async (req: Request, res: Response, next: NextFunction) => {
-  try {
-    const { tenantId } = (req.auth as AuthContext) || { tenantId: "default" };
-    const id = String(req.params.id);
-    const { status } = req.body;
-    const transfer = await operationsUseCases.updateTransferStatus(tenantId, id, String(status));
-    successHandler(res, { data: transfer, message: `Transfer status updated to ${status}`, statusCode: 200 });
-  } catch (error) {
-    next(error);
-  }
-});
+TransfersRouter.patch(
+  "/:id/status",
+  validatePermission(PermissionCode.PatientTransferManage),
+  async (req: Request, res: Response, next: NextFunction) => {
+    try {
+      const { tenantId } = (req.auth as AuthContext) || { tenantId: "default" };
+      const id = String(req.params.id);
+      const { status } = req.body;
+      const transfer = await operationsUseCases.updateTransferStatus(tenantId, id, String(status));
+      successHandler(res, { data: transfer, message: `Transfer status updated to ${status}`, statusCode: 200 });
+    } catch (error) {
+      next(error);
+    }
+  },
+);
 
 // ================= NURSING =================
 const NursingRouter = Router();
 
-NursingRouter.get("/care-plans", async (req: Request, res: Response, next: NextFunction) => {
-  try {
-    const { tenantId } = (req.auth as AuthContext) || { tenantId: "default" };
-    const carePlans = await operationsUseCases.getCarePlans(tenantId);
-    successHandler(res, { data: carePlans, message: "Nursing care plans retrieved", statusCode: 200 });
-  } catch (error) {
-    next(error);
-  }
-});
+NursingRouter.get(
+  "/care-plans",
+  validatePermission([PermissionCode.NursingRead, PermissionCode.PatientRead]),
+  async (req: Request, res: Response, next: NextFunction) => {
+    try {
+      const { tenantId } = (req.auth as AuthContext) || { tenantId: "default" };
+      const search = req.query.search ? String(req.query.search).trim() : undefined;
+      const carePlans = await operationsUseCases.getCarePlans(tenantId, search);
+      successHandler(res, { data: carePlans, message: "Nursing care plans retrieved", statusCode: 200 });
+    } catch (error) {
+      next(error);
+    }
+  },
+);
 
-NursingRouter.post("/care-plans", async (req: Request, res: Response, next: NextFunction) => {
-  try {
-    const { tenantId } = (req.auth as AuthContext) || { tenantId: "default" };
-    const carePlan = await operationsUseCases.createCarePlan(tenantId, req.body);
-    successHandler(res, { data: carePlan, message: "Care plan created", statusCode: 201 });
-  } catch (error) {
-    next(error);
-  }
-});
+NursingRouter.post(
+  "/care-plans",
+  validatePermission([PermissionCode.NursingNoteCreate, PermissionCode.NursingRead]),
+  async (req: Request, res: Response, next: NextFunction) => {
+    try {
+      const { tenantId, user } = (req.auth as any) || { tenantId: "default" };
+      const nurseName = user ? `${user.firstName} ${user.lastName}, RN` : "Duty Ward Nurse, RN";
+      const carePlan = await operationsUseCases.createCarePlan(tenantId, {
+        ...req.body,
+        assignedNurse: req.body.assignedNurse || nurseName,
+      });
+      successHandler(res, { data: carePlan, message: "Care plan created", statusCode: 201 });
+    } catch (error) {
+      next(error);
+    }
+  },
+);
 
-NursingRouter.get("/mar", async (req: Request, res: Response, next: NextFunction) => {
-  try {
-    const { tenantId } = (req.auth as AuthContext) || { tenantId: "default" };
-    const marRecords = await operationsUseCases.getMarRecords(tenantId);
-    successHandler(res, { data: marRecords, message: "MAR chart retrieved", statusCode: 200 });
-  } catch (error) {
-    next(error);
-  }
-});
+NursingRouter.patch(
+  "/care-plans/:id",
+  validatePermission([PermissionCode.NursingNoteUpdate, PermissionCode.NursingRead]),
+  async (req: Request, res: Response, next: NextFunction) => {
+    try {
+      const { tenantId } = (req.auth as AuthContext) || { tenantId: "default" };
+      const { id } = req.params;
+      const carePlan = await operationsUseCases.updateCarePlan(tenantId, String(id), req.body);
+      successHandler(res, { data: carePlan, message: "Care plan updated", statusCode: 200 });
+    } catch (error) {
+      next(error);
+    }
+  },
+);
 
-NursingRouter.post("/mar/administer", async (req: Request, res: Response, next: NextFunction) => {
-  try {
-    const { tenantId } = (req.auth as AuthContext) || { tenantId: "default" };
-    const { marId, notes } = req.body;
-    await operationsUseCases.administerMedication(tenantId, String(marId), notes);
-    successHandler(res, { data: { success: true }, message: "Medication administered successfully", statusCode: 200 });
-  } catch (error) {
-    next(error);
-  }
-});
+NursingRouter.get(
+  "/mar",
+  validatePermission([PermissionCode.NursingRead, PermissionCode.MedicationRead]),
+  async (req: Request, res: Response, next: NextFunction) => {
+    try {
+      const { tenantId } = (req.auth as AuthContext) || { tenantId: "default" };
+      const search = req.query.search ? String(req.query.search).trim() : undefined;
+      const marRecords = await operationsUseCases.getMarRecords(tenantId, search);
+      successHandler(res, { data: marRecords, message: "MAR chart retrieved", statusCode: 200 });
+    } catch (error) {
+      next(error);
+    }
+  },
+);
+
+NursingRouter.post(
+  "/mar/administer",
+  validatePermission([PermissionCode.NursingObservationCreate, PermissionCode.NursingRead]),
+  async (req: Request, res: Response, next: NextFunction) => {
+    try {
+      const { tenantId, user } = (req.auth as any) || { tenantId: "default" };
+      const nurseName = user ? `${user.firstName} ${user.lastName}, RN` : "Duty Ward Nurse, RN";
+      const { marId, notes } = req.body;
+      await operationsUseCases.administerMedication(tenantId, String(marId), notes, nurseName);
+      successHandler(res, { data: { success: true }, message: "Medication administered successfully", statusCode: 200 });
+    } catch (error) {
+      next(error);
+    }
+  },
+);
+
+NursingRouter.post(
+  "/mar/schedule",
+  validatePermission([PermissionCode.NursingNoteCreate, PermissionCode.NursingRead]),
+  async (req: Request, res: Response, next: NextFunction) => {
+    try {
+      const { tenantId } = (req.auth as AuthContext) || { tenantId: "default" };
+      const record = await operationsUseCases.createMarRecord(tenantId, req.body);
+      successHandler(res, { data: record, message: "MAR record scheduled", statusCode: 201 });
+    } catch (error) {
+      next(error);
+    }
+  },
+);
 
 // ================= THEATRE & SURGERY =================
 const TheatreRouter = Router();
@@ -90,7 +158,9 @@ const TheatreRouter = Router();
 TheatreRouter.get("/schedules", async (req: Request, res: Response, next: NextFunction) => {
   try {
     const { tenantId } = (req.auth as AuthContext) || { tenantId: "default" };
-    const schedules = await operationsUseCases.getSurgerySchedules(tenantId);
+    const search = req.query.search ? String(req.query.search).trim() : undefined;
+    const status = req.query.status ? String(req.query.status).trim() : undefined;
+    const schedules = await operationsUseCases.getSurgerySchedules(tenantId, search, status);
     successHandler(res, { data: schedules, message: "Surgery schedules retrieved", statusCode: 200 });
   } catch (error) {
     next(error);
@@ -135,7 +205,10 @@ BloodBankRouter.get("/inventory", async (req: Request, res: Response, next: Next
 BloodBankRouter.get("/units", async (req: Request, res: Response, next: NextFunction) => {
   try {
     const { tenantId } = (req.auth as AuthContext) || { tenantId: "default" };
-    const units = await operationsUseCases.getBloodUnits(tenantId);
+    const search = req.query.search ? String(req.query.search).trim() : undefined;
+    const status = req.query.status ? String(req.query.status).trim() : undefined;
+    const bloodGroup = req.query.bloodGroup ? String(req.query.bloodGroup).trim() : undefined;
+    const units = await operationsUseCases.getBloodUnits(tenantId, search, status, bloodGroup);
     successHandler(res, { data: units, message: "Blood units retrieved", statusCode: 200 });
   } catch (error) {
     next(error);
@@ -152,11 +225,35 @@ BloodBankRouter.post("/units", async (req: Request, res: Response, next: NextFun
   }
 });
 
+BloodBankRouter.get("/crossmatch", async (req: Request, res: Response, next: NextFunction) => {
+  try {
+    const { tenantId } = (req.auth as AuthContext) || { tenantId: "default" };
+    const search = req.query.search ? String(req.query.search).trim() : undefined;
+    const status = req.query.status ? String(req.query.status).trim() : undefined;
+    const list = await operationsUseCases.getCrossmatchRequests(tenantId, search, status);
+    successHandler(res, { data: list, message: "Crossmatch requests retrieved", statusCode: 200 });
+  } catch (error) {
+    next(error);
+  }
+});
+
 BloodBankRouter.post("/crossmatch", async (req: Request, res: Response, next: NextFunction) => {
   try {
     const { tenantId } = (req.auth as AuthContext) || { tenantId: "default" };
     const reqItem = await operationsUseCases.requestCrossmatch(tenantId, req.body);
     successHandler(res, { data: reqItem, message: "Crossmatch & transfusion request submitted", statusCode: 201 });
+  } catch (error) {
+    next(error);
+  }
+});
+
+BloodBankRouter.patch("/crossmatch/:id/status", async (req: Request, res: Response, next: NextFunction) => {
+  try {
+    const { tenantId } = (req.auth as AuthContext) || { tenantId: "default" };
+    const id = String(req.params.id);
+    const { status } = req.body;
+    const reqItem = await operationsUseCases.updateCrossmatchStatus(tenantId, id, String(status));
+    successHandler(res, { data: reqItem, message: "Crossmatch status updated", statusCode: 200 });
   } catch (error) {
     next(error);
   }
@@ -168,7 +265,10 @@ const ProcurementRouter = Router();
 ProcurementRouter.get("/orders", async (req: Request, res: Response, next: NextFunction) => {
   try {
     const { tenantId } = (req.auth as AuthContext) || { tenantId: "default" };
-    const orders = await operationsUseCases.getPurchaseOrders(tenantId);
+    const search = req.query.search ? String(req.query.search).trim() : undefined;
+    const status = req.query.status ? String(req.query.status).trim() : undefined;
+    const locationId = req.query.locationId ? String(req.query.locationId).trim() : undefined;
+    const orders = await operationsUseCases.getPurchaseOrders(tenantId, search, status, locationId);
     successHandler(res, { data: orders, message: "Purchase orders retrieved", statusCode: 200 });
   } catch (error) {
     next(error);
@@ -177,8 +277,12 @@ ProcurementRouter.get("/orders", async (req: Request, res: Response, next: NextF
 
 ProcurementRouter.post("/orders", async (req: Request, res: Response, next: NextFunction) => {
   try {
-    const { tenantId } = (req.auth as AuthContext) || { tenantId: "default" };
-    const order = await operationsUseCases.createPurchaseOrder(tenantId, req.body);
+    const { tenantId, user } = (req.auth as any) || { tenantId: "default" };
+    const userName = user ? `${user.firstName || ""} ${user.lastName || ""}`.trim() : undefined;
+    const order = await operationsUseCases.createPurchaseOrder(tenantId, {
+      ...req.body,
+      orderedBy: req.body.orderedBy || userName || "Purchasing Officer",
+    });
     successHandler(res, { data: order, message: "Purchase order created", statusCode: 201 });
   } catch (error) {
     next(error);
@@ -203,12 +307,15 @@ const AssetsRouter = Router();
 AssetsRouter.get("/", async (req: Request, res: Response, next: NextFunction) => {
   try {
     const { tenantId } = (req.auth as AuthContext) || { tenantId: "default" };
-    const assets = await operationsUseCases.getAssets(tenantId);
+    const search = req.query.search ? String(req.query.search).trim() : undefined;
+    const status = req.query.status ? String(req.query.status).trim() : undefined;
+    const assets = await operationsUseCases.getAssets(tenantId, search, status);
     successHandler(res, { data: assets, message: "Biomedical assets retrieved", statusCode: 200 });
   } catch (error) {
     next(error);
   }
 });
+
 
 AssetsRouter.post("/", async (req: Request, res: Response, next: NextFunction) => {
   try {
@@ -231,13 +338,27 @@ AssetsRouter.post("/:id/maintenance", async (req: Request, res: Response, next: 
   }
 });
 
+AssetsRouter.patch("/:id/status", async (req: Request, res: Response, next: NextFunction) => {
+  try {
+    const { tenantId } = (req.auth as AuthContext) || { tenantId: "default" };
+    const id = String(req.params.id);
+    const { status } = req.body;
+    const asset = await operationsUseCases.updateAssetStatus(tenantId, id, String(status));
+    successHandler(res, { data: asset, message: `Asset status updated to ${status}`, statusCode: 200 });
+  } catch (error) {
+    next(error);
+  }
+});
+
+
 // ================= INSURANCE HMO =================
 const InsuranceRouter = Router();
 
 InsuranceRouter.get("/providers", async (req: Request, res: Response, next: NextFunction) => {
   try {
     const { tenantId } = (req.auth as AuthContext) || { tenantId: "default" };
-    const providers = await operationsUseCases.getHmoProviders(tenantId);
+    const search = req.query.search ? String(req.query.search).trim() : undefined;
+    const providers = await operationsUseCases.getHmoProviders(tenantId, search);
     successHandler(res, { data: providers, message: "HMO providers retrieved", statusCode: 200 });
   } catch (error) {
     next(error);
@@ -247,7 +368,9 @@ InsuranceRouter.get("/providers", async (req: Request, res: Response, next: Next
 InsuranceRouter.get("/claims", async (req: Request, res: Response, next: NextFunction) => {
   try {
     const { tenantId } = (req.auth as AuthContext) || { tenantId: "default" };
-    const claims = await operationsUseCases.getInsuranceClaims(tenantId);
+    const search = req.query.search ? String(req.query.search).trim() : undefined;
+    const status = req.query.status ? String(req.query.status).trim() : undefined;
+    const claims = await operationsUseCases.getInsuranceClaims(tenantId, search, status);
     successHandler(res, { data: claims, message: "Insurance claims retrieved", statusCode: 200 });
   } catch (error) {
     next(error);
@@ -287,7 +410,9 @@ const PayrollRouter = Router();
 PayrollRouter.get("/summary", async (req: Request, res: Response, next: NextFunction) => {
   try {
     const { tenantId } = (req.auth as AuthContext) || { tenantId: "default" };
-    const summary = await operationsUseCases.getPayrollSummary(tenantId);
+    const cycleMonth = req.query.cycleMonth ? String(req.query.cycleMonth) : undefined;
+    const cycleYear = req.query.cycleYear ? String(req.query.cycleYear) : undefined;
+    const summary = await operationsUseCases.getPayrollSummary(tenantId, cycleMonth, cycleYear);
     successHandler(res, { data: summary, message: "Payroll summary retrieved", statusCode: 200 });
   } catch (error) {
     next(error);
@@ -311,7 +436,8 @@ const StaffRouter = Router();
 StaffRouter.get("/profiles", async (req: Request, res: Response, next: NextFunction) => {
   try {
     const { tenantId } = (req.auth as AuthContext) || { tenantId: "default" };
-    const staff = await operationsUseCases.getStaffProfiles(tenantId);
+    const search = req.query.search ? String(req.query.search).trim() : undefined;
+    const staff = await operationsUseCases.getStaffProfiles(tenantId, search);
     successHandler(res, { data: staff, message: "Staff profiles retrieved", statusCode: 200 });
   } catch (error) {
     next(error);
@@ -345,7 +471,9 @@ const RotaRouter = Router();
 RotaRouter.get("/shifts", async (req: Request, res: Response, next: NextFunction) => {
   try {
     const { tenantId } = (req.auth as AuthContext) || { tenantId: "default" };
-    const shifts = await operationsUseCases.getStaffShifts(tenantId);
+    const search = req.query.search ? String(req.query.search).trim() : undefined;
+    const status = req.query.status ? String(req.query.status).trim() : undefined;
+    const shifts = await operationsUseCases.getStaffShifts(tenantId, search, status);
     successHandler(res, { data: shifts, message: "Duty roster shifts retrieved", statusCode: 200 });
   } catch (error) {
     next(error);
@@ -379,7 +507,8 @@ const AttendanceRouter = Router();
 AttendanceRouter.get("/today", async (req: Request, res: Response, next: NextFunction) => {
   try {
     const { tenantId } = (req.auth as AuthContext) || { tenantId: "default" };
-    const attendance = await operationsUseCases.getTodayAttendance(tenantId);
+    const search = req.query.search ? String(req.query.search).trim() : undefined;
+    const attendance = await operationsUseCases.getTodayAttendance(tenantId, search);
     successHandler(res, { data: attendance, message: "Today's attendance retrieved", statusCode: 200 });
   } catch (error) {
     next(error);
@@ -411,7 +540,9 @@ AttendanceRouter.post("/clock-out", async (req: Request, res: Response, next: Ne
 AttendanceRouter.get("/leave", async (req: Request, res: Response, next: NextFunction) => {
   try {
     const { tenantId } = (req.auth as AuthContext) || { tenantId: "default" };
-    const leaves = await operationsUseCases.getLeaveRequests(tenantId);
+    const search = req.query.search ? String(req.query.search).trim() : undefined;
+    const status = req.query.status ? String(req.query.status).trim() : undefined;
+    const leaves = await operationsUseCases.getLeaveRequests(tenantId, search, status);
     successHandler(res, { data: leaves, message: "Leave requests retrieved", statusCode: 200 });
   } catch (error) {
     next(error);
@@ -446,11 +577,12 @@ const AuditRouter = Router();
 AuditRouter.get("/", async (req: Request, res: Response, next: NextFunction) => {
   try {
     const { tenantId } = (req.auth as AuthContext) || { tenantId: "default" };
-    const { action, entityType, limit } = req.query as any;
-    const filter: { action?: string; entityType?: string; limit?: number } = {};
+    const { action, entityType, limit, search } = req.query as any;
+    const filter: { action?: string; entityType?: string; limit?: number; search?: string } = {};
     if (action) filter.action = String(action);
     if (entityType) filter.entityType = String(entityType);
     if (limit) filter.limit = Number(limit);
+    if (search) filter.search = String(search).trim();
 
     const logs = await operationsUseCases.getAuditLogs(tenantId, filter);
     successHandler(res, { data: logs, message: "Audit logs retrieved", statusCode: 200 });
@@ -488,7 +620,8 @@ const PortalRouter = Router();
 PortalRouter.get("/users", async (req: Request, res: Response, next: NextFunction) => {
   try {
     const { tenantId } = (req.auth as AuthContext) || { tenantId: "default" };
-    const users = await operationsUseCases.getPortalUsers(tenantId);
+    const search = req.query.search ? String(req.query.search).trim() : undefined;
+    const users = await operationsUseCases.getPortalUsers(tenantId, search);
     successHandler(res, { data: users, message: "Patient portal users retrieved", statusCode: 200 });
   } catch (error) {
     next(error);

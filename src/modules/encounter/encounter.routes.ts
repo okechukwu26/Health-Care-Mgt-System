@@ -452,41 +452,6 @@ router.get(
   },
 );
 
-router.get("/:id", async (req: Request, res: Response, next: NextFunction) => {
-  try {
-    const { id } = req.params as { id: string };
-    const { tenantId } = req.auth as AuthContext;
-    const data = await getEncounterUsecase.getById(id, tenantId);
-    successHandler(res, { data, message: "okay", statusCode: 200 });
-  } catch (error) {
-    next(error);
-  }
-});
-
-/**
- * @openapi
- * /api/v1/encounters/patient/{patientId}:
- *   get:
- *     tags:
- *       - Encounters
- *     summary: Get all encounters for a patient
- *     description: Returns the full encounter history for a patient, most recent first.
- *     operationId: getEncountersForPatient
- *     security:
- *       - bearerAuth: []
- *     parameters:
- *       - in: path
- *         name: patientId
- *         required: true
- *         schema:
- *           type: string
- *           format: uuid
- *     responses:
- *       "200":
- *         description: Patient encounters retrieved successfully
- *       "401":
- *         description: Unauthorized
- */
 router.get(
   "/patient/:patientId",
   async (req: Request, res: Response, next: NextFunction) => {
@@ -500,6 +465,68 @@ router.get(
     }
   },
 );
+
+router.get(
+  "/vitals",
+  async (req: Request, res: Response, next: NextFunction) => {
+    try {
+      const { tenantId } = req.auth as AuthContext;
+      const { page, limit } = req.query as { page?: string; limit?: string };
+      const data = await recordVitalSignUsecase.getTenantVitals({
+        tenantId,
+        page: page ? Number(page) : undefined,
+        limit: limit ? Number(limit) : undefined,
+      });
+      successHandler(res, {
+        data,
+        message: "vitals fetched successfully",
+        statusCode: 200,
+      });
+    } catch (error) {
+      next(error);
+    }
+  },
+);
+
+router.get(
+  "/vitals/patient/:patientId",
+  async (req: Request, res: Response, next: NextFunction) => {
+    try {
+      const { patientId } = req.params as { patientId: string };
+      const { page, limit } = req.query as unknown as {
+        page: number;
+        limit: number;
+      };
+
+      const { tenantId } = req.auth as AuthContext;
+      const data = await recordVitalSignUsecase.getPatientVitals({
+        patientId,
+        tenantId,
+        page,
+        limit,
+      });
+
+      successHandler(res, {
+        data,
+        message: "vitals fetched successfully",
+        statusCode: 200,
+      });
+    } catch (error) {
+      next(error);
+    }
+  },
+);
+
+router.get("/:id", async (req: Request, res: Response, next: NextFunction) => {
+  try {
+    const { id } = req.params as { id: string };
+    const { tenantId } = req.auth as AuthContext;
+    const data = await getEncounterUsecase.getById(id, tenantId);
+    successHandler(res, { data, message: "okay", statusCode: 200 });
+  } catch (error) {
+    next(error);
+  }
+});
 /**
  * @openapi
  * /api/v1/encounters/{id}/notes:
@@ -766,86 +793,20 @@ router.post(
       const { id } = req.params as { id: string };
       const parsed = recordVitalSignSchema.parse(req.body);
       const { tenantId } = req.auth as AuthContext;
-      const { patientId } = req.body as { patientId: string }; // or fetch from encounter
+      const patientId = parsed.patientId || (req.body as any)?.patientId;
       const data = await recordVitalSignUsecase.execute({
-        diastolic: parsed.diastolic!,
-        heightCm: parsed.heightCm!,
-        pulse: parsed.pulse!,
-        respiration: parsed.respiration!,
-        spo2: parsed.spo2!,
-        systolic: parsed.systolic!,
-        temperature: parsed.temperature!,
-        weightKg: parsed.weightKg!,
+        diastolic: parsed.diastolic,
+        heightCm: parsed.heightCm,
+        pulse: parsed.pulse,
+        respiration: parsed.respiration,
+        spo2: parsed.spo2,
+        systolic: parsed.systolic,
+        temperature: parsed.temperature,
+        weightKg: parsed.weightKg,
         encounterId: id,
         patientId,
         tenantId,
       });
-      successHandler(res, {
-        data,
-        message: "vitals recorded",
-        statusCode: 201,
-      });
-    } catch (error) {
-      next(error);
-    }
-  },
-);
-/**
- * @openapi
- * /api/v1/encounters/vitals/patient/{patientId}:
- *   get:
- *     tags:
- *       - Vital Signs
- *     summary: Get recent vital signs for a patient
- *     description: >
- *       Returns a patient's most recent vital sign records across all
- *       encounters, most recent first. Useful for trend charts.
- *     operationId: getVitalSignsForPatient
- *     security:
- *       - bearerAuth: []
- *     parameters:
- *       - in: path
- *         name: patientId
- *         required: true
- *         schema:
- *           type: string
- *           format: uuid
- *       - in: query
- *         name: page
- *         required: false
- *         schema:
- *           type: integer
- *           default: 1
- *       - in: query
- *         name: limit
- *         required: false
- *         schema:
- *           type: integer
- *           default: 50
- *     responses:
- *       "200":
- *         description: Vital signs retrieved successfully
- *       "401":
- *         description: Unauthorized
- */
-router.get(
-  "/vitals/patient/:patientId",
-  async (req: Request, res: Response, next: NextFunction) => {
-    try {
-      const { patientId } = req.params as { patientId: string };
-      const { page, limit } = req.query as unknown as {
-        page: number;
-        limit: number;
-      };
-
-      const { tenantId } = req.auth as AuthContext;
-      const data = await recordVitalSignUsecase.getPatientVitals({
-        patientId,
-        tenantId,
-        page,
-        limit,
-      });
-
       successHandler(res, {
         data,
         message: "vitals recorded",
@@ -982,72 +943,6 @@ router.post(
       successHandler(res, {
         data,
         message: "diagnoses recorded",
-        statusCode: 201,
-      });
-    } catch (error) {
-      next(error);
-    }
-  },
-);
-/**
- * @openapi
- * /api/v1/encounters/Diagnoses/patient/{patientId}:
- *   get:
- *     tags:
- *       - Vital Signs
- *     summary: Get recent vital signs for a patient
- *     description: >
- *       Returns a patient's most recent vital sign records across all
- *       encounters, most recent first. Useful for trend charts.
- *     operationId: getVitalSignsForPatient
- *     security:
- *       - bearerAuth: []
- *     parameters:
- *       - in: path
- *         name: patientId
- *         required: true
- *         schema:
- *           type: string
- *           format: uuid
- *       - in: query
- *         name: page
- *         required: false
- *         schema:
- *           type: integer
- *           default: 1
- *       - in: query
- *         name: limit
- *         required: false
- *         schema:
- *           type: integer
- *           default: 50
- *     responses:
- *       "200":
- *         description: Vital signs retrieved successfully
- *       "401":
- *         description: Unauthorized
- */
-router.get(
-  "/vitals/patient/:patientId",
-  async (req: Request, res: Response, next: NextFunction) => {
-    try {
-      const { patientId } = req.params as { patientId: string };
-      const { page, limit } = req.query as unknown as {
-        page: number;
-        limit: number;
-      };
-
-      const { tenantId } = req.auth as AuthContext;
-      const data = await recordVitalSignUsecase.getPatientVitals({
-        patientId,
-        tenantId,
-        page,
-        limit,
-      });
-
-      successHandler(res, {
-        data,
-        message: "vitals recorded",
         statusCode: 201,
       });
     } catch (error) {

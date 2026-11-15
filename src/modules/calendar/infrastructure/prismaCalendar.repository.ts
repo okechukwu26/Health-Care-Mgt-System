@@ -55,7 +55,7 @@ export class PrismaCalendarRepository implements CalendarRepository {
         shiftTemplate: { select: { name: true, color: true } },
         department: nameSelect,
         location: nameSelect,
-        attendances: {
+        attendance: {
           where: { deletedAt: null },
           select: {
             id: true,
@@ -64,7 +64,7 @@ export class PrismaCalendarRepository implements CalendarRepository {
             clockOutTime: true,
             totalSeconds: true,
             totalBreakSeconds: true,
-            eodReport: { select: { id: true, reviewStatus: true } },
+            eodReports: { select: { id: true, reviewStatus: true } },
           },
         },
       },
@@ -146,7 +146,7 @@ export class PrismaCalendarRepository implements CalendarRepository {
         shiftTemplate: { select: { name: true, color: true } },
         department: nameSelect,
         location: nameSelect,
-        attendances: {
+        attendance: {
           where: { deletedAt: null },
           select: {
             id: true,

@@ -67,6 +67,15 @@ export interface RecordLabResultDto {
   clinicalNotes?: string | undefined;
 }
 
+export interface CreateRadiologyCatalogDto {
+  tenantId: string;
+  code: string;
+  name: string;
+  modality?: string | undefined;
+  description?: string | undefined;
+  price: number;
+}
+
 export interface CreateRadiologyOrderDto {
   tenantId: string;
   encounterId: string;
@@ -90,15 +99,19 @@ export interface IDiagnosticRepository {
   createLabCatalog(dto: CreateLabCatalogDto): Promise<LabTestCatalogEntity>;
 
   // Lab Worklist & Orders
-  getLabWorklist(tenantId: string, filter?: { status?: string | undefined; encounterId?: string | undefined; patientId?: string | undefined } | undefined): Promise<LabWorklistItem[]>;
+  getLabWorklist(tenantId: string, filter?: { status?: string | undefined; encounterId?: string | undefined; patientId?: string | undefined; search?: string | undefined } | undefined): Promise<LabWorklistItem[]>;
   createLabOrder(dto: CreateLabOrderDto): Promise<any>;
   recordLabResult(dto: RecordLabResultDto): Promise<boolean>;
+  updateLabItemStatus(tenantId: string, itemId: string, status: string): Promise<boolean>;
 
   // Radiology Catalogs
   getRadiologyCatalogs(tenantId: string): Promise<RadiologyTestCatalogEntity[]>;
+  createRadiologyCatalog(dto: CreateRadiologyCatalogDto): Promise<RadiologyTestCatalogEntity>;
 
   // Radiology Worklist & Orders
-  getRadiologyWorklist(tenantId: string, filter?: { status?: string | undefined; encounterId?: string | undefined; patientId?: string | undefined } | undefined): Promise<RadiologyWorklistItem[]>;
+  getRadiologyWorklist(tenantId: string, filter?: { status?: string | undefined; encounterId?: string | undefined; patientId?: string | undefined; search?: string | undefined } | undefined): Promise<RadiologyWorklistItem[]>;
   createRadiologyOrder(dto: CreateRadiologyOrderDto): Promise<any>;
   recordRadiologyReport(dto: RecordRadiologyReportDto): Promise<boolean>;
+  updateRadiologyItemStatus(tenantId: string, itemId: string, status: string): Promise<boolean>;
 }
+

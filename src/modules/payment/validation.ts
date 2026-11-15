@@ -7,5 +7,6 @@ export const initializeTransactionSchema = z.object({
     error: "is required or invalid",
   }),
   email: z.string({ error: "is required" }).email("is invalid"),
+  callbackUrl: z.string().url("is invalid URL").optional(),
   convertNow: z.boolean().optional().default(false),
 });

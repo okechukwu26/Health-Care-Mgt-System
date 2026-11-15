@@ -17,8 +17,8 @@ export interface InitializeTransactionInput {
   amount: number; // minor units
   currency: string;
   reference: string; // our internalRef
-  callbackUrl?: string;
-  metadata?: Record<string, unknown>;
+  callbackUrl?: string | undefined;
+  metadata?: Record<string, unknown> | undefined;
 }
 
 export interface InitializeTransactionResult {

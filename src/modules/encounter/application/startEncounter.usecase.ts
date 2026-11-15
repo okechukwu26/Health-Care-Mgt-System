@@ -54,6 +54,8 @@ export class StartEncounterUsecase {
       }
     }
 
+    let locationId = input.locationId;
+
     if (input.appointmentId) {
       const appointment = await this.appointmentRepo.findById(
         input.appointmentId,
@@ -61,6 +63,10 @@ export class StartEncounterUsecase {
       );
       if (!appointment) {
         throw new AppointmentNotFoundError();
+      }
+
+      if (appointment.locationId) {
+        locationId = appointment.locationId;
       }
 
       if (
@@ -79,23 +85,34 @@ export class StartEncounterUsecase {
       );
       if (existing) return existing;
 
-      if (appointment) {
-        if (appointment.status === "PENDING" || appointment.status === "CONFIRMED") {
-          const queueNumber = await generateQueueNumber(
-            input.tenantId,
-            appointment.locationId,
-          );
-          appointment.checkIn(queueNumber);
-          appointment.start();
-          await this.appointmentRepo.save(appointment);
-        } else if (appointment.status === "CHECKED_IN") {
-          appointment.start();
-          await this.appointmentRepo.save(appointment);
-        }
+      if (appointment.status === "PENDING" || appointment.status === "CONFIRMED") {
+        const queueNumber = await generateQueueNumber(
+          input.tenantId,
+          appointment.locationId,
+        );
+        appointment.checkIn(queueNumber);
+        appointment.start();
+        await this.appointmentRepo.save(appointment);
+      } else if (appointment.status === "CHECKED_IN") {
+        appointment.start();
+        await this.appointmentRepo.save(appointment);
       }
     }
 
-    const encounter = Encounter.create(input);
+    if (!locationId || locationId === "default") {
+      const fallbackLoc = await prisma.location.findFirst({
+        where: { tenantId: input.tenantId },
+        select: { id: true },
+      });
+      if (fallbackLoc) {
+        locationId = fallbackLoc.id;
+      }
+    }
+
+    const encounter = Encounter.create({
+      ...input,
+      locationId,
+    });
     return this.encounterRepo.save(encounter);
   }
 }

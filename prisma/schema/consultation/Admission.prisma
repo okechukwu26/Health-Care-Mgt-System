@@ -36,6 +36,7 @@ model Admission {
 
   @@index([tenantId, status])
   @@index([tenantId, patientId])
+  @@index([tenantId, patientId, status])
   @@index([tenantId, bedId])
   @@index([tenantId, admittedAt])
 }

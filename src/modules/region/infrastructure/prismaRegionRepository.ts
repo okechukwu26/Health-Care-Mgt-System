@@ -10,6 +10,9 @@ export class PrismaRegionRepository implements RegionRepository {
         name: true,
         normalizedName: true,
       },
+      orderBy: {
+        name: "asc",
+      },
     });
     return row;
   }

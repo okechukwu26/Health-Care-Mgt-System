@@ -67,6 +67,7 @@ CREATE TABLE `MembershipInvite` (
     UNIQUE INDEX `MembershipInvite_membershipId_key`(`membershipId`),
     UNIQUE INDEX `MembershipInvite_tokenHash_key`(`tokenHash`),
     INDEX `MembershipInvite_tenantId_status_idx`(`tenantId`, `status`),
+    INDEX `MembershipInvite_tenantId_email_status_idx`(`tenantId`, `email`, `status`),
     INDEX `MembershipInvite_email_idx`(`email`),
     INDEX `MembershipInvite_expiresAt_idx`(`expiresAt`),
     INDEX `MembershipInvite_primaryLocationId_idx`(`primaryLocationId`),
@@ -237,6 +238,7 @@ CREATE TABLE `Admission` (
     UNIQUE INDEX `Admission_encounterId_key`(`encounterId`),
     INDEX `Admission_tenantId_status_idx`(`tenantId`, `status`),
     INDEX `Admission_tenantId_patientId_idx`(`tenantId`, `patientId`),
+    INDEX `Admission_tenantId_patientId_status_idx`(`tenantId`, `patientId`, `status`),
     INDEX `Admission_tenantId_bedId_idx`(`tenantId`, `bedId`),
     INDEX `Admission_tenantId_admittedAt_idx`(`tenantId`, `admittedAt`),
     PRIMARY KEY (`id`)
@@ -448,6 +450,8 @@ CREATE TABLE `Invoice` (
     `deletedAt` DATETIME(3) NULL,
 
     INDEX `Invoice_tenantId_status_idx`(`tenantId`, `status`),
+    INDEX `Invoice_tenantId_locationId_status_idx`(`tenantId`, `locationId`, `status`),
+    INDEX `Invoice_tenantId_locationId_issuedAt_idx`(`tenantId`, `locationId`, `issuedAt`),
     INDEX `Invoice_tenantId_patientId_idx`(`tenantId`, `patientId`),
     INDEX `Invoice_tenantId_status_dueAt_idx`(`tenantId`, `status`, `dueAt`),
     INDEX `Invoice_subscriptionId_idx`(`subscriptionId`),
@@ -486,7 +490,7 @@ CREATE TABLE `Payment` (
     `amount` INTEGER NOT NULL,
     `currency` ENUM('NGN', 'USD', 'EUR', 'GBP', 'CAD', 'AUD', 'ZAR', 'GHS', 'KES') NOT NULL DEFAULT 'NGN',
     `status` ENUM('PENDING', 'PROCESSING', 'SUCCEEDED', 'FAILED', 'CANCELED', 'REFUNDED', 'PARTIALLY_REFUNDED') NOT NULL DEFAULT 'PENDING',
-    `method` ENUM('CARD', 'BANK_TRANSFER', 'USSD', 'WALLET', 'MOBILE_MONEY', 'CASH', 'OTHER') NULL,
+    `method` ENUM('CARD', 'BANK_TRANSFER', 'USSD', 'WALLET', 'MOBILE_MONEY', 'CASH', 'OTHER', 'POS') NULL,
     `renewalKey` VARCHAR(191) NULL,
     `paidAt` DATETIME(3) NULL,
     `metadata` JSON NULL,
@@ -500,6 +504,8 @@ CREATE TABLE `Payment` (
     `deletedAt` DATETIME(3) NULL,
 
     UNIQUE INDEX `Payment_webhookEventId_key`(`webhookEventId`),
+    INDEX `Payment_providerTransactionRef_idx`(`providerTransactionRef`),
+    INDEX `Payment_tenantId_locationId_paidAt_idx`(`tenantId`, `locationId`, `paidAt`),
     INDEX `Payment_tenantId_status_idx`(`tenantId`, `status`),
     INDEX `Payment_tenantId_invoiceId_idx`(`tenantId`, `invoiceId`),
     INDEX `Payment_tenantId_patientId_idx`(`tenantId`, `patientId`),
@@ -507,6 +513,7 @@ CREATE TABLE `Payment` (
     INDEX `Payment_tenantId_status_paidAt_idx`(`tenantId`, `status`, `paidAt`),
     UNIQUE INDEX `Payment_tenantId_internalRef_key`(`tenantId`, `internalRef`),
     UNIQUE INDEX `Payment_subscriptionId_renewalKey_key`(`subscriptionId`, `renewalKey`),
+    UNIQUE INDEX `Payment_provider_providerTransactionRef_key`(`provider`, `providerTransactionRef`),
     PRIMARY KEY (`id`)
 ) DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 
@@ -529,11 +536,12 @@ CREATE TABLE `InventoryItem` (
     `updatedAt` DATETIME(3) NOT NULL,
     `deletedAt` DATETIME(3) NULL,
 
+    INDEX `InventoryItem_tenantId_code_idx`(`tenantId`, `code`),
     INDEX `InventoryItem_tenantId_medicationId_idx`(`tenantId`, `medicationId`),
     INDEX `InventoryItem_tenantId_type_idx`(`tenantId`, `type`),
     INDEX `InventoryItem_tenantId_locationId_idx`(`tenantId`, `locationId`),
     INDEX `InventoryItem_tenantId_isActive_idx`(`tenantId`, `isActive`),
-    UNIQUE INDEX `InventoryItem_tenantId_code_key`(`tenantId`, `code`),
+    UNIQUE INDEX `InventoryItem_tenantId_locationId_code_key`(`tenantId`, `locationId`, `code`),
     PRIMARY KEY (`id`)
 ) DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 
@@ -1335,6 +1343,7 @@ CREATE TABLE `Allergy` (
     `deletedAt` DATETIME(3) NULL,
 
     INDEX `Allergy_tenantId_patientId_isActive_idx`(`tenantId`, `patientId`, `isActive`),
+    UNIQUE INDEX `Allergy_tenantId_patientId_substance_key`(`tenantId`, `patientId`, `substance`),
     PRIMARY KEY (`id`)
 ) DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 
@@ -1377,6 +1386,7 @@ CREATE TABLE `InsurancePolicy` (
 
     INDEX `InsurancePolicy_tenantId_patientId_idx`(`tenantId`, `patientId`),
     INDEX `InsurancePolicy_tenantId_policyNumber_idx`(`tenantId`, `policyNumber`),
+    UNIQUE INDEX `InsurancePolicy_tenantId_patientId_providerName_policyNumber_key`(`tenantId`, `patientId`, `providerName`, `policyNumber`),
     PRIMARY KEY (`id`)
 ) DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 

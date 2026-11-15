@@ -20,6 +20,7 @@ model InsurancePolicy {
   updatedAt DateTime  @updatedAt
   deletedAt DateTime?
 
+  @@unique([tenantId, patientId, providerName, policyNumber])
   @@index([tenantId, patientId])
   @@index([tenantId, policyNumber])
 }

@@ -36,6 +36,13 @@ export const adjustStockSchema = z
     notes: z.string().optional(),
   })
   .superRefine((data, ctx) => {
+    if (data.type === StockMovementType.IN && (!data.referenceNo || !data.referenceNo.trim())) {
+      ctx.addIssue({
+        code: z.ZodIssueCode.custom,
+        path: ["referenceNo"],
+        message: "Stock intake must reference a Purchase Order or delivery receipt",
+      });
+    }
     if (data.type !== StockMovementType.ADJUSTMENT && data.quantity <= 0) {
       ctx.addIssue({
         code: z.ZodIssueCode.custom,

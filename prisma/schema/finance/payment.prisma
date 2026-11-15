@@ -16,6 +16,7 @@ enum PaymentMethod {
   MOBILE_MONEY
   CASH
   OTHER
+  POS
 }
 
 model Payment {
@@ -64,6 +65,9 @@ model Payment {
 
   @@unique([tenantId, internalRef])
   @@unique([subscriptionId, renewalKey])
+  @@unique([provider, providerTransactionRef])
+  @@index([providerTransactionRef])
+  @@index([tenantId, locationId, paidAt])
   @@index([tenantId, status])
   @@index([tenantId, invoiceId])
   @@index([tenantId, patientId])

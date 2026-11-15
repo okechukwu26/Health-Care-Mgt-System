@@ -44,6 +44,22 @@ export class PrismaAllergyRepository implements AllergyRepository {
     return row ? this.toDomain(row) : null;
   }
 
+  async findByPatientAndSubstance(
+    patientId: string,
+    substance: string,
+    tenantId: string,
+  ): Promise<Allergy | null> {
+    const row = await db().allergy.findFirst({
+      where: {
+        tenantId,
+        patientId,
+        substance,
+        deletedAt: null,
+      },
+    });
+    return row ? this.toDomain(row) : null;
+  }
+
   async findActiveByPatientId(
     patientId: string,
     tenantId: string,

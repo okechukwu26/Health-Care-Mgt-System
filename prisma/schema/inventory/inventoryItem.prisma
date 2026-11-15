@@ -34,7 +34,8 @@ model InventoryItem {
   updatedAt DateTime  @updatedAt
   deletedAt DateTime?
 
-  @@unique([tenantId, code])
+  @@unique([tenantId, locationId, code])
+  @@index([tenantId, code])
   @@index([tenantId, medicationId])
   @@index([tenantId, type])
   @@index([tenantId, locationId])

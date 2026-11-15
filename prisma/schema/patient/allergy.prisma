@@ -29,5 +29,6 @@ model Allergy {
 
   // Every read of this table in practice is "give me this patient's
   // active allergies" — usually on the hot path of writing a prescription.
+  @@unique([tenantId, patientId, substance])
   @@index([tenantId, patientId, isActive])
 }

@@ -53,6 +53,7 @@ model MembershipInvite {
 
   @@unique([pendingPreviousMembershipId])
   @@index([tenantId, status])
+  @@index([tenantId, email, status])
   @@index([email])
   @@index([expiresAt])
   @@index([primaryLocationId])

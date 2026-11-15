@@ -349,4 +349,119 @@ export class ProcessWebhookEventUsecase {
     }
     return null;
   }
+
+  async verifyAndProcessPayment(
+    reference: string,
+    tenantId?: string,
+  ): Promise<{
+    status: "success" | "failed" | "pending" | "not_found";
+    payment: any;
+    subscription?: any;
+    message: string;
+  }> {
+    let payment = await this.paymentRepo.findByInternalRefUnscoped(reference);
+    if (!payment) {
+      payment = await this.paymentRepo.findByProviderTransactionRef(
+        PaymentProvider.PAYSTACK,
+        reference,
+      );
+    }
+    if (!payment) {
+      payment = await this.paymentRepo.findByProviderTransactionRef(
+        PaymentProvider.FLUTTERWAVE,
+        reference,
+      );
+    }
+    if (!payment) {
+      return {
+        status: "not_found",
+        payment: null,
+        message: "Payment transaction not found for reference",
+      };
+    }
+
+    const paymentProps = payment.toProps();
+    if (tenantId && paymentProps.tenantId !== tenantId) {
+      throw new BadRequestError("Unauthorized payment verification access");
+    }
+
+    if (paymentProps.status === "SUCCEEDED") {
+      const sub = await this.subscriptionRepo.findByTenantId(
+        paymentProps.tenantId,
+      );
+      return {
+        status: "success",
+        payment: paymentProps,
+        subscription: sub ? sub.toProps() : null,
+        message: "Payment verified successfully",
+      };
+    }
+
+    const provider = paymentProps.provider || PaymentProvider.PAYSTACK;
+    const gateway = getPaymentGateway(provider);
+    const verifyResult = await gateway.verifyTransaction(
+      paymentProps.providerTransactionRef || reference,
+    );
+
+    if (verifyResult.status === "success") {
+      const normalized: NormalizedEvent = {
+        reference: paymentProps.internalRef,
+        status: "success",
+        paidAt: verifyResult.paidAt ?? new Date(),
+        tenantId: paymentProps.tenantId,
+        membershipId: null,
+        providerPlanId: null,
+      };
+
+      const rawAny = verifyResult.raw as any;
+      const payloadWrapper = rawAny?.data ? rawAny : { data: rawAny };
+
+      await runInTransaction(async () => {
+        await this.handleSuccess(
+          payment!,
+          normalized,
+          provider,
+          payloadWrapper,
+          undefined as any,
+        );
+      });
+
+      const updatedSub = await this.subscriptionRepo.findByTenantId(
+        paymentProps.tenantId,
+      );
+
+      return {
+        status: "success",
+        payment: payment.toProps(),
+        subscription: updatedSub ? updatedSub.toProps() : null,
+        message: "Payment verified and workspace subscription activated!",
+      };
+    } else if (verifyResult.status === "failed") {
+      await runInTransaction(async () => {
+        await this.handleFailure(
+          payment!,
+          {
+            reference: paymentProps.internalRef,
+            status: "failed",
+            paidAt: null,
+            tenantId: paymentProps.tenantId,
+            membershipId: null,
+            providerPlanId: null,
+          },
+          undefined as any,
+        );
+      });
+      return {
+        status: "failed",
+        payment: payment.toProps(),
+        message: "Payment was not successful or was declined by provider",
+      };
+    } else {
+      return {
+        status: "pending",
+        payment: payment.toProps(),
+        message: "Payment is still processing by payment provider",
+      };
+    }
+  }
 }

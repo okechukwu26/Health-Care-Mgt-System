@@ -16,19 +16,29 @@ export interface PatientTransferProps {
 
 export interface NursingCarePlanProps {
   id: string;
+  tenantId?: string | undefined;
+  patientId?: string | undefined;
+  admissionId?: string | undefined;
   patientName: string;
   mrn: string;
   ward: string;
   nursingDiagnosis: string;
   goals: string;
   interventions: string[];
-  evaluation: string;
-  reviewDate: string;
+  evaluation?: string | undefined;
+  evaluatedStatus?: "ACTIVE" | "IN_PROGRESS" | "RESOLVED" | "REVISED" | undefined;
+  reviewDate?: string | undefined;
+  targetDate?: string | undefined;
   assignedNurse: string;
+  createdAt?: string | undefined;
+  updatedAt?: string | undefined;
 }
 
 export interface MedicationAdministrationRecordProps {
   id: string;
+  tenantId?: string | undefined;
+  patientId?: string | undefined;
+  prescriptionItemId?: string | undefined;
   patientName: string;
   mrn: string;
   bed: string;
@@ -37,9 +47,10 @@ export interface MedicationAdministrationRecordProps {
   route: string;
   frequency: string;
   scheduledTime: string;
-  status: "DUE" | "GIVEN" | "MISSED" | "REFUSED";
+  status: "DUE" | "PENDING" | "GIVEN" | "MISSED" | "REFUSED";
   administeredBy?: string | undefined;
   administeredAt?: string | undefined;
+  notes?: string | undefined;
 }
 
 export interface SurgeryScheduleProps {
@@ -71,8 +82,10 @@ export interface BloodUnitProps {
   bloodGroup: string;
   rhesus: string;
   donorId?: string | undefined;
+  donorName?: string | undefined;
   collectionDate: string;
   expiryDate: string;
+  screenedTests?: string | undefined;
   status: "AVAILABLE" | "RESERVED" | "TRANSFUSED" | "EXPIRED";
   storageLocation: string;
 }
@@ -85,22 +98,40 @@ export interface CrossmatchRequestProps {
   unitsRequested: number;
   urgency: "ROUTINE" | "URGENT" | "STAT_EMERGENCY";
   status: "PENDING" | "COMPATIBLE" | "ISSUED" | "CANCELLED";
+  indication?: string | undefined;
   requestingDoctor: string;
   requestDate: string;
 }
 
+export interface PurchaseOrderItem {
+  inventoryItemId?: string | undefined;
+  description: string;
+  category?: string | undefined;
+  unitOfMeasure?: string | undefined;
+  quantity: number;
+  unitPrice: number;
+  totalPrice?: number | undefined;
+  total?: number | undefined;
+}
+
 export interface PurchaseOrderProps {
   id: string;
+  tenantId?: string | undefined;
   orderNumber: string;
   supplier: string;
   category: string;
   itemCount: number;
   totalAmount: number;
-  status: "DRAFT" | "PENDING_APPROVAL" | "APPROVED" | "ORDERED" | "DELIVERED" | "CANCELLED";
+  currency?: string | undefined;
+  status: "DRAFT" | "PENDING_APPROVAL" | "APPROVED" | "ORDERED" | "DELIVERED" | "RECEIVED" | "CANCELLED";
   orderedBy: string;
   orderDate: string;
   expectedDelivery: string;
-  lineItems?: Array<{ description: string; quantity: number; unitPrice: number; totalPrice: number }> | undefined;
+  locationId?: string | undefined;
+  locationName?: string | undefined;
+  notes?: string | undefined;
+  lineItems?: PurchaseOrderItem[] | undefined;
+  items?: PurchaseOrderItem[] | undefined;
 }
 
 export interface BiomedicalAssetProps {

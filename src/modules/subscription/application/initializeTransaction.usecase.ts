@@ -28,8 +28,8 @@ export class InitializeTransactionUsecase {
     planPriceId: string;
     provider: PaymentProvider;
     email: string;
-    callbackUrl?: string;
-    convertNow?: boolean;
+    callbackUrl?: string | undefined;
+    convertNow?: boolean | undefined;
   }) {
     const planPrice = await db().planPrice.findFirst({
       where: { id: input.planPriceId, planId: input.planId, isActive: true },
@@ -65,7 +65,14 @@ export class InitializeTransactionUsecase {
       });
     } else {
       const props = subscription.toProps();
-      if (props.status === SubscriptionStatus.TRIALING && !input.convertNow) {
+      const isTrialOver = Boolean(
+        props.trialEndsAt && new Date(props.trialEndsAt) <= new Date(),
+      );
+      if (
+        props.status === SubscriptionStatus.TRIALING &&
+        !input.convertNow &&
+        !isTrialOver
+      ) {
         if (props.planPriceId !== input.planPriceId) {
           subscription.changeTrialPlan({
             planId: input.planId,
@@ -97,7 +104,10 @@ export class InitializeTransactionUsecase {
             "Trial plan updated — no payment required until your trial ends.",
         };
       }
-      if (props.status === SubscriptionStatus.TRIALING && input.convertNow) {
+      if (
+        props.status === SubscriptionStatus.TRIALING &&
+        (input.convertNow || isTrialOver)
+      ) {
         if (props.planPriceId !== input.planPriceId) {
           subscription.changeTrialPlan({
             planId: input.planId,
@@ -152,17 +162,7 @@ export class InitializeTransactionUsecase {
             planPriceId: input.planPriceId,
           });
         }
-        // if (planPrice.amount > currentPlanPrice.amount) {
-        //   subscription.stageUpgrade({
-        //     planId: input.planId,
-        //     planPriceId: input.planPriceId,
-        //   });
-        // } else {
-        //   subscription.stageDowngrade({
-        //     planId: input.planId,
-        //     planPriceId: input.planPriceId,
-        //   });
-        // }
+
         pendingEvent = TenantSubscriptionEvent.create({
           subscriptionId: props.id,
           tenantId: input.tenantId,
@@ -188,6 +188,7 @@ export class InitializeTransactionUsecase {
       amount: planPrice.amount,
       currency: planPrice.currency,
     });
+    console.log({ payment });
 
     await runInTransaction(async () => {
       await this.subscriptionRepo.save(subscription!);
@@ -203,7 +204,7 @@ export class InitializeTransactionUsecase {
       amount: payment.amount,
       currency: planPrice.currency,
       reference: payment.internalRef,
-      callbackUrl: input.callbackUrl!,
+      callbackUrl: input.callbackUrl,
       metadata: {
         tenantId: input.tenantId,
         subscriptionId: subscription.toProps().id,

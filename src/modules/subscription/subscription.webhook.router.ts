@@ -37,6 +37,7 @@ const router = Router();
 router.post("/", async (req: Request, res: Response, next: NextFunction) => {
   try {
     const gateway = getPaymentGateway(PaymentProvider.PAYSTACK);
+    console.log(gateway);
 
     let event: any;
     try {
@@ -51,6 +52,7 @@ router.post("/", async (req: Request, res: Response, next: NextFunction) => {
     const providerEventId: string =
       event.data?.reference ?? event.data?.id?.toString();
     const eventType: string = event.event; // e.g. "charge.success", "charge.failed"
+    console.log(providerEventId, eventType);
 
     if (!providerEventId) {
       // Malformed or unrecognized payload shape — acknowledge so
@@ -75,7 +77,7 @@ router.post("/", async (req: Request, res: Response, next: NextFunction) => {
       eventType,
       payload: event,
     });
-
+    console.log(id);
     await webhookQueue.add("process-webhook", {
       webhookEventId: id,
       provider: PaymentProvider.PAYSTACK,

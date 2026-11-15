@@ -4,16 +4,17 @@ import { InventoryItemNotFoundError } from "../domain/inventoryItem.errors";
 
 export interface GetInventoryItemsInput {
   tenantId: string;
-  page?: number;
-  limit?: number;
-  search?: string;
-  type?: string;
-  locationId?: string;
-  active?: string;
+  page?: number | undefined;
+  limit?: number | undefined;
+  search?: string | undefined;
+  type?: string | undefined;
+  locationId?: string | undefined;
+  active?: string | undefined;
 }
 
+
 export class GetInventoryItemUseCase {
-  constructor(private inventoryRepo: InventoryItemRepository) {}
+  constructor(private inventoryRepo: InventoryItemRepository) { }
 
   async getItem(id: string, tenantId: string) {
     const item = await this.inventoryRepo.findById(id, tenantId);
@@ -22,8 +23,8 @@ export class GetInventoryItemUseCase {
   }
 
   async getAllItems(input: GetInventoryItemsInput) {
-    const page = input.page ?? 1;
-    const limit = input.limit ?? 10;
+    const page = Number.isFinite(Number(input.page)) && Number(input.page) > 0 ? Math.floor(Number(input.page)) : 1;
+    const limit = Number.isFinite(Number(input.limit)) && Number(input.limit) > 0 ? Math.floor(Number(input.limit)) : 10;
 
     const where: Prisma.InventoryItemWhereInput = {
       tenantId: input.tenantId,
@@ -33,11 +34,13 @@ export class GetInventoryItemUseCase {
       ...(input.active !== undefined && { isActive: input.active === "true" }),
       ...(input.search && {
         OR: [
-          { name: { contains: input.search } },
-          { code: { contains: input.search } },
+          { name: { contains: input.search, } },
+          { code: { contains: input.search, } },
+          { description: { contains: input.search, } },
         ],
       }),
     };
+
 
     return this.inventoryRepo.getPaginatedItems(page, limit, where, {
       id: true,

@@ -207,13 +207,15 @@ router.post(
   validate({ body: recordPaymentOnInvoiceSchema }),
   async (req: Request, res: Response, next: NextFunction) => {
     try {
-      const { tenantId } = req.auth as AuthContext;
+      const { tenantId, userId } = req.auth as AuthContext;
       const { id } = req.params as { id: string };
 
       const data = await recordPaymentUsecase.execute({
         invoiceId: id,
         tenantId,
         amount: req.body.amount,
+        paymentMethod: req.body.paymentMethod,
+        createdById: userId,
       });
 
       successHandler(res, {

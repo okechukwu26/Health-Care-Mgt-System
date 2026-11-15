@@ -348,7 +348,7 @@ export type InventoryItemOrderByWithRelationInput = {
 
 export type InventoryItemWhereUniqueInput = Prisma.AtLeast<{
   id?: string
-  tenantId_code?: Prisma.InventoryItemTenantIdCodeCompoundUniqueInput
+  tenantId_locationId_code?: Prisma.InventoryItemTenantIdLocationIdCodeCompoundUniqueInput
   AND?: Prisma.InventoryItemWhereInput | Prisma.InventoryItemWhereInput[]
   OR?: Prisma.InventoryItemWhereInput[]
   NOT?: Prisma.InventoryItemWhereInput | Prisma.InventoryItemWhereInput[]
@@ -373,7 +373,7 @@ export type InventoryItemWhereUniqueInput = Prisma.AtLeast<{
   stockMovements?: Prisma.StockMovementListRelationFilter
   dispenseItems?: Prisma.DispenseItemListRelationFilter
   medication?: Prisma.XOR<Prisma.MedicationNullableScalarRelationFilter, Prisma.MedicationWhereInput> | null
-}, "id" | "tenantId_code">
+}, "id" | "tenantId_locationId_code">
 
 export type InventoryItemOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
@@ -569,8 +569,9 @@ export type InventoryItemOrderByRelevanceInput = {
   search: string
 }
 
-export type InventoryItemTenantIdCodeCompoundUniqueInput = {
+export type InventoryItemTenantIdLocationIdCodeCompoundUniqueInput = {
   tenantId: string
+  locationId: string
   code: string
 }
 

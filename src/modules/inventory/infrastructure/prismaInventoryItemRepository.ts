@@ -13,6 +13,7 @@ import {
   StockMovementResult,
 } from "../domain/inventoryItem.repository";
 import { InventoryItemNotFoundError } from "../domain/inventoryItem.errors";
+import { checkAndNotifyLowStock } from "../application/inventoryNotification.service";
 
 export class PrismaInventoryItemRepository implements InventoryItemRepository {
   async save(item: InventoryItemEntity): Promise<InventoryItemEntity> {
@@ -116,9 +117,14 @@ export class PrismaInventoryItemRepository implements InventoryItemRepository {
   async findByCode(
     code: string,
     tenantId: string,
+    locationId?: string | null,
   ): Promise<InventoryItemEntity | null> {
     const row = await db().inventoryItem.findFirst({
-      where: { code, tenantId },
+      where: {
+        code,
+        tenantId,
+        ...(locationId ? { locationId } : {}),
+      },
     });
     return row ? this.toDomain(row) : null;
   }
@@ -220,7 +226,13 @@ export class PrismaInventoryItemRepository implements InventoryItemRepository {
         },
       });
 
-      return { item: this.toDomain(updatedRow), movementId: movement.id };
+      const result = { item: this.toDomain(updatedRow), movementId: movement.id };
+
+      if (entity.isLowStock()) {
+        void checkAndNotifyLowStock(tenantId, inventoryItemId).catch(console.error);
+      }
+
+      return result;
     });
   }
   async findMovementById(

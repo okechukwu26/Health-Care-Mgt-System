@@ -964,9 +964,12 @@ router.get(
   "/all/locations",
   async (req: Request, res: Response, next: NextFunction) => {
     try {
-      const { tenantId } = req.auth as AuthContext;
+      const { tenantId, isSuperAdmin, assignedLocationId } = req.auth as AuthContext;
 
-      const data = await getAllPaginatedLocation.getLocations(tenantId);
+      let data = await getAllPaginatedLocation.getLocations(tenantId);
+      if (!isSuperAdmin && assignedLocationId) {
+        data = data.filter((loc: any) => loc.id === assignedLocationId);
+      }
       successHandler(res, {
         data,
         message: "okay",

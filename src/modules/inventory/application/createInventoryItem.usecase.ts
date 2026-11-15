@@ -90,6 +90,7 @@ export class CreateInventoryItemUsecase {
       input.name,
       input.type,
       input.tenantId,
+      input.locationId,
     );
 
     const item = InventoryItemEntity.create({
@@ -98,7 +99,7 @@ export class CreateInventoryItemUsecase {
       name: input.name,
       type: input.type,
       isActive: input.isActive!,
-      currentStock: Number(input.currentStock),
+      currentStock: 0, // Stock can only be increased via procurement purchase reception
       unitCost: Number(input.unitCost),
       ...(input.locationId !== undefined && { locationId: input.locationId }),
       ...(input.description !== undefined && {
@@ -129,11 +130,16 @@ export class CreateInventoryItemUsecase {
     name: string,
     type: InventoryItemType,
     tenantId: string,
+    locationId?: string,
   ): Promise<string> {
     const MAX_ATTEMPTS = 5;
     for (let attempt = 0; attempt < MAX_ATTEMPTS; attempt++) {
       const code = generateInventoryCode(name, type);
-      const existing = await this.inventoryRepo.findByCode(code, tenantId);
+      const existing = await this.inventoryRepo.findByCode(
+        code,
+        tenantId,
+        locationId,
+      );
       if (!existing) return code;
     }
     throw new BadRequestError(

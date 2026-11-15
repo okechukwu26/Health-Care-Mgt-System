@@ -6,11 +6,14 @@ export interface AuthContext {
   tenantId: string;
 
   membershipId: string;
+  membershipType?: string;
 
   roles: Roles[];
   tenantName: string;
 
   sessionId: string;
+  isSuperAdmin: boolean;
+  assignedLocationId?: string | null;
   currentSubscription: {
     id: string;
     trialEndsAt: Date;

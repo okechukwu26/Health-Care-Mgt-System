@@ -27,6 +27,7 @@ export class PaystackGateway implements PaymentGateway {
   async chargeAuthorization(
     input: ChargeAuthorizationInput,
   ): Promise<ChargeAuthorizationResult> {
+    console.log({ input }, configs.PAYSTACK_SECRET_KEY);
     const res = await fetch(
       `${PAYSTACK_BASE}/transaction/charge_authorization`,
       {
@@ -51,6 +52,7 @@ export class PaystackGateway implements PaymentGateway {
   async initializeTransaction(
     input: InitializeTransactionInput,
   ): Promise<InitializeTransactionResult> {
+    console.log({ input }, configs.PAYSTACK_SECRET_KEY);
     const res = await fetch(`${PAYSTACK_BASE}/transaction/initialize`, {
       method: "POST",
       headers: this.headers(),
@@ -64,6 +66,7 @@ export class PaystackGateway implements PaymentGateway {
       }),
     });
     const json = await res.json();
+    console.log({ json });
     if (!json.status) throw new Error(`Paystack init failed: ${json.message}`);
 
     return {

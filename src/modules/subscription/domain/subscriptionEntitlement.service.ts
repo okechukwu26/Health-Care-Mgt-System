@@ -1,6 +1,6 @@
 // domain/subscriptionEntitlement.service.ts
 import { db } from "../../../shared/kernel/prisma";
-import { FeatureKey, LimitKey } from "../../../generated/prisma/enums";
+import { FeatureKey, LimitKey, PlanTier } from "../../../generated/prisma/enums";
 import { limitUsageResolvers } from "../infrastructure/limitUsageResolvers";
 import {
   SubscriptionNotEntitledError,
@@ -39,6 +39,7 @@ export class SubscriptionEntitlementService {
         currentPeriodEnd: true,
         plan: {
           select: {
+            tier: true,
             features: { select: { key: true, enabled: true } },
             limits: { select: { key: true, value: true } },
           },
@@ -53,6 +54,11 @@ export class SubscriptionEntitlementService {
     }
 
     this.assertEntitled(subscription);
+
+    // Enterprise tier has unlimited limits and all features unlocked
+    if (subscription.plan?.tier === PlanTier.ENTERPRISE) {
+      return { allowed: true, limit: null, currentUsage: null };
+    }
 
     if (input.feature) {
       const feature = subscription.plan.features.find(

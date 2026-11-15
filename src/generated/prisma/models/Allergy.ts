@@ -256,6 +256,7 @@ export type AllergyOrderByWithRelationInput = {
 
 export type AllergyWhereUniqueInput = Prisma.AtLeast<{
   id?: string
+  tenantId_patientId_substance?: Prisma.AllergyTenantIdPatientIdSubstanceCompoundUniqueInput
   AND?: Prisma.AllergyWhereInput | Prisma.AllergyWhereInput[]
   OR?: Prisma.AllergyWhereInput[]
   NOT?: Prisma.AllergyWhereInput | Prisma.AllergyWhereInput[]
@@ -271,7 +272,7 @@ export type AllergyWhereUniqueInput = Prisma.AtLeast<{
   deletedAt?: Prisma.DateTimeNullableFilter<"Allergy"> | Date | string | null
   tenant?: Prisma.XOR<Prisma.TenantScalarRelationFilter, Prisma.TenantWhereInput>
   patient?: Prisma.XOR<Prisma.PatientScalarRelationFilter, Prisma.PatientWhereInput>
-}, "id">
+}, "id" | "tenantId_patientId_substance">
 
 export type AllergyOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
@@ -407,6 +408,12 @@ export type AllergyOrderByRelevanceInput = {
   fields: Prisma.AllergyOrderByRelevanceFieldEnum | Prisma.AllergyOrderByRelevanceFieldEnum[]
   sort: Prisma.SortOrder
   search: string
+}
+
+export type AllergyTenantIdPatientIdSubstanceCompoundUniqueInput = {
+  tenantId: string
+  patientId: string
+  substance: string
 }
 
 export type AllergyCountOrderByAggregateInput = {

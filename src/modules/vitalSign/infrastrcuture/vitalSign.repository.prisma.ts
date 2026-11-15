@@ -50,29 +50,35 @@ export class PrismaVitalSignRepository implements VitalSignRepository {
   async findAllVital(
     where: Prisma.VitalSignWhereInput,
     include: Prisma.VitalSignInclude,
-  ): Promise<VitalSignProps[] | []> {
+  ): Promise<any[]> {
     const rows = await db().vitalSign.findMany({
       where,
       include,
       orderBy: {
-        createdAt: "desc",
+        recordedAt: "desc",
       },
     });
-    return rows.length ? rows.map((item) => this.toDomain(item).toProps()) : [];
+    return rows.length
+      ? rows.map((item) => ({
+          ...this.toDomain(item).toProps(),
+          patient: (item as any).patient,
+          encounter: (item as any).encounter,
+        }))
+      : [];
   }
   async getPaginatedVitals(
     page: number,
     limit: number,
     where: Prisma.VitalSignWhereInput,
     include: Prisma.VitalSignInclude,
-  ): Promise<PaginatedResult<VitalSignProps[] | []>> {
+  ): Promise<PaginatedResult<any>> {
     return paginate("vitalSign", {
       page,
       limit,
       where,
       include,
       orderBy: {
-        createdAt: "desc",
+        recordedAt: "desc",
       },
     });
   }

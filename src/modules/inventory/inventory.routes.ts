@@ -171,25 +171,23 @@ router.get(
   async (req: Request, res: Response, next: NextFunction) => {
     try {
       const { tenantId } = req.auth as AuthContext;
-      const { page, limit, search, type, locationId, active } =
-        req.query as unknown as {
-          page?: string;
-          limit?: string;
-          search?: string;
-          type?: string;
-          locationId?: string;
-          active?: string;
-        };
+      const pageNum = req.query.page ? Math.max(1, parseInt(String(req.query.page), 10) || 1) : 1;
+      const limitNum = req.query.limit ? Math.max(1, parseInt(String(req.query.limit), 10) || 10) : 10;
+      const searchStr = req.query.search ? String(req.query.search).trim() : undefined;
+      const typeStr = req.query.type && req.query.type !== "ALL" ? String(req.query.type).trim() : undefined;
+      const locationIdStr = req.query.locationId ? String(req.query.locationId).trim() : undefined;
+      const activeStr = req.query.active !== undefined ? String(req.query.active).trim() : undefined;
 
       const data = await getInventoryItemUsecase.getAllItems({
         tenantId,
-        page: Number(page!),
-        limit: Number(limit!),
-        search: search!,
-        type: type!,
-        locationId: locationId!,
-        active: active!,
+        page: pageNum,
+        limit: limitNum,
+        search: searchStr,
+        type: typeStr,
+        locationId: locationIdStr,
+        active: activeStr,
       });
+
 
       successHandler(res, {
         data,

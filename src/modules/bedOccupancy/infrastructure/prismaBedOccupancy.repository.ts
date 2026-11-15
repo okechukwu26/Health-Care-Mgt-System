@@ -457,13 +457,14 @@ export class PrismaBedOccupancyRepository implements IBedOccupancyRepository {
   ): Promise<BedOccupancy> {
     const props = occupancy.toProps();
     const prisma = db();
+    const checkOutAt = props.checkOutAt ?? new Date();
 
-    const [updatedRow] = await prisma.$transaction([
+    const txOps: any[] = [
       prisma.bedOccupancy.update({
         where: { id: props.id },
         data: {
           status: "CHECKED_OUT",
-          checkOutAt: props.checkOutAt ?? new Date(),
+          checkOutAt,
           checkedOutById: props.checkedOutById,
           dischargeNote: props.dischargeNote,
           updatedAt: props.updatedAt,
@@ -474,7 +475,40 @@ export class PrismaBedOccupancyRepository implements IBedOccupancyRepository {
         where: { id: bedId, tenantId },
         data: { status: nextBedStatus },
       }),
-    ]);
+    ];
+
+    if (props.admissionId) {
+      txOps.push(
+        prisma.admission.updateMany({
+          where: { id: props.admissionId, tenantId },
+          data: {
+            status: "DISCHARGED",
+            dischargedAt: checkOutAt,
+            dischargedById: props.checkedOutById,
+            dischargeSummary: props.dischargeNote,
+          },
+        }),
+      );
+    } else {
+      txOps.push(
+        prisma.admission.updateMany({
+          where: {
+            patientId: props.patientId,
+            bedId,
+            tenantId,
+            status: "ADMITTED",
+          },
+          data: {
+            status: "DISCHARGED",
+            dischargedAt: checkOutAt,
+            dischargedById: props.checkedOutById,
+            dischargeSummary: props.dischargeNote,
+          },
+        }),
+      );
+    }
+
+    const [updatedRow] = await prisma.$transaction(txOps);
 
     return this.toDomain(updatedRow);
   }
@@ -495,7 +529,7 @@ export class PrismaBedOccupancyRepository implements IBedOccupancyRepository {
     const prisma = db();
     const fromBedStatus = params.fromBedNextStatus ?? "AVAILABLE";
 
-    const [updatedPrev, createdNew] = await prisma.$transaction([
+    const txOps: any[] = [
       prisma.bedOccupancy.update({
         where: { id: currentProps.id },
         data: {
@@ -530,7 +564,34 @@ export class PrismaBedOccupancyRepository implements IBedOccupancyRepository {
         where: { id: params.toBedId, tenantId: params.tenantId },
         data: { status: "OCCUPIED" },
       }),
-    ]);
+    ];
+
+    if (currentProps.admissionId) {
+      txOps.push(
+        prisma.admission.updateMany({
+          where: { id: currentProps.admissionId, tenantId: params.tenantId },
+          data: {
+            bedId: params.toBedId,
+          },
+        }),
+      );
+    } else {
+      txOps.push(
+        prisma.admission.updateMany({
+          where: {
+            patientId: currentProps.patientId,
+            bedId: params.fromBedId,
+            tenantId: params.tenantId,
+            status: "ADMITTED",
+          },
+          data: {
+            bedId: params.toBedId,
+          },
+        }),
+      );
+    }
+
+    const [updatedPrev, createdNew] = await prisma.$transaction(txOps);
 
     return {
       previousOccupancy: this.toDomain(updatedPrev),

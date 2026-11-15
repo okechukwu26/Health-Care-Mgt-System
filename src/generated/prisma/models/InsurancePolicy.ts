@@ -285,6 +285,7 @@ export type InsurancePolicyOrderByWithRelationInput = {
 
 export type InsurancePolicyWhereUniqueInput = Prisma.AtLeast<{
   id?: string
+  tenantId_patientId_providerName_policyNumber?: Prisma.InsurancePolicyTenantIdPatientIdProviderNamePolicyNumberCompoundUniqueInput
   AND?: Prisma.InsurancePolicyWhereInput | Prisma.InsurancePolicyWhereInput[]
   OR?: Prisma.InsurancePolicyWhereInput[]
   NOT?: Prisma.InsurancePolicyWhereInput | Prisma.InsurancePolicyWhereInput[]
@@ -304,7 +305,7 @@ export type InsurancePolicyWhereUniqueInput = Prisma.AtLeast<{
   deletedAt?: Prisma.DateTimeNullableFilter<"InsurancePolicy"> | Date | string | null
   tenant?: Prisma.XOR<Prisma.TenantScalarRelationFilter, Prisma.TenantWhereInput>
   patient?: Prisma.XOR<Prisma.PatientScalarRelationFilter, Prisma.PatientWhereInput>
-}, "id">
+}, "id" | "tenantId_patientId_providerName_policyNumber">
 
 export type InsurancePolicyOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
@@ -476,6 +477,13 @@ export type InsurancePolicyOrderByRelevanceInput = {
   fields: Prisma.InsurancePolicyOrderByRelevanceFieldEnum | Prisma.InsurancePolicyOrderByRelevanceFieldEnum[]
   sort: Prisma.SortOrder
   search: string
+}
+
+export type InsurancePolicyTenantIdPatientIdProviderNamePolicyNumberCompoundUniqueInput = {
+  tenantId: string
+  patientId: string
+  providerName: string
+  policyNumber: string
 }
 
 export type InsurancePolicyCountOrderByAggregateInput = {
