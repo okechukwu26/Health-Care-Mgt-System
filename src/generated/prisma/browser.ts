@@ -307,6 +307,11 @@ export type StaffProfile = Prisma.StaffProfileModel
  */
 export type StaffAssignment = Prisma.StaffAssignmentModel
 /**
+ * Model StaffCredential
+ * 
+ */
+export type StaffCredential = Prisma.StaffCredentialModel
+/**
  * Model Ward
  * 
  */

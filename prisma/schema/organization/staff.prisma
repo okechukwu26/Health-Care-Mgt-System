@@ -22,6 +22,7 @@ model StaffProfile {
   isActive        Boolean   @default(true)
 
   assignments      StaffAssignment[]
+  credentials      StaffCredential[]
   shifts           Shift[]
   shiftAttendances ShiftAttendance[]
 
@@ -62,4 +63,55 @@ model StaffAssignment {
   @@index([departmentId])
   @@index([staffProfileId, isActive])
   @@index([staffProfileId, isPrimary])
+}
+
+
+enum CredentialType {
+  DEGREE
+  MASTERS
+  DOCTORATE
+  O_LEVEL
+  PROFESSIONAL_CERT
+  LICENSE
+  FELLOWSHIP
+  RESIDENCY_CERT
+  OTHER
+}
+
+enum CredentialStatus {
+  PENDING
+  APPROVED
+  REJECTED
+}
+
+model StaffCredential {
+  id             String           @id @default(uuid())
+  tenantId       String
+  staffProfileId String
+  type           CredentialType
+  title          String
+  description    String?
+  fileUrl        String
+  fileKey        String?
+  status         CredentialStatus @default(PENDING)
+
+  reviewedById      String?
+  reviewedAt        DateTime?
+  rejectionReason   String?
+
+  issuedBy          String?
+  issuedDate        DateTime?
+  expiryDate        DateTime?
+
+  tenant       Tenant       @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  staffProfile StaffProfile @relation(fields: [staffProfileId], references: [id], onDelete: Cascade)
+  reviewedBy   Membership?  @relation("CredentialReviewer", fields: [reviewedById], references: [id], onDelete: SetNull)
+
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+  deletedAt DateTime?
+
+  @@index([tenantId, staffProfileId])
+  @@index([tenantId, status])
+  @@index([staffProfileId, status])
 }

@@ -439,6 +439,30 @@ export const DeliveryStatus = {
 export type DeliveryStatus = (typeof DeliveryStatus)[keyof typeof DeliveryStatus]
 
 
+export const CredentialType = {
+  DEGREE: 'DEGREE',
+  MASTERS: 'MASTERS',
+  DOCTORATE: 'DOCTORATE',
+  O_LEVEL: 'O_LEVEL',
+  PROFESSIONAL_CERT: 'PROFESSIONAL_CERT',
+  LICENSE: 'LICENSE',
+  FELLOWSHIP: 'FELLOWSHIP',
+  RESIDENCY_CERT: 'RESIDENCY_CERT',
+  OTHER: 'OTHER'
+} as const
+
+export type CredentialType = (typeof CredentialType)[keyof typeof CredentialType]
+
+
+export const CredentialStatus = {
+  PENDING: 'PENDING',
+  APPROVED: 'APPROVED',
+  REJECTED: 'REJECTED'
+} as const
+
+export type CredentialStatus = (typeof CredentialStatus)[keyof typeof CredentialStatus]
+
+
 export const AllergySeverity = {
   MILD: 'MILD',
   MODERATE: 'MODERATE',

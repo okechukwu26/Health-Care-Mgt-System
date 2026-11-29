@@ -263,15 +263,25 @@ export interface AuditLogItemProps {
 export interface TenantSettingsProps {
   id: string;
   facilityName: string;
+  legalName?: string;
+  slug?: string;
   tagline: string;
   email: string;
   phone: string;
+  website?: string;
   address: string;
   currency: string;
+  defaultCurrency?: string;
   taxRatePercent: number;
   timezone: string;
+  defaultTimezone?: string;
+  defaultLocale?: string;
+  operatingHours?: string;
   emergencyHotline: string;
-  logoUrl?: string | undefined;
+  logoUrl?: string | null;
+  requireTriageBeforeDoctor?: boolean;
+  autoGenerateInvoiceOnAdmission?: boolean;
+  enableLowStockEmailAlerts?: boolean;
 }
 
 export interface PatientPortalUserProps {

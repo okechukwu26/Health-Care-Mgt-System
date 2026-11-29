@@ -104,6 +104,7 @@ export const ModelName = {
   RotaNotificationDelivery: 'RotaNotificationDelivery',
   StaffProfile: 'StaffProfile',
   StaffAssignment: 'StaffAssignment',
+  StaffCredential: 'StaffCredential',
   Ward: 'Ward',
   Allergy: 'Allergy',
   EmergencyContact: 'EmergencyContact',
@@ -1226,6 +1227,30 @@ export const StaffAssignmentScalarFieldEnum = {
 } as const
 
 export type StaffAssignmentScalarFieldEnum = (typeof StaffAssignmentScalarFieldEnum)[keyof typeof StaffAssignmentScalarFieldEnum]
+
+
+export const StaffCredentialScalarFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  staffProfileId: 'staffProfileId',
+  type: 'type',
+  title: 'title',
+  description: 'description',
+  fileUrl: 'fileUrl',
+  fileKey: 'fileKey',
+  status: 'status',
+  reviewedById: 'reviewedById',
+  reviewedAt: 'reviewedAt',
+  rejectionReason: 'rejectionReason',
+  issuedBy: 'issuedBy',
+  issuedDate: 'issuedDate',
+  expiryDate: 'expiryDate',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+  deletedAt: 'deletedAt'
+} as const
+
+export type StaffCredentialScalarFieldEnum = (typeof StaffCredentialScalarFieldEnum)[keyof typeof StaffCredentialScalarFieldEnum]
 
 
 export const WardScalarFieldEnum = {
@@ -2591,6 +2616,22 @@ export const StaffAssignmentOrderByRelevanceFieldEnum = {
 } as const
 
 export type StaffAssignmentOrderByRelevanceFieldEnum = (typeof StaffAssignmentOrderByRelevanceFieldEnum)[keyof typeof StaffAssignmentOrderByRelevanceFieldEnum]
+
+
+export const StaffCredentialOrderByRelevanceFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  staffProfileId: 'staffProfileId',
+  title: 'title',
+  description: 'description',
+  fileUrl: 'fileUrl',
+  fileKey: 'fileKey',
+  reviewedById: 'reviewedById',
+  rejectionReason: 'rejectionReason',
+  issuedBy: 'issuedBy'
+} as const
+
+export type StaffCredentialOrderByRelevanceFieldEnum = (typeof StaffCredentialOrderByRelevanceFieldEnum)[keyof typeof StaffCredentialOrderByRelevanceFieldEnum]
 
 
 export const WardOrderByRelevanceFieldEnum = {

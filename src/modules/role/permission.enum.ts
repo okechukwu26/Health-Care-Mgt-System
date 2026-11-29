@@ -669,6 +669,18 @@ export enum PermissionCode {
 
   // ============================================================
 
+  // STAFF CREDENTIALS
+
+  // ============================================================
+
+  StaffCredentialRead = "staff-credential:read",
+
+  StaffCredentialUpload = "staff-credential:upload",
+
+  StaffCredentialApprove = "staff-credential:approve",
+
+  // ============================================================
+
   // ROTA / SHIFTS
 
   // ============================================================

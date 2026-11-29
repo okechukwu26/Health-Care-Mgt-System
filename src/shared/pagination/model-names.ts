@@ -31,7 +31,7 @@ export type ModelName =
   | "patientAccount"
   | "tenantConnection"
   | "patientTransfer"
-  | "ward";
+  | "ward" | "staffCredential"
 
 export type IncludeArgs =
   | Prisma.TenantInclude
@@ -63,7 +63,7 @@ export type IncludeArgs =
   | Prisma.PatientAccountInclude
   | Prisma.TenantConnectionInclude
   | Prisma.PatientTransferInclude
-  | Prisma.WardInclude;
+  | Prisma.WardInclude | Prisma.StaffCredentialInclude;
 
 export type SelectArgs =
   | Prisma.TenantSelect
@@ -95,7 +95,7 @@ export type SelectArgs =
   | Prisma.PatientAccountSelect
   | Prisma.TenantConnectionSelect
   | Prisma.PatientTransferSelect
-  | Prisma.WardSelect;
+  | Prisma.WardSelect | Prisma.StaffCredentialSelect;
 
 export type WhereInputArgs =
   | Prisma.TenantWhereInput
@@ -128,4 +128,4 @@ export type WhereInputArgs =
   | Prisma.PatientAccountWhereInput
   | Prisma.TenantConnectionWhereInput
   | Prisma.PatientTransferWhereInput
-  | Prisma.WardWhereInput;
+  | Prisma.WardWhereInput | Prisma.StaffCredentialWhereInput;

@@ -32,6 +32,7 @@ model Tenant {
   departments           Department[]
   staffProfiles         StaffProfile[]
   staffAssignments      StaffAssignment[]
+  staffCredentials      StaffCredential[]
   calendars             Calendar[]
   calendarEvents        CalendarEvent[]
   shiftTemplates        ShiftTemplate[]

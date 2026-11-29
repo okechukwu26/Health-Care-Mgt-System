@@ -437,6 +437,7 @@ export const ModelName = {
   RotaNotificationDelivery: 'RotaNotificationDelivery',
   StaffProfile: 'StaffProfile',
   StaffAssignment: 'StaffAssignment',
+  StaffCredential: 'StaffCredential',
   Ward: 'Ward',
   Allergy: 'Allergy',
   EmergencyContact: 'EmergencyContact',
@@ -485,7 +486,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "membership" | "membershipRole" | "membershipInvite" | "membershipInviteRole" | "otp" | "rolePermission" | "permission" | "role" | "user" | "session" | "admission" | "appointment" | "appointmentChangeRequest" | "diagnoses" | "encounter" | "prescription" | "prescriptionItem" | "queueSequence" | "vitalSign" | "invoice" | "invoiceItem" | "payment" | "inventoryItem" | "stockImage" | "stockMovement" | "labOrder" | "labOrderItem" | "labTestCatalog" | "bedOccupancy" | "department" | "departmentImage" | "location" | "locationImage" | "room" | "bed" | "leaveRequest" | "calendar" | "calendarEvent" | "shiftTemplate" | "shift" | "shiftSwapRequest" | "shiftAttendance" | "attendanceEvent" | "shiftAttendanceBreak" | "shiftEodReport" | "incident" | "timesheetContainer" | "timesheetEntry" | "timesheet" | "rotaNotificationBatch" | "rotaNotificationDelivery" | "staffProfile" | "staffAssignment" | "ward" | "allergy" | "emergencyContact" | "insurancePolicy" | "patient" | "patientAccount" | "patientSession" | "tenantConnection" | "patientTransfer" | "dispenseRecord" | "dispenseItem" | "medication" | "radiologyOrder" | "radiologyOrderItem" | "radiologyTestCatalog" | "country" | "state" | "city" | "auditLog" | "notification" | "fileAttachment" | "tenantSetting" | "subscriptionPlan" | "planPrice" | "planPriceProvider" | "planLimit" | "planFeature" | "tenantSubscription" | "subscriptionProvider" | "paymentWebhookEvent" | "tenantSubscriptionEvent" | "tenant" | "mrnSequence"
+    modelProps: "membership" | "membershipRole" | "membershipInvite" | "membershipInviteRole" | "otp" | "rolePermission" | "permission" | "role" | "user" | "session" | "admission" | "appointment" | "appointmentChangeRequest" | "diagnoses" | "encounter" | "prescription" | "prescriptionItem" | "queueSequence" | "vitalSign" | "invoice" | "invoiceItem" | "payment" | "inventoryItem" | "stockImage" | "stockMovement" | "labOrder" | "labOrderItem" | "labTestCatalog" | "bedOccupancy" | "department" | "departmentImage" | "location" | "locationImage" | "room" | "bed" | "leaveRequest" | "calendar" | "calendarEvent" | "shiftTemplate" | "shift" | "shiftSwapRequest" | "shiftAttendance" | "attendanceEvent" | "shiftAttendanceBreak" | "shiftEodReport" | "incident" | "timesheetContainer" | "timesheetEntry" | "timesheet" | "rotaNotificationBatch" | "rotaNotificationDelivery" | "staffProfile" | "staffAssignment" | "staffCredential" | "ward" | "allergy" | "emergencyContact" | "insurancePolicy" | "patient" | "patientAccount" | "patientSession" | "tenantConnection" | "patientTransfer" | "dispenseRecord" | "dispenseItem" | "medication" | "radiologyOrder" | "radiologyOrderItem" | "radiologyTestCatalog" | "country" | "state" | "city" | "auditLog" | "notification" | "fileAttachment" | "tenantSetting" | "subscriptionPlan" | "planPrice" | "planPriceProvider" | "planLimit" | "planFeature" | "tenantSubscription" | "subscriptionProvider" | "paymentWebhookEvent" | "tenantSubscriptionEvent" | "tenant" | "mrnSequence"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -3987,6 +3988,72 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    StaffCredential: {
+      payload: Prisma.$StaffCredentialPayload<ExtArgs>
+      fields: Prisma.StaffCredentialFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.StaffCredentialFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$StaffCredentialPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.StaffCredentialFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$StaffCredentialPayload>
+        }
+        findFirst: {
+          args: Prisma.StaffCredentialFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$StaffCredentialPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.StaffCredentialFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$StaffCredentialPayload>
+        }
+        findMany: {
+          args: Prisma.StaffCredentialFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$StaffCredentialPayload>[]
+        }
+        create: {
+          args: Prisma.StaffCredentialCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$StaffCredentialPayload>
+        }
+        createMany: {
+          args: Prisma.StaffCredentialCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        delete: {
+          args: Prisma.StaffCredentialDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$StaffCredentialPayload>
+        }
+        update: {
+          args: Prisma.StaffCredentialUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$StaffCredentialPayload>
+        }
+        deleteMany: {
+          args: Prisma.StaffCredentialDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.StaffCredentialUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        upsert: {
+          args: Prisma.StaffCredentialUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$StaffCredentialPayload>
+        }
+        aggregate: {
+          args: Prisma.StaffCredentialAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateStaffCredential>
+        }
+        groupBy: {
+          args: Prisma.StaffCredentialGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.StaffCredentialGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.StaffCredentialCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.StaffCredentialCountAggregateOutputType> | number
+        }
+      }
+    }
     Ward: {
       payload: Prisma.$WardPayload<ExtArgs>
       fields: Prisma.WardFieldRefs
@@ -7277,6 +7344,30 @@ export const StaffAssignmentScalarFieldEnum = {
 export type StaffAssignmentScalarFieldEnum = (typeof StaffAssignmentScalarFieldEnum)[keyof typeof StaffAssignmentScalarFieldEnum]
 
 
+export const StaffCredentialScalarFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  staffProfileId: 'staffProfileId',
+  type: 'type',
+  title: 'title',
+  description: 'description',
+  fileUrl: 'fileUrl',
+  fileKey: 'fileKey',
+  status: 'status',
+  reviewedById: 'reviewedById',
+  reviewedAt: 'reviewedAt',
+  rejectionReason: 'rejectionReason',
+  issuedBy: 'issuedBy',
+  issuedDate: 'issuedDate',
+  expiryDate: 'expiryDate',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+  deletedAt: 'deletedAt'
+} as const
+
+export type StaffCredentialScalarFieldEnum = (typeof StaffCredentialScalarFieldEnum)[keyof typeof StaffCredentialScalarFieldEnum]
+
+
 export const WardScalarFieldEnum = {
   id: 'id',
   tenantId: 'tenantId',
@@ -8642,6 +8733,22 @@ export const StaffAssignmentOrderByRelevanceFieldEnum = {
 export type StaffAssignmentOrderByRelevanceFieldEnum = (typeof StaffAssignmentOrderByRelevanceFieldEnum)[keyof typeof StaffAssignmentOrderByRelevanceFieldEnum]
 
 
+export const StaffCredentialOrderByRelevanceFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  staffProfileId: 'staffProfileId',
+  title: 'title',
+  description: 'description',
+  fileUrl: 'fileUrl',
+  fileKey: 'fileKey',
+  reviewedById: 'reviewedById',
+  rejectionReason: 'rejectionReason',
+  issuedBy: 'issuedBy'
+} as const
+
+export type StaffCredentialOrderByRelevanceFieldEnum = (typeof StaffCredentialOrderByRelevanceFieldEnum)[keyof typeof StaffCredentialOrderByRelevanceFieldEnum]
+
+
 export const WardOrderByRelevanceFieldEnum = {
   id: 'id',
   tenantId: 'tenantId',
@@ -9416,6 +9523,20 @@ export type EnumDeliveryStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$P
 
 
 /**
+ * Reference to a field of type 'CredentialType'
+ */
+export type EnumCredentialTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'CredentialType'>
+    
+
+
+/**
+ * Reference to a field of type 'CredentialStatus'
+ */
+export type EnumCredentialStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'CredentialStatus'>
+    
+
+
+/**
  * Reference to a field of type 'AllergySeverity'
  */
 export type EnumAllergySeverityFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'AllergySeverity'>
@@ -9723,6 +9844,7 @@ export type GlobalOmitConfig = {
   rotaNotificationDelivery?: Prisma.RotaNotificationDeliveryOmit
   staffProfile?: Prisma.StaffProfileOmit
   staffAssignment?: Prisma.StaffAssignmentOmit
+  staffCredential?: Prisma.StaffCredentialOmit
   ward?: Prisma.WardOmit
   allergy?: Prisma.AllergyOmit
   emergencyContact?: Prisma.EmergencyContactOmit

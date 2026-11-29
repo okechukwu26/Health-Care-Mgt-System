@@ -19,6 +19,7 @@ import { DepartmentRouter } from "./modules/department/department.routes";
 import { RoleRouter } from "./modules/role/role.routes";
 import { StaffAssignmentRouter } from "./modules/staffAssignment/staffAssignment.routes";
 import { StaffProfileRouter } from "./modules/staffProfile/staff.routes";
+import { StaffCredentialRouter } from "./modules/staffCredential/staffCredential.routes";
 import { patientRouter } from "./modules/patient/patient.routes";
 import { EmergencyContactRouter } from "./modules/patient/emergencyContact.routes";
 import { AllergyRouter } from "./modules/patient/allergy.routes";
@@ -56,6 +57,7 @@ import {
   ProcurementRouter,
   AssetsRouter,
   PayrollRouter,
+  SettingsRouter,
 } from "./modules/operations/operations.routes";
 import { RotaRouter } from "./modules/rota";
 import { ShiftRouter } from "./modules/shift";
@@ -122,6 +124,7 @@ app.use("/api/v1/blood-bank", BloodBankRouter);
 app.use("/api/v1/procurement", ProcurementRouter);
 app.use("/api/v1/assets", AssetsRouter);
 app.use("/api/v1/payroll", PayrollRouter);
+app.use("/api/v1/tenant-settings", SettingsRouter);
 // Operations routes backed by in-process demo arrays are deliberately not
 // mounted. Re-enable each route only after its tenant-scoped Prisma model and
 // repository are implemented.
@@ -139,6 +142,7 @@ app.use("/api/v1/departments", DepartmentRouter);
 app.use("/api/v1/role", RoleRouter);
 app.use("/api/v1/staff-assignment", StaffAssignmentRouter);
 app.use("/api/v1/staff-profile", StaffProfileRouter);
+app.use("/api/v1/staff-credentials", StaffCredentialRouter);
 app.use("/api/v1/patients", patientRouter);
 app.use("/api/v1/emergency-contacts", EmergencyContactRouter);
 app.use("/api/v1/allergies", AllergyRouter);

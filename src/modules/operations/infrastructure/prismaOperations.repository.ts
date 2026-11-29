@@ -1,6 +1,8 @@
 import { IOperationsRepository } from "../domain/operations.repository";
 import { db } from "../../../shared/kernel/prisma";
-import { BadRequestError } from "../../../errors";
+import { BadRequestError, NotFoundError } from "../../../errors";
+import { Prisma } from "../../../generated/prisma/client";
+import { Currency } from "../../../generated/prisma/enums";
 import {
   PatientTransferProps,
   NursingCarePlanProps,
@@ -37,8 +39,34 @@ const tenantStaffMap = new Map<string, StaffProfileProps[]>();
 const tenantShiftsMap = new Map<string, StaffShiftProps[]>();
 const tenantAttendanceMap = new Map<string, AttendanceRecordProps[]>();
 const tenantLeavesMap = new Map<string, LeaveRequestProps[]>();
-const tenantSettingsMap = new Map<string, TenantSettingsProps>();
 const tenantPortalUsersMap = new Map<string, PatientPortalUserProps[]>();
+
+const TENANT_SETTING_KEYS = [
+  "tagline",
+  "address",
+  "taxRatePercent",
+  "emergencyHotline",
+  "operatingHours",
+  "requireTriageBeforeDoctor",
+  "autoGenerateInvoiceOnAdmission",
+  "enableLowStockEmailAlerts",
+] as const;
+
+function settingString(value: unknown): string {
+  return typeof value === "string" ? value : "";
+}
+
+function settingNumber(value: unknown): number {
+  return typeof value === "number" && Number.isFinite(value) ? value : 0;
+}
+
+function settingBoolean(value: unknown): boolean | undefined {
+  return typeof value === "boolean" ? value : undefined;
+}
+
+function isCurrency(value: string): value is Currency {
+  return (Object.values(Currency) as string[]).includes(value);
+}
 
 export class PrismaOperationsRepository implements IOperationsRepository {
   async getTransfers(tenantId: string, search?: string, status?: string): Promise<PatientTransferProps[]> {
@@ -1205,49 +1233,130 @@ export class PrismaOperationsRepository implements IOperationsRepository {
   }
 
   async getTenantSettings(tenantId: string): Promise<TenantSettingsProps> {
-    const cached = tenantSettingsMap.get(tenantId);
-    if (cached) return cached;
+    const prisma = db();
+    const tenant = await prisma.tenant.findUnique({
+      where: { id: tenantId },
+    });
+    if (!tenant) throw new NotFoundError("Tenant not found");
 
-    try {
-      const tenant = await db().tenant.findUnique({
-        where: { id: tenantId },
-      });
+    const rows = await prisma.tenantSetting.findMany({
+      where: { tenantId, key: { in: [...TENANT_SETTING_KEYS] } },
+    });
+    const extras = new Map(rows.map((row) => [row.key, row.value]));
+    const currency = tenant.defaultCurrency;
+    const requireTriageBeforeDoctor = settingBoolean(
+      extras.get("requireTriageBeforeDoctor"),
+    );
+    const autoGenerateInvoiceOnAdmission = settingBoolean(
+      extras.get("autoGenerateInvoiceOnAdmission"),
+    );
+    const enableLowStockEmailAlerts = settingBoolean(
+      extras.get("enableLowStockEmailAlerts"),
+    );
 
-      const settings: TenantSettingsProps = {
-        id: tenantId,
-        facilityName: tenant?.name || "VitalCore Medical Center",
-        tagline: "Comprehensive Healthcare System",
-        email: "admin@vitalcore.health",
-        phone: "+234 1 234 5678",
-        address: "Main Medical Center",
-        currency: "NGN",
-        taxRatePercent: 7.5,
-        timezone: "Africa/Lagos",
-        emergencyHotline: "+234 800 911 0000",
-      };
-      tenantSettingsMap.set(tenantId, settings);
-      return settings;
-    } catch {
-      return {
-        id: tenantId,
-        facilityName: "VitalCore Medical Center",
-        tagline: "Comprehensive Healthcare System",
-        email: "admin@vitalcore.health",
-        phone: "+234 1 234 5678",
-        address: "Main Medical Center",
-        currency: "NGN",
-        taxRatePercent: 7.5,
-        timezone: "Africa/Lagos",
-        emergencyHotline: "+234 800 911 0000",
-      };
-    }
+    return {
+      id: tenant.id,
+      facilityName: tenant.name,
+      legalName: tenant.legalName ?? "",
+      slug: tenant.slug,
+      tagline: settingString(extras.get("tagline")),
+      email: tenant.email ?? "",
+      phone: tenant.phone ?? "",
+      website: tenant.website ?? "",
+      logoUrl: tenant.logoUrl,
+      address: settingString(extras.get("address")),
+      currency,
+      defaultCurrency: currency,
+      taxRatePercent: settingNumber(extras.get("taxRatePercent")),
+      timezone: tenant.defaultTimezone || tenant.timezone || "UTC",
+      defaultTimezone: tenant.defaultTimezone,
+      defaultLocale: tenant.defaultLocale,
+      operatingHours: settingString(extras.get("operatingHours")),
+      emergencyHotline: settingString(extras.get("emergencyHotline")),
+      ...(requireTriageBeforeDoctor !== undefined
+        ? { requireTriageBeforeDoctor }
+        : {}),
+      ...(autoGenerateInvoiceOnAdmission !== undefined
+        ? { autoGenerateInvoiceOnAdmission }
+        : {}),
+      ...(enableLowStockEmailAlerts !== undefined
+        ? { enableLowStockEmailAlerts }
+        : {}),
+    };
   }
 
-  async updateTenantSettings(tenantId: string, data: Partial<TenantSettingsProps>): Promise<TenantSettingsProps> {
-    const current = await this.getTenantSettings(tenantId);
-    const updated = { ...current, ...data };
-    tenantSettingsMap.set(tenantId, updated);
-    return updated;
+  async updateTenantSettings(
+    tenantId: string,
+    data: Partial<TenantSettingsProps>,
+  ): Promise<TenantSettingsProps> {
+    const prisma = db();
+    const tenantData: Prisma.TenantUpdateInput = {};
+
+    if (data.facilityName !== undefined) tenantData.name = data.facilityName;
+    if (data.legalName !== undefined) tenantData.legalName = data.legalName || null;
+    if (data.email !== undefined) tenantData.email = data.email || null;
+    if (data.phone !== undefined) tenantData.phone = data.phone || null;
+    if (data.website !== undefined) tenantData.website = data.website || null;
+    if (data.logoUrl !== undefined) tenantData.logoUrl = data.logoUrl || null;
+
+    const currency = data.currency ?? data.defaultCurrency;
+    if (currency !== undefined) {
+      if (!isCurrency(currency)) throw new BadRequestError("Invalid currency");
+      tenantData.defaultCurrency = currency;
+    }
+
+    const timezone = data.timezone ?? data.defaultTimezone;
+    if (timezone !== undefined) {
+      tenantData.defaultTimezone = timezone;
+      tenantData.timezone = timezone;
+    }
+    if (data.defaultLocale !== undefined) tenantData.defaultLocale = data.defaultLocale;
+
+    if (Object.keys(tenantData).length > 0) {
+      try {
+        await prisma.tenant.update({ where: { id: tenantId }, data: tenantData });
+      } catch (err) {
+        if (
+          err &&
+          typeof err === "object" &&
+          "code" in err &&
+          err.code === "P2025"
+        ) {
+          throw new NotFoundError("Tenant not found");
+        }
+        throw err;
+      }
+    }
+
+    const extras: Record<string, Prisma.InputJsonValue> = {};
+    if (data.tagline !== undefined) extras.tagline = data.tagline;
+    if (data.address !== undefined) extras.address = data.address;
+    if (data.taxRatePercent !== undefined) {
+      extras.taxRatePercent = Number(data.taxRatePercent) || 0;
+    }
+    if (data.emergencyHotline !== undefined) extras.emergencyHotline = data.emergencyHotline;
+    if (data.operatingHours !== undefined) extras.operatingHours = data.operatingHours;
+    if (data.requireTriageBeforeDoctor !== undefined) {
+      extras.requireTriageBeforeDoctor = data.requireTriageBeforeDoctor;
+    }
+    if (data.autoGenerateInvoiceOnAdmission !== undefined) {
+      extras.autoGenerateInvoiceOnAdmission = data.autoGenerateInvoiceOnAdmission;
+    }
+    if (data.enableLowStockEmailAlerts !== undefined) {
+      extras.enableLowStockEmailAlerts = data.enableLowStockEmailAlerts;
+    }
+
+    await Promise.all(
+      Object.entries(extras).map(([key, value]) =>
+        prisma.tenantSetting.upsert({
+          where: { tenantId_key: { tenantId, key } },
+          create: { tenantId, key, value },
+          update: { value },
+        }),
+      ),
+    );
+
+    return this.getTenantSettings(tenantId);
   }
 
   async getPortalUsers(tenantId: string, search?: string): Promise<PatientPortalUserProps[]> {
