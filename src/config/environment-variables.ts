@@ -22,3 +22,8 @@ export const SMTP_USER = process.env.SMTP_USER as string;
 export const SMTP_PASS = process.env.SMTP_KEY as string;
 export const SMTP_PORT = Number(process.env.SMTP_PORT) || 587;
 export const SMTP_SECURE = process.env.SMTP_SECURE === "true";
+
+export const STRIPE_SECRET_KEY = process.env.STRIPE_SECRET_KEY;
+export const STRIPE_WEBHOOK_SECRET = process.env.STRIPE_WEBHOOK_SECRET;
+export const FLUTTERWAVE_SECRET_KEY = process.env.FLUTTERWAVE_SECRET_KEY;
+export const FLUTTERWAVE_WEBHOOK_HASH = process.env.FLUTTERWAVE_WEBHOOK_HASH;

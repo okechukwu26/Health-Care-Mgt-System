@@ -1,3 +1,4 @@
+import crypto from "node:crypto";
 import { InvalidWebhookSignatureError } from "../domain/payment.errors";
 import {
   PaymentGateway,
@@ -16,8 +17,12 @@ export class FlutterwaveGateway implements PaymentGateway {
   readonly provider = "FLUTTERWAVE" as const;
 
   private headers() {
+    const secretKey = process.env.FLUTTERWAVE_SECRET_KEY;
+    if (!secretKey) {
+      throw new Error("FLUTTERWAVE_SECRET_KEY is not configured");
+    }
     return {
-      Authorization: `Bearer ${process.env.FLUTTERWAVE_SECRET_KEY}`,
+      Authorization: `Bearer ${secretKey}`,
       "Content-Type": "application/json",
     };
   }
@@ -30,10 +35,7 @@ export class FlutterwaveGateway implements PaymentGateway {
       headers: this.headers(),
       body: JSON.stringify({
         tx_ref: input.reference,
-        // Flutterwave expects major units (naira, not kobo) — unlike
-        // Paystack. This divide-by-100 is intentional, not a bug —
-        // Flutterwave is the one provider that breaks our minor-unit
-        // convention at the API boundary.
+        // Flutterwave expects major units (naira, not kobo) — unlike Paystack.
         amount: input.amount / 100,
         currency: input.currency.toUpperCase(),
         redirect_url: input.callbackUrl,
@@ -42,8 +44,9 @@ export class FlutterwaveGateway implements PaymentGateway {
       }),
     });
     const json = await res.json();
-    if (json.status !== "success")
-      throw new Error(`Flutterwave init failed: ${json.message}`);
+    if (json.status !== "success" || !json.data?.link) {
+      throw new Error(`Flutterwave init failed: ${json.message ?? "unknown error"}`);
+    }
 
     return {
       authorizationUrl: json.data.link,
@@ -54,13 +57,25 @@ export class FlutterwaveGateway implements PaymentGateway {
   async verifyTransaction(
     providerTransactionRef: string,
   ): Promise<VerifyTransactionResult> {
-    const res = await fetch(
-      `${FLW_BASE}/transactions/${providerTransactionRef}/verify`,
-      {
-        headers: this.headers(),
-      },
-    );
+    const url = /^\d+$/.test(providerTransactionRef)
+      ? `${FLW_BASE}/transactions/${providerTransactionRef}/verify`
+      : `${FLW_BASE}/transactions/verify_by_reference?tx_ref=${encodeURIComponent(providerTransactionRef)}`;
+
+    const res = await fetch(url, {
+      headers: this.headers(),
+    });
     const json = await res.json();
+    if (json.status !== "success" || !json.data) {
+      return {
+        status: "pending",
+        providerTransactionRef,
+        amount: 0,
+        currency: "NGN",
+        paidAt: null,
+        raw: json,
+      };
+    }
+
     const data = json.data;
     return {
       status:
@@ -70,8 +85,8 @@ export class FlutterwaveGateway implements PaymentGateway {
             ? "failed"
             : "pending",
       providerTransactionRef: String(data.id),
-      amount: Math.round(data.amount * 100), // back to minor units for internal consistency
-      currency: data.currency,
+      amount: Math.round(Number(data.amount ?? 0) * 100),
+      currency: String(data.currency ?? "NGN").toUpperCase(),
       paidAt: data.status === "successful" ? new Date(data.created_at) : null,
       raw: data,
     };
@@ -82,12 +97,23 @@ export class FlutterwaveGateway implements PaymentGateway {
     headers: Record<string, string>,
   ): unknown {
     const expected = process.env.FLUTTERWAVE_WEBHOOK_HASH;
-    if (headers["verif-hash"] !== expected) {
+    const received = headers["verif-hash"];
+    if (!expected || !received) {
       throw new InvalidWebhookSignatureError();
     }
+
+    const expectedBuf = Buffer.from(expected, "utf8");
+    const receivedBuf = Buffer.from(received, "utf8");
+    if (
+      expectedBuf.length !== receivedBuf.length ||
+      !crypto.timingSafeEqual(expectedBuf, receivedBuf)
+    ) {
+      throw new InvalidWebhookSignatureError();
+    }
+
     return JSON.parse(rawBody.toString());
   }
-  // flutterwaveGateway.adapter.ts
+
   async chargeAuthorization(
     input: ChargeAuthorizationInput,
   ): Promise<ChargeAuthorizationResult> {
@@ -97,7 +123,7 @@ export class FlutterwaveGateway implements PaymentGateway {
       body: JSON.stringify({
         token: input.authorizationCode,
         email: input.email,
-        amount: input.amount / 100, // Flutterwave's major-unit quirk applies here too
+        amount: input.amount / 100,
         currency: input.currency.toUpperCase(),
         tx_ref: input.reference,
       }),
@@ -108,13 +134,10 @@ export class FlutterwaveGateway implements PaymentGateway {
       providerTransactionRef: String(json.data?.id ?? input.reference),
     };
   }
+
   async cancelSubscription(
     input: CancelSubscriptionInput,
   ): Promise<CancelSubscriptionResult> {
-    // No public token-revocation endpoint in Flutterwave v3 for
-    // tokenized-charges. Deactivation is enforced locally — the
-    // subscription's DEACTIVATED status already stops the renewal job
-    // from ever calling chargeAuthorization with this token again.
     console.warn(
       `Flutterwave has no token-revocation endpoint — subscription ${input.providerSubscriptionId} deactivated locally only`,
     );

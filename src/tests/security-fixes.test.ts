@@ -57,7 +57,7 @@ test("JwtPatientTokenService rejects staff tokens", () => {
 
   const wrongType = jwt.sign(
     { patientAccountId: "pa1", tenantId: "t1", type: "staff", tokenType: "access" },
-    process.env.JWT_SECRET || process.env.JWT_AUTH_SECRET || "dev-only-local-secret-do-not-use-in-prod",
+    (process.env.JWT_SECRET || process.env.JWT_AUTH_SECRET || "dev-only-local-secret-do-not-use-in-prod"),
     { algorithm: "HS256" },
   );
   assert.throws(() => patientService.verifyAccess(wrongType));
@@ -71,7 +71,7 @@ test("createRateLimiter blocks requests exceeding max with 429", () => {
 
   const req: any = { ip: "127.0.0.1", baseUrl: "/api/v1/auth", socket: {} };
   const makeRes = () => ({
-    setHeader() {},
+    setHeader() { },
     status(code: number) {
       lastStatus = code;
       return {
@@ -95,7 +95,7 @@ test("errorHandler masks 500 error details in production", async () => {
   const prevEnv = process.env.NODE_ENV;
   process.env.NODE_ENV = "production";
   const origErr = console.error;
-  console.error = () => {};
+  console.error = () => { };
 
   let statusCode = 0;
   let jsonBody: any = null;
@@ -116,7 +116,7 @@ test("errorHandler masks 500 error details in production", async () => {
       new Error("SELECT * FROM sensitive_table failed") as any,
       { method: "GET", originalUrl: "/api/v1/test" } as any,
       res,
-      (() => {}) as any,
+      (() => { }) as any,
     );
     assert.equal(statusCode, 500);
     assert.equal(jsonBody.message, "Internal server error");
@@ -134,7 +134,7 @@ test("AssignRoleToMembershipUseCase rejects cross-tenant membership IDOR", async
   prismaAny.membership.findFirst = async () => null;
 
   const uc = new AssignRoleToMembershipUseCase(
-    { hasRole: async () => false, assign: async () => {} } as any,
+    { hasRole: async () => false, assign: async () => { } } as any,
     { findById: async () => ({ id: "role-1" }) } as any,
   );
 
@@ -146,4 +146,23 @@ test("AssignRoleToMembershipUseCase rejects cross-tenant membership IDOR", async
   } finally {
     prismaAny.membership.findFirst = origFindFirst;
   }
+});
+
+test("Stripe and Flutterwave gateways are registered and validate webhooks", async () => {
+  const { getPaymentGateway } = await import("../modules/payment/adapter/paymentGateway.factory");
+  const { PaymentProvider } = await import("../generated/prisma/enums");
+
+  const stripe = getPaymentGateway(PaymentProvider.STRIPE);
+  const flw = getPaymentGateway(PaymentProvider.FLUTTERWAVE);
+  assert.equal(stripe.provider, "STRIPE");
+  assert.equal(flw.provider, "FLUTTERWAVE");
+
+  process.env.FLUTTERWAVE_WEBHOOK_HASH = "test-flw-hash";
+  assert.throws(() =>
+    flw.constructWebhookEvent(Buffer.from("{}"), { "verif-hash": "wrong" }),
+  );
+  const parsed = flw.constructWebhookEvent(Buffer.from(JSON.stringify({ event: "charge.completed" })), {
+    "verif-hash": "test-flw-hash",
+  });
+  assert.deepEqual(parsed, { event: "charge.completed" });
 });

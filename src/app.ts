@@ -27,7 +27,11 @@ import { AllergyRouter } from "./modules/patient/allergy.routes";
 import { AppointmentRouter } from "./modules/appointment/appointment.routes";
 import { EncounterRouter } from "./modules/encounter/encounter.routes";
 import { PaymentRouter } from "./modules/payment/payment.routes";
-import { PaystackWebhookRouter } from "./modules/subscription/subscription.webhook.router";
+import {
+  PaystackWebhookRouter,
+  FlutterwaveWebhookRouter,
+  StripeWebhookRouter,
+} from "./modules/subscription/subscription.webhook.router";
 import { TenantSubscriptionEventRouter } from "./modules/subscription/subscription.routes";
 import { PlanPublicRouter } from "./modules/subscription/plan.public.routes";
 import { PrescriptionRouter } from "./modules/prescription/prescription.routes";
@@ -104,6 +108,16 @@ app.use(
   "/webhook/paystack",
   express.raw({ type: "application/json" }),
   PaystackWebhookRouter,
+);
+app.use(
+  "/webhook/flutterwave",
+  express.raw({ type: "application/json" }),
+  FlutterwaveWebhookRouter,
+);
+app.use(
+  "/webhook/stripe",
+  express.raw({ type: "application/json" }),
+  StripeWebhookRouter,
 );
 app.use(express.urlencoded({ extended: true, limit: "1mb" }));
 app.use(express.json({ limit: "1mb" }));
