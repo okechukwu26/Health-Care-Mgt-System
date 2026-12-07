@@ -1,3 +1,5 @@
+import { db } from "../../../shared/kernel/prisma";
+import { NotFoundError } from "../../../errors";
 // modules/membership/application/changeMembershipRole.usecase.ts
 import { MembershipRoleRepository } from "../domain/membershipRole.repository";
 
@@ -29,6 +31,14 @@ export class ChangeMembershipRoleUseCase {
     if (fromRoleId === toRoleId) return;
 
   
+    const targetMembership = await db().membership.findFirst({
+      where: { id: membershipId, tenantId, deletedAt: null },
+      select: { id: true },
+    });
+    if (!targetMembership) {
+      throw new NotFoundError("Membership not found in this workspace");
+    }
+
     const [fromRole, toRole] = await Promise.all([
       this.roles.findById(fromRoleId, tenantId),
       this.roles.findById(toRoleId, tenantId),

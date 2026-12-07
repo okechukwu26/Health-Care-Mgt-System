@@ -1,4 +1,5 @@
 import { NextFunction, Request, Response, Router } from "express";
+import { z } from "zod";
 
 import { membershipRoleRepo, roleRepo } from "../repo";
 import { ChangeMembershipRoleUseCase } from "./application/changeMembershipRole.usecase";
@@ -6,6 +7,9 @@ import { AssignRoleToMembershipUseCase } from "./application/assignRoleToMembers
 import { RemoveRoleFromMembershipUseCase } from "./application/removeRoleFromMembership.usecase";
 import { AuthContext } from "../../types/express";
 import { successHandler } from "../../shared/middleware/successHandler";
+import { validatePermission } from "../../shared/middleware/permission";
+import { validate } from "../../shared/middleware/validate";
+import { PermissionCode } from "../role/permission.enum";
 
 const router = Router();
 const changeMembershipRoleUsecase = new ChangeMembershipRoleUseCase(
@@ -20,13 +24,28 @@ const removeMemberRoleUsecase = new RemoveRoleFromMembershipUseCase(
   membershipRoleRepo,
   roleRepo,
 );
+
+const changeRoleSchema = z.object({
+  membershipId: z.string().uuid(),
+  fromRoleId: z.string().uuid(),
+  toRoleId: z.string().uuid(),
+});
+
+const memberRoleActionSchema = z.object({
+  membershipId: z.string().uuid(),
+  roleId: z.string().uuid(),
+});
+
 router.post(
   "/change-role",
+  validatePermission(PermissionCode.RoleAssign),
+  validate({ body: changeRoleSchema }),
   async (req: Request, res: Response, next: NextFunction) => {
     try {
       const { tenantId } = req.auth as AuthContext;
-
-      const { fromRoleId, toRoleId, membershipId } = req.body;
+      const { fromRoleId, toRoleId, membershipId } = req.body as z.infer<
+        typeof changeRoleSchema
+      >;
 
       const data = await changeMembershipRoleUsecase.execute(
         membershipId,
@@ -44,12 +63,17 @@ router.post(
     }
   },
 );
+
 router.post(
   "/assign-role",
+  validatePermission(PermissionCode.RoleAssign),
+  validate({ body: memberRoleActionSchema }),
   async (req: Request, res: Response, next: NextFunction) => {
     try {
       const { tenantId } = req.auth as AuthContext;
-      const { membershipId, roleId } = req.body;
+      const { membershipId, roleId } = req.body as z.infer<
+        typeof memberRoleActionSchema
+      >;
       const data = await assignMembershipRoleUsecase.execute(
         membershipId,
         roleId,
@@ -65,12 +89,17 @@ router.post(
     }
   },
 );
+
 router.post(
   "/remove-role",
+  validatePermission(PermissionCode.RoleAssign),
+  validate({ body: memberRoleActionSchema }),
   async (req: Request, res: Response, next: NextFunction) => {
     try {
       const { tenantId } = req.auth as AuthContext;
-      const { roleId, membershipId } = req.body;
+      const { roleId, membershipId } = req.body as z.infer<
+        typeof memberRoleActionSchema
+      >;
       const data = await removeMemberRoleUsecase.execute(
         membershipId,
         roleId,

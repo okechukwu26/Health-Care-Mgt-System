@@ -4,6 +4,8 @@ import { membershipRepo, membershipRoleRepo } from "../repo";
 import { MembershipStatus } from "../../generated/prisma/enums";
 import { AuthContext } from "../../types/express";
 import { successHandler } from "../../shared/middleware/successHandler";
+import { validatePermission } from "../../shared/middleware/permission";
+import { PermissionCode } from "../role/permission.enum";
 import { SuspendUsecase } from "./application/suspend.usecase";
 import { DeactivateMemberUsecase } from "./application/deactivate.usecase";
 import { ReactivateMemberUsecase } from "./application/reactivate.usecase";
@@ -133,7 +135,7 @@ const reactivateUsecase = new ReactivateMemberUsecase(membershipRepo);
  *         description: Internal server error.
  */
 
-router.get("/", async (req: Request, res: Response, next: NextFunction) => {
+router.get("/", validatePermission(PermissionCode.UserRead), async (req: Request, res: Response, next: NextFunction) => {
   try {
     const { page, limit, search, status, roleId } = req.query as unknown as {
       page: number;
@@ -222,6 +224,7 @@ router.get("/", async (req: Request, res: Response, next: NextFunction) => {
 
 router.get(
   "/:memberId",
+  validatePermission(PermissionCode.UserRead),
   async (req: Request, res: Response, next: NextFunction) => {
     try {
       const { memberId } = req.params as unknown as { memberId: string };
@@ -379,6 +382,7 @@ router.get(
 );
 router.patch(
   "/suspend/:membershipId",
+  validatePermission(PermissionCode.UserUpdate),
   async (req: Request, res: Response, next: NextFunction) => {
     try {
       const { tenantId } = req.auth as AuthContext;
@@ -396,6 +400,7 @@ router.patch(
 );
 router.delete(
   "/deactivate/:membershipId",
+  validatePermission(PermissionCode.UserDelete),
   async (req: Request, res: Response, next: NextFunction) => {
     try {
       const { membershipId } = req.params as { membershipId: string };
@@ -417,6 +422,7 @@ router.delete(
 );
 router.patch(
   "/reactivate/:membershipId",
+  validatePermission(PermissionCode.UserUpdate),
   async (req: Request, res: Response, next: NextFunction) => {
     try {
       const { membershipId } = req.params as { membershipId: string };
@@ -434,6 +440,7 @@ router.patch(
 );
 router.get(
   "/active/seat",
+  validatePermission(PermissionCode.UserRead),
   async (req: Request, res: Response, next: NextFunction) => {
     try {
       const { tenantId } = req.auth as AuthContext;

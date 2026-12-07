@@ -11,6 +11,8 @@ import {
   tenantSubEventRepo,
 } from "../repo";
 import { successHandler } from "../../shared/middleware/successHandler";
+import { validatePermission } from "../../shared/middleware/permission";
+import { PermissionCode } from "../role/permission.enum";
 
 const router = Router();
 const initializeTransactionUsecase = new InitializeTransactionUsecase(
@@ -93,6 +95,7 @@ const processWebhookEventUsecase = new ProcessWebhookEventUsecase(
  */
 router.post(
   "/subscriptions/initialize",
+  validatePermission([PermissionCode.TenantUpdate, PermissionCode.SystemSettingsManage]),
   async (req: Request, res: Response, next: NextFunction) => {
     try {
       const parsed = initializeTransactionSchema.parse(req.body);
@@ -139,6 +142,7 @@ router.post(
  */
 router.get(
   "/verify/:reference",
+  validatePermission([PermissionCode.TenantUpdate, PermissionCode.SystemSettingsManage]),
   async (req: Request, res: Response, next: NextFunction) => {
     try {
       const reference = String(req.params.reference || "");
