@@ -4,6 +4,7 @@ import helmet from "helmet";
 import cors from "cors";
 import { swaggerDocs } from "./util/swagger";
 import { errorHandler } from "./shared/middleware/errorHandler";
+import { createRateLimiter } from "./shared/middleware/rateLimit";
 import { registerEventHandlers } from "./shared/kernel/registerEventHandler";
 import { authenticate } from "./shared/middleware/auth.middleware";
 import { tenantScope } from "./shared/middleware/tenantScope.middleware";
@@ -71,17 +72,21 @@ const app = express();
 const server = http.createServer(app);
 app.set("trust proxy", 1);
 app.use(
-  helmet.contentSecurityPolicy({
-    directives: {
-      defaultSrc: ["'self'"],
-      scriptSrc: ["'self'"],
-      imgSrc: ["'self'", "data:"],
-      styleSrc: ["'self'"],
+  helmet({
+    contentSecurityPolicy: {
+      directives: {
+        defaultSrc: ["'self'"],
+        scriptSrc: ["'self'"],
+        imgSrc: ["'self'", "data:"],
+        styleSrc: ["'self'"],
+      },
     },
   }),
 );
 registerEventHandlers();
-swaggerDocs(app, Number(process.env.PORT || 5005));
+if (process.env.NODE_ENV !== "production") {
+  swaggerDocs(app, Number(process.env.PORT || 5005));
+}
 const corsOrigins = process.env.CORS_ORIGIN?.split(",")
   .map((origin) => origin.trim())
   .filter(Boolean);
@@ -100,14 +105,15 @@ app.use(
   express.raw({ type: "application/json" }),
   PaystackWebhookRouter,
 );
-app.use(express.urlencoded({ extended: true }));
-app.use(express.json());
-app.use("/api/v1/auth", authPublicRoutes);
+app.use(express.urlencoded({ extended: true, limit: "1mb" }));
+app.use(express.json({ limit: "1mb" }));
+const authRateLimiter = createRateLimiter({ windowMs: 15 * 60 * 1000, max: 60 });
+app.use("/api/v1/auth", authRateLimiter, authPublicRoutes);
 app.use("/api/v1/plans", PlanPublicRouter);
-app.use("/api/v1/patient-auth", PatientAuthRouter);
+app.use("/api/v1/patient-auth", authRateLimiter, PatientAuthRouter);
 app.use("/api/v1/patient-portal", authenticatePatient, PatientProtectedRouter);
-app.use("/api/v1/tenant", tenantRoutes);
-app.use("/api/v1/invite", PublicInviteRouter);
+app.use("/api/v1/tenant", authRateLimiter, tenantRoutes);
+app.use("/api/v1/invite", authRateLimiter, PublicInviteRouter);
 app.use(authenticate, tenantScope);
 app.use("/api/v1/patient-accounts", PatientAccountRouter);
 app.use("/api/v1", authProtectedRoutes);
