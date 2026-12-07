@@ -75,14 +75,13 @@ export class PrismaMedicationRepository implements MedicationRepository {
         ...(options?.search
           ? {
               OR: [
-                { name: { contains: options.search, mode: "insensitive" } },
+                { name: { contains: options.search} },
                 {
                   genericName: {
-                    contains: options.search,
-                    mode: "insensitive",
+                    contains: options.search
                   },
                 },
-                { code: { contains: options.search, mode: "insensitive" } },
+                { code: { contains: options.search} },
               ],
             }
           : {}),

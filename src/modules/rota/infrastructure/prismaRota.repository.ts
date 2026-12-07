@@ -35,10 +35,10 @@ export class PrismaRotaRepository implements RotaRepository {
     if (filter.search) {
       const q = filter.search.trim();
       where.OR = [
-        { name: { contains: q, mode: "insensitive" } },
-        { description: { contains: q, mode: "insensitive" } },
-        { department: { name: { contains: q, mode: "insensitive" } } },
-        { location: { name: { contains: q, mode: "insensitive" } } },
+        { name: { contains: q} },
+        { description: { contains: q} },
+        { department: { name: { contains: q} } },
+        { location: { name: { contains: q} } },
       ];
     }
 
