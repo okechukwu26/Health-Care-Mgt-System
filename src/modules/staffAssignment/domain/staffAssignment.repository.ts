@@ -12,6 +12,16 @@ export interface StaffAssignmentRepository {
     staffProfileId: string,
     tenantId: string,
   ): Promise<StaffAssignment[]>;
+  findAllByStaffProfileId(
+    staffProfileId: string,
+    tenantId: string,
+  ): Promise<StaffAssignment[]>;
+  findDuplicateActive(
+    staffProfileId: string,
+    locationId: string,
+    departmentId: string | null,
+    tenantId: string,
+  ): Promise<StaffAssignment | null>;
   findActivePrimary(
     staffProfileId: string,
     tenantId: string,

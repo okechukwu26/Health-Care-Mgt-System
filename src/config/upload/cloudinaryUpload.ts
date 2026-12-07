@@ -1,7 +1,5 @@
 import multer from "multer";
-import { CloudinaryStorage } from "multer-storage-cloudinary";
-import { v2 as cloudinary, UploadApiOptions } from "cloudinary";
-import { UploadApiResponse } from "cloudinary";
+import { v2 as cloudinary, UploadApiOptions, UploadApiResponse } from "cloudinary";
 
 import { configs } from "../app.config";
 
@@ -17,19 +15,25 @@ const ALLOWED_MIME_TYPES = [
   "image/webp",
   "image/gif",
   "application/pdf",
+  "application/msword",
+  "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
 ];
+
 export const cloudinaryUpload = multer({
   storage: multer.memoryStorage(),
-  limits: { fileSize: 5 * 1024 * 1024 },
+  limits: { fileSize: 10 * 1024 * 1024 }, // 10MB
   fileFilter: (req, file, cb) => {
     if (!ALLOWED_MIME_TYPES.includes(file.mimetype)) {
       return cb(
-        new Error("Invalid file type. Only JPEG, PNG, WEBP, PDF, GIF allowed."),
+        new Error(
+          "Invalid file type. Only JPEG, PNG, WEBP, GIF, PDF, DOC, and DOCX are allowed.",
+        ),
       );
     }
     cb(null, true);
   },
 });
+
 export interface CloudinaryUploadResult {
   url: string;
   publicId: string;
@@ -37,12 +41,13 @@ export interface CloudinaryUploadResult {
   mimeType: string;
   size: number;
 }
+
 const uploadBuffer = (
   buffer: Buffer,
   mimetype: string,
 ): Promise<UploadApiResponse> => {
   return new Promise((resolve, reject) => {
-    const resourceType = mimetype === "application/pdf" ? "raw" : "image";
+    const resourceType = mimetype.startsWith("image/") ? "image" : "raw";
 
     const options: UploadApiOptions = {
       folder: "uploads",
@@ -72,7 +77,6 @@ export const uploadFilesToCloudinary = async (
 ): Promise<CloudinaryUploadResult[]> => {
   const results: CloudinaryUploadResult[] = [];
 
-  // Process in chunks to respect concurrency limit
   for (let i = 0; i < files.length; i += concurrency) {
     const chunk = files.slice(i, i + concurrency);
     const chunkResults = await Promise.all(

@@ -17,6 +17,9 @@ const ALLOWED_MIME_TYPES = [
   "image/png",
   "image/webp",
   "image/gif",
+  "application/pdf",
+  "application/msword",
+  "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
 ];
 
 export const s3Upload = multer({
@@ -33,11 +36,13 @@ export const s3Upload = multer({
       cb(null, `uploads/${uniqueSuffix}${ext}`);
     },
   }),
-  limits: { fileSize: 5 * 1024 * 1024 }, // 5MB
+  limits: { fileSize: 10 * 1024 * 1024 }, // 10MB
   fileFilter: (req, file, cb) => {
     if (!ALLOWED_MIME_TYPES.includes(file.mimetype)) {
       return cb(
-        new Error("Invalid file type. Only JPEG, PNG, WEBP, GIF allowed."),
+        new Error(
+          "Invalid file type. Only JPEG, PNG, WEBP, GIF, PDF, DOC, and DOCX are allowed.",
+        ),
       );
     }
     cb(null, true);

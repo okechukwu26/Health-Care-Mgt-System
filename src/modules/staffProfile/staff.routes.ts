@@ -226,6 +226,24 @@ router.get(
  *       "404":
  *         description: Staff profile not found
  */
+router.get("/me", async (req: Request, res: Response, next: NextFunction) => {
+  try {
+    const { membershipId, tenantId } = req.auth as AuthContext;
+
+    const data = await getStaffProfileUsecase.getByMembershipId(
+      membershipId,
+      tenantId,
+    );
+    successHandler(res, {
+      data,
+      message: "okay",
+      statusCode: 200,
+    });
+  } catch (error) {
+    next(error);
+  }
+});
+
 router.get("/:id", async (req: Request, res: Response, next: NextFunction) => {
   try {
     const { id } = req.params as { id: string };

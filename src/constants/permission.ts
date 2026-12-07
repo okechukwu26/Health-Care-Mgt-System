@@ -2726,6 +2726,34 @@ export const PERMISSIONS: PermissionSeed[] = [
     action: "delete",
     group: "Staff",
   },
+  // ── STAFF CREDENTIALS ───────────────────────────────────────────────────────
+  {
+    code: PermissionCode.StaffCredentialRead,
+    name: "View Staff Credentials",
+    description: "View uploaded staff degrees, licenses, and certificates",
+    module: "organization",
+    resource: "staff-credential",
+    action: "read",
+    group: "Staff",
+  },
+  {
+    code: PermissionCode.StaffCredentialUpload,
+    name: "Upload Staff Credentials",
+    description: "Upload credential documents for staff profiles",
+    module: "organization",
+    resource: "staff-credential",
+    action: "upload",
+    group: "Staff",
+  },
+  {
+    code: PermissionCode.StaffCredentialApprove,
+    name: "Approve Staff Credentials",
+    description: "Approve or reject uploaded staff credential documents",
+    module: "organization",
+    resource: "staff-credential",
+    action: "approve",
+    group: "Staff",
+  },
 
   // ── ROTA / SHIFTS ─────────────────────────────────────────────────────────
   {

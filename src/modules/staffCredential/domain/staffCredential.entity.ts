@@ -1,7 +1,7 @@
 import { v7 as uuidv7 } from "uuid";
 import {
   CredentialAlreadyReviewedError,
-  CannotDeleteReviewedCredentialError,
+  CannotDeleteApprovedCredentialError,
 } from "./staffCredential.errors";
 
 export type CredentialType =
@@ -36,7 +36,6 @@ export interface StaffCredentialProps {
   createdAt: Date;
   updatedAt: Date;
   deletedAt: Date | null;
-  // Joined relations (optional, populated by queries)
   staffProfile?: any;
   reviewedBy?: any;
 }
@@ -98,6 +97,9 @@ export class StaffCredential {
   get reviewedById(): string | null {
     return this.props.reviewedById;
   }
+  get staffProfile(): any {
+    return this.props.staffProfile;
+  }
 
   approve(reviewerId: string): void {
     if (this.props.status !== "PENDING") {
@@ -122,11 +124,15 @@ export class StaffCredential {
   }
 
   softDelete(): void {
-    if (this.props.status !== "PENDING") {
-      throw new CannotDeleteReviewedCredentialError();
+    if (this.props.status === "APPROVED") {
+      throw new CannotDeleteApprovedCredentialError();
     }
     this.props.deletedAt = new Date();
     this.props.updatedAt = new Date();
+  }
+
+  toJSON(): Readonly<StaffCredentialProps> {
+    return { ...this.props };
   }
 
   toProps(): Readonly<StaffCredentialProps> {

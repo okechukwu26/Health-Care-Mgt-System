@@ -1,5 +1,7 @@
 import { StaffCredential, CredentialType } from "../domain/staffCredential.entity";
 import { StaffCredentialRepository } from "../domain/staffCredential.repository";
+import { db } from "../../../shared/kernel/prisma";
+import { NotFoundError } from "../../../errors";
 
 interface UploadCredentialInput {
   tenantId: string;
@@ -10,14 +12,26 @@ interface UploadCredentialInput {
   fileUrl: string;
   fileKey?: string | undefined;
   issuedBy?: string | undefined;
-  issuedDate?: string | undefined;
-  expiryDate?: string | undefined;
+  issuedDate?: Date | string | undefined;
+  expiryDate?: Date | string | undefined;
 }
 
 export class UploadCredentialUsecase {
   constructor(private repo: StaffCredentialRepository) {}
 
   async execute(input: UploadCredentialInput) {
+    const profile = await db().staffProfile.findFirst({
+      where: {
+        id: input.staffProfileId,
+        tenantId: input.tenantId,
+        deletedAt: null,
+      },
+      select: { id: true },
+    });
+    if (!profile) {
+      throw new NotFoundError("Staff profile not found");
+    }
+
     const credential = StaffCredential.create({
       tenantId: input.tenantId,
       staffProfileId: input.staffProfileId,

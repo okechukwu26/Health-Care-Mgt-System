@@ -22,16 +22,18 @@ export const createStaffProfileSchema = z
     message: "locationId is required when departmentId is provided",
     path: ["locationId"],
   });
+
 const optionalText = z.string().trim().nullish();
 
 export const updateStaffProfileSchema = z.object({
-  jobTitle: optionalText.default(""),
+  jobTitle: optionalText,
   specialty: optionalText,
   licenseNumber: optionalText,
   employmentType: optionalText,
   locationId: z.string().nullish(),
   departmentId: z.string().nullish(),
   hireDate: z.string().nullish(),
+  isActive: z.boolean().optional(),
 });
 
 export const terminateStaffProfileSchema = z.object({

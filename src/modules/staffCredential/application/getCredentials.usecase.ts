@@ -1,3 +1,4 @@
+import { CredentialStatus } from "../domain/staffCredential.entity";
 import { StaffCredentialRepository } from "../domain/staffCredential.repository";
 
 export class GetCredentialsUsecase {
@@ -11,7 +12,12 @@ export class GetCredentialsUsecase {
     return credentials.map((c) => c.toProps());
   }
 
-  async getPending(tenantId: string, page: number, limit: number) {
-    return this.repo.findPendingByTenant(tenantId, page, limit);
+  async getByTenant(
+    tenantId: string,
+    page: number,
+    limit: number,
+    status?: CredentialStatus,
+  ) {
+    return this.repo.findByTenant(tenantId, page, limit, status);
   }
 }

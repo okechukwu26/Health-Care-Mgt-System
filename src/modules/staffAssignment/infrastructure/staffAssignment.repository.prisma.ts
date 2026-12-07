@@ -7,7 +7,18 @@ import {
 } from "../domain/staffAssignment.entity";
 import { StaffAssignmentRepository } from "../domain/staffAssignment.repository";
 
-export class PrismaStaffAssignmentRepository implements StaffAssignmentRepository {
+const assignmentInclude = {
+  location: {
+    select: { id: true, name: true, code: true, city: true, state: true },
+  },
+  department: {
+    select: { id: true, name: true, code: true },
+  },
+} satisfies Prisma.StaffAssignmentInclude;
+
+export class PrismaStaffAssignmentRepository
+  implements StaffAssignmentRepository
+{
   async save(assignment: StaffAssignment): Promise<StaffAssignment> {
     const props = assignment.toProps();
     const row = await db().staffAssignment.upsert({
@@ -30,6 +41,7 @@ export class PrismaStaffAssignmentRepository implements StaffAssignmentRepositor
         deletedAt: props.deletedAt,
         updatedAt: props.updatedAt,
       },
+      include: assignmentInclude,
     });
     return this.toDomain(row);
   }
@@ -40,6 +52,7 @@ export class PrismaStaffAssignmentRepository implements StaffAssignmentRepositor
   ): Promise<StaffAssignment | null> {
     const row = await db().staffAssignment.findFirst({
       where: { id, tenantId, deletedAt: null },
+      include: assignmentInclude,
     });
     return row ? this.toDomain(row) : null;
   }
@@ -50,9 +63,46 @@ export class PrismaStaffAssignmentRepository implements StaffAssignmentRepositor
   ): Promise<StaffAssignment[]> {
     const rows = await db().staffAssignment.findMany({
       where: { staffProfileId, tenantId, isActive: true, deletedAt: null },
-      orderBy: { startDate: "desc" },
+      orderBy: [{ isPrimary: "desc" }, { startDate: "desc" }],
+      include: assignmentInclude,
     });
     return rows.map((row) => this.toDomain(row));
+  }
+
+  async findAllByStaffProfileId(
+    staffProfileId: string,
+    tenantId: string,
+  ): Promise<StaffAssignment[]> {
+    const rows = await db().staffAssignment.findMany({
+      where: { staffProfileId, tenantId, deletedAt: null },
+      orderBy: [
+        { isActive: "desc" },
+        { isPrimary: "desc" },
+        { startDate: "desc" },
+      ],
+      include: assignmentInclude,
+    });
+    return rows.map((row) => this.toDomain(row));
+  }
+
+  async findDuplicateActive(
+    staffProfileId: string,
+    locationId: string,
+    departmentId: string | null,
+    tenantId: string,
+  ): Promise<StaffAssignment | null> {
+    const row = await db().staffAssignment.findFirst({
+      where: {
+        staffProfileId,
+        locationId,
+        departmentId,
+        tenantId,
+        isActive: true,
+        deletedAt: null,
+      },
+      include: assignmentInclude,
+    });
+    return row ? this.toDomain(row) : null;
   }
 
   async findActivePrimary(
@@ -67,6 +117,7 @@ export class PrismaStaffAssignmentRepository implements StaffAssignmentRepositor
         isActive: true,
         deletedAt: null,
       },
+      include: assignmentInclude,
     });
     return row ? this.toDomain(row) : null;
   }
@@ -82,9 +133,10 @@ export class PrismaStaffAssignmentRepository implements StaffAssignmentRepositor
       limit,
       where: { ...where, deletedAt: null },
       select,
-      orderBy: { startDate: "desc" },
+      orderBy: [{ isActive: "desc" }, { isPrimary: "desc" }, { startDate: "desc" }],
     });
   }
+
   async getTenantAssignments(
     where: Prisma.StaffAssignmentWhereInput,
     select: Prisma.StaffAssignmentSelect,

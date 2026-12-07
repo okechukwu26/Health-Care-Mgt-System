@@ -1,10 +1,38 @@
 import { db } from "../../../shared/kernel/prisma";
 import { paginate, PaginatedResult } from "../../../shared/pagination";
 import {
+  CredentialStatus,
   StaffCredential,
   StaffCredentialProps,
 } from "../domain/staffCredential.entity";
 import { StaffCredentialRepository } from "../domain/staffCredential.repository";
+
+const credentialInclude = {
+  staffProfile: {
+    select: {
+      id: true,
+      employeeNo: true,
+      jobTitle: true,
+      membershipId: true,
+      membership: {
+        select: {
+          id: true,
+          user: {
+            select: { id: true, firstName: true, lastName: true, email: true },
+          },
+        },
+      },
+    },
+  },
+  reviewedBy: {
+    select: {
+      id: true,
+      user: {
+        select: { id: true, firstName: true, lastName: true, email: true },
+      },
+    },
+  },
+};
 
 export class PrismaStaffCredentialRepository
   implements StaffCredentialRepository
@@ -38,22 +66,7 @@ export class PrismaStaffCredentialRepository
         deletedAt: props.deletedAt,
         updatedAt: props.updatedAt,
       },
-      include: {
-        staffProfile: {
-          include: {
-            membership: {
-              include: {
-                user: { select: { id: true, firstName: true, lastName: true, email: true } },
-              },
-            },
-          },
-        },
-        reviewedBy: {
-          include: {
-            user: { select: { id: true, firstName: true, lastName: true, email: true } },
-          },
-        },
-      },
+      include: credentialInclude,
     });
     return this.toDomain(row);
   }
@@ -64,22 +77,7 @@ export class PrismaStaffCredentialRepository
   ): Promise<StaffCredential | null> {
     const row = await db().staffCredential.findFirst({
       where: { id, tenantId, deletedAt: null },
-      include: {
-        staffProfile: {
-          include: {
-            membership: {
-              include: {
-                user: { select: { id: true, firstName: true, lastName: true, email: true } },
-              },
-            },
-          },
-        },
-        reviewedBy: {
-          include: {
-            user: { select: { id: true, firstName: true, lastName: true, email: true } },
-          },
-        },
-      },
+      include: credentialInclude,
     });
     return row ? this.toDomain(row) : null;
   }
@@ -91,38 +89,27 @@ export class PrismaStaffCredentialRepository
     const rows = await db().staffCredential.findMany({
       where: { staffProfileId, tenantId, deletedAt: null },
       orderBy: { createdAt: "desc" },
-      include: {
-        reviewedBy: {
-          include: {
-            user: { select: { id: true, firstName: true, lastName: true, email: true } },
-          },
-        },
-      },
+      include: credentialInclude,
     });
     return rows.map((row) => this.toDomain(row));
   }
 
-  async findPendingByTenant(
+  async findByTenant(
     tenantId: string,
     page: number,
     limit: number,
+    status?: CredentialStatus,
   ): Promise<PaginatedResult<StaffCredential[] | []>> {
     return paginate("staffCredential", {
       page,
       limit,
-      where: { tenantId, status: "PENDING", deletedAt: null },
-      include: {
-        staffProfile: {
-          include: {
-            membership: {
-              include: {
-                user: { select: { id: true, firstName: true, lastName: true, email: true } },
-              },
-            },
-          },
-        },
+      where: {
+        tenantId,
+        ...(status ? { status } : {}),
+        deletedAt: null,
       },
-      orderBy: { createdAt: "asc" },
+      include: credentialInclude,
+      orderBy: { createdAt: "desc" },
     });
   }
 
