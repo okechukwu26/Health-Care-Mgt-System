@@ -58,7 +58,7 @@ export async function authenticate(
 
     const header = req.header("authorization") ?? "";
     let rawToken = header.startsWith("Bearer ") ? header.slice(7) : "";
-    if (!rawToken && typeof req.query.token === "string") {
+    if (!rawToken && req.method === "GET" && req.path === "/api/v1/attendance/stream" && typeof req.query.token === "string") {
       rawToken = req.query.token;
     }
     if (!rawToken) throw new UnauthorizedError("Missing bearer token");
@@ -146,8 +146,6 @@ export async function authenticate(
       throw new ForbiddenError("Token tenant does not match membership");
     }
     const subscription = membership.tenant.currentSubscription;
-
-    console.log(subscription);
     const urlPath = (req.originalUrl || "").split("?")[0] || "";
     const isSubscriptionExemptRoute =
       urlPath.startsWith("/api/v1/payment/") ||
