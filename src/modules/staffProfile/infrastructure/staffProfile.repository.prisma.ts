@@ -109,6 +109,7 @@ export class PrismaStaffProfileRepository implements StaffProfileRepository {
                 firstName: true,
                 lastName: true,
                 email: true,
+                profileUrl: true,
               },
             },
           },

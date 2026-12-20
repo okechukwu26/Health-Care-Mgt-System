@@ -32,6 +32,7 @@ import {
   loginSchema,
   refreshTokenSchema,
   resetPasswordSchema,
+  updateProfileImageSchema,
 } from "./validation";
 import { validate } from "../../shared/middleware/validate";
 
@@ -509,6 +510,25 @@ protectedRouter.post(
         data,
         message: "password updated successfully",
         statusCode: 201,
+      });
+    } catch (error) {
+      next(error);
+    }
+  },
+);
+
+protectedRouter.patch(
+  "/auth/profile-image",
+  validate({ body: updateProfileImageSchema }),
+  async (req: Request, res: Response, next: NextFunction) => {
+    try {
+      const { userId } = req.auth as AuthContext;
+      const { profileUrl } = req.body as { profileUrl: string };
+      await userRepo.update(userId, { profileUrl });
+      successHandler(res, {
+        data: { profileUrl },
+        message: "profile image updated successfully",
+        statusCode: 200,
       });
     } catch (error) {
       next(error);

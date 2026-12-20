@@ -6,7 +6,7 @@ import {
 } from "../domain/patientTokenService";
 
 function resolveJwtSecret(): string {
-  const configured = process.env.JWT_SECRET || process.env.JWT_AUTH_SECRET;
+  const configured = process.env.JWT_AUTH_SECRET;
   if (configured && configured.trim().length > 0) {
     return configured;
   }

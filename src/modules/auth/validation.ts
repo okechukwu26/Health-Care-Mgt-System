@@ -38,3 +38,14 @@ export const forgetPasswordSchema = z.object({
     .toLowerCase()
     .email("address is invalid"),
 });
+
+export const updateProfileImageSchema = z.object({
+  profileUrl: z
+    .string({ error: "is required" })
+    .trim()
+    .url("must be a valid URL")
+    .refine(
+      (value) => /^https?:\/\//i.test(value),
+      "must use http or https protocol",
+    ),
+});

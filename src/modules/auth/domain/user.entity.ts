@@ -24,6 +24,7 @@ export interface UserProps {
   primaryLocationId?: string;
   primaryLocation?: LocationProps | null;
   hasChangePassword: boolean;
+  profileUrl?: string | null;
 }
 
 export class User {

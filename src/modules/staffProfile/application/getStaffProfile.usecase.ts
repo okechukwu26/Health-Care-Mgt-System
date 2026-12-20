@@ -110,6 +110,7 @@ export class GetStaffProfileUsecase {
               firstName: true,
               lastName: true,
               email: true,
+              profileUrl: true,
             },
           },
         },

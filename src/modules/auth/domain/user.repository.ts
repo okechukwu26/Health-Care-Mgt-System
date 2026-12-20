@@ -17,7 +17,8 @@ export interface UserRepository {
         | "hasPassword"
         | "status"
         | "lastLoginAt"
-        |"hasChangePassword"
+        | "hasChangePassword"
+        | "profileUrl"
       >
     >,
   ): Promise<void>;
