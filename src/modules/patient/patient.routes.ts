@@ -8,7 +8,8 @@ import {
 } from "../repo";
 import { AuthContext } from "../../types/express";
 import { successHandler } from "../../shared/middleware/successHandler";
-import { Gender, PatientStatus } from "../../generated/prisma/enums";
+import { AuditAction, Gender, PatientStatus } from "../../generated/prisma/enums";
+import { auditService } from "../compliance/audit.service";
 import { validate } from "../../shared/middleware/validate";
 import {
   registerPatientSchema,
@@ -224,12 +225,22 @@ router.post(
   validate({ body: registerPatientSchema }),
   async (req: Request, res: Response, next: NextFunction) => {
     try {
-      const { tenantId, membershipId } = req.auth as AuthContext;
+      const { tenantId, membershipId, userId } = req.auth as AuthContext;
       const data = await registerPatient.execute({
         ...req.body,
         tenantId,
         registeredByMembershipId: membershipId,
       });
+      auditService
+        .record({
+          tenantId,
+          actorUserId: userId,
+          action: AuditAction.CREATE,
+          entityType: "Patient",
+          entityId: (data as any).id,
+          summary: "Patient registered",
+        })
+        .catch(() => {});
       successHandler(res, {
         data,
         message: "patient regsitered",
@@ -312,11 +323,21 @@ router.post(
  *       "404":
  *         description: Patient not found
  */
-router.get("/:id", async (req: Request, res: Response, next: NextFunction) => {
+router.get("/:id", validatePermission(PermissionCode.PatientRead), async (req: Request, res: Response, next: NextFunction) => {
   try {
     const { id } = req.params as { id: string };
-    const { tenantId } = req.auth as AuthContext;
+    const { tenantId, userId } = req.auth as AuthContext;
     const data = await getPatient.execute(id, tenantId);
+    auditService
+      .record({
+        tenantId,
+        actorUserId: userId,
+        action: AuditAction.VIEW,
+        entityType: "Patient",
+        entityId: id,
+        summary: "Viewed patient profile",
+      })
+      .catch(() => {});
     successHandler(res, {
       data,
       message: "patient returned",
@@ -700,7 +721,7 @@ router.get(
  */
 router.patch(
   "/:id",
-
+  validatePermission(PermissionCode.PatientUpdate),
   validate({ body: updatePatientSchema }),
   async (req: Request, res: Response, next: NextFunction) => {
     try {
@@ -720,6 +741,7 @@ router.patch(
 
 router.put(
   "/:id",
+  validatePermission(PermissionCode.PatientUpdate),
   validate({ body: updatePatientSchema }),
   async (req: Request, res: Response, next: NextFunction) => {
     try {
@@ -739,6 +761,7 @@ router.put(
 
 router.patch(
   "/:id/status",
+  validatePermission(PermissionCode.PatientUpdate),
   validate({ body: updatePatientStatusSchema }),
   async (req: Request, res: Response, next: NextFunction) => {
     try {
@@ -951,6 +974,7 @@ router.patch(
  */
 router.patch(
   "/:id/mark-deceased",
+  validatePermission(PermissionCode.PatientUpdate),
   async (req: Request, res: Response, next: NextFunction) => {
     try {
       const { id } = req.params as { id: string };
@@ -1024,6 +1048,7 @@ router.patch(
  */
 router.delete(
   "/:id",
+  validatePermission(PermissionCode.PatientDelete),
   async (req: Request, res: Response, next: NextFunction) => {
     try {
       const { id } = req.params as { id: string };
