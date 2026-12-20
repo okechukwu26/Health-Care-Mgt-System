@@ -63,7 +63,7 @@ test("JwtPatientTokenService rejects staff tokens", () => {
   assert.throws(() => patientService.verifyAccess(wrongType));
 });
 
-test("createRateLimiter blocks requests exceeding max with 429", () => {
+test("createRateLimiter blocks requests exceeding max with 429", async () => {
   const limiter = createRateLimiter({ windowMs: 60_000, max: 2 });
   let nextCount = 0;
   let lastStatus = 0;
@@ -82,9 +82,9 @@ test("createRateLimiter blocks requests exceeding max with 429", () => {
     },
   });
 
-  limiter(req, makeRes() as any, () => { nextCount += 1; });
-  limiter(req, makeRes() as any, () => { nextCount += 1; });
-  limiter(req, makeRes() as any, () => { nextCount += 1; });
+  await limiter(req, makeRes() as any, () => { nextCount += 1; });
+  await limiter(req, makeRes() as any, () => { nextCount += 1; });
+  await limiter(req, makeRes() as any, () => { nextCount += 1; });
 
   assert.equal(nextCount, 2);
   assert.equal(lastStatus, 429);
