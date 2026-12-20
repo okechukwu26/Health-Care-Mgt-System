@@ -48,6 +48,14 @@ model Patient {
   language                 String?
   religion                 String?
   patientImage             String?
+  nationalIdEnc            String?   @db.Text
+  nationalIdHash           String?   @db.VarChar(64)
+  phoneHash                String?   @db.VarChar(64)
+  emailHash                String?   @db.VarChar(64)
+  encryptionKeyVersion     Int?
+  legalHold                Boolean   @default(false)
+  legalHoldReason          String?   @db.Text
+  anonymizedAt             DateTime?
   emergencyContacts        EmergencyContact[]
   insurancePolicies        InsurancePolicy[]
   allergies                Allergy[]
@@ -75,6 +83,9 @@ model Patient {
   @@index([tenantId, lastName, firstName])
   @@index([tenantId, phone])
   @@index([tenantId, dateOfBirth])
+  @@index([tenantId, phoneHash])
+  @@index([tenantId, emailHash])
+  @@index([tenantId, nationalIdHash])
 }
 
 enum PatientAccountStatus {

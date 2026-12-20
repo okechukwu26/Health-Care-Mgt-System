@@ -34,6 +34,7 @@ export type EncounterMinAggregateOutputType = {
   clinicianId: string | null
   type: $Enums.EncounterType | null
   status: $Enums.EncounterStatus | null
+  sensitivityCategory: $Enums.SensitivityCategory | null
   chiefComplaint: string | null
   history: string | null
   examinationNotes: string | null
@@ -57,6 +58,7 @@ export type EncounterMaxAggregateOutputType = {
   clinicianId: string | null
   type: $Enums.EncounterType | null
   status: $Enums.EncounterStatus | null
+  sensitivityCategory: $Enums.SensitivityCategory | null
   chiefComplaint: string | null
   history: string | null
   examinationNotes: string | null
@@ -80,6 +82,7 @@ export type EncounterCountAggregateOutputType = {
   clinicianId: number
   type: number
   status: number
+  sensitivityCategory: number
   chiefComplaint: number
   history: number
   examinationNotes: number
@@ -105,6 +108,7 @@ export type EncounterMinAggregateInputType = {
   clinicianId?: true
   type?: true
   status?: true
+  sensitivityCategory?: true
   chiefComplaint?: true
   history?: true
   examinationNotes?: true
@@ -128,6 +132,7 @@ export type EncounterMaxAggregateInputType = {
   clinicianId?: true
   type?: true
   status?: true
+  sensitivityCategory?: true
   chiefComplaint?: true
   history?: true
   examinationNotes?: true
@@ -151,6 +156,7 @@ export type EncounterCountAggregateInputType = {
   clinicianId?: true
   type?: true
   status?: true
+  sensitivityCategory?: true
   chiefComplaint?: true
   history?: true
   examinationNotes?: true
@@ -247,6 +253,7 @@ export type EncounterGroupByOutputType = {
   clinicianId: string | null
   type: $Enums.EncounterType
   status: $Enums.EncounterStatus
+  sensitivityCategory: $Enums.SensitivityCategory
   chiefComplaint: string | null
   history: string | null
   examinationNotes: string | null
@@ -291,6 +298,7 @@ export type EncounterWhereInput = {
   clinicianId?: Prisma.StringNullableFilter<"Encounter"> | string | null
   type?: Prisma.EnumEncounterTypeFilter<"Encounter"> | $Enums.EncounterType
   status?: Prisma.EnumEncounterStatusFilter<"Encounter"> | $Enums.EncounterStatus
+  sensitivityCategory?: Prisma.EnumSensitivityCategoryFilter<"Encounter"> | $Enums.SensitivityCategory
   chiefComplaint?: Prisma.StringNullableFilter<"Encounter"> | string | null
   history?: Prisma.StringNullableFilter<"Encounter"> | string | null
   examinationNotes?: Prisma.StringNullableFilter<"Encounter"> | string | null
@@ -327,6 +335,7 @@ export type EncounterOrderByWithRelationInput = {
   clinicianId?: Prisma.SortOrderInput | Prisma.SortOrder
   type?: Prisma.SortOrder
   status?: Prisma.SortOrder
+  sensitivityCategory?: Prisma.SortOrder
   chiefComplaint?: Prisma.SortOrderInput | Prisma.SortOrder
   history?: Prisma.SortOrderInput | Prisma.SortOrder
   examinationNotes?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -367,6 +376,7 @@ export type EncounterWhereUniqueInput = Prisma.AtLeast<{
   clinicianId?: Prisma.StringNullableFilter<"Encounter"> | string | null
   type?: Prisma.EnumEncounterTypeFilter<"Encounter"> | $Enums.EncounterType
   status?: Prisma.EnumEncounterStatusFilter<"Encounter"> | $Enums.EncounterStatus
+  sensitivityCategory?: Prisma.EnumSensitivityCategoryFilter<"Encounter"> | $Enums.SensitivityCategory
   chiefComplaint?: Prisma.StringNullableFilter<"Encounter"> | string | null
   history?: Prisma.StringNullableFilter<"Encounter"> | string | null
   examinationNotes?: Prisma.StringNullableFilter<"Encounter"> | string | null
@@ -403,6 +413,7 @@ export type EncounterOrderByWithAggregationInput = {
   clinicianId?: Prisma.SortOrderInput | Prisma.SortOrder
   type?: Prisma.SortOrder
   status?: Prisma.SortOrder
+  sensitivityCategory?: Prisma.SortOrder
   chiefComplaint?: Prisma.SortOrderInput | Prisma.SortOrder
   history?: Prisma.SortOrderInput | Prisma.SortOrder
   examinationNotes?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -432,6 +443,7 @@ export type EncounterScalarWhereWithAggregatesInput = {
   clinicianId?: Prisma.StringNullableWithAggregatesFilter<"Encounter"> | string | null
   type?: Prisma.EnumEncounterTypeWithAggregatesFilter<"Encounter"> | $Enums.EncounterType
   status?: Prisma.EnumEncounterStatusWithAggregatesFilter<"Encounter"> | $Enums.EncounterStatus
+  sensitivityCategory?: Prisma.EnumSensitivityCategoryWithAggregatesFilter<"Encounter"> | $Enums.SensitivityCategory
   chiefComplaint?: Prisma.StringNullableWithAggregatesFilter<"Encounter"> | string | null
   history?: Prisma.StringNullableWithAggregatesFilter<"Encounter"> | string | null
   examinationNotes?: Prisma.StringNullableWithAggregatesFilter<"Encounter"> | string | null
@@ -449,6 +461,7 @@ export type EncounterCreateInput = {
   id?: string
   type?: $Enums.EncounterType
   status?: $Enums.EncounterStatus
+  sensitivityCategory?: $Enums.SensitivityCategory
   chiefComplaint?: string | null
   history?: string | null
   examinationNotes?: string | null
@@ -485,6 +498,7 @@ export type EncounterUncheckedCreateInput = {
   clinicianId?: string | null
   type?: $Enums.EncounterType
   status?: $Enums.EncounterStatus
+  sensitivityCategory?: $Enums.SensitivityCategory
   chiefComplaint?: string | null
   history?: string | null
   examinationNotes?: string | null
@@ -509,6 +523,7 @@ export type EncounterUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   type?: Prisma.EnumEncounterTypeFieldUpdateOperationsInput | $Enums.EncounterType
   status?: Prisma.EnumEncounterStatusFieldUpdateOperationsInput | $Enums.EncounterStatus
+  sensitivityCategory?: Prisma.EnumSensitivityCategoryFieldUpdateOperationsInput | $Enums.SensitivityCategory
   chiefComplaint?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   history?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   examinationNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -545,6 +560,7 @@ export type EncounterUncheckedUpdateInput = {
   clinicianId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   type?: Prisma.EnumEncounterTypeFieldUpdateOperationsInput | $Enums.EncounterType
   status?: Prisma.EnumEncounterStatusFieldUpdateOperationsInput | $Enums.EncounterStatus
+  sensitivityCategory?: Prisma.EnumSensitivityCategoryFieldUpdateOperationsInput | $Enums.SensitivityCategory
   chiefComplaint?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   history?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   examinationNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -575,6 +591,7 @@ export type EncounterCreateManyInput = {
   clinicianId?: string | null
   type?: $Enums.EncounterType
   status?: $Enums.EncounterStatus
+  sensitivityCategory?: $Enums.SensitivityCategory
   chiefComplaint?: string | null
   history?: string | null
   examinationNotes?: string | null
@@ -592,6 +609,7 @@ export type EncounterUpdateManyMutationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   type?: Prisma.EnumEncounterTypeFieldUpdateOperationsInput | $Enums.EncounterType
   status?: Prisma.EnumEncounterStatusFieldUpdateOperationsInput | $Enums.EncounterStatus
+  sensitivityCategory?: Prisma.EnumSensitivityCategoryFieldUpdateOperationsInput | $Enums.SensitivityCategory
   chiefComplaint?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   history?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   examinationNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -615,6 +633,7 @@ export type EncounterUncheckedUpdateManyInput = {
   clinicianId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   type?: Prisma.EnumEncounterTypeFieldUpdateOperationsInput | $Enums.EncounterType
   status?: Prisma.EnumEncounterStatusFieldUpdateOperationsInput | $Enums.EncounterStatus
+  sensitivityCategory?: Prisma.EnumSensitivityCategoryFieldUpdateOperationsInput | $Enums.SensitivityCategory
   chiefComplaint?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   history?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   examinationNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -664,6 +683,7 @@ export type EncounterCountOrderByAggregateInput = {
   clinicianId?: Prisma.SortOrder
   type?: Prisma.SortOrder
   status?: Prisma.SortOrder
+  sensitivityCategory?: Prisma.SortOrder
   chiefComplaint?: Prisma.SortOrder
   history?: Prisma.SortOrder
   examinationNotes?: Prisma.SortOrder
@@ -687,6 +707,7 @@ export type EncounterMaxOrderByAggregateInput = {
   clinicianId?: Prisma.SortOrder
   type?: Prisma.SortOrder
   status?: Prisma.SortOrder
+  sensitivityCategory?: Prisma.SortOrder
   chiefComplaint?: Prisma.SortOrder
   history?: Prisma.SortOrder
   examinationNotes?: Prisma.SortOrder
@@ -710,6 +731,7 @@ export type EncounterMinOrderByAggregateInput = {
   clinicianId?: Prisma.SortOrder
   type?: Prisma.SortOrder
   status?: Prisma.SortOrder
+  sensitivityCategory?: Prisma.SortOrder
   chiefComplaint?: Prisma.SortOrder
   history?: Prisma.SortOrder
   examinationNotes?: Prisma.SortOrder
@@ -1077,6 +1099,7 @@ export type EncounterCreateWithoutClinicianInput = {
   id?: string
   type?: $Enums.EncounterType
   status?: $Enums.EncounterStatus
+  sensitivityCategory?: $Enums.SensitivityCategory
   chiefComplaint?: string | null
   history?: string | null
   examinationNotes?: string | null
@@ -1111,6 +1134,7 @@ export type EncounterUncheckedCreateWithoutClinicianInput = {
   departmentId?: string | null
   type?: $Enums.EncounterType
   status?: $Enums.EncounterStatus
+  sensitivityCategory?: $Enums.SensitivityCategory
   chiefComplaint?: string | null
   history?: string | null
   examinationNotes?: string | null
@@ -1170,6 +1194,7 @@ export type EncounterScalarWhereInput = {
   clinicianId?: Prisma.StringNullableFilter<"Encounter"> | string | null
   type?: Prisma.EnumEncounterTypeFilter<"Encounter"> | $Enums.EncounterType
   status?: Prisma.EnumEncounterStatusFilter<"Encounter"> | $Enums.EncounterStatus
+  sensitivityCategory?: Prisma.EnumSensitivityCategoryFilter<"Encounter"> | $Enums.SensitivityCategory
   chiefComplaint?: Prisma.StringNullableFilter<"Encounter"> | string | null
   history?: Prisma.StringNullableFilter<"Encounter"> | string | null
   examinationNotes?: Prisma.StringNullableFilter<"Encounter"> | string | null
@@ -1187,6 +1212,7 @@ export type EncounterCreateWithoutAdmissionInput = {
   id?: string
   type?: $Enums.EncounterType
   status?: $Enums.EncounterStatus
+  sensitivityCategory?: $Enums.SensitivityCategory
   chiefComplaint?: string | null
   history?: string | null
   examinationNotes?: string | null
@@ -1222,6 +1248,7 @@ export type EncounterUncheckedCreateWithoutAdmissionInput = {
   clinicianId?: string | null
   type?: $Enums.EncounterType
   status?: $Enums.EncounterStatus
+  sensitivityCategory?: $Enums.SensitivityCategory
   chiefComplaint?: string | null
   history?: string | null
   examinationNotes?: string | null
@@ -1261,6 +1288,7 @@ export type EncounterUpdateWithoutAdmissionInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   type?: Prisma.EnumEncounterTypeFieldUpdateOperationsInput | $Enums.EncounterType
   status?: Prisma.EnumEncounterStatusFieldUpdateOperationsInput | $Enums.EncounterStatus
+  sensitivityCategory?: Prisma.EnumSensitivityCategoryFieldUpdateOperationsInput | $Enums.SensitivityCategory
   chiefComplaint?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   history?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   examinationNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1296,6 +1324,7 @@ export type EncounterUncheckedUpdateWithoutAdmissionInput = {
   clinicianId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   type?: Prisma.EnumEncounterTypeFieldUpdateOperationsInput | $Enums.EncounterType
   status?: Prisma.EnumEncounterStatusFieldUpdateOperationsInput | $Enums.EncounterStatus
+  sensitivityCategory?: Prisma.EnumSensitivityCategoryFieldUpdateOperationsInput | $Enums.SensitivityCategory
   chiefComplaint?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   history?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   examinationNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1319,6 +1348,7 @@ export type EncounterCreateWithoutAppointmentInput = {
   id?: string
   type?: $Enums.EncounterType
   status?: $Enums.EncounterStatus
+  sensitivityCategory?: $Enums.SensitivityCategory
   chiefComplaint?: string | null
   history?: string | null
   examinationNotes?: string | null
@@ -1353,6 +1383,7 @@ export type EncounterUncheckedCreateWithoutAppointmentInput = {
   clinicianId?: string | null
   type?: $Enums.EncounterType
   status?: $Enums.EncounterStatus
+  sensitivityCategory?: $Enums.SensitivityCategory
   chiefComplaint?: string | null
   history?: string | null
   examinationNotes?: string | null
@@ -1393,6 +1424,7 @@ export type EncounterUpdateWithoutAppointmentInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   type?: Prisma.EnumEncounterTypeFieldUpdateOperationsInput | $Enums.EncounterType
   status?: Prisma.EnumEncounterStatusFieldUpdateOperationsInput | $Enums.EncounterStatus
+  sensitivityCategory?: Prisma.EnumSensitivityCategoryFieldUpdateOperationsInput | $Enums.SensitivityCategory
   chiefComplaint?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   history?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   examinationNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1427,6 +1459,7 @@ export type EncounterUncheckedUpdateWithoutAppointmentInput = {
   clinicianId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   type?: Prisma.EnumEncounterTypeFieldUpdateOperationsInput | $Enums.EncounterType
   status?: Prisma.EnumEncounterStatusFieldUpdateOperationsInput | $Enums.EncounterStatus
+  sensitivityCategory?: Prisma.EnumSensitivityCategoryFieldUpdateOperationsInput | $Enums.SensitivityCategory
   chiefComplaint?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   history?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   examinationNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1451,6 +1484,7 @@ export type EncounterCreateWithoutDiagnosesInput = {
   id?: string
   type?: $Enums.EncounterType
   status?: $Enums.EncounterStatus
+  sensitivityCategory?: $Enums.SensitivityCategory
   chiefComplaint?: string | null
   history?: string | null
   examinationNotes?: string | null
@@ -1486,6 +1520,7 @@ export type EncounterUncheckedCreateWithoutDiagnosesInput = {
   clinicianId?: string | null
   type?: $Enums.EncounterType
   status?: $Enums.EncounterStatus
+  sensitivityCategory?: $Enums.SensitivityCategory
   chiefComplaint?: string | null
   history?: string | null
   examinationNotes?: string | null
@@ -1525,6 +1560,7 @@ export type EncounterUpdateWithoutDiagnosesInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   type?: Prisma.EnumEncounterTypeFieldUpdateOperationsInput | $Enums.EncounterType
   status?: Prisma.EnumEncounterStatusFieldUpdateOperationsInput | $Enums.EncounterStatus
+  sensitivityCategory?: Prisma.EnumSensitivityCategoryFieldUpdateOperationsInput | $Enums.SensitivityCategory
   chiefComplaint?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   history?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   examinationNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1560,6 +1596,7 @@ export type EncounterUncheckedUpdateWithoutDiagnosesInput = {
   clinicianId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   type?: Prisma.EnumEncounterTypeFieldUpdateOperationsInput | $Enums.EncounterType
   status?: Prisma.EnumEncounterStatusFieldUpdateOperationsInput | $Enums.EncounterStatus
+  sensitivityCategory?: Prisma.EnumSensitivityCategoryFieldUpdateOperationsInput | $Enums.SensitivityCategory
   chiefComplaint?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   history?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   examinationNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1583,6 +1620,7 @@ export type EncounterCreateWithoutPrescriptionsInput = {
   id?: string
   type?: $Enums.EncounterType
   status?: $Enums.EncounterStatus
+  sensitivityCategory?: $Enums.SensitivityCategory
   chiefComplaint?: string | null
   history?: string | null
   examinationNotes?: string | null
@@ -1618,6 +1656,7 @@ export type EncounterUncheckedCreateWithoutPrescriptionsInput = {
   clinicianId?: string | null
   type?: $Enums.EncounterType
   status?: $Enums.EncounterStatus
+  sensitivityCategory?: $Enums.SensitivityCategory
   chiefComplaint?: string | null
   history?: string | null
   examinationNotes?: string | null
@@ -1657,6 +1696,7 @@ export type EncounterUpdateWithoutPrescriptionsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   type?: Prisma.EnumEncounterTypeFieldUpdateOperationsInput | $Enums.EncounterType
   status?: Prisma.EnumEncounterStatusFieldUpdateOperationsInput | $Enums.EncounterStatus
+  sensitivityCategory?: Prisma.EnumSensitivityCategoryFieldUpdateOperationsInput | $Enums.SensitivityCategory
   chiefComplaint?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   history?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   examinationNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1692,6 +1732,7 @@ export type EncounterUncheckedUpdateWithoutPrescriptionsInput = {
   clinicianId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   type?: Prisma.EnumEncounterTypeFieldUpdateOperationsInput | $Enums.EncounterType
   status?: Prisma.EnumEncounterStatusFieldUpdateOperationsInput | $Enums.EncounterStatus
+  sensitivityCategory?: Prisma.EnumSensitivityCategoryFieldUpdateOperationsInput | $Enums.SensitivityCategory
   chiefComplaint?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   history?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   examinationNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1715,6 +1756,7 @@ export type EncounterCreateWithoutVitalSignsInput = {
   id?: string
   type?: $Enums.EncounterType
   status?: $Enums.EncounterStatus
+  sensitivityCategory?: $Enums.SensitivityCategory
   chiefComplaint?: string | null
   history?: string | null
   examinationNotes?: string | null
@@ -1750,6 +1792,7 @@ export type EncounterUncheckedCreateWithoutVitalSignsInput = {
   clinicianId?: string | null
   type?: $Enums.EncounterType
   status?: $Enums.EncounterStatus
+  sensitivityCategory?: $Enums.SensitivityCategory
   chiefComplaint?: string | null
   history?: string | null
   examinationNotes?: string | null
@@ -1789,6 +1832,7 @@ export type EncounterUpdateWithoutVitalSignsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   type?: Prisma.EnumEncounterTypeFieldUpdateOperationsInput | $Enums.EncounterType
   status?: Prisma.EnumEncounterStatusFieldUpdateOperationsInput | $Enums.EncounterStatus
+  sensitivityCategory?: Prisma.EnumSensitivityCategoryFieldUpdateOperationsInput | $Enums.SensitivityCategory
   chiefComplaint?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   history?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   examinationNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1824,6 +1868,7 @@ export type EncounterUncheckedUpdateWithoutVitalSignsInput = {
   clinicianId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   type?: Prisma.EnumEncounterTypeFieldUpdateOperationsInput | $Enums.EncounterType
   status?: Prisma.EnumEncounterStatusFieldUpdateOperationsInput | $Enums.EncounterStatus
+  sensitivityCategory?: Prisma.EnumSensitivityCategoryFieldUpdateOperationsInput | $Enums.SensitivityCategory
   chiefComplaint?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   history?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   examinationNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1847,6 +1892,7 @@ export type EncounterCreateWithoutLabOrdersInput = {
   id?: string
   type?: $Enums.EncounterType
   status?: $Enums.EncounterStatus
+  sensitivityCategory?: $Enums.SensitivityCategory
   chiefComplaint?: string | null
   history?: string | null
   examinationNotes?: string | null
@@ -1882,6 +1928,7 @@ export type EncounterUncheckedCreateWithoutLabOrdersInput = {
   clinicianId?: string | null
   type?: $Enums.EncounterType
   status?: $Enums.EncounterStatus
+  sensitivityCategory?: $Enums.SensitivityCategory
   chiefComplaint?: string | null
   history?: string | null
   examinationNotes?: string | null
@@ -1921,6 +1968,7 @@ export type EncounterUpdateWithoutLabOrdersInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   type?: Prisma.EnumEncounterTypeFieldUpdateOperationsInput | $Enums.EncounterType
   status?: Prisma.EnumEncounterStatusFieldUpdateOperationsInput | $Enums.EncounterStatus
+  sensitivityCategory?: Prisma.EnumSensitivityCategoryFieldUpdateOperationsInput | $Enums.SensitivityCategory
   chiefComplaint?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   history?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   examinationNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1956,6 +2004,7 @@ export type EncounterUncheckedUpdateWithoutLabOrdersInput = {
   clinicianId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   type?: Prisma.EnumEncounterTypeFieldUpdateOperationsInput | $Enums.EncounterType
   status?: Prisma.EnumEncounterStatusFieldUpdateOperationsInput | $Enums.EncounterStatus
+  sensitivityCategory?: Prisma.EnumSensitivityCategoryFieldUpdateOperationsInput | $Enums.SensitivityCategory
   chiefComplaint?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   history?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   examinationNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1979,6 +2028,7 @@ export type EncounterCreateWithoutBedOccupanciesInput = {
   id?: string
   type?: $Enums.EncounterType
   status?: $Enums.EncounterStatus
+  sensitivityCategory?: $Enums.SensitivityCategory
   chiefComplaint?: string | null
   history?: string | null
   examinationNotes?: string | null
@@ -2014,6 +2064,7 @@ export type EncounterUncheckedCreateWithoutBedOccupanciesInput = {
   clinicianId?: string | null
   type?: $Enums.EncounterType
   status?: $Enums.EncounterStatus
+  sensitivityCategory?: $Enums.SensitivityCategory
   chiefComplaint?: string | null
   history?: string | null
   examinationNotes?: string | null
@@ -2053,6 +2104,7 @@ export type EncounterUpdateWithoutBedOccupanciesInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   type?: Prisma.EnumEncounterTypeFieldUpdateOperationsInput | $Enums.EncounterType
   status?: Prisma.EnumEncounterStatusFieldUpdateOperationsInput | $Enums.EncounterStatus
+  sensitivityCategory?: Prisma.EnumSensitivityCategoryFieldUpdateOperationsInput | $Enums.SensitivityCategory
   chiefComplaint?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   history?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   examinationNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -2088,6 +2140,7 @@ export type EncounterUncheckedUpdateWithoutBedOccupanciesInput = {
   clinicianId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   type?: Prisma.EnumEncounterTypeFieldUpdateOperationsInput | $Enums.EncounterType
   status?: Prisma.EnumEncounterStatusFieldUpdateOperationsInput | $Enums.EncounterStatus
+  sensitivityCategory?: Prisma.EnumSensitivityCategoryFieldUpdateOperationsInput | $Enums.SensitivityCategory
   chiefComplaint?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   history?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   examinationNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -2111,6 +2164,7 @@ export type EncounterCreateWithoutDepartmentInput = {
   id?: string
   type?: $Enums.EncounterType
   status?: $Enums.EncounterStatus
+  sensitivityCategory?: $Enums.SensitivityCategory
   chiefComplaint?: string | null
   history?: string | null
   examinationNotes?: string | null
@@ -2145,6 +2199,7 @@ export type EncounterUncheckedCreateWithoutDepartmentInput = {
   clinicianId?: string | null
   type?: $Enums.EncounterType
   status?: $Enums.EncounterStatus
+  sensitivityCategory?: $Enums.SensitivityCategory
   chiefComplaint?: string | null
   history?: string | null
   examinationNotes?: string | null
@@ -2195,6 +2250,7 @@ export type EncounterCreateWithoutLocationInput = {
   id?: string
   type?: $Enums.EncounterType
   status?: $Enums.EncounterStatus
+  sensitivityCategory?: $Enums.SensitivityCategory
   chiefComplaint?: string | null
   history?: string | null
   examinationNotes?: string | null
@@ -2229,6 +2285,7 @@ export type EncounterUncheckedCreateWithoutLocationInput = {
   clinicianId?: string | null
   type?: $Enums.EncounterType
   status?: $Enums.EncounterStatus
+  sensitivityCategory?: $Enums.SensitivityCategory
   chiefComplaint?: string | null
   history?: string | null
   examinationNotes?: string | null
@@ -2279,6 +2336,7 @@ export type EncounterCreateWithoutPatientInput = {
   id?: string
   type?: $Enums.EncounterType
   status?: $Enums.EncounterStatus
+  sensitivityCategory?: $Enums.SensitivityCategory
   chiefComplaint?: string | null
   history?: string | null
   examinationNotes?: string | null
@@ -2313,6 +2371,7 @@ export type EncounterUncheckedCreateWithoutPatientInput = {
   clinicianId?: string | null
   type?: $Enums.EncounterType
   status?: $Enums.EncounterStatus
+  sensitivityCategory?: $Enums.SensitivityCategory
   chiefComplaint?: string | null
   history?: string | null
   examinationNotes?: string | null
@@ -2363,6 +2422,7 @@ export type EncounterCreateWithoutRadiologyOrdersInput = {
   id?: string
   type?: $Enums.EncounterType
   status?: $Enums.EncounterStatus
+  sensitivityCategory?: $Enums.SensitivityCategory
   chiefComplaint?: string | null
   history?: string | null
   examinationNotes?: string | null
@@ -2398,6 +2458,7 @@ export type EncounterUncheckedCreateWithoutRadiologyOrdersInput = {
   clinicianId?: string | null
   type?: $Enums.EncounterType
   status?: $Enums.EncounterStatus
+  sensitivityCategory?: $Enums.SensitivityCategory
   chiefComplaint?: string | null
   history?: string | null
   examinationNotes?: string | null
@@ -2437,6 +2498,7 @@ export type EncounterUpdateWithoutRadiologyOrdersInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   type?: Prisma.EnumEncounterTypeFieldUpdateOperationsInput | $Enums.EncounterType
   status?: Prisma.EnumEncounterStatusFieldUpdateOperationsInput | $Enums.EncounterStatus
+  sensitivityCategory?: Prisma.EnumSensitivityCategoryFieldUpdateOperationsInput | $Enums.SensitivityCategory
   chiefComplaint?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   history?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   examinationNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -2472,6 +2534,7 @@ export type EncounterUncheckedUpdateWithoutRadiologyOrdersInput = {
   clinicianId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   type?: Prisma.EnumEncounterTypeFieldUpdateOperationsInput | $Enums.EncounterType
   status?: Prisma.EnumEncounterStatusFieldUpdateOperationsInput | $Enums.EncounterStatus
+  sensitivityCategory?: Prisma.EnumSensitivityCategoryFieldUpdateOperationsInput | $Enums.SensitivityCategory
   chiefComplaint?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   history?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   examinationNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -2495,6 +2558,7 @@ export type EncounterCreateWithoutTenantInput = {
   id?: string
   type?: $Enums.EncounterType
   status?: $Enums.EncounterStatus
+  sensitivityCategory?: $Enums.SensitivityCategory
   chiefComplaint?: string | null
   history?: string | null
   examinationNotes?: string | null
@@ -2529,6 +2593,7 @@ export type EncounterUncheckedCreateWithoutTenantInput = {
   clinicianId?: string | null
   type?: $Enums.EncounterType
   status?: $Enums.EncounterStatus
+  sensitivityCategory?: $Enums.SensitivityCategory
   chiefComplaint?: string | null
   history?: string | null
   examinationNotes?: string | null
@@ -2584,6 +2649,7 @@ export type EncounterCreateManyClinicianInput = {
   departmentId?: string | null
   type?: $Enums.EncounterType
   status?: $Enums.EncounterStatus
+  sensitivityCategory?: $Enums.SensitivityCategory
   chiefComplaint?: string | null
   history?: string | null
   examinationNotes?: string | null
@@ -2601,6 +2667,7 @@ export type EncounterUpdateWithoutClinicianInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   type?: Prisma.EnumEncounterTypeFieldUpdateOperationsInput | $Enums.EncounterType
   status?: Prisma.EnumEncounterStatusFieldUpdateOperationsInput | $Enums.EncounterStatus
+  sensitivityCategory?: Prisma.EnumSensitivityCategoryFieldUpdateOperationsInput | $Enums.SensitivityCategory
   chiefComplaint?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   history?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   examinationNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -2635,6 +2702,7 @@ export type EncounterUncheckedUpdateWithoutClinicianInput = {
   departmentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   type?: Prisma.EnumEncounterTypeFieldUpdateOperationsInput | $Enums.EncounterType
   status?: Prisma.EnumEncounterStatusFieldUpdateOperationsInput | $Enums.EncounterStatus
+  sensitivityCategory?: Prisma.EnumSensitivityCategoryFieldUpdateOperationsInput | $Enums.SensitivityCategory
   chiefComplaint?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   history?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   examinationNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -2664,6 +2732,7 @@ export type EncounterUncheckedUpdateManyWithoutClinicianInput = {
   departmentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   type?: Prisma.EnumEncounterTypeFieldUpdateOperationsInput | $Enums.EncounterType
   status?: Prisma.EnumEncounterStatusFieldUpdateOperationsInput | $Enums.EncounterStatus
+  sensitivityCategory?: Prisma.EnumSensitivityCategoryFieldUpdateOperationsInput | $Enums.SensitivityCategory
   chiefComplaint?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   history?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   examinationNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -2686,6 +2755,7 @@ export type EncounterCreateManyDepartmentInput = {
   clinicianId?: string | null
   type?: $Enums.EncounterType
   status?: $Enums.EncounterStatus
+  sensitivityCategory?: $Enums.SensitivityCategory
   chiefComplaint?: string | null
   history?: string | null
   examinationNotes?: string | null
@@ -2703,6 +2773,7 @@ export type EncounterUpdateWithoutDepartmentInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   type?: Prisma.EnumEncounterTypeFieldUpdateOperationsInput | $Enums.EncounterType
   status?: Prisma.EnumEncounterStatusFieldUpdateOperationsInput | $Enums.EncounterStatus
+  sensitivityCategory?: Prisma.EnumSensitivityCategoryFieldUpdateOperationsInput | $Enums.SensitivityCategory
   chiefComplaint?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   history?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   examinationNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -2737,6 +2808,7 @@ export type EncounterUncheckedUpdateWithoutDepartmentInput = {
   clinicianId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   type?: Prisma.EnumEncounterTypeFieldUpdateOperationsInput | $Enums.EncounterType
   status?: Prisma.EnumEncounterStatusFieldUpdateOperationsInput | $Enums.EncounterStatus
+  sensitivityCategory?: Prisma.EnumSensitivityCategoryFieldUpdateOperationsInput | $Enums.SensitivityCategory
   chiefComplaint?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   history?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   examinationNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -2766,6 +2838,7 @@ export type EncounterUncheckedUpdateManyWithoutDepartmentInput = {
   clinicianId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   type?: Prisma.EnumEncounterTypeFieldUpdateOperationsInput | $Enums.EncounterType
   status?: Prisma.EnumEncounterStatusFieldUpdateOperationsInput | $Enums.EncounterStatus
+  sensitivityCategory?: Prisma.EnumSensitivityCategoryFieldUpdateOperationsInput | $Enums.SensitivityCategory
   chiefComplaint?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   history?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   examinationNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -2788,6 +2861,7 @@ export type EncounterCreateManyLocationInput = {
   clinicianId?: string | null
   type?: $Enums.EncounterType
   status?: $Enums.EncounterStatus
+  sensitivityCategory?: $Enums.SensitivityCategory
   chiefComplaint?: string | null
   history?: string | null
   examinationNotes?: string | null
@@ -2805,6 +2879,7 @@ export type EncounterUpdateWithoutLocationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   type?: Prisma.EnumEncounterTypeFieldUpdateOperationsInput | $Enums.EncounterType
   status?: Prisma.EnumEncounterStatusFieldUpdateOperationsInput | $Enums.EncounterStatus
+  sensitivityCategory?: Prisma.EnumSensitivityCategoryFieldUpdateOperationsInput | $Enums.SensitivityCategory
   chiefComplaint?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   history?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   examinationNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -2839,6 +2914,7 @@ export type EncounterUncheckedUpdateWithoutLocationInput = {
   clinicianId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   type?: Prisma.EnumEncounterTypeFieldUpdateOperationsInput | $Enums.EncounterType
   status?: Prisma.EnumEncounterStatusFieldUpdateOperationsInput | $Enums.EncounterStatus
+  sensitivityCategory?: Prisma.EnumSensitivityCategoryFieldUpdateOperationsInput | $Enums.SensitivityCategory
   chiefComplaint?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   history?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   examinationNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -2868,6 +2944,7 @@ export type EncounterUncheckedUpdateManyWithoutLocationInput = {
   clinicianId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   type?: Prisma.EnumEncounterTypeFieldUpdateOperationsInput | $Enums.EncounterType
   status?: Prisma.EnumEncounterStatusFieldUpdateOperationsInput | $Enums.EncounterStatus
+  sensitivityCategory?: Prisma.EnumSensitivityCategoryFieldUpdateOperationsInput | $Enums.SensitivityCategory
   chiefComplaint?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   history?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   examinationNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -2890,6 +2967,7 @@ export type EncounterCreateManyPatientInput = {
   clinicianId?: string | null
   type?: $Enums.EncounterType
   status?: $Enums.EncounterStatus
+  sensitivityCategory?: $Enums.SensitivityCategory
   chiefComplaint?: string | null
   history?: string | null
   examinationNotes?: string | null
@@ -2907,6 +2985,7 @@ export type EncounterUpdateWithoutPatientInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   type?: Prisma.EnumEncounterTypeFieldUpdateOperationsInput | $Enums.EncounterType
   status?: Prisma.EnumEncounterStatusFieldUpdateOperationsInput | $Enums.EncounterStatus
+  sensitivityCategory?: Prisma.EnumSensitivityCategoryFieldUpdateOperationsInput | $Enums.SensitivityCategory
   chiefComplaint?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   history?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   examinationNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -2941,6 +3020,7 @@ export type EncounterUncheckedUpdateWithoutPatientInput = {
   clinicianId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   type?: Prisma.EnumEncounterTypeFieldUpdateOperationsInput | $Enums.EncounterType
   status?: Prisma.EnumEncounterStatusFieldUpdateOperationsInput | $Enums.EncounterStatus
+  sensitivityCategory?: Prisma.EnumSensitivityCategoryFieldUpdateOperationsInput | $Enums.SensitivityCategory
   chiefComplaint?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   history?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   examinationNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -2970,6 +3050,7 @@ export type EncounterUncheckedUpdateManyWithoutPatientInput = {
   clinicianId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   type?: Prisma.EnumEncounterTypeFieldUpdateOperationsInput | $Enums.EncounterType
   status?: Prisma.EnumEncounterStatusFieldUpdateOperationsInput | $Enums.EncounterStatus
+  sensitivityCategory?: Prisma.EnumSensitivityCategoryFieldUpdateOperationsInput | $Enums.SensitivityCategory
   chiefComplaint?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   history?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   examinationNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -2992,6 +3073,7 @@ export type EncounterCreateManyTenantInput = {
   clinicianId?: string | null
   type?: $Enums.EncounterType
   status?: $Enums.EncounterStatus
+  sensitivityCategory?: $Enums.SensitivityCategory
   chiefComplaint?: string | null
   history?: string | null
   examinationNotes?: string | null
@@ -3009,6 +3091,7 @@ export type EncounterUpdateWithoutTenantInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   type?: Prisma.EnumEncounterTypeFieldUpdateOperationsInput | $Enums.EncounterType
   status?: Prisma.EnumEncounterStatusFieldUpdateOperationsInput | $Enums.EncounterStatus
+  sensitivityCategory?: Prisma.EnumSensitivityCategoryFieldUpdateOperationsInput | $Enums.SensitivityCategory
   chiefComplaint?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   history?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   examinationNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -3043,6 +3126,7 @@ export type EncounterUncheckedUpdateWithoutTenantInput = {
   clinicianId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   type?: Prisma.EnumEncounterTypeFieldUpdateOperationsInput | $Enums.EncounterType
   status?: Prisma.EnumEncounterStatusFieldUpdateOperationsInput | $Enums.EncounterStatus
+  sensitivityCategory?: Prisma.EnumSensitivityCategoryFieldUpdateOperationsInput | $Enums.SensitivityCategory
   chiefComplaint?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   history?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   examinationNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -3072,6 +3156,7 @@ export type EncounterUncheckedUpdateManyWithoutTenantInput = {
   clinicianId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   type?: Prisma.EnumEncounterTypeFieldUpdateOperationsInput | $Enums.EncounterType
   status?: Prisma.EnumEncounterStatusFieldUpdateOperationsInput | $Enums.EncounterStatus
+  sensitivityCategory?: Prisma.EnumSensitivityCategoryFieldUpdateOperationsInput | $Enums.SensitivityCategory
   chiefComplaint?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   history?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   examinationNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -3171,6 +3256,7 @@ export type EncounterSelect<ExtArgs extends runtime.Types.Extensions.InternalArg
   clinicianId?: boolean
   type?: boolean
   status?: boolean
+  sensitivityCategory?: boolean
   chiefComplaint?: boolean
   history?: boolean
   examinationNotes?: boolean
@@ -3210,6 +3296,7 @@ export type EncounterSelectScalar = {
   clinicianId?: boolean
   type?: boolean
   status?: boolean
+  sensitivityCategory?: boolean
   chiefComplaint?: boolean
   history?: boolean
   examinationNotes?: boolean
@@ -3223,7 +3310,7 @@ export type EncounterSelectScalar = {
   deletedAt?: boolean
 }
 
-export type EncounterOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "tenantId" | "patientId" | "appointmentId" | "locationId" | "departmentId" | "clinicianId" | "type" | "status" | "chiefComplaint" | "history" | "examinationNotes" | "assessment" | "plan" | "followUpDate" | "startedAt" | "endedAt" | "createdAt" | "updatedAt" | "deletedAt", ExtArgs["result"]["encounter"]>
+export type EncounterOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "tenantId" | "patientId" | "appointmentId" | "locationId" | "departmentId" | "clinicianId" | "type" | "status" | "sensitivityCategory" | "chiefComplaint" | "history" | "examinationNotes" | "assessment" | "plan" | "followUpDate" | "startedAt" | "endedAt" | "createdAt" | "updatedAt" | "deletedAt", ExtArgs["result"]["encounter"]>
 export type EncounterInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   tenant?: boolean | Prisma.TenantDefaultArgs<ExtArgs>
   patient?: boolean | Prisma.PatientDefaultArgs<ExtArgs>
@@ -3268,6 +3355,7 @@ export type $EncounterPayload<ExtArgs extends runtime.Types.Extensions.InternalA
     clinicianId: string | null
     type: $Enums.EncounterType
     status: $Enums.EncounterStatus
+    sensitivityCategory: $Enums.SensitivityCategory
     chiefComplaint: string | null
     history: string | null
     examinationNotes: string | null
@@ -3670,6 +3758,7 @@ export interface EncounterFieldRefs {
   readonly clinicianId: Prisma.FieldRef<"Encounter", 'String'>
   readonly type: Prisma.FieldRef<"Encounter", 'EncounterType'>
   readonly status: Prisma.FieldRef<"Encounter", 'EncounterStatus'>
+  readonly sensitivityCategory: Prisma.FieldRef<"Encounter", 'SensitivityCategory'>
   readonly chiefComplaint: Prisma.FieldRef<"Encounter", 'String'>
   readonly history: Prisma.FieldRef<"Encounter", 'String'>
   readonly examinationNotes: Prisma.FieldRef<"Encounter", 'String'>

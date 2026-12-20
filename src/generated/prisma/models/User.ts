@@ -20,8 +20,18 @@ export type UserModel = runtime.Types.Result.DefaultSelection<Prisma.$UserPayloa
 
 export type AggregateUser = {
   _count: UserCountAggregateOutputType | null
+  _avg: UserAvgAggregateOutputType | null
+  _sum: UserSumAggregateOutputType | null
   _min: UserMinAggregateOutputType | null
   _max: UserMaxAggregateOutputType | null
+}
+
+export type UserAvgAggregateOutputType = {
+  failedLoginAttempts: number | null
+}
+
+export type UserSumAggregateOutputType = {
+  failedLoginAttempts: number | null
 }
 
 export type UserMinAggregateOutputType = {
@@ -35,6 +45,10 @@ export type UserMinAggregateOutputType = {
   hasPassword: boolean | null
   status: $Enums.UserStatus | null
   lastLoginAt: Date | null
+  mfaEnabled: boolean | null
+  mfaSecretEnc: string | null
+  failedLoginAttempts: number | null
+  lockedUntil: Date | null
   primaryLocationId: string | null
   profileUrl: string | null
   hasChangePassword: boolean | null
@@ -54,6 +68,10 @@ export type UserMaxAggregateOutputType = {
   hasPassword: boolean | null
   status: $Enums.UserStatus | null
   lastLoginAt: Date | null
+  mfaEnabled: boolean | null
+  mfaSecretEnc: string | null
+  failedLoginAttempts: number | null
+  lockedUntil: Date | null
   primaryLocationId: string | null
   profileUrl: string | null
   hasChangePassword: boolean | null
@@ -73,6 +91,11 @@ export type UserCountAggregateOutputType = {
   hasPassword: number
   status: number
   lastLoginAt: number
+  mfaEnabled: number
+  mfaSecretEnc: number
+  mfaBackupCodesHash: number
+  failedLoginAttempts: number
+  lockedUntil: number
   primaryLocationId: number
   profileUrl: number
   hasChangePassword: number
@@ -82,6 +105,14 @@ export type UserCountAggregateOutputType = {
   _all: number
 }
 
+
+export type UserAvgAggregateInputType = {
+  failedLoginAttempts?: true
+}
+
+export type UserSumAggregateInputType = {
+  failedLoginAttempts?: true
+}
 
 export type UserMinAggregateInputType = {
   id?: true
@@ -94,6 +125,10 @@ export type UserMinAggregateInputType = {
   hasPassword?: true
   status?: true
   lastLoginAt?: true
+  mfaEnabled?: true
+  mfaSecretEnc?: true
+  failedLoginAttempts?: true
+  lockedUntil?: true
   primaryLocationId?: true
   profileUrl?: true
   hasChangePassword?: true
@@ -113,6 +148,10 @@ export type UserMaxAggregateInputType = {
   hasPassword?: true
   status?: true
   lastLoginAt?: true
+  mfaEnabled?: true
+  mfaSecretEnc?: true
+  failedLoginAttempts?: true
+  lockedUntil?: true
   primaryLocationId?: true
   profileUrl?: true
   hasChangePassword?: true
@@ -132,6 +171,11 @@ export type UserCountAggregateInputType = {
   hasPassword?: true
   status?: true
   lastLoginAt?: true
+  mfaEnabled?: true
+  mfaSecretEnc?: true
+  mfaBackupCodesHash?: true
+  failedLoginAttempts?: true
+  lockedUntil?: true
   primaryLocationId?: true
   profileUrl?: true
   hasChangePassword?: true
@@ -179,6 +223,18 @@ export type UserAggregateArgs<ExtArgs extends runtime.Types.Extensions.InternalA
   /**
    * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
    * 
+   * Select which fields to average
+  **/
+  _avg?: UserAvgAggregateInputType
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+   * 
+   * Select which fields to sum
+  **/
+  _sum?: UserSumAggregateInputType
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+   * 
    * Select which fields to find the minimum value
   **/
   _min?: UserMinAggregateInputType
@@ -209,6 +265,8 @@ export type UserGroupByArgs<ExtArgs extends runtime.Types.Extensions.InternalArg
   take?: number
   skip?: number
   _count?: UserCountAggregateInputType | true
+  _avg?: UserAvgAggregateInputType
+  _sum?: UserSumAggregateInputType
   _min?: UserMinAggregateInputType
   _max?: UserMaxAggregateInputType
 }
@@ -224,6 +282,11 @@ export type UserGroupByOutputType = {
   hasPassword: boolean
   status: $Enums.UserStatus
   lastLoginAt: Date | null
+  mfaEnabled: boolean
+  mfaSecretEnc: string | null
+  mfaBackupCodesHash: runtime.JsonValue | null
+  failedLoginAttempts: number
+  lockedUntil: Date | null
   primaryLocationId: string | null
   profileUrl: string | null
   hasChangePassword: boolean
@@ -231,6 +294,8 @@ export type UserGroupByOutputType = {
   updatedAt: Date
   deletedAt: Date | null
   _count: UserCountAggregateOutputType | null
+  _avg: UserAvgAggregateOutputType | null
+  _sum: UserSumAggregateOutputType | null
   _min: UserMinAggregateOutputType | null
   _max: UserMaxAggregateOutputType | null
 }
@@ -264,6 +329,11 @@ export type UserWhereInput = {
   hasPassword?: Prisma.BoolFilter<"User"> | boolean
   status?: Prisma.EnumUserStatusFilter<"User"> | $Enums.UserStatus
   lastLoginAt?: Prisma.DateTimeNullableFilter<"User"> | Date | string | null
+  mfaEnabled?: Prisma.BoolFilter<"User"> | boolean
+  mfaSecretEnc?: Prisma.StringNullableFilter<"User"> | string | null
+  mfaBackupCodesHash?: Prisma.JsonNullableFilter<"User">
+  failedLoginAttempts?: Prisma.IntFilter<"User"> | number
+  lockedUntil?: Prisma.DateTimeNullableFilter<"User"> | Date | string | null
   primaryLocationId?: Prisma.StringNullableFilter<"User"> | string | null
   profileUrl?: Prisma.StringNullableFilter<"User"> | string | null
   hasChangePassword?: Prisma.BoolFilter<"User"> | boolean
@@ -328,6 +398,11 @@ export type UserOrderByWithRelationInput = {
   hasPassword?: Prisma.SortOrder
   status?: Prisma.SortOrder
   lastLoginAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  mfaEnabled?: Prisma.SortOrder
+  mfaSecretEnc?: Prisma.SortOrderInput | Prisma.SortOrder
+  mfaBackupCodesHash?: Prisma.SortOrderInput | Prisma.SortOrder
+  failedLoginAttempts?: Prisma.SortOrder
+  lockedUntil?: Prisma.SortOrderInput | Prisma.SortOrder
   primaryLocationId?: Prisma.SortOrderInput | Prisma.SortOrder
   profileUrl?: Prisma.SortOrderInput | Prisma.SortOrder
   hasChangePassword?: Prisma.SortOrder
@@ -396,6 +471,11 @@ export type UserWhereUniqueInput = Prisma.AtLeast<{
   hasPassword?: Prisma.BoolFilter<"User"> | boolean
   status?: Prisma.EnumUserStatusFilter<"User"> | $Enums.UserStatus
   lastLoginAt?: Prisma.DateTimeNullableFilter<"User"> | Date | string | null
+  mfaEnabled?: Prisma.BoolFilter<"User"> | boolean
+  mfaSecretEnc?: Prisma.StringNullableFilter<"User"> | string | null
+  mfaBackupCodesHash?: Prisma.JsonNullableFilter<"User">
+  failedLoginAttempts?: Prisma.IntFilter<"User"> | number
+  lockedUntil?: Prisma.DateTimeNullableFilter<"User"> | Date | string | null
   primaryLocationId?: Prisma.StringNullableFilter<"User"> | string | null
   profileUrl?: Prisma.StringNullableFilter<"User"> | string | null
   hasChangePassword?: Prisma.BoolFilter<"User"> | boolean
@@ -460,6 +540,11 @@ export type UserOrderByWithAggregationInput = {
   hasPassword?: Prisma.SortOrder
   status?: Prisma.SortOrder
   lastLoginAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  mfaEnabled?: Prisma.SortOrder
+  mfaSecretEnc?: Prisma.SortOrderInput | Prisma.SortOrder
+  mfaBackupCodesHash?: Prisma.SortOrderInput | Prisma.SortOrder
+  failedLoginAttempts?: Prisma.SortOrder
+  lockedUntil?: Prisma.SortOrderInput | Prisma.SortOrder
   primaryLocationId?: Prisma.SortOrderInput | Prisma.SortOrder
   profileUrl?: Prisma.SortOrderInput | Prisma.SortOrder
   hasChangePassword?: Prisma.SortOrder
@@ -467,8 +552,10 @@ export type UserOrderByWithAggregationInput = {
   updatedAt?: Prisma.SortOrder
   deletedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   _count?: Prisma.UserCountOrderByAggregateInput
+  _avg?: Prisma.UserAvgOrderByAggregateInput
   _max?: Prisma.UserMaxOrderByAggregateInput
   _min?: Prisma.UserMinOrderByAggregateInput
+  _sum?: Prisma.UserSumOrderByAggregateInput
 }
 
 export type UserScalarWhereWithAggregatesInput = {
@@ -485,6 +572,11 @@ export type UserScalarWhereWithAggregatesInput = {
   hasPassword?: Prisma.BoolWithAggregatesFilter<"User"> | boolean
   status?: Prisma.EnumUserStatusWithAggregatesFilter<"User"> | $Enums.UserStatus
   lastLoginAt?: Prisma.DateTimeNullableWithAggregatesFilter<"User"> | Date | string | null
+  mfaEnabled?: Prisma.BoolWithAggregatesFilter<"User"> | boolean
+  mfaSecretEnc?: Prisma.StringNullableWithAggregatesFilter<"User"> | string | null
+  mfaBackupCodesHash?: Prisma.JsonNullableWithAggregatesFilter<"User">
+  failedLoginAttempts?: Prisma.IntWithAggregatesFilter<"User"> | number
+  lockedUntil?: Prisma.DateTimeNullableWithAggregatesFilter<"User"> | Date | string | null
   primaryLocationId?: Prisma.StringNullableWithAggregatesFilter<"User"> | string | null
   profileUrl?: Prisma.StringNullableWithAggregatesFilter<"User"> | string | null
   hasChangePassword?: Prisma.BoolWithAggregatesFilter<"User"> | boolean
@@ -504,6 +596,11 @@ export type UserCreateInput = {
   hasPassword?: boolean
   status?: $Enums.UserStatus
   lastLoginAt?: Date | string | null
+  mfaEnabled?: boolean
+  mfaSecretEnc?: string | null
+  mfaBackupCodesHash?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  failedLoginAttempts?: number
+  lockedUntil?: Date | string | null
   profileUrl?: string | null
   hasChangePassword?: boolean
   createdAt?: Date | string
@@ -567,6 +664,11 @@ export type UserUncheckedCreateInput = {
   hasPassword?: boolean
   status?: $Enums.UserStatus
   lastLoginAt?: Date | string | null
+  mfaEnabled?: boolean
+  mfaSecretEnc?: string | null
+  mfaBackupCodesHash?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  failedLoginAttempts?: number
+  lockedUntil?: Date | string | null
   primaryLocationId?: string | null
   profileUrl?: string | null
   hasChangePassword?: boolean
@@ -630,6 +732,11 @@ export type UserUpdateInput = {
   hasPassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
   status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  mfaEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  mfaSecretEnc?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaBackupCodesHash?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  failedLoginAttempts?: Prisma.IntFieldUpdateOperationsInput | number
+  lockedUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   profileUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   hasChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -693,6 +800,11 @@ export type UserUncheckedUpdateInput = {
   hasPassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
   status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  mfaEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  mfaSecretEnc?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaBackupCodesHash?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  failedLoginAttempts?: Prisma.IntFieldUpdateOperationsInput | number
+  lockedUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   primaryLocationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   profileUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   hasChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -756,6 +868,11 @@ export type UserCreateManyInput = {
   hasPassword?: boolean
   status?: $Enums.UserStatus
   lastLoginAt?: Date | string | null
+  mfaEnabled?: boolean
+  mfaSecretEnc?: string | null
+  mfaBackupCodesHash?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  failedLoginAttempts?: number
+  lockedUntil?: Date | string | null
   primaryLocationId?: string | null
   profileUrl?: string | null
   hasChangePassword?: boolean
@@ -775,6 +892,11 @@ export type UserUpdateManyMutationInput = {
   hasPassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
   status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  mfaEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  mfaSecretEnc?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaBackupCodesHash?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  failedLoginAttempts?: Prisma.IntFieldUpdateOperationsInput | number
+  lockedUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   profileUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   hasChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -793,6 +915,11 @@ export type UserUncheckedUpdateManyInput = {
   hasPassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
   status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  mfaEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  mfaSecretEnc?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaBackupCodesHash?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  failedLoginAttempts?: Prisma.IntFieldUpdateOperationsInput | number
+  lockedUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   primaryLocationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   profileUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   hasChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -828,12 +955,21 @@ export type UserCountOrderByAggregateInput = {
   hasPassword?: Prisma.SortOrder
   status?: Prisma.SortOrder
   lastLoginAt?: Prisma.SortOrder
+  mfaEnabled?: Prisma.SortOrder
+  mfaSecretEnc?: Prisma.SortOrder
+  mfaBackupCodesHash?: Prisma.SortOrder
+  failedLoginAttempts?: Prisma.SortOrder
+  lockedUntil?: Prisma.SortOrder
   primaryLocationId?: Prisma.SortOrder
   profileUrl?: Prisma.SortOrder
   hasChangePassword?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   deletedAt?: Prisma.SortOrder
+}
+
+export type UserAvgOrderByAggregateInput = {
+  failedLoginAttempts?: Prisma.SortOrder
 }
 
 export type UserMaxOrderByAggregateInput = {
@@ -847,6 +983,10 @@ export type UserMaxOrderByAggregateInput = {
   hasPassword?: Prisma.SortOrder
   status?: Prisma.SortOrder
   lastLoginAt?: Prisma.SortOrder
+  mfaEnabled?: Prisma.SortOrder
+  mfaSecretEnc?: Prisma.SortOrder
+  failedLoginAttempts?: Prisma.SortOrder
+  lockedUntil?: Prisma.SortOrder
   primaryLocationId?: Prisma.SortOrder
   profileUrl?: Prisma.SortOrder
   hasChangePassword?: Prisma.SortOrder
@@ -866,12 +1006,20 @@ export type UserMinOrderByAggregateInput = {
   hasPassword?: Prisma.SortOrder
   status?: Prisma.SortOrder
   lastLoginAt?: Prisma.SortOrder
+  mfaEnabled?: Prisma.SortOrder
+  mfaSecretEnc?: Prisma.SortOrder
+  failedLoginAttempts?: Prisma.SortOrder
+  lockedUntil?: Prisma.SortOrder
   primaryLocationId?: Prisma.SortOrder
   profileUrl?: Prisma.SortOrder
   hasChangePassword?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   deletedAt?: Prisma.SortOrder
+}
+
+export type UserSumOrderByAggregateInput = {
+  failedLoginAttempts?: Prisma.SortOrder
 }
 
 export type UserListRelationFilter = {
@@ -1619,6 +1767,11 @@ export type UserCreateWithoutMembershipsInput = {
   hasPassword?: boolean
   status?: $Enums.UserStatus
   lastLoginAt?: Date | string | null
+  mfaEnabled?: boolean
+  mfaSecretEnc?: string | null
+  mfaBackupCodesHash?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  failedLoginAttempts?: number
+  lockedUntil?: Date | string | null
   profileUrl?: string | null
   hasChangePassword?: boolean
   createdAt?: Date | string
@@ -1681,6 +1834,11 @@ export type UserUncheckedCreateWithoutMembershipsInput = {
   hasPassword?: boolean
   status?: $Enums.UserStatus
   lastLoginAt?: Date | string | null
+  mfaEnabled?: boolean
+  mfaSecretEnc?: string | null
+  mfaBackupCodesHash?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  failedLoginAttempts?: number
+  lockedUntil?: Date | string | null
   primaryLocationId?: string | null
   profileUrl?: string | null
   hasChangePassword?: boolean
@@ -1748,6 +1906,11 @@ export type UserCreateWithoutDeactivatedMemberInput = {
   hasPassword?: boolean
   status?: $Enums.UserStatus
   lastLoginAt?: Date | string | null
+  mfaEnabled?: boolean
+  mfaSecretEnc?: string | null
+  mfaBackupCodesHash?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  failedLoginAttempts?: number
+  lockedUntil?: Date | string | null
   profileUrl?: string | null
   hasChangePassword?: boolean
   createdAt?: Date | string
@@ -1810,6 +1973,11 @@ export type UserUncheckedCreateWithoutDeactivatedMemberInput = {
   hasPassword?: boolean
   status?: $Enums.UserStatus
   lastLoginAt?: Date | string | null
+  mfaEnabled?: boolean
+  mfaSecretEnc?: string | null
+  mfaBackupCodesHash?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  failedLoginAttempts?: number
+  lockedUntil?: Date | string | null
   primaryLocationId?: string | null
   profileUrl?: string | null
   hasChangePassword?: boolean
@@ -1888,6 +2056,11 @@ export type UserUpdateWithoutMembershipsInput = {
   hasPassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
   status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  mfaEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  mfaSecretEnc?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaBackupCodesHash?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  failedLoginAttempts?: Prisma.IntFieldUpdateOperationsInput | number
+  lockedUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   profileUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   hasChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1950,6 +2123,11 @@ export type UserUncheckedUpdateWithoutMembershipsInput = {
   hasPassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
   status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  mfaEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  mfaSecretEnc?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaBackupCodesHash?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  failedLoginAttempts?: Prisma.IntFieldUpdateOperationsInput | number
+  lockedUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   primaryLocationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   profileUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   hasChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -2023,6 +2201,11 @@ export type UserUpdateWithoutDeactivatedMemberInput = {
   hasPassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
   status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  mfaEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  mfaSecretEnc?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaBackupCodesHash?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  failedLoginAttempts?: Prisma.IntFieldUpdateOperationsInput | number
+  lockedUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   profileUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   hasChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -2085,6 +2268,11 @@ export type UserUncheckedUpdateWithoutDeactivatedMemberInput = {
   hasPassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
   status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  mfaEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  mfaSecretEnc?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaBackupCodesHash?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  failedLoginAttempts?: Prisma.IntFieldUpdateOperationsInput | number
+  lockedUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   primaryLocationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   profileUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   hasChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -2147,6 +2335,11 @@ export type UserCreateWithoutInvitesSentInput = {
   hasPassword?: boolean
   status?: $Enums.UserStatus
   lastLoginAt?: Date | string | null
+  mfaEnabled?: boolean
+  mfaSecretEnc?: string | null
+  mfaBackupCodesHash?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  failedLoginAttempts?: number
+  lockedUntil?: Date | string | null
   profileUrl?: string | null
   hasChangePassword?: boolean
   createdAt?: Date | string
@@ -2209,6 +2402,11 @@ export type UserUncheckedCreateWithoutInvitesSentInput = {
   hasPassword?: boolean
   status?: $Enums.UserStatus
   lastLoginAt?: Date | string | null
+  mfaEnabled?: boolean
+  mfaSecretEnc?: string | null
+  mfaBackupCodesHash?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  failedLoginAttempts?: number
+  lockedUntil?: Date | string | null
   primaryLocationId?: string | null
   profileUrl?: string | null
   hasChangePassword?: boolean
@@ -2276,6 +2474,11 @@ export type UserCreateWithoutInvitesAcceptedInput = {
   hasPassword?: boolean
   status?: $Enums.UserStatus
   lastLoginAt?: Date | string | null
+  mfaEnabled?: boolean
+  mfaSecretEnc?: string | null
+  mfaBackupCodesHash?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  failedLoginAttempts?: number
+  lockedUntil?: Date | string | null
   profileUrl?: string | null
   hasChangePassword?: boolean
   createdAt?: Date | string
@@ -2338,6 +2541,11 @@ export type UserUncheckedCreateWithoutInvitesAcceptedInput = {
   hasPassword?: boolean
   status?: $Enums.UserStatus
   lastLoginAt?: Date | string | null
+  mfaEnabled?: boolean
+  mfaSecretEnc?: string | null
+  mfaBackupCodesHash?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  failedLoginAttempts?: number
+  lockedUntil?: Date | string | null
   primaryLocationId?: string | null
   profileUrl?: string | null
   hasChangePassword?: boolean
@@ -2405,6 +2613,11 @@ export type UserCreateWithoutInviteRevokedInput = {
   hasPassword?: boolean
   status?: $Enums.UserStatus
   lastLoginAt?: Date | string | null
+  mfaEnabled?: boolean
+  mfaSecretEnc?: string | null
+  mfaBackupCodesHash?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  failedLoginAttempts?: number
+  lockedUntil?: Date | string | null
   profileUrl?: string | null
   hasChangePassword?: boolean
   createdAt?: Date | string
@@ -2467,6 +2680,11 @@ export type UserUncheckedCreateWithoutInviteRevokedInput = {
   hasPassword?: boolean
   status?: $Enums.UserStatus
   lastLoginAt?: Date | string | null
+  mfaEnabled?: boolean
+  mfaSecretEnc?: string | null
+  mfaBackupCodesHash?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  failedLoginAttempts?: number
+  lockedUntil?: Date | string | null
   primaryLocationId?: string | null
   profileUrl?: string | null
   hasChangePassword?: boolean
@@ -2545,6 +2763,11 @@ export type UserUpdateWithoutInvitesSentInput = {
   hasPassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
   status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  mfaEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  mfaSecretEnc?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaBackupCodesHash?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  failedLoginAttempts?: Prisma.IntFieldUpdateOperationsInput | number
+  lockedUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   profileUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   hasChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -2607,6 +2830,11 @@ export type UserUncheckedUpdateWithoutInvitesSentInput = {
   hasPassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
   status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  mfaEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  mfaSecretEnc?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaBackupCodesHash?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  failedLoginAttempts?: Prisma.IntFieldUpdateOperationsInput | number
+  lockedUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   primaryLocationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   profileUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   hasChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -2680,6 +2908,11 @@ export type UserUpdateWithoutInvitesAcceptedInput = {
   hasPassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
   status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  mfaEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  mfaSecretEnc?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaBackupCodesHash?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  failedLoginAttempts?: Prisma.IntFieldUpdateOperationsInput | number
+  lockedUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   profileUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   hasChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -2742,6 +2975,11 @@ export type UserUncheckedUpdateWithoutInvitesAcceptedInput = {
   hasPassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
   status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  mfaEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  mfaSecretEnc?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaBackupCodesHash?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  failedLoginAttempts?: Prisma.IntFieldUpdateOperationsInput | number
+  lockedUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   primaryLocationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   profileUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   hasChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -2815,6 +3053,11 @@ export type UserUpdateWithoutInviteRevokedInput = {
   hasPassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
   status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  mfaEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  mfaSecretEnc?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaBackupCodesHash?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  failedLoginAttempts?: Prisma.IntFieldUpdateOperationsInput | number
+  lockedUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   profileUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   hasChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -2877,6 +3120,11 @@ export type UserUncheckedUpdateWithoutInviteRevokedInput = {
   hasPassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
   status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  mfaEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  mfaSecretEnc?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaBackupCodesHash?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  failedLoginAttempts?: Prisma.IntFieldUpdateOperationsInput | number
+  lockedUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   primaryLocationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   profileUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   hasChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -2939,6 +3187,11 @@ export type UserCreateWithoutOtpInput = {
   hasPassword?: boolean
   status?: $Enums.UserStatus
   lastLoginAt?: Date | string | null
+  mfaEnabled?: boolean
+  mfaSecretEnc?: string | null
+  mfaBackupCodesHash?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  failedLoginAttempts?: number
+  lockedUntil?: Date | string | null
   profileUrl?: string | null
   hasChangePassword?: boolean
   createdAt?: Date | string
@@ -3001,6 +3254,11 @@ export type UserUncheckedCreateWithoutOtpInput = {
   hasPassword?: boolean
   status?: $Enums.UserStatus
   lastLoginAt?: Date | string | null
+  mfaEnabled?: boolean
+  mfaSecretEnc?: string | null
+  mfaBackupCodesHash?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  failedLoginAttempts?: number
+  lockedUntil?: Date | string | null
   primaryLocationId?: string | null
   profileUrl?: string | null
   hasChangePassword?: boolean
@@ -3079,6 +3337,11 @@ export type UserUpdateWithoutOtpInput = {
   hasPassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
   status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  mfaEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  mfaSecretEnc?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaBackupCodesHash?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  failedLoginAttempts?: Prisma.IntFieldUpdateOperationsInput | number
+  lockedUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   profileUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   hasChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -3141,6 +3404,11 @@ export type UserUncheckedUpdateWithoutOtpInput = {
   hasPassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
   status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  mfaEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  mfaSecretEnc?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaBackupCodesHash?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  failedLoginAttempts?: Prisma.IntFieldUpdateOperationsInput | number
+  lockedUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   primaryLocationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   profileUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   hasChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -3203,6 +3471,11 @@ export type UserCreateWithoutSessionsInput = {
   hasPassword?: boolean
   status?: $Enums.UserStatus
   lastLoginAt?: Date | string | null
+  mfaEnabled?: boolean
+  mfaSecretEnc?: string | null
+  mfaBackupCodesHash?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  failedLoginAttempts?: number
+  lockedUntil?: Date | string | null
   profileUrl?: string | null
   hasChangePassword?: boolean
   createdAt?: Date | string
@@ -3265,6 +3538,11 @@ export type UserUncheckedCreateWithoutSessionsInput = {
   hasPassword?: boolean
   status?: $Enums.UserStatus
   lastLoginAt?: Date | string | null
+  mfaEnabled?: boolean
+  mfaSecretEnc?: string | null
+  mfaBackupCodesHash?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  failedLoginAttempts?: number
+  lockedUntil?: Date | string | null
   primaryLocationId?: string | null
   profileUrl?: string | null
   hasChangePassword?: boolean
@@ -3343,6 +3621,11 @@ export type UserUpdateWithoutSessionsInput = {
   hasPassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
   status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  mfaEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  mfaSecretEnc?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaBackupCodesHash?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  failedLoginAttempts?: Prisma.IntFieldUpdateOperationsInput | number
+  lockedUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   profileUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   hasChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -3405,6 +3688,11 @@ export type UserUncheckedUpdateWithoutSessionsInput = {
   hasPassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
   status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  mfaEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  mfaSecretEnc?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaBackupCodesHash?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  failedLoginAttempts?: Prisma.IntFieldUpdateOperationsInput | number
+  lockedUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   primaryLocationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   profileUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   hasChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -3467,6 +3755,11 @@ export type UserCreateWithoutAdmissionsAdmittedInput = {
   hasPassword?: boolean
   status?: $Enums.UserStatus
   lastLoginAt?: Date | string | null
+  mfaEnabled?: boolean
+  mfaSecretEnc?: string | null
+  mfaBackupCodesHash?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  failedLoginAttempts?: number
+  lockedUntil?: Date | string | null
   profileUrl?: string | null
   hasChangePassword?: boolean
   createdAt?: Date | string
@@ -3529,6 +3822,11 @@ export type UserUncheckedCreateWithoutAdmissionsAdmittedInput = {
   hasPassword?: boolean
   status?: $Enums.UserStatus
   lastLoginAt?: Date | string | null
+  mfaEnabled?: boolean
+  mfaSecretEnc?: string | null
+  mfaBackupCodesHash?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  failedLoginAttempts?: number
+  lockedUntil?: Date | string | null
   primaryLocationId?: string | null
   profileUrl?: string | null
   hasChangePassword?: boolean
@@ -3596,6 +3894,11 @@ export type UserCreateWithoutAdmissionsDischargedInput = {
   hasPassword?: boolean
   status?: $Enums.UserStatus
   lastLoginAt?: Date | string | null
+  mfaEnabled?: boolean
+  mfaSecretEnc?: string | null
+  mfaBackupCodesHash?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  failedLoginAttempts?: number
+  lockedUntil?: Date | string | null
   profileUrl?: string | null
   hasChangePassword?: boolean
   createdAt?: Date | string
@@ -3658,6 +3961,11 @@ export type UserUncheckedCreateWithoutAdmissionsDischargedInput = {
   hasPassword?: boolean
   status?: $Enums.UserStatus
   lastLoginAt?: Date | string | null
+  mfaEnabled?: boolean
+  mfaSecretEnc?: string | null
+  mfaBackupCodesHash?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  failedLoginAttempts?: number
+  lockedUntil?: Date | string | null
   primaryLocationId?: string | null
   profileUrl?: string | null
   hasChangePassword?: boolean
@@ -3736,6 +4044,11 @@ export type UserUpdateWithoutAdmissionsAdmittedInput = {
   hasPassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
   status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  mfaEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  mfaSecretEnc?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaBackupCodesHash?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  failedLoginAttempts?: Prisma.IntFieldUpdateOperationsInput | number
+  lockedUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   profileUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   hasChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -3798,6 +4111,11 @@ export type UserUncheckedUpdateWithoutAdmissionsAdmittedInput = {
   hasPassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
   status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  mfaEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  mfaSecretEnc?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaBackupCodesHash?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  failedLoginAttempts?: Prisma.IntFieldUpdateOperationsInput | number
+  lockedUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   primaryLocationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   profileUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   hasChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -3871,6 +4189,11 @@ export type UserUpdateWithoutAdmissionsDischargedInput = {
   hasPassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
   status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  mfaEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  mfaSecretEnc?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaBackupCodesHash?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  failedLoginAttempts?: Prisma.IntFieldUpdateOperationsInput | number
+  lockedUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   profileUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   hasChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -3933,6 +4256,11 @@ export type UserUncheckedUpdateWithoutAdmissionsDischargedInput = {
   hasPassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
   status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  mfaEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  mfaSecretEnc?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaBackupCodesHash?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  failedLoginAttempts?: Prisma.IntFieldUpdateOperationsInput | number
+  lockedUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   primaryLocationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   profileUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   hasChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -3995,6 +4323,11 @@ export type UserCreateWithoutAppointmentsAsClinicianInput = {
   hasPassword?: boolean
   status?: $Enums.UserStatus
   lastLoginAt?: Date | string | null
+  mfaEnabled?: boolean
+  mfaSecretEnc?: string | null
+  mfaBackupCodesHash?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  failedLoginAttempts?: number
+  lockedUntil?: Date | string | null
   profileUrl?: string | null
   hasChangePassword?: boolean
   createdAt?: Date | string
@@ -4057,6 +4390,11 @@ export type UserUncheckedCreateWithoutAppointmentsAsClinicianInput = {
   hasPassword?: boolean
   status?: $Enums.UserStatus
   lastLoginAt?: Date | string | null
+  mfaEnabled?: boolean
+  mfaSecretEnc?: string | null
+  mfaBackupCodesHash?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  failedLoginAttempts?: number
+  lockedUntil?: Date | string | null
   primaryLocationId?: string | null
   profileUrl?: string | null
   hasChangePassword?: boolean
@@ -4135,6 +4473,11 @@ export type UserUpdateWithoutAppointmentsAsClinicianInput = {
   hasPassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
   status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  mfaEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  mfaSecretEnc?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaBackupCodesHash?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  failedLoginAttempts?: Prisma.IntFieldUpdateOperationsInput | number
+  lockedUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   profileUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   hasChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -4197,6 +4540,11 @@ export type UserUncheckedUpdateWithoutAppointmentsAsClinicianInput = {
   hasPassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
   status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  mfaEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  mfaSecretEnc?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaBackupCodesHash?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  failedLoginAttempts?: Prisma.IntFieldUpdateOperationsInput | number
+  lockedUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   primaryLocationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   profileUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   hasChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -4259,6 +4607,11 @@ export type UserCreateWithoutEncountersAsClinicianInput = {
   hasPassword?: boolean
   status?: $Enums.UserStatus
   lastLoginAt?: Date | string | null
+  mfaEnabled?: boolean
+  mfaSecretEnc?: string | null
+  mfaBackupCodesHash?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  failedLoginAttempts?: number
+  lockedUntil?: Date | string | null
   profileUrl?: string | null
   hasChangePassword?: boolean
   createdAt?: Date | string
@@ -4321,6 +4674,11 @@ export type UserUncheckedCreateWithoutEncountersAsClinicianInput = {
   hasPassword?: boolean
   status?: $Enums.UserStatus
   lastLoginAt?: Date | string | null
+  mfaEnabled?: boolean
+  mfaSecretEnc?: string | null
+  mfaBackupCodesHash?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  failedLoginAttempts?: number
+  lockedUntil?: Date | string | null
   primaryLocationId?: string | null
   profileUrl?: string | null
   hasChangePassword?: boolean
@@ -4399,6 +4757,11 @@ export type UserUpdateWithoutEncountersAsClinicianInput = {
   hasPassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
   status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  mfaEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  mfaSecretEnc?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaBackupCodesHash?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  failedLoginAttempts?: Prisma.IntFieldUpdateOperationsInput | number
+  lockedUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   profileUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   hasChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -4461,6 +4824,11 @@ export type UserUncheckedUpdateWithoutEncountersAsClinicianInput = {
   hasPassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
   status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  mfaEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  mfaSecretEnc?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaBackupCodesHash?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  failedLoginAttempts?: Prisma.IntFieldUpdateOperationsInput | number
+  lockedUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   primaryLocationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   profileUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   hasChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -4523,6 +4891,11 @@ export type UserCreateWithoutPrescriptionsWrittenInput = {
   hasPassword?: boolean
   status?: $Enums.UserStatus
   lastLoginAt?: Date | string | null
+  mfaEnabled?: boolean
+  mfaSecretEnc?: string | null
+  mfaBackupCodesHash?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  failedLoginAttempts?: number
+  lockedUntil?: Date | string | null
   profileUrl?: string | null
   hasChangePassword?: boolean
   createdAt?: Date | string
@@ -4585,6 +4958,11 @@ export type UserUncheckedCreateWithoutPrescriptionsWrittenInput = {
   hasPassword?: boolean
   status?: $Enums.UserStatus
   lastLoginAt?: Date | string | null
+  mfaEnabled?: boolean
+  mfaSecretEnc?: string | null
+  mfaBackupCodesHash?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  failedLoginAttempts?: number
+  lockedUntil?: Date | string | null
   primaryLocationId?: string | null
   profileUrl?: string | null
   hasChangePassword?: boolean
@@ -4663,6 +5041,11 @@ export type UserUpdateWithoutPrescriptionsWrittenInput = {
   hasPassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
   status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  mfaEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  mfaSecretEnc?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaBackupCodesHash?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  failedLoginAttempts?: Prisma.IntFieldUpdateOperationsInput | number
+  lockedUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   profileUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   hasChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -4725,6 +5108,11 @@ export type UserUncheckedUpdateWithoutPrescriptionsWrittenInput = {
   hasPassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
   status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  mfaEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  mfaSecretEnc?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaBackupCodesHash?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  failedLoginAttempts?: Prisma.IntFieldUpdateOperationsInput | number
+  lockedUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   primaryLocationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   profileUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   hasChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -4787,6 +5175,11 @@ export type UserCreateWithoutCreatedInvoicesInput = {
   hasPassword?: boolean
   status?: $Enums.UserStatus
   lastLoginAt?: Date | string | null
+  mfaEnabled?: boolean
+  mfaSecretEnc?: string | null
+  mfaBackupCodesHash?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  failedLoginAttempts?: number
+  lockedUntil?: Date | string | null
   profileUrl?: string | null
   hasChangePassword?: boolean
   createdAt?: Date | string
@@ -4849,6 +5242,11 @@ export type UserUncheckedCreateWithoutCreatedInvoicesInput = {
   hasPassword?: boolean
   status?: $Enums.UserStatus
   lastLoginAt?: Date | string | null
+  mfaEnabled?: boolean
+  mfaSecretEnc?: string | null
+  mfaBackupCodesHash?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  failedLoginAttempts?: number
+  lockedUntil?: Date | string | null
   primaryLocationId?: string | null
   profileUrl?: string | null
   hasChangePassword?: boolean
@@ -4927,6 +5325,11 @@ export type UserUpdateWithoutCreatedInvoicesInput = {
   hasPassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
   status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  mfaEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  mfaSecretEnc?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaBackupCodesHash?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  failedLoginAttempts?: Prisma.IntFieldUpdateOperationsInput | number
+  lockedUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   profileUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   hasChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -4989,6 +5392,11 @@ export type UserUncheckedUpdateWithoutCreatedInvoicesInput = {
   hasPassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
   status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  mfaEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  mfaSecretEnc?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaBackupCodesHash?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  failedLoginAttempts?: Prisma.IntFieldUpdateOperationsInput | number
+  lockedUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   primaryLocationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   profileUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   hasChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -5051,6 +5459,11 @@ export type UserCreateWithoutCreatedPaymentsInput = {
   hasPassword?: boolean
   status?: $Enums.UserStatus
   lastLoginAt?: Date | string | null
+  mfaEnabled?: boolean
+  mfaSecretEnc?: string | null
+  mfaBackupCodesHash?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  failedLoginAttempts?: number
+  lockedUntil?: Date | string | null
   profileUrl?: string | null
   hasChangePassword?: boolean
   createdAt?: Date | string
@@ -5113,6 +5526,11 @@ export type UserUncheckedCreateWithoutCreatedPaymentsInput = {
   hasPassword?: boolean
   status?: $Enums.UserStatus
   lastLoginAt?: Date | string | null
+  mfaEnabled?: boolean
+  mfaSecretEnc?: string | null
+  mfaBackupCodesHash?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  failedLoginAttempts?: number
+  lockedUntil?: Date | string | null
   primaryLocationId?: string | null
   profileUrl?: string | null
   hasChangePassword?: boolean
@@ -5191,6 +5609,11 @@ export type UserUpdateWithoutCreatedPaymentsInput = {
   hasPassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
   status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  mfaEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  mfaSecretEnc?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaBackupCodesHash?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  failedLoginAttempts?: Prisma.IntFieldUpdateOperationsInput | number
+  lockedUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   profileUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   hasChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -5253,6 +5676,11 @@ export type UserUncheckedUpdateWithoutCreatedPaymentsInput = {
   hasPassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
   status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  mfaEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  mfaSecretEnc?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaBackupCodesHash?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  failedLoginAttempts?: Prisma.IntFieldUpdateOperationsInput | number
+  lockedUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   primaryLocationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   profileUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   hasChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -5315,6 +5743,11 @@ export type UserCreateWithoutStockMovementsCreatedInput = {
   hasPassword?: boolean
   status?: $Enums.UserStatus
   lastLoginAt?: Date | string | null
+  mfaEnabled?: boolean
+  mfaSecretEnc?: string | null
+  mfaBackupCodesHash?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  failedLoginAttempts?: number
+  lockedUntil?: Date | string | null
   profileUrl?: string | null
   hasChangePassword?: boolean
   createdAt?: Date | string
@@ -5377,6 +5810,11 @@ export type UserUncheckedCreateWithoutStockMovementsCreatedInput = {
   hasPassword?: boolean
   status?: $Enums.UserStatus
   lastLoginAt?: Date | string | null
+  mfaEnabled?: boolean
+  mfaSecretEnc?: string | null
+  mfaBackupCodesHash?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  failedLoginAttempts?: number
+  lockedUntil?: Date | string | null
   primaryLocationId?: string | null
   profileUrl?: string | null
   hasChangePassword?: boolean
@@ -5455,6 +5893,11 @@ export type UserUpdateWithoutStockMovementsCreatedInput = {
   hasPassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
   status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  mfaEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  mfaSecretEnc?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaBackupCodesHash?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  failedLoginAttempts?: Prisma.IntFieldUpdateOperationsInput | number
+  lockedUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   profileUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   hasChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -5517,6 +5960,11 @@ export type UserUncheckedUpdateWithoutStockMovementsCreatedInput = {
   hasPassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
   status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  mfaEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  mfaSecretEnc?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaBackupCodesHash?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  failedLoginAttempts?: Prisma.IntFieldUpdateOperationsInput | number
+  lockedUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   primaryLocationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   profileUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   hasChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -5579,6 +6027,11 @@ export type UserCreateWithoutLabOrdersOrderedInput = {
   hasPassword?: boolean
   status?: $Enums.UserStatus
   lastLoginAt?: Date | string | null
+  mfaEnabled?: boolean
+  mfaSecretEnc?: string | null
+  mfaBackupCodesHash?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  failedLoginAttempts?: number
+  lockedUntil?: Date | string | null
   profileUrl?: string | null
   hasChangePassword?: boolean
   createdAt?: Date | string
@@ -5641,6 +6094,11 @@ export type UserUncheckedCreateWithoutLabOrdersOrderedInput = {
   hasPassword?: boolean
   status?: $Enums.UserStatus
   lastLoginAt?: Date | string | null
+  mfaEnabled?: boolean
+  mfaSecretEnc?: string | null
+  mfaBackupCodesHash?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  failedLoginAttempts?: number
+  lockedUntil?: Date | string | null
   primaryLocationId?: string | null
   profileUrl?: string | null
   hasChangePassword?: boolean
@@ -5719,6 +6177,11 @@ export type UserUpdateWithoutLabOrdersOrderedInput = {
   hasPassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
   status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  mfaEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  mfaSecretEnc?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaBackupCodesHash?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  failedLoginAttempts?: Prisma.IntFieldUpdateOperationsInput | number
+  lockedUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   profileUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   hasChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -5781,6 +6244,11 @@ export type UserUncheckedUpdateWithoutLabOrdersOrderedInput = {
   hasPassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
   status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  mfaEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  mfaSecretEnc?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaBackupCodesHash?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  failedLoginAttempts?: Prisma.IntFieldUpdateOperationsInput | number
+  lockedUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   primaryLocationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   profileUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   hasChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -5843,6 +6311,11 @@ export type UserCreateWithoutBedOccupanciesCheckedInInput = {
   hasPassword?: boolean
   status?: $Enums.UserStatus
   lastLoginAt?: Date | string | null
+  mfaEnabled?: boolean
+  mfaSecretEnc?: string | null
+  mfaBackupCodesHash?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  failedLoginAttempts?: number
+  lockedUntil?: Date | string | null
   profileUrl?: string | null
   hasChangePassword?: boolean
   createdAt?: Date | string
@@ -5905,6 +6378,11 @@ export type UserUncheckedCreateWithoutBedOccupanciesCheckedInInput = {
   hasPassword?: boolean
   status?: $Enums.UserStatus
   lastLoginAt?: Date | string | null
+  mfaEnabled?: boolean
+  mfaSecretEnc?: string | null
+  mfaBackupCodesHash?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  failedLoginAttempts?: number
+  lockedUntil?: Date | string | null
   primaryLocationId?: string | null
   profileUrl?: string | null
   hasChangePassword?: boolean
@@ -5972,6 +6450,11 @@ export type UserCreateWithoutBedOccupanciesCheckedOutInput = {
   hasPassword?: boolean
   status?: $Enums.UserStatus
   lastLoginAt?: Date | string | null
+  mfaEnabled?: boolean
+  mfaSecretEnc?: string | null
+  mfaBackupCodesHash?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  failedLoginAttempts?: number
+  lockedUntil?: Date | string | null
   profileUrl?: string | null
   hasChangePassword?: boolean
   createdAt?: Date | string
@@ -6034,6 +6517,11 @@ export type UserUncheckedCreateWithoutBedOccupanciesCheckedOutInput = {
   hasPassword?: boolean
   status?: $Enums.UserStatus
   lastLoginAt?: Date | string | null
+  mfaEnabled?: boolean
+  mfaSecretEnc?: string | null
+  mfaBackupCodesHash?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  failedLoginAttempts?: number
+  lockedUntil?: Date | string | null
   primaryLocationId?: string | null
   profileUrl?: string | null
   hasChangePassword?: boolean
@@ -6112,6 +6600,11 @@ export type UserUpdateWithoutBedOccupanciesCheckedInInput = {
   hasPassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
   status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  mfaEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  mfaSecretEnc?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaBackupCodesHash?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  failedLoginAttempts?: Prisma.IntFieldUpdateOperationsInput | number
+  lockedUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   profileUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   hasChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -6174,6 +6667,11 @@ export type UserUncheckedUpdateWithoutBedOccupanciesCheckedInInput = {
   hasPassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
   status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  mfaEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  mfaSecretEnc?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaBackupCodesHash?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  failedLoginAttempts?: Prisma.IntFieldUpdateOperationsInput | number
+  lockedUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   primaryLocationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   profileUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   hasChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -6247,6 +6745,11 @@ export type UserUpdateWithoutBedOccupanciesCheckedOutInput = {
   hasPassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
   status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  mfaEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  mfaSecretEnc?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaBackupCodesHash?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  failedLoginAttempts?: Prisma.IntFieldUpdateOperationsInput | number
+  lockedUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   profileUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   hasChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -6309,6 +6812,11 @@ export type UserUncheckedUpdateWithoutBedOccupanciesCheckedOutInput = {
   hasPassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
   status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  mfaEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  mfaSecretEnc?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaBackupCodesHash?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  failedLoginAttempts?: Prisma.IntFieldUpdateOperationsInput | number
+  lockedUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   primaryLocationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   profileUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   hasChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -6371,6 +6879,11 @@ export type UserCreateWithoutPrimaryLocationInput = {
   hasPassword?: boolean
   status?: $Enums.UserStatus
   lastLoginAt?: Date | string | null
+  mfaEnabled?: boolean
+  mfaSecretEnc?: string | null
+  mfaBackupCodesHash?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  failedLoginAttempts?: number
+  lockedUntil?: Date | string | null
   profileUrl?: string | null
   hasChangePassword?: boolean
   createdAt?: Date | string
@@ -6433,6 +6946,11 @@ export type UserUncheckedCreateWithoutPrimaryLocationInput = {
   hasPassword?: boolean
   status?: $Enums.UserStatus
   lastLoginAt?: Date | string | null
+  mfaEnabled?: boolean
+  mfaSecretEnc?: string | null
+  mfaBackupCodesHash?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  failedLoginAttempts?: number
+  lockedUntil?: Date | string | null
   profileUrl?: string | null
   hasChangePassword?: boolean
   createdAt?: Date | string
@@ -6524,6 +7042,11 @@ export type UserScalarWhereInput = {
   hasPassword?: Prisma.BoolFilter<"User"> | boolean
   status?: Prisma.EnumUserStatusFilter<"User"> | $Enums.UserStatus
   lastLoginAt?: Prisma.DateTimeNullableFilter<"User"> | Date | string | null
+  mfaEnabled?: Prisma.BoolFilter<"User"> | boolean
+  mfaSecretEnc?: Prisma.StringNullableFilter<"User"> | string | null
+  mfaBackupCodesHash?: Prisma.JsonNullableFilter<"User">
+  failedLoginAttempts?: Prisma.IntFilter<"User"> | number
+  lockedUntil?: Prisma.DateTimeNullableFilter<"User"> | Date | string | null
   primaryLocationId?: Prisma.StringNullableFilter<"User"> | string | null
   profileUrl?: Prisma.StringNullableFilter<"User"> | string | null
   hasChangePassword?: Prisma.BoolFilter<"User"> | boolean
@@ -6543,6 +7066,11 @@ export type UserCreateWithoutLeaveRequestsAuthoredInput = {
   hasPassword?: boolean
   status?: $Enums.UserStatus
   lastLoginAt?: Date | string | null
+  mfaEnabled?: boolean
+  mfaSecretEnc?: string | null
+  mfaBackupCodesHash?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  failedLoginAttempts?: number
+  lockedUntil?: Date | string | null
   profileUrl?: string | null
   hasChangePassword?: boolean
   createdAt?: Date | string
@@ -6605,6 +7133,11 @@ export type UserUncheckedCreateWithoutLeaveRequestsAuthoredInput = {
   hasPassword?: boolean
   status?: $Enums.UserStatus
   lastLoginAt?: Date | string | null
+  mfaEnabled?: boolean
+  mfaSecretEnc?: string | null
+  mfaBackupCodesHash?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  failedLoginAttempts?: number
+  lockedUntil?: Date | string | null
   primaryLocationId?: string | null
   profileUrl?: string | null
   hasChangePassword?: boolean
@@ -6672,6 +7205,11 @@ export type UserCreateWithoutLeaveRequestsReviewedInput = {
   hasPassword?: boolean
   status?: $Enums.UserStatus
   lastLoginAt?: Date | string | null
+  mfaEnabled?: boolean
+  mfaSecretEnc?: string | null
+  mfaBackupCodesHash?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  failedLoginAttempts?: number
+  lockedUntil?: Date | string | null
   profileUrl?: string | null
   hasChangePassword?: boolean
   createdAt?: Date | string
@@ -6734,6 +7272,11 @@ export type UserUncheckedCreateWithoutLeaveRequestsReviewedInput = {
   hasPassword?: boolean
   status?: $Enums.UserStatus
   lastLoginAt?: Date | string | null
+  mfaEnabled?: boolean
+  mfaSecretEnc?: string | null
+  mfaBackupCodesHash?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  failedLoginAttempts?: number
+  lockedUntil?: Date | string | null
   primaryLocationId?: string | null
   profileUrl?: string | null
   hasChangePassword?: boolean
@@ -6812,6 +7355,11 @@ export type UserUpdateWithoutLeaveRequestsAuthoredInput = {
   hasPassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
   status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  mfaEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  mfaSecretEnc?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaBackupCodesHash?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  failedLoginAttempts?: Prisma.IntFieldUpdateOperationsInput | number
+  lockedUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   profileUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   hasChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -6874,6 +7422,11 @@ export type UserUncheckedUpdateWithoutLeaveRequestsAuthoredInput = {
   hasPassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
   status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  mfaEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  mfaSecretEnc?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaBackupCodesHash?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  failedLoginAttempts?: Prisma.IntFieldUpdateOperationsInput | number
+  lockedUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   primaryLocationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   profileUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   hasChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -6947,6 +7500,11 @@ export type UserUpdateWithoutLeaveRequestsReviewedInput = {
   hasPassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
   status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  mfaEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  mfaSecretEnc?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaBackupCodesHash?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  failedLoginAttempts?: Prisma.IntFieldUpdateOperationsInput | number
+  lockedUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   profileUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   hasChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -7009,6 +7567,11 @@ export type UserUncheckedUpdateWithoutLeaveRequestsReviewedInput = {
   hasPassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
   status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  mfaEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  mfaSecretEnc?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaBackupCodesHash?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  failedLoginAttempts?: Prisma.IntFieldUpdateOperationsInput | number
+  lockedUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   primaryLocationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   profileUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   hasChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -7071,6 +7634,11 @@ export type UserCreateWithoutStaffCalendarsInput = {
   hasPassword?: boolean
   status?: $Enums.UserStatus
   lastLoginAt?: Date | string | null
+  mfaEnabled?: boolean
+  mfaSecretEnc?: string | null
+  mfaBackupCodesHash?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  failedLoginAttempts?: number
+  lockedUntil?: Date | string | null
   profileUrl?: string | null
   hasChangePassword?: boolean
   createdAt?: Date | string
@@ -7133,6 +7701,11 @@ export type UserUncheckedCreateWithoutStaffCalendarsInput = {
   hasPassword?: boolean
   status?: $Enums.UserStatus
   lastLoginAt?: Date | string | null
+  mfaEnabled?: boolean
+  mfaSecretEnc?: string | null
+  mfaBackupCodesHash?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  failedLoginAttempts?: number
+  lockedUntil?: Date | string | null
   primaryLocationId?: string | null
   profileUrl?: string | null
   hasChangePassword?: boolean
@@ -7211,6 +7784,11 @@ export type UserUpdateWithoutStaffCalendarsInput = {
   hasPassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
   status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  mfaEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  mfaSecretEnc?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaBackupCodesHash?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  failedLoginAttempts?: Prisma.IntFieldUpdateOperationsInput | number
+  lockedUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   profileUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   hasChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -7273,6 +7851,11 @@ export type UserUncheckedUpdateWithoutStaffCalendarsInput = {
   hasPassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
   status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  mfaEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  mfaSecretEnc?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaBackupCodesHash?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  failedLoginAttempts?: Prisma.IntFieldUpdateOperationsInput | number
+  lockedUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   primaryLocationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   profileUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   hasChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -7335,6 +7918,11 @@ export type UserCreateWithoutCalendarEventsInput = {
   hasPassword?: boolean
   status?: $Enums.UserStatus
   lastLoginAt?: Date | string | null
+  mfaEnabled?: boolean
+  mfaSecretEnc?: string | null
+  mfaBackupCodesHash?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  failedLoginAttempts?: number
+  lockedUntil?: Date | string | null
   profileUrl?: string | null
   hasChangePassword?: boolean
   createdAt?: Date | string
@@ -7397,6 +7985,11 @@ export type UserUncheckedCreateWithoutCalendarEventsInput = {
   hasPassword?: boolean
   status?: $Enums.UserStatus
   lastLoginAt?: Date | string | null
+  mfaEnabled?: boolean
+  mfaSecretEnc?: string | null
+  mfaBackupCodesHash?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  failedLoginAttempts?: number
+  lockedUntil?: Date | string | null
   primaryLocationId?: string | null
   profileUrl?: string | null
   hasChangePassword?: boolean
@@ -7475,6 +8068,11 @@ export type UserUpdateWithoutCalendarEventsInput = {
   hasPassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
   status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  mfaEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  mfaSecretEnc?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaBackupCodesHash?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  failedLoginAttempts?: Prisma.IntFieldUpdateOperationsInput | number
+  lockedUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   profileUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   hasChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -7537,6 +8135,11 @@ export type UserUncheckedUpdateWithoutCalendarEventsInput = {
   hasPassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
   status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  mfaEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  mfaSecretEnc?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaBackupCodesHash?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  failedLoginAttempts?: Prisma.IntFieldUpdateOperationsInput | number
+  lockedUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   primaryLocationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   profileUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   hasChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -7599,6 +8202,11 @@ export type UserCreateWithoutAssignedShiftsInput = {
   hasPassword?: boolean
   status?: $Enums.UserStatus
   lastLoginAt?: Date | string | null
+  mfaEnabled?: boolean
+  mfaSecretEnc?: string | null
+  mfaBackupCodesHash?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  failedLoginAttempts?: number
+  lockedUntil?: Date | string | null
   profileUrl?: string | null
   hasChangePassword?: boolean
   createdAt?: Date | string
@@ -7661,6 +8269,11 @@ export type UserUncheckedCreateWithoutAssignedShiftsInput = {
   hasPassword?: boolean
   status?: $Enums.UserStatus
   lastLoginAt?: Date | string | null
+  mfaEnabled?: boolean
+  mfaSecretEnc?: string | null
+  mfaBackupCodesHash?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  failedLoginAttempts?: number
+  lockedUntil?: Date | string | null
   primaryLocationId?: string | null
   profileUrl?: string | null
   hasChangePassword?: boolean
@@ -7728,6 +8341,11 @@ export type UserCreateWithoutAssignedShiftsCreatedInput = {
   hasPassword?: boolean
   status?: $Enums.UserStatus
   lastLoginAt?: Date | string | null
+  mfaEnabled?: boolean
+  mfaSecretEnc?: string | null
+  mfaBackupCodesHash?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  failedLoginAttempts?: number
+  lockedUntil?: Date | string | null
   profileUrl?: string | null
   hasChangePassword?: boolean
   createdAt?: Date | string
@@ -7790,6 +8408,11 @@ export type UserUncheckedCreateWithoutAssignedShiftsCreatedInput = {
   hasPassword?: boolean
   status?: $Enums.UserStatus
   lastLoginAt?: Date | string | null
+  mfaEnabled?: boolean
+  mfaSecretEnc?: string | null
+  mfaBackupCodesHash?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  failedLoginAttempts?: number
+  lockedUntil?: Date | string | null
   primaryLocationId?: string | null
   profileUrl?: string | null
   hasChangePassword?: boolean
@@ -7868,6 +8491,11 @@ export type UserUpdateWithoutAssignedShiftsInput = {
   hasPassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
   status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  mfaEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  mfaSecretEnc?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaBackupCodesHash?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  failedLoginAttempts?: Prisma.IntFieldUpdateOperationsInput | number
+  lockedUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   profileUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   hasChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -7930,6 +8558,11 @@ export type UserUncheckedUpdateWithoutAssignedShiftsInput = {
   hasPassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
   status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  mfaEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  mfaSecretEnc?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaBackupCodesHash?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  failedLoginAttempts?: Prisma.IntFieldUpdateOperationsInput | number
+  lockedUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   primaryLocationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   profileUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   hasChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -8003,6 +8636,11 @@ export type UserUpdateWithoutAssignedShiftsCreatedInput = {
   hasPassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
   status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  mfaEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  mfaSecretEnc?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaBackupCodesHash?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  failedLoginAttempts?: Prisma.IntFieldUpdateOperationsInput | number
+  lockedUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   profileUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   hasChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -8065,6 +8703,11 @@ export type UserUncheckedUpdateWithoutAssignedShiftsCreatedInput = {
   hasPassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
   status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  mfaEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  mfaSecretEnc?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaBackupCodesHash?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  failedLoginAttempts?: Prisma.IntFieldUpdateOperationsInput | number
+  lockedUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   primaryLocationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   profileUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   hasChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -8127,6 +8770,11 @@ export type UserCreateWithoutSwapsRequestedInput = {
   hasPassword?: boolean
   status?: $Enums.UserStatus
   lastLoginAt?: Date | string | null
+  mfaEnabled?: boolean
+  mfaSecretEnc?: string | null
+  mfaBackupCodesHash?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  failedLoginAttempts?: number
+  lockedUntil?: Date | string | null
   profileUrl?: string | null
   hasChangePassword?: boolean
   createdAt?: Date | string
@@ -8189,6 +8837,11 @@ export type UserUncheckedCreateWithoutSwapsRequestedInput = {
   hasPassword?: boolean
   status?: $Enums.UserStatus
   lastLoginAt?: Date | string | null
+  mfaEnabled?: boolean
+  mfaSecretEnc?: string | null
+  mfaBackupCodesHash?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  failedLoginAttempts?: number
+  lockedUntil?: Date | string | null
   primaryLocationId?: string | null
   profileUrl?: string | null
   hasChangePassword?: boolean
@@ -8256,6 +8909,11 @@ export type UserCreateWithoutSwapsTargetedInput = {
   hasPassword?: boolean
   status?: $Enums.UserStatus
   lastLoginAt?: Date | string | null
+  mfaEnabled?: boolean
+  mfaSecretEnc?: string | null
+  mfaBackupCodesHash?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  failedLoginAttempts?: number
+  lockedUntil?: Date | string | null
   profileUrl?: string | null
   hasChangePassword?: boolean
   createdAt?: Date | string
@@ -8318,6 +8976,11 @@ export type UserUncheckedCreateWithoutSwapsTargetedInput = {
   hasPassword?: boolean
   status?: $Enums.UserStatus
   lastLoginAt?: Date | string | null
+  mfaEnabled?: boolean
+  mfaSecretEnc?: string | null
+  mfaBackupCodesHash?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  failedLoginAttempts?: number
+  lockedUntil?: Date | string | null
   primaryLocationId?: string | null
   profileUrl?: string | null
   hasChangePassword?: boolean
@@ -8385,6 +9048,11 @@ export type UserCreateWithoutSwapsApprovedInput = {
   hasPassword?: boolean
   status?: $Enums.UserStatus
   lastLoginAt?: Date | string | null
+  mfaEnabled?: boolean
+  mfaSecretEnc?: string | null
+  mfaBackupCodesHash?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  failedLoginAttempts?: number
+  lockedUntil?: Date | string | null
   profileUrl?: string | null
   hasChangePassword?: boolean
   createdAt?: Date | string
@@ -8447,6 +9115,11 @@ export type UserUncheckedCreateWithoutSwapsApprovedInput = {
   hasPassword?: boolean
   status?: $Enums.UserStatus
   lastLoginAt?: Date | string | null
+  mfaEnabled?: boolean
+  mfaSecretEnc?: string | null
+  mfaBackupCodesHash?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  failedLoginAttempts?: number
+  lockedUntil?: Date | string | null
   primaryLocationId?: string | null
   profileUrl?: string | null
   hasChangePassword?: boolean
@@ -8525,6 +9198,11 @@ export type UserUpdateWithoutSwapsRequestedInput = {
   hasPassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
   status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  mfaEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  mfaSecretEnc?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaBackupCodesHash?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  failedLoginAttempts?: Prisma.IntFieldUpdateOperationsInput | number
+  lockedUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   profileUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   hasChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -8587,6 +9265,11 @@ export type UserUncheckedUpdateWithoutSwapsRequestedInput = {
   hasPassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
   status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  mfaEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  mfaSecretEnc?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaBackupCodesHash?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  failedLoginAttempts?: Prisma.IntFieldUpdateOperationsInput | number
+  lockedUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   primaryLocationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   profileUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   hasChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -8660,6 +9343,11 @@ export type UserUpdateWithoutSwapsTargetedInput = {
   hasPassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
   status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  mfaEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  mfaSecretEnc?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaBackupCodesHash?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  failedLoginAttempts?: Prisma.IntFieldUpdateOperationsInput | number
+  lockedUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   profileUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   hasChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -8722,6 +9410,11 @@ export type UserUncheckedUpdateWithoutSwapsTargetedInput = {
   hasPassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
   status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  mfaEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  mfaSecretEnc?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaBackupCodesHash?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  failedLoginAttempts?: Prisma.IntFieldUpdateOperationsInput | number
+  lockedUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   primaryLocationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   profileUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   hasChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -8795,6 +9488,11 @@ export type UserUpdateWithoutSwapsApprovedInput = {
   hasPassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
   status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  mfaEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  mfaSecretEnc?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaBackupCodesHash?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  failedLoginAttempts?: Prisma.IntFieldUpdateOperationsInput | number
+  lockedUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   profileUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   hasChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -8857,6 +9555,11 @@ export type UserUncheckedUpdateWithoutSwapsApprovedInput = {
   hasPassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
   status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  mfaEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  mfaSecretEnc?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaBackupCodesHash?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  failedLoginAttempts?: Prisma.IntFieldUpdateOperationsInput | number
+  lockedUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   primaryLocationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   profileUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   hasChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -8919,6 +9622,11 @@ export type UserCreateWithoutShiftAttendancesInput = {
   hasPassword?: boolean
   status?: $Enums.UserStatus
   lastLoginAt?: Date | string | null
+  mfaEnabled?: boolean
+  mfaSecretEnc?: string | null
+  mfaBackupCodesHash?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  failedLoginAttempts?: number
+  lockedUntil?: Date | string | null
   profileUrl?: string | null
   hasChangePassword?: boolean
   createdAt?: Date | string
@@ -8981,6 +9689,11 @@ export type UserUncheckedCreateWithoutShiftAttendancesInput = {
   hasPassword?: boolean
   status?: $Enums.UserStatus
   lastLoginAt?: Date | string | null
+  mfaEnabled?: boolean
+  mfaSecretEnc?: string | null
+  mfaBackupCodesHash?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  failedLoginAttempts?: number
+  lockedUntil?: Date | string | null
   primaryLocationId?: string | null
   profileUrl?: string | null
   hasChangePassword?: boolean
@@ -9048,6 +9761,11 @@ export type UserCreateWithoutAttendancesAdjustedInput = {
   hasPassword?: boolean
   status?: $Enums.UserStatus
   lastLoginAt?: Date | string | null
+  mfaEnabled?: boolean
+  mfaSecretEnc?: string | null
+  mfaBackupCodesHash?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  failedLoginAttempts?: number
+  lockedUntil?: Date | string | null
   profileUrl?: string | null
   hasChangePassword?: boolean
   createdAt?: Date | string
@@ -9110,6 +9828,11 @@ export type UserUncheckedCreateWithoutAttendancesAdjustedInput = {
   hasPassword?: boolean
   status?: $Enums.UserStatus
   lastLoginAt?: Date | string | null
+  mfaEnabled?: boolean
+  mfaSecretEnc?: string | null
+  mfaBackupCodesHash?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  failedLoginAttempts?: number
+  lockedUntil?: Date | string | null
   primaryLocationId?: string | null
   profileUrl?: string | null
   hasChangePassword?: boolean
@@ -9188,6 +9911,11 @@ export type UserUpdateWithoutShiftAttendancesInput = {
   hasPassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
   status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  mfaEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  mfaSecretEnc?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaBackupCodesHash?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  failedLoginAttempts?: Prisma.IntFieldUpdateOperationsInput | number
+  lockedUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   profileUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   hasChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -9250,6 +9978,11 @@ export type UserUncheckedUpdateWithoutShiftAttendancesInput = {
   hasPassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
   status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  mfaEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  mfaSecretEnc?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaBackupCodesHash?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  failedLoginAttempts?: Prisma.IntFieldUpdateOperationsInput | number
+  lockedUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   primaryLocationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   profileUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   hasChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -9323,6 +10056,11 @@ export type UserUpdateWithoutAttendancesAdjustedInput = {
   hasPassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
   status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  mfaEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  mfaSecretEnc?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaBackupCodesHash?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  failedLoginAttempts?: Prisma.IntFieldUpdateOperationsInput | number
+  lockedUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   profileUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   hasChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -9385,6 +10123,11 @@ export type UserUncheckedUpdateWithoutAttendancesAdjustedInput = {
   hasPassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
   status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  mfaEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  mfaSecretEnc?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaBackupCodesHash?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  failedLoginAttempts?: Prisma.IntFieldUpdateOperationsInput | number
+  lockedUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   primaryLocationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   profileUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   hasChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -9447,6 +10190,11 @@ export type UserCreateWithoutAttendanceEventsInput = {
   hasPassword?: boolean
   status?: $Enums.UserStatus
   lastLoginAt?: Date | string | null
+  mfaEnabled?: boolean
+  mfaSecretEnc?: string | null
+  mfaBackupCodesHash?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  failedLoginAttempts?: number
+  lockedUntil?: Date | string | null
   profileUrl?: string | null
   hasChangePassword?: boolean
   createdAt?: Date | string
@@ -9509,6 +10257,11 @@ export type UserUncheckedCreateWithoutAttendanceEventsInput = {
   hasPassword?: boolean
   status?: $Enums.UserStatus
   lastLoginAt?: Date | string | null
+  mfaEnabled?: boolean
+  mfaSecretEnc?: string | null
+  mfaBackupCodesHash?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  failedLoginAttempts?: number
+  lockedUntil?: Date | string | null
   primaryLocationId?: string | null
   profileUrl?: string | null
   hasChangePassword?: boolean
@@ -9587,6 +10340,11 @@ export type UserUpdateWithoutAttendanceEventsInput = {
   hasPassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
   status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  mfaEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  mfaSecretEnc?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaBackupCodesHash?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  failedLoginAttempts?: Prisma.IntFieldUpdateOperationsInput | number
+  lockedUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   profileUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   hasChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -9649,6 +10407,11 @@ export type UserUncheckedUpdateWithoutAttendanceEventsInput = {
   hasPassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
   status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  mfaEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  mfaSecretEnc?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaBackupCodesHash?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  failedLoginAttempts?: Prisma.IntFieldUpdateOperationsInput | number
+  lockedUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   primaryLocationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   profileUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   hasChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -9711,6 +10474,11 @@ export type UserCreateWithoutShiftAttendanceBreaksInput = {
   hasPassword?: boolean
   status?: $Enums.UserStatus
   lastLoginAt?: Date | string | null
+  mfaEnabled?: boolean
+  mfaSecretEnc?: string | null
+  mfaBackupCodesHash?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  failedLoginAttempts?: number
+  lockedUntil?: Date | string | null
   profileUrl?: string | null
   hasChangePassword?: boolean
   createdAt?: Date | string
@@ -9773,6 +10541,11 @@ export type UserUncheckedCreateWithoutShiftAttendanceBreaksInput = {
   hasPassword?: boolean
   status?: $Enums.UserStatus
   lastLoginAt?: Date | string | null
+  mfaEnabled?: boolean
+  mfaSecretEnc?: string | null
+  mfaBackupCodesHash?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  failedLoginAttempts?: number
+  lockedUntil?: Date | string | null
   primaryLocationId?: string | null
   profileUrl?: string | null
   hasChangePassword?: boolean
@@ -9851,6 +10624,11 @@ export type UserUpdateWithoutShiftAttendanceBreaksInput = {
   hasPassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
   status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  mfaEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  mfaSecretEnc?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaBackupCodesHash?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  failedLoginAttempts?: Prisma.IntFieldUpdateOperationsInput | number
+  lockedUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   profileUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   hasChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -9913,6 +10691,11 @@ export type UserUncheckedUpdateWithoutShiftAttendanceBreaksInput = {
   hasPassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
   status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  mfaEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  mfaSecretEnc?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaBackupCodesHash?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  failedLoginAttempts?: Prisma.IntFieldUpdateOperationsInput | number
+  lockedUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   primaryLocationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   profileUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   hasChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -9975,6 +10758,11 @@ export type UserCreateWithoutEodReportsAuthoredInput = {
   hasPassword?: boolean
   status?: $Enums.UserStatus
   lastLoginAt?: Date | string | null
+  mfaEnabled?: boolean
+  mfaSecretEnc?: string | null
+  mfaBackupCodesHash?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  failedLoginAttempts?: number
+  lockedUntil?: Date | string | null
   profileUrl?: string | null
   hasChangePassword?: boolean
   createdAt?: Date | string
@@ -10037,6 +10825,11 @@ export type UserUncheckedCreateWithoutEodReportsAuthoredInput = {
   hasPassword?: boolean
   status?: $Enums.UserStatus
   lastLoginAt?: Date | string | null
+  mfaEnabled?: boolean
+  mfaSecretEnc?: string | null
+  mfaBackupCodesHash?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  failedLoginAttempts?: number
+  lockedUntil?: Date | string | null
   primaryLocationId?: string | null
   profileUrl?: string | null
   hasChangePassword?: boolean
@@ -10104,6 +10897,11 @@ export type UserCreateWithoutEodReportsHandedOverInput = {
   hasPassword?: boolean
   status?: $Enums.UserStatus
   lastLoginAt?: Date | string | null
+  mfaEnabled?: boolean
+  mfaSecretEnc?: string | null
+  mfaBackupCodesHash?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  failedLoginAttempts?: number
+  lockedUntil?: Date | string | null
   profileUrl?: string | null
   hasChangePassword?: boolean
   createdAt?: Date | string
@@ -10166,6 +10964,11 @@ export type UserUncheckedCreateWithoutEodReportsHandedOverInput = {
   hasPassword?: boolean
   status?: $Enums.UserStatus
   lastLoginAt?: Date | string | null
+  mfaEnabled?: boolean
+  mfaSecretEnc?: string | null
+  mfaBackupCodesHash?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  failedLoginAttempts?: number
+  lockedUntil?: Date | string | null
   primaryLocationId?: string | null
   profileUrl?: string | null
   hasChangePassword?: boolean
@@ -10233,6 +11036,11 @@ export type UserCreateWithoutEodReportsReviewedInput = {
   hasPassword?: boolean
   status?: $Enums.UserStatus
   lastLoginAt?: Date | string | null
+  mfaEnabled?: boolean
+  mfaSecretEnc?: string | null
+  mfaBackupCodesHash?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  failedLoginAttempts?: number
+  lockedUntil?: Date | string | null
   profileUrl?: string | null
   hasChangePassword?: boolean
   createdAt?: Date | string
@@ -10295,6 +11103,11 @@ export type UserUncheckedCreateWithoutEodReportsReviewedInput = {
   hasPassword?: boolean
   status?: $Enums.UserStatus
   lastLoginAt?: Date | string | null
+  mfaEnabled?: boolean
+  mfaSecretEnc?: string | null
+  mfaBackupCodesHash?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  failedLoginAttempts?: number
+  lockedUntil?: Date | string | null
   primaryLocationId?: string | null
   profileUrl?: string | null
   hasChangePassword?: boolean
@@ -10373,6 +11186,11 @@ export type UserUpdateWithoutEodReportsAuthoredInput = {
   hasPassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
   status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  mfaEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  mfaSecretEnc?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaBackupCodesHash?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  failedLoginAttempts?: Prisma.IntFieldUpdateOperationsInput | number
+  lockedUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   profileUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   hasChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -10435,6 +11253,11 @@ export type UserUncheckedUpdateWithoutEodReportsAuthoredInput = {
   hasPassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
   status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  mfaEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  mfaSecretEnc?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaBackupCodesHash?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  failedLoginAttempts?: Prisma.IntFieldUpdateOperationsInput | number
+  lockedUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   primaryLocationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   profileUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   hasChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -10508,6 +11331,11 @@ export type UserUpdateWithoutEodReportsHandedOverInput = {
   hasPassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
   status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  mfaEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  mfaSecretEnc?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaBackupCodesHash?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  failedLoginAttempts?: Prisma.IntFieldUpdateOperationsInput | number
+  lockedUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   profileUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   hasChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -10570,6 +11398,11 @@ export type UserUncheckedUpdateWithoutEodReportsHandedOverInput = {
   hasPassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
   status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  mfaEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  mfaSecretEnc?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaBackupCodesHash?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  failedLoginAttempts?: Prisma.IntFieldUpdateOperationsInput | number
+  lockedUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   primaryLocationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   profileUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   hasChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -10643,6 +11476,11 @@ export type UserUpdateWithoutEodReportsReviewedInput = {
   hasPassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
   status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  mfaEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  mfaSecretEnc?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaBackupCodesHash?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  failedLoginAttempts?: Prisma.IntFieldUpdateOperationsInput | number
+  lockedUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   profileUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   hasChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -10705,6 +11543,11 @@ export type UserUncheckedUpdateWithoutEodReportsReviewedInput = {
   hasPassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
   status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  mfaEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  mfaSecretEnc?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaBackupCodesHash?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  failedLoginAttempts?: Prisma.IntFieldUpdateOperationsInput | number
+  lockedUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   primaryLocationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   profileUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   hasChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -10767,6 +11610,11 @@ export type UserCreateWithoutIncidentsReportedInput = {
   hasPassword?: boolean
   status?: $Enums.UserStatus
   lastLoginAt?: Date | string | null
+  mfaEnabled?: boolean
+  mfaSecretEnc?: string | null
+  mfaBackupCodesHash?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  failedLoginAttempts?: number
+  lockedUntil?: Date | string | null
   profileUrl?: string | null
   hasChangePassword?: boolean
   createdAt?: Date | string
@@ -10829,6 +11677,11 @@ export type UserUncheckedCreateWithoutIncidentsReportedInput = {
   hasPassword?: boolean
   status?: $Enums.UserStatus
   lastLoginAt?: Date | string | null
+  mfaEnabled?: boolean
+  mfaSecretEnc?: string | null
+  mfaBackupCodesHash?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  failedLoginAttempts?: number
+  lockedUntil?: Date | string | null
   primaryLocationId?: string | null
   profileUrl?: string | null
   hasChangePassword?: boolean
@@ -10896,6 +11749,11 @@ export type UserCreateWithoutIncidentsAssignedInput = {
   hasPassword?: boolean
   status?: $Enums.UserStatus
   lastLoginAt?: Date | string | null
+  mfaEnabled?: boolean
+  mfaSecretEnc?: string | null
+  mfaBackupCodesHash?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  failedLoginAttempts?: number
+  lockedUntil?: Date | string | null
   profileUrl?: string | null
   hasChangePassword?: boolean
   createdAt?: Date | string
@@ -10958,6 +11816,11 @@ export type UserUncheckedCreateWithoutIncidentsAssignedInput = {
   hasPassword?: boolean
   status?: $Enums.UserStatus
   lastLoginAt?: Date | string | null
+  mfaEnabled?: boolean
+  mfaSecretEnc?: string | null
+  mfaBackupCodesHash?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  failedLoginAttempts?: number
+  lockedUntil?: Date | string | null
   primaryLocationId?: string | null
   profileUrl?: string | null
   hasChangePassword?: boolean
@@ -11036,6 +11899,11 @@ export type UserUpdateWithoutIncidentsReportedInput = {
   hasPassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
   status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  mfaEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  mfaSecretEnc?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaBackupCodesHash?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  failedLoginAttempts?: Prisma.IntFieldUpdateOperationsInput | number
+  lockedUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   profileUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   hasChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -11098,6 +11966,11 @@ export type UserUncheckedUpdateWithoutIncidentsReportedInput = {
   hasPassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
   status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  mfaEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  mfaSecretEnc?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaBackupCodesHash?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  failedLoginAttempts?: Prisma.IntFieldUpdateOperationsInput | number
+  lockedUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   primaryLocationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   profileUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   hasChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -11171,6 +12044,11 @@ export type UserUpdateWithoutIncidentsAssignedInput = {
   hasPassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
   status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  mfaEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  mfaSecretEnc?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaBackupCodesHash?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  failedLoginAttempts?: Prisma.IntFieldUpdateOperationsInput | number
+  lockedUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   profileUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   hasChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -11233,6 +12111,11 @@ export type UserUncheckedUpdateWithoutIncidentsAssignedInput = {
   hasPassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
   status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  mfaEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  mfaSecretEnc?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaBackupCodesHash?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  failedLoginAttempts?: Prisma.IntFieldUpdateOperationsInput | number
+  lockedUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   primaryLocationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   profileUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   hasChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -11295,6 +12178,11 @@ export type UserCreateWithoutTimesheetEntriesInput = {
   hasPassword?: boolean
   status?: $Enums.UserStatus
   lastLoginAt?: Date | string | null
+  mfaEnabled?: boolean
+  mfaSecretEnc?: string | null
+  mfaBackupCodesHash?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  failedLoginAttempts?: number
+  lockedUntil?: Date | string | null
   profileUrl?: string | null
   hasChangePassword?: boolean
   createdAt?: Date | string
@@ -11357,6 +12245,11 @@ export type UserUncheckedCreateWithoutTimesheetEntriesInput = {
   hasPassword?: boolean
   status?: $Enums.UserStatus
   lastLoginAt?: Date | string | null
+  mfaEnabled?: boolean
+  mfaSecretEnc?: string | null
+  mfaBackupCodesHash?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  failedLoginAttempts?: number
+  lockedUntil?: Date | string | null
   primaryLocationId?: string | null
   profileUrl?: string | null
   hasChangePassword?: boolean
@@ -11424,6 +12317,11 @@ export type UserCreateWithoutTimesheetEntriesReviewedInput = {
   hasPassword?: boolean
   status?: $Enums.UserStatus
   lastLoginAt?: Date | string | null
+  mfaEnabled?: boolean
+  mfaSecretEnc?: string | null
+  mfaBackupCodesHash?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  failedLoginAttempts?: number
+  lockedUntil?: Date | string | null
   profileUrl?: string | null
   hasChangePassword?: boolean
   createdAt?: Date | string
@@ -11486,6 +12384,11 @@ export type UserUncheckedCreateWithoutTimesheetEntriesReviewedInput = {
   hasPassword?: boolean
   status?: $Enums.UserStatus
   lastLoginAt?: Date | string | null
+  mfaEnabled?: boolean
+  mfaSecretEnc?: string | null
+  mfaBackupCodesHash?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  failedLoginAttempts?: number
+  lockedUntil?: Date | string | null
   primaryLocationId?: string | null
   profileUrl?: string | null
   hasChangePassword?: boolean
@@ -11564,6 +12467,11 @@ export type UserUpdateWithoutTimesheetEntriesInput = {
   hasPassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
   status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  mfaEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  mfaSecretEnc?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaBackupCodesHash?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  failedLoginAttempts?: Prisma.IntFieldUpdateOperationsInput | number
+  lockedUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   profileUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   hasChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -11626,6 +12534,11 @@ export type UserUncheckedUpdateWithoutTimesheetEntriesInput = {
   hasPassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
   status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  mfaEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  mfaSecretEnc?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaBackupCodesHash?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  failedLoginAttempts?: Prisma.IntFieldUpdateOperationsInput | number
+  lockedUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   primaryLocationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   profileUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   hasChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -11699,6 +12612,11 @@ export type UserUpdateWithoutTimesheetEntriesReviewedInput = {
   hasPassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
   status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  mfaEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  mfaSecretEnc?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaBackupCodesHash?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  failedLoginAttempts?: Prisma.IntFieldUpdateOperationsInput | number
+  lockedUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   profileUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   hasChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -11761,6 +12679,11 @@ export type UserUncheckedUpdateWithoutTimesheetEntriesReviewedInput = {
   hasPassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
   status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  mfaEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  mfaSecretEnc?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaBackupCodesHash?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  failedLoginAttempts?: Prisma.IntFieldUpdateOperationsInput | number
+  lockedUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   primaryLocationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   profileUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   hasChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -11823,6 +12746,11 @@ export type UserCreateWithoutTimesheetsReviewedInput = {
   hasPassword?: boolean
   status?: $Enums.UserStatus
   lastLoginAt?: Date | string | null
+  mfaEnabled?: boolean
+  mfaSecretEnc?: string | null
+  mfaBackupCodesHash?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  failedLoginAttempts?: number
+  lockedUntil?: Date | string | null
   profileUrl?: string | null
   hasChangePassword?: boolean
   createdAt?: Date | string
@@ -11885,6 +12813,11 @@ export type UserUncheckedCreateWithoutTimesheetsReviewedInput = {
   hasPassword?: boolean
   status?: $Enums.UserStatus
   lastLoginAt?: Date | string | null
+  mfaEnabled?: boolean
+  mfaSecretEnc?: string | null
+  mfaBackupCodesHash?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  failedLoginAttempts?: number
+  lockedUntil?: Date | string | null
   primaryLocationId?: string | null
   profileUrl?: string | null
   hasChangePassword?: boolean
@@ -11963,6 +12896,11 @@ export type UserUpdateWithoutTimesheetsReviewedInput = {
   hasPassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
   status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  mfaEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  mfaSecretEnc?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaBackupCodesHash?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  failedLoginAttempts?: Prisma.IntFieldUpdateOperationsInput | number
+  lockedUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   profileUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   hasChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -12025,6 +12963,11 @@ export type UserUncheckedUpdateWithoutTimesheetsReviewedInput = {
   hasPassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
   status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  mfaEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  mfaSecretEnc?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaBackupCodesHash?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  failedLoginAttempts?: Prisma.IntFieldUpdateOperationsInput | number
+  lockedUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   primaryLocationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   profileUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   hasChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -12087,6 +13030,11 @@ export type UserCreateWithoutDispenseRecordsHandledInput = {
   hasPassword?: boolean
   status?: $Enums.UserStatus
   lastLoginAt?: Date | string | null
+  mfaEnabled?: boolean
+  mfaSecretEnc?: string | null
+  mfaBackupCodesHash?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  failedLoginAttempts?: number
+  lockedUntil?: Date | string | null
   profileUrl?: string | null
   hasChangePassword?: boolean
   createdAt?: Date | string
@@ -12149,6 +13097,11 @@ export type UserUncheckedCreateWithoutDispenseRecordsHandledInput = {
   hasPassword?: boolean
   status?: $Enums.UserStatus
   lastLoginAt?: Date | string | null
+  mfaEnabled?: boolean
+  mfaSecretEnc?: string | null
+  mfaBackupCodesHash?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  failedLoginAttempts?: number
+  lockedUntil?: Date | string | null
   primaryLocationId?: string | null
   profileUrl?: string | null
   hasChangePassword?: boolean
@@ -12227,6 +13180,11 @@ export type UserUpdateWithoutDispenseRecordsHandledInput = {
   hasPassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
   status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  mfaEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  mfaSecretEnc?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaBackupCodesHash?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  failedLoginAttempts?: Prisma.IntFieldUpdateOperationsInput | number
+  lockedUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   profileUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   hasChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -12289,6 +13247,11 @@ export type UserUncheckedUpdateWithoutDispenseRecordsHandledInput = {
   hasPassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
   status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  mfaEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  mfaSecretEnc?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaBackupCodesHash?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  failedLoginAttempts?: Prisma.IntFieldUpdateOperationsInput | number
+  lockedUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   primaryLocationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   profileUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   hasChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -12351,6 +13314,11 @@ export type UserCreateWithoutRadiologyOrdersOrderedInput = {
   hasPassword?: boolean
   status?: $Enums.UserStatus
   lastLoginAt?: Date | string | null
+  mfaEnabled?: boolean
+  mfaSecretEnc?: string | null
+  mfaBackupCodesHash?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  failedLoginAttempts?: number
+  lockedUntil?: Date | string | null
   profileUrl?: string | null
   hasChangePassword?: boolean
   createdAt?: Date | string
@@ -12413,6 +13381,11 @@ export type UserUncheckedCreateWithoutRadiologyOrdersOrderedInput = {
   hasPassword?: boolean
   status?: $Enums.UserStatus
   lastLoginAt?: Date | string | null
+  mfaEnabled?: boolean
+  mfaSecretEnc?: string | null
+  mfaBackupCodesHash?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  failedLoginAttempts?: number
+  lockedUntil?: Date | string | null
   primaryLocationId?: string | null
   profileUrl?: string | null
   hasChangePassword?: boolean
@@ -12491,6 +13464,11 @@ export type UserUpdateWithoutRadiologyOrdersOrderedInput = {
   hasPassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
   status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  mfaEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  mfaSecretEnc?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaBackupCodesHash?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  failedLoginAttempts?: Prisma.IntFieldUpdateOperationsInput | number
+  lockedUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   profileUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   hasChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -12553,6 +13531,11 @@ export type UserUncheckedUpdateWithoutRadiologyOrdersOrderedInput = {
   hasPassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
   status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  mfaEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  mfaSecretEnc?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaBackupCodesHash?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  failedLoginAttempts?: Prisma.IntFieldUpdateOperationsInput | number
+  lockedUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   primaryLocationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   profileUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   hasChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -12615,6 +13598,11 @@ export type UserCreateWithoutAuditLogsInput = {
   hasPassword?: boolean
   status?: $Enums.UserStatus
   lastLoginAt?: Date | string | null
+  mfaEnabled?: boolean
+  mfaSecretEnc?: string | null
+  mfaBackupCodesHash?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  failedLoginAttempts?: number
+  lockedUntil?: Date | string | null
   profileUrl?: string | null
   hasChangePassword?: boolean
   createdAt?: Date | string
@@ -12677,6 +13665,11 @@ export type UserUncheckedCreateWithoutAuditLogsInput = {
   hasPassword?: boolean
   status?: $Enums.UserStatus
   lastLoginAt?: Date | string | null
+  mfaEnabled?: boolean
+  mfaSecretEnc?: string | null
+  mfaBackupCodesHash?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  failedLoginAttempts?: number
+  lockedUntil?: Date | string | null
   primaryLocationId?: string | null
   profileUrl?: string | null
   hasChangePassword?: boolean
@@ -12755,6 +13748,11 @@ export type UserUpdateWithoutAuditLogsInput = {
   hasPassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
   status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  mfaEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  mfaSecretEnc?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaBackupCodesHash?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  failedLoginAttempts?: Prisma.IntFieldUpdateOperationsInput | number
+  lockedUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   profileUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   hasChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -12817,6 +13815,11 @@ export type UserUncheckedUpdateWithoutAuditLogsInput = {
   hasPassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
   status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  mfaEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  mfaSecretEnc?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaBackupCodesHash?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  failedLoginAttempts?: Prisma.IntFieldUpdateOperationsInput | number
+  lockedUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   primaryLocationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   profileUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   hasChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -12879,6 +13882,11 @@ export type UserCreateWithoutNotificationsInput = {
   hasPassword?: boolean
   status?: $Enums.UserStatus
   lastLoginAt?: Date | string | null
+  mfaEnabled?: boolean
+  mfaSecretEnc?: string | null
+  mfaBackupCodesHash?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  failedLoginAttempts?: number
+  lockedUntil?: Date | string | null
   profileUrl?: string | null
   hasChangePassword?: boolean
   createdAt?: Date | string
@@ -12941,6 +13949,11 @@ export type UserUncheckedCreateWithoutNotificationsInput = {
   hasPassword?: boolean
   status?: $Enums.UserStatus
   lastLoginAt?: Date | string | null
+  mfaEnabled?: boolean
+  mfaSecretEnc?: string | null
+  mfaBackupCodesHash?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  failedLoginAttempts?: number
+  lockedUntil?: Date | string | null
   primaryLocationId?: string | null
   profileUrl?: string | null
   hasChangePassword?: boolean
@@ -13019,6 +14032,11 @@ export type UserUpdateWithoutNotificationsInput = {
   hasPassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
   status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  mfaEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  mfaSecretEnc?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaBackupCodesHash?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  failedLoginAttempts?: Prisma.IntFieldUpdateOperationsInput | number
+  lockedUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   profileUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   hasChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -13081,6 +14099,11 @@ export type UserUncheckedUpdateWithoutNotificationsInput = {
   hasPassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
   status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  mfaEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  mfaSecretEnc?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaBackupCodesHash?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  failedLoginAttempts?: Prisma.IntFieldUpdateOperationsInput | number
+  lockedUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   primaryLocationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   profileUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   hasChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -13143,6 +14166,11 @@ export type UserCreateWithoutUploadedFilesInput = {
   hasPassword?: boolean
   status?: $Enums.UserStatus
   lastLoginAt?: Date | string | null
+  mfaEnabled?: boolean
+  mfaSecretEnc?: string | null
+  mfaBackupCodesHash?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  failedLoginAttempts?: number
+  lockedUntil?: Date | string | null
   profileUrl?: string | null
   hasChangePassword?: boolean
   createdAt?: Date | string
@@ -13205,6 +14233,11 @@ export type UserUncheckedCreateWithoutUploadedFilesInput = {
   hasPassword?: boolean
   status?: $Enums.UserStatus
   lastLoginAt?: Date | string | null
+  mfaEnabled?: boolean
+  mfaSecretEnc?: string | null
+  mfaBackupCodesHash?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  failedLoginAttempts?: number
+  lockedUntil?: Date | string | null
   primaryLocationId?: string | null
   profileUrl?: string | null
   hasChangePassword?: boolean
@@ -13283,6 +14316,11 @@ export type UserUpdateWithoutUploadedFilesInput = {
   hasPassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
   status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  mfaEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  mfaSecretEnc?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaBackupCodesHash?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  failedLoginAttempts?: Prisma.IntFieldUpdateOperationsInput | number
+  lockedUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   profileUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   hasChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -13345,6 +14383,11 @@ export type UserUncheckedUpdateWithoutUploadedFilesInput = {
   hasPassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
   status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  mfaEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  mfaSecretEnc?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaBackupCodesHash?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  failedLoginAttempts?: Prisma.IntFieldUpdateOperationsInput | number
+  lockedUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   primaryLocationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   profileUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   hasChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -13407,6 +14450,11 @@ export type UserCreateManyPrimaryLocationInput = {
   hasPassword?: boolean
   status?: $Enums.UserStatus
   lastLoginAt?: Date | string | null
+  mfaEnabled?: boolean
+  mfaSecretEnc?: string | null
+  mfaBackupCodesHash?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  failedLoginAttempts?: number
+  lockedUntil?: Date | string | null
   profileUrl?: string | null
   hasChangePassword?: boolean
   createdAt?: Date | string
@@ -13425,6 +14473,11 @@ export type UserUpdateWithoutPrimaryLocationInput = {
   hasPassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
   status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  mfaEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  mfaSecretEnc?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaBackupCodesHash?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  failedLoginAttempts?: Prisma.IntFieldUpdateOperationsInput | number
+  lockedUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   profileUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   hasChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -13487,6 +14540,11 @@ export type UserUncheckedUpdateWithoutPrimaryLocationInput = {
   hasPassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
   status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  mfaEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  mfaSecretEnc?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaBackupCodesHash?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  failedLoginAttempts?: Prisma.IntFieldUpdateOperationsInput | number
+  lockedUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   profileUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   hasChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -13549,6 +14607,11 @@ export type UserUncheckedUpdateManyWithoutPrimaryLocationInput = {
   hasPassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
   status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  mfaEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  mfaSecretEnc?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaBackupCodesHash?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  failedLoginAttempts?: Prisma.IntFieldUpdateOperationsInput | number
+  lockedUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   profileUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   hasChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -13976,6 +15039,11 @@ export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   hasPassword?: boolean
   status?: boolean
   lastLoginAt?: boolean
+  mfaEnabled?: boolean
+  mfaSecretEnc?: boolean
+  mfaBackupCodesHash?: boolean
+  failedLoginAttempts?: boolean
+  lockedUntil?: boolean
   primaryLocationId?: boolean
   profileUrl?: boolean
   hasChangePassword?: boolean
@@ -14043,6 +15111,11 @@ export type UserSelectScalar = {
   hasPassword?: boolean
   status?: boolean
   lastLoginAt?: boolean
+  mfaEnabled?: boolean
+  mfaSecretEnc?: boolean
+  mfaBackupCodesHash?: boolean
+  failedLoginAttempts?: boolean
+  lockedUntil?: boolean
   primaryLocationId?: boolean
   profileUrl?: boolean
   hasChangePassword?: boolean
@@ -14051,7 +15124,7 @@ export type UserSelectScalar = {
   deletedAt?: boolean
 }
 
-export type UserOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "firstName" | "lastName" | "otherNames" | "email" | "phone" | "passwordHash" | "hasPassword" | "status" | "lastLoginAt" | "primaryLocationId" | "profileUrl" | "hasChangePassword" | "createdAt" | "updatedAt" | "deletedAt", ExtArgs["result"]["user"]>
+export type UserOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "firstName" | "lastName" | "otherNames" | "email" | "phone" | "passwordHash" | "hasPassword" | "status" | "lastLoginAt" | "mfaEnabled" | "mfaSecretEnc" | "mfaBackupCodesHash" | "failedLoginAttempts" | "lockedUntil" | "primaryLocationId" | "profileUrl" | "hasChangePassword" | "createdAt" | "updatedAt" | "deletedAt", ExtArgs["result"]["user"]>
 export type UserInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   primaryLocation?: boolean | Prisma.User$primaryLocationArgs<ExtArgs>
   deactivatedMember?: boolean | Prisma.User$deactivatedMemberArgs<ExtArgs>
@@ -14161,6 +15234,11 @@ export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     hasPassword: boolean
     status: $Enums.UserStatus
     lastLoginAt: Date | null
+    mfaEnabled: boolean
+    mfaSecretEnc: string | null
+    mfaBackupCodesHash: runtime.JsonValue | null
+    failedLoginAttempts: number
+    lockedUntil: Date | null
     primaryLocationId: string | null
     profileUrl: string | null
     hasChangePassword: boolean
@@ -14591,6 +15669,11 @@ export interface UserFieldRefs {
   readonly hasPassword: Prisma.FieldRef<"User", 'Boolean'>
   readonly status: Prisma.FieldRef<"User", 'UserStatus'>
   readonly lastLoginAt: Prisma.FieldRef<"User", 'DateTime'>
+  readonly mfaEnabled: Prisma.FieldRef<"User", 'Boolean'>
+  readonly mfaSecretEnc: Prisma.FieldRef<"User", 'String'>
+  readonly mfaBackupCodesHash: Prisma.FieldRef<"User", 'Json'>
+  readonly failedLoginAttempts: Prisma.FieldRef<"User", 'Int'>
+  readonly lockedUntil: Prisma.FieldRef<"User", 'DateTime'>
   readonly primaryLocationId: Prisma.FieldRef<"User", 'String'>
   readonly profileUrl: Prisma.FieldRef<"User", 'String'>
   readonly hasChangePassword: Prisma.FieldRef<"User", 'Boolean'>

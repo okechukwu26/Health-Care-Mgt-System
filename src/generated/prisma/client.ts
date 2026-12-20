@@ -449,6 +449,36 @@ export type Notification = Prisma.NotificationModel
  */
 export type FileAttachment = Prisma.FileAttachmentModel
 /**
+ * Model BreakGlassAccess
+ * 
+ */
+export type BreakGlassAccess = Prisma.BreakGlassAccessModel
+/**
+ * Model TenantEncryptionKey
+ * 
+ */
+export type TenantEncryptionKey = Prisma.TenantEncryptionKeyModel
+/**
+ * Model PatientConsent
+ * 
+ */
+export type PatientConsent = Prisma.PatientConsentModel
+/**
+ * Model DataSubjectRequest
+ * 
+ */
+export type DataSubjectRequest = Prisma.DataSubjectRequestModel
+/**
+ * Model RetentionPolicy
+ * 
+ */
+export type RetentionPolicy = Prisma.RetentionPolicyModel
+/**
+ * Model DataBreachIncident
+ * 
+ */
+export type DataBreachIncident = Prisma.DataBreachIncidentModel
+/**
  * Model TenantSetting
  * Free-form per-tenant configuration (feature flags, branding overrides,
  * notification defaults, etc.) that doesn't warrant its own typed column

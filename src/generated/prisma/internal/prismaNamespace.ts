@@ -459,6 +459,12 @@ export const ModelName = {
   AuditLog: 'AuditLog',
   Notification: 'Notification',
   FileAttachment: 'FileAttachment',
+  BreakGlassAccess: 'BreakGlassAccess',
+  TenantEncryptionKey: 'TenantEncryptionKey',
+  PatientConsent: 'PatientConsent',
+  DataSubjectRequest: 'DataSubjectRequest',
+  RetentionPolicy: 'RetentionPolicy',
+  DataBreachIncident: 'DataBreachIncident',
   TenantSetting: 'TenantSetting',
   SubscriptionPlan: 'SubscriptionPlan',
   PlanPrice: 'PlanPrice',
@@ -486,7 +492,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "membership" | "membershipRole" | "membershipInvite" | "membershipInviteRole" | "otp" | "rolePermission" | "permission" | "role" | "user" | "session" | "admission" | "appointment" | "appointmentChangeRequest" | "diagnoses" | "encounter" | "prescription" | "prescriptionItem" | "queueSequence" | "vitalSign" | "invoice" | "invoiceItem" | "payment" | "inventoryItem" | "stockImage" | "stockMovement" | "labOrder" | "labOrderItem" | "labTestCatalog" | "bedOccupancy" | "department" | "departmentImage" | "location" | "locationImage" | "room" | "bed" | "leaveRequest" | "calendar" | "calendarEvent" | "shiftTemplate" | "shift" | "shiftSwapRequest" | "shiftAttendance" | "attendanceEvent" | "shiftAttendanceBreak" | "shiftEodReport" | "incident" | "timesheetContainer" | "timesheetEntry" | "timesheet" | "rotaNotificationBatch" | "rotaNotificationDelivery" | "staffProfile" | "staffAssignment" | "staffCredential" | "ward" | "allergy" | "emergencyContact" | "insurancePolicy" | "patient" | "patientAccount" | "patientSession" | "tenantConnection" | "patientTransfer" | "dispenseRecord" | "dispenseItem" | "medication" | "radiologyOrder" | "radiologyOrderItem" | "radiologyTestCatalog" | "country" | "state" | "city" | "auditLog" | "notification" | "fileAttachment" | "tenantSetting" | "subscriptionPlan" | "planPrice" | "planPriceProvider" | "planLimit" | "planFeature" | "tenantSubscription" | "subscriptionProvider" | "paymentWebhookEvent" | "tenantSubscriptionEvent" | "tenant" | "mrnSequence"
+    modelProps: "membership" | "membershipRole" | "membershipInvite" | "membershipInviteRole" | "otp" | "rolePermission" | "permission" | "role" | "user" | "session" | "admission" | "appointment" | "appointmentChangeRequest" | "diagnoses" | "encounter" | "prescription" | "prescriptionItem" | "queueSequence" | "vitalSign" | "invoice" | "invoiceItem" | "payment" | "inventoryItem" | "stockImage" | "stockMovement" | "labOrder" | "labOrderItem" | "labTestCatalog" | "bedOccupancy" | "department" | "departmentImage" | "location" | "locationImage" | "room" | "bed" | "leaveRequest" | "calendar" | "calendarEvent" | "shiftTemplate" | "shift" | "shiftSwapRequest" | "shiftAttendance" | "attendanceEvent" | "shiftAttendanceBreak" | "shiftEodReport" | "incident" | "timesheetContainer" | "timesheetEntry" | "timesheet" | "rotaNotificationBatch" | "rotaNotificationDelivery" | "staffProfile" | "staffAssignment" | "staffCredential" | "ward" | "allergy" | "emergencyContact" | "insurancePolicy" | "patient" | "patientAccount" | "patientSession" | "tenantConnection" | "patientTransfer" | "dispenseRecord" | "dispenseItem" | "medication" | "radiologyOrder" | "radiologyOrderItem" | "radiologyTestCatalog" | "country" | "state" | "city" | "auditLog" | "notification" | "fileAttachment" | "breakGlassAccess" | "tenantEncryptionKey" | "patientConsent" | "dataSubjectRequest" | "retentionPolicy" | "dataBreachIncident" | "tenantSetting" | "subscriptionPlan" | "planPrice" | "planPriceProvider" | "planLimit" | "planFeature" | "tenantSubscription" | "subscriptionProvider" | "paymentWebhookEvent" | "tenantSubscriptionEvent" | "tenant" | "mrnSequence"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -5440,6 +5446,402 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    BreakGlassAccess: {
+      payload: Prisma.$BreakGlassAccessPayload<ExtArgs>
+      fields: Prisma.BreakGlassAccessFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.BreakGlassAccessFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BreakGlassAccessPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.BreakGlassAccessFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BreakGlassAccessPayload>
+        }
+        findFirst: {
+          args: Prisma.BreakGlassAccessFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BreakGlassAccessPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.BreakGlassAccessFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BreakGlassAccessPayload>
+        }
+        findMany: {
+          args: Prisma.BreakGlassAccessFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BreakGlassAccessPayload>[]
+        }
+        create: {
+          args: Prisma.BreakGlassAccessCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BreakGlassAccessPayload>
+        }
+        createMany: {
+          args: Prisma.BreakGlassAccessCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        delete: {
+          args: Prisma.BreakGlassAccessDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BreakGlassAccessPayload>
+        }
+        update: {
+          args: Prisma.BreakGlassAccessUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BreakGlassAccessPayload>
+        }
+        deleteMany: {
+          args: Prisma.BreakGlassAccessDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.BreakGlassAccessUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        upsert: {
+          args: Prisma.BreakGlassAccessUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BreakGlassAccessPayload>
+        }
+        aggregate: {
+          args: Prisma.BreakGlassAccessAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateBreakGlassAccess>
+        }
+        groupBy: {
+          args: Prisma.BreakGlassAccessGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.BreakGlassAccessGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.BreakGlassAccessCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.BreakGlassAccessCountAggregateOutputType> | number
+        }
+      }
+    }
+    TenantEncryptionKey: {
+      payload: Prisma.$TenantEncryptionKeyPayload<ExtArgs>
+      fields: Prisma.TenantEncryptionKeyFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.TenantEncryptionKeyFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TenantEncryptionKeyPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.TenantEncryptionKeyFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TenantEncryptionKeyPayload>
+        }
+        findFirst: {
+          args: Prisma.TenantEncryptionKeyFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TenantEncryptionKeyPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.TenantEncryptionKeyFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TenantEncryptionKeyPayload>
+        }
+        findMany: {
+          args: Prisma.TenantEncryptionKeyFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TenantEncryptionKeyPayload>[]
+        }
+        create: {
+          args: Prisma.TenantEncryptionKeyCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TenantEncryptionKeyPayload>
+        }
+        createMany: {
+          args: Prisma.TenantEncryptionKeyCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        delete: {
+          args: Prisma.TenantEncryptionKeyDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TenantEncryptionKeyPayload>
+        }
+        update: {
+          args: Prisma.TenantEncryptionKeyUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TenantEncryptionKeyPayload>
+        }
+        deleteMany: {
+          args: Prisma.TenantEncryptionKeyDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.TenantEncryptionKeyUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        upsert: {
+          args: Prisma.TenantEncryptionKeyUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TenantEncryptionKeyPayload>
+        }
+        aggregate: {
+          args: Prisma.TenantEncryptionKeyAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateTenantEncryptionKey>
+        }
+        groupBy: {
+          args: Prisma.TenantEncryptionKeyGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.TenantEncryptionKeyGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.TenantEncryptionKeyCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.TenantEncryptionKeyCountAggregateOutputType> | number
+        }
+      }
+    }
+    PatientConsent: {
+      payload: Prisma.$PatientConsentPayload<ExtArgs>
+      fields: Prisma.PatientConsentFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.PatientConsentFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PatientConsentPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.PatientConsentFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PatientConsentPayload>
+        }
+        findFirst: {
+          args: Prisma.PatientConsentFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PatientConsentPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.PatientConsentFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PatientConsentPayload>
+        }
+        findMany: {
+          args: Prisma.PatientConsentFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PatientConsentPayload>[]
+        }
+        create: {
+          args: Prisma.PatientConsentCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PatientConsentPayload>
+        }
+        createMany: {
+          args: Prisma.PatientConsentCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        delete: {
+          args: Prisma.PatientConsentDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PatientConsentPayload>
+        }
+        update: {
+          args: Prisma.PatientConsentUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PatientConsentPayload>
+        }
+        deleteMany: {
+          args: Prisma.PatientConsentDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.PatientConsentUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        upsert: {
+          args: Prisma.PatientConsentUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PatientConsentPayload>
+        }
+        aggregate: {
+          args: Prisma.PatientConsentAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregatePatientConsent>
+        }
+        groupBy: {
+          args: Prisma.PatientConsentGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.PatientConsentGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.PatientConsentCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.PatientConsentCountAggregateOutputType> | number
+        }
+      }
+    }
+    DataSubjectRequest: {
+      payload: Prisma.$DataSubjectRequestPayload<ExtArgs>
+      fields: Prisma.DataSubjectRequestFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.DataSubjectRequestFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DataSubjectRequestPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.DataSubjectRequestFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DataSubjectRequestPayload>
+        }
+        findFirst: {
+          args: Prisma.DataSubjectRequestFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DataSubjectRequestPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.DataSubjectRequestFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DataSubjectRequestPayload>
+        }
+        findMany: {
+          args: Prisma.DataSubjectRequestFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DataSubjectRequestPayload>[]
+        }
+        create: {
+          args: Prisma.DataSubjectRequestCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DataSubjectRequestPayload>
+        }
+        createMany: {
+          args: Prisma.DataSubjectRequestCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        delete: {
+          args: Prisma.DataSubjectRequestDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DataSubjectRequestPayload>
+        }
+        update: {
+          args: Prisma.DataSubjectRequestUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DataSubjectRequestPayload>
+        }
+        deleteMany: {
+          args: Prisma.DataSubjectRequestDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.DataSubjectRequestUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        upsert: {
+          args: Prisma.DataSubjectRequestUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DataSubjectRequestPayload>
+        }
+        aggregate: {
+          args: Prisma.DataSubjectRequestAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateDataSubjectRequest>
+        }
+        groupBy: {
+          args: Prisma.DataSubjectRequestGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.DataSubjectRequestGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.DataSubjectRequestCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.DataSubjectRequestCountAggregateOutputType> | number
+        }
+      }
+    }
+    RetentionPolicy: {
+      payload: Prisma.$RetentionPolicyPayload<ExtArgs>
+      fields: Prisma.RetentionPolicyFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.RetentionPolicyFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RetentionPolicyPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.RetentionPolicyFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RetentionPolicyPayload>
+        }
+        findFirst: {
+          args: Prisma.RetentionPolicyFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RetentionPolicyPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.RetentionPolicyFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RetentionPolicyPayload>
+        }
+        findMany: {
+          args: Prisma.RetentionPolicyFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RetentionPolicyPayload>[]
+        }
+        create: {
+          args: Prisma.RetentionPolicyCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RetentionPolicyPayload>
+        }
+        createMany: {
+          args: Prisma.RetentionPolicyCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        delete: {
+          args: Prisma.RetentionPolicyDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RetentionPolicyPayload>
+        }
+        update: {
+          args: Prisma.RetentionPolicyUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RetentionPolicyPayload>
+        }
+        deleteMany: {
+          args: Prisma.RetentionPolicyDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.RetentionPolicyUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        upsert: {
+          args: Prisma.RetentionPolicyUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RetentionPolicyPayload>
+        }
+        aggregate: {
+          args: Prisma.RetentionPolicyAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateRetentionPolicy>
+        }
+        groupBy: {
+          args: Prisma.RetentionPolicyGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.RetentionPolicyGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.RetentionPolicyCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.RetentionPolicyCountAggregateOutputType> | number
+        }
+      }
+    }
+    DataBreachIncident: {
+      payload: Prisma.$DataBreachIncidentPayload<ExtArgs>
+      fields: Prisma.DataBreachIncidentFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.DataBreachIncidentFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DataBreachIncidentPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.DataBreachIncidentFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DataBreachIncidentPayload>
+        }
+        findFirst: {
+          args: Prisma.DataBreachIncidentFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DataBreachIncidentPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.DataBreachIncidentFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DataBreachIncidentPayload>
+        }
+        findMany: {
+          args: Prisma.DataBreachIncidentFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DataBreachIncidentPayload>[]
+        }
+        create: {
+          args: Prisma.DataBreachIncidentCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DataBreachIncidentPayload>
+        }
+        createMany: {
+          args: Prisma.DataBreachIncidentCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        delete: {
+          args: Prisma.DataBreachIncidentDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DataBreachIncidentPayload>
+        }
+        update: {
+          args: Prisma.DataBreachIncidentUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DataBreachIncidentPayload>
+        }
+        deleteMany: {
+          args: Prisma.DataBreachIncidentDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.DataBreachIncidentUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        upsert: {
+          args: Prisma.DataBreachIncidentUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DataBreachIncidentPayload>
+        }
+        aggregate: {
+          args: Prisma.DataBreachIncidentAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateDataBreachIncident>
+        }
+        groupBy: {
+          args: Prisma.DataBreachIncidentGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.DataBreachIncidentGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.DataBreachIncidentCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.DataBreachIncidentCountAggregateOutputType> | number
+        }
+      }
+    }
     TenantSetting: {
       payload: Prisma.$TenantSettingPayload<ExtArgs>
       fields: Prisma.TenantSettingFieldRefs
@@ -6411,6 +6813,11 @@ export const UserScalarFieldEnum = {
   hasPassword: 'hasPassword',
   status: 'status',
   lastLoginAt: 'lastLoginAt',
+  mfaEnabled: 'mfaEnabled',
+  mfaSecretEnc: 'mfaSecretEnc',
+  mfaBackupCodesHash: 'mfaBackupCodesHash',
+  failedLoginAttempts: 'failedLoginAttempts',
+  lockedUntil: 'lockedUntil',
   primaryLocationId: 'primaryLocationId',
   profileUrl: 'profileUrl',
   hasChangePassword: 'hasChangePassword',
@@ -6519,6 +6926,7 @@ export const DiagnosesScalarFieldEnum = {
   notes: 'notes',
   isPrimary: 'isPrimary',
   type: 'type',
+  sensitivityCategory: 'sensitivityCategory',
   diagnosedAt: 'diagnosedAt',
   createdAt: 'createdAt',
   deletedAt: 'deletedAt'
@@ -6537,6 +6945,7 @@ export const EncounterScalarFieldEnum = {
   clinicianId: 'clinicianId',
   type: 'type',
   status: 'status',
+  sensitivityCategory: 'sensitivityCategory',
   chiefComplaint: 'chiefComplaint',
   history: 'history',
   examinationNotes: 'examinationNotes',
@@ -6757,6 +7166,7 @@ export const LabOrderScalarFieldEnum = {
   locationId: 'locationId',
   status: 'status',
   notes: 'notes',
+  sensitivityCategory: 'sensitivityCategory',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt',
   deletedAt: 'deletedAt'
@@ -7466,6 +7876,14 @@ export const PatientScalarFieldEnum = {
   language: 'language',
   religion: 'religion',
   patientImage: 'patientImage',
+  nationalIdEnc: 'nationalIdEnc',
+  nationalIdHash: 'nationalIdHash',
+  phoneHash: 'phoneHash',
+  emailHash: 'emailHash',
+  encryptionKeyVersion: 'encryptionKeyVersion',
+  legalHold: 'legalHold',
+  legalHoldReason: 'legalHoldReason',
+  anonymizedAt: 'anonymizedAt',
   registeredByMembershipId: 'registeredByMembershipId',
   primaryLocationId: 'primaryLocationId',
   createdAt: 'createdAt',
@@ -7716,6 +8134,11 @@ export const AuditLogScalarFieldEnum = {
   after: 'after',
   ipAddress: 'ipAddress',
   userAgent: 'userAgent',
+  locationId: 'locationId',
+  requestId: 'requestId',
+  reason: 'reason',
+  prevHash: 'prevHash',
+  entryHash: 'entryHash',
   createdAt: 'createdAt'
 } as const
 
@@ -7755,6 +8178,111 @@ export const FileAttachmentScalarFieldEnum = {
 } as const
 
 export type FileAttachmentScalarFieldEnum = (typeof FileAttachmentScalarFieldEnum)[keyof typeof FileAttachmentScalarFieldEnum]
+
+
+export const BreakGlassAccessScalarFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  userId: 'userId',
+  membershipId: 'membershipId',
+  patientId: 'patientId',
+  locationId: 'locationId',
+  reason: 'reason',
+  grantedAt: 'grantedAt',
+  expiresAt: 'expiresAt',
+  revokedAt: 'revokedAt',
+  ipAddress: 'ipAddress',
+  requestId: 'requestId'
+} as const
+
+export type BreakGlassAccessScalarFieldEnum = (typeof BreakGlassAccessScalarFieldEnum)[keyof typeof BreakGlassAccessScalarFieldEnum]
+
+
+export const TenantEncryptionKeyScalarFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  keyVersion: 'keyVersion',
+  encryptedDek: 'encryptedDek',
+  kmsKeyId: 'kmsKeyId',
+  algorithm: 'algorithm',
+  isActive: 'isActive',
+  createdAt: 'createdAt',
+  rotatedAt: 'rotatedAt'
+} as const
+
+export type TenantEncryptionKeyScalarFieldEnum = (typeof TenantEncryptionKeyScalarFieldEnum)[keyof typeof TenantEncryptionKeyScalarFieldEnum]
+
+
+export const PatientConsentScalarFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  patientId: 'patientId',
+  purpose: 'purpose',
+  scope: 'scope',
+  status: 'status',
+  grantedAt: 'grantedAt',
+  withdrawnAt: 'withdrawnAt',
+  capturedByUserId: 'capturedByUserId',
+  notes: 'notes',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type PatientConsentScalarFieldEnum = (typeof PatientConsentScalarFieldEnum)[keyof typeof PatientConsentScalarFieldEnum]
+
+
+export const DataSubjectRequestScalarFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  patientId: 'patientId',
+  type: 'type',
+  status: 'status',
+  requestedByEmail: 'requestedByEmail',
+  details: 'details',
+  legalBasis: 'legalBasis',
+  responseSummary: 'responseSummary',
+  dueAt: 'dueAt',
+  completedAt: 'completedAt',
+  handledByUserId: 'handledByUserId',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type DataSubjectRequestScalarFieldEnum = (typeof DataSubjectRequestScalarFieldEnum)[keyof typeof DataSubjectRequestScalarFieldEnum]
+
+
+export const RetentionPolicyScalarFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  recordType: 'recordType',
+  retentionDays: 'retentionDays',
+  autoPurge: 'autoPurge',
+  anonymizeOnErasure: 'anonymizeOnErasure',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type RetentionPolicyScalarFieldEnum = (typeof RetentionPolicyScalarFieldEnum)[keyof typeof RetentionPolicyScalarFieldEnum]
+
+
+export const DataBreachIncidentScalarFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  title: 'title',
+  severity: 'severity',
+  status: 'status',
+  description: 'description',
+  affectedRecordCount: 'affectedRecordCount',
+  detectedAt: 'detectedAt',
+  ndpcNotificationDueAt: 'ndpcNotificationDueAt',
+  ndpcNotifiedAt: 'ndpcNotifiedAt',
+  reportedByUserId: 'reportedByUserId',
+  containmentNotes: 'containmentNotes',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type DataBreachIncidentScalarFieldEnum = (typeof DataBreachIncidentScalarFieldEnum)[keyof typeof DataBreachIncidentScalarFieldEnum]
 
 
 export const TenantSettingScalarFieldEnum = {
@@ -8104,6 +8632,7 @@ export const UserOrderByRelevanceFieldEnum = {
   email: 'email',
   phone: 'phone',
   passwordHash: 'passwordHash',
+  mfaSecretEnc: 'mfaSecretEnc',
   primaryLocationId: 'primaryLocationId',
   profileUrl: 'profileUrl'
 } as const
@@ -8821,6 +9350,11 @@ export const PatientOrderByRelevanceFieldEnum = {
   language: 'language',
   religion: 'religion',
   patientImage: 'patientImage',
+  nationalIdEnc: 'nationalIdEnc',
+  nationalIdHash: 'nationalIdHash',
+  phoneHash: 'phoneHash',
+  emailHash: 'emailHash',
+  legalHoldReason: 'legalHoldReason',
   registeredByMembershipId: 'registeredByMembershipId',
   primaryLocationId: 'primaryLocationId'
 } as const
@@ -9005,7 +9539,12 @@ export const AuditLogOrderByRelevanceFieldEnum = {
   entityId: 'entityId',
   summary: 'summary',
   ipAddress: 'ipAddress',
-  userAgent: 'userAgent'
+  userAgent: 'userAgent',
+  locationId: 'locationId',
+  requestId: 'requestId',
+  reason: 'reason',
+  prevHash: 'prevHash',
+  entryHash: 'entryHash'
 } as const
 
 export type AuditLogOrderByRelevanceFieldEnum = (typeof AuditLogOrderByRelevanceFieldEnum)[keyof typeof AuditLogOrderByRelevanceFieldEnum]
@@ -9036,6 +9575,80 @@ export const FileAttachmentOrderByRelevanceFieldEnum = {
 } as const
 
 export type FileAttachmentOrderByRelevanceFieldEnum = (typeof FileAttachmentOrderByRelevanceFieldEnum)[keyof typeof FileAttachmentOrderByRelevanceFieldEnum]
+
+
+export const BreakGlassAccessOrderByRelevanceFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  userId: 'userId',
+  membershipId: 'membershipId',
+  patientId: 'patientId',
+  locationId: 'locationId',
+  reason: 'reason',
+  ipAddress: 'ipAddress',
+  requestId: 'requestId'
+} as const
+
+export type BreakGlassAccessOrderByRelevanceFieldEnum = (typeof BreakGlassAccessOrderByRelevanceFieldEnum)[keyof typeof BreakGlassAccessOrderByRelevanceFieldEnum]
+
+
+export const TenantEncryptionKeyOrderByRelevanceFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  encryptedDek: 'encryptedDek',
+  kmsKeyId: 'kmsKeyId',
+  algorithm: 'algorithm'
+} as const
+
+export type TenantEncryptionKeyOrderByRelevanceFieldEnum = (typeof TenantEncryptionKeyOrderByRelevanceFieldEnum)[keyof typeof TenantEncryptionKeyOrderByRelevanceFieldEnum]
+
+
+export const PatientConsentOrderByRelevanceFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  patientId: 'patientId',
+  purpose: 'purpose',
+  scope: 'scope',
+  capturedByUserId: 'capturedByUserId',
+  notes: 'notes'
+} as const
+
+export type PatientConsentOrderByRelevanceFieldEnum = (typeof PatientConsentOrderByRelevanceFieldEnum)[keyof typeof PatientConsentOrderByRelevanceFieldEnum]
+
+
+export const DataSubjectRequestOrderByRelevanceFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  patientId: 'patientId',
+  requestedByEmail: 'requestedByEmail',
+  details: 'details',
+  legalBasis: 'legalBasis',
+  responseSummary: 'responseSummary',
+  handledByUserId: 'handledByUserId'
+} as const
+
+export type DataSubjectRequestOrderByRelevanceFieldEnum = (typeof DataSubjectRequestOrderByRelevanceFieldEnum)[keyof typeof DataSubjectRequestOrderByRelevanceFieldEnum]
+
+
+export const RetentionPolicyOrderByRelevanceFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  recordType: 'recordType'
+} as const
+
+export type RetentionPolicyOrderByRelevanceFieldEnum = (typeof RetentionPolicyOrderByRelevanceFieldEnum)[keyof typeof RetentionPolicyOrderByRelevanceFieldEnum]
+
+
+export const DataBreachIncidentOrderByRelevanceFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  title: 'title',
+  description: 'description',
+  reportedByUserId: 'reportedByUserId',
+  containmentNotes: 'containmentNotes'
+} as const
+
+export type DataBreachIncidentOrderByRelevanceFieldEnum = (typeof DataBreachIncidentOrderByRelevanceFieldEnum)[keyof typeof DataBreachIncidentOrderByRelevanceFieldEnum]
 
 
 export const TenantSettingOrderByRelevanceFieldEnum = {
@@ -9288,6 +9901,13 @@ export type EnumAppointmentChangeRequestStatusFieldRefInput<$PrismaModel> = Fiel
  * Reference to a field of type 'DiagnosesType'
  */
 export type EnumDiagnosesTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'DiagnosesType'>
+    
+
+
+/**
+ * Reference to a field of type 'SensitivityCategory'
+ */
+export type EnumSensitivityCategoryFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'SensitivityCategory'>
     
 
 
@@ -9628,6 +10248,41 @@ export type EnumNotificationChannelFieldRefInput<$PrismaModel> = FieldRefInputTy
 
 
 /**
+ * Reference to a field of type 'ConsentStatus'
+ */
+export type EnumConsentStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'ConsentStatus'>
+    
+
+
+/**
+ * Reference to a field of type 'DataSubjectRequestType'
+ */
+export type EnumDataSubjectRequestTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'DataSubjectRequestType'>
+    
+
+
+/**
+ * Reference to a field of type 'DataSubjectRequestStatus'
+ */
+export type EnumDataSubjectRequestStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'DataSubjectRequestStatus'>
+    
+
+
+/**
+ * Reference to a field of type 'BreachSeverity'
+ */
+export type EnumBreachSeverityFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'BreachSeverity'>
+    
+
+
+/**
+ * Reference to a field of type 'BreachStatus'
+ */
+export type EnumBreachStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'BreachStatus'>
+    
+
+
+/**
  * Reference to a field of type 'PlanTier'
  */
 export type EnumPlanTierFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'PlanTier'>
@@ -9866,6 +10521,12 @@ export type GlobalOmitConfig = {
   auditLog?: Prisma.AuditLogOmit
   notification?: Prisma.NotificationOmit
   fileAttachment?: Prisma.FileAttachmentOmit
+  breakGlassAccess?: Prisma.BreakGlassAccessOmit
+  tenantEncryptionKey?: Prisma.TenantEncryptionKeyOmit
+  patientConsent?: Prisma.PatientConsentOmit
+  dataSubjectRequest?: Prisma.DataSubjectRequestOmit
+  retentionPolicy?: Prisma.RetentionPolicyOmit
+  dataBreachIncident?: Prisma.DataBreachIncidentOmit
   tenantSetting?: Prisma.TenantSettingOmit
   subscriptionPlan?: Prisma.SubscriptionPlanOmit
   planPrice?: Prisma.PlanPriceOmit

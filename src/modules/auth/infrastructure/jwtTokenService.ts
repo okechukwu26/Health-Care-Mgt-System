@@ -3,7 +3,7 @@ import { TokenService, RefreshTokenPayload } from "../domain/tokenService";
 import { InvalidCredentialsError } from "../domain/user.errors";
 
 function resolveJwtSecret(): string {
-  const configured = process.env.JWT_SECRET || process.env.JWT_AUTH_SECRET;
+  const configured = process.env.JWT_AUTH_SECRET;
   if (configured && configured.trim().length > 0) {
     return configured;
   }

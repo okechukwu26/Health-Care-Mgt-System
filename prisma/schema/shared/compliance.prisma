@@ -1,0 +1,139 @@
+enum ConsentStatus {
+  GRANTED
+  WITHDRAWN
+}
+
+enum DataSubjectRequestType {
+  ACCESS
+  RECTIFICATION
+  RESTRICTION
+  ERASURE
+}
+
+enum DataSubjectRequestStatus {
+  PENDING
+  IN_PROGRESS
+  COMPLETED
+  REJECTED
+  RESTRICTED_CLINICAL
+}
+
+enum BreachSeverity {
+  LOW
+  MEDIUM
+  HIGH
+  CRITICAL
+}
+
+enum BreachStatus {
+  DETECTED
+  CONTAINED
+  INVESTIGATING
+  NOTIFIED_NDPC
+  CLOSED
+}
+
+model BreakGlassAccess {
+  id           String   @id @default(uuid())
+  tenantId     String
+  userId       String
+  membershipId String
+  patientId    String
+  locationId   String?
+  reason       String   @db.Text
+  grantedAt    DateTime @default(now())
+  expiresAt    DateTime
+  revokedAt    DateTime?
+  ipAddress    String?
+  requestId    String?
+
+  @@index([tenantId, userId, patientId, expiresAt])
+  @@index([tenantId, grantedAt])
+}
+
+model TenantEncryptionKey {
+  id           String   @id @default(uuid())
+  tenantId     String
+  keyVersion   Int
+  encryptedDek String   @db.Text
+  kmsKeyId     String?
+  algorithm    String   @default("aes-256-gcm")
+  isActive     Boolean  @default(true)
+  createdAt    DateTime @default(now())
+  rotatedAt    DateTime?
+
+  @@unique([tenantId, keyVersion])
+  @@index([tenantId, isActive])
+}
+
+model PatientConsent {
+  id               String        @id @default(uuid())
+  tenantId         String
+  patientId        String
+  purpose          String
+  scope            String
+  status           ConsentStatus @default(GRANTED)
+  grantedAt        DateTime      @default(now())
+  withdrawnAt      DateTime?
+  capturedByUserId String?
+  notes            String?       @db.Text
+  createdAt        DateTime      @default(now())
+  updatedAt        DateTime      @updatedAt
+
+  @@index([tenantId, patientId, status])
+  @@index([tenantId, purpose])
+}
+
+model DataSubjectRequest {
+  id               String                   @id @default(uuid())
+  tenantId         String
+  patientId        String
+  type             DataSubjectRequestType
+  status           DataSubjectRequestStatus @default(PENDING)
+  requestedByEmail String?
+  details          String?                  @db.Text
+  legalBasis       String?                  @db.Text
+  responseSummary  String?                  @db.Text
+  dueAt            DateTime
+  completedAt      DateTime?
+  handledByUserId  String?
+  createdAt        DateTime                 @default(now())
+  updatedAt        DateTime                 @updatedAt
+
+  @@index([tenantId, status, dueAt])
+  @@index([tenantId, patientId])
+}
+
+model RetentionPolicy {
+  id                 String   @id @default(uuid())
+  tenantId           String
+  recordType         String
+  retentionDays      Int
+  autoPurge          Boolean  @default(false)
+  anonymizeOnErasure Boolean  @default(true)
+  createdAt          DateTime @default(now())
+  updatedAt          DateTime @updatedAt
+
+  @@unique([tenantId, recordType])
+  @@index([tenantId])
+}
+
+model DataBreachIncident {
+  id                    String         @id @default(uuid())
+  tenantId              String
+  title                 String
+  severity              BreachSeverity @default(HIGH)
+  status                BreachStatus   @default(DETECTED)
+  description           String         @db.Text
+  affectedRecordCount   Int?
+  detectedAt            DateTime       @default(now())
+  ndpcNotificationDueAt DateTime
+  ndpcNotifiedAt        DateTime?
+  reportedByUserId      String?
+  containmentNotes      String?        @db.Text
+  createdAt             DateTime       @default(now())
+  updatedAt             DateTime       @updatedAt
+
+  @@index([tenantId, status, ndpcNotificationDueAt])
+  @@index([tenantId, detectedAt])
+}

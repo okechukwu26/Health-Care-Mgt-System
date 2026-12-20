@@ -8,6 +8,7 @@ export const loginSchema = z.object({
     .toLowerCase()
     .email("address is invalid"),
   password: z.string({ error: "is required" }).trim(),
+  mfaCode: z.string().trim().optional(),
 });
 export const identitySchema = z.object({
   email: z

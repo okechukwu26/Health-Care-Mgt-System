@@ -24,11 +24,15 @@ import {
   MembershipRoleProps,
 } from "../../memberRole/domain/membershipRole.entity";
 import { MembershipRoleRepository } from "../../memberRole/domain/membershipRole.repository";
+import { db } from "../../../shared/kernel/prisma";
+import { mfaService } from "../../compliance/mfa.service";
+import { UnauthorizedError } from "../../../errors";
 
 export interface LoginInput {
   id: string;
   email: string;
   password: string;
+  mfaCode?: string;
 }
 
 export interface LoginResult {
@@ -70,8 +74,48 @@ export class LoginUserUseCase {
     if (!membership) throw new MembershipNotFoundError();
     membership.assertActive();
 
+    const secState = await db().user.findUnique({
+      where: { id: user.id },
+      select: { failedLoginAttempts: true, lockedUntil: true, mfaEnabled: true },
+    });
+    if (secState?.lockedUntil && secState.lockedUntil > new Date()) {
+      throw new UnauthorizedError(
+        "Account temporarily locked due to multiple failed login attempts. Try again later.",
+      );
+    }
+
     const valid = await this.hasher.compare(input.password, user.passwordHash!);
-    if (!valid) throw new InvalidCredentialsError();
+    if (!valid) {
+      const nextAttempts = (secState?.failedLoginAttempts ?? 0) + 1;
+      const shouldLock = nextAttempts >= 5;
+      await db().user.update({
+        where: { id: user.id },
+        data: {
+          failedLoginAttempts: nextAttempts,
+          ...(shouldLock
+            ? { lockedUntil: new Date(Date.now() + 15 * 60 * 1000) }
+            : {}),
+        },
+      });
+      throw new InvalidCredentialsError();
+    }
+
+    if (secState?.mfaEnabled) {
+      if (!input.mfaCode) {
+        throw new UnauthorizedError("MFA code is required for this account");
+      }
+      const mfaOk = await mfaService.verifyUserMfaCode(user.id, input.mfaCode);
+      if (!mfaOk) {
+        throw new UnauthorizedError("Invalid MFA verification code");
+      }
+    }
+
+    if (secState && (secState.failedLoginAttempts > 0 || secState.lockedUntil)) {
+      await db().user.update({
+        where: { id: user.id },
+        data: { failedLoginAttempts: 0, lockedUntil: null },
+      });
+    }
     const membershipRole = await this.membershipRole.findByMembershipWithAccess(
       membership.id,
     );

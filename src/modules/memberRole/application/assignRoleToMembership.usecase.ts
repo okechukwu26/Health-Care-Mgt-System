@@ -1,3 +1,4 @@
+import { eventBus } from "../../../shared/kernel/eventBus";
 import { db } from "../../../shared/kernel/prisma";
 import { NotFoundError } from "../../../errors";
 // modules/membership/application/assignRoleToMembership.usecase.ts
@@ -33,5 +34,6 @@ export class AssignRoleToMembershipUseCase {
     }
 
     await this.membershipRoles.assign(membershipId, roleId);
+    eventBus.emit("member.role.changed", { membershipId, tenantId });
   }
 }

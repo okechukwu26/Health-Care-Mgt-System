@@ -3,6 +3,8 @@ import multerS3 from "multer-s3";
 import { S3Client } from "@aws-sdk/client-s3";
 import path from "path";
 import { configs } from "../app.config";
+import { currentTenantIdOrUndefined } from "../../shared/kernel/tenantContext";
+import { buildTenantS3Key } from "../../modules/compliance/s3-private.service";
 
 const s3Client = new S3Client({
   region: configs.AWS_REGION!,
@@ -31,6 +33,11 @@ export const s3Upload = multer({
       cb(null, { fieldName: file.fieldname });
     },
     key: (req, file, cb) => {
+      const tenantId = currentTenantIdOrUndefined();
+      if (tenantId) {
+        cb(null, buildTenantS3Key(tenantId, "documents", file.originalname));
+        return;
+      }
       const uniqueSuffix = `${Date.now()}-${Math.round(Math.random() * 1e9)}`;
       const ext = path.extname(file.originalname);
       cb(null, `uploads/${uniqueSuffix}${ext}`);

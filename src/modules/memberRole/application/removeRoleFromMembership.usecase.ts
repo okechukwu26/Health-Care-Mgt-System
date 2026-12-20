@@ -1,3 +1,4 @@
+import { eventBus } from "../../../shared/kernel/eventBus";
 import { db } from "../../../shared/kernel/prisma";
 import { NotFoundError } from "../../../errors";
 // modules/membership/application/removeRoleFromMembership.usecase.ts
@@ -42,5 +43,6 @@ export class RemoveRoleFromMembershipUseCase {
     // if (count <= 1) throw new CannotRemoveLastRoleError();
 
     await this.membershipRoles.remove(membershipId, roleId);
+    eventBus.emit("member.role.changed", { membershipId, tenantId });
   }
 }

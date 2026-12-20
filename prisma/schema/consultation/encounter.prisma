@@ -1,3 +1,10 @@
+enum SensitivityCategory {
+  STANDARD
+  MENTAL_HEALTH
+  HIV_STATUS
+  REPRODUCTIVE
+}
+
 enum EncounterType {
   OUTPATIENT
   INPATIENT
@@ -28,7 +35,8 @@ model Encounter {
   clinician   User?        @relation(fields: [clinicianId], references: [id])
 
   type   EncounterType   @default(OUTPATIENT)
-  status EncounterStatus @default(OPEN) // now enum-typed, DB-enforced instead of free String
+  status              EncounterStatus     @default(OPEN)
+  sensitivityCategory SensitivityCategory @default(STANDARD) // now enum-typed, DB-enforced instead of free String
 
   chiefComplaint   String?
   history          String?

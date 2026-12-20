@@ -25,7 +25,12 @@ model User {
   passwordHash String?
   hasPassword  Boolean    @default(false)
   status       UserStatus @default(ACTIVE)
-  lastLoginAt  DateTime?
+  lastLoginAt         DateTime?
+  mfaEnabled          Boolean   @default(false)
+  mfaSecretEnc        String?   @db.Text
+  mfaBackupCodesHash  Json?
+  failedLoginAttempts Int       @default(0)
+  lockedUntil         DateTime?
 
   primaryLocationId String?
   primaryLocation   Location?          @relation("UserPrimaryLocation", fields: [primaryLocationId], references: [id], onDelete: SetNull)
