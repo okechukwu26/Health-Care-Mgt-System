@@ -882,4 +882,19 @@ export enum PermissionCode {
   WorkflowRead = "workflow:read",
 
   WorkflowManage = "workflow:manage",
+
+  // ============================================================
+  // FEEDBACK / TICKET PORTAL & ADMIN CONSOLE
+  // ============================================================
+
+  TicketRead = "ticket:read",
+  TicketManage = "ticket:manage",
+
+  AdminAnalyticsRead = "admin:analytics:read",
+  AdminAuditRead = "admin:audit:read",
+  AdminAnnouncementManage = "admin:announcement:manage",
+  AdminFeatureFlagManage = "admin:feature-flag:manage",
+
+  SystemMonitoringRead = "system:monitoring:read",
+  SystemMonitoringManage = "system:monitoring:manage",
 }

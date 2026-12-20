@@ -54,7 +54,14 @@ export class AuditService {
       throw new Error("AuditService.record requires tenantId");
     }
 
-    const actorUserId = input.actorUserId ?? ctx?.userId ?? null;
+    const rawActorUserId = input.actorUserId ?? ctx?.userId ?? null;
+    const actorUser = rawActorUserId
+      ? await db().user.findUnique({
+          where: { id: rawActorUserId },
+          select: { id: true },
+        })
+      : null;
+    const actorUserId = actorUser?.id ?? null;
     const locationId = input.locationId ?? ctx?.locationId ?? null;
     const requestId = input.requestId ?? ctx?.requestId ?? null;
     const ipAddress = input.ipAddress ?? ctx?.ipAddress ?? null;
@@ -148,9 +155,10 @@ export class AuditService {
     const limit = Math.min(100, Math.max(1, filters.limit ?? 25));
     const where: any = {
       tenantId,
+      // Exclude PlatformAdmin/system actions (actorUserId: null) from tenant-facing audit logs
+      actorUserId: filters.actorUserId ?? { not: null },
       ...(filters.entityType ? { entityType: filters.entityType } : {}),
       ...(filters.entityId ? { entityId: filters.entityId } : {}),
-      ...(filters.actorUserId ? { actorUserId: filters.actorUserId } : {}),
       ...(filters.action ? { action: filters.action } : {}),
       ...(filters.from || filters.to
         ? {

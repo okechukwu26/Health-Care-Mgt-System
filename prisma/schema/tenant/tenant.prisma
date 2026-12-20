@@ -87,6 +87,17 @@ model Tenant {
   receivedConnectionRequests TenantConnection[]        @relation("TenantConnectionReceiver")
   transfersSent              PatientTransfer[]         @relation("PatientTransfersSent")
   transfersReceived          PatientTransfer[]         @relation("PatientTransfersReceived")
+  tickets                    Ticket[]
+  ticketComments             TicketComment[]
+  ticketAttachments          TicketAttachment[]
+  ticketTags                 TicketTag[]
+  ticketTagAssignments       TicketTagAssignment[]
+  errorLogs                  ErrorLog[]
+  featureFlags               FeatureFlag[]
+  announcements              Announcement[]
+  staffCompensations         StaffCompensation[]
+  payrollCycles              PayrollCycle[]
+  payrollEntries             PayrollEntry[]
   createdAt                  DateTime                  @default(now())
   updatedAt                  DateTime                  @updatedAt
   deletedAt                  DateTime?

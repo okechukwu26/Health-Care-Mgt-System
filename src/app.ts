@@ -22,6 +22,12 @@ import { StaffAssignmentRouter } from "./modules/staffAssignment/staffAssignment
 import { StaffProfileRouter } from "./modules/staffProfile/staff.routes";
 import { StaffCredentialRouter } from "./modules/staffCredential/staffCredential.routes";
 import { ComplianceRouter } from "./modules/compliance/compliance.routes";
+import { TicketRouter } from "./modules/ticket/ticket.routes";
+import { requestMetricsMiddleware } from "./modules/monitoring/metrics.middleware";
+import { MonitoringRouter } from "./modules/monitoring/monitoring.routes";
+import { AdminAnalyticsRouter } from "./modules/adminAnalytics/adminAnalytics.routes";
+import { AdminOperationsRouter } from "./modules/adminOperations/adminOperations.routes";
+import { PlatformAdminRouter } from "./modules/platformAdmin/platformAdmin.routes";
 import { patientRouter } from "./modules/patient/patient.routes";
 import { EmergencyContactRouter } from "./modules/patient/emergencyContact.routes";
 import { AllergyRouter } from "./modules/patient/allergy.routes";
@@ -76,6 +82,7 @@ import { CalendarRouter } from "./modules/calendar";
 const app = express();
 const server = http.createServer(app);
 app.set("trust proxy", 1);
+app.use(requestMetricsMiddleware);
 app.use(
   helmet({
     contentSecurityPolicy: {
@@ -129,6 +136,7 @@ app.use("/api/v1/patient-auth", authRateLimiter, PatientAuthRouter);
 app.use("/api/v1/patient-portal", authenticatePatient, PatientProtectedRouter);
 app.use("/api/v1/tenant", authRateLimiter, tenantRoutes);
 app.use("/api/v1/invite", authRateLimiter, PublicInviteRouter);
+app.use("/api/v1/platform-admin", authRateLimiter, PlatformAdminRouter);
 app.use(authenticate, tenantScope);
 app.use("/api/v1/patient-accounts", PatientAccountRouter);
 app.use("/api/v1", authProtectedRoutes);
@@ -165,6 +173,10 @@ app.use("/api/v1/staff-assignment", StaffAssignmentRouter);
 app.use("/api/v1/staff-profile", StaffProfileRouter);
 app.use("/api/v1/staff-credentials", StaffCredentialRouter);
 app.use("/api/v1/compliance", ComplianceRouter);
+app.use("/api/v1/tickets", TicketRouter);
+app.use("/api/v1/admin/monitoring", MonitoringRouter);
+app.use("/api/v1/admin/analytics", AdminAnalyticsRouter);
+app.use("/api/v1/admin/operations", AdminOperationsRouter);
 app.use("/api/v1/patients", patientRouter);
 app.use("/api/v1/emergency-contacts", EmergencyContactRouter);
 app.use("/api/v1/allergies", AllergyRouter);

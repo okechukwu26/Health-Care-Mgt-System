@@ -33,11 +33,20 @@ export interface PatientAuthContext {
   sessionId: string;
 }
 
+export interface PlatformAdminContext {
+  adminId: string;
+  email: string;
+  firstName: string;
+  lastName: string;
+  role: string;
+}
+
 declare global {
   namespace Express {
     interface Request {
       auth: AuthContext;
       patientAuth?: PatientAuthContext;
+      platformAdmin?: PlatformAdminContext;
     }
   }
 }

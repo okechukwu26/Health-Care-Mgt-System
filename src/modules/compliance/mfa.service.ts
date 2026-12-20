@@ -55,8 +55,8 @@ export function generateTotpCode(secretBase32: string, timestampMs = Date.now(),
   return String(binary % 1_000_000).padStart(6, "0");
 }
 
-export function verifyTotpCode(secretBase32: string, code: string, windowSteps = 1): boolean {
-  const cleanCode = code.trim();
+export function verifyTotpCode(secretBase32: string, code: string, windowSteps = 2): boolean {
+  const cleanCode = code.replace(/\s+/g, "").trim();
   if (!/^\d{6}$/.test(cleanCode)) return false;
   const now = Date.now();
   for (let offset = -windowSteps; offset <= windowSteps; offset++) {

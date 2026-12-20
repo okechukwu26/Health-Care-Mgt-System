@@ -25,6 +25,8 @@ model StaffProfile {
   credentials      StaffCredential[]
   shifts           Shift[]
   shiftAttendances ShiftAttendance[]
+  compensation     StaffCompensation?
+  payrollEntries   PayrollEntry[]
 
   createdAt DateTime  @default(now())
   updatedAt DateTime  @updatedAt

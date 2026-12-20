@@ -79,3 +79,56 @@ export const validatePermission =
         next(error);
       }
     };
+
+/**
+ * Restricts platform-level monitoring/operations (health, request metrics,
+ * error logs, platform feature flags) to system admins only.
+ *
+ * Hooks into the existing AuthContext + Permission system:
+ * - If `SYSTEM_ADMIN_EMAILS` env var is configured (comma-separated), the
+ *   authenticated user's email must be in that allowlist.
+ * - Otherwise, the caller must be a super-admin (`auth.isSuperAdmin`) or hold
+ *   the required `PermissionCode` (e.g. `system:monitoring:read`).
+ */
+export const validateSystemAdmin =
+  (
+    permission: PermissionCode | PermissionCode[] = PermissionCode.SystemMonitoringRead,
+  ) =>
+  async (req: Request, res: Response, next: NextFunction) => {
+    try {
+      if (req.platformAdmin) {
+        next();
+        return;
+      }
+
+      const auth = req.auth as AuthContext | undefined;
+      if (!auth) {
+        throw new ForbiddenError("Authentication required");
+      }
+
+      const allowlistRaw = process.env.SYSTEM_ADMIN_EMAILS?.trim();
+      if (allowlistRaw) {
+        const allowlist = new Set(
+          allowlistRaw
+            .split(",")
+            .map((e) => e.trim().toLowerCase())
+            .filter(Boolean),
+        );
+        const user = await db().user.findUnique({
+          where: { id: auth.userId },
+          select: { email: true },
+        });
+        if (!user || !allowlist.has(user.email.toLowerCase())) {
+          throw new ForbiddenError(
+            "Platform system administrator access required",
+          );
+        }
+        next();
+        return;
+      }
+
+      return validatePermission(permission)(req, res, next);
+    } catch (error) {
+      next(error);
+    }
+  };

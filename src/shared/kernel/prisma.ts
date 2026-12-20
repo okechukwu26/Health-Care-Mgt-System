@@ -4,7 +4,9 @@ import { AsyncLocalStorage } from "node:async_hooks";
 import { currentTenantIdOrUndefined } from "./tenantContext";
 import { ForbiddenError } from "../../errors";
 
-const adapter = new PrismaMariaDb(process.env.DATABASE_URL!);
+const adapter = new PrismaMariaDb(
+  process.env.DATABASE_URL || "mysql://localhost:3306/healthcare_mgt_system",
+);
 
 const basePrisma = new PrismaClient({
   adapter,
@@ -57,6 +59,14 @@ export const TENANT_SCOPED_MODELS = new Set<string>([
   "DataSubjectRequest",
   "RetentionPolicy",
   "DataBreachIncident",
+  "Ticket",
+  "TicketComment",
+  "TicketAttachment",
+  "TicketTag",
+  "TicketTagAssignment",
+  "StaffCompensation",
+  "PayrollCycle",
+  "PayrollEntry",
 ]);
 
 export function applyTenantFilterToArgs(

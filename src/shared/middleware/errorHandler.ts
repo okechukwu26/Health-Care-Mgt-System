@@ -1,5 +1,6 @@
 import { Request, Response, NextFunction } from "express";
 import { BaseError } from "../../errors";
+import { captureErrorLog } from "../../modules/monitoring/errorCapture.service";
 
 export async function errorHandler(
   err: BaseError,
@@ -13,6 +14,7 @@ export async function errorHandler(
 
   if (statusCode >= 500) {
     console.error("[error]", req.method, req.originalUrl, err.message);
+    void captureErrorLog(err, req, statusCode);
   }
 
   return res.status(statusCode).json({

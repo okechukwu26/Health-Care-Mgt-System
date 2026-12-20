@@ -9,6 +9,56 @@
 * 🟢 You can import this file directly.
 */
 
+export const TicketType = {
+  BUG: 'BUG',
+  COMPLAINT: 'COMPLAINT',
+  FEATURE_REQUEST: 'FEATURE_REQUEST',
+  IMPROVEMENT: 'IMPROVEMENT',
+  OTHER: 'OTHER'
+} as const
+
+export type TicketType = (typeof TicketType)[keyof typeof TicketType]
+
+
+export const TicketPriority = {
+  LOW: 'LOW',
+  MEDIUM: 'MEDIUM',
+  HIGH: 'HIGH',
+  URGENT: 'URGENT'
+} as const
+
+export type TicketPriority = (typeof TicketPriority)[keyof typeof TicketPriority]
+
+
+export const TicketStatus = {
+  OPEN: 'OPEN',
+  IN_PROGRESS: 'IN_PROGRESS',
+  WAITING_ON_USER: 'WAITING_ON_USER',
+  RESOLVED: 'RESOLVED',
+  CLOSED: 'CLOSED'
+} as const
+
+export type TicketStatus = (typeof TicketStatus)[keyof typeof TicketStatus]
+
+
+export const AnnouncementSeverity = {
+  INFO: 'INFO',
+  WARNING: 'WARNING',
+  CRITICAL: 'CRITICAL'
+} as const
+
+export type AnnouncementSeverity = (typeof AnnouncementSeverity)[keyof typeof AnnouncementSeverity]
+
+
+export const PlatformAdminRole = {
+  SUPER_ADMIN: 'SUPER_ADMIN',
+  SUPPORT: 'SUPPORT',
+  VIEWER: 'VIEWER'
+} as const
+
+export type PlatformAdminRole = (typeof PlatformAdminRole)[keyof typeof PlatformAdminRole]
+
+
 export const MembershipType = {
   OWNER: 'OWNER',
   STANDARD: 'STANDARD'
@@ -216,6 +266,23 @@ export const StockMovementType = {
 } as const
 
 export type StockMovementType = (typeof StockMovementType)[keyof typeof StockMovementType]
+
+
+export const PayrollStatus = {
+  DRAFT: 'DRAFT',
+  PAID: 'PAID'
+} as const
+
+export type PayrollStatus = (typeof PayrollStatus)[keyof typeof PayrollStatus]
+
+
+export const PayrollEntryStatus = {
+  PENDING: 'PENDING',
+  PAID: 'PAID',
+  EXCLUDED: 'EXCLUDED'
+} as const
+
+export type PayrollEntryStatus = (typeof PayrollEntryStatus)[keyof typeof PayrollEntryStatus]
 
 
 export const BedOccupancyStatus = {

@@ -7,7 +7,9 @@ import {
   DataSubjectRequestType,
 } from "../../generated/prisma/enums";
 import { AuthContext } from "../../types/express";
+import { authenticate } from "../../shared/middleware/auth.middleware";
 import { successHandler } from "../../shared/middleware/successHandler";
+import { tenantScope } from "../../shared/middleware/tenantScope.middleware";
 import { validate } from "../../shared/middleware/validate";
 import { validatePermission } from "../../shared/middleware/permission";
 import { PermissionCode } from "../role/permission.enum";
@@ -20,6 +22,7 @@ import { consentAndDsrService } from "./consent-dsr.service";
 import { retentionAndBreachService } from "./retention-breach.service";
 
 const router = Router();
+router.use(authenticate, tenantScope);
 
 const mfaCodeSchema = z.object({
   code: z.string().trim().min(6).max(16),

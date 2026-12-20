@@ -18,6 +18,61 @@ export { Prisma }
 export * as $Enums from './enums'
 export * from './enums';
 /**
+ * Model PlatformAdmin
+ * 
+ */
+export type PlatformAdmin = Prisma.PlatformAdminModel
+/**
+ * Model PlatformAdminSession
+ * 
+ */
+export type PlatformAdminSession = Prisma.PlatformAdminSessionModel
+/**
+ * Model Ticket
+ * 
+ */
+export type Ticket = Prisma.TicketModel
+/**
+ * Model TicketComment
+ * 
+ */
+export type TicketComment = Prisma.TicketCommentModel
+/**
+ * Model TicketAttachment
+ * 
+ */
+export type TicketAttachment = Prisma.TicketAttachmentModel
+/**
+ * Model TicketTag
+ * 
+ */
+export type TicketTag = Prisma.TicketTagModel
+/**
+ * Model TicketTagAssignment
+ * 
+ */
+export type TicketTagAssignment = Prisma.TicketTagAssignmentModel
+/**
+ * Model ErrorLog
+ * 
+ */
+export type ErrorLog = Prisma.ErrorLogModel
+/**
+ * Model MetricBucket
+ * 
+ */
+export type MetricBucket = Prisma.MetricBucketModel
+/**
+ * Model FeatureFlag
+ * 
+ */
+export type FeatureFlag = Prisma.FeatureFlagModel
+/**
+ * Model Announcement
+ * 
+ */
+export type Announcement = Prisma.AnnouncementModel
+/**
  * Model Membership
  * Links a global User to a Tenant. This is what makes "the same email can
  * belong to two hospitals" possible: User is the identity, Membership is
@@ -159,6 +214,21 @@ export type LabOrderItem = Prisma.LabOrderItemModel
  * 
  */
 export type LabTestCatalog = Prisma.LabTestCatalogModel
+/**
+ * Model StaffCompensation
+ * 
+ */
+export type StaffCompensation = Prisma.StaffCompensationModel
+/**
+ * Model PayrollCycle
+ * 
+ */
+export type PayrollCycle = Prisma.PayrollCycleModel
+/**
+ * Model PayrollEntry
+ * 
+ */
+export type PayrollEntry = Prisma.PayrollEntryModel
 /**
  * Model BedOccupancy
  * 
