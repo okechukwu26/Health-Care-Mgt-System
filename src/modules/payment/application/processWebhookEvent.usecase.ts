@@ -124,26 +124,36 @@ export class ProcessWebhookEventUsecase {
     await this.paymentRepo.update(payment);
 
     if (authCode && paymentProps.subscriptionId) {
-      await db().subscriptionProvider.upsert({
-        where: { subscriptionId: paymentProps.subscriptionId },
-        create: {
-          subscriptionId: paymentProps.subscriptionId,
-          provider,
-          providerSubscriptionId: normalized.reference,
-          authorizationCode: authCode,
-          providerCustomerId: customerCode,
-          cardBrand,
-          cardLast4,
-          providerPriceId: normalized.providerPlanId,
-        },
-        update: {
-          authorizationCode: authCode,
-          providerCustomerId: customerCode,
-          cardBrand,
-          cardLast4,
-          providerPriceId: normalized.providerPlanId,
-        },
-      });
+      const updateData = {
+        authorizationCode: authCode,
+        providerCustomerId: customerCode,
+        cardBrand,
+        cardLast4,
+        providerPriceId: normalized.providerPlanId,
+      };
+
+      try {
+        await db().subscriptionProvider.upsert({
+          where: { subscriptionId: paymentProps.subscriptionId },
+          create: {
+            subscriptionId: paymentProps.subscriptionId,
+            provider,
+            providerSubscriptionId: normalized.reference,
+            ...updateData,
+          },
+          update: updateData,
+        });
+      } catch (err: unknown) {
+        const code = (err as { code?: string })?.code;
+        if (code === "P2002") {
+          await db().subscriptionProvider.update({
+            where: { subscriptionId: paymentProps.subscriptionId },
+            data: updateData,
+          });
+        } else {
+          throw err;
+        }
+      }
     }
 
     if (!paymentProps.subscriptionId) return;
