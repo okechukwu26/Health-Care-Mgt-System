@@ -60,6 +60,6 @@ async function seedStates() {
 }
 
 export async function RegionSeeder() {
-  await seedCountries();
+  // await seedCountries();
   await seedStates();
 }

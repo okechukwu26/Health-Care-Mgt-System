@@ -1,7 +1,7 @@
 import { NextFunction, Request, Response, Router } from "express";
 import { z } from "zod";
 import { ForbiddenError } from "../../errors";
-import { authenticate } from "../../shared/middleware/auth.middleware";
+import { authenticatePlatformAdmin } from "../../shared/middleware/platformAdminAuth.middleware";
 import { successHandler } from "../../shared/middleware/successHandler";
 import { validate } from "../../shared/middleware/validate";
 import { PlatformAdminService } from "./platformAdmin.service";
@@ -117,7 +117,7 @@ router.post(
  */
 router.get(
   "/tenants",
-  authenticate,
+  authenticatePlatformAdmin,
   async (req: Request, res: Response, next: NextFunction) => {
     try {
       if (!req.platformAdmin) {

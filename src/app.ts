@@ -7,6 +7,10 @@ import { errorHandler } from "./shared/middleware/errorHandler";
 import { createRateLimiter } from "./shared/middleware/rateLimit";
 import { registerEventHandlers } from "./shared/kernel/registerEventHandler";
 import { authenticate } from "./shared/middleware/auth.middleware";
+import {
+  authenticatePlatformAdmin,
+  authenticateUserOrPlatformAdmin,
+} from "./shared/middleware/platformAdminAuth.middleware";
 import { tenantScope } from "./shared/middleware/tenantScope.middleware";
 import { authProtectedRoutes, authPublicRoutes } from "./modules/auth";
 import { tenantRoutes } from "./modules/tenant";
@@ -165,6 +169,30 @@ app.use("/api/v1/tenant", authRateLimiter, tenantRoutes);
 app.use("/api/v1/invite", authRateLimiter, PublicInviteRouter);
 app.use("/api/v1/platform-admin", authRateLimiter, PlatformAdminRouter);
 app.use("/api/v1/admin/operations/public", AdminOperationsPublicRouter);
+app.use(
+  "/api/v1/admin/monitoring",
+  authenticatePlatformAdmin,
+  tenantScope,
+  MonitoringRouter,
+);
+app.use(
+  "/api/v1/admin/analytics",
+  authenticatePlatformAdmin,
+  tenantScope,
+  AdminAnalyticsRouter,
+);
+app.use(
+  "/api/v1/admin/operations",
+  authenticatePlatformAdmin,
+  tenantScope,
+  AdminOperationsRouter,
+);
+app.use(
+  "/api/v1/tickets",
+  authenticateUserOrPlatformAdmin,
+  tenantScope,
+  TicketRouter,
+);
 app.use(authenticate, tenantScope);
 app.use("/api/v1/patient-accounts", PatientAccountRouter);
 app.use("/api/v1", authProtectedRoutes);
@@ -201,10 +229,6 @@ app.use("/api/v1/staff-assignment", StaffAssignmentRouter);
 app.use("/api/v1/staff-profile", StaffProfileRouter);
 app.use("/api/v1/staff-credentials", StaffCredentialRouter);
 app.use("/api/v1/compliance", ComplianceRouter);
-app.use("/api/v1/tickets", TicketRouter);
-app.use("/api/v1/admin/monitoring", MonitoringRouter);
-app.use("/api/v1/admin/analytics", AdminAnalyticsRouter);
-app.use("/api/v1/admin/operations", AdminOperationsRouter);
 app.use("/api/v1/patients", patientRouter);
 app.use("/api/v1/emergency-contacts", EmergencyContactRouter);
 app.use("/api/v1/allergies", AllergyRouter);
