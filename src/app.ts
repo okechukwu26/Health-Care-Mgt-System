@@ -102,17 +102,41 @@ registerEventHandlers();
 if (process.env.NODE_ENV !== "production") {
   swaggerDocs(app, Number(process.env.PORT || 5005));
 }
-const corsOrigins = process.env.CORS_ORIGIN?.split(",")
-  .map((origin) => origin.trim())
+const corsOrigins = (process.env.CORS_ORIGIN ?? "")
+  .split(",")
+  .map((origin) => origin.trim().replace(/\/+$/, ""))
   .filter(Boolean);
+
+function isCorsOriginAllowed(origin: string): boolean {
+  const normalized = origin.replace(/\/+$/, "");
+  return corsOrigins.some((allowed) => {
+    if (allowed === normalized) return true;
+    // Support subdomain wildcards like https://*.netlify.app
+    if (allowed.includes("*")) {
+      const escaped = allowed
+        .replace(/[.+?^${}()|[\]\\]/g, "\\$&")
+        .replace(/\*/g, "[^.]+");
+      return new RegExp(`^${escaped}$`).test(normalized);
+    }
+    return false;
+  });
+}
+
 app.use(
   cors({
-    origin:
-      process.env.NODE_ENV === "production"
-        ? corsOrigins && corsOrigins.length > 0
-          ? corsOrigins
-          : false
-        : true,
+    origin(origin, callback) {
+      // Allow mobile apps (React Native/iOS/Android), curl, and server-to-server calls with no Origin header
+      if (!origin || process.env.NODE_ENV !== "production") {
+        callback(null, true);
+        return;
+      }
+      if (isCorsOriginAllowed(origin)) {
+        callback(null, true);
+        return;
+      }
+      callback(new Error(`CORS blocked for origin: ${origin}`));
+    },
+    credentials: true,
   }),
 );
 app.use(
