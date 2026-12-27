@@ -1,5 +1,4 @@
 import { Router } from "express";
-import { authenticate } from "../../shared/middleware/auth.middleware";
 import { validatePermission } from "../../shared/middleware/permission";
 import { tenantScope } from "../../shared/middleware/tenantScope.middleware";
 import { validate } from "../../shared/middleware/validate";
@@ -19,7 +18,7 @@ import {
 const router = Router();
 const controller = new TicketController(ticketRepo);
 
-router.use(authenticate, tenantScope);
+// Auth & tenantScope are mounted in src/app.ts via authenticateUserOrPlatformAdmin
 
 /**
  * @openapi

@@ -1,5 +1,4 @@
 import { NextFunction, Request, Response, Router } from "express";
-import { authenticate } from "../../shared/middleware/auth.middleware";
 import { validateSystemAdmin } from "../../shared/middleware/permission";
 import { successHandler } from "../../shared/middleware/successHandler";
 import { validate } from "../../shared/middleware/validate";
@@ -17,7 +16,7 @@ import {
 const router = Router();
 const service = new MonitoringService();
 
-router.use(authenticate);
+// Auth & tenantScope are mounted in src/app.ts via authenticatePlatformAdmin
 
 /**
  * @openapi

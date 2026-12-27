@@ -12,7 +12,7 @@ jobs:
     steps:
       - name: Ping backend /health
         env:
-          HEALTH_URL: ${{ secrets.BACKEND_HEALTH_URL || 'https://vitacore-frontend.onrender.com/health' }}
+          HEALTH_URL: ${{ secrets.BACKEND_HEALTH_URL || 'https://health-care-mgt-system.onrender.com/health' }}
         run: |
           curl -fsSL --max-time 30 "$HEALTH_URL"
           echo ""

@@ -1,8 +1,6 @@
 import { NextFunction, Request, Response, Router } from "express";
-import { authenticate } from "../../shared/middleware/auth.middleware";
 import { validatePermission } from "../../shared/middleware/permission";
 import { successHandler } from "../../shared/middleware/successHandler";
-import { tenantScope } from "../../shared/middleware/tenantScope.middleware";
 import { validate } from "../../shared/middleware/validate";
 import { AuthContext } from "../../types/express";
 import { PermissionCode } from "../role/permission.enum";
@@ -14,8 +12,6 @@ import { analyticsRangeQuerySchema } from "./validation";
 
 const router = Router();
 const service = new AdminAnalyticsService();
-
-router.use(authenticate, tenantScope);
 
 /**
  * @openapi

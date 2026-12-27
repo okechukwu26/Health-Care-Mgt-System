@@ -1,11 +1,9 @@
 import { NextFunction, Request, Response, Router } from "express";
-import { authenticate } from "../../shared/middleware/auth.middleware";
 import {
   validatePermission,
   validateSystemAdmin,
 } from "../../shared/middleware/permission";
 import { successHandler } from "../../shared/middleware/successHandler";
-import { tenantScope } from "../../shared/middleware/tenantScope.middleware";
 import { validate } from "../../shared/middleware/validate";
 import { AuthContext } from "../../types/express";
 import { PermissionCode } from "../role/permission.enum";
@@ -81,7 +79,7 @@ publicRouter.get(
   },
 );
 
-router.use(authenticate, tenantScope);
+// Auth & tenantScope are mounted in src/app.ts via authenticatePlatformAdmin
 
 /**
  * @openapi
