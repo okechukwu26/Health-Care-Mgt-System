@@ -138,57 +138,64 @@ export async function authenticate(
       );
     }
 
-    const [membership, user] = await Promise.all([
-      db().membership.findFirst({
-        where: { id: session.membershipId, deletedAt: null },
-        select: {
-          id: true,
-          tenantId: true,
-          type: true,
-          primaryLocationId: true,
-          staffProfile: {
-            select: {
-              id: true,
-              locationId: true,
-              assignments: {
-                where: { isActive: true },
-                select: { locationId: true, isPrimary: true },
-              },
+    const membership = await db().membership.findFirst({
+      where: { id: session.membershipId, deletedAt: null },
+      select: {
+        id: true,
+        tenantId: true,
+        type: true,
+        primaryLocationId: true,
+        user: {
+          select: {
+            id: true,
+            status: true,
+            deletedAt: true,
+          },
+        },
+        staffProfile: {
+          select: {
+            id: true,
+            locationId: true,
+            assignments: {
+              where: { isActive: true },
+              select: { locationId: true, isPrimary: true },
             },
           },
-          roles: {
-            select: {
-              locationId: true,
-              role: {
-                select: {
-                  id: true,
-                  code: true,
-                  name: true,
-                },
-              },
-            },
-          },
-          status: true,
-          tenant: {
-            select: {
-              name: true,
-              currentSubscription: {
-                select: {
-                  id: true,
-                  trialEndsAt: true,
-                  status: true,
-                  gracePeriodEndsAt: true, // see below
-                },
+        },
+        roles: {
+          select: {
+            locationId: true,
+            role: {
+              select: {
+                id: true,
+                code: true,
+                name: true,
               },
             },
           },
         },
-      }),
-      db().user.findFirst({
-        where: { id: userId, deletedAt: null },
-        select: { id: true, status: true },
-      }),
-    ]);
+        status: true,
+        tenant: {
+          select: {
+            name: true,
+            currentSubscription: {
+              select: {
+                id: true,
+                trialEndsAt: true,
+                status: true,
+                gracePeriodEndsAt: true, // see below
+              },
+            },
+          },
+        },
+      },
+    });
+    const user =
+      membership?.user &&
+      membership.user.id === userId &&
+      membership.user.deletedAt === null
+        ? membership.user
+        : null;
     if (!membership) throw new ForbiddenError("Membership not found");
     if (membership.status === "SUSPENDED") {
       throw new ForbiddenError(
@@ -248,9 +255,13 @@ export async function authenticate(
       throw new ForbiddenError("This account has been suspended");
     }
 
-    sessionRepo.touchLastUsed(session.id).catch((err) => {
-      console.error("[authenticate] touchLastUsed failed", err);
-    });
+    const LAST_USED_THROTTLE_MS = 5 * 60 * 1000;
+    const lastUsedMs = session.toProps().lastUsedAt?.getTime() ?? 0;
+    if (now.getTime() - lastUsedMs > LAST_USED_THROTTLE_MS) {
+      sessionRepo.touchLastUsed(session.id).catch((err) => {
+        console.error("[authenticate] touchLastUsed failed", err);
+      });
+    }
 
     const roles = membership.roles.flatMap((item) => item.role);
     const roleCodes = roles.map((r) => r.code);
