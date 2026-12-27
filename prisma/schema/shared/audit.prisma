@@ -43,8 +43,8 @@ model AuditLog {
   locationId String?
   requestId  String?
   reason     String?   @db.Text
-  prevHash   String?   @db.VarChar(64)
-  entryHash  String?   @db.VarChar(64)
+  prevHash   String    @db.VarChar(64)
+  entryHash  String    @db.VarChar(64)
 
   createdAt DateTime @default(now())
 

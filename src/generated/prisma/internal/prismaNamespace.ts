@@ -405,6 +405,7 @@ export const ModelName = {
   Role: 'Role',
   User: 'User',
   Session: 'Session',
+  UserPasskey: 'UserPasskey',
   Admission: 'Admission',
   Appointment: 'Appointment',
   AppointmentChangeRequest: 'AppointmentChangeRequest',
@@ -506,7 +507,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "platformAdmin" | "platformAdminSession" | "ticket" | "ticketComment" | "ticketAttachment" | "ticketTag" | "ticketTagAssignment" | "errorLog" | "metricBucket" | "featureFlag" | "announcement" | "membership" | "membershipRole" | "membershipInvite" | "membershipInviteRole" | "otp" | "rolePermission" | "permission" | "role" | "user" | "session" | "admission" | "appointment" | "appointmentChangeRequest" | "diagnoses" | "encounter" | "prescription" | "prescriptionItem" | "queueSequence" | "vitalSign" | "invoice" | "invoiceItem" | "payment" | "inventoryItem" | "stockImage" | "stockMovement" | "labOrder" | "labOrderItem" | "labTestCatalog" | "staffCompensation" | "payrollCycle" | "payrollEntry" | "bedOccupancy" | "department" | "departmentImage" | "location" | "locationImage" | "room" | "bed" | "leaveRequest" | "calendar" | "calendarEvent" | "shiftTemplate" | "shift" | "shiftSwapRequest" | "shiftAttendance" | "attendanceEvent" | "shiftAttendanceBreak" | "shiftEodReport" | "incident" | "timesheetContainer" | "timesheetEntry" | "timesheet" | "rotaNotificationBatch" | "rotaNotificationDelivery" | "staffProfile" | "staffAssignment" | "staffCredential" | "ward" | "allergy" | "emergencyContact" | "insurancePolicy" | "patient" | "patientAccount" | "patientSession" | "tenantConnection" | "patientTransfer" | "dispenseRecord" | "dispenseItem" | "medication" | "radiologyOrder" | "radiologyOrderItem" | "radiologyTestCatalog" | "country" | "state" | "city" | "auditLog" | "notification" | "fileAttachment" | "breakGlassAccess" | "tenantEncryptionKey" | "patientConsent" | "dataSubjectRequest" | "retentionPolicy" | "dataBreachIncident" | "tenantSetting" | "subscriptionPlan" | "planPrice" | "planPriceProvider" | "planLimit" | "planFeature" | "tenantSubscription" | "subscriptionProvider" | "paymentWebhookEvent" | "tenantSubscriptionEvent" | "tenant" | "mrnSequence"
+    modelProps: "platformAdmin" | "platformAdminSession" | "ticket" | "ticketComment" | "ticketAttachment" | "ticketTag" | "ticketTagAssignment" | "errorLog" | "metricBucket" | "featureFlag" | "announcement" | "membership" | "membershipRole" | "membershipInvite" | "membershipInviteRole" | "otp" | "rolePermission" | "permission" | "role" | "user" | "session" | "userPasskey" | "admission" | "appointment" | "appointmentChangeRequest" | "diagnoses" | "encounter" | "prescription" | "prescriptionItem" | "queueSequence" | "vitalSign" | "invoice" | "invoiceItem" | "payment" | "inventoryItem" | "stockImage" | "stockMovement" | "labOrder" | "labOrderItem" | "labTestCatalog" | "staffCompensation" | "payrollCycle" | "payrollEntry" | "bedOccupancy" | "department" | "departmentImage" | "location" | "locationImage" | "room" | "bed" | "leaveRequest" | "calendar" | "calendarEvent" | "shiftTemplate" | "shift" | "shiftSwapRequest" | "shiftAttendance" | "attendanceEvent" | "shiftAttendanceBreak" | "shiftEodReport" | "incident" | "timesheetContainer" | "timesheetEntry" | "timesheet" | "rotaNotificationBatch" | "rotaNotificationDelivery" | "staffProfile" | "staffAssignment" | "staffCredential" | "ward" | "allergy" | "emergencyContact" | "insurancePolicy" | "patient" | "patientAccount" | "patientSession" | "tenantConnection" | "patientTransfer" | "dispenseRecord" | "dispenseItem" | "medication" | "radiologyOrder" | "radiologyOrderItem" | "radiologyTestCatalog" | "country" | "state" | "city" | "auditLog" | "notification" | "fileAttachment" | "breakGlassAccess" | "tenantEncryptionKey" | "patientConsent" | "dataSubjectRequest" | "retentionPolicy" | "dataBreachIncident" | "tenantSetting" | "subscriptionPlan" | "planPrice" | "planPriceProvider" | "planLimit" | "planFeature" | "tenantSubscription" | "subscriptionProvider" | "paymentWebhookEvent" | "tenantSubscriptionEvent" | "tenant" | "mrnSequence"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -1893,6 +1894,72 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         count: {
           args: Prisma.SessionCountArgs<ExtArgs>
           result: runtime.Types.Utils.Optional<Prisma.SessionCountAggregateOutputType> | number
+        }
+      }
+    }
+    UserPasskey: {
+      payload: Prisma.$UserPasskeyPayload<ExtArgs>
+      fields: Prisma.UserPasskeyFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.UserPasskeyFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$UserPasskeyPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.UserPasskeyFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$UserPasskeyPayload>
+        }
+        findFirst: {
+          args: Prisma.UserPasskeyFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$UserPasskeyPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.UserPasskeyFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$UserPasskeyPayload>
+        }
+        findMany: {
+          args: Prisma.UserPasskeyFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$UserPasskeyPayload>[]
+        }
+        create: {
+          args: Prisma.UserPasskeyCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$UserPasskeyPayload>
+        }
+        createMany: {
+          args: Prisma.UserPasskeyCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        delete: {
+          args: Prisma.UserPasskeyDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$UserPasskeyPayload>
+        }
+        update: {
+          args: Prisma.UserPasskeyUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$UserPasskeyPayload>
+        }
+        deleteMany: {
+          args: Prisma.UserPasskeyDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.UserPasskeyUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        upsert: {
+          args: Prisma.UserPasskeyUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$UserPasskeyPayload>
+        }
+        aggregate: {
+          args: Prisma.UserPasskeyAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateUserPasskey>
+        }
+        groupBy: {
+          args: Prisma.UserPasskeyGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.UserPasskeyGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.UserPasskeyCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.UserPasskeyCountAggregateOutputType> | number
         }
       }
     }
@@ -7929,6 +7996,10 @@ export const UserScalarFieldEnum = {
   status: 'status',
   lastLoginAt: 'lastLoginAt',
   mfaEnabled: 'mfaEnabled',
+  mfaMethod: 'mfaMethod',
+  mfaPasswordHash: 'mfaPasswordHash',
+  mfaChallenge: 'mfaChallenge',
+  mfaChallengeExpiresAt: 'mfaChallengeExpiresAt',
   mfaSecretEnc: 'mfaSecretEnc',
   mfaBackupCodesHash: 'mfaBackupCodesHash',
   failedLoginAttempts: 'failedLoginAttempts',
@@ -7961,6 +8032,22 @@ export const SessionScalarFieldEnum = {
 } as const
 
 export type SessionScalarFieldEnum = (typeof SessionScalarFieldEnum)[keyof typeof SessionScalarFieldEnum]
+
+
+export const UserPasskeyScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  credentialId: 'credentialId',
+  publicKeySpki: 'publicKeySpki',
+  algorithm: 'algorithm',
+  deviceType: 'deviceType',
+  label: 'label',
+  counter: 'counter',
+  lastUsedAt: 'lastUsedAt',
+  createdAt: 'createdAt'
+} as const
+
+export type UserPasskeyScalarFieldEnum = (typeof UserPasskeyScalarFieldEnum)[keyof typeof UserPasskeyScalarFieldEnum]
 
 
 export const AdmissionScalarFieldEnum = {
@@ -9933,6 +10020,9 @@ export const UserOrderByRelevanceFieldEnum = {
   email: 'email',
   phone: 'phone',
   passwordHash: 'passwordHash',
+  mfaMethod: 'mfaMethod',
+  mfaPasswordHash: 'mfaPasswordHash',
+  mfaChallenge: 'mfaChallenge',
   mfaSecretEnc: 'mfaSecretEnc',
   primaryLocationId: 'primaryLocationId',
   profileUrl: 'profileUrl'
@@ -9953,6 +10043,18 @@ export const SessionOrderByRelevanceFieldEnum = {
 } as const
 
 export type SessionOrderByRelevanceFieldEnum = (typeof SessionOrderByRelevanceFieldEnum)[keyof typeof SessionOrderByRelevanceFieldEnum]
+
+
+export const UserPasskeyOrderByRelevanceFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  credentialId: 'credentialId',
+  publicKeySpki: 'publicKeySpki',
+  deviceType: 'deviceType',
+  label: 'label'
+} as const
+
+export type UserPasskeyOrderByRelevanceFieldEnum = (typeof UserPasskeyOrderByRelevanceFieldEnum)[keyof typeof UserPasskeyOrderByRelevanceFieldEnum]
 
 
 export const AdmissionOrderByRelevanceFieldEnum = {
@@ -11247,6 +11349,13 @@ export type EnumSessionRevokedReasonFieldRefInput<$PrismaModel> = FieldRefInputT
 
 
 /**
+ * Reference to a field of type 'BigInt'
+ */
+export type BigIntFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'BigInt'>
+    
+
+
+/**
  * Reference to a field of type 'AdmissionStatus'
  */
 export type EnumAdmissionStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'AdmissionStatus'>
@@ -11851,6 +11960,7 @@ export type GlobalOmitConfig = {
   role?: Prisma.RoleOmit
   user?: Prisma.UserOmit
   session?: Prisma.SessionOmit
+  userPasskey?: Prisma.UserPasskeyOmit
   admission?: Prisma.AdmissionOmit
   appointment?: Prisma.AppointmentOmit
   appointmentChangeRequest?: Prisma.AppointmentChangeRequestOmit

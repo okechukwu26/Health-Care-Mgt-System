@@ -26,7 +26,10 @@ import { TicketRouter } from "./modules/ticket/ticket.routes";
 import { requestMetricsMiddleware } from "./modules/monitoring/metrics.middleware";
 import { MonitoringRouter } from "./modules/monitoring/monitoring.routes";
 import { AdminAnalyticsRouter } from "./modules/adminAnalytics/adminAnalytics.routes";
-import { AdminOperationsRouter } from "./modules/adminOperations/adminOperations.routes";
+import {
+  AdminOperationsPublicRouter,
+  AdminOperationsRouter,
+} from "./modules/adminOperations/adminOperations.routes";
 import { PlatformAdminRouter } from "./modules/platformAdmin/platformAdmin.routes";
 import { patientRouter } from "./modules/patient/patient.routes";
 import { EmergencyContactRouter } from "./modules/patient/emergencyContact.routes";
@@ -137,6 +140,7 @@ app.use("/api/v1/patient-portal", authenticatePatient, PatientProtectedRouter);
 app.use("/api/v1/tenant", authRateLimiter, tenantRoutes);
 app.use("/api/v1/invite", authRateLimiter, PublicInviteRouter);
 app.use("/api/v1/platform-admin", authRateLimiter, PlatformAdminRouter);
+app.use("/api/v1/admin/operations/public", AdminOperationsPublicRouter);
 app.use(authenticate, tenantScope);
 app.use("/api/v1/patient-accounts", PatientAccountRouter);
 app.use("/api/v1", authProtectedRoutes);

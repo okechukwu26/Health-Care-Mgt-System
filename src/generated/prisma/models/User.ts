@@ -46,6 +46,10 @@ export type UserMinAggregateOutputType = {
   status: $Enums.UserStatus | null
   lastLoginAt: Date | null
   mfaEnabled: boolean | null
+  mfaMethod: string | null
+  mfaPasswordHash: string | null
+  mfaChallenge: string | null
+  mfaChallengeExpiresAt: Date | null
   mfaSecretEnc: string | null
   failedLoginAttempts: number | null
   lockedUntil: Date | null
@@ -69,6 +73,10 @@ export type UserMaxAggregateOutputType = {
   status: $Enums.UserStatus | null
   lastLoginAt: Date | null
   mfaEnabled: boolean | null
+  mfaMethod: string | null
+  mfaPasswordHash: string | null
+  mfaChallenge: string | null
+  mfaChallengeExpiresAt: Date | null
   mfaSecretEnc: string | null
   failedLoginAttempts: number | null
   lockedUntil: Date | null
@@ -92,6 +100,10 @@ export type UserCountAggregateOutputType = {
   status: number
   lastLoginAt: number
   mfaEnabled: number
+  mfaMethod: number
+  mfaPasswordHash: number
+  mfaChallenge: number
+  mfaChallengeExpiresAt: number
   mfaSecretEnc: number
   mfaBackupCodesHash: number
   failedLoginAttempts: number
@@ -126,6 +138,10 @@ export type UserMinAggregateInputType = {
   status?: true
   lastLoginAt?: true
   mfaEnabled?: true
+  mfaMethod?: true
+  mfaPasswordHash?: true
+  mfaChallenge?: true
+  mfaChallengeExpiresAt?: true
   mfaSecretEnc?: true
   failedLoginAttempts?: true
   lockedUntil?: true
@@ -149,6 +165,10 @@ export type UserMaxAggregateInputType = {
   status?: true
   lastLoginAt?: true
   mfaEnabled?: true
+  mfaMethod?: true
+  mfaPasswordHash?: true
+  mfaChallenge?: true
+  mfaChallengeExpiresAt?: true
   mfaSecretEnc?: true
   failedLoginAttempts?: true
   lockedUntil?: true
@@ -172,6 +192,10 @@ export type UserCountAggregateInputType = {
   status?: true
   lastLoginAt?: true
   mfaEnabled?: true
+  mfaMethod?: true
+  mfaPasswordHash?: true
+  mfaChallenge?: true
+  mfaChallengeExpiresAt?: true
   mfaSecretEnc?: true
   mfaBackupCodesHash?: true
   failedLoginAttempts?: true
@@ -283,6 +307,10 @@ export type UserGroupByOutputType = {
   status: $Enums.UserStatus
   lastLoginAt: Date | null
   mfaEnabled: boolean
+  mfaMethod: string | null
+  mfaPasswordHash: string | null
+  mfaChallenge: string | null
+  mfaChallengeExpiresAt: Date | null
   mfaSecretEnc: string | null
   mfaBackupCodesHash: runtime.JsonValue | null
   failedLoginAttempts: number
@@ -330,6 +358,10 @@ export type UserWhereInput = {
   status?: Prisma.EnumUserStatusFilter<"User"> | $Enums.UserStatus
   lastLoginAt?: Prisma.DateTimeNullableFilter<"User"> | Date | string | null
   mfaEnabled?: Prisma.BoolFilter<"User"> | boolean
+  mfaMethod?: Prisma.StringNullableFilter<"User"> | string | null
+  mfaPasswordHash?: Prisma.StringNullableFilter<"User"> | string | null
+  mfaChallenge?: Prisma.StringNullableFilter<"User"> | string | null
+  mfaChallengeExpiresAt?: Prisma.DateTimeNullableFilter<"User"> | Date | string | null
   mfaSecretEnc?: Prisma.StringNullableFilter<"User"> | string | null
   mfaBackupCodesHash?: Prisma.JsonNullableFilter<"User">
   failedLoginAttempts?: Prisma.IntFilter<"User"> | number
@@ -340,6 +372,7 @@ export type UserWhereInput = {
   createdAt?: Prisma.DateTimeFilter<"User"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"User"> | Date | string
   deletedAt?: Prisma.DateTimeNullableFilter<"User"> | Date | string | null
+  passkeys?: Prisma.UserPasskeyListRelationFilter
   primaryLocation?: Prisma.XOR<Prisma.LocationNullableScalarRelationFilter, Prisma.LocationWhereInput> | null
   deactivatedMember?: Prisma.MembershipListRelationFilter
   otp?: Prisma.XOR<Prisma.OtpNullableScalarRelationFilter, Prisma.OtpWhereInput> | null
@@ -405,6 +438,10 @@ export type UserOrderByWithRelationInput = {
   status?: Prisma.SortOrder
   lastLoginAt?: Prisma.SortOrderInput | Prisma.SortOrder
   mfaEnabled?: Prisma.SortOrder
+  mfaMethod?: Prisma.SortOrderInput | Prisma.SortOrder
+  mfaPasswordHash?: Prisma.SortOrderInput | Prisma.SortOrder
+  mfaChallenge?: Prisma.SortOrderInput | Prisma.SortOrder
+  mfaChallengeExpiresAt?: Prisma.SortOrderInput | Prisma.SortOrder
   mfaSecretEnc?: Prisma.SortOrderInput | Prisma.SortOrder
   mfaBackupCodesHash?: Prisma.SortOrderInput | Prisma.SortOrder
   failedLoginAttempts?: Prisma.SortOrder
@@ -415,6 +452,7 @@ export type UserOrderByWithRelationInput = {
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   deletedAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  passkeys?: Prisma.UserPasskeyOrderByRelationAggregateInput
   primaryLocation?: Prisma.LocationOrderByWithRelationInput
   deactivatedMember?: Prisma.MembershipOrderByRelationAggregateInput
   otp?: Prisma.OtpOrderByWithRelationInput
@@ -484,6 +522,10 @@ export type UserWhereUniqueInput = Prisma.AtLeast<{
   status?: Prisma.EnumUserStatusFilter<"User"> | $Enums.UserStatus
   lastLoginAt?: Prisma.DateTimeNullableFilter<"User"> | Date | string | null
   mfaEnabled?: Prisma.BoolFilter<"User"> | boolean
+  mfaMethod?: Prisma.StringNullableFilter<"User"> | string | null
+  mfaPasswordHash?: Prisma.StringNullableFilter<"User"> | string | null
+  mfaChallenge?: Prisma.StringNullableFilter<"User"> | string | null
+  mfaChallengeExpiresAt?: Prisma.DateTimeNullableFilter<"User"> | Date | string | null
   mfaSecretEnc?: Prisma.StringNullableFilter<"User"> | string | null
   mfaBackupCodesHash?: Prisma.JsonNullableFilter<"User">
   failedLoginAttempts?: Prisma.IntFilter<"User"> | number
@@ -494,6 +536,7 @@ export type UserWhereUniqueInput = Prisma.AtLeast<{
   createdAt?: Prisma.DateTimeFilter<"User"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"User"> | Date | string
   deletedAt?: Prisma.DateTimeNullableFilter<"User"> | Date | string | null
+  passkeys?: Prisma.UserPasskeyListRelationFilter
   primaryLocation?: Prisma.XOR<Prisma.LocationNullableScalarRelationFilter, Prisma.LocationWhereInput> | null
   deactivatedMember?: Prisma.MembershipListRelationFilter
   otp?: Prisma.XOR<Prisma.OtpNullableScalarRelationFilter, Prisma.OtpWhereInput> | null
@@ -559,6 +602,10 @@ export type UserOrderByWithAggregationInput = {
   status?: Prisma.SortOrder
   lastLoginAt?: Prisma.SortOrderInput | Prisma.SortOrder
   mfaEnabled?: Prisma.SortOrder
+  mfaMethod?: Prisma.SortOrderInput | Prisma.SortOrder
+  mfaPasswordHash?: Prisma.SortOrderInput | Prisma.SortOrder
+  mfaChallenge?: Prisma.SortOrderInput | Prisma.SortOrder
+  mfaChallengeExpiresAt?: Prisma.SortOrderInput | Prisma.SortOrder
   mfaSecretEnc?: Prisma.SortOrderInput | Prisma.SortOrder
   mfaBackupCodesHash?: Prisma.SortOrderInput | Prisma.SortOrder
   failedLoginAttempts?: Prisma.SortOrder
@@ -591,6 +638,10 @@ export type UserScalarWhereWithAggregatesInput = {
   status?: Prisma.EnumUserStatusWithAggregatesFilter<"User"> | $Enums.UserStatus
   lastLoginAt?: Prisma.DateTimeNullableWithAggregatesFilter<"User"> | Date | string | null
   mfaEnabled?: Prisma.BoolWithAggregatesFilter<"User"> | boolean
+  mfaMethod?: Prisma.StringNullableWithAggregatesFilter<"User"> | string | null
+  mfaPasswordHash?: Prisma.StringNullableWithAggregatesFilter<"User"> | string | null
+  mfaChallenge?: Prisma.StringNullableWithAggregatesFilter<"User"> | string | null
+  mfaChallengeExpiresAt?: Prisma.DateTimeNullableWithAggregatesFilter<"User"> | Date | string | null
   mfaSecretEnc?: Prisma.StringNullableWithAggregatesFilter<"User"> | string | null
   mfaBackupCodesHash?: Prisma.JsonNullableWithAggregatesFilter<"User">
   failedLoginAttempts?: Prisma.IntWithAggregatesFilter<"User"> | number
@@ -615,6 +666,10 @@ export type UserCreateInput = {
   status?: $Enums.UserStatus
   lastLoginAt?: Date | string | null
   mfaEnabled?: boolean
+  mfaMethod?: string | null
+  mfaPasswordHash?: string | null
+  mfaChallenge?: string | null
+  mfaChallengeExpiresAt?: Date | string | null
   mfaSecretEnc?: string | null
   mfaBackupCodesHash?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   failedLoginAttempts?: number
@@ -624,6 +679,7 @@ export type UserCreateInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
+  passkeys?: Prisma.UserPasskeyCreateNestedManyWithoutUserInput
   primaryLocation?: Prisma.LocationCreateNestedOneWithoutPrimaryUsersInput
   deactivatedMember?: Prisma.MembershipCreateNestedManyWithoutDeactivatedByInput
   otp?: Prisma.OtpCreateNestedOneWithoutUserInput
@@ -689,6 +745,10 @@ export type UserUncheckedCreateInput = {
   status?: $Enums.UserStatus
   lastLoginAt?: Date | string | null
   mfaEnabled?: boolean
+  mfaMethod?: string | null
+  mfaPasswordHash?: string | null
+  mfaChallenge?: string | null
+  mfaChallengeExpiresAt?: Date | string | null
   mfaSecretEnc?: string | null
   mfaBackupCodesHash?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   failedLoginAttempts?: number
@@ -699,6 +759,7 @@ export type UserUncheckedCreateInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
+  passkeys?: Prisma.UserPasskeyUncheckedCreateNestedManyWithoutUserInput
   deactivatedMember?: Prisma.MembershipUncheckedCreateNestedManyWithoutDeactivatedByInput
   otp?: Prisma.OtpUncheckedCreateNestedOneWithoutUserInput
   sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
@@ -763,6 +824,10 @@ export type UserUpdateInput = {
   status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   mfaEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  mfaMethod?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaPasswordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaChallenge?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaChallengeExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   mfaSecretEnc?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   mfaBackupCodesHash?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   failedLoginAttempts?: Prisma.IntFieldUpdateOperationsInput | number
@@ -772,6 +837,7 @@ export type UserUpdateInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  passkeys?: Prisma.UserPasskeyUpdateManyWithoutUserNestedInput
   primaryLocation?: Prisma.LocationUpdateOneWithoutPrimaryUsersNestedInput
   deactivatedMember?: Prisma.MembershipUpdateManyWithoutDeactivatedByNestedInput
   otp?: Prisma.OtpUpdateOneWithoutUserNestedInput
@@ -837,6 +903,10 @@ export type UserUncheckedUpdateInput = {
   status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   mfaEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  mfaMethod?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaPasswordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaChallenge?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaChallengeExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   mfaSecretEnc?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   mfaBackupCodesHash?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   failedLoginAttempts?: Prisma.IntFieldUpdateOperationsInput | number
@@ -847,6 +917,7 @@ export type UserUncheckedUpdateInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  passkeys?: Prisma.UserPasskeyUncheckedUpdateManyWithoutUserNestedInput
   deactivatedMember?: Prisma.MembershipUncheckedUpdateManyWithoutDeactivatedByNestedInput
   otp?: Prisma.OtpUncheckedUpdateOneWithoutUserNestedInput
   sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
@@ -911,6 +982,10 @@ export type UserCreateManyInput = {
   status?: $Enums.UserStatus
   lastLoginAt?: Date | string | null
   mfaEnabled?: boolean
+  mfaMethod?: string | null
+  mfaPasswordHash?: string | null
+  mfaChallenge?: string | null
+  mfaChallengeExpiresAt?: Date | string | null
   mfaSecretEnc?: string | null
   mfaBackupCodesHash?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   failedLoginAttempts?: number
@@ -935,6 +1010,10 @@ export type UserUpdateManyMutationInput = {
   status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   mfaEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  mfaMethod?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaPasswordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaChallenge?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaChallengeExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   mfaSecretEnc?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   mfaBackupCodesHash?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   failedLoginAttempts?: Prisma.IntFieldUpdateOperationsInput | number
@@ -958,6 +1037,10 @@ export type UserUncheckedUpdateManyInput = {
   status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   mfaEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  mfaMethod?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaPasswordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaChallenge?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaChallengeExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   mfaSecretEnc?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   mfaBackupCodesHash?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   failedLoginAttempts?: Prisma.IntFieldUpdateOperationsInput | number
@@ -998,6 +1081,10 @@ export type UserCountOrderByAggregateInput = {
   status?: Prisma.SortOrder
   lastLoginAt?: Prisma.SortOrder
   mfaEnabled?: Prisma.SortOrder
+  mfaMethod?: Prisma.SortOrder
+  mfaPasswordHash?: Prisma.SortOrder
+  mfaChallenge?: Prisma.SortOrder
+  mfaChallengeExpiresAt?: Prisma.SortOrder
   mfaSecretEnc?: Prisma.SortOrder
   mfaBackupCodesHash?: Prisma.SortOrder
   failedLoginAttempts?: Prisma.SortOrder
@@ -1026,6 +1113,10 @@ export type UserMaxOrderByAggregateInput = {
   status?: Prisma.SortOrder
   lastLoginAt?: Prisma.SortOrder
   mfaEnabled?: Prisma.SortOrder
+  mfaMethod?: Prisma.SortOrder
+  mfaPasswordHash?: Prisma.SortOrder
+  mfaChallenge?: Prisma.SortOrder
+  mfaChallengeExpiresAt?: Prisma.SortOrder
   mfaSecretEnc?: Prisma.SortOrder
   failedLoginAttempts?: Prisma.SortOrder
   lockedUntil?: Prisma.SortOrder
@@ -1049,6 +1140,10 @@ export type UserMinOrderByAggregateInput = {
   status?: Prisma.SortOrder
   lastLoginAt?: Prisma.SortOrder
   mfaEnabled?: Prisma.SortOrder
+  mfaMethod?: Prisma.SortOrder
+  mfaPasswordHash?: Prisma.SortOrder
+  mfaChallenge?: Prisma.SortOrder
+  mfaChallengeExpiresAt?: Prisma.SortOrder
   mfaSecretEnc?: Prisma.SortOrder
   failedLoginAttempts?: Prisma.SortOrder
   lockedUntil?: Prisma.SortOrder
@@ -1272,6 +1367,20 @@ export type UserUpdateOneRequiredWithoutSessionsNestedInput = {
   upsert?: Prisma.UserUpsertWithoutSessionsInput
   connect?: Prisma.UserWhereUniqueInput
   update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutSessionsInput, Prisma.UserUpdateWithoutSessionsInput>, Prisma.UserUncheckedUpdateWithoutSessionsInput>
+}
+
+export type UserCreateNestedOneWithoutPasskeysInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutPasskeysInput, Prisma.UserUncheckedCreateWithoutPasskeysInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutPasskeysInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutPasskeysNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutPasskeysInput, Prisma.UserUncheckedCreateWithoutPasskeysInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutPasskeysInput
+  upsert?: Prisma.UserUpsertWithoutPasskeysInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutPasskeysInput, Prisma.UserUpdateWithoutPasskeysInput>, Prisma.UserUncheckedUpdateWithoutPasskeysInput>
 }
 
 export type UserCreateNestedOneWithoutAdmissionsAdmittedInput = {
@@ -1902,6 +2011,10 @@ export type UserCreateWithoutAuthoredTicketsInput = {
   status?: $Enums.UserStatus
   lastLoginAt?: Date | string | null
   mfaEnabled?: boolean
+  mfaMethod?: string | null
+  mfaPasswordHash?: string | null
+  mfaChallenge?: string | null
+  mfaChallengeExpiresAt?: Date | string | null
   mfaSecretEnc?: string | null
   mfaBackupCodesHash?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   failedLoginAttempts?: number
@@ -1911,6 +2024,7 @@ export type UserCreateWithoutAuthoredTicketsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
+  passkeys?: Prisma.UserPasskeyCreateNestedManyWithoutUserInput
   primaryLocation?: Prisma.LocationCreateNestedOneWithoutPrimaryUsersInput
   deactivatedMember?: Prisma.MembershipCreateNestedManyWithoutDeactivatedByInput
   otp?: Prisma.OtpCreateNestedOneWithoutUserInput
@@ -1975,6 +2089,10 @@ export type UserUncheckedCreateWithoutAuthoredTicketsInput = {
   status?: $Enums.UserStatus
   lastLoginAt?: Date | string | null
   mfaEnabled?: boolean
+  mfaMethod?: string | null
+  mfaPasswordHash?: string | null
+  mfaChallenge?: string | null
+  mfaChallengeExpiresAt?: Date | string | null
   mfaSecretEnc?: string | null
   mfaBackupCodesHash?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   failedLoginAttempts?: number
@@ -1985,6 +2103,7 @@ export type UserUncheckedCreateWithoutAuthoredTicketsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
+  passkeys?: Prisma.UserPasskeyUncheckedCreateNestedManyWithoutUserInput
   deactivatedMember?: Prisma.MembershipUncheckedCreateNestedManyWithoutDeactivatedByInput
   otp?: Prisma.OtpUncheckedCreateNestedOneWithoutUserInput
   sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
@@ -2053,6 +2172,10 @@ export type UserCreateWithoutAssignedTicketsInput = {
   status?: $Enums.UserStatus
   lastLoginAt?: Date | string | null
   mfaEnabled?: boolean
+  mfaMethod?: string | null
+  mfaPasswordHash?: string | null
+  mfaChallenge?: string | null
+  mfaChallengeExpiresAt?: Date | string | null
   mfaSecretEnc?: string | null
   mfaBackupCodesHash?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   failedLoginAttempts?: number
@@ -2062,6 +2185,7 @@ export type UserCreateWithoutAssignedTicketsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
+  passkeys?: Prisma.UserPasskeyCreateNestedManyWithoutUserInput
   primaryLocation?: Prisma.LocationCreateNestedOneWithoutPrimaryUsersInput
   deactivatedMember?: Prisma.MembershipCreateNestedManyWithoutDeactivatedByInput
   otp?: Prisma.OtpCreateNestedOneWithoutUserInput
@@ -2126,6 +2250,10 @@ export type UserUncheckedCreateWithoutAssignedTicketsInput = {
   status?: $Enums.UserStatus
   lastLoginAt?: Date | string | null
   mfaEnabled?: boolean
+  mfaMethod?: string | null
+  mfaPasswordHash?: string | null
+  mfaChallenge?: string | null
+  mfaChallengeExpiresAt?: Date | string | null
   mfaSecretEnc?: string | null
   mfaBackupCodesHash?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   failedLoginAttempts?: number
@@ -2136,6 +2264,7 @@ export type UserUncheckedCreateWithoutAssignedTicketsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
+  passkeys?: Prisma.UserPasskeyUncheckedCreateNestedManyWithoutUserInput
   deactivatedMember?: Prisma.MembershipUncheckedCreateNestedManyWithoutDeactivatedByInput
   otp?: Prisma.OtpUncheckedCreateNestedOneWithoutUserInput
   sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
@@ -2215,6 +2344,10 @@ export type UserUpdateWithoutAuthoredTicketsInput = {
   status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   mfaEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  mfaMethod?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaPasswordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaChallenge?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaChallengeExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   mfaSecretEnc?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   mfaBackupCodesHash?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   failedLoginAttempts?: Prisma.IntFieldUpdateOperationsInput | number
@@ -2224,6 +2357,7 @@ export type UserUpdateWithoutAuthoredTicketsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  passkeys?: Prisma.UserPasskeyUpdateManyWithoutUserNestedInput
   primaryLocation?: Prisma.LocationUpdateOneWithoutPrimaryUsersNestedInput
   deactivatedMember?: Prisma.MembershipUpdateManyWithoutDeactivatedByNestedInput
   otp?: Prisma.OtpUpdateOneWithoutUserNestedInput
@@ -2288,6 +2422,10 @@ export type UserUncheckedUpdateWithoutAuthoredTicketsInput = {
   status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   mfaEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  mfaMethod?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaPasswordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaChallenge?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaChallengeExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   mfaSecretEnc?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   mfaBackupCodesHash?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   failedLoginAttempts?: Prisma.IntFieldUpdateOperationsInput | number
@@ -2298,6 +2436,7 @@ export type UserUncheckedUpdateWithoutAuthoredTicketsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  passkeys?: Prisma.UserPasskeyUncheckedUpdateManyWithoutUserNestedInput
   deactivatedMember?: Prisma.MembershipUncheckedUpdateManyWithoutDeactivatedByNestedInput
   otp?: Prisma.OtpUncheckedUpdateOneWithoutUserNestedInput
   sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
@@ -2372,6 +2511,10 @@ export type UserUpdateWithoutAssignedTicketsInput = {
   status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   mfaEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  mfaMethod?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaPasswordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaChallenge?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaChallengeExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   mfaSecretEnc?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   mfaBackupCodesHash?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   failedLoginAttempts?: Prisma.IntFieldUpdateOperationsInput | number
@@ -2381,6 +2524,7 @@ export type UserUpdateWithoutAssignedTicketsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  passkeys?: Prisma.UserPasskeyUpdateManyWithoutUserNestedInput
   primaryLocation?: Prisma.LocationUpdateOneWithoutPrimaryUsersNestedInput
   deactivatedMember?: Prisma.MembershipUpdateManyWithoutDeactivatedByNestedInput
   otp?: Prisma.OtpUpdateOneWithoutUserNestedInput
@@ -2445,6 +2589,10 @@ export type UserUncheckedUpdateWithoutAssignedTicketsInput = {
   status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   mfaEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  mfaMethod?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaPasswordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaChallenge?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaChallengeExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   mfaSecretEnc?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   mfaBackupCodesHash?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   failedLoginAttempts?: Prisma.IntFieldUpdateOperationsInput | number
@@ -2455,6 +2603,7 @@ export type UserUncheckedUpdateWithoutAssignedTicketsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  passkeys?: Prisma.UserPasskeyUncheckedUpdateManyWithoutUserNestedInput
   deactivatedMember?: Prisma.MembershipUncheckedUpdateManyWithoutDeactivatedByNestedInput
   otp?: Prisma.OtpUncheckedUpdateOneWithoutUserNestedInput
   sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
@@ -2518,6 +2667,10 @@ export type UserCreateWithoutTicketCommentsInput = {
   status?: $Enums.UserStatus
   lastLoginAt?: Date | string | null
   mfaEnabled?: boolean
+  mfaMethod?: string | null
+  mfaPasswordHash?: string | null
+  mfaChallenge?: string | null
+  mfaChallengeExpiresAt?: Date | string | null
   mfaSecretEnc?: string | null
   mfaBackupCodesHash?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   failedLoginAttempts?: number
@@ -2527,6 +2680,7 @@ export type UserCreateWithoutTicketCommentsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
+  passkeys?: Prisma.UserPasskeyCreateNestedManyWithoutUserInput
   primaryLocation?: Prisma.LocationCreateNestedOneWithoutPrimaryUsersInput
   deactivatedMember?: Prisma.MembershipCreateNestedManyWithoutDeactivatedByInput
   otp?: Prisma.OtpCreateNestedOneWithoutUserInput
@@ -2591,6 +2745,10 @@ export type UserUncheckedCreateWithoutTicketCommentsInput = {
   status?: $Enums.UserStatus
   lastLoginAt?: Date | string | null
   mfaEnabled?: boolean
+  mfaMethod?: string | null
+  mfaPasswordHash?: string | null
+  mfaChallenge?: string | null
+  mfaChallengeExpiresAt?: Date | string | null
   mfaSecretEnc?: string | null
   mfaBackupCodesHash?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   failedLoginAttempts?: number
@@ -2601,6 +2759,7 @@ export type UserUncheckedCreateWithoutTicketCommentsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
+  passkeys?: Prisma.UserPasskeyUncheckedCreateNestedManyWithoutUserInput
   deactivatedMember?: Prisma.MembershipUncheckedCreateNestedManyWithoutDeactivatedByInput
   otp?: Prisma.OtpUncheckedCreateNestedOneWithoutUserInput
   sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
@@ -2680,6 +2839,10 @@ export type UserUpdateWithoutTicketCommentsInput = {
   status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   mfaEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  mfaMethod?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaPasswordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaChallenge?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaChallengeExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   mfaSecretEnc?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   mfaBackupCodesHash?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   failedLoginAttempts?: Prisma.IntFieldUpdateOperationsInput | number
@@ -2689,6 +2852,7 @@ export type UserUpdateWithoutTicketCommentsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  passkeys?: Prisma.UserPasskeyUpdateManyWithoutUserNestedInput
   primaryLocation?: Prisma.LocationUpdateOneWithoutPrimaryUsersNestedInput
   deactivatedMember?: Prisma.MembershipUpdateManyWithoutDeactivatedByNestedInput
   otp?: Prisma.OtpUpdateOneWithoutUserNestedInput
@@ -2753,6 +2917,10 @@ export type UserUncheckedUpdateWithoutTicketCommentsInput = {
   status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   mfaEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  mfaMethod?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaPasswordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaChallenge?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaChallengeExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   mfaSecretEnc?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   mfaBackupCodesHash?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   failedLoginAttempts?: Prisma.IntFieldUpdateOperationsInput | number
@@ -2763,6 +2931,7 @@ export type UserUncheckedUpdateWithoutTicketCommentsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  passkeys?: Prisma.UserPasskeyUncheckedUpdateManyWithoutUserNestedInput
   deactivatedMember?: Prisma.MembershipUncheckedUpdateManyWithoutDeactivatedByNestedInput
   otp?: Prisma.OtpUncheckedUpdateOneWithoutUserNestedInput
   sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
@@ -2826,6 +2995,10 @@ export type UserCreateWithoutTicketAttachmentsInput = {
   status?: $Enums.UserStatus
   lastLoginAt?: Date | string | null
   mfaEnabled?: boolean
+  mfaMethod?: string | null
+  mfaPasswordHash?: string | null
+  mfaChallenge?: string | null
+  mfaChallengeExpiresAt?: Date | string | null
   mfaSecretEnc?: string | null
   mfaBackupCodesHash?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   failedLoginAttempts?: number
@@ -2835,6 +3008,7 @@ export type UserCreateWithoutTicketAttachmentsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
+  passkeys?: Prisma.UserPasskeyCreateNestedManyWithoutUserInput
   primaryLocation?: Prisma.LocationCreateNestedOneWithoutPrimaryUsersInput
   deactivatedMember?: Prisma.MembershipCreateNestedManyWithoutDeactivatedByInput
   otp?: Prisma.OtpCreateNestedOneWithoutUserInput
@@ -2899,6 +3073,10 @@ export type UserUncheckedCreateWithoutTicketAttachmentsInput = {
   status?: $Enums.UserStatus
   lastLoginAt?: Date | string | null
   mfaEnabled?: boolean
+  mfaMethod?: string | null
+  mfaPasswordHash?: string | null
+  mfaChallenge?: string | null
+  mfaChallengeExpiresAt?: Date | string | null
   mfaSecretEnc?: string | null
   mfaBackupCodesHash?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   failedLoginAttempts?: number
@@ -2909,6 +3087,7 @@ export type UserUncheckedCreateWithoutTicketAttachmentsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
+  passkeys?: Prisma.UserPasskeyUncheckedCreateNestedManyWithoutUserInput
   deactivatedMember?: Prisma.MembershipUncheckedCreateNestedManyWithoutDeactivatedByInput
   otp?: Prisma.OtpUncheckedCreateNestedOneWithoutUserInput
   sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
@@ -2988,6 +3167,10 @@ export type UserUpdateWithoutTicketAttachmentsInput = {
   status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   mfaEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  mfaMethod?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaPasswordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaChallenge?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaChallengeExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   mfaSecretEnc?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   mfaBackupCodesHash?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   failedLoginAttempts?: Prisma.IntFieldUpdateOperationsInput | number
@@ -2997,6 +3180,7 @@ export type UserUpdateWithoutTicketAttachmentsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  passkeys?: Prisma.UserPasskeyUpdateManyWithoutUserNestedInput
   primaryLocation?: Prisma.LocationUpdateOneWithoutPrimaryUsersNestedInput
   deactivatedMember?: Prisma.MembershipUpdateManyWithoutDeactivatedByNestedInput
   otp?: Prisma.OtpUpdateOneWithoutUserNestedInput
@@ -3061,6 +3245,10 @@ export type UserUncheckedUpdateWithoutTicketAttachmentsInput = {
   status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   mfaEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  mfaMethod?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaPasswordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaChallenge?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaChallengeExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   mfaSecretEnc?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   mfaBackupCodesHash?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   failedLoginAttempts?: Prisma.IntFieldUpdateOperationsInput | number
@@ -3071,6 +3259,7 @@ export type UserUncheckedUpdateWithoutTicketAttachmentsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  passkeys?: Prisma.UserPasskeyUncheckedUpdateManyWithoutUserNestedInput
   deactivatedMember?: Prisma.MembershipUncheckedUpdateManyWithoutDeactivatedByNestedInput
   otp?: Prisma.OtpUncheckedUpdateOneWithoutUserNestedInput
   sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
@@ -3134,6 +3323,10 @@ export type UserCreateWithoutErrorLogsInput = {
   status?: $Enums.UserStatus
   lastLoginAt?: Date | string | null
   mfaEnabled?: boolean
+  mfaMethod?: string | null
+  mfaPasswordHash?: string | null
+  mfaChallenge?: string | null
+  mfaChallengeExpiresAt?: Date | string | null
   mfaSecretEnc?: string | null
   mfaBackupCodesHash?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   failedLoginAttempts?: number
@@ -3143,6 +3336,7 @@ export type UserCreateWithoutErrorLogsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
+  passkeys?: Prisma.UserPasskeyCreateNestedManyWithoutUserInput
   primaryLocation?: Prisma.LocationCreateNestedOneWithoutPrimaryUsersInput
   deactivatedMember?: Prisma.MembershipCreateNestedManyWithoutDeactivatedByInput
   otp?: Prisma.OtpCreateNestedOneWithoutUserInput
@@ -3207,6 +3401,10 @@ export type UserUncheckedCreateWithoutErrorLogsInput = {
   status?: $Enums.UserStatus
   lastLoginAt?: Date | string | null
   mfaEnabled?: boolean
+  mfaMethod?: string | null
+  mfaPasswordHash?: string | null
+  mfaChallenge?: string | null
+  mfaChallengeExpiresAt?: Date | string | null
   mfaSecretEnc?: string | null
   mfaBackupCodesHash?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   failedLoginAttempts?: number
@@ -3217,6 +3415,7 @@ export type UserUncheckedCreateWithoutErrorLogsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
+  passkeys?: Prisma.UserPasskeyUncheckedCreateNestedManyWithoutUserInput
   deactivatedMember?: Prisma.MembershipUncheckedCreateNestedManyWithoutDeactivatedByInput
   otp?: Prisma.OtpUncheckedCreateNestedOneWithoutUserInput
   sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
@@ -3296,6 +3495,10 @@ export type UserUpdateWithoutErrorLogsInput = {
   status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   mfaEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  mfaMethod?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaPasswordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaChallenge?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaChallengeExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   mfaSecretEnc?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   mfaBackupCodesHash?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   failedLoginAttempts?: Prisma.IntFieldUpdateOperationsInput | number
@@ -3305,6 +3508,7 @@ export type UserUpdateWithoutErrorLogsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  passkeys?: Prisma.UserPasskeyUpdateManyWithoutUserNestedInput
   primaryLocation?: Prisma.LocationUpdateOneWithoutPrimaryUsersNestedInput
   deactivatedMember?: Prisma.MembershipUpdateManyWithoutDeactivatedByNestedInput
   otp?: Prisma.OtpUpdateOneWithoutUserNestedInput
@@ -3369,6 +3573,10 @@ export type UserUncheckedUpdateWithoutErrorLogsInput = {
   status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   mfaEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  mfaMethod?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaPasswordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaChallenge?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaChallengeExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   mfaSecretEnc?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   mfaBackupCodesHash?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   failedLoginAttempts?: Prisma.IntFieldUpdateOperationsInput | number
@@ -3379,6 +3587,7 @@ export type UserUncheckedUpdateWithoutErrorLogsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  passkeys?: Prisma.UserPasskeyUncheckedUpdateManyWithoutUserNestedInput
   deactivatedMember?: Prisma.MembershipUncheckedUpdateManyWithoutDeactivatedByNestedInput
   otp?: Prisma.OtpUncheckedUpdateOneWithoutUserNestedInput
   sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
@@ -3442,6 +3651,10 @@ export type UserCreateWithoutAuthoredAnnouncementsInput = {
   status?: $Enums.UserStatus
   lastLoginAt?: Date | string | null
   mfaEnabled?: boolean
+  mfaMethod?: string | null
+  mfaPasswordHash?: string | null
+  mfaChallenge?: string | null
+  mfaChallengeExpiresAt?: Date | string | null
   mfaSecretEnc?: string | null
   mfaBackupCodesHash?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   failedLoginAttempts?: number
@@ -3451,6 +3664,7 @@ export type UserCreateWithoutAuthoredAnnouncementsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
+  passkeys?: Prisma.UserPasskeyCreateNestedManyWithoutUserInput
   primaryLocation?: Prisma.LocationCreateNestedOneWithoutPrimaryUsersInput
   deactivatedMember?: Prisma.MembershipCreateNestedManyWithoutDeactivatedByInput
   otp?: Prisma.OtpCreateNestedOneWithoutUserInput
@@ -3515,6 +3729,10 @@ export type UserUncheckedCreateWithoutAuthoredAnnouncementsInput = {
   status?: $Enums.UserStatus
   lastLoginAt?: Date | string | null
   mfaEnabled?: boolean
+  mfaMethod?: string | null
+  mfaPasswordHash?: string | null
+  mfaChallenge?: string | null
+  mfaChallengeExpiresAt?: Date | string | null
   mfaSecretEnc?: string | null
   mfaBackupCodesHash?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   failedLoginAttempts?: number
@@ -3525,6 +3743,7 @@ export type UserUncheckedCreateWithoutAuthoredAnnouncementsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
+  passkeys?: Prisma.UserPasskeyUncheckedCreateNestedManyWithoutUserInput
   deactivatedMember?: Prisma.MembershipUncheckedCreateNestedManyWithoutDeactivatedByInput
   otp?: Prisma.OtpUncheckedCreateNestedOneWithoutUserInput
   sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
@@ -3604,6 +3823,10 @@ export type UserUpdateWithoutAuthoredAnnouncementsInput = {
   status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   mfaEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  mfaMethod?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaPasswordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaChallenge?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaChallengeExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   mfaSecretEnc?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   mfaBackupCodesHash?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   failedLoginAttempts?: Prisma.IntFieldUpdateOperationsInput | number
@@ -3613,6 +3836,7 @@ export type UserUpdateWithoutAuthoredAnnouncementsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  passkeys?: Prisma.UserPasskeyUpdateManyWithoutUserNestedInput
   primaryLocation?: Prisma.LocationUpdateOneWithoutPrimaryUsersNestedInput
   deactivatedMember?: Prisma.MembershipUpdateManyWithoutDeactivatedByNestedInput
   otp?: Prisma.OtpUpdateOneWithoutUserNestedInput
@@ -3677,6 +3901,10 @@ export type UserUncheckedUpdateWithoutAuthoredAnnouncementsInput = {
   status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   mfaEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  mfaMethod?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaPasswordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaChallenge?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaChallengeExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   mfaSecretEnc?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   mfaBackupCodesHash?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   failedLoginAttempts?: Prisma.IntFieldUpdateOperationsInput | number
@@ -3687,6 +3915,7 @@ export type UserUncheckedUpdateWithoutAuthoredAnnouncementsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  passkeys?: Prisma.UserPasskeyUncheckedUpdateManyWithoutUserNestedInput
   deactivatedMember?: Prisma.MembershipUncheckedUpdateManyWithoutDeactivatedByNestedInput
   otp?: Prisma.OtpUncheckedUpdateOneWithoutUserNestedInput
   sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
@@ -3750,6 +3979,10 @@ export type UserCreateWithoutMembershipsInput = {
   status?: $Enums.UserStatus
   lastLoginAt?: Date | string | null
   mfaEnabled?: boolean
+  mfaMethod?: string | null
+  mfaPasswordHash?: string | null
+  mfaChallenge?: string | null
+  mfaChallengeExpiresAt?: Date | string | null
   mfaSecretEnc?: string | null
   mfaBackupCodesHash?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   failedLoginAttempts?: number
@@ -3759,6 +3992,7 @@ export type UserCreateWithoutMembershipsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
+  passkeys?: Prisma.UserPasskeyCreateNestedManyWithoutUserInput
   primaryLocation?: Prisma.LocationCreateNestedOneWithoutPrimaryUsersInput
   deactivatedMember?: Prisma.MembershipCreateNestedManyWithoutDeactivatedByInput
   otp?: Prisma.OtpCreateNestedOneWithoutUserInput
@@ -3823,6 +4057,10 @@ export type UserUncheckedCreateWithoutMembershipsInput = {
   status?: $Enums.UserStatus
   lastLoginAt?: Date | string | null
   mfaEnabled?: boolean
+  mfaMethod?: string | null
+  mfaPasswordHash?: string | null
+  mfaChallenge?: string | null
+  mfaChallengeExpiresAt?: Date | string | null
   mfaSecretEnc?: string | null
   mfaBackupCodesHash?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   failedLoginAttempts?: number
@@ -3833,6 +4071,7 @@ export type UserUncheckedCreateWithoutMembershipsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
+  passkeys?: Prisma.UserPasskeyUncheckedCreateNestedManyWithoutUserInput
   deactivatedMember?: Prisma.MembershipUncheckedCreateNestedManyWithoutDeactivatedByInput
   otp?: Prisma.OtpUncheckedCreateNestedOneWithoutUserInput
   sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
@@ -3901,6 +4140,10 @@ export type UserCreateWithoutDeactivatedMemberInput = {
   status?: $Enums.UserStatus
   lastLoginAt?: Date | string | null
   mfaEnabled?: boolean
+  mfaMethod?: string | null
+  mfaPasswordHash?: string | null
+  mfaChallenge?: string | null
+  mfaChallengeExpiresAt?: Date | string | null
   mfaSecretEnc?: string | null
   mfaBackupCodesHash?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   failedLoginAttempts?: number
@@ -3910,6 +4153,7 @@ export type UserCreateWithoutDeactivatedMemberInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
+  passkeys?: Prisma.UserPasskeyCreateNestedManyWithoutUserInput
   primaryLocation?: Prisma.LocationCreateNestedOneWithoutPrimaryUsersInput
   otp?: Prisma.OtpCreateNestedOneWithoutUserInput
   sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
@@ -3974,6 +4218,10 @@ export type UserUncheckedCreateWithoutDeactivatedMemberInput = {
   status?: $Enums.UserStatus
   lastLoginAt?: Date | string | null
   mfaEnabled?: boolean
+  mfaMethod?: string | null
+  mfaPasswordHash?: string | null
+  mfaChallenge?: string | null
+  mfaChallengeExpiresAt?: Date | string | null
   mfaSecretEnc?: string | null
   mfaBackupCodesHash?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   failedLoginAttempts?: number
@@ -3984,6 +4232,7 @@ export type UserUncheckedCreateWithoutDeactivatedMemberInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
+  passkeys?: Prisma.UserPasskeyUncheckedCreateNestedManyWithoutUserInput
   otp?: Prisma.OtpUncheckedCreateNestedOneWithoutUserInput
   sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
   memberships?: Prisma.MembershipUncheckedCreateNestedManyWithoutUserInput
@@ -4063,6 +4312,10 @@ export type UserUpdateWithoutMembershipsInput = {
   status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   mfaEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  mfaMethod?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaPasswordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaChallenge?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaChallengeExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   mfaSecretEnc?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   mfaBackupCodesHash?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   failedLoginAttempts?: Prisma.IntFieldUpdateOperationsInput | number
@@ -4072,6 +4325,7 @@ export type UserUpdateWithoutMembershipsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  passkeys?: Prisma.UserPasskeyUpdateManyWithoutUserNestedInput
   primaryLocation?: Prisma.LocationUpdateOneWithoutPrimaryUsersNestedInput
   deactivatedMember?: Prisma.MembershipUpdateManyWithoutDeactivatedByNestedInput
   otp?: Prisma.OtpUpdateOneWithoutUserNestedInput
@@ -4136,6 +4390,10 @@ export type UserUncheckedUpdateWithoutMembershipsInput = {
   status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   mfaEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  mfaMethod?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaPasswordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaChallenge?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaChallengeExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   mfaSecretEnc?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   mfaBackupCodesHash?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   failedLoginAttempts?: Prisma.IntFieldUpdateOperationsInput | number
@@ -4146,6 +4404,7 @@ export type UserUncheckedUpdateWithoutMembershipsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  passkeys?: Prisma.UserPasskeyUncheckedUpdateManyWithoutUserNestedInput
   deactivatedMember?: Prisma.MembershipUncheckedUpdateManyWithoutDeactivatedByNestedInput
   otp?: Prisma.OtpUncheckedUpdateOneWithoutUserNestedInput
   sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
@@ -4220,6 +4479,10 @@ export type UserUpdateWithoutDeactivatedMemberInput = {
   status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   mfaEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  mfaMethod?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaPasswordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaChallenge?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaChallengeExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   mfaSecretEnc?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   mfaBackupCodesHash?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   failedLoginAttempts?: Prisma.IntFieldUpdateOperationsInput | number
@@ -4229,6 +4492,7 @@ export type UserUpdateWithoutDeactivatedMemberInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  passkeys?: Prisma.UserPasskeyUpdateManyWithoutUserNestedInput
   primaryLocation?: Prisma.LocationUpdateOneWithoutPrimaryUsersNestedInput
   otp?: Prisma.OtpUpdateOneWithoutUserNestedInput
   sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
@@ -4293,6 +4557,10 @@ export type UserUncheckedUpdateWithoutDeactivatedMemberInput = {
   status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   mfaEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  mfaMethod?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaPasswordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaChallenge?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaChallengeExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   mfaSecretEnc?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   mfaBackupCodesHash?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   failedLoginAttempts?: Prisma.IntFieldUpdateOperationsInput | number
@@ -4303,6 +4571,7 @@ export type UserUncheckedUpdateWithoutDeactivatedMemberInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  passkeys?: Prisma.UserPasskeyUncheckedUpdateManyWithoutUserNestedInput
   otp?: Prisma.OtpUncheckedUpdateOneWithoutUserNestedInput
   sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
   memberships?: Prisma.MembershipUncheckedUpdateManyWithoutUserNestedInput
@@ -4366,6 +4635,10 @@ export type UserCreateWithoutInvitesSentInput = {
   status?: $Enums.UserStatus
   lastLoginAt?: Date | string | null
   mfaEnabled?: boolean
+  mfaMethod?: string | null
+  mfaPasswordHash?: string | null
+  mfaChallenge?: string | null
+  mfaChallengeExpiresAt?: Date | string | null
   mfaSecretEnc?: string | null
   mfaBackupCodesHash?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   failedLoginAttempts?: number
@@ -4375,6 +4648,7 @@ export type UserCreateWithoutInvitesSentInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
+  passkeys?: Prisma.UserPasskeyCreateNestedManyWithoutUserInput
   primaryLocation?: Prisma.LocationCreateNestedOneWithoutPrimaryUsersInput
   deactivatedMember?: Prisma.MembershipCreateNestedManyWithoutDeactivatedByInput
   otp?: Prisma.OtpCreateNestedOneWithoutUserInput
@@ -4439,6 +4713,10 @@ export type UserUncheckedCreateWithoutInvitesSentInput = {
   status?: $Enums.UserStatus
   lastLoginAt?: Date | string | null
   mfaEnabled?: boolean
+  mfaMethod?: string | null
+  mfaPasswordHash?: string | null
+  mfaChallenge?: string | null
+  mfaChallengeExpiresAt?: Date | string | null
   mfaSecretEnc?: string | null
   mfaBackupCodesHash?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   failedLoginAttempts?: number
@@ -4449,6 +4727,7 @@ export type UserUncheckedCreateWithoutInvitesSentInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
+  passkeys?: Prisma.UserPasskeyUncheckedCreateNestedManyWithoutUserInput
   deactivatedMember?: Prisma.MembershipUncheckedCreateNestedManyWithoutDeactivatedByInput
   otp?: Prisma.OtpUncheckedCreateNestedOneWithoutUserInput
   sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
@@ -4517,6 +4796,10 @@ export type UserCreateWithoutInvitesAcceptedInput = {
   status?: $Enums.UserStatus
   lastLoginAt?: Date | string | null
   mfaEnabled?: boolean
+  mfaMethod?: string | null
+  mfaPasswordHash?: string | null
+  mfaChallenge?: string | null
+  mfaChallengeExpiresAt?: Date | string | null
   mfaSecretEnc?: string | null
   mfaBackupCodesHash?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   failedLoginAttempts?: number
@@ -4526,6 +4809,7 @@ export type UserCreateWithoutInvitesAcceptedInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
+  passkeys?: Prisma.UserPasskeyCreateNestedManyWithoutUserInput
   primaryLocation?: Prisma.LocationCreateNestedOneWithoutPrimaryUsersInput
   deactivatedMember?: Prisma.MembershipCreateNestedManyWithoutDeactivatedByInput
   otp?: Prisma.OtpCreateNestedOneWithoutUserInput
@@ -4590,6 +4874,10 @@ export type UserUncheckedCreateWithoutInvitesAcceptedInput = {
   status?: $Enums.UserStatus
   lastLoginAt?: Date | string | null
   mfaEnabled?: boolean
+  mfaMethod?: string | null
+  mfaPasswordHash?: string | null
+  mfaChallenge?: string | null
+  mfaChallengeExpiresAt?: Date | string | null
   mfaSecretEnc?: string | null
   mfaBackupCodesHash?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   failedLoginAttempts?: number
@@ -4600,6 +4888,7 @@ export type UserUncheckedCreateWithoutInvitesAcceptedInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
+  passkeys?: Prisma.UserPasskeyUncheckedCreateNestedManyWithoutUserInput
   deactivatedMember?: Prisma.MembershipUncheckedCreateNestedManyWithoutDeactivatedByInput
   otp?: Prisma.OtpUncheckedCreateNestedOneWithoutUserInput
   sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
@@ -4668,6 +4957,10 @@ export type UserCreateWithoutInviteRevokedInput = {
   status?: $Enums.UserStatus
   lastLoginAt?: Date | string | null
   mfaEnabled?: boolean
+  mfaMethod?: string | null
+  mfaPasswordHash?: string | null
+  mfaChallenge?: string | null
+  mfaChallengeExpiresAt?: Date | string | null
   mfaSecretEnc?: string | null
   mfaBackupCodesHash?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   failedLoginAttempts?: number
@@ -4677,6 +4970,7 @@ export type UserCreateWithoutInviteRevokedInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
+  passkeys?: Prisma.UserPasskeyCreateNestedManyWithoutUserInput
   primaryLocation?: Prisma.LocationCreateNestedOneWithoutPrimaryUsersInput
   deactivatedMember?: Prisma.MembershipCreateNestedManyWithoutDeactivatedByInput
   otp?: Prisma.OtpCreateNestedOneWithoutUserInput
@@ -4741,6 +5035,10 @@ export type UserUncheckedCreateWithoutInviteRevokedInput = {
   status?: $Enums.UserStatus
   lastLoginAt?: Date | string | null
   mfaEnabled?: boolean
+  mfaMethod?: string | null
+  mfaPasswordHash?: string | null
+  mfaChallenge?: string | null
+  mfaChallengeExpiresAt?: Date | string | null
   mfaSecretEnc?: string | null
   mfaBackupCodesHash?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   failedLoginAttempts?: number
@@ -4751,6 +5049,7 @@ export type UserUncheckedCreateWithoutInviteRevokedInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
+  passkeys?: Prisma.UserPasskeyUncheckedCreateNestedManyWithoutUserInput
   deactivatedMember?: Prisma.MembershipUncheckedCreateNestedManyWithoutDeactivatedByInput
   otp?: Prisma.OtpUncheckedCreateNestedOneWithoutUserInput
   sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
@@ -4830,6 +5129,10 @@ export type UserUpdateWithoutInvitesSentInput = {
   status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   mfaEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  mfaMethod?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaPasswordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaChallenge?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaChallengeExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   mfaSecretEnc?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   mfaBackupCodesHash?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   failedLoginAttempts?: Prisma.IntFieldUpdateOperationsInput | number
@@ -4839,6 +5142,7 @@ export type UserUpdateWithoutInvitesSentInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  passkeys?: Prisma.UserPasskeyUpdateManyWithoutUserNestedInput
   primaryLocation?: Prisma.LocationUpdateOneWithoutPrimaryUsersNestedInput
   deactivatedMember?: Prisma.MembershipUpdateManyWithoutDeactivatedByNestedInput
   otp?: Prisma.OtpUpdateOneWithoutUserNestedInput
@@ -4903,6 +5207,10 @@ export type UserUncheckedUpdateWithoutInvitesSentInput = {
   status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   mfaEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  mfaMethod?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaPasswordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaChallenge?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaChallengeExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   mfaSecretEnc?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   mfaBackupCodesHash?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   failedLoginAttempts?: Prisma.IntFieldUpdateOperationsInput | number
@@ -4913,6 +5221,7 @@ export type UserUncheckedUpdateWithoutInvitesSentInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  passkeys?: Prisma.UserPasskeyUncheckedUpdateManyWithoutUserNestedInput
   deactivatedMember?: Prisma.MembershipUncheckedUpdateManyWithoutDeactivatedByNestedInput
   otp?: Prisma.OtpUncheckedUpdateOneWithoutUserNestedInput
   sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
@@ -4987,6 +5296,10 @@ export type UserUpdateWithoutInvitesAcceptedInput = {
   status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   mfaEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  mfaMethod?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaPasswordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaChallenge?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaChallengeExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   mfaSecretEnc?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   mfaBackupCodesHash?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   failedLoginAttempts?: Prisma.IntFieldUpdateOperationsInput | number
@@ -4996,6 +5309,7 @@ export type UserUpdateWithoutInvitesAcceptedInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  passkeys?: Prisma.UserPasskeyUpdateManyWithoutUserNestedInput
   primaryLocation?: Prisma.LocationUpdateOneWithoutPrimaryUsersNestedInput
   deactivatedMember?: Prisma.MembershipUpdateManyWithoutDeactivatedByNestedInput
   otp?: Prisma.OtpUpdateOneWithoutUserNestedInput
@@ -5060,6 +5374,10 @@ export type UserUncheckedUpdateWithoutInvitesAcceptedInput = {
   status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   mfaEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  mfaMethod?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaPasswordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaChallenge?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaChallengeExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   mfaSecretEnc?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   mfaBackupCodesHash?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   failedLoginAttempts?: Prisma.IntFieldUpdateOperationsInput | number
@@ -5070,6 +5388,7 @@ export type UserUncheckedUpdateWithoutInvitesAcceptedInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  passkeys?: Prisma.UserPasskeyUncheckedUpdateManyWithoutUserNestedInput
   deactivatedMember?: Prisma.MembershipUncheckedUpdateManyWithoutDeactivatedByNestedInput
   otp?: Prisma.OtpUncheckedUpdateOneWithoutUserNestedInput
   sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
@@ -5144,6 +5463,10 @@ export type UserUpdateWithoutInviteRevokedInput = {
   status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   mfaEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  mfaMethod?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaPasswordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaChallenge?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaChallengeExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   mfaSecretEnc?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   mfaBackupCodesHash?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   failedLoginAttempts?: Prisma.IntFieldUpdateOperationsInput | number
@@ -5153,6 +5476,7 @@ export type UserUpdateWithoutInviteRevokedInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  passkeys?: Prisma.UserPasskeyUpdateManyWithoutUserNestedInput
   primaryLocation?: Prisma.LocationUpdateOneWithoutPrimaryUsersNestedInput
   deactivatedMember?: Prisma.MembershipUpdateManyWithoutDeactivatedByNestedInput
   otp?: Prisma.OtpUpdateOneWithoutUserNestedInput
@@ -5217,6 +5541,10 @@ export type UserUncheckedUpdateWithoutInviteRevokedInput = {
   status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   mfaEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  mfaMethod?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaPasswordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaChallenge?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaChallengeExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   mfaSecretEnc?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   mfaBackupCodesHash?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   failedLoginAttempts?: Prisma.IntFieldUpdateOperationsInput | number
@@ -5227,6 +5555,7 @@ export type UserUncheckedUpdateWithoutInviteRevokedInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  passkeys?: Prisma.UserPasskeyUncheckedUpdateManyWithoutUserNestedInput
   deactivatedMember?: Prisma.MembershipUncheckedUpdateManyWithoutDeactivatedByNestedInput
   otp?: Prisma.OtpUncheckedUpdateOneWithoutUserNestedInput
   sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
@@ -5290,6 +5619,10 @@ export type UserCreateWithoutOtpInput = {
   status?: $Enums.UserStatus
   lastLoginAt?: Date | string | null
   mfaEnabled?: boolean
+  mfaMethod?: string | null
+  mfaPasswordHash?: string | null
+  mfaChallenge?: string | null
+  mfaChallengeExpiresAt?: Date | string | null
   mfaSecretEnc?: string | null
   mfaBackupCodesHash?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   failedLoginAttempts?: number
@@ -5299,6 +5632,7 @@ export type UserCreateWithoutOtpInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
+  passkeys?: Prisma.UserPasskeyCreateNestedManyWithoutUserInput
   primaryLocation?: Prisma.LocationCreateNestedOneWithoutPrimaryUsersInput
   deactivatedMember?: Prisma.MembershipCreateNestedManyWithoutDeactivatedByInput
   sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
@@ -5363,6 +5697,10 @@ export type UserUncheckedCreateWithoutOtpInput = {
   status?: $Enums.UserStatus
   lastLoginAt?: Date | string | null
   mfaEnabled?: boolean
+  mfaMethod?: string | null
+  mfaPasswordHash?: string | null
+  mfaChallenge?: string | null
+  mfaChallengeExpiresAt?: Date | string | null
   mfaSecretEnc?: string | null
   mfaBackupCodesHash?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   failedLoginAttempts?: number
@@ -5373,6 +5711,7 @@ export type UserUncheckedCreateWithoutOtpInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
+  passkeys?: Prisma.UserPasskeyUncheckedCreateNestedManyWithoutUserInput
   deactivatedMember?: Prisma.MembershipUncheckedCreateNestedManyWithoutDeactivatedByInput
   sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
   memberships?: Prisma.MembershipUncheckedCreateNestedManyWithoutUserInput
@@ -5452,6 +5791,10 @@ export type UserUpdateWithoutOtpInput = {
   status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   mfaEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  mfaMethod?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaPasswordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaChallenge?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaChallengeExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   mfaSecretEnc?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   mfaBackupCodesHash?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   failedLoginAttempts?: Prisma.IntFieldUpdateOperationsInput | number
@@ -5461,6 +5804,7 @@ export type UserUpdateWithoutOtpInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  passkeys?: Prisma.UserPasskeyUpdateManyWithoutUserNestedInput
   primaryLocation?: Prisma.LocationUpdateOneWithoutPrimaryUsersNestedInput
   deactivatedMember?: Prisma.MembershipUpdateManyWithoutDeactivatedByNestedInput
   sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
@@ -5525,6 +5869,10 @@ export type UserUncheckedUpdateWithoutOtpInput = {
   status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   mfaEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  mfaMethod?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaPasswordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaChallenge?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaChallengeExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   mfaSecretEnc?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   mfaBackupCodesHash?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   failedLoginAttempts?: Prisma.IntFieldUpdateOperationsInput | number
@@ -5535,6 +5883,7 @@ export type UserUncheckedUpdateWithoutOtpInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  passkeys?: Prisma.UserPasskeyUncheckedUpdateManyWithoutUserNestedInput
   deactivatedMember?: Prisma.MembershipUncheckedUpdateManyWithoutDeactivatedByNestedInput
   sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
   memberships?: Prisma.MembershipUncheckedUpdateManyWithoutUserNestedInput
@@ -5598,6 +5947,10 @@ export type UserCreateWithoutSessionsInput = {
   status?: $Enums.UserStatus
   lastLoginAt?: Date | string | null
   mfaEnabled?: boolean
+  mfaMethod?: string | null
+  mfaPasswordHash?: string | null
+  mfaChallenge?: string | null
+  mfaChallengeExpiresAt?: Date | string | null
   mfaSecretEnc?: string | null
   mfaBackupCodesHash?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   failedLoginAttempts?: number
@@ -5607,6 +5960,7 @@ export type UserCreateWithoutSessionsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
+  passkeys?: Prisma.UserPasskeyCreateNestedManyWithoutUserInput
   primaryLocation?: Prisma.LocationCreateNestedOneWithoutPrimaryUsersInput
   deactivatedMember?: Prisma.MembershipCreateNestedManyWithoutDeactivatedByInput
   otp?: Prisma.OtpCreateNestedOneWithoutUserInput
@@ -5671,6 +6025,10 @@ export type UserUncheckedCreateWithoutSessionsInput = {
   status?: $Enums.UserStatus
   lastLoginAt?: Date | string | null
   mfaEnabled?: boolean
+  mfaMethod?: string | null
+  mfaPasswordHash?: string | null
+  mfaChallenge?: string | null
+  mfaChallengeExpiresAt?: Date | string | null
   mfaSecretEnc?: string | null
   mfaBackupCodesHash?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   failedLoginAttempts?: number
@@ -5681,6 +6039,7 @@ export type UserUncheckedCreateWithoutSessionsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
+  passkeys?: Prisma.UserPasskeyUncheckedCreateNestedManyWithoutUserInput
   deactivatedMember?: Prisma.MembershipUncheckedCreateNestedManyWithoutDeactivatedByInput
   otp?: Prisma.OtpUncheckedCreateNestedOneWithoutUserInput
   memberships?: Prisma.MembershipUncheckedCreateNestedManyWithoutUserInput
@@ -5760,6 +6119,10 @@ export type UserUpdateWithoutSessionsInput = {
   status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   mfaEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  mfaMethod?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaPasswordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaChallenge?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaChallengeExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   mfaSecretEnc?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   mfaBackupCodesHash?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   failedLoginAttempts?: Prisma.IntFieldUpdateOperationsInput | number
@@ -5769,6 +6132,7 @@ export type UserUpdateWithoutSessionsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  passkeys?: Prisma.UserPasskeyUpdateManyWithoutUserNestedInput
   primaryLocation?: Prisma.LocationUpdateOneWithoutPrimaryUsersNestedInput
   deactivatedMember?: Prisma.MembershipUpdateManyWithoutDeactivatedByNestedInput
   otp?: Prisma.OtpUpdateOneWithoutUserNestedInput
@@ -5833,6 +6197,338 @@ export type UserUncheckedUpdateWithoutSessionsInput = {
   status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   mfaEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  mfaMethod?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaPasswordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaChallenge?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaChallengeExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  mfaSecretEnc?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaBackupCodesHash?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  failedLoginAttempts?: Prisma.IntFieldUpdateOperationsInput | number
+  lockedUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  primaryLocationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  profileUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  hasChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  passkeys?: Prisma.UserPasskeyUncheckedUpdateManyWithoutUserNestedInput
+  deactivatedMember?: Prisma.MembershipUncheckedUpdateManyWithoutDeactivatedByNestedInput
+  otp?: Prisma.OtpUncheckedUpdateOneWithoutUserNestedInput
+  memberships?: Prisma.MembershipUncheckedUpdateManyWithoutUserNestedInput
+  invitesSent?: Prisma.MembershipInviteUncheckedUpdateManyWithoutInvitedByNestedInput
+  invitesAccepted?: Prisma.MembershipInviteUncheckedUpdateManyWithoutAcceptedByNestedInput
+  inviteRevoked?: Prisma.MembershipInviteUncheckedUpdateManyWithoutRevokedByNestedInput
+  appointmentsAsClinician?: Prisma.AppointmentUncheckedUpdateManyWithoutClinicianNestedInput
+  encountersAsClinician?: Prisma.EncounterUncheckedUpdateManyWithoutClinicianNestedInput
+  prescriptionsWritten?: Prisma.PrescriptionUncheckedUpdateManyWithoutPrescribedByNestedInput
+  labOrdersOrdered?: Prisma.LabOrderUncheckedUpdateManyWithoutOrderedByNestedInput
+  radiologyOrdersOrdered?: Prisma.RadiologyOrderUncheckedUpdateManyWithoutOrderedByNestedInput
+  admissionsAdmitted?: Prisma.AdmissionUncheckedUpdateManyWithoutAdmittedByNestedInput
+  admissionsDischarged?: Prisma.AdmissionUncheckedUpdateManyWithoutDischargedByNestedInput
+  bedOccupanciesCheckedIn?: Prisma.BedOccupancyUncheckedUpdateManyWithoutCheckedInByNestedInput
+  bedOccupanciesCheckedOut?: Prisma.BedOccupancyUncheckedUpdateManyWithoutCheckedOutByNestedInput
+  dispenseRecordsHandled?: Prisma.DispenseRecordUncheckedUpdateManyWithoutDispensedByNestedInput
+  swapsRequested?: Prisma.ShiftSwapRequestUncheckedUpdateManyWithoutRequestedByNestedInput
+  swapsTargeted?: Prisma.ShiftSwapRequestUncheckedUpdateManyWithoutTargetUserNestedInput
+  swapsApproved?: Prisma.ShiftSwapRequestUncheckedUpdateManyWithoutApprovedByNestedInput
+  attendancesAdjusted?: Prisma.ShiftAttendanceUncheckedUpdateManyWithoutAdjustedByNestedInput
+  incidentsReported?: Prisma.IncidentUncheckedUpdateManyWithoutReportedByNestedInput
+  incidentsAssigned?: Prisma.IncidentUncheckedUpdateManyWithoutAssigneeNestedInput
+  timesheetsReviewed?: Prisma.TimesheetUncheckedUpdateManyWithoutReviewedByNestedInput
+  timesheetEntriesReviewed?: Prisma.TimesheetEntryUncheckedUpdateManyWithoutReviewedByNestedInput
+  timesheetEntries?: Prisma.TimesheetEntryUncheckedUpdateManyWithoutUserNestedInput
+  attendanceEvents?: Prisma.AttendanceEventUncheckedUpdateManyWithoutUserNestedInput
+  stockMovementsCreated?: Prisma.StockMovementUncheckedUpdateManyWithoutCreatedByNestedInput
+  createdInvoices?: Prisma.InvoiceUncheckedUpdateManyWithoutCreatedByNestedInput
+  createdPayments?: Prisma.PaymentUncheckedUpdateManyWithoutCreatedByNestedInput
+  staffCalendars?: Prisma.CalendarUncheckedUpdateManyWithoutUserNestedInput
+  calendarEvents?: Prisma.CalendarEventUncheckedUpdateManyWithoutUserNestedInput
+  assignedShifts?: Prisma.ShiftUncheckedUpdateManyWithoutUserNestedInput
+  assignedShiftsCreated?: Prisma.ShiftUncheckedUpdateManyWithoutAssignedByNestedInput
+  shiftAttendances?: Prisma.ShiftAttendanceUncheckedUpdateManyWithoutUserNestedInput
+  shiftAttendanceBreaks?: Prisma.ShiftAttendanceBreakUncheckedUpdateManyWithoutUserNestedInput
+  eodReportsAuthored?: Prisma.ShiftEodReportUncheckedUpdateManyWithoutUserNestedInput
+  eodReportsHandedOver?: Prisma.ShiftEodReportUncheckedUpdateManyWithoutHandoverToNestedInput
+  eodReportsReviewed?: Prisma.ShiftEodReportUncheckedUpdateManyWithoutReviewedByNestedInput
+  leaveRequestsAuthored?: Prisma.LeaveRequestUncheckedUpdateManyWithoutUserNestedInput
+  leaveRequestsReviewed?: Prisma.LeaveRequestUncheckedUpdateManyWithoutReviewedByNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorUserNestedInput
+  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
+  uploadedFiles?: Prisma.FileAttachmentUncheckedUpdateManyWithoutUploadedByNestedInput
+  authoredTickets?: Prisma.TicketUncheckedUpdateManyWithoutAuthorNestedInput
+  assignedTickets?: Prisma.TicketUncheckedUpdateManyWithoutAssigneeNestedInput
+  ticketComments?: Prisma.TicketCommentUncheckedUpdateManyWithoutAuthorNestedInput
+  ticketAttachments?: Prisma.TicketAttachmentUncheckedUpdateManyWithoutUploadedByNestedInput
+  errorLogs?: Prisma.ErrorLogUncheckedUpdateManyWithoutUserNestedInput
+  authoredAnnouncements?: Prisma.AnnouncementUncheckedUpdateManyWithoutCreatedByNestedInput
+}
+
+export type UserCreateWithoutPasskeysInput = {
+  id?: string
+  firstName: string
+  lastName: string
+  otherNames?: string | null
+  email: string
+  phone?: string | null
+  passwordHash?: string | null
+  hasPassword?: boolean
+  status?: $Enums.UserStatus
+  lastLoginAt?: Date | string | null
+  mfaEnabled?: boolean
+  mfaMethod?: string | null
+  mfaPasswordHash?: string | null
+  mfaChallenge?: string | null
+  mfaChallengeExpiresAt?: Date | string | null
+  mfaSecretEnc?: string | null
+  mfaBackupCodesHash?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  failedLoginAttempts?: number
+  lockedUntil?: Date | string | null
+  profileUrl?: string | null
+  hasChangePassword?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  deletedAt?: Date | string | null
+  primaryLocation?: Prisma.LocationCreateNestedOneWithoutPrimaryUsersInput
+  deactivatedMember?: Prisma.MembershipCreateNestedManyWithoutDeactivatedByInput
+  otp?: Prisma.OtpCreateNestedOneWithoutUserInput
+  sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
+  memberships?: Prisma.MembershipCreateNestedManyWithoutUserInput
+  invitesSent?: Prisma.MembershipInviteCreateNestedManyWithoutInvitedByInput
+  invitesAccepted?: Prisma.MembershipInviteCreateNestedManyWithoutAcceptedByInput
+  inviteRevoked?: Prisma.MembershipInviteCreateNestedManyWithoutRevokedByInput
+  appointmentsAsClinician?: Prisma.AppointmentCreateNestedManyWithoutClinicianInput
+  encountersAsClinician?: Prisma.EncounterCreateNestedManyWithoutClinicianInput
+  prescriptionsWritten?: Prisma.PrescriptionCreateNestedManyWithoutPrescribedByInput
+  labOrdersOrdered?: Prisma.LabOrderCreateNestedManyWithoutOrderedByInput
+  radiologyOrdersOrdered?: Prisma.RadiologyOrderCreateNestedManyWithoutOrderedByInput
+  admissionsAdmitted?: Prisma.AdmissionCreateNestedManyWithoutAdmittedByInput
+  admissionsDischarged?: Prisma.AdmissionCreateNestedManyWithoutDischargedByInput
+  bedOccupanciesCheckedIn?: Prisma.BedOccupancyCreateNestedManyWithoutCheckedInByInput
+  bedOccupanciesCheckedOut?: Prisma.BedOccupancyCreateNestedManyWithoutCheckedOutByInput
+  dispenseRecordsHandled?: Prisma.DispenseRecordCreateNestedManyWithoutDispensedByInput
+  swapsRequested?: Prisma.ShiftSwapRequestCreateNestedManyWithoutRequestedByInput
+  swapsTargeted?: Prisma.ShiftSwapRequestCreateNestedManyWithoutTargetUserInput
+  swapsApproved?: Prisma.ShiftSwapRequestCreateNestedManyWithoutApprovedByInput
+  attendancesAdjusted?: Prisma.ShiftAttendanceCreateNestedManyWithoutAdjustedByInput
+  incidentsReported?: Prisma.IncidentCreateNestedManyWithoutReportedByInput
+  incidentsAssigned?: Prisma.IncidentCreateNestedManyWithoutAssigneeInput
+  timesheetsReviewed?: Prisma.TimesheetCreateNestedManyWithoutReviewedByInput
+  timesheetEntriesReviewed?: Prisma.TimesheetEntryCreateNestedManyWithoutReviewedByInput
+  timesheetEntries?: Prisma.TimesheetEntryCreateNestedManyWithoutUserInput
+  attendanceEvents?: Prisma.AttendanceEventCreateNestedManyWithoutUserInput
+  stockMovementsCreated?: Prisma.StockMovementCreateNestedManyWithoutCreatedByInput
+  createdInvoices?: Prisma.InvoiceCreateNestedManyWithoutCreatedByInput
+  createdPayments?: Prisma.PaymentCreateNestedManyWithoutCreatedByInput
+  staffCalendars?: Prisma.CalendarCreateNestedManyWithoutUserInput
+  calendarEvents?: Prisma.CalendarEventCreateNestedManyWithoutUserInput
+  assignedShifts?: Prisma.ShiftCreateNestedManyWithoutUserInput
+  assignedShiftsCreated?: Prisma.ShiftCreateNestedManyWithoutAssignedByInput
+  shiftAttendances?: Prisma.ShiftAttendanceCreateNestedManyWithoutUserInput
+  shiftAttendanceBreaks?: Prisma.ShiftAttendanceBreakCreateNestedManyWithoutUserInput
+  eodReportsAuthored?: Prisma.ShiftEodReportCreateNestedManyWithoutUserInput
+  eodReportsHandedOver?: Prisma.ShiftEodReportCreateNestedManyWithoutHandoverToInput
+  eodReportsReviewed?: Prisma.ShiftEodReportCreateNestedManyWithoutReviewedByInput
+  leaveRequestsAuthored?: Prisma.LeaveRequestCreateNestedManyWithoutUserInput
+  leaveRequestsReviewed?: Prisma.LeaveRequestCreateNestedManyWithoutReviewedByInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorUserInput
+  notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
+  uploadedFiles?: Prisma.FileAttachmentCreateNestedManyWithoutUploadedByInput
+  authoredTickets?: Prisma.TicketCreateNestedManyWithoutAuthorInput
+  assignedTickets?: Prisma.TicketCreateNestedManyWithoutAssigneeInput
+  ticketComments?: Prisma.TicketCommentCreateNestedManyWithoutAuthorInput
+  ticketAttachments?: Prisma.TicketAttachmentCreateNestedManyWithoutUploadedByInput
+  errorLogs?: Prisma.ErrorLogCreateNestedManyWithoutUserInput
+  authoredAnnouncements?: Prisma.AnnouncementCreateNestedManyWithoutCreatedByInput
+}
+
+export type UserUncheckedCreateWithoutPasskeysInput = {
+  id?: string
+  firstName: string
+  lastName: string
+  otherNames?: string | null
+  email: string
+  phone?: string | null
+  passwordHash?: string | null
+  hasPassword?: boolean
+  status?: $Enums.UserStatus
+  lastLoginAt?: Date | string | null
+  mfaEnabled?: boolean
+  mfaMethod?: string | null
+  mfaPasswordHash?: string | null
+  mfaChallenge?: string | null
+  mfaChallengeExpiresAt?: Date | string | null
+  mfaSecretEnc?: string | null
+  mfaBackupCodesHash?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  failedLoginAttempts?: number
+  lockedUntil?: Date | string | null
+  primaryLocationId?: string | null
+  profileUrl?: string | null
+  hasChangePassword?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  deletedAt?: Date | string | null
+  deactivatedMember?: Prisma.MembershipUncheckedCreateNestedManyWithoutDeactivatedByInput
+  otp?: Prisma.OtpUncheckedCreateNestedOneWithoutUserInput
+  sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
+  memberships?: Prisma.MembershipUncheckedCreateNestedManyWithoutUserInput
+  invitesSent?: Prisma.MembershipInviteUncheckedCreateNestedManyWithoutInvitedByInput
+  invitesAccepted?: Prisma.MembershipInviteUncheckedCreateNestedManyWithoutAcceptedByInput
+  inviteRevoked?: Prisma.MembershipInviteUncheckedCreateNestedManyWithoutRevokedByInput
+  appointmentsAsClinician?: Prisma.AppointmentUncheckedCreateNestedManyWithoutClinicianInput
+  encountersAsClinician?: Prisma.EncounterUncheckedCreateNestedManyWithoutClinicianInput
+  prescriptionsWritten?: Prisma.PrescriptionUncheckedCreateNestedManyWithoutPrescribedByInput
+  labOrdersOrdered?: Prisma.LabOrderUncheckedCreateNestedManyWithoutOrderedByInput
+  radiologyOrdersOrdered?: Prisma.RadiologyOrderUncheckedCreateNestedManyWithoutOrderedByInput
+  admissionsAdmitted?: Prisma.AdmissionUncheckedCreateNestedManyWithoutAdmittedByInput
+  admissionsDischarged?: Prisma.AdmissionUncheckedCreateNestedManyWithoutDischargedByInput
+  bedOccupanciesCheckedIn?: Prisma.BedOccupancyUncheckedCreateNestedManyWithoutCheckedInByInput
+  bedOccupanciesCheckedOut?: Prisma.BedOccupancyUncheckedCreateNestedManyWithoutCheckedOutByInput
+  dispenseRecordsHandled?: Prisma.DispenseRecordUncheckedCreateNestedManyWithoutDispensedByInput
+  swapsRequested?: Prisma.ShiftSwapRequestUncheckedCreateNestedManyWithoutRequestedByInput
+  swapsTargeted?: Prisma.ShiftSwapRequestUncheckedCreateNestedManyWithoutTargetUserInput
+  swapsApproved?: Prisma.ShiftSwapRequestUncheckedCreateNestedManyWithoutApprovedByInput
+  attendancesAdjusted?: Prisma.ShiftAttendanceUncheckedCreateNestedManyWithoutAdjustedByInput
+  incidentsReported?: Prisma.IncidentUncheckedCreateNestedManyWithoutReportedByInput
+  incidentsAssigned?: Prisma.IncidentUncheckedCreateNestedManyWithoutAssigneeInput
+  timesheetsReviewed?: Prisma.TimesheetUncheckedCreateNestedManyWithoutReviewedByInput
+  timesheetEntriesReviewed?: Prisma.TimesheetEntryUncheckedCreateNestedManyWithoutReviewedByInput
+  timesheetEntries?: Prisma.TimesheetEntryUncheckedCreateNestedManyWithoutUserInput
+  attendanceEvents?: Prisma.AttendanceEventUncheckedCreateNestedManyWithoutUserInput
+  stockMovementsCreated?: Prisma.StockMovementUncheckedCreateNestedManyWithoutCreatedByInput
+  createdInvoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutCreatedByInput
+  createdPayments?: Prisma.PaymentUncheckedCreateNestedManyWithoutCreatedByInput
+  staffCalendars?: Prisma.CalendarUncheckedCreateNestedManyWithoutUserInput
+  calendarEvents?: Prisma.CalendarEventUncheckedCreateNestedManyWithoutUserInput
+  assignedShifts?: Prisma.ShiftUncheckedCreateNestedManyWithoutUserInput
+  assignedShiftsCreated?: Prisma.ShiftUncheckedCreateNestedManyWithoutAssignedByInput
+  shiftAttendances?: Prisma.ShiftAttendanceUncheckedCreateNestedManyWithoutUserInput
+  shiftAttendanceBreaks?: Prisma.ShiftAttendanceBreakUncheckedCreateNestedManyWithoutUserInput
+  eodReportsAuthored?: Prisma.ShiftEodReportUncheckedCreateNestedManyWithoutUserInput
+  eodReportsHandedOver?: Prisma.ShiftEodReportUncheckedCreateNestedManyWithoutHandoverToInput
+  eodReportsReviewed?: Prisma.ShiftEodReportUncheckedCreateNestedManyWithoutReviewedByInput
+  leaveRequestsAuthored?: Prisma.LeaveRequestUncheckedCreateNestedManyWithoutUserInput
+  leaveRequestsReviewed?: Prisma.LeaveRequestUncheckedCreateNestedManyWithoutReviewedByInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorUserInput
+  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
+  uploadedFiles?: Prisma.FileAttachmentUncheckedCreateNestedManyWithoutUploadedByInput
+  authoredTickets?: Prisma.TicketUncheckedCreateNestedManyWithoutAuthorInput
+  assignedTickets?: Prisma.TicketUncheckedCreateNestedManyWithoutAssigneeInput
+  ticketComments?: Prisma.TicketCommentUncheckedCreateNestedManyWithoutAuthorInput
+  ticketAttachments?: Prisma.TicketAttachmentUncheckedCreateNestedManyWithoutUploadedByInput
+  errorLogs?: Prisma.ErrorLogUncheckedCreateNestedManyWithoutUserInput
+  authoredAnnouncements?: Prisma.AnnouncementUncheckedCreateNestedManyWithoutCreatedByInput
+}
+
+export type UserCreateOrConnectWithoutPasskeysInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutPasskeysInput, Prisma.UserUncheckedCreateWithoutPasskeysInput>
+}
+
+export type UserUpsertWithoutPasskeysInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutPasskeysInput, Prisma.UserUncheckedUpdateWithoutPasskeysInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutPasskeysInput, Prisma.UserUncheckedCreateWithoutPasskeysInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutPasskeysInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutPasskeysInput, Prisma.UserUncheckedUpdateWithoutPasskeysInput>
+}
+
+export type UserUpdateWithoutPasskeysInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  firstName?: Prisma.StringFieldUpdateOperationsInput | string
+  lastName?: Prisma.StringFieldUpdateOperationsInput | string
+  otherNames?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  hasPassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+  lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  mfaEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  mfaMethod?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaPasswordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaChallenge?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaChallengeExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  mfaSecretEnc?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaBackupCodesHash?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  failedLoginAttempts?: Prisma.IntFieldUpdateOperationsInput | number
+  lockedUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  profileUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  hasChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  primaryLocation?: Prisma.LocationUpdateOneWithoutPrimaryUsersNestedInput
+  deactivatedMember?: Prisma.MembershipUpdateManyWithoutDeactivatedByNestedInput
+  otp?: Prisma.OtpUpdateOneWithoutUserNestedInput
+  sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
+  memberships?: Prisma.MembershipUpdateManyWithoutUserNestedInput
+  invitesSent?: Prisma.MembershipInviteUpdateManyWithoutInvitedByNestedInput
+  invitesAccepted?: Prisma.MembershipInviteUpdateManyWithoutAcceptedByNestedInput
+  inviteRevoked?: Prisma.MembershipInviteUpdateManyWithoutRevokedByNestedInput
+  appointmentsAsClinician?: Prisma.AppointmentUpdateManyWithoutClinicianNestedInput
+  encountersAsClinician?: Prisma.EncounterUpdateManyWithoutClinicianNestedInput
+  prescriptionsWritten?: Prisma.PrescriptionUpdateManyWithoutPrescribedByNestedInput
+  labOrdersOrdered?: Prisma.LabOrderUpdateManyWithoutOrderedByNestedInput
+  radiologyOrdersOrdered?: Prisma.RadiologyOrderUpdateManyWithoutOrderedByNestedInput
+  admissionsAdmitted?: Prisma.AdmissionUpdateManyWithoutAdmittedByNestedInput
+  admissionsDischarged?: Prisma.AdmissionUpdateManyWithoutDischargedByNestedInput
+  bedOccupanciesCheckedIn?: Prisma.BedOccupancyUpdateManyWithoutCheckedInByNestedInput
+  bedOccupanciesCheckedOut?: Prisma.BedOccupancyUpdateManyWithoutCheckedOutByNestedInput
+  dispenseRecordsHandled?: Prisma.DispenseRecordUpdateManyWithoutDispensedByNestedInput
+  swapsRequested?: Prisma.ShiftSwapRequestUpdateManyWithoutRequestedByNestedInput
+  swapsTargeted?: Prisma.ShiftSwapRequestUpdateManyWithoutTargetUserNestedInput
+  swapsApproved?: Prisma.ShiftSwapRequestUpdateManyWithoutApprovedByNestedInput
+  attendancesAdjusted?: Prisma.ShiftAttendanceUpdateManyWithoutAdjustedByNestedInput
+  incidentsReported?: Prisma.IncidentUpdateManyWithoutReportedByNestedInput
+  incidentsAssigned?: Prisma.IncidentUpdateManyWithoutAssigneeNestedInput
+  timesheetsReviewed?: Prisma.TimesheetUpdateManyWithoutReviewedByNestedInput
+  timesheetEntriesReviewed?: Prisma.TimesheetEntryUpdateManyWithoutReviewedByNestedInput
+  timesheetEntries?: Prisma.TimesheetEntryUpdateManyWithoutUserNestedInput
+  attendanceEvents?: Prisma.AttendanceEventUpdateManyWithoutUserNestedInput
+  stockMovementsCreated?: Prisma.StockMovementUpdateManyWithoutCreatedByNestedInput
+  createdInvoices?: Prisma.InvoiceUpdateManyWithoutCreatedByNestedInput
+  createdPayments?: Prisma.PaymentUpdateManyWithoutCreatedByNestedInput
+  staffCalendars?: Prisma.CalendarUpdateManyWithoutUserNestedInput
+  calendarEvents?: Prisma.CalendarEventUpdateManyWithoutUserNestedInput
+  assignedShifts?: Prisma.ShiftUpdateManyWithoutUserNestedInput
+  assignedShiftsCreated?: Prisma.ShiftUpdateManyWithoutAssignedByNestedInput
+  shiftAttendances?: Prisma.ShiftAttendanceUpdateManyWithoutUserNestedInput
+  shiftAttendanceBreaks?: Prisma.ShiftAttendanceBreakUpdateManyWithoutUserNestedInput
+  eodReportsAuthored?: Prisma.ShiftEodReportUpdateManyWithoutUserNestedInput
+  eodReportsHandedOver?: Prisma.ShiftEodReportUpdateManyWithoutHandoverToNestedInput
+  eodReportsReviewed?: Prisma.ShiftEodReportUpdateManyWithoutReviewedByNestedInput
+  leaveRequestsAuthored?: Prisma.LeaveRequestUpdateManyWithoutUserNestedInput
+  leaveRequestsReviewed?: Prisma.LeaveRequestUpdateManyWithoutReviewedByNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutActorUserNestedInput
+  notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
+  uploadedFiles?: Prisma.FileAttachmentUpdateManyWithoutUploadedByNestedInput
+  authoredTickets?: Prisma.TicketUpdateManyWithoutAuthorNestedInput
+  assignedTickets?: Prisma.TicketUpdateManyWithoutAssigneeNestedInput
+  ticketComments?: Prisma.TicketCommentUpdateManyWithoutAuthorNestedInput
+  ticketAttachments?: Prisma.TicketAttachmentUpdateManyWithoutUploadedByNestedInput
+  errorLogs?: Prisma.ErrorLogUpdateManyWithoutUserNestedInput
+  authoredAnnouncements?: Prisma.AnnouncementUpdateManyWithoutCreatedByNestedInput
+}
+
+export type UserUncheckedUpdateWithoutPasskeysInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  firstName?: Prisma.StringFieldUpdateOperationsInput | string
+  lastName?: Prisma.StringFieldUpdateOperationsInput | string
+  otherNames?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  hasPassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+  lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  mfaEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  mfaMethod?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaPasswordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaChallenge?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaChallengeExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   mfaSecretEnc?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   mfaBackupCodesHash?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   failedLoginAttempts?: Prisma.IntFieldUpdateOperationsInput | number
@@ -5845,6 +6541,7 @@ export type UserUncheckedUpdateWithoutSessionsInput = {
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   deactivatedMember?: Prisma.MembershipUncheckedUpdateManyWithoutDeactivatedByNestedInput
   otp?: Prisma.OtpUncheckedUpdateOneWithoutUserNestedInput
+  sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
   memberships?: Prisma.MembershipUncheckedUpdateManyWithoutUserNestedInput
   invitesSent?: Prisma.MembershipInviteUncheckedUpdateManyWithoutInvitedByNestedInput
   invitesAccepted?: Prisma.MembershipInviteUncheckedUpdateManyWithoutAcceptedByNestedInput
@@ -5906,6 +6603,10 @@ export type UserCreateWithoutAdmissionsAdmittedInput = {
   status?: $Enums.UserStatus
   lastLoginAt?: Date | string | null
   mfaEnabled?: boolean
+  mfaMethod?: string | null
+  mfaPasswordHash?: string | null
+  mfaChallenge?: string | null
+  mfaChallengeExpiresAt?: Date | string | null
   mfaSecretEnc?: string | null
   mfaBackupCodesHash?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   failedLoginAttempts?: number
@@ -5915,6 +6616,7 @@ export type UserCreateWithoutAdmissionsAdmittedInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
+  passkeys?: Prisma.UserPasskeyCreateNestedManyWithoutUserInput
   primaryLocation?: Prisma.LocationCreateNestedOneWithoutPrimaryUsersInput
   deactivatedMember?: Prisma.MembershipCreateNestedManyWithoutDeactivatedByInput
   otp?: Prisma.OtpCreateNestedOneWithoutUserInput
@@ -5979,6 +6681,10 @@ export type UserUncheckedCreateWithoutAdmissionsAdmittedInput = {
   status?: $Enums.UserStatus
   lastLoginAt?: Date | string | null
   mfaEnabled?: boolean
+  mfaMethod?: string | null
+  mfaPasswordHash?: string | null
+  mfaChallenge?: string | null
+  mfaChallengeExpiresAt?: Date | string | null
   mfaSecretEnc?: string | null
   mfaBackupCodesHash?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   failedLoginAttempts?: number
@@ -5989,6 +6695,7 @@ export type UserUncheckedCreateWithoutAdmissionsAdmittedInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
+  passkeys?: Prisma.UserPasskeyUncheckedCreateNestedManyWithoutUserInput
   deactivatedMember?: Prisma.MembershipUncheckedCreateNestedManyWithoutDeactivatedByInput
   otp?: Prisma.OtpUncheckedCreateNestedOneWithoutUserInput
   sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
@@ -6057,6 +6764,10 @@ export type UserCreateWithoutAdmissionsDischargedInput = {
   status?: $Enums.UserStatus
   lastLoginAt?: Date | string | null
   mfaEnabled?: boolean
+  mfaMethod?: string | null
+  mfaPasswordHash?: string | null
+  mfaChallenge?: string | null
+  mfaChallengeExpiresAt?: Date | string | null
   mfaSecretEnc?: string | null
   mfaBackupCodesHash?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   failedLoginAttempts?: number
@@ -6066,6 +6777,7 @@ export type UserCreateWithoutAdmissionsDischargedInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
+  passkeys?: Prisma.UserPasskeyCreateNestedManyWithoutUserInput
   primaryLocation?: Prisma.LocationCreateNestedOneWithoutPrimaryUsersInput
   deactivatedMember?: Prisma.MembershipCreateNestedManyWithoutDeactivatedByInput
   otp?: Prisma.OtpCreateNestedOneWithoutUserInput
@@ -6130,6 +6842,10 @@ export type UserUncheckedCreateWithoutAdmissionsDischargedInput = {
   status?: $Enums.UserStatus
   lastLoginAt?: Date | string | null
   mfaEnabled?: boolean
+  mfaMethod?: string | null
+  mfaPasswordHash?: string | null
+  mfaChallenge?: string | null
+  mfaChallengeExpiresAt?: Date | string | null
   mfaSecretEnc?: string | null
   mfaBackupCodesHash?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   failedLoginAttempts?: number
@@ -6140,6 +6856,7 @@ export type UserUncheckedCreateWithoutAdmissionsDischargedInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
+  passkeys?: Prisma.UserPasskeyUncheckedCreateNestedManyWithoutUserInput
   deactivatedMember?: Prisma.MembershipUncheckedCreateNestedManyWithoutDeactivatedByInput
   otp?: Prisma.OtpUncheckedCreateNestedOneWithoutUserInput
   sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
@@ -6219,6 +6936,10 @@ export type UserUpdateWithoutAdmissionsAdmittedInput = {
   status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   mfaEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  mfaMethod?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaPasswordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaChallenge?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaChallengeExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   mfaSecretEnc?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   mfaBackupCodesHash?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   failedLoginAttempts?: Prisma.IntFieldUpdateOperationsInput | number
@@ -6228,6 +6949,7 @@ export type UserUpdateWithoutAdmissionsAdmittedInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  passkeys?: Prisma.UserPasskeyUpdateManyWithoutUserNestedInput
   primaryLocation?: Prisma.LocationUpdateOneWithoutPrimaryUsersNestedInput
   deactivatedMember?: Prisma.MembershipUpdateManyWithoutDeactivatedByNestedInput
   otp?: Prisma.OtpUpdateOneWithoutUserNestedInput
@@ -6292,6 +7014,10 @@ export type UserUncheckedUpdateWithoutAdmissionsAdmittedInput = {
   status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   mfaEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  mfaMethod?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaPasswordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaChallenge?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaChallengeExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   mfaSecretEnc?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   mfaBackupCodesHash?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   failedLoginAttempts?: Prisma.IntFieldUpdateOperationsInput | number
@@ -6302,6 +7028,7 @@ export type UserUncheckedUpdateWithoutAdmissionsAdmittedInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  passkeys?: Prisma.UserPasskeyUncheckedUpdateManyWithoutUserNestedInput
   deactivatedMember?: Prisma.MembershipUncheckedUpdateManyWithoutDeactivatedByNestedInput
   otp?: Prisma.OtpUncheckedUpdateOneWithoutUserNestedInput
   sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
@@ -6376,6 +7103,10 @@ export type UserUpdateWithoutAdmissionsDischargedInput = {
   status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   mfaEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  mfaMethod?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaPasswordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaChallenge?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaChallengeExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   mfaSecretEnc?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   mfaBackupCodesHash?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   failedLoginAttempts?: Prisma.IntFieldUpdateOperationsInput | number
@@ -6385,6 +7116,7 @@ export type UserUpdateWithoutAdmissionsDischargedInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  passkeys?: Prisma.UserPasskeyUpdateManyWithoutUserNestedInput
   primaryLocation?: Prisma.LocationUpdateOneWithoutPrimaryUsersNestedInput
   deactivatedMember?: Prisma.MembershipUpdateManyWithoutDeactivatedByNestedInput
   otp?: Prisma.OtpUpdateOneWithoutUserNestedInput
@@ -6449,6 +7181,10 @@ export type UserUncheckedUpdateWithoutAdmissionsDischargedInput = {
   status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   mfaEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  mfaMethod?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaPasswordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaChallenge?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaChallengeExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   mfaSecretEnc?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   mfaBackupCodesHash?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   failedLoginAttempts?: Prisma.IntFieldUpdateOperationsInput | number
@@ -6459,6 +7195,7 @@ export type UserUncheckedUpdateWithoutAdmissionsDischargedInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  passkeys?: Prisma.UserPasskeyUncheckedUpdateManyWithoutUserNestedInput
   deactivatedMember?: Prisma.MembershipUncheckedUpdateManyWithoutDeactivatedByNestedInput
   otp?: Prisma.OtpUncheckedUpdateOneWithoutUserNestedInput
   sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
@@ -6522,6 +7259,10 @@ export type UserCreateWithoutAppointmentsAsClinicianInput = {
   status?: $Enums.UserStatus
   lastLoginAt?: Date | string | null
   mfaEnabled?: boolean
+  mfaMethod?: string | null
+  mfaPasswordHash?: string | null
+  mfaChallenge?: string | null
+  mfaChallengeExpiresAt?: Date | string | null
   mfaSecretEnc?: string | null
   mfaBackupCodesHash?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   failedLoginAttempts?: number
@@ -6531,6 +7272,7 @@ export type UserCreateWithoutAppointmentsAsClinicianInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
+  passkeys?: Prisma.UserPasskeyCreateNestedManyWithoutUserInput
   primaryLocation?: Prisma.LocationCreateNestedOneWithoutPrimaryUsersInput
   deactivatedMember?: Prisma.MembershipCreateNestedManyWithoutDeactivatedByInput
   otp?: Prisma.OtpCreateNestedOneWithoutUserInput
@@ -6595,6 +7337,10 @@ export type UserUncheckedCreateWithoutAppointmentsAsClinicianInput = {
   status?: $Enums.UserStatus
   lastLoginAt?: Date | string | null
   mfaEnabled?: boolean
+  mfaMethod?: string | null
+  mfaPasswordHash?: string | null
+  mfaChallenge?: string | null
+  mfaChallengeExpiresAt?: Date | string | null
   mfaSecretEnc?: string | null
   mfaBackupCodesHash?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   failedLoginAttempts?: number
@@ -6605,6 +7351,7 @@ export type UserUncheckedCreateWithoutAppointmentsAsClinicianInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
+  passkeys?: Prisma.UserPasskeyUncheckedCreateNestedManyWithoutUserInput
   deactivatedMember?: Prisma.MembershipUncheckedCreateNestedManyWithoutDeactivatedByInput
   otp?: Prisma.OtpUncheckedCreateNestedOneWithoutUserInput
   sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
@@ -6684,6 +7431,10 @@ export type UserUpdateWithoutAppointmentsAsClinicianInput = {
   status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   mfaEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  mfaMethod?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaPasswordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaChallenge?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaChallengeExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   mfaSecretEnc?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   mfaBackupCodesHash?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   failedLoginAttempts?: Prisma.IntFieldUpdateOperationsInput | number
@@ -6693,6 +7444,7 @@ export type UserUpdateWithoutAppointmentsAsClinicianInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  passkeys?: Prisma.UserPasskeyUpdateManyWithoutUserNestedInput
   primaryLocation?: Prisma.LocationUpdateOneWithoutPrimaryUsersNestedInput
   deactivatedMember?: Prisma.MembershipUpdateManyWithoutDeactivatedByNestedInput
   otp?: Prisma.OtpUpdateOneWithoutUserNestedInput
@@ -6757,6 +7509,10 @@ export type UserUncheckedUpdateWithoutAppointmentsAsClinicianInput = {
   status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   mfaEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  mfaMethod?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaPasswordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaChallenge?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaChallengeExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   mfaSecretEnc?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   mfaBackupCodesHash?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   failedLoginAttempts?: Prisma.IntFieldUpdateOperationsInput | number
@@ -6767,6 +7523,7 @@ export type UserUncheckedUpdateWithoutAppointmentsAsClinicianInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  passkeys?: Prisma.UserPasskeyUncheckedUpdateManyWithoutUserNestedInput
   deactivatedMember?: Prisma.MembershipUncheckedUpdateManyWithoutDeactivatedByNestedInput
   otp?: Prisma.OtpUncheckedUpdateOneWithoutUserNestedInput
   sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
@@ -6830,6 +7587,10 @@ export type UserCreateWithoutEncountersAsClinicianInput = {
   status?: $Enums.UserStatus
   lastLoginAt?: Date | string | null
   mfaEnabled?: boolean
+  mfaMethod?: string | null
+  mfaPasswordHash?: string | null
+  mfaChallenge?: string | null
+  mfaChallengeExpiresAt?: Date | string | null
   mfaSecretEnc?: string | null
   mfaBackupCodesHash?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   failedLoginAttempts?: number
@@ -6839,6 +7600,7 @@ export type UserCreateWithoutEncountersAsClinicianInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
+  passkeys?: Prisma.UserPasskeyCreateNestedManyWithoutUserInput
   primaryLocation?: Prisma.LocationCreateNestedOneWithoutPrimaryUsersInput
   deactivatedMember?: Prisma.MembershipCreateNestedManyWithoutDeactivatedByInput
   otp?: Prisma.OtpCreateNestedOneWithoutUserInput
@@ -6903,6 +7665,10 @@ export type UserUncheckedCreateWithoutEncountersAsClinicianInput = {
   status?: $Enums.UserStatus
   lastLoginAt?: Date | string | null
   mfaEnabled?: boolean
+  mfaMethod?: string | null
+  mfaPasswordHash?: string | null
+  mfaChallenge?: string | null
+  mfaChallengeExpiresAt?: Date | string | null
   mfaSecretEnc?: string | null
   mfaBackupCodesHash?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   failedLoginAttempts?: number
@@ -6913,6 +7679,7 @@ export type UserUncheckedCreateWithoutEncountersAsClinicianInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
+  passkeys?: Prisma.UserPasskeyUncheckedCreateNestedManyWithoutUserInput
   deactivatedMember?: Prisma.MembershipUncheckedCreateNestedManyWithoutDeactivatedByInput
   otp?: Prisma.OtpUncheckedCreateNestedOneWithoutUserInput
   sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
@@ -6992,6 +7759,10 @@ export type UserUpdateWithoutEncountersAsClinicianInput = {
   status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   mfaEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  mfaMethod?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaPasswordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaChallenge?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaChallengeExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   mfaSecretEnc?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   mfaBackupCodesHash?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   failedLoginAttempts?: Prisma.IntFieldUpdateOperationsInput | number
@@ -7001,6 +7772,7 @@ export type UserUpdateWithoutEncountersAsClinicianInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  passkeys?: Prisma.UserPasskeyUpdateManyWithoutUserNestedInput
   primaryLocation?: Prisma.LocationUpdateOneWithoutPrimaryUsersNestedInput
   deactivatedMember?: Prisma.MembershipUpdateManyWithoutDeactivatedByNestedInput
   otp?: Prisma.OtpUpdateOneWithoutUserNestedInput
@@ -7065,6 +7837,10 @@ export type UserUncheckedUpdateWithoutEncountersAsClinicianInput = {
   status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   mfaEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  mfaMethod?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaPasswordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaChallenge?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaChallengeExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   mfaSecretEnc?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   mfaBackupCodesHash?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   failedLoginAttempts?: Prisma.IntFieldUpdateOperationsInput | number
@@ -7075,6 +7851,7 @@ export type UserUncheckedUpdateWithoutEncountersAsClinicianInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  passkeys?: Prisma.UserPasskeyUncheckedUpdateManyWithoutUserNestedInput
   deactivatedMember?: Prisma.MembershipUncheckedUpdateManyWithoutDeactivatedByNestedInput
   otp?: Prisma.OtpUncheckedUpdateOneWithoutUserNestedInput
   sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
@@ -7138,6 +7915,10 @@ export type UserCreateWithoutPrescriptionsWrittenInput = {
   status?: $Enums.UserStatus
   lastLoginAt?: Date | string | null
   mfaEnabled?: boolean
+  mfaMethod?: string | null
+  mfaPasswordHash?: string | null
+  mfaChallenge?: string | null
+  mfaChallengeExpiresAt?: Date | string | null
   mfaSecretEnc?: string | null
   mfaBackupCodesHash?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   failedLoginAttempts?: number
@@ -7147,6 +7928,7 @@ export type UserCreateWithoutPrescriptionsWrittenInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
+  passkeys?: Prisma.UserPasskeyCreateNestedManyWithoutUserInput
   primaryLocation?: Prisma.LocationCreateNestedOneWithoutPrimaryUsersInput
   deactivatedMember?: Prisma.MembershipCreateNestedManyWithoutDeactivatedByInput
   otp?: Prisma.OtpCreateNestedOneWithoutUserInput
@@ -7211,6 +7993,10 @@ export type UserUncheckedCreateWithoutPrescriptionsWrittenInput = {
   status?: $Enums.UserStatus
   lastLoginAt?: Date | string | null
   mfaEnabled?: boolean
+  mfaMethod?: string | null
+  mfaPasswordHash?: string | null
+  mfaChallenge?: string | null
+  mfaChallengeExpiresAt?: Date | string | null
   mfaSecretEnc?: string | null
   mfaBackupCodesHash?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   failedLoginAttempts?: number
@@ -7221,6 +8007,7 @@ export type UserUncheckedCreateWithoutPrescriptionsWrittenInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
+  passkeys?: Prisma.UserPasskeyUncheckedCreateNestedManyWithoutUserInput
   deactivatedMember?: Prisma.MembershipUncheckedCreateNestedManyWithoutDeactivatedByInput
   otp?: Prisma.OtpUncheckedCreateNestedOneWithoutUserInput
   sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
@@ -7300,6 +8087,10 @@ export type UserUpdateWithoutPrescriptionsWrittenInput = {
   status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   mfaEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  mfaMethod?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaPasswordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaChallenge?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaChallengeExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   mfaSecretEnc?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   mfaBackupCodesHash?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   failedLoginAttempts?: Prisma.IntFieldUpdateOperationsInput | number
@@ -7309,6 +8100,7 @@ export type UserUpdateWithoutPrescriptionsWrittenInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  passkeys?: Prisma.UserPasskeyUpdateManyWithoutUserNestedInput
   primaryLocation?: Prisma.LocationUpdateOneWithoutPrimaryUsersNestedInput
   deactivatedMember?: Prisma.MembershipUpdateManyWithoutDeactivatedByNestedInput
   otp?: Prisma.OtpUpdateOneWithoutUserNestedInput
@@ -7373,6 +8165,10 @@ export type UserUncheckedUpdateWithoutPrescriptionsWrittenInput = {
   status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   mfaEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  mfaMethod?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaPasswordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaChallenge?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaChallengeExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   mfaSecretEnc?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   mfaBackupCodesHash?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   failedLoginAttempts?: Prisma.IntFieldUpdateOperationsInput | number
@@ -7383,6 +8179,7 @@ export type UserUncheckedUpdateWithoutPrescriptionsWrittenInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  passkeys?: Prisma.UserPasskeyUncheckedUpdateManyWithoutUserNestedInput
   deactivatedMember?: Prisma.MembershipUncheckedUpdateManyWithoutDeactivatedByNestedInput
   otp?: Prisma.OtpUncheckedUpdateOneWithoutUserNestedInput
   sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
@@ -7446,6 +8243,10 @@ export type UserCreateWithoutCreatedInvoicesInput = {
   status?: $Enums.UserStatus
   lastLoginAt?: Date | string | null
   mfaEnabled?: boolean
+  mfaMethod?: string | null
+  mfaPasswordHash?: string | null
+  mfaChallenge?: string | null
+  mfaChallengeExpiresAt?: Date | string | null
   mfaSecretEnc?: string | null
   mfaBackupCodesHash?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   failedLoginAttempts?: number
@@ -7455,6 +8256,7 @@ export type UserCreateWithoutCreatedInvoicesInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
+  passkeys?: Prisma.UserPasskeyCreateNestedManyWithoutUserInput
   primaryLocation?: Prisma.LocationCreateNestedOneWithoutPrimaryUsersInput
   deactivatedMember?: Prisma.MembershipCreateNestedManyWithoutDeactivatedByInput
   otp?: Prisma.OtpCreateNestedOneWithoutUserInput
@@ -7519,6 +8321,10 @@ export type UserUncheckedCreateWithoutCreatedInvoicesInput = {
   status?: $Enums.UserStatus
   lastLoginAt?: Date | string | null
   mfaEnabled?: boolean
+  mfaMethod?: string | null
+  mfaPasswordHash?: string | null
+  mfaChallenge?: string | null
+  mfaChallengeExpiresAt?: Date | string | null
   mfaSecretEnc?: string | null
   mfaBackupCodesHash?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   failedLoginAttempts?: number
@@ -7529,6 +8335,7 @@ export type UserUncheckedCreateWithoutCreatedInvoicesInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
+  passkeys?: Prisma.UserPasskeyUncheckedCreateNestedManyWithoutUserInput
   deactivatedMember?: Prisma.MembershipUncheckedCreateNestedManyWithoutDeactivatedByInput
   otp?: Prisma.OtpUncheckedCreateNestedOneWithoutUserInput
   sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
@@ -7608,6 +8415,10 @@ export type UserUpdateWithoutCreatedInvoicesInput = {
   status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   mfaEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  mfaMethod?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaPasswordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaChallenge?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaChallengeExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   mfaSecretEnc?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   mfaBackupCodesHash?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   failedLoginAttempts?: Prisma.IntFieldUpdateOperationsInput | number
@@ -7617,6 +8428,7 @@ export type UserUpdateWithoutCreatedInvoicesInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  passkeys?: Prisma.UserPasskeyUpdateManyWithoutUserNestedInput
   primaryLocation?: Prisma.LocationUpdateOneWithoutPrimaryUsersNestedInput
   deactivatedMember?: Prisma.MembershipUpdateManyWithoutDeactivatedByNestedInput
   otp?: Prisma.OtpUpdateOneWithoutUserNestedInput
@@ -7681,6 +8493,10 @@ export type UserUncheckedUpdateWithoutCreatedInvoicesInput = {
   status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   mfaEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  mfaMethod?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaPasswordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaChallenge?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaChallengeExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   mfaSecretEnc?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   mfaBackupCodesHash?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   failedLoginAttempts?: Prisma.IntFieldUpdateOperationsInput | number
@@ -7691,6 +8507,7 @@ export type UserUncheckedUpdateWithoutCreatedInvoicesInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  passkeys?: Prisma.UserPasskeyUncheckedUpdateManyWithoutUserNestedInput
   deactivatedMember?: Prisma.MembershipUncheckedUpdateManyWithoutDeactivatedByNestedInput
   otp?: Prisma.OtpUncheckedUpdateOneWithoutUserNestedInput
   sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
@@ -7754,6 +8571,10 @@ export type UserCreateWithoutCreatedPaymentsInput = {
   status?: $Enums.UserStatus
   lastLoginAt?: Date | string | null
   mfaEnabled?: boolean
+  mfaMethod?: string | null
+  mfaPasswordHash?: string | null
+  mfaChallenge?: string | null
+  mfaChallengeExpiresAt?: Date | string | null
   mfaSecretEnc?: string | null
   mfaBackupCodesHash?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   failedLoginAttempts?: number
@@ -7763,6 +8584,7 @@ export type UserCreateWithoutCreatedPaymentsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
+  passkeys?: Prisma.UserPasskeyCreateNestedManyWithoutUserInput
   primaryLocation?: Prisma.LocationCreateNestedOneWithoutPrimaryUsersInput
   deactivatedMember?: Prisma.MembershipCreateNestedManyWithoutDeactivatedByInput
   otp?: Prisma.OtpCreateNestedOneWithoutUserInput
@@ -7827,6 +8649,10 @@ export type UserUncheckedCreateWithoutCreatedPaymentsInput = {
   status?: $Enums.UserStatus
   lastLoginAt?: Date | string | null
   mfaEnabled?: boolean
+  mfaMethod?: string | null
+  mfaPasswordHash?: string | null
+  mfaChallenge?: string | null
+  mfaChallengeExpiresAt?: Date | string | null
   mfaSecretEnc?: string | null
   mfaBackupCodesHash?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   failedLoginAttempts?: number
@@ -7837,6 +8663,7 @@ export type UserUncheckedCreateWithoutCreatedPaymentsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
+  passkeys?: Prisma.UserPasskeyUncheckedCreateNestedManyWithoutUserInput
   deactivatedMember?: Prisma.MembershipUncheckedCreateNestedManyWithoutDeactivatedByInput
   otp?: Prisma.OtpUncheckedCreateNestedOneWithoutUserInput
   sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
@@ -7916,6 +8743,10 @@ export type UserUpdateWithoutCreatedPaymentsInput = {
   status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   mfaEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  mfaMethod?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaPasswordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaChallenge?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaChallengeExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   mfaSecretEnc?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   mfaBackupCodesHash?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   failedLoginAttempts?: Prisma.IntFieldUpdateOperationsInput | number
@@ -7925,6 +8756,7 @@ export type UserUpdateWithoutCreatedPaymentsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  passkeys?: Prisma.UserPasskeyUpdateManyWithoutUserNestedInput
   primaryLocation?: Prisma.LocationUpdateOneWithoutPrimaryUsersNestedInput
   deactivatedMember?: Prisma.MembershipUpdateManyWithoutDeactivatedByNestedInput
   otp?: Prisma.OtpUpdateOneWithoutUserNestedInput
@@ -7989,6 +8821,10 @@ export type UserUncheckedUpdateWithoutCreatedPaymentsInput = {
   status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   mfaEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  mfaMethod?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaPasswordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaChallenge?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaChallengeExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   mfaSecretEnc?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   mfaBackupCodesHash?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   failedLoginAttempts?: Prisma.IntFieldUpdateOperationsInput | number
@@ -7999,6 +8835,7 @@ export type UserUncheckedUpdateWithoutCreatedPaymentsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  passkeys?: Prisma.UserPasskeyUncheckedUpdateManyWithoutUserNestedInput
   deactivatedMember?: Prisma.MembershipUncheckedUpdateManyWithoutDeactivatedByNestedInput
   otp?: Prisma.OtpUncheckedUpdateOneWithoutUserNestedInput
   sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
@@ -8062,6 +8899,10 @@ export type UserCreateWithoutStockMovementsCreatedInput = {
   status?: $Enums.UserStatus
   lastLoginAt?: Date | string | null
   mfaEnabled?: boolean
+  mfaMethod?: string | null
+  mfaPasswordHash?: string | null
+  mfaChallenge?: string | null
+  mfaChallengeExpiresAt?: Date | string | null
   mfaSecretEnc?: string | null
   mfaBackupCodesHash?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   failedLoginAttempts?: number
@@ -8071,6 +8912,7 @@ export type UserCreateWithoutStockMovementsCreatedInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
+  passkeys?: Prisma.UserPasskeyCreateNestedManyWithoutUserInput
   primaryLocation?: Prisma.LocationCreateNestedOneWithoutPrimaryUsersInput
   deactivatedMember?: Prisma.MembershipCreateNestedManyWithoutDeactivatedByInput
   otp?: Prisma.OtpCreateNestedOneWithoutUserInput
@@ -8135,6 +8977,10 @@ export type UserUncheckedCreateWithoutStockMovementsCreatedInput = {
   status?: $Enums.UserStatus
   lastLoginAt?: Date | string | null
   mfaEnabled?: boolean
+  mfaMethod?: string | null
+  mfaPasswordHash?: string | null
+  mfaChallenge?: string | null
+  mfaChallengeExpiresAt?: Date | string | null
   mfaSecretEnc?: string | null
   mfaBackupCodesHash?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   failedLoginAttempts?: number
@@ -8145,6 +8991,7 @@ export type UserUncheckedCreateWithoutStockMovementsCreatedInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
+  passkeys?: Prisma.UserPasskeyUncheckedCreateNestedManyWithoutUserInput
   deactivatedMember?: Prisma.MembershipUncheckedCreateNestedManyWithoutDeactivatedByInput
   otp?: Prisma.OtpUncheckedCreateNestedOneWithoutUserInput
   sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
@@ -8224,6 +9071,10 @@ export type UserUpdateWithoutStockMovementsCreatedInput = {
   status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   mfaEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  mfaMethod?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaPasswordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaChallenge?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaChallengeExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   mfaSecretEnc?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   mfaBackupCodesHash?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   failedLoginAttempts?: Prisma.IntFieldUpdateOperationsInput | number
@@ -8233,6 +9084,7 @@ export type UserUpdateWithoutStockMovementsCreatedInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  passkeys?: Prisma.UserPasskeyUpdateManyWithoutUserNestedInput
   primaryLocation?: Prisma.LocationUpdateOneWithoutPrimaryUsersNestedInput
   deactivatedMember?: Prisma.MembershipUpdateManyWithoutDeactivatedByNestedInput
   otp?: Prisma.OtpUpdateOneWithoutUserNestedInput
@@ -8297,6 +9149,10 @@ export type UserUncheckedUpdateWithoutStockMovementsCreatedInput = {
   status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   mfaEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  mfaMethod?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaPasswordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaChallenge?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaChallengeExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   mfaSecretEnc?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   mfaBackupCodesHash?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   failedLoginAttempts?: Prisma.IntFieldUpdateOperationsInput | number
@@ -8307,6 +9163,7 @@ export type UserUncheckedUpdateWithoutStockMovementsCreatedInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  passkeys?: Prisma.UserPasskeyUncheckedUpdateManyWithoutUserNestedInput
   deactivatedMember?: Prisma.MembershipUncheckedUpdateManyWithoutDeactivatedByNestedInput
   otp?: Prisma.OtpUncheckedUpdateOneWithoutUserNestedInput
   sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
@@ -8370,6 +9227,10 @@ export type UserCreateWithoutLabOrdersOrderedInput = {
   status?: $Enums.UserStatus
   lastLoginAt?: Date | string | null
   mfaEnabled?: boolean
+  mfaMethod?: string | null
+  mfaPasswordHash?: string | null
+  mfaChallenge?: string | null
+  mfaChallengeExpiresAt?: Date | string | null
   mfaSecretEnc?: string | null
   mfaBackupCodesHash?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   failedLoginAttempts?: number
@@ -8379,6 +9240,7 @@ export type UserCreateWithoutLabOrdersOrderedInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
+  passkeys?: Prisma.UserPasskeyCreateNestedManyWithoutUserInput
   primaryLocation?: Prisma.LocationCreateNestedOneWithoutPrimaryUsersInput
   deactivatedMember?: Prisma.MembershipCreateNestedManyWithoutDeactivatedByInput
   otp?: Prisma.OtpCreateNestedOneWithoutUserInput
@@ -8443,6 +9305,10 @@ export type UserUncheckedCreateWithoutLabOrdersOrderedInput = {
   status?: $Enums.UserStatus
   lastLoginAt?: Date | string | null
   mfaEnabled?: boolean
+  mfaMethod?: string | null
+  mfaPasswordHash?: string | null
+  mfaChallenge?: string | null
+  mfaChallengeExpiresAt?: Date | string | null
   mfaSecretEnc?: string | null
   mfaBackupCodesHash?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   failedLoginAttempts?: number
@@ -8453,6 +9319,7 @@ export type UserUncheckedCreateWithoutLabOrdersOrderedInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
+  passkeys?: Prisma.UserPasskeyUncheckedCreateNestedManyWithoutUserInput
   deactivatedMember?: Prisma.MembershipUncheckedCreateNestedManyWithoutDeactivatedByInput
   otp?: Prisma.OtpUncheckedCreateNestedOneWithoutUserInput
   sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
@@ -8532,6 +9399,10 @@ export type UserUpdateWithoutLabOrdersOrderedInput = {
   status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   mfaEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  mfaMethod?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaPasswordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaChallenge?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaChallengeExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   mfaSecretEnc?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   mfaBackupCodesHash?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   failedLoginAttempts?: Prisma.IntFieldUpdateOperationsInput | number
@@ -8541,6 +9412,7 @@ export type UserUpdateWithoutLabOrdersOrderedInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  passkeys?: Prisma.UserPasskeyUpdateManyWithoutUserNestedInput
   primaryLocation?: Prisma.LocationUpdateOneWithoutPrimaryUsersNestedInput
   deactivatedMember?: Prisma.MembershipUpdateManyWithoutDeactivatedByNestedInput
   otp?: Prisma.OtpUpdateOneWithoutUserNestedInput
@@ -8605,6 +9477,10 @@ export type UserUncheckedUpdateWithoutLabOrdersOrderedInput = {
   status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   mfaEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  mfaMethod?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaPasswordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaChallenge?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaChallengeExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   mfaSecretEnc?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   mfaBackupCodesHash?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   failedLoginAttempts?: Prisma.IntFieldUpdateOperationsInput | number
@@ -8615,6 +9491,7 @@ export type UserUncheckedUpdateWithoutLabOrdersOrderedInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  passkeys?: Prisma.UserPasskeyUncheckedUpdateManyWithoutUserNestedInput
   deactivatedMember?: Prisma.MembershipUncheckedUpdateManyWithoutDeactivatedByNestedInput
   otp?: Prisma.OtpUncheckedUpdateOneWithoutUserNestedInput
   sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
@@ -8678,6 +9555,10 @@ export type UserCreateWithoutBedOccupanciesCheckedInInput = {
   status?: $Enums.UserStatus
   lastLoginAt?: Date | string | null
   mfaEnabled?: boolean
+  mfaMethod?: string | null
+  mfaPasswordHash?: string | null
+  mfaChallenge?: string | null
+  mfaChallengeExpiresAt?: Date | string | null
   mfaSecretEnc?: string | null
   mfaBackupCodesHash?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   failedLoginAttempts?: number
@@ -8687,6 +9568,7 @@ export type UserCreateWithoutBedOccupanciesCheckedInInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
+  passkeys?: Prisma.UserPasskeyCreateNestedManyWithoutUserInput
   primaryLocation?: Prisma.LocationCreateNestedOneWithoutPrimaryUsersInput
   deactivatedMember?: Prisma.MembershipCreateNestedManyWithoutDeactivatedByInput
   otp?: Prisma.OtpCreateNestedOneWithoutUserInput
@@ -8751,6 +9633,10 @@ export type UserUncheckedCreateWithoutBedOccupanciesCheckedInInput = {
   status?: $Enums.UserStatus
   lastLoginAt?: Date | string | null
   mfaEnabled?: boolean
+  mfaMethod?: string | null
+  mfaPasswordHash?: string | null
+  mfaChallenge?: string | null
+  mfaChallengeExpiresAt?: Date | string | null
   mfaSecretEnc?: string | null
   mfaBackupCodesHash?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   failedLoginAttempts?: number
@@ -8761,6 +9647,7 @@ export type UserUncheckedCreateWithoutBedOccupanciesCheckedInInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
+  passkeys?: Prisma.UserPasskeyUncheckedCreateNestedManyWithoutUserInput
   deactivatedMember?: Prisma.MembershipUncheckedCreateNestedManyWithoutDeactivatedByInput
   otp?: Prisma.OtpUncheckedCreateNestedOneWithoutUserInput
   sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
@@ -8829,6 +9716,10 @@ export type UserCreateWithoutBedOccupanciesCheckedOutInput = {
   status?: $Enums.UserStatus
   lastLoginAt?: Date | string | null
   mfaEnabled?: boolean
+  mfaMethod?: string | null
+  mfaPasswordHash?: string | null
+  mfaChallenge?: string | null
+  mfaChallengeExpiresAt?: Date | string | null
   mfaSecretEnc?: string | null
   mfaBackupCodesHash?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   failedLoginAttempts?: number
@@ -8838,6 +9729,7 @@ export type UserCreateWithoutBedOccupanciesCheckedOutInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
+  passkeys?: Prisma.UserPasskeyCreateNestedManyWithoutUserInput
   primaryLocation?: Prisma.LocationCreateNestedOneWithoutPrimaryUsersInput
   deactivatedMember?: Prisma.MembershipCreateNestedManyWithoutDeactivatedByInput
   otp?: Prisma.OtpCreateNestedOneWithoutUserInput
@@ -8902,6 +9794,10 @@ export type UserUncheckedCreateWithoutBedOccupanciesCheckedOutInput = {
   status?: $Enums.UserStatus
   lastLoginAt?: Date | string | null
   mfaEnabled?: boolean
+  mfaMethod?: string | null
+  mfaPasswordHash?: string | null
+  mfaChallenge?: string | null
+  mfaChallengeExpiresAt?: Date | string | null
   mfaSecretEnc?: string | null
   mfaBackupCodesHash?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   failedLoginAttempts?: number
@@ -8912,6 +9808,7 @@ export type UserUncheckedCreateWithoutBedOccupanciesCheckedOutInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
+  passkeys?: Prisma.UserPasskeyUncheckedCreateNestedManyWithoutUserInput
   deactivatedMember?: Prisma.MembershipUncheckedCreateNestedManyWithoutDeactivatedByInput
   otp?: Prisma.OtpUncheckedCreateNestedOneWithoutUserInput
   sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
@@ -8991,6 +9888,10 @@ export type UserUpdateWithoutBedOccupanciesCheckedInInput = {
   status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   mfaEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  mfaMethod?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaPasswordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaChallenge?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaChallengeExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   mfaSecretEnc?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   mfaBackupCodesHash?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   failedLoginAttempts?: Prisma.IntFieldUpdateOperationsInput | number
@@ -9000,6 +9901,7 @@ export type UserUpdateWithoutBedOccupanciesCheckedInInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  passkeys?: Prisma.UserPasskeyUpdateManyWithoutUserNestedInput
   primaryLocation?: Prisma.LocationUpdateOneWithoutPrimaryUsersNestedInput
   deactivatedMember?: Prisma.MembershipUpdateManyWithoutDeactivatedByNestedInput
   otp?: Prisma.OtpUpdateOneWithoutUserNestedInput
@@ -9064,6 +9966,10 @@ export type UserUncheckedUpdateWithoutBedOccupanciesCheckedInInput = {
   status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   mfaEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  mfaMethod?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaPasswordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaChallenge?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaChallengeExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   mfaSecretEnc?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   mfaBackupCodesHash?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   failedLoginAttempts?: Prisma.IntFieldUpdateOperationsInput | number
@@ -9074,6 +9980,7 @@ export type UserUncheckedUpdateWithoutBedOccupanciesCheckedInInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  passkeys?: Prisma.UserPasskeyUncheckedUpdateManyWithoutUserNestedInput
   deactivatedMember?: Prisma.MembershipUncheckedUpdateManyWithoutDeactivatedByNestedInput
   otp?: Prisma.OtpUncheckedUpdateOneWithoutUserNestedInput
   sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
@@ -9148,6 +10055,10 @@ export type UserUpdateWithoutBedOccupanciesCheckedOutInput = {
   status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   mfaEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  mfaMethod?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaPasswordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaChallenge?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaChallengeExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   mfaSecretEnc?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   mfaBackupCodesHash?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   failedLoginAttempts?: Prisma.IntFieldUpdateOperationsInput | number
@@ -9157,6 +10068,7 @@ export type UserUpdateWithoutBedOccupanciesCheckedOutInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  passkeys?: Prisma.UserPasskeyUpdateManyWithoutUserNestedInput
   primaryLocation?: Prisma.LocationUpdateOneWithoutPrimaryUsersNestedInput
   deactivatedMember?: Prisma.MembershipUpdateManyWithoutDeactivatedByNestedInput
   otp?: Prisma.OtpUpdateOneWithoutUserNestedInput
@@ -9221,6 +10133,10 @@ export type UserUncheckedUpdateWithoutBedOccupanciesCheckedOutInput = {
   status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   mfaEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  mfaMethod?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaPasswordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaChallenge?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaChallengeExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   mfaSecretEnc?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   mfaBackupCodesHash?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   failedLoginAttempts?: Prisma.IntFieldUpdateOperationsInput | number
@@ -9231,6 +10147,7 @@ export type UserUncheckedUpdateWithoutBedOccupanciesCheckedOutInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  passkeys?: Prisma.UserPasskeyUncheckedUpdateManyWithoutUserNestedInput
   deactivatedMember?: Prisma.MembershipUncheckedUpdateManyWithoutDeactivatedByNestedInput
   otp?: Prisma.OtpUncheckedUpdateOneWithoutUserNestedInput
   sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
@@ -9294,6 +10211,10 @@ export type UserCreateWithoutPrimaryLocationInput = {
   status?: $Enums.UserStatus
   lastLoginAt?: Date | string | null
   mfaEnabled?: boolean
+  mfaMethod?: string | null
+  mfaPasswordHash?: string | null
+  mfaChallenge?: string | null
+  mfaChallengeExpiresAt?: Date | string | null
   mfaSecretEnc?: string | null
   mfaBackupCodesHash?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   failedLoginAttempts?: number
@@ -9303,6 +10224,7 @@ export type UserCreateWithoutPrimaryLocationInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
+  passkeys?: Prisma.UserPasskeyCreateNestedManyWithoutUserInput
   deactivatedMember?: Prisma.MembershipCreateNestedManyWithoutDeactivatedByInput
   otp?: Prisma.OtpCreateNestedOneWithoutUserInput
   sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
@@ -9367,6 +10289,10 @@ export type UserUncheckedCreateWithoutPrimaryLocationInput = {
   status?: $Enums.UserStatus
   lastLoginAt?: Date | string | null
   mfaEnabled?: boolean
+  mfaMethod?: string | null
+  mfaPasswordHash?: string | null
+  mfaChallenge?: string | null
+  mfaChallengeExpiresAt?: Date | string | null
   mfaSecretEnc?: string | null
   mfaBackupCodesHash?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   failedLoginAttempts?: number
@@ -9376,6 +10302,7 @@ export type UserUncheckedCreateWithoutPrimaryLocationInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
+  passkeys?: Prisma.UserPasskeyUncheckedCreateNestedManyWithoutUserInput
   deactivatedMember?: Prisma.MembershipUncheckedCreateNestedManyWithoutDeactivatedByInput
   otp?: Prisma.OtpUncheckedCreateNestedOneWithoutUserInput
   sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
@@ -9469,6 +10396,10 @@ export type UserScalarWhereInput = {
   status?: Prisma.EnumUserStatusFilter<"User"> | $Enums.UserStatus
   lastLoginAt?: Prisma.DateTimeNullableFilter<"User"> | Date | string | null
   mfaEnabled?: Prisma.BoolFilter<"User"> | boolean
+  mfaMethod?: Prisma.StringNullableFilter<"User"> | string | null
+  mfaPasswordHash?: Prisma.StringNullableFilter<"User"> | string | null
+  mfaChallenge?: Prisma.StringNullableFilter<"User"> | string | null
+  mfaChallengeExpiresAt?: Prisma.DateTimeNullableFilter<"User"> | Date | string | null
   mfaSecretEnc?: Prisma.StringNullableFilter<"User"> | string | null
   mfaBackupCodesHash?: Prisma.JsonNullableFilter<"User">
   failedLoginAttempts?: Prisma.IntFilter<"User"> | number
@@ -9493,6 +10424,10 @@ export type UserCreateWithoutLeaveRequestsAuthoredInput = {
   status?: $Enums.UserStatus
   lastLoginAt?: Date | string | null
   mfaEnabled?: boolean
+  mfaMethod?: string | null
+  mfaPasswordHash?: string | null
+  mfaChallenge?: string | null
+  mfaChallengeExpiresAt?: Date | string | null
   mfaSecretEnc?: string | null
   mfaBackupCodesHash?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   failedLoginAttempts?: number
@@ -9502,6 +10437,7 @@ export type UserCreateWithoutLeaveRequestsAuthoredInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
+  passkeys?: Prisma.UserPasskeyCreateNestedManyWithoutUserInput
   primaryLocation?: Prisma.LocationCreateNestedOneWithoutPrimaryUsersInput
   deactivatedMember?: Prisma.MembershipCreateNestedManyWithoutDeactivatedByInput
   otp?: Prisma.OtpCreateNestedOneWithoutUserInput
@@ -9566,6 +10502,10 @@ export type UserUncheckedCreateWithoutLeaveRequestsAuthoredInput = {
   status?: $Enums.UserStatus
   lastLoginAt?: Date | string | null
   mfaEnabled?: boolean
+  mfaMethod?: string | null
+  mfaPasswordHash?: string | null
+  mfaChallenge?: string | null
+  mfaChallengeExpiresAt?: Date | string | null
   mfaSecretEnc?: string | null
   mfaBackupCodesHash?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   failedLoginAttempts?: number
@@ -9576,6 +10516,7 @@ export type UserUncheckedCreateWithoutLeaveRequestsAuthoredInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
+  passkeys?: Prisma.UserPasskeyUncheckedCreateNestedManyWithoutUserInput
   deactivatedMember?: Prisma.MembershipUncheckedCreateNestedManyWithoutDeactivatedByInput
   otp?: Prisma.OtpUncheckedCreateNestedOneWithoutUserInput
   sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
@@ -9644,6 +10585,10 @@ export type UserCreateWithoutLeaveRequestsReviewedInput = {
   status?: $Enums.UserStatus
   lastLoginAt?: Date | string | null
   mfaEnabled?: boolean
+  mfaMethod?: string | null
+  mfaPasswordHash?: string | null
+  mfaChallenge?: string | null
+  mfaChallengeExpiresAt?: Date | string | null
   mfaSecretEnc?: string | null
   mfaBackupCodesHash?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   failedLoginAttempts?: number
@@ -9653,6 +10598,7 @@ export type UserCreateWithoutLeaveRequestsReviewedInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
+  passkeys?: Prisma.UserPasskeyCreateNestedManyWithoutUserInput
   primaryLocation?: Prisma.LocationCreateNestedOneWithoutPrimaryUsersInput
   deactivatedMember?: Prisma.MembershipCreateNestedManyWithoutDeactivatedByInput
   otp?: Prisma.OtpCreateNestedOneWithoutUserInput
@@ -9717,6 +10663,10 @@ export type UserUncheckedCreateWithoutLeaveRequestsReviewedInput = {
   status?: $Enums.UserStatus
   lastLoginAt?: Date | string | null
   mfaEnabled?: boolean
+  mfaMethod?: string | null
+  mfaPasswordHash?: string | null
+  mfaChallenge?: string | null
+  mfaChallengeExpiresAt?: Date | string | null
   mfaSecretEnc?: string | null
   mfaBackupCodesHash?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   failedLoginAttempts?: number
@@ -9727,6 +10677,7 @@ export type UserUncheckedCreateWithoutLeaveRequestsReviewedInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
+  passkeys?: Prisma.UserPasskeyUncheckedCreateNestedManyWithoutUserInput
   deactivatedMember?: Prisma.MembershipUncheckedCreateNestedManyWithoutDeactivatedByInput
   otp?: Prisma.OtpUncheckedCreateNestedOneWithoutUserInput
   sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
@@ -9806,6 +10757,10 @@ export type UserUpdateWithoutLeaveRequestsAuthoredInput = {
   status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   mfaEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  mfaMethod?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaPasswordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaChallenge?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaChallengeExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   mfaSecretEnc?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   mfaBackupCodesHash?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   failedLoginAttempts?: Prisma.IntFieldUpdateOperationsInput | number
@@ -9815,6 +10770,7 @@ export type UserUpdateWithoutLeaveRequestsAuthoredInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  passkeys?: Prisma.UserPasskeyUpdateManyWithoutUserNestedInput
   primaryLocation?: Prisma.LocationUpdateOneWithoutPrimaryUsersNestedInput
   deactivatedMember?: Prisma.MembershipUpdateManyWithoutDeactivatedByNestedInput
   otp?: Prisma.OtpUpdateOneWithoutUserNestedInput
@@ -9879,6 +10835,10 @@ export type UserUncheckedUpdateWithoutLeaveRequestsAuthoredInput = {
   status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   mfaEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  mfaMethod?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaPasswordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaChallenge?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaChallengeExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   mfaSecretEnc?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   mfaBackupCodesHash?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   failedLoginAttempts?: Prisma.IntFieldUpdateOperationsInput | number
@@ -9889,6 +10849,7 @@ export type UserUncheckedUpdateWithoutLeaveRequestsAuthoredInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  passkeys?: Prisma.UserPasskeyUncheckedUpdateManyWithoutUserNestedInput
   deactivatedMember?: Prisma.MembershipUncheckedUpdateManyWithoutDeactivatedByNestedInput
   otp?: Prisma.OtpUncheckedUpdateOneWithoutUserNestedInput
   sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
@@ -9963,6 +10924,10 @@ export type UserUpdateWithoutLeaveRequestsReviewedInput = {
   status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   mfaEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  mfaMethod?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaPasswordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaChallenge?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaChallengeExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   mfaSecretEnc?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   mfaBackupCodesHash?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   failedLoginAttempts?: Prisma.IntFieldUpdateOperationsInput | number
@@ -9972,6 +10937,7 @@ export type UserUpdateWithoutLeaveRequestsReviewedInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  passkeys?: Prisma.UserPasskeyUpdateManyWithoutUserNestedInput
   primaryLocation?: Prisma.LocationUpdateOneWithoutPrimaryUsersNestedInput
   deactivatedMember?: Prisma.MembershipUpdateManyWithoutDeactivatedByNestedInput
   otp?: Prisma.OtpUpdateOneWithoutUserNestedInput
@@ -10036,6 +11002,10 @@ export type UserUncheckedUpdateWithoutLeaveRequestsReviewedInput = {
   status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   mfaEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  mfaMethod?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaPasswordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaChallenge?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaChallengeExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   mfaSecretEnc?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   mfaBackupCodesHash?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   failedLoginAttempts?: Prisma.IntFieldUpdateOperationsInput | number
@@ -10046,6 +11016,7 @@ export type UserUncheckedUpdateWithoutLeaveRequestsReviewedInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  passkeys?: Prisma.UserPasskeyUncheckedUpdateManyWithoutUserNestedInput
   deactivatedMember?: Prisma.MembershipUncheckedUpdateManyWithoutDeactivatedByNestedInput
   otp?: Prisma.OtpUncheckedUpdateOneWithoutUserNestedInput
   sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
@@ -10109,6 +11080,10 @@ export type UserCreateWithoutStaffCalendarsInput = {
   status?: $Enums.UserStatus
   lastLoginAt?: Date | string | null
   mfaEnabled?: boolean
+  mfaMethod?: string | null
+  mfaPasswordHash?: string | null
+  mfaChallenge?: string | null
+  mfaChallengeExpiresAt?: Date | string | null
   mfaSecretEnc?: string | null
   mfaBackupCodesHash?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   failedLoginAttempts?: number
@@ -10118,6 +11093,7 @@ export type UserCreateWithoutStaffCalendarsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
+  passkeys?: Prisma.UserPasskeyCreateNestedManyWithoutUserInput
   primaryLocation?: Prisma.LocationCreateNestedOneWithoutPrimaryUsersInput
   deactivatedMember?: Prisma.MembershipCreateNestedManyWithoutDeactivatedByInput
   otp?: Prisma.OtpCreateNestedOneWithoutUserInput
@@ -10182,6 +11158,10 @@ export type UserUncheckedCreateWithoutStaffCalendarsInput = {
   status?: $Enums.UserStatus
   lastLoginAt?: Date | string | null
   mfaEnabled?: boolean
+  mfaMethod?: string | null
+  mfaPasswordHash?: string | null
+  mfaChallenge?: string | null
+  mfaChallengeExpiresAt?: Date | string | null
   mfaSecretEnc?: string | null
   mfaBackupCodesHash?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   failedLoginAttempts?: number
@@ -10192,6 +11172,7 @@ export type UserUncheckedCreateWithoutStaffCalendarsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
+  passkeys?: Prisma.UserPasskeyUncheckedCreateNestedManyWithoutUserInput
   deactivatedMember?: Prisma.MembershipUncheckedCreateNestedManyWithoutDeactivatedByInput
   otp?: Prisma.OtpUncheckedCreateNestedOneWithoutUserInput
   sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
@@ -10271,6 +11252,10 @@ export type UserUpdateWithoutStaffCalendarsInput = {
   status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   mfaEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  mfaMethod?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaPasswordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaChallenge?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaChallengeExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   mfaSecretEnc?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   mfaBackupCodesHash?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   failedLoginAttempts?: Prisma.IntFieldUpdateOperationsInput | number
@@ -10280,6 +11265,7 @@ export type UserUpdateWithoutStaffCalendarsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  passkeys?: Prisma.UserPasskeyUpdateManyWithoutUserNestedInput
   primaryLocation?: Prisma.LocationUpdateOneWithoutPrimaryUsersNestedInput
   deactivatedMember?: Prisma.MembershipUpdateManyWithoutDeactivatedByNestedInput
   otp?: Prisma.OtpUpdateOneWithoutUserNestedInput
@@ -10344,6 +11330,10 @@ export type UserUncheckedUpdateWithoutStaffCalendarsInput = {
   status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   mfaEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  mfaMethod?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaPasswordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaChallenge?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaChallengeExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   mfaSecretEnc?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   mfaBackupCodesHash?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   failedLoginAttempts?: Prisma.IntFieldUpdateOperationsInput | number
@@ -10354,6 +11344,7 @@ export type UserUncheckedUpdateWithoutStaffCalendarsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  passkeys?: Prisma.UserPasskeyUncheckedUpdateManyWithoutUserNestedInput
   deactivatedMember?: Prisma.MembershipUncheckedUpdateManyWithoutDeactivatedByNestedInput
   otp?: Prisma.OtpUncheckedUpdateOneWithoutUserNestedInput
   sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
@@ -10417,6 +11408,10 @@ export type UserCreateWithoutCalendarEventsInput = {
   status?: $Enums.UserStatus
   lastLoginAt?: Date | string | null
   mfaEnabled?: boolean
+  mfaMethod?: string | null
+  mfaPasswordHash?: string | null
+  mfaChallenge?: string | null
+  mfaChallengeExpiresAt?: Date | string | null
   mfaSecretEnc?: string | null
   mfaBackupCodesHash?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   failedLoginAttempts?: number
@@ -10426,6 +11421,7 @@ export type UserCreateWithoutCalendarEventsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
+  passkeys?: Prisma.UserPasskeyCreateNestedManyWithoutUserInput
   primaryLocation?: Prisma.LocationCreateNestedOneWithoutPrimaryUsersInput
   deactivatedMember?: Prisma.MembershipCreateNestedManyWithoutDeactivatedByInput
   otp?: Prisma.OtpCreateNestedOneWithoutUserInput
@@ -10490,6 +11486,10 @@ export type UserUncheckedCreateWithoutCalendarEventsInput = {
   status?: $Enums.UserStatus
   lastLoginAt?: Date | string | null
   mfaEnabled?: boolean
+  mfaMethod?: string | null
+  mfaPasswordHash?: string | null
+  mfaChallenge?: string | null
+  mfaChallengeExpiresAt?: Date | string | null
   mfaSecretEnc?: string | null
   mfaBackupCodesHash?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   failedLoginAttempts?: number
@@ -10500,6 +11500,7 @@ export type UserUncheckedCreateWithoutCalendarEventsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
+  passkeys?: Prisma.UserPasskeyUncheckedCreateNestedManyWithoutUserInput
   deactivatedMember?: Prisma.MembershipUncheckedCreateNestedManyWithoutDeactivatedByInput
   otp?: Prisma.OtpUncheckedCreateNestedOneWithoutUserInput
   sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
@@ -10579,6 +11580,10 @@ export type UserUpdateWithoutCalendarEventsInput = {
   status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   mfaEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  mfaMethod?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaPasswordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaChallenge?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaChallengeExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   mfaSecretEnc?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   mfaBackupCodesHash?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   failedLoginAttempts?: Prisma.IntFieldUpdateOperationsInput | number
@@ -10588,6 +11593,7 @@ export type UserUpdateWithoutCalendarEventsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  passkeys?: Prisma.UserPasskeyUpdateManyWithoutUserNestedInput
   primaryLocation?: Prisma.LocationUpdateOneWithoutPrimaryUsersNestedInput
   deactivatedMember?: Prisma.MembershipUpdateManyWithoutDeactivatedByNestedInput
   otp?: Prisma.OtpUpdateOneWithoutUserNestedInput
@@ -10652,6 +11658,10 @@ export type UserUncheckedUpdateWithoutCalendarEventsInput = {
   status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   mfaEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  mfaMethod?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaPasswordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaChallenge?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaChallengeExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   mfaSecretEnc?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   mfaBackupCodesHash?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   failedLoginAttempts?: Prisma.IntFieldUpdateOperationsInput | number
@@ -10662,6 +11672,7 @@ export type UserUncheckedUpdateWithoutCalendarEventsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  passkeys?: Prisma.UserPasskeyUncheckedUpdateManyWithoutUserNestedInput
   deactivatedMember?: Prisma.MembershipUncheckedUpdateManyWithoutDeactivatedByNestedInput
   otp?: Prisma.OtpUncheckedUpdateOneWithoutUserNestedInput
   sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
@@ -10725,6 +11736,10 @@ export type UserCreateWithoutAssignedShiftsInput = {
   status?: $Enums.UserStatus
   lastLoginAt?: Date | string | null
   mfaEnabled?: boolean
+  mfaMethod?: string | null
+  mfaPasswordHash?: string | null
+  mfaChallenge?: string | null
+  mfaChallengeExpiresAt?: Date | string | null
   mfaSecretEnc?: string | null
   mfaBackupCodesHash?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   failedLoginAttempts?: number
@@ -10734,6 +11749,7 @@ export type UserCreateWithoutAssignedShiftsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
+  passkeys?: Prisma.UserPasskeyCreateNestedManyWithoutUserInput
   primaryLocation?: Prisma.LocationCreateNestedOneWithoutPrimaryUsersInput
   deactivatedMember?: Prisma.MembershipCreateNestedManyWithoutDeactivatedByInput
   otp?: Prisma.OtpCreateNestedOneWithoutUserInput
@@ -10798,6 +11814,10 @@ export type UserUncheckedCreateWithoutAssignedShiftsInput = {
   status?: $Enums.UserStatus
   lastLoginAt?: Date | string | null
   mfaEnabled?: boolean
+  mfaMethod?: string | null
+  mfaPasswordHash?: string | null
+  mfaChallenge?: string | null
+  mfaChallengeExpiresAt?: Date | string | null
   mfaSecretEnc?: string | null
   mfaBackupCodesHash?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   failedLoginAttempts?: number
@@ -10808,6 +11828,7 @@ export type UserUncheckedCreateWithoutAssignedShiftsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
+  passkeys?: Prisma.UserPasskeyUncheckedCreateNestedManyWithoutUserInput
   deactivatedMember?: Prisma.MembershipUncheckedCreateNestedManyWithoutDeactivatedByInput
   otp?: Prisma.OtpUncheckedCreateNestedOneWithoutUserInput
   sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
@@ -10876,6 +11897,10 @@ export type UserCreateWithoutAssignedShiftsCreatedInput = {
   status?: $Enums.UserStatus
   lastLoginAt?: Date | string | null
   mfaEnabled?: boolean
+  mfaMethod?: string | null
+  mfaPasswordHash?: string | null
+  mfaChallenge?: string | null
+  mfaChallengeExpiresAt?: Date | string | null
   mfaSecretEnc?: string | null
   mfaBackupCodesHash?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   failedLoginAttempts?: number
@@ -10885,6 +11910,7 @@ export type UserCreateWithoutAssignedShiftsCreatedInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
+  passkeys?: Prisma.UserPasskeyCreateNestedManyWithoutUserInput
   primaryLocation?: Prisma.LocationCreateNestedOneWithoutPrimaryUsersInput
   deactivatedMember?: Prisma.MembershipCreateNestedManyWithoutDeactivatedByInput
   otp?: Prisma.OtpCreateNestedOneWithoutUserInput
@@ -10949,6 +11975,10 @@ export type UserUncheckedCreateWithoutAssignedShiftsCreatedInput = {
   status?: $Enums.UserStatus
   lastLoginAt?: Date | string | null
   mfaEnabled?: boolean
+  mfaMethod?: string | null
+  mfaPasswordHash?: string | null
+  mfaChallenge?: string | null
+  mfaChallengeExpiresAt?: Date | string | null
   mfaSecretEnc?: string | null
   mfaBackupCodesHash?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   failedLoginAttempts?: number
@@ -10959,6 +11989,7 @@ export type UserUncheckedCreateWithoutAssignedShiftsCreatedInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
+  passkeys?: Prisma.UserPasskeyUncheckedCreateNestedManyWithoutUserInput
   deactivatedMember?: Prisma.MembershipUncheckedCreateNestedManyWithoutDeactivatedByInput
   otp?: Prisma.OtpUncheckedCreateNestedOneWithoutUserInput
   sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
@@ -11038,6 +12069,10 @@ export type UserUpdateWithoutAssignedShiftsInput = {
   status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   mfaEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  mfaMethod?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaPasswordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaChallenge?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaChallengeExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   mfaSecretEnc?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   mfaBackupCodesHash?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   failedLoginAttempts?: Prisma.IntFieldUpdateOperationsInput | number
@@ -11047,6 +12082,7 @@ export type UserUpdateWithoutAssignedShiftsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  passkeys?: Prisma.UserPasskeyUpdateManyWithoutUserNestedInput
   primaryLocation?: Prisma.LocationUpdateOneWithoutPrimaryUsersNestedInput
   deactivatedMember?: Prisma.MembershipUpdateManyWithoutDeactivatedByNestedInput
   otp?: Prisma.OtpUpdateOneWithoutUserNestedInput
@@ -11111,6 +12147,10 @@ export type UserUncheckedUpdateWithoutAssignedShiftsInput = {
   status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   mfaEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  mfaMethod?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaPasswordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaChallenge?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaChallengeExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   mfaSecretEnc?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   mfaBackupCodesHash?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   failedLoginAttempts?: Prisma.IntFieldUpdateOperationsInput | number
@@ -11121,6 +12161,7 @@ export type UserUncheckedUpdateWithoutAssignedShiftsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  passkeys?: Prisma.UserPasskeyUncheckedUpdateManyWithoutUserNestedInput
   deactivatedMember?: Prisma.MembershipUncheckedUpdateManyWithoutDeactivatedByNestedInput
   otp?: Prisma.OtpUncheckedUpdateOneWithoutUserNestedInput
   sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
@@ -11195,6 +12236,10 @@ export type UserUpdateWithoutAssignedShiftsCreatedInput = {
   status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   mfaEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  mfaMethod?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaPasswordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaChallenge?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaChallengeExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   mfaSecretEnc?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   mfaBackupCodesHash?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   failedLoginAttempts?: Prisma.IntFieldUpdateOperationsInput | number
@@ -11204,6 +12249,7 @@ export type UserUpdateWithoutAssignedShiftsCreatedInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  passkeys?: Prisma.UserPasskeyUpdateManyWithoutUserNestedInput
   primaryLocation?: Prisma.LocationUpdateOneWithoutPrimaryUsersNestedInput
   deactivatedMember?: Prisma.MembershipUpdateManyWithoutDeactivatedByNestedInput
   otp?: Prisma.OtpUpdateOneWithoutUserNestedInput
@@ -11268,6 +12314,10 @@ export type UserUncheckedUpdateWithoutAssignedShiftsCreatedInput = {
   status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   mfaEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  mfaMethod?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaPasswordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaChallenge?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaChallengeExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   mfaSecretEnc?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   mfaBackupCodesHash?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   failedLoginAttempts?: Prisma.IntFieldUpdateOperationsInput | number
@@ -11278,6 +12328,7 @@ export type UserUncheckedUpdateWithoutAssignedShiftsCreatedInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  passkeys?: Prisma.UserPasskeyUncheckedUpdateManyWithoutUserNestedInput
   deactivatedMember?: Prisma.MembershipUncheckedUpdateManyWithoutDeactivatedByNestedInput
   otp?: Prisma.OtpUncheckedUpdateOneWithoutUserNestedInput
   sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
@@ -11341,6 +12392,10 @@ export type UserCreateWithoutSwapsRequestedInput = {
   status?: $Enums.UserStatus
   lastLoginAt?: Date | string | null
   mfaEnabled?: boolean
+  mfaMethod?: string | null
+  mfaPasswordHash?: string | null
+  mfaChallenge?: string | null
+  mfaChallengeExpiresAt?: Date | string | null
   mfaSecretEnc?: string | null
   mfaBackupCodesHash?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   failedLoginAttempts?: number
@@ -11350,6 +12405,7 @@ export type UserCreateWithoutSwapsRequestedInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
+  passkeys?: Prisma.UserPasskeyCreateNestedManyWithoutUserInput
   primaryLocation?: Prisma.LocationCreateNestedOneWithoutPrimaryUsersInput
   deactivatedMember?: Prisma.MembershipCreateNestedManyWithoutDeactivatedByInput
   otp?: Prisma.OtpCreateNestedOneWithoutUserInput
@@ -11414,6 +12470,10 @@ export type UserUncheckedCreateWithoutSwapsRequestedInput = {
   status?: $Enums.UserStatus
   lastLoginAt?: Date | string | null
   mfaEnabled?: boolean
+  mfaMethod?: string | null
+  mfaPasswordHash?: string | null
+  mfaChallenge?: string | null
+  mfaChallengeExpiresAt?: Date | string | null
   mfaSecretEnc?: string | null
   mfaBackupCodesHash?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   failedLoginAttempts?: number
@@ -11424,6 +12484,7 @@ export type UserUncheckedCreateWithoutSwapsRequestedInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
+  passkeys?: Prisma.UserPasskeyUncheckedCreateNestedManyWithoutUserInput
   deactivatedMember?: Prisma.MembershipUncheckedCreateNestedManyWithoutDeactivatedByInput
   otp?: Prisma.OtpUncheckedCreateNestedOneWithoutUserInput
   sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
@@ -11492,6 +12553,10 @@ export type UserCreateWithoutSwapsTargetedInput = {
   status?: $Enums.UserStatus
   lastLoginAt?: Date | string | null
   mfaEnabled?: boolean
+  mfaMethod?: string | null
+  mfaPasswordHash?: string | null
+  mfaChallenge?: string | null
+  mfaChallengeExpiresAt?: Date | string | null
   mfaSecretEnc?: string | null
   mfaBackupCodesHash?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   failedLoginAttempts?: number
@@ -11501,6 +12566,7 @@ export type UserCreateWithoutSwapsTargetedInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
+  passkeys?: Prisma.UserPasskeyCreateNestedManyWithoutUserInput
   primaryLocation?: Prisma.LocationCreateNestedOneWithoutPrimaryUsersInput
   deactivatedMember?: Prisma.MembershipCreateNestedManyWithoutDeactivatedByInput
   otp?: Prisma.OtpCreateNestedOneWithoutUserInput
@@ -11565,6 +12631,10 @@ export type UserUncheckedCreateWithoutSwapsTargetedInput = {
   status?: $Enums.UserStatus
   lastLoginAt?: Date | string | null
   mfaEnabled?: boolean
+  mfaMethod?: string | null
+  mfaPasswordHash?: string | null
+  mfaChallenge?: string | null
+  mfaChallengeExpiresAt?: Date | string | null
   mfaSecretEnc?: string | null
   mfaBackupCodesHash?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   failedLoginAttempts?: number
@@ -11575,6 +12645,7 @@ export type UserUncheckedCreateWithoutSwapsTargetedInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
+  passkeys?: Prisma.UserPasskeyUncheckedCreateNestedManyWithoutUserInput
   deactivatedMember?: Prisma.MembershipUncheckedCreateNestedManyWithoutDeactivatedByInput
   otp?: Prisma.OtpUncheckedCreateNestedOneWithoutUserInput
   sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
@@ -11643,6 +12714,10 @@ export type UserCreateWithoutSwapsApprovedInput = {
   status?: $Enums.UserStatus
   lastLoginAt?: Date | string | null
   mfaEnabled?: boolean
+  mfaMethod?: string | null
+  mfaPasswordHash?: string | null
+  mfaChallenge?: string | null
+  mfaChallengeExpiresAt?: Date | string | null
   mfaSecretEnc?: string | null
   mfaBackupCodesHash?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   failedLoginAttempts?: number
@@ -11652,6 +12727,7 @@ export type UserCreateWithoutSwapsApprovedInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
+  passkeys?: Prisma.UserPasskeyCreateNestedManyWithoutUserInput
   primaryLocation?: Prisma.LocationCreateNestedOneWithoutPrimaryUsersInput
   deactivatedMember?: Prisma.MembershipCreateNestedManyWithoutDeactivatedByInput
   otp?: Prisma.OtpCreateNestedOneWithoutUserInput
@@ -11716,6 +12792,10 @@ export type UserUncheckedCreateWithoutSwapsApprovedInput = {
   status?: $Enums.UserStatus
   lastLoginAt?: Date | string | null
   mfaEnabled?: boolean
+  mfaMethod?: string | null
+  mfaPasswordHash?: string | null
+  mfaChallenge?: string | null
+  mfaChallengeExpiresAt?: Date | string | null
   mfaSecretEnc?: string | null
   mfaBackupCodesHash?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   failedLoginAttempts?: number
@@ -11726,6 +12806,7 @@ export type UserUncheckedCreateWithoutSwapsApprovedInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
+  passkeys?: Prisma.UserPasskeyUncheckedCreateNestedManyWithoutUserInput
   deactivatedMember?: Prisma.MembershipUncheckedCreateNestedManyWithoutDeactivatedByInput
   otp?: Prisma.OtpUncheckedCreateNestedOneWithoutUserInput
   sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
@@ -11805,6 +12886,10 @@ export type UserUpdateWithoutSwapsRequestedInput = {
   status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   mfaEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  mfaMethod?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaPasswordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaChallenge?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaChallengeExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   mfaSecretEnc?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   mfaBackupCodesHash?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   failedLoginAttempts?: Prisma.IntFieldUpdateOperationsInput | number
@@ -11814,6 +12899,7 @@ export type UserUpdateWithoutSwapsRequestedInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  passkeys?: Prisma.UserPasskeyUpdateManyWithoutUserNestedInput
   primaryLocation?: Prisma.LocationUpdateOneWithoutPrimaryUsersNestedInput
   deactivatedMember?: Prisma.MembershipUpdateManyWithoutDeactivatedByNestedInput
   otp?: Prisma.OtpUpdateOneWithoutUserNestedInput
@@ -11878,6 +12964,10 @@ export type UserUncheckedUpdateWithoutSwapsRequestedInput = {
   status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   mfaEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  mfaMethod?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaPasswordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaChallenge?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaChallengeExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   mfaSecretEnc?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   mfaBackupCodesHash?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   failedLoginAttempts?: Prisma.IntFieldUpdateOperationsInput | number
@@ -11888,6 +12978,7 @@ export type UserUncheckedUpdateWithoutSwapsRequestedInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  passkeys?: Prisma.UserPasskeyUncheckedUpdateManyWithoutUserNestedInput
   deactivatedMember?: Prisma.MembershipUncheckedUpdateManyWithoutDeactivatedByNestedInput
   otp?: Prisma.OtpUncheckedUpdateOneWithoutUserNestedInput
   sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
@@ -11962,6 +13053,10 @@ export type UserUpdateWithoutSwapsTargetedInput = {
   status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   mfaEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  mfaMethod?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaPasswordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaChallenge?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaChallengeExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   mfaSecretEnc?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   mfaBackupCodesHash?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   failedLoginAttempts?: Prisma.IntFieldUpdateOperationsInput | number
@@ -11971,6 +13066,7 @@ export type UserUpdateWithoutSwapsTargetedInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  passkeys?: Prisma.UserPasskeyUpdateManyWithoutUserNestedInput
   primaryLocation?: Prisma.LocationUpdateOneWithoutPrimaryUsersNestedInput
   deactivatedMember?: Prisma.MembershipUpdateManyWithoutDeactivatedByNestedInput
   otp?: Prisma.OtpUpdateOneWithoutUserNestedInput
@@ -12035,6 +13131,10 @@ export type UserUncheckedUpdateWithoutSwapsTargetedInput = {
   status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   mfaEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  mfaMethod?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaPasswordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaChallenge?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaChallengeExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   mfaSecretEnc?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   mfaBackupCodesHash?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   failedLoginAttempts?: Prisma.IntFieldUpdateOperationsInput | number
@@ -12045,6 +13145,7 @@ export type UserUncheckedUpdateWithoutSwapsTargetedInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  passkeys?: Prisma.UserPasskeyUncheckedUpdateManyWithoutUserNestedInput
   deactivatedMember?: Prisma.MembershipUncheckedUpdateManyWithoutDeactivatedByNestedInput
   otp?: Prisma.OtpUncheckedUpdateOneWithoutUserNestedInput
   sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
@@ -12119,6 +13220,10 @@ export type UserUpdateWithoutSwapsApprovedInput = {
   status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   mfaEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  mfaMethod?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaPasswordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaChallenge?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaChallengeExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   mfaSecretEnc?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   mfaBackupCodesHash?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   failedLoginAttempts?: Prisma.IntFieldUpdateOperationsInput | number
@@ -12128,6 +13233,7 @@ export type UserUpdateWithoutSwapsApprovedInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  passkeys?: Prisma.UserPasskeyUpdateManyWithoutUserNestedInput
   primaryLocation?: Prisma.LocationUpdateOneWithoutPrimaryUsersNestedInput
   deactivatedMember?: Prisma.MembershipUpdateManyWithoutDeactivatedByNestedInput
   otp?: Prisma.OtpUpdateOneWithoutUserNestedInput
@@ -12192,6 +13298,10 @@ export type UserUncheckedUpdateWithoutSwapsApprovedInput = {
   status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   mfaEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  mfaMethod?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaPasswordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaChallenge?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaChallengeExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   mfaSecretEnc?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   mfaBackupCodesHash?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   failedLoginAttempts?: Prisma.IntFieldUpdateOperationsInput | number
@@ -12202,6 +13312,7 @@ export type UserUncheckedUpdateWithoutSwapsApprovedInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  passkeys?: Prisma.UserPasskeyUncheckedUpdateManyWithoutUserNestedInput
   deactivatedMember?: Prisma.MembershipUncheckedUpdateManyWithoutDeactivatedByNestedInput
   otp?: Prisma.OtpUncheckedUpdateOneWithoutUserNestedInput
   sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
@@ -12265,6 +13376,10 @@ export type UserCreateWithoutShiftAttendancesInput = {
   status?: $Enums.UserStatus
   lastLoginAt?: Date | string | null
   mfaEnabled?: boolean
+  mfaMethod?: string | null
+  mfaPasswordHash?: string | null
+  mfaChallenge?: string | null
+  mfaChallengeExpiresAt?: Date | string | null
   mfaSecretEnc?: string | null
   mfaBackupCodesHash?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   failedLoginAttempts?: number
@@ -12274,6 +13389,7 @@ export type UserCreateWithoutShiftAttendancesInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
+  passkeys?: Prisma.UserPasskeyCreateNestedManyWithoutUserInput
   primaryLocation?: Prisma.LocationCreateNestedOneWithoutPrimaryUsersInput
   deactivatedMember?: Prisma.MembershipCreateNestedManyWithoutDeactivatedByInput
   otp?: Prisma.OtpCreateNestedOneWithoutUserInput
@@ -12338,6 +13454,10 @@ export type UserUncheckedCreateWithoutShiftAttendancesInput = {
   status?: $Enums.UserStatus
   lastLoginAt?: Date | string | null
   mfaEnabled?: boolean
+  mfaMethod?: string | null
+  mfaPasswordHash?: string | null
+  mfaChallenge?: string | null
+  mfaChallengeExpiresAt?: Date | string | null
   mfaSecretEnc?: string | null
   mfaBackupCodesHash?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   failedLoginAttempts?: number
@@ -12348,6 +13468,7 @@ export type UserUncheckedCreateWithoutShiftAttendancesInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
+  passkeys?: Prisma.UserPasskeyUncheckedCreateNestedManyWithoutUserInput
   deactivatedMember?: Prisma.MembershipUncheckedCreateNestedManyWithoutDeactivatedByInput
   otp?: Prisma.OtpUncheckedCreateNestedOneWithoutUserInput
   sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
@@ -12416,6 +13537,10 @@ export type UserCreateWithoutAttendancesAdjustedInput = {
   status?: $Enums.UserStatus
   lastLoginAt?: Date | string | null
   mfaEnabled?: boolean
+  mfaMethod?: string | null
+  mfaPasswordHash?: string | null
+  mfaChallenge?: string | null
+  mfaChallengeExpiresAt?: Date | string | null
   mfaSecretEnc?: string | null
   mfaBackupCodesHash?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   failedLoginAttempts?: number
@@ -12425,6 +13550,7 @@ export type UserCreateWithoutAttendancesAdjustedInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
+  passkeys?: Prisma.UserPasskeyCreateNestedManyWithoutUserInput
   primaryLocation?: Prisma.LocationCreateNestedOneWithoutPrimaryUsersInput
   deactivatedMember?: Prisma.MembershipCreateNestedManyWithoutDeactivatedByInput
   otp?: Prisma.OtpCreateNestedOneWithoutUserInput
@@ -12489,6 +13615,10 @@ export type UserUncheckedCreateWithoutAttendancesAdjustedInput = {
   status?: $Enums.UserStatus
   lastLoginAt?: Date | string | null
   mfaEnabled?: boolean
+  mfaMethod?: string | null
+  mfaPasswordHash?: string | null
+  mfaChallenge?: string | null
+  mfaChallengeExpiresAt?: Date | string | null
   mfaSecretEnc?: string | null
   mfaBackupCodesHash?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   failedLoginAttempts?: number
@@ -12499,6 +13629,7 @@ export type UserUncheckedCreateWithoutAttendancesAdjustedInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
+  passkeys?: Prisma.UserPasskeyUncheckedCreateNestedManyWithoutUserInput
   deactivatedMember?: Prisma.MembershipUncheckedCreateNestedManyWithoutDeactivatedByInput
   otp?: Prisma.OtpUncheckedCreateNestedOneWithoutUserInput
   sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
@@ -12578,6 +13709,10 @@ export type UserUpdateWithoutShiftAttendancesInput = {
   status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   mfaEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  mfaMethod?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaPasswordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaChallenge?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaChallengeExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   mfaSecretEnc?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   mfaBackupCodesHash?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   failedLoginAttempts?: Prisma.IntFieldUpdateOperationsInput | number
@@ -12587,6 +13722,7 @@ export type UserUpdateWithoutShiftAttendancesInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  passkeys?: Prisma.UserPasskeyUpdateManyWithoutUserNestedInput
   primaryLocation?: Prisma.LocationUpdateOneWithoutPrimaryUsersNestedInput
   deactivatedMember?: Prisma.MembershipUpdateManyWithoutDeactivatedByNestedInput
   otp?: Prisma.OtpUpdateOneWithoutUserNestedInput
@@ -12651,6 +13787,10 @@ export type UserUncheckedUpdateWithoutShiftAttendancesInput = {
   status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   mfaEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  mfaMethod?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaPasswordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaChallenge?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaChallengeExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   mfaSecretEnc?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   mfaBackupCodesHash?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   failedLoginAttempts?: Prisma.IntFieldUpdateOperationsInput | number
@@ -12661,6 +13801,7 @@ export type UserUncheckedUpdateWithoutShiftAttendancesInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  passkeys?: Prisma.UserPasskeyUncheckedUpdateManyWithoutUserNestedInput
   deactivatedMember?: Prisma.MembershipUncheckedUpdateManyWithoutDeactivatedByNestedInput
   otp?: Prisma.OtpUncheckedUpdateOneWithoutUserNestedInput
   sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
@@ -12735,6 +13876,10 @@ export type UserUpdateWithoutAttendancesAdjustedInput = {
   status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   mfaEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  mfaMethod?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaPasswordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaChallenge?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaChallengeExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   mfaSecretEnc?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   mfaBackupCodesHash?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   failedLoginAttempts?: Prisma.IntFieldUpdateOperationsInput | number
@@ -12744,6 +13889,7 @@ export type UserUpdateWithoutAttendancesAdjustedInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  passkeys?: Prisma.UserPasskeyUpdateManyWithoutUserNestedInput
   primaryLocation?: Prisma.LocationUpdateOneWithoutPrimaryUsersNestedInput
   deactivatedMember?: Prisma.MembershipUpdateManyWithoutDeactivatedByNestedInput
   otp?: Prisma.OtpUpdateOneWithoutUserNestedInput
@@ -12808,6 +13954,10 @@ export type UserUncheckedUpdateWithoutAttendancesAdjustedInput = {
   status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   mfaEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  mfaMethod?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaPasswordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaChallenge?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaChallengeExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   mfaSecretEnc?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   mfaBackupCodesHash?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   failedLoginAttempts?: Prisma.IntFieldUpdateOperationsInput | number
@@ -12818,6 +13968,7 @@ export type UserUncheckedUpdateWithoutAttendancesAdjustedInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  passkeys?: Prisma.UserPasskeyUncheckedUpdateManyWithoutUserNestedInput
   deactivatedMember?: Prisma.MembershipUncheckedUpdateManyWithoutDeactivatedByNestedInput
   otp?: Prisma.OtpUncheckedUpdateOneWithoutUserNestedInput
   sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
@@ -12881,6 +14032,10 @@ export type UserCreateWithoutAttendanceEventsInput = {
   status?: $Enums.UserStatus
   lastLoginAt?: Date | string | null
   mfaEnabled?: boolean
+  mfaMethod?: string | null
+  mfaPasswordHash?: string | null
+  mfaChallenge?: string | null
+  mfaChallengeExpiresAt?: Date | string | null
   mfaSecretEnc?: string | null
   mfaBackupCodesHash?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   failedLoginAttempts?: number
@@ -12890,6 +14045,7 @@ export type UserCreateWithoutAttendanceEventsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
+  passkeys?: Prisma.UserPasskeyCreateNestedManyWithoutUserInput
   primaryLocation?: Prisma.LocationCreateNestedOneWithoutPrimaryUsersInput
   deactivatedMember?: Prisma.MembershipCreateNestedManyWithoutDeactivatedByInput
   otp?: Prisma.OtpCreateNestedOneWithoutUserInput
@@ -12954,6 +14110,10 @@ export type UserUncheckedCreateWithoutAttendanceEventsInput = {
   status?: $Enums.UserStatus
   lastLoginAt?: Date | string | null
   mfaEnabled?: boolean
+  mfaMethod?: string | null
+  mfaPasswordHash?: string | null
+  mfaChallenge?: string | null
+  mfaChallengeExpiresAt?: Date | string | null
   mfaSecretEnc?: string | null
   mfaBackupCodesHash?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   failedLoginAttempts?: number
@@ -12964,6 +14124,7 @@ export type UserUncheckedCreateWithoutAttendanceEventsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
+  passkeys?: Prisma.UserPasskeyUncheckedCreateNestedManyWithoutUserInput
   deactivatedMember?: Prisma.MembershipUncheckedCreateNestedManyWithoutDeactivatedByInput
   otp?: Prisma.OtpUncheckedCreateNestedOneWithoutUserInput
   sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
@@ -13043,6 +14204,10 @@ export type UserUpdateWithoutAttendanceEventsInput = {
   status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   mfaEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  mfaMethod?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaPasswordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaChallenge?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaChallengeExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   mfaSecretEnc?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   mfaBackupCodesHash?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   failedLoginAttempts?: Prisma.IntFieldUpdateOperationsInput | number
@@ -13052,6 +14217,7 @@ export type UserUpdateWithoutAttendanceEventsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  passkeys?: Prisma.UserPasskeyUpdateManyWithoutUserNestedInput
   primaryLocation?: Prisma.LocationUpdateOneWithoutPrimaryUsersNestedInput
   deactivatedMember?: Prisma.MembershipUpdateManyWithoutDeactivatedByNestedInput
   otp?: Prisma.OtpUpdateOneWithoutUserNestedInput
@@ -13116,6 +14282,10 @@ export type UserUncheckedUpdateWithoutAttendanceEventsInput = {
   status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   mfaEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  mfaMethod?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaPasswordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaChallenge?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaChallengeExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   mfaSecretEnc?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   mfaBackupCodesHash?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   failedLoginAttempts?: Prisma.IntFieldUpdateOperationsInput | number
@@ -13126,6 +14296,7 @@ export type UserUncheckedUpdateWithoutAttendanceEventsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  passkeys?: Prisma.UserPasskeyUncheckedUpdateManyWithoutUserNestedInput
   deactivatedMember?: Prisma.MembershipUncheckedUpdateManyWithoutDeactivatedByNestedInput
   otp?: Prisma.OtpUncheckedUpdateOneWithoutUserNestedInput
   sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
@@ -13189,6 +14360,10 @@ export type UserCreateWithoutShiftAttendanceBreaksInput = {
   status?: $Enums.UserStatus
   lastLoginAt?: Date | string | null
   mfaEnabled?: boolean
+  mfaMethod?: string | null
+  mfaPasswordHash?: string | null
+  mfaChallenge?: string | null
+  mfaChallengeExpiresAt?: Date | string | null
   mfaSecretEnc?: string | null
   mfaBackupCodesHash?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   failedLoginAttempts?: number
@@ -13198,6 +14373,7 @@ export type UserCreateWithoutShiftAttendanceBreaksInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
+  passkeys?: Prisma.UserPasskeyCreateNestedManyWithoutUserInput
   primaryLocation?: Prisma.LocationCreateNestedOneWithoutPrimaryUsersInput
   deactivatedMember?: Prisma.MembershipCreateNestedManyWithoutDeactivatedByInput
   otp?: Prisma.OtpCreateNestedOneWithoutUserInput
@@ -13262,6 +14438,10 @@ export type UserUncheckedCreateWithoutShiftAttendanceBreaksInput = {
   status?: $Enums.UserStatus
   lastLoginAt?: Date | string | null
   mfaEnabled?: boolean
+  mfaMethod?: string | null
+  mfaPasswordHash?: string | null
+  mfaChallenge?: string | null
+  mfaChallengeExpiresAt?: Date | string | null
   mfaSecretEnc?: string | null
   mfaBackupCodesHash?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   failedLoginAttempts?: number
@@ -13272,6 +14452,7 @@ export type UserUncheckedCreateWithoutShiftAttendanceBreaksInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
+  passkeys?: Prisma.UserPasskeyUncheckedCreateNestedManyWithoutUserInput
   deactivatedMember?: Prisma.MembershipUncheckedCreateNestedManyWithoutDeactivatedByInput
   otp?: Prisma.OtpUncheckedCreateNestedOneWithoutUserInput
   sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
@@ -13351,6 +14532,10 @@ export type UserUpdateWithoutShiftAttendanceBreaksInput = {
   status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   mfaEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  mfaMethod?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaPasswordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaChallenge?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaChallengeExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   mfaSecretEnc?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   mfaBackupCodesHash?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   failedLoginAttempts?: Prisma.IntFieldUpdateOperationsInput | number
@@ -13360,6 +14545,7 @@ export type UserUpdateWithoutShiftAttendanceBreaksInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  passkeys?: Prisma.UserPasskeyUpdateManyWithoutUserNestedInput
   primaryLocation?: Prisma.LocationUpdateOneWithoutPrimaryUsersNestedInput
   deactivatedMember?: Prisma.MembershipUpdateManyWithoutDeactivatedByNestedInput
   otp?: Prisma.OtpUpdateOneWithoutUserNestedInput
@@ -13424,6 +14610,10 @@ export type UserUncheckedUpdateWithoutShiftAttendanceBreaksInput = {
   status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   mfaEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  mfaMethod?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaPasswordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaChallenge?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaChallengeExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   mfaSecretEnc?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   mfaBackupCodesHash?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   failedLoginAttempts?: Prisma.IntFieldUpdateOperationsInput | number
@@ -13434,6 +14624,7 @@ export type UserUncheckedUpdateWithoutShiftAttendanceBreaksInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  passkeys?: Prisma.UserPasskeyUncheckedUpdateManyWithoutUserNestedInput
   deactivatedMember?: Prisma.MembershipUncheckedUpdateManyWithoutDeactivatedByNestedInput
   otp?: Prisma.OtpUncheckedUpdateOneWithoutUserNestedInput
   sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
@@ -13497,6 +14688,10 @@ export type UserCreateWithoutEodReportsAuthoredInput = {
   status?: $Enums.UserStatus
   lastLoginAt?: Date | string | null
   mfaEnabled?: boolean
+  mfaMethod?: string | null
+  mfaPasswordHash?: string | null
+  mfaChallenge?: string | null
+  mfaChallengeExpiresAt?: Date | string | null
   mfaSecretEnc?: string | null
   mfaBackupCodesHash?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   failedLoginAttempts?: number
@@ -13506,6 +14701,7 @@ export type UserCreateWithoutEodReportsAuthoredInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
+  passkeys?: Prisma.UserPasskeyCreateNestedManyWithoutUserInput
   primaryLocation?: Prisma.LocationCreateNestedOneWithoutPrimaryUsersInput
   deactivatedMember?: Prisma.MembershipCreateNestedManyWithoutDeactivatedByInput
   otp?: Prisma.OtpCreateNestedOneWithoutUserInput
@@ -13570,6 +14766,10 @@ export type UserUncheckedCreateWithoutEodReportsAuthoredInput = {
   status?: $Enums.UserStatus
   lastLoginAt?: Date | string | null
   mfaEnabled?: boolean
+  mfaMethod?: string | null
+  mfaPasswordHash?: string | null
+  mfaChallenge?: string | null
+  mfaChallengeExpiresAt?: Date | string | null
   mfaSecretEnc?: string | null
   mfaBackupCodesHash?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   failedLoginAttempts?: number
@@ -13580,6 +14780,7 @@ export type UserUncheckedCreateWithoutEodReportsAuthoredInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
+  passkeys?: Prisma.UserPasskeyUncheckedCreateNestedManyWithoutUserInput
   deactivatedMember?: Prisma.MembershipUncheckedCreateNestedManyWithoutDeactivatedByInput
   otp?: Prisma.OtpUncheckedCreateNestedOneWithoutUserInput
   sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
@@ -13648,6 +14849,10 @@ export type UserCreateWithoutEodReportsHandedOverInput = {
   status?: $Enums.UserStatus
   lastLoginAt?: Date | string | null
   mfaEnabled?: boolean
+  mfaMethod?: string | null
+  mfaPasswordHash?: string | null
+  mfaChallenge?: string | null
+  mfaChallengeExpiresAt?: Date | string | null
   mfaSecretEnc?: string | null
   mfaBackupCodesHash?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   failedLoginAttempts?: number
@@ -13657,6 +14862,7 @@ export type UserCreateWithoutEodReportsHandedOverInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
+  passkeys?: Prisma.UserPasskeyCreateNestedManyWithoutUserInput
   primaryLocation?: Prisma.LocationCreateNestedOneWithoutPrimaryUsersInput
   deactivatedMember?: Prisma.MembershipCreateNestedManyWithoutDeactivatedByInput
   otp?: Prisma.OtpCreateNestedOneWithoutUserInput
@@ -13721,6 +14927,10 @@ export type UserUncheckedCreateWithoutEodReportsHandedOverInput = {
   status?: $Enums.UserStatus
   lastLoginAt?: Date | string | null
   mfaEnabled?: boolean
+  mfaMethod?: string | null
+  mfaPasswordHash?: string | null
+  mfaChallenge?: string | null
+  mfaChallengeExpiresAt?: Date | string | null
   mfaSecretEnc?: string | null
   mfaBackupCodesHash?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   failedLoginAttempts?: number
@@ -13731,6 +14941,7 @@ export type UserUncheckedCreateWithoutEodReportsHandedOverInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
+  passkeys?: Prisma.UserPasskeyUncheckedCreateNestedManyWithoutUserInput
   deactivatedMember?: Prisma.MembershipUncheckedCreateNestedManyWithoutDeactivatedByInput
   otp?: Prisma.OtpUncheckedCreateNestedOneWithoutUserInput
   sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
@@ -13799,6 +15010,10 @@ export type UserCreateWithoutEodReportsReviewedInput = {
   status?: $Enums.UserStatus
   lastLoginAt?: Date | string | null
   mfaEnabled?: boolean
+  mfaMethod?: string | null
+  mfaPasswordHash?: string | null
+  mfaChallenge?: string | null
+  mfaChallengeExpiresAt?: Date | string | null
   mfaSecretEnc?: string | null
   mfaBackupCodesHash?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   failedLoginAttempts?: number
@@ -13808,6 +15023,7 @@ export type UserCreateWithoutEodReportsReviewedInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
+  passkeys?: Prisma.UserPasskeyCreateNestedManyWithoutUserInput
   primaryLocation?: Prisma.LocationCreateNestedOneWithoutPrimaryUsersInput
   deactivatedMember?: Prisma.MembershipCreateNestedManyWithoutDeactivatedByInput
   otp?: Prisma.OtpCreateNestedOneWithoutUserInput
@@ -13872,6 +15088,10 @@ export type UserUncheckedCreateWithoutEodReportsReviewedInput = {
   status?: $Enums.UserStatus
   lastLoginAt?: Date | string | null
   mfaEnabled?: boolean
+  mfaMethod?: string | null
+  mfaPasswordHash?: string | null
+  mfaChallenge?: string | null
+  mfaChallengeExpiresAt?: Date | string | null
   mfaSecretEnc?: string | null
   mfaBackupCodesHash?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   failedLoginAttempts?: number
@@ -13882,6 +15102,7 @@ export type UserUncheckedCreateWithoutEodReportsReviewedInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
+  passkeys?: Prisma.UserPasskeyUncheckedCreateNestedManyWithoutUserInput
   deactivatedMember?: Prisma.MembershipUncheckedCreateNestedManyWithoutDeactivatedByInput
   otp?: Prisma.OtpUncheckedCreateNestedOneWithoutUserInput
   sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
@@ -13961,6 +15182,10 @@ export type UserUpdateWithoutEodReportsAuthoredInput = {
   status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   mfaEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  mfaMethod?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaPasswordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaChallenge?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaChallengeExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   mfaSecretEnc?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   mfaBackupCodesHash?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   failedLoginAttempts?: Prisma.IntFieldUpdateOperationsInput | number
@@ -13970,6 +15195,7 @@ export type UserUpdateWithoutEodReportsAuthoredInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  passkeys?: Prisma.UserPasskeyUpdateManyWithoutUserNestedInput
   primaryLocation?: Prisma.LocationUpdateOneWithoutPrimaryUsersNestedInput
   deactivatedMember?: Prisma.MembershipUpdateManyWithoutDeactivatedByNestedInput
   otp?: Prisma.OtpUpdateOneWithoutUserNestedInput
@@ -14034,6 +15260,10 @@ export type UserUncheckedUpdateWithoutEodReportsAuthoredInput = {
   status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   mfaEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  mfaMethod?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaPasswordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaChallenge?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaChallengeExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   mfaSecretEnc?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   mfaBackupCodesHash?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   failedLoginAttempts?: Prisma.IntFieldUpdateOperationsInput | number
@@ -14044,6 +15274,7 @@ export type UserUncheckedUpdateWithoutEodReportsAuthoredInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  passkeys?: Prisma.UserPasskeyUncheckedUpdateManyWithoutUserNestedInput
   deactivatedMember?: Prisma.MembershipUncheckedUpdateManyWithoutDeactivatedByNestedInput
   otp?: Prisma.OtpUncheckedUpdateOneWithoutUserNestedInput
   sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
@@ -14118,6 +15349,10 @@ export type UserUpdateWithoutEodReportsHandedOverInput = {
   status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   mfaEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  mfaMethod?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaPasswordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaChallenge?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaChallengeExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   mfaSecretEnc?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   mfaBackupCodesHash?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   failedLoginAttempts?: Prisma.IntFieldUpdateOperationsInput | number
@@ -14127,6 +15362,7 @@ export type UserUpdateWithoutEodReportsHandedOverInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  passkeys?: Prisma.UserPasskeyUpdateManyWithoutUserNestedInput
   primaryLocation?: Prisma.LocationUpdateOneWithoutPrimaryUsersNestedInput
   deactivatedMember?: Prisma.MembershipUpdateManyWithoutDeactivatedByNestedInput
   otp?: Prisma.OtpUpdateOneWithoutUserNestedInput
@@ -14191,6 +15427,10 @@ export type UserUncheckedUpdateWithoutEodReportsHandedOverInput = {
   status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   mfaEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  mfaMethod?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaPasswordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaChallenge?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaChallengeExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   mfaSecretEnc?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   mfaBackupCodesHash?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   failedLoginAttempts?: Prisma.IntFieldUpdateOperationsInput | number
@@ -14201,6 +15441,7 @@ export type UserUncheckedUpdateWithoutEodReportsHandedOverInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  passkeys?: Prisma.UserPasskeyUncheckedUpdateManyWithoutUserNestedInput
   deactivatedMember?: Prisma.MembershipUncheckedUpdateManyWithoutDeactivatedByNestedInput
   otp?: Prisma.OtpUncheckedUpdateOneWithoutUserNestedInput
   sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
@@ -14275,6 +15516,10 @@ export type UserUpdateWithoutEodReportsReviewedInput = {
   status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   mfaEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  mfaMethod?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaPasswordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaChallenge?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaChallengeExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   mfaSecretEnc?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   mfaBackupCodesHash?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   failedLoginAttempts?: Prisma.IntFieldUpdateOperationsInput | number
@@ -14284,6 +15529,7 @@ export type UserUpdateWithoutEodReportsReviewedInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  passkeys?: Prisma.UserPasskeyUpdateManyWithoutUserNestedInput
   primaryLocation?: Prisma.LocationUpdateOneWithoutPrimaryUsersNestedInput
   deactivatedMember?: Prisma.MembershipUpdateManyWithoutDeactivatedByNestedInput
   otp?: Prisma.OtpUpdateOneWithoutUserNestedInput
@@ -14348,6 +15594,10 @@ export type UserUncheckedUpdateWithoutEodReportsReviewedInput = {
   status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   mfaEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  mfaMethod?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaPasswordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaChallenge?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaChallengeExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   mfaSecretEnc?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   mfaBackupCodesHash?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   failedLoginAttempts?: Prisma.IntFieldUpdateOperationsInput | number
@@ -14358,6 +15608,7 @@ export type UserUncheckedUpdateWithoutEodReportsReviewedInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  passkeys?: Prisma.UserPasskeyUncheckedUpdateManyWithoutUserNestedInput
   deactivatedMember?: Prisma.MembershipUncheckedUpdateManyWithoutDeactivatedByNestedInput
   otp?: Prisma.OtpUncheckedUpdateOneWithoutUserNestedInput
   sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
@@ -14421,6 +15672,10 @@ export type UserCreateWithoutIncidentsReportedInput = {
   status?: $Enums.UserStatus
   lastLoginAt?: Date | string | null
   mfaEnabled?: boolean
+  mfaMethod?: string | null
+  mfaPasswordHash?: string | null
+  mfaChallenge?: string | null
+  mfaChallengeExpiresAt?: Date | string | null
   mfaSecretEnc?: string | null
   mfaBackupCodesHash?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   failedLoginAttempts?: number
@@ -14430,6 +15685,7 @@ export type UserCreateWithoutIncidentsReportedInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
+  passkeys?: Prisma.UserPasskeyCreateNestedManyWithoutUserInput
   primaryLocation?: Prisma.LocationCreateNestedOneWithoutPrimaryUsersInput
   deactivatedMember?: Prisma.MembershipCreateNestedManyWithoutDeactivatedByInput
   otp?: Prisma.OtpCreateNestedOneWithoutUserInput
@@ -14494,6 +15750,10 @@ export type UserUncheckedCreateWithoutIncidentsReportedInput = {
   status?: $Enums.UserStatus
   lastLoginAt?: Date | string | null
   mfaEnabled?: boolean
+  mfaMethod?: string | null
+  mfaPasswordHash?: string | null
+  mfaChallenge?: string | null
+  mfaChallengeExpiresAt?: Date | string | null
   mfaSecretEnc?: string | null
   mfaBackupCodesHash?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   failedLoginAttempts?: number
@@ -14504,6 +15764,7 @@ export type UserUncheckedCreateWithoutIncidentsReportedInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
+  passkeys?: Prisma.UserPasskeyUncheckedCreateNestedManyWithoutUserInput
   deactivatedMember?: Prisma.MembershipUncheckedCreateNestedManyWithoutDeactivatedByInput
   otp?: Prisma.OtpUncheckedCreateNestedOneWithoutUserInput
   sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
@@ -14572,6 +15833,10 @@ export type UserCreateWithoutIncidentsAssignedInput = {
   status?: $Enums.UserStatus
   lastLoginAt?: Date | string | null
   mfaEnabled?: boolean
+  mfaMethod?: string | null
+  mfaPasswordHash?: string | null
+  mfaChallenge?: string | null
+  mfaChallengeExpiresAt?: Date | string | null
   mfaSecretEnc?: string | null
   mfaBackupCodesHash?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   failedLoginAttempts?: number
@@ -14581,6 +15846,7 @@ export type UserCreateWithoutIncidentsAssignedInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
+  passkeys?: Prisma.UserPasskeyCreateNestedManyWithoutUserInput
   primaryLocation?: Prisma.LocationCreateNestedOneWithoutPrimaryUsersInput
   deactivatedMember?: Prisma.MembershipCreateNestedManyWithoutDeactivatedByInput
   otp?: Prisma.OtpCreateNestedOneWithoutUserInput
@@ -14645,6 +15911,10 @@ export type UserUncheckedCreateWithoutIncidentsAssignedInput = {
   status?: $Enums.UserStatus
   lastLoginAt?: Date | string | null
   mfaEnabled?: boolean
+  mfaMethod?: string | null
+  mfaPasswordHash?: string | null
+  mfaChallenge?: string | null
+  mfaChallengeExpiresAt?: Date | string | null
   mfaSecretEnc?: string | null
   mfaBackupCodesHash?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   failedLoginAttempts?: number
@@ -14655,6 +15925,7 @@ export type UserUncheckedCreateWithoutIncidentsAssignedInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
+  passkeys?: Prisma.UserPasskeyUncheckedCreateNestedManyWithoutUserInput
   deactivatedMember?: Prisma.MembershipUncheckedCreateNestedManyWithoutDeactivatedByInput
   otp?: Prisma.OtpUncheckedCreateNestedOneWithoutUserInput
   sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
@@ -14734,6 +16005,10 @@ export type UserUpdateWithoutIncidentsReportedInput = {
   status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   mfaEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  mfaMethod?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaPasswordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaChallenge?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaChallengeExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   mfaSecretEnc?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   mfaBackupCodesHash?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   failedLoginAttempts?: Prisma.IntFieldUpdateOperationsInput | number
@@ -14743,6 +16018,7 @@ export type UserUpdateWithoutIncidentsReportedInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  passkeys?: Prisma.UserPasskeyUpdateManyWithoutUserNestedInput
   primaryLocation?: Prisma.LocationUpdateOneWithoutPrimaryUsersNestedInput
   deactivatedMember?: Prisma.MembershipUpdateManyWithoutDeactivatedByNestedInput
   otp?: Prisma.OtpUpdateOneWithoutUserNestedInput
@@ -14807,6 +16083,10 @@ export type UserUncheckedUpdateWithoutIncidentsReportedInput = {
   status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   mfaEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  mfaMethod?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaPasswordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaChallenge?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaChallengeExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   mfaSecretEnc?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   mfaBackupCodesHash?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   failedLoginAttempts?: Prisma.IntFieldUpdateOperationsInput | number
@@ -14817,6 +16097,7 @@ export type UserUncheckedUpdateWithoutIncidentsReportedInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  passkeys?: Prisma.UserPasskeyUncheckedUpdateManyWithoutUserNestedInput
   deactivatedMember?: Prisma.MembershipUncheckedUpdateManyWithoutDeactivatedByNestedInput
   otp?: Prisma.OtpUncheckedUpdateOneWithoutUserNestedInput
   sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
@@ -14891,6 +16172,10 @@ export type UserUpdateWithoutIncidentsAssignedInput = {
   status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   mfaEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  mfaMethod?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaPasswordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaChallenge?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaChallengeExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   mfaSecretEnc?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   mfaBackupCodesHash?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   failedLoginAttempts?: Prisma.IntFieldUpdateOperationsInput | number
@@ -14900,6 +16185,7 @@ export type UserUpdateWithoutIncidentsAssignedInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  passkeys?: Prisma.UserPasskeyUpdateManyWithoutUserNestedInput
   primaryLocation?: Prisma.LocationUpdateOneWithoutPrimaryUsersNestedInput
   deactivatedMember?: Prisma.MembershipUpdateManyWithoutDeactivatedByNestedInput
   otp?: Prisma.OtpUpdateOneWithoutUserNestedInput
@@ -14964,6 +16250,10 @@ export type UserUncheckedUpdateWithoutIncidentsAssignedInput = {
   status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   mfaEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  mfaMethod?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaPasswordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaChallenge?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaChallengeExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   mfaSecretEnc?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   mfaBackupCodesHash?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   failedLoginAttempts?: Prisma.IntFieldUpdateOperationsInput | number
@@ -14974,6 +16264,7 @@ export type UserUncheckedUpdateWithoutIncidentsAssignedInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  passkeys?: Prisma.UserPasskeyUncheckedUpdateManyWithoutUserNestedInput
   deactivatedMember?: Prisma.MembershipUncheckedUpdateManyWithoutDeactivatedByNestedInput
   otp?: Prisma.OtpUncheckedUpdateOneWithoutUserNestedInput
   sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
@@ -15037,6 +16328,10 @@ export type UserCreateWithoutTimesheetEntriesInput = {
   status?: $Enums.UserStatus
   lastLoginAt?: Date | string | null
   mfaEnabled?: boolean
+  mfaMethod?: string | null
+  mfaPasswordHash?: string | null
+  mfaChallenge?: string | null
+  mfaChallengeExpiresAt?: Date | string | null
   mfaSecretEnc?: string | null
   mfaBackupCodesHash?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   failedLoginAttempts?: number
@@ -15046,6 +16341,7 @@ export type UserCreateWithoutTimesheetEntriesInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
+  passkeys?: Prisma.UserPasskeyCreateNestedManyWithoutUserInput
   primaryLocation?: Prisma.LocationCreateNestedOneWithoutPrimaryUsersInput
   deactivatedMember?: Prisma.MembershipCreateNestedManyWithoutDeactivatedByInput
   otp?: Prisma.OtpCreateNestedOneWithoutUserInput
@@ -15110,6 +16406,10 @@ export type UserUncheckedCreateWithoutTimesheetEntriesInput = {
   status?: $Enums.UserStatus
   lastLoginAt?: Date | string | null
   mfaEnabled?: boolean
+  mfaMethod?: string | null
+  mfaPasswordHash?: string | null
+  mfaChallenge?: string | null
+  mfaChallengeExpiresAt?: Date | string | null
   mfaSecretEnc?: string | null
   mfaBackupCodesHash?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   failedLoginAttempts?: number
@@ -15120,6 +16420,7 @@ export type UserUncheckedCreateWithoutTimesheetEntriesInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
+  passkeys?: Prisma.UserPasskeyUncheckedCreateNestedManyWithoutUserInput
   deactivatedMember?: Prisma.MembershipUncheckedCreateNestedManyWithoutDeactivatedByInput
   otp?: Prisma.OtpUncheckedCreateNestedOneWithoutUserInput
   sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
@@ -15188,6 +16489,10 @@ export type UserCreateWithoutTimesheetEntriesReviewedInput = {
   status?: $Enums.UserStatus
   lastLoginAt?: Date | string | null
   mfaEnabled?: boolean
+  mfaMethod?: string | null
+  mfaPasswordHash?: string | null
+  mfaChallenge?: string | null
+  mfaChallengeExpiresAt?: Date | string | null
   mfaSecretEnc?: string | null
   mfaBackupCodesHash?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   failedLoginAttempts?: number
@@ -15197,6 +16502,7 @@ export type UserCreateWithoutTimesheetEntriesReviewedInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
+  passkeys?: Prisma.UserPasskeyCreateNestedManyWithoutUserInput
   primaryLocation?: Prisma.LocationCreateNestedOneWithoutPrimaryUsersInput
   deactivatedMember?: Prisma.MembershipCreateNestedManyWithoutDeactivatedByInput
   otp?: Prisma.OtpCreateNestedOneWithoutUserInput
@@ -15261,6 +16567,10 @@ export type UserUncheckedCreateWithoutTimesheetEntriesReviewedInput = {
   status?: $Enums.UserStatus
   lastLoginAt?: Date | string | null
   mfaEnabled?: boolean
+  mfaMethod?: string | null
+  mfaPasswordHash?: string | null
+  mfaChallenge?: string | null
+  mfaChallengeExpiresAt?: Date | string | null
   mfaSecretEnc?: string | null
   mfaBackupCodesHash?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   failedLoginAttempts?: number
@@ -15271,6 +16581,7 @@ export type UserUncheckedCreateWithoutTimesheetEntriesReviewedInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
+  passkeys?: Prisma.UserPasskeyUncheckedCreateNestedManyWithoutUserInput
   deactivatedMember?: Prisma.MembershipUncheckedCreateNestedManyWithoutDeactivatedByInput
   otp?: Prisma.OtpUncheckedCreateNestedOneWithoutUserInput
   sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
@@ -15350,6 +16661,10 @@ export type UserUpdateWithoutTimesheetEntriesInput = {
   status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   mfaEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  mfaMethod?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaPasswordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaChallenge?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaChallengeExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   mfaSecretEnc?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   mfaBackupCodesHash?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   failedLoginAttempts?: Prisma.IntFieldUpdateOperationsInput | number
@@ -15359,6 +16674,7 @@ export type UserUpdateWithoutTimesheetEntriesInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  passkeys?: Prisma.UserPasskeyUpdateManyWithoutUserNestedInput
   primaryLocation?: Prisma.LocationUpdateOneWithoutPrimaryUsersNestedInput
   deactivatedMember?: Prisma.MembershipUpdateManyWithoutDeactivatedByNestedInput
   otp?: Prisma.OtpUpdateOneWithoutUserNestedInput
@@ -15423,6 +16739,10 @@ export type UserUncheckedUpdateWithoutTimesheetEntriesInput = {
   status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   mfaEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  mfaMethod?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaPasswordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaChallenge?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaChallengeExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   mfaSecretEnc?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   mfaBackupCodesHash?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   failedLoginAttempts?: Prisma.IntFieldUpdateOperationsInput | number
@@ -15433,6 +16753,7 @@ export type UserUncheckedUpdateWithoutTimesheetEntriesInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  passkeys?: Prisma.UserPasskeyUncheckedUpdateManyWithoutUserNestedInput
   deactivatedMember?: Prisma.MembershipUncheckedUpdateManyWithoutDeactivatedByNestedInput
   otp?: Prisma.OtpUncheckedUpdateOneWithoutUserNestedInput
   sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
@@ -15507,6 +16828,10 @@ export type UserUpdateWithoutTimesheetEntriesReviewedInput = {
   status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   mfaEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  mfaMethod?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaPasswordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaChallenge?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaChallengeExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   mfaSecretEnc?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   mfaBackupCodesHash?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   failedLoginAttempts?: Prisma.IntFieldUpdateOperationsInput | number
@@ -15516,6 +16841,7 @@ export type UserUpdateWithoutTimesheetEntriesReviewedInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  passkeys?: Prisma.UserPasskeyUpdateManyWithoutUserNestedInput
   primaryLocation?: Prisma.LocationUpdateOneWithoutPrimaryUsersNestedInput
   deactivatedMember?: Prisma.MembershipUpdateManyWithoutDeactivatedByNestedInput
   otp?: Prisma.OtpUpdateOneWithoutUserNestedInput
@@ -15580,6 +16906,10 @@ export type UserUncheckedUpdateWithoutTimesheetEntriesReviewedInput = {
   status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   mfaEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  mfaMethod?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaPasswordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaChallenge?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaChallengeExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   mfaSecretEnc?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   mfaBackupCodesHash?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   failedLoginAttempts?: Prisma.IntFieldUpdateOperationsInput | number
@@ -15590,6 +16920,7 @@ export type UserUncheckedUpdateWithoutTimesheetEntriesReviewedInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  passkeys?: Prisma.UserPasskeyUncheckedUpdateManyWithoutUserNestedInput
   deactivatedMember?: Prisma.MembershipUncheckedUpdateManyWithoutDeactivatedByNestedInput
   otp?: Prisma.OtpUncheckedUpdateOneWithoutUserNestedInput
   sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
@@ -15653,6 +16984,10 @@ export type UserCreateWithoutTimesheetsReviewedInput = {
   status?: $Enums.UserStatus
   lastLoginAt?: Date | string | null
   mfaEnabled?: boolean
+  mfaMethod?: string | null
+  mfaPasswordHash?: string | null
+  mfaChallenge?: string | null
+  mfaChallengeExpiresAt?: Date | string | null
   mfaSecretEnc?: string | null
   mfaBackupCodesHash?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   failedLoginAttempts?: number
@@ -15662,6 +16997,7 @@ export type UserCreateWithoutTimesheetsReviewedInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
+  passkeys?: Prisma.UserPasskeyCreateNestedManyWithoutUserInput
   primaryLocation?: Prisma.LocationCreateNestedOneWithoutPrimaryUsersInput
   deactivatedMember?: Prisma.MembershipCreateNestedManyWithoutDeactivatedByInput
   otp?: Prisma.OtpCreateNestedOneWithoutUserInput
@@ -15726,6 +17062,10 @@ export type UserUncheckedCreateWithoutTimesheetsReviewedInput = {
   status?: $Enums.UserStatus
   lastLoginAt?: Date | string | null
   mfaEnabled?: boolean
+  mfaMethod?: string | null
+  mfaPasswordHash?: string | null
+  mfaChallenge?: string | null
+  mfaChallengeExpiresAt?: Date | string | null
   mfaSecretEnc?: string | null
   mfaBackupCodesHash?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   failedLoginAttempts?: number
@@ -15736,6 +17076,7 @@ export type UserUncheckedCreateWithoutTimesheetsReviewedInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
+  passkeys?: Prisma.UserPasskeyUncheckedCreateNestedManyWithoutUserInput
   deactivatedMember?: Prisma.MembershipUncheckedCreateNestedManyWithoutDeactivatedByInput
   otp?: Prisma.OtpUncheckedCreateNestedOneWithoutUserInput
   sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
@@ -15815,6 +17156,10 @@ export type UserUpdateWithoutTimesheetsReviewedInput = {
   status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   mfaEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  mfaMethod?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaPasswordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaChallenge?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaChallengeExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   mfaSecretEnc?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   mfaBackupCodesHash?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   failedLoginAttempts?: Prisma.IntFieldUpdateOperationsInput | number
@@ -15824,6 +17169,7 @@ export type UserUpdateWithoutTimesheetsReviewedInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  passkeys?: Prisma.UserPasskeyUpdateManyWithoutUserNestedInput
   primaryLocation?: Prisma.LocationUpdateOneWithoutPrimaryUsersNestedInput
   deactivatedMember?: Prisma.MembershipUpdateManyWithoutDeactivatedByNestedInput
   otp?: Prisma.OtpUpdateOneWithoutUserNestedInput
@@ -15888,6 +17234,10 @@ export type UserUncheckedUpdateWithoutTimesheetsReviewedInput = {
   status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   mfaEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  mfaMethod?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaPasswordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaChallenge?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaChallengeExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   mfaSecretEnc?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   mfaBackupCodesHash?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   failedLoginAttempts?: Prisma.IntFieldUpdateOperationsInput | number
@@ -15898,6 +17248,7 @@ export type UserUncheckedUpdateWithoutTimesheetsReviewedInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  passkeys?: Prisma.UserPasskeyUncheckedUpdateManyWithoutUserNestedInput
   deactivatedMember?: Prisma.MembershipUncheckedUpdateManyWithoutDeactivatedByNestedInput
   otp?: Prisma.OtpUncheckedUpdateOneWithoutUserNestedInput
   sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
@@ -15961,6 +17312,10 @@ export type UserCreateWithoutDispenseRecordsHandledInput = {
   status?: $Enums.UserStatus
   lastLoginAt?: Date | string | null
   mfaEnabled?: boolean
+  mfaMethod?: string | null
+  mfaPasswordHash?: string | null
+  mfaChallenge?: string | null
+  mfaChallengeExpiresAt?: Date | string | null
   mfaSecretEnc?: string | null
   mfaBackupCodesHash?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   failedLoginAttempts?: number
@@ -15970,6 +17325,7 @@ export type UserCreateWithoutDispenseRecordsHandledInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
+  passkeys?: Prisma.UserPasskeyCreateNestedManyWithoutUserInput
   primaryLocation?: Prisma.LocationCreateNestedOneWithoutPrimaryUsersInput
   deactivatedMember?: Prisma.MembershipCreateNestedManyWithoutDeactivatedByInput
   otp?: Prisma.OtpCreateNestedOneWithoutUserInput
@@ -16034,6 +17390,10 @@ export type UserUncheckedCreateWithoutDispenseRecordsHandledInput = {
   status?: $Enums.UserStatus
   lastLoginAt?: Date | string | null
   mfaEnabled?: boolean
+  mfaMethod?: string | null
+  mfaPasswordHash?: string | null
+  mfaChallenge?: string | null
+  mfaChallengeExpiresAt?: Date | string | null
   mfaSecretEnc?: string | null
   mfaBackupCodesHash?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   failedLoginAttempts?: number
@@ -16044,6 +17404,7 @@ export type UserUncheckedCreateWithoutDispenseRecordsHandledInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
+  passkeys?: Prisma.UserPasskeyUncheckedCreateNestedManyWithoutUserInput
   deactivatedMember?: Prisma.MembershipUncheckedCreateNestedManyWithoutDeactivatedByInput
   otp?: Prisma.OtpUncheckedCreateNestedOneWithoutUserInput
   sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
@@ -16123,6 +17484,10 @@ export type UserUpdateWithoutDispenseRecordsHandledInput = {
   status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   mfaEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  mfaMethod?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaPasswordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaChallenge?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaChallengeExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   mfaSecretEnc?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   mfaBackupCodesHash?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   failedLoginAttempts?: Prisma.IntFieldUpdateOperationsInput | number
@@ -16132,6 +17497,7 @@ export type UserUpdateWithoutDispenseRecordsHandledInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  passkeys?: Prisma.UserPasskeyUpdateManyWithoutUserNestedInput
   primaryLocation?: Prisma.LocationUpdateOneWithoutPrimaryUsersNestedInput
   deactivatedMember?: Prisma.MembershipUpdateManyWithoutDeactivatedByNestedInput
   otp?: Prisma.OtpUpdateOneWithoutUserNestedInput
@@ -16196,6 +17562,10 @@ export type UserUncheckedUpdateWithoutDispenseRecordsHandledInput = {
   status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   mfaEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  mfaMethod?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaPasswordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaChallenge?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaChallengeExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   mfaSecretEnc?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   mfaBackupCodesHash?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   failedLoginAttempts?: Prisma.IntFieldUpdateOperationsInput | number
@@ -16206,6 +17576,7 @@ export type UserUncheckedUpdateWithoutDispenseRecordsHandledInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  passkeys?: Prisma.UserPasskeyUncheckedUpdateManyWithoutUserNestedInput
   deactivatedMember?: Prisma.MembershipUncheckedUpdateManyWithoutDeactivatedByNestedInput
   otp?: Prisma.OtpUncheckedUpdateOneWithoutUserNestedInput
   sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
@@ -16269,6 +17640,10 @@ export type UserCreateWithoutRadiologyOrdersOrderedInput = {
   status?: $Enums.UserStatus
   lastLoginAt?: Date | string | null
   mfaEnabled?: boolean
+  mfaMethod?: string | null
+  mfaPasswordHash?: string | null
+  mfaChallenge?: string | null
+  mfaChallengeExpiresAt?: Date | string | null
   mfaSecretEnc?: string | null
   mfaBackupCodesHash?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   failedLoginAttempts?: number
@@ -16278,6 +17653,7 @@ export type UserCreateWithoutRadiologyOrdersOrderedInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
+  passkeys?: Prisma.UserPasskeyCreateNestedManyWithoutUserInput
   primaryLocation?: Prisma.LocationCreateNestedOneWithoutPrimaryUsersInput
   deactivatedMember?: Prisma.MembershipCreateNestedManyWithoutDeactivatedByInput
   otp?: Prisma.OtpCreateNestedOneWithoutUserInput
@@ -16342,6 +17718,10 @@ export type UserUncheckedCreateWithoutRadiologyOrdersOrderedInput = {
   status?: $Enums.UserStatus
   lastLoginAt?: Date | string | null
   mfaEnabled?: boolean
+  mfaMethod?: string | null
+  mfaPasswordHash?: string | null
+  mfaChallenge?: string | null
+  mfaChallengeExpiresAt?: Date | string | null
   mfaSecretEnc?: string | null
   mfaBackupCodesHash?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   failedLoginAttempts?: number
@@ -16352,6 +17732,7 @@ export type UserUncheckedCreateWithoutRadiologyOrdersOrderedInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
+  passkeys?: Prisma.UserPasskeyUncheckedCreateNestedManyWithoutUserInput
   deactivatedMember?: Prisma.MembershipUncheckedCreateNestedManyWithoutDeactivatedByInput
   otp?: Prisma.OtpUncheckedCreateNestedOneWithoutUserInput
   sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
@@ -16431,6 +17812,10 @@ export type UserUpdateWithoutRadiologyOrdersOrderedInput = {
   status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   mfaEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  mfaMethod?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaPasswordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaChallenge?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaChallengeExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   mfaSecretEnc?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   mfaBackupCodesHash?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   failedLoginAttempts?: Prisma.IntFieldUpdateOperationsInput | number
@@ -16440,6 +17825,7 @@ export type UserUpdateWithoutRadiologyOrdersOrderedInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  passkeys?: Prisma.UserPasskeyUpdateManyWithoutUserNestedInput
   primaryLocation?: Prisma.LocationUpdateOneWithoutPrimaryUsersNestedInput
   deactivatedMember?: Prisma.MembershipUpdateManyWithoutDeactivatedByNestedInput
   otp?: Prisma.OtpUpdateOneWithoutUserNestedInput
@@ -16504,6 +17890,10 @@ export type UserUncheckedUpdateWithoutRadiologyOrdersOrderedInput = {
   status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   mfaEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  mfaMethod?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaPasswordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaChallenge?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaChallengeExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   mfaSecretEnc?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   mfaBackupCodesHash?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   failedLoginAttempts?: Prisma.IntFieldUpdateOperationsInput | number
@@ -16514,6 +17904,7 @@ export type UserUncheckedUpdateWithoutRadiologyOrdersOrderedInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  passkeys?: Prisma.UserPasskeyUncheckedUpdateManyWithoutUserNestedInput
   deactivatedMember?: Prisma.MembershipUncheckedUpdateManyWithoutDeactivatedByNestedInput
   otp?: Prisma.OtpUncheckedUpdateOneWithoutUserNestedInput
   sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
@@ -16577,6 +17968,10 @@ export type UserCreateWithoutAuditLogsInput = {
   status?: $Enums.UserStatus
   lastLoginAt?: Date | string | null
   mfaEnabled?: boolean
+  mfaMethod?: string | null
+  mfaPasswordHash?: string | null
+  mfaChallenge?: string | null
+  mfaChallengeExpiresAt?: Date | string | null
   mfaSecretEnc?: string | null
   mfaBackupCodesHash?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   failedLoginAttempts?: number
@@ -16586,6 +17981,7 @@ export type UserCreateWithoutAuditLogsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
+  passkeys?: Prisma.UserPasskeyCreateNestedManyWithoutUserInput
   primaryLocation?: Prisma.LocationCreateNestedOneWithoutPrimaryUsersInput
   deactivatedMember?: Prisma.MembershipCreateNestedManyWithoutDeactivatedByInput
   otp?: Prisma.OtpCreateNestedOneWithoutUserInput
@@ -16650,6 +18046,10 @@ export type UserUncheckedCreateWithoutAuditLogsInput = {
   status?: $Enums.UserStatus
   lastLoginAt?: Date | string | null
   mfaEnabled?: boolean
+  mfaMethod?: string | null
+  mfaPasswordHash?: string | null
+  mfaChallenge?: string | null
+  mfaChallengeExpiresAt?: Date | string | null
   mfaSecretEnc?: string | null
   mfaBackupCodesHash?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   failedLoginAttempts?: number
@@ -16660,6 +18060,7 @@ export type UserUncheckedCreateWithoutAuditLogsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
+  passkeys?: Prisma.UserPasskeyUncheckedCreateNestedManyWithoutUserInput
   deactivatedMember?: Prisma.MembershipUncheckedCreateNestedManyWithoutDeactivatedByInput
   otp?: Prisma.OtpUncheckedCreateNestedOneWithoutUserInput
   sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
@@ -16739,6 +18140,10 @@ export type UserUpdateWithoutAuditLogsInput = {
   status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   mfaEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  mfaMethod?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaPasswordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaChallenge?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaChallengeExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   mfaSecretEnc?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   mfaBackupCodesHash?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   failedLoginAttempts?: Prisma.IntFieldUpdateOperationsInput | number
@@ -16748,6 +18153,7 @@ export type UserUpdateWithoutAuditLogsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  passkeys?: Prisma.UserPasskeyUpdateManyWithoutUserNestedInput
   primaryLocation?: Prisma.LocationUpdateOneWithoutPrimaryUsersNestedInput
   deactivatedMember?: Prisma.MembershipUpdateManyWithoutDeactivatedByNestedInput
   otp?: Prisma.OtpUpdateOneWithoutUserNestedInput
@@ -16812,6 +18218,10 @@ export type UserUncheckedUpdateWithoutAuditLogsInput = {
   status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   mfaEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  mfaMethod?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaPasswordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaChallenge?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaChallengeExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   mfaSecretEnc?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   mfaBackupCodesHash?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   failedLoginAttempts?: Prisma.IntFieldUpdateOperationsInput | number
@@ -16822,6 +18232,7 @@ export type UserUncheckedUpdateWithoutAuditLogsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  passkeys?: Prisma.UserPasskeyUncheckedUpdateManyWithoutUserNestedInput
   deactivatedMember?: Prisma.MembershipUncheckedUpdateManyWithoutDeactivatedByNestedInput
   otp?: Prisma.OtpUncheckedUpdateOneWithoutUserNestedInput
   sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
@@ -16885,6 +18296,10 @@ export type UserCreateWithoutNotificationsInput = {
   status?: $Enums.UserStatus
   lastLoginAt?: Date | string | null
   mfaEnabled?: boolean
+  mfaMethod?: string | null
+  mfaPasswordHash?: string | null
+  mfaChallenge?: string | null
+  mfaChallengeExpiresAt?: Date | string | null
   mfaSecretEnc?: string | null
   mfaBackupCodesHash?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   failedLoginAttempts?: number
@@ -16894,6 +18309,7 @@ export type UserCreateWithoutNotificationsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
+  passkeys?: Prisma.UserPasskeyCreateNestedManyWithoutUserInput
   primaryLocation?: Prisma.LocationCreateNestedOneWithoutPrimaryUsersInput
   deactivatedMember?: Prisma.MembershipCreateNestedManyWithoutDeactivatedByInput
   otp?: Prisma.OtpCreateNestedOneWithoutUserInput
@@ -16958,6 +18374,10 @@ export type UserUncheckedCreateWithoutNotificationsInput = {
   status?: $Enums.UserStatus
   lastLoginAt?: Date | string | null
   mfaEnabled?: boolean
+  mfaMethod?: string | null
+  mfaPasswordHash?: string | null
+  mfaChallenge?: string | null
+  mfaChallengeExpiresAt?: Date | string | null
   mfaSecretEnc?: string | null
   mfaBackupCodesHash?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   failedLoginAttempts?: number
@@ -16968,6 +18388,7 @@ export type UserUncheckedCreateWithoutNotificationsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
+  passkeys?: Prisma.UserPasskeyUncheckedCreateNestedManyWithoutUserInput
   deactivatedMember?: Prisma.MembershipUncheckedCreateNestedManyWithoutDeactivatedByInput
   otp?: Prisma.OtpUncheckedCreateNestedOneWithoutUserInput
   sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
@@ -17047,6 +18468,10 @@ export type UserUpdateWithoutNotificationsInput = {
   status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   mfaEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  mfaMethod?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaPasswordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaChallenge?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaChallengeExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   mfaSecretEnc?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   mfaBackupCodesHash?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   failedLoginAttempts?: Prisma.IntFieldUpdateOperationsInput | number
@@ -17056,6 +18481,7 @@ export type UserUpdateWithoutNotificationsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  passkeys?: Prisma.UserPasskeyUpdateManyWithoutUserNestedInput
   primaryLocation?: Prisma.LocationUpdateOneWithoutPrimaryUsersNestedInput
   deactivatedMember?: Prisma.MembershipUpdateManyWithoutDeactivatedByNestedInput
   otp?: Prisma.OtpUpdateOneWithoutUserNestedInput
@@ -17120,6 +18546,10 @@ export type UserUncheckedUpdateWithoutNotificationsInput = {
   status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   mfaEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  mfaMethod?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaPasswordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaChallenge?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaChallengeExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   mfaSecretEnc?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   mfaBackupCodesHash?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   failedLoginAttempts?: Prisma.IntFieldUpdateOperationsInput | number
@@ -17130,6 +18560,7 @@ export type UserUncheckedUpdateWithoutNotificationsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  passkeys?: Prisma.UserPasskeyUncheckedUpdateManyWithoutUserNestedInput
   deactivatedMember?: Prisma.MembershipUncheckedUpdateManyWithoutDeactivatedByNestedInput
   otp?: Prisma.OtpUncheckedUpdateOneWithoutUserNestedInput
   sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
@@ -17193,6 +18624,10 @@ export type UserCreateWithoutUploadedFilesInput = {
   status?: $Enums.UserStatus
   lastLoginAt?: Date | string | null
   mfaEnabled?: boolean
+  mfaMethod?: string | null
+  mfaPasswordHash?: string | null
+  mfaChallenge?: string | null
+  mfaChallengeExpiresAt?: Date | string | null
   mfaSecretEnc?: string | null
   mfaBackupCodesHash?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   failedLoginAttempts?: number
@@ -17202,6 +18637,7 @@ export type UserCreateWithoutUploadedFilesInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
+  passkeys?: Prisma.UserPasskeyCreateNestedManyWithoutUserInput
   primaryLocation?: Prisma.LocationCreateNestedOneWithoutPrimaryUsersInput
   deactivatedMember?: Prisma.MembershipCreateNestedManyWithoutDeactivatedByInput
   otp?: Prisma.OtpCreateNestedOneWithoutUserInput
@@ -17266,6 +18702,10 @@ export type UserUncheckedCreateWithoutUploadedFilesInput = {
   status?: $Enums.UserStatus
   lastLoginAt?: Date | string | null
   mfaEnabled?: boolean
+  mfaMethod?: string | null
+  mfaPasswordHash?: string | null
+  mfaChallenge?: string | null
+  mfaChallengeExpiresAt?: Date | string | null
   mfaSecretEnc?: string | null
   mfaBackupCodesHash?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   failedLoginAttempts?: number
@@ -17276,6 +18716,7 @@ export type UserUncheckedCreateWithoutUploadedFilesInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
+  passkeys?: Prisma.UserPasskeyUncheckedCreateNestedManyWithoutUserInput
   deactivatedMember?: Prisma.MembershipUncheckedCreateNestedManyWithoutDeactivatedByInput
   otp?: Prisma.OtpUncheckedCreateNestedOneWithoutUserInput
   sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
@@ -17355,6 +18796,10 @@ export type UserUpdateWithoutUploadedFilesInput = {
   status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   mfaEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  mfaMethod?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaPasswordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaChallenge?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaChallengeExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   mfaSecretEnc?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   mfaBackupCodesHash?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   failedLoginAttempts?: Prisma.IntFieldUpdateOperationsInput | number
@@ -17364,6 +18809,7 @@ export type UserUpdateWithoutUploadedFilesInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  passkeys?: Prisma.UserPasskeyUpdateManyWithoutUserNestedInput
   primaryLocation?: Prisma.LocationUpdateOneWithoutPrimaryUsersNestedInput
   deactivatedMember?: Prisma.MembershipUpdateManyWithoutDeactivatedByNestedInput
   otp?: Prisma.OtpUpdateOneWithoutUserNestedInput
@@ -17428,6 +18874,10 @@ export type UserUncheckedUpdateWithoutUploadedFilesInput = {
   status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   mfaEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  mfaMethod?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaPasswordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaChallenge?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaChallengeExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   mfaSecretEnc?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   mfaBackupCodesHash?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   failedLoginAttempts?: Prisma.IntFieldUpdateOperationsInput | number
@@ -17438,6 +18888,7 @@ export type UserUncheckedUpdateWithoutUploadedFilesInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  passkeys?: Prisma.UserPasskeyUncheckedUpdateManyWithoutUserNestedInput
   deactivatedMember?: Prisma.MembershipUncheckedUpdateManyWithoutDeactivatedByNestedInput
   otp?: Prisma.OtpUncheckedUpdateOneWithoutUserNestedInput
   sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
@@ -17501,6 +18952,10 @@ export type UserCreateManyPrimaryLocationInput = {
   status?: $Enums.UserStatus
   lastLoginAt?: Date | string | null
   mfaEnabled?: boolean
+  mfaMethod?: string | null
+  mfaPasswordHash?: string | null
+  mfaChallenge?: string | null
+  mfaChallengeExpiresAt?: Date | string | null
   mfaSecretEnc?: string | null
   mfaBackupCodesHash?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   failedLoginAttempts?: number
@@ -17524,6 +18979,10 @@ export type UserUpdateWithoutPrimaryLocationInput = {
   status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   mfaEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  mfaMethod?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaPasswordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaChallenge?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaChallengeExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   mfaSecretEnc?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   mfaBackupCodesHash?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   failedLoginAttempts?: Prisma.IntFieldUpdateOperationsInput | number
@@ -17533,6 +18992,7 @@ export type UserUpdateWithoutPrimaryLocationInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  passkeys?: Prisma.UserPasskeyUpdateManyWithoutUserNestedInput
   deactivatedMember?: Prisma.MembershipUpdateManyWithoutDeactivatedByNestedInput
   otp?: Prisma.OtpUpdateOneWithoutUserNestedInput
   sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
@@ -17597,6 +19057,10 @@ export type UserUncheckedUpdateWithoutPrimaryLocationInput = {
   status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   mfaEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  mfaMethod?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaPasswordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaChallenge?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaChallengeExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   mfaSecretEnc?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   mfaBackupCodesHash?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   failedLoginAttempts?: Prisma.IntFieldUpdateOperationsInput | number
@@ -17606,6 +19070,7 @@ export type UserUncheckedUpdateWithoutPrimaryLocationInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  passkeys?: Prisma.UserPasskeyUncheckedUpdateManyWithoutUserNestedInput
   deactivatedMember?: Prisma.MembershipUncheckedUpdateManyWithoutDeactivatedByNestedInput
   otp?: Prisma.OtpUncheckedUpdateOneWithoutUserNestedInput
   sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
@@ -17670,6 +19135,10 @@ export type UserUncheckedUpdateManyWithoutPrimaryLocationInput = {
   status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   mfaEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  mfaMethod?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaPasswordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaChallenge?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaChallengeExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   mfaSecretEnc?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   mfaBackupCodesHash?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   failedLoginAttempts?: Prisma.IntFieldUpdateOperationsInput | number
@@ -17687,6 +19156,7 @@ export type UserUncheckedUpdateManyWithoutPrimaryLocationInput = {
  */
 
 export type UserCountOutputType = {
+  passkeys: number
   deactivatedMember: number
   sessions: number
   memberships: number
@@ -17739,6 +19209,7 @@ export type UserCountOutputType = {
 }
 
 export type UserCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  passkeys?: boolean | UserCountOutputTypeCountPasskeysArgs
   deactivatedMember?: boolean | UserCountOutputTypeCountDeactivatedMemberArgs
   sessions?: boolean | UserCountOutputTypeCountSessionsArgs
   memberships?: boolean | UserCountOutputTypeCountMembershipsArgs
@@ -17798,6 +19269,13 @@ export type UserCountOutputTypeDefaultArgs<ExtArgs extends runtime.Types.Extensi
    * Select specific fields to fetch from the UserCountOutputType
    */
   select?: Prisma.UserCountOutputTypeSelect<ExtArgs> | null
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountPasskeysArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.UserPasskeyWhereInput
 }
 
 /**
@@ -18156,6 +19634,10 @@ export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   status?: boolean
   lastLoginAt?: boolean
   mfaEnabled?: boolean
+  mfaMethod?: boolean
+  mfaPasswordHash?: boolean
+  mfaChallenge?: boolean
+  mfaChallengeExpiresAt?: boolean
   mfaSecretEnc?: boolean
   mfaBackupCodesHash?: boolean
   failedLoginAttempts?: boolean
@@ -18166,6 +19648,7 @@ export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   createdAt?: boolean
   updatedAt?: boolean
   deletedAt?: boolean
+  passkeys?: boolean | Prisma.User$passkeysArgs<ExtArgs>
   primaryLocation?: boolean | Prisma.User$primaryLocationArgs<ExtArgs>
   deactivatedMember?: boolean | Prisma.User$deactivatedMemberArgs<ExtArgs>
   otp?: boolean | Prisma.User$otpArgs<ExtArgs>
@@ -18234,6 +19717,10 @@ export type UserSelectScalar = {
   status?: boolean
   lastLoginAt?: boolean
   mfaEnabled?: boolean
+  mfaMethod?: boolean
+  mfaPasswordHash?: boolean
+  mfaChallenge?: boolean
+  mfaChallengeExpiresAt?: boolean
   mfaSecretEnc?: boolean
   mfaBackupCodesHash?: boolean
   failedLoginAttempts?: boolean
@@ -18246,8 +19733,9 @@ export type UserSelectScalar = {
   deletedAt?: boolean
 }
 
-export type UserOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "firstName" | "lastName" | "otherNames" | "email" | "phone" | "passwordHash" | "hasPassword" | "status" | "lastLoginAt" | "mfaEnabled" | "mfaSecretEnc" | "mfaBackupCodesHash" | "failedLoginAttempts" | "lockedUntil" | "primaryLocationId" | "profileUrl" | "hasChangePassword" | "createdAt" | "updatedAt" | "deletedAt", ExtArgs["result"]["user"]>
+export type UserOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "firstName" | "lastName" | "otherNames" | "email" | "phone" | "passwordHash" | "hasPassword" | "status" | "lastLoginAt" | "mfaEnabled" | "mfaMethod" | "mfaPasswordHash" | "mfaChallenge" | "mfaChallengeExpiresAt" | "mfaSecretEnc" | "mfaBackupCodesHash" | "failedLoginAttempts" | "lockedUntil" | "primaryLocationId" | "profileUrl" | "hasChangePassword" | "createdAt" | "updatedAt" | "deletedAt", ExtArgs["result"]["user"]>
 export type UserInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  passkeys?: boolean | Prisma.User$passkeysArgs<ExtArgs>
   primaryLocation?: boolean | Prisma.User$primaryLocationArgs<ExtArgs>
   deactivatedMember?: boolean | Prisma.User$deactivatedMemberArgs<ExtArgs>
   otp?: boolean | Prisma.User$otpArgs<ExtArgs>
@@ -18305,6 +19793,7 @@ export type UserInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
 export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "User"
   objects: {
+    passkeys: Prisma.$UserPasskeyPayload<ExtArgs>[]
     primaryLocation: Prisma.$LocationPayload<ExtArgs> | null
     deactivatedMember: Prisma.$MembershipPayload<ExtArgs>[]
     otp: Prisma.$OtpPayload<ExtArgs> | null
@@ -18369,6 +19858,10 @@ export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     status: $Enums.UserStatus
     lastLoginAt: Date | null
     mfaEnabled: boolean
+    mfaMethod: string | null
+    mfaPasswordHash: string | null
+    mfaChallenge: string | null
+    mfaChallengeExpiresAt: Date | null
     mfaSecretEnc: string | null
     mfaBackupCodesHash: runtime.JsonValue | null
     failedLoginAttempts: number
@@ -18719,6 +20212,7 @@ readonly fields: UserFieldRefs;
  */
 export interface Prisma__UserClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
+  passkeys<T extends Prisma.User$passkeysArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$passkeysArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$UserPasskeyPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   primaryLocation<T extends Prisma.User$primaryLocationArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$primaryLocationArgs<ExtArgs>>): Prisma.Prisma__LocationClient<runtime.Types.Result.GetResult<Prisma.$LocationPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   deactivatedMember<T extends Prisma.User$deactivatedMemberArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$deactivatedMemberArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$MembershipPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   otp<T extends Prisma.User$otpArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$otpArgs<ExtArgs>>): Prisma.Prisma__OtpClient<runtime.Types.Result.GetResult<Prisma.$OtpPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
@@ -18810,6 +20304,10 @@ export interface UserFieldRefs {
   readonly status: Prisma.FieldRef<"User", 'UserStatus'>
   readonly lastLoginAt: Prisma.FieldRef<"User", 'DateTime'>
   readonly mfaEnabled: Prisma.FieldRef<"User", 'Boolean'>
+  readonly mfaMethod: Prisma.FieldRef<"User", 'String'>
+  readonly mfaPasswordHash: Prisma.FieldRef<"User", 'String'>
+  readonly mfaChallenge: Prisma.FieldRef<"User", 'String'>
+  readonly mfaChallengeExpiresAt: Prisma.FieldRef<"User", 'DateTime'>
   readonly mfaSecretEnc: Prisma.FieldRef<"User", 'String'>
   readonly mfaBackupCodesHash: Prisma.FieldRef<"User", 'Json'>
   readonly failedLoginAttempts: Prisma.FieldRef<"User", 'Int'>
@@ -19165,6 +20663,30 @@ export type UserDeleteManyArgs<ExtArgs extends runtime.Types.Extensions.Internal
    * Limit how many Users to delete.
    */
   limit?: number
+}
+
+/**
+ * User.passkeys
+ */
+export type User$passkeysArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the UserPasskey
+   */
+  select?: Prisma.UserPasskeySelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the UserPasskey
+   */
+  omit?: Prisma.UserPasskeyOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.UserPasskeyInclude<ExtArgs> | null
+  where?: Prisma.UserPasskeyWhereInput
+  orderBy?: Prisma.UserPasskeyOrderByWithRelationInput | Prisma.UserPasskeyOrderByWithRelationInput[]
+  cursor?: Prisma.UserPasskeyWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.UserPasskeyScalarFieldEnum | Prisma.UserPasskeyScalarFieldEnum[]
 }
 
 /**

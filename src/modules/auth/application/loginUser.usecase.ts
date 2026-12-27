@@ -25,14 +25,32 @@ import {
 } from "../../memberRole/domain/membershipRole.entity";
 import { MembershipRoleRepository } from "../../memberRole/domain/membershipRole.repository";
 import { db } from "../../../shared/kernel/prisma";
-import { mfaService } from "../../compliance/mfa.service";
+import { mfaService, type WebAuthnAssertionInput } from "../../compliance/mfa.service";
 import { UnauthorizedError } from "../../../errors";
 
 export interface LoginInput {
   id: string;
   email: string;
   password: string;
-  mfaCode?: string;
+  mfaCode?: string | undefined;
+  mfaPassword?: string | undefined;
+  mfaAssertion?: WebAuthnAssertionInput | undefined;
+  originHeader?: string | undefined;
+}
+
+export interface LoginMfaRequiredResult {
+  mfaRequired: true;
+  mfaMethod: string | null;
+  hasMfaPassword: boolean;
+  hasBiometric: boolean;
+  hasPasskey: boolean;
+  webauthnOptions: {
+    challenge: string;
+    rpId: string;
+    timeout: number;
+    userVerification: "required" | "preferred";
+    allowCredentials: Array<{ id: string; type: "public-key" }>;
+  } | null;
 }
 
 export interface LoginResult {
@@ -58,7 +76,9 @@ export class LoginUserUseCase {
     private staffProfileRepo: StaffProfileRepository,
   ) {}
 
-  async execute(input: LoginInput): Promise<LoginResult> {
+  async execute(
+    input: LoginInput,
+  ): Promise<LoginResult | LoginMfaRequiredResult> {
     const tenant = await this.tenants.findById(input.id);
     if (!tenant) throw new InvalidCredentialsError();
     const user = await this.users.findByEmail(input.email);
@@ -101,12 +121,39 @@ export class LoginUserUseCase {
     }
 
     if (secState?.mfaEnabled) {
-      if (!input.mfaCode) {
-        throw new UnauthorizedError("MFA code is required for this account");
+      if (!input.mfaCode && !input.mfaPassword && !input.mfaAssertion) {
+        const opts = await mfaService.createPasskeyAuthOptions(
+          user.id,
+          input.originHeader,
+        );
+        return {
+          mfaRequired: true,
+          mfaMethod: opts.mfaMethod,
+          hasMfaPassword: opts.hasMfaPassword,
+          hasBiometric: opts.hasBiometric,
+          hasPasskey: opts.hasPasskey,
+          webauthnOptions: opts.webauthnOptions,
+        };
       }
-      const mfaOk = await mfaService.verifyUserMfaCode(user.id, input.mfaCode);
+
+      let mfaOk = false;
+      if (input.mfaAssertion) {
+        mfaOk = await mfaService.verifyPasskeyAssertion(
+          user.id,
+          input.mfaAssertion,
+          input.originHeader,
+        );
+      } else if (input.mfaPassword) {
+        mfaOk = await mfaService.verifyUserMfaPassword(
+          user.id,
+          input.mfaPassword,
+        );
+      } else if (input.mfaCode) {
+        mfaOk = await mfaService.verifyUserMfaCode(user.id, input.mfaCode);
+      }
+
       if (!mfaOk) {
-        throw new UnauthorizedError("Invalid MFA verification code");
+        throw new UnauthorizedError("Invalid MFA verification");
       }
     }
 

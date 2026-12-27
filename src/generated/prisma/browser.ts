@@ -125,6 +125,11 @@ export type User = Prisma.UserModel
  */
 export type Session = Prisma.SessionModel
 /**
+ * Model UserPasskey
+ * 
+ */
+export type UserPasskey = Prisma.UserPasskeyModel
+/**
  * Model Admission
  * 
  */

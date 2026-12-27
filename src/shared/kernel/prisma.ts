@@ -4,9 +4,25 @@ import { AsyncLocalStorage } from "node:async_hooks";
 import { currentTenantIdOrUndefined } from "./tenantContext";
 import { ForbiddenError } from "../../errors";
 
-const adapter = new PrismaMariaDb(
+const dbUrl = new URL(
   process.env.DATABASE_URL || "mysql://localhost:3306/healthcare_mgt_system",
 );
+const isLocal = ["localhost", "127.0.0.1"].includes(dbUrl.hostname);
+
+const allowPublicKeyRetrieval =
+  isLocal || dbUrl.searchParams.get("allowPublicKeyRetrieval") === "true";
+
+const adapter = new PrismaMariaDb({
+  host: dbUrl.hostname,
+  port: Number(dbUrl.port || 3306),
+  user: decodeURIComponent(dbUrl.username),
+  password: decodeURIComponent(dbUrl.password),
+  database: dbUrl.pathname.slice(1),
+  ...(isLocal ? { ssl: false } : { ssl: { rejectUnauthorized: true } }),
+  allowPublicKeyRetrieval,
+  connectTimeout: 10_000,
+  connectionLimit: 10,
+});
 
 const basePrisma = new PrismaClient({
   adapter,

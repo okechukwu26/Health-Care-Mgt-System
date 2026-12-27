@@ -83,7 +83,131 @@ const presignQuerySchema = z.object({
   expiresIn: z.coerce.number().int().min(60).max(900).optional(),
 });
 
+const mfaPasswordSchema = z.object({
+  password: z.string().trim().min(6, "Must be at least 6 characters").max(128),
+});
+
+const passkeyRegisterOptionsSchema = z.object({
+  mode: z.enum(["BIOMETRIC", "PASSKEY"]),
+});
+
+const passkeyRegisterVerifySchema = z.object({
+  credentialId: z.string().min(1).max(512),
+  publicKeySpki: z.string().min(1),
+  algorithm: z.number().int(),
+  clientDataJSON: z.string().min(1),
+  mode: z.enum(["BIOMETRIC", "PASSKEY"]),
+  label: z.string().trim().min(1).max(120).optional(),
+});
+
+const mfaAssertionSchema = z.object({
+  credentialId: z.string().min(1).max(512),
+  clientDataJSON: z.string().min(1),
+  authenticatorData: z.string().min(1),
+  signature: z.string().min(1),
+});
+
+const mfaDisableSchema = z.object({
+  code: z.string().trim().min(6).max(16).optional(),
+  mfaPassword: z.string().trim().min(1).max(128).optional(),
+  mfaAssertion: mfaAssertionSchema.optional(),
+});
+
 // ── MFA (self-service for authenticated staff) ─────────────────────────────
+router.get("/mfa/status", async (req: Request, res: Response, next: NextFunction) => {
+  try {
+    const auth = req.auth as AuthContext;
+    const data = await mfaService.getStatus(auth.userId);
+    successHandler(res, { data, message: "MFA status retrieved", statusCode: 200 });
+  } catch (err) {
+    next(err);
+  }
+});
+
+router.post(
+  "/mfa/password",
+  validate({ body: mfaPasswordSchema }),
+  async (req: Request, res: Response, next: NextFunction) => {
+    try {
+      const auth = req.auth as AuthContext;
+      const data = await mfaService.enablePasswordMfa(
+        auth.userId,
+        req.body.password,
+      );
+      successHandler(res, {
+        data,
+        message: "Security password MFA enabled",
+        statusCode: 200,
+      });
+    } catch (err) {
+      next(err);
+    }
+  },
+);
+
+router.post(
+  "/mfa/passkey/register/options",
+  validate({ body: passkeyRegisterOptionsSchema }),
+  async (req: Request, res: Response, next: NextFunction) => {
+    try {
+      const auth = req.auth as AuthContext;
+      const data = await mfaService.createPasskeyRegistrationOptions(
+        auth.userId,
+        req.body.mode,
+        req.header("origin"),
+      );
+      successHandler(res, {
+        data,
+        message: "Passkey registration options generated",
+        statusCode: 200,
+      });
+    } catch (err) {
+      next(err);
+    }
+  },
+);
+
+router.post(
+  "/mfa/passkey/register/verify",
+  validate({ body: passkeyRegisterVerifySchema }),
+  async (req: Request, res: Response, next: NextFunction) => {
+    try {
+      const auth = req.auth as AuthContext;
+      const data = await mfaService.verifyPasskeyRegistration(
+        auth.userId,
+        req.body,
+        req.header("origin"),
+      );
+      successHandler(res, {
+        data,
+        message:
+          req.body.mode === "BIOMETRIC"
+            ? "Device biometric MFA enabled"
+            : "Passkey MFA enabled",
+        statusCode: 200,
+      });
+    } catch (err) {
+      next(err);
+    }
+  },
+);
+
+router.delete(
+  "/mfa/passkey/:id",
+  async (req: Request, res: Response, next: NextFunction) => {
+    try {
+      const auth = req.auth as AuthContext;
+      const data = await mfaService.removePasskey(
+        auth.userId,
+        String(req.params.id),
+      );
+      successHandler(res, { data, message: "Passkey removed", statusCode: 200 });
+    } catch (err) {
+      next(err);
+    }
+  },
+);
+
 router.post("/mfa/setup", async (req: Request, res: Response, next: NextFunction) => {
   try {
     const auth = req.auth as AuthContext;
@@ -110,11 +234,16 @@ router.post(
 
 router.post(
   "/mfa/disable",
-  validate({ body: mfaCodeSchema }),
+  validate({ body: mfaDisableSchema }),
   async (req: Request, res: Response, next: NextFunction) => {
     try {
       const auth = req.auth as AuthContext;
-      const data = await mfaService.disableMfa(auth.userId, req.body.code);
+      const data = await mfaService.disableMfa(auth.userId, {
+        code: req.body.code,
+        mfaPassword: req.body.mfaPassword,
+        mfaAssertion: req.body.mfaAssertion,
+        originHeader: req.header("origin"),
+      });
       successHandler(res, { data, message: "MFA disabled", statusCode: 200 });
     } catch (err) {
       next(err);

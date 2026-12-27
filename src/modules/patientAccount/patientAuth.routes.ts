@@ -1,4 +1,7 @@
 import { NextFunction, Request, Response, Router } from "express";
+import { z } from "zod";
+import { DataSubjectRequestType } from "../../generated/prisma/enums";
+import { consentAndDsrService } from "../compliance/consent-dsr.service";
 import { successHandler } from "../../shared/middleware/successHandler";
 import { validate } from "../../shared/middleware/validate";
 import {
@@ -463,6 +466,64 @@ protectedRouter.patch(
       const data = await updateAppointmentStatusUsecase.cancel(id, tenantId, parsed.reason);
       eventBus.emit("appointment.changed", { appointmentId: id, action: "CANCELLED", tenantId });
       successHandler(res, { data, message: "appointment cancelled", statusCode: 200 });
+    } catch (error) {
+      next(error);
+    }
+  },
+);
+
+const patientDsrSchema = z.object({
+  type: z.nativeEnum(DataSubjectRequestType),
+  details: z.string().trim().max(2000).optional(),
+});
+
+protectedRouter.get(
+  "/privacy",
+  async (req: Request, res: Response, next: NextFunction) => {
+    try {
+      const { patientId, tenantId } = req.patientAuth as PatientAuthContext;
+      const [consents, requests] = await Promise.all([
+        consentAndDsrService.listPatientConsents(tenantId, patientId),
+        db().dataSubjectRequest.findMany({
+          where: { tenantId, patientId },
+          orderBy: { createdAt: "desc" },
+        }),
+      ]);
+      successHandler(res, {
+        data: { consents, requests },
+        message: "Patient privacy records retrieved",
+        statusCode: 200,
+      });
+    } catch (error) {
+      next(error);
+    }
+  },
+);
+
+protectedRouter.post(
+  "/privacy/dsr",
+  validate({ body: patientDsrSchema }),
+  async (req: Request, res: Response, next: NextFunction) => {
+    try {
+      const { patientId, tenantId, patientAccountId } =
+        req.patientAuth as PatientAuthContext;
+      const account = await db().patientAccount.findUnique({
+        where: { id: patientAccountId },
+        select: { email: true },
+      });
+      const data = await consentAndDsrService.createDsr({
+        tenantId,
+        patientId,
+        type: req.body.type,
+        ...(account?.email ? { requestedByEmail: account.email } : {}),
+        ...(req.body.details ? { details: req.body.details } : {}),
+        actorUserId: "",
+      });
+      successHandler(res, {
+        data,
+        message: "Data subject request submitted",
+        statusCode: 201,
+      });
     } catch (error) {
       next(error);
     }

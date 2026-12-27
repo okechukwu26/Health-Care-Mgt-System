@@ -22,6 +22,7 @@ import {
 } from "./validation";
 
 const router = Router();
+const publicRouter = Router();
 const service = new AdminOperationsService();
 
 /**
@@ -34,8 +35,8 @@ const service = new AdminOperationsService();
  *       200:
  *         description: Resolved feature flags and maintenanceMode status
  */
-router.get(
-  "/public/flags",
+publicRouter.get(
+  "/flags",
   async (req: Request, res: Response, next: NextFunction) => {
     try {
       const tenantId =
@@ -44,6 +45,34 @@ router.get(
       successHandler(res, {
         data,
         message: "Public feature flags fetched",
+        statusCode: 200,
+      });
+    } catch (error) {
+      next(error);
+    }
+  },
+);
+
+/**
+ * @openapi
+ * /api/v1/admin/operations/public/announcements:
+ *   get:
+ *     tags: [Admin Operations]
+ *     summary: Public read endpoint for active facility/platform announcements
+ *     responses:
+ *       200:
+ *         description: Active announcements
+ */
+publicRouter.get(
+  "/announcements",
+  async (req: Request, res: Response, next: NextFunction) => {
+    try {
+      const tenantId =
+        typeof req.query.tenantId === "string" ? req.query.tenantId : undefined;
+      const data = await service.listActiveAnnouncements(tenantId);
+      successHandler(res, {
+        data,
+        message: "Public announcements fetched",
         statusCode: 200,
       });
     } catch (error) {
@@ -516,3 +545,4 @@ router.delete(
 );
 
 export const AdminOperationsRouter = router;
+export const AdminOperationsPublicRouter = publicRouter;

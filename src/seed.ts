@@ -1,24 +1,11 @@
 import "dotenv/config";
 import bcrypt from "bcryptjs";
+import { fileURLToPath } from "node:url";
 import { prisma } from "./shared/kernel/prisma";
 import { PERMISSIONS } from "./constants/permission";
 import { v7 as uuid7 } from "uuid";
 import { seedPlans } from "./sub";
 import { RegionSeeder } from "./location";
-
-async function main() {
-  try {
-    console.log("Seed");
-    await seedPlans();
-    await createPermissions();
-    await RegionSeeder();
-    await seedFeatureFlags();
-    await seedPlatformAdmin();
-    console.log("seeder successfuly");
-  } catch (error) {
-    console.log(error);
-  }
-}
 
 const seedPlatformAdmin = async () => {
   const email = (
@@ -96,9 +83,6 @@ const createPermissions = async () => {
     await prisma.permission.createMany({ data: toCreate });
   }
 
-  // updateMany can't vary values per row, so updates still need a loop —
-  // but now it's plain sequential queries outside a transaction, not
-  // gated by a single shared 60s clock.
   for (const perm of toUpdate) {
     await prisma.permission.update({
       where: { code: perm.code },
@@ -114,7 +98,31 @@ const createPermissions = async () => {
   }
 };
 
-main()
-  .catch(console.error)
+/**
+ * Idempotent database seed. Safe to run in the background after the HTTP server
+ * starts — does NOT disconnect the shared Prisma client.
+ */
+export async function runSeed(): Promise<void> {
+  const startedAt = Date.now();
+  console.log("[seed] Starting database seed...");
+  await seedPlans();
+  await createPermissions();
+  await RegionSeeder();
+  await seedFeatureFlags();
+  await seedPlatformAdmin();
+  console.log(`[seed] Completed successfully in ${Date.now() - startedAt}ms`);
+}
 
-  .finally(() => prisma.$disconnect());
+// Allow running directly via CLI (`npm run prisma:seed`)
+const isDirectRun =
+  typeof process.argv[1] === "string" &&
+  fileURLToPath(import.meta.url) === process.argv[1];
+
+if (isDirectRun) {
+  runSeed()
+    .catch((err) => {
+      console.error("[seed] Failed:", err);
+      process.exitCode = 1;
+    })
+    .finally(() => prisma.$disconnect());
+}

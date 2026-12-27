@@ -72,6 +72,7 @@ export const ModelName = {
   Role: 'Role',
   User: 'User',
   Session: 'Session',
+  UserPasskey: 'UserPasskey',
   Admission: 'Admission',
   Appointment: 'Appointment',
   AppointmentChangeRequest: 'AppointmentChangeRequest',
@@ -494,6 +495,10 @@ export const UserScalarFieldEnum = {
   status: 'status',
   lastLoginAt: 'lastLoginAt',
   mfaEnabled: 'mfaEnabled',
+  mfaMethod: 'mfaMethod',
+  mfaPasswordHash: 'mfaPasswordHash',
+  mfaChallenge: 'mfaChallenge',
+  mfaChallengeExpiresAt: 'mfaChallengeExpiresAt',
   mfaSecretEnc: 'mfaSecretEnc',
   mfaBackupCodesHash: 'mfaBackupCodesHash',
   failedLoginAttempts: 'failedLoginAttempts',
@@ -526,6 +531,22 @@ export const SessionScalarFieldEnum = {
 } as const
 
 export type SessionScalarFieldEnum = (typeof SessionScalarFieldEnum)[keyof typeof SessionScalarFieldEnum]
+
+
+export const UserPasskeyScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  credentialId: 'credentialId',
+  publicKeySpki: 'publicKeySpki',
+  algorithm: 'algorithm',
+  deviceType: 'deviceType',
+  label: 'label',
+  counter: 'counter',
+  lastUsedAt: 'lastUsedAt',
+  createdAt: 'createdAt'
+} as const
+
+export type UserPasskeyScalarFieldEnum = (typeof UserPasskeyScalarFieldEnum)[keyof typeof UserPasskeyScalarFieldEnum]
 
 
 export const AdmissionScalarFieldEnum = {
@@ -2498,6 +2519,9 @@ export const UserOrderByRelevanceFieldEnum = {
   email: 'email',
   phone: 'phone',
   passwordHash: 'passwordHash',
+  mfaMethod: 'mfaMethod',
+  mfaPasswordHash: 'mfaPasswordHash',
+  mfaChallenge: 'mfaChallenge',
   mfaSecretEnc: 'mfaSecretEnc',
   primaryLocationId: 'primaryLocationId',
   profileUrl: 'profileUrl'
@@ -2518,6 +2542,18 @@ export const SessionOrderByRelevanceFieldEnum = {
 } as const
 
 export type SessionOrderByRelevanceFieldEnum = (typeof SessionOrderByRelevanceFieldEnum)[keyof typeof SessionOrderByRelevanceFieldEnum]
+
+
+export const UserPasskeyOrderByRelevanceFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  credentialId: 'credentialId',
+  publicKeySpki: 'publicKeySpki',
+  deviceType: 'deviceType',
+  label: 'label'
+} as const
+
+export type UserPasskeyOrderByRelevanceFieldEnum = (typeof UserPasskeyOrderByRelevanceFieldEnum)[keyof typeof UserPasskeyOrderByRelevanceFieldEnum]
 
 
 export const AdmissionOrderByRelevanceFieldEnum = {

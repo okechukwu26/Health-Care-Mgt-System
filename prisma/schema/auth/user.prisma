@@ -26,9 +26,14 @@ model User {
   hasPassword  Boolean    @default(false)
   status       UserStatus @default(ACTIVE)
   lastLoginAt         DateTime?
-  mfaEnabled          Boolean   @default(false)
-  mfaSecretEnc        String?   @db.Text
-  mfaBackupCodesHash  Json?
+  mfaEnabled            Boolean   @default(false)
+  mfaMethod             String?   @db.VarChar(32)
+  mfaPasswordHash       String?   @db.Text
+  mfaChallenge          String?   @db.VarChar(128)
+  mfaChallengeExpiresAt DateTime?
+  mfaSecretEnc          String?   @db.Text
+  mfaBackupCodesHash    Json?
+  passkeys              UserPasskey[]
   failedLoginAttempts Int       @default(0)
   lockedUntil         DateTime?
 
@@ -127,4 +132,20 @@ model Session {
   @@index([userId, revokedAt])
   @@index([expiresAt])
   @@index([locationId])
+}
+
+model UserPasskey {
+  id            String    @id @default(uuid())
+  userId        String
+  user          User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  credentialId  String    @unique @db.VarChar(512)
+  publicKeySpki String    @db.Text
+  algorithm     Int       @default(-7)
+  deviceType    String    @default("PASSKEY") @db.VarChar(32)
+  label         String    @db.VarChar(120)
+  counter       BigInt    @default(0)
+  lastUsedAt    DateTime?
+  createdAt     DateTime  @default(now())
+
+  @@index([userId])
 }
