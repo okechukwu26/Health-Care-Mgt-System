@@ -107,9 +107,9 @@ export async function runSeed(): Promise<void> {
   console.log("[seed] Starting database seed...");
   // await seedPlans();
   // await createPermissions();
-  // await RegionSeeder();
-  // await seedFeatureFlags();
-  await seedPlatformAdmin();
+  await RegionSeeder();
+  await seedFeatureFlags();
+  //await seedPlatformAdmin();
   console.log(`[seed] Completed successfully in ${Date.now() - startedAt}ms`);
 }
 
