@@ -1,0 +1,271 @@
+enum TicketType {
+  BUG
+  COMPLAINT
+  FEATURE_REQUEST
+  IMPROVEMENT
+  OTHER
+}
+
+enum TicketPriority {
+  LOW
+  MEDIUM
+  HIGH
+  URGENT
+}
+
+enum TicketStatus {
+  OPEN
+  IN_PROGRESS
+  WAITING_ON_USER
+  RESOLVED
+  CLOSED
+}
+
+enum AnnouncementSeverity {
+  INFO
+  WARNING
+  CRITICAL
+}
+
+enum PlatformAdminRole {
+  SUPER_ADMIN
+  SUPPORT
+  VIEWER
+}
+
+model PlatformAdmin {
+  id           String            @id @default(uuid())
+  email        String            @unique
+  firstName    String
+  lastName     String
+  passwordHash String
+  role         PlatformAdminRole @default(SUPPORT)
+  isActive     Boolean           @default(true)
+  lastLoginAt  DateTime?
+
+  sessions       PlatformAdminSession[]
+  ticketComments TicketComment[]        @relation("TicketCommentPlatformAuthor")
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([isActive])
+}
+
+model PlatformAdminSession {
+  id               String        @id @default(uuid())
+  adminId          String
+  admin            PlatformAdmin @relation(fields: [adminId], references: [id], onDelete: Cascade)
+  refreshTokenHash String        @unique @db.VarChar(64)
+  userAgent        String?
+  ipAddress        String?
+  revokedAt        DateTime?
+  expiresAt        DateTime
+  createdAt        DateTime      @default(now())
+
+  @@index([adminId, revokedAt])
+  @@index([expiresAt])
+}
+
+model Ticket {
+  id       String @id @default(uuid())
+  tenantId String
+  tenant   Tenant @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+
+  ticketNo   String  @db.VarChar(32)
+  authorId   String
+  author     User    @relation("TicketAuthor", fields: [authorId], references: [id])
+  assigneeId String?
+  assignee   User?   @relation("TicketAssignee", fields: [assigneeId], references: [id], onDelete: SetNull)
+
+  title       String         @db.VarChar(255)
+  description String         @db.Text
+  type        TicketType
+  priority    TicketPriority @default(MEDIUM)
+  status      TicketStatus   @default(OPEN)
+
+  containsPotentialPii Boolean @default(false)
+  piiFlagReason        String? @db.VarChar(255)
+
+  firstRespondedAt DateTime?
+  resolvedAt       DateTime?
+  closedAt         DateTime?
+
+  comments    TicketComment[]
+  attachments TicketAttachment[]
+  tags        TicketTagAssignment[]
+
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+  deletedAt DateTime?
+
+  @@unique([tenantId, ticketNo])
+  @@index([tenantId, status, createdAt])
+  @@index([tenantId, assigneeId, status])
+  @@index([tenantId, authorId, createdAt])
+  @@index([tenantId, type])
+  @@index([tenantId, priority])
+}
+
+model TicketComment {
+  id       String @id @default(uuid())
+  tenantId String
+  tenant   Tenant @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+
+  ticketId String
+  ticket   Ticket @relation(fields: [ticketId], references: [id], onDelete: Cascade)
+
+  authorId         String?
+  author           User?          @relation("TicketCommentAuthor", fields: [authorId], references: [id])
+  platformAuthorId String?
+  platformAuthor   PlatformAdmin? @relation("TicketCommentPlatformAuthor", fields: [platformAuthorId], references: [id], onDelete: SetNull)
+
+  body       String  @db.Text
+  isInternal Boolean @default(false)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([tenantId, ticketId, createdAt])
+}
+
+model TicketAttachment {
+  id       String @id @default(uuid())
+  tenantId String
+  tenant   Tenant @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+
+  ticketId String
+  ticket   Ticket @relation(fields: [ticketId], references: [id], onDelete: Cascade)
+
+  uploadedById String
+  uploadedBy   User   @relation("TicketAttachmentUploader", fields: [uploadedById], references: [id])
+
+  fileName   String  @db.VarChar(255)
+  mimeType   String  @db.VarChar(120)
+  sizeBytes  Int
+  url        String  @db.VarChar(1024)
+  storageKey String? @db.VarChar(512)
+
+  createdAt DateTime @default(now())
+
+  @@index([tenantId, ticketId])
+}
+
+model TicketTag {
+  id       String @id @default(uuid())
+  tenantId String
+  tenant   Tenant @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+
+  name  String  @db.VarChar(64)
+  color String? @db.VarChar(32)
+
+  assignments TicketTagAssignment[]
+
+  createdAt DateTime @default(now())
+
+  @@unique([tenantId, name])
+  @@index([tenantId])
+}
+
+model TicketTagAssignment {
+  id       String @id @default(uuid())
+  tenantId String
+  tenant   Tenant @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+
+  ticketId String
+  ticket   Ticket    @relation(fields: [ticketId], references: [id], onDelete: Cascade)
+  tagId    String
+  tag      TicketTag @relation(fields: [tagId], references: [id], onDelete: Cascade)
+
+  createdAt DateTime @default(now())
+
+  @@unique([ticketId, tagId])
+  @@index([tenantId, tagId])
+}
+
+model ErrorLog {
+  id       String  @id @default(uuid())
+  tenantId String?
+  tenant   Tenant? @relation(fields: [tenantId], references: [id], onDelete: SetNull)
+
+  userId String?
+  user   User?   @relation("ErrorLogUser", fields: [userId], references: [id], onDelete: SetNull)
+
+  method        String  @db.VarChar(16)
+  route         String  @db.VarChar(512)
+  statusCode    Int
+  message       String  @db.Text
+  stack         String? @db.LongText
+  sanitizedBody Json?
+  requestId     String? @db.VarChar(64)
+
+  resolved     Boolean   @default(false)
+  resolvedAt   DateTime?
+  resolvedById String?
+
+  createdAt DateTime @default(now())
+
+  @@index([resolved, createdAt])
+  @@index([tenantId, createdAt])
+  @@index([route(length: 191), createdAt])
+}
+
+model MetricBucket {
+  id              String   @id @default(uuid())
+  bucketStart     DateTime
+  method          String   @db.VarChar(16)
+  route           String   @db.VarChar(255)
+  requestCount    Int      @default(0)
+  errorCount      Int      @default(0)
+  totalDurationMs Float    @default(0)
+  maxDurationMs   Int      @default(0)
+  p50DurationMs   Int      @default(0)
+  p95DurationMs   Int      @default(0)
+
+  createdAt DateTime @default(now())
+
+  @@unique([bucketStart, method, route])
+  @@index([bucketStart])
+  @@index([route, bucketStart])
+}
+
+model FeatureFlag {
+  id       String  @id @default(uuid())
+  tenantId String?
+  tenant   Tenant? @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+
+  scope       String  @default("PLATFORM") @db.VarChar(64)
+  key         String  @db.VarChar(100)
+  name        String  @db.VarChar(150)
+  description String? @db.VarChar(500)
+  enabled     Boolean @default(false)
+  updatedById String?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@unique([key, scope])
+  @@index([tenantId])
+}
+
+model Announcement {
+  id       String  @id @default(uuid())
+  tenantId String?
+  tenant   Tenant? @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+
+  createdById String?
+  createdBy   User?   @relation("AnnouncementAuthor", fields: [createdById], references: [id], onDelete: SetNull)
+
+  title    String               @db.VarChar(200)
+  message  String               @db.Text
+  severity AnnouncementSeverity @default(INFO)
+  startsAt DateTime
+  endsAt   DateTime?
+  isActive Boolean              @default(true)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([tenantId, isActive, startsAt, endsAt])
+  @@index([isActive, startsAt, endsAt])
+}

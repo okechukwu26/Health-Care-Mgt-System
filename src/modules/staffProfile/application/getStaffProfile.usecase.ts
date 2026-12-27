@@ -9,7 +9,16 @@ export class GetStaffProfileUsecase {
   async getById(id: string, tenantId: string) {
     const profile = await this.staffProfileRepo.findById(id, tenantId);
     if (!profile) throw new StaffProfileNotFoundError();
-    return profile;
+    return profile.toProps();
+  }
+
+  async getByMembershipId(membershipId: string, tenantId: string) {
+    const profile = await this.staffProfileRepo.findByMembershipId(
+      membershipId,
+      tenantId,
+    );
+    if (!profile) throw new StaffProfileNotFoundError();
+    return profile.toProps();
   }
 
   async getAllTenantStaff(input: {
@@ -101,6 +110,7 @@ export class GetStaffProfileUsecase {
               firstName: true,
               lastName: true,
               email: true,
+              profileUrl: true,
             },
           },
         },

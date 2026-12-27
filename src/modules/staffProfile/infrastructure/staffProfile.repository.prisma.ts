@@ -93,6 +93,28 @@ export class PrismaStaffProfileRepository implements StaffProfileRepository {
   ): Promise<StaffProfile | null> {
     const row = await db().staffProfile.findFirst({
       where: { membershipId, tenantId, deletedAt: null },
+      include: {
+        location: true,
+        department: true,
+        membership: {
+          select: {
+            id: true,
+            type: true,
+            primaryLocation: { select: { id: true, name: true } },
+            primaryDepartment: { select: { id: true, name: true } },
+            roles: { select: { role: { select: { name: true } } } },
+            user: {
+              select: {
+                id: true,
+                firstName: true,
+                lastName: true,
+                email: true,
+                profileUrl: true,
+              },
+            },
+          },
+        },
+      },
     });
     return row ? this.toDomain(row) : null;
   }

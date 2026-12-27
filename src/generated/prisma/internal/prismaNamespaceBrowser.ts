@@ -51,6 +51,17 @@ export const AnyNull = runtime.AnyNull
 
 
 export const ModelName = {
+  PlatformAdmin: 'PlatformAdmin',
+  PlatformAdminSession: 'PlatformAdminSession',
+  Ticket: 'Ticket',
+  TicketComment: 'TicketComment',
+  TicketAttachment: 'TicketAttachment',
+  TicketTag: 'TicketTag',
+  TicketTagAssignment: 'TicketTagAssignment',
+  ErrorLog: 'ErrorLog',
+  MetricBucket: 'MetricBucket',
+  FeatureFlag: 'FeatureFlag',
+  Announcement: 'Announcement',
   Membership: 'Membership',
   MembershipRole: 'MembershipRole',
   MembershipInvite: 'MembershipInvite',
@@ -61,6 +72,7 @@ export const ModelName = {
   Role: 'Role',
   User: 'User',
   Session: 'Session',
+  UserPasskey: 'UserPasskey',
   Admission: 'Admission',
   Appointment: 'Appointment',
   AppointmentChangeRequest: 'AppointmentChangeRequest',
@@ -79,6 +91,9 @@ export const ModelName = {
   LabOrder: 'LabOrder',
   LabOrderItem: 'LabOrderItem',
   LabTestCatalog: 'LabTestCatalog',
+  StaffCompensation: 'StaffCompensation',
+  PayrollCycle: 'PayrollCycle',
+  PayrollEntry: 'PayrollEntry',
   BedOccupancy: 'BedOccupancy',
   Department: 'Department',
   DepartmentImage: 'DepartmentImage',
@@ -126,6 +141,12 @@ export const ModelName = {
   AuditLog: 'AuditLog',
   Notification: 'Notification',
   FileAttachment: 'FileAttachment',
+  BreakGlassAccess: 'BreakGlassAccess',
+  TenantEncryptionKey: 'TenantEncryptionKey',
+  PatientConsent: 'PatientConsent',
+  DataSubjectRequest: 'DataSubjectRequest',
+  RetentionPolicy: 'RetentionPolicy',
+  DataBreachIncident: 'DataBreachIncident',
   TenantSetting: 'TenantSetting',
   SubscriptionPlan: 'SubscriptionPlan',
   PlanPrice: 'PlanPrice',
@@ -154,6 +175,183 @@ export const TransactionIsolationLevel = runtime.makeStrictEnum({
 } as const)
 
 export type TransactionIsolationLevel = (typeof TransactionIsolationLevel)[keyof typeof TransactionIsolationLevel]
+
+
+export const PlatformAdminScalarFieldEnum = {
+  id: 'id',
+  email: 'email',
+  firstName: 'firstName',
+  lastName: 'lastName',
+  passwordHash: 'passwordHash',
+  role: 'role',
+  isActive: 'isActive',
+  lastLoginAt: 'lastLoginAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type PlatformAdminScalarFieldEnum = (typeof PlatformAdminScalarFieldEnum)[keyof typeof PlatformAdminScalarFieldEnum]
+
+
+export const PlatformAdminSessionScalarFieldEnum = {
+  id: 'id',
+  adminId: 'adminId',
+  refreshTokenHash: 'refreshTokenHash',
+  userAgent: 'userAgent',
+  ipAddress: 'ipAddress',
+  revokedAt: 'revokedAt',
+  expiresAt: 'expiresAt',
+  createdAt: 'createdAt'
+} as const
+
+export type PlatformAdminSessionScalarFieldEnum = (typeof PlatformAdminSessionScalarFieldEnum)[keyof typeof PlatformAdminSessionScalarFieldEnum]
+
+
+export const TicketScalarFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  ticketNo: 'ticketNo',
+  authorId: 'authorId',
+  assigneeId: 'assigneeId',
+  title: 'title',
+  description: 'description',
+  type: 'type',
+  priority: 'priority',
+  status: 'status',
+  containsPotentialPii: 'containsPotentialPii',
+  piiFlagReason: 'piiFlagReason',
+  firstRespondedAt: 'firstRespondedAt',
+  resolvedAt: 'resolvedAt',
+  closedAt: 'closedAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+  deletedAt: 'deletedAt'
+} as const
+
+export type TicketScalarFieldEnum = (typeof TicketScalarFieldEnum)[keyof typeof TicketScalarFieldEnum]
+
+
+export const TicketCommentScalarFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  ticketId: 'ticketId',
+  authorId: 'authorId',
+  platformAuthorId: 'platformAuthorId',
+  body: 'body',
+  isInternal: 'isInternal',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type TicketCommentScalarFieldEnum = (typeof TicketCommentScalarFieldEnum)[keyof typeof TicketCommentScalarFieldEnum]
+
+
+export const TicketAttachmentScalarFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  ticketId: 'ticketId',
+  uploadedById: 'uploadedById',
+  fileName: 'fileName',
+  mimeType: 'mimeType',
+  sizeBytes: 'sizeBytes',
+  url: 'url',
+  storageKey: 'storageKey',
+  createdAt: 'createdAt'
+} as const
+
+export type TicketAttachmentScalarFieldEnum = (typeof TicketAttachmentScalarFieldEnum)[keyof typeof TicketAttachmentScalarFieldEnum]
+
+
+export const TicketTagScalarFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  name: 'name',
+  color: 'color',
+  createdAt: 'createdAt'
+} as const
+
+export type TicketTagScalarFieldEnum = (typeof TicketTagScalarFieldEnum)[keyof typeof TicketTagScalarFieldEnum]
+
+
+export const TicketTagAssignmentScalarFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  ticketId: 'ticketId',
+  tagId: 'tagId',
+  createdAt: 'createdAt'
+} as const
+
+export type TicketTagAssignmentScalarFieldEnum = (typeof TicketTagAssignmentScalarFieldEnum)[keyof typeof TicketTagAssignmentScalarFieldEnum]
+
+
+export const ErrorLogScalarFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  userId: 'userId',
+  method: 'method',
+  route: 'route',
+  statusCode: 'statusCode',
+  message: 'message',
+  stack: 'stack',
+  sanitizedBody: 'sanitizedBody',
+  requestId: 'requestId',
+  resolved: 'resolved',
+  resolvedAt: 'resolvedAt',
+  resolvedById: 'resolvedById',
+  createdAt: 'createdAt'
+} as const
+
+export type ErrorLogScalarFieldEnum = (typeof ErrorLogScalarFieldEnum)[keyof typeof ErrorLogScalarFieldEnum]
+
+
+export const MetricBucketScalarFieldEnum = {
+  id: 'id',
+  bucketStart: 'bucketStart',
+  method: 'method',
+  route: 'route',
+  requestCount: 'requestCount',
+  errorCount: 'errorCount',
+  totalDurationMs: 'totalDurationMs',
+  maxDurationMs: 'maxDurationMs',
+  p50DurationMs: 'p50DurationMs',
+  p95DurationMs: 'p95DurationMs',
+  createdAt: 'createdAt'
+} as const
+
+export type MetricBucketScalarFieldEnum = (typeof MetricBucketScalarFieldEnum)[keyof typeof MetricBucketScalarFieldEnum]
+
+
+export const FeatureFlagScalarFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  scope: 'scope',
+  key: 'key',
+  name: 'name',
+  description: 'description',
+  enabled: 'enabled',
+  updatedById: 'updatedById',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type FeatureFlagScalarFieldEnum = (typeof FeatureFlagScalarFieldEnum)[keyof typeof FeatureFlagScalarFieldEnum]
+
+
+export const AnnouncementScalarFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  createdById: 'createdById',
+  title: 'title',
+  message: 'message',
+  severity: 'severity',
+  startsAt: 'startsAt',
+  endsAt: 'endsAt',
+  isActive: 'isActive',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type AnnouncementScalarFieldEnum = (typeof AnnouncementScalarFieldEnum)[keyof typeof AnnouncementScalarFieldEnum]
 
 
 export const MembershipScalarFieldEnum = {
@@ -296,6 +494,15 @@ export const UserScalarFieldEnum = {
   hasPassword: 'hasPassword',
   status: 'status',
   lastLoginAt: 'lastLoginAt',
+  mfaEnabled: 'mfaEnabled',
+  mfaMethod: 'mfaMethod',
+  mfaPasswordHash: 'mfaPasswordHash',
+  mfaChallenge: 'mfaChallenge',
+  mfaChallengeExpiresAt: 'mfaChallengeExpiresAt',
+  mfaSecretEnc: 'mfaSecretEnc',
+  mfaBackupCodesHash: 'mfaBackupCodesHash',
+  failedLoginAttempts: 'failedLoginAttempts',
+  lockedUntil: 'lockedUntil',
   primaryLocationId: 'primaryLocationId',
   profileUrl: 'profileUrl',
   hasChangePassword: 'hasChangePassword',
@@ -324,6 +531,22 @@ export const SessionScalarFieldEnum = {
 } as const
 
 export type SessionScalarFieldEnum = (typeof SessionScalarFieldEnum)[keyof typeof SessionScalarFieldEnum]
+
+
+export const UserPasskeyScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  credentialId: 'credentialId',
+  publicKeySpki: 'publicKeySpki',
+  algorithm: 'algorithm',
+  deviceType: 'deviceType',
+  label: 'label',
+  counter: 'counter',
+  lastUsedAt: 'lastUsedAt',
+  createdAt: 'createdAt'
+} as const
+
+export type UserPasskeyScalarFieldEnum = (typeof UserPasskeyScalarFieldEnum)[keyof typeof UserPasskeyScalarFieldEnum]
 
 
 export const AdmissionScalarFieldEnum = {
@@ -404,6 +627,7 @@ export const DiagnosesScalarFieldEnum = {
   notes: 'notes',
   isPrimary: 'isPrimary',
   type: 'type',
+  sensitivityCategory: 'sensitivityCategory',
   diagnosedAt: 'diagnosedAt',
   createdAt: 'createdAt',
   deletedAt: 'deletedAt'
@@ -422,6 +646,7 @@ export const EncounterScalarFieldEnum = {
   clinicianId: 'clinicianId',
   type: 'type',
   status: 'status',
+  sensitivityCategory: 'sensitivityCategory',
   chiefComplaint: 'chiefComplaint',
   history: 'history',
   examinationNotes: 'examinationNotes',
@@ -642,6 +867,7 @@ export const LabOrderScalarFieldEnum = {
   locationId: 'locationId',
   status: 'status',
   notes: 'notes',
+  sensitivityCategory: 'sensitivityCategory',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt',
   deletedAt: 'deletedAt'
@@ -684,6 +910,62 @@ export const LabTestCatalogScalarFieldEnum = {
 } as const
 
 export type LabTestCatalogScalarFieldEnum = (typeof LabTestCatalogScalarFieldEnum)[keyof typeof LabTestCatalogScalarFieldEnum]
+
+
+export const StaffCompensationScalarFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  staffProfileId: 'staffProfileId',
+  basicSalary: 'basicSalary',
+  allowances: 'allowances',
+  deductionRatePercent: 'deductionRatePercent',
+  currency: 'currency',
+  isPayrollEligible: 'isPayrollEligible',
+  excludedReason: 'excludedReason',
+  updatedById: 'updatedById',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type StaffCompensationScalarFieldEnum = (typeof StaffCompensationScalarFieldEnum)[keyof typeof StaffCompensationScalarFieldEnum]
+
+
+export const PayrollCycleScalarFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  cycleMonth: 'cycleMonth',
+  cycleYear: 'cycleYear',
+  status: 'status',
+  currency: 'currency',
+  totalStaff: 'totalStaff',
+  totalGrossPay: 'totalGrossPay',
+  totalDeductions: 'totalDeductions',
+  totalNetPay: 'totalNetPay',
+  runById: 'runById',
+  runAt: 'runAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type PayrollCycleScalarFieldEnum = (typeof PayrollCycleScalarFieldEnum)[keyof typeof PayrollCycleScalarFieldEnum]
+
+
+export const PayrollEntryScalarFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  cycleId: 'cycleId',
+  staffProfileId: 'staffProfileId',
+  staffName: 'staffName',
+  role: 'role',
+  basicSalary: 'basicSalary',
+  allowances: 'allowances',
+  taxPensionDeductions: 'taxPensionDeductions',
+  netSalary: 'netSalary',
+  status: 'status',
+  createdAt: 'createdAt'
+} as const
+
+export type PayrollEntryScalarFieldEnum = (typeof PayrollEntryScalarFieldEnum)[keyof typeof PayrollEntryScalarFieldEnum]
 
 
 export const BedOccupancyScalarFieldEnum = {
@@ -1351,6 +1633,14 @@ export const PatientScalarFieldEnum = {
   language: 'language',
   religion: 'religion',
   patientImage: 'patientImage',
+  nationalIdEnc: 'nationalIdEnc',
+  nationalIdHash: 'nationalIdHash',
+  phoneHash: 'phoneHash',
+  emailHash: 'emailHash',
+  encryptionKeyVersion: 'encryptionKeyVersion',
+  legalHold: 'legalHold',
+  legalHoldReason: 'legalHoldReason',
+  anonymizedAt: 'anonymizedAt',
   registeredByMembershipId: 'registeredByMembershipId',
   primaryLocationId: 'primaryLocationId',
   createdAt: 'createdAt',
@@ -1601,6 +1891,11 @@ export const AuditLogScalarFieldEnum = {
   after: 'after',
   ipAddress: 'ipAddress',
   userAgent: 'userAgent',
+  locationId: 'locationId',
+  requestId: 'requestId',
+  reason: 'reason',
+  prevHash: 'prevHash',
+  entryHash: 'entryHash',
   createdAt: 'createdAt'
 } as const
 
@@ -1640,6 +1935,111 @@ export const FileAttachmentScalarFieldEnum = {
 } as const
 
 export type FileAttachmentScalarFieldEnum = (typeof FileAttachmentScalarFieldEnum)[keyof typeof FileAttachmentScalarFieldEnum]
+
+
+export const BreakGlassAccessScalarFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  userId: 'userId',
+  membershipId: 'membershipId',
+  patientId: 'patientId',
+  locationId: 'locationId',
+  reason: 'reason',
+  grantedAt: 'grantedAt',
+  expiresAt: 'expiresAt',
+  revokedAt: 'revokedAt',
+  ipAddress: 'ipAddress',
+  requestId: 'requestId'
+} as const
+
+export type BreakGlassAccessScalarFieldEnum = (typeof BreakGlassAccessScalarFieldEnum)[keyof typeof BreakGlassAccessScalarFieldEnum]
+
+
+export const TenantEncryptionKeyScalarFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  keyVersion: 'keyVersion',
+  encryptedDek: 'encryptedDek',
+  kmsKeyId: 'kmsKeyId',
+  algorithm: 'algorithm',
+  isActive: 'isActive',
+  createdAt: 'createdAt',
+  rotatedAt: 'rotatedAt'
+} as const
+
+export type TenantEncryptionKeyScalarFieldEnum = (typeof TenantEncryptionKeyScalarFieldEnum)[keyof typeof TenantEncryptionKeyScalarFieldEnum]
+
+
+export const PatientConsentScalarFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  patientId: 'patientId',
+  purpose: 'purpose',
+  scope: 'scope',
+  status: 'status',
+  grantedAt: 'grantedAt',
+  withdrawnAt: 'withdrawnAt',
+  capturedByUserId: 'capturedByUserId',
+  notes: 'notes',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type PatientConsentScalarFieldEnum = (typeof PatientConsentScalarFieldEnum)[keyof typeof PatientConsentScalarFieldEnum]
+
+
+export const DataSubjectRequestScalarFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  patientId: 'patientId',
+  type: 'type',
+  status: 'status',
+  requestedByEmail: 'requestedByEmail',
+  details: 'details',
+  legalBasis: 'legalBasis',
+  responseSummary: 'responseSummary',
+  dueAt: 'dueAt',
+  completedAt: 'completedAt',
+  handledByUserId: 'handledByUserId',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type DataSubjectRequestScalarFieldEnum = (typeof DataSubjectRequestScalarFieldEnum)[keyof typeof DataSubjectRequestScalarFieldEnum]
+
+
+export const RetentionPolicyScalarFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  recordType: 'recordType',
+  retentionDays: 'retentionDays',
+  autoPurge: 'autoPurge',
+  anonymizeOnErasure: 'anonymizeOnErasure',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type RetentionPolicyScalarFieldEnum = (typeof RetentionPolicyScalarFieldEnum)[keyof typeof RetentionPolicyScalarFieldEnum]
+
+
+export const DataBreachIncidentScalarFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  title: 'title',
+  severity: 'severity',
+  status: 'status',
+  description: 'description',
+  affectedRecordCount: 'affectedRecordCount',
+  detectedAt: 'detectedAt',
+  ndpcNotificationDueAt: 'ndpcNotificationDueAt',
+  ndpcNotifiedAt: 'ndpcNotifiedAt',
+  reportedByUserId: 'reportedByUserId',
+  containmentNotes: 'containmentNotes',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type DataBreachIncidentScalarFieldEnum = (typeof DataBreachIncidentScalarFieldEnum)[keyof typeof DataBreachIncidentScalarFieldEnum]
 
 
 export const TenantSettingScalarFieldEnum = {
@@ -1860,6 +2260,96 @@ export const JsonNullValueInput = {
 export type JsonNullValueInput = (typeof JsonNullValueInput)[keyof typeof JsonNullValueInput]
 
 
+export const NullsOrder = {
+  first: 'first',
+  last: 'last'
+} as const
+
+export type NullsOrder = (typeof NullsOrder)[keyof typeof NullsOrder]
+
+
+export const PlatformAdminOrderByRelevanceFieldEnum = {
+  id: 'id',
+  email: 'email',
+  firstName: 'firstName',
+  lastName: 'lastName',
+  passwordHash: 'passwordHash'
+} as const
+
+export type PlatformAdminOrderByRelevanceFieldEnum = (typeof PlatformAdminOrderByRelevanceFieldEnum)[keyof typeof PlatformAdminOrderByRelevanceFieldEnum]
+
+
+export const PlatformAdminSessionOrderByRelevanceFieldEnum = {
+  id: 'id',
+  adminId: 'adminId',
+  refreshTokenHash: 'refreshTokenHash',
+  userAgent: 'userAgent',
+  ipAddress: 'ipAddress'
+} as const
+
+export type PlatformAdminSessionOrderByRelevanceFieldEnum = (typeof PlatformAdminSessionOrderByRelevanceFieldEnum)[keyof typeof PlatformAdminSessionOrderByRelevanceFieldEnum]
+
+
+export const TicketOrderByRelevanceFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  ticketNo: 'ticketNo',
+  authorId: 'authorId',
+  assigneeId: 'assigneeId',
+  title: 'title',
+  description: 'description',
+  piiFlagReason: 'piiFlagReason'
+} as const
+
+export type TicketOrderByRelevanceFieldEnum = (typeof TicketOrderByRelevanceFieldEnum)[keyof typeof TicketOrderByRelevanceFieldEnum]
+
+
+export const TicketCommentOrderByRelevanceFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  ticketId: 'ticketId',
+  authorId: 'authorId',
+  platformAuthorId: 'platformAuthorId',
+  body: 'body'
+} as const
+
+export type TicketCommentOrderByRelevanceFieldEnum = (typeof TicketCommentOrderByRelevanceFieldEnum)[keyof typeof TicketCommentOrderByRelevanceFieldEnum]
+
+
+export const TicketAttachmentOrderByRelevanceFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  ticketId: 'ticketId',
+  uploadedById: 'uploadedById',
+  fileName: 'fileName',
+  mimeType: 'mimeType',
+  url: 'url',
+  storageKey: 'storageKey'
+} as const
+
+export type TicketAttachmentOrderByRelevanceFieldEnum = (typeof TicketAttachmentOrderByRelevanceFieldEnum)[keyof typeof TicketAttachmentOrderByRelevanceFieldEnum]
+
+
+export const TicketTagOrderByRelevanceFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  name: 'name',
+  color: 'color'
+} as const
+
+export type TicketTagOrderByRelevanceFieldEnum = (typeof TicketTagOrderByRelevanceFieldEnum)[keyof typeof TicketTagOrderByRelevanceFieldEnum]
+
+
+export const TicketTagAssignmentOrderByRelevanceFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  ticketId: 'ticketId',
+  tagId: 'tagId'
+} as const
+
+export type TicketTagAssignmentOrderByRelevanceFieldEnum = (typeof TicketTagAssignmentOrderByRelevanceFieldEnum)[keyof typeof TicketTagAssignmentOrderByRelevanceFieldEnum]
+
+
 export const JsonNullValueFilter = {
   DbNull: DbNull,
   JsonNull: JsonNull,
@@ -1877,12 +2367,52 @@ export const QueryMode = {
 export type QueryMode = (typeof QueryMode)[keyof typeof QueryMode]
 
 
-export const NullsOrder = {
-  first: 'first',
-  last: 'last'
+export const ErrorLogOrderByRelevanceFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  userId: 'userId',
+  method: 'method',
+  route: 'route',
+  message: 'message',
+  stack: 'stack',
+  requestId: 'requestId',
+  resolvedById: 'resolvedById'
 } as const
 
-export type NullsOrder = (typeof NullsOrder)[keyof typeof NullsOrder]
+export type ErrorLogOrderByRelevanceFieldEnum = (typeof ErrorLogOrderByRelevanceFieldEnum)[keyof typeof ErrorLogOrderByRelevanceFieldEnum]
+
+
+export const MetricBucketOrderByRelevanceFieldEnum = {
+  id: 'id',
+  method: 'method',
+  route: 'route'
+} as const
+
+export type MetricBucketOrderByRelevanceFieldEnum = (typeof MetricBucketOrderByRelevanceFieldEnum)[keyof typeof MetricBucketOrderByRelevanceFieldEnum]
+
+
+export const FeatureFlagOrderByRelevanceFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  scope: 'scope',
+  key: 'key',
+  name: 'name',
+  description: 'description',
+  updatedById: 'updatedById'
+} as const
+
+export type FeatureFlagOrderByRelevanceFieldEnum = (typeof FeatureFlagOrderByRelevanceFieldEnum)[keyof typeof FeatureFlagOrderByRelevanceFieldEnum]
+
+
+export const AnnouncementOrderByRelevanceFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  createdById: 'createdById',
+  title: 'title',
+  message: 'message'
+} as const
+
+export type AnnouncementOrderByRelevanceFieldEnum = (typeof AnnouncementOrderByRelevanceFieldEnum)[keyof typeof AnnouncementOrderByRelevanceFieldEnum]
 
 
 export const MembershipOrderByRelevanceFieldEnum = {
@@ -1989,6 +2519,10 @@ export const UserOrderByRelevanceFieldEnum = {
   email: 'email',
   phone: 'phone',
   passwordHash: 'passwordHash',
+  mfaMethod: 'mfaMethod',
+  mfaPasswordHash: 'mfaPasswordHash',
+  mfaChallenge: 'mfaChallenge',
+  mfaSecretEnc: 'mfaSecretEnc',
   primaryLocationId: 'primaryLocationId',
   profileUrl: 'profileUrl'
 } as const
@@ -2008,6 +2542,18 @@ export const SessionOrderByRelevanceFieldEnum = {
 } as const
 
 export type SessionOrderByRelevanceFieldEnum = (typeof SessionOrderByRelevanceFieldEnum)[keyof typeof SessionOrderByRelevanceFieldEnum]
+
+
+export const UserPasskeyOrderByRelevanceFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  credentialId: 'credentialId',
+  publicKeySpki: 'publicKeySpki',
+  deviceType: 'deviceType',
+  label: 'label'
+} as const
+
+export type UserPasskeyOrderByRelevanceFieldEnum = (typeof UserPasskeyOrderByRelevanceFieldEnum)[keyof typeof UserPasskeyOrderByRelevanceFieldEnum]
 
 
 export const AdmissionOrderByRelevanceFieldEnum = {
@@ -2248,6 +2794,40 @@ export const LabTestCatalogOrderByRelevanceFieldEnum = {
 } as const
 
 export type LabTestCatalogOrderByRelevanceFieldEnum = (typeof LabTestCatalogOrderByRelevanceFieldEnum)[keyof typeof LabTestCatalogOrderByRelevanceFieldEnum]
+
+
+export const StaffCompensationOrderByRelevanceFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  staffProfileId: 'staffProfileId',
+  excludedReason: 'excludedReason',
+  updatedById: 'updatedById'
+} as const
+
+export type StaffCompensationOrderByRelevanceFieldEnum = (typeof StaffCompensationOrderByRelevanceFieldEnum)[keyof typeof StaffCompensationOrderByRelevanceFieldEnum]
+
+
+export const PayrollCycleOrderByRelevanceFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  cycleMonth: 'cycleMonth',
+  cycleYear: 'cycleYear',
+  runById: 'runById'
+} as const
+
+export type PayrollCycleOrderByRelevanceFieldEnum = (typeof PayrollCycleOrderByRelevanceFieldEnum)[keyof typeof PayrollCycleOrderByRelevanceFieldEnum]
+
+
+export const PayrollEntryOrderByRelevanceFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  cycleId: 'cycleId',
+  staffProfileId: 'staffProfileId',
+  staffName: 'staffName',
+  role: 'role'
+} as const
+
+export type PayrollEntryOrderByRelevanceFieldEnum = (typeof PayrollEntryOrderByRelevanceFieldEnum)[keyof typeof PayrollEntryOrderByRelevanceFieldEnum]
 
 
 export const BedOccupancyOrderByRelevanceFieldEnum = {
@@ -2706,6 +3286,11 @@ export const PatientOrderByRelevanceFieldEnum = {
   language: 'language',
   religion: 'religion',
   patientImage: 'patientImage',
+  nationalIdEnc: 'nationalIdEnc',
+  nationalIdHash: 'nationalIdHash',
+  phoneHash: 'phoneHash',
+  emailHash: 'emailHash',
+  legalHoldReason: 'legalHoldReason',
   registeredByMembershipId: 'registeredByMembershipId',
   primaryLocationId: 'primaryLocationId'
 } as const
@@ -2890,7 +3475,12 @@ export const AuditLogOrderByRelevanceFieldEnum = {
   entityId: 'entityId',
   summary: 'summary',
   ipAddress: 'ipAddress',
-  userAgent: 'userAgent'
+  userAgent: 'userAgent',
+  locationId: 'locationId',
+  requestId: 'requestId',
+  reason: 'reason',
+  prevHash: 'prevHash',
+  entryHash: 'entryHash'
 } as const
 
 export type AuditLogOrderByRelevanceFieldEnum = (typeof AuditLogOrderByRelevanceFieldEnum)[keyof typeof AuditLogOrderByRelevanceFieldEnum]
@@ -2921,6 +3511,80 @@ export const FileAttachmentOrderByRelevanceFieldEnum = {
 } as const
 
 export type FileAttachmentOrderByRelevanceFieldEnum = (typeof FileAttachmentOrderByRelevanceFieldEnum)[keyof typeof FileAttachmentOrderByRelevanceFieldEnum]
+
+
+export const BreakGlassAccessOrderByRelevanceFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  userId: 'userId',
+  membershipId: 'membershipId',
+  patientId: 'patientId',
+  locationId: 'locationId',
+  reason: 'reason',
+  ipAddress: 'ipAddress',
+  requestId: 'requestId'
+} as const
+
+export type BreakGlassAccessOrderByRelevanceFieldEnum = (typeof BreakGlassAccessOrderByRelevanceFieldEnum)[keyof typeof BreakGlassAccessOrderByRelevanceFieldEnum]
+
+
+export const TenantEncryptionKeyOrderByRelevanceFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  encryptedDek: 'encryptedDek',
+  kmsKeyId: 'kmsKeyId',
+  algorithm: 'algorithm'
+} as const
+
+export type TenantEncryptionKeyOrderByRelevanceFieldEnum = (typeof TenantEncryptionKeyOrderByRelevanceFieldEnum)[keyof typeof TenantEncryptionKeyOrderByRelevanceFieldEnum]
+
+
+export const PatientConsentOrderByRelevanceFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  patientId: 'patientId',
+  purpose: 'purpose',
+  scope: 'scope',
+  capturedByUserId: 'capturedByUserId',
+  notes: 'notes'
+} as const
+
+export type PatientConsentOrderByRelevanceFieldEnum = (typeof PatientConsentOrderByRelevanceFieldEnum)[keyof typeof PatientConsentOrderByRelevanceFieldEnum]
+
+
+export const DataSubjectRequestOrderByRelevanceFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  patientId: 'patientId',
+  requestedByEmail: 'requestedByEmail',
+  details: 'details',
+  legalBasis: 'legalBasis',
+  responseSummary: 'responseSummary',
+  handledByUserId: 'handledByUserId'
+} as const
+
+export type DataSubjectRequestOrderByRelevanceFieldEnum = (typeof DataSubjectRequestOrderByRelevanceFieldEnum)[keyof typeof DataSubjectRequestOrderByRelevanceFieldEnum]
+
+
+export const RetentionPolicyOrderByRelevanceFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  recordType: 'recordType'
+} as const
+
+export type RetentionPolicyOrderByRelevanceFieldEnum = (typeof RetentionPolicyOrderByRelevanceFieldEnum)[keyof typeof RetentionPolicyOrderByRelevanceFieldEnum]
+
+
+export const DataBreachIncidentOrderByRelevanceFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  title: 'title',
+  description: 'description',
+  reportedByUserId: 'reportedByUserId',
+  containmentNotes: 'containmentNotes'
+} as const
+
+export type DataBreachIncidentOrderByRelevanceFieldEnum = (typeof DataBreachIncidentOrderByRelevanceFieldEnum)[keyof typeof DataBreachIncidentOrderByRelevanceFieldEnum]
 
 
 export const TenantSettingOrderByRelevanceFieldEnum = {

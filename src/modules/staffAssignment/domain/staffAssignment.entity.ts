@@ -132,6 +132,10 @@ export class StaffAssignment {
     this.props.updatedAt = new Date();
   }
 
+  toJSON(): Readonly<StaffAssignmentProps> {
+    return { ...this.props };
+  }
+
   toProps(): Readonly<StaffAssignmentProps> {
     return this.props;
   }

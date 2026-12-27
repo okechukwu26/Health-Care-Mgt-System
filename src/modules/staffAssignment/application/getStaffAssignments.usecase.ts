@@ -4,11 +4,21 @@ import { StaffAssignmentRepository } from "../domain/staffAssignment.repository"
 export class GetStaffAssignmentsUsecase {
   constructor(private assignmentRepo: StaffAssignmentRepository) {}
 
-  async getActiveForStaff(staffProfileId: string, tenantId: string) {
-    return this.assignmentRepo.findActiveByStaffProfileId(
-      staffProfileId,
-      tenantId,
-    );
+  async getActiveForStaff(
+    staffProfileId: string,
+    tenantId: string,
+    includeEnded = true,
+  ) {
+    const rows = includeEnded
+      ? await this.assignmentRepo.findAllByStaffProfileId(
+          staffProfileId,
+          tenantId,
+        )
+      : await this.assignmentRepo.findActiveByStaffProfileId(
+          staffProfileId,
+          tenantId,
+        );
+    return rows.map((r) => r.toProps());
   }
 
   async getAllTenantAssignments(input: {

@@ -24,11 +24,33 @@ import {
   MembershipRoleProps,
 } from "../../memberRole/domain/membershipRole.entity";
 import { MembershipRoleRepository } from "../../memberRole/domain/membershipRole.repository";
+import { db } from "../../../shared/kernel/prisma";
+import { mfaService, type WebAuthnAssertionInput } from "../../compliance/mfa.service";
+import { UnauthorizedError } from "../../../errors";
 
 export interface LoginInput {
   id: string;
   email: string;
   password: string;
+  mfaCode?: string | undefined;
+  mfaPassword?: string | undefined;
+  mfaAssertion?: WebAuthnAssertionInput | undefined;
+  originHeader?: string | undefined;
+}
+
+export interface LoginMfaRequiredResult {
+  mfaRequired: true;
+  mfaMethod: string | null;
+  hasMfaPassword: boolean;
+  hasBiometric: boolean;
+  hasPasskey: boolean;
+  webauthnOptions: {
+    challenge: string;
+    rpId: string;
+    timeout: number;
+    userVerification: "required" | "preferred";
+    allowCredentials: Array<{ id: string; type: "public-key" }>;
+  } | null;
 }
 
 export interface LoginResult {
@@ -54,7 +76,9 @@ export class LoginUserUseCase {
     private staffProfileRepo: StaffProfileRepository,
   ) {}
 
-  async execute(input: LoginInput): Promise<LoginResult> {
+  async execute(
+    input: LoginInput,
+  ): Promise<LoginResult | LoginMfaRequiredResult> {
     const tenant = await this.tenants.findById(input.id);
     if (!tenant) throw new InvalidCredentialsError();
     const user = await this.users.findByEmail(input.email);
@@ -70,8 +94,75 @@ export class LoginUserUseCase {
     if (!membership) throw new MembershipNotFoundError();
     membership.assertActive();
 
+    const secState = await db().user.findUnique({
+      where: { id: user.id },
+      select: { failedLoginAttempts: true, lockedUntil: true, mfaEnabled: true },
+    });
+    if (secState?.lockedUntil && secState.lockedUntil > new Date()) {
+      throw new UnauthorizedError(
+        "Account temporarily locked due to multiple failed login attempts. Try again later.",
+      );
+    }
+
     const valid = await this.hasher.compare(input.password, user.passwordHash!);
-    if (!valid) throw new InvalidCredentialsError();
+    if (!valid) {
+      const nextAttempts = (secState?.failedLoginAttempts ?? 0) + 1;
+      const shouldLock = nextAttempts >= 5;
+      await db().user.update({
+        where: { id: user.id },
+        data: {
+          failedLoginAttempts: nextAttempts,
+          ...(shouldLock
+            ? { lockedUntil: new Date(Date.now() + 15 * 60 * 1000) }
+            : {}),
+        },
+      });
+      throw new InvalidCredentialsError();
+    }
+
+    if (secState?.mfaEnabled) {
+      if (!input.mfaCode && !input.mfaPassword && !input.mfaAssertion) {
+        const opts = await mfaService.createPasskeyAuthOptions(
+          user.id,
+          input.originHeader,
+        );
+        return {
+          mfaRequired: true,
+          mfaMethod: opts.mfaMethod,
+          hasMfaPassword: opts.hasMfaPassword,
+          hasBiometric: opts.hasBiometric,
+          hasPasskey: opts.hasPasskey,
+          webauthnOptions: opts.webauthnOptions,
+        };
+      }
+
+      let mfaOk = false;
+      if (input.mfaAssertion) {
+        mfaOk = await mfaService.verifyPasskeyAssertion(
+          user.id,
+          input.mfaAssertion,
+          input.originHeader,
+        );
+      } else if (input.mfaPassword) {
+        mfaOk = await mfaService.verifyUserMfaPassword(
+          user.id,
+          input.mfaPassword,
+        );
+      } else if (input.mfaCode) {
+        mfaOk = await mfaService.verifyUserMfaCode(user.id, input.mfaCode);
+      }
+
+      if (!mfaOk) {
+        throw new UnauthorizedError("Invalid MFA verification");
+      }
+    }
+
+    if (secState && (secState.failedLoginAttempts > 0 || secState.lockedUntil)) {
+      await db().user.update({
+        where: { id: user.id },
+        data: { failedLoginAttempts: 0, lockedUntil: null },
+      });
+    }
     const membershipRole = await this.membershipRole.findByMembershipWithAccess(
       membership.id,
     );

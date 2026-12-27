@@ -78,7 +78,7 @@ export class CalendarUseCases {
       color: s.shiftTemplate?.color || SHIFT_DEFAULT_COLOR,
       isExtraShift: s.isExtraShift,
       isOpen: s.isOpen,
-      attendance: s.attendances?.[0] || null,
+      attendance: s.attendance || null,
     }));
 
     const formattedLeaves = leaves.map((l) => ({
@@ -155,7 +155,7 @@ export class CalendarUseCases {
       color: s.shiftTemplate?.color || SHIFT_DEFAULT_COLOR,
       isExtraShift: s.isExtraShift,
       isOpen: s.isOpen,
-      attendance: s.attendances?.[0] || null,
+      attendance: s.attendance || null,
     }));
 
     const formattedLeaves = leaves.map((l) => ({

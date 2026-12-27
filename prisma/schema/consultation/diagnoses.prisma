@@ -17,7 +17,8 @@ model Diagnoses {
   name      String
   notes     String?
   isPrimary Boolean       @default(false)
-  type      DiagnosesType @default(PROVISIONAL) // kept from my version alongside isPrimary — isPrimary answers "which one drives billing/plan", type answers "how confirmed is it"; they're orthogonal, not redundant
+  type                DiagnosesType       @default(PROVISIONAL)
+  sensitivityCategory SensitivityCategory @default(STANDARD) // kept from my version alongside isPrimary — isPrimary answers "which one drives billing/plan", type answers "how confirmed is it"; they're orthogonal, not redundant
 
   diagnosedAt DateTime  @default(now())
   createdAt   DateTime  @default(now())

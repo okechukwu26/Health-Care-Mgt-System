@@ -1,4 +1,208 @@
 -- CreateTable
+CREATE TABLE `PlatformAdmin` (
+    `id` VARCHAR(191) NOT NULL,
+    `email` VARCHAR(191) NOT NULL,
+    `firstName` VARCHAR(191) NOT NULL,
+    `lastName` VARCHAR(191) NOT NULL,
+    `passwordHash` VARCHAR(191) NOT NULL,
+    `role` ENUM('SUPER_ADMIN', 'SUPPORT', 'VIEWER') NOT NULL DEFAULT 'SUPPORT',
+    `isActive` BOOLEAN NOT NULL DEFAULT true,
+    `lastLoginAt` DATETIME(3) NULL,
+    `createdAt` DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3),
+    `updatedAt` DATETIME(3) NOT NULL,
+
+    UNIQUE INDEX `PlatformAdmin_email_key`(`email`),
+    INDEX `PlatformAdmin_isActive_idx`(`isActive`),
+    PRIMARY KEY (`id`)
+) DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+
+-- CreateTable
+CREATE TABLE `PlatformAdminSession` (
+    `id` VARCHAR(191) NOT NULL,
+    `adminId` VARCHAR(191) NOT NULL,
+    `refreshTokenHash` VARCHAR(64) NOT NULL,
+    `userAgent` VARCHAR(191) NULL,
+    `ipAddress` VARCHAR(191) NULL,
+    `revokedAt` DATETIME(3) NULL,
+    `expiresAt` DATETIME(3) NOT NULL,
+    `createdAt` DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3),
+
+    UNIQUE INDEX `PlatformAdminSession_refreshTokenHash_key`(`refreshTokenHash`),
+    INDEX `PlatformAdminSession_adminId_revokedAt_idx`(`adminId`, `revokedAt`),
+    INDEX `PlatformAdminSession_expiresAt_idx`(`expiresAt`),
+    PRIMARY KEY (`id`)
+) DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+
+-- CreateTable
+CREATE TABLE `Ticket` (
+    `id` VARCHAR(191) NOT NULL,
+    `tenantId` VARCHAR(191) NOT NULL,
+    `ticketNo` VARCHAR(32) NOT NULL,
+    `authorId` VARCHAR(191) NOT NULL,
+    `assigneeId` VARCHAR(191) NULL,
+    `title` VARCHAR(255) NOT NULL,
+    `description` TEXT NOT NULL,
+    `type` ENUM('BUG', 'COMPLAINT', 'FEATURE_REQUEST', 'IMPROVEMENT', 'OTHER') NOT NULL,
+    `priority` ENUM('LOW', 'MEDIUM', 'HIGH', 'URGENT') NOT NULL DEFAULT 'MEDIUM',
+    `status` ENUM('OPEN', 'IN_PROGRESS', 'WAITING_ON_USER', 'RESOLVED', 'CLOSED') NOT NULL DEFAULT 'OPEN',
+    `containsPotentialPii` BOOLEAN NOT NULL DEFAULT false,
+    `piiFlagReason` VARCHAR(255) NULL,
+    `firstRespondedAt` DATETIME(3) NULL,
+    `resolvedAt` DATETIME(3) NULL,
+    `closedAt` DATETIME(3) NULL,
+    `createdAt` DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3),
+    `updatedAt` DATETIME(3) NOT NULL,
+    `deletedAt` DATETIME(3) NULL,
+
+    INDEX `Ticket_tenantId_status_createdAt_idx`(`tenantId`, `status`, `createdAt`),
+    INDEX `Ticket_tenantId_assigneeId_status_idx`(`tenantId`, `assigneeId`, `status`),
+    INDEX `Ticket_tenantId_authorId_createdAt_idx`(`tenantId`, `authorId`, `createdAt`),
+    INDEX `Ticket_tenantId_type_idx`(`tenantId`, `type`),
+    INDEX `Ticket_tenantId_priority_idx`(`tenantId`, `priority`),
+    UNIQUE INDEX `Ticket_tenantId_ticketNo_key`(`tenantId`, `ticketNo`),
+    PRIMARY KEY (`id`)
+) DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+
+-- CreateTable
+CREATE TABLE `TicketComment` (
+    `id` VARCHAR(191) NOT NULL,
+    `tenantId` VARCHAR(191) NOT NULL,
+    `ticketId` VARCHAR(191) NOT NULL,
+    `authorId` VARCHAR(191) NULL,
+    `platformAuthorId` VARCHAR(191) NULL,
+    `body` TEXT NOT NULL,
+    `isInternal` BOOLEAN NOT NULL DEFAULT false,
+    `createdAt` DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3),
+    `updatedAt` DATETIME(3) NOT NULL,
+
+    INDEX `TicketComment_tenantId_ticketId_createdAt_idx`(`tenantId`, `ticketId`, `createdAt`),
+    PRIMARY KEY (`id`)
+) DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+
+-- CreateTable
+CREATE TABLE `TicketAttachment` (
+    `id` VARCHAR(191) NOT NULL,
+    `tenantId` VARCHAR(191) NOT NULL,
+    `ticketId` VARCHAR(191) NOT NULL,
+    `uploadedById` VARCHAR(191) NOT NULL,
+    `fileName` VARCHAR(255) NOT NULL,
+    `mimeType` VARCHAR(120) NOT NULL,
+    `sizeBytes` INTEGER NOT NULL,
+    `url` VARCHAR(1024) NOT NULL,
+    `storageKey` VARCHAR(512) NULL,
+    `createdAt` DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3),
+
+    INDEX `TicketAttachment_tenantId_ticketId_idx`(`tenantId`, `ticketId`),
+    PRIMARY KEY (`id`)
+) DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+
+-- CreateTable
+CREATE TABLE `TicketTag` (
+    `id` VARCHAR(191) NOT NULL,
+    `tenantId` VARCHAR(191) NOT NULL,
+    `name` VARCHAR(64) NOT NULL,
+    `color` VARCHAR(32) NULL,
+    `createdAt` DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3),
+
+    INDEX `TicketTag_tenantId_idx`(`tenantId`),
+    UNIQUE INDEX `TicketTag_tenantId_name_key`(`tenantId`, `name`),
+    PRIMARY KEY (`id`)
+) DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+
+-- CreateTable
+CREATE TABLE `TicketTagAssignment` (
+    `id` VARCHAR(191) NOT NULL,
+    `tenantId` VARCHAR(191) NOT NULL,
+    `ticketId` VARCHAR(191) NOT NULL,
+    `tagId` VARCHAR(191) NOT NULL,
+    `createdAt` DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3),
+
+    INDEX `TicketTagAssignment_tenantId_tagId_idx`(`tenantId`, `tagId`),
+    UNIQUE INDEX `TicketTagAssignment_ticketId_tagId_key`(`ticketId`, `tagId`),
+    PRIMARY KEY (`id`)
+) DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+
+-- CreateTable
+CREATE TABLE `ErrorLog` (
+    `id` VARCHAR(191) NOT NULL,
+    `tenantId` VARCHAR(191) NULL,
+    `userId` VARCHAR(191) NULL,
+    `method` VARCHAR(16) NOT NULL,
+    `route` VARCHAR(512) NOT NULL,
+    `statusCode` INTEGER NOT NULL,
+    `message` TEXT NOT NULL,
+    `stack` LONGTEXT NULL,
+    `sanitizedBody` JSON NULL,
+    `requestId` VARCHAR(64) NULL,
+    `resolved` BOOLEAN NOT NULL DEFAULT false,
+    `resolvedAt` DATETIME(3) NULL,
+    `resolvedById` VARCHAR(191) NULL,
+    `createdAt` DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3),
+
+    INDEX `ErrorLog_resolved_createdAt_idx`(`resolved`, `createdAt`),
+    INDEX `ErrorLog_tenantId_createdAt_idx`(`tenantId`, `createdAt`),
+    INDEX `ErrorLog_route_createdAt_idx`(`route`(191), `createdAt`),
+    PRIMARY KEY (`id`)
+) DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+
+-- CreateTable
+CREATE TABLE `MetricBucket` (
+    `id` VARCHAR(191) NOT NULL,
+    `bucketStart` DATETIME(3) NOT NULL,
+    `method` VARCHAR(16) NOT NULL,
+    `route` VARCHAR(255) NOT NULL,
+    `requestCount` INTEGER NOT NULL DEFAULT 0,
+    `errorCount` INTEGER NOT NULL DEFAULT 0,
+    `totalDurationMs` DOUBLE NOT NULL DEFAULT 0,
+    `maxDurationMs` INTEGER NOT NULL DEFAULT 0,
+    `p50DurationMs` INTEGER NOT NULL DEFAULT 0,
+    `p95DurationMs` INTEGER NOT NULL DEFAULT 0,
+    `createdAt` DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3),
+
+    INDEX `MetricBucket_bucketStart_idx`(`bucketStart`),
+    INDEX `MetricBucket_route_bucketStart_idx`(`route`, `bucketStart`),
+    UNIQUE INDEX `MetricBucket_bucketStart_method_route_key`(`bucketStart`, `method`, `route`),
+    PRIMARY KEY (`id`)
+) DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+
+-- CreateTable
+CREATE TABLE `FeatureFlag` (
+    `id` VARCHAR(191) NOT NULL,
+    `tenantId` VARCHAR(191) NULL,
+    `scope` VARCHAR(64) NOT NULL DEFAULT 'PLATFORM',
+    `key` VARCHAR(100) NOT NULL,
+    `name` VARCHAR(150) NOT NULL,
+    `description` VARCHAR(500) NULL,
+    `enabled` BOOLEAN NOT NULL DEFAULT false,
+    `updatedById` VARCHAR(191) NULL,
+    `createdAt` DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3),
+    `updatedAt` DATETIME(3) NOT NULL,
+
+    INDEX `FeatureFlag_tenantId_idx`(`tenantId`),
+    UNIQUE INDEX `FeatureFlag_key_scope_key`(`key`, `scope`),
+    PRIMARY KEY (`id`)
+) DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+
+-- CreateTable
+CREATE TABLE `Announcement` (
+    `id` VARCHAR(191) NOT NULL,
+    `tenantId` VARCHAR(191) NULL,
+    `createdById` VARCHAR(191) NULL,
+    `title` VARCHAR(200) NOT NULL,
+    `message` TEXT NOT NULL,
+    `severity` ENUM('INFO', 'WARNING', 'CRITICAL') NOT NULL DEFAULT 'INFO',
+    `startsAt` DATETIME(3) NOT NULL,
+    `endsAt` DATETIME(3) NULL,
+    `isActive` BOOLEAN NOT NULL DEFAULT true,
+    `createdAt` DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3),
+    `updatedAt` DATETIME(3) NOT NULL,
+
+    INDEX `Announcement_tenantId_isActive_startsAt_endsAt_idx`(`tenantId`, `isActive`, `startsAt`, `endsAt`),
+    INDEX `Announcement_isActive_startsAt_endsAt_idx`(`isActive`, `startsAt`, `endsAt`),
+    PRIMARY KEY (`id`)
+) DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+
+-- CreateTable
 CREATE TABLE `Membership` (
     `id` VARCHAR(191) NOT NULL,
     `userId` VARCHAR(191) NOT NULL,
@@ -177,6 +381,15 @@ CREATE TABLE `User` (
     `hasPassword` BOOLEAN NOT NULL DEFAULT false,
     `status` ENUM('ACTIVE', 'SUSPENDED', 'DEACTIVATED') NOT NULL DEFAULT 'ACTIVE',
     `lastLoginAt` DATETIME(3) NULL,
+    `mfaEnabled` BOOLEAN NOT NULL DEFAULT false,
+    `mfaMethod` VARCHAR(32) NULL,
+    `mfaPasswordHash` TEXT NULL,
+    `mfaChallenge` VARCHAR(128) NULL,
+    `mfaChallengeExpiresAt` DATETIME(3) NULL,
+    `mfaSecretEnc` TEXT NULL,
+    `mfaBackupCodesHash` JSON NULL,
+    `failedLoginAttempts` INTEGER NOT NULL DEFAULT 0,
+    `lockedUntil` DATETIME(3) NULL,
     `primaryLocationId` VARCHAR(191) NULL,
     `profileUrl` VARCHAR(191) NULL,
     `hasChangePassword` BOOLEAN NOT NULL DEFAULT false,
@@ -213,6 +426,24 @@ CREATE TABLE `Session` (
     INDEX `Session_userId_revokedAt_idx`(`userId`, `revokedAt`),
     INDEX `Session_expiresAt_idx`(`expiresAt`),
     INDEX `Session_locationId_idx`(`locationId`),
+    PRIMARY KEY (`id`)
+) DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+
+-- CreateTable
+CREATE TABLE `UserPasskey` (
+    `id` VARCHAR(191) NOT NULL,
+    `userId` VARCHAR(191) NOT NULL,
+    `credentialId` VARCHAR(512) NOT NULL,
+    `publicKeySpki` TEXT NOT NULL,
+    `algorithm` INTEGER NOT NULL DEFAULT -7,
+    `deviceType` VARCHAR(32) NOT NULL DEFAULT 'PASSKEY',
+    `label` VARCHAR(120) NOT NULL,
+    `counter` BIGINT NOT NULL DEFAULT 0,
+    `lastUsedAt` DATETIME(3) NULL,
+    `createdAt` DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3),
+
+    UNIQUE INDEX `UserPasskey_credentialId_key`(`credentialId`),
+    INDEX `UserPasskey_userId_idx`(`userId`),
     PRIMARY KEY (`id`)
 ) DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 
@@ -309,6 +540,7 @@ CREATE TABLE `Diagnoses` (
     `notes` VARCHAR(191) NULL,
     `isPrimary` BOOLEAN NOT NULL DEFAULT false,
     `type` ENUM('PROVISIONAL', 'FINAL') NOT NULL DEFAULT 'PROVISIONAL',
+    `sensitivityCategory` ENUM('STANDARD', 'MENTAL_HEALTH', 'HIV_STATUS', 'REPRODUCTIVE') NOT NULL DEFAULT 'STANDARD',
     `diagnosedAt` DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3),
     `createdAt` DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3),
     `deletedAt` DATETIME(3) NULL,
@@ -330,6 +562,7 @@ CREATE TABLE `Encounter` (
     `clinicianId` VARCHAR(191) NULL,
     `type` ENUM('OUTPATIENT', 'INPATIENT', 'EMERGENCY', 'FOLLOW_UP', 'TELEMEDICINE') NOT NULL DEFAULT 'OUTPATIENT',
     `status` ENUM('OPEN', 'CLOSED') NOT NULL DEFAULT 'OPEN',
+    `sensitivityCategory` ENUM('STANDARD', 'MENTAL_HEALTH', 'HIV_STATUS', 'REPRODUCTIVE') NOT NULL DEFAULT 'STANDARD',
     `chiefComplaint` VARCHAR(191) NULL,
     `history` VARCHAR(191) NULL,
     `examinationNotes` VARCHAR(191) NULL,
@@ -595,6 +828,7 @@ CREATE TABLE `LabOrder` (
     `locationId` VARCHAR(191) NOT NULL,
     `status` VARCHAR(191) NOT NULL DEFAULT 'PENDING',
     `notes` VARCHAR(191) NULL,
+    `sensitivityCategory` ENUM('STANDARD', 'MENTAL_HEALTH', 'HIV_STATUS', 'REPRODUCTIVE') NOT NULL DEFAULT 'STANDARD',
     `createdAt` DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3),
     `updatedAt` DATETIME(3) NOT NULL,
     `deletedAt` DATETIME(3) NULL,
@@ -644,6 +878,68 @@ CREATE TABLE `LabTestCatalog` (
     INDEX `LabTestCatalog_tenantId_isActive_idx`(`tenantId`, `isActive`),
     INDEX `LabTestCatalog_tenantId_category_idx`(`tenantId`, `category`),
     UNIQUE INDEX `LabTestCatalog_tenantId_code_key`(`tenantId`, `code`),
+    PRIMARY KEY (`id`)
+) DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+
+-- CreateTable
+CREATE TABLE `StaffCompensation` (
+    `id` VARCHAR(191) NOT NULL,
+    `tenantId` VARCHAR(191) NOT NULL,
+    `staffProfileId` VARCHAR(191) NOT NULL,
+    `basicSalary` DECIMAL(12, 2) NOT NULL DEFAULT 0,
+    `allowances` DECIMAL(12, 2) NOT NULL DEFAULT 0,
+    `deductionRatePercent` DECIMAL(5, 2) NOT NULL DEFAULT 12,
+    `currency` ENUM('NGN', 'USD', 'EUR', 'GBP', 'CAD', 'AUD', 'ZAR', 'GHS', 'KES') NOT NULL DEFAULT 'NGN',
+    `isPayrollEligible` BOOLEAN NOT NULL DEFAULT true,
+    `excludedReason` VARCHAR(255) NULL,
+    `updatedById` VARCHAR(191) NULL,
+    `createdAt` DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3),
+    `updatedAt` DATETIME(3) NOT NULL,
+
+    UNIQUE INDEX `StaffCompensation_staffProfileId_key`(`staffProfileId`),
+    INDEX `StaffCompensation_tenantId_isPayrollEligible_idx`(`tenantId`, `isPayrollEligible`),
+    PRIMARY KEY (`id`)
+) DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+
+-- CreateTable
+CREATE TABLE `PayrollCycle` (
+    `id` VARCHAR(191) NOT NULL,
+    `tenantId` VARCHAR(191) NOT NULL,
+    `cycleMonth` VARCHAR(20) NOT NULL,
+    `cycleYear` VARCHAR(8) NOT NULL,
+    `status` ENUM('DRAFT', 'PAID') NOT NULL DEFAULT 'DRAFT',
+    `currency` ENUM('NGN', 'USD', 'EUR', 'GBP', 'CAD', 'AUD', 'ZAR', 'GHS', 'KES') NOT NULL DEFAULT 'NGN',
+    `totalStaff` INTEGER NOT NULL DEFAULT 0,
+    `totalGrossPay` DECIMAL(14, 2) NOT NULL DEFAULT 0,
+    `totalDeductions` DECIMAL(14, 2) NOT NULL DEFAULT 0,
+    `totalNetPay` DECIMAL(14, 2) NOT NULL DEFAULT 0,
+    `runById` VARCHAR(191) NULL,
+    `runAt` DATETIME(3) NULL,
+    `createdAt` DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3),
+    `updatedAt` DATETIME(3) NOT NULL,
+
+    INDEX `PayrollCycle_tenantId_status_idx`(`tenantId`, `status`),
+    UNIQUE INDEX `PayrollCycle_tenantId_cycleMonth_cycleYear_key`(`tenantId`, `cycleMonth`, `cycleYear`),
+    PRIMARY KEY (`id`)
+) DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+
+-- CreateTable
+CREATE TABLE `PayrollEntry` (
+    `id` VARCHAR(191) NOT NULL,
+    `tenantId` VARCHAR(191) NOT NULL,
+    `cycleId` VARCHAR(191) NOT NULL,
+    `staffProfileId` VARCHAR(191) NOT NULL,
+    `staffName` VARCHAR(200) NOT NULL,
+    `role` VARCHAR(120) NOT NULL,
+    `basicSalary` DECIMAL(12, 2) NOT NULL,
+    `allowances` DECIMAL(12, 2) NOT NULL,
+    `taxPensionDeductions` DECIMAL(12, 2) NOT NULL,
+    `netSalary` DECIMAL(12, 2) NOT NULL,
+    `status` ENUM('PENDING', 'PAID', 'EXCLUDED') NOT NULL DEFAULT 'PENDING',
+    `createdAt` DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3),
+
+    INDEX `PayrollEntry_tenantId_cycleId_idx`(`tenantId`, `cycleId`),
+    UNIQUE INDEX `PayrollEntry_cycleId_staffProfileId_key`(`cycleId`, `staffProfileId`),
     PRIMARY KEY (`id`)
 ) DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 
@@ -1309,6 +1605,33 @@ CREATE TABLE `StaffAssignment` (
 ) DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 
 -- CreateTable
+CREATE TABLE `StaffCredential` (
+    `id` VARCHAR(191) NOT NULL,
+    `tenantId` VARCHAR(191) NOT NULL,
+    `staffProfileId` VARCHAR(191) NOT NULL,
+    `type` ENUM('DEGREE', 'MASTERS', 'DOCTORATE', 'O_LEVEL', 'PROFESSIONAL_CERT', 'LICENSE', 'FELLOWSHIP', 'RESIDENCY_CERT', 'OTHER') NOT NULL,
+    `title` VARCHAR(191) NOT NULL,
+    `description` VARCHAR(191) NULL,
+    `fileUrl` VARCHAR(191) NOT NULL,
+    `fileKey` VARCHAR(191) NULL,
+    `status` ENUM('PENDING', 'APPROVED', 'REJECTED') NOT NULL DEFAULT 'PENDING',
+    `reviewedById` VARCHAR(191) NULL,
+    `reviewedAt` DATETIME(3) NULL,
+    `rejectionReason` VARCHAR(191) NULL,
+    `issuedBy` VARCHAR(191) NULL,
+    `issuedDate` DATETIME(3) NULL,
+    `expiryDate` DATETIME(3) NULL,
+    `createdAt` DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3),
+    `updatedAt` DATETIME(3) NOT NULL,
+    `deletedAt` DATETIME(3) NULL,
+
+    INDEX `StaffCredential_tenantId_staffProfileId_idx`(`tenantId`, `staffProfileId`),
+    INDEX `StaffCredential_tenantId_status_idx`(`tenantId`, `status`),
+    INDEX `StaffCredential_staffProfileId_status_idx`(`staffProfileId`, `status`),
+    PRIMARY KEY (`id`)
+) DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+
+-- CreateTable
 CREATE TABLE `Ward` (
     `id` VARCHAR(191) NOT NULL,
     `tenantId` VARCHAR(191) NOT NULL,
@@ -1416,6 +1739,14 @@ CREATE TABLE `Patient` (
     `language` VARCHAR(191) NULL,
     `religion` VARCHAR(191) NULL,
     `patientImage` VARCHAR(191) NULL,
+    `nationalIdEnc` TEXT NULL,
+    `nationalIdHash` VARCHAR(64) NULL,
+    `phoneHash` VARCHAR(64) NULL,
+    `emailHash` VARCHAR(64) NULL,
+    `encryptionKeyVersion` INTEGER NULL,
+    `legalHold` BOOLEAN NOT NULL DEFAULT false,
+    `legalHoldReason` TEXT NULL,
+    `anonymizedAt` DATETIME(3) NULL,
     `registeredByMembershipId` VARCHAR(191) NULL,
     `primaryLocationId` VARCHAR(191) NULL,
     `createdAt` DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3),
@@ -1425,6 +1756,9 @@ CREATE TABLE `Patient` (
     INDEX `Patient_tenantId_lastName_firstName_idx`(`tenantId`, `lastName`, `firstName`),
     INDEX `Patient_tenantId_phone_idx`(`tenantId`, `phone`),
     INDEX `Patient_tenantId_dateOfBirth_idx`(`tenantId`, `dateOfBirth`),
+    INDEX `Patient_tenantId_phoneHash_idx`(`tenantId`, `phoneHash`),
+    INDEX `Patient_tenantId_emailHash_idx`(`tenantId`, `emailHash`),
+    INDEX `Patient_tenantId_nationalIdHash_idx`(`tenantId`, `nationalIdHash`),
     UNIQUE INDEX `Patient_tenantId_medicalRecordNo_key`(`tenantId`, `medicalRecordNo`),
     PRIMARY KEY (`id`)
 ) DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
@@ -1700,7 +2034,7 @@ CREATE TABLE `AuditLog` (
     `id` VARCHAR(191) NOT NULL,
     `tenantId` VARCHAR(191) NOT NULL,
     `actorUserId` VARCHAR(191) NULL,
-    `action` ENUM('CREATE', 'UPDATE', 'DELETE', 'LOGIN', 'LOGOUT', 'EXPORT', 'APPROVE', 'REJECT', 'VIEW') NOT NULL,
+    `action` ENUM('CREATE', 'UPDATE', 'DELETE', 'LOGIN', 'LOGOUT', 'EXPORT', 'APPROVE', 'REJECT', 'VIEW', 'PRINT', 'BREAK_GLASS', 'ANONYMIZE') NOT NULL,
     `entityType` VARCHAR(191) NOT NULL,
     `entityId` VARCHAR(191) NULL,
     `summary` VARCHAR(191) NULL,
@@ -1708,12 +2042,19 @@ CREATE TABLE `AuditLog` (
     `after` JSON NULL,
     `ipAddress` VARCHAR(191) NULL,
     `userAgent` VARCHAR(191) NULL,
+    `locationId` VARCHAR(191) NULL,
+    `requestId` VARCHAR(191) NULL,
+    `reason` TEXT NULL,
+    `prevHash` VARCHAR(64) NOT NULL,
+    `entryHash` VARCHAR(64) NOT NULL,
     `createdAt` DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3),
 
     INDEX `AuditLog_tenantId_entityType_entityId_idx`(`tenantId`, `entityType`, `entityId`),
     INDEX `AuditLog_tenantId_action_createdAt_idx`(`tenantId`, `action`, `createdAt`),
     INDEX `AuditLog_tenantId_createdAt_idx`(`tenantId`, `createdAt`),
     INDEX `AuditLog_tenantId_actorUserId_createdAt_idx`(`tenantId`, `actorUserId`, `createdAt`),
+    INDEX `AuditLog_tenantId_locationId_createdAt_idx`(`tenantId`, `locationId`, `createdAt`),
+    INDEX `AuditLog_requestId_idx`(`requestId`),
     PRIMARY KEY (`id`)
 ) DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 
@@ -1752,6 +2093,123 @@ CREATE TABLE `FileAttachment` (
 
     INDEX `FileAttachment_tenantId_entityType_entityId_idx`(`tenantId`, `entityType`, `entityId`),
     INDEX `FileAttachment_tenantId_uploadedById_idx`(`tenantId`, `uploadedById`),
+    PRIMARY KEY (`id`)
+) DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+
+-- CreateTable
+CREATE TABLE `BreakGlassAccess` (
+    `id` VARCHAR(191) NOT NULL,
+    `tenantId` VARCHAR(191) NOT NULL,
+    `userId` VARCHAR(191) NOT NULL,
+    `membershipId` VARCHAR(191) NOT NULL,
+    `patientId` VARCHAR(191) NOT NULL,
+    `locationId` VARCHAR(191) NULL,
+    `reason` TEXT NOT NULL,
+    `grantedAt` DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3),
+    `expiresAt` DATETIME(3) NOT NULL,
+    `revokedAt` DATETIME(3) NULL,
+    `ipAddress` VARCHAR(191) NULL,
+    `requestId` VARCHAR(191) NULL,
+
+    INDEX `BreakGlassAccess_tenantId_userId_patientId_expiresAt_idx`(`tenantId`, `userId`, `patientId`, `expiresAt`),
+    INDEX `BreakGlassAccess_tenantId_grantedAt_idx`(`tenantId`, `grantedAt`),
+    PRIMARY KEY (`id`)
+) DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+
+-- CreateTable
+CREATE TABLE `TenantEncryptionKey` (
+    `id` VARCHAR(191) NOT NULL,
+    `tenantId` VARCHAR(191) NOT NULL,
+    `keyVersion` INTEGER NOT NULL,
+    `encryptedDek` TEXT NOT NULL,
+    `kmsKeyId` VARCHAR(191) NULL,
+    `algorithm` VARCHAR(191) NOT NULL DEFAULT 'aes-256-gcm',
+    `isActive` BOOLEAN NOT NULL DEFAULT true,
+    `createdAt` DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3),
+    `rotatedAt` DATETIME(3) NULL,
+
+    INDEX `TenantEncryptionKey_tenantId_isActive_idx`(`tenantId`, `isActive`),
+    UNIQUE INDEX `TenantEncryptionKey_tenantId_keyVersion_key`(`tenantId`, `keyVersion`),
+    PRIMARY KEY (`id`)
+) DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+
+-- CreateTable
+CREATE TABLE `PatientConsent` (
+    `id` VARCHAR(191) NOT NULL,
+    `tenantId` VARCHAR(191) NOT NULL,
+    `patientId` VARCHAR(191) NOT NULL,
+    `purpose` VARCHAR(191) NOT NULL,
+    `scope` VARCHAR(191) NOT NULL,
+    `status` ENUM('GRANTED', 'WITHDRAWN') NOT NULL DEFAULT 'GRANTED',
+    `grantedAt` DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3),
+    `withdrawnAt` DATETIME(3) NULL,
+    `capturedByUserId` VARCHAR(191) NULL,
+    `notes` TEXT NULL,
+    `createdAt` DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3),
+    `updatedAt` DATETIME(3) NOT NULL,
+
+    INDEX `PatientConsent_tenantId_patientId_status_idx`(`tenantId`, `patientId`, `status`),
+    INDEX `PatientConsent_tenantId_purpose_idx`(`tenantId`, `purpose`),
+    PRIMARY KEY (`id`)
+) DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+
+-- CreateTable
+CREATE TABLE `DataSubjectRequest` (
+    `id` VARCHAR(191) NOT NULL,
+    `tenantId` VARCHAR(191) NOT NULL,
+    `patientId` VARCHAR(191) NOT NULL,
+    `type` ENUM('ACCESS', 'RECTIFICATION', 'RESTRICTION', 'ERASURE') NOT NULL,
+    `status` ENUM('PENDING', 'IN_PROGRESS', 'COMPLETED', 'REJECTED', 'RESTRICTED_CLINICAL') NOT NULL DEFAULT 'PENDING',
+    `requestedByEmail` VARCHAR(191) NULL,
+    `details` TEXT NULL,
+    `legalBasis` TEXT NULL,
+    `responseSummary` TEXT NULL,
+    `dueAt` DATETIME(3) NOT NULL,
+    `completedAt` DATETIME(3) NULL,
+    `handledByUserId` VARCHAR(191) NULL,
+    `createdAt` DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3),
+    `updatedAt` DATETIME(3) NOT NULL,
+
+    INDEX `DataSubjectRequest_tenantId_status_dueAt_idx`(`tenantId`, `status`, `dueAt`),
+    INDEX `DataSubjectRequest_tenantId_patientId_idx`(`tenantId`, `patientId`),
+    PRIMARY KEY (`id`)
+) DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+
+-- CreateTable
+CREATE TABLE `RetentionPolicy` (
+    `id` VARCHAR(191) NOT NULL,
+    `tenantId` VARCHAR(191) NOT NULL,
+    `recordType` VARCHAR(191) NOT NULL,
+    `retentionDays` INTEGER NOT NULL,
+    `autoPurge` BOOLEAN NOT NULL DEFAULT false,
+    `anonymizeOnErasure` BOOLEAN NOT NULL DEFAULT true,
+    `createdAt` DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3),
+    `updatedAt` DATETIME(3) NOT NULL,
+
+    INDEX `RetentionPolicy_tenantId_idx`(`tenantId`),
+    UNIQUE INDEX `RetentionPolicy_tenantId_recordType_key`(`tenantId`, `recordType`),
+    PRIMARY KEY (`id`)
+) DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+
+-- CreateTable
+CREATE TABLE `DataBreachIncident` (
+    `id` VARCHAR(191) NOT NULL,
+    `tenantId` VARCHAR(191) NOT NULL,
+    `title` VARCHAR(191) NOT NULL,
+    `severity` ENUM('LOW', 'MEDIUM', 'HIGH', 'CRITICAL') NOT NULL DEFAULT 'HIGH',
+    `status` ENUM('DETECTED', 'CONTAINED', 'INVESTIGATING', 'NOTIFIED_NDPC', 'CLOSED') NOT NULL DEFAULT 'DETECTED',
+    `description` TEXT NOT NULL,
+    `affectedRecordCount` INTEGER NULL,
+    `detectedAt` DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3),
+    `ndpcNotificationDueAt` DATETIME(3) NOT NULL,
+    `ndpcNotifiedAt` DATETIME(3) NULL,
+    `reportedByUserId` VARCHAR(191) NULL,
+    `containmentNotes` TEXT NULL,
+    `createdAt` DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3),
+    `updatedAt` DATETIME(3) NOT NULL,
+
+    INDEX `DataBreachIncident_tenantId_status_ndpcNotificationDueAt_idx`(`tenantId`, `status`, `ndpcNotificationDueAt`),
+    INDEX `DataBreachIncident_tenantId_detectedAt_idx`(`tenantId`, `detectedAt`),
     PRIMARY KEY (`id`)
 ) DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 
@@ -1980,6 +2438,66 @@ CREATE TABLE `MrnSequence` (
 ) DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 
 -- AddForeignKey
+ALTER TABLE `PlatformAdminSession` ADD CONSTRAINT `PlatformAdminSession_adminId_fkey` FOREIGN KEY (`adminId`) REFERENCES `PlatformAdmin`(`id`) ON DELETE CASCADE ON UPDATE CASCADE;
+
+-- AddForeignKey
+ALTER TABLE `Ticket` ADD CONSTRAINT `Ticket_tenantId_fkey` FOREIGN KEY (`tenantId`) REFERENCES `Tenant`(`id`) ON DELETE CASCADE ON UPDATE CASCADE;
+
+-- AddForeignKey
+ALTER TABLE `Ticket` ADD CONSTRAINT `Ticket_authorId_fkey` FOREIGN KEY (`authorId`) REFERENCES `User`(`id`) ON DELETE RESTRICT ON UPDATE CASCADE;
+
+-- AddForeignKey
+ALTER TABLE `Ticket` ADD CONSTRAINT `Ticket_assigneeId_fkey` FOREIGN KEY (`assigneeId`) REFERENCES `User`(`id`) ON DELETE SET NULL ON UPDATE CASCADE;
+
+-- AddForeignKey
+ALTER TABLE `TicketComment` ADD CONSTRAINT `TicketComment_tenantId_fkey` FOREIGN KEY (`tenantId`) REFERENCES `Tenant`(`id`) ON DELETE CASCADE ON UPDATE CASCADE;
+
+-- AddForeignKey
+ALTER TABLE `TicketComment` ADD CONSTRAINT `TicketComment_ticketId_fkey` FOREIGN KEY (`ticketId`) REFERENCES `Ticket`(`id`) ON DELETE CASCADE ON UPDATE CASCADE;
+
+-- AddForeignKey
+ALTER TABLE `TicketComment` ADD CONSTRAINT `TicketComment_authorId_fkey` FOREIGN KEY (`authorId`) REFERENCES `User`(`id`) ON DELETE SET NULL ON UPDATE CASCADE;
+
+-- AddForeignKey
+ALTER TABLE `TicketComment` ADD CONSTRAINT `TicketComment_platformAuthorId_fkey` FOREIGN KEY (`platformAuthorId`) REFERENCES `PlatformAdmin`(`id`) ON DELETE SET NULL ON UPDATE CASCADE;
+
+-- AddForeignKey
+ALTER TABLE `TicketAttachment` ADD CONSTRAINT `TicketAttachment_tenantId_fkey` FOREIGN KEY (`tenantId`) REFERENCES `Tenant`(`id`) ON DELETE CASCADE ON UPDATE CASCADE;
+
+-- AddForeignKey
+ALTER TABLE `TicketAttachment` ADD CONSTRAINT `TicketAttachment_ticketId_fkey` FOREIGN KEY (`ticketId`) REFERENCES `Ticket`(`id`) ON DELETE CASCADE ON UPDATE CASCADE;
+
+-- AddForeignKey
+ALTER TABLE `TicketAttachment` ADD CONSTRAINT `TicketAttachment_uploadedById_fkey` FOREIGN KEY (`uploadedById`) REFERENCES `User`(`id`) ON DELETE RESTRICT ON UPDATE CASCADE;
+
+-- AddForeignKey
+ALTER TABLE `TicketTag` ADD CONSTRAINT `TicketTag_tenantId_fkey` FOREIGN KEY (`tenantId`) REFERENCES `Tenant`(`id`) ON DELETE CASCADE ON UPDATE CASCADE;
+
+-- AddForeignKey
+ALTER TABLE `TicketTagAssignment` ADD CONSTRAINT `TicketTagAssignment_tenantId_fkey` FOREIGN KEY (`tenantId`) REFERENCES `Tenant`(`id`) ON DELETE CASCADE ON UPDATE CASCADE;
+
+-- AddForeignKey
+ALTER TABLE `TicketTagAssignment` ADD CONSTRAINT `TicketTagAssignment_ticketId_fkey` FOREIGN KEY (`ticketId`) REFERENCES `Ticket`(`id`) ON DELETE CASCADE ON UPDATE CASCADE;
+
+-- AddForeignKey
+ALTER TABLE `TicketTagAssignment` ADD CONSTRAINT `TicketTagAssignment_tagId_fkey` FOREIGN KEY (`tagId`) REFERENCES `TicketTag`(`id`) ON DELETE CASCADE ON UPDATE CASCADE;
+
+-- AddForeignKey
+ALTER TABLE `ErrorLog` ADD CONSTRAINT `ErrorLog_tenantId_fkey` FOREIGN KEY (`tenantId`) REFERENCES `Tenant`(`id`) ON DELETE SET NULL ON UPDATE CASCADE;
+
+-- AddForeignKey
+ALTER TABLE `ErrorLog` ADD CONSTRAINT `ErrorLog_userId_fkey` FOREIGN KEY (`userId`) REFERENCES `User`(`id`) ON DELETE SET NULL ON UPDATE CASCADE;
+
+-- AddForeignKey
+ALTER TABLE `FeatureFlag` ADD CONSTRAINT `FeatureFlag_tenantId_fkey` FOREIGN KEY (`tenantId`) REFERENCES `Tenant`(`id`) ON DELETE CASCADE ON UPDATE CASCADE;
+
+-- AddForeignKey
+ALTER TABLE `Announcement` ADD CONSTRAINT `Announcement_tenantId_fkey` FOREIGN KEY (`tenantId`) REFERENCES `Tenant`(`id`) ON DELETE CASCADE ON UPDATE CASCADE;
+
+-- AddForeignKey
+ALTER TABLE `Announcement` ADD CONSTRAINT `Announcement_createdById_fkey` FOREIGN KEY (`createdById`) REFERENCES `User`(`id`) ON DELETE SET NULL ON UPDATE CASCADE;
+
+-- AddForeignKey
 ALTER TABLE `Membership` ADD CONSTRAINT `Membership_userId_fkey` FOREIGN KEY (`userId`) REFERENCES `User`(`id`) ON DELETE CASCADE ON UPDATE CASCADE;
 
 -- AddForeignKey
@@ -2062,6 +2580,9 @@ ALTER TABLE `Session` ADD CONSTRAINT `Session_membershipId_fkey` FOREIGN KEY (`m
 
 -- AddForeignKey
 ALTER TABLE `Session` ADD CONSTRAINT `Session_locationId_fkey` FOREIGN KEY (`locationId`) REFERENCES `Location`(`id`) ON DELETE SET NULL ON UPDATE CASCADE;
+
+-- AddForeignKey
+ALTER TABLE `UserPasskey` ADD CONSTRAINT `UserPasskey_userId_fkey` FOREIGN KEY (`userId`) REFERENCES `User`(`id`) ON DELETE CASCADE ON UPDATE CASCADE;
 
 -- AddForeignKey
 ALTER TABLE `Admission` ADD CONSTRAINT `Admission_tenantId_fkey` FOREIGN KEY (`tenantId`) REFERENCES `Tenant`(`id`) ON DELETE RESTRICT ON UPDATE CASCADE;
@@ -2248,6 +2769,24 @@ ALTER TABLE `LabOrderItem` ADD CONSTRAINT `LabOrderItem_labTestCatalogId_fkey` F
 
 -- AddForeignKey
 ALTER TABLE `LabTestCatalog` ADD CONSTRAINT `LabTestCatalog_tenantId_fkey` FOREIGN KEY (`tenantId`) REFERENCES `Tenant`(`id`) ON DELETE RESTRICT ON UPDATE CASCADE;
+
+-- AddForeignKey
+ALTER TABLE `StaffCompensation` ADD CONSTRAINT `StaffCompensation_tenantId_fkey` FOREIGN KEY (`tenantId`) REFERENCES `Tenant`(`id`) ON DELETE CASCADE ON UPDATE CASCADE;
+
+-- AddForeignKey
+ALTER TABLE `StaffCompensation` ADD CONSTRAINT `StaffCompensation_staffProfileId_fkey` FOREIGN KEY (`staffProfileId`) REFERENCES `StaffProfile`(`id`) ON DELETE CASCADE ON UPDATE CASCADE;
+
+-- AddForeignKey
+ALTER TABLE `PayrollCycle` ADD CONSTRAINT `PayrollCycle_tenantId_fkey` FOREIGN KEY (`tenantId`) REFERENCES `Tenant`(`id`) ON DELETE CASCADE ON UPDATE CASCADE;
+
+-- AddForeignKey
+ALTER TABLE `PayrollEntry` ADD CONSTRAINT `PayrollEntry_tenantId_fkey` FOREIGN KEY (`tenantId`) REFERENCES `Tenant`(`id`) ON DELETE CASCADE ON UPDATE CASCADE;
+
+-- AddForeignKey
+ALTER TABLE `PayrollEntry` ADD CONSTRAINT `PayrollEntry_cycleId_fkey` FOREIGN KEY (`cycleId`) REFERENCES `PayrollCycle`(`id`) ON DELETE CASCADE ON UPDATE CASCADE;
+
+-- AddForeignKey
+ALTER TABLE `PayrollEntry` ADD CONSTRAINT `PayrollEntry_staffProfileId_fkey` FOREIGN KEY (`staffProfileId`) REFERENCES `StaffProfile`(`id`) ON DELETE CASCADE ON UPDATE CASCADE;
 
 -- AddForeignKey
 ALTER TABLE `BedOccupancy` ADD CONSTRAINT `BedOccupancy_tenantId_fkey` FOREIGN KEY (`tenantId`) REFERENCES `Tenant`(`id`) ON DELETE RESTRICT ON UPDATE CASCADE;
@@ -2574,6 +3113,15 @@ ALTER TABLE `StaffAssignment` ADD CONSTRAINT `StaffAssignment_locationId_fkey` F
 ALTER TABLE `StaffAssignment` ADD CONSTRAINT `StaffAssignment_departmentId_fkey` FOREIGN KEY (`departmentId`) REFERENCES `Department`(`id`) ON DELETE SET NULL ON UPDATE CASCADE;
 
 -- AddForeignKey
+ALTER TABLE `StaffCredential` ADD CONSTRAINT `StaffCredential_tenantId_fkey` FOREIGN KEY (`tenantId`) REFERENCES `Tenant`(`id`) ON DELETE CASCADE ON UPDATE CASCADE;
+
+-- AddForeignKey
+ALTER TABLE `StaffCredential` ADD CONSTRAINT `StaffCredential_staffProfileId_fkey` FOREIGN KEY (`staffProfileId`) REFERENCES `StaffProfile`(`id`) ON DELETE CASCADE ON UPDATE CASCADE;
+
+-- AddForeignKey
+ALTER TABLE `StaffCredential` ADD CONSTRAINT `StaffCredential_reviewedById_fkey` FOREIGN KEY (`reviewedById`) REFERENCES `Membership`(`id`) ON DELETE SET NULL ON UPDATE CASCADE;
+
+-- AddForeignKey
 ALTER TABLE `Ward` ADD CONSTRAINT `Ward_tenantId_fkey` FOREIGN KEY (`tenantId`) REFERENCES `Tenant`(`id`) ON DELETE RESTRICT ON UPDATE CASCADE;
 
 -- AddForeignKey
@@ -2788,3 +3336,4 @@ ALTER TABLE `Tenant` ADD CONSTRAINT `Tenant_currentSubscriptionId_fkey` FOREIGN 
 
 -- AddForeignKey
 ALTER TABLE `MrnSequence` ADD CONSTRAINT `MrnSequence_tenantId_fkey` FOREIGN KEY (`tenantId`) REFERENCES `Tenant`(`id`) ON DELETE CASCADE ON UPDATE CASCADE;
+

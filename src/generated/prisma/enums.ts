@@ -9,6 +9,56 @@
 * 🟢 You can import this file directly.
 */
 
+export const TicketType = {
+  BUG: 'BUG',
+  COMPLAINT: 'COMPLAINT',
+  FEATURE_REQUEST: 'FEATURE_REQUEST',
+  IMPROVEMENT: 'IMPROVEMENT',
+  OTHER: 'OTHER'
+} as const
+
+export type TicketType = (typeof TicketType)[keyof typeof TicketType]
+
+
+export const TicketPriority = {
+  LOW: 'LOW',
+  MEDIUM: 'MEDIUM',
+  HIGH: 'HIGH',
+  URGENT: 'URGENT'
+} as const
+
+export type TicketPriority = (typeof TicketPriority)[keyof typeof TicketPriority]
+
+
+export const TicketStatus = {
+  OPEN: 'OPEN',
+  IN_PROGRESS: 'IN_PROGRESS',
+  WAITING_ON_USER: 'WAITING_ON_USER',
+  RESOLVED: 'RESOLVED',
+  CLOSED: 'CLOSED'
+} as const
+
+export type TicketStatus = (typeof TicketStatus)[keyof typeof TicketStatus]
+
+
+export const AnnouncementSeverity = {
+  INFO: 'INFO',
+  WARNING: 'WARNING',
+  CRITICAL: 'CRITICAL'
+} as const
+
+export type AnnouncementSeverity = (typeof AnnouncementSeverity)[keyof typeof AnnouncementSeverity]
+
+
+export const PlatformAdminRole = {
+  SUPER_ADMIN: 'SUPER_ADMIN',
+  SUPPORT: 'SUPPORT',
+  VIEWER: 'VIEWER'
+} as const
+
+export type PlatformAdminRole = (typeof PlatformAdminRole)[keyof typeof PlatformAdminRole]
+
+
 export const MembershipType = {
   OWNER: 'OWNER',
   STANDARD: 'STANDARD'
@@ -116,6 +166,16 @@ export const DiagnosesType = {
 export type DiagnosesType = (typeof DiagnosesType)[keyof typeof DiagnosesType]
 
 
+export const SensitivityCategory = {
+  STANDARD: 'STANDARD',
+  MENTAL_HEALTH: 'MENTAL_HEALTH',
+  HIV_STATUS: 'HIV_STATUS',
+  REPRODUCTIVE: 'REPRODUCTIVE'
+} as const
+
+export type SensitivityCategory = (typeof SensitivityCategory)[keyof typeof SensitivityCategory]
+
+
 export const EncounterType = {
   OUTPATIENT: 'OUTPATIENT',
   INPATIENT: 'INPATIENT',
@@ -206,6 +266,23 @@ export const StockMovementType = {
 } as const
 
 export type StockMovementType = (typeof StockMovementType)[keyof typeof StockMovementType]
+
+
+export const PayrollStatus = {
+  DRAFT: 'DRAFT',
+  PAID: 'PAID'
+} as const
+
+export type PayrollStatus = (typeof PayrollStatus)[keyof typeof PayrollStatus]
+
+
+export const PayrollEntryStatus = {
+  PENDING: 'PENDING',
+  PAID: 'PAID',
+  EXCLUDED: 'EXCLUDED'
+} as const
+
+export type PayrollEntryStatus = (typeof PayrollEntryStatus)[keyof typeof PayrollEntryStatus]
 
 
 export const BedOccupancyStatus = {
@@ -593,7 +670,10 @@ export const AuditAction = {
   EXPORT: 'EXPORT',
   APPROVE: 'APPROVE',
   REJECT: 'REJECT',
-  VIEW: 'VIEW'
+  VIEW: 'VIEW',
+  PRINT: 'PRINT',
+  BREAK_GLASS: 'BREAK_GLASS',
+  ANONYMIZE: 'ANONYMIZE'
 } as const
 
 export type AuditAction = (typeof AuditAction)[keyof typeof AuditAction]
@@ -608,6 +688,56 @@ export const NotificationChannel = {
 } as const
 
 export type NotificationChannel = (typeof NotificationChannel)[keyof typeof NotificationChannel]
+
+
+export const ConsentStatus = {
+  GRANTED: 'GRANTED',
+  WITHDRAWN: 'WITHDRAWN'
+} as const
+
+export type ConsentStatus = (typeof ConsentStatus)[keyof typeof ConsentStatus]
+
+
+export const DataSubjectRequestType = {
+  ACCESS: 'ACCESS',
+  RECTIFICATION: 'RECTIFICATION',
+  RESTRICTION: 'RESTRICTION',
+  ERASURE: 'ERASURE'
+} as const
+
+export type DataSubjectRequestType = (typeof DataSubjectRequestType)[keyof typeof DataSubjectRequestType]
+
+
+export const DataSubjectRequestStatus = {
+  PENDING: 'PENDING',
+  IN_PROGRESS: 'IN_PROGRESS',
+  COMPLETED: 'COMPLETED',
+  REJECTED: 'REJECTED',
+  RESTRICTED_CLINICAL: 'RESTRICTED_CLINICAL'
+} as const
+
+export type DataSubjectRequestStatus = (typeof DataSubjectRequestStatus)[keyof typeof DataSubjectRequestStatus]
+
+
+export const BreachSeverity = {
+  LOW: 'LOW',
+  MEDIUM: 'MEDIUM',
+  HIGH: 'HIGH',
+  CRITICAL: 'CRITICAL'
+} as const
+
+export type BreachSeverity = (typeof BreachSeverity)[keyof typeof BreachSeverity]
+
+
+export const BreachStatus = {
+  DETECTED: 'DETECTED',
+  CONTAINED: 'CONTAINED',
+  INVESTIGATING: 'INVESTIGATING',
+  NOTIFIED_NDPC: 'NOTIFIED_NDPC',
+  CLOSED: 'CLOSED'
+} as const
+
+export type BreachStatus = (typeof BreachStatus)[keyof typeof BreachStatus]
 
 
 export const PlanTier = {

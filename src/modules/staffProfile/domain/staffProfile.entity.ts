@@ -129,18 +129,19 @@ export class StaffProfile {
   }
 
   updateDetails(input: {
-    jobTitle?: string;
-    specialty?: string;
-    licenseNumber?: string;
-    employmentType?: string;
-    locationId?: string;
-    departmentId?: string;
-    hireDate?: Date;
+    jobTitle?: string | null;
+    specialty?: string | null;
+    licenseNumber?: string | null;
+    employmentType?: string | null;
+    locationId?: string | null;
+    departmentId?: string | null;
+    hireDate?: Date | string | null;
+    isActive?: boolean;
   }): void {
     if (input.jobTitle !== undefined) this.props.jobTitle = input.jobTitle;
     if (input.specialty !== undefined) this.props.specialty = input.specialty;
     if (input.hireDate !== undefined)
-      this.props.hireDate = new Date(input.hireDate);
+      this.props.hireDate = input.hireDate ? new Date(input.hireDate) : null;
     if (input.licenseNumber !== undefined)
       this.props.licenseNumber = input.licenseNumber;
     if (input.employmentType !== undefined)
@@ -149,6 +150,12 @@ export class StaffProfile {
       this.props.locationId = input.locationId;
     if (input.departmentId !== undefined)
       this.props.departmentId = input.departmentId;
+    if (input.isActive !== undefined) {
+      this.props.isActive = input.isActive;
+      this.props.terminationDate = input.isActive
+        ? null
+        : (this.props.terminationDate ?? new Date());
+    }
     this.props.updatedAt = new Date();
   }
 
@@ -168,6 +175,10 @@ export class StaffProfile {
     this.props.deletedAt = new Date();
     this.props.isActive = false;
     this.props.updatedAt = new Date();
+  }
+
+  toJSON(): Readonly<StaffProfileProps> {
+    return { ...this.props };
   }
 
   toProps(): Readonly<StaffProfileProps> {

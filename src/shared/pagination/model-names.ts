@@ -32,6 +32,11 @@ export type ModelName =
   | "tenantConnection"
   | "patientTransfer"
   | "ward" | "staffCredential"
+  | "ticket"
+  | "errorLog"
+  | "auditLog"
+  | "notification"
+  | "announcement";
 
 export type IncludeArgs =
   | Prisma.TenantInclude
@@ -63,7 +68,12 @@ export type IncludeArgs =
   | Prisma.PatientAccountInclude
   | Prisma.TenantConnectionInclude
   | Prisma.PatientTransferInclude
-  | Prisma.WardInclude | Prisma.StaffCredentialInclude;
+  | Prisma.WardInclude | Prisma.StaffCredentialInclude
+  | Prisma.TicketInclude
+  | Prisma.ErrorLogInclude
+  | Prisma.AuditLogInclude
+  | Prisma.NotificationInclude
+  | Prisma.AnnouncementInclude;
 
 export type SelectArgs =
   | Prisma.TenantSelect
@@ -95,7 +105,12 @@ export type SelectArgs =
   | Prisma.PatientAccountSelect
   | Prisma.TenantConnectionSelect
   | Prisma.PatientTransferSelect
-  | Prisma.WardSelect | Prisma.StaffCredentialSelect;
+  | Prisma.WardSelect | Prisma.StaffCredentialSelect
+  | Prisma.TicketSelect
+  | Prisma.ErrorLogSelect
+  | Prisma.AuditLogSelect
+  | Prisma.NotificationSelect
+  | Prisma.AnnouncementSelect;
 
 export type WhereInputArgs =
   | Prisma.TenantWhereInput
@@ -128,4 +143,9 @@ export type WhereInputArgs =
   | Prisma.PatientAccountWhereInput
   | Prisma.TenantConnectionWhereInput
   | Prisma.PatientTransferWhereInput
-  | Prisma.WardWhereInput | Prisma.StaffCredentialWhereInput;
+  | Prisma.WardWhereInput | Prisma.StaffCredentialWhereInput
+  | Prisma.TicketWhereInput
+  | Prisma.ErrorLogWhereInput
+  | Prisma.AuditLogWhereInput
+  | Prisma.NotificationWhereInput
+  | Prisma.AnnouncementWhereInput;

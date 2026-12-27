@@ -8,6 +8,9 @@ enum AuditAction {
   APPROVE
   REJECT
   VIEW
+  PRINT
+  BREAK_GLASS
+  ANONYMIZE
 }
 
 enum NotificationChannel {
@@ -37,6 +40,11 @@ model AuditLog {
   after      Json?
   ipAddress  String?
   userAgent  String?
+  locationId String?
+  requestId  String?
+  reason     String?   @db.Text
+  prevHash   String    @db.VarChar(64)
+  entryHash  String    @db.VarChar(64)
 
   createdAt DateTime @default(now())
 
@@ -47,6 +55,8 @@ model AuditLog {
   @@index([tenantId, action, createdAt])
   @@index([tenantId, createdAt])
   @@index([tenantId, actorUserId, createdAt])
+  @@index([tenantId, locationId, createdAt])
+  @@index([requestId])
 }
 
 model Notification {

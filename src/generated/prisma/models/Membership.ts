@@ -703,24 +703,12 @@ export type MembershipUncheckedCreateNestedOneWithoutPreviousMembershipInput = {
   connect?: Prisma.MembershipWhereUniqueInput
 }
 
-export type StringFieldUpdateOperationsInput = {
-  set?: string
-}
-
 export type EnumMembershipTypeFieldUpdateOperationsInput = {
   set?: $Enums.MembershipType
 }
 
 export type EnumMembershipStatusFieldUpdateOperationsInput = {
   set?: $Enums.MembershipStatus
-}
-
-export type NullableDateTimeFieldUpdateOperationsInput = {
-  set?: Date | string | null
-}
-
-export type DateTimeFieldUpdateOperationsInput = {
-  set?: Date | string
 }
 
 export type MembershipUpdateOneWithoutRehiredAsNestedInput = {
@@ -741,10 +729,6 @@ export type MembershipUpdateOneWithoutPreviousMembershipNestedInput = {
   delete?: Prisma.MembershipWhereInput | boolean
   connect?: Prisma.MembershipWhereUniqueInput
   update?: Prisma.XOR<Prisma.XOR<Prisma.MembershipUpdateToOneWithWhereWithoutPreviousMembershipInput, Prisma.MembershipUpdateWithoutPreviousMembershipInput>, Prisma.MembershipUncheckedUpdateWithoutPreviousMembershipInput>
-}
-
-export type NullableStringFieldUpdateOperationsInput = {
-  set?: string | null
 }
 
 export type MembershipUncheckedUpdateOneWithoutPreviousMembershipNestedInput = {

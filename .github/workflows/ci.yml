@@ -1,0 +1,49 @@
+name: Backend CI & Deploy
+
+on:
+  push:
+    branches: [main, feat/compliance-security-layer]
+  pull_request:
+    branches: [main]
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Generate Prisma client
+        run: npx prisma generate
+
+      - name: Typecheck
+        run: npx tsc --noEmit
+
+      - name: Run unit tests
+        run: npx tsx --test src/tests/security-fixes.test.ts src/tests/compliance.test.ts src/tests/ticket-admin.test.ts
+
+      - name: Build
+        run: npm run build
+
+  deploy-render:
+    needs: verify
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Trigger Render deployment
+        env:
+          RENDER_DEPLOY_HOOK_URL: ${{ secrets.RENDER_DEPLOY_HOOK_URL }}
+        run: |
+          if [ -n "$RENDER_DEPLOY_HOOK_URL" ]; then
+            curl -fsSL -X POST "$RENDER_DEPLOY_HOOK_URL"
+            echo "Render deployment triggered."
+          else
+            echo "RENDER_DEPLOY_HOOK_URL not configured; skipping manual hook (Render Git auto-deploy can handle this)."
+          fi

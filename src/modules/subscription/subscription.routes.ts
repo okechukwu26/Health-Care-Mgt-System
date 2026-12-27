@@ -3,6 +3,8 @@ import { GetCurrentTenantSubscription } from "./application/getTenantSubscriptio
 import { subscriptionRepo, tenantSubEventRepo } from "../repo";
 import { AuthContext } from "../../types/express";
 import { successHandler } from "../../shared/middleware/successHandler";
+import { validatePermission } from "../../shared/middleware/permission";
+import { PermissionCode } from "../role/permission.enum";
 import { SubscriptionStatus } from "../../generated/prisma/enums";
 
 const router = Router();
@@ -134,7 +136,7 @@ router.get(
  *       401:
  *         description: Unauthorized.
  */
-router.get("/", async (req: Request, res: Response, next: NextFunction) => {
+router.get("/", validatePermission([PermissionCode.TenantRead, PermissionCode.SystemSettingsRead]), async (req: Request, res: Response, next: NextFunction) => {
   try {
     const { page, limit, search, status } = req.query as unknown as {
       page: number;

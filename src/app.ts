@@ -4,6 +4,7 @@ import helmet from "helmet";
 import cors from "cors";
 import { swaggerDocs } from "./util/swagger";
 import { errorHandler } from "./shared/middleware/errorHandler";
+import { createRateLimiter } from "./shared/middleware/rateLimit";
 import { registerEventHandlers } from "./shared/kernel/registerEventHandler";
 import { authenticate } from "./shared/middleware/auth.middleware";
 import { tenantScope } from "./shared/middleware/tenantScope.middleware";
@@ -20,13 +21,27 @@ import { RoleRouter } from "./modules/role/role.routes";
 import { StaffAssignmentRouter } from "./modules/staffAssignment/staffAssignment.routes";
 import { StaffProfileRouter } from "./modules/staffProfile/staff.routes";
 import { StaffCredentialRouter } from "./modules/staffCredential/staffCredential.routes";
+import { ComplianceRouter } from "./modules/compliance/compliance.routes";
+import { TicketRouter } from "./modules/ticket/ticket.routes";
+import { requestMetricsMiddleware } from "./modules/monitoring/metrics.middleware";
+import { MonitoringRouter } from "./modules/monitoring/monitoring.routes";
+import { AdminAnalyticsRouter } from "./modules/adminAnalytics/adminAnalytics.routes";
+import {
+  AdminOperationsPublicRouter,
+  AdminOperationsRouter,
+} from "./modules/adminOperations/adminOperations.routes";
+import { PlatformAdminRouter } from "./modules/platformAdmin/platformAdmin.routes";
 import { patientRouter } from "./modules/patient/patient.routes";
 import { EmergencyContactRouter } from "./modules/patient/emergencyContact.routes";
 import { AllergyRouter } from "./modules/patient/allergy.routes";
 import { AppointmentRouter } from "./modules/appointment/appointment.routes";
 import { EncounterRouter } from "./modules/encounter/encounter.routes";
 import { PaymentRouter } from "./modules/payment/payment.routes";
-import { PaystackWebhookRouter } from "./modules/subscription/subscription.webhook.router";
+import {
+  PaystackWebhookRouter,
+  FlutterwaveWebhookRouter,
+  StripeWebhookRouter,
+} from "./modules/subscription/subscription.webhook.router";
 import { TenantSubscriptionEventRouter } from "./modules/subscription/subscription.routes";
 import { PlanPublicRouter } from "./modules/subscription/plan.public.routes";
 import { PrescriptionRouter } from "./modules/prescription/prescription.routes";
@@ -70,18 +85,23 @@ import { CalendarRouter } from "./modules/calendar";
 const app = express();
 const server = http.createServer(app);
 app.set("trust proxy", 1);
+app.use(requestMetricsMiddleware);
 app.use(
-  helmet.contentSecurityPolicy({
-    directives: {
-      defaultSrc: ["'self'"],
-      scriptSrc: ["'self'"],
-      imgSrc: ["'self'", "data:"],
-      styleSrc: ["'self'"],
+  helmet({
+    contentSecurityPolicy: {
+      directives: {
+        defaultSrc: ["'self'"],
+        scriptSrc: ["'self'"],
+        imgSrc: ["'self'", "data:"],
+        styleSrc: ["'self'"],
+      },
     },
   }),
 );
 registerEventHandlers();
-swaggerDocs(app, Number(process.env.PORT || 5005));
+if (process.env.NODE_ENV !== "production") {
+  swaggerDocs(app, Number(process.env.PORT || 5005));
+}
 const corsOrigins = process.env.CORS_ORIGIN?.split(",")
   .map((origin) => origin.trim())
   .filter(Boolean);
@@ -100,14 +120,27 @@ app.use(
   express.raw({ type: "application/json" }),
   PaystackWebhookRouter,
 );
-app.use(express.urlencoded({ extended: true }));
-app.use(express.json());
-app.use("/api/v1/auth", authPublicRoutes);
+app.use(
+  "/webhook/flutterwave",
+  express.raw({ type: "application/json" }),
+  FlutterwaveWebhookRouter,
+);
+app.use(
+  "/webhook/stripe",
+  express.raw({ type: "application/json" }),
+  StripeWebhookRouter,
+);
+app.use(express.urlencoded({ extended: true, limit: "1mb" }));
+app.use(express.json({ limit: "1mb" }));
+const authRateLimiter = createRateLimiter({ windowMs: 15 * 60 * 1000, max: 60 });
+app.use("/api/v1/auth", authRateLimiter, authPublicRoutes);
 app.use("/api/v1/plans", PlanPublicRouter);
-app.use("/api/v1/patient-auth", PatientAuthRouter);
+app.use("/api/v1/patient-auth", authRateLimiter, PatientAuthRouter);
 app.use("/api/v1/patient-portal", authenticatePatient, PatientProtectedRouter);
-app.use("/api/v1/tenant", tenantRoutes);
-app.use("/api/v1/invite", PublicInviteRouter);
+app.use("/api/v1/tenant", authRateLimiter, tenantRoutes);
+app.use("/api/v1/invite", authRateLimiter, PublicInviteRouter);
+app.use("/api/v1/platform-admin", authRateLimiter, PlatformAdminRouter);
+app.use("/api/v1/admin/operations/public", AdminOperationsPublicRouter);
 app.use(authenticate, tenantScope);
 app.use("/api/v1/patient-accounts", PatientAccountRouter);
 app.use("/api/v1", authProtectedRoutes);
@@ -143,6 +176,11 @@ app.use("/api/v1/role", RoleRouter);
 app.use("/api/v1/staff-assignment", StaffAssignmentRouter);
 app.use("/api/v1/staff-profile", StaffProfileRouter);
 app.use("/api/v1/staff-credentials", StaffCredentialRouter);
+app.use("/api/v1/compliance", ComplianceRouter);
+app.use("/api/v1/tickets", TicketRouter);
+app.use("/api/v1/admin/monitoring", MonitoringRouter);
+app.use("/api/v1/admin/analytics", AdminAnalyticsRouter);
+app.use("/api/v1/admin/operations", AdminOperationsRouter);
 app.use("/api/v1/patients", patientRouter);
 app.use("/api/v1/emergency-contacts", EmergencyContactRouter);
 app.use("/api/v1/allergies", AllergyRouter);

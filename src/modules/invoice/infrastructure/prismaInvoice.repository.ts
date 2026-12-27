@@ -211,13 +211,13 @@ export class PrismaInvoiceRepository implements IInvoiceRepository {
     }
     if (filters.search) {
       where.OR = [
-        { invoiceNo: { contains: filters.search, mode: "insensitive" } },
+        { invoiceNo: { contains: filters.search} },
         {
           patient: {
             OR: [
-              { firstName: { contains: filters.search, mode: "insensitive" } },
-              { lastName: { contains: filters.search, mode: "insensitive" } },
-              { medicalRecordNo: { contains: filters.search, mode: "insensitive" } },
+              { firstName: { contains: filters.search} },
+              { lastName: { contains: filters.search} },
+              { medicalRecordNo: { contains: filters.search} },
             ],
           },
         },

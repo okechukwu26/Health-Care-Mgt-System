@@ -16,6 +16,31 @@ export interface PatientAccountEmail {
  * between modules, so treat changes to it like an API change.
  */
 export interface DomainEvents {
+  "member.role.changed": {
+    membershipId: string;
+    tenantId: string;
+  };
+  "compliance.break_glass.granted": {
+    breakGlassId: string;
+    userId: string;
+    patientId: string;
+    reason: string;
+    expiresAt: string;
+    tenantId: string;
+  };
+  "compliance.bulk_read.alert": {
+    userId: string;
+    entityType: string;
+    recordCount: number;
+    tenantId: string;
+  };
+  "compliance.breach.reported": {
+    incidentId: string;
+    title: string;
+    severity: string;
+    ndpcNotificationDueAt: string;
+    tenantId: string;
+  };
   "encounter.closed": {
     encounterId: string;
     patientId: string;

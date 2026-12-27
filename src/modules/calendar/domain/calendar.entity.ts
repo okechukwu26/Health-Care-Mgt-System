@@ -53,7 +53,7 @@ export interface AttendanceRecord {
   clockOutTime: Date | null;
   totalSeconds?: number | null;
   totalBreakSeconds?: number | null;
-  eodReports?: { id: string; reviewStatus: string } | null;
+  eodReports?: { id: string; reviewStatus: string }[] | null;
 }
 
 export interface ShiftRecord {
@@ -75,7 +75,7 @@ export interface ShiftRecord {
   department: NamedRef | null;
   location: NamedRef | null;
   user?: PersonRef | null;
-  attendance: AttendanceRecord[];
+  attendance: AttendanceRecord | null;
 }
 
 export interface LeaveRecord {

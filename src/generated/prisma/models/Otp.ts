@@ -483,14 +483,6 @@ export type EnumOtpPurposeFieldUpdateOperationsInput = {
   set?: $Enums.OtpPurpose
 }
 
-export type IntFieldUpdateOperationsInput = {
-  set?: number
-  increment?: number
-  decrement?: number
-  multiply?: number
-  divide?: number
-}
-
 export type OtpCreateNestedOneWithoutUserInput = {
   create?: Prisma.XOR<Prisma.OtpCreateWithoutUserInput, Prisma.OtpUncheckedCreateWithoutUserInput>
   connectOrCreate?: Prisma.OtpCreateOrConnectWithoutUserInput

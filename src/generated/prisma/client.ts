@@ -31,8 +31,8 @@ export * from "./enums"
  * const prisma = new PrismaClient({
  *   adapter: new PrismaPg({ connectionString: process.env.DATABASE_URL })
  * })
- * // Fetch zero or more Memberships
- * const memberships = await prisma.membership.findMany()
+ * // Fetch zero or more PlatformAdmins
+ * const platformAdmins = await prisma.platformAdmin.findMany()
  * ```
  * 
  * Read more in our [docs](https://pris.ly/d/client).
@@ -41,6 +41,61 @@ export const PrismaClient = $Class.getPrismaClientClass()
 export type PrismaClient<LogOpts extends Prisma.LogLevel = never, OmitOpts extends Prisma.PrismaClientOptions["omit"] = Prisma.PrismaClientOptions["omit"], ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = $Class.PrismaClient<LogOpts, OmitOpts, ExtArgs>
 export { Prisma }
 
+/**
+ * Model PlatformAdmin
+ * 
+ */
+export type PlatformAdmin = Prisma.PlatformAdminModel
+/**
+ * Model PlatformAdminSession
+ * 
+ */
+export type PlatformAdminSession = Prisma.PlatformAdminSessionModel
+/**
+ * Model Ticket
+ * 
+ */
+export type Ticket = Prisma.TicketModel
+/**
+ * Model TicketComment
+ * 
+ */
+export type TicketComment = Prisma.TicketCommentModel
+/**
+ * Model TicketAttachment
+ * 
+ */
+export type TicketAttachment = Prisma.TicketAttachmentModel
+/**
+ * Model TicketTag
+ * 
+ */
+export type TicketTag = Prisma.TicketTagModel
+/**
+ * Model TicketTagAssignment
+ * 
+ */
+export type TicketTagAssignment = Prisma.TicketTagAssignmentModel
+/**
+ * Model ErrorLog
+ * 
+ */
+export type ErrorLog = Prisma.ErrorLogModel
+/**
+ * Model MetricBucket
+ * 
+ */
+export type MetricBucket = Prisma.MetricBucketModel
+/**
+ * Model FeatureFlag
+ * 
+ */
+export type FeatureFlag = Prisma.FeatureFlagModel
+/**
+ * Model Announcement
+ * 
+ */
+export type Announcement = Prisma.AnnouncementModel
 /**
  * Model Membership
  * Links a global User to a Tenant. This is what makes "the same email can
@@ -93,6 +148,11 @@ export type User = Prisma.UserModel
  * 
  */
 export type Session = Prisma.SessionModel
+/**
+ * Model UserPasskey
+ * 
+ */
+export type UserPasskey = Prisma.UserPasskeyModel
 /**
  * Model Admission
  * 
@@ -183,6 +243,21 @@ export type LabOrderItem = Prisma.LabOrderItemModel
  * 
  */
 export type LabTestCatalog = Prisma.LabTestCatalogModel
+/**
+ * Model StaffCompensation
+ * 
+ */
+export type StaffCompensation = Prisma.StaffCompensationModel
+/**
+ * Model PayrollCycle
+ * 
+ */
+export type PayrollCycle = Prisma.PayrollCycleModel
+/**
+ * Model PayrollEntry
+ * 
+ */
+export type PayrollEntry = Prisma.PayrollEntryModel
 /**
  * Model BedOccupancy
  * 
@@ -448,6 +523,36 @@ export type Notification = Prisma.NotificationModel
  * 
  */
 export type FileAttachment = Prisma.FileAttachmentModel
+/**
+ * Model BreakGlassAccess
+ * 
+ */
+export type BreakGlassAccess = Prisma.BreakGlassAccessModel
+/**
+ * Model TenantEncryptionKey
+ * 
+ */
+export type TenantEncryptionKey = Prisma.TenantEncryptionKeyModel
+/**
+ * Model PatientConsent
+ * 
+ */
+export type PatientConsent = Prisma.PatientConsentModel
+/**
+ * Model DataSubjectRequest
+ * 
+ */
+export type DataSubjectRequest = Prisma.DataSubjectRequestModel
+/**
+ * Model RetentionPolicy
+ * 
+ */
+export type RetentionPolicy = Prisma.RetentionPolicyModel
+/**
+ * Model DataBreachIncident
+ * 
+ */
+export type DataBreachIncident = Prisma.DataBreachIncidentModel
 /**
  * Model TenantSetting
  * Free-form per-tenant configuration (feature flags, branding overrides,

@@ -32,6 +32,7 @@ export type LabOrderMinAggregateOutputType = {
   locationId: string | null
   status: string | null
   notes: string | null
+  sensitivityCategory: $Enums.SensitivityCategory | null
   createdAt: Date | null
   updatedAt: Date | null
   deletedAt: Date | null
@@ -45,6 +46,7 @@ export type LabOrderMaxAggregateOutputType = {
   locationId: string | null
   status: string | null
   notes: string | null
+  sensitivityCategory: $Enums.SensitivityCategory | null
   createdAt: Date | null
   updatedAt: Date | null
   deletedAt: Date | null
@@ -58,6 +60,7 @@ export type LabOrderCountAggregateOutputType = {
   locationId: number
   status: number
   notes: number
+  sensitivityCategory: number
   createdAt: number
   updatedAt: number
   deletedAt: number
@@ -73,6 +76,7 @@ export type LabOrderMinAggregateInputType = {
   locationId?: true
   status?: true
   notes?: true
+  sensitivityCategory?: true
   createdAt?: true
   updatedAt?: true
   deletedAt?: true
@@ -86,6 +90,7 @@ export type LabOrderMaxAggregateInputType = {
   locationId?: true
   status?: true
   notes?: true
+  sensitivityCategory?: true
   createdAt?: true
   updatedAt?: true
   deletedAt?: true
@@ -99,6 +104,7 @@ export type LabOrderCountAggregateInputType = {
   locationId?: true
   status?: true
   notes?: true
+  sensitivityCategory?: true
   createdAt?: true
   updatedAt?: true
   deletedAt?: true
@@ -185,6 +191,7 @@ export type LabOrderGroupByOutputType = {
   locationId: string
   status: string
   notes: string | null
+  sensitivityCategory: $Enums.SensitivityCategory
   createdAt: Date
   updatedAt: Date
   deletedAt: Date | null
@@ -219,6 +226,7 @@ export type LabOrderWhereInput = {
   locationId?: Prisma.StringFilter<"LabOrder"> | string
   status?: Prisma.StringFilter<"LabOrder"> | string
   notes?: Prisma.StringNullableFilter<"LabOrder"> | string | null
+  sensitivityCategory?: Prisma.EnumSensitivityCategoryFilter<"LabOrder"> | $Enums.SensitivityCategory
   createdAt?: Prisma.DateTimeFilter<"LabOrder"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"LabOrder"> | Date | string
   deletedAt?: Prisma.DateTimeNullableFilter<"LabOrder"> | Date | string | null
@@ -237,6 +245,7 @@ export type LabOrderOrderByWithRelationInput = {
   locationId?: Prisma.SortOrder
   status?: Prisma.SortOrder
   notes?: Prisma.SortOrderInput | Prisma.SortOrder
+  sensitivityCategory?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   deletedAt?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -259,6 +268,7 @@ export type LabOrderWhereUniqueInput = Prisma.AtLeast<{
   locationId?: Prisma.StringFilter<"LabOrder"> | string
   status?: Prisma.StringFilter<"LabOrder"> | string
   notes?: Prisma.StringNullableFilter<"LabOrder"> | string | null
+  sensitivityCategory?: Prisma.EnumSensitivityCategoryFilter<"LabOrder"> | $Enums.SensitivityCategory
   createdAt?: Prisma.DateTimeFilter<"LabOrder"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"LabOrder"> | Date | string
   deletedAt?: Prisma.DateTimeNullableFilter<"LabOrder"> | Date | string | null
@@ -277,6 +287,7 @@ export type LabOrderOrderByWithAggregationInput = {
   locationId?: Prisma.SortOrder
   status?: Prisma.SortOrder
   notes?: Prisma.SortOrderInput | Prisma.SortOrder
+  sensitivityCategory?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   deletedAt?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -296,6 +307,7 @@ export type LabOrderScalarWhereWithAggregatesInput = {
   locationId?: Prisma.StringWithAggregatesFilter<"LabOrder"> | string
   status?: Prisma.StringWithAggregatesFilter<"LabOrder"> | string
   notes?: Prisma.StringNullableWithAggregatesFilter<"LabOrder"> | string | null
+  sensitivityCategory?: Prisma.EnumSensitivityCategoryWithAggregatesFilter<"LabOrder"> | $Enums.SensitivityCategory
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"LabOrder"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"LabOrder"> | Date | string
   deletedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"LabOrder"> | Date | string | null
@@ -305,6 +317,7 @@ export type LabOrderCreateInput = {
   id?: string
   status?: string
   notes?: string | null
+  sensitivityCategory?: $Enums.SensitivityCategory
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
@@ -323,6 +336,7 @@ export type LabOrderUncheckedCreateInput = {
   locationId: string
   status?: string
   notes?: string | null
+  sensitivityCategory?: $Enums.SensitivityCategory
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
@@ -333,6 +347,7 @@ export type LabOrderUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.StringFieldUpdateOperationsInput | string
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sensitivityCategory?: Prisma.EnumSensitivityCategoryFieldUpdateOperationsInput | $Enums.SensitivityCategory
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -351,6 +366,7 @@ export type LabOrderUncheckedUpdateInput = {
   locationId?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.StringFieldUpdateOperationsInput | string
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sensitivityCategory?: Prisma.EnumSensitivityCategoryFieldUpdateOperationsInput | $Enums.SensitivityCategory
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -365,6 +381,7 @@ export type LabOrderCreateManyInput = {
   locationId: string
   status?: string
   notes?: string | null
+  sensitivityCategory?: $Enums.SensitivityCategory
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
@@ -374,6 +391,7 @@ export type LabOrderUpdateManyMutationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.StringFieldUpdateOperationsInput | string
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sensitivityCategory?: Prisma.EnumSensitivityCategoryFieldUpdateOperationsInput | $Enums.SensitivityCategory
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -387,6 +405,7 @@ export type LabOrderUncheckedUpdateManyInput = {
   locationId?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.StringFieldUpdateOperationsInput | string
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sensitivityCategory?: Prisma.EnumSensitivityCategoryFieldUpdateOperationsInput | $Enums.SensitivityCategory
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -416,6 +435,7 @@ export type LabOrderCountOrderByAggregateInput = {
   locationId?: Prisma.SortOrder
   status?: Prisma.SortOrder
   notes?: Prisma.SortOrder
+  sensitivityCategory?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   deletedAt?: Prisma.SortOrder
@@ -429,6 +449,7 @@ export type LabOrderMaxOrderByAggregateInput = {
   locationId?: Prisma.SortOrder
   status?: Prisma.SortOrder
   notes?: Prisma.SortOrder
+  sensitivityCategory?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   deletedAt?: Prisma.SortOrder
@@ -442,6 +463,7 @@ export type LabOrderMinOrderByAggregateInput = {
   locationId?: Prisma.SortOrder
   status?: Prisma.SortOrder
   notes?: Prisma.SortOrder
+  sensitivityCategory?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   deletedAt?: Prisma.SortOrder
@@ -638,6 +660,7 @@ export type LabOrderCreateWithoutOrderedByInput = {
   id?: string
   status?: string
   notes?: string | null
+  sensitivityCategory?: $Enums.SensitivityCategory
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
@@ -654,6 +677,7 @@ export type LabOrderUncheckedCreateWithoutOrderedByInput = {
   locationId: string
   status?: string
   notes?: string | null
+  sensitivityCategory?: $Enums.SensitivityCategory
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
@@ -697,6 +721,7 @@ export type LabOrderScalarWhereInput = {
   locationId?: Prisma.StringFilter<"LabOrder"> | string
   status?: Prisma.StringFilter<"LabOrder"> | string
   notes?: Prisma.StringNullableFilter<"LabOrder"> | string | null
+  sensitivityCategory?: Prisma.EnumSensitivityCategoryFilter<"LabOrder"> | $Enums.SensitivityCategory
   createdAt?: Prisma.DateTimeFilter<"LabOrder"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"LabOrder"> | Date | string
   deletedAt?: Prisma.DateTimeNullableFilter<"LabOrder"> | Date | string | null
@@ -706,6 +731,7 @@ export type LabOrderCreateWithoutEncounterInput = {
   id?: string
   status?: string
   notes?: string | null
+  sensitivityCategory?: $Enums.SensitivityCategory
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
@@ -722,6 +748,7 @@ export type LabOrderUncheckedCreateWithoutEncounterInput = {
   locationId: string
   status?: string
   notes?: string | null
+  sensitivityCategory?: $Enums.SensitivityCategory
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
@@ -758,6 +785,7 @@ export type LabOrderCreateWithoutItemsInput = {
   id?: string
   status?: string
   notes?: string | null
+  sensitivityCategory?: $Enums.SensitivityCategory
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
@@ -775,6 +803,7 @@ export type LabOrderUncheckedCreateWithoutItemsInput = {
   locationId: string
   status?: string
   notes?: string | null
+  sensitivityCategory?: $Enums.SensitivityCategory
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
@@ -800,6 +829,7 @@ export type LabOrderUpdateWithoutItemsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.StringFieldUpdateOperationsInput | string
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sensitivityCategory?: Prisma.EnumSensitivityCategoryFieldUpdateOperationsInput | $Enums.SensitivityCategory
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -817,6 +847,7 @@ export type LabOrderUncheckedUpdateWithoutItemsInput = {
   locationId?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.StringFieldUpdateOperationsInput | string
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sensitivityCategory?: Prisma.EnumSensitivityCategoryFieldUpdateOperationsInput | $Enums.SensitivityCategory
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -826,6 +857,7 @@ export type LabOrderCreateWithoutLocationInput = {
   id?: string
   status?: string
   notes?: string | null
+  sensitivityCategory?: $Enums.SensitivityCategory
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
@@ -842,6 +874,7 @@ export type LabOrderUncheckedCreateWithoutLocationInput = {
   orderedById?: string | null
   status?: string
   notes?: string | null
+  sensitivityCategory?: $Enums.SensitivityCategory
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
@@ -878,6 +911,7 @@ export type LabOrderCreateWithoutTenantInput = {
   id?: string
   status?: string
   notes?: string | null
+  sensitivityCategory?: $Enums.SensitivityCategory
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
@@ -894,6 +928,7 @@ export type LabOrderUncheckedCreateWithoutTenantInput = {
   locationId: string
   status?: string
   notes?: string | null
+  sensitivityCategory?: $Enums.SensitivityCategory
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
@@ -933,6 +968,7 @@ export type LabOrderCreateManyOrderedByInput = {
   locationId: string
   status?: string
   notes?: string | null
+  sensitivityCategory?: $Enums.SensitivityCategory
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
@@ -942,6 +978,7 @@ export type LabOrderUpdateWithoutOrderedByInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.StringFieldUpdateOperationsInput | string
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sensitivityCategory?: Prisma.EnumSensitivityCategoryFieldUpdateOperationsInput | $Enums.SensitivityCategory
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -958,6 +995,7 @@ export type LabOrderUncheckedUpdateWithoutOrderedByInput = {
   locationId?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.StringFieldUpdateOperationsInput | string
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sensitivityCategory?: Prisma.EnumSensitivityCategoryFieldUpdateOperationsInput | $Enums.SensitivityCategory
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -971,6 +1009,7 @@ export type LabOrderUncheckedUpdateManyWithoutOrderedByInput = {
   locationId?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.StringFieldUpdateOperationsInput | string
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sensitivityCategory?: Prisma.EnumSensitivityCategoryFieldUpdateOperationsInput | $Enums.SensitivityCategory
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -983,6 +1022,7 @@ export type LabOrderCreateManyEncounterInput = {
   locationId: string
   status?: string
   notes?: string | null
+  sensitivityCategory?: $Enums.SensitivityCategory
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
@@ -992,6 +1032,7 @@ export type LabOrderUpdateWithoutEncounterInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.StringFieldUpdateOperationsInput | string
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sensitivityCategory?: Prisma.EnumSensitivityCategoryFieldUpdateOperationsInput | $Enums.SensitivityCategory
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1008,6 +1049,7 @@ export type LabOrderUncheckedUpdateWithoutEncounterInput = {
   locationId?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.StringFieldUpdateOperationsInput | string
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sensitivityCategory?: Prisma.EnumSensitivityCategoryFieldUpdateOperationsInput | $Enums.SensitivityCategory
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1021,6 +1063,7 @@ export type LabOrderUncheckedUpdateManyWithoutEncounterInput = {
   locationId?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.StringFieldUpdateOperationsInput | string
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sensitivityCategory?: Prisma.EnumSensitivityCategoryFieldUpdateOperationsInput | $Enums.SensitivityCategory
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1033,6 +1076,7 @@ export type LabOrderCreateManyLocationInput = {
   orderedById?: string | null
   status?: string
   notes?: string | null
+  sensitivityCategory?: $Enums.SensitivityCategory
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
@@ -1042,6 +1086,7 @@ export type LabOrderUpdateWithoutLocationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.StringFieldUpdateOperationsInput | string
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sensitivityCategory?: Prisma.EnumSensitivityCategoryFieldUpdateOperationsInput | $Enums.SensitivityCategory
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1058,6 +1103,7 @@ export type LabOrderUncheckedUpdateWithoutLocationInput = {
   orderedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.StringFieldUpdateOperationsInput | string
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sensitivityCategory?: Prisma.EnumSensitivityCategoryFieldUpdateOperationsInput | $Enums.SensitivityCategory
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1071,6 +1117,7 @@ export type LabOrderUncheckedUpdateManyWithoutLocationInput = {
   orderedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.StringFieldUpdateOperationsInput | string
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sensitivityCategory?: Prisma.EnumSensitivityCategoryFieldUpdateOperationsInput | $Enums.SensitivityCategory
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1083,6 +1130,7 @@ export type LabOrderCreateManyTenantInput = {
   locationId: string
   status?: string
   notes?: string | null
+  sensitivityCategory?: $Enums.SensitivityCategory
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
@@ -1092,6 +1140,7 @@ export type LabOrderUpdateWithoutTenantInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.StringFieldUpdateOperationsInput | string
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sensitivityCategory?: Prisma.EnumSensitivityCategoryFieldUpdateOperationsInput | $Enums.SensitivityCategory
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1108,6 +1157,7 @@ export type LabOrderUncheckedUpdateWithoutTenantInput = {
   locationId?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.StringFieldUpdateOperationsInput | string
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sensitivityCategory?: Prisma.EnumSensitivityCategoryFieldUpdateOperationsInput | $Enums.SensitivityCategory
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1121,6 +1171,7 @@ export type LabOrderUncheckedUpdateManyWithoutTenantInput = {
   locationId?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.StringFieldUpdateOperationsInput | string
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sensitivityCategory?: Prisma.EnumSensitivityCategoryFieldUpdateOperationsInput | $Enums.SensitivityCategory
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1165,6 +1216,7 @@ export type LabOrderSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs
   locationId?: boolean
   status?: boolean
   notes?: boolean
+  sensitivityCategory?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   deletedAt?: boolean
@@ -1186,12 +1238,13 @@ export type LabOrderSelectScalar = {
   locationId?: boolean
   status?: boolean
   notes?: boolean
+  sensitivityCategory?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   deletedAt?: boolean
 }
 
-export type LabOrderOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "tenantId" | "encounterId" | "orderedById" | "locationId" | "status" | "notes" | "createdAt" | "updatedAt" | "deletedAt", ExtArgs["result"]["labOrder"]>
+export type LabOrderOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "tenantId" | "encounterId" | "orderedById" | "locationId" | "status" | "notes" | "sensitivityCategory" | "createdAt" | "updatedAt" | "deletedAt", ExtArgs["result"]["labOrder"]>
 export type LabOrderInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   tenant?: boolean | Prisma.TenantDefaultArgs<ExtArgs>
   encounter?: boolean | Prisma.EncounterDefaultArgs<ExtArgs>
@@ -1218,6 +1271,7 @@ export type $LabOrderPayload<ExtArgs extends runtime.Types.Extensions.InternalAr
     locationId: string
     status: string
     notes: string | null
+    sensitivityCategory: $Enums.SensitivityCategory
     createdAt: Date
     updatedAt: Date
     deletedAt: Date | null
@@ -1602,6 +1656,7 @@ export interface LabOrderFieldRefs {
   readonly locationId: Prisma.FieldRef<"LabOrder", 'String'>
   readonly status: Prisma.FieldRef<"LabOrder", 'String'>
   readonly notes: Prisma.FieldRef<"LabOrder", 'String'>
+  readonly sensitivityCategory: Prisma.FieldRef<"LabOrder", 'SensitivityCategory'>
   readonly createdAt: Prisma.FieldRef<"LabOrder", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"LabOrder", 'DateTime'>
   readonly deletedAt: Prisma.FieldRef<"LabOrder", 'DateTime'>

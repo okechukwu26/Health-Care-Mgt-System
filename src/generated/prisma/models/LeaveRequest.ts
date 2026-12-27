@@ -882,14 +882,6 @@ export type EnumLeaveStatusFieldUpdateOperationsInput = {
   set?: $Enums.LeaveStatus
 }
 
-export type FloatFieldUpdateOperationsInput = {
-  set?: number
-  increment?: number
-  decrement?: number
-  multiply?: number
-  divide?: number
-}
-
 export type LeaveRequestCreateNestedManyWithoutTenantInput = {
   create?: Prisma.XOR<Prisma.LeaveRequestCreateWithoutTenantInput, Prisma.LeaveRequestUncheckedCreateWithoutTenantInput> | Prisma.LeaveRequestCreateWithoutTenantInput[] | Prisma.LeaveRequestUncheckedCreateWithoutTenantInput[]
   connectOrCreate?: Prisma.LeaveRequestCreateOrConnectWithoutTenantInput | Prisma.LeaveRequestCreateOrConnectWithoutTenantInput[]

@@ -30,10 +30,14 @@ import {
   forgetPasswordSchema,
   identitySchema,
   loginSchema,
+  mfaOptionsSchema,
   refreshTokenSchema,
   resetPasswordSchema,
+  updateProfileImageSchema,
 } from "./validation";
 import { validate } from "../../shared/middleware/validate";
+import { mfaService } from "../compliance/mfa.service";
+import { UnauthorizedError } from "../../errors";
 
 const loginUser = new LoginUserUseCase(
   userRepo,
@@ -121,10 +125,45 @@ publicRouter.post(
         id: req.body.tenantId,
         email: req.body.email,
         password: req.body.password,
+        mfaCode: req.body.mfaCode,
+        mfaPassword: req.body.mfaPassword,
+        mfaAssertion: req.body.mfaAssertion,
+        originHeader: req.header("origin"),
       });
       successHandler(res, {
         data,
-        message: "login successful",
+        message:
+          "mfaRequired" in data && data.mfaRequired
+            ? "MFA verification required"
+            : "login successful",
+        statusCode: 200,
+      });
+    } catch (err) {
+      next(err);
+    }
+  },
+);
+
+publicRouter.post(
+  "/mfa/options",
+  validate({ body: mfaOptionsSchema }),
+  async (req: Request, res: Response, next: NextFunction) => {
+    try {
+      const user = await userRepo.findByEmail(req.body.email);
+      if (!user || !user.passwordHash) {
+        throw new UnauthorizedError("Invalid email or password");
+      }
+      const valid = await hasher.compare(req.body.password, user.passwordHash);
+      if (!valid) {
+        throw new UnauthorizedError("Invalid email or password");
+      }
+      const data = await mfaService.createPasskeyAuthOptions(
+        user.id,
+        req.header("origin"),
+      );
+      successHandler(res, {
+        data,
+        message: "MFA verification options generated",
         statusCode: 200,
       });
     } catch (err) {
@@ -509,6 +548,25 @@ protectedRouter.post(
         data,
         message: "password updated successfully",
         statusCode: 201,
+      });
+    } catch (error) {
+      next(error);
+    }
+  },
+);
+
+protectedRouter.patch(
+  "/auth/profile-image",
+  validate({ body: updateProfileImageSchema }),
+  async (req: Request, res: Response, next: NextFunction) => {
+    try {
+      const { userId } = req.auth as AuthContext;
+      const { profileUrl } = req.body as { profileUrl: string };
+      await userRepo.update(userId, { profileUrl });
+      successHandler(res, {
+        data: { profileUrl },
+        message: "profile image updated successfully",
+        statusCode: 200,
       });
     } catch (error) {
       next(error);

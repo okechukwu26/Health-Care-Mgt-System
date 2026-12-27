@@ -1,10 +1,14 @@
 import { StaffCredentialRepository } from "../domain/staffCredential.repository";
-import { CredentialNotFoundError } from "../domain/staffCredential.errors";
+import {
+  CannotSelfApproveCredentialError,
+  CredentialNotFoundError,
+} from "../domain/staffCredential.errors";
 
 interface ReviewCredentialInput {
   credentialId: string;
   tenantId: string;
   reviewerMembershipId: string;
+  canSelfApprove?: boolean | undefined;
   action: "approve" | "reject";
   rejectionReason?: string | undefined;
 }
@@ -21,12 +25,19 @@ export class ReviewCredentialUsecase {
       throw new CredentialNotFoundError();
     }
 
+    if (
+      credential.staffProfile?.membershipId === input.reviewerMembershipId &&
+      !input.canSelfApprove
+    ) {
+      throw new CannotSelfApproveCredentialError();
+    }
+
     if (input.action === "approve") {
       credential.approve(input.reviewerMembershipId);
     } else {
       credential.reject(
         input.reviewerMembershipId,
-        input.rejectionReason ?? "No reason provided",
+        input.rejectionReason?.trim() || "No reason provided",
       );
     }
 

@@ -9,6 +9,7 @@ export class EndStaffAssignmentUsecase {
     if (!assignment) throw new StaffAssignmentNotFoundError();
 
     assignment.end(endDate);
-    return this.assignmentRepo.save(assignment);
+    const saved = await this.assignmentRepo.save(assignment);
+    return saved.toProps();
   }
 }

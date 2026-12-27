@@ -8,13 +8,14 @@ export class UpdateStaffProfileUsecase {
     id: string,
     tenantId: string,
     input: {
-      jobTitle?: string;
-      specialty?: string;
-      licenseNumber?: string;
-      employmentType?: string;
-      locationId?: string;
-      departmentId?: string;
-      hireDate?: Date;
+      jobTitle?: string | null;
+      specialty?: string | null;
+      licenseNumber?: string | null;
+      employmentType?: string | null;
+      locationId?: string | null;
+      departmentId?: string | null;
+      hireDate?: Date | string | null;
+      isActive?: boolean;
     },
   ) {
     const profile = await this.staffProfileRepo.findById(id, tenantId);
@@ -22,6 +23,7 @@ export class UpdateStaffProfileUsecase {
     if (!profile) throw new StaffProfileNotFoundError();
 
     profile.updateDetails(input);
-    return this.staffProfileRepo.save(profile);
+    const saved = await this.staffProfileRepo.save(profile);
+    return saved.toProps();
   }
 }

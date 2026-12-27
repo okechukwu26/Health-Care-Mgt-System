@@ -5,88 +5,94 @@ import { InvalidWebhookSignatureError } from "../payment/domain/payment.errors";
 import { paymentWebhookEventRepo } from "../repo";
 import { webhookQueue } from "../../helper/webhookQueue";
 
-const router = Router();
-
-/**
- * @openapi
- * /api/v1/webhooks/payments/paystack:
- *   post:
- *     tags:
- *       - Subscriptions
- *     summary: Paystack webhook endpoint
- *     description: >
- *       Receives Paystack payment events (charge.success, charge.failed,
- *       etc). Requires the raw request body for HMAC signature
- *       verification — must be mounted with express.raw(), not
- *       express.json(). Not intended to be called by clients directly.
- *       Configure this URL once in the Paystack Dashboard under
- *       Settings > API Keys & Webhooks.
- *     operationId: handlePaystackWebhook
- *     requestBody:
- *       required: true
- *       content:
- *         application/json:
- *           schema:
- *             type: object
- *     responses:
- *       "200":
- *         description: Event received and queued for processing
- *       "400":
- *         description: Invalid or missing Paystack signature
- */
-router.post("/", async (req: Request, res: Response, next: NextFunction) => {
-  try {
-    const gateway = getPaymentGateway(PaymentProvider.PAYSTACK);
-    console.log(gateway);
-
-    let event: any;
-    try {
-      event = gateway.constructWebhookEvent(
-        req.body,
-        req.headers as Record<string, string>,
-      );
-    } catch {
-      throw new InvalidWebhookSignatureError();
-    }
-
-    const providerEventId: string =
-      event.data?.reference ?? event.data?.id?.toString();
-    const eventType: string = event.event; // e.g. "charge.success", "charge.failed"
-    console.log(providerEventId, eventType);
-
-    if (!providerEventId) {
-      // Malformed or unrecognized payload shape — acknowledge so
-      // Paystack stops retrying, but don't queue garbage for processing.
-      res.status(200).json({ received: true, ignored: true });
-      return;
-    }
-
-    const alreadyExists = await paymentWebhookEventRepo.existsByProviderEventId(
-      PaymentProvider.PAYSTACK,
-      providerEventId,
-    );
-
-    if (alreadyExists) {
-      res.status(200).json({ received: true, duplicate: true });
-      return;
-    }
-
-    const { id } = await paymentWebhookEventRepo.create({
-      provider: PaymentProvider.PAYSTACK,
-      providerEventId,
-      eventType,
-      payload: event,
-    });
-    console.log(id);
-    await webhookQueue.add("process-webhook", {
-      webhookEventId: id,
-      provider: PaymentProvider.PAYSTACK,
-    });
-
-    res.status(200).json({ received: true });
-  } catch (error) {
-    next(error);
+function extractEventMeta(
+  provider: PaymentProvider,
+  event: any,
+): { providerEventId: string | undefined; eventType: string | undefined } {
+  if (provider === PaymentProvider.STRIPE) {
+    return {
+      providerEventId: event?.id,
+      eventType: event?.type,
+    };
   }
-});
+  if (provider === PaymentProvider.FLUTTERWAVE) {
+    return {
+      providerEventId:
+        event?.data?.tx_ref ??
+        (event?.data?.id !== undefined ? String(event.data.id) : undefined),
+      eventType: event?.event,
+    };
+  }
+  return {
+    providerEventId:
+      event?.data?.reference ??
+      (event?.data?.id !== undefined ? String(event.data.id) : undefined),
+    eventType: event?.event,
+  };
+}
 
-export { router as PaystackWebhookRouter };
+export function createPaymentWebhookRouter(provider: PaymentProvider): Router {
+  const router = Router();
+
+  router.post("/", async (req: Request, res: Response, next: NextFunction) => {
+    try {
+      const gateway = getPaymentGateway(provider);
+
+      let event: any;
+      try {
+        event = gateway.constructWebhookEvent(
+          req.body,
+          req.headers as Record<string, string>,
+        );
+      } catch {
+        throw new InvalidWebhookSignatureError();
+      }
+
+      const { providerEventId, eventType } = extractEventMeta(provider, event);
+
+      if (!providerEventId || !eventType) {
+        res.status(200).json({ received: true, ignored: true });
+        return;
+      }
+
+      const alreadyExists =
+        await paymentWebhookEventRepo.existsByProviderEventId(
+          provider,
+          providerEventId,
+        );
+
+      if (alreadyExists) {
+        res.status(200).json({ received: true, duplicate: true });
+        return;
+      }
+
+      const { id } = await paymentWebhookEventRepo.create({
+        provider,
+        providerEventId,
+        eventType,
+        payload: event,
+      });
+
+      await webhookQueue.add("process-webhook", {
+        webhookEventId: id,
+        provider,
+      });
+
+      res.status(200).json({ received: true });
+    } catch (error) {
+      next(error);
+    }
+  });
+
+  return router;
+}
+
+export const PaystackWebhookRouter = createPaymentWebhookRouter(
+  PaymentProvider.PAYSTACK,
+);
+export const FlutterwaveWebhookRouter = createPaymentWebhookRouter(
+  PaymentProvider.FLUTTERWAVE,
+);
+export const StripeWebhookRouter = createPaymentWebhookRouter(
+  PaymentProvider.STRIPE,
+);

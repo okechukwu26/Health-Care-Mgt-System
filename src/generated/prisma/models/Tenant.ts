@@ -343,6 +343,17 @@ export type TenantWhereInput = {
   receivedConnectionRequests?: Prisma.TenantConnectionListRelationFilter
   transfersSent?: Prisma.PatientTransferListRelationFilter
   transfersReceived?: Prisma.PatientTransferListRelationFilter
+  tickets?: Prisma.TicketListRelationFilter
+  ticketComments?: Prisma.TicketCommentListRelationFilter
+  ticketAttachments?: Prisma.TicketAttachmentListRelationFilter
+  ticketTags?: Prisma.TicketTagListRelationFilter
+  ticketTagAssignments?: Prisma.TicketTagAssignmentListRelationFilter
+  errorLogs?: Prisma.ErrorLogListRelationFilter
+  featureFlags?: Prisma.FeatureFlagListRelationFilter
+  announcements?: Prisma.AnnouncementListRelationFilter
+  staffCompensations?: Prisma.StaffCompensationListRelationFilter
+  payrollCycles?: Prisma.PayrollCycleListRelationFilter
+  payrollEntries?: Prisma.PayrollEntryListRelationFilter
 }
 
 export type TenantOrderByWithRelationInput = {
@@ -428,6 +439,17 @@ export type TenantOrderByWithRelationInput = {
   receivedConnectionRequests?: Prisma.TenantConnectionOrderByRelationAggregateInput
   transfersSent?: Prisma.PatientTransferOrderByRelationAggregateInput
   transfersReceived?: Prisma.PatientTransferOrderByRelationAggregateInput
+  tickets?: Prisma.TicketOrderByRelationAggregateInput
+  ticketComments?: Prisma.TicketCommentOrderByRelationAggregateInput
+  ticketAttachments?: Prisma.TicketAttachmentOrderByRelationAggregateInput
+  ticketTags?: Prisma.TicketTagOrderByRelationAggregateInput
+  ticketTagAssignments?: Prisma.TicketTagAssignmentOrderByRelationAggregateInput
+  errorLogs?: Prisma.ErrorLogOrderByRelationAggregateInput
+  featureFlags?: Prisma.FeatureFlagOrderByRelationAggregateInput
+  announcements?: Prisma.AnnouncementOrderByRelationAggregateInput
+  staffCompensations?: Prisma.StaffCompensationOrderByRelationAggregateInput
+  payrollCycles?: Prisma.PayrollCycleOrderByRelationAggregateInput
+  payrollEntries?: Prisma.PayrollEntryOrderByRelationAggregateInput
   _relevance?: Prisma.TenantOrderByRelevanceInput
 }
 
@@ -517,6 +539,17 @@ export type TenantWhereUniqueInput = Prisma.AtLeast<{
   receivedConnectionRequests?: Prisma.TenantConnectionListRelationFilter
   transfersSent?: Prisma.PatientTransferListRelationFilter
   transfersReceived?: Prisma.PatientTransferListRelationFilter
+  tickets?: Prisma.TicketListRelationFilter
+  ticketComments?: Prisma.TicketCommentListRelationFilter
+  ticketAttachments?: Prisma.TicketAttachmentListRelationFilter
+  ticketTags?: Prisma.TicketTagListRelationFilter
+  ticketTagAssignments?: Prisma.TicketTagAssignmentListRelationFilter
+  errorLogs?: Prisma.ErrorLogListRelationFilter
+  featureFlags?: Prisma.FeatureFlagListRelationFilter
+  announcements?: Prisma.AnnouncementListRelationFilter
+  staffCompensations?: Prisma.StaffCompensationListRelationFilter
+  payrollCycles?: Prisma.PayrollCycleListRelationFilter
+  payrollEntries?: Prisma.PayrollEntryListRelationFilter
 }, "id" | "slug" | "currentSubscriptionId">
 
 export type TenantOrderByWithAggregationInput = {
@@ -647,6 +680,17 @@ export type TenantCreateInput = {
   receivedConnectionRequests?: Prisma.TenantConnectionCreateNestedManyWithoutReceiverTenantInput
   transfersSent?: Prisma.PatientTransferCreateNestedManyWithoutSourceTenantInput
   transfersReceived?: Prisma.PatientTransferCreateNestedManyWithoutDestinationTenantInput
+  tickets?: Prisma.TicketCreateNestedManyWithoutTenantInput
+  ticketComments?: Prisma.TicketCommentCreateNestedManyWithoutTenantInput
+  ticketAttachments?: Prisma.TicketAttachmentCreateNestedManyWithoutTenantInput
+  ticketTags?: Prisma.TicketTagCreateNestedManyWithoutTenantInput
+  ticketTagAssignments?: Prisma.TicketTagAssignmentCreateNestedManyWithoutTenantInput
+  errorLogs?: Prisma.ErrorLogCreateNestedManyWithoutTenantInput
+  featureFlags?: Prisma.FeatureFlagCreateNestedManyWithoutTenantInput
+  announcements?: Prisma.AnnouncementCreateNestedManyWithoutTenantInput
+  staffCompensations?: Prisma.StaffCompensationCreateNestedManyWithoutTenantInput
+  payrollCycles?: Prisma.PayrollCycleCreateNestedManyWithoutTenantInput
+  payrollEntries?: Prisma.PayrollEntryCreateNestedManyWithoutTenantInput
 }
 
 export type TenantUncheckedCreateInput = {
@@ -731,6 +775,17 @@ export type TenantUncheckedCreateInput = {
   receivedConnectionRequests?: Prisma.TenantConnectionUncheckedCreateNestedManyWithoutReceiverTenantInput
   transfersSent?: Prisma.PatientTransferUncheckedCreateNestedManyWithoutSourceTenantInput
   transfersReceived?: Prisma.PatientTransferUncheckedCreateNestedManyWithoutDestinationTenantInput
+  tickets?: Prisma.TicketUncheckedCreateNestedManyWithoutTenantInput
+  ticketComments?: Prisma.TicketCommentUncheckedCreateNestedManyWithoutTenantInput
+  ticketAttachments?: Prisma.TicketAttachmentUncheckedCreateNestedManyWithoutTenantInput
+  ticketTags?: Prisma.TicketTagUncheckedCreateNestedManyWithoutTenantInput
+  ticketTagAssignments?: Prisma.TicketTagAssignmentUncheckedCreateNestedManyWithoutTenantInput
+  errorLogs?: Prisma.ErrorLogUncheckedCreateNestedManyWithoutTenantInput
+  featureFlags?: Prisma.FeatureFlagUncheckedCreateNestedManyWithoutTenantInput
+  announcements?: Prisma.AnnouncementUncheckedCreateNestedManyWithoutTenantInput
+  staffCompensations?: Prisma.StaffCompensationUncheckedCreateNestedManyWithoutTenantInput
+  payrollCycles?: Prisma.PayrollCycleUncheckedCreateNestedManyWithoutTenantInput
+  payrollEntries?: Prisma.PayrollEntryUncheckedCreateNestedManyWithoutTenantInput
 }
 
 export type TenantUpdateInput = {
@@ -815,6 +870,17 @@ export type TenantUpdateInput = {
   receivedConnectionRequests?: Prisma.TenantConnectionUpdateManyWithoutReceiverTenantNestedInput
   transfersSent?: Prisma.PatientTransferUpdateManyWithoutSourceTenantNestedInput
   transfersReceived?: Prisma.PatientTransferUpdateManyWithoutDestinationTenantNestedInput
+  tickets?: Prisma.TicketUpdateManyWithoutTenantNestedInput
+  ticketComments?: Prisma.TicketCommentUpdateManyWithoutTenantNestedInput
+  ticketAttachments?: Prisma.TicketAttachmentUpdateManyWithoutTenantNestedInput
+  ticketTags?: Prisma.TicketTagUpdateManyWithoutTenantNestedInput
+  ticketTagAssignments?: Prisma.TicketTagAssignmentUpdateManyWithoutTenantNestedInput
+  errorLogs?: Prisma.ErrorLogUpdateManyWithoutTenantNestedInput
+  featureFlags?: Prisma.FeatureFlagUpdateManyWithoutTenantNestedInput
+  announcements?: Prisma.AnnouncementUpdateManyWithoutTenantNestedInput
+  staffCompensations?: Prisma.StaffCompensationUpdateManyWithoutTenantNestedInput
+  payrollCycles?: Prisma.PayrollCycleUpdateManyWithoutTenantNestedInput
+  payrollEntries?: Prisma.PayrollEntryUpdateManyWithoutTenantNestedInput
 }
 
 export type TenantUncheckedUpdateInput = {
@@ -899,6 +965,17 @@ export type TenantUncheckedUpdateInput = {
   receivedConnectionRequests?: Prisma.TenantConnectionUncheckedUpdateManyWithoutReceiverTenantNestedInput
   transfersSent?: Prisma.PatientTransferUncheckedUpdateManyWithoutSourceTenantNestedInput
   transfersReceived?: Prisma.PatientTransferUncheckedUpdateManyWithoutDestinationTenantNestedInput
+  tickets?: Prisma.TicketUncheckedUpdateManyWithoutTenantNestedInput
+  ticketComments?: Prisma.TicketCommentUncheckedUpdateManyWithoutTenantNestedInput
+  ticketAttachments?: Prisma.TicketAttachmentUncheckedUpdateManyWithoutTenantNestedInput
+  ticketTags?: Prisma.TicketTagUncheckedUpdateManyWithoutTenantNestedInput
+  ticketTagAssignments?: Prisma.TicketTagAssignmentUncheckedUpdateManyWithoutTenantNestedInput
+  errorLogs?: Prisma.ErrorLogUncheckedUpdateManyWithoutTenantNestedInput
+  featureFlags?: Prisma.FeatureFlagUncheckedUpdateManyWithoutTenantNestedInput
+  announcements?: Prisma.AnnouncementUncheckedUpdateManyWithoutTenantNestedInput
+  staffCompensations?: Prisma.StaffCompensationUncheckedUpdateManyWithoutTenantNestedInput
+  payrollCycles?: Prisma.PayrollCycleUncheckedUpdateManyWithoutTenantNestedInput
+  payrollEntries?: Prisma.PayrollEntryUncheckedUpdateManyWithoutTenantNestedInput
 }
 
 export type TenantCreateManyInput = {
@@ -1034,6 +1111,124 @@ export type TenantMinOrderByAggregateInput = {
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   deletedAt?: Prisma.SortOrder
+}
+
+export type TenantCreateNestedOneWithoutTicketsInput = {
+  create?: Prisma.XOR<Prisma.TenantCreateWithoutTicketsInput, Prisma.TenantUncheckedCreateWithoutTicketsInput>
+  connectOrCreate?: Prisma.TenantCreateOrConnectWithoutTicketsInput
+  connect?: Prisma.TenantWhereUniqueInput
+}
+
+export type TenantUpdateOneRequiredWithoutTicketsNestedInput = {
+  create?: Prisma.XOR<Prisma.TenantCreateWithoutTicketsInput, Prisma.TenantUncheckedCreateWithoutTicketsInput>
+  connectOrCreate?: Prisma.TenantCreateOrConnectWithoutTicketsInput
+  upsert?: Prisma.TenantUpsertWithoutTicketsInput
+  connect?: Prisma.TenantWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.TenantUpdateToOneWithWhereWithoutTicketsInput, Prisma.TenantUpdateWithoutTicketsInput>, Prisma.TenantUncheckedUpdateWithoutTicketsInput>
+}
+
+export type TenantCreateNestedOneWithoutTicketCommentsInput = {
+  create?: Prisma.XOR<Prisma.TenantCreateWithoutTicketCommentsInput, Prisma.TenantUncheckedCreateWithoutTicketCommentsInput>
+  connectOrCreate?: Prisma.TenantCreateOrConnectWithoutTicketCommentsInput
+  connect?: Prisma.TenantWhereUniqueInput
+}
+
+export type TenantUpdateOneRequiredWithoutTicketCommentsNestedInput = {
+  create?: Prisma.XOR<Prisma.TenantCreateWithoutTicketCommentsInput, Prisma.TenantUncheckedCreateWithoutTicketCommentsInput>
+  connectOrCreate?: Prisma.TenantCreateOrConnectWithoutTicketCommentsInput
+  upsert?: Prisma.TenantUpsertWithoutTicketCommentsInput
+  connect?: Prisma.TenantWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.TenantUpdateToOneWithWhereWithoutTicketCommentsInput, Prisma.TenantUpdateWithoutTicketCommentsInput>, Prisma.TenantUncheckedUpdateWithoutTicketCommentsInput>
+}
+
+export type TenantCreateNestedOneWithoutTicketAttachmentsInput = {
+  create?: Prisma.XOR<Prisma.TenantCreateWithoutTicketAttachmentsInput, Prisma.TenantUncheckedCreateWithoutTicketAttachmentsInput>
+  connectOrCreate?: Prisma.TenantCreateOrConnectWithoutTicketAttachmentsInput
+  connect?: Prisma.TenantWhereUniqueInput
+}
+
+export type TenantUpdateOneRequiredWithoutTicketAttachmentsNestedInput = {
+  create?: Prisma.XOR<Prisma.TenantCreateWithoutTicketAttachmentsInput, Prisma.TenantUncheckedCreateWithoutTicketAttachmentsInput>
+  connectOrCreate?: Prisma.TenantCreateOrConnectWithoutTicketAttachmentsInput
+  upsert?: Prisma.TenantUpsertWithoutTicketAttachmentsInput
+  connect?: Prisma.TenantWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.TenantUpdateToOneWithWhereWithoutTicketAttachmentsInput, Prisma.TenantUpdateWithoutTicketAttachmentsInput>, Prisma.TenantUncheckedUpdateWithoutTicketAttachmentsInput>
+}
+
+export type TenantCreateNestedOneWithoutTicketTagsInput = {
+  create?: Prisma.XOR<Prisma.TenantCreateWithoutTicketTagsInput, Prisma.TenantUncheckedCreateWithoutTicketTagsInput>
+  connectOrCreate?: Prisma.TenantCreateOrConnectWithoutTicketTagsInput
+  connect?: Prisma.TenantWhereUniqueInput
+}
+
+export type TenantUpdateOneRequiredWithoutTicketTagsNestedInput = {
+  create?: Prisma.XOR<Prisma.TenantCreateWithoutTicketTagsInput, Prisma.TenantUncheckedCreateWithoutTicketTagsInput>
+  connectOrCreate?: Prisma.TenantCreateOrConnectWithoutTicketTagsInput
+  upsert?: Prisma.TenantUpsertWithoutTicketTagsInput
+  connect?: Prisma.TenantWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.TenantUpdateToOneWithWhereWithoutTicketTagsInput, Prisma.TenantUpdateWithoutTicketTagsInput>, Prisma.TenantUncheckedUpdateWithoutTicketTagsInput>
+}
+
+export type TenantCreateNestedOneWithoutTicketTagAssignmentsInput = {
+  create?: Prisma.XOR<Prisma.TenantCreateWithoutTicketTagAssignmentsInput, Prisma.TenantUncheckedCreateWithoutTicketTagAssignmentsInput>
+  connectOrCreate?: Prisma.TenantCreateOrConnectWithoutTicketTagAssignmentsInput
+  connect?: Prisma.TenantWhereUniqueInput
+}
+
+export type TenantUpdateOneRequiredWithoutTicketTagAssignmentsNestedInput = {
+  create?: Prisma.XOR<Prisma.TenantCreateWithoutTicketTagAssignmentsInput, Prisma.TenantUncheckedCreateWithoutTicketTagAssignmentsInput>
+  connectOrCreate?: Prisma.TenantCreateOrConnectWithoutTicketTagAssignmentsInput
+  upsert?: Prisma.TenantUpsertWithoutTicketTagAssignmentsInput
+  connect?: Prisma.TenantWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.TenantUpdateToOneWithWhereWithoutTicketTagAssignmentsInput, Prisma.TenantUpdateWithoutTicketTagAssignmentsInput>, Prisma.TenantUncheckedUpdateWithoutTicketTagAssignmentsInput>
+}
+
+export type TenantCreateNestedOneWithoutErrorLogsInput = {
+  create?: Prisma.XOR<Prisma.TenantCreateWithoutErrorLogsInput, Prisma.TenantUncheckedCreateWithoutErrorLogsInput>
+  connectOrCreate?: Prisma.TenantCreateOrConnectWithoutErrorLogsInput
+  connect?: Prisma.TenantWhereUniqueInput
+}
+
+export type TenantUpdateOneWithoutErrorLogsNestedInput = {
+  create?: Prisma.XOR<Prisma.TenantCreateWithoutErrorLogsInput, Prisma.TenantUncheckedCreateWithoutErrorLogsInput>
+  connectOrCreate?: Prisma.TenantCreateOrConnectWithoutErrorLogsInput
+  upsert?: Prisma.TenantUpsertWithoutErrorLogsInput
+  disconnect?: Prisma.TenantWhereInput | boolean
+  delete?: Prisma.TenantWhereInput | boolean
+  connect?: Prisma.TenantWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.TenantUpdateToOneWithWhereWithoutErrorLogsInput, Prisma.TenantUpdateWithoutErrorLogsInput>, Prisma.TenantUncheckedUpdateWithoutErrorLogsInput>
+}
+
+export type TenantCreateNestedOneWithoutFeatureFlagsInput = {
+  create?: Prisma.XOR<Prisma.TenantCreateWithoutFeatureFlagsInput, Prisma.TenantUncheckedCreateWithoutFeatureFlagsInput>
+  connectOrCreate?: Prisma.TenantCreateOrConnectWithoutFeatureFlagsInput
+  connect?: Prisma.TenantWhereUniqueInput
+}
+
+export type TenantUpdateOneWithoutFeatureFlagsNestedInput = {
+  create?: Prisma.XOR<Prisma.TenantCreateWithoutFeatureFlagsInput, Prisma.TenantUncheckedCreateWithoutFeatureFlagsInput>
+  connectOrCreate?: Prisma.TenantCreateOrConnectWithoutFeatureFlagsInput
+  upsert?: Prisma.TenantUpsertWithoutFeatureFlagsInput
+  disconnect?: Prisma.TenantWhereInput | boolean
+  delete?: Prisma.TenantWhereInput | boolean
+  connect?: Prisma.TenantWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.TenantUpdateToOneWithWhereWithoutFeatureFlagsInput, Prisma.TenantUpdateWithoutFeatureFlagsInput>, Prisma.TenantUncheckedUpdateWithoutFeatureFlagsInput>
+}
+
+export type TenantCreateNestedOneWithoutAnnouncementsInput = {
+  create?: Prisma.XOR<Prisma.TenantCreateWithoutAnnouncementsInput, Prisma.TenantUncheckedCreateWithoutAnnouncementsInput>
+  connectOrCreate?: Prisma.TenantCreateOrConnectWithoutAnnouncementsInput
+  connect?: Prisma.TenantWhereUniqueInput
+}
+
+export type TenantUpdateOneWithoutAnnouncementsNestedInput = {
+  create?: Prisma.XOR<Prisma.TenantCreateWithoutAnnouncementsInput, Prisma.TenantUncheckedCreateWithoutAnnouncementsInput>
+  connectOrCreate?: Prisma.TenantCreateOrConnectWithoutAnnouncementsInput
+  upsert?: Prisma.TenantUpsertWithoutAnnouncementsInput
+  disconnect?: Prisma.TenantWhereInput | boolean
+  delete?: Prisma.TenantWhereInput | boolean
+  connect?: Prisma.TenantWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.TenantUpdateToOneWithWhereWithoutAnnouncementsInput, Prisma.TenantUpdateWithoutAnnouncementsInput>, Prisma.TenantUncheckedUpdateWithoutAnnouncementsInput>
 }
 
 export type TenantCreateNestedOneWithoutMembershipsInput = {
@@ -1300,6 +1495,48 @@ export type TenantUpdateOneRequiredWithoutLabTestCatalogsNestedInput = {
   upsert?: Prisma.TenantUpsertWithoutLabTestCatalogsInput
   connect?: Prisma.TenantWhereUniqueInput
   update?: Prisma.XOR<Prisma.XOR<Prisma.TenantUpdateToOneWithWhereWithoutLabTestCatalogsInput, Prisma.TenantUpdateWithoutLabTestCatalogsInput>, Prisma.TenantUncheckedUpdateWithoutLabTestCatalogsInput>
+}
+
+export type TenantCreateNestedOneWithoutStaffCompensationsInput = {
+  create?: Prisma.XOR<Prisma.TenantCreateWithoutStaffCompensationsInput, Prisma.TenantUncheckedCreateWithoutStaffCompensationsInput>
+  connectOrCreate?: Prisma.TenantCreateOrConnectWithoutStaffCompensationsInput
+  connect?: Prisma.TenantWhereUniqueInput
+}
+
+export type TenantUpdateOneRequiredWithoutStaffCompensationsNestedInput = {
+  create?: Prisma.XOR<Prisma.TenantCreateWithoutStaffCompensationsInput, Prisma.TenantUncheckedCreateWithoutStaffCompensationsInput>
+  connectOrCreate?: Prisma.TenantCreateOrConnectWithoutStaffCompensationsInput
+  upsert?: Prisma.TenantUpsertWithoutStaffCompensationsInput
+  connect?: Prisma.TenantWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.TenantUpdateToOneWithWhereWithoutStaffCompensationsInput, Prisma.TenantUpdateWithoutStaffCompensationsInput>, Prisma.TenantUncheckedUpdateWithoutStaffCompensationsInput>
+}
+
+export type TenantCreateNestedOneWithoutPayrollCyclesInput = {
+  create?: Prisma.XOR<Prisma.TenantCreateWithoutPayrollCyclesInput, Prisma.TenantUncheckedCreateWithoutPayrollCyclesInput>
+  connectOrCreate?: Prisma.TenantCreateOrConnectWithoutPayrollCyclesInput
+  connect?: Prisma.TenantWhereUniqueInput
+}
+
+export type TenantUpdateOneRequiredWithoutPayrollCyclesNestedInput = {
+  create?: Prisma.XOR<Prisma.TenantCreateWithoutPayrollCyclesInput, Prisma.TenantUncheckedCreateWithoutPayrollCyclesInput>
+  connectOrCreate?: Prisma.TenantCreateOrConnectWithoutPayrollCyclesInput
+  upsert?: Prisma.TenantUpsertWithoutPayrollCyclesInput
+  connect?: Prisma.TenantWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.TenantUpdateToOneWithWhereWithoutPayrollCyclesInput, Prisma.TenantUpdateWithoutPayrollCyclesInput>, Prisma.TenantUncheckedUpdateWithoutPayrollCyclesInput>
+}
+
+export type TenantCreateNestedOneWithoutPayrollEntriesInput = {
+  create?: Prisma.XOR<Prisma.TenantCreateWithoutPayrollEntriesInput, Prisma.TenantUncheckedCreateWithoutPayrollEntriesInput>
+  connectOrCreate?: Prisma.TenantCreateOrConnectWithoutPayrollEntriesInput
+  connect?: Prisma.TenantWhereUniqueInput
+}
+
+export type TenantUpdateOneRequiredWithoutPayrollEntriesNestedInput = {
+  create?: Prisma.XOR<Prisma.TenantCreateWithoutPayrollEntriesInput, Prisma.TenantUncheckedCreateWithoutPayrollEntriesInput>
+  connectOrCreate?: Prisma.TenantCreateOrConnectWithoutPayrollEntriesInput
+  upsert?: Prisma.TenantUpsertWithoutPayrollEntriesInput
+  connect?: Prisma.TenantWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.TenantUpdateToOneWithWhereWithoutPayrollEntriesInput, Prisma.TenantUpdateWithoutPayrollEntriesInput>, Prisma.TenantUncheckedUpdateWithoutPayrollEntriesInput>
 }
 
 export type TenantCreateNestedOneWithoutBedOccupanciesInput = {
@@ -1970,6 +2207,3142 @@ export type TenantUpdateOneRequiredWithoutMrnSequencesNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.TenantUpdateToOneWithWhereWithoutMrnSequencesInput, Prisma.TenantUpdateWithoutMrnSequencesInput>, Prisma.TenantUncheckedUpdateWithoutMrnSequencesInput>
 }
 
+export type TenantCreateWithoutTicketsInput = {
+  id?: string
+  name: string
+  slug: string
+  legalName?: string | null
+  logoUrl?: string | null
+  email?: string | null
+  phone?: string | null
+  website?: string | null
+  status?: $Enums.TenantStatus
+  defaultCurrency?: $Enums.Currency
+  defaultTimezone?: string
+  defaultLocale?: string
+  timezone?: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  deletedAt?: Date | string | null
+  patientAccount?: Prisma.PatientAccountCreateNestedManyWithoutTenantInput
+  queueSequence?: Prisma.QueueSequenceCreateNestedManyWithoutTenantInput
+  currentSubscription?: Prisma.TenantSubscriptionCreateNestedOneWithoutCurrentForTenantInput
+  subscriptions?: Prisma.TenantSubscriptionCreateNestedManyWithoutTenantInput
+  settings?: Prisma.TenantSettingCreateNestedManyWithoutTenantInput
+  memberships?: Prisma.MembershipCreateNestedManyWithoutTenantInput
+  membershipInvites?: Prisma.MembershipInviteCreateNestedManyWithoutTenantInput
+  roles?: Prisma.RoleCreateNestedManyWithoutTenantInput
+  locations?: Prisma.LocationCreateNestedManyWithoutTenantInput
+  departments?: Prisma.DepartmentCreateNestedManyWithoutTenantInput
+  staffProfiles?: Prisma.StaffProfileCreateNestedManyWithoutTenantInput
+  staffAssignments?: Prisma.StaffAssignmentCreateNestedManyWithoutTenantInput
+  staffCredentials?: Prisma.StaffCredentialCreateNestedManyWithoutTenantInput
+  calendars?: Prisma.CalendarCreateNestedManyWithoutTenantInput
+  calendarEvents?: Prisma.CalendarEventCreateNestedManyWithoutTenantInput
+  shiftTemplates?: Prisma.ShiftTemplateCreateNestedManyWithoutTenantInput
+  shifts?: Prisma.ShiftCreateNestedManyWithoutTenantInput
+  shiftAttendances?: Prisma.ShiftAttendanceCreateNestedManyWithoutTenantInput
+  shiftAttendanceBreaks?: Prisma.ShiftAttendanceBreakCreateNestedManyWithoutTenantInput
+  shiftEodReports?: Prisma.ShiftEodReportCreateNestedManyWithoutTenantInput
+  wards?: Prisma.WardCreateNestedManyWithoutTenantInput
+  rooms?: Prisma.RoomCreateNestedManyWithoutTenantInput
+  beds?: Prisma.BedCreateNestedManyWithoutTenantInput
+  bedOccupancies?: Prisma.BedOccupancyCreateNestedManyWithoutTenantInput
+  patients?: Prisma.PatientCreateNestedManyWithoutTenantInput
+  allergies?: Prisma.AllergyCreateNestedManyWithoutTenantInput
+  insurancePolicies?: Prisma.InsurancePolicyCreateNestedManyWithoutTenantInput
+  emergencyContacts?: Prisma.EmergencyContactCreateNestedManyWithoutTenantInput
+  appointments?: Prisma.AppointmentCreateNestedManyWithoutTenantInput
+  encounters?: Prisma.EncounterCreateNestedManyWithoutTenantInput
+  admissions?: Prisma.AdmissionCreateNestedManyWithoutTenantInput
+  vitalSigns?: Prisma.VitalSignCreateNestedManyWithoutTenantInput
+  diagnoses?: Prisma.DiagnosesCreateNestedManyWithoutTenantInput
+  prescriptions?: Prisma.PrescriptionCreateNestedManyWithoutTenantInput
+  prescriptionItems?: Prisma.PrescriptionItemCreateNestedManyWithoutTenantInput
+  medications?: Prisma.MedicationCreateNestedManyWithoutTenantInput
+  dispenseRecords?: Prisma.DispenseRecordCreateNestedManyWithoutTenantInput
+  dispenseItems?: Prisma.DispenseItemCreateNestedManyWithoutTenantInput
+  shiftSwapRequests?: Prisma.ShiftSwapRequestCreateNestedManyWithoutTenantInput
+  incidents?: Prisma.IncidentCreateNestedManyWithoutTenantInput
+  timesheets?: Prisma.TimesheetCreateNestedManyWithoutTenantInput
+  timesheetContainers?: Prisma.TimesheetContainerCreateNestedManyWithoutTenantInput
+  timesheetEntries?: Prisma.TimesheetEntryCreateNestedManyWithoutTenantInput
+  attendanceEvents?: Prisma.AttendanceEventCreateNestedManyWithoutTenantInput
+  leaveRequests?: Prisma.LeaveRequestCreateNestedManyWithoutTenantInput
+  labTestCatalogs?: Prisma.LabTestCatalogCreateNestedManyWithoutTenantInput
+  labOrders?: Prisma.LabOrderCreateNestedManyWithoutTenantInput
+  labOrderItems?: Prisma.LabOrderItemCreateNestedManyWithoutTenantInput
+  radiologyTestCatalogs?: Prisma.RadiologyTestCatalogCreateNestedManyWithoutTenantInput
+  radiologyOrders?: Prisma.RadiologyOrderCreateNestedManyWithoutTenantInput
+  radiologyOrderItems?: Prisma.RadiologyOrderItemCreateNestedManyWithoutTenantInput
+  inventoryItems?: Prisma.InventoryItemCreateNestedManyWithoutTenantInput
+  stockMovements?: Prisma.StockMovementCreateNestedManyWithoutTenantInput
+  invoices?: Prisma.InvoiceCreateNestedManyWithoutTenantInput
+  invoiceItems?: Prisma.InvoiceItemCreateNestedManyWithoutTenantInput
+  payments?: Prisma.PaymentCreateNestedManyWithoutTenantInput
+  tenantSubscriptionEvent?: Prisma.TenantSubscriptionEventCreateNestedManyWithoutTenantInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutTenantInput
+  notifications?: Prisma.NotificationCreateNestedManyWithoutTenantInput
+  files?: Prisma.FileAttachmentCreateNestedManyWithoutTenantInput
+  mrnSequences?: Prisma.MrnSequenceCreateNestedManyWithoutTenantInput
+  sentConnectionRequests?: Prisma.TenantConnectionCreateNestedManyWithoutRequesterTenantInput
+  receivedConnectionRequests?: Prisma.TenantConnectionCreateNestedManyWithoutReceiverTenantInput
+  transfersSent?: Prisma.PatientTransferCreateNestedManyWithoutSourceTenantInput
+  transfersReceived?: Prisma.PatientTransferCreateNestedManyWithoutDestinationTenantInput
+  ticketComments?: Prisma.TicketCommentCreateNestedManyWithoutTenantInput
+  ticketAttachments?: Prisma.TicketAttachmentCreateNestedManyWithoutTenantInput
+  ticketTags?: Prisma.TicketTagCreateNestedManyWithoutTenantInput
+  ticketTagAssignments?: Prisma.TicketTagAssignmentCreateNestedManyWithoutTenantInput
+  errorLogs?: Prisma.ErrorLogCreateNestedManyWithoutTenantInput
+  featureFlags?: Prisma.FeatureFlagCreateNestedManyWithoutTenantInput
+  announcements?: Prisma.AnnouncementCreateNestedManyWithoutTenantInput
+  staffCompensations?: Prisma.StaffCompensationCreateNestedManyWithoutTenantInput
+  payrollCycles?: Prisma.PayrollCycleCreateNestedManyWithoutTenantInput
+  payrollEntries?: Prisma.PayrollEntryCreateNestedManyWithoutTenantInput
+}
+
+export type TenantUncheckedCreateWithoutTicketsInput = {
+  id?: string
+  name: string
+  slug: string
+  legalName?: string | null
+  logoUrl?: string | null
+  email?: string | null
+  phone?: string | null
+  website?: string | null
+  status?: $Enums.TenantStatus
+  defaultCurrency?: $Enums.Currency
+  defaultTimezone?: string
+  defaultLocale?: string
+  currentSubscriptionId?: string | null
+  timezone?: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  deletedAt?: Date | string | null
+  patientAccount?: Prisma.PatientAccountUncheckedCreateNestedManyWithoutTenantInput
+  queueSequence?: Prisma.QueueSequenceUncheckedCreateNestedManyWithoutTenantInput
+  subscriptions?: Prisma.TenantSubscriptionUncheckedCreateNestedManyWithoutTenantInput
+  settings?: Prisma.TenantSettingUncheckedCreateNestedManyWithoutTenantInput
+  memberships?: Prisma.MembershipUncheckedCreateNestedManyWithoutTenantInput
+  membershipInvites?: Prisma.MembershipInviteUncheckedCreateNestedManyWithoutTenantInput
+  roles?: Prisma.RoleUncheckedCreateNestedManyWithoutTenantInput
+  locations?: Prisma.LocationUncheckedCreateNestedManyWithoutTenantInput
+  departments?: Prisma.DepartmentUncheckedCreateNestedManyWithoutTenantInput
+  staffProfiles?: Prisma.StaffProfileUncheckedCreateNestedManyWithoutTenantInput
+  staffAssignments?: Prisma.StaffAssignmentUncheckedCreateNestedManyWithoutTenantInput
+  staffCredentials?: Prisma.StaffCredentialUncheckedCreateNestedManyWithoutTenantInput
+  calendars?: Prisma.CalendarUncheckedCreateNestedManyWithoutTenantInput
+  calendarEvents?: Prisma.CalendarEventUncheckedCreateNestedManyWithoutTenantInput
+  shiftTemplates?: Prisma.ShiftTemplateUncheckedCreateNestedManyWithoutTenantInput
+  shifts?: Prisma.ShiftUncheckedCreateNestedManyWithoutTenantInput
+  shiftAttendances?: Prisma.ShiftAttendanceUncheckedCreateNestedManyWithoutTenantInput
+  shiftAttendanceBreaks?: Prisma.ShiftAttendanceBreakUncheckedCreateNestedManyWithoutTenantInput
+  shiftEodReports?: Prisma.ShiftEodReportUncheckedCreateNestedManyWithoutTenantInput
+  wards?: Prisma.WardUncheckedCreateNestedManyWithoutTenantInput
+  rooms?: Prisma.RoomUncheckedCreateNestedManyWithoutTenantInput
+  beds?: Prisma.BedUncheckedCreateNestedManyWithoutTenantInput
+  bedOccupancies?: Prisma.BedOccupancyUncheckedCreateNestedManyWithoutTenantInput
+  patients?: Prisma.PatientUncheckedCreateNestedManyWithoutTenantInput
+  allergies?: Prisma.AllergyUncheckedCreateNestedManyWithoutTenantInput
+  insurancePolicies?: Prisma.InsurancePolicyUncheckedCreateNestedManyWithoutTenantInput
+  emergencyContacts?: Prisma.EmergencyContactUncheckedCreateNestedManyWithoutTenantInput
+  appointments?: Prisma.AppointmentUncheckedCreateNestedManyWithoutTenantInput
+  encounters?: Prisma.EncounterUncheckedCreateNestedManyWithoutTenantInput
+  admissions?: Prisma.AdmissionUncheckedCreateNestedManyWithoutTenantInput
+  vitalSigns?: Prisma.VitalSignUncheckedCreateNestedManyWithoutTenantInput
+  diagnoses?: Prisma.DiagnosesUncheckedCreateNestedManyWithoutTenantInput
+  prescriptions?: Prisma.PrescriptionUncheckedCreateNestedManyWithoutTenantInput
+  prescriptionItems?: Prisma.PrescriptionItemUncheckedCreateNestedManyWithoutTenantInput
+  medications?: Prisma.MedicationUncheckedCreateNestedManyWithoutTenantInput
+  dispenseRecords?: Prisma.DispenseRecordUncheckedCreateNestedManyWithoutTenantInput
+  dispenseItems?: Prisma.DispenseItemUncheckedCreateNestedManyWithoutTenantInput
+  shiftSwapRequests?: Prisma.ShiftSwapRequestUncheckedCreateNestedManyWithoutTenantInput
+  incidents?: Prisma.IncidentUncheckedCreateNestedManyWithoutTenantInput
+  timesheets?: Prisma.TimesheetUncheckedCreateNestedManyWithoutTenantInput
+  timesheetContainers?: Prisma.TimesheetContainerUncheckedCreateNestedManyWithoutTenantInput
+  timesheetEntries?: Prisma.TimesheetEntryUncheckedCreateNestedManyWithoutTenantInput
+  attendanceEvents?: Prisma.AttendanceEventUncheckedCreateNestedManyWithoutTenantInput
+  leaveRequests?: Prisma.LeaveRequestUncheckedCreateNestedManyWithoutTenantInput
+  labTestCatalogs?: Prisma.LabTestCatalogUncheckedCreateNestedManyWithoutTenantInput
+  labOrders?: Prisma.LabOrderUncheckedCreateNestedManyWithoutTenantInput
+  labOrderItems?: Prisma.LabOrderItemUncheckedCreateNestedManyWithoutTenantInput
+  radiologyTestCatalogs?: Prisma.RadiologyTestCatalogUncheckedCreateNestedManyWithoutTenantInput
+  radiologyOrders?: Prisma.RadiologyOrderUncheckedCreateNestedManyWithoutTenantInput
+  radiologyOrderItems?: Prisma.RadiologyOrderItemUncheckedCreateNestedManyWithoutTenantInput
+  inventoryItems?: Prisma.InventoryItemUncheckedCreateNestedManyWithoutTenantInput
+  stockMovements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutTenantInput
+  invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutTenantInput
+  invoiceItems?: Prisma.InvoiceItemUncheckedCreateNestedManyWithoutTenantInput
+  payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutTenantInput
+  tenantSubscriptionEvent?: Prisma.TenantSubscriptionEventUncheckedCreateNestedManyWithoutTenantInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutTenantInput
+  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutTenantInput
+  files?: Prisma.FileAttachmentUncheckedCreateNestedManyWithoutTenantInput
+  mrnSequences?: Prisma.MrnSequenceUncheckedCreateNestedManyWithoutTenantInput
+  sentConnectionRequests?: Prisma.TenantConnectionUncheckedCreateNestedManyWithoutRequesterTenantInput
+  receivedConnectionRequests?: Prisma.TenantConnectionUncheckedCreateNestedManyWithoutReceiverTenantInput
+  transfersSent?: Prisma.PatientTransferUncheckedCreateNestedManyWithoutSourceTenantInput
+  transfersReceived?: Prisma.PatientTransferUncheckedCreateNestedManyWithoutDestinationTenantInput
+  ticketComments?: Prisma.TicketCommentUncheckedCreateNestedManyWithoutTenantInput
+  ticketAttachments?: Prisma.TicketAttachmentUncheckedCreateNestedManyWithoutTenantInput
+  ticketTags?: Prisma.TicketTagUncheckedCreateNestedManyWithoutTenantInput
+  ticketTagAssignments?: Prisma.TicketTagAssignmentUncheckedCreateNestedManyWithoutTenantInput
+  errorLogs?: Prisma.ErrorLogUncheckedCreateNestedManyWithoutTenantInput
+  featureFlags?: Prisma.FeatureFlagUncheckedCreateNestedManyWithoutTenantInput
+  announcements?: Prisma.AnnouncementUncheckedCreateNestedManyWithoutTenantInput
+  staffCompensations?: Prisma.StaffCompensationUncheckedCreateNestedManyWithoutTenantInput
+  payrollCycles?: Prisma.PayrollCycleUncheckedCreateNestedManyWithoutTenantInput
+  payrollEntries?: Prisma.PayrollEntryUncheckedCreateNestedManyWithoutTenantInput
+}
+
+export type TenantCreateOrConnectWithoutTicketsInput = {
+  where: Prisma.TenantWhereUniqueInput
+  create: Prisma.XOR<Prisma.TenantCreateWithoutTicketsInput, Prisma.TenantUncheckedCreateWithoutTicketsInput>
+}
+
+export type TenantUpsertWithoutTicketsInput = {
+  update: Prisma.XOR<Prisma.TenantUpdateWithoutTicketsInput, Prisma.TenantUncheckedUpdateWithoutTicketsInput>
+  create: Prisma.XOR<Prisma.TenantCreateWithoutTicketsInput, Prisma.TenantUncheckedCreateWithoutTicketsInput>
+  where?: Prisma.TenantWhereInput
+}
+
+export type TenantUpdateToOneWithWhereWithoutTicketsInput = {
+  where?: Prisma.TenantWhereInput
+  data: Prisma.XOR<Prisma.TenantUpdateWithoutTicketsInput, Prisma.TenantUncheckedUpdateWithoutTicketsInput>
+}
+
+export type TenantUpdateWithoutTicketsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  legalName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  logoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  website?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumTenantStatusFieldUpdateOperationsInput | $Enums.TenantStatus
+  defaultCurrency?: Prisma.EnumCurrencyFieldUpdateOperationsInput | $Enums.Currency
+  defaultTimezone?: Prisma.StringFieldUpdateOperationsInput | string
+  defaultLocale?: Prisma.StringFieldUpdateOperationsInput | string
+  timezone?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  patientAccount?: Prisma.PatientAccountUpdateManyWithoutTenantNestedInput
+  queueSequence?: Prisma.QueueSequenceUpdateManyWithoutTenantNestedInput
+  currentSubscription?: Prisma.TenantSubscriptionUpdateOneWithoutCurrentForTenantNestedInput
+  subscriptions?: Prisma.TenantSubscriptionUpdateManyWithoutTenantNestedInput
+  settings?: Prisma.TenantSettingUpdateManyWithoutTenantNestedInput
+  memberships?: Prisma.MembershipUpdateManyWithoutTenantNestedInput
+  membershipInvites?: Prisma.MembershipInviteUpdateManyWithoutTenantNestedInput
+  roles?: Prisma.RoleUpdateManyWithoutTenantNestedInput
+  locations?: Prisma.LocationUpdateManyWithoutTenantNestedInput
+  departments?: Prisma.DepartmentUpdateManyWithoutTenantNestedInput
+  staffProfiles?: Prisma.StaffProfileUpdateManyWithoutTenantNestedInput
+  staffAssignments?: Prisma.StaffAssignmentUpdateManyWithoutTenantNestedInput
+  staffCredentials?: Prisma.StaffCredentialUpdateManyWithoutTenantNestedInput
+  calendars?: Prisma.CalendarUpdateManyWithoutTenantNestedInput
+  calendarEvents?: Prisma.CalendarEventUpdateManyWithoutTenantNestedInput
+  shiftTemplates?: Prisma.ShiftTemplateUpdateManyWithoutTenantNestedInput
+  shifts?: Prisma.ShiftUpdateManyWithoutTenantNestedInput
+  shiftAttendances?: Prisma.ShiftAttendanceUpdateManyWithoutTenantNestedInput
+  shiftAttendanceBreaks?: Prisma.ShiftAttendanceBreakUpdateManyWithoutTenantNestedInput
+  shiftEodReports?: Prisma.ShiftEodReportUpdateManyWithoutTenantNestedInput
+  wards?: Prisma.WardUpdateManyWithoutTenantNestedInput
+  rooms?: Prisma.RoomUpdateManyWithoutTenantNestedInput
+  beds?: Prisma.BedUpdateManyWithoutTenantNestedInput
+  bedOccupancies?: Prisma.BedOccupancyUpdateManyWithoutTenantNestedInput
+  patients?: Prisma.PatientUpdateManyWithoutTenantNestedInput
+  allergies?: Prisma.AllergyUpdateManyWithoutTenantNestedInput
+  insurancePolicies?: Prisma.InsurancePolicyUpdateManyWithoutTenantNestedInput
+  emergencyContacts?: Prisma.EmergencyContactUpdateManyWithoutTenantNestedInput
+  appointments?: Prisma.AppointmentUpdateManyWithoutTenantNestedInput
+  encounters?: Prisma.EncounterUpdateManyWithoutTenantNestedInput
+  admissions?: Prisma.AdmissionUpdateManyWithoutTenantNestedInput
+  vitalSigns?: Prisma.VitalSignUpdateManyWithoutTenantNestedInput
+  diagnoses?: Prisma.DiagnosesUpdateManyWithoutTenantNestedInput
+  prescriptions?: Prisma.PrescriptionUpdateManyWithoutTenantNestedInput
+  prescriptionItems?: Prisma.PrescriptionItemUpdateManyWithoutTenantNestedInput
+  medications?: Prisma.MedicationUpdateManyWithoutTenantNestedInput
+  dispenseRecords?: Prisma.DispenseRecordUpdateManyWithoutTenantNestedInput
+  dispenseItems?: Prisma.DispenseItemUpdateManyWithoutTenantNestedInput
+  shiftSwapRequests?: Prisma.ShiftSwapRequestUpdateManyWithoutTenantNestedInput
+  incidents?: Prisma.IncidentUpdateManyWithoutTenantNestedInput
+  timesheets?: Prisma.TimesheetUpdateManyWithoutTenantNestedInput
+  timesheetContainers?: Prisma.TimesheetContainerUpdateManyWithoutTenantNestedInput
+  timesheetEntries?: Prisma.TimesheetEntryUpdateManyWithoutTenantNestedInput
+  attendanceEvents?: Prisma.AttendanceEventUpdateManyWithoutTenantNestedInput
+  leaveRequests?: Prisma.LeaveRequestUpdateManyWithoutTenantNestedInput
+  labTestCatalogs?: Prisma.LabTestCatalogUpdateManyWithoutTenantNestedInput
+  labOrders?: Prisma.LabOrderUpdateManyWithoutTenantNestedInput
+  labOrderItems?: Prisma.LabOrderItemUpdateManyWithoutTenantNestedInput
+  radiologyTestCatalogs?: Prisma.RadiologyTestCatalogUpdateManyWithoutTenantNestedInput
+  radiologyOrders?: Prisma.RadiologyOrderUpdateManyWithoutTenantNestedInput
+  radiologyOrderItems?: Prisma.RadiologyOrderItemUpdateManyWithoutTenantNestedInput
+  inventoryItems?: Prisma.InventoryItemUpdateManyWithoutTenantNestedInput
+  stockMovements?: Prisma.StockMovementUpdateManyWithoutTenantNestedInput
+  invoices?: Prisma.InvoiceUpdateManyWithoutTenantNestedInput
+  invoiceItems?: Prisma.InvoiceItemUpdateManyWithoutTenantNestedInput
+  payments?: Prisma.PaymentUpdateManyWithoutTenantNestedInput
+  tenantSubscriptionEvent?: Prisma.TenantSubscriptionEventUpdateManyWithoutTenantNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutTenantNestedInput
+  notifications?: Prisma.NotificationUpdateManyWithoutTenantNestedInput
+  files?: Prisma.FileAttachmentUpdateManyWithoutTenantNestedInput
+  mrnSequences?: Prisma.MrnSequenceUpdateManyWithoutTenantNestedInput
+  sentConnectionRequests?: Prisma.TenantConnectionUpdateManyWithoutRequesterTenantNestedInput
+  receivedConnectionRequests?: Prisma.TenantConnectionUpdateManyWithoutReceiverTenantNestedInput
+  transfersSent?: Prisma.PatientTransferUpdateManyWithoutSourceTenantNestedInput
+  transfersReceived?: Prisma.PatientTransferUpdateManyWithoutDestinationTenantNestedInput
+  ticketComments?: Prisma.TicketCommentUpdateManyWithoutTenantNestedInput
+  ticketAttachments?: Prisma.TicketAttachmentUpdateManyWithoutTenantNestedInput
+  ticketTags?: Prisma.TicketTagUpdateManyWithoutTenantNestedInput
+  ticketTagAssignments?: Prisma.TicketTagAssignmentUpdateManyWithoutTenantNestedInput
+  errorLogs?: Prisma.ErrorLogUpdateManyWithoutTenantNestedInput
+  featureFlags?: Prisma.FeatureFlagUpdateManyWithoutTenantNestedInput
+  announcements?: Prisma.AnnouncementUpdateManyWithoutTenantNestedInput
+  staffCompensations?: Prisma.StaffCompensationUpdateManyWithoutTenantNestedInput
+  payrollCycles?: Prisma.PayrollCycleUpdateManyWithoutTenantNestedInput
+  payrollEntries?: Prisma.PayrollEntryUpdateManyWithoutTenantNestedInput
+}
+
+export type TenantUncheckedUpdateWithoutTicketsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  legalName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  logoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  website?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumTenantStatusFieldUpdateOperationsInput | $Enums.TenantStatus
+  defaultCurrency?: Prisma.EnumCurrencyFieldUpdateOperationsInput | $Enums.Currency
+  defaultTimezone?: Prisma.StringFieldUpdateOperationsInput | string
+  defaultLocale?: Prisma.StringFieldUpdateOperationsInput | string
+  currentSubscriptionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  timezone?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  patientAccount?: Prisma.PatientAccountUncheckedUpdateManyWithoutTenantNestedInput
+  queueSequence?: Prisma.QueueSequenceUncheckedUpdateManyWithoutTenantNestedInput
+  subscriptions?: Prisma.TenantSubscriptionUncheckedUpdateManyWithoutTenantNestedInput
+  settings?: Prisma.TenantSettingUncheckedUpdateManyWithoutTenantNestedInput
+  memberships?: Prisma.MembershipUncheckedUpdateManyWithoutTenantNestedInput
+  membershipInvites?: Prisma.MembershipInviteUncheckedUpdateManyWithoutTenantNestedInput
+  roles?: Prisma.RoleUncheckedUpdateManyWithoutTenantNestedInput
+  locations?: Prisma.LocationUncheckedUpdateManyWithoutTenantNestedInput
+  departments?: Prisma.DepartmentUncheckedUpdateManyWithoutTenantNestedInput
+  staffProfiles?: Prisma.StaffProfileUncheckedUpdateManyWithoutTenantNestedInput
+  staffAssignments?: Prisma.StaffAssignmentUncheckedUpdateManyWithoutTenantNestedInput
+  staffCredentials?: Prisma.StaffCredentialUncheckedUpdateManyWithoutTenantNestedInput
+  calendars?: Prisma.CalendarUncheckedUpdateManyWithoutTenantNestedInput
+  calendarEvents?: Prisma.CalendarEventUncheckedUpdateManyWithoutTenantNestedInput
+  shiftTemplates?: Prisma.ShiftTemplateUncheckedUpdateManyWithoutTenantNestedInput
+  shifts?: Prisma.ShiftUncheckedUpdateManyWithoutTenantNestedInput
+  shiftAttendances?: Prisma.ShiftAttendanceUncheckedUpdateManyWithoutTenantNestedInput
+  shiftAttendanceBreaks?: Prisma.ShiftAttendanceBreakUncheckedUpdateManyWithoutTenantNestedInput
+  shiftEodReports?: Prisma.ShiftEodReportUncheckedUpdateManyWithoutTenantNestedInput
+  wards?: Prisma.WardUncheckedUpdateManyWithoutTenantNestedInput
+  rooms?: Prisma.RoomUncheckedUpdateManyWithoutTenantNestedInput
+  beds?: Prisma.BedUncheckedUpdateManyWithoutTenantNestedInput
+  bedOccupancies?: Prisma.BedOccupancyUncheckedUpdateManyWithoutTenantNestedInput
+  patients?: Prisma.PatientUncheckedUpdateManyWithoutTenantNestedInput
+  allergies?: Prisma.AllergyUncheckedUpdateManyWithoutTenantNestedInput
+  insurancePolicies?: Prisma.InsurancePolicyUncheckedUpdateManyWithoutTenantNestedInput
+  emergencyContacts?: Prisma.EmergencyContactUncheckedUpdateManyWithoutTenantNestedInput
+  appointments?: Prisma.AppointmentUncheckedUpdateManyWithoutTenantNestedInput
+  encounters?: Prisma.EncounterUncheckedUpdateManyWithoutTenantNestedInput
+  admissions?: Prisma.AdmissionUncheckedUpdateManyWithoutTenantNestedInput
+  vitalSigns?: Prisma.VitalSignUncheckedUpdateManyWithoutTenantNestedInput
+  diagnoses?: Prisma.DiagnosesUncheckedUpdateManyWithoutTenantNestedInput
+  prescriptions?: Prisma.PrescriptionUncheckedUpdateManyWithoutTenantNestedInput
+  prescriptionItems?: Prisma.PrescriptionItemUncheckedUpdateManyWithoutTenantNestedInput
+  medications?: Prisma.MedicationUncheckedUpdateManyWithoutTenantNestedInput
+  dispenseRecords?: Prisma.DispenseRecordUncheckedUpdateManyWithoutTenantNestedInput
+  dispenseItems?: Prisma.DispenseItemUncheckedUpdateManyWithoutTenantNestedInput
+  shiftSwapRequests?: Prisma.ShiftSwapRequestUncheckedUpdateManyWithoutTenantNestedInput
+  incidents?: Prisma.IncidentUncheckedUpdateManyWithoutTenantNestedInput
+  timesheets?: Prisma.TimesheetUncheckedUpdateManyWithoutTenantNestedInput
+  timesheetContainers?: Prisma.TimesheetContainerUncheckedUpdateManyWithoutTenantNestedInput
+  timesheetEntries?: Prisma.TimesheetEntryUncheckedUpdateManyWithoutTenantNestedInput
+  attendanceEvents?: Prisma.AttendanceEventUncheckedUpdateManyWithoutTenantNestedInput
+  leaveRequests?: Prisma.LeaveRequestUncheckedUpdateManyWithoutTenantNestedInput
+  labTestCatalogs?: Prisma.LabTestCatalogUncheckedUpdateManyWithoutTenantNestedInput
+  labOrders?: Prisma.LabOrderUncheckedUpdateManyWithoutTenantNestedInput
+  labOrderItems?: Prisma.LabOrderItemUncheckedUpdateManyWithoutTenantNestedInput
+  radiologyTestCatalogs?: Prisma.RadiologyTestCatalogUncheckedUpdateManyWithoutTenantNestedInput
+  radiologyOrders?: Prisma.RadiologyOrderUncheckedUpdateManyWithoutTenantNestedInput
+  radiologyOrderItems?: Prisma.RadiologyOrderItemUncheckedUpdateManyWithoutTenantNestedInput
+  inventoryItems?: Prisma.InventoryItemUncheckedUpdateManyWithoutTenantNestedInput
+  stockMovements?: Prisma.StockMovementUncheckedUpdateManyWithoutTenantNestedInput
+  invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutTenantNestedInput
+  invoiceItems?: Prisma.InvoiceItemUncheckedUpdateManyWithoutTenantNestedInput
+  payments?: Prisma.PaymentUncheckedUpdateManyWithoutTenantNestedInput
+  tenantSubscriptionEvent?: Prisma.TenantSubscriptionEventUncheckedUpdateManyWithoutTenantNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutTenantNestedInput
+  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutTenantNestedInput
+  files?: Prisma.FileAttachmentUncheckedUpdateManyWithoutTenantNestedInput
+  mrnSequences?: Prisma.MrnSequenceUncheckedUpdateManyWithoutTenantNestedInput
+  sentConnectionRequests?: Prisma.TenantConnectionUncheckedUpdateManyWithoutRequesterTenantNestedInput
+  receivedConnectionRequests?: Prisma.TenantConnectionUncheckedUpdateManyWithoutReceiverTenantNestedInput
+  transfersSent?: Prisma.PatientTransferUncheckedUpdateManyWithoutSourceTenantNestedInput
+  transfersReceived?: Prisma.PatientTransferUncheckedUpdateManyWithoutDestinationTenantNestedInput
+  ticketComments?: Prisma.TicketCommentUncheckedUpdateManyWithoutTenantNestedInput
+  ticketAttachments?: Prisma.TicketAttachmentUncheckedUpdateManyWithoutTenantNestedInput
+  ticketTags?: Prisma.TicketTagUncheckedUpdateManyWithoutTenantNestedInput
+  ticketTagAssignments?: Prisma.TicketTagAssignmentUncheckedUpdateManyWithoutTenantNestedInput
+  errorLogs?: Prisma.ErrorLogUncheckedUpdateManyWithoutTenantNestedInput
+  featureFlags?: Prisma.FeatureFlagUncheckedUpdateManyWithoutTenantNestedInput
+  announcements?: Prisma.AnnouncementUncheckedUpdateManyWithoutTenantNestedInput
+  staffCompensations?: Prisma.StaffCompensationUncheckedUpdateManyWithoutTenantNestedInput
+  payrollCycles?: Prisma.PayrollCycleUncheckedUpdateManyWithoutTenantNestedInput
+  payrollEntries?: Prisma.PayrollEntryUncheckedUpdateManyWithoutTenantNestedInput
+}
+
+export type TenantCreateWithoutTicketCommentsInput = {
+  id?: string
+  name: string
+  slug: string
+  legalName?: string | null
+  logoUrl?: string | null
+  email?: string | null
+  phone?: string | null
+  website?: string | null
+  status?: $Enums.TenantStatus
+  defaultCurrency?: $Enums.Currency
+  defaultTimezone?: string
+  defaultLocale?: string
+  timezone?: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  deletedAt?: Date | string | null
+  patientAccount?: Prisma.PatientAccountCreateNestedManyWithoutTenantInput
+  queueSequence?: Prisma.QueueSequenceCreateNestedManyWithoutTenantInput
+  currentSubscription?: Prisma.TenantSubscriptionCreateNestedOneWithoutCurrentForTenantInput
+  subscriptions?: Prisma.TenantSubscriptionCreateNestedManyWithoutTenantInput
+  settings?: Prisma.TenantSettingCreateNestedManyWithoutTenantInput
+  memberships?: Prisma.MembershipCreateNestedManyWithoutTenantInput
+  membershipInvites?: Prisma.MembershipInviteCreateNestedManyWithoutTenantInput
+  roles?: Prisma.RoleCreateNestedManyWithoutTenantInput
+  locations?: Prisma.LocationCreateNestedManyWithoutTenantInput
+  departments?: Prisma.DepartmentCreateNestedManyWithoutTenantInput
+  staffProfiles?: Prisma.StaffProfileCreateNestedManyWithoutTenantInput
+  staffAssignments?: Prisma.StaffAssignmentCreateNestedManyWithoutTenantInput
+  staffCredentials?: Prisma.StaffCredentialCreateNestedManyWithoutTenantInput
+  calendars?: Prisma.CalendarCreateNestedManyWithoutTenantInput
+  calendarEvents?: Prisma.CalendarEventCreateNestedManyWithoutTenantInput
+  shiftTemplates?: Prisma.ShiftTemplateCreateNestedManyWithoutTenantInput
+  shifts?: Prisma.ShiftCreateNestedManyWithoutTenantInput
+  shiftAttendances?: Prisma.ShiftAttendanceCreateNestedManyWithoutTenantInput
+  shiftAttendanceBreaks?: Prisma.ShiftAttendanceBreakCreateNestedManyWithoutTenantInput
+  shiftEodReports?: Prisma.ShiftEodReportCreateNestedManyWithoutTenantInput
+  wards?: Prisma.WardCreateNestedManyWithoutTenantInput
+  rooms?: Prisma.RoomCreateNestedManyWithoutTenantInput
+  beds?: Prisma.BedCreateNestedManyWithoutTenantInput
+  bedOccupancies?: Prisma.BedOccupancyCreateNestedManyWithoutTenantInput
+  patients?: Prisma.PatientCreateNestedManyWithoutTenantInput
+  allergies?: Prisma.AllergyCreateNestedManyWithoutTenantInput
+  insurancePolicies?: Prisma.InsurancePolicyCreateNestedManyWithoutTenantInput
+  emergencyContacts?: Prisma.EmergencyContactCreateNestedManyWithoutTenantInput
+  appointments?: Prisma.AppointmentCreateNestedManyWithoutTenantInput
+  encounters?: Prisma.EncounterCreateNestedManyWithoutTenantInput
+  admissions?: Prisma.AdmissionCreateNestedManyWithoutTenantInput
+  vitalSigns?: Prisma.VitalSignCreateNestedManyWithoutTenantInput
+  diagnoses?: Prisma.DiagnosesCreateNestedManyWithoutTenantInput
+  prescriptions?: Prisma.PrescriptionCreateNestedManyWithoutTenantInput
+  prescriptionItems?: Prisma.PrescriptionItemCreateNestedManyWithoutTenantInput
+  medications?: Prisma.MedicationCreateNestedManyWithoutTenantInput
+  dispenseRecords?: Prisma.DispenseRecordCreateNestedManyWithoutTenantInput
+  dispenseItems?: Prisma.DispenseItemCreateNestedManyWithoutTenantInput
+  shiftSwapRequests?: Prisma.ShiftSwapRequestCreateNestedManyWithoutTenantInput
+  incidents?: Prisma.IncidentCreateNestedManyWithoutTenantInput
+  timesheets?: Prisma.TimesheetCreateNestedManyWithoutTenantInput
+  timesheetContainers?: Prisma.TimesheetContainerCreateNestedManyWithoutTenantInput
+  timesheetEntries?: Prisma.TimesheetEntryCreateNestedManyWithoutTenantInput
+  attendanceEvents?: Prisma.AttendanceEventCreateNestedManyWithoutTenantInput
+  leaveRequests?: Prisma.LeaveRequestCreateNestedManyWithoutTenantInput
+  labTestCatalogs?: Prisma.LabTestCatalogCreateNestedManyWithoutTenantInput
+  labOrders?: Prisma.LabOrderCreateNestedManyWithoutTenantInput
+  labOrderItems?: Prisma.LabOrderItemCreateNestedManyWithoutTenantInput
+  radiologyTestCatalogs?: Prisma.RadiologyTestCatalogCreateNestedManyWithoutTenantInput
+  radiologyOrders?: Prisma.RadiologyOrderCreateNestedManyWithoutTenantInput
+  radiologyOrderItems?: Prisma.RadiologyOrderItemCreateNestedManyWithoutTenantInput
+  inventoryItems?: Prisma.InventoryItemCreateNestedManyWithoutTenantInput
+  stockMovements?: Prisma.StockMovementCreateNestedManyWithoutTenantInput
+  invoices?: Prisma.InvoiceCreateNestedManyWithoutTenantInput
+  invoiceItems?: Prisma.InvoiceItemCreateNestedManyWithoutTenantInput
+  payments?: Prisma.PaymentCreateNestedManyWithoutTenantInput
+  tenantSubscriptionEvent?: Prisma.TenantSubscriptionEventCreateNestedManyWithoutTenantInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutTenantInput
+  notifications?: Prisma.NotificationCreateNestedManyWithoutTenantInput
+  files?: Prisma.FileAttachmentCreateNestedManyWithoutTenantInput
+  mrnSequences?: Prisma.MrnSequenceCreateNestedManyWithoutTenantInput
+  sentConnectionRequests?: Prisma.TenantConnectionCreateNestedManyWithoutRequesterTenantInput
+  receivedConnectionRequests?: Prisma.TenantConnectionCreateNestedManyWithoutReceiverTenantInput
+  transfersSent?: Prisma.PatientTransferCreateNestedManyWithoutSourceTenantInput
+  transfersReceived?: Prisma.PatientTransferCreateNestedManyWithoutDestinationTenantInput
+  tickets?: Prisma.TicketCreateNestedManyWithoutTenantInput
+  ticketAttachments?: Prisma.TicketAttachmentCreateNestedManyWithoutTenantInput
+  ticketTags?: Prisma.TicketTagCreateNestedManyWithoutTenantInput
+  ticketTagAssignments?: Prisma.TicketTagAssignmentCreateNestedManyWithoutTenantInput
+  errorLogs?: Prisma.ErrorLogCreateNestedManyWithoutTenantInput
+  featureFlags?: Prisma.FeatureFlagCreateNestedManyWithoutTenantInput
+  announcements?: Prisma.AnnouncementCreateNestedManyWithoutTenantInput
+  staffCompensations?: Prisma.StaffCompensationCreateNestedManyWithoutTenantInput
+  payrollCycles?: Prisma.PayrollCycleCreateNestedManyWithoutTenantInput
+  payrollEntries?: Prisma.PayrollEntryCreateNestedManyWithoutTenantInput
+}
+
+export type TenantUncheckedCreateWithoutTicketCommentsInput = {
+  id?: string
+  name: string
+  slug: string
+  legalName?: string | null
+  logoUrl?: string | null
+  email?: string | null
+  phone?: string | null
+  website?: string | null
+  status?: $Enums.TenantStatus
+  defaultCurrency?: $Enums.Currency
+  defaultTimezone?: string
+  defaultLocale?: string
+  currentSubscriptionId?: string | null
+  timezone?: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  deletedAt?: Date | string | null
+  patientAccount?: Prisma.PatientAccountUncheckedCreateNestedManyWithoutTenantInput
+  queueSequence?: Prisma.QueueSequenceUncheckedCreateNestedManyWithoutTenantInput
+  subscriptions?: Prisma.TenantSubscriptionUncheckedCreateNestedManyWithoutTenantInput
+  settings?: Prisma.TenantSettingUncheckedCreateNestedManyWithoutTenantInput
+  memberships?: Prisma.MembershipUncheckedCreateNestedManyWithoutTenantInput
+  membershipInvites?: Prisma.MembershipInviteUncheckedCreateNestedManyWithoutTenantInput
+  roles?: Prisma.RoleUncheckedCreateNestedManyWithoutTenantInput
+  locations?: Prisma.LocationUncheckedCreateNestedManyWithoutTenantInput
+  departments?: Prisma.DepartmentUncheckedCreateNestedManyWithoutTenantInput
+  staffProfiles?: Prisma.StaffProfileUncheckedCreateNestedManyWithoutTenantInput
+  staffAssignments?: Prisma.StaffAssignmentUncheckedCreateNestedManyWithoutTenantInput
+  staffCredentials?: Prisma.StaffCredentialUncheckedCreateNestedManyWithoutTenantInput
+  calendars?: Prisma.CalendarUncheckedCreateNestedManyWithoutTenantInput
+  calendarEvents?: Prisma.CalendarEventUncheckedCreateNestedManyWithoutTenantInput
+  shiftTemplates?: Prisma.ShiftTemplateUncheckedCreateNestedManyWithoutTenantInput
+  shifts?: Prisma.ShiftUncheckedCreateNestedManyWithoutTenantInput
+  shiftAttendances?: Prisma.ShiftAttendanceUncheckedCreateNestedManyWithoutTenantInput
+  shiftAttendanceBreaks?: Prisma.ShiftAttendanceBreakUncheckedCreateNestedManyWithoutTenantInput
+  shiftEodReports?: Prisma.ShiftEodReportUncheckedCreateNestedManyWithoutTenantInput
+  wards?: Prisma.WardUncheckedCreateNestedManyWithoutTenantInput
+  rooms?: Prisma.RoomUncheckedCreateNestedManyWithoutTenantInput
+  beds?: Prisma.BedUncheckedCreateNestedManyWithoutTenantInput
+  bedOccupancies?: Prisma.BedOccupancyUncheckedCreateNestedManyWithoutTenantInput
+  patients?: Prisma.PatientUncheckedCreateNestedManyWithoutTenantInput
+  allergies?: Prisma.AllergyUncheckedCreateNestedManyWithoutTenantInput
+  insurancePolicies?: Prisma.InsurancePolicyUncheckedCreateNestedManyWithoutTenantInput
+  emergencyContacts?: Prisma.EmergencyContactUncheckedCreateNestedManyWithoutTenantInput
+  appointments?: Prisma.AppointmentUncheckedCreateNestedManyWithoutTenantInput
+  encounters?: Prisma.EncounterUncheckedCreateNestedManyWithoutTenantInput
+  admissions?: Prisma.AdmissionUncheckedCreateNestedManyWithoutTenantInput
+  vitalSigns?: Prisma.VitalSignUncheckedCreateNestedManyWithoutTenantInput
+  diagnoses?: Prisma.DiagnosesUncheckedCreateNestedManyWithoutTenantInput
+  prescriptions?: Prisma.PrescriptionUncheckedCreateNestedManyWithoutTenantInput
+  prescriptionItems?: Prisma.PrescriptionItemUncheckedCreateNestedManyWithoutTenantInput
+  medications?: Prisma.MedicationUncheckedCreateNestedManyWithoutTenantInput
+  dispenseRecords?: Prisma.DispenseRecordUncheckedCreateNestedManyWithoutTenantInput
+  dispenseItems?: Prisma.DispenseItemUncheckedCreateNestedManyWithoutTenantInput
+  shiftSwapRequests?: Prisma.ShiftSwapRequestUncheckedCreateNestedManyWithoutTenantInput
+  incidents?: Prisma.IncidentUncheckedCreateNestedManyWithoutTenantInput
+  timesheets?: Prisma.TimesheetUncheckedCreateNestedManyWithoutTenantInput
+  timesheetContainers?: Prisma.TimesheetContainerUncheckedCreateNestedManyWithoutTenantInput
+  timesheetEntries?: Prisma.TimesheetEntryUncheckedCreateNestedManyWithoutTenantInput
+  attendanceEvents?: Prisma.AttendanceEventUncheckedCreateNestedManyWithoutTenantInput
+  leaveRequests?: Prisma.LeaveRequestUncheckedCreateNestedManyWithoutTenantInput
+  labTestCatalogs?: Prisma.LabTestCatalogUncheckedCreateNestedManyWithoutTenantInput
+  labOrders?: Prisma.LabOrderUncheckedCreateNestedManyWithoutTenantInput
+  labOrderItems?: Prisma.LabOrderItemUncheckedCreateNestedManyWithoutTenantInput
+  radiologyTestCatalogs?: Prisma.RadiologyTestCatalogUncheckedCreateNestedManyWithoutTenantInput
+  radiologyOrders?: Prisma.RadiologyOrderUncheckedCreateNestedManyWithoutTenantInput
+  radiologyOrderItems?: Prisma.RadiologyOrderItemUncheckedCreateNestedManyWithoutTenantInput
+  inventoryItems?: Prisma.InventoryItemUncheckedCreateNestedManyWithoutTenantInput
+  stockMovements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutTenantInput
+  invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutTenantInput
+  invoiceItems?: Prisma.InvoiceItemUncheckedCreateNestedManyWithoutTenantInput
+  payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutTenantInput
+  tenantSubscriptionEvent?: Prisma.TenantSubscriptionEventUncheckedCreateNestedManyWithoutTenantInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutTenantInput
+  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutTenantInput
+  files?: Prisma.FileAttachmentUncheckedCreateNestedManyWithoutTenantInput
+  mrnSequences?: Prisma.MrnSequenceUncheckedCreateNestedManyWithoutTenantInput
+  sentConnectionRequests?: Prisma.TenantConnectionUncheckedCreateNestedManyWithoutRequesterTenantInput
+  receivedConnectionRequests?: Prisma.TenantConnectionUncheckedCreateNestedManyWithoutReceiverTenantInput
+  transfersSent?: Prisma.PatientTransferUncheckedCreateNestedManyWithoutSourceTenantInput
+  transfersReceived?: Prisma.PatientTransferUncheckedCreateNestedManyWithoutDestinationTenantInput
+  tickets?: Prisma.TicketUncheckedCreateNestedManyWithoutTenantInput
+  ticketAttachments?: Prisma.TicketAttachmentUncheckedCreateNestedManyWithoutTenantInput
+  ticketTags?: Prisma.TicketTagUncheckedCreateNestedManyWithoutTenantInput
+  ticketTagAssignments?: Prisma.TicketTagAssignmentUncheckedCreateNestedManyWithoutTenantInput
+  errorLogs?: Prisma.ErrorLogUncheckedCreateNestedManyWithoutTenantInput
+  featureFlags?: Prisma.FeatureFlagUncheckedCreateNestedManyWithoutTenantInput
+  announcements?: Prisma.AnnouncementUncheckedCreateNestedManyWithoutTenantInput
+  staffCompensations?: Prisma.StaffCompensationUncheckedCreateNestedManyWithoutTenantInput
+  payrollCycles?: Prisma.PayrollCycleUncheckedCreateNestedManyWithoutTenantInput
+  payrollEntries?: Prisma.PayrollEntryUncheckedCreateNestedManyWithoutTenantInput
+}
+
+export type TenantCreateOrConnectWithoutTicketCommentsInput = {
+  where: Prisma.TenantWhereUniqueInput
+  create: Prisma.XOR<Prisma.TenantCreateWithoutTicketCommentsInput, Prisma.TenantUncheckedCreateWithoutTicketCommentsInput>
+}
+
+export type TenantUpsertWithoutTicketCommentsInput = {
+  update: Prisma.XOR<Prisma.TenantUpdateWithoutTicketCommentsInput, Prisma.TenantUncheckedUpdateWithoutTicketCommentsInput>
+  create: Prisma.XOR<Prisma.TenantCreateWithoutTicketCommentsInput, Prisma.TenantUncheckedCreateWithoutTicketCommentsInput>
+  where?: Prisma.TenantWhereInput
+}
+
+export type TenantUpdateToOneWithWhereWithoutTicketCommentsInput = {
+  where?: Prisma.TenantWhereInput
+  data: Prisma.XOR<Prisma.TenantUpdateWithoutTicketCommentsInput, Prisma.TenantUncheckedUpdateWithoutTicketCommentsInput>
+}
+
+export type TenantUpdateWithoutTicketCommentsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  legalName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  logoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  website?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumTenantStatusFieldUpdateOperationsInput | $Enums.TenantStatus
+  defaultCurrency?: Prisma.EnumCurrencyFieldUpdateOperationsInput | $Enums.Currency
+  defaultTimezone?: Prisma.StringFieldUpdateOperationsInput | string
+  defaultLocale?: Prisma.StringFieldUpdateOperationsInput | string
+  timezone?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  patientAccount?: Prisma.PatientAccountUpdateManyWithoutTenantNestedInput
+  queueSequence?: Prisma.QueueSequenceUpdateManyWithoutTenantNestedInput
+  currentSubscription?: Prisma.TenantSubscriptionUpdateOneWithoutCurrentForTenantNestedInput
+  subscriptions?: Prisma.TenantSubscriptionUpdateManyWithoutTenantNestedInput
+  settings?: Prisma.TenantSettingUpdateManyWithoutTenantNestedInput
+  memberships?: Prisma.MembershipUpdateManyWithoutTenantNestedInput
+  membershipInvites?: Prisma.MembershipInviteUpdateManyWithoutTenantNestedInput
+  roles?: Prisma.RoleUpdateManyWithoutTenantNestedInput
+  locations?: Prisma.LocationUpdateManyWithoutTenantNestedInput
+  departments?: Prisma.DepartmentUpdateManyWithoutTenantNestedInput
+  staffProfiles?: Prisma.StaffProfileUpdateManyWithoutTenantNestedInput
+  staffAssignments?: Prisma.StaffAssignmentUpdateManyWithoutTenantNestedInput
+  staffCredentials?: Prisma.StaffCredentialUpdateManyWithoutTenantNestedInput
+  calendars?: Prisma.CalendarUpdateManyWithoutTenantNestedInput
+  calendarEvents?: Prisma.CalendarEventUpdateManyWithoutTenantNestedInput
+  shiftTemplates?: Prisma.ShiftTemplateUpdateManyWithoutTenantNestedInput
+  shifts?: Prisma.ShiftUpdateManyWithoutTenantNestedInput
+  shiftAttendances?: Prisma.ShiftAttendanceUpdateManyWithoutTenantNestedInput
+  shiftAttendanceBreaks?: Prisma.ShiftAttendanceBreakUpdateManyWithoutTenantNestedInput
+  shiftEodReports?: Prisma.ShiftEodReportUpdateManyWithoutTenantNestedInput
+  wards?: Prisma.WardUpdateManyWithoutTenantNestedInput
+  rooms?: Prisma.RoomUpdateManyWithoutTenantNestedInput
+  beds?: Prisma.BedUpdateManyWithoutTenantNestedInput
+  bedOccupancies?: Prisma.BedOccupancyUpdateManyWithoutTenantNestedInput
+  patients?: Prisma.PatientUpdateManyWithoutTenantNestedInput
+  allergies?: Prisma.AllergyUpdateManyWithoutTenantNestedInput
+  insurancePolicies?: Prisma.InsurancePolicyUpdateManyWithoutTenantNestedInput
+  emergencyContacts?: Prisma.EmergencyContactUpdateManyWithoutTenantNestedInput
+  appointments?: Prisma.AppointmentUpdateManyWithoutTenantNestedInput
+  encounters?: Prisma.EncounterUpdateManyWithoutTenantNestedInput
+  admissions?: Prisma.AdmissionUpdateManyWithoutTenantNestedInput
+  vitalSigns?: Prisma.VitalSignUpdateManyWithoutTenantNestedInput
+  diagnoses?: Prisma.DiagnosesUpdateManyWithoutTenantNestedInput
+  prescriptions?: Prisma.PrescriptionUpdateManyWithoutTenantNestedInput
+  prescriptionItems?: Prisma.PrescriptionItemUpdateManyWithoutTenantNestedInput
+  medications?: Prisma.MedicationUpdateManyWithoutTenantNestedInput
+  dispenseRecords?: Prisma.DispenseRecordUpdateManyWithoutTenantNestedInput
+  dispenseItems?: Prisma.DispenseItemUpdateManyWithoutTenantNestedInput
+  shiftSwapRequests?: Prisma.ShiftSwapRequestUpdateManyWithoutTenantNestedInput
+  incidents?: Prisma.IncidentUpdateManyWithoutTenantNestedInput
+  timesheets?: Prisma.TimesheetUpdateManyWithoutTenantNestedInput
+  timesheetContainers?: Prisma.TimesheetContainerUpdateManyWithoutTenantNestedInput
+  timesheetEntries?: Prisma.TimesheetEntryUpdateManyWithoutTenantNestedInput
+  attendanceEvents?: Prisma.AttendanceEventUpdateManyWithoutTenantNestedInput
+  leaveRequests?: Prisma.LeaveRequestUpdateManyWithoutTenantNestedInput
+  labTestCatalogs?: Prisma.LabTestCatalogUpdateManyWithoutTenantNestedInput
+  labOrders?: Prisma.LabOrderUpdateManyWithoutTenantNestedInput
+  labOrderItems?: Prisma.LabOrderItemUpdateManyWithoutTenantNestedInput
+  radiologyTestCatalogs?: Prisma.RadiologyTestCatalogUpdateManyWithoutTenantNestedInput
+  radiologyOrders?: Prisma.RadiologyOrderUpdateManyWithoutTenantNestedInput
+  radiologyOrderItems?: Prisma.RadiologyOrderItemUpdateManyWithoutTenantNestedInput
+  inventoryItems?: Prisma.InventoryItemUpdateManyWithoutTenantNestedInput
+  stockMovements?: Prisma.StockMovementUpdateManyWithoutTenantNestedInput
+  invoices?: Prisma.InvoiceUpdateManyWithoutTenantNestedInput
+  invoiceItems?: Prisma.InvoiceItemUpdateManyWithoutTenantNestedInput
+  payments?: Prisma.PaymentUpdateManyWithoutTenantNestedInput
+  tenantSubscriptionEvent?: Prisma.TenantSubscriptionEventUpdateManyWithoutTenantNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutTenantNestedInput
+  notifications?: Prisma.NotificationUpdateManyWithoutTenantNestedInput
+  files?: Prisma.FileAttachmentUpdateManyWithoutTenantNestedInput
+  mrnSequences?: Prisma.MrnSequenceUpdateManyWithoutTenantNestedInput
+  sentConnectionRequests?: Prisma.TenantConnectionUpdateManyWithoutRequesterTenantNestedInput
+  receivedConnectionRequests?: Prisma.TenantConnectionUpdateManyWithoutReceiverTenantNestedInput
+  transfersSent?: Prisma.PatientTransferUpdateManyWithoutSourceTenantNestedInput
+  transfersReceived?: Prisma.PatientTransferUpdateManyWithoutDestinationTenantNestedInput
+  tickets?: Prisma.TicketUpdateManyWithoutTenantNestedInput
+  ticketAttachments?: Prisma.TicketAttachmentUpdateManyWithoutTenantNestedInput
+  ticketTags?: Prisma.TicketTagUpdateManyWithoutTenantNestedInput
+  ticketTagAssignments?: Prisma.TicketTagAssignmentUpdateManyWithoutTenantNestedInput
+  errorLogs?: Prisma.ErrorLogUpdateManyWithoutTenantNestedInput
+  featureFlags?: Prisma.FeatureFlagUpdateManyWithoutTenantNestedInput
+  announcements?: Prisma.AnnouncementUpdateManyWithoutTenantNestedInput
+  staffCompensations?: Prisma.StaffCompensationUpdateManyWithoutTenantNestedInput
+  payrollCycles?: Prisma.PayrollCycleUpdateManyWithoutTenantNestedInput
+  payrollEntries?: Prisma.PayrollEntryUpdateManyWithoutTenantNestedInput
+}
+
+export type TenantUncheckedUpdateWithoutTicketCommentsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  legalName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  logoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  website?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumTenantStatusFieldUpdateOperationsInput | $Enums.TenantStatus
+  defaultCurrency?: Prisma.EnumCurrencyFieldUpdateOperationsInput | $Enums.Currency
+  defaultTimezone?: Prisma.StringFieldUpdateOperationsInput | string
+  defaultLocale?: Prisma.StringFieldUpdateOperationsInput | string
+  currentSubscriptionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  timezone?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  patientAccount?: Prisma.PatientAccountUncheckedUpdateManyWithoutTenantNestedInput
+  queueSequence?: Prisma.QueueSequenceUncheckedUpdateManyWithoutTenantNestedInput
+  subscriptions?: Prisma.TenantSubscriptionUncheckedUpdateManyWithoutTenantNestedInput
+  settings?: Prisma.TenantSettingUncheckedUpdateManyWithoutTenantNestedInput
+  memberships?: Prisma.MembershipUncheckedUpdateManyWithoutTenantNestedInput
+  membershipInvites?: Prisma.MembershipInviteUncheckedUpdateManyWithoutTenantNestedInput
+  roles?: Prisma.RoleUncheckedUpdateManyWithoutTenantNestedInput
+  locations?: Prisma.LocationUncheckedUpdateManyWithoutTenantNestedInput
+  departments?: Prisma.DepartmentUncheckedUpdateManyWithoutTenantNestedInput
+  staffProfiles?: Prisma.StaffProfileUncheckedUpdateManyWithoutTenantNestedInput
+  staffAssignments?: Prisma.StaffAssignmentUncheckedUpdateManyWithoutTenantNestedInput
+  staffCredentials?: Prisma.StaffCredentialUncheckedUpdateManyWithoutTenantNestedInput
+  calendars?: Prisma.CalendarUncheckedUpdateManyWithoutTenantNestedInput
+  calendarEvents?: Prisma.CalendarEventUncheckedUpdateManyWithoutTenantNestedInput
+  shiftTemplates?: Prisma.ShiftTemplateUncheckedUpdateManyWithoutTenantNestedInput
+  shifts?: Prisma.ShiftUncheckedUpdateManyWithoutTenantNestedInput
+  shiftAttendances?: Prisma.ShiftAttendanceUncheckedUpdateManyWithoutTenantNestedInput
+  shiftAttendanceBreaks?: Prisma.ShiftAttendanceBreakUncheckedUpdateManyWithoutTenantNestedInput
+  shiftEodReports?: Prisma.ShiftEodReportUncheckedUpdateManyWithoutTenantNestedInput
+  wards?: Prisma.WardUncheckedUpdateManyWithoutTenantNestedInput
+  rooms?: Prisma.RoomUncheckedUpdateManyWithoutTenantNestedInput
+  beds?: Prisma.BedUncheckedUpdateManyWithoutTenantNestedInput
+  bedOccupancies?: Prisma.BedOccupancyUncheckedUpdateManyWithoutTenantNestedInput
+  patients?: Prisma.PatientUncheckedUpdateManyWithoutTenantNestedInput
+  allergies?: Prisma.AllergyUncheckedUpdateManyWithoutTenantNestedInput
+  insurancePolicies?: Prisma.InsurancePolicyUncheckedUpdateManyWithoutTenantNestedInput
+  emergencyContacts?: Prisma.EmergencyContactUncheckedUpdateManyWithoutTenantNestedInput
+  appointments?: Prisma.AppointmentUncheckedUpdateManyWithoutTenantNestedInput
+  encounters?: Prisma.EncounterUncheckedUpdateManyWithoutTenantNestedInput
+  admissions?: Prisma.AdmissionUncheckedUpdateManyWithoutTenantNestedInput
+  vitalSigns?: Prisma.VitalSignUncheckedUpdateManyWithoutTenantNestedInput
+  diagnoses?: Prisma.DiagnosesUncheckedUpdateManyWithoutTenantNestedInput
+  prescriptions?: Prisma.PrescriptionUncheckedUpdateManyWithoutTenantNestedInput
+  prescriptionItems?: Prisma.PrescriptionItemUncheckedUpdateManyWithoutTenantNestedInput
+  medications?: Prisma.MedicationUncheckedUpdateManyWithoutTenantNestedInput
+  dispenseRecords?: Prisma.DispenseRecordUncheckedUpdateManyWithoutTenantNestedInput
+  dispenseItems?: Prisma.DispenseItemUncheckedUpdateManyWithoutTenantNestedInput
+  shiftSwapRequests?: Prisma.ShiftSwapRequestUncheckedUpdateManyWithoutTenantNestedInput
+  incidents?: Prisma.IncidentUncheckedUpdateManyWithoutTenantNestedInput
+  timesheets?: Prisma.TimesheetUncheckedUpdateManyWithoutTenantNestedInput
+  timesheetContainers?: Prisma.TimesheetContainerUncheckedUpdateManyWithoutTenantNestedInput
+  timesheetEntries?: Prisma.TimesheetEntryUncheckedUpdateManyWithoutTenantNestedInput
+  attendanceEvents?: Prisma.AttendanceEventUncheckedUpdateManyWithoutTenantNestedInput
+  leaveRequests?: Prisma.LeaveRequestUncheckedUpdateManyWithoutTenantNestedInput
+  labTestCatalogs?: Prisma.LabTestCatalogUncheckedUpdateManyWithoutTenantNestedInput
+  labOrders?: Prisma.LabOrderUncheckedUpdateManyWithoutTenantNestedInput
+  labOrderItems?: Prisma.LabOrderItemUncheckedUpdateManyWithoutTenantNestedInput
+  radiologyTestCatalogs?: Prisma.RadiologyTestCatalogUncheckedUpdateManyWithoutTenantNestedInput
+  radiologyOrders?: Prisma.RadiologyOrderUncheckedUpdateManyWithoutTenantNestedInput
+  radiologyOrderItems?: Prisma.RadiologyOrderItemUncheckedUpdateManyWithoutTenantNestedInput
+  inventoryItems?: Prisma.InventoryItemUncheckedUpdateManyWithoutTenantNestedInput
+  stockMovements?: Prisma.StockMovementUncheckedUpdateManyWithoutTenantNestedInput
+  invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutTenantNestedInput
+  invoiceItems?: Prisma.InvoiceItemUncheckedUpdateManyWithoutTenantNestedInput
+  payments?: Prisma.PaymentUncheckedUpdateManyWithoutTenantNestedInput
+  tenantSubscriptionEvent?: Prisma.TenantSubscriptionEventUncheckedUpdateManyWithoutTenantNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutTenantNestedInput
+  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutTenantNestedInput
+  files?: Prisma.FileAttachmentUncheckedUpdateManyWithoutTenantNestedInput
+  mrnSequences?: Prisma.MrnSequenceUncheckedUpdateManyWithoutTenantNestedInput
+  sentConnectionRequests?: Prisma.TenantConnectionUncheckedUpdateManyWithoutRequesterTenantNestedInput
+  receivedConnectionRequests?: Prisma.TenantConnectionUncheckedUpdateManyWithoutReceiverTenantNestedInput
+  transfersSent?: Prisma.PatientTransferUncheckedUpdateManyWithoutSourceTenantNestedInput
+  transfersReceived?: Prisma.PatientTransferUncheckedUpdateManyWithoutDestinationTenantNestedInput
+  tickets?: Prisma.TicketUncheckedUpdateManyWithoutTenantNestedInput
+  ticketAttachments?: Prisma.TicketAttachmentUncheckedUpdateManyWithoutTenantNestedInput
+  ticketTags?: Prisma.TicketTagUncheckedUpdateManyWithoutTenantNestedInput
+  ticketTagAssignments?: Prisma.TicketTagAssignmentUncheckedUpdateManyWithoutTenantNestedInput
+  errorLogs?: Prisma.ErrorLogUncheckedUpdateManyWithoutTenantNestedInput
+  featureFlags?: Prisma.FeatureFlagUncheckedUpdateManyWithoutTenantNestedInput
+  announcements?: Prisma.AnnouncementUncheckedUpdateManyWithoutTenantNestedInput
+  staffCompensations?: Prisma.StaffCompensationUncheckedUpdateManyWithoutTenantNestedInput
+  payrollCycles?: Prisma.PayrollCycleUncheckedUpdateManyWithoutTenantNestedInput
+  payrollEntries?: Prisma.PayrollEntryUncheckedUpdateManyWithoutTenantNestedInput
+}
+
+export type TenantCreateWithoutTicketAttachmentsInput = {
+  id?: string
+  name: string
+  slug: string
+  legalName?: string | null
+  logoUrl?: string | null
+  email?: string | null
+  phone?: string | null
+  website?: string | null
+  status?: $Enums.TenantStatus
+  defaultCurrency?: $Enums.Currency
+  defaultTimezone?: string
+  defaultLocale?: string
+  timezone?: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  deletedAt?: Date | string | null
+  patientAccount?: Prisma.PatientAccountCreateNestedManyWithoutTenantInput
+  queueSequence?: Prisma.QueueSequenceCreateNestedManyWithoutTenantInput
+  currentSubscription?: Prisma.TenantSubscriptionCreateNestedOneWithoutCurrentForTenantInput
+  subscriptions?: Prisma.TenantSubscriptionCreateNestedManyWithoutTenantInput
+  settings?: Prisma.TenantSettingCreateNestedManyWithoutTenantInput
+  memberships?: Prisma.MembershipCreateNestedManyWithoutTenantInput
+  membershipInvites?: Prisma.MembershipInviteCreateNestedManyWithoutTenantInput
+  roles?: Prisma.RoleCreateNestedManyWithoutTenantInput
+  locations?: Prisma.LocationCreateNestedManyWithoutTenantInput
+  departments?: Prisma.DepartmentCreateNestedManyWithoutTenantInput
+  staffProfiles?: Prisma.StaffProfileCreateNestedManyWithoutTenantInput
+  staffAssignments?: Prisma.StaffAssignmentCreateNestedManyWithoutTenantInput
+  staffCredentials?: Prisma.StaffCredentialCreateNestedManyWithoutTenantInput
+  calendars?: Prisma.CalendarCreateNestedManyWithoutTenantInput
+  calendarEvents?: Prisma.CalendarEventCreateNestedManyWithoutTenantInput
+  shiftTemplates?: Prisma.ShiftTemplateCreateNestedManyWithoutTenantInput
+  shifts?: Prisma.ShiftCreateNestedManyWithoutTenantInput
+  shiftAttendances?: Prisma.ShiftAttendanceCreateNestedManyWithoutTenantInput
+  shiftAttendanceBreaks?: Prisma.ShiftAttendanceBreakCreateNestedManyWithoutTenantInput
+  shiftEodReports?: Prisma.ShiftEodReportCreateNestedManyWithoutTenantInput
+  wards?: Prisma.WardCreateNestedManyWithoutTenantInput
+  rooms?: Prisma.RoomCreateNestedManyWithoutTenantInput
+  beds?: Prisma.BedCreateNestedManyWithoutTenantInput
+  bedOccupancies?: Prisma.BedOccupancyCreateNestedManyWithoutTenantInput
+  patients?: Prisma.PatientCreateNestedManyWithoutTenantInput
+  allergies?: Prisma.AllergyCreateNestedManyWithoutTenantInput
+  insurancePolicies?: Prisma.InsurancePolicyCreateNestedManyWithoutTenantInput
+  emergencyContacts?: Prisma.EmergencyContactCreateNestedManyWithoutTenantInput
+  appointments?: Prisma.AppointmentCreateNestedManyWithoutTenantInput
+  encounters?: Prisma.EncounterCreateNestedManyWithoutTenantInput
+  admissions?: Prisma.AdmissionCreateNestedManyWithoutTenantInput
+  vitalSigns?: Prisma.VitalSignCreateNestedManyWithoutTenantInput
+  diagnoses?: Prisma.DiagnosesCreateNestedManyWithoutTenantInput
+  prescriptions?: Prisma.PrescriptionCreateNestedManyWithoutTenantInput
+  prescriptionItems?: Prisma.PrescriptionItemCreateNestedManyWithoutTenantInput
+  medications?: Prisma.MedicationCreateNestedManyWithoutTenantInput
+  dispenseRecords?: Prisma.DispenseRecordCreateNestedManyWithoutTenantInput
+  dispenseItems?: Prisma.DispenseItemCreateNestedManyWithoutTenantInput
+  shiftSwapRequests?: Prisma.ShiftSwapRequestCreateNestedManyWithoutTenantInput
+  incidents?: Prisma.IncidentCreateNestedManyWithoutTenantInput
+  timesheets?: Prisma.TimesheetCreateNestedManyWithoutTenantInput
+  timesheetContainers?: Prisma.TimesheetContainerCreateNestedManyWithoutTenantInput
+  timesheetEntries?: Prisma.TimesheetEntryCreateNestedManyWithoutTenantInput
+  attendanceEvents?: Prisma.AttendanceEventCreateNestedManyWithoutTenantInput
+  leaveRequests?: Prisma.LeaveRequestCreateNestedManyWithoutTenantInput
+  labTestCatalogs?: Prisma.LabTestCatalogCreateNestedManyWithoutTenantInput
+  labOrders?: Prisma.LabOrderCreateNestedManyWithoutTenantInput
+  labOrderItems?: Prisma.LabOrderItemCreateNestedManyWithoutTenantInput
+  radiologyTestCatalogs?: Prisma.RadiologyTestCatalogCreateNestedManyWithoutTenantInput
+  radiologyOrders?: Prisma.RadiologyOrderCreateNestedManyWithoutTenantInput
+  radiologyOrderItems?: Prisma.RadiologyOrderItemCreateNestedManyWithoutTenantInput
+  inventoryItems?: Prisma.InventoryItemCreateNestedManyWithoutTenantInput
+  stockMovements?: Prisma.StockMovementCreateNestedManyWithoutTenantInput
+  invoices?: Prisma.InvoiceCreateNestedManyWithoutTenantInput
+  invoiceItems?: Prisma.InvoiceItemCreateNestedManyWithoutTenantInput
+  payments?: Prisma.PaymentCreateNestedManyWithoutTenantInput
+  tenantSubscriptionEvent?: Prisma.TenantSubscriptionEventCreateNestedManyWithoutTenantInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutTenantInput
+  notifications?: Prisma.NotificationCreateNestedManyWithoutTenantInput
+  files?: Prisma.FileAttachmentCreateNestedManyWithoutTenantInput
+  mrnSequences?: Prisma.MrnSequenceCreateNestedManyWithoutTenantInput
+  sentConnectionRequests?: Prisma.TenantConnectionCreateNestedManyWithoutRequesterTenantInput
+  receivedConnectionRequests?: Prisma.TenantConnectionCreateNestedManyWithoutReceiverTenantInput
+  transfersSent?: Prisma.PatientTransferCreateNestedManyWithoutSourceTenantInput
+  transfersReceived?: Prisma.PatientTransferCreateNestedManyWithoutDestinationTenantInput
+  tickets?: Prisma.TicketCreateNestedManyWithoutTenantInput
+  ticketComments?: Prisma.TicketCommentCreateNestedManyWithoutTenantInput
+  ticketTags?: Prisma.TicketTagCreateNestedManyWithoutTenantInput
+  ticketTagAssignments?: Prisma.TicketTagAssignmentCreateNestedManyWithoutTenantInput
+  errorLogs?: Prisma.ErrorLogCreateNestedManyWithoutTenantInput
+  featureFlags?: Prisma.FeatureFlagCreateNestedManyWithoutTenantInput
+  announcements?: Prisma.AnnouncementCreateNestedManyWithoutTenantInput
+  staffCompensations?: Prisma.StaffCompensationCreateNestedManyWithoutTenantInput
+  payrollCycles?: Prisma.PayrollCycleCreateNestedManyWithoutTenantInput
+  payrollEntries?: Prisma.PayrollEntryCreateNestedManyWithoutTenantInput
+}
+
+export type TenantUncheckedCreateWithoutTicketAttachmentsInput = {
+  id?: string
+  name: string
+  slug: string
+  legalName?: string | null
+  logoUrl?: string | null
+  email?: string | null
+  phone?: string | null
+  website?: string | null
+  status?: $Enums.TenantStatus
+  defaultCurrency?: $Enums.Currency
+  defaultTimezone?: string
+  defaultLocale?: string
+  currentSubscriptionId?: string | null
+  timezone?: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  deletedAt?: Date | string | null
+  patientAccount?: Prisma.PatientAccountUncheckedCreateNestedManyWithoutTenantInput
+  queueSequence?: Prisma.QueueSequenceUncheckedCreateNestedManyWithoutTenantInput
+  subscriptions?: Prisma.TenantSubscriptionUncheckedCreateNestedManyWithoutTenantInput
+  settings?: Prisma.TenantSettingUncheckedCreateNestedManyWithoutTenantInput
+  memberships?: Prisma.MembershipUncheckedCreateNestedManyWithoutTenantInput
+  membershipInvites?: Prisma.MembershipInviteUncheckedCreateNestedManyWithoutTenantInput
+  roles?: Prisma.RoleUncheckedCreateNestedManyWithoutTenantInput
+  locations?: Prisma.LocationUncheckedCreateNestedManyWithoutTenantInput
+  departments?: Prisma.DepartmentUncheckedCreateNestedManyWithoutTenantInput
+  staffProfiles?: Prisma.StaffProfileUncheckedCreateNestedManyWithoutTenantInput
+  staffAssignments?: Prisma.StaffAssignmentUncheckedCreateNestedManyWithoutTenantInput
+  staffCredentials?: Prisma.StaffCredentialUncheckedCreateNestedManyWithoutTenantInput
+  calendars?: Prisma.CalendarUncheckedCreateNestedManyWithoutTenantInput
+  calendarEvents?: Prisma.CalendarEventUncheckedCreateNestedManyWithoutTenantInput
+  shiftTemplates?: Prisma.ShiftTemplateUncheckedCreateNestedManyWithoutTenantInput
+  shifts?: Prisma.ShiftUncheckedCreateNestedManyWithoutTenantInput
+  shiftAttendances?: Prisma.ShiftAttendanceUncheckedCreateNestedManyWithoutTenantInput
+  shiftAttendanceBreaks?: Prisma.ShiftAttendanceBreakUncheckedCreateNestedManyWithoutTenantInput
+  shiftEodReports?: Prisma.ShiftEodReportUncheckedCreateNestedManyWithoutTenantInput
+  wards?: Prisma.WardUncheckedCreateNestedManyWithoutTenantInput
+  rooms?: Prisma.RoomUncheckedCreateNestedManyWithoutTenantInput
+  beds?: Prisma.BedUncheckedCreateNestedManyWithoutTenantInput
+  bedOccupancies?: Prisma.BedOccupancyUncheckedCreateNestedManyWithoutTenantInput
+  patients?: Prisma.PatientUncheckedCreateNestedManyWithoutTenantInput
+  allergies?: Prisma.AllergyUncheckedCreateNestedManyWithoutTenantInput
+  insurancePolicies?: Prisma.InsurancePolicyUncheckedCreateNestedManyWithoutTenantInput
+  emergencyContacts?: Prisma.EmergencyContactUncheckedCreateNestedManyWithoutTenantInput
+  appointments?: Prisma.AppointmentUncheckedCreateNestedManyWithoutTenantInput
+  encounters?: Prisma.EncounterUncheckedCreateNestedManyWithoutTenantInput
+  admissions?: Prisma.AdmissionUncheckedCreateNestedManyWithoutTenantInput
+  vitalSigns?: Prisma.VitalSignUncheckedCreateNestedManyWithoutTenantInput
+  diagnoses?: Prisma.DiagnosesUncheckedCreateNestedManyWithoutTenantInput
+  prescriptions?: Prisma.PrescriptionUncheckedCreateNestedManyWithoutTenantInput
+  prescriptionItems?: Prisma.PrescriptionItemUncheckedCreateNestedManyWithoutTenantInput
+  medications?: Prisma.MedicationUncheckedCreateNestedManyWithoutTenantInput
+  dispenseRecords?: Prisma.DispenseRecordUncheckedCreateNestedManyWithoutTenantInput
+  dispenseItems?: Prisma.DispenseItemUncheckedCreateNestedManyWithoutTenantInput
+  shiftSwapRequests?: Prisma.ShiftSwapRequestUncheckedCreateNestedManyWithoutTenantInput
+  incidents?: Prisma.IncidentUncheckedCreateNestedManyWithoutTenantInput
+  timesheets?: Prisma.TimesheetUncheckedCreateNestedManyWithoutTenantInput
+  timesheetContainers?: Prisma.TimesheetContainerUncheckedCreateNestedManyWithoutTenantInput
+  timesheetEntries?: Prisma.TimesheetEntryUncheckedCreateNestedManyWithoutTenantInput
+  attendanceEvents?: Prisma.AttendanceEventUncheckedCreateNestedManyWithoutTenantInput
+  leaveRequests?: Prisma.LeaveRequestUncheckedCreateNestedManyWithoutTenantInput
+  labTestCatalogs?: Prisma.LabTestCatalogUncheckedCreateNestedManyWithoutTenantInput
+  labOrders?: Prisma.LabOrderUncheckedCreateNestedManyWithoutTenantInput
+  labOrderItems?: Prisma.LabOrderItemUncheckedCreateNestedManyWithoutTenantInput
+  radiologyTestCatalogs?: Prisma.RadiologyTestCatalogUncheckedCreateNestedManyWithoutTenantInput
+  radiologyOrders?: Prisma.RadiologyOrderUncheckedCreateNestedManyWithoutTenantInput
+  radiologyOrderItems?: Prisma.RadiologyOrderItemUncheckedCreateNestedManyWithoutTenantInput
+  inventoryItems?: Prisma.InventoryItemUncheckedCreateNestedManyWithoutTenantInput
+  stockMovements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutTenantInput
+  invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutTenantInput
+  invoiceItems?: Prisma.InvoiceItemUncheckedCreateNestedManyWithoutTenantInput
+  payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutTenantInput
+  tenantSubscriptionEvent?: Prisma.TenantSubscriptionEventUncheckedCreateNestedManyWithoutTenantInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutTenantInput
+  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutTenantInput
+  files?: Prisma.FileAttachmentUncheckedCreateNestedManyWithoutTenantInput
+  mrnSequences?: Prisma.MrnSequenceUncheckedCreateNestedManyWithoutTenantInput
+  sentConnectionRequests?: Prisma.TenantConnectionUncheckedCreateNestedManyWithoutRequesterTenantInput
+  receivedConnectionRequests?: Prisma.TenantConnectionUncheckedCreateNestedManyWithoutReceiverTenantInput
+  transfersSent?: Prisma.PatientTransferUncheckedCreateNestedManyWithoutSourceTenantInput
+  transfersReceived?: Prisma.PatientTransferUncheckedCreateNestedManyWithoutDestinationTenantInput
+  tickets?: Prisma.TicketUncheckedCreateNestedManyWithoutTenantInput
+  ticketComments?: Prisma.TicketCommentUncheckedCreateNestedManyWithoutTenantInput
+  ticketTags?: Prisma.TicketTagUncheckedCreateNestedManyWithoutTenantInput
+  ticketTagAssignments?: Prisma.TicketTagAssignmentUncheckedCreateNestedManyWithoutTenantInput
+  errorLogs?: Prisma.ErrorLogUncheckedCreateNestedManyWithoutTenantInput
+  featureFlags?: Prisma.FeatureFlagUncheckedCreateNestedManyWithoutTenantInput
+  announcements?: Prisma.AnnouncementUncheckedCreateNestedManyWithoutTenantInput
+  staffCompensations?: Prisma.StaffCompensationUncheckedCreateNestedManyWithoutTenantInput
+  payrollCycles?: Prisma.PayrollCycleUncheckedCreateNestedManyWithoutTenantInput
+  payrollEntries?: Prisma.PayrollEntryUncheckedCreateNestedManyWithoutTenantInput
+}
+
+export type TenantCreateOrConnectWithoutTicketAttachmentsInput = {
+  where: Prisma.TenantWhereUniqueInput
+  create: Prisma.XOR<Prisma.TenantCreateWithoutTicketAttachmentsInput, Prisma.TenantUncheckedCreateWithoutTicketAttachmentsInput>
+}
+
+export type TenantUpsertWithoutTicketAttachmentsInput = {
+  update: Prisma.XOR<Prisma.TenantUpdateWithoutTicketAttachmentsInput, Prisma.TenantUncheckedUpdateWithoutTicketAttachmentsInput>
+  create: Prisma.XOR<Prisma.TenantCreateWithoutTicketAttachmentsInput, Prisma.TenantUncheckedCreateWithoutTicketAttachmentsInput>
+  where?: Prisma.TenantWhereInput
+}
+
+export type TenantUpdateToOneWithWhereWithoutTicketAttachmentsInput = {
+  where?: Prisma.TenantWhereInput
+  data: Prisma.XOR<Prisma.TenantUpdateWithoutTicketAttachmentsInput, Prisma.TenantUncheckedUpdateWithoutTicketAttachmentsInput>
+}
+
+export type TenantUpdateWithoutTicketAttachmentsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  legalName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  logoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  website?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumTenantStatusFieldUpdateOperationsInput | $Enums.TenantStatus
+  defaultCurrency?: Prisma.EnumCurrencyFieldUpdateOperationsInput | $Enums.Currency
+  defaultTimezone?: Prisma.StringFieldUpdateOperationsInput | string
+  defaultLocale?: Prisma.StringFieldUpdateOperationsInput | string
+  timezone?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  patientAccount?: Prisma.PatientAccountUpdateManyWithoutTenantNestedInput
+  queueSequence?: Prisma.QueueSequenceUpdateManyWithoutTenantNestedInput
+  currentSubscription?: Prisma.TenantSubscriptionUpdateOneWithoutCurrentForTenantNestedInput
+  subscriptions?: Prisma.TenantSubscriptionUpdateManyWithoutTenantNestedInput
+  settings?: Prisma.TenantSettingUpdateManyWithoutTenantNestedInput
+  memberships?: Prisma.MembershipUpdateManyWithoutTenantNestedInput
+  membershipInvites?: Prisma.MembershipInviteUpdateManyWithoutTenantNestedInput
+  roles?: Prisma.RoleUpdateManyWithoutTenantNestedInput
+  locations?: Prisma.LocationUpdateManyWithoutTenantNestedInput
+  departments?: Prisma.DepartmentUpdateManyWithoutTenantNestedInput
+  staffProfiles?: Prisma.StaffProfileUpdateManyWithoutTenantNestedInput
+  staffAssignments?: Prisma.StaffAssignmentUpdateManyWithoutTenantNestedInput
+  staffCredentials?: Prisma.StaffCredentialUpdateManyWithoutTenantNestedInput
+  calendars?: Prisma.CalendarUpdateManyWithoutTenantNestedInput
+  calendarEvents?: Prisma.CalendarEventUpdateManyWithoutTenantNestedInput
+  shiftTemplates?: Prisma.ShiftTemplateUpdateManyWithoutTenantNestedInput
+  shifts?: Prisma.ShiftUpdateManyWithoutTenantNestedInput
+  shiftAttendances?: Prisma.ShiftAttendanceUpdateManyWithoutTenantNestedInput
+  shiftAttendanceBreaks?: Prisma.ShiftAttendanceBreakUpdateManyWithoutTenantNestedInput
+  shiftEodReports?: Prisma.ShiftEodReportUpdateManyWithoutTenantNestedInput
+  wards?: Prisma.WardUpdateManyWithoutTenantNestedInput
+  rooms?: Prisma.RoomUpdateManyWithoutTenantNestedInput
+  beds?: Prisma.BedUpdateManyWithoutTenantNestedInput
+  bedOccupancies?: Prisma.BedOccupancyUpdateManyWithoutTenantNestedInput
+  patients?: Prisma.PatientUpdateManyWithoutTenantNestedInput
+  allergies?: Prisma.AllergyUpdateManyWithoutTenantNestedInput
+  insurancePolicies?: Prisma.InsurancePolicyUpdateManyWithoutTenantNestedInput
+  emergencyContacts?: Prisma.EmergencyContactUpdateManyWithoutTenantNestedInput
+  appointments?: Prisma.AppointmentUpdateManyWithoutTenantNestedInput
+  encounters?: Prisma.EncounterUpdateManyWithoutTenantNestedInput
+  admissions?: Prisma.AdmissionUpdateManyWithoutTenantNestedInput
+  vitalSigns?: Prisma.VitalSignUpdateManyWithoutTenantNestedInput
+  diagnoses?: Prisma.DiagnosesUpdateManyWithoutTenantNestedInput
+  prescriptions?: Prisma.PrescriptionUpdateManyWithoutTenantNestedInput
+  prescriptionItems?: Prisma.PrescriptionItemUpdateManyWithoutTenantNestedInput
+  medications?: Prisma.MedicationUpdateManyWithoutTenantNestedInput
+  dispenseRecords?: Prisma.DispenseRecordUpdateManyWithoutTenantNestedInput
+  dispenseItems?: Prisma.DispenseItemUpdateManyWithoutTenantNestedInput
+  shiftSwapRequests?: Prisma.ShiftSwapRequestUpdateManyWithoutTenantNestedInput
+  incidents?: Prisma.IncidentUpdateManyWithoutTenantNestedInput
+  timesheets?: Prisma.TimesheetUpdateManyWithoutTenantNestedInput
+  timesheetContainers?: Prisma.TimesheetContainerUpdateManyWithoutTenantNestedInput
+  timesheetEntries?: Prisma.TimesheetEntryUpdateManyWithoutTenantNestedInput
+  attendanceEvents?: Prisma.AttendanceEventUpdateManyWithoutTenantNestedInput
+  leaveRequests?: Prisma.LeaveRequestUpdateManyWithoutTenantNestedInput
+  labTestCatalogs?: Prisma.LabTestCatalogUpdateManyWithoutTenantNestedInput
+  labOrders?: Prisma.LabOrderUpdateManyWithoutTenantNestedInput
+  labOrderItems?: Prisma.LabOrderItemUpdateManyWithoutTenantNestedInput
+  radiologyTestCatalogs?: Prisma.RadiologyTestCatalogUpdateManyWithoutTenantNestedInput
+  radiologyOrders?: Prisma.RadiologyOrderUpdateManyWithoutTenantNestedInput
+  radiologyOrderItems?: Prisma.RadiologyOrderItemUpdateManyWithoutTenantNestedInput
+  inventoryItems?: Prisma.InventoryItemUpdateManyWithoutTenantNestedInput
+  stockMovements?: Prisma.StockMovementUpdateManyWithoutTenantNestedInput
+  invoices?: Prisma.InvoiceUpdateManyWithoutTenantNestedInput
+  invoiceItems?: Prisma.InvoiceItemUpdateManyWithoutTenantNestedInput
+  payments?: Prisma.PaymentUpdateManyWithoutTenantNestedInput
+  tenantSubscriptionEvent?: Prisma.TenantSubscriptionEventUpdateManyWithoutTenantNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutTenantNestedInput
+  notifications?: Prisma.NotificationUpdateManyWithoutTenantNestedInput
+  files?: Prisma.FileAttachmentUpdateManyWithoutTenantNestedInput
+  mrnSequences?: Prisma.MrnSequenceUpdateManyWithoutTenantNestedInput
+  sentConnectionRequests?: Prisma.TenantConnectionUpdateManyWithoutRequesterTenantNestedInput
+  receivedConnectionRequests?: Prisma.TenantConnectionUpdateManyWithoutReceiverTenantNestedInput
+  transfersSent?: Prisma.PatientTransferUpdateManyWithoutSourceTenantNestedInput
+  transfersReceived?: Prisma.PatientTransferUpdateManyWithoutDestinationTenantNestedInput
+  tickets?: Prisma.TicketUpdateManyWithoutTenantNestedInput
+  ticketComments?: Prisma.TicketCommentUpdateManyWithoutTenantNestedInput
+  ticketTags?: Prisma.TicketTagUpdateManyWithoutTenantNestedInput
+  ticketTagAssignments?: Prisma.TicketTagAssignmentUpdateManyWithoutTenantNestedInput
+  errorLogs?: Prisma.ErrorLogUpdateManyWithoutTenantNestedInput
+  featureFlags?: Prisma.FeatureFlagUpdateManyWithoutTenantNestedInput
+  announcements?: Prisma.AnnouncementUpdateManyWithoutTenantNestedInput
+  staffCompensations?: Prisma.StaffCompensationUpdateManyWithoutTenantNestedInput
+  payrollCycles?: Prisma.PayrollCycleUpdateManyWithoutTenantNestedInput
+  payrollEntries?: Prisma.PayrollEntryUpdateManyWithoutTenantNestedInput
+}
+
+export type TenantUncheckedUpdateWithoutTicketAttachmentsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  legalName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  logoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  website?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumTenantStatusFieldUpdateOperationsInput | $Enums.TenantStatus
+  defaultCurrency?: Prisma.EnumCurrencyFieldUpdateOperationsInput | $Enums.Currency
+  defaultTimezone?: Prisma.StringFieldUpdateOperationsInput | string
+  defaultLocale?: Prisma.StringFieldUpdateOperationsInput | string
+  currentSubscriptionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  timezone?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  patientAccount?: Prisma.PatientAccountUncheckedUpdateManyWithoutTenantNestedInput
+  queueSequence?: Prisma.QueueSequenceUncheckedUpdateManyWithoutTenantNestedInput
+  subscriptions?: Prisma.TenantSubscriptionUncheckedUpdateManyWithoutTenantNestedInput
+  settings?: Prisma.TenantSettingUncheckedUpdateManyWithoutTenantNestedInput
+  memberships?: Prisma.MembershipUncheckedUpdateManyWithoutTenantNestedInput
+  membershipInvites?: Prisma.MembershipInviteUncheckedUpdateManyWithoutTenantNestedInput
+  roles?: Prisma.RoleUncheckedUpdateManyWithoutTenantNestedInput
+  locations?: Prisma.LocationUncheckedUpdateManyWithoutTenantNestedInput
+  departments?: Prisma.DepartmentUncheckedUpdateManyWithoutTenantNestedInput
+  staffProfiles?: Prisma.StaffProfileUncheckedUpdateManyWithoutTenantNestedInput
+  staffAssignments?: Prisma.StaffAssignmentUncheckedUpdateManyWithoutTenantNestedInput
+  staffCredentials?: Prisma.StaffCredentialUncheckedUpdateManyWithoutTenantNestedInput
+  calendars?: Prisma.CalendarUncheckedUpdateManyWithoutTenantNestedInput
+  calendarEvents?: Prisma.CalendarEventUncheckedUpdateManyWithoutTenantNestedInput
+  shiftTemplates?: Prisma.ShiftTemplateUncheckedUpdateManyWithoutTenantNestedInput
+  shifts?: Prisma.ShiftUncheckedUpdateManyWithoutTenantNestedInput
+  shiftAttendances?: Prisma.ShiftAttendanceUncheckedUpdateManyWithoutTenantNestedInput
+  shiftAttendanceBreaks?: Prisma.ShiftAttendanceBreakUncheckedUpdateManyWithoutTenantNestedInput
+  shiftEodReports?: Prisma.ShiftEodReportUncheckedUpdateManyWithoutTenantNestedInput
+  wards?: Prisma.WardUncheckedUpdateManyWithoutTenantNestedInput
+  rooms?: Prisma.RoomUncheckedUpdateManyWithoutTenantNestedInput
+  beds?: Prisma.BedUncheckedUpdateManyWithoutTenantNestedInput
+  bedOccupancies?: Prisma.BedOccupancyUncheckedUpdateManyWithoutTenantNestedInput
+  patients?: Prisma.PatientUncheckedUpdateManyWithoutTenantNestedInput
+  allergies?: Prisma.AllergyUncheckedUpdateManyWithoutTenantNestedInput
+  insurancePolicies?: Prisma.InsurancePolicyUncheckedUpdateManyWithoutTenantNestedInput
+  emergencyContacts?: Prisma.EmergencyContactUncheckedUpdateManyWithoutTenantNestedInput
+  appointments?: Prisma.AppointmentUncheckedUpdateManyWithoutTenantNestedInput
+  encounters?: Prisma.EncounterUncheckedUpdateManyWithoutTenantNestedInput
+  admissions?: Prisma.AdmissionUncheckedUpdateManyWithoutTenantNestedInput
+  vitalSigns?: Prisma.VitalSignUncheckedUpdateManyWithoutTenantNestedInput
+  diagnoses?: Prisma.DiagnosesUncheckedUpdateManyWithoutTenantNestedInput
+  prescriptions?: Prisma.PrescriptionUncheckedUpdateManyWithoutTenantNestedInput
+  prescriptionItems?: Prisma.PrescriptionItemUncheckedUpdateManyWithoutTenantNestedInput
+  medications?: Prisma.MedicationUncheckedUpdateManyWithoutTenantNestedInput
+  dispenseRecords?: Prisma.DispenseRecordUncheckedUpdateManyWithoutTenantNestedInput
+  dispenseItems?: Prisma.DispenseItemUncheckedUpdateManyWithoutTenantNestedInput
+  shiftSwapRequests?: Prisma.ShiftSwapRequestUncheckedUpdateManyWithoutTenantNestedInput
+  incidents?: Prisma.IncidentUncheckedUpdateManyWithoutTenantNestedInput
+  timesheets?: Prisma.TimesheetUncheckedUpdateManyWithoutTenantNestedInput
+  timesheetContainers?: Prisma.TimesheetContainerUncheckedUpdateManyWithoutTenantNestedInput
+  timesheetEntries?: Prisma.TimesheetEntryUncheckedUpdateManyWithoutTenantNestedInput
+  attendanceEvents?: Prisma.AttendanceEventUncheckedUpdateManyWithoutTenantNestedInput
+  leaveRequests?: Prisma.LeaveRequestUncheckedUpdateManyWithoutTenantNestedInput
+  labTestCatalogs?: Prisma.LabTestCatalogUncheckedUpdateManyWithoutTenantNestedInput
+  labOrders?: Prisma.LabOrderUncheckedUpdateManyWithoutTenantNestedInput
+  labOrderItems?: Prisma.LabOrderItemUncheckedUpdateManyWithoutTenantNestedInput
+  radiologyTestCatalogs?: Prisma.RadiologyTestCatalogUncheckedUpdateManyWithoutTenantNestedInput
+  radiologyOrders?: Prisma.RadiologyOrderUncheckedUpdateManyWithoutTenantNestedInput
+  radiologyOrderItems?: Prisma.RadiologyOrderItemUncheckedUpdateManyWithoutTenantNestedInput
+  inventoryItems?: Prisma.InventoryItemUncheckedUpdateManyWithoutTenantNestedInput
+  stockMovements?: Prisma.StockMovementUncheckedUpdateManyWithoutTenantNestedInput
+  invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutTenantNestedInput
+  invoiceItems?: Prisma.InvoiceItemUncheckedUpdateManyWithoutTenantNestedInput
+  payments?: Prisma.PaymentUncheckedUpdateManyWithoutTenantNestedInput
+  tenantSubscriptionEvent?: Prisma.TenantSubscriptionEventUncheckedUpdateManyWithoutTenantNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutTenantNestedInput
+  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutTenantNestedInput
+  files?: Prisma.FileAttachmentUncheckedUpdateManyWithoutTenantNestedInput
+  mrnSequences?: Prisma.MrnSequenceUncheckedUpdateManyWithoutTenantNestedInput
+  sentConnectionRequests?: Prisma.TenantConnectionUncheckedUpdateManyWithoutRequesterTenantNestedInput
+  receivedConnectionRequests?: Prisma.TenantConnectionUncheckedUpdateManyWithoutReceiverTenantNestedInput
+  transfersSent?: Prisma.PatientTransferUncheckedUpdateManyWithoutSourceTenantNestedInput
+  transfersReceived?: Prisma.PatientTransferUncheckedUpdateManyWithoutDestinationTenantNestedInput
+  tickets?: Prisma.TicketUncheckedUpdateManyWithoutTenantNestedInput
+  ticketComments?: Prisma.TicketCommentUncheckedUpdateManyWithoutTenantNestedInput
+  ticketTags?: Prisma.TicketTagUncheckedUpdateManyWithoutTenantNestedInput
+  ticketTagAssignments?: Prisma.TicketTagAssignmentUncheckedUpdateManyWithoutTenantNestedInput
+  errorLogs?: Prisma.ErrorLogUncheckedUpdateManyWithoutTenantNestedInput
+  featureFlags?: Prisma.FeatureFlagUncheckedUpdateManyWithoutTenantNestedInput
+  announcements?: Prisma.AnnouncementUncheckedUpdateManyWithoutTenantNestedInput
+  staffCompensations?: Prisma.StaffCompensationUncheckedUpdateManyWithoutTenantNestedInput
+  payrollCycles?: Prisma.PayrollCycleUncheckedUpdateManyWithoutTenantNestedInput
+  payrollEntries?: Prisma.PayrollEntryUncheckedUpdateManyWithoutTenantNestedInput
+}
+
+export type TenantCreateWithoutTicketTagsInput = {
+  id?: string
+  name: string
+  slug: string
+  legalName?: string | null
+  logoUrl?: string | null
+  email?: string | null
+  phone?: string | null
+  website?: string | null
+  status?: $Enums.TenantStatus
+  defaultCurrency?: $Enums.Currency
+  defaultTimezone?: string
+  defaultLocale?: string
+  timezone?: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  deletedAt?: Date | string | null
+  patientAccount?: Prisma.PatientAccountCreateNestedManyWithoutTenantInput
+  queueSequence?: Prisma.QueueSequenceCreateNestedManyWithoutTenantInput
+  currentSubscription?: Prisma.TenantSubscriptionCreateNestedOneWithoutCurrentForTenantInput
+  subscriptions?: Prisma.TenantSubscriptionCreateNestedManyWithoutTenantInput
+  settings?: Prisma.TenantSettingCreateNestedManyWithoutTenantInput
+  memberships?: Prisma.MembershipCreateNestedManyWithoutTenantInput
+  membershipInvites?: Prisma.MembershipInviteCreateNestedManyWithoutTenantInput
+  roles?: Prisma.RoleCreateNestedManyWithoutTenantInput
+  locations?: Prisma.LocationCreateNestedManyWithoutTenantInput
+  departments?: Prisma.DepartmentCreateNestedManyWithoutTenantInput
+  staffProfiles?: Prisma.StaffProfileCreateNestedManyWithoutTenantInput
+  staffAssignments?: Prisma.StaffAssignmentCreateNestedManyWithoutTenantInput
+  staffCredentials?: Prisma.StaffCredentialCreateNestedManyWithoutTenantInput
+  calendars?: Prisma.CalendarCreateNestedManyWithoutTenantInput
+  calendarEvents?: Prisma.CalendarEventCreateNestedManyWithoutTenantInput
+  shiftTemplates?: Prisma.ShiftTemplateCreateNestedManyWithoutTenantInput
+  shifts?: Prisma.ShiftCreateNestedManyWithoutTenantInput
+  shiftAttendances?: Prisma.ShiftAttendanceCreateNestedManyWithoutTenantInput
+  shiftAttendanceBreaks?: Prisma.ShiftAttendanceBreakCreateNestedManyWithoutTenantInput
+  shiftEodReports?: Prisma.ShiftEodReportCreateNestedManyWithoutTenantInput
+  wards?: Prisma.WardCreateNestedManyWithoutTenantInput
+  rooms?: Prisma.RoomCreateNestedManyWithoutTenantInput
+  beds?: Prisma.BedCreateNestedManyWithoutTenantInput
+  bedOccupancies?: Prisma.BedOccupancyCreateNestedManyWithoutTenantInput
+  patients?: Prisma.PatientCreateNestedManyWithoutTenantInput
+  allergies?: Prisma.AllergyCreateNestedManyWithoutTenantInput
+  insurancePolicies?: Prisma.InsurancePolicyCreateNestedManyWithoutTenantInput
+  emergencyContacts?: Prisma.EmergencyContactCreateNestedManyWithoutTenantInput
+  appointments?: Prisma.AppointmentCreateNestedManyWithoutTenantInput
+  encounters?: Prisma.EncounterCreateNestedManyWithoutTenantInput
+  admissions?: Prisma.AdmissionCreateNestedManyWithoutTenantInput
+  vitalSigns?: Prisma.VitalSignCreateNestedManyWithoutTenantInput
+  diagnoses?: Prisma.DiagnosesCreateNestedManyWithoutTenantInput
+  prescriptions?: Prisma.PrescriptionCreateNestedManyWithoutTenantInput
+  prescriptionItems?: Prisma.PrescriptionItemCreateNestedManyWithoutTenantInput
+  medications?: Prisma.MedicationCreateNestedManyWithoutTenantInput
+  dispenseRecords?: Prisma.DispenseRecordCreateNestedManyWithoutTenantInput
+  dispenseItems?: Prisma.DispenseItemCreateNestedManyWithoutTenantInput
+  shiftSwapRequests?: Prisma.ShiftSwapRequestCreateNestedManyWithoutTenantInput
+  incidents?: Prisma.IncidentCreateNestedManyWithoutTenantInput
+  timesheets?: Prisma.TimesheetCreateNestedManyWithoutTenantInput
+  timesheetContainers?: Prisma.TimesheetContainerCreateNestedManyWithoutTenantInput
+  timesheetEntries?: Prisma.TimesheetEntryCreateNestedManyWithoutTenantInput
+  attendanceEvents?: Prisma.AttendanceEventCreateNestedManyWithoutTenantInput
+  leaveRequests?: Prisma.LeaveRequestCreateNestedManyWithoutTenantInput
+  labTestCatalogs?: Prisma.LabTestCatalogCreateNestedManyWithoutTenantInput
+  labOrders?: Prisma.LabOrderCreateNestedManyWithoutTenantInput
+  labOrderItems?: Prisma.LabOrderItemCreateNestedManyWithoutTenantInput
+  radiologyTestCatalogs?: Prisma.RadiologyTestCatalogCreateNestedManyWithoutTenantInput
+  radiologyOrders?: Prisma.RadiologyOrderCreateNestedManyWithoutTenantInput
+  radiologyOrderItems?: Prisma.RadiologyOrderItemCreateNestedManyWithoutTenantInput
+  inventoryItems?: Prisma.InventoryItemCreateNestedManyWithoutTenantInput
+  stockMovements?: Prisma.StockMovementCreateNestedManyWithoutTenantInput
+  invoices?: Prisma.InvoiceCreateNestedManyWithoutTenantInput
+  invoiceItems?: Prisma.InvoiceItemCreateNestedManyWithoutTenantInput
+  payments?: Prisma.PaymentCreateNestedManyWithoutTenantInput
+  tenantSubscriptionEvent?: Prisma.TenantSubscriptionEventCreateNestedManyWithoutTenantInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutTenantInput
+  notifications?: Prisma.NotificationCreateNestedManyWithoutTenantInput
+  files?: Prisma.FileAttachmentCreateNestedManyWithoutTenantInput
+  mrnSequences?: Prisma.MrnSequenceCreateNestedManyWithoutTenantInput
+  sentConnectionRequests?: Prisma.TenantConnectionCreateNestedManyWithoutRequesterTenantInput
+  receivedConnectionRequests?: Prisma.TenantConnectionCreateNestedManyWithoutReceiverTenantInput
+  transfersSent?: Prisma.PatientTransferCreateNestedManyWithoutSourceTenantInput
+  transfersReceived?: Prisma.PatientTransferCreateNestedManyWithoutDestinationTenantInput
+  tickets?: Prisma.TicketCreateNestedManyWithoutTenantInput
+  ticketComments?: Prisma.TicketCommentCreateNestedManyWithoutTenantInput
+  ticketAttachments?: Prisma.TicketAttachmentCreateNestedManyWithoutTenantInput
+  ticketTagAssignments?: Prisma.TicketTagAssignmentCreateNestedManyWithoutTenantInput
+  errorLogs?: Prisma.ErrorLogCreateNestedManyWithoutTenantInput
+  featureFlags?: Prisma.FeatureFlagCreateNestedManyWithoutTenantInput
+  announcements?: Prisma.AnnouncementCreateNestedManyWithoutTenantInput
+  staffCompensations?: Prisma.StaffCompensationCreateNestedManyWithoutTenantInput
+  payrollCycles?: Prisma.PayrollCycleCreateNestedManyWithoutTenantInput
+  payrollEntries?: Prisma.PayrollEntryCreateNestedManyWithoutTenantInput
+}
+
+export type TenantUncheckedCreateWithoutTicketTagsInput = {
+  id?: string
+  name: string
+  slug: string
+  legalName?: string | null
+  logoUrl?: string | null
+  email?: string | null
+  phone?: string | null
+  website?: string | null
+  status?: $Enums.TenantStatus
+  defaultCurrency?: $Enums.Currency
+  defaultTimezone?: string
+  defaultLocale?: string
+  currentSubscriptionId?: string | null
+  timezone?: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  deletedAt?: Date | string | null
+  patientAccount?: Prisma.PatientAccountUncheckedCreateNestedManyWithoutTenantInput
+  queueSequence?: Prisma.QueueSequenceUncheckedCreateNestedManyWithoutTenantInput
+  subscriptions?: Prisma.TenantSubscriptionUncheckedCreateNestedManyWithoutTenantInput
+  settings?: Prisma.TenantSettingUncheckedCreateNestedManyWithoutTenantInput
+  memberships?: Prisma.MembershipUncheckedCreateNestedManyWithoutTenantInput
+  membershipInvites?: Prisma.MembershipInviteUncheckedCreateNestedManyWithoutTenantInput
+  roles?: Prisma.RoleUncheckedCreateNestedManyWithoutTenantInput
+  locations?: Prisma.LocationUncheckedCreateNestedManyWithoutTenantInput
+  departments?: Prisma.DepartmentUncheckedCreateNestedManyWithoutTenantInput
+  staffProfiles?: Prisma.StaffProfileUncheckedCreateNestedManyWithoutTenantInput
+  staffAssignments?: Prisma.StaffAssignmentUncheckedCreateNestedManyWithoutTenantInput
+  staffCredentials?: Prisma.StaffCredentialUncheckedCreateNestedManyWithoutTenantInput
+  calendars?: Prisma.CalendarUncheckedCreateNestedManyWithoutTenantInput
+  calendarEvents?: Prisma.CalendarEventUncheckedCreateNestedManyWithoutTenantInput
+  shiftTemplates?: Prisma.ShiftTemplateUncheckedCreateNestedManyWithoutTenantInput
+  shifts?: Prisma.ShiftUncheckedCreateNestedManyWithoutTenantInput
+  shiftAttendances?: Prisma.ShiftAttendanceUncheckedCreateNestedManyWithoutTenantInput
+  shiftAttendanceBreaks?: Prisma.ShiftAttendanceBreakUncheckedCreateNestedManyWithoutTenantInput
+  shiftEodReports?: Prisma.ShiftEodReportUncheckedCreateNestedManyWithoutTenantInput
+  wards?: Prisma.WardUncheckedCreateNestedManyWithoutTenantInput
+  rooms?: Prisma.RoomUncheckedCreateNestedManyWithoutTenantInput
+  beds?: Prisma.BedUncheckedCreateNestedManyWithoutTenantInput
+  bedOccupancies?: Prisma.BedOccupancyUncheckedCreateNestedManyWithoutTenantInput
+  patients?: Prisma.PatientUncheckedCreateNestedManyWithoutTenantInput
+  allergies?: Prisma.AllergyUncheckedCreateNestedManyWithoutTenantInput
+  insurancePolicies?: Prisma.InsurancePolicyUncheckedCreateNestedManyWithoutTenantInput
+  emergencyContacts?: Prisma.EmergencyContactUncheckedCreateNestedManyWithoutTenantInput
+  appointments?: Prisma.AppointmentUncheckedCreateNestedManyWithoutTenantInput
+  encounters?: Prisma.EncounterUncheckedCreateNestedManyWithoutTenantInput
+  admissions?: Prisma.AdmissionUncheckedCreateNestedManyWithoutTenantInput
+  vitalSigns?: Prisma.VitalSignUncheckedCreateNestedManyWithoutTenantInput
+  diagnoses?: Prisma.DiagnosesUncheckedCreateNestedManyWithoutTenantInput
+  prescriptions?: Prisma.PrescriptionUncheckedCreateNestedManyWithoutTenantInput
+  prescriptionItems?: Prisma.PrescriptionItemUncheckedCreateNestedManyWithoutTenantInput
+  medications?: Prisma.MedicationUncheckedCreateNestedManyWithoutTenantInput
+  dispenseRecords?: Prisma.DispenseRecordUncheckedCreateNestedManyWithoutTenantInput
+  dispenseItems?: Prisma.DispenseItemUncheckedCreateNestedManyWithoutTenantInput
+  shiftSwapRequests?: Prisma.ShiftSwapRequestUncheckedCreateNestedManyWithoutTenantInput
+  incidents?: Prisma.IncidentUncheckedCreateNestedManyWithoutTenantInput
+  timesheets?: Prisma.TimesheetUncheckedCreateNestedManyWithoutTenantInput
+  timesheetContainers?: Prisma.TimesheetContainerUncheckedCreateNestedManyWithoutTenantInput
+  timesheetEntries?: Prisma.TimesheetEntryUncheckedCreateNestedManyWithoutTenantInput
+  attendanceEvents?: Prisma.AttendanceEventUncheckedCreateNestedManyWithoutTenantInput
+  leaveRequests?: Prisma.LeaveRequestUncheckedCreateNestedManyWithoutTenantInput
+  labTestCatalogs?: Prisma.LabTestCatalogUncheckedCreateNestedManyWithoutTenantInput
+  labOrders?: Prisma.LabOrderUncheckedCreateNestedManyWithoutTenantInput
+  labOrderItems?: Prisma.LabOrderItemUncheckedCreateNestedManyWithoutTenantInput
+  radiologyTestCatalogs?: Prisma.RadiologyTestCatalogUncheckedCreateNestedManyWithoutTenantInput
+  radiologyOrders?: Prisma.RadiologyOrderUncheckedCreateNestedManyWithoutTenantInput
+  radiologyOrderItems?: Prisma.RadiologyOrderItemUncheckedCreateNestedManyWithoutTenantInput
+  inventoryItems?: Prisma.InventoryItemUncheckedCreateNestedManyWithoutTenantInput
+  stockMovements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutTenantInput
+  invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutTenantInput
+  invoiceItems?: Prisma.InvoiceItemUncheckedCreateNestedManyWithoutTenantInput
+  payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutTenantInput
+  tenantSubscriptionEvent?: Prisma.TenantSubscriptionEventUncheckedCreateNestedManyWithoutTenantInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutTenantInput
+  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutTenantInput
+  files?: Prisma.FileAttachmentUncheckedCreateNestedManyWithoutTenantInput
+  mrnSequences?: Prisma.MrnSequenceUncheckedCreateNestedManyWithoutTenantInput
+  sentConnectionRequests?: Prisma.TenantConnectionUncheckedCreateNestedManyWithoutRequesterTenantInput
+  receivedConnectionRequests?: Prisma.TenantConnectionUncheckedCreateNestedManyWithoutReceiverTenantInput
+  transfersSent?: Prisma.PatientTransferUncheckedCreateNestedManyWithoutSourceTenantInput
+  transfersReceived?: Prisma.PatientTransferUncheckedCreateNestedManyWithoutDestinationTenantInput
+  tickets?: Prisma.TicketUncheckedCreateNestedManyWithoutTenantInput
+  ticketComments?: Prisma.TicketCommentUncheckedCreateNestedManyWithoutTenantInput
+  ticketAttachments?: Prisma.TicketAttachmentUncheckedCreateNestedManyWithoutTenantInput
+  ticketTagAssignments?: Prisma.TicketTagAssignmentUncheckedCreateNestedManyWithoutTenantInput
+  errorLogs?: Prisma.ErrorLogUncheckedCreateNestedManyWithoutTenantInput
+  featureFlags?: Prisma.FeatureFlagUncheckedCreateNestedManyWithoutTenantInput
+  announcements?: Prisma.AnnouncementUncheckedCreateNestedManyWithoutTenantInput
+  staffCompensations?: Prisma.StaffCompensationUncheckedCreateNestedManyWithoutTenantInput
+  payrollCycles?: Prisma.PayrollCycleUncheckedCreateNestedManyWithoutTenantInput
+  payrollEntries?: Prisma.PayrollEntryUncheckedCreateNestedManyWithoutTenantInput
+}
+
+export type TenantCreateOrConnectWithoutTicketTagsInput = {
+  where: Prisma.TenantWhereUniqueInput
+  create: Prisma.XOR<Prisma.TenantCreateWithoutTicketTagsInput, Prisma.TenantUncheckedCreateWithoutTicketTagsInput>
+}
+
+export type TenantUpsertWithoutTicketTagsInput = {
+  update: Prisma.XOR<Prisma.TenantUpdateWithoutTicketTagsInput, Prisma.TenantUncheckedUpdateWithoutTicketTagsInput>
+  create: Prisma.XOR<Prisma.TenantCreateWithoutTicketTagsInput, Prisma.TenantUncheckedCreateWithoutTicketTagsInput>
+  where?: Prisma.TenantWhereInput
+}
+
+export type TenantUpdateToOneWithWhereWithoutTicketTagsInput = {
+  where?: Prisma.TenantWhereInput
+  data: Prisma.XOR<Prisma.TenantUpdateWithoutTicketTagsInput, Prisma.TenantUncheckedUpdateWithoutTicketTagsInput>
+}
+
+export type TenantUpdateWithoutTicketTagsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  legalName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  logoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  website?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumTenantStatusFieldUpdateOperationsInput | $Enums.TenantStatus
+  defaultCurrency?: Prisma.EnumCurrencyFieldUpdateOperationsInput | $Enums.Currency
+  defaultTimezone?: Prisma.StringFieldUpdateOperationsInput | string
+  defaultLocale?: Prisma.StringFieldUpdateOperationsInput | string
+  timezone?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  patientAccount?: Prisma.PatientAccountUpdateManyWithoutTenantNestedInput
+  queueSequence?: Prisma.QueueSequenceUpdateManyWithoutTenantNestedInput
+  currentSubscription?: Prisma.TenantSubscriptionUpdateOneWithoutCurrentForTenantNestedInput
+  subscriptions?: Prisma.TenantSubscriptionUpdateManyWithoutTenantNestedInput
+  settings?: Prisma.TenantSettingUpdateManyWithoutTenantNestedInput
+  memberships?: Prisma.MembershipUpdateManyWithoutTenantNestedInput
+  membershipInvites?: Prisma.MembershipInviteUpdateManyWithoutTenantNestedInput
+  roles?: Prisma.RoleUpdateManyWithoutTenantNestedInput
+  locations?: Prisma.LocationUpdateManyWithoutTenantNestedInput
+  departments?: Prisma.DepartmentUpdateManyWithoutTenantNestedInput
+  staffProfiles?: Prisma.StaffProfileUpdateManyWithoutTenantNestedInput
+  staffAssignments?: Prisma.StaffAssignmentUpdateManyWithoutTenantNestedInput
+  staffCredentials?: Prisma.StaffCredentialUpdateManyWithoutTenantNestedInput
+  calendars?: Prisma.CalendarUpdateManyWithoutTenantNestedInput
+  calendarEvents?: Prisma.CalendarEventUpdateManyWithoutTenantNestedInput
+  shiftTemplates?: Prisma.ShiftTemplateUpdateManyWithoutTenantNestedInput
+  shifts?: Prisma.ShiftUpdateManyWithoutTenantNestedInput
+  shiftAttendances?: Prisma.ShiftAttendanceUpdateManyWithoutTenantNestedInput
+  shiftAttendanceBreaks?: Prisma.ShiftAttendanceBreakUpdateManyWithoutTenantNestedInput
+  shiftEodReports?: Prisma.ShiftEodReportUpdateManyWithoutTenantNestedInput
+  wards?: Prisma.WardUpdateManyWithoutTenantNestedInput
+  rooms?: Prisma.RoomUpdateManyWithoutTenantNestedInput
+  beds?: Prisma.BedUpdateManyWithoutTenantNestedInput
+  bedOccupancies?: Prisma.BedOccupancyUpdateManyWithoutTenantNestedInput
+  patients?: Prisma.PatientUpdateManyWithoutTenantNestedInput
+  allergies?: Prisma.AllergyUpdateManyWithoutTenantNestedInput
+  insurancePolicies?: Prisma.InsurancePolicyUpdateManyWithoutTenantNestedInput
+  emergencyContacts?: Prisma.EmergencyContactUpdateManyWithoutTenantNestedInput
+  appointments?: Prisma.AppointmentUpdateManyWithoutTenantNestedInput
+  encounters?: Prisma.EncounterUpdateManyWithoutTenantNestedInput
+  admissions?: Prisma.AdmissionUpdateManyWithoutTenantNestedInput
+  vitalSigns?: Prisma.VitalSignUpdateManyWithoutTenantNestedInput
+  diagnoses?: Prisma.DiagnosesUpdateManyWithoutTenantNestedInput
+  prescriptions?: Prisma.PrescriptionUpdateManyWithoutTenantNestedInput
+  prescriptionItems?: Prisma.PrescriptionItemUpdateManyWithoutTenantNestedInput
+  medications?: Prisma.MedicationUpdateManyWithoutTenantNestedInput
+  dispenseRecords?: Prisma.DispenseRecordUpdateManyWithoutTenantNestedInput
+  dispenseItems?: Prisma.DispenseItemUpdateManyWithoutTenantNestedInput
+  shiftSwapRequests?: Prisma.ShiftSwapRequestUpdateManyWithoutTenantNestedInput
+  incidents?: Prisma.IncidentUpdateManyWithoutTenantNestedInput
+  timesheets?: Prisma.TimesheetUpdateManyWithoutTenantNestedInput
+  timesheetContainers?: Prisma.TimesheetContainerUpdateManyWithoutTenantNestedInput
+  timesheetEntries?: Prisma.TimesheetEntryUpdateManyWithoutTenantNestedInput
+  attendanceEvents?: Prisma.AttendanceEventUpdateManyWithoutTenantNestedInput
+  leaveRequests?: Prisma.LeaveRequestUpdateManyWithoutTenantNestedInput
+  labTestCatalogs?: Prisma.LabTestCatalogUpdateManyWithoutTenantNestedInput
+  labOrders?: Prisma.LabOrderUpdateManyWithoutTenantNestedInput
+  labOrderItems?: Prisma.LabOrderItemUpdateManyWithoutTenantNestedInput
+  radiologyTestCatalogs?: Prisma.RadiologyTestCatalogUpdateManyWithoutTenantNestedInput
+  radiologyOrders?: Prisma.RadiologyOrderUpdateManyWithoutTenantNestedInput
+  radiologyOrderItems?: Prisma.RadiologyOrderItemUpdateManyWithoutTenantNestedInput
+  inventoryItems?: Prisma.InventoryItemUpdateManyWithoutTenantNestedInput
+  stockMovements?: Prisma.StockMovementUpdateManyWithoutTenantNestedInput
+  invoices?: Prisma.InvoiceUpdateManyWithoutTenantNestedInput
+  invoiceItems?: Prisma.InvoiceItemUpdateManyWithoutTenantNestedInput
+  payments?: Prisma.PaymentUpdateManyWithoutTenantNestedInput
+  tenantSubscriptionEvent?: Prisma.TenantSubscriptionEventUpdateManyWithoutTenantNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutTenantNestedInput
+  notifications?: Prisma.NotificationUpdateManyWithoutTenantNestedInput
+  files?: Prisma.FileAttachmentUpdateManyWithoutTenantNestedInput
+  mrnSequences?: Prisma.MrnSequenceUpdateManyWithoutTenantNestedInput
+  sentConnectionRequests?: Prisma.TenantConnectionUpdateManyWithoutRequesterTenantNestedInput
+  receivedConnectionRequests?: Prisma.TenantConnectionUpdateManyWithoutReceiverTenantNestedInput
+  transfersSent?: Prisma.PatientTransferUpdateManyWithoutSourceTenantNestedInput
+  transfersReceived?: Prisma.PatientTransferUpdateManyWithoutDestinationTenantNestedInput
+  tickets?: Prisma.TicketUpdateManyWithoutTenantNestedInput
+  ticketComments?: Prisma.TicketCommentUpdateManyWithoutTenantNestedInput
+  ticketAttachments?: Prisma.TicketAttachmentUpdateManyWithoutTenantNestedInput
+  ticketTagAssignments?: Prisma.TicketTagAssignmentUpdateManyWithoutTenantNestedInput
+  errorLogs?: Prisma.ErrorLogUpdateManyWithoutTenantNestedInput
+  featureFlags?: Prisma.FeatureFlagUpdateManyWithoutTenantNestedInput
+  announcements?: Prisma.AnnouncementUpdateManyWithoutTenantNestedInput
+  staffCompensations?: Prisma.StaffCompensationUpdateManyWithoutTenantNestedInput
+  payrollCycles?: Prisma.PayrollCycleUpdateManyWithoutTenantNestedInput
+  payrollEntries?: Prisma.PayrollEntryUpdateManyWithoutTenantNestedInput
+}
+
+export type TenantUncheckedUpdateWithoutTicketTagsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  legalName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  logoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  website?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumTenantStatusFieldUpdateOperationsInput | $Enums.TenantStatus
+  defaultCurrency?: Prisma.EnumCurrencyFieldUpdateOperationsInput | $Enums.Currency
+  defaultTimezone?: Prisma.StringFieldUpdateOperationsInput | string
+  defaultLocale?: Prisma.StringFieldUpdateOperationsInput | string
+  currentSubscriptionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  timezone?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  patientAccount?: Prisma.PatientAccountUncheckedUpdateManyWithoutTenantNestedInput
+  queueSequence?: Prisma.QueueSequenceUncheckedUpdateManyWithoutTenantNestedInput
+  subscriptions?: Prisma.TenantSubscriptionUncheckedUpdateManyWithoutTenantNestedInput
+  settings?: Prisma.TenantSettingUncheckedUpdateManyWithoutTenantNestedInput
+  memberships?: Prisma.MembershipUncheckedUpdateManyWithoutTenantNestedInput
+  membershipInvites?: Prisma.MembershipInviteUncheckedUpdateManyWithoutTenantNestedInput
+  roles?: Prisma.RoleUncheckedUpdateManyWithoutTenantNestedInput
+  locations?: Prisma.LocationUncheckedUpdateManyWithoutTenantNestedInput
+  departments?: Prisma.DepartmentUncheckedUpdateManyWithoutTenantNestedInput
+  staffProfiles?: Prisma.StaffProfileUncheckedUpdateManyWithoutTenantNestedInput
+  staffAssignments?: Prisma.StaffAssignmentUncheckedUpdateManyWithoutTenantNestedInput
+  staffCredentials?: Prisma.StaffCredentialUncheckedUpdateManyWithoutTenantNestedInput
+  calendars?: Prisma.CalendarUncheckedUpdateManyWithoutTenantNestedInput
+  calendarEvents?: Prisma.CalendarEventUncheckedUpdateManyWithoutTenantNestedInput
+  shiftTemplates?: Prisma.ShiftTemplateUncheckedUpdateManyWithoutTenantNestedInput
+  shifts?: Prisma.ShiftUncheckedUpdateManyWithoutTenantNestedInput
+  shiftAttendances?: Prisma.ShiftAttendanceUncheckedUpdateManyWithoutTenantNestedInput
+  shiftAttendanceBreaks?: Prisma.ShiftAttendanceBreakUncheckedUpdateManyWithoutTenantNestedInput
+  shiftEodReports?: Prisma.ShiftEodReportUncheckedUpdateManyWithoutTenantNestedInput
+  wards?: Prisma.WardUncheckedUpdateManyWithoutTenantNestedInput
+  rooms?: Prisma.RoomUncheckedUpdateManyWithoutTenantNestedInput
+  beds?: Prisma.BedUncheckedUpdateManyWithoutTenantNestedInput
+  bedOccupancies?: Prisma.BedOccupancyUncheckedUpdateManyWithoutTenantNestedInput
+  patients?: Prisma.PatientUncheckedUpdateManyWithoutTenantNestedInput
+  allergies?: Prisma.AllergyUncheckedUpdateManyWithoutTenantNestedInput
+  insurancePolicies?: Prisma.InsurancePolicyUncheckedUpdateManyWithoutTenantNestedInput
+  emergencyContacts?: Prisma.EmergencyContactUncheckedUpdateManyWithoutTenantNestedInput
+  appointments?: Prisma.AppointmentUncheckedUpdateManyWithoutTenantNestedInput
+  encounters?: Prisma.EncounterUncheckedUpdateManyWithoutTenantNestedInput
+  admissions?: Prisma.AdmissionUncheckedUpdateManyWithoutTenantNestedInput
+  vitalSigns?: Prisma.VitalSignUncheckedUpdateManyWithoutTenantNestedInput
+  diagnoses?: Prisma.DiagnosesUncheckedUpdateManyWithoutTenantNestedInput
+  prescriptions?: Prisma.PrescriptionUncheckedUpdateManyWithoutTenantNestedInput
+  prescriptionItems?: Prisma.PrescriptionItemUncheckedUpdateManyWithoutTenantNestedInput
+  medications?: Prisma.MedicationUncheckedUpdateManyWithoutTenantNestedInput
+  dispenseRecords?: Prisma.DispenseRecordUncheckedUpdateManyWithoutTenantNestedInput
+  dispenseItems?: Prisma.DispenseItemUncheckedUpdateManyWithoutTenantNestedInput
+  shiftSwapRequests?: Prisma.ShiftSwapRequestUncheckedUpdateManyWithoutTenantNestedInput
+  incidents?: Prisma.IncidentUncheckedUpdateManyWithoutTenantNestedInput
+  timesheets?: Prisma.TimesheetUncheckedUpdateManyWithoutTenantNestedInput
+  timesheetContainers?: Prisma.TimesheetContainerUncheckedUpdateManyWithoutTenantNestedInput
+  timesheetEntries?: Prisma.TimesheetEntryUncheckedUpdateManyWithoutTenantNestedInput
+  attendanceEvents?: Prisma.AttendanceEventUncheckedUpdateManyWithoutTenantNestedInput
+  leaveRequests?: Prisma.LeaveRequestUncheckedUpdateManyWithoutTenantNestedInput
+  labTestCatalogs?: Prisma.LabTestCatalogUncheckedUpdateManyWithoutTenantNestedInput
+  labOrders?: Prisma.LabOrderUncheckedUpdateManyWithoutTenantNestedInput
+  labOrderItems?: Prisma.LabOrderItemUncheckedUpdateManyWithoutTenantNestedInput
+  radiologyTestCatalogs?: Prisma.RadiologyTestCatalogUncheckedUpdateManyWithoutTenantNestedInput
+  radiologyOrders?: Prisma.RadiologyOrderUncheckedUpdateManyWithoutTenantNestedInput
+  radiologyOrderItems?: Prisma.RadiologyOrderItemUncheckedUpdateManyWithoutTenantNestedInput
+  inventoryItems?: Prisma.InventoryItemUncheckedUpdateManyWithoutTenantNestedInput
+  stockMovements?: Prisma.StockMovementUncheckedUpdateManyWithoutTenantNestedInput
+  invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutTenantNestedInput
+  invoiceItems?: Prisma.InvoiceItemUncheckedUpdateManyWithoutTenantNestedInput
+  payments?: Prisma.PaymentUncheckedUpdateManyWithoutTenantNestedInput
+  tenantSubscriptionEvent?: Prisma.TenantSubscriptionEventUncheckedUpdateManyWithoutTenantNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutTenantNestedInput
+  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutTenantNestedInput
+  files?: Prisma.FileAttachmentUncheckedUpdateManyWithoutTenantNestedInput
+  mrnSequences?: Prisma.MrnSequenceUncheckedUpdateManyWithoutTenantNestedInput
+  sentConnectionRequests?: Prisma.TenantConnectionUncheckedUpdateManyWithoutRequesterTenantNestedInput
+  receivedConnectionRequests?: Prisma.TenantConnectionUncheckedUpdateManyWithoutReceiverTenantNestedInput
+  transfersSent?: Prisma.PatientTransferUncheckedUpdateManyWithoutSourceTenantNestedInput
+  transfersReceived?: Prisma.PatientTransferUncheckedUpdateManyWithoutDestinationTenantNestedInput
+  tickets?: Prisma.TicketUncheckedUpdateManyWithoutTenantNestedInput
+  ticketComments?: Prisma.TicketCommentUncheckedUpdateManyWithoutTenantNestedInput
+  ticketAttachments?: Prisma.TicketAttachmentUncheckedUpdateManyWithoutTenantNestedInput
+  ticketTagAssignments?: Prisma.TicketTagAssignmentUncheckedUpdateManyWithoutTenantNestedInput
+  errorLogs?: Prisma.ErrorLogUncheckedUpdateManyWithoutTenantNestedInput
+  featureFlags?: Prisma.FeatureFlagUncheckedUpdateManyWithoutTenantNestedInput
+  announcements?: Prisma.AnnouncementUncheckedUpdateManyWithoutTenantNestedInput
+  staffCompensations?: Prisma.StaffCompensationUncheckedUpdateManyWithoutTenantNestedInput
+  payrollCycles?: Prisma.PayrollCycleUncheckedUpdateManyWithoutTenantNestedInput
+  payrollEntries?: Prisma.PayrollEntryUncheckedUpdateManyWithoutTenantNestedInput
+}
+
+export type TenantCreateWithoutTicketTagAssignmentsInput = {
+  id?: string
+  name: string
+  slug: string
+  legalName?: string | null
+  logoUrl?: string | null
+  email?: string | null
+  phone?: string | null
+  website?: string | null
+  status?: $Enums.TenantStatus
+  defaultCurrency?: $Enums.Currency
+  defaultTimezone?: string
+  defaultLocale?: string
+  timezone?: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  deletedAt?: Date | string | null
+  patientAccount?: Prisma.PatientAccountCreateNestedManyWithoutTenantInput
+  queueSequence?: Prisma.QueueSequenceCreateNestedManyWithoutTenantInput
+  currentSubscription?: Prisma.TenantSubscriptionCreateNestedOneWithoutCurrentForTenantInput
+  subscriptions?: Prisma.TenantSubscriptionCreateNestedManyWithoutTenantInput
+  settings?: Prisma.TenantSettingCreateNestedManyWithoutTenantInput
+  memberships?: Prisma.MembershipCreateNestedManyWithoutTenantInput
+  membershipInvites?: Prisma.MembershipInviteCreateNestedManyWithoutTenantInput
+  roles?: Prisma.RoleCreateNestedManyWithoutTenantInput
+  locations?: Prisma.LocationCreateNestedManyWithoutTenantInput
+  departments?: Prisma.DepartmentCreateNestedManyWithoutTenantInput
+  staffProfiles?: Prisma.StaffProfileCreateNestedManyWithoutTenantInput
+  staffAssignments?: Prisma.StaffAssignmentCreateNestedManyWithoutTenantInput
+  staffCredentials?: Prisma.StaffCredentialCreateNestedManyWithoutTenantInput
+  calendars?: Prisma.CalendarCreateNestedManyWithoutTenantInput
+  calendarEvents?: Prisma.CalendarEventCreateNestedManyWithoutTenantInput
+  shiftTemplates?: Prisma.ShiftTemplateCreateNestedManyWithoutTenantInput
+  shifts?: Prisma.ShiftCreateNestedManyWithoutTenantInput
+  shiftAttendances?: Prisma.ShiftAttendanceCreateNestedManyWithoutTenantInput
+  shiftAttendanceBreaks?: Prisma.ShiftAttendanceBreakCreateNestedManyWithoutTenantInput
+  shiftEodReports?: Prisma.ShiftEodReportCreateNestedManyWithoutTenantInput
+  wards?: Prisma.WardCreateNestedManyWithoutTenantInput
+  rooms?: Prisma.RoomCreateNestedManyWithoutTenantInput
+  beds?: Prisma.BedCreateNestedManyWithoutTenantInput
+  bedOccupancies?: Prisma.BedOccupancyCreateNestedManyWithoutTenantInput
+  patients?: Prisma.PatientCreateNestedManyWithoutTenantInput
+  allergies?: Prisma.AllergyCreateNestedManyWithoutTenantInput
+  insurancePolicies?: Prisma.InsurancePolicyCreateNestedManyWithoutTenantInput
+  emergencyContacts?: Prisma.EmergencyContactCreateNestedManyWithoutTenantInput
+  appointments?: Prisma.AppointmentCreateNestedManyWithoutTenantInput
+  encounters?: Prisma.EncounterCreateNestedManyWithoutTenantInput
+  admissions?: Prisma.AdmissionCreateNestedManyWithoutTenantInput
+  vitalSigns?: Prisma.VitalSignCreateNestedManyWithoutTenantInput
+  diagnoses?: Prisma.DiagnosesCreateNestedManyWithoutTenantInput
+  prescriptions?: Prisma.PrescriptionCreateNestedManyWithoutTenantInput
+  prescriptionItems?: Prisma.PrescriptionItemCreateNestedManyWithoutTenantInput
+  medications?: Prisma.MedicationCreateNestedManyWithoutTenantInput
+  dispenseRecords?: Prisma.DispenseRecordCreateNestedManyWithoutTenantInput
+  dispenseItems?: Prisma.DispenseItemCreateNestedManyWithoutTenantInput
+  shiftSwapRequests?: Prisma.ShiftSwapRequestCreateNestedManyWithoutTenantInput
+  incidents?: Prisma.IncidentCreateNestedManyWithoutTenantInput
+  timesheets?: Prisma.TimesheetCreateNestedManyWithoutTenantInput
+  timesheetContainers?: Prisma.TimesheetContainerCreateNestedManyWithoutTenantInput
+  timesheetEntries?: Prisma.TimesheetEntryCreateNestedManyWithoutTenantInput
+  attendanceEvents?: Prisma.AttendanceEventCreateNestedManyWithoutTenantInput
+  leaveRequests?: Prisma.LeaveRequestCreateNestedManyWithoutTenantInput
+  labTestCatalogs?: Prisma.LabTestCatalogCreateNestedManyWithoutTenantInput
+  labOrders?: Prisma.LabOrderCreateNestedManyWithoutTenantInput
+  labOrderItems?: Prisma.LabOrderItemCreateNestedManyWithoutTenantInput
+  radiologyTestCatalogs?: Prisma.RadiologyTestCatalogCreateNestedManyWithoutTenantInput
+  radiologyOrders?: Prisma.RadiologyOrderCreateNestedManyWithoutTenantInput
+  radiologyOrderItems?: Prisma.RadiologyOrderItemCreateNestedManyWithoutTenantInput
+  inventoryItems?: Prisma.InventoryItemCreateNestedManyWithoutTenantInput
+  stockMovements?: Prisma.StockMovementCreateNestedManyWithoutTenantInput
+  invoices?: Prisma.InvoiceCreateNestedManyWithoutTenantInput
+  invoiceItems?: Prisma.InvoiceItemCreateNestedManyWithoutTenantInput
+  payments?: Prisma.PaymentCreateNestedManyWithoutTenantInput
+  tenantSubscriptionEvent?: Prisma.TenantSubscriptionEventCreateNestedManyWithoutTenantInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutTenantInput
+  notifications?: Prisma.NotificationCreateNestedManyWithoutTenantInput
+  files?: Prisma.FileAttachmentCreateNestedManyWithoutTenantInput
+  mrnSequences?: Prisma.MrnSequenceCreateNestedManyWithoutTenantInput
+  sentConnectionRequests?: Prisma.TenantConnectionCreateNestedManyWithoutRequesterTenantInput
+  receivedConnectionRequests?: Prisma.TenantConnectionCreateNestedManyWithoutReceiverTenantInput
+  transfersSent?: Prisma.PatientTransferCreateNestedManyWithoutSourceTenantInput
+  transfersReceived?: Prisma.PatientTransferCreateNestedManyWithoutDestinationTenantInput
+  tickets?: Prisma.TicketCreateNestedManyWithoutTenantInput
+  ticketComments?: Prisma.TicketCommentCreateNestedManyWithoutTenantInput
+  ticketAttachments?: Prisma.TicketAttachmentCreateNestedManyWithoutTenantInput
+  ticketTags?: Prisma.TicketTagCreateNestedManyWithoutTenantInput
+  errorLogs?: Prisma.ErrorLogCreateNestedManyWithoutTenantInput
+  featureFlags?: Prisma.FeatureFlagCreateNestedManyWithoutTenantInput
+  announcements?: Prisma.AnnouncementCreateNestedManyWithoutTenantInput
+  staffCompensations?: Prisma.StaffCompensationCreateNestedManyWithoutTenantInput
+  payrollCycles?: Prisma.PayrollCycleCreateNestedManyWithoutTenantInput
+  payrollEntries?: Prisma.PayrollEntryCreateNestedManyWithoutTenantInput
+}
+
+export type TenantUncheckedCreateWithoutTicketTagAssignmentsInput = {
+  id?: string
+  name: string
+  slug: string
+  legalName?: string | null
+  logoUrl?: string | null
+  email?: string | null
+  phone?: string | null
+  website?: string | null
+  status?: $Enums.TenantStatus
+  defaultCurrency?: $Enums.Currency
+  defaultTimezone?: string
+  defaultLocale?: string
+  currentSubscriptionId?: string | null
+  timezone?: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  deletedAt?: Date | string | null
+  patientAccount?: Prisma.PatientAccountUncheckedCreateNestedManyWithoutTenantInput
+  queueSequence?: Prisma.QueueSequenceUncheckedCreateNestedManyWithoutTenantInput
+  subscriptions?: Prisma.TenantSubscriptionUncheckedCreateNestedManyWithoutTenantInput
+  settings?: Prisma.TenantSettingUncheckedCreateNestedManyWithoutTenantInput
+  memberships?: Prisma.MembershipUncheckedCreateNestedManyWithoutTenantInput
+  membershipInvites?: Prisma.MembershipInviteUncheckedCreateNestedManyWithoutTenantInput
+  roles?: Prisma.RoleUncheckedCreateNestedManyWithoutTenantInput
+  locations?: Prisma.LocationUncheckedCreateNestedManyWithoutTenantInput
+  departments?: Prisma.DepartmentUncheckedCreateNestedManyWithoutTenantInput
+  staffProfiles?: Prisma.StaffProfileUncheckedCreateNestedManyWithoutTenantInput
+  staffAssignments?: Prisma.StaffAssignmentUncheckedCreateNestedManyWithoutTenantInput
+  staffCredentials?: Prisma.StaffCredentialUncheckedCreateNestedManyWithoutTenantInput
+  calendars?: Prisma.CalendarUncheckedCreateNestedManyWithoutTenantInput
+  calendarEvents?: Prisma.CalendarEventUncheckedCreateNestedManyWithoutTenantInput
+  shiftTemplates?: Prisma.ShiftTemplateUncheckedCreateNestedManyWithoutTenantInput
+  shifts?: Prisma.ShiftUncheckedCreateNestedManyWithoutTenantInput
+  shiftAttendances?: Prisma.ShiftAttendanceUncheckedCreateNestedManyWithoutTenantInput
+  shiftAttendanceBreaks?: Prisma.ShiftAttendanceBreakUncheckedCreateNestedManyWithoutTenantInput
+  shiftEodReports?: Prisma.ShiftEodReportUncheckedCreateNestedManyWithoutTenantInput
+  wards?: Prisma.WardUncheckedCreateNestedManyWithoutTenantInput
+  rooms?: Prisma.RoomUncheckedCreateNestedManyWithoutTenantInput
+  beds?: Prisma.BedUncheckedCreateNestedManyWithoutTenantInput
+  bedOccupancies?: Prisma.BedOccupancyUncheckedCreateNestedManyWithoutTenantInput
+  patients?: Prisma.PatientUncheckedCreateNestedManyWithoutTenantInput
+  allergies?: Prisma.AllergyUncheckedCreateNestedManyWithoutTenantInput
+  insurancePolicies?: Prisma.InsurancePolicyUncheckedCreateNestedManyWithoutTenantInput
+  emergencyContacts?: Prisma.EmergencyContactUncheckedCreateNestedManyWithoutTenantInput
+  appointments?: Prisma.AppointmentUncheckedCreateNestedManyWithoutTenantInput
+  encounters?: Prisma.EncounterUncheckedCreateNestedManyWithoutTenantInput
+  admissions?: Prisma.AdmissionUncheckedCreateNestedManyWithoutTenantInput
+  vitalSigns?: Prisma.VitalSignUncheckedCreateNestedManyWithoutTenantInput
+  diagnoses?: Prisma.DiagnosesUncheckedCreateNestedManyWithoutTenantInput
+  prescriptions?: Prisma.PrescriptionUncheckedCreateNestedManyWithoutTenantInput
+  prescriptionItems?: Prisma.PrescriptionItemUncheckedCreateNestedManyWithoutTenantInput
+  medications?: Prisma.MedicationUncheckedCreateNestedManyWithoutTenantInput
+  dispenseRecords?: Prisma.DispenseRecordUncheckedCreateNestedManyWithoutTenantInput
+  dispenseItems?: Prisma.DispenseItemUncheckedCreateNestedManyWithoutTenantInput
+  shiftSwapRequests?: Prisma.ShiftSwapRequestUncheckedCreateNestedManyWithoutTenantInput
+  incidents?: Prisma.IncidentUncheckedCreateNestedManyWithoutTenantInput
+  timesheets?: Prisma.TimesheetUncheckedCreateNestedManyWithoutTenantInput
+  timesheetContainers?: Prisma.TimesheetContainerUncheckedCreateNestedManyWithoutTenantInput
+  timesheetEntries?: Prisma.TimesheetEntryUncheckedCreateNestedManyWithoutTenantInput
+  attendanceEvents?: Prisma.AttendanceEventUncheckedCreateNestedManyWithoutTenantInput
+  leaveRequests?: Prisma.LeaveRequestUncheckedCreateNestedManyWithoutTenantInput
+  labTestCatalogs?: Prisma.LabTestCatalogUncheckedCreateNestedManyWithoutTenantInput
+  labOrders?: Prisma.LabOrderUncheckedCreateNestedManyWithoutTenantInput
+  labOrderItems?: Prisma.LabOrderItemUncheckedCreateNestedManyWithoutTenantInput
+  radiologyTestCatalogs?: Prisma.RadiologyTestCatalogUncheckedCreateNestedManyWithoutTenantInput
+  radiologyOrders?: Prisma.RadiologyOrderUncheckedCreateNestedManyWithoutTenantInput
+  radiologyOrderItems?: Prisma.RadiologyOrderItemUncheckedCreateNestedManyWithoutTenantInput
+  inventoryItems?: Prisma.InventoryItemUncheckedCreateNestedManyWithoutTenantInput
+  stockMovements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutTenantInput
+  invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutTenantInput
+  invoiceItems?: Prisma.InvoiceItemUncheckedCreateNestedManyWithoutTenantInput
+  payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutTenantInput
+  tenantSubscriptionEvent?: Prisma.TenantSubscriptionEventUncheckedCreateNestedManyWithoutTenantInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutTenantInput
+  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutTenantInput
+  files?: Prisma.FileAttachmentUncheckedCreateNestedManyWithoutTenantInput
+  mrnSequences?: Prisma.MrnSequenceUncheckedCreateNestedManyWithoutTenantInput
+  sentConnectionRequests?: Prisma.TenantConnectionUncheckedCreateNestedManyWithoutRequesterTenantInput
+  receivedConnectionRequests?: Prisma.TenantConnectionUncheckedCreateNestedManyWithoutReceiverTenantInput
+  transfersSent?: Prisma.PatientTransferUncheckedCreateNestedManyWithoutSourceTenantInput
+  transfersReceived?: Prisma.PatientTransferUncheckedCreateNestedManyWithoutDestinationTenantInput
+  tickets?: Prisma.TicketUncheckedCreateNestedManyWithoutTenantInput
+  ticketComments?: Prisma.TicketCommentUncheckedCreateNestedManyWithoutTenantInput
+  ticketAttachments?: Prisma.TicketAttachmentUncheckedCreateNestedManyWithoutTenantInput
+  ticketTags?: Prisma.TicketTagUncheckedCreateNestedManyWithoutTenantInput
+  errorLogs?: Prisma.ErrorLogUncheckedCreateNestedManyWithoutTenantInput
+  featureFlags?: Prisma.FeatureFlagUncheckedCreateNestedManyWithoutTenantInput
+  announcements?: Prisma.AnnouncementUncheckedCreateNestedManyWithoutTenantInput
+  staffCompensations?: Prisma.StaffCompensationUncheckedCreateNestedManyWithoutTenantInput
+  payrollCycles?: Prisma.PayrollCycleUncheckedCreateNestedManyWithoutTenantInput
+  payrollEntries?: Prisma.PayrollEntryUncheckedCreateNestedManyWithoutTenantInput
+}
+
+export type TenantCreateOrConnectWithoutTicketTagAssignmentsInput = {
+  where: Prisma.TenantWhereUniqueInput
+  create: Prisma.XOR<Prisma.TenantCreateWithoutTicketTagAssignmentsInput, Prisma.TenantUncheckedCreateWithoutTicketTagAssignmentsInput>
+}
+
+export type TenantUpsertWithoutTicketTagAssignmentsInput = {
+  update: Prisma.XOR<Prisma.TenantUpdateWithoutTicketTagAssignmentsInput, Prisma.TenantUncheckedUpdateWithoutTicketTagAssignmentsInput>
+  create: Prisma.XOR<Prisma.TenantCreateWithoutTicketTagAssignmentsInput, Prisma.TenantUncheckedCreateWithoutTicketTagAssignmentsInput>
+  where?: Prisma.TenantWhereInput
+}
+
+export type TenantUpdateToOneWithWhereWithoutTicketTagAssignmentsInput = {
+  where?: Prisma.TenantWhereInput
+  data: Prisma.XOR<Prisma.TenantUpdateWithoutTicketTagAssignmentsInput, Prisma.TenantUncheckedUpdateWithoutTicketTagAssignmentsInput>
+}
+
+export type TenantUpdateWithoutTicketTagAssignmentsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  legalName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  logoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  website?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumTenantStatusFieldUpdateOperationsInput | $Enums.TenantStatus
+  defaultCurrency?: Prisma.EnumCurrencyFieldUpdateOperationsInput | $Enums.Currency
+  defaultTimezone?: Prisma.StringFieldUpdateOperationsInput | string
+  defaultLocale?: Prisma.StringFieldUpdateOperationsInput | string
+  timezone?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  patientAccount?: Prisma.PatientAccountUpdateManyWithoutTenantNestedInput
+  queueSequence?: Prisma.QueueSequenceUpdateManyWithoutTenantNestedInput
+  currentSubscription?: Prisma.TenantSubscriptionUpdateOneWithoutCurrentForTenantNestedInput
+  subscriptions?: Prisma.TenantSubscriptionUpdateManyWithoutTenantNestedInput
+  settings?: Prisma.TenantSettingUpdateManyWithoutTenantNestedInput
+  memberships?: Prisma.MembershipUpdateManyWithoutTenantNestedInput
+  membershipInvites?: Prisma.MembershipInviteUpdateManyWithoutTenantNestedInput
+  roles?: Prisma.RoleUpdateManyWithoutTenantNestedInput
+  locations?: Prisma.LocationUpdateManyWithoutTenantNestedInput
+  departments?: Prisma.DepartmentUpdateManyWithoutTenantNestedInput
+  staffProfiles?: Prisma.StaffProfileUpdateManyWithoutTenantNestedInput
+  staffAssignments?: Prisma.StaffAssignmentUpdateManyWithoutTenantNestedInput
+  staffCredentials?: Prisma.StaffCredentialUpdateManyWithoutTenantNestedInput
+  calendars?: Prisma.CalendarUpdateManyWithoutTenantNestedInput
+  calendarEvents?: Prisma.CalendarEventUpdateManyWithoutTenantNestedInput
+  shiftTemplates?: Prisma.ShiftTemplateUpdateManyWithoutTenantNestedInput
+  shifts?: Prisma.ShiftUpdateManyWithoutTenantNestedInput
+  shiftAttendances?: Prisma.ShiftAttendanceUpdateManyWithoutTenantNestedInput
+  shiftAttendanceBreaks?: Prisma.ShiftAttendanceBreakUpdateManyWithoutTenantNestedInput
+  shiftEodReports?: Prisma.ShiftEodReportUpdateManyWithoutTenantNestedInput
+  wards?: Prisma.WardUpdateManyWithoutTenantNestedInput
+  rooms?: Prisma.RoomUpdateManyWithoutTenantNestedInput
+  beds?: Prisma.BedUpdateManyWithoutTenantNestedInput
+  bedOccupancies?: Prisma.BedOccupancyUpdateManyWithoutTenantNestedInput
+  patients?: Prisma.PatientUpdateManyWithoutTenantNestedInput
+  allergies?: Prisma.AllergyUpdateManyWithoutTenantNestedInput
+  insurancePolicies?: Prisma.InsurancePolicyUpdateManyWithoutTenantNestedInput
+  emergencyContacts?: Prisma.EmergencyContactUpdateManyWithoutTenantNestedInput
+  appointments?: Prisma.AppointmentUpdateManyWithoutTenantNestedInput
+  encounters?: Prisma.EncounterUpdateManyWithoutTenantNestedInput
+  admissions?: Prisma.AdmissionUpdateManyWithoutTenantNestedInput
+  vitalSigns?: Prisma.VitalSignUpdateManyWithoutTenantNestedInput
+  diagnoses?: Prisma.DiagnosesUpdateManyWithoutTenantNestedInput
+  prescriptions?: Prisma.PrescriptionUpdateManyWithoutTenantNestedInput
+  prescriptionItems?: Prisma.PrescriptionItemUpdateManyWithoutTenantNestedInput
+  medications?: Prisma.MedicationUpdateManyWithoutTenantNestedInput
+  dispenseRecords?: Prisma.DispenseRecordUpdateManyWithoutTenantNestedInput
+  dispenseItems?: Prisma.DispenseItemUpdateManyWithoutTenantNestedInput
+  shiftSwapRequests?: Prisma.ShiftSwapRequestUpdateManyWithoutTenantNestedInput
+  incidents?: Prisma.IncidentUpdateManyWithoutTenantNestedInput
+  timesheets?: Prisma.TimesheetUpdateManyWithoutTenantNestedInput
+  timesheetContainers?: Prisma.TimesheetContainerUpdateManyWithoutTenantNestedInput
+  timesheetEntries?: Prisma.TimesheetEntryUpdateManyWithoutTenantNestedInput
+  attendanceEvents?: Prisma.AttendanceEventUpdateManyWithoutTenantNestedInput
+  leaveRequests?: Prisma.LeaveRequestUpdateManyWithoutTenantNestedInput
+  labTestCatalogs?: Prisma.LabTestCatalogUpdateManyWithoutTenantNestedInput
+  labOrders?: Prisma.LabOrderUpdateManyWithoutTenantNestedInput
+  labOrderItems?: Prisma.LabOrderItemUpdateManyWithoutTenantNestedInput
+  radiologyTestCatalogs?: Prisma.RadiologyTestCatalogUpdateManyWithoutTenantNestedInput
+  radiologyOrders?: Prisma.RadiologyOrderUpdateManyWithoutTenantNestedInput
+  radiologyOrderItems?: Prisma.RadiologyOrderItemUpdateManyWithoutTenantNestedInput
+  inventoryItems?: Prisma.InventoryItemUpdateManyWithoutTenantNestedInput
+  stockMovements?: Prisma.StockMovementUpdateManyWithoutTenantNestedInput
+  invoices?: Prisma.InvoiceUpdateManyWithoutTenantNestedInput
+  invoiceItems?: Prisma.InvoiceItemUpdateManyWithoutTenantNestedInput
+  payments?: Prisma.PaymentUpdateManyWithoutTenantNestedInput
+  tenantSubscriptionEvent?: Prisma.TenantSubscriptionEventUpdateManyWithoutTenantNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutTenantNestedInput
+  notifications?: Prisma.NotificationUpdateManyWithoutTenantNestedInput
+  files?: Prisma.FileAttachmentUpdateManyWithoutTenantNestedInput
+  mrnSequences?: Prisma.MrnSequenceUpdateManyWithoutTenantNestedInput
+  sentConnectionRequests?: Prisma.TenantConnectionUpdateManyWithoutRequesterTenantNestedInput
+  receivedConnectionRequests?: Prisma.TenantConnectionUpdateManyWithoutReceiverTenantNestedInput
+  transfersSent?: Prisma.PatientTransferUpdateManyWithoutSourceTenantNestedInput
+  transfersReceived?: Prisma.PatientTransferUpdateManyWithoutDestinationTenantNestedInput
+  tickets?: Prisma.TicketUpdateManyWithoutTenantNestedInput
+  ticketComments?: Prisma.TicketCommentUpdateManyWithoutTenantNestedInput
+  ticketAttachments?: Prisma.TicketAttachmentUpdateManyWithoutTenantNestedInput
+  ticketTags?: Prisma.TicketTagUpdateManyWithoutTenantNestedInput
+  errorLogs?: Prisma.ErrorLogUpdateManyWithoutTenantNestedInput
+  featureFlags?: Prisma.FeatureFlagUpdateManyWithoutTenantNestedInput
+  announcements?: Prisma.AnnouncementUpdateManyWithoutTenantNestedInput
+  staffCompensations?: Prisma.StaffCompensationUpdateManyWithoutTenantNestedInput
+  payrollCycles?: Prisma.PayrollCycleUpdateManyWithoutTenantNestedInput
+  payrollEntries?: Prisma.PayrollEntryUpdateManyWithoutTenantNestedInput
+}
+
+export type TenantUncheckedUpdateWithoutTicketTagAssignmentsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  legalName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  logoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  website?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumTenantStatusFieldUpdateOperationsInput | $Enums.TenantStatus
+  defaultCurrency?: Prisma.EnumCurrencyFieldUpdateOperationsInput | $Enums.Currency
+  defaultTimezone?: Prisma.StringFieldUpdateOperationsInput | string
+  defaultLocale?: Prisma.StringFieldUpdateOperationsInput | string
+  currentSubscriptionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  timezone?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  patientAccount?: Prisma.PatientAccountUncheckedUpdateManyWithoutTenantNestedInput
+  queueSequence?: Prisma.QueueSequenceUncheckedUpdateManyWithoutTenantNestedInput
+  subscriptions?: Prisma.TenantSubscriptionUncheckedUpdateManyWithoutTenantNestedInput
+  settings?: Prisma.TenantSettingUncheckedUpdateManyWithoutTenantNestedInput
+  memberships?: Prisma.MembershipUncheckedUpdateManyWithoutTenantNestedInput
+  membershipInvites?: Prisma.MembershipInviteUncheckedUpdateManyWithoutTenantNestedInput
+  roles?: Prisma.RoleUncheckedUpdateManyWithoutTenantNestedInput
+  locations?: Prisma.LocationUncheckedUpdateManyWithoutTenantNestedInput
+  departments?: Prisma.DepartmentUncheckedUpdateManyWithoutTenantNestedInput
+  staffProfiles?: Prisma.StaffProfileUncheckedUpdateManyWithoutTenantNestedInput
+  staffAssignments?: Prisma.StaffAssignmentUncheckedUpdateManyWithoutTenantNestedInput
+  staffCredentials?: Prisma.StaffCredentialUncheckedUpdateManyWithoutTenantNestedInput
+  calendars?: Prisma.CalendarUncheckedUpdateManyWithoutTenantNestedInput
+  calendarEvents?: Prisma.CalendarEventUncheckedUpdateManyWithoutTenantNestedInput
+  shiftTemplates?: Prisma.ShiftTemplateUncheckedUpdateManyWithoutTenantNestedInput
+  shifts?: Prisma.ShiftUncheckedUpdateManyWithoutTenantNestedInput
+  shiftAttendances?: Prisma.ShiftAttendanceUncheckedUpdateManyWithoutTenantNestedInput
+  shiftAttendanceBreaks?: Prisma.ShiftAttendanceBreakUncheckedUpdateManyWithoutTenantNestedInput
+  shiftEodReports?: Prisma.ShiftEodReportUncheckedUpdateManyWithoutTenantNestedInput
+  wards?: Prisma.WardUncheckedUpdateManyWithoutTenantNestedInput
+  rooms?: Prisma.RoomUncheckedUpdateManyWithoutTenantNestedInput
+  beds?: Prisma.BedUncheckedUpdateManyWithoutTenantNestedInput
+  bedOccupancies?: Prisma.BedOccupancyUncheckedUpdateManyWithoutTenantNestedInput
+  patients?: Prisma.PatientUncheckedUpdateManyWithoutTenantNestedInput
+  allergies?: Prisma.AllergyUncheckedUpdateManyWithoutTenantNestedInput
+  insurancePolicies?: Prisma.InsurancePolicyUncheckedUpdateManyWithoutTenantNestedInput
+  emergencyContacts?: Prisma.EmergencyContactUncheckedUpdateManyWithoutTenantNestedInput
+  appointments?: Prisma.AppointmentUncheckedUpdateManyWithoutTenantNestedInput
+  encounters?: Prisma.EncounterUncheckedUpdateManyWithoutTenantNestedInput
+  admissions?: Prisma.AdmissionUncheckedUpdateManyWithoutTenantNestedInput
+  vitalSigns?: Prisma.VitalSignUncheckedUpdateManyWithoutTenantNestedInput
+  diagnoses?: Prisma.DiagnosesUncheckedUpdateManyWithoutTenantNestedInput
+  prescriptions?: Prisma.PrescriptionUncheckedUpdateManyWithoutTenantNestedInput
+  prescriptionItems?: Prisma.PrescriptionItemUncheckedUpdateManyWithoutTenantNestedInput
+  medications?: Prisma.MedicationUncheckedUpdateManyWithoutTenantNestedInput
+  dispenseRecords?: Prisma.DispenseRecordUncheckedUpdateManyWithoutTenantNestedInput
+  dispenseItems?: Prisma.DispenseItemUncheckedUpdateManyWithoutTenantNestedInput
+  shiftSwapRequests?: Prisma.ShiftSwapRequestUncheckedUpdateManyWithoutTenantNestedInput
+  incidents?: Prisma.IncidentUncheckedUpdateManyWithoutTenantNestedInput
+  timesheets?: Prisma.TimesheetUncheckedUpdateManyWithoutTenantNestedInput
+  timesheetContainers?: Prisma.TimesheetContainerUncheckedUpdateManyWithoutTenantNestedInput
+  timesheetEntries?: Prisma.TimesheetEntryUncheckedUpdateManyWithoutTenantNestedInput
+  attendanceEvents?: Prisma.AttendanceEventUncheckedUpdateManyWithoutTenantNestedInput
+  leaveRequests?: Prisma.LeaveRequestUncheckedUpdateManyWithoutTenantNestedInput
+  labTestCatalogs?: Prisma.LabTestCatalogUncheckedUpdateManyWithoutTenantNestedInput
+  labOrders?: Prisma.LabOrderUncheckedUpdateManyWithoutTenantNestedInput
+  labOrderItems?: Prisma.LabOrderItemUncheckedUpdateManyWithoutTenantNestedInput
+  radiologyTestCatalogs?: Prisma.RadiologyTestCatalogUncheckedUpdateManyWithoutTenantNestedInput
+  radiologyOrders?: Prisma.RadiologyOrderUncheckedUpdateManyWithoutTenantNestedInput
+  radiologyOrderItems?: Prisma.RadiologyOrderItemUncheckedUpdateManyWithoutTenantNestedInput
+  inventoryItems?: Prisma.InventoryItemUncheckedUpdateManyWithoutTenantNestedInput
+  stockMovements?: Prisma.StockMovementUncheckedUpdateManyWithoutTenantNestedInput
+  invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutTenantNestedInput
+  invoiceItems?: Prisma.InvoiceItemUncheckedUpdateManyWithoutTenantNestedInput
+  payments?: Prisma.PaymentUncheckedUpdateManyWithoutTenantNestedInput
+  tenantSubscriptionEvent?: Prisma.TenantSubscriptionEventUncheckedUpdateManyWithoutTenantNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutTenantNestedInput
+  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutTenantNestedInput
+  files?: Prisma.FileAttachmentUncheckedUpdateManyWithoutTenantNestedInput
+  mrnSequences?: Prisma.MrnSequenceUncheckedUpdateManyWithoutTenantNestedInput
+  sentConnectionRequests?: Prisma.TenantConnectionUncheckedUpdateManyWithoutRequesterTenantNestedInput
+  receivedConnectionRequests?: Prisma.TenantConnectionUncheckedUpdateManyWithoutReceiverTenantNestedInput
+  transfersSent?: Prisma.PatientTransferUncheckedUpdateManyWithoutSourceTenantNestedInput
+  transfersReceived?: Prisma.PatientTransferUncheckedUpdateManyWithoutDestinationTenantNestedInput
+  tickets?: Prisma.TicketUncheckedUpdateManyWithoutTenantNestedInput
+  ticketComments?: Prisma.TicketCommentUncheckedUpdateManyWithoutTenantNestedInput
+  ticketAttachments?: Prisma.TicketAttachmentUncheckedUpdateManyWithoutTenantNestedInput
+  ticketTags?: Prisma.TicketTagUncheckedUpdateManyWithoutTenantNestedInput
+  errorLogs?: Prisma.ErrorLogUncheckedUpdateManyWithoutTenantNestedInput
+  featureFlags?: Prisma.FeatureFlagUncheckedUpdateManyWithoutTenantNestedInput
+  announcements?: Prisma.AnnouncementUncheckedUpdateManyWithoutTenantNestedInput
+  staffCompensations?: Prisma.StaffCompensationUncheckedUpdateManyWithoutTenantNestedInput
+  payrollCycles?: Prisma.PayrollCycleUncheckedUpdateManyWithoutTenantNestedInput
+  payrollEntries?: Prisma.PayrollEntryUncheckedUpdateManyWithoutTenantNestedInput
+}
+
+export type TenantCreateWithoutErrorLogsInput = {
+  id?: string
+  name: string
+  slug: string
+  legalName?: string | null
+  logoUrl?: string | null
+  email?: string | null
+  phone?: string | null
+  website?: string | null
+  status?: $Enums.TenantStatus
+  defaultCurrency?: $Enums.Currency
+  defaultTimezone?: string
+  defaultLocale?: string
+  timezone?: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  deletedAt?: Date | string | null
+  patientAccount?: Prisma.PatientAccountCreateNestedManyWithoutTenantInput
+  queueSequence?: Prisma.QueueSequenceCreateNestedManyWithoutTenantInput
+  currentSubscription?: Prisma.TenantSubscriptionCreateNestedOneWithoutCurrentForTenantInput
+  subscriptions?: Prisma.TenantSubscriptionCreateNestedManyWithoutTenantInput
+  settings?: Prisma.TenantSettingCreateNestedManyWithoutTenantInput
+  memberships?: Prisma.MembershipCreateNestedManyWithoutTenantInput
+  membershipInvites?: Prisma.MembershipInviteCreateNestedManyWithoutTenantInput
+  roles?: Prisma.RoleCreateNestedManyWithoutTenantInput
+  locations?: Prisma.LocationCreateNestedManyWithoutTenantInput
+  departments?: Prisma.DepartmentCreateNestedManyWithoutTenantInput
+  staffProfiles?: Prisma.StaffProfileCreateNestedManyWithoutTenantInput
+  staffAssignments?: Prisma.StaffAssignmentCreateNestedManyWithoutTenantInput
+  staffCredentials?: Prisma.StaffCredentialCreateNestedManyWithoutTenantInput
+  calendars?: Prisma.CalendarCreateNestedManyWithoutTenantInput
+  calendarEvents?: Prisma.CalendarEventCreateNestedManyWithoutTenantInput
+  shiftTemplates?: Prisma.ShiftTemplateCreateNestedManyWithoutTenantInput
+  shifts?: Prisma.ShiftCreateNestedManyWithoutTenantInput
+  shiftAttendances?: Prisma.ShiftAttendanceCreateNestedManyWithoutTenantInput
+  shiftAttendanceBreaks?: Prisma.ShiftAttendanceBreakCreateNestedManyWithoutTenantInput
+  shiftEodReports?: Prisma.ShiftEodReportCreateNestedManyWithoutTenantInput
+  wards?: Prisma.WardCreateNestedManyWithoutTenantInput
+  rooms?: Prisma.RoomCreateNestedManyWithoutTenantInput
+  beds?: Prisma.BedCreateNestedManyWithoutTenantInput
+  bedOccupancies?: Prisma.BedOccupancyCreateNestedManyWithoutTenantInput
+  patients?: Prisma.PatientCreateNestedManyWithoutTenantInput
+  allergies?: Prisma.AllergyCreateNestedManyWithoutTenantInput
+  insurancePolicies?: Prisma.InsurancePolicyCreateNestedManyWithoutTenantInput
+  emergencyContacts?: Prisma.EmergencyContactCreateNestedManyWithoutTenantInput
+  appointments?: Prisma.AppointmentCreateNestedManyWithoutTenantInput
+  encounters?: Prisma.EncounterCreateNestedManyWithoutTenantInput
+  admissions?: Prisma.AdmissionCreateNestedManyWithoutTenantInput
+  vitalSigns?: Prisma.VitalSignCreateNestedManyWithoutTenantInput
+  diagnoses?: Prisma.DiagnosesCreateNestedManyWithoutTenantInput
+  prescriptions?: Prisma.PrescriptionCreateNestedManyWithoutTenantInput
+  prescriptionItems?: Prisma.PrescriptionItemCreateNestedManyWithoutTenantInput
+  medications?: Prisma.MedicationCreateNestedManyWithoutTenantInput
+  dispenseRecords?: Prisma.DispenseRecordCreateNestedManyWithoutTenantInput
+  dispenseItems?: Prisma.DispenseItemCreateNestedManyWithoutTenantInput
+  shiftSwapRequests?: Prisma.ShiftSwapRequestCreateNestedManyWithoutTenantInput
+  incidents?: Prisma.IncidentCreateNestedManyWithoutTenantInput
+  timesheets?: Prisma.TimesheetCreateNestedManyWithoutTenantInput
+  timesheetContainers?: Prisma.TimesheetContainerCreateNestedManyWithoutTenantInput
+  timesheetEntries?: Prisma.TimesheetEntryCreateNestedManyWithoutTenantInput
+  attendanceEvents?: Prisma.AttendanceEventCreateNestedManyWithoutTenantInput
+  leaveRequests?: Prisma.LeaveRequestCreateNestedManyWithoutTenantInput
+  labTestCatalogs?: Prisma.LabTestCatalogCreateNestedManyWithoutTenantInput
+  labOrders?: Prisma.LabOrderCreateNestedManyWithoutTenantInput
+  labOrderItems?: Prisma.LabOrderItemCreateNestedManyWithoutTenantInput
+  radiologyTestCatalogs?: Prisma.RadiologyTestCatalogCreateNestedManyWithoutTenantInput
+  radiologyOrders?: Prisma.RadiologyOrderCreateNestedManyWithoutTenantInput
+  radiologyOrderItems?: Prisma.RadiologyOrderItemCreateNestedManyWithoutTenantInput
+  inventoryItems?: Prisma.InventoryItemCreateNestedManyWithoutTenantInput
+  stockMovements?: Prisma.StockMovementCreateNestedManyWithoutTenantInput
+  invoices?: Prisma.InvoiceCreateNestedManyWithoutTenantInput
+  invoiceItems?: Prisma.InvoiceItemCreateNestedManyWithoutTenantInput
+  payments?: Prisma.PaymentCreateNestedManyWithoutTenantInput
+  tenantSubscriptionEvent?: Prisma.TenantSubscriptionEventCreateNestedManyWithoutTenantInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutTenantInput
+  notifications?: Prisma.NotificationCreateNestedManyWithoutTenantInput
+  files?: Prisma.FileAttachmentCreateNestedManyWithoutTenantInput
+  mrnSequences?: Prisma.MrnSequenceCreateNestedManyWithoutTenantInput
+  sentConnectionRequests?: Prisma.TenantConnectionCreateNestedManyWithoutRequesterTenantInput
+  receivedConnectionRequests?: Prisma.TenantConnectionCreateNestedManyWithoutReceiverTenantInput
+  transfersSent?: Prisma.PatientTransferCreateNestedManyWithoutSourceTenantInput
+  transfersReceived?: Prisma.PatientTransferCreateNestedManyWithoutDestinationTenantInput
+  tickets?: Prisma.TicketCreateNestedManyWithoutTenantInput
+  ticketComments?: Prisma.TicketCommentCreateNestedManyWithoutTenantInput
+  ticketAttachments?: Prisma.TicketAttachmentCreateNestedManyWithoutTenantInput
+  ticketTags?: Prisma.TicketTagCreateNestedManyWithoutTenantInput
+  ticketTagAssignments?: Prisma.TicketTagAssignmentCreateNestedManyWithoutTenantInput
+  featureFlags?: Prisma.FeatureFlagCreateNestedManyWithoutTenantInput
+  announcements?: Prisma.AnnouncementCreateNestedManyWithoutTenantInput
+  staffCompensations?: Prisma.StaffCompensationCreateNestedManyWithoutTenantInput
+  payrollCycles?: Prisma.PayrollCycleCreateNestedManyWithoutTenantInput
+  payrollEntries?: Prisma.PayrollEntryCreateNestedManyWithoutTenantInput
+}
+
+export type TenantUncheckedCreateWithoutErrorLogsInput = {
+  id?: string
+  name: string
+  slug: string
+  legalName?: string | null
+  logoUrl?: string | null
+  email?: string | null
+  phone?: string | null
+  website?: string | null
+  status?: $Enums.TenantStatus
+  defaultCurrency?: $Enums.Currency
+  defaultTimezone?: string
+  defaultLocale?: string
+  currentSubscriptionId?: string | null
+  timezone?: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  deletedAt?: Date | string | null
+  patientAccount?: Prisma.PatientAccountUncheckedCreateNestedManyWithoutTenantInput
+  queueSequence?: Prisma.QueueSequenceUncheckedCreateNestedManyWithoutTenantInput
+  subscriptions?: Prisma.TenantSubscriptionUncheckedCreateNestedManyWithoutTenantInput
+  settings?: Prisma.TenantSettingUncheckedCreateNestedManyWithoutTenantInput
+  memberships?: Prisma.MembershipUncheckedCreateNestedManyWithoutTenantInput
+  membershipInvites?: Prisma.MembershipInviteUncheckedCreateNestedManyWithoutTenantInput
+  roles?: Prisma.RoleUncheckedCreateNestedManyWithoutTenantInput
+  locations?: Prisma.LocationUncheckedCreateNestedManyWithoutTenantInput
+  departments?: Prisma.DepartmentUncheckedCreateNestedManyWithoutTenantInput
+  staffProfiles?: Prisma.StaffProfileUncheckedCreateNestedManyWithoutTenantInput
+  staffAssignments?: Prisma.StaffAssignmentUncheckedCreateNestedManyWithoutTenantInput
+  staffCredentials?: Prisma.StaffCredentialUncheckedCreateNestedManyWithoutTenantInput
+  calendars?: Prisma.CalendarUncheckedCreateNestedManyWithoutTenantInput
+  calendarEvents?: Prisma.CalendarEventUncheckedCreateNestedManyWithoutTenantInput
+  shiftTemplates?: Prisma.ShiftTemplateUncheckedCreateNestedManyWithoutTenantInput
+  shifts?: Prisma.ShiftUncheckedCreateNestedManyWithoutTenantInput
+  shiftAttendances?: Prisma.ShiftAttendanceUncheckedCreateNestedManyWithoutTenantInput
+  shiftAttendanceBreaks?: Prisma.ShiftAttendanceBreakUncheckedCreateNestedManyWithoutTenantInput
+  shiftEodReports?: Prisma.ShiftEodReportUncheckedCreateNestedManyWithoutTenantInput
+  wards?: Prisma.WardUncheckedCreateNestedManyWithoutTenantInput
+  rooms?: Prisma.RoomUncheckedCreateNestedManyWithoutTenantInput
+  beds?: Prisma.BedUncheckedCreateNestedManyWithoutTenantInput
+  bedOccupancies?: Prisma.BedOccupancyUncheckedCreateNestedManyWithoutTenantInput
+  patients?: Prisma.PatientUncheckedCreateNestedManyWithoutTenantInput
+  allergies?: Prisma.AllergyUncheckedCreateNestedManyWithoutTenantInput
+  insurancePolicies?: Prisma.InsurancePolicyUncheckedCreateNestedManyWithoutTenantInput
+  emergencyContacts?: Prisma.EmergencyContactUncheckedCreateNestedManyWithoutTenantInput
+  appointments?: Prisma.AppointmentUncheckedCreateNestedManyWithoutTenantInput
+  encounters?: Prisma.EncounterUncheckedCreateNestedManyWithoutTenantInput
+  admissions?: Prisma.AdmissionUncheckedCreateNestedManyWithoutTenantInput
+  vitalSigns?: Prisma.VitalSignUncheckedCreateNestedManyWithoutTenantInput
+  diagnoses?: Prisma.DiagnosesUncheckedCreateNestedManyWithoutTenantInput
+  prescriptions?: Prisma.PrescriptionUncheckedCreateNestedManyWithoutTenantInput
+  prescriptionItems?: Prisma.PrescriptionItemUncheckedCreateNestedManyWithoutTenantInput
+  medications?: Prisma.MedicationUncheckedCreateNestedManyWithoutTenantInput
+  dispenseRecords?: Prisma.DispenseRecordUncheckedCreateNestedManyWithoutTenantInput
+  dispenseItems?: Prisma.DispenseItemUncheckedCreateNestedManyWithoutTenantInput
+  shiftSwapRequests?: Prisma.ShiftSwapRequestUncheckedCreateNestedManyWithoutTenantInput
+  incidents?: Prisma.IncidentUncheckedCreateNestedManyWithoutTenantInput
+  timesheets?: Prisma.TimesheetUncheckedCreateNestedManyWithoutTenantInput
+  timesheetContainers?: Prisma.TimesheetContainerUncheckedCreateNestedManyWithoutTenantInput
+  timesheetEntries?: Prisma.TimesheetEntryUncheckedCreateNestedManyWithoutTenantInput
+  attendanceEvents?: Prisma.AttendanceEventUncheckedCreateNestedManyWithoutTenantInput
+  leaveRequests?: Prisma.LeaveRequestUncheckedCreateNestedManyWithoutTenantInput
+  labTestCatalogs?: Prisma.LabTestCatalogUncheckedCreateNestedManyWithoutTenantInput
+  labOrders?: Prisma.LabOrderUncheckedCreateNestedManyWithoutTenantInput
+  labOrderItems?: Prisma.LabOrderItemUncheckedCreateNestedManyWithoutTenantInput
+  radiologyTestCatalogs?: Prisma.RadiologyTestCatalogUncheckedCreateNestedManyWithoutTenantInput
+  radiologyOrders?: Prisma.RadiologyOrderUncheckedCreateNestedManyWithoutTenantInput
+  radiologyOrderItems?: Prisma.RadiologyOrderItemUncheckedCreateNestedManyWithoutTenantInput
+  inventoryItems?: Prisma.InventoryItemUncheckedCreateNestedManyWithoutTenantInput
+  stockMovements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutTenantInput
+  invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutTenantInput
+  invoiceItems?: Prisma.InvoiceItemUncheckedCreateNestedManyWithoutTenantInput
+  payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutTenantInput
+  tenantSubscriptionEvent?: Prisma.TenantSubscriptionEventUncheckedCreateNestedManyWithoutTenantInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutTenantInput
+  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutTenantInput
+  files?: Prisma.FileAttachmentUncheckedCreateNestedManyWithoutTenantInput
+  mrnSequences?: Prisma.MrnSequenceUncheckedCreateNestedManyWithoutTenantInput
+  sentConnectionRequests?: Prisma.TenantConnectionUncheckedCreateNestedManyWithoutRequesterTenantInput
+  receivedConnectionRequests?: Prisma.TenantConnectionUncheckedCreateNestedManyWithoutReceiverTenantInput
+  transfersSent?: Prisma.PatientTransferUncheckedCreateNestedManyWithoutSourceTenantInput
+  transfersReceived?: Prisma.PatientTransferUncheckedCreateNestedManyWithoutDestinationTenantInput
+  tickets?: Prisma.TicketUncheckedCreateNestedManyWithoutTenantInput
+  ticketComments?: Prisma.TicketCommentUncheckedCreateNestedManyWithoutTenantInput
+  ticketAttachments?: Prisma.TicketAttachmentUncheckedCreateNestedManyWithoutTenantInput
+  ticketTags?: Prisma.TicketTagUncheckedCreateNestedManyWithoutTenantInput
+  ticketTagAssignments?: Prisma.TicketTagAssignmentUncheckedCreateNestedManyWithoutTenantInput
+  featureFlags?: Prisma.FeatureFlagUncheckedCreateNestedManyWithoutTenantInput
+  announcements?: Prisma.AnnouncementUncheckedCreateNestedManyWithoutTenantInput
+  staffCompensations?: Prisma.StaffCompensationUncheckedCreateNestedManyWithoutTenantInput
+  payrollCycles?: Prisma.PayrollCycleUncheckedCreateNestedManyWithoutTenantInput
+  payrollEntries?: Prisma.PayrollEntryUncheckedCreateNestedManyWithoutTenantInput
+}
+
+export type TenantCreateOrConnectWithoutErrorLogsInput = {
+  where: Prisma.TenantWhereUniqueInput
+  create: Prisma.XOR<Prisma.TenantCreateWithoutErrorLogsInput, Prisma.TenantUncheckedCreateWithoutErrorLogsInput>
+}
+
+export type TenantUpsertWithoutErrorLogsInput = {
+  update: Prisma.XOR<Prisma.TenantUpdateWithoutErrorLogsInput, Prisma.TenantUncheckedUpdateWithoutErrorLogsInput>
+  create: Prisma.XOR<Prisma.TenantCreateWithoutErrorLogsInput, Prisma.TenantUncheckedCreateWithoutErrorLogsInput>
+  where?: Prisma.TenantWhereInput
+}
+
+export type TenantUpdateToOneWithWhereWithoutErrorLogsInput = {
+  where?: Prisma.TenantWhereInput
+  data: Prisma.XOR<Prisma.TenantUpdateWithoutErrorLogsInput, Prisma.TenantUncheckedUpdateWithoutErrorLogsInput>
+}
+
+export type TenantUpdateWithoutErrorLogsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  legalName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  logoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  website?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumTenantStatusFieldUpdateOperationsInput | $Enums.TenantStatus
+  defaultCurrency?: Prisma.EnumCurrencyFieldUpdateOperationsInput | $Enums.Currency
+  defaultTimezone?: Prisma.StringFieldUpdateOperationsInput | string
+  defaultLocale?: Prisma.StringFieldUpdateOperationsInput | string
+  timezone?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  patientAccount?: Prisma.PatientAccountUpdateManyWithoutTenantNestedInput
+  queueSequence?: Prisma.QueueSequenceUpdateManyWithoutTenantNestedInput
+  currentSubscription?: Prisma.TenantSubscriptionUpdateOneWithoutCurrentForTenantNestedInput
+  subscriptions?: Prisma.TenantSubscriptionUpdateManyWithoutTenantNestedInput
+  settings?: Prisma.TenantSettingUpdateManyWithoutTenantNestedInput
+  memberships?: Prisma.MembershipUpdateManyWithoutTenantNestedInput
+  membershipInvites?: Prisma.MembershipInviteUpdateManyWithoutTenantNestedInput
+  roles?: Prisma.RoleUpdateManyWithoutTenantNestedInput
+  locations?: Prisma.LocationUpdateManyWithoutTenantNestedInput
+  departments?: Prisma.DepartmentUpdateManyWithoutTenantNestedInput
+  staffProfiles?: Prisma.StaffProfileUpdateManyWithoutTenantNestedInput
+  staffAssignments?: Prisma.StaffAssignmentUpdateManyWithoutTenantNestedInput
+  staffCredentials?: Prisma.StaffCredentialUpdateManyWithoutTenantNestedInput
+  calendars?: Prisma.CalendarUpdateManyWithoutTenantNestedInput
+  calendarEvents?: Prisma.CalendarEventUpdateManyWithoutTenantNestedInput
+  shiftTemplates?: Prisma.ShiftTemplateUpdateManyWithoutTenantNestedInput
+  shifts?: Prisma.ShiftUpdateManyWithoutTenantNestedInput
+  shiftAttendances?: Prisma.ShiftAttendanceUpdateManyWithoutTenantNestedInput
+  shiftAttendanceBreaks?: Prisma.ShiftAttendanceBreakUpdateManyWithoutTenantNestedInput
+  shiftEodReports?: Prisma.ShiftEodReportUpdateManyWithoutTenantNestedInput
+  wards?: Prisma.WardUpdateManyWithoutTenantNestedInput
+  rooms?: Prisma.RoomUpdateManyWithoutTenantNestedInput
+  beds?: Prisma.BedUpdateManyWithoutTenantNestedInput
+  bedOccupancies?: Prisma.BedOccupancyUpdateManyWithoutTenantNestedInput
+  patients?: Prisma.PatientUpdateManyWithoutTenantNestedInput
+  allergies?: Prisma.AllergyUpdateManyWithoutTenantNestedInput
+  insurancePolicies?: Prisma.InsurancePolicyUpdateManyWithoutTenantNestedInput
+  emergencyContacts?: Prisma.EmergencyContactUpdateManyWithoutTenantNestedInput
+  appointments?: Prisma.AppointmentUpdateManyWithoutTenantNestedInput
+  encounters?: Prisma.EncounterUpdateManyWithoutTenantNestedInput
+  admissions?: Prisma.AdmissionUpdateManyWithoutTenantNestedInput
+  vitalSigns?: Prisma.VitalSignUpdateManyWithoutTenantNestedInput
+  diagnoses?: Prisma.DiagnosesUpdateManyWithoutTenantNestedInput
+  prescriptions?: Prisma.PrescriptionUpdateManyWithoutTenantNestedInput
+  prescriptionItems?: Prisma.PrescriptionItemUpdateManyWithoutTenantNestedInput
+  medications?: Prisma.MedicationUpdateManyWithoutTenantNestedInput
+  dispenseRecords?: Prisma.DispenseRecordUpdateManyWithoutTenantNestedInput
+  dispenseItems?: Prisma.DispenseItemUpdateManyWithoutTenantNestedInput
+  shiftSwapRequests?: Prisma.ShiftSwapRequestUpdateManyWithoutTenantNestedInput
+  incidents?: Prisma.IncidentUpdateManyWithoutTenantNestedInput
+  timesheets?: Prisma.TimesheetUpdateManyWithoutTenantNestedInput
+  timesheetContainers?: Prisma.TimesheetContainerUpdateManyWithoutTenantNestedInput
+  timesheetEntries?: Prisma.TimesheetEntryUpdateManyWithoutTenantNestedInput
+  attendanceEvents?: Prisma.AttendanceEventUpdateManyWithoutTenantNestedInput
+  leaveRequests?: Prisma.LeaveRequestUpdateManyWithoutTenantNestedInput
+  labTestCatalogs?: Prisma.LabTestCatalogUpdateManyWithoutTenantNestedInput
+  labOrders?: Prisma.LabOrderUpdateManyWithoutTenantNestedInput
+  labOrderItems?: Prisma.LabOrderItemUpdateManyWithoutTenantNestedInput
+  radiologyTestCatalogs?: Prisma.RadiologyTestCatalogUpdateManyWithoutTenantNestedInput
+  radiologyOrders?: Prisma.RadiologyOrderUpdateManyWithoutTenantNestedInput
+  radiologyOrderItems?: Prisma.RadiologyOrderItemUpdateManyWithoutTenantNestedInput
+  inventoryItems?: Prisma.InventoryItemUpdateManyWithoutTenantNestedInput
+  stockMovements?: Prisma.StockMovementUpdateManyWithoutTenantNestedInput
+  invoices?: Prisma.InvoiceUpdateManyWithoutTenantNestedInput
+  invoiceItems?: Prisma.InvoiceItemUpdateManyWithoutTenantNestedInput
+  payments?: Prisma.PaymentUpdateManyWithoutTenantNestedInput
+  tenantSubscriptionEvent?: Prisma.TenantSubscriptionEventUpdateManyWithoutTenantNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutTenantNestedInput
+  notifications?: Prisma.NotificationUpdateManyWithoutTenantNestedInput
+  files?: Prisma.FileAttachmentUpdateManyWithoutTenantNestedInput
+  mrnSequences?: Prisma.MrnSequenceUpdateManyWithoutTenantNestedInput
+  sentConnectionRequests?: Prisma.TenantConnectionUpdateManyWithoutRequesterTenantNestedInput
+  receivedConnectionRequests?: Prisma.TenantConnectionUpdateManyWithoutReceiverTenantNestedInput
+  transfersSent?: Prisma.PatientTransferUpdateManyWithoutSourceTenantNestedInput
+  transfersReceived?: Prisma.PatientTransferUpdateManyWithoutDestinationTenantNestedInput
+  tickets?: Prisma.TicketUpdateManyWithoutTenantNestedInput
+  ticketComments?: Prisma.TicketCommentUpdateManyWithoutTenantNestedInput
+  ticketAttachments?: Prisma.TicketAttachmentUpdateManyWithoutTenantNestedInput
+  ticketTags?: Prisma.TicketTagUpdateManyWithoutTenantNestedInput
+  ticketTagAssignments?: Prisma.TicketTagAssignmentUpdateManyWithoutTenantNestedInput
+  featureFlags?: Prisma.FeatureFlagUpdateManyWithoutTenantNestedInput
+  announcements?: Prisma.AnnouncementUpdateManyWithoutTenantNestedInput
+  staffCompensations?: Prisma.StaffCompensationUpdateManyWithoutTenantNestedInput
+  payrollCycles?: Prisma.PayrollCycleUpdateManyWithoutTenantNestedInput
+  payrollEntries?: Prisma.PayrollEntryUpdateManyWithoutTenantNestedInput
+}
+
+export type TenantUncheckedUpdateWithoutErrorLogsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  legalName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  logoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  website?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumTenantStatusFieldUpdateOperationsInput | $Enums.TenantStatus
+  defaultCurrency?: Prisma.EnumCurrencyFieldUpdateOperationsInput | $Enums.Currency
+  defaultTimezone?: Prisma.StringFieldUpdateOperationsInput | string
+  defaultLocale?: Prisma.StringFieldUpdateOperationsInput | string
+  currentSubscriptionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  timezone?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  patientAccount?: Prisma.PatientAccountUncheckedUpdateManyWithoutTenantNestedInput
+  queueSequence?: Prisma.QueueSequenceUncheckedUpdateManyWithoutTenantNestedInput
+  subscriptions?: Prisma.TenantSubscriptionUncheckedUpdateManyWithoutTenantNestedInput
+  settings?: Prisma.TenantSettingUncheckedUpdateManyWithoutTenantNestedInput
+  memberships?: Prisma.MembershipUncheckedUpdateManyWithoutTenantNestedInput
+  membershipInvites?: Prisma.MembershipInviteUncheckedUpdateManyWithoutTenantNestedInput
+  roles?: Prisma.RoleUncheckedUpdateManyWithoutTenantNestedInput
+  locations?: Prisma.LocationUncheckedUpdateManyWithoutTenantNestedInput
+  departments?: Prisma.DepartmentUncheckedUpdateManyWithoutTenantNestedInput
+  staffProfiles?: Prisma.StaffProfileUncheckedUpdateManyWithoutTenantNestedInput
+  staffAssignments?: Prisma.StaffAssignmentUncheckedUpdateManyWithoutTenantNestedInput
+  staffCredentials?: Prisma.StaffCredentialUncheckedUpdateManyWithoutTenantNestedInput
+  calendars?: Prisma.CalendarUncheckedUpdateManyWithoutTenantNestedInput
+  calendarEvents?: Prisma.CalendarEventUncheckedUpdateManyWithoutTenantNestedInput
+  shiftTemplates?: Prisma.ShiftTemplateUncheckedUpdateManyWithoutTenantNestedInput
+  shifts?: Prisma.ShiftUncheckedUpdateManyWithoutTenantNestedInput
+  shiftAttendances?: Prisma.ShiftAttendanceUncheckedUpdateManyWithoutTenantNestedInput
+  shiftAttendanceBreaks?: Prisma.ShiftAttendanceBreakUncheckedUpdateManyWithoutTenantNestedInput
+  shiftEodReports?: Prisma.ShiftEodReportUncheckedUpdateManyWithoutTenantNestedInput
+  wards?: Prisma.WardUncheckedUpdateManyWithoutTenantNestedInput
+  rooms?: Prisma.RoomUncheckedUpdateManyWithoutTenantNestedInput
+  beds?: Prisma.BedUncheckedUpdateManyWithoutTenantNestedInput
+  bedOccupancies?: Prisma.BedOccupancyUncheckedUpdateManyWithoutTenantNestedInput
+  patients?: Prisma.PatientUncheckedUpdateManyWithoutTenantNestedInput
+  allergies?: Prisma.AllergyUncheckedUpdateManyWithoutTenantNestedInput
+  insurancePolicies?: Prisma.InsurancePolicyUncheckedUpdateManyWithoutTenantNestedInput
+  emergencyContacts?: Prisma.EmergencyContactUncheckedUpdateManyWithoutTenantNestedInput
+  appointments?: Prisma.AppointmentUncheckedUpdateManyWithoutTenantNestedInput
+  encounters?: Prisma.EncounterUncheckedUpdateManyWithoutTenantNestedInput
+  admissions?: Prisma.AdmissionUncheckedUpdateManyWithoutTenantNestedInput
+  vitalSigns?: Prisma.VitalSignUncheckedUpdateManyWithoutTenantNestedInput
+  diagnoses?: Prisma.DiagnosesUncheckedUpdateManyWithoutTenantNestedInput
+  prescriptions?: Prisma.PrescriptionUncheckedUpdateManyWithoutTenantNestedInput
+  prescriptionItems?: Prisma.PrescriptionItemUncheckedUpdateManyWithoutTenantNestedInput
+  medications?: Prisma.MedicationUncheckedUpdateManyWithoutTenantNestedInput
+  dispenseRecords?: Prisma.DispenseRecordUncheckedUpdateManyWithoutTenantNestedInput
+  dispenseItems?: Prisma.DispenseItemUncheckedUpdateManyWithoutTenantNestedInput
+  shiftSwapRequests?: Prisma.ShiftSwapRequestUncheckedUpdateManyWithoutTenantNestedInput
+  incidents?: Prisma.IncidentUncheckedUpdateManyWithoutTenantNestedInput
+  timesheets?: Prisma.TimesheetUncheckedUpdateManyWithoutTenantNestedInput
+  timesheetContainers?: Prisma.TimesheetContainerUncheckedUpdateManyWithoutTenantNestedInput
+  timesheetEntries?: Prisma.TimesheetEntryUncheckedUpdateManyWithoutTenantNestedInput
+  attendanceEvents?: Prisma.AttendanceEventUncheckedUpdateManyWithoutTenantNestedInput
+  leaveRequests?: Prisma.LeaveRequestUncheckedUpdateManyWithoutTenantNestedInput
+  labTestCatalogs?: Prisma.LabTestCatalogUncheckedUpdateManyWithoutTenantNestedInput
+  labOrders?: Prisma.LabOrderUncheckedUpdateManyWithoutTenantNestedInput
+  labOrderItems?: Prisma.LabOrderItemUncheckedUpdateManyWithoutTenantNestedInput
+  radiologyTestCatalogs?: Prisma.RadiologyTestCatalogUncheckedUpdateManyWithoutTenantNestedInput
+  radiologyOrders?: Prisma.RadiologyOrderUncheckedUpdateManyWithoutTenantNestedInput
+  radiologyOrderItems?: Prisma.RadiologyOrderItemUncheckedUpdateManyWithoutTenantNestedInput
+  inventoryItems?: Prisma.InventoryItemUncheckedUpdateManyWithoutTenantNestedInput
+  stockMovements?: Prisma.StockMovementUncheckedUpdateManyWithoutTenantNestedInput
+  invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutTenantNestedInput
+  invoiceItems?: Prisma.InvoiceItemUncheckedUpdateManyWithoutTenantNestedInput
+  payments?: Prisma.PaymentUncheckedUpdateManyWithoutTenantNestedInput
+  tenantSubscriptionEvent?: Prisma.TenantSubscriptionEventUncheckedUpdateManyWithoutTenantNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutTenantNestedInput
+  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutTenantNestedInput
+  files?: Prisma.FileAttachmentUncheckedUpdateManyWithoutTenantNestedInput
+  mrnSequences?: Prisma.MrnSequenceUncheckedUpdateManyWithoutTenantNestedInput
+  sentConnectionRequests?: Prisma.TenantConnectionUncheckedUpdateManyWithoutRequesterTenantNestedInput
+  receivedConnectionRequests?: Prisma.TenantConnectionUncheckedUpdateManyWithoutReceiverTenantNestedInput
+  transfersSent?: Prisma.PatientTransferUncheckedUpdateManyWithoutSourceTenantNestedInput
+  transfersReceived?: Prisma.PatientTransferUncheckedUpdateManyWithoutDestinationTenantNestedInput
+  tickets?: Prisma.TicketUncheckedUpdateManyWithoutTenantNestedInput
+  ticketComments?: Prisma.TicketCommentUncheckedUpdateManyWithoutTenantNestedInput
+  ticketAttachments?: Prisma.TicketAttachmentUncheckedUpdateManyWithoutTenantNestedInput
+  ticketTags?: Prisma.TicketTagUncheckedUpdateManyWithoutTenantNestedInput
+  ticketTagAssignments?: Prisma.TicketTagAssignmentUncheckedUpdateManyWithoutTenantNestedInput
+  featureFlags?: Prisma.FeatureFlagUncheckedUpdateManyWithoutTenantNestedInput
+  announcements?: Prisma.AnnouncementUncheckedUpdateManyWithoutTenantNestedInput
+  staffCompensations?: Prisma.StaffCompensationUncheckedUpdateManyWithoutTenantNestedInput
+  payrollCycles?: Prisma.PayrollCycleUncheckedUpdateManyWithoutTenantNestedInput
+  payrollEntries?: Prisma.PayrollEntryUncheckedUpdateManyWithoutTenantNestedInput
+}
+
+export type TenantCreateWithoutFeatureFlagsInput = {
+  id?: string
+  name: string
+  slug: string
+  legalName?: string | null
+  logoUrl?: string | null
+  email?: string | null
+  phone?: string | null
+  website?: string | null
+  status?: $Enums.TenantStatus
+  defaultCurrency?: $Enums.Currency
+  defaultTimezone?: string
+  defaultLocale?: string
+  timezone?: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  deletedAt?: Date | string | null
+  patientAccount?: Prisma.PatientAccountCreateNestedManyWithoutTenantInput
+  queueSequence?: Prisma.QueueSequenceCreateNestedManyWithoutTenantInput
+  currentSubscription?: Prisma.TenantSubscriptionCreateNestedOneWithoutCurrentForTenantInput
+  subscriptions?: Prisma.TenantSubscriptionCreateNestedManyWithoutTenantInput
+  settings?: Prisma.TenantSettingCreateNestedManyWithoutTenantInput
+  memberships?: Prisma.MembershipCreateNestedManyWithoutTenantInput
+  membershipInvites?: Prisma.MembershipInviteCreateNestedManyWithoutTenantInput
+  roles?: Prisma.RoleCreateNestedManyWithoutTenantInput
+  locations?: Prisma.LocationCreateNestedManyWithoutTenantInput
+  departments?: Prisma.DepartmentCreateNestedManyWithoutTenantInput
+  staffProfiles?: Prisma.StaffProfileCreateNestedManyWithoutTenantInput
+  staffAssignments?: Prisma.StaffAssignmentCreateNestedManyWithoutTenantInput
+  staffCredentials?: Prisma.StaffCredentialCreateNestedManyWithoutTenantInput
+  calendars?: Prisma.CalendarCreateNestedManyWithoutTenantInput
+  calendarEvents?: Prisma.CalendarEventCreateNestedManyWithoutTenantInput
+  shiftTemplates?: Prisma.ShiftTemplateCreateNestedManyWithoutTenantInput
+  shifts?: Prisma.ShiftCreateNestedManyWithoutTenantInput
+  shiftAttendances?: Prisma.ShiftAttendanceCreateNestedManyWithoutTenantInput
+  shiftAttendanceBreaks?: Prisma.ShiftAttendanceBreakCreateNestedManyWithoutTenantInput
+  shiftEodReports?: Prisma.ShiftEodReportCreateNestedManyWithoutTenantInput
+  wards?: Prisma.WardCreateNestedManyWithoutTenantInput
+  rooms?: Prisma.RoomCreateNestedManyWithoutTenantInput
+  beds?: Prisma.BedCreateNestedManyWithoutTenantInput
+  bedOccupancies?: Prisma.BedOccupancyCreateNestedManyWithoutTenantInput
+  patients?: Prisma.PatientCreateNestedManyWithoutTenantInput
+  allergies?: Prisma.AllergyCreateNestedManyWithoutTenantInput
+  insurancePolicies?: Prisma.InsurancePolicyCreateNestedManyWithoutTenantInput
+  emergencyContacts?: Prisma.EmergencyContactCreateNestedManyWithoutTenantInput
+  appointments?: Prisma.AppointmentCreateNestedManyWithoutTenantInput
+  encounters?: Prisma.EncounterCreateNestedManyWithoutTenantInput
+  admissions?: Prisma.AdmissionCreateNestedManyWithoutTenantInput
+  vitalSigns?: Prisma.VitalSignCreateNestedManyWithoutTenantInput
+  diagnoses?: Prisma.DiagnosesCreateNestedManyWithoutTenantInput
+  prescriptions?: Prisma.PrescriptionCreateNestedManyWithoutTenantInput
+  prescriptionItems?: Prisma.PrescriptionItemCreateNestedManyWithoutTenantInput
+  medications?: Prisma.MedicationCreateNestedManyWithoutTenantInput
+  dispenseRecords?: Prisma.DispenseRecordCreateNestedManyWithoutTenantInput
+  dispenseItems?: Prisma.DispenseItemCreateNestedManyWithoutTenantInput
+  shiftSwapRequests?: Prisma.ShiftSwapRequestCreateNestedManyWithoutTenantInput
+  incidents?: Prisma.IncidentCreateNestedManyWithoutTenantInput
+  timesheets?: Prisma.TimesheetCreateNestedManyWithoutTenantInput
+  timesheetContainers?: Prisma.TimesheetContainerCreateNestedManyWithoutTenantInput
+  timesheetEntries?: Prisma.TimesheetEntryCreateNestedManyWithoutTenantInput
+  attendanceEvents?: Prisma.AttendanceEventCreateNestedManyWithoutTenantInput
+  leaveRequests?: Prisma.LeaveRequestCreateNestedManyWithoutTenantInput
+  labTestCatalogs?: Prisma.LabTestCatalogCreateNestedManyWithoutTenantInput
+  labOrders?: Prisma.LabOrderCreateNestedManyWithoutTenantInput
+  labOrderItems?: Prisma.LabOrderItemCreateNestedManyWithoutTenantInput
+  radiologyTestCatalogs?: Prisma.RadiologyTestCatalogCreateNestedManyWithoutTenantInput
+  radiologyOrders?: Prisma.RadiologyOrderCreateNestedManyWithoutTenantInput
+  radiologyOrderItems?: Prisma.RadiologyOrderItemCreateNestedManyWithoutTenantInput
+  inventoryItems?: Prisma.InventoryItemCreateNestedManyWithoutTenantInput
+  stockMovements?: Prisma.StockMovementCreateNestedManyWithoutTenantInput
+  invoices?: Prisma.InvoiceCreateNestedManyWithoutTenantInput
+  invoiceItems?: Prisma.InvoiceItemCreateNestedManyWithoutTenantInput
+  payments?: Prisma.PaymentCreateNestedManyWithoutTenantInput
+  tenantSubscriptionEvent?: Prisma.TenantSubscriptionEventCreateNestedManyWithoutTenantInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutTenantInput
+  notifications?: Prisma.NotificationCreateNestedManyWithoutTenantInput
+  files?: Prisma.FileAttachmentCreateNestedManyWithoutTenantInput
+  mrnSequences?: Prisma.MrnSequenceCreateNestedManyWithoutTenantInput
+  sentConnectionRequests?: Prisma.TenantConnectionCreateNestedManyWithoutRequesterTenantInput
+  receivedConnectionRequests?: Prisma.TenantConnectionCreateNestedManyWithoutReceiverTenantInput
+  transfersSent?: Prisma.PatientTransferCreateNestedManyWithoutSourceTenantInput
+  transfersReceived?: Prisma.PatientTransferCreateNestedManyWithoutDestinationTenantInput
+  tickets?: Prisma.TicketCreateNestedManyWithoutTenantInput
+  ticketComments?: Prisma.TicketCommentCreateNestedManyWithoutTenantInput
+  ticketAttachments?: Prisma.TicketAttachmentCreateNestedManyWithoutTenantInput
+  ticketTags?: Prisma.TicketTagCreateNestedManyWithoutTenantInput
+  ticketTagAssignments?: Prisma.TicketTagAssignmentCreateNestedManyWithoutTenantInput
+  errorLogs?: Prisma.ErrorLogCreateNestedManyWithoutTenantInput
+  announcements?: Prisma.AnnouncementCreateNestedManyWithoutTenantInput
+  staffCompensations?: Prisma.StaffCompensationCreateNestedManyWithoutTenantInput
+  payrollCycles?: Prisma.PayrollCycleCreateNestedManyWithoutTenantInput
+  payrollEntries?: Prisma.PayrollEntryCreateNestedManyWithoutTenantInput
+}
+
+export type TenantUncheckedCreateWithoutFeatureFlagsInput = {
+  id?: string
+  name: string
+  slug: string
+  legalName?: string | null
+  logoUrl?: string | null
+  email?: string | null
+  phone?: string | null
+  website?: string | null
+  status?: $Enums.TenantStatus
+  defaultCurrency?: $Enums.Currency
+  defaultTimezone?: string
+  defaultLocale?: string
+  currentSubscriptionId?: string | null
+  timezone?: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  deletedAt?: Date | string | null
+  patientAccount?: Prisma.PatientAccountUncheckedCreateNestedManyWithoutTenantInput
+  queueSequence?: Prisma.QueueSequenceUncheckedCreateNestedManyWithoutTenantInput
+  subscriptions?: Prisma.TenantSubscriptionUncheckedCreateNestedManyWithoutTenantInput
+  settings?: Prisma.TenantSettingUncheckedCreateNestedManyWithoutTenantInput
+  memberships?: Prisma.MembershipUncheckedCreateNestedManyWithoutTenantInput
+  membershipInvites?: Prisma.MembershipInviteUncheckedCreateNestedManyWithoutTenantInput
+  roles?: Prisma.RoleUncheckedCreateNestedManyWithoutTenantInput
+  locations?: Prisma.LocationUncheckedCreateNestedManyWithoutTenantInput
+  departments?: Prisma.DepartmentUncheckedCreateNestedManyWithoutTenantInput
+  staffProfiles?: Prisma.StaffProfileUncheckedCreateNestedManyWithoutTenantInput
+  staffAssignments?: Prisma.StaffAssignmentUncheckedCreateNestedManyWithoutTenantInput
+  staffCredentials?: Prisma.StaffCredentialUncheckedCreateNestedManyWithoutTenantInput
+  calendars?: Prisma.CalendarUncheckedCreateNestedManyWithoutTenantInput
+  calendarEvents?: Prisma.CalendarEventUncheckedCreateNestedManyWithoutTenantInput
+  shiftTemplates?: Prisma.ShiftTemplateUncheckedCreateNestedManyWithoutTenantInput
+  shifts?: Prisma.ShiftUncheckedCreateNestedManyWithoutTenantInput
+  shiftAttendances?: Prisma.ShiftAttendanceUncheckedCreateNestedManyWithoutTenantInput
+  shiftAttendanceBreaks?: Prisma.ShiftAttendanceBreakUncheckedCreateNestedManyWithoutTenantInput
+  shiftEodReports?: Prisma.ShiftEodReportUncheckedCreateNestedManyWithoutTenantInput
+  wards?: Prisma.WardUncheckedCreateNestedManyWithoutTenantInput
+  rooms?: Prisma.RoomUncheckedCreateNestedManyWithoutTenantInput
+  beds?: Prisma.BedUncheckedCreateNestedManyWithoutTenantInput
+  bedOccupancies?: Prisma.BedOccupancyUncheckedCreateNestedManyWithoutTenantInput
+  patients?: Prisma.PatientUncheckedCreateNestedManyWithoutTenantInput
+  allergies?: Prisma.AllergyUncheckedCreateNestedManyWithoutTenantInput
+  insurancePolicies?: Prisma.InsurancePolicyUncheckedCreateNestedManyWithoutTenantInput
+  emergencyContacts?: Prisma.EmergencyContactUncheckedCreateNestedManyWithoutTenantInput
+  appointments?: Prisma.AppointmentUncheckedCreateNestedManyWithoutTenantInput
+  encounters?: Prisma.EncounterUncheckedCreateNestedManyWithoutTenantInput
+  admissions?: Prisma.AdmissionUncheckedCreateNestedManyWithoutTenantInput
+  vitalSigns?: Prisma.VitalSignUncheckedCreateNestedManyWithoutTenantInput
+  diagnoses?: Prisma.DiagnosesUncheckedCreateNestedManyWithoutTenantInput
+  prescriptions?: Prisma.PrescriptionUncheckedCreateNestedManyWithoutTenantInput
+  prescriptionItems?: Prisma.PrescriptionItemUncheckedCreateNestedManyWithoutTenantInput
+  medications?: Prisma.MedicationUncheckedCreateNestedManyWithoutTenantInput
+  dispenseRecords?: Prisma.DispenseRecordUncheckedCreateNestedManyWithoutTenantInput
+  dispenseItems?: Prisma.DispenseItemUncheckedCreateNestedManyWithoutTenantInput
+  shiftSwapRequests?: Prisma.ShiftSwapRequestUncheckedCreateNestedManyWithoutTenantInput
+  incidents?: Prisma.IncidentUncheckedCreateNestedManyWithoutTenantInput
+  timesheets?: Prisma.TimesheetUncheckedCreateNestedManyWithoutTenantInput
+  timesheetContainers?: Prisma.TimesheetContainerUncheckedCreateNestedManyWithoutTenantInput
+  timesheetEntries?: Prisma.TimesheetEntryUncheckedCreateNestedManyWithoutTenantInput
+  attendanceEvents?: Prisma.AttendanceEventUncheckedCreateNestedManyWithoutTenantInput
+  leaveRequests?: Prisma.LeaveRequestUncheckedCreateNestedManyWithoutTenantInput
+  labTestCatalogs?: Prisma.LabTestCatalogUncheckedCreateNestedManyWithoutTenantInput
+  labOrders?: Prisma.LabOrderUncheckedCreateNestedManyWithoutTenantInput
+  labOrderItems?: Prisma.LabOrderItemUncheckedCreateNestedManyWithoutTenantInput
+  radiologyTestCatalogs?: Prisma.RadiologyTestCatalogUncheckedCreateNestedManyWithoutTenantInput
+  radiologyOrders?: Prisma.RadiologyOrderUncheckedCreateNestedManyWithoutTenantInput
+  radiologyOrderItems?: Prisma.RadiologyOrderItemUncheckedCreateNestedManyWithoutTenantInput
+  inventoryItems?: Prisma.InventoryItemUncheckedCreateNestedManyWithoutTenantInput
+  stockMovements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutTenantInput
+  invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutTenantInput
+  invoiceItems?: Prisma.InvoiceItemUncheckedCreateNestedManyWithoutTenantInput
+  payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutTenantInput
+  tenantSubscriptionEvent?: Prisma.TenantSubscriptionEventUncheckedCreateNestedManyWithoutTenantInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutTenantInput
+  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutTenantInput
+  files?: Prisma.FileAttachmentUncheckedCreateNestedManyWithoutTenantInput
+  mrnSequences?: Prisma.MrnSequenceUncheckedCreateNestedManyWithoutTenantInput
+  sentConnectionRequests?: Prisma.TenantConnectionUncheckedCreateNestedManyWithoutRequesterTenantInput
+  receivedConnectionRequests?: Prisma.TenantConnectionUncheckedCreateNestedManyWithoutReceiverTenantInput
+  transfersSent?: Prisma.PatientTransferUncheckedCreateNestedManyWithoutSourceTenantInput
+  transfersReceived?: Prisma.PatientTransferUncheckedCreateNestedManyWithoutDestinationTenantInput
+  tickets?: Prisma.TicketUncheckedCreateNestedManyWithoutTenantInput
+  ticketComments?: Prisma.TicketCommentUncheckedCreateNestedManyWithoutTenantInput
+  ticketAttachments?: Prisma.TicketAttachmentUncheckedCreateNestedManyWithoutTenantInput
+  ticketTags?: Prisma.TicketTagUncheckedCreateNestedManyWithoutTenantInput
+  ticketTagAssignments?: Prisma.TicketTagAssignmentUncheckedCreateNestedManyWithoutTenantInput
+  errorLogs?: Prisma.ErrorLogUncheckedCreateNestedManyWithoutTenantInput
+  announcements?: Prisma.AnnouncementUncheckedCreateNestedManyWithoutTenantInput
+  staffCompensations?: Prisma.StaffCompensationUncheckedCreateNestedManyWithoutTenantInput
+  payrollCycles?: Prisma.PayrollCycleUncheckedCreateNestedManyWithoutTenantInput
+  payrollEntries?: Prisma.PayrollEntryUncheckedCreateNestedManyWithoutTenantInput
+}
+
+export type TenantCreateOrConnectWithoutFeatureFlagsInput = {
+  where: Prisma.TenantWhereUniqueInput
+  create: Prisma.XOR<Prisma.TenantCreateWithoutFeatureFlagsInput, Prisma.TenantUncheckedCreateWithoutFeatureFlagsInput>
+}
+
+export type TenantUpsertWithoutFeatureFlagsInput = {
+  update: Prisma.XOR<Prisma.TenantUpdateWithoutFeatureFlagsInput, Prisma.TenantUncheckedUpdateWithoutFeatureFlagsInput>
+  create: Prisma.XOR<Prisma.TenantCreateWithoutFeatureFlagsInput, Prisma.TenantUncheckedCreateWithoutFeatureFlagsInput>
+  where?: Prisma.TenantWhereInput
+}
+
+export type TenantUpdateToOneWithWhereWithoutFeatureFlagsInput = {
+  where?: Prisma.TenantWhereInput
+  data: Prisma.XOR<Prisma.TenantUpdateWithoutFeatureFlagsInput, Prisma.TenantUncheckedUpdateWithoutFeatureFlagsInput>
+}
+
+export type TenantUpdateWithoutFeatureFlagsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  legalName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  logoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  website?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumTenantStatusFieldUpdateOperationsInput | $Enums.TenantStatus
+  defaultCurrency?: Prisma.EnumCurrencyFieldUpdateOperationsInput | $Enums.Currency
+  defaultTimezone?: Prisma.StringFieldUpdateOperationsInput | string
+  defaultLocale?: Prisma.StringFieldUpdateOperationsInput | string
+  timezone?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  patientAccount?: Prisma.PatientAccountUpdateManyWithoutTenantNestedInput
+  queueSequence?: Prisma.QueueSequenceUpdateManyWithoutTenantNestedInput
+  currentSubscription?: Prisma.TenantSubscriptionUpdateOneWithoutCurrentForTenantNestedInput
+  subscriptions?: Prisma.TenantSubscriptionUpdateManyWithoutTenantNestedInput
+  settings?: Prisma.TenantSettingUpdateManyWithoutTenantNestedInput
+  memberships?: Prisma.MembershipUpdateManyWithoutTenantNestedInput
+  membershipInvites?: Prisma.MembershipInviteUpdateManyWithoutTenantNestedInput
+  roles?: Prisma.RoleUpdateManyWithoutTenantNestedInput
+  locations?: Prisma.LocationUpdateManyWithoutTenantNestedInput
+  departments?: Prisma.DepartmentUpdateManyWithoutTenantNestedInput
+  staffProfiles?: Prisma.StaffProfileUpdateManyWithoutTenantNestedInput
+  staffAssignments?: Prisma.StaffAssignmentUpdateManyWithoutTenantNestedInput
+  staffCredentials?: Prisma.StaffCredentialUpdateManyWithoutTenantNestedInput
+  calendars?: Prisma.CalendarUpdateManyWithoutTenantNestedInput
+  calendarEvents?: Prisma.CalendarEventUpdateManyWithoutTenantNestedInput
+  shiftTemplates?: Prisma.ShiftTemplateUpdateManyWithoutTenantNestedInput
+  shifts?: Prisma.ShiftUpdateManyWithoutTenantNestedInput
+  shiftAttendances?: Prisma.ShiftAttendanceUpdateManyWithoutTenantNestedInput
+  shiftAttendanceBreaks?: Prisma.ShiftAttendanceBreakUpdateManyWithoutTenantNestedInput
+  shiftEodReports?: Prisma.ShiftEodReportUpdateManyWithoutTenantNestedInput
+  wards?: Prisma.WardUpdateManyWithoutTenantNestedInput
+  rooms?: Prisma.RoomUpdateManyWithoutTenantNestedInput
+  beds?: Prisma.BedUpdateManyWithoutTenantNestedInput
+  bedOccupancies?: Prisma.BedOccupancyUpdateManyWithoutTenantNestedInput
+  patients?: Prisma.PatientUpdateManyWithoutTenantNestedInput
+  allergies?: Prisma.AllergyUpdateManyWithoutTenantNestedInput
+  insurancePolicies?: Prisma.InsurancePolicyUpdateManyWithoutTenantNestedInput
+  emergencyContacts?: Prisma.EmergencyContactUpdateManyWithoutTenantNestedInput
+  appointments?: Prisma.AppointmentUpdateManyWithoutTenantNestedInput
+  encounters?: Prisma.EncounterUpdateManyWithoutTenantNestedInput
+  admissions?: Prisma.AdmissionUpdateManyWithoutTenantNestedInput
+  vitalSigns?: Prisma.VitalSignUpdateManyWithoutTenantNestedInput
+  diagnoses?: Prisma.DiagnosesUpdateManyWithoutTenantNestedInput
+  prescriptions?: Prisma.PrescriptionUpdateManyWithoutTenantNestedInput
+  prescriptionItems?: Prisma.PrescriptionItemUpdateManyWithoutTenantNestedInput
+  medications?: Prisma.MedicationUpdateManyWithoutTenantNestedInput
+  dispenseRecords?: Prisma.DispenseRecordUpdateManyWithoutTenantNestedInput
+  dispenseItems?: Prisma.DispenseItemUpdateManyWithoutTenantNestedInput
+  shiftSwapRequests?: Prisma.ShiftSwapRequestUpdateManyWithoutTenantNestedInput
+  incidents?: Prisma.IncidentUpdateManyWithoutTenantNestedInput
+  timesheets?: Prisma.TimesheetUpdateManyWithoutTenantNestedInput
+  timesheetContainers?: Prisma.TimesheetContainerUpdateManyWithoutTenantNestedInput
+  timesheetEntries?: Prisma.TimesheetEntryUpdateManyWithoutTenantNestedInput
+  attendanceEvents?: Prisma.AttendanceEventUpdateManyWithoutTenantNestedInput
+  leaveRequests?: Prisma.LeaveRequestUpdateManyWithoutTenantNestedInput
+  labTestCatalogs?: Prisma.LabTestCatalogUpdateManyWithoutTenantNestedInput
+  labOrders?: Prisma.LabOrderUpdateManyWithoutTenantNestedInput
+  labOrderItems?: Prisma.LabOrderItemUpdateManyWithoutTenantNestedInput
+  radiologyTestCatalogs?: Prisma.RadiologyTestCatalogUpdateManyWithoutTenantNestedInput
+  radiologyOrders?: Prisma.RadiologyOrderUpdateManyWithoutTenantNestedInput
+  radiologyOrderItems?: Prisma.RadiologyOrderItemUpdateManyWithoutTenantNestedInput
+  inventoryItems?: Prisma.InventoryItemUpdateManyWithoutTenantNestedInput
+  stockMovements?: Prisma.StockMovementUpdateManyWithoutTenantNestedInput
+  invoices?: Prisma.InvoiceUpdateManyWithoutTenantNestedInput
+  invoiceItems?: Prisma.InvoiceItemUpdateManyWithoutTenantNestedInput
+  payments?: Prisma.PaymentUpdateManyWithoutTenantNestedInput
+  tenantSubscriptionEvent?: Prisma.TenantSubscriptionEventUpdateManyWithoutTenantNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutTenantNestedInput
+  notifications?: Prisma.NotificationUpdateManyWithoutTenantNestedInput
+  files?: Prisma.FileAttachmentUpdateManyWithoutTenantNestedInput
+  mrnSequences?: Prisma.MrnSequenceUpdateManyWithoutTenantNestedInput
+  sentConnectionRequests?: Prisma.TenantConnectionUpdateManyWithoutRequesterTenantNestedInput
+  receivedConnectionRequests?: Prisma.TenantConnectionUpdateManyWithoutReceiverTenantNestedInput
+  transfersSent?: Prisma.PatientTransferUpdateManyWithoutSourceTenantNestedInput
+  transfersReceived?: Prisma.PatientTransferUpdateManyWithoutDestinationTenantNestedInput
+  tickets?: Prisma.TicketUpdateManyWithoutTenantNestedInput
+  ticketComments?: Prisma.TicketCommentUpdateManyWithoutTenantNestedInput
+  ticketAttachments?: Prisma.TicketAttachmentUpdateManyWithoutTenantNestedInput
+  ticketTags?: Prisma.TicketTagUpdateManyWithoutTenantNestedInput
+  ticketTagAssignments?: Prisma.TicketTagAssignmentUpdateManyWithoutTenantNestedInput
+  errorLogs?: Prisma.ErrorLogUpdateManyWithoutTenantNestedInput
+  announcements?: Prisma.AnnouncementUpdateManyWithoutTenantNestedInput
+  staffCompensations?: Prisma.StaffCompensationUpdateManyWithoutTenantNestedInput
+  payrollCycles?: Prisma.PayrollCycleUpdateManyWithoutTenantNestedInput
+  payrollEntries?: Prisma.PayrollEntryUpdateManyWithoutTenantNestedInput
+}
+
+export type TenantUncheckedUpdateWithoutFeatureFlagsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  legalName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  logoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  website?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumTenantStatusFieldUpdateOperationsInput | $Enums.TenantStatus
+  defaultCurrency?: Prisma.EnumCurrencyFieldUpdateOperationsInput | $Enums.Currency
+  defaultTimezone?: Prisma.StringFieldUpdateOperationsInput | string
+  defaultLocale?: Prisma.StringFieldUpdateOperationsInput | string
+  currentSubscriptionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  timezone?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  patientAccount?: Prisma.PatientAccountUncheckedUpdateManyWithoutTenantNestedInput
+  queueSequence?: Prisma.QueueSequenceUncheckedUpdateManyWithoutTenantNestedInput
+  subscriptions?: Prisma.TenantSubscriptionUncheckedUpdateManyWithoutTenantNestedInput
+  settings?: Prisma.TenantSettingUncheckedUpdateManyWithoutTenantNestedInput
+  memberships?: Prisma.MembershipUncheckedUpdateManyWithoutTenantNestedInput
+  membershipInvites?: Prisma.MembershipInviteUncheckedUpdateManyWithoutTenantNestedInput
+  roles?: Prisma.RoleUncheckedUpdateManyWithoutTenantNestedInput
+  locations?: Prisma.LocationUncheckedUpdateManyWithoutTenantNestedInput
+  departments?: Prisma.DepartmentUncheckedUpdateManyWithoutTenantNestedInput
+  staffProfiles?: Prisma.StaffProfileUncheckedUpdateManyWithoutTenantNestedInput
+  staffAssignments?: Prisma.StaffAssignmentUncheckedUpdateManyWithoutTenantNestedInput
+  staffCredentials?: Prisma.StaffCredentialUncheckedUpdateManyWithoutTenantNestedInput
+  calendars?: Prisma.CalendarUncheckedUpdateManyWithoutTenantNestedInput
+  calendarEvents?: Prisma.CalendarEventUncheckedUpdateManyWithoutTenantNestedInput
+  shiftTemplates?: Prisma.ShiftTemplateUncheckedUpdateManyWithoutTenantNestedInput
+  shifts?: Prisma.ShiftUncheckedUpdateManyWithoutTenantNestedInput
+  shiftAttendances?: Prisma.ShiftAttendanceUncheckedUpdateManyWithoutTenantNestedInput
+  shiftAttendanceBreaks?: Prisma.ShiftAttendanceBreakUncheckedUpdateManyWithoutTenantNestedInput
+  shiftEodReports?: Prisma.ShiftEodReportUncheckedUpdateManyWithoutTenantNestedInput
+  wards?: Prisma.WardUncheckedUpdateManyWithoutTenantNestedInput
+  rooms?: Prisma.RoomUncheckedUpdateManyWithoutTenantNestedInput
+  beds?: Prisma.BedUncheckedUpdateManyWithoutTenantNestedInput
+  bedOccupancies?: Prisma.BedOccupancyUncheckedUpdateManyWithoutTenantNestedInput
+  patients?: Prisma.PatientUncheckedUpdateManyWithoutTenantNestedInput
+  allergies?: Prisma.AllergyUncheckedUpdateManyWithoutTenantNestedInput
+  insurancePolicies?: Prisma.InsurancePolicyUncheckedUpdateManyWithoutTenantNestedInput
+  emergencyContacts?: Prisma.EmergencyContactUncheckedUpdateManyWithoutTenantNestedInput
+  appointments?: Prisma.AppointmentUncheckedUpdateManyWithoutTenantNestedInput
+  encounters?: Prisma.EncounterUncheckedUpdateManyWithoutTenantNestedInput
+  admissions?: Prisma.AdmissionUncheckedUpdateManyWithoutTenantNestedInput
+  vitalSigns?: Prisma.VitalSignUncheckedUpdateManyWithoutTenantNestedInput
+  diagnoses?: Prisma.DiagnosesUncheckedUpdateManyWithoutTenantNestedInput
+  prescriptions?: Prisma.PrescriptionUncheckedUpdateManyWithoutTenantNestedInput
+  prescriptionItems?: Prisma.PrescriptionItemUncheckedUpdateManyWithoutTenantNestedInput
+  medications?: Prisma.MedicationUncheckedUpdateManyWithoutTenantNestedInput
+  dispenseRecords?: Prisma.DispenseRecordUncheckedUpdateManyWithoutTenantNestedInput
+  dispenseItems?: Prisma.DispenseItemUncheckedUpdateManyWithoutTenantNestedInput
+  shiftSwapRequests?: Prisma.ShiftSwapRequestUncheckedUpdateManyWithoutTenantNestedInput
+  incidents?: Prisma.IncidentUncheckedUpdateManyWithoutTenantNestedInput
+  timesheets?: Prisma.TimesheetUncheckedUpdateManyWithoutTenantNestedInput
+  timesheetContainers?: Prisma.TimesheetContainerUncheckedUpdateManyWithoutTenantNestedInput
+  timesheetEntries?: Prisma.TimesheetEntryUncheckedUpdateManyWithoutTenantNestedInput
+  attendanceEvents?: Prisma.AttendanceEventUncheckedUpdateManyWithoutTenantNestedInput
+  leaveRequests?: Prisma.LeaveRequestUncheckedUpdateManyWithoutTenantNestedInput
+  labTestCatalogs?: Prisma.LabTestCatalogUncheckedUpdateManyWithoutTenantNestedInput
+  labOrders?: Prisma.LabOrderUncheckedUpdateManyWithoutTenantNestedInput
+  labOrderItems?: Prisma.LabOrderItemUncheckedUpdateManyWithoutTenantNestedInput
+  radiologyTestCatalogs?: Prisma.RadiologyTestCatalogUncheckedUpdateManyWithoutTenantNestedInput
+  radiologyOrders?: Prisma.RadiologyOrderUncheckedUpdateManyWithoutTenantNestedInput
+  radiologyOrderItems?: Prisma.RadiologyOrderItemUncheckedUpdateManyWithoutTenantNestedInput
+  inventoryItems?: Prisma.InventoryItemUncheckedUpdateManyWithoutTenantNestedInput
+  stockMovements?: Prisma.StockMovementUncheckedUpdateManyWithoutTenantNestedInput
+  invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutTenantNestedInput
+  invoiceItems?: Prisma.InvoiceItemUncheckedUpdateManyWithoutTenantNestedInput
+  payments?: Prisma.PaymentUncheckedUpdateManyWithoutTenantNestedInput
+  tenantSubscriptionEvent?: Prisma.TenantSubscriptionEventUncheckedUpdateManyWithoutTenantNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutTenantNestedInput
+  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutTenantNestedInput
+  files?: Prisma.FileAttachmentUncheckedUpdateManyWithoutTenantNestedInput
+  mrnSequences?: Prisma.MrnSequenceUncheckedUpdateManyWithoutTenantNestedInput
+  sentConnectionRequests?: Prisma.TenantConnectionUncheckedUpdateManyWithoutRequesterTenantNestedInput
+  receivedConnectionRequests?: Prisma.TenantConnectionUncheckedUpdateManyWithoutReceiverTenantNestedInput
+  transfersSent?: Prisma.PatientTransferUncheckedUpdateManyWithoutSourceTenantNestedInput
+  transfersReceived?: Prisma.PatientTransferUncheckedUpdateManyWithoutDestinationTenantNestedInput
+  tickets?: Prisma.TicketUncheckedUpdateManyWithoutTenantNestedInput
+  ticketComments?: Prisma.TicketCommentUncheckedUpdateManyWithoutTenantNestedInput
+  ticketAttachments?: Prisma.TicketAttachmentUncheckedUpdateManyWithoutTenantNestedInput
+  ticketTags?: Prisma.TicketTagUncheckedUpdateManyWithoutTenantNestedInput
+  ticketTagAssignments?: Prisma.TicketTagAssignmentUncheckedUpdateManyWithoutTenantNestedInput
+  errorLogs?: Prisma.ErrorLogUncheckedUpdateManyWithoutTenantNestedInput
+  announcements?: Prisma.AnnouncementUncheckedUpdateManyWithoutTenantNestedInput
+  staffCompensations?: Prisma.StaffCompensationUncheckedUpdateManyWithoutTenantNestedInput
+  payrollCycles?: Prisma.PayrollCycleUncheckedUpdateManyWithoutTenantNestedInput
+  payrollEntries?: Prisma.PayrollEntryUncheckedUpdateManyWithoutTenantNestedInput
+}
+
+export type TenantCreateWithoutAnnouncementsInput = {
+  id?: string
+  name: string
+  slug: string
+  legalName?: string | null
+  logoUrl?: string | null
+  email?: string | null
+  phone?: string | null
+  website?: string | null
+  status?: $Enums.TenantStatus
+  defaultCurrency?: $Enums.Currency
+  defaultTimezone?: string
+  defaultLocale?: string
+  timezone?: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  deletedAt?: Date | string | null
+  patientAccount?: Prisma.PatientAccountCreateNestedManyWithoutTenantInput
+  queueSequence?: Prisma.QueueSequenceCreateNestedManyWithoutTenantInput
+  currentSubscription?: Prisma.TenantSubscriptionCreateNestedOneWithoutCurrentForTenantInput
+  subscriptions?: Prisma.TenantSubscriptionCreateNestedManyWithoutTenantInput
+  settings?: Prisma.TenantSettingCreateNestedManyWithoutTenantInput
+  memberships?: Prisma.MembershipCreateNestedManyWithoutTenantInput
+  membershipInvites?: Prisma.MembershipInviteCreateNestedManyWithoutTenantInput
+  roles?: Prisma.RoleCreateNestedManyWithoutTenantInput
+  locations?: Prisma.LocationCreateNestedManyWithoutTenantInput
+  departments?: Prisma.DepartmentCreateNestedManyWithoutTenantInput
+  staffProfiles?: Prisma.StaffProfileCreateNestedManyWithoutTenantInput
+  staffAssignments?: Prisma.StaffAssignmentCreateNestedManyWithoutTenantInput
+  staffCredentials?: Prisma.StaffCredentialCreateNestedManyWithoutTenantInput
+  calendars?: Prisma.CalendarCreateNestedManyWithoutTenantInput
+  calendarEvents?: Prisma.CalendarEventCreateNestedManyWithoutTenantInput
+  shiftTemplates?: Prisma.ShiftTemplateCreateNestedManyWithoutTenantInput
+  shifts?: Prisma.ShiftCreateNestedManyWithoutTenantInput
+  shiftAttendances?: Prisma.ShiftAttendanceCreateNestedManyWithoutTenantInput
+  shiftAttendanceBreaks?: Prisma.ShiftAttendanceBreakCreateNestedManyWithoutTenantInput
+  shiftEodReports?: Prisma.ShiftEodReportCreateNestedManyWithoutTenantInput
+  wards?: Prisma.WardCreateNestedManyWithoutTenantInput
+  rooms?: Prisma.RoomCreateNestedManyWithoutTenantInput
+  beds?: Prisma.BedCreateNestedManyWithoutTenantInput
+  bedOccupancies?: Prisma.BedOccupancyCreateNestedManyWithoutTenantInput
+  patients?: Prisma.PatientCreateNestedManyWithoutTenantInput
+  allergies?: Prisma.AllergyCreateNestedManyWithoutTenantInput
+  insurancePolicies?: Prisma.InsurancePolicyCreateNestedManyWithoutTenantInput
+  emergencyContacts?: Prisma.EmergencyContactCreateNestedManyWithoutTenantInput
+  appointments?: Prisma.AppointmentCreateNestedManyWithoutTenantInput
+  encounters?: Prisma.EncounterCreateNestedManyWithoutTenantInput
+  admissions?: Prisma.AdmissionCreateNestedManyWithoutTenantInput
+  vitalSigns?: Prisma.VitalSignCreateNestedManyWithoutTenantInput
+  diagnoses?: Prisma.DiagnosesCreateNestedManyWithoutTenantInput
+  prescriptions?: Prisma.PrescriptionCreateNestedManyWithoutTenantInput
+  prescriptionItems?: Prisma.PrescriptionItemCreateNestedManyWithoutTenantInput
+  medications?: Prisma.MedicationCreateNestedManyWithoutTenantInput
+  dispenseRecords?: Prisma.DispenseRecordCreateNestedManyWithoutTenantInput
+  dispenseItems?: Prisma.DispenseItemCreateNestedManyWithoutTenantInput
+  shiftSwapRequests?: Prisma.ShiftSwapRequestCreateNestedManyWithoutTenantInput
+  incidents?: Prisma.IncidentCreateNestedManyWithoutTenantInput
+  timesheets?: Prisma.TimesheetCreateNestedManyWithoutTenantInput
+  timesheetContainers?: Prisma.TimesheetContainerCreateNestedManyWithoutTenantInput
+  timesheetEntries?: Prisma.TimesheetEntryCreateNestedManyWithoutTenantInput
+  attendanceEvents?: Prisma.AttendanceEventCreateNestedManyWithoutTenantInput
+  leaveRequests?: Prisma.LeaveRequestCreateNestedManyWithoutTenantInput
+  labTestCatalogs?: Prisma.LabTestCatalogCreateNestedManyWithoutTenantInput
+  labOrders?: Prisma.LabOrderCreateNestedManyWithoutTenantInput
+  labOrderItems?: Prisma.LabOrderItemCreateNestedManyWithoutTenantInput
+  radiologyTestCatalogs?: Prisma.RadiologyTestCatalogCreateNestedManyWithoutTenantInput
+  radiologyOrders?: Prisma.RadiologyOrderCreateNestedManyWithoutTenantInput
+  radiologyOrderItems?: Prisma.RadiologyOrderItemCreateNestedManyWithoutTenantInput
+  inventoryItems?: Prisma.InventoryItemCreateNestedManyWithoutTenantInput
+  stockMovements?: Prisma.StockMovementCreateNestedManyWithoutTenantInput
+  invoices?: Prisma.InvoiceCreateNestedManyWithoutTenantInput
+  invoiceItems?: Prisma.InvoiceItemCreateNestedManyWithoutTenantInput
+  payments?: Prisma.PaymentCreateNestedManyWithoutTenantInput
+  tenantSubscriptionEvent?: Prisma.TenantSubscriptionEventCreateNestedManyWithoutTenantInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutTenantInput
+  notifications?: Prisma.NotificationCreateNestedManyWithoutTenantInput
+  files?: Prisma.FileAttachmentCreateNestedManyWithoutTenantInput
+  mrnSequences?: Prisma.MrnSequenceCreateNestedManyWithoutTenantInput
+  sentConnectionRequests?: Prisma.TenantConnectionCreateNestedManyWithoutRequesterTenantInput
+  receivedConnectionRequests?: Prisma.TenantConnectionCreateNestedManyWithoutReceiverTenantInput
+  transfersSent?: Prisma.PatientTransferCreateNestedManyWithoutSourceTenantInput
+  transfersReceived?: Prisma.PatientTransferCreateNestedManyWithoutDestinationTenantInput
+  tickets?: Prisma.TicketCreateNestedManyWithoutTenantInput
+  ticketComments?: Prisma.TicketCommentCreateNestedManyWithoutTenantInput
+  ticketAttachments?: Prisma.TicketAttachmentCreateNestedManyWithoutTenantInput
+  ticketTags?: Prisma.TicketTagCreateNestedManyWithoutTenantInput
+  ticketTagAssignments?: Prisma.TicketTagAssignmentCreateNestedManyWithoutTenantInput
+  errorLogs?: Prisma.ErrorLogCreateNestedManyWithoutTenantInput
+  featureFlags?: Prisma.FeatureFlagCreateNestedManyWithoutTenantInput
+  staffCompensations?: Prisma.StaffCompensationCreateNestedManyWithoutTenantInput
+  payrollCycles?: Prisma.PayrollCycleCreateNestedManyWithoutTenantInput
+  payrollEntries?: Prisma.PayrollEntryCreateNestedManyWithoutTenantInput
+}
+
+export type TenantUncheckedCreateWithoutAnnouncementsInput = {
+  id?: string
+  name: string
+  slug: string
+  legalName?: string | null
+  logoUrl?: string | null
+  email?: string | null
+  phone?: string | null
+  website?: string | null
+  status?: $Enums.TenantStatus
+  defaultCurrency?: $Enums.Currency
+  defaultTimezone?: string
+  defaultLocale?: string
+  currentSubscriptionId?: string | null
+  timezone?: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  deletedAt?: Date | string | null
+  patientAccount?: Prisma.PatientAccountUncheckedCreateNestedManyWithoutTenantInput
+  queueSequence?: Prisma.QueueSequenceUncheckedCreateNestedManyWithoutTenantInput
+  subscriptions?: Prisma.TenantSubscriptionUncheckedCreateNestedManyWithoutTenantInput
+  settings?: Prisma.TenantSettingUncheckedCreateNestedManyWithoutTenantInput
+  memberships?: Prisma.MembershipUncheckedCreateNestedManyWithoutTenantInput
+  membershipInvites?: Prisma.MembershipInviteUncheckedCreateNestedManyWithoutTenantInput
+  roles?: Prisma.RoleUncheckedCreateNestedManyWithoutTenantInput
+  locations?: Prisma.LocationUncheckedCreateNestedManyWithoutTenantInput
+  departments?: Prisma.DepartmentUncheckedCreateNestedManyWithoutTenantInput
+  staffProfiles?: Prisma.StaffProfileUncheckedCreateNestedManyWithoutTenantInput
+  staffAssignments?: Prisma.StaffAssignmentUncheckedCreateNestedManyWithoutTenantInput
+  staffCredentials?: Prisma.StaffCredentialUncheckedCreateNestedManyWithoutTenantInput
+  calendars?: Prisma.CalendarUncheckedCreateNestedManyWithoutTenantInput
+  calendarEvents?: Prisma.CalendarEventUncheckedCreateNestedManyWithoutTenantInput
+  shiftTemplates?: Prisma.ShiftTemplateUncheckedCreateNestedManyWithoutTenantInput
+  shifts?: Prisma.ShiftUncheckedCreateNestedManyWithoutTenantInput
+  shiftAttendances?: Prisma.ShiftAttendanceUncheckedCreateNestedManyWithoutTenantInput
+  shiftAttendanceBreaks?: Prisma.ShiftAttendanceBreakUncheckedCreateNestedManyWithoutTenantInput
+  shiftEodReports?: Prisma.ShiftEodReportUncheckedCreateNestedManyWithoutTenantInput
+  wards?: Prisma.WardUncheckedCreateNestedManyWithoutTenantInput
+  rooms?: Prisma.RoomUncheckedCreateNestedManyWithoutTenantInput
+  beds?: Prisma.BedUncheckedCreateNestedManyWithoutTenantInput
+  bedOccupancies?: Prisma.BedOccupancyUncheckedCreateNestedManyWithoutTenantInput
+  patients?: Prisma.PatientUncheckedCreateNestedManyWithoutTenantInput
+  allergies?: Prisma.AllergyUncheckedCreateNestedManyWithoutTenantInput
+  insurancePolicies?: Prisma.InsurancePolicyUncheckedCreateNestedManyWithoutTenantInput
+  emergencyContacts?: Prisma.EmergencyContactUncheckedCreateNestedManyWithoutTenantInput
+  appointments?: Prisma.AppointmentUncheckedCreateNestedManyWithoutTenantInput
+  encounters?: Prisma.EncounterUncheckedCreateNestedManyWithoutTenantInput
+  admissions?: Prisma.AdmissionUncheckedCreateNestedManyWithoutTenantInput
+  vitalSigns?: Prisma.VitalSignUncheckedCreateNestedManyWithoutTenantInput
+  diagnoses?: Prisma.DiagnosesUncheckedCreateNestedManyWithoutTenantInput
+  prescriptions?: Prisma.PrescriptionUncheckedCreateNestedManyWithoutTenantInput
+  prescriptionItems?: Prisma.PrescriptionItemUncheckedCreateNestedManyWithoutTenantInput
+  medications?: Prisma.MedicationUncheckedCreateNestedManyWithoutTenantInput
+  dispenseRecords?: Prisma.DispenseRecordUncheckedCreateNestedManyWithoutTenantInput
+  dispenseItems?: Prisma.DispenseItemUncheckedCreateNestedManyWithoutTenantInput
+  shiftSwapRequests?: Prisma.ShiftSwapRequestUncheckedCreateNestedManyWithoutTenantInput
+  incidents?: Prisma.IncidentUncheckedCreateNestedManyWithoutTenantInput
+  timesheets?: Prisma.TimesheetUncheckedCreateNestedManyWithoutTenantInput
+  timesheetContainers?: Prisma.TimesheetContainerUncheckedCreateNestedManyWithoutTenantInput
+  timesheetEntries?: Prisma.TimesheetEntryUncheckedCreateNestedManyWithoutTenantInput
+  attendanceEvents?: Prisma.AttendanceEventUncheckedCreateNestedManyWithoutTenantInput
+  leaveRequests?: Prisma.LeaveRequestUncheckedCreateNestedManyWithoutTenantInput
+  labTestCatalogs?: Prisma.LabTestCatalogUncheckedCreateNestedManyWithoutTenantInput
+  labOrders?: Prisma.LabOrderUncheckedCreateNestedManyWithoutTenantInput
+  labOrderItems?: Prisma.LabOrderItemUncheckedCreateNestedManyWithoutTenantInput
+  radiologyTestCatalogs?: Prisma.RadiologyTestCatalogUncheckedCreateNestedManyWithoutTenantInput
+  radiologyOrders?: Prisma.RadiologyOrderUncheckedCreateNestedManyWithoutTenantInput
+  radiologyOrderItems?: Prisma.RadiologyOrderItemUncheckedCreateNestedManyWithoutTenantInput
+  inventoryItems?: Prisma.InventoryItemUncheckedCreateNestedManyWithoutTenantInput
+  stockMovements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutTenantInput
+  invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutTenantInput
+  invoiceItems?: Prisma.InvoiceItemUncheckedCreateNestedManyWithoutTenantInput
+  payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutTenantInput
+  tenantSubscriptionEvent?: Prisma.TenantSubscriptionEventUncheckedCreateNestedManyWithoutTenantInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutTenantInput
+  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutTenantInput
+  files?: Prisma.FileAttachmentUncheckedCreateNestedManyWithoutTenantInput
+  mrnSequences?: Prisma.MrnSequenceUncheckedCreateNestedManyWithoutTenantInput
+  sentConnectionRequests?: Prisma.TenantConnectionUncheckedCreateNestedManyWithoutRequesterTenantInput
+  receivedConnectionRequests?: Prisma.TenantConnectionUncheckedCreateNestedManyWithoutReceiverTenantInput
+  transfersSent?: Prisma.PatientTransferUncheckedCreateNestedManyWithoutSourceTenantInput
+  transfersReceived?: Prisma.PatientTransferUncheckedCreateNestedManyWithoutDestinationTenantInput
+  tickets?: Prisma.TicketUncheckedCreateNestedManyWithoutTenantInput
+  ticketComments?: Prisma.TicketCommentUncheckedCreateNestedManyWithoutTenantInput
+  ticketAttachments?: Prisma.TicketAttachmentUncheckedCreateNestedManyWithoutTenantInput
+  ticketTags?: Prisma.TicketTagUncheckedCreateNestedManyWithoutTenantInput
+  ticketTagAssignments?: Prisma.TicketTagAssignmentUncheckedCreateNestedManyWithoutTenantInput
+  errorLogs?: Prisma.ErrorLogUncheckedCreateNestedManyWithoutTenantInput
+  featureFlags?: Prisma.FeatureFlagUncheckedCreateNestedManyWithoutTenantInput
+  staffCompensations?: Prisma.StaffCompensationUncheckedCreateNestedManyWithoutTenantInput
+  payrollCycles?: Prisma.PayrollCycleUncheckedCreateNestedManyWithoutTenantInput
+  payrollEntries?: Prisma.PayrollEntryUncheckedCreateNestedManyWithoutTenantInput
+}
+
+export type TenantCreateOrConnectWithoutAnnouncementsInput = {
+  where: Prisma.TenantWhereUniqueInput
+  create: Prisma.XOR<Prisma.TenantCreateWithoutAnnouncementsInput, Prisma.TenantUncheckedCreateWithoutAnnouncementsInput>
+}
+
+export type TenantUpsertWithoutAnnouncementsInput = {
+  update: Prisma.XOR<Prisma.TenantUpdateWithoutAnnouncementsInput, Prisma.TenantUncheckedUpdateWithoutAnnouncementsInput>
+  create: Prisma.XOR<Prisma.TenantCreateWithoutAnnouncementsInput, Prisma.TenantUncheckedCreateWithoutAnnouncementsInput>
+  where?: Prisma.TenantWhereInput
+}
+
+export type TenantUpdateToOneWithWhereWithoutAnnouncementsInput = {
+  where?: Prisma.TenantWhereInput
+  data: Prisma.XOR<Prisma.TenantUpdateWithoutAnnouncementsInput, Prisma.TenantUncheckedUpdateWithoutAnnouncementsInput>
+}
+
+export type TenantUpdateWithoutAnnouncementsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  legalName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  logoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  website?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumTenantStatusFieldUpdateOperationsInput | $Enums.TenantStatus
+  defaultCurrency?: Prisma.EnumCurrencyFieldUpdateOperationsInput | $Enums.Currency
+  defaultTimezone?: Prisma.StringFieldUpdateOperationsInput | string
+  defaultLocale?: Prisma.StringFieldUpdateOperationsInput | string
+  timezone?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  patientAccount?: Prisma.PatientAccountUpdateManyWithoutTenantNestedInput
+  queueSequence?: Prisma.QueueSequenceUpdateManyWithoutTenantNestedInput
+  currentSubscription?: Prisma.TenantSubscriptionUpdateOneWithoutCurrentForTenantNestedInput
+  subscriptions?: Prisma.TenantSubscriptionUpdateManyWithoutTenantNestedInput
+  settings?: Prisma.TenantSettingUpdateManyWithoutTenantNestedInput
+  memberships?: Prisma.MembershipUpdateManyWithoutTenantNestedInput
+  membershipInvites?: Prisma.MembershipInviteUpdateManyWithoutTenantNestedInput
+  roles?: Prisma.RoleUpdateManyWithoutTenantNestedInput
+  locations?: Prisma.LocationUpdateManyWithoutTenantNestedInput
+  departments?: Prisma.DepartmentUpdateManyWithoutTenantNestedInput
+  staffProfiles?: Prisma.StaffProfileUpdateManyWithoutTenantNestedInput
+  staffAssignments?: Prisma.StaffAssignmentUpdateManyWithoutTenantNestedInput
+  staffCredentials?: Prisma.StaffCredentialUpdateManyWithoutTenantNestedInput
+  calendars?: Prisma.CalendarUpdateManyWithoutTenantNestedInput
+  calendarEvents?: Prisma.CalendarEventUpdateManyWithoutTenantNestedInput
+  shiftTemplates?: Prisma.ShiftTemplateUpdateManyWithoutTenantNestedInput
+  shifts?: Prisma.ShiftUpdateManyWithoutTenantNestedInput
+  shiftAttendances?: Prisma.ShiftAttendanceUpdateManyWithoutTenantNestedInput
+  shiftAttendanceBreaks?: Prisma.ShiftAttendanceBreakUpdateManyWithoutTenantNestedInput
+  shiftEodReports?: Prisma.ShiftEodReportUpdateManyWithoutTenantNestedInput
+  wards?: Prisma.WardUpdateManyWithoutTenantNestedInput
+  rooms?: Prisma.RoomUpdateManyWithoutTenantNestedInput
+  beds?: Prisma.BedUpdateManyWithoutTenantNestedInput
+  bedOccupancies?: Prisma.BedOccupancyUpdateManyWithoutTenantNestedInput
+  patients?: Prisma.PatientUpdateManyWithoutTenantNestedInput
+  allergies?: Prisma.AllergyUpdateManyWithoutTenantNestedInput
+  insurancePolicies?: Prisma.InsurancePolicyUpdateManyWithoutTenantNestedInput
+  emergencyContacts?: Prisma.EmergencyContactUpdateManyWithoutTenantNestedInput
+  appointments?: Prisma.AppointmentUpdateManyWithoutTenantNestedInput
+  encounters?: Prisma.EncounterUpdateManyWithoutTenantNestedInput
+  admissions?: Prisma.AdmissionUpdateManyWithoutTenantNestedInput
+  vitalSigns?: Prisma.VitalSignUpdateManyWithoutTenantNestedInput
+  diagnoses?: Prisma.DiagnosesUpdateManyWithoutTenantNestedInput
+  prescriptions?: Prisma.PrescriptionUpdateManyWithoutTenantNestedInput
+  prescriptionItems?: Prisma.PrescriptionItemUpdateManyWithoutTenantNestedInput
+  medications?: Prisma.MedicationUpdateManyWithoutTenantNestedInput
+  dispenseRecords?: Prisma.DispenseRecordUpdateManyWithoutTenantNestedInput
+  dispenseItems?: Prisma.DispenseItemUpdateManyWithoutTenantNestedInput
+  shiftSwapRequests?: Prisma.ShiftSwapRequestUpdateManyWithoutTenantNestedInput
+  incidents?: Prisma.IncidentUpdateManyWithoutTenantNestedInput
+  timesheets?: Prisma.TimesheetUpdateManyWithoutTenantNestedInput
+  timesheetContainers?: Prisma.TimesheetContainerUpdateManyWithoutTenantNestedInput
+  timesheetEntries?: Prisma.TimesheetEntryUpdateManyWithoutTenantNestedInput
+  attendanceEvents?: Prisma.AttendanceEventUpdateManyWithoutTenantNestedInput
+  leaveRequests?: Prisma.LeaveRequestUpdateManyWithoutTenantNestedInput
+  labTestCatalogs?: Prisma.LabTestCatalogUpdateManyWithoutTenantNestedInput
+  labOrders?: Prisma.LabOrderUpdateManyWithoutTenantNestedInput
+  labOrderItems?: Prisma.LabOrderItemUpdateManyWithoutTenantNestedInput
+  radiologyTestCatalogs?: Prisma.RadiologyTestCatalogUpdateManyWithoutTenantNestedInput
+  radiologyOrders?: Prisma.RadiologyOrderUpdateManyWithoutTenantNestedInput
+  radiologyOrderItems?: Prisma.RadiologyOrderItemUpdateManyWithoutTenantNestedInput
+  inventoryItems?: Prisma.InventoryItemUpdateManyWithoutTenantNestedInput
+  stockMovements?: Prisma.StockMovementUpdateManyWithoutTenantNestedInput
+  invoices?: Prisma.InvoiceUpdateManyWithoutTenantNestedInput
+  invoiceItems?: Prisma.InvoiceItemUpdateManyWithoutTenantNestedInput
+  payments?: Prisma.PaymentUpdateManyWithoutTenantNestedInput
+  tenantSubscriptionEvent?: Prisma.TenantSubscriptionEventUpdateManyWithoutTenantNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutTenantNestedInput
+  notifications?: Prisma.NotificationUpdateManyWithoutTenantNestedInput
+  files?: Prisma.FileAttachmentUpdateManyWithoutTenantNestedInput
+  mrnSequences?: Prisma.MrnSequenceUpdateManyWithoutTenantNestedInput
+  sentConnectionRequests?: Prisma.TenantConnectionUpdateManyWithoutRequesterTenantNestedInput
+  receivedConnectionRequests?: Prisma.TenantConnectionUpdateManyWithoutReceiverTenantNestedInput
+  transfersSent?: Prisma.PatientTransferUpdateManyWithoutSourceTenantNestedInput
+  transfersReceived?: Prisma.PatientTransferUpdateManyWithoutDestinationTenantNestedInput
+  tickets?: Prisma.TicketUpdateManyWithoutTenantNestedInput
+  ticketComments?: Prisma.TicketCommentUpdateManyWithoutTenantNestedInput
+  ticketAttachments?: Prisma.TicketAttachmentUpdateManyWithoutTenantNestedInput
+  ticketTags?: Prisma.TicketTagUpdateManyWithoutTenantNestedInput
+  ticketTagAssignments?: Prisma.TicketTagAssignmentUpdateManyWithoutTenantNestedInput
+  errorLogs?: Prisma.ErrorLogUpdateManyWithoutTenantNestedInput
+  featureFlags?: Prisma.FeatureFlagUpdateManyWithoutTenantNestedInput
+  staffCompensations?: Prisma.StaffCompensationUpdateManyWithoutTenantNestedInput
+  payrollCycles?: Prisma.PayrollCycleUpdateManyWithoutTenantNestedInput
+  payrollEntries?: Prisma.PayrollEntryUpdateManyWithoutTenantNestedInput
+}
+
+export type TenantUncheckedUpdateWithoutAnnouncementsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  legalName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  logoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  website?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumTenantStatusFieldUpdateOperationsInput | $Enums.TenantStatus
+  defaultCurrency?: Prisma.EnumCurrencyFieldUpdateOperationsInput | $Enums.Currency
+  defaultTimezone?: Prisma.StringFieldUpdateOperationsInput | string
+  defaultLocale?: Prisma.StringFieldUpdateOperationsInput | string
+  currentSubscriptionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  timezone?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  patientAccount?: Prisma.PatientAccountUncheckedUpdateManyWithoutTenantNestedInput
+  queueSequence?: Prisma.QueueSequenceUncheckedUpdateManyWithoutTenantNestedInput
+  subscriptions?: Prisma.TenantSubscriptionUncheckedUpdateManyWithoutTenantNestedInput
+  settings?: Prisma.TenantSettingUncheckedUpdateManyWithoutTenantNestedInput
+  memberships?: Prisma.MembershipUncheckedUpdateManyWithoutTenantNestedInput
+  membershipInvites?: Prisma.MembershipInviteUncheckedUpdateManyWithoutTenantNestedInput
+  roles?: Prisma.RoleUncheckedUpdateManyWithoutTenantNestedInput
+  locations?: Prisma.LocationUncheckedUpdateManyWithoutTenantNestedInput
+  departments?: Prisma.DepartmentUncheckedUpdateManyWithoutTenantNestedInput
+  staffProfiles?: Prisma.StaffProfileUncheckedUpdateManyWithoutTenantNestedInput
+  staffAssignments?: Prisma.StaffAssignmentUncheckedUpdateManyWithoutTenantNestedInput
+  staffCredentials?: Prisma.StaffCredentialUncheckedUpdateManyWithoutTenantNestedInput
+  calendars?: Prisma.CalendarUncheckedUpdateManyWithoutTenantNestedInput
+  calendarEvents?: Prisma.CalendarEventUncheckedUpdateManyWithoutTenantNestedInput
+  shiftTemplates?: Prisma.ShiftTemplateUncheckedUpdateManyWithoutTenantNestedInput
+  shifts?: Prisma.ShiftUncheckedUpdateManyWithoutTenantNestedInput
+  shiftAttendances?: Prisma.ShiftAttendanceUncheckedUpdateManyWithoutTenantNestedInput
+  shiftAttendanceBreaks?: Prisma.ShiftAttendanceBreakUncheckedUpdateManyWithoutTenantNestedInput
+  shiftEodReports?: Prisma.ShiftEodReportUncheckedUpdateManyWithoutTenantNestedInput
+  wards?: Prisma.WardUncheckedUpdateManyWithoutTenantNestedInput
+  rooms?: Prisma.RoomUncheckedUpdateManyWithoutTenantNestedInput
+  beds?: Prisma.BedUncheckedUpdateManyWithoutTenantNestedInput
+  bedOccupancies?: Prisma.BedOccupancyUncheckedUpdateManyWithoutTenantNestedInput
+  patients?: Prisma.PatientUncheckedUpdateManyWithoutTenantNestedInput
+  allergies?: Prisma.AllergyUncheckedUpdateManyWithoutTenantNestedInput
+  insurancePolicies?: Prisma.InsurancePolicyUncheckedUpdateManyWithoutTenantNestedInput
+  emergencyContacts?: Prisma.EmergencyContactUncheckedUpdateManyWithoutTenantNestedInput
+  appointments?: Prisma.AppointmentUncheckedUpdateManyWithoutTenantNestedInput
+  encounters?: Prisma.EncounterUncheckedUpdateManyWithoutTenantNestedInput
+  admissions?: Prisma.AdmissionUncheckedUpdateManyWithoutTenantNestedInput
+  vitalSigns?: Prisma.VitalSignUncheckedUpdateManyWithoutTenantNestedInput
+  diagnoses?: Prisma.DiagnosesUncheckedUpdateManyWithoutTenantNestedInput
+  prescriptions?: Prisma.PrescriptionUncheckedUpdateManyWithoutTenantNestedInput
+  prescriptionItems?: Prisma.PrescriptionItemUncheckedUpdateManyWithoutTenantNestedInput
+  medications?: Prisma.MedicationUncheckedUpdateManyWithoutTenantNestedInput
+  dispenseRecords?: Prisma.DispenseRecordUncheckedUpdateManyWithoutTenantNestedInput
+  dispenseItems?: Prisma.DispenseItemUncheckedUpdateManyWithoutTenantNestedInput
+  shiftSwapRequests?: Prisma.ShiftSwapRequestUncheckedUpdateManyWithoutTenantNestedInput
+  incidents?: Prisma.IncidentUncheckedUpdateManyWithoutTenantNestedInput
+  timesheets?: Prisma.TimesheetUncheckedUpdateManyWithoutTenantNestedInput
+  timesheetContainers?: Prisma.TimesheetContainerUncheckedUpdateManyWithoutTenantNestedInput
+  timesheetEntries?: Prisma.TimesheetEntryUncheckedUpdateManyWithoutTenantNestedInput
+  attendanceEvents?: Prisma.AttendanceEventUncheckedUpdateManyWithoutTenantNestedInput
+  leaveRequests?: Prisma.LeaveRequestUncheckedUpdateManyWithoutTenantNestedInput
+  labTestCatalogs?: Prisma.LabTestCatalogUncheckedUpdateManyWithoutTenantNestedInput
+  labOrders?: Prisma.LabOrderUncheckedUpdateManyWithoutTenantNestedInput
+  labOrderItems?: Prisma.LabOrderItemUncheckedUpdateManyWithoutTenantNestedInput
+  radiologyTestCatalogs?: Prisma.RadiologyTestCatalogUncheckedUpdateManyWithoutTenantNestedInput
+  radiologyOrders?: Prisma.RadiologyOrderUncheckedUpdateManyWithoutTenantNestedInput
+  radiologyOrderItems?: Prisma.RadiologyOrderItemUncheckedUpdateManyWithoutTenantNestedInput
+  inventoryItems?: Prisma.InventoryItemUncheckedUpdateManyWithoutTenantNestedInput
+  stockMovements?: Prisma.StockMovementUncheckedUpdateManyWithoutTenantNestedInput
+  invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutTenantNestedInput
+  invoiceItems?: Prisma.InvoiceItemUncheckedUpdateManyWithoutTenantNestedInput
+  payments?: Prisma.PaymentUncheckedUpdateManyWithoutTenantNestedInput
+  tenantSubscriptionEvent?: Prisma.TenantSubscriptionEventUncheckedUpdateManyWithoutTenantNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutTenantNestedInput
+  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutTenantNestedInput
+  files?: Prisma.FileAttachmentUncheckedUpdateManyWithoutTenantNestedInput
+  mrnSequences?: Prisma.MrnSequenceUncheckedUpdateManyWithoutTenantNestedInput
+  sentConnectionRequests?: Prisma.TenantConnectionUncheckedUpdateManyWithoutRequesterTenantNestedInput
+  receivedConnectionRequests?: Prisma.TenantConnectionUncheckedUpdateManyWithoutReceiverTenantNestedInput
+  transfersSent?: Prisma.PatientTransferUncheckedUpdateManyWithoutSourceTenantNestedInput
+  transfersReceived?: Prisma.PatientTransferUncheckedUpdateManyWithoutDestinationTenantNestedInput
+  tickets?: Prisma.TicketUncheckedUpdateManyWithoutTenantNestedInput
+  ticketComments?: Prisma.TicketCommentUncheckedUpdateManyWithoutTenantNestedInput
+  ticketAttachments?: Prisma.TicketAttachmentUncheckedUpdateManyWithoutTenantNestedInput
+  ticketTags?: Prisma.TicketTagUncheckedUpdateManyWithoutTenantNestedInput
+  ticketTagAssignments?: Prisma.TicketTagAssignmentUncheckedUpdateManyWithoutTenantNestedInput
+  errorLogs?: Prisma.ErrorLogUncheckedUpdateManyWithoutTenantNestedInput
+  featureFlags?: Prisma.FeatureFlagUncheckedUpdateManyWithoutTenantNestedInput
+  staffCompensations?: Prisma.StaffCompensationUncheckedUpdateManyWithoutTenantNestedInput
+  payrollCycles?: Prisma.PayrollCycleUncheckedUpdateManyWithoutTenantNestedInput
+  payrollEntries?: Prisma.PayrollEntryUncheckedUpdateManyWithoutTenantNestedInput
+}
+
 export type TenantCreateWithoutMembershipsInput = {
   id?: string
   name: string
@@ -2051,6 +5424,17 @@ export type TenantCreateWithoutMembershipsInput = {
   receivedConnectionRequests?: Prisma.TenantConnectionCreateNestedManyWithoutReceiverTenantInput
   transfersSent?: Prisma.PatientTransferCreateNestedManyWithoutSourceTenantInput
   transfersReceived?: Prisma.PatientTransferCreateNestedManyWithoutDestinationTenantInput
+  tickets?: Prisma.TicketCreateNestedManyWithoutTenantInput
+  ticketComments?: Prisma.TicketCommentCreateNestedManyWithoutTenantInput
+  ticketAttachments?: Prisma.TicketAttachmentCreateNestedManyWithoutTenantInput
+  ticketTags?: Prisma.TicketTagCreateNestedManyWithoutTenantInput
+  ticketTagAssignments?: Prisma.TicketTagAssignmentCreateNestedManyWithoutTenantInput
+  errorLogs?: Prisma.ErrorLogCreateNestedManyWithoutTenantInput
+  featureFlags?: Prisma.FeatureFlagCreateNestedManyWithoutTenantInput
+  announcements?: Prisma.AnnouncementCreateNestedManyWithoutTenantInput
+  staffCompensations?: Prisma.StaffCompensationCreateNestedManyWithoutTenantInput
+  payrollCycles?: Prisma.PayrollCycleCreateNestedManyWithoutTenantInput
+  payrollEntries?: Prisma.PayrollEntryCreateNestedManyWithoutTenantInput
 }
 
 export type TenantUncheckedCreateWithoutMembershipsInput = {
@@ -2134,6 +5518,17 @@ export type TenantUncheckedCreateWithoutMembershipsInput = {
   receivedConnectionRequests?: Prisma.TenantConnectionUncheckedCreateNestedManyWithoutReceiverTenantInput
   transfersSent?: Prisma.PatientTransferUncheckedCreateNestedManyWithoutSourceTenantInput
   transfersReceived?: Prisma.PatientTransferUncheckedCreateNestedManyWithoutDestinationTenantInput
+  tickets?: Prisma.TicketUncheckedCreateNestedManyWithoutTenantInput
+  ticketComments?: Prisma.TicketCommentUncheckedCreateNestedManyWithoutTenantInput
+  ticketAttachments?: Prisma.TicketAttachmentUncheckedCreateNestedManyWithoutTenantInput
+  ticketTags?: Prisma.TicketTagUncheckedCreateNestedManyWithoutTenantInput
+  ticketTagAssignments?: Prisma.TicketTagAssignmentUncheckedCreateNestedManyWithoutTenantInput
+  errorLogs?: Prisma.ErrorLogUncheckedCreateNestedManyWithoutTenantInput
+  featureFlags?: Prisma.FeatureFlagUncheckedCreateNestedManyWithoutTenantInput
+  announcements?: Prisma.AnnouncementUncheckedCreateNestedManyWithoutTenantInput
+  staffCompensations?: Prisma.StaffCompensationUncheckedCreateNestedManyWithoutTenantInput
+  payrollCycles?: Prisma.PayrollCycleUncheckedCreateNestedManyWithoutTenantInput
+  payrollEntries?: Prisma.PayrollEntryUncheckedCreateNestedManyWithoutTenantInput
 }
 
 export type TenantCreateOrConnectWithoutMembershipsInput = {
@@ -2233,6 +5628,17 @@ export type TenantUpdateWithoutMembershipsInput = {
   receivedConnectionRequests?: Prisma.TenantConnectionUpdateManyWithoutReceiverTenantNestedInput
   transfersSent?: Prisma.PatientTransferUpdateManyWithoutSourceTenantNestedInput
   transfersReceived?: Prisma.PatientTransferUpdateManyWithoutDestinationTenantNestedInput
+  tickets?: Prisma.TicketUpdateManyWithoutTenantNestedInput
+  ticketComments?: Prisma.TicketCommentUpdateManyWithoutTenantNestedInput
+  ticketAttachments?: Prisma.TicketAttachmentUpdateManyWithoutTenantNestedInput
+  ticketTags?: Prisma.TicketTagUpdateManyWithoutTenantNestedInput
+  ticketTagAssignments?: Prisma.TicketTagAssignmentUpdateManyWithoutTenantNestedInput
+  errorLogs?: Prisma.ErrorLogUpdateManyWithoutTenantNestedInput
+  featureFlags?: Prisma.FeatureFlagUpdateManyWithoutTenantNestedInput
+  announcements?: Prisma.AnnouncementUpdateManyWithoutTenantNestedInput
+  staffCompensations?: Prisma.StaffCompensationUpdateManyWithoutTenantNestedInput
+  payrollCycles?: Prisma.PayrollCycleUpdateManyWithoutTenantNestedInput
+  payrollEntries?: Prisma.PayrollEntryUpdateManyWithoutTenantNestedInput
 }
 
 export type TenantUncheckedUpdateWithoutMembershipsInput = {
@@ -2316,6 +5722,17 @@ export type TenantUncheckedUpdateWithoutMembershipsInput = {
   receivedConnectionRequests?: Prisma.TenantConnectionUncheckedUpdateManyWithoutReceiverTenantNestedInput
   transfersSent?: Prisma.PatientTransferUncheckedUpdateManyWithoutSourceTenantNestedInput
   transfersReceived?: Prisma.PatientTransferUncheckedUpdateManyWithoutDestinationTenantNestedInput
+  tickets?: Prisma.TicketUncheckedUpdateManyWithoutTenantNestedInput
+  ticketComments?: Prisma.TicketCommentUncheckedUpdateManyWithoutTenantNestedInput
+  ticketAttachments?: Prisma.TicketAttachmentUncheckedUpdateManyWithoutTenantNestedInput
+  ticketTags?: Prisma.TicketTagUncheckedUpdateManyWithoutTenantNestedInput
+  ticketTagAssignments?: Prisma.TicketTagAssignmentUncheckedUpdateManyWithoutTenantNestedInput
+  errorLogs?: Prisma.ErrorLogUncheckedUpdateManyWithoutTenantNestedInput
+  featureFlags?: Prisma.FeatureFlagUncheckedUpdateManyWithoutTenantNestedInput
+  announcements?: Prisma.AnnouncementUncheckedUpdateManyWithoutTenantNestedInput
+  staffCompensations?: Prisma.StaffCompensationUncheckedUpdateManyWithoutTenantNestedInput
+  payrollCycles?: Prisma.PayrollCycleUncheckedUpdateManyWithoutTenantNestedInput
+  payrollEntries?: Prisma.PayrollEntryUncheckedUpdateManyWithoutTenantNestedInput
 }
 
 export type TenantCreateWithoutMembershipInvitesInput = {
@@ -2399,6 +5816,17 @@ export type TenantCreateWithoutMembershipInvitesInput = {
   receivedConnectionRequests?: Prisma.TenantConnectionCreateNestedManyWithoutReceiverTenantInput
   transfersSent?: Prisma.PatientTransferCreateNestedManyWithoutSourceTenantInput
   transfersReceived?: Prisma.PatientTransferCreateNestedManyWithoutDestinationTenantInput
+  tickets?: Prisma.TicketCreateNestedManyWithoutTenantInput
+  ticketComments?: Prisma.TicketCommentCreateNestedManyWithoutTenantInput
+  ticketAttachments?: Prisma.TicketAttachmentCreateNestedManyWithoutTenantInput
+  ticketTags?: Prisma.TicketTagCreateNestedManyWithoutTenantInput
+  ticketTagAssignments?: Prisma.TicketTagAssignmentCreateNestedManyWithoutTenantInput
+  errorLogs?: Prisma.ErrorLogCreateNestedManyWithoutTenantInput
+  featureFlags?: Prisma.FeatureFlagCreateNestedManyWithoutTenantInput
+  announcements?: Prisma.AnnouncementCreateNestedManyWithoutTenantInput
+  staffCompensations?: Prisma.StaffCompensationCreateNestedManyWithoutTenantInput
+  payrollCycles?: Prisma.PayrollCycleCreateNestedManyWithoutTenantInput
+  payrollEntries?: Prisma.PayrollEntryCreateNestedManyWithoutTenantInput
 }
 
 export type TenantUncheckedCreateWithoutMembershipInvitesInput = {
@@ -2482,6 +5910,17 @@ export type TenantUncheckedCreateWithoutMembershipInvitesInput = {
   receivedConnectionRequests?: Prisma.TenantConnectionUncheckedCreateNestedManyWithoutReceiverTenantInput
   transfersSent?: Prisma.PatientTransferUncheckedCreateNestedManyWithoutSourceTenantInput
   transfersReceived?: Prisma.PatientTransferUncheckedCreateNestedManyWithoutDestinationTenantInput
+  tickets?: Prisma.TicketUncheckedCreateNestedManyWithoutTenantInput
+  ticketComments?: Prisma.TicketCommentUncheckedCreateNestedManyWithoutTenantInput
+  ticketAttachments?: Prisma.TicketAttachmentUncheckedCreateNestedManyWithoutTenantInput
+  ticketTags?: Prisma.TicketTagUncheckedCreateNestedManyWithoutTenantInput
+  ticketTagAssignments?: Prisma.TicketTagAssignmentUncheckedCreateNestedManyWithoutTenantInput
+  errorLogs?: Prisma.ErrorLogUncheckedCreateNestedManyWithoutTenantInput
+  featureFlags?: Prisma.FeatureFlagUncheckedCreateNestedManyWithoutTenantInput
+  announcements?: Prisma.AnnouncementUncheckedCreateNestedManyWithoutTenantInput
+  staffCompensations?: Prisma.StaffCompensationUncheckedCreateNestedManyWithoutTenantInput
+  payrollCycles?: Prisma.PayrollCycleUncheckedCreateNestedManyWithoutTenantInput
+  payrollEntries?: Prisma.PayrollEntryUncheckedCreateNestedManyWithoutTenantInput
 }
 
 export type TenantCreateOrConnectWithoutMembershipInvitesInput = {
@@ -2581,6 +6020,17 @@ export type TenantUpdateWithoutMembershipInvitesInput = {
   receivedConnectionRequests?: Prisma.TenantConnectionUpdateManyWithoutReceiverTenantNestedInput
   transfersSent?: Prisma.PatientTransferUpdateManyWithoutSourceTenantNestedInput
   transfersReceived?: Prisma.PatientTransferUpdateManyWithoutDestinationTenantNestedInput
+  tickets?: Prisma.TicketUpdateManyWithoutTenantNestedInput
+  ticketComments?: Prisma.TicketCommentUpdateManyWithoutTenantNestedInput
+  ticketAttachments?: Prisma.TicketAttachmentUpdateManyWithoutTenantNestedInput
+  ticketTags?: Prisma.TicketTagUpdateManyWithoutTenantNestedInput
+  ticketTagAssignments?: Prisma.TicketTagAssignmentUpdateManyWithoutTenantNestedInput
+  errorLogs?: Prisma.ErrorLogUpdateManyWithoutTenantNestedInput
+  featureFlags?: Prisma.FeatureFlagUpdateManyWithoutTenantNestedInput
+  announcements?: Prisma.AnnouncementUpdateManyWithoutTenantNestedInput
+  staffCompensations?: Prisma.StaffCompensationUpdateManyWithoutTenantNestedInput
+  payrollCycles?: Prisma.PayrollCycleUpdateManyWithoutTenantNestedInput
+  payrollEntries?: Prisma.PayrollEntryUpdateManyWithoutTenantNestedInput
 }
 
 export type TenantUncheckedUpdateWithoutMembershipInvitesInput = {
@@ -2664,6 +6114,17 @@ export type TenantUncheckedUpdateWithoutMembershipInvitesInput = {
   receivedConnectionRequests?: Prisma.TenantConnectionUncheckedUpdateManyWithoutReceiverTenantNestedInput
   transfersSent?: Prisma.PatientTransferUncheckedUpdateManyWithoutSourceTenantNestedInput
   transfersReceived?: Prisma.PatientTransferUncheckedUpdateManyWithoutDestinationTenantNestedInput
+  tickets?: Prisma.TicketUncheckedUpdateManyWithoutTenantNestedInput
+  ticketComments?: Prisma.TicketCommentUncheckedUpdateManyWithoutTenantNestedInput
+  ticketAttachments?: Prisma.TicketAttachmentUncheckedUpdateManyWithoutTenantNestedInput
+  ticketTags?: Prisma.TicketTagUncheckedUpdateManyWithoutTenantNestedInput
+  ticketTagAssignments?: Prisma.TicketTagAssignmentUncheckedUpdateManyWithoutTenantNestedInput
+  errorLogs?: Prisma.ErrorLogUncheckedUpdateManyWithoutTenantNestedInput
+  featureFlags?: Prisma.FeatureFlagUncheckedUpdateManyWithoutTenantNestedInput
+  announcements?: Prisma.AnnouncementUncheckedUpdateManyWithoutTenantNestedInput
+  staffCompensations?: Prisma.StaffCompensationUncheckedUpdateManyWithoutTenantNestedInput
+  payrollCycles?: Prisma.PayrollCycleUncheckedUpdateManyWithoutTenantNestedInput
+  payrollEntries?: Prisma.PayrollEntryUncheckedUpdateManyWithoutTenantNestedInput
 }
 
 export type TenantCreateWithoutRolesInput = {
@@ -2747,6 +6208,17 @@ export type TenantCreateWithoutRolesInput = {
   receivedConnectionRequests?: Prisma.TenantConnectionCreateNestedManyWithoutReceiverTenantInput
   transfersSent?: Prisma.PatientTransferCreateNestedManyWithoutSourceTenantInput
   transfersReceived?: Prisma.PatientTransferCreateNestedManyWithoutDestinationTenantInput
+  tickets?: Prisma.TicketCreateNestedManyWithoutTenantInput
+  ticketComments?: Prisma.TicketCommentCreateNestedManyWithoutTenantInput
+  ticketAttachments?: Prisma.TicketAttachmentCreateNestedManyWithoutTenantInput
+  ticketTags?: Prisma.TicketTagCreateNestedManyWithoutTenantInput
+  ticketTagAssignments?: Prisma.TicketTagAssignmentCreateNestedManyWithoutTenantInput
+  errorLogs?: Prisma.ErrorLogCreateNestedManyWithoutTenantInput
+  featureFlags?: Prisma.FeatureFlagCreateNestedManyWithoutTenantInput
+  announcements?: Prisma.AnnouncementCreateNestedManyWithoutTenantInput
+  staffCompensations?: Prisma.StaffCompensationCreateNestedManyWithoutTenantInput
+  payrollCycles?: Prisma.PayrollCycleCreateNestedManyWithoutTenantInput
+  payrollEntries?: Prisma.PayrollEntryCreateNestedManyWithoutTenantInput
 }
 
 export type TenantUncheckedCreateWithoutRolesInput = {
@@ -2830,6 +6302,17 @@ export type TenantUncheckedCreateWithoutRolesInput = {
   receivedConnectionRequests?: Prisma.TenantConnectionUncheckedCreateNestedManyWithoutReceiverTenantInput
   transfersSent?: Prisma.PatientTransferUncheckedCreateNestedManyWithoutSourceTenantInput
   transfersReceived?: Prisma.PatientTransferUncheckedCreateNestedManyWithoutDestinationTenantInput
+  tickets?: Prisma.TicketUncheckedCreateNestedManyWithoutTenantInput
+  ticketComments?: Prisma.TicketCommentUncheckedCreateNestedManyWithoutTenantInput
+  ticketAttachments?: Prisma.TicketAttachmentUncheckedCreateNestedManyWithoutTenantInput
+  ticketTags?: Prisma.TicketTagUncheckedCreateNestedManyWithoutTenantInput
+  ticketTagAssignments?: Prisma.TicketTagAssignmentUncheckedCreateNestedManyWithoutTenantInput
+  errorLogs?: Prisma.ErrorLogUncheckedCreateNestedManyWithoutTenantInput
+  featureFlags?: Prisma.FeatureFlagUncheckedCreateNestedManyWithoutTenantInput
+  announcements?: Prisma.AnnouncementUncheckedCreateNestedManyWithoutTenantInput
+  staffCompensations?: Prisma.StaffCompensationUncheckedCreateNestedManyWithoutTenantInput
+  payrollCycles?: Prisma.PayrollCycleUncheckedCreateNestedManyWithoutTenantInput
+  payrollEntries?: Prisma.PayrollEntryUncheckedCreateNestedManyWithoutTenantInput
 }
 
 export type TenantCreateOrConnectWithoutRolesInput = {
@@ -2929,6 +6412,17 @@ export type TenantUpdateWithoutRolesInput = {
   receivedConnectionRequests?: Prisma.TenantConnectionUpdateManyWithoutReceiverTenantNestedInput
   transfersSent?: Prisma.PatientTransferUpdateManyWithoutSourceTenantNestedInput
   transfersReceived?: Prisma.PatientTransferUpdateManyWithoutDestinationTenantNestedInput
+  tickets?: Prisma.TicketUpdateManyWithoutTenantNestedInput
+  ticketComments?: Prisma.TicketCommentUpdateManyWithoutTenantNestedInput
+  ticketAttachments?: Prisma.TicketAttachmentUpdateManyWithoutTenantNestedInput
+  ticketTags?: Prisma.TicketTagUpdateManyWithoutTenantNestedInput
+  ticketTagAssignments?: Prisma.TicketTagAssignmentUpdateManyWithoutTenantNestedInput
+  errorLogs?: Prisma.ErrorLogUpdateManyWithoutTenantNestedInput
+  featureFlags?: Prisma.FeatureFlagUpdateManyWithoutTenantNestedInput
+  announcements?: Prisma.AnnouncementUpdateManyWithoutTenantNestedInput
+  staffCompensations?: Prisma.StaffCompensationUpdateManyWithoutTenantNestedInput
+  payrollCycles?: Prisma.PayrollCycleUpdateManyWithoutTenantNestedInput
+  payrollEntries?: Prisma.PayrollEntryUpdateManyWithoutTenantNestedInput
 }
 
 export type TenantUncheckedUpdateWithoutRolesInput = {
@@ -3012,6 +6506,17 @@ export type TenantUncheckedUpdateWithoutRolesInput = {
   receivedConnectionRequests?: Prisma.TenantConnectionUncheckedUpdateManyWithoutReceiverTenantNestedInput
   transfersSent?: Prisma.PatientTransferUncheckedUpdateManyWithoutSourceTenantNestedInput
   transfersReceived?: Prisma.PatientTransferUncheckedUpdateManyWithoutDestinationTenantNestedInput
+  tickets?: Prisma.TicketUncheckedUpdateManyWithoutTenantNestedInput
+  ticketComments?: Prisma.TicketCommentUncheckedUpdateManyWithoutTenantNestedInput
+  ticketAttachments?: Prisma.TicketAttachmentUncheckedUpdateManyWithoutTenantNestedInput
+  ticketTags?: Prisma.TicketTagUncheckedUpdateManyWithoutTenantNestedInput
+  ticketTagAssignments?: Prisma.TicketTagAssignmentUncheckedUpdateManyWithoutTenantNestedInput
+  errorLogs?: Prisma.ErrorLogUncheckedUpdateManyWithoutTenantNestedInput
+  featureFlags?: Prisma.FeatureFlagUncheckedUpdateManyWithoutTenantNestedInput
+  announcements?: Prisma.AnnouncementUncheckedUpdateManyWithoutTenantNestedInput
+  staffCompensations?: Prisma.StaffCompensationUncheckedUpdateManyWithoutTenantNestedInput
+  payrollCycles?: Prisma.PayrollCycleUncheckedUpdateManyWithoutTenantNestedInput
+  payrollEntries?: Prisma.PayrollEntryUncheckedUpdateManyWithoutTenantNestedInput
 }
 
 export type TenantCreateWithoutAdmissionsInput = {
@@ -3095,6 +6600,17 @@ export type TenantCreateWithoutAdmissionsInput = {
   receivedConnectionRequests?: Prisma.TenantConnectionCreateNestedManyWithoutReceiverTenantInput
   transfersSent?: Prisma.PatientTransferCreateNestedManyWithoutSourceTenantInput
   transfersReceived?: Prisma.PatientTransferCreateNestedManyWithoutDestinationTenantInput
+  tickets?: Prisma.TicketCreateNestedManyWithoutTenantInput
+  ticketComments?: Prisma.TicketCommentCreateNestedManyWithoutTenantInput
+  ticketAttachments?: Prisma.TicketAttachmentCreateNestedManyWithoutTenantInput
+  ticketTags?: Prisma.TicketTagCreateNestedManyWithoutTenantInput
+  ticketTagAssignments?: Prisma.TicketTagAssignmentCreateNestedManyWithoutTenantInput
+  errorLogs?: Prisma.ErrorLogCreateNestedManyWithoutTenantInput
+  featureFlags?: Prisma.FeatureFlagCreateNestedManyWithoutTenantInput
+  announcements?: Prisma.AnnouncementCreateNestedManyWithoutTenantInput
+  staffCompensations?: Prisma.StaffCompensationCreateNestedManyWithoutTenantInput
+  payrollCycles?: Prisma.PayrollCycleCreateNestedManyWithoutTenantInput
+  payrollEntries?: Prisma.PayrollEntryCreateNestedManyWithoutTenantInput
 }
 
 export type TenantUncheckedCreateWithoutAdmissionsInput = {
@@ -3178,6 +6694,17 @@ export type TenantUncheckedCreateWithoutAdmissionsInput = {
   receivedConnectionRequests?: Prisma.TenantConnectionUncheckedCreateNestedManyWithoutReceiverTenantInput
   transfersSent?: Prisma.PatientTransferUncheckedCreateNestedManyWithoutSourceTenantInput
   transfersReceived?: Prisma.PatientTransferUncheckedCreateNestedManyWithoutDestinationTenantInput
+  tickets?: Prisma.TicketUncheckedCreateNestedManyWithoutTenantInput
+  ticketComments?: Prisma.TicketCommentUncheckedCreateNestedManyWithoutTenantInput
+  ticketAttachments?: Prisma.TicketAttachmentUncheckedCreateNestedManyWithoutTenantInput
+  ticketTags?: Prisma.TicketTagUncheckedCreateNestedManyWithoutTenantInput
+  ticketTagAssignments?: Prisma.TicketTagAssignmentUncheckedCreateNestedManyWithoutTenantInput
+  errorLogs?: Prisma.ErrorLogUncheckedCreateNestedManyWithoutTenantInput
+  featureFlags?: Prisma.FeatureFlagUncheckedCreateNestedManyWithoutTenantInput
+  announcements?: Prisma.AnnouncementUncheckedCreateNestedManyWithoutTenantInput
+  staffCompensations?: Prisma.StaffCompensationUncheckedCreateNestedManyWithoutTenantInput
+  payrollCycles?: Prisma.PayrollCycleUncheckedCreateNestedManyWithoutTenantInput
+  payrollEntries?: Prisma.PayrollEntryUncheckedCreateNestedManyWithoutTenantInput
 }
 
 export type TenantCreateOrConnectWithoutAdmissionsInput = {
@@ -3277,6 +6804,17 @@ export type TenantUpdateWithoutAdmissionsInput = {
   receivedConnectionRequests?: Prisma.TenantConnectionUpdateManyWithoutReceiverTenantNestedInput
   transfersSent?: Prisma.PatientTransferUpdateManyWithoutSourceTenantNestedInput
   transfersReceived?: Prisma.PatientTransferUpdateManyWithoutDestinationTenantNestedInput
+  tickets?: Prisma.TicketUpdateManyWithoutTenantNestedInput
+  ticketComments?: Prisma.TicketCommentUpdateManyWithoutTenantNestedInput
+  ticketAttachments?: Prisma.TicketAttachmentUpdateManyWithoutTenantNestedInput
+  ticketTags?: Prisma.TicketTagUpdateManyWithoutTenantNestedInput
+  ticketTagAssignments?: Prisma.TicketTagAssignmentUpdateManyWithoutTenantNestedInput
+  errorLogs?: Prisma.ErrorLogUpdateManyWithoutTenantNestedInput
+  featureFlags?: Prisma.FeatureFlagUpdateManyWithoutTenantNestedInput
+  announcements?: Prisma.AnnouncementUpdateManyWithoutTenantNestedInput
+  staffCompensations?: Prisma.StaffCompensationUpdateManyWithoutTenantNestedInput
+  payrollCycles?: Prisma.PayrollCycleUpdateManyWithoutTenantNestedInput
+  payrollEntries?: Prisma.PayrollEntryUpdateManyWithoutTenantNestedInput
 }
 
 export type TenantUncheckedUpdateWithoutAdmissionsInput = {
@@ -3360,6 +6898,17 @@ export type TenantUncheckedUpdateWithoutAdmissionsInput = {
   receivedConnectionRequests?: Prisma.TenantConnectionUncheckedUpdateManyWithoutReceiverTenantNestedInput
   transfersSent?: Prisma.PatientTransferUncheckedUpdateManyWithoutSourceTenantNestedInput
   transfersReceived?: Prisma.PatientTransferUncheckedUpdateManyWithoutDestinationTenantNestedInput
+  tickets?: Prisma.TicketUncheckedUpdateManyWithoutTenantNestedInput
+  ticketComments?: Prisma.TicketCommentUncheckedUpdateManyWithoutTenantNestedInput
+  ticketAttachments?: Prisma.TicketAttachmentUncheckedUpdateManyWithoutTenantNestedInput
+  ticketTags?: Prisma.TicketTagUncheckedUpdateManyWithoutTenantNestedInput
+  ticketTagAssignments?: Prisma.TicketTagAssignmentUncheckedUpdateManyWithoutTenantNestedInput
+  errorLogs?: Prisma.ErrorLogUncheckedUpdateManyWithoutTenantNestedInput
+  featureFlags?: Prisma.FeatureFlagUncheckedUpdateManyWithoutTenantNestedInput
+  announcements?: Prisma.AnnouncementUncheckedUpdateManyWithoutTenantNestedInput
+  staffCompensations?: Prisma.StaffCompensationUncheckedUpdateManyWithoutTenantNestedInput
+  payrollCycles?: Prisma.PayrollCycleUncheckedUpdateManyWithoutTenantNestedInput
+  payrollEntries?: Prisma.PayrollEntryUncheckedUpdateManyWithoutTenantNestedInput
 }
 
 export type TenantCreateWithoutAppointmentsInput = {
@@ -3443,6 +6992,17 @@ export type TenantCreateWithoutAppointmentsInput = {
   receivedConnectionRequests?: Prisma.TenantConnectionCreateNestedManyWithoutReceiverTenantInput
   transfersSent?: Prisma.PatientTransferCreateNestedManyWithoutSourceTenantInput
   transfersReceived?: Prisma.PatientTransferCreateNestedManyWithoutDestinationTenantInput
+  tickets?: Prisma.TicketCreateNestedManyWithoutTenantInput
+  ticketComments?: Prisma.TicketCommentCreateNestedManyWithoutTenantInput
+  ticketAttachments?: Prisma.TicketAttachmentCreateNestedManyWithoutTenantInput
+  ticketTags?: Prisma.TicketTagCreateNestedManyWithoutTenantInput
+  ticketTagAssignments?: Prisma.TicketTagAssignmentCreateNestedManyWithoutTenantInput
+  errorLogs?: Prisma.ErrorLogCreateNestedManyWithoutTenantInput
+  featureFlags?: Prisma.FeatureFlagCreateNestedManyWithoutTenantInput
+  announcements?: Prisma.AnnouncementCreateNestedManyWithoutTenantInput
+  staffCompensations?: Prisma.StaffCompensationCreateNestedManyWithoutTenantInput
+  payrollCycles?: Prisma.PayrollCycleCreateNestedManyWithoutTenantInput
+  payrollEntries?: Prisma.PayrollEntryCreateNestedManyWithoutTenantInput
 }
 
 export type TenantUncheckedCreateWithoutAppointmentsInput = {
@@ -3526,6 +7086,17 @@ export type TenantUncheckedCreateWithoutAppointmentsInput = {
   receivedConnectionRequests?: Prisma.TenantConnectionUncheckedCreateNestedManyWithoutReceiverTenantInput
   transfersSent?: Prisma.PatientTransferUncheckedCreateNestedManyWithoutSourceTenantInput
   transfersReceived?: Prisma.PatientTransferUncheckedCreateNestedManyWithoutDestinationTenantInput
+  tickets?: Prisma.TicketUncheckedCreateNestedManyWithoutTenantInput
+  ticketComments?: Prisma.TicketCommentUncheckedCreateNestedManyWithoutTenantInput
+  ticketAttachments?: Prisma.TicketAttachmentUncheckedCreateNestedManyWithoutTenantInput
+  ticketTags?: Prisma.TicketTagUncheckedCreateNestedManyWithoutTenantInput
+  ticketTagAssignments?: Prisma.TicketTagAssignmentUncheckedCreateNestedManyWithoutTenantInput
+  errorLogs?: Prisma.ErrorLogUncheckedCreateNestedManyWithoutTenantInput
+  featureFlags?: Prisma.FeatureFlagUncheckedCreateNestedManyWithoutTenantInput
+  announcements?: Prisma.AnnouncementUncheckedCreateNestedManyWithoutTenantInput
+  staffCompensations?: Prisma.StaffCompensationUncheckedCreateNestedManyWithoutTenantInput
+  payrollCycles?: Prisma.PayrollCycleUncheckedCreateNestedManyWithoutTenantInput
+  payrollEntries?: Prisma.PayrollEntryUncheckedCreateNestedManyWithoutTenantInput
 }
 
 export type TenantCreateOrConnectWithoutAppointmentsInput = {
@@ -3625,6 +7196,17 @@ export type TenantUpdateWithoutAppointmentsInput = {
   receivedConnectionRequests?: Prisma.TenantConnectionUpdateManyWithoutReceiverTenantNestedInput
   transfersSent?: Prisma.PatientTransferUpdateManyWithoutSourceTenantNestedInput
   transfersReceived?: Prisma.PatientTransferUpdateManyWithoutDestinationTenantNestedInput
+  tickets?: Prisma.TicketUpdateManyWithoutTenantNestedInput
+  ticketComments?: Prisma.TicketCommentUpdateManyWithoutTenantNestedInput
+  ticketAttachments?: Prisma.TicketAttachmentUpdateManyWithoutTenantNestedInput
+  ticketTags?: Prisma.TicketTagUpdateManyWithoutTenantNestedInput
+  ticketTagAssignments?: Prisma.TicketTagAssignmentUpdateManyWithoutTenantNestedInput
+  errorLogs?: Prisma.ErrorLogUpdateManyWithoutTenantNestedInput
+  featureFlags?: Prisma.FeatureFlagUpdateManyWithoutTenantNestedInput
+  announcements?: Prisma.AnnouncementUpdateManyWithoutTenantNestedInput
+  staffCompensations?: Prisma.StaffCompensationUpdateManyWithoutTenantNestedInput
+  payrollCycles?: Prisma.PayrollCycleUpdateManyWithoutTenantNestedInput
+  payrollEntries?: Prisma.PayrollEntryUpdateManyWithoutTenantNestedInput
 }
 
 export type TenantUncheckedUpdateWithoutAppointmentsInput = {
@@ -3708,6 +7290,17 @@ export type TenantUncheckedUpdateWithoutAppointmentsInput = {
   receivedConnectionRequests?: Prisma.TenantConnectionUncheckedUpdateManyWithoutReceiverTenantNestedInput
   transfersSent?: Prisma.PatientTransferUncheckedUpdateManyWithoutSourceTenantNestedInput
   transfersReceived?: Prisma.PatientTransferUncheckedUpdateManyWithoutDestinationTenantNestedInput
+  tickets?: Prisma.TicketUncheckedUpdateManyWithoutTenantNestedInput
+  ticketComments?: Prisma.TicketCommentUncheckedUpdateManyWithoutTenantNestedInput
+  ticketAttachments?: Prisma.TicketAttachmentUncheckedUpdateManyWithoutTenantNestedInput
+  ticketTags?: Prisma.TicketTagUncheckedUpdateManyWithoutTenantNestedInput
+  ticketTagAssignments?: Prisma.TicketTagAssignmentUncheckedUpdateManyWithoutTenantNestedInput
+  errorLogs?: Prisma.ErrorLogUncheckedUpdateManyWithoutTenantNestedInput
+  featureFlags?: Prisma.FeatureFlagUncheckedUpdateManyWithoutTenantNestedInput
+  announcements?: Prisma.AnnouncementUncheckedUpdateManyWithoutTenantNestedInput
+  staffCompensations?: Prisma.StaffCompensationUncheckedUpdateManyWithoutTenantNestedInput
+  payrollCycles?: Prisma.PayrollCycleUncheckedUpdateManyWithoutTenantNestedInput
+  payrollEntries?: Prisma.PayrollEntryUncheckedUpdateManyWithoutTenantNestedInput
 }
 
 export type TenantCreateWithoutDiagnosesInput = {
@@ -3791,6 +7384,17 @@ export type TenantCreateWithoutDiagnosesInput = {
   receivedConnectionRequests?: Prisma.TenantConnectionCreateNestedManyWithoutReceiverTenantInput
   transfersSent?: Prisma.PatientTransferCreateNestedManyWithoutSourceTenantInput
   transfersReceived?: Prisma.PatientTransferCreateNestedManyWithoutDestinationTenantInput
+  tickets?: Prisma.TicketCreateNestedManyWithoutTenantInput
+  ticketComments?: Prisma.TicketCommentCreateNestedManyWithoutTenantInput
+  ticketAttachments?: Prisma.TicketAttachmentCreateNestedManyWithoutTenantInput
+  ticketTags?: Prisma.TicketTagCreateNestedManyWithoutTenantInput
+  ticketTagAssignments?: Prisma.TicketTagAssignmentCreateNestedManyWithoutTenantInput
+  errorLogs?: Prisma.ErrorLogCreateNestedManyWithoutTenantInput
+  featureFlags?: Prisma.FeatureFlagCreateNestedManyWithoutTenantInput
+  announcements?: Prisma.AnnouncementCreateNestedManyWithoutTenantInput
+  staffCompensations?: Prisma.StaffCompensationCreateNestedManyWithoutTenantInput
+  payrollCycles?: Prisma.PayrollCycleCreateNestedManyWithoutTenantInput
+  payrollEntries?: Prisma.PayrollEntryCreateNestedManyWithoutTenantInput
 }
 
 export type TenantUncheckedCreateWithoutDiagnosesInput = {
@@ -3874,6 +7478,17 @@ export type TenantUncheckedCreateWithoutDiagnosesInput = {
   receivedConnectionRequests?: Prisma.TenantConnectionUncheckedCreateNestedManyWithoutReceiverTenantInput
   transfersSent?: Prisma.PatientTransferUncheckedCreateNestedManyWithoutSourceTenantInput
   transfersReceived?: Prisma.PatientTransferUncheckedCreateNestedManyWithoutDestinationTenantInput
+  tickets?: Prisma.TicketUncheckedCreateNestedManyWithoutTenantInput
+  ticketComments?: Prisma.TicketCommentUncheckedCreateNestedManyWithoutTenantInput
+  ticketAttachments?: Prisma.TicketAttachmentUncheckedCreateNestedManyWithoutTenantInput
+  ticketTags?: Prisma.TicketTagUncheckedCreateNestedManyWithoutTenantInput
+  ticketTagAssignments?: Prisma.TicketTagAssignmentUncheckedCreateNestedManyWithoutTenantInput
+  errorLogs?: Prisma.ErrorLogUncheckedCreateNestedManyWithoutTenantInput
+  featureFlags?: Prisma.FeatureFlagUncheckedCreateNestedManyWithoutTenantInput
+  announcements?: Prisma.AnnouncementUncheckedCreateNestedManyWithoutTenantInput
+  staffCompensations?: Prisma.StaffCompensationUncheckedCreateNestedManyWithoutTenantInput
+  payrollCycles?: Prisma.PayrollCycleUncheckedCreateNestedManyWithoutTenantInput
+  payrollEntries?: Prisma.PayrollEntryUncheckedCreateNestedManyWithoutTenantInput
 }
 
 export type TenantCreateOrConnectWithoutDiagnosesInput = {
@@ -3973,6 +7588,17 @@ export type TenantUpdateWithoutDiagnosesInput = {
   receivedConnectionRequests?: Prisma.TenantConnectionUpdateManyWithoutReceiverTenantNestedInput
   transfersSent?: Prisma.PatientTransferUpdateManyWithoutSourceTenantNestedInput
   transfersReceived?: Prisma.PatientTransferUpdateManyWithoutDestinationTenantNestedInput
+  tickets?: Prisma.TicketUpdateManyWithoutTenantNestedInput
+  ticketComments?: Prisma.TicketCommentUpdateManyWithoutTenantNestedInput
+  ticketAttachments?: Prisma.TicketAttachmentUpdateManyWithoutTenantNestedInput
+  ticketTags?: Prisma.TicketTagUpdateManyWithoutTenantNestedInput
+  ticketTagAssignments?: Prisma.TicketTagAssignmentUpdateManyWithoutTenantNestedInput
+  errorLogs?: Prisma.ErrorLogUpdateManyWithoutTenantNestedInput
+  featureFlags?: Prisma.FeatureFlagUpdateManyWithoutTenantNestedInput
+  announcements?: Prisma.AnnouncementUpdateManyWithoutTenantNestedInput
+  staffCompensations?: Prisma.StaffCompensationUpdateManyWithoutTenantNestedInput
+  payrollCycles?: Prisma.PayrollCycleUpdateManyWithoutTenantNestedInput
+  payrollEntries?: Prisma.PayrollEntryUpdateManyWithoutTenantNestedInput
 }
 
 export type TenantUncheckedUpdateWithoutDiagnosesInput = {
@@ -4056,6 +7682,17 @@ export type TenantUncheckedUpdateWithoutDiagnosesInput = {
   receivedConnectionRequests?: Prisma.TenantConnectionUncheckedUpdateManyWithoutReceiverTenantNestedInput
   transfersSent?: Prisma.PatientTransferUncheckedUpdateManyWithoutSourceTenantNestedInput
   transfersReceived?: Prisma.PatientTransferUncheckedUpdateManyWithoutDestinationTenantNestedInput
+  tickets?: Prisma.TicketUncheckedUpdateManyWithoutTenantNestedInput
+  ticketComments?: Prisma.TicketCommentUncheckedUpdateManyWithoutTenantNestedInput
+  ticketAttachments?: Prisma.TicketAttachmentUncheckedUpdateManyWithoutTenantNestedInput
+  ticketTags?: Prisma.TicketTagUncheckedUpdateManyWithoutTenantNestedInput
+  ticketTagAssignments?: Prisma.TicketTagAssignmentUncheckedUpdateManyWithoutTenantNestedInput
+  errorLogs?: Prisma.ErrorLogUncheckedUpdateManyWithoutTenantNestedInput
+  featureFlags?: Prisma.FeatureFlagUncheckedUpdateManyWithoutTenantNestedInput
+  announcements?: Prisma.AnnouncementUncheckedUpdateManyWithoutTenantNestedInput
+  staffCompensations?: Prisma.StaffCompensationUncheckedUpdateManyWithoutTenantNestedInput
+  payrollCycles?: Prisma.PayrollCycleUncheckedUpdateManyWithoutTenantNestedInput
+  payrollEntries?: Prisma.PayrollEntryUncheckedUpdateManyWithoutTenantNestedInput
 }
 
 export type TenantCreateWithoutEncountersInput = {
@@ -4139,6 +7776,17 @@ export type TenantCreateWithoutEncountersInput = {
   receivedConnectionRequests?: Prisma.TenantConnectionCreateNestedManyWithoutReceiverTenantInput
   transfersSent?: Prisma.PatientTransferCreateNestedManyWithoutSourceTenantInput
   transfersReceived?: Prisma.PatientTransferCreateNestedManyWithoutDestinationTenantInput
+  tickets?: Prisma.TicketCreateNestedManyWithoutTenantInput
+  ticketComments?: Prisma.TicketCommentCreateNestedManyWithoutTenantInput
+  ticketAttachments?: Prisma.TicketAttachmentCreateNestedManyWithoutTenantInput
+  ticketTags?: Prisma.TicketTagCreateNestedManyWithoutTenantInput
+  ticketTagAssignments?: Prisma.TicketTagAssignmentCreateNestedManyWithoutTenantInput
+  errorLogs?: Prisma.ErrorLogCreateNestedManyWithoutTenantInput
+  featureFlags?: Prisma.FeatureFlagCreateNestedManyWithoutTenantInput
+  announcements?: Prisma.AnnouncementCreateNestedManyWithoutTenantInput
+  staffCompensations?: Prisma.StaffCompensationCreateNestedManyWithoutTenantInput
+  payrollCycles?: Prisma.PayrollCycleCreateNestedManyWithoutTenantInput
+  payrollEntries?: Prisma.PayrollEntryCreateNestedManyWithoutTenantInput
 }
 
 export type TenantUncheckedCreateWithoutEncountersInput = {
@@ -4222,6 +7870,17 @@ export type TenantUncheckedCreateWithoutEncountersInput = {
   receivedConnectionRequests?: Prisma.TenantConnectionUncheckedCreateNestedManyWithoutReceiverTenantInput
   transfersSent?: Prisma.PatientTransferUncheckedCreateNestedManyWithoutSourceTenantInput
   transfersReceived?: Prisma.PatientTransferUncheckedCreateNestedManyWithoutDestinationTenantInput
+  tickets?: Prisma.TicketUncheckedCreateNestedManyWithoutTenantInput
+  ticketComments?: Prisma.TicketCommentUncheckedCreateNestedManyWithoutTenantInput
+  ticketAttachments?: Prisma.TicketAttachmentUncheckedCreateNestedManyWithoutTenantInput
+  ticketTags?: Prisma.TicketTagUncheckedCreateNestedManyWithoutTenantInput
+  ticketTagAssignments?: Prisma.TicketTagAssignmentUncheckedCreateNestedManyWithoutTenantInput
+  errorLogs?: Prisma.ErrorLogUncheckedCreateNestedManyWithoutTenantInput
+  featureFlags?: Prisma.FeatureFlagUncheckedCreateNestedManyWithoutTenantInput
+  announcements?: Prisma.AnnouncementUncheckedCreateNestedManyWithoutTenantInput
+  staffCompensations?: Prisma.StaffCompensationUncheckedCreateNestedManyWithoutTenantInput
+  payrollCycles?: Prisma.PayrollCycleUncheckedCreateNestedManyWithoutTenantInput
+  payrollEntries?: Prisma.PayrollEntryUncheckedCreateNestedManyWithoutTenantInput
 }
 
 export type TenantCreateOrConnectWithoutEncountersInput = {
@@ -4321,6 +7980,17 @@ export type TenantUpdateWithoutEncountersInput = {
   receivedConnectionRequests?: Prisma.TenantConnectionUpdateManyWithoutReceiverTenantNestedInput
   transfersSent?: Prisma.PatientTransferUpdateManyWithoutSourceTenantNestedInput
   transfersReceived?: Prisma.PatientTransferUpdateManyWithoutDestinationTenantNestedInput
+  tickets?: Prisma.TicketUpdateManyWithoutTenantNestedInput
+  ticketComments?: Prisma.TicketCommentUpdateManyWithoutTenantNestedInput
+  ticketAttachments?: Prisma.TicketAttachmentUpdateManyWithoutTenantNestedInput
+  ticketTags?: Prisma.TicketTagUpdateManyWithoutTenantNestedInput
+  ticketTagAssignments?: Prisma.TicketTagAssignmentUpdateManyWithoutTenantNestedInput
+  errorLogs?: Prisma.ErrorLogUpdateManyWithoutTenantNestedInput
+  featureFlags?: Prisma.FeatureFlagUpdateManyWithoutTenantNestedInput
+  announcements?: Prisma.AnnouncementUpdateManyWithoutTenantNestedInput
+  staffCompensations?: Prisma.StaffCompensationUpdateManyWithoutTenantNestedInput
+  payrollCycles?: Prisma.PayrollCycleUpdateManyWithoutTenantNestedInput
+  payrollEntries?: Prisma.PayrollEntryUpdateManyWithoutTenantNestedInput
 }
 
 export type TenantUncheckedUpdateWithoutEncountersInput = {
@@ -4404,6 +8074,17 @@ export type TenantUncheckedUpdateWithoutEncountersInput = {
   receivedConnectionRequests?: Prisma.TenantConnectionUncheckedUpdateManyWithoutReceiverTenantNestedInput
   transfersSent?: Prisma.PatientTransferUncheckedUpdateManyWithoutSourceTenantNestedInput
   transfersReceived?: Prisma.PatientTransferUncheckedUpdateManyWithoutDestinationTenantNestedInput
+  tickets?: Prisma.TicketUncheckedUpdateManyWithoutTenantNestedInput
+  ticketComments?: Prisma.TicketCommentUncheckedUpdateManyWithoutTenantNestedInput
+  ticketAttachments?: Prisma.TicketAttachmentUncheckedUpdateManyWithoutTenantNestedInput
+  ticketTags?: Prisma.TicketTagUncheckedUpdateManyWithoutTenantNestedInput
+  ticketTagAssignments?: Prisma.TicketTagAssignmentUncheckedUpdateManyWithoutTenantNestedInput
+  errorLogs?: Prisma.ErrorLogUncheckedUpdateManyWithoutTenantNestedInput
+  featureFlags?: Prisma.FeatureFlagUncheckedUpdateManyWithoutTenantNestedInput
+  announcements?: Prisma.AnnouncementUncheckedUpdateManyWithoutTenantNestedInput
+  staffCompensations?: Prisma.StaffCompensationUncheckedUpdateManyWithoutTenantNestedInput
+  payrollCycles?: Prisma.PayrollCycleUncheckedUpdateManyWithoutTenantNestedInput
+  payrollEntries?: Prisma.PayrollEntryUncheckedUpdateManyWithoutTenantNestedInput
 }
 
 export type TenantCreateWithoutPrescriptionsInput = {
@@ -4487,6 +8168,17 @@ export type TenantCreateWithoutPrescriptionsInput = {
   receivedConnectionRequests?: Prisma.TenantConnectionCreateNestedManyWithoutReceiverTenantInput
   transfersSent?: Prisma.PatientTransferCreateNestedManyWithoutSourceTenantInput
   transfersReceived?: Prisma.PatientTransferCreateNestedManyWithoutDestinationTenantInput
+  tickets?: Prisma.TicketCreateNestedManyWithoutTenantInput
+  ticketComments?: Prisma.TicketCommentCreateNestedManyWithoutTenantInput
+  ticketAttachments?: Prisma.TicketAttachmentCreateNestedManyWithoutTenantInput
+  ticketTags?: Prisma.TicketTagCreateNestedManyWithoutTenantInput
+  ticketTagAssignments?: Prisma.TicketTagAssignmentCreateNestedManyWithoutTenantInput
+  errorLogs?: Prisma.ErrorLogCreateNestedManyWithoutTenantInput
+  featureFlags?: Prisma.FeatureFlagCreateNestedManyWithoutTenantInput
+  announcements?: Prisma.AnnouncementCreateNestedManyWithoutTenantInput
+  staffCompensations?: Prisma.StaffCompensationCreateNestedManyWithoutTenantInput
+  payrollCycles?: Prisma.PayrollCycleCreateNestedManyWithoutTenantInput
+  payrollEntries?: Prisma.PayrollEntryCreateNestedManyWithoutTenantInput
 }
 
 export type TenantUncheckedCreateWithoutPrescriptionsInput = {
@@ -4570,6 +8262,17 @@ export type TenantUncheckedCreateWithoutPrescriptionsInput = {
   receivedConnectionRequests?: Prisma.TenantConnectionUncheckedCreateNestedManyWithoutReceiverTenantInput
   transfersSent?: Prisma.PatientTransferUncheckedCreateNestedManyWithoutSourceTenantInput
   transfersReceived?: Prisma.PatientTransferUncheckedCreateNestedManyWithoutDestinationTenantInput
+  tickets?: Prisma.TicketUncheckedCreateNestedManyWithoutTenantInput
+  ticketComments?: Prisma.TicketCommentUncheckedCreateNestedManyWithoutTenantInput
+  ticketAttachments?: Prisma.TicketAttachmentUncheckedCreateNestedManyWithoutTenantInput
+  ticketTags?: Prisma.TicketTagUncheckedCreateNestedManyWithoutTenantInput
+  ticketTagAssignments?: Prisma.TicketTagAssignmentUncheckedCreateNestedManyWithoutTenantInput
+  errorLogs?: Prisma.ErrorLogUncheckedCreateNestedManyWithoutTenantInput
+  featureFlags?: Prisma.FeatureFlagUncheckedCreateNestedManyWithoutTenantInput
+  announcements?: Prisma.AnnouncementUncheckedCreateNestedManyWithoutTenantInput
+  staffCompensations?: Prisma.StaffCompensationUncheckedCreateNestedManyWithoutTenantInput
+  payrollCycles?: Prisma.PayrollCycleUncheckedCreateNestedManyWithoutTenantInput
+  payrollEntries?: Prisma.PayrollEntryUncheckedCreateNestedManyWithoutTenantInput
 }
 
 export type TenantCreateOrConnectWithoutPrescriptionsInput = {
@@ -4669,6 +8372,17 @@ export type TenantUpdateWithoutPrescriptionsInput = {
   receivedConnectionRequests?: Prisma.TenantConnectionUpdateManyWithoutReceiverTenantNestedInput
   transfersSent?: Prisma.PatientTransferUpdateManyWithoutSourceTenantNestedInput
   transfersReceived?: Prisma.PatientTransferUpdateManyWithoutDestinationTenantNestedInput
+  tickets?: Prisma.TicketUpdateManyWithoutTenantNestedInput
+  ticketComments?: Prisma.TicketCommentUpdateManyWithoutTenantNestedInput
+  ticketAttachments?: Prisma.TicketAttachmentUpdateManyWithoutTenantNestedInput
+  ticketTags?: Prisma.TicketTagUpdateManyWithoutTenantNestedInput
+  ticketTagAssignments?: Prisma.TicketTagAssignmentUpdateManyWithoutTenantNestedInput
+  errorLogs?: Prisma.ErrorLogUpdateManyWithoutTenantNestedInput
+  featureFlags?: Prisma.FeatureFlagUpdateManyWithoutTenantNestedInput
+  announcements?: Prisma.AnnouncementUpdateManyWithoutTenantNestedInput
+  staffCompensations?: Prisma.StaffCompensationUpdateManyWithoutTenantNestedInput
+  payrollCycles?: Prisma.PayrollCycleUpdateManyWithoutTenantNestedInput
+  payrollEntries?: Prisma.PayrollEntryUpdateManyWithoutTenantNestedInput
 }
 
 export type TenantUncheckedUpdateWithoutPrescriptionsInput = {
@@ -4752,6 +8466,17 @@ export type TenantUncheckedUpdateWithoutPrescriptionsInput = {
   receivedConnectionRequests?: Prisma.TenantConnectionUncheckedUpdateManyWithoutReceiverTenantNestedInput
   transfersSent?: Prisma.PatientTransferUncheckedUpdateManyWithoutSourceTenantNestedInput
   transfersReceived?: Prisma.PatientTransferUncheckedUpdateManyWithoutDestinationTenantNestedInput
+  tickets?: Prisma.TicketUncheckedUpdateManyWithoutTenantNestedInput
+  ticketComments?: Prisma.TicketCommentUncheckedUpdateManyWithoutTenantNestedInput
+  ticketAttachments?: Prisma.TicketAttachmentUncheckedUpdateManyWithoutTenantNestedInput
+  ticketTags?: Prisma.TicketTagUncheckedUpdateManyWithoutTenantNestedInput
+  ticketTagAssignments?: Prisma.TicketTagAssignmentUncheckedUpdateManyWithoutTenantNestedInput
+  errorLogs?: Prisma.ErrorLogUncheckedUpdateManyWithoutTenantNestedInput
+  featureFlags?: Prisma.FeatureFlagUncheckedUpdateManyWithoutTenantNestedInput
+  announcements?: Prisma.AnnouncementUncheckedUpdateManyWithoutTenantNestedInput
+  staffCompensations?: Prisma.StaffCompensationUncheckedUpdateManyWithoutTenantNestedInput
+  payrollCycles?: Prisma.PayrollCycleUncheckedUpdateManyWithoutTenantNestedInput
+  payrollEntries?: Prisma.PayrollEntryUncheckedUpdateManyWithoutTenantNestedInput
 }
 
 export type TenantCreateWithoutPrescriptionItemsInput = {
@@ -4835,6 +8560,17 @@ export type TenantCreateWithoutPrescriptionItemsInput = {
   receivedConnectionRequests?: Prisma.TenantConnectionCreateNestedManyWithoutReceiverTenantInput
   transfersSent?: Prisma.PatientTransferCreateNestedManyWithoutSourceTenantInput
   transfersReceived?: Prisma.PatientTransferCreateNestedManyWithoutDestinationTenantInput
+  tickets?: Prisma.TicketCreateNestedManyWithoutTenantInput
+  ticketComments?: Prisma.TicketCommentCreateNestedManyWithoutTenantInput
+  ticketAttachments?: Prisma.TicketAttachmentCreateNestedManyWithoutTenantInput
+  ticketTags?: Prisma.TicketTagCreateNestedManyWithoutTenantInput
+  ticketTagAssignments?: Prisma.TicketTagAssignmentCreateNestedManyWithoutTenantInput
+  errorLogs?: Prisma.ErrorLogCreateNestedManyWithoutTenantInput
+  featureFlags?: Prisma.FeatureFlagCreateNestedManyWithoutTenantInput
+  announcements?: Prisma.AnnouncementCreateNestedManyWithoutTenantInput
+  staffCompensations?: Prisma.StaffCompensationCreateNestedManyWithoutTenantInput
+  payrollCycles?: Prisma.PayrollCycleCreateNestedManyWithoutTenantInput
+  payrollEntries?: Prisma.PayrollEntryCreateNestedManyWithoutTenantInput
 }
 
 export type TenantUncheckedCreateWithoutPrescriptionItemsInput = {
@@ -4918,6 +8654,17 @@ export type TenantUncheckedCreateWithoutPrescriptionItemsInput = {
   receivedConnectionRequests?: Prisma.TenantConnectionUncheckedCreateNestedManyWithoutReceiverTenantInput
   transfersSent?: Prisma.PatientTransferUncheckedCreateNestedManyWithoutSourceTenantInput
   transfersReceived?: Prisma.PatientTransferUncheckedCreateNestedManyWithoutDestinationTenantInput
+  tickets?: Prisma.TicketUncheckedCreateNestedManyWithoutTenantInput
+  ticketComments?: Prisma.TicketCommentUncheckedCreateNestedManyWithoutTenantInput
+  ticketAttachments?: Prisma.TicketAttachmentUncheckedCreateNestedManyWithoutTenantInput
+  ticketTags?: Prisma.TicketTagUncheckedCreateNestedManyWithoutTenantInput
+  ticketTagAssignments?: Prisma.TicketTagAssignmentUncheckedCreateNestedManyWithoutTenantInput
+  errorLogs?: Prisma.ErrorLogUncheckedCreateNestedManyWithoutTenantInput
+  featureFlags?: Prisma.FeatureFlagUncheckedCreateNestedManyWithoutTenantInput
+  announcements?: Prisma.AnnouncementUncheckedCreateNestedManyWithoutTenantInput
+  staffCompensations?: Prisma.StaffCompensationUncheckedCreateNestedManyWithoutTenantInput
+  payrollCycles?: Prisma.PayrollCycleUncheckedCreateNestedManyWithoutTenantInput
+  payrollEntries?: Prisma.PayrollEntryUncheckedCreateNestedManyWithoutTenantInput
 }
 
 export type TenantCreateOrConnectWithoutPrescriptionItemsInput = {
@@ -5017,6 +8764,17 @@ export type TenantUpdateWithoutPrescriptionItemsInput = {
   receivedConnectionRequests?: Prisma.TenantConnectionUpdateManyWithoutReceiverTenantNestedInput
   transfersSent?: Prisma.PatientTransferUpdateManyWithoutSourceTenantNestedInput
   transfersReceived?: Prisma.PatientTransferUpdateManyWithoutDestinationTenantNestedInput
+  tickets?: Prisma.TicketUpdateManyWithoutTenantNestedInput
+  ticketComments?: Prisma.TicketCommentUpdateManyWithoutTenantNestedInput
+  ticketAttachments?: Prisma.TicketAttachmentUpdateManyWithoutTenantNestedInput
+  ticketTags?: Prisma.TicketTagUpdateManyWithoutTenantNestedInput
+  ticketTagAssignments?: Prisma.TicketTagAssignmentUpdateManyWithoutTenantNestedInput
+  errorLogs?: Prisma.ErrorLogUpdateManyWithoutTenantNestedInput
+  featureFlags?: Prisma.FeatureFlagUpdateManyWithoutTenantNestedInput
+  announcements?: Prisma.AnnouncementUpdateManyWithoutTenantNestedInput
+  staffCompensations?: Prisma.StaffCompensationUpdateManyWithoutTenantNestedInput
+  payrollCycles?: Prisma.PayrollCycleUpdateManyWithoutTenantNestedInput
+  payrollEntries?: Prisma.PayrollEntryUpdateManyWithoutTenantNestedInput
 }
 
 export type TenantUncheckedUpdateWithoutPrescriptionItemsInput = {
@@ -5100,6 +8858,17 @@ export type TenantUncheckedUpdateWithoutPrescriptionItemsInput = {
   receivedConnectionRequests?: Prisma.TenantConnectionUncheckedUpdateManyWithoutReceiverTenantNestedInput
   transfersSent?: Prisma.PatientTransferUncheckedUpdateManyWithoutSourceTenantNestedInput
   transfersReceived?: Prisma.PatientTransferUncheckedUpdateManyWithoutDestinationTenantNestedInput
+  tickets?: Prisma.TicketUncheckedUpdateManyWithoutTenantNestedInput
+  ticketComments?: Prisma.TicketCommentUncheckedUpdateManyWithoutTenantNestedInput
+  ticketAttachments?: Prisma.TicketAttachmentUncheckedUpdateManyWithoutTenantNestedInput
+  ticketTags?: Prisma.TicketTagUncheckedUpdateManyWithoutTenantNestedInput
+  ticketTagAssignments?: Prisma.TicketTagAssignmentUncheckedUpdateManyWithoutTenantNestedInput
+  errorLogs?: Prisma.ErrorLogUncheckedUpdateManyWithoutTenantNestedInput
+  featureFlags?: Prisma.FeatureFlagUncheckedUpdateManyWithoutTenantNestedInput
+  announcements?: Prisma.AnnouncementUncheckedUpdateManyWithoutTenantNestedInput
+  staffCompensations?: Prisma.StaffCompensationUncheckedUpdateManyWithoutTenantNestedInput
+  payrollCycles?: Prisma.PayrollCycleUncheckedUpdateManyWithoutTenantNestedInput
+  payrollEntries?: Prisma.PayrollEntryUncheckedUpdateManyWithoutTenantNestedInput
 }
 
 export type TenantCreateWithoutQueueSequenceInput = {
@@ -5183,6 +8952,17 @@ export type TenantCreateWithoutQueueSequenceInput = {
   receivedConnectionRequests?: Prisma.TenantConnectionCreateNestedManyWithoutReceiverTenantInput
   transfersSent?: Prisma.PatientTransferCreateNestedManyWithoutSourceTenantInput
   transfersReceived?: Prisma.PatientTransferCreateNestedManyWithoutDestinationTenantInput
+  tickets?: Prisma.TicketCreateNestedManyWithoutTenantInput
+  ticketComments?: Prisma.TicketCommentCreateNestedManyWithoutTenantInput
+  ticketAttachments?: Prisma.TicketAttachmentCreateNestedManyWithoutTenantInput
+  ticketTags?: Prisma.TicketTagCreateNestedManyWithoutTenantInput
+  ticketTagAssignments?: Prisma.TicketTagAssignmentCreateNestedManyWithoutTenantInput
+  errorLogs?: Prisma.ErrorLogCreateNestedManyWithoutTenantInput
+  featureFlags?: Prisma.FeatureFlagCreateNestedManyWithoutTenantInput
+  announcements?: Prisma.AnnouncementCreateNestedManyWithoutTenantInput
+  staffCompensations?: Prisma.StaffCompensationCreateNestedManyWithoutTenantInput
+  payrollCycles?: Prisma.PayrollCycleCreateNestedManyWithoutTenantInput
+  payrollEntries?: Prisma.PayrollEntryCreateNestedManyWithoutTenantInput
 }
 
 export type TenantUncheckedCreateWithoutQueueSequenceInput = {
@@ -5266,6 +9046,17 @@ export type TenantUncheckedCreateWithoutQueueSequenceInput = {
   receivedConnectionRequests?: Prisma.TenantConnectionUncheckedCreateNestedManyWithoutReceiverTenantInput
   transfersSent?: Prisma.PatientTransferUncheckedCreateNestedManyWithoutSourceTenantInput
   transfersReceived?: Prisma.PatientTransferUncheckedCreateNestedManyWithoutDestinationTenantInput
+  tickets?: Prisma.TicketUncheckedCreateNestedManyWithoutTenantInput
+  ticketComments?: Prisma.TicketCommentUncheckedCreateNestedManyWithoutTenantInput
+  ticketAttachments?: Prisma.TicketAttachmentUncheckedCreateNestedManyWithoutTenantInput
+  ticketTags?: Prisma.TicketTagUncheckedCreateNestedManyWithoutTenantInput
+  ticketTagAssignments?: Prisma.TicketTagAssignmentUncheckedCreateNestedManyWithoutTenantInput
+  errorLogs?: Prisma.ErrorLogUncheckedCreateNestedManyWithoutTenantInput
+  featureFlags?: Prisma.FeatureFlagUncheckedCreateNestedManyWithoutTenantInput
+  announcements?: Prisma.AnnouncementUncheckedCreateNestedManyWithoutTenantInput
+  staffCompensations?: Prisma.StaffCompensationUncheckedCreateNestedManyWithoutTenantInput
+  payrollCycles?: Prisma.PayrollCycleUncheckedCreateNestedManyWithoutTenantInput
+  payrollEntries?: Prisma.PayrollEntryUncheckedCreateNestedManyWithoutTenantInput
 }
 
 export type TenantCreateOrConnectWithoutQueueSequenceInput = {
@@ -5365,6 +9156,17 @@ export type TenantUpdateWithoutQueueSequenceInput = {
   receivedConnectionRequests?: Prisma.TenantConnectionUpdateManyWithoutReceiverTenantNestedInput
   transfersSent?: Prisma.PatientTransferUpdateManyWithoutSourceTenantNestedInput
   transfersReceived?: Prisma.PatientTransferUpdateManyWithoutDestinationTenantNestedInput
+  tickets?: Prisma.TicketUpdateManyWithoutTenantNestedInput
+  ticketComments?: Prisma.TicketCommentUpdateManyWithoutTenantNestedInput
+  ticketAttachments?: Prisma.TicketAttachmentUpdateManyWithoutTenantNestedInput
+  ticketTags?: Prisma.TicketTagUpdateManyWithoutTenantNestedInput
+  ticketTagAssignments?: Prisma.TicketTagAssignmentUpdateManyWithoutTenantNestedInput
+  errorLogs?: Prisma.ErrorLogUpdateManyWithoutTenantNestedInput
+  featureFlags?: Prisma.FeatureFlagUpdateManyWithoutTenantNestedInput
+  announcements?: Prisma.AnnouncementUpdateManyWithoutTenantNestedInput
+  staffCompensations?: Prisma.StaffCompensationUpdateManyWithoutTenantNestedInput
+  payrollCycles?: Prisma.PayrollCycleUpdateManyWithoutTenantNestedInput
+  payrollEntries?: Prisma.PayrollEntryUpdateManyWithoutTenantNestedInput
 }
 
 export type TenantUncheckedUpdateWithoutQueueSequenceInput = {
@@ -5448,6 +9250,17 @@ export type TenantUncheckedUpdateWithoutQueueSequenceInput = {
   receivedConnectionRequests?: Prisma.TenantConnectionUncheckedUpdateManyWithoutReceiverTenantNestedInput
   transfersSent?: Prisma.PatientTransferUncheckedUpdateManyWithoutSourceTenantNestedInput
   transfersReceived?: Prisma.PatientTransferUncheckedUpdateManyWithoutDestinationTenantNestedInput
+  tickets?: Prisma.TicketUncheckedUpdateManyWithoutTenantNestedInput
+  ticketComments?: Prisma.TicketCommentUncheckedUpdateManyWithoutTenantNestedInput
+  ticketAttachments?: Prisma.TicketAttachmentUncheckedUpdateManyWithoutTenantNestedInput
+  ticketTags?: Prisma.TicketTagUncheckedUpdateManyWithoutTenantNestedInput
+  ticketTagAssignments?: Prisma.TicketTagAssignmentUncheckedUpdateManyWithoutTenantNestedInput
+  errorLogs?: Prisma.ErrorLogUncheckedUpdateManyWithoutTenantNestedInput
+  featureFlags?: Prisma.FeatureFlagUncheckedUpdateManyWithoutTenantNestedInput
+  announcements?: Prisma.AnnouncementUncheckedUpdateManyWithoutTenantNestedInput
+  staffCompensations?: Prisma.StaffCompensationUncheckedUpdateManyWithoutTenantNestedInput
+  payrollCycles?: Prisma.PayrollCycleUncheckedUpdateManyWithoutTenantNestedInput
+  payrollEntries?: Prisma.PayrollEntryUncheckedUpdateManyWithoutTenantNestedInput
 }
 
 export type TenantCreateWithoutVitalSignsInput = {
@@ -5531,6 +9344,17 @@ export type TenantCreateWithoutVitalSignsInput = {
   receivedConnectionRequests?: Prisma.TenantConnectionCreateNestedManyWithoutReceiverTenantInput
   transfersSent?: Prisma.PatientTransferCreateNestedManyWithoutSourceTenantInput
   transfersReceived?: Prisma.PatientTransferCreateNestedManyWithoutDestinationTenantInput
+  tickets?: Prisma.TicketCreateNestedManyWithoutTenantInput
+  ticketComments?: Prisma.TicketCommentCreateNestedManyWithoutTenantInput
+  ticketAttachments?: Prisma.TicketAttachmentCreateNestedManyWithoutTenantInput
+  ticketTags?: Prisma.TicketTagCreateNestedManyWithoutTenantInput
+  ticketTagAssignments?: Prisma.TicketTagAssignmentCreateNestedManyWithoutTenantInput
+  errorLogs?: Prisma.ErrorLogCreateNestedManyWithoutTenantInput
+  featureFlags?: Prisma.FeatureFlagCreateNestedManyWithoutTenantInput
+  announcements?: Prisma.AnnouncementCreateNestedManyWithoutTenantInput
+  staffCompensations?: Prisma.StaffCompensationCreateNestedManyWithoutTenantInput
+  payrollCycles?: Prisma.PayrollCycleCreateNestedManyWithoutTenantInput
+  payrollEntries?: Prisma.PayrollEntryCreateNestedManyWithoutTenantInput
 }
 
 export type TenantUncheckedCreateWithoutVitalSignsInput = {
@@ -5614,6 +9438,17 @@ export type TenantUncheckedCreateWithoutVitalSignsInput = {
   receivedConnectionRequests?: Prisma.TenantConnectionUncheckedCreateNestedManyWithoutReceiverTenantInput
   transfersSent?: Prisma.PatientTransferUncheckedCreateNestedManyWithoutSourceTenantInput
   transfersReceived?: Prisma.PatientTransferUncheckedCreateNestedManyWithoutDestinationTenantInput
+  tickets?: Prisma.TicketUncheckedCreateNestedManyWithoutTenantInput
+  ticketComments?: Prisma.TicketCommentUncheckedCreateNestedManyWithoutTenantInput
+  ticketAttachments?: Prisma.TicketAttachmentUncheckedCreateNestedManyWithoutTenantInput
+  ticketTags?: Prisma.TicketTagUncheckedCreateNestedManyWithoutTenantInput
+  ticketTagAssignments?: Prisma.TicketTagAssignmentUncheckedCreateNestedManyWithoutTenantInput
+  errorLogs?: Prisma.ErrorLogUncheckedCreateNestedManyWithoutTenantInput
+  featureFlags?: Prisma.FeatureFlagUncheckedCreateNestedManyWithoutTenantInput
+  announcements?: Prisma.AnnouncementUncheckedCreateNestedManyWithoutTenantInput
+  staffCompensations?: Prisma.StaffCompensationUncheckedCreateNestedManyWithoutTenantInput
+  payrollCycles?: Prisma.PayrollCycleUncheckedCreateNestedManyWithoutTenantInput
+  payrollEntries?: Prisma.PayrollEntryUncheckedCreateNestedManyWithoutTenantInput
 }
 
 export type TenantCreateOrConnectWithoutVitalSignsInput = {
@@ -5713,6 +9548,17 @@ export type TenantUpdateWithoutVitalSignsInput = {
   receivedConnectionRequests?: Prisma.TenantConnectionUpdateManyWithoutReceiverTenantNestedInput
   transfersSent?: Prisma.PatientTransferUpdateManyWithoutSourceTenantNestedInput
   transfersReceived?: Prisma.PatientTransferUpdateManyWithoutDestinationTenantNestedInput
+  tickets?: Prisma.TicketUpdateManyWithoutTenantNestedInput
+  ticketComments?: Prisma.TicketCommentUpdateManyWithoutTenantNestedInput
+  ticketAttachments?: Prisma.TicketAttachmentUpdateManyWithoutTenantNestedInput
+  ticketTags?: Prisma.TicketTagUpdateManyWithoutTenantNestedInput
+  ticketTagAssignments?: Prisma.TicketTagAssignmentUpdateManyWithoutTenantNestedInput
+  errorLogs?: Prisma.ErrorLogUpdateManyWithoutTenantNestedInput
+  featureFlags?: Prisma.FeatureFlagUpdateManyWithoutTenantNestedInput
+  announcements?: Prisma.AnnouncementUpdateManyWithoutTenantNestedInput
+  staffCompensations?: Prisma.StaffCompensationUpdateManyWithoutTenantNestedInput
+  payrollCycles?: Prisma.PayrollCycleUpdateManyWithoutTenantNestedInput
+  payrollEntries?: Prisma.PayrollEntryUpdateManyWithoutTenantNestedInput
 }
 
 export type TenantUncheckedUpdateWithoutVitalSignsInput = {
@@ -5796,6 +9642,17 @@ export type TenantUncheckedUpdateWithoutVitalSignsInput = {
   receivedConnectionRequests?: Prisma.TenantConnectionUncheckedUpdateManyWithoutReceiverTenantNestedInput
   transfersSent?: Prisma.PatientTransferUncheckedUpdateManyWithoutSourceTenantNestedInput
   transfersReceived?: Prisma.PatientTransferUncheckedUpdateManyWithoutDestinationTenantNestedInput
+  tickets?: Prisma.TicketUncheckedUpdateManyWithoutTenantNestedInput
+  ticketComments?: Prisma.TicketCommentUncheckedUpdateManyWithoutTenantNestedInput
+  ticketAttachments?: Prisma.TicketAttachmentUncheckedUpdateManyWithoutTenantNestedInput
+  ticketTags?: Prisma.TicketTagUncheckedUpdateManyWithoutTenantNestedInput
+  ticketTagAssignments?: Prisma.TicketTagAssignmentUncheckedUpdateManyWithoutTenantNestedInput
+  errorLogs?: Prisma.ErrorLogUncheckedUpdateManyWithoutTenantNestedInput
+  featureFlags?: Prisma.FeatureFlagUncheckedUpdateManyWithoutTenantNestedInput
+  announcements?: Prisma.AnnouncementUncheckedUpdateManyWithoutTenantNestedInput
+  staffCompensations?: Prisma.StaffCompensationUncheckedUpdateManyWithoutTenantNestedInput
+  payrollCycles?: Prisma.PayrollCycleUncheckedUpdateManyWithoutTenantNestedInput
+  payrollEntries?: Prisma.PayrollEntryUncheckedUpdateManyWithoutTenantNestedInput
 }
 
 export type TenantCreateWithoutInvoicesInput = {
@@ -5879,6 +9736,17 @@ export type TenantCreateWithoutInvoicesInput = {
   receivedConnectionRequests?: Prisma.TenantConnectionCreateNestedManyWithoutReceiverTenantInput
   transfersSent?: Prisma.PatientTransferCreateNestedManyWithoutSourceTenantInput
   transfersReceived?: Prisma.PatientTransferCreateNestedManyWithoutDestinationTenantInput
+  tickets?: Prisma.TicketCreateNestedManyWithoutTenantInput
+  ticketComments?: Prisma.TicketCommentCreateNestedManyWithoutTenantInput
+  ticketAttachments?: Prisma.TicketAttachmentCreateNestedManyWithoutTenantInput
+  ticketTags?: Prisma.TicketTagCreateNestedManyWithoutTenantInput
+  ticketTagAssignments?: Prisma.TicketTagAssignmentCreateNestedManyWithoutTenantInput
+  errorLogs?: Prisma.ErrorLogCreateNestedManyWithoutTenantInput
+  featureFlags?: Prisma.FeatureFlagCreateNestedManyWithoutTenantInput
+  announcements?: Prisma.AnnouncementCreateNestedManyWithoutTenantInput
+  staffCompensations?: Prisma.StaffCompensationCreateNestedManyWithoutTenantInput
+  payrollCycles?: Prisma.PayrollCycleCreateNestedManyWithoutTenantInput
+  payrollEntries?: Prisma.PayrollEntryCreateNestedManyWithoutTenantInput
 }
 
 export type TenantUncheckedCreateWithoutInvoicesInput = {
@@ -5962,6 +9830,17 @@ export type TenantUncheckedCreateWithoutInvoicesInput = {
   receivedConnectionRequests?: Prisma.TenantConnectionUncheckedCreateNestedManyWithoutReceiverTenantInput
   transfersSent?: Prisma.PatientTransferUncheckedCreateNestedManyWithoutSourceTenantInput
   transfersReceived?: Prisma.PatientTransferUncheckedCreateNestedManyWithoutDestinationTenantInput
+  tickets?: Prisma.TicketUncheckedCreateNestedManyWithoutTenantInput
+  ticketComments?: Prisma.TicketCommentUncheckedCreateNestedManyWithoutTenantInput
+  ticketAttachments?: Prisma.TicketAttachmentUncheckedCreateNestedManyWithoutTenantInput
+  ticketTags?: Prisma.TicketTagUncheckedCreateNestedManyWithoutTenantInput
+  ticketTagAssignments?: Prisma.TicketTagAssignmentUncheckedCreateNestedManyWithoutTenantInput
+  errorLogs?: Prisma.ErrorLogUncheckedCreateNestedManyWithoutTenantInput
+  featureFlags?: Prisma.FeatureFlagUncheckedCreateNestedManyWithoutTenantInput
+  announcements?: Prisma.AnnouncementUncheckedCreateNestedManyWithoutTenantInput
+  staffCompensations?: Prisma.StaffCompensationUncheckedCreateNestedManyWithoutTenantInput
+  payrollCycles?: Prisma.PayrollCycleUncheckedCreateNestedManyWithoutTenantInput
+  payrollEntries?: Prisma.PayrollEntryUncheckedCreateNestedManyWithoutTenantInput
 }
 
 export type TenantCreateOrConnectWithoutInvoicesInput = {
@@ -6061,6 +9940,17 @@ export type TenantUpdateWithoutInvoicesInput = {
   receivedConnectionRequests?: Prisma.TenantConnectionUpdateManyWithoutReceiverTenantNestedInput
   transfersSent?: Prisma.PatientTransferUpdateManyWithoutSourceTenantNestedInput
   transfersReceived?: Prisma.PatientTransferUpdateManyWithoutDestinationTenantNestedInput
+  tickets?: Prisma.TicketUpdateManyWithoutTenantNestedInput
+  ticketComments?: Prisma.TicketCommentUpdateManyWithoutTenantNestedInput
+  ticketAttachments?: Prisma.TicketAttachmentUpdateManyWithoutTenantNestedInput
+  ticketTags?: Prisma.TicketTagUpdateManyWithoutTenantNestedInput
+  ticketTagAssignments?: Prisma.TicketTagAssignmentUpdateManyWithoutTenantNestedInput
+  errorLogs?: Prisma.ErrorLogUpdateManyWithoutTenantNestedInput
+  featureFlags?: Prisma.FeatureFlagUpdateManyWithoutTenantNestedInput
+  announcements?: Prisma.AnnouncementUpdateManyWithoutTenantNestedInput
+  staffCompensations?: Prisma.StaffCompensationUpdateManyWithoutTenantNestedInput
+  payrollCycles?: Prisma.PayrollCycleUpdateManyWithoutTenantNestedInput
+  payrollEntries?: Prisma.PayrollEntryUpdateManyWithoutTenantNestedInput
 }
 
 export type TenantUncheckedUpdateWithoutInvoicesInput = {
@@ -6144,6 +10034,17 @@ export type TenantUncheckedUpdateWithoutInvoicesInput = {
   receivedConnectionRequests?: Prisma.TenantConnectionUncheckedUpdateManyWithoutReceiverTenantNestedInput
   transfersSent?: Prisma.PatientTransferUncheckedUpdateManyWithoutSourceTenantNestedInput
   transfersReceived?: Prisma.PatientTransferUncheckedUpdateManyWithoutDestinationTenantNestedInput
+  tickets?: Prisma.TicketUncheckedUpdateManyWithoutTenantNestedInput
+  ticketComments?: Prisma.TicketCommentUncheckedUpdateManyWithoutTenantNestedInput
+  ticketAttachments?: Prisma.TicketAttachmentUncheckedUpdateManyWithoutTenantNestedInput
+  ticketTags?: Prisma.TicketTagUncheckedUpdateManyWithoutTenantNestedInput
+  ticketTagAssignments?: Prisma.TicketTagAssignmentUncheckedUpdateManyWithoutTenantNestedInput
+  errorLogs?: Prisma.ErrorLogUncheckedUpdateManyWithoutTenantNestedInput
+  featureFlags?: Prisma.FeatureFlagUncheckedUpdateManyWithoutTenantNestedInput
+  announcements?: Prisma.AnnouncementUncheckedUpdateManyWithoutTenantNestedInput
+  staffCompensations?: Prisma.StaffCompensationUncheckedUpdateManyWithoutTenantNestedInput
+  payrollCycles?: Prisma.PayrollCycleUncheckedUpdateManyWithoutTenantNestedInput
+  payrollEntries?: Prisma.PayrollEntryUncheckedUpdateManyWithoutTenantNestedInput
 }
 
 export type TenantCreateWithoutInvoiceItemsInput = {
@@ -6227,6 +10128,17 @@ export type TenantCreateWithoutInvoiceItemsInput = {
   receivedConnectionRequests?: Prisma.TenantConnectionCreateNestedManyWithoutReceiverTenantInput
   transfersSent?: Prisma.PatientTransferCreateNestedManyWithoutSourceTenantInput
   transfersReceived?: Prisma.PatientTransferCreateNestedManyWithoutDestinationTenantInput
+  tickets?: Prisma.TicketCreateNestedManyWithoutTenantInput
+  ticketComments?: Prisma.TicketCommentCreateNestedManyWithoutTenantInput
+  ticketAttachments?: Prisma.TicketAttachmentCreateNestedManyWithoutTenantInput
+  ticketTags?: Prisma.TicketTagCreateNestedManyWithoutTenantInput
+  ticketTagAssignments?: Prisma.TicketTagAssignmentCreateNestedManyWithoutTenantInput
+  errorLogs?: Prisma.ErrorLogCreateNestedManyWithoutTenantInput
+  featureFlags?: Prisma.FeatureFlagCreateNestedManyWithoutTenantInput
+  announcements?: Prisma.AnnouncementCreateNestedManyWithoutTenantInput
+  staffCompensations?: Prisma.StaffCompensationCreateNestedManyWithoutTenantInput
+  payrollCycles?: Prisma.PayrollCycleCreateNestedManyWithoutTenantInput
+  payrollEntries?: Prisma.PayrollEntryCreateNestedManyWithoutTenantInput
 }
 
 export type TenantUncheckedCreateWithoutInvoiceItemsInput = {
@@ -6310,6 +10222,17 @@ export type TenantUncheckedCreateWithoutInvoiceItemsInput = {
   receivedConnectionRequests?: Prisma.TenantConnectionUncheckedCreateNestedManyWithoutReceiverTenantInput
   transfersSent?: Prisma.PatientTransferUncheckedCreateNestedManyWithoutSourceTenantInput
   transfersReceived?: Prisma.PatientTransferUncheckedCreateNestedManyWithoutDestinationTenantInput
+  tickets?: Prisma.TicketUncheckedCreateNestedManyWithoutTenantInput
+  ticketComments?: Prisma.TicketCommentUncheckedCreateNestedManyWithoutTenantInput
+  ticketAttachments?: Prisma.TicketAttachmentUncheckedCreateNestedManyWithoutTenantInput
+  ticketTags?: Prisma.TicketTagUncheckedCreateNestedManyWithoutTenantInput
+  ticketTagAssignments?: Prisma.TicketTagAssignmentUncheckedCreateNestedManyWithoutTenantInput
+  errorLogs?: Prisma.ErrorLogUncheckedCreateNestedManyWithoutTenantInput
+  featureFlags?: Prisma.FeatureFlagUncheckedCreateNestedManyWithoutTenantInput
+  announcements?: Prisma.AnnouncementUncheckedCreateNestedManyWithoutTenantInput
+  staffCompensations?: Prisma.StaffCompensationUncheckedCreateNestedManyWithoutTenantInput
+  payrollCycles?: Prisma.PayrollCycleUncheckedCreateNestedManyWithoutTenantInput
+  payrollEntries?: Prisma.PayrollEntryUncheckedCreateNestedManyWithoutTenantInput
 }
 
 export type TenantCreateOrConnectWithoutInvoiceItemsInput = {
@@ -6409,6 +10332,17 @@ export type TenantUpdateWithoutInvoiceItemsInput = {
   receivedConnectionRequests?: Prisma.TenantConnectionUpdateManyWithoutReceiverTenantNestedInput
   transfersSent?: Prisma.PatientTransferUpdateManyWithoutSourceTenantNestedInput
   transfersReceived?: Prisma.PatientTransferUpdateManyWithoutDestinationTenantNestedInput
+  tickets?: Prisma.TicketUpdateManyWithoutTenantNestedInput
+  ticketComments?: Prisma.TicketCommentUpdateManyWithoutTenantNestedInput
+  ticketAttachments?: Prisma.TicketAttachmentUpdateManyWithoutTenantNestedInput
+  ticketTags?: Prisma.TicketTagUpdateManyWithoutTenantNestedInput
+  ticketTagAssignments?: Prisma.TicketTagAssignmentUpdateManyWithoutTenantNestedInput
+  errorLogs?: Prisma.ErrorLogUpdateManyWithoutTenantNestedInput
+  featureFlags?: Prisma.FeatureFlagUpdateManyWithoutTenantNestedInput
+  announcements?: Prisma.AnnouncementUpdateManyWithoutTenantNestedInput
+  staffCompensations?: Prisma.StaffCompensationUpdateManyWithoutTenantNestedInput
+  payrollCycles?: Prisma.PayrollCycleUpdateManyWithoutTenantNestedInput
+  payrollEntries?: Prisma.PayrollEntryUpdateManyWithoutTenantNestedInput
 }
 
 export type TenantUncheckedUpdateWithoutInvoiceItemsInput = {
@@ -6492,6 +10426,17 @@ export type TenantUncheckedUpdateWithoutInvoiceItemsInput = {
   receivedConnectionRequests?: Prisma.TenantConnectionUncheckedUpdateManyWithoutReceiverTenantNestedInput
   transfersSent?: Prisma.PatientTransferUncheckedUpdateManyWithoutSourceTenantNestedInput
   transfersReceived?: Prisma.PatientTransferUncheckedUpdateManyWithoutDestinationTenantNestedInput
+  tickets?: Prisma.TicketUncheckedUpdateManyWithoutTenantNestedInput
+  ticketComments?: Prisma.TicketCommentUncheckedUpdateManyWithoutTenantNestedInput
+  ticketAttachments?: Prisma.TicketAttachmentUncheckedUpdateManyWithoutTenantNestedInput
+  ticketTags?: Prisma.TicketTagUncheckedUpdateManyWithoutTenantNestedInput
+  ticketTagAssignments?: Prisma.TicketTagAssignmentUncheckedUpdateManyWithoutTenantNestedInput
+  errorLogs?: Prisma.ErrorLogUncheckedUpdateManyWithoutTenantNestedInput
+  featureFlags?: Prisma.FeatureFlagUncheckedUpdateManyWithoutTenantNestedInput
+  announcements?: Prisma.AnnouncementUncheckedUpdateManyWithoutTenantNestedInput
+  staffCompensations?: Prisma.StaffCompensationUncheckedUpdateManyWithoutTenantNestedInput
+  payrollCycles?: Prisma.PayrollCycleUncheckedUpdateManyWithoutTenantNestedInput
+  payrollEntries?: Prisma.PayrollEntryUncheckedUpdateManyWithoutTenantNestedInput
 }
 
 export type TenantCreateWithoutPaymentsInput = {
@@ -6575,6 +10520,17 @@ export type TenantCreateWithoutPaymentsInput = {
   receivedConnectionRequests?: Prisma.TenantConnectionCreateNestedManyWithoutReceiverTenantInput
   transfersSent?: Prisma.PatientTransferCreateNestedManyWithoutSourceTenantInput
   transfersReceived?: Prisma.PatientTransferCreateNestedManyWithoutDestinationTenantInput
+  tickets?: Prisma.TicketCreateNestedManyWithoutTenantInput
+  ticketComments?: Prisma.TicketCommentCreateNestedManyWithoutTenantInput
+  ticketAttachments?: Prisma.TicketAttachmentCreateNestedManyWithoutTenantInput
+  ticketTags?: Prisma.TicketTagCreateNestedManyWithoutTenantInput
+  ticketTagAssignments?: Prisma.TicketTagAssignmentCreateNestedManyWithoutTenantInput
+  errorLogs?: Prisma.ErrorLogCreateNestedManyWithoutTenantInput
+  featureFlags?: Prisma.FeatureFlagCreateNestedManyWithoutTenantInput
+  announcements?: Prisma.AnnouncementCreateNestedManyWithoutTenantInput
+  staffCompensations?: Prisma.StaffCompensationCreateNestedManyWithoutTenantInput
+  payrollCycles?: Prisma.PayrollCycleCreateNestedManyWithoutTenantInput
+  payrollEntries?: Prisma.PayrollEntryCreateNestedManyWithoutTenantInput
 }
 
 export type TenantUncheckedCreateWithoutPaymentsInput = {
@@ -6658,6 +10614,17 @@ export type TenantUncheckedCreateWithoutPaymentsInput = {
   receivedConnectionRequests?: Prisma.TenantConnectionUncheckedCreateNestedManyWithoutReceiverTenantInput
   transfersSent?: Prisma.PatientTransferUncheckedCreateNestedManyWithoutSourceTenantInput
   transfersReceived?: Prisma.PatientTransferUncheckedCreateNestedManyWithoutDestinationTenantInput
+  tickets?: Prisma.TicketUncheckedCreateNestedManyWithoutTenantInput
+  ticketComments?: Prisma.TicketCommentUncheckedCreateNestedManyWithoutTenantInput
+  ticketAttachments?: Prisma.TicketAttachmentUncheckedCreateNestedManyWithoutTenantInput
+  ticketTags?: Prisma.TicketTagUncheckedCreateNestedManyWithoutTenantInput
+  ticketTagAssignments?: Prisma.TicketTagAssignmentUncheckedCreateNestedManyWithoutTenantInput
+  errorLogs?: Prisma.ErrorLogUncheckedCreateNestedManyWithoutTenantInput
+  featureFlags?: Prisma.FeatureFlagUncheckedCreateNestedManyWithoutTenantInput
+  announcements?: Prisma.AnnouncementUncheckedCreateNestedManyWithoutTenantInput
+  staffCompensations?: Prisma.StaffCompensationUncheckedCreateNestedManyWithoutTenantInput
+  payrollCycles?: Prisma.PayrollCycleUncheckedCreateNestedManyWithoutTenantInput
+  payrollEntries?: Prisma.PayrollEntryUncheckedCreateNestedManyWithoutTenantInput
 }
 
 export type TenantCreateOrConnectWithoutPaymentsInput = {
@@ -6757,6 +10724,17 @@ export type TenantUpdateWithoutPaymentsInput = {
   receivedConnectionRequests?: Prisma.TenantConnectionUpdateManyWithoutReceiverTenantNestedInput
   transfersSent?: Prisma.PatientTransferUpdateManyWithoutSourceTenantNestedInput
   transfersReceived?: Prisma.PatientTransferUpdateManyWithoutDestinationTenantNestedInput
+  tickets?: Prisma.TicketUpdateManyWithoutTenantNestedInput
+  ticketComments?: Prisma.TicketCommentUpdateManyWithoutTenantNestedInput
+  ticketAttachments?: Prisma.TicketAttachmentUpdateManyWithoutTenantNestedInput
+  ticketTags?: Prisma.TicketTagUpdateManyWithoutTenantNestedInput
+  ticketTagAssignments?: Prisma.TicketTagAssignmentUpdateManyWithoutTenantNestedInput
+  errorLogs?: Prisma.ErrorLogUpdateManyWithoutTenantNestedInput
+  featureFlags?: Prisma.FeatureFlagUpdateManyWithoutTenantNestedInput
+  announcements?: Prisma.AnnouncementUpdateManyWithoutTenantNestedInput
+  staffCompensations?: Prisma.StaffCompensationUpdateManyWithoutTenantNestedInput
+  payrollCycles?: Prisma.PayrollCycleUpdateManyWithoutTenantNestedInput
+  payrollEntries?: Prisma.PayrollEntryUpdateManyWithoutTenantNestedInput
 }
 
 export type TenantUncheckedUpdateWithoutPaymentsInput = {
@@ -6840,6 +10818,17 @@ export type TenantUncheckedUpdateWithoutPaymentsInput = {
   receivedConnectionRequests?: Prisma.TenantConnectionUncheckedUpdateManyWithoutReceiverTenantNestedInput
   transfersSent?: Prisma.PatientTransferUncheckedUpdateManyWithoutSourceTenantNestedInput
   transfersReceived?: Prisma.PatientTransferUncheckedUpdateManyWithoutDestinationTenantNestedInput
+  tickets?: Prisma.TicketUncheckedUpdateManyWithoutTenantNestedInput
+  ticketComments?: Prisma.TicketCommentUncheckedUpdateManyWithoutTenantNestedInput
+  ticketAttachments?: Prisma.TicketAttachmentUncheckedUpdateManyWithoutTenantNestedInput
+  ticketTags?: Prisma.TicketTagUncheckedUpdateManyWithoutTenantNestedInput
+  ticketTagAssignments?: Prisma.TicketTagAssignmentUncheckedUpdateManyWithoutTenantNestedInput
+  errorLogs?: Prisma.ErrorLogUncheckedUpdateManyWithoutTenantNestedInput
+  featureFlags?: Prisma.FeatureFlagUncheckedUpdateManyWithoutTenantNestedInput
+  announcements?: Prisma.AnnouncementUncheckedUpdateManyWithoutTenantNestedInput
+  staffCompensations?: Prisma.StaffCompensationUncheckedUpdateManyWithoutTenantNestedInput
+  payrollCycles?: Prisma.PayrollCycleUncheckedUpdateManyWithoutTenantNestedInput
+  payrollEntries?: Prisma.PayrollEntryUncheckedUpdateManyWithoutTenantNestedInput
 }
 
 export type TenantCreateWithoutInventoryItemsInput = {
@@ -6923,6 +10912,17 @@ export type TenantCreateWithoutInventoryItemsInput = {
   receivedConnectionRequests?: Prisma.TenantConnectionCreateNestedManyWithoutReceiverTenantInput
   transfersSent?: Prisma.PatientTransferCreateNestedManyWithoutSourceTenantInput
   transfersReceived?: Prisma.PatientTransferCreateNestedManyWithoutDestinationTenantInput
+  tickets?: Prisma.TicketCreateNestedManyWithoutTenantInput
+  ticketComments?: Prisma.TicketCommentCreateNestedManyWithoutTenantInput
+  ticketAttachments?: Prisma.TicketAttachmentCreateNestedManyWithoutTenantInput
+  ticketTags?: Prisma.TicketTagCreateNestedManyWithoutTenantInput
+  ticketTagAssignments?: Prisma.TicketTagAssignmentCreateNestedManyWithoutTenantInput
+  errorLogs?: Prisma.ErrorLogCreateNestedManyWithoutTenantInput
+  featureFlags?: Prisma.FeatureFlagCreateNestedManyWithoutTenantInput
+  announcements?: Prisma.AnnouncementCreateNestedManyWithoutTenantInput
+  staffCompensations?: Prisma.StaffCompensationCreateNestedManyWithoutTenantInput
+  payrollCycles?: Prisma.PayrollCycleCreateNestedManyWithoutTenantInput
+  payrollEntries?: Prisma.PayrollEntryCreateNestedManyWithoutTenantInput
 }
 
 export type TenantUncheckedCreateWithoutInventoryItemsInput = {
@@ -7006,6 +11006,17 @@ export type TenantUncheckedCreateWithoutInventoryItemsInput = {
   receivedConnectionRequests?: Prisma.TenantConnectionUncheckedCreateNestedManyWithoutReceiverTenantInput
   transfersSent?: Prisma.PatientTransferUncheckedCreateNestedManyWithoutSourceTenantInput
   transfersReceived?: Prisma.PatientTransferUncheckedCreateNestedManyWithoutDestinationTenantInput
+  tickets?: Prisma.TicketUncheckedCreateNestedManyWithoutTenantInput
+  ticketComments?: Prisma.TicketCommentUncheckedCreateNestedManyWithoutTenantInput
+  ticketAttachments?: Prisma.TicketAttachmentUncheckedCreateNestedManyWithoutTenantInput
+  ticketTags?: Prisma.TicketTagUncheckedCreateNestedManyWithoutTenantInput
+  ticketTagAssignments?: Prisma.TicketTagAssignmentUncheckedCreateNestedManyWithoutTenantInput
+  errorLogs?: Prisma.ErrorLogUncheckedCreateNestedManyWithoutTenantInput
+  featureFlags?: Prisma.FeatureFlagUncheckedCreateNestedManyWithoutTenantInput
+  announcements?: Prisma.AnnouncementUncheckedCreateNestedManyWithoutTenantInput
+  staffCompensations?: Prisma.StaffCompensationUncheckedCreateNestedManyWithoutTenantInput
+  payrollCycles?: Prisma.PayrollCycleUncheckedCreateNestedManyWithoutTenantInput
+  payrollEntries?: Prisma.PayrollEntryUncheckedCreateNestedManyWithoutTenantInput
 }
 
 export type TenantCreateOrConnectWithoutInventoryItemsInput = {
@@ -7105,6 +11116,17 @@ export type TenantUpdateWithoutInventoryItemsInput = {
   receivedConnectionRequests?: Prisma.TenantConnectionUpdateManyWithoutReceiverTenantNestedInput
   transfersSent?: Prisma.PatientTransferUpdateManyWithoutSourceTenantNestedInput
   transfersReceived?: Prisma.PatientTransferUpdateManyWithoutDestinationTenantNestedInput
+  tickets?: Prisma.TicketUpdateManyWithoutTenantNestedInput
+  ticketComments?: Prisma.TicketCommentUpdateManyWithoutTenantNestedInput
+  ticketAttachments?: Prisma.TicketAttachmentUpdateManyWithoutTenantNestedInput
+  ticketTags?: Prisma.TicketTagUpdateManyWithoutTenantNestedInput
+  ticketTagAssignments?: Prisma.TicketTagAssignmentUpdateManyWithoutTenantNestedInput
+  errorLogs?: Prisma.ErrorLogUpdateManyWithoutTenantNestedInput
+  featureFlags?: Prisma.FeatureFlagUpdateManyWithoutTenantNestedInput
+  announcements?: Prisma.AnnouncementUpdateManyWithoutTenantNestedInput
+  staffCompensations?: Prisma.StaffCompensationUpdateManyWithoutTenantNestedInput
+  payrollCycles?: Prisma.PayrollCycleUpdateManyWithoutTenantNestedInput
+  payrollEntries?: Prisma.PayrollEntryUpdateManyWithoutTenantNestedInput
 }
 
 export type TenantUncheckedUpdateWithoutInventoryItemsInput = {
@@ -7188,6 +11210,17 @@ export type TenantUncheckedUpdateWithoutInventoryItemsInput = {
   receivedConnectionRequests?: Prisma.TenantConnectionUncheckedUpdateManyWithoutReceiverTenantNestedInput
   transfersSent?: Prisma.PatientTransferUncheckedUpdateManyWithoutSourceTenantNestedInput
   transfersReceived?: Prisma.PatientTransferUncheckedUpdateManyWithoutDestinationTenantNestedInput
+  tickets?: Prisma.TicketUncheckedUpdateManyWithoutTenantNestedInput
+  ticketComments?: Prisma.TicketCommentUncheckedUpdateManyWithoutTenantNestedInput
+  ticketAttachments?: Prisma.TicketAttachmentUncheckedUpdateManyWithoutTenantNestedInput
+  ticketTags?: Prisma.TicketTagUncheckedUpdateManyWithoutTenantNestedInput
+  ticketTagAssignments?: Prisma.TicketTagAssignmentUncheckedUpdateManyWithoutTenantNestedInput
+  errorLogs?: Prisma.ErrorLogUncheckedUpdateManyWithoutTenantNestedInput
+  featureFlags?: Prisma.FeatureFlagUncheckedUpdateManyWithoutTenantNestedInput
+  announcements?: Prisma.AnnouncementUncheckedUpdateManyWithoutTenantNestedInput
+  staffCompensations?: Prisma.StaffCompensationUncheckedUpdateManyWithoutTenantNestedInput
+  payrollCycles?: Prisma.PayrollCycleUncheckedUpdateManyWithoutTenantNestedInput
+  payrollEntries?: Prisma.PayrollEntryUncheckedUpdateManyWithoutTenantNestedInput
 }
 
 export type TenantCreateWithoutStockMovementsInput = {
@@ -7271,6 +11304,17 @@ export type TenantCreateWithoutStockMovementsInput = {
   receivedConnectionRequests?: Prisma.TenantConnectionCreateNestedManyWithoutReceiverTenantInput
   transfersSent?: Prisma.PatientTransferCreateNestedManyWithoutSourceTenantInput
   transfersReceived?: Prisma.PatientTransferCreateNestedManyWithoutDestinationTenantInput
+  tickets?: Prisma.TicketCreateNestedManyWithoutTenantInput
+  ticketComments?: Prisma.TicketCommentCreateNestedManyWithoutTenantInput
+  ticketAttachments?: Prisma.TicketAttachmentCreateNestedManyWithoutTenantInput
+  ticketTags?: Prisma.TicketTagCreateNestedManyWithoutTenantInput
+  ticketTagAssignments?: Prisma.TicketTagAssignmentCreateNestedManyWithoutTenantInput
+  errorLogs?: Prisma.ErrorLogCreateNestedManyWithoutTenantInput
+  featureFlags?: Prisma.FeatureFlagCreateNestedManyWithoutTenantInput
+  announcements?: Prisma.AnnouncementCreateNestedManyWithoutTenantInput
+  staffCompensations?: Prisma.StaffCompensationCreateNestedManyWithoutTenantInput
+  payrollCycles?: Prisma.PayrollCycleCreateNestedManyWithoutTenantInput
+  payrollEntries?: Prisma.PayrollEntryCreateNestedManyWithoutTenantInput
 }
 
 export type TenantUncheckedCreateWithoutStockMovementsInput = {
@@ -7354,6 +11398,17 @@ export type TenantUncheckedCreateWithoutStockMovementsInput = {
   receivedConnectionRequests?: Prisma.TenantConnectionUncheckedCreateNestedManyWithoutReceiverTenantInput
   transfersSent?: Prisma.PatientTransferUncheckedCreateNestedManyWithoutSourceTenantInput
   transfersReceived?: Prisma.PatientTransferUncheckedCreateNestedManyWithoutDestinationTenantInput
+  tickets?: Prisma.TicketUncheckedCreateNestedManyWithoutTenantInput
+  ticketComments?: Prisma.TicketCommentUncheckedCreateNestedManyWithoutTenantInput
+  ticketAttachments?: Prisma.TicketAttachmentUncheckedCreateNestedManyWithoutTenantInput
+  ticketTags?: Prisma.TicketTagUncheckedCreateNestedManyWithoutTenantInput
+  ticketTagAssignments?: Prisma.TicketTagAssignmentUncheckedCreateNestedManyWithoutTenantInput
+  errorLogs?: Prisma.ErrorLogUncheckedCreateNestedManyWithoutTenantInput
+  featureFlags?: Prisma.FeatureFlagUncheckedCreateNestedManyWithoutTenantInput
+  announcements?: Prisma.AnnouncementUncheckedCreateNestedManyWithoutTenantInput
+  staffCompensations?: Prisma.StaffCompensationUncheckedCreateNestedManyWithoutTenantInput
+  payrollCycles?: Prisma.PayrollCycleUncheckedCreateNestedManyWithoutTenantInput
+  payrollEntries?: Prisma.PayrollEntryUncheckedCreateNestedManyWithoutTenantInput
 }
 
 export type TenantCreateOrConnectWithoutStockMovementsInput = {
@@ -7453,6 +11508,17 @@ export type TenantUpdateWithoutStockMovementsInput = {
   receivedConnectionRequests?: Prisma.TenantConnectionUpdateManyWithoutReceiverTenantNestedInput
   transfersSent?: Prisma.PatientTransferUpdateManyWithoutSourceTenantNestedInput
   transfersReceived?: Prisma.PatientTransferUpdateManyWithoutDestinationTenantNestedInput
+  tickets?: Prisma.TicketUpdateManyWithoutTenantNestedInput
+  ticketComments?: Prisma.TicketCommentUpdateManyWithoutTenantNestedInput
+  ticketAttachments?: Prisma.TicketAttachmentUpdateManyWithoutTenantNestedInput
+  ticketTags?: Prisma.TicketTagUpdateManyWithoutTenantNestedInput
+  ticketTagAssignments?: Prisma.TicketTagAssignmentUpdateManyWithoutTenantNestedInput
+  errorLogs?: Prisma.ErrorLogUpdateManyWithoutTenantNestedInput
+  featureFlags?: Prisma.FeatureFlagUpdateManyWithoutTenantNestedInput
+  announcements?: Prisma.AnnouncementUpdateManyWithoutTenantNestedInput
+  staffCompensations?: Prisma.StaffCompensationUpdateManyWithoutTenantNestedInput
+  payrollCycles?: Prisma.PayrollCycleUpdateManyWithoutTenantNestedInput
+  payrollEntries?: Prisma.PayrollEntryUpdateManyWithoutTenantNestedInput
 }
 
 export type TenantUncheckedUpdateWithoutStockMovementsInput = {
@@ -7536,6 +11602,17 @@ export type TenantUncheckedUpdateWithoutStockMovementsInput = {
   receivedConnectionRequests?: Prisma.TenantConnectionUncheckedUpdateManyWithoutReceiverTenantNestedInput
   transfersSent?: Prisma.PatientTransferUncheckedUpdateManyWithoutSourceTenantNestedInput
   transfersReceived?: Prisma.PatientTransferUncheckedUpdateManyWithoutDestinationTenantNestedInput
+  tickets?: Prisma.TicketUncheckedUpdateManyWithoutTenantNestedInput
+  ticketComments?: Prisma.TicketCommentUncheckedUpdateManyWithoutTenantNestedInput
+  ticketAttachments?: Prisma.TicketAttachmentUncheckedUpdateManyWithoutTenantNestedInput
+  ticketTags?: Prisma.TicketTagUncheckedUpdateManyWithoutTenantNestedInput
+  ticketTagAssignments?: Prisma.TicketTagAssignmentUncheckedUpdateManyWithoutTenantNestedInput
+  errorLogs?: Prisma.ErrorLogUncheckedUpdateManyWithoutTenantNestedInput
+  featureFlags?: Prisma.FeatureFlagUncheckedUpdateManyWithoutTenantNestedInput
+  announcements?: Prisma.AnnouncementUncheckedUpdateManyWithoutTenantNestedInput
+  staffCompensations?: Prisma.StaffCompensationUncheckedUpdateManyWithoutTenantNestedInput
+  payrollCycles?: Prisma.PayrollCycleUncheckedUpdateManyWithoutTenantNestedInput
+  payrollEntries?: Prisma.PayrollEntryUncheckedUpdateManyWithoutTenantNestedInput
 }
 
 export type TenantCreateWithoutLabOrdersInput = {
@@ -7619,6 +11696,17 @@ export type TenantCreateWithoutLabOrdersInput = {
   receivedConnectionRequests?: Prisma.TenantConnectionCreateNestedManyWithoutReceiverTenantInput
   transfersSent?: Prisma.PatientTransferCreateNestedManyWithoutSourceTenantInput
   transfersReceived?: Prisma.PatientTransferCreateNestedManyWithoutDestinationTenantInput
+  tickets?: Prisma.TicketCreateNestedManyWithoutTenantInput
+  ticketComments?: Prisma.TicketCommentCreateNestedManyWithoutTenantInput
+  ticketAttachments?: Prisma.TicketAttachmentCreateNestedManyWithoutTenantInput
+  ticketTags?: Prisma.TicketTagCreateNestedManyWithoutTenantInput
+  ticketTagAssignments?: Prisma.TicketTagAssignmentCreateNestedManyWithoutTenantInput
+  errorLogs?: Prisma.ErrorLogCreateNestedManyWithoutTenantInput
+  featureFlags?: Prisma.FeatureFlagCreateNestedManyWithoutTenantInput
+  announcements?: Prisma.AnnouncementCreateNestedManyWithoutTenantInput
+  staffCompensations?: Prisma.StaffCompensationCreateNestedManyWithoutTenantInput
+  payrollCycles?: Prisma.PayrollCycleCreateNestedManyWithoutTenantInput
+  payrollEntries?: Prisma.PayrollEntryCreateNestedManyWithoutTenantInput
 }
 
 export type TenantUncheckedCreateWithoutLabOrdersInput = {
@@ -7702,6 +11790,17 @@ export type TenantUncheckedCreateWithoutLabOrdersInput = {
   receivedConnectionRequests?: Prisma.TenantConnectionUncheckedCreateNestedManyWithoutReceiverTenantInput
   transfersSent?: Prisma.PatientTransferUncheckedCreateNestedManyWithoutSourceTenantInput
   transfersReceived?: Prisma.PatientTransferUncheckedCreateNestedManyWithoutDestinationTenantInput
+  tickets?: Prisma.TicketUncheckedCreateNestedManyWithoutTenantInput
+  ticketComments?: Prisma.TicketCommentUncheckedCreateNestedManyWithoutTenantInput
+  ticketAttachments?: Prisma.TicketAttachmentUncheckedCreateNestedManyWithoutTenantInput
+  ticketTags?: Prisma.TicketTagUncheckedCreateNestedManyWithoutTenantInput
+  ticketTagAssignments?: Prisma.TicketTagAssignmentUncheckedCreateNestedManyWithoutTenantInput
+  errorLogs?: Prisma.ErrorLogUncheckedCreateNestedManyWithoutTenantInput
+  featureFlags?: Prisma.FeatureFlagUncheckedCreateNestedManyWithoutTenantInput
+  announcements?: Prisma.AnnouncementUncheckedCreateNestedManyWithoutTenantInput
+  staffCompensations?: Prisma.StaffCompensationUncheckedCreateNestedManyWithoutTenantInput
+  payrollCycles?: Prisma.PayrollCycleUncheckedCreateNestedManyWithoutTenantInput
+  payrollEntries?: Prisma.PayrollEntryUncheckedCreateNestedManyWithoutTenantInput
 }
 
 export type TenantCreateOrConnectWithoutLabOrdersInput = {
@@ -7801,6 +11900,17 @@ export type TenantUpdateWithoutLabOrdersInput = {
   receivedConnectionRequests?: Prisma.TenantConnectionUpdateManyWithoutReceiverTenantNestedInput
   transfersSent?: Prisma.PatientTransferUpdateManyWithoutSourceTenantNestedInput
   transfersReceived?: Prisma.PatientTransferUpdateManyWithoutDestinationTenantNestedInput
+  tickets?: Prisma.TicketUpdateManyWithoutTenantNestedInput
+  ticketComments?: Prisma.TicketCommentUpdateManyWithoutTenantNestedInput
+  ticketAttachments?: Prisma.TicketAttachmentUpdateManyWithoutTenantNestedInput
+  ticketTags?: Prisma.TicketTagUpdateManyWithoutTenantNestedInput
+  ticketTagAssignments?: Prisma.TicketTagAssignmentUpdateManyWithoutTenantNestedInput
+  errorLogs?: Prisma.ErrorLogUpdateManyWithoutTenantNestedInput
+  featureFlags?: Prisma.FeatureFlagUpdateManyWithoutTenantNestedInput
+  announcements?: Prisma.AnnouncementUpdateManyWithoutTenantNestedInput
+  staffCompensations?: Prisma.StaffCompensationUpdateManyWithoutTenantNestedInput
+  payrollCycles?: Prisma.PayrollCycleUpdateManyWithoutTenantNestedInput
+  payrollEntries?: Prisma.PayrollEntryUpdateManyWithoutTenantNestedInput
 }
 
 export type TenantUncheckedUpdateWithoutLabOrdersInput = {
@@ -7884,6 +11994,17 @@ export type TenantUncheckedUpdateWithoutLabOrdersInput = {
   receivedConnectionRequests?: Prisma.TenantConnectionUncheckedUpdateManyWithoutReceiverTenantNestedInput
   transfersSent?: Prisma.PatientTransferUncheckedUpdateManyWithoutSourceTenantNestedInput
   transfersReceived?: Prisma.PatientTransferUncheckedUpdateManyWithoutDestinationTenantNestedInput
+  tickets?: Prisma.TicketUncheckedUpdateManyWithoutTenantNestedInput
+  ticketComments?: Prisma.TicketCommentUncheckedUpdateManyWithoutTenantNestedInput
+  ticketAttachments?: Prisma.TicketAttachmentUncheckedUpdateManyWithoutTenantNestedInput
+  ticketTags?: Prisma.TicketTagUncheckedUpdateManyWithoutTenantNestedInput
+  ticketTagAssignments?: Prisma.TicketTagAssignmentUncheckedUpdateManyWithoutTenantNestedInput
+  errorLogs?: Prisma.ErrorLogUncheckedUpdateManyWithoutTenantNestedInput
+  featureFlags?: Prisma.FeatureFlagUncheckedUpdateManyWithoutTenantNestedInput
+  announcements?: Prisma.AnnouncementUncheckedUpdateManyWithoutTenantNestedInput
+  staffCompensations?: Prisma.StaffCompensationUncheckedUpdateManyWithoutTenantNestedInput
+  payrollCycles?: Prisma.PayrollCycleUncheckedUpdateManyWithoutTenantNestedInput
+  payrollEntries?: Prisma.PayrollEntryUncheckedUpdateManyWithoutTenantNestedInput
 }
 
 export type TenantCreateWithoutLabOrderItemsInput = {
@@ -7967,6 +12088,17 @@ export type TenantCreateWithoutLabOrderItemsInput = {
   receivedConnectionRequests?: Prisma.TenantConnectionCreateNestedManyWithoutReceiverTenantInput
   transfersSent?: Prisma.PatientTransferCreateNestedManyWithoutSourceTenantInput
   transfersReceived?: Prisma.PatientTransferCreateNestedManyWithoutDestinationTenantInput
+  tickets?: Prisma.TicketCreateNestedManyWithoutTenantInput
+  ticketComments?: Prisma.TicketCommentCreateNestedManyWithoutTenantInput
+  ticketAttachments?: Prisma.TicketAttachmentCreateNestedManyWithoutTenantInput
+  ticketTags?: Prisma.TicketTagCreateNestedManyWithoutTenantInput
+  ticketTagAssignments?: Prisma.TicketTagAssignmentCreateNestedManyWithoutTenantInput
+  errorLogs?: Prisma.ErrorLogCreateNestedManyWithoutTenantInput
+  featureFlags?: Prisma.FeatureFlagCreateNestedManyWithoutTenantInput
+  announcements?: Prisma.AnnouncementCreateNestedManyWithoutTenantInput
+  staffCompensations?: Prisma.StaffCompensationCreateNestedManyWithoutTenantInput
+  payrollCycles?: Prisma.PayrollCycleCreateNestedManyWithoutTenantInput
+  payrollEntries?: Prisma.PayrollEntryCreateNestedManyWithoutTenantInput
 }
 
 export type TenantUncheckedCreateWithoutLabOrderItemsInput = {
@@ -8050,6 +12182,17 @@ export type TenantUncheckedCreateWithoutLabOrderItemsInput = {
   receivedConnectionRequests?: Prisma.TenantConnectionUncheckedCreateNestedManyWithoutReceiverTenantInput
   transfersSent?: Prisma.PatientTransferUncheckedCreateNestedManyWithoutSourceTenantInput
   transfersReceived?: Prisma.PatientTransferUncheckedCreateNestedManyWithoutDestinationTenantInput
+  tickets?: Prisma.TicketUncheckedCreateNestedManyWithoutTenantInput
+  ticketComments?: Prisma.TicketCommentUncheckedCreateNestedManyWithoutTenantInput
+  ticketAttachments?: Prisma.TicketAttachmentUncheckedCreateNestedManyWithoutTenantInput
+  ticketTags?: Prisma.TicketTagUncheckedCreateNestedManyWithoutTenantInput
+  ticketTagAssignments?: Prisma.TicketTagAssignmentUncheckedCreateNestedManyWithoutTenantInput
+  errorLogs?: Prisma.ErrorLogUncheckedCreateNestedManyWithoutTenantInput
+  featureFlags?: Prisma.FeatureFlagUncheckedCreateNestedManyWithoutTenantInput
+  announcements?: Prisma.AnnouncementUncheckedCreateNestedManyWithoutTenantInput
+  staffCompensations?: Prisma.StaffCompensationUncheckedCreateNestedManyWithoutTenantInput
+  payrollCycles?: Prisma.PayrollCycleUncheckedCreateNestedManyWithoutTenantInput
+  payrollEntries?: Prisma.PayrollEntryUncheckedCreateNestedManyWithoutTenantInput
 }
 
 export type TenantCreateOrConnectWithoutLabOrderItemsInput = {
@@ -8149,6 +12292,17 @@ export type TenantUpdateWithoutLabOrderItemsInput = {
   receivedConnectionRequests?: Prisma.TenantConnectionUpdateManyWithoutReceiverTenantNestedInput
   transfersSent?: Prisma.PatientTransferUpdateManyWithoutSourceTenantNestedInput
   transfersReceived?: Prisma.PatientTransferUpdateManyWithoutDestinationTenantNestedInput
+  tickets?: Prisma.TicketUpdateManyWithoutTenantNestedInput
+  ticketComments?: Prisma.TicketCommentUpdateManyWithoutTenantNestedInput
+  ticketAttachments?: Prisma.TicketAttachmentUpdateManyWithoutTenantNestedInput
+  ticketTags?: Prisma.TicketTagUpdateManyWithoutTenantNestedInput
+  ticketTagAssignments?: Prisma.TicketTagAssignmentUpdateManyWithoutTenantNestedInput
+  errorLogs?: Prisma.ErrorLogUpdateManyWithoutTenantNestedInput
+  featureFlags?: Prisma.FeatureFlagUpdateManyWithoutTenantNestedInput
+  announcements?: Prisma.AnnouncementUpdateManyWithoutTenantNestedInput
+  staffCompensations?: Prisma.StaffCompensationUpdateManyWithoutTenantNestedInput
+  payrollCycles?: Prisma.PayrollCycleUpdateManyWithoutTenantNestedInput
+  payrollEntries?: Prisma.PayrollEntryUpdateManyWithoutTenantNestedInput
 }
 
 export type TenantUncheckedUpdateWithoutLabOrderItemsInput = {
@@ -8232,6 +12386,17 @@ export type TenantUncheckedUpdateWithoutLabOrderItemsInput = {
   receivedConnectionRequests?: Prisma.TenantConnectionUncheckedUpdateManyWithoutReceiverTenantNestedInput
   transfersSent?: Prisma.PatientTransferUncheckedUpdateManyWithoutSourceTenantNestedInput
   transfersReceived?: Prisma.PatientTransferUncheckedUpdateManyWithoutDestinationTenantNestedInput
+  tickets?: Prisma.TicketUncheckedUpdateManyWithoutTenantNestedInput
+  ticketComments?: Prisma.TicketCommentUncheckedUpdateManyWithoutTenantNestedInput
+  ticketAttachments?: Prisma.TicketAttachmentUncheckedUpdateManyWithoutTenantNestedInput
+  ticketTags?: Prisma.TicketTagUncheckedUpdateManyWithoutTenantNestedInput
+  ticketTagAssignments?: Prisma.TicketTagAssignmentUncheckedUpdateManyWithoutTenantNestedInput
+  errorLogs?: Prisma.ErrorLogUncheckedUpdateManyWithoutTenantNestedInput
+  featureFlags?: Prisma.FeatureFlagUncheckedUpdateManyWithoutTenantNestedInput
+  announcements?: Prisma.AnnouncementUncheckedUpdateManyWithoutTenantNestedInput
+  staffCompensations?: Prisma.StaffCompensationUncheckedUpdateManyWithoutTenantNestedInput
+  payrollCycles?: Prisma.PayrollCycleUncheckedUpdateManyWithoutTenantNestedInput
+  payrollEntries?: Prisma.PayrollEntryUncheckedUpdateManyWithoutTenantNestedInput
 }
 
 export type TenantCreateWithoutLabTestCatalogsInput = {
@@ -8315,6 +12480,17 @@ export type TenantCreateWithoutLabTestCatalogsInput = {
   receivedConnectionRequests?: Prisma.TenantConnectionCreateNestedManyWithoutReceiverTenantInput
   transfersSent?: Prisma.PatientTransferCreateNestedManyWithoutSourceTenantInput
   transfersReceived?: Prisma.PatientTransferCreateNestedManyWithoutDestinationTenantInput
+  tickets?: Prisma.TicketCreateNestedManyWithoutTenantInput
+  ticketComments?: Prisma.TicketCommentCreateNestedManyWithoutTenantInput
+  ticketAttachments?: Prisma.TicketAttachmentCreateNestedManyWithoutTenantInput
+  ticketTags?: Prisma.TicketTagCreateNestedManyWithoutTenantInput
+  ticketTagAssignments?: Prisma.TicketTagAssignmentCreateNestedManyWithoutTenantInput
+  errorLogs?: Prisma.ErrorLogCreateNestedManyWithoutTenantInput
+  featureFlags?: Prisma.FeatureFlagCreateNestedManyWithoutTenantInput
+  announcements?: Prisma.AnnouncementCreateNestedManyWithoutTenantInput
+  staffCompensations?: Prisma.StaffCompensationCreateNestedManyWithoutTenantInput
+  payrollCycles?: Prisma.PayrollCycleCreateNestedManyWithoutTenantInput
+  payrollEntries?: Prisma.PayrollEntryCreateNestedManyWithoutTenantInput
 }
 
 export type TenantUncheckedCreateWithoutLabTestCatalogsInput = {
@@ -8398,6 +12574,17 @@ export type TenantUncheckedCreateWithoutLabTestCatalogsInput = {
   receivedConnectionRequests?: Prisma.TenantConnectionUncheckedCreateNestedManyWithoutReceiverTenantInput
   transfersSent?: Prisma.PatientTransferUncheckedCreateNestedManyWithoutSourceTenantInput
   transfersReceived?: Prisma.PatientTransferUncheckedCreateNestedManyWithoutDestinationTenantInput
+  tickets?: Prisma.TicketUncheckedCreateNestedManyWithoutTenantInput
+  ticketComments?: Prisma.TicketCommentUncheckedCreateNestedManyWithoutTenantInput
+  ticketAttachments?: Prisma.TicketAttachmentUncheckedCreateNestedManyWithoutTenantInput
+  ticketTags?: Prisma.TicketTagUncheckedCreateNestedManyWithoutTenantInput
+  ticketTagAssignments?: Prisma.TicketTagAssignmentUncheckedCreateNestedManyWithoutTenantInput
+  errorLogs?: Prisma.ErrorLogUncheckedCreateNestedManyWithoutTenantInput
+  featureFlags?: Prisma.FeatureFlagUncheckedCreateNestedManyWithoutTenantInput
+  announcements?: Prisma.AnnouncementUncheckedCreateNestedManyWithoutTenantInput
+  staffCompensations?: Prisma.StaffCompensationUncheckedCreateNestedManyWithoutTenantInput
+  payrollCycles?: Prisma.PayrollCycleUncheckedCreateNestedManyWithoutTenantInput
+  payrollEntries?: Prisma.PayrollEntryUncheckedCreateNestedManyWithoutTenantInput
 }
 
 export type TenantCreateOrConnectWithoutLabTestCatalogsInput = {
@@ -8497,6 +12684,17 @@ export type TenantUpdateWithoutLabTestCatalogsInput = {
   receivedConnectionRequests?: Prisma.TenantConnectionUpdateManyWithoutReceiverTenantNestedInput
   transfersSent?: Prisma.PatientTransferUpdateManyWithoutSourceTenantNestedInput
   transfersReceived?: Prisma.PatientTransferUpdateManyWithoutDestinationTenantNestedInput
+  tickets?: Prisma.TicketUpdateManyWithoutTenantNestedInput
+  ticketComments?: Prisma.TicketCommentUpdateManyWithoutTenantNestedInput
+  ticketAttachments?: Prisma.TicketAttachmentUpdateManyWithoutTenantNestedInput
+  ticketTags?: Prisma.TicketTagUpdateManyWithoutTenantNestedInput
+  ticketTagAssignments?: Prisma.TicketTagAssignmentUpdateManyWithoutTenantNestedInput
+  errorLogs?: Prisma.ErrorLogUpdateManyWithoutTenantNestedInput
+  featureFlags?: Prisma.FeatureFlagUpdateManyWithoutTenantNestedInput
+  announcements?: Prisma.AnnouncementUpdateManyWithoutTenantNestedInput
+  staffCompensations?: Prisma.StaffCompensationUpdateManyWithoutTenantNestedInput
+  payrollCycles?: Prisma.PayrollCycleUpdateManyWithoutTenantNestedInput
+  payrollEntries?: Prisma.PayrollEntryUpdateManyWithoutTenantNestedInput
 }
 
 export type TenantUncheckedUpdateWithoutLabTestCatalogsInput = {
@@ -8580,6 +12778,1193 @@ export type TenantUncheckedUpdateWithoutLabTestCatalogsInput = {
   receivedConnectionRequests?: Prisma.TenantConnectionUncheckedUpdateManyWithoutReceiverTenantNestedInput
   transfersSent?: Prisma.PatientTransferUncheckedUpdateManyWithoutSourceTenantNestedInput
   transfersReceived?: Prisma.PatientTransferUncheckedUpdateManyWithoutDestinationTenantNestedInput
+  tickets?: Prisma.TicketUncheckedUpdateManyWithoutTenantNestedInput
+  ticketComments?: Prisma.TicketCommentUncheckedUpdateManyWithoutTenantNestedInput
+  ticketAttachments?: Prisma.TicketAttachmentUncheckedUpdateManyWithoutTenantNestedInput
+  ticketTags?: Prisma.TicketTagUncheckedUpdateManyWithoutTenantNestedInput
+  ticketTagAssignments?: Prisma.TicketTagAssignmentUncheckedUpdateManyWithoutTenantNestedInput
+  errorLogs?: Prisma.ErrorLogUncheckedUpdateManyWithoutTenantNestedInput
+  featureFlags?: Prisma.FeatureFlagUncheckedUpdateManyWithoutTenantNestedInput
+  announcements?: Prisma.AnnouncementUncheckedUpdateManyWithoutTenantNestedInput
+  staffCompensations?: Prisma.StaffCompensationUncheckedUpdateManyWithoutTenantNestedInput
+  payrollCycles?: Prisma.PayrollCycleUncheckedUpdateManyWithoutTenantNestedInput
+  payrollEntries?: Prisma.PayrollEntryUncheckedUpdateManyWithoutTenantNestedInput
+}
+
+export type TenantCreateWithoutStaffCompensationsInput = {
+  id?: string
+  name: string
+  slug: string
+  legalName?: string | null
+  logoUrl?: string | null
+  email?: string | null
+  phone?: string | null
+  website?: string | null
+  status?: $Enums.TenantStatus
+  defaultCurrency?: $Enums.Currency
+  defaultTimezone?: string
+  defaultLocale?: string
+  timezone?: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  deletedAt?: Date | string | null
+  patientAccount?: Prisma.PatientAccountCreateNestedManyWithoutTenantInput
+  queueSequence?: Prisma.QueueSequenceCreateNestedManyWithoutTenantInput
+  currentSubscription?: Prisma.TenantSubscriptionCreateNestedOneWithoutCurrentForTenantInput
+  subscriptions?: Prisma.TenantSubscriptionCreateNestedManyWithoutTenantInput
+  settings?: Prisma.TenantSettingCreateNestedManyWithoutTenantInput
+  memberships?: Prisma.MembershipCreateNestedManyWithoutTenantInput
+  membershipInvites?: Prisma.MembershipInviteCreateNestedManyWithoutTenantInput
+  roles?: Prisma.RoleCreateNestedManyWithoutTenantInput
+  locations?: Prisma.LocationCreateNestedManyWithoutTenantInput
+  departments?: Prisma.DepartmentCreateNestedManyWithoutTenantInput
+  staffProfiles?: Prisma.StaffProfileCreateNestedManyWithoutTenantInput
+  staffAssignments?: Prisma.StaffAssignmentCreateNestedManyWithoutTenantInput
+  staffCredentials?: Prisma.StaffCredentialCreateNestedManyWithoutTenantInput
+  calendars?: Prisma.CalendarCreateNestedManyWithoutTenantInput
+  calendarEvents?: Prisma.CalendarEventCreateNestedManyWithoutTenantInput
+  shiftTemplates?: Prisma.ShiftTemplateCreateNestedManyWithoutTenantInput
+  shifts?: Prisma.ShiftCreateNestedManyWithoutTenantInput
+  shiftAttendances?: Prisma.ShiftAttendanceCreateNestedManyWithoutTenantInput
+  shiftAttendanceBreaks?: Prisma.ShiftAttendanceBreakCreateNestedManyWithoutTenantInput
+  shiftEodReports?: Prisma.ShiftEodReportCreateNestedManyWithoutTenantInput
+  wards?: Prisma.WardCreateNestedManyWithoutTenantInput
+  rooms?: Prisma.RoomCreateNestedManyWithoutTenantInput
+  beds?: Prisma.BedCreateNestedManyWithoutTenantInput
+  bedOccupancies?: Prisma.BedOccupancyCreateNestedManyWithoutTenantInput
+  patients?: Prisma.PatientCreateNestedManyWithoutTenantInput
+  allergies?: Prisma.AllergyCreateNestedManyWithoutTenantInput
+  insurancePolicies?: Prisma.InsurancePolicyCreateNestedManyWithoutTenantInput
+  emergencyContacts?: Prisma.EmergencyContactCreateNestedManyWithoutTenantInput
+  appointments?: Prisma.AppointmentCreateNestedManyWithoutTenantInput
+  encounters?: Prisma.EncounterCreateNestedManyWithoutTenantInput
+  admissions?: Prisma.AdmissionCreateNestedManyWithoutTenantInput
+  vitalSigns?: Prisma.VitalSignCreateNestedManyWithoutTenantInput
+  diagnoses?: Prisma.DiagnosesCreateNestedManyWithoutTenantInput
+  prescriptions?: Prisma.PrescriptionCreateNestedManyWithoutTenantInput
+  prescriptionItems?: Prisma.PrescriptionItemCreateNestedManyWithoutTenantInput
+  medications?: Prisma.MedicationCreateNestedManyWithoutTenantInput
+  dispenseRecords?: Prisma.DispenseRecordCreateNestedManyWithoutTenantInput
+  dispenseItems?: Prisma.DispenseItemCreateNestedManyWithoutTenantInput
+  shiftSwapRequests?: Prisma.ShiftSwapRequestCreateNestedManyWithoutTenantInput
+  incidents?: Prisma.IncidentCreateNestedManyWithoutTenantInput
+  timesheets?: Prisma.TimesheetCreateNestedManyWithoutTenantInput
+  timesheetContainers?: Prisma.TimesheetContainerCreateNestedManyWithoutTenantInput
+  timesheetEntries?: Prisma.TimesheetEntryCreateNestedManyWithoutTenantInput
+  attendanceEvents?: Prisma.AttendanceEventCreateNestedManyWithoutTenantInput
+  leaveRequests?: Prisma.LeaveRequestCreateNestedManyWithoutTenantInput
+  labTestCatalogs?: Prisma.LabTestCatalogCreateNestedManyWithoutTenantInput
+  labOrders?: Prisma.LabOrderCreateNestedManyWithoutTenantInput
+  labOrderItems?: Prisma.LabOrderItemCreateNestedManyWithoutTenantInput
+  radiologyTestCatalogs?: Prisma.RadiologyTestCatalogCreateNestedManyWithoutTenantInput
+  radiologyOrders?: Prisma.RadiologyOrderCreateNestedManyWithoutTenantInput
+  radiologyOrderItems?: Prisma.RadiologyOrderItemCreateNestedManyWithoutTenantInput
+  inventoryItems?: Prisma.InventoryItemCreateNestedManyWithoutTenantInput
+  stockMovements?: Prisma.StockMovementCreateNestedManyWithoutTenantInput
+  invoices?: Prisma.InvoiceCreateNestedManyWithoutTenantInput
+  invoiceItems?: Prisma.InvoiceItemCreateNestedManyWithoutTenantInput
+  payments?: Prisma.PaymentCreateNestedManyWithoutTenantInput
+  tenantSubscriptionEvent?: Prisma.TenantSubscriptionEventCreateNestedManyWithoutTenantInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutTenantInput
+  notifications?: Prisma.NotificationCreateNestedManyWithoutTenantInput
+  files?: Prisma.FileAttachmentCreateNestedManyWithoutTenantInput
+  mrnSequences?: Prisma.MrnSequenceCreateNestedManyWithoutTenantInput
+  sentConnectionRequests?: Prisma.TenantConnectionCreateNestedManyWithoutRequesterTenantInput
+  receivedConnectionRequests?: Prisma.TenantConnectionCreateNestedManyWithoutReceiverTenantInput
+  transfersSent?: Prisma.PatientTransferCreateNestedManyWithoutSourceTenantInput
+  transfersReceived?: Prisma.PatientTransferCreateNestedManyWithoutDestinationTenantInput
+  tickets?: Prisma.TicketCreateNestedManyWithoutTenantInput
+  ticketComments?: Prisma.TicketCommentCreateNestedManyWithoutTenantInput
+  ticketAttachments?: Prisma.TicketAttachmentCreateNestedManyWithoutTenantInput
+  ticketTags?: Prisma.TicketTagCreateNestedManyWithoutTenantInput
+  ticketTagAssignments?: Prisma.TicketTagAssignmentCreateNestedManyWithoutTenantInput
+  errorLogs?: Prisma.ErrorLogCreateNestedManyWithoutTenantInput
+  featureFlags?: Prisma.FeatureFlagCreateNestedManyWithoutTenantInput
+  announcements?: Prisma.AnnouncementCreateNestedManyWithoutTenantInput
+  payrollCycles?: Prisma.PayrollCycleCreateNestedManyWithoutTenantInput
+  payrollEntries?: Prisma.PayrollEntryCreateNestedManyWithoutTenantInput
+}
+
+export type TenantUncheckedCreateWithoutStaffCompensationsInput = {
+  id?: string
+  name: string
+  slug: string
+  legalName?: string | null
+  logoUrl?: string | null
+  email?: string | null
+  phone?: string | null
+  website?: string | null
+  status?: $Enums.TenantStatus
+  defaultCurrency?: $Enums.Currency
+  defaultTimezone?: string
+  defaultLocale?: string
+  currentSubscriptionId?: string | null
+  timezone?: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  deletedAt?: Date | string | null
+  patientAccount?: Prisma.PatientAccountUncheckedCreateNestedManyWithoutTenantInput
+  queueSequence?: Prisma.QueueSequenceUncheckedCreateNestedManyWithoutTenantInput
+  subscriptions?: Prisma.TenantSubscriptionUncheckedCreateNestedManyWithoutTenantInput
+  settings?: Prisma.TenantSettingUncheckedCreateNestedManyWithoutTenantInput
+  memberships?: Prisma.MembershipUncheckedCreateNestedManyWithoutTenantInput
+  membershipInvites?: Prisma.MembershipInviteUncheckedCreateNestedManyWithoutTenantInput
+  roles?: Prisma.RoleUncheckedCreateNestedManyWithoutTenantInput
+  locations?: Prisma.LocationUncheckedCreateNestedManyWithoutTenantInput
+  departments?: Prisma.DepartmentUncheckedCreateNestedManyWithoutTenantInput
+  staffProfiles?: Prisma.StaffProfileUncheckedCreateNestedManyWithoutTenantInput
+  staffAssignments?: Prisma.StaffAssignmentUncheckedCreateNestedManyWithoutTenantInput
+  staffCredentials?: Prisma.StaffCredentialUncheckedCreateNestedManyWithoutTenantInput
+  calendars?: Prisma.CalendarUncheckedCreateNestedManyWithoutTenantInput
+  calendarEvents?: Prisma.CalendarEventUncheckedCreateNestedManyWithoutTenantInput
+  shiftTemplates?: Prisma.ShiftTemplateUncheckedCreateNestedManyWithoutTenantInput
+  shifts?: Prisma.ShiftUncheckedCreateNestedManyWithoutTenantInput
+  shiftAttendances?: Prisma.ShiftAttendanceUncheckedCreateNestedManyWithoutTenantInput
+  shiftAttendanceBreaks?: Prisma.ShiftAttendanceBreakUncheckedCreateNestedManyWithoutTenantInput
+  shiftEodReports?: Prisma.ShiftEodReportUncheckedCreateNestedManyWithoutTenantInput
+  wards?: Prisma.WardUncheckedCreateNestedManyWithoutTenantInput
+  rooms?: Prisma.RoomUncheckedCreateNestedManyWithoutTenantInput
+  beds?: Prisma.BedUncheckedCreateNestedManyWithoutTenantInput
+  bedOccupancies?: Prisma.BedOccupancyUncheckedCreateNestedManyWithoutTenantInput
+  patients?: Prisma.PatientUncheckedCreateNestedManyWithoutTenantInput
+  allergies?: Prisma.AllergyUncheckedCreateNestedManyWithoutTenantInput
+  insurancePolicies?: Prisma.InsurancePolicyUncheckedCreateNestedManyWithoutTenantInput
+  emergencyContacts?: Prisma.EmergencyContactUncheckedCreateNestedManyWithoutTenantInput
+  appointments?: Prisma.AppointmentUncheckedCreateNestedManyWithoutTenantInput
+  encounters?: Prisma.EncounterUncheckedCreateNestedManyWithoutTenantInput
+  admissions?: Prisma.AdmissionUncheckedCreateNestedManyWithoutTenantInput
+  vitalSigns?: Prisma.VitalSignUncheckedCreateNestedManyWithoutTenantInput
+  diagnoses?: Prisma.DiagnosesUncheckedCreateNestedManyWithoutTenantInput
+  prescriptions?: Prisma.PrescriptionUncheckedCreateNestedManyWithoutTenantInput
+  prescriptionItems?: Prisma.PrescriptionItemUncheckedCreateNestedManyWithoutTenantInput
+  medications?: Prisma.MedicationUncheckedCreateNestedManyWithoutTenantInput
+  dispenseRecords?: Prisma.DispenseRecordUncheckedCreateNestedManyWithoutTenantInput
+  dispenseItems?: Prisma.DispenseItemUncheckedCreateNestedManyWithoutTenantInput
+  shiftSwapRequests?: Prisma.ShiftSwapRequestUncheckedCreateNestedManyWithoutTenantInput
+  incidents?: Prisma.IncidentUncheckedCreateNestedManyWithoutTenantInput
+  timesheets?: Prisma.TimesheetUncheckedCreateNestedManyWithoutTenantInput
+  timesheetContainers?: Prisma.TimesheetContainerUncheckedCreateNestedManyWithoutTenantInput
+  timesheetEntries?: Prisma.TimesheetEntryUncheckedCreateNestedManyWithoutTenantInput
+  attendanceEvents?: Prisma.AttendanceEventUncheckedCreateNestedManyWithoutTenantInput
+  leaveRequests?: Prisma.LeaveRequestUncheckedCreateNestedManyWithoutTenantInput
+  labTestCatalogs?: Prisma.LabTestCatalogUncheckedCreateNestedManyWithoutTenantInput
+  labOrders?: Prisma.LabOrderUncheckedCreateNestedManyWithoutTenantInput
+  labOrderItems?: Prisma.LabOrderItemUncheckedCreateNestedManyWithoutTenantInput
+  radiologyTestCatalogs?: Prisma.RadiologyTestCatalogUncheckedCreateNestedManyWithoutTenantInput
+  radiologyOrders?: Prisma.RadiologyOrderUncheckedCreateNestedManyWithoutTenantInput
+  radiologyOrderItems?: Prisma.RadiologyOrderItemUncheckedCreateNestedManyWithoutTenantInput
+  inventoryItems?: Prisma.InventoryItemUncheckedCreateNestedManyWithoutTenantInput
+  stockMovements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutTenantInput
+  invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutTenantInput
+  invoiceItems?: Prisma.InvoiceItemUncheckedCreateNestedManyWithoutTenantInput
+  payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutTenantInput
+  tenantSubscriptionEvent?: Prisma.TenantSubscriptionEventUncheckedCreateNestedManyWithoutTenantInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutTenantInput
+  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutTenantInput
+  files?: Prisma.FileAttachmentUncheckedCreateNestedManyWithoutTenantInput
+  mrnSequences?: Prisma.MrnSequenceUncheckedCreateNestedManyWithoutTenantInput
+  sentConnectionRequests?: Prisma.TenantConnectionUncheckedCreateNestedManyWithoutRequesterTenantInput
+  receivedConnectionRequests?: Prisma.TenantConnectionUncheckedCreateNestedManyWithoutReceiverTenantInput
+  transfersSent?: Prisma.PatientTransferUncheckedCreateNestedManyWithoutSourceTenantInput
+  transfersReceived?: Prisma.PatientTransferUncheckedCreateNestedManyWithoutDestinationTenantInput
+  tickets?: Prisma.TicketUncheckedCreateNestedManyWithoutTenantInput
+  ticketComments?: Prisma.TicketCommentUncheckedCreateNestedManyWithoutTenantInput
+  ticketAttachments?: Prisma.TicketAttachmentUncheckedCreateNestedManyWithoutTenantInput
+  ticketTags?: Prisma.TicketTagUncheckedCreateNestedManyWithoutTenantInput
+  ticketTagAssignments?: Prisma.TicketTagAssignmentUncheckedCreateNestedManyWithoutTenantInput
+  errorLogs?: Prisma.ErrorLogUncheckedCreateNestedManyWithoutTenantInput
+  featureFlags?: Prisma.FeatureFlagUncheckedCreateNestedManyWithoutTenantInput
+  announcements?: Prisma.AnnouncementUncheckedCreateNestedManyWithoutTenantInput
+  payrollCycles?: Prisma.PayrollCycleUncheckedCreateNestedManyWithoutTenantInput
+  payrollEntries?: Prisma.PayrollEntryUncheckedCreateNestedManyWithoutTenantInput
+}
+
+export type TenantCreateOrConnectWithoutStaffCompensationsInput = {
+  where: Prisma.TenantWhereUniqueInput
+  create: Prisma.XOR<Prisma.TenantCreateWithoutStaffCompensationsInput, Prisma.TenantUncheckedCreateWithoutStaffCompensationsInput>
+}
+
+export type TenantUpsertWithoutStaffCompensationsInput = {
+  update: Prisma.XOR<Prisma.TenantUpdateWithoutStaffCompensationsInput, Prisma.TenantUncheckedUpdateWithoutStaffCompensationsInput>
+  create: Prisma.XOR<Prisma.TenantCreateWithoutStaffCompensationsInput, Prisma.TenantUncheckedCreateWithoutStaffCompensationsInput>
+  where?: Prisma.TenantWhereInput
+}
+
+export type TenantUpdateToOneWithWhereWithoutStaffCompensationsInput = {
+  where?: Prisma.TenantWhereInput
+  data: Prisma.XOR<Prisma.TenantUpdateWithoutStaffCompensationsInput, Prisma.TenantUncheckedUpdateWithoutStaffCompensationsInput>
+}
+
+export type TenantUpdateWithoutStaffCompensationsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  legalName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  logoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  website?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumTenantStatusFieldUpdateOperationsInput | $Enums.TenantStatus
+  defaultCurrency?: Prisma.EnumCurrencyFieldUpdateOperationsInput | $Enums.Currency
+  defaultTimezone?: Prisma.StringFieldUpdateOperationsInput | string
+  defaultLocale?: Prisma.StringFieldUpdateOperationsInput | string
+  timezone?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  patientAccount?: Prisma.PatientAccountUpdateManyWithoutTenantNestedInput
+  queueSequence?: Prisma.QueueSequenceUpdateManyWithoutTenantNestedInput
+  currentSubscription?: Prisma.TenantSubscriptionUpdateOneWithoutCurrentForTenantNestedInput
+  subscriptions?: Prisma.TenantSubscriptionUpdateManyWithoutTenantNestedInput
+  settings?: Prisma.TenantSettingUpdateManyWithoutTenantNestedInput
+  memberships?: Prisma.MembershipUpdateManyWithoutTenantNestedInput
+  membershipInvites?: Prisma.MembershipInviteUpdateManyWithoutTenantNestedInput
+  roles?: Prisma.RoleUpdateManyWithoutTenantNestedInput
+  locations?: Prisma.LocationUpdateManyWithoutTenantNestedInput
+  departments?: Prisma.DepartmentUpdateManyWithoutTenantNestedInput
+  staffProfiles?: Prisma.StaffProfileUpdateManyWithoutTenantNestedInput
+  staffAssignments?: Prisma.StaffAssignmentUpdateManyWithoutTenantNestedInput
+  staffCredentials?: Prisma.StaffCredentialUpdateManyWithoutTenantNestedInput
+  calendars?: Prisma.CalendarUpdateManyWithoutTenantNestedInput
+  calendarEvents?: Prisma.CalendarEventUpdateManyWithoutTenantNestedInput
+  shiftTemplates?: Prisma.ShiftTemplateUpdateManyWithoutTenantNestedInput
+  shifts?: Prisma.ShiftUpdateManyWithoutTenantNestedInput
+  shiftAttendances?: Prisma.ShiftAttendanceUpdateManyWithoutTenantNestedInput
+  shiftAttendanceBreaks?: Prisma.ShiftAttendanceBreakUpdateManyWithoutTenantNestedInput
+  shiftEodReports?: Prisma.ShiftEodReportUpdateManyWithoutTenantNestedInput
+  wards?: Prisma.WardUpdateManyWithoutTenantNestedInput
+  rooms?: Prisma.RoomUpdateManyWithoutTenantNestedInput
+  beds?: Prisma.BedUpdateManyWithoutTenantNestedInput
+  bedOccupancies?: Prisma.BedOccupancyUpdateManyWithoutTenantNestedInput
+  patients?: Prisma.PatientUpdateManyWithoutTenantNestedInput
+  allergies?: Prisma.AllergyUpdateManyWithoutTenantNestedInput
+  insurancePolicies?: Prisma.InsurancePolicyUpdateManyWithoutTenantNestedInput
+  emergencyContacts?: Prisma.EmergencyContactUpdateManyWithoutTenantNestedInput
+  appointments?: Prisma.AppointmentUpdateManyWithoutTenantNestedInput
+  encounters?: Prisma.EncounterUpdateManyWithoutTenantNestedInput
+  admissions?: Prisma.AdmissionUpdateManyWithoutTenantNestedInput
+  vitalSigns?: Prisma.VitalSignUpdateManyWithoutTenantNestedInput
+  diagnoses?: Prisma.DiagnosesUpdateManyWithoutTenantNestedInput
+  prescriptions?: Prisma.PrescriptionUpdateManyWithoutTenantNestedInput
+  prescriptionItems?: Prisma.PrescriptionItemUpdateManyWithoutTenantNestedInput
+  medications?: Prisma.MedicationUpdateManyWithoutTenantNestedInput
+  dispenseRecords?: Prisma.DispenseRecordUpdateManyWithoutTenantNestedInput
+  dispenseItems?: Prisma.DispenseItemUpdateManyWithoutTenantNestedInput
+  shiftSwapRequests?: Prisma.ShiftSwapRequestUpdateManyWithoutTenantNestedInput
+  incidents?: Prisma.IncidentUpdateManyWithoutTenantNestedInput
+  timesheets?: Prisma.TimesheetUpdateManyWithoutTenantNestedInput
+  timesheetContainers?: Prisma.TimesheetContainerUpdateManyWithoutTenantNestedInput
+  timesheetEntries?: Prisma.TimesheetEntryUpdateManyWithoutTenantNestedInput
+  attendanceEvents?: Prisma.AttendanceEventUpdateManyWithoutTenantNestedInput
+  leaveRequests?: Prisma.LeaveRequestUpdateManyWithoutTenantNestedInput
+  labTestCatalogs?: Prisma.LabTestCatalogUpdateManyWithoutTenantNestedInput
+  labOrders?: Prisma.LabOrderUpdateManyWithoutTenantNestedInput
+  labOrderItems?: Prisma.LabOrderItemUpdateManyWithoutTenantNestedInput
+  radiologyTestCatalogs?: Prisma.RadiologyTestCatalogUpdateManyWithoutTenantNestedInput
+  radiologyOrders?: Prisma.RadiologyOrderUpdateManyWithoutTenantNestedInput
+  radiologyOrderItems?: Prisma.RadiologyOrderItemUpdateManyWithoutTenantNestedInput
+  inventoryItems?: Prisma.InventoryItemUpdateManyWithoutTenantNestedInput
+  stockMovements?: Prisma.StockMovementUpdateManyWithoutTenantNestedInput
+  invoices?: Prisma.InvoiceUpdateManyWithoutTenantNestedInput
+  invoiceItems?: Prisma.InvoiceItemUpdateManyWithoutTenantNestedInput
+  payments?: Prisma.PaymentUpdateManyWithoutTenantNestedInput
+  tenantSubscriptionEvent?: Prisma.TenantSubscriptionEventUpdateManyWithoutTenantNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutTenantNestedInput
+  notifications?: Prisma.NotificationUpdateManyWithoutTenantNestedInput
+  files?: Prisma.FileAttachmentUpdateManyWithoutTenantNestedInput
+  mrnSequences?: Prisma.MrnSequenceUpdateManyWithoutTenantNestedInput
+  sentConnectionRequests?: Prisma.TenantConnectionUpdateManyWithoutRequesterTenantNestedInput
+  receivedConnectionRequests?: Prisma.TenantConnectionUpdateManyWithoutReceiverTenantNestedInput
+  transfersSent?: Prisma.PatientTransferUpdateManyWithoutSourceTenantNestedInput
+  transfersReceived?: Prisma.PatientTransferUpdateManyWithoutDestinationTenantNestedInput
+  tickets?: Prisma.TicketUpdateManyWithoutTenantNestedInput
+  ticketComments?: Prisma.TicketCommentUpdateManyWithoutTenantNestedInput
+  ticketAttachments?: Prisma.TicketAttachmentUpdateManyWithoutTenantNestedInput
+  ticketTags?: Prisma.TicketTagUpdateManyWithoutTenantNestedInput
+  ticketTagAssignments?: Prisma.TicketTagAssignmentUpdateManyWithoutTenantNestedInput
+  errorLogs?: Prisma.ErrorLogUpdateManyWithoutTenantNestedInput
+  featureFlags?: Prisma.FeatureFlagUpdateManyWithoutTenantNestedInput
+  announcements?: Prisma.AnnouncementUpdateManyWithoutTenantNestedInput
+  payrollCycles?: Prisma.PayrollCycleUpdateManyWithoutTenantNestedInput
+  payrollEntries?: Prisma.PayrollEntryUpdateManyWithoutTenantNestedInput
+}
+
+export type TenantUncheckedUpdateWithoutStaffCompensationsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  legalName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  logoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  website?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumTenantStatusFieldUpdateOperationsInput | $Enums.TenantStatus
+  defaultCurrency?: Prisma.EnumCurrencyFieldUpdateOperationsInput | $Enums.Currency
+  defaultTimezone?: Prisma.StringFieldUpdateOperationsInput | string
+  defaultLocale?: Prisma.StringFieldUpdateOperationsInput | string
+  currentSubscriptionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  timezone?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  patientAccount?: Prisma.PatientAccountUncheckedUpdateManyWithoutTenantNestedInput
+  queueSequence?: Prisma.QueueSequenceUncheckedUpdateManyWithoutTenantNestedInput
+  subscriptions?: Prisma.TenantSubscriptionUncheckedUpdateManyWithoutTenantNestedInput
+  settings?: Prisma.TenantSettingUncheckedUpdateManyWithoutTenantNestedInput
+  memberships?: Prisma.MembershipUncheckedUpdateManyWithoutTenantNestedInput
+  membershipInvites?: Prisma.MembershipInviteUncheckedUpdateManyWithoutTenantNestedInput
+  roles?: Prisma.RoleUncheckedUpdateManyWithoutTenantNestedInput
+  locations?: Prisma.LocationUncheckedUpdateManyWithoutTenantNestedInput
+  departments?: Prisma.DepartmentUncheckedUpdateManyWithoutTenantNestedInput
+  staffProfiles?: Prisma.StaffProfileUncheckedUpdateManyWithoutTenantNestedInput
+  staffAssignments?: Prisma.StaffAssignmentUncheckedUpdateManyWithoutTenantNestedInput
+  staffCredentials?: Prisma.StaffCredentialUncheckedUpdateManyWithoutTenantNestedInput
+  calendars?: Prisma.CalendarUncheckedUpdateManyWithoutTenantNestedInput
+  calendarEvents?: Prisma.CalendarEventUncheckedUpdateManyWithoutTenantNestedInput
+  shiftTemplates?: Prisma.ShiftTemplateUncheckedUpdateManyWithoutTenantNestedInput
+  shifts?: Prisma.ShiftUncheckedUpdateManyWithoutTenantNestedInput
+  shiftAttendances?: Prisma.ShiftAttendanceUncheckedUpdateManyWithoutTenantNestedInput
+  shiftAttendanceBreaks?: Prisma.ShiftAttendanceBreakUncheckedUpdateManyWithoutTenantNestedInput
+  shiftEodReports?: Prisma.ShiftEodReportUncheckedUpdateManyWithoutTenantNestedInput
+  wards?: Prisma.WardUncheckedUpdateManyWithoutTenantNestedInput
+  rooms?: Prisma.RoomUncheckedUpdateManyWithoutTenantNestedInput
+  beds?: Prisma.BedUncheckedUpdateManyWithoutTenantNestedInput
+  bedOccupancies?: Prisma.BedOccupancyUncheckedUpdateManyWithoutTenantNestedInput
+  patients?: Prisma.PatientUncheckedUpdateManyWithoutTenantNestedInput
+  allergies?: Prisma.AllergyUncheckedUpdateManyWithoutTenantNestedInput
+  insurancePolicies?: Prisma.InsurancePolicyUncheckedUpdateManyWithoutTenantNestedInput
+  emergencyContacts?: Prisma.EmergencyContactUncheckedUpdateManyWithoutTenantNestedInput
+  appointments?: Prisma.AppointmentUncheckedUpdateManyWithoutTenantNestedInput
+  encounters?: Prisma.EncounterUncheckedUpdateManyWithoutTenantNestedInput
+  admissions?: Prisma.AdmissionUncheckedUpdateManyWithoutTenantNestedInput
+  vitalSigns?: Prisma.VitalSignUncheckedUpdateManyWithoutTenantNestedInput
+  diagnoses?: Prisma.DiagnosesUncheckedUpdateManyWithoutTenantNestedInput
+  prescriptions?: Prisma.PrescriptionUncheckedUpdateManyWithoutTenantNestedInput
+  prescriptionItems?: Prisma.PrescriptionItemUncheckedUpdateManyWithoutTenantNestedInput
+  medications?: Prisma.MedicationUncheckedUpdateManyWithoutTenantNestedInput
+  dispenseRecords?: Prisma.DispenseRecordUncheckedUpdateManyWithoutTenantNestedInput
+  dispenseItems?: Prisma.DispenseItemUncheckedUpdateManyWithoutTenantNestedInput
+  shiftSwapRequests?: Prisma.ShiftSwapRequestUncheckedUpdateManyWithoutTenantNestedInput
+  incidents?: Prisma.IncidentUncheckedUpdateManyWithoutTenantNestedInput
+  timesheets?: Prisma.TimesheetUncheckedUpdateManyWithoutTenantNestedInput
+  timesheetContainers?: Prisma.TimesheetContainerUncheckedUpdateManyWithoutTenantNestedInput
+  timesheetEntries?: Prisma.TimesheetEntryUncheckedUpdateManyWithoutTenantNestedInput
+  attendanceEvents?: Prisma.AttendanceEventUncheckedUpdateManyWithoutTenantNestedInput
+  leaveRequests?: Prisma.LeaveRequestUncheckedUpdateManyWithoutTenantNestedInput
+  labTestCatalogs?: Prisma.LabTestCatalogUncheckedUpdateManyWithoutTenantNestedInput
+  labOrders?: Prisma.LabOrderUncheckedUpdateManyWithoutTenantNestedInput
+  labOrderItems?: Prisma.LabOrderItemUncheckedUpdateManyWithoutTenantNestedInput
+  radiologyTestCatalogs?: Prisma.RadiologyTestCatalogUncheckedUpdateManyWithoutTenantNestedInput
+  radiologyOrders?: Prisma.RadiologyOrderUncheckedUpdateManyWithoutTenantNestedInput
+  radiologyOrderItems?: Prisma.RadiologyOrderItemUncheckedUpdateManyWithoutTenantNestedInput
+  inventoryItems?: Prisma.InventoryItemUncheckedUpdateManyWithoutTenantNestedInput
+  stockMovements?: Prisma.StockMovementUncheckedUpdateManyWithoutTenantNestedInput
+  invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutTenantNestedInput
+  invoiceItems?: Prisma.InvoiceItemUncheckedUpdateManyWithoutTenantNestedInput
+  payments?: Prisma.PaymentUncheckedUpdateManyWithoutTenantNestedInput
+  tenantSubscriptionEvent?: Prisma.TenantSubscriptionEventUncheckedUpdateManyWithoutTenantNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutTenantNestedInput
+  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutTenantNestedInput
+  files?: Prisma.FileAttachmentUncheckedUpdateManyWithoutTenantNestedInput
+  mrnSequences?: Prisma.MrnSequenceUncheckedUpdateManyWithoutTenantNestedInput
+  sentConnectionRequests?: Prisma.TenantConnectionUncheckedUpdateManyWithoutRequesterTenantNestedInput
+  receivedConnectionRequests?: Prisma.TenantConnectionUncheckedUpdateManyWithoutReceiverTenantNestedInput
+  transfersSent?: Prisma.PatientTransferUncheckedUpdateManyWithoutSourceTenantNestedInput
+  transfersReceived?: Prisma.PatientTransferUncheckedUpdateManyWithoutDestinationTenantNestedInput
+  tickets?: Prisma.TicketUncheckedUpdateManyWithoutTenantNestedInput
+  ticketComments?: Prisma.TicketCommentUncheckedUpdateManyWithoutTenantNestedInput
+  ticketAttachments?: Prisma.TicketAttachmentUncheckedUpdateManyWithoutTenantNestedInput
+  ticketTags?: Prisma.TicketTagUncheckedUpdateManyWithoutTenantNestedInput
+  ticketTagAssignments?: Prisma.TicketTagAssignmentUncheckedUpdateManyWithoutTenantNestedInput
+  errorLogs?: Prisma.ErrorLogUncheckedUpdateManyWithoutTenantNestedInput
+  featureFlags?: Prisma.FeatureFlagUncheckedUpdateManyWithoutTenantNestedInput
+  announcements?: Prisma.AnnouncementUncheckedUpdateManyWithoutTenantNestedInput
+  payrollCycles?: Prisma.PayrollCycleUncheckedUpdateManyWithoutTenantNestedInput
+  payrollEntries?: Prisma.PayrollEntryUncheckedUpdateManyWithoutTenantNestedInput
+}
+
+export type TenantCreateWithoutPayrollCyclesInput = {
+  id?: string
+  name: string
+  slug: string
+  legalName?: string | null
+  logoUrl?: string | null
+  email?: string | null
+  phone?: string | null
+  website?: string | null
+  status?: $Enums.TenantStatus
+  defaultCurrency?: $Enums.Currency
+  defaultTimezone?: string
+  defaultLocale?: string
+  timezone?: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  deletedAt?: Date | string | null
+  patientAccount?: Prisma.PatientAccountCreateNestedManyWithoutTenantInput
+  queueSequence?: Prisma.QueueSequenceCreateNestedManyWithoutTenantInput
+  currentSubscription?: Prisma.TenantSubscriptionCreateNestedOneWithoutCurrentForTenantInput
+  subscriptions?: Prisma.TenantSubscriptionCreateNestedManyWithoutTenantInput
+  settings?: Prisma.TenantSettingCreateNestedManyWithoutTenantInput
+  memberships?: Prisma.MembershipCreateNestedManyWithoutTenantInput
+  membershipInvites?: Prisma.MembershipInviteCreateNestedManyWithoutTenantInput
+  roles?: Prisma.RoleCreateNestedManyWithoutTenantInput
+  locations?: Prisma.LocationCreateNestedManyWithoutTenantInput
+  departments?: Prisma.DepartmentCreateNestedManyWithoutTenantInput
+  staffProfiles?: Prisma.StaffProfileCreateNestedManyWithoutTenantInput
+  staffAssignments?: Prisma.StaffAssignmentCreateNestedManyWithoutTenantInput
+  staffCredentials?: Prisma.StaffCredentialCreateNestedManyWithoutTenantInput
+  calendars?: Prisma.CalendarCreateNestedManyWithoutTenantInput
+  calendarEvents?: Prisma.CalendarEventCreateNestedManyWithoutTenantInput
+  shiftTemplates?: Prisma.ShiftTemplateCreateNestedManyWithoutTenantInput
+  shifts?: Prisma.ShiftCreateNestedManyWithoutTenantInput
+  shiftAttendances?: Prisma.ShiftAttendanceCreateNestedManyWithoutTenantInput
+  shiftAttendanceBreaks?: Prisma.ShiftAttendanceBreakCreateNestedManyWithoutTenantInput
+  shiftEodReports?: Prisma.ShiftEodReportCreateNestedManyWithoutTenantInput
+  wards?: Prisma.WardCreateNestedManyWithoutTenantInput
+  rooms?: Prisma.RoomCreateNestedManyWithoutTenantInput
+  beds?: Prisma.BedCreateNestedManyWithoutTenantInput
+  bedOccupancies?: Prisma.BedOccupancyCreateNestedManyWithoutTenantInput
+  patients?: Prisma.PatientCreateNestedManyWithoutTenantInput
+  allergies?: Prisma.AllergyCreateNestedManyWithoutTenantInput
+  insurancePolicies?: Prisma.InsurancePolicyCreateNestedManyWithoutTenantInput
+  emergencyContacts?: Prisma.EmergencyContactCreateNestedManyWithoutTenantInput
+  appointments?: Prisma.AppointmentCreateNestedManyWithoutTenantInput
+  encounters?: Prisma.EncounterCreateNestedManyWithoutTenantInput
+  admissions?: Prisma.AdmissionCreateNestedManyWithoutTenantInput
+  vitalSigns?: Prisma.VitalSignCreateNestedManyWithoutTenantInput
+  diagnoses?: Prisma.DiagnosesCreateNestedManyWithoutTenantInput
+  prescriptions?: Prisma.PrescriptionCreateNestedManyWithoutTenantInput
+  prescriptionItems?: Prisma.PrescriptionItemCreateNestedManyWithoutTenantInput
+  medications?: Prisma.MedicationCreateNestedManyWithoutTenantInput
+  dispenseRecords?: Prisma.DispenseRecordCreateNestedManyWithoutTenantInput
+  dispenseItems?: Prisma.DispenseItemCreateNestedManyWithoutTenantInput
+  shiftSwapRequests?: Prisma.ShiftSwapRequestCreateNestedManyWithoutTenantInput
+  incidents?: Prisma.IncidentCreateNestedManyWithoutTenantInput
+  timesheets?: Prisma.TimesheetCreateNestedManyWithoutTenantInput
+  timesheetContainers?: Prisma.TimesheetContainerCreateNestedManyWithoutTenantInput
+  timesheetEntries?: Prisma.TimesheetEntryCreateNestedManyWithoutTenantInput
+  attendanceEvents?: Prisma.AttendanceEventCreateNestedManyWithoutTenantInput
+  leaveRequests?: Prisma.LeaveRequestCreateNestedManyWithoutTenantInput
+  labTestCatalogs?: Prisma.LabTestCatalogCreateNestedManyWithoutTenantInput
+  labOrders?: Prisma.LabOrderCreateNestedManyWithoutTenantInput
+  labOrderItems?: Prisma.LabOrderItemCreateNestedManyWithoutTenantInput
+  radiologyTestCatalogs?: Prisma.RadiologyTestCatalogCreateNestedManyWithoutTenantInput
+  radiologyOrders?: Prisma.RadiologyOrderCreateNestedManyWithoutTenantInput
+  radiologyOrderItems?: Prisma.RadiologyOrderItemCreateNestedManyWithoutTenantInput
+  inventoryItems?: Prisma.InventoryItemCreateNestedManyWithoutTenantInput
+  stockMovements?: Prisma.StockMovementCreateNestedManyWithoutTenantInput
+  invoices?: Prisma.InvoiceCreateNestedManyWithoutTenantInput
+  invoiceItems?: Prisma.InvoiceItemCreateNestedManyWithoutTenantInput
+  payments?: Prisma.PaymentCreateNestedManyWithoutTenantInput
+  tenantSubscriptionEvent?: Prisma.TenantSubscriptionEventCreateNestedManyWithoutTenantInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutTenantInput
+  notifications?: Prisma.NotificationCreateNestedManyWithoutTenantInput
+  files?: Prisma.FileAttachmentCreateNestedManyWithoutTenantInput
+  mrnSequences?: Prisma.MrnSequenceCreateNestedManyWithoutTenantInput
+  sentConnectionRequests?: Prisma.TenantConnectionCreateNestedManyWithoutRequesterTenantInput
+  receivedConnectionRequests?: Prisma.TenantConnectionCreateNestedManyWithoutReceiverTenantInput
+  transfersSent?: Prisma.PatientTransferCreateNestedManyWithoutSourceTenantInput
+  transfersReceived?: Prisma.PatientTransferCreateNestedManyWithoutDestinationTenantInput
+  tickets?: Prisma.TicketCreateNestedManyWithoutTenantInput
+  ticketComments?: Prisma.TicketCommentCreateNestedManyWithoutTenantInput
+  ticketAttachments?: Prisma.TicketAttachmentCreateNestedManyWithoutTenantInput
+  ticketTags?: Prisma.TicketTagCreateNestedManyWithoutTenantInput
+  ticketTagAssignments?: Prisma.TicketTagAssignmentCreateNestedManyWithoutTenantInput
+  errorLogs?: Prisma.ErrorLogCreateNestedManyWithoutTenantInput
+  featureFlags?: Prisma.FeatureFlagCreateNestedManyWithoutTenantInput
+  announcements?: Prisma.AnnouncementCreateNestedManyWithoutTenantInput
+  staffCompensations?: Prisma.StaffCompensationCreateNestedManyWithoutTenantInput
+  payrollEntries?: Prisma.PayrollEntryCreateNestedManyWithoutTenantInput
+}
+
+export type TenantUncheckedCreateWithoutPayrollCyclesInput = {
+  id?: string
+  name: string
+  slug: string
+  legalName?: string | null
+  logoUrl?: string | null
+  email?: string | null
+  phone?: string | null
+  website?: string | null
+  status?: $Enums.TenantStatus
+  defaultCurrency?: $Enums.Currency
+  defaultTimezone?: string
+  defaultLocale?: string
+  currentSubscriptionId?: string | null
+  timezone?: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  deletedAt?: Date | string | null
+  patientAccount?: Prisma.PatientAccountUncheckedCreateNestedManyWithoutTenantInput
+  queueSequence?: Prisma.QueueSequenceUncheckedCreateNestedManyWithoutTenantInput
+  subscriptions?: Prisma.TenantSubscriptionUncheckedCreateNestedManyWithoutTenantInput
+  settings?: Prisma.TenantSettingUncheckedCreateNestedManyWithoutTenantInput
+  memberships?: Prisma.MembershipUncheckedCreateNestedManyWithoutTenantInput
+  membershipInvites?: Prisma.MembershipInviteUncheckedCreateNestedManyWithoutTenantInput
+  roles?: Prisma.RoleUncheckedCreateNestedManyWithoutTenantInput
+  locations?: Prisma.LocationUncheckedCreateNestedManyWithoutTenantInput
+  departments?: Prisma.DepartmentUncheckedCreateNestedManyWithoutTenantInput
+  staffProfiles?: Prisma.StaffProfileUncheckedCreateNestedManyWithoutTenantInput
+  staffAssignments?: Prisma.StaffAssignmentUncheckedCreateNestedManyWithoutTenantInput
+  staffCredentials?: Prisma.StaffCredentialUncheckedCreateNestedManyWithoutTenantInput
+  calendars?: Prisma.CalendarUncheckedCreateNestedManyWithoutTenantInput
+  calendarEvents?: Prisma.CalendarEventUncheckedCreateNestedManyWithoutTenantInput
+  shiftTemplates?: Prisma.ShiftTemplateUncheckedCreateNestedManyWithoutTenantInput
+  shifts?: Prisma.ShiftUncheckedCreateNestedManyWithoutTenantInput
+  shiftAttendances?: Prisma.ShiftAttendanceUncheckedCreateNestedManyWithoutTenantInput
+  shiftAttendanceBreaks?: Prisma.ShiftAttendanceBreakUncheckedCreateNestedManyWithoutTenantInput
+  shiftEodReports?: Prisma.ShiftEodReportUncheckedCreateNestedManyWithoutTenantInput
+  wards?: Prisma.WardUncheckedCreateNestedManyWithoutTenantInput
+  rooms?: Prisma.RoomUncheckedCreateNestedManyWithoutTenantInput
+  beds?: Prisma.BedUncheckedCreateNestedManyWithoutTenantInput
+  bedOccupancies?: Prisma.BedOccupancyUncheckedCreateNestedManyWithoutTenantInput
+  patients?: Prisma.PatientUncheckedCreateNestedManyWithoutTenantInput
+  allergies?: Prisma.AllergyUncheckedCreateNestedManyWithoutTenantInput
+  insurancePolicies?: Prisma.InsurancePolicyUncheckedCreateNestedManyWithoutTenantInput
+  emergencyContacts?: Prisma.EmergencyContactUncheckedCreateNestedManyWithoutTenantInput
+  appointments?: Prisma.AppointmentUncheckedCreateNestedManyWithoutTenantInput
+  encounters?: Prisma.EncounterUncheckedCreateNestedManyWithoutTenantInput
+  admissions?: Prisma.AdmissionUncheckedCreateNestedManyWithoutTenantInput
+  vitalSigns?: Prisma.VitalSignUncheckedCreateNestedManyWithoutTenantInput
+  diagnoses?: Prisma.DiagnosesUncheckedCreateNestedManyWithoutTenantInput
+  prescriptions?: Prisma.PrescriptionUncheckedCreateNestedManyWithoutTenantInput
+  prescriptionItems?: Prisma.PrescriptionItemUncheckedCreateNestedManyWithoutTenantInput
+  medications?: Prisma.MedicationUncheckedCreateNestedManyWithoutTenantInput
+  dispenseRecords?: Prisma.DispenseRecordUncheckedCreateNestedManyWithoutTenantInput
+  dispenseItems?: Prisma.DispenseItemUncheckedCreateNestedManyWithoutTenantInput
+  shiftSwapRequests?: Prisma.ShiftSwapRequestUncheckedCreateNestedManyWithoutTenantInput
+  incidents?: Prisma.IncidentUncheckedCreateNestedManyWithoutTenantInput
+  timesheets?: Prisma.TimesheetUncheckedCreateNestedManyWithoutTenantInput
+  timesheetContainers?: Prisma.TimesheetContainerUncheckedCreateNestedManyWithoutTenantInput
+  timesheetEntries?: Prisma.TimesheetEntryUncheckedCreateNestedManyWithoutTenantInput
+  attendanceEvents?: Prisma.AttendanceEventUncheckedCreateNestedManyWithoutTenantInput
+  leaveRequests?: Prisma.LeaveRequestUncheckedCreateNestedManyWithoutTenantInput
+  labTestCatalogs?: Prisma.LabTestCatalogUncheckedCreateNestedManyWithoutTenantInput
+  labOrders?: Prisma.LabOrderUncheckedCreateNestedManyWithoutTenantInput
+  labOrderItems?: Prisma.LabOrderItemUncheckedCreateNestedManyWithoutTenantInput
+  radiologyTestCatalogs?: Prisma.RadiologyTestCatalogUncheckedCreateNestedManyWithoutTenantInput
+  radiologyOrders?: Prisma.RadiologyOrderUncheckedCreateNestedManyWithoutTenantInput
+  radiologyOrderItems?: Prisma.RadiologyOrderItemUncheckedCreateNestedManyWithoutTenantInput
+  inventoryItems?: Prisma.InventoryItemUncheckedCreateNestedManyWithoutTenantInput
+  stockMovements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutTenantInput
+  invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutTenantInput
+  invoiceItems?: Prisma.InvoiceItemUncheckedCreateNestedManyWithoutTenantInput
+  payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutTenantInput
+  tenantSubscriptionEvent?: Prisma.TenantSubscriptionEventUncheckedCreateNestedManyWithoutTenantInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutTenantInput
+  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutTenantInput
+  files?: Prisma.FileAttachmentUncheckedCreateNestedManyWithoutTenantInput
+  mrnSequences?: Prisma.MrnSequenceUncheckedCreateNestedManyWithoutTenantInput
+  sentConnectionRequests?: Prisma.TenantConnectionUncheckedCreateNestedManyWithoutRequesterTenantInput
+  receivedConnectionRequests?: Prisma.TenantConnectionUncheckedCreateNestedManyWithoutReceiverTenantInput
+  transfersSent?: Prisma.PatientTransferUncheckedCreateNestedManyWithoutSourceTenantInput
+  transfersReceived?: Prisma.PatientTransferUncheckedCreateNestedManyWithoutDestinationTenantInput
+  tickets?: Prisma.TicketUncheckedCreateNestedManyWithoutTenantInput
+  ticketComments?: Prisma.TicketCommentUncheckedCreateNestedManyWithoutTenantInput
+  ticketAttachments?: Prisma.TicketAttachmentUncheckedCreateNestedManyWithoutTenantInput
+  ticketTags?: Prisma.TicketTagUncheckedCreateNestedManyWithoutTenantInput
+  ticketTagAssignments?: Prisma.TicketTagAssignmentUncheckedCreateNestedManyWithoutTenantInput
+  errorLogs?: Prisma.ErrorLogUncheckedCreateNestedManyWithoutTenantInput
+  featureFlags?: Prisma.FeatureFlagUncheckedCreateNestedManyWithoutTenantInput
+  announcements?: Prisma.AnnouncementUncheckedCreateNestedManyWithoutTenantInput
+  staffCompensations?: Prisma.StaffCompensationUncheckedCreateNestedManyWithoutTenantInput
+  payrollEntries?: Prisma.PayrollEntryUncheckedCreateNestedManyWithoutTenantInput
+}
+
+export type TenantCreateOrConnectWithoutPayrollCyclesInput = {
+  where: Prisma.TenantWhereUniqueInput
+  create: Prisma.XOR<Prisma.TenantCreateWithoutPayrollCyclesInput, Prisma.TenantUncheckedCreateWithoutPayrollCyclesInput>
+}
+
+export type TenantUpsertWithoutPayrollCyclesInput = {
+  update: Prisma.XOR<Prisma.TenantUpdateWithoutPayrollCyclesInput, Prisma.TenantUncheckedUpdateWithoutPayrollCyclesInput>
+  create: Prisma.XOR<Prisma.TenantCreateWithoutPayrollCyclesInput, Prisma.TenantUncheckedCreateWithoutPayrollCyclesInput>
+  where?: Prisma.TenantWhereInput
+}
+
+export type TenantUpdateToOneWithWhereWithoutPayrollCyclesInput = {
+  where?: Prisma.TenantWhereInput
+  data: Prisma.XOR<Prisma.TenantUpdateWithoutPayrollCyclesInput, Prisma.TenantUncheckedUpdateWithoutPayrollCyclesInput>
+}
+
+export type TenantUpdateWithoutPayrollCyclesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  legalName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  logoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  website?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumTenantStatusFieldUpdateOperationsInput | $Enums.TenantStatus
+  defaultCurrency?: Prisma.EnumCurrencyFieldUpdateOperationsInput | $Enums.Currency
+  defaultTimezone?: Prisma.StringFieldUpdateOperationsInput | string
+  defaultLocale?: Prisma.StringFieldUpdateOperationsInput | string
+  timezone?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  patientAccount?: Prisma.PatientAccountUpdateManyWithoutTenantNestedInput
+  queueSequence?: Prisma.QueueSequenceUpdateManyWithoutTenantNestedInput
+  currentSubscription?: Prisma.TenantSubscriptionUpdateOneWithoutCurrentForTenantNestedInput
+  subscriptions?: Prisma.TenantSubscriptionUpdateManyWithoutTenantNestedInput
+  settings?: Prisma.TenantSettingUpdateManyWithoutTenantNestedInput
+  memberships?: Prisma.MembershipUpdateManyWithoutTenantNestedInput
+  membershipInvites?: Prisma.MembershipInviteUpdateManyWithoutTenantNestedInput
+  roles?: Prisma.RoleUpdateManyWithoutTenantNestedInput
+  locations?: Prisma.LocationUpdateManyWithoutTenantNestedInput
+  departments?: Prisma.DepartmentUpdateManyWithoutTenantNestedInput
+  staffProfiles?: Prisma.StaffProfileUpdateManyWithoutTenantNestedInput
+  staffAssignments?: Prisma.StaffAssignmentUpdateManyWithoutTenantNestedInput
+  staffCredentials?: Prisma.StaffCredentialUpdateManyWithoutTenantNestedInput
+  calendars?: Prisma.CalendarUpdateManyWithoutTenantNestedInput
+  calendarEvents?: Prisma.CalendarEventUpdateManyWithoutTenantNestedInput
+  shiftTemplates?: Prisma.ShiftTemplateUpdateManyWithoutTenantNestedInput
+  shifts?: Prisma.ShiftUpdateManyWithoutTenantNestedInput
+  shiftAttendances?: Prisma.ShiftAttendanceUpdateManyWithoutTenantNestedInput
+  shiftAttendanceBreaks?: Prisma.ShiftAttendanceBreakUpdateManyWithoutTenantNestedInput
+  shiftEodReports?: Prisma.ShiftEodReportUpdateManyWithoutTenantNestedInput
+  wards?: Prisma.WardUpdateManyWithoutTenantNestedInput
+  rooms?: Prisma.RoomUpdateManyWithoutTenantNestedInput
+  beds?: Prisma.BedUpdateManyWithoutTenantNestedInput
+  bedOccupancies?: Prisma.BedOccupancyUpdateManyWithoutTenantNestedInput
+  patients?: Prisma.PatientUpdateManyWithoutTenantNestedInput
+  allergies?: Prisma.AllergyUpdateManyWithoutTenantNestedInput
+  insurancePolicies?: Prisma.InsurancePolicyUpdateManyWithoutTenantNestedInput
+  emergencyContacts?: Prisma.EmergencyContactUpdateManyWithoutTenantNestedInput
+  appointments?: Prisma.AppointmentUpdateManyWithoutTenantNestedInput
+  encounters?: Prisma.EncounterUpdateManyWithoutTenantNestedInput
+  admissions?: Prisma.AdmissionUpdateManyWithoutTenantNestedInput
+  vitalSigns?: Prisma.VitalSignUpdateManyWithoutTenantNestedInput
+  diagnoses?: Prisma.DiagnosesUpdateManyWithoutTenantNestedInput
+  prescriptions?: Prisma.PrescriptionUpdateManyWithoutTenantNestedInput
+  prescriptionItems?: Prisma.PrescriptionItemUpdateManyWithoutTenantNestedInput
+  medications?: Prisma.MedicationUpdateManyWithoutTenantNestedInput
+  dispenseRecords?: Prisma.DispenseRecordUpdateManyWithoutTenantNestedInput
+  dispenseItems?: Prisma.DispenseItemUpdateManyWithoutTenantNestedInput
+  shiftSwapRequests?: Prisma.ShiftSwapRequestUpdateManyWithoutTenantNestedInput
+  incidents?: Prisma.IncidentUpdateManyWithoutTenantNestedInput
+  timesheets?: Prisma.TimesheetUpdateManyWithoutTenantNestedInput
+  timesheetContainers?: Prisma.TimesheetContainerUpdateManyWithoutTenantNestedInput
+  timesheetEntries?: Prisma.TimesheetEntryUpdateManyWithoutTenantNestedInput
+  attendanceEvents?: Prisma.AttendanceEventUpdateManyWithoutTenantNestedInput
+  leaveRequests?: Prisma.LeaveRequestUpdateManyWithoutTenantNestedInput
+  labTestCatalogs?: Prisma.LabTestCatalogUpdateManyWithoutTenantNestedInput
+  labOrders?: Prisma.LabOrderUpdateManyWithoutTenantNestedInput
+  labOrderItems?: Prisma.LabOrderItemUpdateManyWithoutTenantNestedInput
+  radiologyTestCatalogs?: Prisma.RadiologyTestCatalogUpdateManyWithoutTenantNestedInput
+  radiologyOrders?: Prisma.RadiologyOrderUpdateManyWithoutTenantNestedInput
+  radiologyOrderItems?: Prisma.RadiologyOrderItemUpdateManyWithoutTenantNestedInput
+  inventoryItems?: Prisma.InventoryItemUpdateManyWithoutTenantNestedInput
+  stockMovements?: Prisma.StockMovementUpdateManyWithoutTenantNestedInput
+  invoices?: Prisma.InvoiceUpdateManyWithoutTenantNestedInput
+  invoiceItems?: Prisma.InvoiceItemUpdateManyWithoutTenantNestedInput
+  payments?: Prisma.PaymentUpdateManyWithoutTenantNestedInput
+  tenantSubscriptionEvent?: Prisma.TenantSubscriptionEventUpdateManyWithoutTenantNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutTenantNestedInput
+  notifications?: Prisma.NotificationUpdateManyWithoutTenantNestedInput
+  files?: Prisma.FileAttachmentUpdateManyWithoutTenantNestedInput
+  mrnSequences?: Prisma.MrnSequenceUpdateManyWithoutTenantNestedInput
+  sentConnectionRequests?: Prisma.TenantConnectionUpdateManyWithoutRequesterTenantNestedInput
+  receivedConnectionRequests?: Prisma.TenantConnectionUpdateManyWithoutReceiverTenantNestedInput
+  transfersSent?: Prisma.PatientTransferUpdateManyWithoutSourceTenantNestedInput
+  transfersReceived?: Prisma.PatientTransferUpdateManyWithoutDestinationTenantNestedInput
+  tickets?: Prisma.TicketUpdateManyWithoutTenantNestedInput
+  ticketComments?: Prisma.TicketCommentUpdateManyWithoutTenantNestedInput
+  ticketAttachments?: Prisma.TicketAttachmentUpdateManyWithoutTenantNestedInput
+  ticketTags?: Prisma.TicketTagUpdateManyWithoutTenantNestedInput
+  ticketTagAssignments?: Prisma.TicketTagAssignmentUpdateManyWithoutTenantNestedInput
+  errorLogs?: Prisma.ErrorLogUpdateManyWithoutTenantNestedInput
+  featureFlags?: Prisma.FeatureFlagUpdateManyWithoutTenantNestedInput
+  announcements?: Prisma.AnnouncementUpdateManyWithoutTenantNestedInput
+  staffCompensations?: Prisma.StaffCompensationUpdateManyWithoutTenantNestedInput
+  payrollEntries?: Prisma.PayrollEntryUpdateManyWithoutTenantNestedInput
+}
+
+export type TenantUncheckedUpdateWithoutPayrollCyclesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  legalName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  logoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  website?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumTenantStatusFieldUpdateOperationsInput | $Enums.TenantStatus
+  defaultCurrency?: Prisma.EnumCurrencyFieldUpdateOperationsInput | $Enums.Currency
+  defaultTimezone?: Prisma.StringFieldUpdateOperationsInput | string
+  defaultLocale?: Prisma.StringFieldUpdateOperationsInput | string
+  currentSubscriptionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  timezone?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  patientAccount?: Prisma.PatientAccountUncheckedUpdateManyWithoutTenantNestedInput
+  queueSequence?: Prisma.QueueSequenceUncheckedUpdateManyWithoutTenantNestedInput
+  subscriptions?: Prisma.TenantSubscriptionUncheckedUpdateManyWithoutTenantNestedInput
+  settings?: Prisma.TenantSettingUncheckedUpdateManyWithoutTenantNestedInput
+  memberships?: Prisma.MembershipUncheckedUpdateManyWithoutTenantNestedInput
+  membershipInvites?: Prisma.MembershipInviteUncheckedUpdateManyWithoutTenantNestedInput
+  roles?: Prisma.RoleUncheckedUpdateManyWithoutTenantNestedInput
+  locations?: Prisma.LocationUncheckedUpdateManyWithoutTenantNestedInput
+  departments?: Prisma.DepartmentUncheckedUpdateManyWithoutTenantNestedInput
+  staffProfiles?: Prisma.StaffProfileUncheckedUpdateManyWithoutTenantNestedInput
+  staffAssignments?: Prisma.StaffAssignmentUncheckedUpdateManyWithoutTenantNestedInput
+  staffCredentials?: Prisma.StaffCredentialUncheckedUpdateManyWithoutTenantNestedInput
+  calendars?: Prisma.CalendarUncheckedUpdateManyWithoutTenantNestedInput
+  calendarEvents?: Prisma.CalendarEventUncheckedUpdateManyWithoutTenantNestedInput
+  shiftTemplates?: Prisma.ShiftTemplateUncheckedUpdateManyWithoutTenantNestedInput
+  shifts?: Prisma.ShiftUncheckedUpdateManyWithoutTenantNestedInput
+  shiftAttendances?: Prisma.ShiftAttendanceUncheckedUpdateManyWithoutTenantNestedInput
+  shiftAttendanceBreaks?: Prisma.ShiftAttendanceBreakUncheckedUpdateManyWithoutTenantNestedInput
+  shiftEodReports?: Prisma.ShiftEodReportUncheckedUpdateManyWithoutTenantNestedInput
+  wards?: Prisma.WardUncheckedUpdateManyWithoutTenantNestedInput
+  rooms?: Prisma.RoomUncheckedUpdateManyWithoutTenantNestedInput
+  beds?: Prisma.BedUncheckedUpdateManyWithoutTenantNestedInput
+  bedOccupancies?: Prisma.BedOccupancyUncheckedUpdateManyWithoutTenantNestedInput
+  patients?: Prisma.PatientUncheckedUpdateManyWithoutTenantNestedInput
+  allergies?: Prisma.AllergyUncheckedUpdateManyWithoutTenantNestedInput
+  insurancePolicies?: Prisma.InsurancePolicyUncheckedUpdateManyWithoutTenantNestedInput
+  emergencyContacts?: Prisma.EmergencyContactUncheckedUpdateManyWithoutTenantNestedInput
+  appointments?: Prisma.AppointmentUncheckedUpdateManyWithoutTenantNestedInput
+  encounters?: Prisma.EncounterUncheckedUpdateManyWithoutTenantNestedInput
+  admissions?: Prisma.AdmissionUncheckedUpdateManyWithoutTenantNestedInput
+  vitalSigns?: Prisma.VitalSignUncheckedUpdateManyWithoutTenantNestedInput
+  diagnoses?: Prisma.DiagnosesUncheckedUpdateManyWithoutTenantNestedInput
+  prescriptions?: Prisma.PrescriptionUncheckedUpdateManyWithoutTenantNestedInput
+  prescriptionItems?: Prisma.PrescriptionItemUncheckedUpdateManyWithoutTenantNestedInput
+  medications?: Prisma.MedicationUncheckedUpdateManyWithoutTenantNestedInput
+  dispenseRecords?: Prisma.DispenseRecordUncheckedUpdateManyWithoutTenantNestedInput
+  dispenseItems?: Prisma.DispenseItemUncheckedUpdateManyWithoutTenantNestedInput
+  shiftSwapRequests?: Prisma.ShiftSwapRequestUncheckedUpdateManyWithoutTenantNestedInput
+  incidents?: Prisma.IncidentUncheckedUpdateManyWithoutTenantNestedInput
+  timesheets?: Prisma.TimesheetUncheckedUpdateManyWithoutTenantNestedInput
+  timesheetContainers?: Prisma.TimesheetContainerUncheckedUpdateManyWithoutTenantNestedInput
+  timesheetEntries?: Prisma.TimesheetEntryUncheckedUpdateManyWithoutTenantNestedInput
+  attendanceEvents?: Prisma.AttendanceEventUncheckedUpdateManyWithoutTenantNestedInput
+  leaveRequests?: Prisma.LeaveRequestUncheckedUpdateManyWithoutTenantNestedInput
+  labTestCatalogs?: Prisma.LabTestCatalogUncheckedUpdateManyWithoutTenantNestedInput
+  labOrders?: Prisma.LabOrderUncheckedUpdateManyWithoutTenantNestedInput
+  labOrderItems?: Prisma.LabOrderItemUncheckedUpdateManyWithoutTenantNestedInput
+  radiologyTestCatalogs?: Prisma.RadiologyTestCatalogUncheckedUpdateManyWithoutTenantNestedInput
+  radiologyOrders?: Prisma.RadiologyOrderUncheckedUpdateManyWithoutTenantNestedInput
+  radiologyOrderItems?: Prisma.RadiologyOrderItemUncheckedUpdateManyWithoutTenantNestedInput
+  inventoryItems?: Prisma.InventoryItemUncheckedUpdateManyWithoutTenantNestedInput
+  stockMovements?: Prisma.StockMovementUncheckedUpdateManyWithoutTenantNestedInput
+  invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutTenantNestedInput
+  invoiceItems?: Prisma.InvoiceItemUncheckedUpdateManyWithoutTenantNestedInput
+  payments?: Prisma.PaymentUncheckedUpdateManyWithoutTenantNestedInput
+  tenantSubscriptionEvent?: Prisma.TenantSubscriptionEventUncheckedUpdateManyWithoutTenantNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutTenantNestedInput
+  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutTenantNestedInput
+  files?: Prisma.FileAttachmentUncheckedUpdateManyWithoutTenantNestedInput
+  mrnSequences?: Prisma.MrnSequenceUncheckedUpdateManyWithoutTenantNestedInput
+  sentConnectionRequests?: Prisma.TenantConnectionUncheckedUpdateManyWithoutRequesterTenantNestedInput
+  receivedConnectionRequests?: Prisma.TenantConnectionUncheckedUpdateManyWithoutReceiverTenantNestedInput
+  transfersSent?: Prisma.PatientTransferUncheckedUpdateManyWithoutSourceTenantNestedInput
+  transfersReceived?: Prisma.PatientTransferUncheckedUpdateManyWithoutDestinationTenantNestedInput
+  tickets?: Prisma.TicketUncheckedUpdateManyWithoutTenantNestedInput
+  ticketComments?: Prisma.TicketCommentUncheckedUpdateManyWithoutTenantNestedInput
+  ticketAttachments?: Prisma.TicketAttachmentUncheckedUpdateManyWithoutTenantNestedInput
+  ticketTags?: Prisma.TicketTagUncheckedUpdateManyWithoutTenantNestedInput
+  ticketTagAssignments?: Prisma.TicketTagAssignmentUncheckedUpdateManyWithoutTenantNestedInput
+  errorLogs?: Prisma.ErrorLogUncheckedUpdateManyWithoutTenantNestedInput
+  featureFlags?: Prisma.FeatureFlagUncheckedUpdateManyWithoutTenantNestedInput
+  announcements?: Prisma.AnnouncementUncheckedUpdateManyWithoutTenantNestedInput
+  staffCompensations?: Prisma.StaffCompensationUncheckedUpdateManyWithoutTenantNestedInput
+  payrollEntries?: Prisma.PayrollEntryUncheckedUpdateManyWithoutTenantNestedInput
+}
+
+export type TenantCreateWithoutPayrollEntriesInput = {
+  id?: string
+  name: string
+  slug: string
+  legalName?: string | null
+  logoUrl?: string | null
+  email?: string | null
+  phone?: string | null
+  website?: string | null
+  status?: $Enums.TenantStatus
+  defaultCurrency?: $Enums.Currency
+  defaultTimezone?: string
+  defaultLocale?: string
+  timezone?: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  deletedAt?: Date | string | null
+  patientAccount?: Prisma.PatientAccountCreateNestedManyWithoutTenantInput
+  queueSequence?: Prisma.QueueSequenceCreateNestedManyWithoutTenantInput
+  currentSubscription?: Prisma.TenantSubscriptionCreateNestedOneWithoutCurrentForTenantInput
+  subscriptions?: Prisma.TenantSubscriptionCreateNestedManyWithoutTenantInput
+  settings?: Prisma.TenantSettingCreateNestedManyWithoutTenantInput
+  memberships?: Prisma.MembershipCreateNestedManyWithoutTenantInput
+  membershipInvites?: Prisma.MembershipInviteCreateNestedManyWithoutTenantInput
+  roles?: Prisma.RoleCreateNestedManyWithoutTenantInput
+  locations?: Prisma.LocationCreateNestedManyWithoutTenantInput
+  departments?: Prisma.DepartmentCreateNestedManyWithoutTenantInput
+  staffProfiles?: Prisma.StaffProfileCreateNestedManyWithoutTenantInput
+  staffAssignments?: Prisma.StaffAssignmentCreateNestedManyWithoutTenantInput
+  staffCredentials?: Prisma.StaffCredentialCreateNestedManyWithoutTenantInput
+  calendars?: Prisma.CalendarCreateNestedManyWithoutTenantInput
+  calendarEvents?: Prisma.CalendarEventCreateNestedManyWithoutTenantInput
+  shiftTemplates?: Prisma.ShiftTemplateCreateNestedManyWithoutTenantInput
+  shifts?: Prisma.ShiftCreateNestedManyWithoutTenantInput
+  shiftAttendances?: Prisma.ShiftAttendanceCreateNestedManyWithoutTenantInput
+  shiftAttendanceBreaks?: Prisma.ShiftAttendanceBreakCreateNestedManyWithoutTenantInput
+  shiftEodReports?: Prisma.ShiftEodReportCreateNestedManyWithoutTenantInput
+  wards?: Prisma.WardCreateNestedManyWithoutTenantInput
+  rooms?: Prisma.RoomCreateNestedManyWithoutTenantInput
+  beds?: Prisma.BedCreateNestedManyWithoutTenantInput
+  bedOccupancies?: Prisma.BedOccupancyCreateNestedManyWithoutTenantInput
+  patients?: Prisma.PatientCreateNestedManyWithoutTenantInput
+  allergies?: Prisma.AllergyCreateNestedManyWithoutTenantInput
+  insurancePolicies?: Prisma.InsurancePolicyCreateNestedManyWithoutTenantInput
+  emergencyContacts?: Prisma.EmergencyContactCreateNestedManyWithoutTenantInput
+  appointments?: Prisma.AppointmentCreateNestedManyWithoutTenantInput
+  encounters?: Prisma.EncounterCreateNestedManyWithoutTenantInput
+  admissions?: Prisma.AdmissionCreateNestedManyWithoutTenantInput
+  vitalSigns?: Prisma.VitalSignCreateNestedManyWithoutTenantInput
+  diagnoses?: Prisma.DiagnosesCreateNestedManyWithoutTenantInput
+  prescriptions?: Prisma.PrescriptionCreateNestedManyWithoutTenantInput
+  prescriptionItems?: Prisma.PrescriptionItemCreateNestedManyWithoutTenantInput
+  medications?: Prisma.MedicationCreateNestedManyWithoutTenantInput
+  dispenseRecords?: Prisma.DispenseRecordCreateNestedManyWithoutTenantInput
+  dispenseItems?: Prisma.DispenseItemCreateNestedManyWithoutTenantInput
+  shiftSwapRequests?: Prisma.ShiftSwapRequestCreateNestedManyWithoutTenantInput
+  incidents?: Prisma.IncidentCreateNestedManyWithoutTenantInput
+  timesheets?: Prisma.TimesheetCreateNestedManyWithoutTenantInput
+  timesheetContainers?: Prisma.TimesheetContainerCreateNestedManyWithoutTenantInput
+  timesheetEntries?: Prisma.TimesheetEntryCreateNestedManyWithoutTenantInput
+  attendanceEvents?: Prisma.AttendanceEventCreateNestedManyWithoutTenantInput
+  leaveRequests?: Prisma.LeaveRequestCreateNestedManyWithoutTenantInput
+  labTestCatalogs?: Prisma.LabTestCatalogCreateNestedManyWithoutTenantInput
+  labOrders?: Prisma.LabOrderCreateNestedManyWithoutTenantInput
+  labOrderItems?: Prisma.LabOrderItemCreateNestedManyWithoutTenantInput
+  radiologyTestCatalogs?: Prisma.RadiologyTestCatalogCreateNestedManyWithoutTenantInput
+  radiologyOrders?: Prisma.RadiologyOrderCreateNestedManyWithoutTenantInput
+  radiologyOrderItems?: Prisma.RadiologyOrderItemCreateNestedManyWithoutTenantInput
+  inventoryItems?: Prisma.InventoryItemCreateNestedManyWithoutTenantInput
+  stockMovements?: Prisma.StockMovementCreateNestedManyWithoutTenantInput
+  invoices?: Prisma.InvoiceCreateNestedManyWithoutTenantInput
+  invoiceItems?: Prisma.InvoiceItemCreateNestedManyWithoutTenantInput
+  payments?: Prisma.PaymentCreateNestedManyWithoutTenantInput
+  tenantSubscriptionEvent?: Prisma.TenantSubscriptionEventCreateNestedManyWithoutTenantInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutTenantInput
+  notifications?: Prisma.NotificationCreateNestedManyWithoutTenantInput
+  files?: Prisma.FileAttachmentCreateNestedManyWithoutTenantInput
+  mrnSequences?: Prisma.MrnSequenceCreateNestedManyWithoutTenantInput
+  sentConnectionRequests?: Prisma.TenantConnectionCreateNestedManyWithoutRequesterTenantInput
+  receivedConnectionRequests?: Prisma.TenantConnectionCreateNestedManyWithoutReceiverTenantInput
+  transfersSent?: Prisma.PatientTransferCreateNestedManyWithoutSourceTenantInput
+  transfersReceived?: Prisma.PatientTransferCreateNestedManyWithoutDestinationTenantInput
+  tickets?: Prisma.TicketCreateNestedManyWithoutTenantInput
+  ticketComments?: Prisma.TicketCommentCreateNestedManyWithoutTenantInput
+  ticketAttachments?: Prisma.TicketAttachmentCreateNestedManyWithoutTenantInput
+  ticketTags?: Prisma.TicketTagCreateNestedManyWithoutTenantInput
+  ticketTagAssignments?: Prisma.TicketTagAssignmentCreateNestedManyWithoutTenantInput
+  errorLogs?: Prisma.ErrorLogCreateNestedManyWithoutTenantInput
+  featureFlags?: Prisma.FeatureFlagCreateNestedManyWithoutTenantInput
+  announcements?: Prisma.AnnouncementCreateNestedManyWithoutTenantInput
+  staffCompensations?: Prisma.StaffCompensationCreateNestedManyWithoutTenantInput
+  payrollCycles?: Prisma.PayrollCycleCreateNestedManyWithoutTenantInput
+}
+
+export type TenantUncheckedCreateWithoutPayrollEntriesInput = {
+  id?: string
+  name: string
+  slug: string
+  legalName?: string | null
+  logoUrl?: string | null
+  email?: string | null
+  phone?: string | null
+  website?: string | null
+  status?: $Enums.TenantStatus
+  defaultCurrency?: $Enums.Currency
+  defaultTimezone?: string
+  defaultLocale?: string
+  currentSubscriptionId?: string | null
+  timezone?: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  deletedAt?: Date | string | null
+  patientAccount?: Prisma.PatientAccountUncheckedCreateNestedManyWithoutTenantInput
+  queueSequence?: Prisma.QueueSequenceUncheckedCreateNestedManyWithoutTenantInput
+  subscriptions?: Prisma.TenantSubscriptionUncheckedCreateNestedManyWithoutTenantInput
+  settings?: Prisma.TenantSettingUncheckedCreateNestedManyWithoutTenantInput
+  memberships?: Prisma.MembershipUncheckedCreateNestedManyWithoutTenantInput
+  membershipInvites?: Prisma.MembershipInviteUncheckedCreateNestedManyWithoutTenantInput
+  roles?: Prisma.RoleUncheckedCreateNestedManyWithoutTenantInput
+  locations?: Prisma.LocationUncheckedCreateNestedManyWithoutTenantInput
+  departments?: Prisma.DepartmentUncheckedCreateNestedManyWithoutTenantInput
+  staffProfiles?: Prisma.StaffProfileUncheckedCreateNestedManyWithoutTenantInput
+  staffAssignments?: Prisma.StaffAssignmentUncheckedCreateNestedManyWithoutTenantInput
+  staffCredentials?: Prisma.StaffCredentialUncheckedCreateNestedManyWithoutTenantInput
+  calendars?: Prisma.CalendarUncheckedCreateNestedManyWithoutTenantInput
+  calendarEvents?: Prisma.CalendarEventUncheckedCreateNestedManyWithoutTenantInput
+  shiftTemplates?: Prisma.ShiftTemplateUncheckedCreateNestedManyWithoutTenantInput
+  shifts?: Prisma.ShiftUncheckedCreateNestedManyWithoutTenantInput
+  shiftAttendances?: Prisma.ShiftAttendanceUncheckedCreateNestedManyWithoutTenantInput
+  shiftAttendanceBreaks?: Prisma.ShiftAttendanceBreakUncheckedCreateNestedManyWithoutTenantInput
+  shiftEodReports?: Prisma.ShiftEodReportUncheckedCreateNestedManyWithoutTenantInput
+  wards?: Prisma.WardUncheckedCreateNestedManyWithoutTenantInput
+  rooms?: Prisma.RoomUncheckedCreateNestedManyWithoutTenantInput
+  beds?: Prisma.BedUncheckedCreateNestedManyWithoutTenantInput
+  bedOccupancies?: Prisma.BedOccupancyUncheckedCreateNestedManyWithoutTenantInput
+  patients?: Prisma.PatientUncheckedCreateNestedManyWithoutTenantInput
+  allergies?: Prisma.AllergyUncheckedCreateNestedManyWithoutTenantInput
+  insurancePolicies?: Prisma.InsurancePolicyUncheckedCreateNestedManyWithoutTenantInput
+  emergencyContacts?: Prisma.EmergencyContactUncheckedCreateNestedManyWithoutTenantInput
+  appointments?: Prisma.AppointmentUncheckedCreateNestedManyWithoutTenantInput
+  encounters?: Prisma.EncounterUncheckedCreateNestedManyWithoutTenantInput
+  admissions?: Prisma.AdmissionUncheckedCreateNestedManyWithoutTenantInput
+  vitalSigns?: Prisma.VitalSignUncheckedCreateNestedManyWithoutTenantInput
+  diagnoses?: Prisma.DiagnosesUncheckedCreateNestedManyWithoutTenantInput
+  prescriptions?: Prisma.PrescriptionUncheckedCreateNestedManyWithoutTenantInput
+  prescriptionItems?: Prisma.PrescriptionItemUncheckedCreateNestedManyWithoutTenantInput
+  medications?: Prisma.MedicationUncheckedCreateNestedManyWithoutTenantInput
+  dispenseRecords?: Prisma.DispenseRecordUncheckedCreateNestedManyWithoutTenantInput
+  dispenseItems?: Prisma.DispenseItemUncheckedCreateNestedManyWithoutTenantInput
+  shiftSwapRequests?: Prisma.ShiftSwapRequestUncheckedCreateNestedManyWithoutTenantInput
+  incidents?: Prisma.IncidentUncheckedCreateNestedManyWithoutTenantInput
+  timesheets?: Prisma.TimesheetUncheckedCreateNestedManyWithoutTenantInput
+  timesheetContainers?: Prisma.TimesheetContainerUncheckedCreateNestedManyWithoutTenantInput
+  timesheetEntries?: Prisma.TimesheetEntryUncheckedCreateNestedManyWithoutTenantInput
+  attendanceEvents?: Prisma.AttendanceEventUncheckedCreateNestedManyWithoutTenantInput
+  leaveRequests?: Prisma.LeaveRequestUncheckedCreateNestedManyWithoutTenantInput
+  labTestCatalogs?: Prisma.LabTestCatalogUncheckedCreateNestedManyWithoutTenantInput
+  labOrders?: Prisma.LabOrderUncheckedCreateNestedManyWithoutTenantInput
+  labOrderItems?: Prisma.LabOrderItemUncheckedCreateNestedManyWithoutTenantInput
+  radiologyTestCatalogs?: Prisma.RadiologyTestCatalogUncheckedCreateNestedManyWithoutTenantInput
+  radiologyOrders?: Prisma.RadiologyOrderUncheckedCreateNestedManyWithoutTenantInput
+  radiologyOrderItems?: Prisma.RadiologyOrderItemUncheckedCreateNestedManyWithoutTenantInput
+  inventoryItems?: Prisma.InventoryItemUncheckedCreateNestedManyWithoutTenantInput
+  stockMovements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutTenantInput
+  invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutTenantInput
+  invoiceItems?: Prisma.InvoiceItemUncheckedCreateNestedManyWithoutTenantInput
+  payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutTenantInput
+  tenantSubscriptionEvent?: Prisma.TenantSubscriptionEventUncheckedCreateNestedManyWithoutTenantInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutTenantInput
+  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutTenantInput
+  files?: Prisma.FileAttachmentUncheckedCreateNestedManyWithoutTenantInput
+  mrnSequences?: Prisma.MrnSequenceUncheckedCreateNestedManyWithoutTenantInput
+  sentConnectionRequests?: Prisma.TenantConnectionUncheckedCreateNestedManyWithoutRequesterTenantInput
+  receivedConnectionRequests?: Prisma.TenantConnectionUncheckedCreateNestedManyWithoutReceiverTenantInput
+  transfersSent?: Prisma.PatientTransferUncheckedCreateNestedManyWithoutSourceTenantInput
+  transfersReceived?: Prisma.PatientTransferUncheckedCreateNestedManyWithoutDestinationTenantInput
+  tickets?: Prisma.TicketUncheckedCreateNestedManyWithoutTenantInput
+  ticketComments?: Prisma.TicketCommentUncheckedCreateNestedManyWithoutTenantInput
+  ticketAttachments?: Prisma.TicketAttachmentUncheckedCreateNestedManyWithoutTenantInput
+  ticketTags?: Prisma.TicketTagUncheckedCreateNestedManyWithoutTenantInput
+  ticketTagAssignments?: Prisma.TicketTagAssignmentUncheckedCreateNestedManyWithoutTenantInput
+  errorLogs?: Prisma.ErrorLogUncheckedCreateNestedManyWithoutTenantInput
+  featureFlags?: Prisma.FeatureFlagUncheckedCreateNestedManyWithoutTenantInput
+  announcements?: Prisma.AnnouncementUncheckedCreateNestedManyWithoutTenantInput
+  staffCompensations?: Prisma.StaffCompensationUncheckedCreateNestedManyWithoutTenantInput
+  payrollCycles?: Prisma.PayrollCycleUncheckedCreateNestedManyWithoutTenantInput
+}
+
+export type TenantCreateOrConnectWithoutPayrollEntriesInput = {
+  where: Prisma.TenantWhereUniqueInput
+  create: Prisma.XOR<Prisma.TenantCreateWithoutPayrollEntriesInput, Prisma.TenantUncheckedCreateWithoutPayrollEntriesInput>
+}
+
+export type TenantUpsertWithoutPayrollEntriesInput = {
+  update: Prisma.XOR<Prisma.TenantUpdateWithoutPayrollEntriesInput, Prisma.TenantUncheckedUpdateWithoutPayrollEntriesInput>
+  create: Prisma.XOR<Prisma.TenantCreateWithoutPayrollEntriesInput, Prisma.TenantUncheckedCreateWithoutPayrollEntriesInput>
+  where?: Prisma.TenantWhereInput
+}
+
+export type TenantUpdateToOneWithWhereWithoutPayrollEntriesInput = {
+  where?: Prisma.TenantWhereInput
+  data: Prisma.XOR<Prisma.TenantUpdateWithoutPayrollEntriesInput, Prisma.TenantUncheckedUpdateWithoutPayrollEntriesInput>
+}
+
+export type TenantUpdateWithoutPayrollEntriesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  legalName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  logoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  website?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumTenantStatusFieldUpdateOperationsInput | $Enums.TenantStatus
+  defaultCurrency?: Prisma.EnumCurrencyFieldUpdateOperationsInput | $Enums.Currency
+  defaultTimezone?: Prisma.StringFieldUpdateOperationsInput | string
+  defaultLocale?: Prisma.StringFieldUpdateOperationsInput | string
+  timezone?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  patientAccount?: Prisma.PatientAccountUpdateManyWithoutTenantNestedInput
+  queueSequence?: Prisma.QueueSequenceUpdateManyWithoutTenantNestedInput
+  currentSubscription?: Prisma.TenantSubscriptionUpdateOneWithoutCurrentForTenantNestedInput
+  subscriptions?: Prisma.TenantSubscriptionUpdateManyWithoutTenantNestedInput
+  settings?: Prisma.TenantSettingUpdateManyWithoutTenantNestedInput
+  memberships?: Prisma.MembershipUpdateManyWithoutTenantNestedInput
+  membershipInvites?: Prisma.MembershipInviteUpdateManyWithoutTenantNestedInput
+  roles?: Prisma.RoleUpdateManyWithoutTenantNestedInput
+  locations?: Prisma.LocationUpdateManyWithoutTenantNestedInput
+  departments?: Prisma.DepartmentUpdateManyWithoutTenantNestedInput
+  staffProfiles?: Prisma.StaffProfileUpdateManyWithoutTenantNestedInput
+  staffAssignments?: Prisma.StaffAssignmentUpdateManyWithoutTenantNestedInput
+  staffCredentials?: Prisma.StaffCredentialUpdateManyWithoutTenantNestedInput
+  calendars?: Prisma.CalendarUpdateManyWithoutTenantNestedInput
+  calendarEvents?: Prisma.CalendarEventUpdateManyWithoutTenantNestedInput
+  shiftTemplates?: Prisma.ShiftTemplateUpdateManyWithoutTenantNestedInput
+  shifts?: Prisma.ShiftUpdateManyWithoutTenantNestedInput
+  shiftAttendances?: Prisma.ShiftAttendanceUpdateManyWithoutTenantNestedInput
+  shiftAttendanceBreaks?: Prisma.ShiftAttendanceBreakUpdateManyWithoutTenantNestedInput
+  shiftEodReports?: Prisma.ShiftEodReportUpdateManyWithoutTenantNestedInput
+  wards?: Prisma.WardUpdateManyWithoutTenantNestedInput
+  rooms?: Prisma.RoomUpdateManyWithoutTenantNestedInput
+  beds?: Prisma.BedUpdateManyWithoutTenantNestedInput
+  bedOccupancies?: Prisma.BedOccupancyUpdateManyWithoutTenantNestedInput
+  patients?: Prisma.PatientUpdateManyWithoutTenantNestedInput
+  allergies?: Prisma.AllergyUpdateManyWithoutTenantNestedInput
+  insurancePolicies?: Prisma.InsurancePolicyUpdateManyWithoutTenantNestedInput
+  emergencyContacts?: Prisma.EmergencyContactUpdateManyWithoutTenantNestedInput
+  appointments?: Prisma.AppointmentUpdateManyWithoutTenantNestedInput
+  encounters?: Prisma.EncounterUpdateManyWithoutTenantNestedInput
+  admissions?: Prisma.AdmissionUpdateManyWithoutTenantNestedInput
+  vitalSigns?: Prisma.VitalSignUpdateManyWithoutTenantNestedInput
+  diagnoses?: Prisma.DiagnosesUpdateManyWithoutTenantNestedInput
+  prescriptions?: Prisma.PrescriptionUpdateManyWithoutTenantNestedInput
+  prescriptionItems?: Prisma.PrescriptionItemUpdateManyWithoutTenantNestedInput
+  medications?: Prisma.MedicationUpdateManyWithoutTenantNestedInput
+  dispenseRecords?: Prisma.DispenseRecordUpdateManyWithoutTenantNestedInput
+  dispenseItems?: Prisma.DispenseItemUpdateManyWithoutTenantNestedInput
+  shiftSwapRequests?: Prisma.ShiftSwapRequestUpdateManyWithoutTenantNestedInput
+  incidents?: Prisma.IncidentUpdateManyWithoutTenantNestedInput
+  timesheets?: Prisma.TimesheetUpdateManyWithoutTenantNestedInput
+  timesheetContainers?: Prisma.TimesheetContainerUpdateManyWithoutTenantNestedInput
+  timesheetEntries?: Prisma.TimesheetEntryUpdateManyWithoutTenantNestedInput
+  attendanceEvents?: Prisma.AttendanceEventUpdateManyWithoutTenantNestedInput
+  leaveRequests?: Prisma.LeaveRequestUpdateManyWithoutTenantNestedInput
+  labTestCatalogs?: Prisma.LabTestCatalogUpdateManyWithoutTenantNestedInput
+  labOrders?: Prisma.LabOrderUpdateManyWithoutTenantNestedInput
+  labOrderItems?: Prisma.LabOrderItemUpdateManyWithoutTenantNestedInput
+  radiologyTestCatalogs?: Prisma.RadiologyTestCatalogUpdateManyWithoutTenantNestedInput
+  radiologyOrders?: Prisma.RadiologyOrderUpdateManyWithoutTenantNestedInput
+  radiologyOrderItems?: Prisma.RadiologyOrderItemUpdateManyWithoutTenantNestedInput
+  inventoryItems?: Prisma.InventoryItemUpdateManyWithoutTenantNestedInput
+  stockMovements?: Prisma.StockMovementUpdateManyWithoutTenantNestedInput
+  invoices?: Prisma.InvoiceUpdateManyWithoutTenantNestedInput
+  invoiceItems?: Prisma.InvoiceItemUpdateManyWithoutTenantNestedInput
+  payments?: Prisma.PaymentUpdateManyWithoutTenantNestedInput
+  tenantSubscriptionEvent?: Prisma.TenantSubscriptionEventUpdateManyWithoutTenantNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutTenantNestedInput
+  notifications?: Prisma.NotificationUpdateManyWithoutTenantNestedInput
+  files?: Prisma.FileAttachmentUpdateManyWithoutTenantNestedInput
+  mrnSequences?: Prisma.MrnSequenceUpdateManyWithoutTenantNestedInput
+  sentConnectionRequests?: Prisma.TenantConnectionUpdateManyWithoutRequesterTenantNestedInput
+  receivedConnectionRequests?: Prisma.TenantConnectionUpdateManyWithoutReceiverTenantNestedInput
+  transfersSent?: Prisma.PatientTransferUpdateManyWithoutSourceTenantNestedInput
+  transfersReceived?: Prisma.PatientTransferUpdateManyWithoutDestinationTenantNestedInput
+  tickets?: Prisma.TicketUpdateManyWithoutTenantNestedInput
+  ticketComments?: Prisma.TicketCommentUpdateManyWithoutTenantNestedInput
+  ticketAttachments?: Prisma.TicketAttachmentUpdateManyWithoutTenantNestedInput
+  ticketTags?: Prisma.TicketTagUpdateManyWithoutTenantNestedInput
+  ticketTagAssignments?: Prisma.TicketTagAssignmentUpdateManyWithoutTenantNestedInput
+  errorLogs?: Prisma.ErrorLogUpdateManyWithoutTenantNestedInput
+  featureFlags?: Prisma.FeatureFlagUpdateManyWithoutTenantNestedInput
+  announcements?: Prisma.AnnouncementUpdateManyWithoutTenantNestedInput
+  staffCompensations?: Prisma.StaffCompensationUpdateManyWithoutTenantNestedInput
+  payrollCycles?: Prisma.PayrollCycleUpdateManyWithoutTenantNestedInput
+}
+
+export type TenantUncheckedUpdateWithoutPayrollEntriesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  legalName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  logoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  website?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumTenantStatusFieldUpdateOperationsInput | $Enums.TenantStatus
+  defaultCurrency?: Prisma.EnumCurrencyFieldUpdateOperationsInput | $Enums.Currency
+  defaultTimezone?: Prisma.StringFieldUpdateOperationsInput | string
+  defaultLocale?: Prisma.StringFieldUpdateOperationsInput | string
+  currentSubscriptionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  timezone?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  patientAccount?: Prisma.PatientAccountUncheckedUpdateManyWithoutTenantNestedInput
+  queueSequence?: Prisma.QueueSequenceUncheckedUpdateManyWithoutTenantNestedInput
+  subscriptions?: Prisma.TenantSubscriptionUncheckedUpdateManyWithoutTenantNestedInput
+  settings?: Prisma.TenantSettingUncheckedUpdateManyWithoutTenantNestedInput
+  memberships?: Prisma.MembershipUncheckedUpdateManyWithoutTenantNestedInput
+  membershipInvites?: Prisma.MembershipInviteUncheckedUpdateManyWithoutTenantNestedInput
+  roles?: Prisma.RoleUncheckedUpdateManyWithoutTenantNestedInput
+  locations?: Prisma.LocationUncheckedUpdateManyWithoutTenantNestedInput
+  departments?: Prisma.DepartmentUncheckedUpdateManyWithoutTenantNestedInput
+  staffProfiles?: Prisma.StaffProfileUncheckedUpdateManyWithoutTenantNestedInput
+  staffAssignments?: Prisma.StaffAssignmentUncheckedUpdateManyWithoutTenantNestedInput
+  staffCredentials?: Prisma.StaffCredentialUncheckedUpdateManyWithoutTenantNestedInput
+  calendars?: Prisma.CalendarUncheckedUpdateManyWithoutTenantNestedInput
+  calendarEvents?: Prisma.CalendarEventUncheckedUpdateManyWithoutTenantNestedInput
+  shiftTemplates?: Prisma.ShiftTemplateUncheckedUpdateManyWithoutTenantNestedInput
+  shifts?: Prisma.ShiftUncheckedUpdateManyWithoutTenantNestedInput
+  shiftAttendances?: Prisma.ShiftAttendanceUncheckedUpdateManyWithoutTenantNestedInput
+  shiftAttendanceBreaks?: Prisma.ShiftAttendanceBreakUncheckedUpdateManyWithoutTenantNestedInput
+  shiftEodReports?: Prisma.ShiftEodReportUncheckedUpdateManyWithoutTenantNestedInput
+  wards?: Prisma.WardUncheckedUpdateManyWithoutTenantNestedInput
+  rooms?: Prisma.RoomUncheckedUpdateManyWithoutTenantNestedInput
+  beds?: Prisma.BedUncheckedUpdateManyWithoutTenantNestedInput
+  bedOccupancies?: Prisma.BedOccupancyUncheckedUpdateManyWithoutTenantNestedInput
+  patients?: Prisma.PatientUncheckedUpdateManyWithoutTenantNestedInput
+  allergies?: Prisma.AllergyUncheckedUpdateManyWithoutTenantNestedInput
+  insurancePolicies?: Prisma.InsurancePolicyUncheckedUpdateManyWithoutTenantNestedInput
+  emergencyContacts?: Prisma.EmergencyContactUncheckedUpdateManyWithoutTenantNestedInput
+  appointments?: Prisma.AppointmentUncheckedUpdateManyWithoutTenantNestedInput
+  encounters?: Prisma.EncounterUncheckedUpdateManyWithoutTenantNestedInput
+  admissions?: Prisma.AdmissionUncheckedUpdateManyWithoutTenantNestedInput
+  vitalSigns?: Prisma.VitalSignUncheckedUpdateManyWithoutTenantNestedInput
+  diagnoses?: Prisma.DiagnosesUncheckedUpdateManyWithoutTenantNestedInput
+  prescriptions?: Prisma.PrescriptionUncheckedUpdateManyWithoutTenantNestedInput
+  prescriptionItems?: Prisma.PrescriptionItemUncheckedUpdateManyWithoutTenantNestedInput
+  medications?: Prisma.MedicationUncheckedUpdateManyWithoutTenantNestedInput
+  dispenseRecords?: Prisma.DispenseRecordUncheckedUpdateManyWithoutTenantNestedInput
+  dispenseItems?: Prisma.DispenseItemUncheckedUpdateManyWithoutTenantNestedInput
+  shiftSwapRequests?: Prisma.ShiftSwapRequestUncheckedUpdateManyWithoutTenantNestedInput
+  incidents?: Prisma.IncidentUncheckedUpdateManyWithoutTenantNestedInput
+  timesheets?: Prisma.TimesheetUncheckedUpdateManyWithoutTenantNestedInput
+  timesheetContainers?: Prisma.TimesheetContainerUncheckedUpdateManyWithoutTenantNestedInput
+  timesheetEntries?: Prisma.TimesheetEntryUncheckedUpdateManyWithoutTenantNestedInput
+  attendanceEvents?: Prisma.AttendanceEventUncheckedUpdateManyWithoutTenantNestedInput
+  leaveRequests?: Prisma.LeaveRequestUncheckedUpdateManyWithoutTenantNestedInput
+  labTestCatalogs?: Prisma.LabTestCatalogUncheckedUpdateManyWithoutTenantNestedInput
+  labOrders?: Prisma.LabOrderUncheckedUpdateManyWithoutTenantNestedInput
+  labOrderItems?: Prisma.LabOrderItemUncheckedUpdateManyWithoutTenantNestedInput
+  radiologyTestCatalogs?: Prisma.RadiologyTestCatalogUncheckedUpdateManyWithoutTenantNestedInput
+  radiologyOrders?: Prisma.RadiologyOrderUncheckedUpdateManyWithoutTenantNestedInput
+  radiologyOrderItems?: Prisma.RadiologyOrderItemUncheckedUpdateManyWithoutTenantNestedInput
+  inventoryItems?: Prisma.InventoryItemUncheckedUpdateManyWithoutTenantNestedInput
+  stockMovements?: Prisma.StockMovementUncheckedUpdateManyWithoutTenantNestedInput
+  invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutTenantNestedInput
+  invoiceItems?: Prisma.InvoiceItemUncheckedUpdateManyWithoutTenantNestedInput
+  payments?: Prisma.PaymentUncheckedUpdateManyWithoutTenantNestedInput
+  tenantSubscriptionEvent?: Prisma.TenantSubscriptionEventUncheckedUpdateManyWithoutTenantNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutTenantNestedInput
+  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutTenantNestedInput
+  files?: Prisma.FileAttachmentUncheckedUpdateManyWithoutTenantNestedInput
+  mrnSequences?: Prisma.MrnSequenceUncheckedUpdateManyWithoutTenantNestedInput
+  sentConnectionRequests?: Prisma.TenantConnectionUncheckedUpdateManyWithoutRequesterTenantNestedInput
+  receivedConnectionRequests?: Prisma.TenantConnectionUncheckedUpdateManyWithoutReceiverTenantNestedInput
+  transfersSent?: Prisma.PatientTransferUncheckedUpdateManyWithoutSourceTenantNestedInput
+  transfersReceived?: Prisma.PatientTransferUncheckedUpdateManyWithoutDestinationTenantNestedInput
+  tickets?: Prisma.TicketUncheckedUpdateManyWithoutTenantNestedInput
+  ticketComments?: Prisma.TicketCommentUncheckedUpdateManyWithoutTenantNestedInput
+  ticketAttachments?: Prisma.TicketAttachmentUncheckedUpdateManyWithoutTenantNestedInput
+  ticketTags?: Prisma.TicketTagUncheckedUpdateManyWithoutTenantNestedInput
+  ticketTagAssignments?: Prisma.TicketTagAssignmentUncheckedUpdateManyWithoutTenantNestedInput
+  errorLogs?: Prisma.ErrorLogUncheckedUpdateManyWithoutTenantNestedInput
+  featureFlags?: Prisma.FeatureFlagUncheckedUpdateManyWithoutTenantNestedInput
+  announcements?: Prisma.AnnouncementUncheckedUpdateManyWithoutTenantNestedInput
+  staffCompensations?: Prisma.StaffCompensationUncheckedUpdateManyWithoutTenantNestedInput
+  payrollCycles?: Prisma.PayrollCycleUncheckedUpdateManyWithoutTenantNestedInput
 }
 
 export type TenantCreateWithoutBedOccupanciesInput = {
@@ -8663,6 +14048,17 @@ export type TenantCreateWithoutBedOccupanciesInput = {
   receivedConnectionRequests?: Prisma.TenantConnectionCreateNestedManyWithoutReceiverTenantInput
   transfersSent?: Prisma.PatientTransferCreateNestedManyWithoutSourceTenantInput
   transfersReceived?: Prisma.PatientTransferCreateNestedManyWithoutDestinationTenantInput
+  tickets?: Prisma.TicketCreateNestedManyWithoutTenantInput
+  ticketComments?: Prisma.TicketCommentCreateNestedManyWithoutTenantInput
+  ticketAttachments?: Prisma.TicketAttachmentCreateNestedManyWithoutTenantInput
+  ticketTags?: Prisma.TicketTagCreateNestedManyWithoutTenantInput
+  ticketTagAssignments?: Prisma.TicketTagAssignmentCreateNestedManyWithoutTenantInput
+  errorLogs?: Prisma.ErrorLogCreateNestedManyWithoutTenantInput
+  featureFlags?: Prisma.FeatureFlagCreateNestedManyWithoutTenantInput
+  announcements?: Prisma.AnnouncementCreateNestedManyWithoutTenantInput
+  staffCompensations?: Prisma.StaffCompensationCreateNestedManyWithoutTenantInput
+  payrollCycles?: Prisma.PayrollCycleCreateNestedManyWithoutTenantInput
+  payrollEntries?: Prisma.PayrollEntryCreateNestedManyWithoutTenantInput
 }
 
 export type TenantUncheckedCreateWithoutBedOccupanciesInput = {
@@ -8746,6 +14142,17 @@ export type TenantUncheckedCreateWithoutBedOccupanciesInput = {
   receivedConnectionRequests?: Prisma.TenantConnectionUncheckedCreateNestedManyWithoutReceiverTenantInput
   transfersSent?: Prisma.PatientTransferUncheckedCreateNestedManyWithoutSourceTenantInput
   transfersReceived?: Prisma.PatientTransferUncheckedCreateNestedManyWithoutDestinationTenantInput
+  tickets?: Prisma.TicketUncheckedCreateNestedManyWithoutTenantInput
+  ticketComments?: Prisma.TicketCommentUncheckedCreateNestedManyWithoutTenantInput
+  ticketAttachments?: Prisma.TicketAttachmentUncheckedCreateNestedManyWithoutTenantInput
+  ticketTags?: Prisma.TicketTagUncheckedCreateNestedManyWithoutTenantInput
+  ticketTagAssignments?: Prisma.TicketTagAssignmentUncheckedCreateNestedManyWithoutTenantInput
+  errorLogs?: Prisma.ErrorLogUncheckedCreateNestedManyWithoutTenantInput
+  featureFlags?: Prisma.FeatureFlagUncheckedCreateNestedManyWithoutTenantInput
+  announcements?: Prisma.AnnouncementUncheckedCreateNestedManyWithoutTenantInput
+  staffCompensations?: Prisma.StaffCompensationUncheckedCreateNestedManyWithoutTenantInput
+  payrollCycles?: Prisma.PayrollCycleUncheckedCreateNestedManyWithoutTenantInput
+  payrollEntries?: Prisma.PayrollEntryUncheckedCreateNestedManyWithoutTenantInput
 }
 
 export type TenantCreateOrConnectWithoutBedOccupanciesInput = {
@@ -8845,6 +14252,17 @@ export type TenantUpdateWithoutBedOccupanciesInput = {
   receivedConnectionRequests?: Prisma.TenantConnectionUpdateManyWithoutReceiverTenantNestedInput
   transfersSent?: Prisma.PatientTransferUpdateManyWithoutSourceTenantNestedInput
   transfersReceived?: Prisma.PatientTransferUpdateManyWithoutDestinationTenantNestedInput
+  tickets?: Prisma.TicketUpdateManyWithoutTenantNestedInput
+  ticketComments?: Prisma.TicketCommentUpdateManyWithoutTenantNestedInput
+  ticketAttachments?: Prisma.TicketAttachmentUpdateManyWithoutTenantNestedInput
+  ticketTags?: Prisma.TicketTagUpdateManyWithoutTenantNestedInput
+  ticketTagAssignments?: Prisma.TicketTagAssignmentUpdateManyWithoutTenantNestedInput
+  errorLogs?: Prisma.ErrorLogUpdateManyWithoutTenantNestedInput
+  featureFlags?: Prisma.FeatureFlagUpdateManyWithoutTenantNestedInput
+  announcements?: Prisma.AnnouncementUpdateManyWithoutTenantNestedInput
+  staffCompensations?: Prisma.StaffCompensationUpdateManyWithoutTenantNestedInput
+  payrollCycles?: Prisma.PayrollCycleUpdateManyWithoutTenantNestedInput
+  payrollEntries?: Prisma.PayrollEntryUpdateManyWithoutTenantNestedInput
 }
 
 export type TenantUncheckedUpdateWithoutBedOccupanciesInput = {
@@ -8928,6 +14346,17 @@ export type TenantUncheckedUpdateWithoutBedOccupanciesInput = {
   receivedConnectionRequests?: Prisma.TenantConnectionUncheckedUpdateManyWithoutReceiverTenantNestedInput
   transfersSent?: Prisma.PatientTransferUncheckedUpdateManyWithoutSourceTenantNestedInput
   transfersReceived?: Prisma.PatientTransferUncheckedUpdateManyWithoutDestinationTenantNestedInput
+  tickets?: Prisma.TicketUncheckedUpdateManyWithoutTenantNestedInput
+  ticketComments?: Prisma.TicketCommentUncheckedUpdateManyWithoutTenantNestedInput
+  ticketAttachments?: Prisma.TicketAttachmentUncheckedUpdateManyWithoutTenantNestedInput
+  ticketTags?: Prisma.TicketTagUncheckedUpdateManyWithoutTenantNestedInput
+  ticketTagAssignments?: Prisma.TicketTagAssignmentUncheckedUpdateManyWithoutTenantNestedInput
+  errorLogs?: Prisma.ErrorLogUncheckedUpdateManyWithoutTenantNestedInput
+  featureFlags?: Prisma.FeatureFlagUncheckedUpdateManyWithoutTenantNestedInput
+  announcements?: Prisma.AnnouncementUncheckedUpdateManyWithoutTenantNestedInput
+  staffCompensations?: Prisma.StaffCompensationUncheckedUpdateManyWithoutTenantNestedInput
+  payrollCycles?: Prisma.PayrollCycleUncheckedUpdateManyWithoutTenantNestedInput
+  payrollEntries?: Prisma.PayrollEntryUncheckedUpdateManyWithoutTenantNestedInput
 }
 
 export type TenantCreateWithoutDepartmentsInput = {
@@ -9011,6 +14440,17 @@ export type TenantCreateWithoutDepartmentsInput = {
   receivedConnectionRequests?: Prisma.TenantConnectionCreateNestedManyWithoutReceiverTenantInput
   transfersSent?: Prisma.PatientTransferCreateNestedManyWithoutSourceTenantInput
   transfersReceived?: Prisma.PatientTransferCreateNestedManyWithoutDestinationTenantInput
+  tickets?: Prisma.TicketCreateNestedManyWithoutTenantInput
+  ticketComments?: Prisma.TicketCommentCreateNestedManyWithoutTenantInput
+  ticketAttachments?: Prisma.TicketAttachmentCreateNestedManyWithoutTenantInput
+  ticketTags?: Prisma.TicketTagCreateNestedManyWithoutTenantInput
+  ticketTagAssignments?: Prisma.TicketTagAssignmentCreateNestedManyWithoutTenantInput
+  errorLogs?: Prisma.ErrorLogCreateNestedManyWithoutTenantInput
+  featureFlags?: Prisma.FeatureFlagCreateNestedManyWithoutTenantInput
+  announcements?: Prisma.AnnouncementCreateNestedManyWithoutTenantInput
+  staffCompensations?: Prisma.StaffCompensationCreateNestedManyWithoutTenantInput
+  payrollCycles?: Prisma.PayrollCycleCreateNestedManyWithoutTenantInput
+  payrollEntries?: Prisma.PayrollEntryCreateNestedManyWithoutTenantInput
 }
 
 export type TenantUncheckedCreateWithoutDepartmentsInput = {
@@ -9094,6 +14534,17 @@ export type TenantUncheckedCreateWithoutDepartmentsInput = {
   receivedConnectionRequests?: Prisma.TenantConnectionUncheckedCreateNestedManyWithoutReceiverTenantInput
   transfersSent?: Prisma.PatientTransferUncheckedCreateNestedManyWithoutSourceTenantInput
   transfersReceived?: Prisma.PatientTransferUncheckedCreateNestedManyWithoutDestinationTenantInput
+  tickets?: Prisma.TicketUncheckedCreateNestedManyWithoutTenantInput
+  ticketComments?: Prisma.TicketCommentUncheckedCreateNestedManyWithoutTenantInput
+  ticketAttachments?: Prisma.TicketAttachmentUncheckedCreateNestedManyWithoutTenantInput
+  ticketTags?: Prisma.TicketTagUncheckedCreateNestedManyWithoutTenantInput
+  ticketTagAssignments?: Prisma.TicketTagAssignmentUncheckedCreateNestedManyWithoutTenantInput
+  errorLogs?: Prisma.ErrorLogUncheckedCreateNestedManyWithoutTenantInput
+  featureFlags?: Prisma.FeatureFlagUncheckedCreateNestedManyWithoutTenantInput
+  announcements?: Prisma.AnnouncementUncheckedCreateNestedManyWithoutTenantInput
+  staffCompensations?: Prisma.StaffCompensationUncheckedCreateNestedManyWithoutTenantInput
+  payrollCycles?: Prisma.PayrollCycleUncheckedCreateNestedManyWithoutTenantInput
+  payrollEntries?: Prisma.PayrollEntryUncheckedCreateNestedManyWithoutTenantInput
 }
 
 export type TenantCreateOrConnectWithoutDepartmentsInput = {
@@ -9193,6 +14644,17 @@ export type TenantUpdateWithoutDepartmentsInput = {
   receivedConnectionRequests?: Prisma.TenantConnectionUpdateManyWithoutReceiverTenantNestedInput
   transfersSent?: Prisma.PatientTransferUpdateManyWithoutSourceTenantNestedInput
   transfersReceived?: Prisma.PatientTransferUpdateManyWithoutDestinationTenantNestedInput
+  tickets?: Prisma.TicketUpdateManyWithoutTenantNestedInput
+  ticketComments?: Prisma.TicketCommentUpdateManyWithoutTenantNestedInput
+  ticketAttachments?: Prisma.TicketAttachmentUpdateManyWithoutTenantNestedInput
+  ticketTags?: Prisma.TicketTagUpdateManyWithoutTenantNestedInput
+  ticketTagAssignments?: Prisma.TicketTagAssignmentUpdateManyWithoutTenantNestedInput
+  errorLogs?: Prisma.ErrorLogUpdateManyWithoutTenantNestedInput
+  featureFlags?: Prisma.FeatureFlagUpdateManyWithoutTenantNestedInput
+  announcements?: Prisma.AnnouncementUpdateManyWithoutTenantNestedInput
+  staffCompensations?: Prisma.StaffCompensationUpdateManyWithoutTenantNestedInput
+  payrollCycles?: Prisma.PayrollCycleUpdateManyWithoutTenantNestedInput
+  payrollEntries?: Prisma.PayrollEntryUpdateManyWithoutTenantNestedInput
 }
 
 export type TenantUncheckedUpdateWithoutDepartmentsInput = {
@@ -9276,6 +14738,17 @@ export type TenantUncheckedUpdateWithoutDepartmentsInput = {
   receivedConnectionRequests?: Prisma.TenantConnectionUncheckedUpdateManyWithoutReceiverTenantNestedInput
   transfersSent?: Prisma.PatientTransferUncheckedUpdateManyWithoutSourceTenantNestedInput
   transfersReceived?: Prisma.PatientTransferUncheckedUpdateManyWithoutDestinationTenantNestedInput
+  tickets?: Prisma.TicketUncheckedUpdateManyWithoutTenantNestedInput
+  ticketComments?: Prisma.TicketCommentUncheckedUpdateManyWithoutTenantNestedInput
+  ticketAttachments?: Prisma.TicketAttachmentUncheckedUpdateManyWithoutTenantNestedInput
+  ticketTags?: Prisma.TicketTagUncheckedUpdateManyWithoutTenantNestedInput
+  ticketTagAssignments?: Prisma.TicketTagAssignmentUncheckedUpdateManyWithoutTenantNestedInput
+  errorLogs?: Prisma.ErrorLogUncheckedUpdateManyWithoutTenantNestedInput
+  featureFlags?: Prisma.FeatureFlagUncheckedUpdateManyWithoutTenantNestedInput
+  announcements?: Prisma.AnnouncementUncheckedUpdateManyWithoutTenantNestedInput
+  staffCompensations?: Prisma.StaffCompensationUncheckedUpdateManyWithoutTenantNestedInput
+  payrollCycles?: Prisma.PayrollCycleUncheckedUpdateManyWithoutTenantNestedInput
+  payrollEntries?: Prisma.PayrollEntryUncheckedUpdateManyWithoutTenantNestedInput
 }
 
 export type TenantCreateWithoutLocationsInput = {
@@ -9359,6 +14832,17 @@ export type TenantCreateWithoutLocationsInput = {
   receivedConnectionRequests?: Prisma.TenantConnectionCreateNestedManyWithoutReceiverTenantInput
   transfersSent?: Prisma.PatientTransferCreateNestedManyWithoutSourceTenantInput
   transfersReceived?: Prisma.PatientTransferCreateNestedManyWithoutDestinationTenantInput
+  tickets?: Prisma.TicketCreateNestedManyWithoutTenantInput
+  ticketComments?: Prisma.TicketCommentCreateNestedManyWithoutTenantInput
+  ticketAttachments?: Prisma.TicketAttachmentCreateNestedManyWithoutTenantInput
+  ticketTags?: Prisma.TicketTagCreateNestedManyWithoutTenantInput
+  ticketTagAssignments?: Prisma.TicketTagAssignmentCreateNestedManyWithoutTenantInput
+  errorLogs?: Prisma.ErrorLogCreateNestedManyWithoutTenantInput
+  featureFlags?: Prisma.FeatureFlagCreateNestedManyWithoutTenantInput
+  announcements?: Prisma.AnnouncementCreateNestedManyWithoutTenantInput
+  staffCompensations?: Prisma.StaffCompensationCreateNestedManyWithoutTenantInput
+  payrollCycles?: Prisma.PayrollCycleCreateNestedManyWithoutTenantInput
+  payrollEntries?: Prisma.PayrollEntryCreateNestedManyWithoutTenantInput
 }
 
 export type TenantUncheckedCreateWithoutLocationsInput = {
@@ -9442,6 +14926,17 @@ export type TenantUncheckedCreateWithoutLocationsInput = {
   receivedConnectionRequests?: Prisma.TenantConnectionUncheckedCreateNestedManyWithoutReceiverTenantInput
   transfersSent?: Prisma.PatientTransferUncheckedCreateNestedManyWithoutSourceTenantInput
   transfersReceived?: Prisma.PatientTransferUncheckedCreateNestedManyWithoutDestinationTenantInput
+  tickets?: Prisma.TicketUncheckedCreateNestedManyWithoutTenantInput
+  ticketComments?: Prisma.TicketCommentUncheckedCreateNestedManyWithoutTenantInput
+  ticketAttachments?: Prisma.TicketAttachmentUncheckedCreateNestedManyWithoutTenantInput
+  ticketTags?: Prisma.TicketTagUncheckedCreateNestedManyWithoutTenantInput
+  ticketTagAssignments?: Prisma.TicketTagAssignmentUncheckedCreateNestedManyWithoutTenantInput
+  errorLogs?: Prisma.ErrorLogUncheckedCreateNestedManyWithoutTenantInput
+  featureFlags?: Prisma.FeatureFlagUncheckedCreateNestedManyWithoutTenantInput
+  announcements?: Prisma.AnnouncementUncheckedCreateNestedManyWithoutTenantInput
+  staffCompensations?: Prisma.StaffCompensationUncheckedCreateNestedManyWithoutTenantInput
+  payrollCycles?: Prisma.PayrollCycleUncheckedCreateNestedManyWithoutTenantInput
+  payrollEntries?: Prisma.PayrollEntryUncheckedCreateNestedManyWithoutTenantInput
 }
 
 export type TenantCreateOrConnectWithoutLocationsInput = {
@@ -9541,6 +15036,17 @@ export type TenantUpdateWithoutLocationsInput = {
   receivedConnectionRequests?: Prisma.TenantConnectionUpdateManyWithoutReceiverTenantNestedInput
   transfersSent?: Prisma.PatientTransferUpdateManyWithoutSourceTenantNestedInput
   transfersReceived?: Prisma.PatientTransferUpdateManyWithoutDestinationTenantNestedInput
+  tickets?: Prisma.TicketUpdateManyWithoutTenantNestedInput
+  ticketComments?: Prisma.TicketCommentUpdateManyWithoutTenantNestedInput
+  ticketAttachments?: Prisma.TicketAttachmentUpdateManyWithoutTenantNestedInput
+  ticketTags?: Prisma.TicketTagUpdateManyWithoutTenantNestedInput
+  ticketTagAssignments?: Prisma.TicketTagAssignmentUpdateManyWithoutTenantNestedInput
+  errorLogs?: Prisma.ErrorLogUpdateManyWithoutTenantNestedInput
+  featureFlags?: Prisma.FeatureFlagUpdateManyWithoutTenantNestedInput
+  announcements?: Prisma.AnnouncementUpdateManyWithoutTenantNestedInput
+  staffCompensations?: Prisma.StaffCompensationUpdateManyWithoutTenantNestedInput
+  payrollCycles?: Prisma.PayrollCycleUpdateManyWithoutTenantNestedInput
+  payrollEntries?: Prisma.PayrollEntryUpdateManyWithoutTenantNestedInput
 }
 
 export type TenantUncheckedUpdateWithoutLocationsInput = {
@@ -9624,6 +15130,17 @@ export type TenantUncheckedUpdateWithoutLocationsInput = {
   receivedConnectionRequests?: Prisma.TenantConnectionUncheckedUpdateManyWithoutReceiverTenantNestedInput
   transfersSent?: Prisma.PatientTransferUncheckedUpdateManyWithoutSourceTenantNestedInput
   transfersReceived?: Prisma.PatientTransferUncheckedUpdateManyWithoutDestinationTenantNestedInput
+  tickets?: Prisma.TicketUncheckedUpdateManyWithoutTenantNestedInput
+  ticketComments?: Prisma.TicketCommentUncheckedUpdateManyWithoutTenantNestedInput
+  ticketAttachments?: Prisma.TicketAttachmentUncheckedUpdateManyWithoutTenantNestedInput
+  ticketTags?: Prisma.TicketTagUncheckedUpdateManyWithoutTenantNestedInput
+  ticketTagAssignments?: Prisma.TicketTagAssignmentUncheckedUpdateManyWithoutTenantNestedInput
+  errorLogs?: Prisma.ErrorLogUncheckedUpdateManyWithoutTenantNestedInput
+  featureFlags?: Prisma.FeatureFlagUncheckedUpdateManyWithoutTenantNestedInput
+  announcements?: Prisma.AnnouncementUncheckedUpdateManyWithoutTenantNestedInput
+  staffCompensations?: Prisma.StaffCompensationUncheckedUpdateManyWithoutTenantNestedInput
+  payrollCycles?: Prisma.PayrollCycleUncheckedUpdateManyWithoutTenantNestedInput
+  payrollEntries?: Prisma.PayrollEntryUncheckedUpdateManyWithoutTenantNestedInput
 }
 
 export type TenantCreateWithoutRoomsInput = {
@@ -9707,6 +15224,17 @@ export type TenantCreateWithoutRoomsInput = {
   receivedConnectionRequests?: Prisma.TenantConnectionCreateNestedManyWithoutReceiverTenantInput
   transfersSent?: Prisma.PatientTransferCreateNestedManyWithoutSourceTenantInput
   transfersReceived?: Prisma.PatientTransferCreateNestedManyWithoutDestinationTenantInput
+  tickets?: Prisma.TicketCreateNestedManyWithoutTenantInput
+  ticketComments?: Prisma.TicketCommentCreateNestedManyWithoutTenantInput
+  ticketAttachments?: Prisma.TicketAttachmentCreateNestedManyWithoutTenantInput
+  ticketTags?: Prisma.TicketTagCreateNestedManyWithoutTenantInput
+  ticketTagAssignments?: Prisma.TicketTagAssignmentCreateNestedManyWithoutTenantInput
+  errorLogs?: Prisma.ErrorLogCreateNestedManyWithoutTenantInput
+  featureFlags?: Prisma.FeatureFlagCreateNestedManyWithoutTenantInput
+  announcements?: Prisma.AnnouncementCreateNestedManyWithoutTenantInput
+  staffCompensations?: Prisma.StaffCompensationCreateNestedManyWithoutTenantInput
+  payrollCycles?: Prisma.PayrollCycleCreateNestedManyWithoutTenantInput
+  payrollEntries?: Prisma.PayrollEntryCreateNestedManyWithoutTenantInput
 }
 
 export type TenantUncheckedCreateWithoutRoomsInput = {
@@ -9790,6 +15318,17 @@ export type TenantUncheckedCreateWithoutRoomsInput = {
   receivedConnectionRequests?: Prisma.TenantConnectionUncheckedCreateNestedManyWithoutReceiverTenantInput
   transfersSent?: Prisma.PatientTransferUncheckedCreateNestedManyWithoutSourceTenantInput
   transfersReceived?: Prisma.PatientTransferUncheckedCreateNestedManyWithoutDestinationTenantInput
+  tickets?: Prisma.TicketUncheckedCreateNestedManyWithoutTenantInput
+  ticketComments?: Prisma.TicketCommentUncheckedCreateNestedManyWithoutTenantInput
+  ticketAttachments?: Prisma.TicketAttachmentUncheckedCreateNestedManyWithoutTenantInput
+  ticketTags?: Prisma.TicketTagUncheckedCreateNestedManyWithoutTenantInput
+  ticketTagAssignments?: Prisma.TicketTagAssignmentUncheckedCreateNestedManyWithoutTenantInput
+  errorLogs?: Prisma.ErrorLogUncheckedCreateNestedManyWithoutTenantInput
+  featureFlags?: Prisma.FeatureFlagUncheckedCreateNestedManyWithoutTenantInput
+  announcements?: Prisma.AnnouncementUncheckedCreateNestedManyWithoutTenantInput
+  staffCompensations?: Prisma.StaffCompensationUncheckedCreateNestedManyWithoutTenantInput
+  payrollCycles?: Prisma.PayrollCycleUncheckedCreateNestedManyWithoutTenantInput
+  payrollEntries?: Prisma.PayrollEntryUncheckedCreateNestedManyWithoutTenantInput
 }
 
 export type TenantCreateOrConnectWithoutRoomsInput = {
@@ -9889,6 +15428,17 @@ export type TenantUpdateWithoutRoomsInput = {
   receivedConnectionRequests?: Prisma.TenantConnectionUpdateManyWithoutReceiverTenantNestedInput
   transfersSent?: Prisma.PatientTransferUpdateManyWithoutSourceTenantNestedInput
   transfersReceived?: Prisma.PatientTransferUpdateManyWithoutDestinationTenantNestedInput
+  tickets?: Prisma.TicketUpdateManyWithoutTenantNestedInput
+  ticketComments?: Prisma.TicketCommentUpdateManyWithoutTenantNestedInput
+  ticketAttachments?: Prisma.TicketAttachmentUpdateManyWithoutTenantNestedInput
+  ticketTags?: Prisma.TicketTagUpdateManyWithoutTenantNestedInput
+  ticketTagAssignments?: Prisma.TicketTagAssignmentUpdateManyWithoutTenantNestedInput
+  errorLogs?: Prisma.ErrorLogUpdateManyWithoutTenantNestedInput
+  featureFlags?: Prisma.FeatureFlagUpdateManyWithoutTenantNestedInput
+  announcements?: Prisma.AnnouncementUpdateManyWithoutTenantNestedInput
+  staffCompensations?: Prisma.StaffCompensationUpdateManyWithoutTenantNestedInput
+  payrollCycles?: Prisma.PayrollCycleUpdateManyWithoutTenantNestedInput
+  payrollEntries?: Prisma.PayrollEntryUpdateManyWithoutTenantNestedInput
 }
 
 export type TenantUncheckedUpdateWithoutRoomsInput = {
@@ -9972,6 +15522,17 @@ export type TenantUncheckedUpdateWithoutRoomsInput = {
   receivedConnectionRequests?: Prisma.TenantConnectionUncheckedUpdateManyWithoutReceiverTenantNestedInput
   transfersSent?: Prisma.PatientTransferUncheckedUpdateManyWithoutSourceTenantNestedInput
   transfersReceived?: Prisma.PatientTransferUncheckedUpdateManyWithoutDestinationTenantNestedInput
+  tickets?: Prisma.TicketUncheckedUpdateManyWithoutTenantNestedInput
+  ticketComments?: Prisma.TicketCommentUncheckedUpdateManyWithoutTenantNestedInput
+  ticketAttachments?: Prisma.TicketAttachmentUncheckedUpdateManyWithoutTenantNestedInput
+  ticketTags?: Prisma.TicketTagUncheckedUpdateManyWithoutTenantNestedInput
+  ticketTagAssignments?: Prisma.TicketTagAssignmentUncheckedUpdateManyWithoutTenantNestedInput
+  errorLogs?: Prisma.ErrorLogUncheckedUpdateManyWithoutTenantNestedInput
+  featureFlags?: Prisma.FeatureFlagUncheckedUpdateManyWithoutTenantNestedInput
+  announcements?: Prisma.AnnouncementUncheckedUpdateManyWithoutTenantNestedInput
+  staffCompensations?: Prisma.StaffCompensationUncheckedUpdateManyWithoutTenantNestedInput
+  payrollCycles?: Prisma.PayrollCycleUncheckedUpdateManyWithoutTenantNestedInput
+  payrollEntries?: Prisma.PayrollEntryUncheckedUpdateManyWithoutTenantNestedInput
 }
 
 export type TenantCreateWithoutBedsInput = {
@@ -10055,6 +15616,17 @@ export type TenantCreateWithoutBedsInput = {
   receivedConnectionRequests?: Prisma.TenantConnectionCreateNestedManyWithoutReceiverTenantInput
   transfersSent?: Prisma.PatientTransferCreateNestedManyWithoutSourceTenantInput
   transfersReceived?: Prisma.PatientTransferCreateNestedManyWithoutDestinationTenantInput
+  tickets?: Prisma.TicketCreateNestedManyWithoutTenantInput
+  ticketComments?: Prisma.TicketCommentCreateNestedManyWithoutTenantInput
+  ticketAttachments?: Prisma.TicketAttachmentCreateNestedManyWithoutTenantInput
+  ticketTags?: Prisma.TicketTagCreateNestedManyWithoutTenantInput
+  ticketTagAssignments?: Prisma.TicketTagAssignmentCreateNestedManyWithoutTenantInput
+  errorLogs?: Prisma.ErrorLogCreateNestedManyWithoutTenantInput
+  featureFlags?: Prisma.FeatureFlagCreateNestedManyWithoutTenantInput
+  announcements?: Prisma.AnnouncementCreateNestedManyWithoutTenantInput
+  staffCompensations?: Prisma.StaffCompensationCreateNestedManyWithoutTenantInput
+  payrollCycles?: Prisma.PayrollCycleCreateNestedManyWithoutTenantInput
+  payrollEntries?: Prisma.PayrollEntryCreateNestedManyWithoutTenantInput
 }
 
 export type TenantUncheckedCreateWithoutBedsInput = {
@@ -10138,6 +15710,17 @@ export type TenantUncheckedCreateWithoutBedsInput = {
   receivedConnectionRequests?: Prisma.TenantConnectionUncheckedCreateNestedManyWithoutReceiverTenantInput
   transfersSent?: Prisma.PatientTransferUncheckedCreateNestedManyWithoutSourceTenantInput
   transfersReceived?: Prisma.PatientTransferUncheckedCreateNestedManyWithoutDestinationTenantInput
+  tickets?: Prisma.TicketUncheckedCreateNestedManyWithoutTenantInput
+  ticketComments?: Prisma.TicketCommentUncheckedCreateNestedManyWithoutTenantInput
+  ticketAttachments?: Prisma.TicketAttachmentUncheckedCreateNestedManyWithoutTenantInput
+  ticketTags?: Prisma.TicketTagUncheckedCreateNestedManyWithoutTenantInput
+  ticketTagAssignments?: Prisma.TicketTagAssignmentUncheckedCreateNestedManyWithoutTenantInput
+  errorLogs?: Prisma.ErrorLogUncheckedCreateNestedManyWithoutTenantInput
+  featureFlags?: Prisma.FeatureFlagUncheckedCreateNestedManyWithoutTenantInput
+  announcements?: Prisma.AnnouncementUncheckedCreateNestedManyWithoutTenantInput
+  staffCompensations?: Prisma.StaffCompensationUncheckedCreateNestedManyWithoutTenantInput
+  payrollCycles?: Prisma.PayrollCycleUncheckedCreateNestedManyWithoutTenantInput
+  payrollEntries?: Prisma.PayrollEntryUncheckedCreateNestedManyWithoutTenantInput
 }
 
 export type TenantCreateOrConnectWithoutBedsInput = {
@@ -10237,6 +15820,17 @@ export type TenantUpdateWithoutBedsInput = {
   receivedConnectionRequests?: Prisma.TenantConnectionUpdateManyWithoutReceiverTenantNestedInput
   transfersSent?: Prisma.PatientTransferUpdateManyWithoutSourceTenantNestedInput
   transfersReceived?: Prisma.PatientTransferUpdateManyWithoutDestinationTenantNestedInput
+  tickets?: Prisma.TicketUpdateManyWithoutTenantNestedInput
+  ticketComments?: Prisma.TicketCommentUpdateManyWithoutTenantNestedInput
+  ticketAttachments?: Prisma.TicketAttachmentUpdateManyWithoutTenantNestedInput
+  ticketTags?: Prisma.TicketTagUpdateManyWithoutTenantNestedInput
+  ticketTagAssignments?: Prisma.TicketTagAssignmentUpdateManyWithoutTenantNestedInput
+  errorLogs?: Prisma.ErrorLogUpdateManyWithoutTenantNestedInput
+  featureFlags?: Prisma.FeatureFlagUpdateManyWithoutTenantNestedInput
+  announcements?: Prisma.AnnouncementUpdateManyWithoutTenantNestedInput
+  staffCompensations?: Prisma.StaffCompensationUpdateManyWithoutTenantNestedInput
+  payrollCycles?: Prisma.PayrollCycleUpdateManyWithoutTenantNestedInput
+  payrollEntries?: Prisma.PayrollEntryUpdateManyWithoutTenantNestedInput
 }
 
 export type TenantUncheckedUpdateWithoutBedsInput = {
@@ -10320,6 +15914,17 @@ export type TenantUncheckedUpdateWithoutBedsInput = {
   receivedConnectionRequests?: Prisma.TenantConnectionUncheckedUpdateManyWithoutReceiverTenantNestedInput
   transfersSent?: Prisma.PatientTransferUncheckedUpdateManyWithoutSourceTenantNestedInput
   transfersReceived?: Prisma.PatientTransferUncheckedUpdateManyWithoutDestinationTenantNestedInput
+  tickets?: Prisma.TicketUncheckedUpdateManyWithoutTenantNestedInput
+  ticketComments?: Prisma.TicketCommentUncheckedUpdateManyWithoutTenantNestedInput
+  ticketAttachments?: Prisma.TicketAttachmentUncheckedUpdateManyWithoutTenantNestedInput
+  ticketTags?: Prisma.TicketTagUncheckedUpdateManyWithoutTenantNestedInput
+  ticketTagAssignments?: Prisma.TicketTagAssignmentUncheckedUpdateManyWithoutTenantNestedInput
+  errorLogs?: Prisma.ErrorLogUncheckedUpdateManyWithoutTenantNestedInput
+  featureFlags?: Prisma.FeatureFlagUncheckedUpdateManyWithoutTenantNestedInput
+  announcements?: Prisma.AnnouncementUncheckedUpdateManyWithoutTenantNestedInput
+  staffCompensations?: Prisma.StaffCompensationUncheckedUpdateManyWithoutTenantNestedInput
+  payrollCycles?: Prisma.PayrollCycleUncheckedUpdateManyWithoutTenantNestedInput
+  payrollEntries?: Prisma.PayrollEntryUncheckedUpdateManyWithoutTenantNestedInput
 }
 
 export type TenantCreateWithoutLeaveRequestsInput = {
@@ -10403,6 +16008,17 @@ export type TenantCreateWithoutLeaveRequestsInput = {
   receivedConnectionRequests?: Prisma.TenantConnectionCreateNestedManyWithoutReceiverTenantInput
   transfersSent?: Prisma.PatientTransferCreateNestedManyWithoutSourceTenantInput
   transfersReceived?: Prisma.PatientTransferCreateNestedManyWithoutDestinationTenantInput
+  tickets?: Prisma.TicketCreateNestedManyWithoutTenantInput
+  ticketComments?: Prisma.TicketCommentCreateNestedManyWithoutTenantInput
+  ticketAttachments?: Prisma.TicketAttachmentCreateNestedManyWithoutTenantInput
+  ticketTags?: Prisma.TicketTagCreateNestedManyWithoutTenantInput
+  ticketTagAssignments?: Prisma.TicketTagAssignmentCreateNestedManyWithoutTenantInput
+  errorLogs?: Prisma.ErrorLogCreateNestedManyWithoutTenantInput
+  featureFlags?: Prisma.FeatureFlagCreateNestedManyWithoutTenantInput
+  announcements?: Prisma.AnnouncementCreateNestedManyWithoutTenantInput
+  staffCompensations?: Prisma.StaffCompensationCreateNestedManyWithoutTenantInput
+  payrollCycles?: Prisma.PayrollCycleCreateNestedManyWithoutTenantInput
+  payrollEntries?: Prisma.PayrollEntryCreateNestedManyWithoutTenantInput
 }
 
 export type TenantUncheckedCreateWithoutLeaveRequestsInput = {
@@ -10486,6 +16102,17 @@ export type TenantUncheckedCreateWithoutLeaveRequestsInput = {
   receivedConnectionRequests?: Prisma.TenantConnectionUncheckedCreateNestedManyWithoutReceiverTenantInput
   transfersSent?: Prisma.PatientTransferUncheckedCreateNestedManyWithoutSourceTenantInput
   transfersReceived?: Prisma.PatientTransferUncheckedCreateNestedManyWithoutDestinationTenantInput
+  tickets?: Prisma.TicketUncheckedCreateNestedManyWithoutTenantInput
+  ticketComments?: Prisma.TicketCommentUncheckedCreateNestedManyWithoutTenantInput
+  ticketAttachments?: Prisma.TicketAttachmentUncheckedCreateNestedManyWithoutTenantInput
+  ticketTags?: Prisma.TicketTagUncheckedCreateNestedManyWithoutTenantInput
+  ticketTagAssignments?: Prisma.TicketTagAssignmentUncheckedCreateNestedManyWithoutTenantInput
+  errorLogs?: Prisma.ErrorLogUncheckedCreateNestedManyWithoutTenantInput
+  featureFlags?: Prisma.FeatureFlagUncheckedCreateNestedManyWithoutTenantInput
+  announcements?: Prisma.AnnouncementUncheckedCreateNestedManyWithoutTenantInput
+  staffCompensations?: Prisma.StaffCompensationUncheckedCreateNestedManyWithoutTenantInput
+  payrollCycles?: Prisma.PayrollCycleUncheckedCreateNestedManyWithoutTenantInput
+  payrollEntries?: Prisma.PayrollEntryUncheckedCreateNestedManyWithoutTenantInput
 }
 
 export type TenantCreateOrConnectWithoutLeaveRequestsInput = {
@@ -10585,6 +16212,17 @@ export type TenantUpdateWithoutLeaveRequestsInput = {
   receivedConnectionRequests?: Prisma.TenantConnectionUpdateManyWithoutReceiverTenantNestedInput
   transfersSent?: Prisma.PatientTransferUpdateManyWithoutSourceTenantNestedInput
   transfersReceived?: Prisma.PatientTransferUpdateManyWithoutDestinationTenantNestedInput
+  tickets?: Prisma.TicketUpdateManyWithoutTenantNestedInput
+  ticketComments?: Prisma.TicketCommentUpdateManyWithoutTenantNestedInput
+  ticketAttachments?: Prisma.TicketAttachmentUpdateManyWithoutTenantNestedInput
+  ticketTags?: Prisma.TicketTagUpdateManyWithoutTenantNestedInput
+  ticketTagAssignments?: Prisma.TicketTagAssignmentUpdateManyWithoutTenantNestedInput
+  errorLogs?: Prisma.ErrorLogUpdateManyWithoutTenantNestedInput
+  featureFlags?: Prisma.FeatureFlagUpdateManyWithoutTenantNestedInput
+  announcements?: Prisma.AnnouncementUpdateManyWithoutTenantNestedInput
+  staffCompensations?: Prisma.StaffCompensationUpdateManyWithoutTenantNestedInput
+  payrollCycles?: Prisma.PayrollCycleUpdateManyWithoutTenantNestedInput
+  payrollEntries?: Prisma.PayrollEntryUpdateManyWithoutTenantNestedInput
 }
 
 export type TenantUncheckedUpdateWithoutLeaveRequestsInput = {
@@ -10668,6 +16306,17 @@ export type TenantUncheckedUpdateWithoutLeaveRequestsInput = {
   receivedConnectionRequests?: Prisma.TenantConnectionUncheckedUpdateManyWithoutReceiverTenantNestedInput
   transfersSent?: Prisma.PatientTransferUncheckedUpdateManyWithoutSourceTenantNestedInput
   transfersReceived?: Prisma.PatientTransferUncheckedUpdateManyWithoutDestinationTenantNestedInput
+  tickets?: Prisma.TicketUncheckedUpdateManyWithoutTenantNestedInput
+  ticketComments?: Prisma.TicketCommentUncheckedUpdateManyWithoutTenantNestedInput
+  ticketAttachments?: Prisma.TicketAttachmentUncheckedUpdateManyWithoutTenantNestedInput
+  ticketTags?: Prisma.TicketTagUncheckedUpdateManyWithoutTenantNestedInput
+  ticketTagAssignments?: Prisma.TicketTagAssignmentUncheckedUpdateManyWithoutTenantNestedInput
+  errorLogs?: Prisma.ErrorLogUncheckedUpdateManyWithoutTenantNestedInput
+  featureFlags?: Prisma.FeatureFlagUncheckedUpdateManyWithoutTenantNestedInput
+  announcements?: Prisma.AnnouncementUncheckedUpdateManyWithoutTenantNestedInput
+  staffCompensations?: Prisma.StaffCompensationUncheckedUpdateManyWithoutTenantNestedInput
+  payrollCycles?: Prisma.PayrollCycleUncheckedUpdateManyWithoutTenantNestedInput
+  payrollEntries?: Prisma.PayrollEntryUncheckedUpdateManyWithoutTenantNestedInput
 }
 
 export type TenantCreateWithoutCalendarsInput = {
@@ -10751,6 +16400,17 @@ export type TenantCreateWithoutCalendarsInput = {
   receivedConnectionRequests?: Prisma.TenantConnectionCreateNestedManyWithoutReceiverTenantInput
   transfersSent?: Prisma.PatientTransferCreateNestedManyWithoutSourceTenantInput
   transfersReceived?: Prisma.PatientTransferCreateNestedManyWithoutDestinationTenantInput
+  tickets?: Prisma.TicketCreateNestedManyWithoutTenantInput
+  ticketComments?: Prisma.TicketCommentCreateNestedManyWithoutTenantInput
+  ticketAttachments?: Prisma.TicketAttachmentCreateNestedManyWithoutTenantInput
+  ticketTags?: Prisma.TicketTagCreateNestedManyWithoutTenantInput
+  ticketTagAssignments?: Prisma.TicketTagAssignmentCreateNestedManyWithoutTenantInput
+  errorLogs?: Prisma.ErrorLogCreateNestedManyWithoutTenantInput
+  featureFlags?: Prisma.FeatureFlagCreateNestedManyWithoutTenantInput
+  announcements?: Prisma.AnnouncementCreateNestedManyWithoutTenantInput
+  staffCompensations?: Prisma.StaffCompensationCreateNestedManyWithoutTenantInput
+  payrollCycles?: Prisma.PayrollCycleCreateNestedManyWithoutTenantInput
+  payrollEntries?: Prisma.PayrollEntryCreateNestedManyWithoutTenantInput
 }
 
 export type TenantUncheckedCreateWithoutCalendarsInput = {
@@ -10834,6 +16494,17 @@ export type TenantUncheckedCreateWithoutCalendarsInput = {
   receivedConnectionRequests?: Prisma.TenantConnectionUncheckedCreateNestedManyWithoutReceiverTenantInput
   transfersSent?: Prisma.PatientTransferUncheckedCreateNestedManyWithoutSourceTenantInput
   transfersReceived?: Prisma.PatientTransferUncheckedCreateNestedManyWithoutDestinationTenantInput
+  tickets?: Prisma.TicketUncheckedCreateNestedManyWithoutTenantInput
+  ticketComments?: Prisma.TicketCommentUncheckedCreateNestedManyWithoutTenantInput
+  ticketAttachments?: Prisma.TicketAttachmentUncheckedCreateNestedManyWithoutTenantInput
+  ticketTags?: Prisma.TicketTagUncheckedCreateNestedManyWithoutTenantInput
+  ticketTagAssignments?: Prisma.TicketTagAssignmentUncheckedCreateNestedManyWithoutTenantInput
+  errorLogs?: Prisma.ErrorLogUncheckedCreateNestedManyWithoutTenantInput
+  featureFlags?: Prisma.FeatureFlagUncheckedCreateNestedManyWithoutTenantInput
+  announcements?: Prisma.AnnouncementUncheckedCreateNestedManyWithoutTenantInput
+  staffCompensations?: Prisma.StaffCompensationUncheckedCreateNestedManyWithoutTenantInput
+  payrollCycles?: Prisma.PayrollCycleUncheckedCreateNestedManyWithoutTenantInput
+  payrollEntries?: Prisma.PayrollEntryUncheckedCreateNestedManyWithoutTenantInput
 }
 
 export type TenantCreateOrConnectWithoutCalendarsInput = {
@@ -10933,6 +16604,17 @@ export type TenantUpdateWithoutCalendarsInput = {
   receivedConnectionRequests?: Prisma.TenantConnectionUpdateManyWithoutReceiverTenantNestedInput
   transfersSent?: Prisma.PatientTransferUpdateManyWithoutSourceTenantNestedInput
   transfersReceived?: Prisma.PatientTransferUpdateManyWithoutDestinationTenantNestedInput
+  tickets?: Prisma.TicketUpdateManyWithoutTenantNestedInput
+  ticketComments?: Prisma.TicketCommentUpdateManyWithoutTenantNestedInput
+  ticketAttachments?: Prisma.TicketAttachmentUpdateManyWithoutTenantNestedInput
+  ticketTags?: Prisma.TicketTagUpdateManyWithoutTenantNestedInput
+  ticketTagAssignments?: Prisma.TicketTagAssignmentUpdateManyWithoutTenantNestedInput
+  errorLogs?: Prisma.ErrorLogUpdateManyWithoutTenantNestedInput
+  featureFlags?: Prisma.FeatureFlagUpdateManyWithoutTenantNestedInput
+  announcements?: Prisma.AnnouncementUpdateManyWithoutTenantNestedInput
+  staffCompensations?: Prisma.StaffCompensationUpdateManyWithoutTenantNestedInput
+  payrollCycles?: Prisma.PayrollCycleUpdateManyWithoutTenantNestedInput
+  payrollEntries?: Prisma.PayrollEntryUpdateManyWithoutTenantNestedInput
 }
 
 export type TenantUncheckedUpdateWithoutCalendarsInput = {
@@ -11016,6 +16698,17 @@ export type TenantUncheckedUpdateWithoutCalendarsInput = {
   receivedConnectionRequests?: Prisma.TenantConnectionUncheckedUpdateManyWithoutReceiverTenantNestedInput
   transfersSent?: Prisma.PatientTransferUncheckedUpdateManyWithoutSourceTenantNestedInput
   transfersReceived?: Prisma.PatientTransferUncheckedUpdateManyWithoutDestinationTenantNestedInput
+  tickets?: Prisma.TicketUncheckedUpdateManyWithoutTenantNestedInput
+  ticketComments?: Prisma.TicketCommentUncheckedUpdateManyWithoutTenantNestedInput
+  ticketAttachments?: Prisma.TicketAttachmentUncheckedUpdateManyWithoutTenantNestedInput
+  ticketTags?: Prisma.TicketTagUncheckedUpdateManyWithoutTenantNestedInput
+  ticketTagAssignments?: Prisma.TicketTagAssignmentUncheckedUpdateManyWithoutTenantNestedInput
+  errorLogs?: Prisma.ErrorLogUncheckedUpdateManyWithoutTenantNestedInput
+  featureFlags?: Prisma.FeatureFlagUncheckedUpdateManyWithoutTenantNestedInput
+  announcements?: Prisma.AnnouncementUncheckedUpdateManyWithoutTenantNestedInput
+  staffCompensations?: Prisma.StaffCompensationUncheckedUpdateManyWithoutTenantNestedInput
+  payrollCycles?: Prisma.PayrollCycleUncheckedUpdateManyWithoutTenantNestedInput
+  payrollEntries?: Prisma.PayrollEntryUncheckedUpdateManyWithoutTenantNestedInput
 }
 
 export type TenantCreateWithoutCalendarEventsInput = {
@@ -11099,6 +16792,17 @@ export type TenantCreateWithoutCalendarEventsInput = {
   receivedConnectionRequests?: Prisma.TenantConnectionCreateNestedManyWithoutReceiverTenantInput
   transfersSent?: Prisma.PatientTransferCreateNestedManyWithoutSourceTenantInput
   transfersReceived?: Prisma.PatientTransferCreateNestedManyWithoutDestinationTenantInput
+  tickets?: Prisma.TicketCreateNestedManyWithoutTenantInput
+  ticketComments?: Prisma.TicketCommentCreateNestedManyWithoutTenantInput
+  ticketAttachments?: Prisma.TicketAttachmentCreateNestedManyWithoutTenantInput
+  ticketTags?: Prisma.TicketTagCreateNestedManyWithoutTenantInput
+  ticketTagAssignments?: Prisma.TicketTagAssignmentCreateNestedManyWithoutTenantInput
+  errorLogs?: Prisma.ErrorLogCreateNestedManyWithoutTenantInput
+  featureFlags?: Prisma.FeatureFlagCreateNestedManyWithoutTenantInput
+  announcements?: Prisma.AnnouncementCreateNestedManyWithoutTenantInput
+  staffCompensations?: Prisma.StaffCompensationCreateNestedManyWithoutTenantInput
+  payrollCycles?: Prisma.PayrollCycleCreateNestedManyWithoutTenantInput
+  payrollEntries?: Prisma.PayrollEntryCreateNestedManyWithoutTenantInput
 }
 
 export type TenantUncheckedCreateWithoutCalendarEventsInput = {
@@ -11182,6 +16886,17 @@ export type TenantUncheckedCreateWithoutCalendarEventsInput = {
   receivedConnectionRequests?: Prisma.TenantConnectionUncheckedCreateNestedManyWithoutReceiverTenantInput
   transfersSent?: Prisma.PatientTransferUncheckedCreateNestedManyWithoutSourceTenantInput
   transfersReceived?: Prisma.PatientTransferUncheckedCreateNestedManyWithoutDestinationTenantInput
+  tickets?: Prisma.TicketUncheckedCreateNestedManyWithoutTenantInput
+  ticketComments?: Prisma.TicketCommentUncheckedCreateNestedManyWithoutTenantInput
+  ticketAttachments?: Prisma.TicketAttachmentUncheckedCreateNestedManyWithoutTenantInput
+  ticketTags?: Prisma.TicketTagUncheckedCreateNestedManyWithoutTenantInput
+  ticketTagAssignments?: Prisma.TicketTagAssignmentUncheckedCreateNestedManyWithoutTenantInput
+  errorLogs?: Prisma.ErrorLogUncheckedCreateNestedManyWithoutTenantInput
+  featureFlags?: Prisma.FeatureFlagUncheckedCreateNestedManyWithoutTenantInput
+  announcements?: Prisma.AnnouncementUncheckedCreateNestedManyWithoutTenantInput
+  staffCompensations?: Prisma.StaffCompensationUncheckedCreateNestedManyWithoutTenantInput
+  payrollCycles?: Prisma.PayrollCycleUncheckedCreateNestedManyWithoutTenantInput
+  payrollEntries?: Prisma.PayrollEntryUncheckedCreateNestedManyWithoutTenantInput
 }
 
 export type TenantCreateOrConnectWithoutCalendarEventsInput = {
@@ -11281,6 +16996,17 @@ export type TenantUpdateWithoutCalendarEventsInput = {
   receivedConnectionRequests?: Prisma.TenantConnectionUpdateManyWithoutReceiverTenantNestedInput
   transfersSent?: Prisma.PatientTransferUpdateManyWithoutSourceTenantNestedInput
   transfersReceived?: Prisma.PatientTransferUpdateManyWithoutDestinationTenantNestedInput
+  tickets?: Prisma.TicketUpdateManyWithoutTenantNestedInput
+  ticketComments?: Prisma.TicketCommentUpdateManyWithoutTenantNestedInput
+  ticketAttachments?: Prisma.TicketAttachmentUpdateManyWithoutTenantNestedInput
+  ticketTags?: Prisma.TicketTagUpdateManyWithoutTenantNestedInput
+  ticketTagAssignments?: Prisma.TicketTagAssignmentUpdateManyWithoutTenantNestedInput
+  errorLogs?: Prisma.ErrorLogUpdateManyWithoutTenantNestedInput
+  featureFlags?: Prisma.FeatureFlagUpdateManyWithoutTenantNestedInput
+  announcements?: Prisma.AnnouncementUpdateManyWithoutTenantNestedInput
+  staffCompensations?: Prisma.StaffCompensationUpdateManyWithoutTenantNestedInput
+  payrollCycles?: Prisma.PayrollCycleUpdateManyWithoutTenantNestedInput
+  payrollEntries?: Prisma.PayrollEntryUpdateManyWithoutTenantNestedInput
 }
 
 export type TenantUncheckedUpdateWithoutCalendarEventsInput = {
@@ -11364,6 +17090,17 @@ export type TenantUncheckedUpdateWithoutCalendarEventsInput = {
   receivedConnectionRequests?: Prisma.TenantConnectionUncheckedUpdateManyWithoutReceiverTenantNestedInput
   transfersSent?: Prisma.PatientTransferUncheckedUpdateManyWithoutSourceTenantNestedInput
   transfersReceived?: Prisma.PatientTransferUncheckedUpdateManyWithoutDestinationTenantNestedInput
+  tickets?: Prisma.TicketUncheckedUpdateManyWithoutTenantNestedInput
+  ticketComments?: Prisma.TicketCommentUncheckedUpdateManyWithoutTenantNestedInput
+  ticketAttachments?: Prisma.TicketAttachmentUncheckedUpdateManyWithoutTenantNestedInput
+  ticketTags?: Prisma.TicketTagUncheckedUpdateManyWithoutTenantNestedInput
+  ticketTagAssignments?: Prisma.TicketTagAssignmentUncheckedUpdateManyWithoutTenantNestedInput
+  errorLogs?: Prisma.ErrorLogUncheckedUpdateManyWithoutTenantNestedInput
+  featureFlags?: Prisma.FeatureFlagUncheckedUpdateManyWithoutTenantNestedInput
+  announcements?: Prisma.AnnouncementUncheckedUpdateManyWithoutTenantNestedInput
+  staffCompensations?: Prisma.StaffCompensationUncheckedUpdateManyWithoutTenantNestedInput
+  payrollCycles?: Prisma.PayrollCycleUncheckedUpdateManyWithoutTenantNestedInput
+  payrollEntries?: Prisma.PayrollEntryUncheckedUpdateManyWithoutTenantNestedInput
 }
 
 export type TenantCreateWithoutShiftTemplatesInput = {
@@ -11447,6 +17184,17 @@ export type TenantCreateWithoutShiftTemplatesInput = {
   receivedConnectionRequests?: Prisma.TenantConnectionCreateNestedManyWithoutReceiverTenantInput
   transfersSent?: Prisma.PatientTransferCreateNestedManyWithoutSourceTenantInput
   transfersReceived?: Prisma.PatientTransferCreateNestedManyWithoutDestinationTenantInput
+  tickets?: Prisma.TicketCreateNestedManyWithoutTenantInput
+  ticketComments?: Prisma.TicketCommentCreateNestedManyWithoutTenantInput
+  ticketAttachments?: Prisma.TicketAttachmentCreateNestedManyWithoutTenantInput
+  ticketTags?: Prisma.TicketTagCreateNestedManyWithoutTenantInput
+  ticketTagAssignments?: Prisma.TicketTagAssignmentCreateNestedManyWithoutTenantInput
+  errorLogs?: Prisma.ErrorLogCreateNestedManyWithoutTenantInput
+  featureFlags?: Prisma.FeatureFlagCreateNestedManyWithoutTenantInput
+  announcements?: Prisma.AnnouncementCreateNestedManyWithoutTenantInput
+  staffCompensations?: Prisma.StaffCompensationCreateNestedManyWithoutTenantInput
+  payrollCycles?: Prisma.PayrollCycleCreateNestedManyWithoutTenantInput
+  payrollEntries?: Prisma.PayrollEntryCreateNestedManyWithoutTenantInput
 }
 
 export type TenantUncheckedCreateWithoutShiftTemplatesInput = {
@@ -11530,6 +17278,17 @@ export type TenantUncheckedCreateWithoutShiftTemplatesInput = {
   receivedConnectionRequests?: Prisma.TenantConnectionUncheckedCreateNestedManyWithoutReceiverTenantInput
   transfersSent?: Prisma.PatientTransferUncheckedCreateNestedManyWithoutSourceTenantInput
   transfersReceived?: Prisma.PatientTransferUncheckedCreateNestedManyWithoutDestinationTenantInput
+  tickets?: Prisma.TicketUncheckedCreateNestedManyWithoutTenantInput
+  ticketComments?: Prisma.TicketCommentUncheckedCreateNestedManyWithoutTenantInput
+  ticketAttachments?: Prisma.TicketAttachmentUncheckedCreateNestedManyWithoutTenantInput
+  ticketTags?: Prisma.TicketTagUncheckedCreateNestedManyWithoutTenantInput
+  ticketTagAssignments?: Prisma.TicketTagAssignmentUncheckedCreateNestedManyWithoutTenantInput
+  errorLogs?: Prisma.ErrorLogUncheckedCreateNestedManyWithoutTenantInput
+  featureFlags?: Prisma.FeatureFlagUncheckedCreateNestedManyWithoutTenantInput
+  announcements?: Prisma.AnnouncementUncheckedCreateNestedManyWithoutTenantInput
+  staffCompensations?: Prisma.StaffCompensationUncheckedCreateNestedManyWithoutTenantInput
+  payrollCycles?: Prisma.PayrollCycleUncheckedCreateNestedManyWithoutTenantInput
+  payrollEntries?: Prisma.PayrollEntryUncheckedCreateNestedManyWithoutTenantInput
 }
 
 export type TenantCreateOrConnectWithoutShiftTemplatesInput = {
@@ -11629,6 +17388,17 @@ export type TenantUpdateWithoutShiftTemplatesInput = {
   receivedConnectionRequests?: Prisma.TenantConnectionUpdateManyWithoutReceiverTenantNestedInput
   transfersSent?: Prisma.PatientTransferUpdateManyWithoutSourceTenantNestedInput
   transfersReceived?: Prisma.PatientTransferUpdateManyWithoutDestinationTenantNestedInput
+  tickets?: Prisma.TicketUpdateManyWithoutTenantNestedInput
+  ticketComments?: Prisma.TicketCommentUpdateManyWithoutTenantNestedInput
+  ticketAttachments?: Prisma.TicketAttachmentUpdateManyWithoutTenantNestedInput
+  ticketTags?: Prisma.TicketTagUpdateManyWithoutTenantNestedInput
+  ticketTagAssignments?: Prisma.TicketTagAssignmentUpdateManyWithoutTenantNestedInput
+  errorLogs?: Prisma.ErrorLogUpdateManyWithoutTenantNestedInput
+  featureFlags?: Prisma.FeatureFlagUpdateManyWithoutTenantNestedInput
+  announcements?: Prisma.AnnouncementUpdateManyWithoutTenantNestedInput
+  staffCompensations?: Prisma.StaffCompensationUpdateManyWithoutTenantNestedInput
+  payrollCycles?: Prisma.PayrollCycleUpdateManyWithoutTenantNestedInput
+  payrollEntries?: Prisma.PayrollEntryUpdateManyWithoutTenantNestedInput
 }
 
 export type TenantUncheckedUpdateWithoutShiftTemplatesInput = {
@@ -11712,6 +17482,17 @@ export type TenantUncheckedUpdateWithoutShiftTemplatesInput = {
   receivedConnectionRequests?: Prisma.TenantConnectionUncheckedUpdateManyWithoutReceiverTenantNestedInput
   transfersSent?: Prisma.PatientTransferUncheckedUpdateManyWithoutSourceTenantNestedInput
   transfersReceived?: Prisma.PatientTransferUncheckedUpdateManyWithoutDestinationTenantNestedInput
+  tickets?: Prisma.TicketUncheckedUpdateManyWithoutTenantNestedInput
+  ticketComments?: Prisma.TicketCommentUncheckedUpdateManyWithoutTenantNestedInput
+  ticketAttachments?: Prisma.TicketAttachmentUncheckedUpdateManyWithoutTenantNestedInput
+  ticketTags?: Prisma.TicketTagUncheckedUpdateManyWithoutTenantNestedInput
+  ticketTagAssignments?: Prisma.TicketTagAssignmentUncheckedUpdateManyWithoutTenantNestedInput
+  errorLogs?: Prisma.ErrorLogUncheckedUpdateManyWithoutTenantNestedInput
+  featureFlags?: Prisma.FeatureFlagUncheckedUpdateManyWithoutTenantNestedInput
+  announcements?: Prisma.AnnouncementUncheckedUpdateManyWithoutTenantNestedInput
+  staffCompensations?: Prisma.StaffCompensationUncheckedUpdateManyWithoutTenantNestedInput
+  payrollCycles?: Prisma.PayrollCycleUncheckedUpdateManyWithoutTenantNestedInput
+  payrollEntries?: Prisma.PayrollEntryUncheckedUpdateManyWithoutTenantNestedInput
 }
 
 export type TenantCreateWithoutShiftsInput = {
@@ -11795,6 +17576,17 @@ export type TenantCreateWithoutShiftsInput = {
   receivedConnectionRequests?: Prisma.TenantConnectionCreateNestedManyWithoutReceiverTenantInput
   transfersSent?: Prisma.PatientTransferCreateNestedManyWithoutSourceTenantInput
   transfersReceived?: Prisma.PatientTransferCreateNestedManyWithoutDestinationTenantInput
+  tickets?: Prisma.TicketCreateNestedManyWithoutTenantInput
+  ticketComments?: Prisma.TicketCommentCreateNestedManyWithoutTenantInput
+  ticketAttachments?: Prisma.TicketAttachmentCreateNestedManyWithoutTenantInput
+  ticketTags?: Prisma.TicketTagCreateNestedManyWithoutTenantInput
+  ticketTagAssignments?: Prisma.TicketTagAssignmentCreateNestedManyWithoutTenantInput
+  errorLogs?: Prisma.ErrorLogCreateNestedManyWithoutTenantInput
+  featureFlags?: Prisma.FeatureFlagCreateNestedManyWithoutTenantInput
+  announcements?: Prisma.AnnouncementCreateNestedManyWithoutTenantInput
+  staffCompensations?: Prisma.StaffCompensationCreateNestedManyWithoutTenantInput
+  payrollCycles?: Prisma.PayrollCycleCreateNestedManyWithoutTenantInput
+  payrollEntries?: Prisma.PayrollEntryCreateNestedManyWithoutTenantInput
 }
 
 export type TenantUncheckedCreateWithoutShiftsInput = {
@@ -11878,6 +17670,17 @@ export type TenantUncheckedCreateWithoutShiftsInput = {
   receivedConnectionRequests?: Prisma.TenantConnectionUncheckedCreateNestedManyWithoutReceiverTenantInput
   transfersSent?: Prisma.PatientTransferUncheckedCreateNestedManyWithoutSourceTenantInput
   transfersReceived?: Prisma.PatientTransferUncheckedCreateNestedManyWithoutDestinationTenantInput
+  tickets?: Prisma.TicketUncheckedCreateNestedManyWithoutTenantInput
+  ticketComments?: Prisma.TicketCommentUncheckedCreateNestedManyWithoutTenantInput
+  ticketAttachments?: Prisma.TicketAttachmentUncheckedCreateNestedManyWithoutTenantInput
+  ticketTags?: Prisma.TicketTagUncheckedCreateNestedManyWithoutTenantInput
+  ticketTagAssignments?: Prisma.TicketTagAssignmentUncheckedCreateNestedManyWithoutTenantInput
+  errorLogs?: Prisma.ErrorLogUncheckedCreateNestedManyWithoutTenantInput
+  featureFlags?: Prisma.FeatureFlagUncheckedCreateNestedManyWithoutTenantInput
+  announcements?: Prisma.AnnouncementUncheckedCreateNestedManyWithoutTenantInput
+  staffCompensations?: Prisma.StaffCompensationUncheckedCreateNestedManyWithoutTenantInput
+  payrollCycles?: Prisma.PayrollCycleUncheckedCreateNestedManyWithoutTenantInput
+  payrollEntries?: Prisma.PayrollEntryUncheckedCreateNestedManyWithoutTenantInput
 }
 
 export type TenantCreateOrConnectWithoutShiftsInput = {
@@ -11977,6 +17780,17 @@ export type TenantUpdateWithoutShiftsInput = {
   receivedConnectionRequests?: Prisma.TenantConnectionUpdateManyWithoutReceiverTenantNestedInput
   transfersSent?: Prisma.PatientTransferUpdateManyWithoutSourceTenantNestedInput
   transfersReceived?: Prisma.PatientTransferUpdateManyWithoutDestinationTenantNestedInput
+  tickets?: Prisma.TicketUpdateManyWithoutTenantNestedInput
+  ticketComments?: Prisma.TicketCommentUpdateManyWithoutTenantNestedInput
+  ticketAttachments?: Prisma.TicketAttachmentUpdateManyWithoutTenantNestedInput
+  ticketTags?: Prisma.TicketTagUpdateManyWithoutTenantNestedInput
+  ticketTagAssignments?: Prisma.TicketTagAssignmentUpdateManyWithoutTenantNestedInput
+  errorLogs?: Prisma.ErrorLogUpdateManyWithoutTenantNestedInput
+  featureFlags?: Prisma.FeatureFlagUpdateManyWithoutTenantNestedInput
+  announcements?: Prisma.AnnouncementUpdateManyWithoutTenantNestedInput
+  staffCompensations?: Prisma.StaffCompensationUpdateManyWithoutTenantNestedInput
+  payrollCycles?: Prisma.PayrollCycleUpdateManyWithoutTenantNestedInput
+  payrollEntries?: Prisma.PayrollEntryUpdateManyWithoutTenantNestedInput
 }
 
 export type TenantUncheckedUpdateWithoutShiftsInput = {
@@ -12060,6 +17874,17 @@ export type TenantUncheckedUpdateWithoutShiftsInput = {
   receivedConnectionRequests?: Prisma.TenantConnectionUncheckedUpdateManyWithoutReceiverTenantNestedInput
   transfersSent?: Prisma.PatientTransferUncheckedUpdateManyWithoutSourceTenantNestedInput
   transfersReceived?: Prisma.PatientTransferUncheckedUpdateManyWithoutDestinationTenantNestedInput
+  tickets?: Prisma.TicketUncheckedUpdateManyWithoutTenantNestedInput
+  ticketComments?: Prisma.TicketCommentUncheckedUpdateManyWithoutTenantNestedInput
+  ticketAttachments?: Prisma.TicketAttachmentUncheckedUpdateManyWithoutTenantNestedInput
+  ticketTags?: Prisma.TicketTagUncheckedUpdateManyWithoutTenantNestedInput
+  ticketTagAssignments?: Prisma.TicketTagAssignmentUncheckedUpdateManyWithoutTenantNestedInput
+  errorLogs?: Prisma.ErrorLogUncheckedUpdateManyWithoutTenantNestedInput
+  featureFlags?: Prisma.FeatureFlagUncheckedUpdateManyWithoutTenantNestedInput
+  announcements?: Prisma.AnnouncementUncheckedUpdateManyWithoutTenantNestedInput
+  staffCompensations?: Prisma.StaffCompensationUncheckedUpdateManyWithoutTenantNestedInput
+  payrollCycles?: Prisma.PayrollCycleUncheckedUpdateManyWithoutTenantNestedInput
+  payrollEntries?: Prisma.PayrollEntryUncheckedUpdateManyWithoutTenantNestedInput
 }
 
 export type TenantCreateWithoutShiftSwapRequestsInput = {
@@ -12143,6 +17968,17 @@ export type TenantCreateWithoutShiftSwapRequestsInput = {
   receivedConnectionRequests?: Prisma.TenantConnectionCreateNestedManyWithoutReceiverTenantInput
   transfersSent?: Prisma.PatientTransferCreateNestedManyWithoutSourceTenantInput
   transfersReceived?: Prisma.PatientTransferCreateNestedManyWithoutDestinationTenantInput
+  tickets?: Prisma.TicketCreateNestedManyWithoutTenantInput
+  ticketComments?: Prisma.TicketCommentCreateNestedManyWithoutTenantInput
+  ticketAttachments?: Prisma.TicketAttachmentCreateNestedManyWithoutTenantInput
+  ticketTags?: Prisma.TicketTagCreateNestedManyWithoutTenantInput
+  ticketTagAssignments?: Prisma.TicketTagAssignmentCreateNestedManyWithoutTenantInput
+  errorLogs?: Prisma.ErrorLogCreateNestedManyWithoutTenantInput
+  featureFlags?: Prisma.FeatureFlagCreateNestedManyWithoutTenantInput
+  announcements?: Prisma.AnnouncementCreateNestedManyWithoutTenantInput
+  staffCompensations?: Prisma.StaffCompensationCreateNestedManyWithoutTenantInput
+  payrollCycles?: Prisma.PayrollCycleCreateNestedManyWithoutTenantInput
+  payrollEntries?: Prisma.PayrollEntryCreateNestedManyWithoutTenantInput
 }
 
 export type TenantUncheckedCreateWithoutShiftSwapRequestsInput = {
@@ -12226,6 +18062,17 @@ export type TenantUncheckedCreateWithoutShiftSwapRequestsInput = {
   receivedConnectionRequests?: Prisma.TenantConnectionUncheckedCreateNestedManyWithoutReceiverTenantInput
   transfersSent?: Prisma.PatientTransferUncheckedCreateNestedManyWithoutSourceTenantInput
   transfersReceived?: Prisma.PatientTransferUncheckedCreateNestedManyWithoutDestinationTenantInput
+  tickets?: Prisma.TicketUncheckedCreateNestedManyWithoutTenantInput
+  ticketComments?: Prisma.TicketCommentUncheckedCreateNestedManyWithoutTenantInput
+  ticketAttachments?: Prisma.TicketAttachmentUncheckedCreateNestedManyWithoutTenantInput
+  ticketTags?: Prisma.TicketTagUncheckedCreateNestedManyWithoutTenantInput
+  ticketTagAssignments?: Prisma.TicketTagAssignmentUncheckedCreateNestedManyWithoutTenantInput
+  errorLogs?: Prisma.ErrorLogUncheckedCreateNestedManyWithoutTenantInput
+  featureFlags?: Prisma.FeatureFlagUncheckedCreateNestedManyWithoutTenantInput
+  announcements?: Prisma.AnnouncementUncheckedCreateNestedManyWithoutTenantInput
+  staffCompensations?: Prisma.StaffCompensationUncheckedCreateNestedManyWithoutTenantInput
+  payrollCycles?: Prisma.PayrollCycleUncheckedCreateNestedManyWithoutTenantInput
+  payrollEntries?: Prisma.PayrollEntryUncheckedCreateNestedManyWithoutTenantInput
 }
 
 export type TenantCreateOrConnectWithoutShiftSwapRequestsInput = {
@@ -12325,6 +18172,17 @@ export type TenantUpdateWithoutShiftSwapRequestsInput = {
   receivedConnectionRequests?: Prisma.TenantConnectionUpdateManyWithoutReceiverTenantNestedInput
   transfersSent?: Prisma.PatientTransferUpdateManyWithoutSourceTenantNestedInput
   transfersReceived?: Prisma.PatientTransferUpdateManyWithoutDestinationTenantNestedInput
+  tickets?: Prisma.TicketUpdateManyWithoutTenantNestedInput
+  ticketComments?: Prisma.TicketCommentUpdateManyWithoutTenantNestedInput
+  ticketAttachments?: Prisma.TicketAttachmentUpdateManyWithoutTenantNestedInput
+  ticketTags?: Prisma.TicketTagUpdateManyWithoutTenantNestedInput
+  ticketTagAssignments?: Prisma.TicketTagAssignmentUpdateManyWithoutTenantNestedInput
+  errorLogs?: Prisma.ErrorLogUpdateManyWithoutTenantNestedInput
+  featureFlags?: Prisma.FeatureFlagUpdateManyWithoutTenantNestedInput
+  announcements?: Prisma.AnnouncementUpdateManyWithoutTenantNestedInput
+  staffCompensations?: Prisma.StaffCompensationUpdateManyWithoutTenantNestedInput
+  payrollCycles?: Prisma.PayrollCycleUpdateManyWithoutTenantNestedInput
+  payrollEntries?: Prisma.PayrollEntryUpdateManyWithoutTenantNestedInput
 }
 
 export type TenantUncheckedUpdateWithoutShiftSwapRequestsInput = {
@@ -12408,6 +18266,17 @@ export type TenantUncheckedUpdateWithoutShiftSwapRequestsInput = {
   receivedConnectionRequests?: Prisma.TenantConnectionUncheckedUpdateManyWithoutReceiverTenantNestedInput
   transfersSent?: Prisma.PatientTransferUncheckedUpdateManyWithoutSourceTenantNestedInput
   transfersReceived?: Prisma.PatientTransferUncheckedUpdateManyWithoutDestinationTenantNestedInput
+  tickets?: Prisma.TicketUncheckedUpdateManyWithoutTenantNestedInput
+  ticketComments?: Prisma.TicketCommentUncheckedUpdateManyWithoutTenantNestedInput
+  ticketAttachments?: Prisma.TicketAttachmentUncheckedUpdateManyWithoutTenantNestedInput
+  ticketTags?: Prisma.TicketTagUncheckedUpdateManyWithoutTenantNestedInput
+  ticketTagAssignments?: Prisma.TicketTagAssignmentUncheckedUpdateManyWithoutTenantNestedInput
+  errorLogs?: Prisma.ErrorLogUncheckedUpdateManyWithoutTenantNestedInput
+  featureFlags?: Prisma.FeatureFlagUncheckedUpdateManyWithoutTenantNestedInput
+  announcements?: Prisma.AnnouncementUncheckedUpdateManyWithoutTenantNestedInput
+  staffCompensations?: Prisma.StaffCompensationUncheckedUpdateManyWithoutTenantNestedInput
+  payrollCycles?: Prisma.PayrollCycleUncheckedUpdateManyWithoutTenantNestedInput
+  payrollEntries?: Prisma.PayrollEntryUncheckedUpdateManyWithoutTenantNestedInput
 }
 
 export type TenantCreateWithoutShiftAttendancesInput = {
@@ -12491,6 +18360,17 @@ export type TenantCreateWithoutShiftAttendancesInput = {
   receivedConnectionRequests?: Prisma.TenantConnectionCreateNestedManyWithoutReceiverTenantInput
   transfersSent?: Prisma.PatientTransferCreateNestedManyWithoutSourceTenantInput
   transfersReceived?: Prisma.PatientTransferCreateNestedManyWithoutDestinationTenantInput
+  tickets?: Prisma.TicketCreateNestedManyWithoutTenantInput
+  ticketComments?: Prisma.TicketCommentCreateNestedManyWithoutTenantInput
+  ticketAttachments?: Prisma.TicketAttachmentCreateNestedManyWithoutTenantInput
+  ticketTags?: Prisma.TicketTagCreateNestedManyWithoutTenantInput
+  ticketTagAssignments?: Prisma.TicketTagAssignmentCreateNestedManyWithoutTenantInput
+  errorLogs?: Prisma.ErrorLogCreateNestedManyWithoutTenantInput
+  featureFlags?: Prisma.FeatureFlagCreateNestedManyWithoutTenantInput
+  announcements?: Prisma.AnnouncementCreateNestedManyWithoutTenantInput
+  staffCompensations?: Prisma.StaffCompensationCreateNestedManyWithoutTenantInput
+  payrollCycles?: Prisma.PayrollCycleCreateNestedManyWithoutTenantInput
+  payrollEntries?: Prisma.PayrollEntryCreateNestedManyWithoutTenantInput
 }
 
 export type TenantUncheckedCreateWithoutShiftAttendancesInput = {
@@ -12574,6 +18454,17 @@ export type TenantUncheckedCreateWithoutShiftAttendancesInput = {
   receivedConnectionRequests?: Prisma.TenantConnectionUncheckedCreateNestedManyWithoutReceiverTenantInput
   transfersSent?: Prisma.PatientTransferUncheckedCreateNestedManyWithoutSourceTenantInput
   transfersReceived?: Prisma.PatientTransferUncheckedCreateNestedManyWithoutDestinationTenantInput
+  tickets?: Prisma.TicketUncheckedCreateNestedManyWithoutTenantInput
+  ticketComments?: Prisma.TicketCommentUncheckedCreateNestedManyWithoutTenantInput
+  ticketAttachments?: Prisma.TicketAttachmentUncheckedCreateNestedManyWithoutTenantInput
+  ticketTags?: Prisma.TicketTagUncheckedCreateNestedManyWithoutTenantInput
+  ticketTagAssignments?: Prisma.TicketTagAssignmentUncheckedCreateNestedManyWithoutTenantInput
+  errorLogs?: Prisma.ErrorLogUncheckedCreateNestedManyWithoutTenantInput
+  featureFlags?: Prisma.FeatureFlagUncheckedCreateNestedManyWithoutTenantInput
+  announcements?: Prisma.AnnouncementUncheckedCreateNestedManyWithoutTenantInput
+  staffCompensations?: Prisma.StaffCompensationUncheckedCreateNestedManyWithoutTenantInput
+  payrollCycles?: Prisma.PayrollCycleUncheckedCreateNestedManyWithoutTenantInput
+  payrollEntries?: Prisma.PayrollEntryUncheckedCreateNestedManyWithoutTenantInput
 }
 
 export type TenantCreateOrConnectWithoutShiftAttendancesInput = {
@@ -12673,6 +18564,17 @@ export type TenantUpdateWithoutShiftAttendancesInput = {
   receivedConnectionRequests?: Prisma.TenantConnectionUpdateManyWithoutReceiverTenantNestedInput
   transfersSent?: Prisma.PatientTransferUpdateManyWithoutSourceTenantNestedInput
   transfersReceived?: Prisma.PatientTransferUpdateManyWithoutDestinationTenantNestedInput
+  tickets?: Prisma.TicketUpdateManyWithoutTenantNestedInput
+  ticketComments?: Prisma.TicketCommentUpdateManyWithoutTenantNestedInput
+  ticketAttachments?: Prisma.TicketAttachmentUpdateManyWithoutTenantNestedInput
+  ticketTags?: Prisma.TicketTagUpdateManyWithoutTenantNestedInput
+  ticketTagAssignments?: Prisma.TicketTagAssignmentUpdateManyWithoutTenantNestedInput
+  errorLogs?: Prisma.ErrorLogUpdateManyWithoutTenantNestedInput
+  featureFlags?: Prisma.FeatureFlagUpdateManyWithoutTenantNestedInput
+  announcements?: Prisma.AnnouncementUpdateManyWithoutTenantNestedInput
+  staffCompensations?: Prisma.StaffCompensationUpdateManyWithoutTenantNestedInput
+  payrollCycles?: Prisma.PayrollCycleUpdateManyWithoutTenantNestedInput
+  payrollEntries?: Prisma.PayrollEntryUpdateManyWithoutTenantNestedInput
 }
 
 export type TenantUncheckedUpdateWithoutShiftAttendancesInput = {
@@ -12756,6 +18658,17 @@ export type TenantUncheckedUpdateWithoutShiftAttendancesInput = {
   receivedConnectionRequests?: Prisma.TenantConnectionUncheckedUpdateManyWithoutReceiverTenantNestedInput
   transfersSent?: Prisma.PatientTransferUncheckedUpdateManyWithoutSourceTenantNestedInput
   transfersReceived?: Prisma.PatientTransferUncheckedUpdateManyWithoutDestinationTenantNestedInput
+  tickets?: Prisma.TicketUncheckedUpdateManyWithoutTenantNestedInput
+  ticketComments?: Prisma.TicketCommentUncheckedUpdateManyWithoutTenantNestedInput
+  ticketAttachments?: Prisma.TicketAttachmentUncheckedUpdateManyWithoutTenantNestedInput
+  ticketTags?: Prisma.TicketTagUncheckedUpdateManyWithoutTenantNestedInput
+  ticketTagAssignments?: Prisma.TicketTagAssignmentUncheckedUpdateManyWithoutTenantNestedInput
+  errorLogs?: Prisma.ErrorLogUncheckedUpdateManyWithoutTenantNestedInput
+  featureFlags?: Prisma.FeatureFlagUncheckedUpdateManyWithoutTenantNestedInput
+  announcements?: Prisma.AnnouncementUncheckedUpdateManyWithoutTenantNestedInput
+  staffCompensations?: Prisma.StaffCompensationUncheckedUpdateManyWithoutTenantNestedInput
+  payrollCycles?: Prisma.PayrollCycleUncheckedUpdateManyWithoutTenantNestedInput
+  payrollEntries?: Prisma.PayrollEntryUncheckedUpdateManyWithoutTenantNestedInput
 }
 
 export type TenantCreateWithoutAttendanceEventsInput = {
@@ -12839,6 +18752,17 @@ export type TenantCreateWithoutAttendanceEventsInput = {
   receivedConnectionRequests?: Prisma.TenantConnectionCreateNestedManyWithoutReceiverTenantInput
   transfersSent?: Prisma.PatientTransferCreateNestedManyWithoutSourceTenantInput
   transfersReceived?: Prisma.PatientTransferCreateNestedManyWithoutDestinationTenantInput
+  tickets?: Prisma.TicketCreateNestedManyWithoutTenantInput
+  ticketComments?: Prisma.TicketCommentCreateNestedManyWithoutTenantInput
+  ticketAttachments?: Prisma.TicketAttachmentCreateNestedManyWithoutTenantInput
+  ticketTags?: Prisma.TicketTagCreateNestedManyWithoutTenantInput
+  ticketTagAssignments?: Prisma.TicketTagAssignmentCreateNestedManyWithoutTenantInput
+  errorLogs?: Prisma.ErrorLogCreateNestedManyWithoutTenantInput
+  featureFlags?: Prisma.FeatureFlagCreateNestedManyWithoutTenantInput
+  announcements?: Prisma.AnnouncementCreateNestedManyWithoutTenantInput
+  staffCompensations?: Prisma.StaffCompensationCreateNestedManyWithoutTenantInput
+  payrollCycles?: Prisma.PayrollCycleCreateNestedManyWithoutTenantInput
+  payrollEntries?: Prisma.PayrollEntryCreateNestedManyWithoutTenantInput
 }
 
 export type TenantUncheckedCreateWithoutAttendanceEventsInput = {
@@ -12922,6 +18846,17 @@ export type TenantUncheckedCreateWithoutAttendanceEventsInput = {
   receivedConnectionRequests?: Prisma.TenantConnectionUncheckedCreateNestedManyWithoutReceiverTenantInput
   transfersSent?: Prisma.PatientTransferUncheckedCreateNestedManyWithoutSourceTenantInput
   transfersReceived?: Prisma.PatientTransferUncheckedCreateNestedManyWithoutDestinationTenantInput
+  tickets?: Prisma.TicketUncheckedCreateNestedManyWithoutTenantInput
+  ticketComments?: Prisma.TicketCommentUncheckedCreateNestedManyWithoutTenantInput
+  ticketAttachments?: Prisma.TicketAttachmentUncheckedCreateNestedManyWithoutTenantInput
+  ticketTags?: Prisma.TicketTagUncheckedCreateNestedManyWithoutTenantInput
+  ticketTagAssignments?: Prisma.TicketTagAssignmentUncheckedCreateNestedManyWithoutTenantInput
+  errorLogs?: Prisma.ErrorLogUncheckedCreateNestedManyWithoutTenantInput
+  featureFlags?: Prisma.FeatureFlagUncheckedCreateNestedManyWithoutTenantInput
+  announcements?: Prisma.AnnouncementUncheckedCreateNestedManyWithoutTenantInput
+  staffCompensations?: Prisma.StaffCompensationUncheckedCreateNestedManyWithoutTenantInput
+  payrollCycles?: Prisma.PayrollCycleUncheckedCreateNestedManyWithoutTenantInput
+  payrollEntries?: Prisma.PayrollEntryUncheckedCreateNestedManyWithoutTenantInput
 }
 
 export type TenantCreateOrConnectWithoutAttendanceEventsInput = {
@@ -13021,6 +18956,17 @@ export type TenantUpdateWithoutAttendanceEventsInput = {
   receivedConnectionRequests?: Prisma.TenantConnectionUpdateManyWithoutReceiverTenantNestedInput
   transfersSent?: Prisma.PatientTransferUpdateManyWithoutSourceTenantNestedInput
   transfersReceived?: Prisma.PatientTransferUpdateManyWithoutDestinationTenantNestedInput
+  tickets?: Prisma.TicketUpdateManyWithoutTenantNestedInput
+  ticketComments?: Prisma.TicketCommentUpdateManyWithoutTenantNestedInput
+  ticketAttachments?: Prisma.TicketAttachmentUpdateManyWithoutTenantNestedInput
+  ticketTags?: Prisma.TicketTagUpdateManyWithoutTenantNestedInput
+  ticketTagAssignments?: Prisma.TicketTagAssignmentUpdateManyWithoutTenantNestedInput
+  errorLogs?: Prisma.ErrorLogUpdateManyWithoutTenantNestedInput
+  featureFlags?: Prisma.FeatureFlagUpdateManyWithoutTenantNestedInput
+  announcements?: Prisma.AnnouncementUpdateManyWithoutTenantNestedInput
+  staffCompensations?: Prisma.StaffCompensationUpdateManyWithoutTenantNestedInput
+  payrollCycles?: Prisma.PayrollCycleUpdateManyWithoutTenantNestedInput
+  payrollEntries?: Prisma.PayrollEntryUpdateManyWithoutTenantNestedInput
 }
 
 export type TenantUncheckedUpdateWithoutAttendanceEventsInput = {
@@ -13104,6 +19050,17 @@ export type TenantUncheckedUpdateWithoutAttendanceEventsInput = {
   receivedConnectionRequests?: Prisma.TenantConnectionUncheckedUpdateManyWithoutReceiverTenantNestedInput
   transfersSent?: Prisma.PatientTransferUncheckedUpdateManyWithoutSourceTenantNestedInput
   transfersReceived?: Prisma.PatientTransferUncheckedUpdateManyWithoutDestinationTenantNestedInput
+  tickets?: Prisma.TicketUncheckedUpdateManyWithoutTenantNestedInput
+  ticketComments?: Prisma.TicketCommentUncheckedUpdateManyWithoutTenantNestedInput
+  ticketAttachments?: Prisma.TicketAttachmentUncheckedUpdateManyWithoutTenantNestedInput
+  ticketTags?: Prisma.TicketTagUncheckedUpdateManyWithoutTenantNestedInput
+  ticketTagAssignments?: Prisma.TicketTagAssignmentUncheckedUpdateManyWithoutTenantNestedInput
+  errorLogs?: Prisma.ErrorLogUncheckedUpdateManyWithoutTenantNestedInput
+  featureFlags?: Prisma.FeatureFlagUncheckedUpdateManyWithoutTenantNestedInput
+  announcements?: Prisma.AnnouncementUncheckedUpdateManyWithoutTenantNestedInput
+  staffCompensations?: Prisma.StaffCompensationUncheckedUpdateManyWithoutTenantNestedInput
+  payrollCycles?: Prisma.PayrollCycleUncheckedUpdateManyWithoutTenantNestedInput
+  payrollEntries?: Prisma.PayrollEntryUncheckedUpdateManyWithoutTenantNestedInput
 }
 
 export type TenantCreateWithoutShiftAttendanceBreaksInput = {
@@ -13187,6 +19144,17 @@ export type TenantCreateWithoutShiftAttendanceBreaksInput = {
   receivedConnectionRequests?: Prisma.TenantConnectionCreateNestedManyWithoutReceiverTenantInput
   transfersSent?: Prisma.PatientTransferCreateNestedManyWithoutSourceTenantInput
   transfersReceived?: Prisma.PatientTransferCreateNestedManyWithoutDestinationTenantInput
+  tickets?: Prisma.TicketCreateNestedManyWithoutTenantInput
+  ticketComments?: Prisma.TicketCommentCreateNestedManyWithoutTenantInput
+  ticketAttachments?: Prisma.TicketAttachmentCreateNestedManyWithoutTenantInput
+  ticketTags?: Prisma.TicketTagCreateNestedManyWithoutTenantInput
+  ticketTagAssignments?: Prisma.TicketTagAssignmentCreateNestedManyWithoutTenantInput
+  errorLogs?: Prisma.ErrorLogCreateNestedManyWithoutTenantInput
+  featureFlags?: Prisma.FeatureFlagCreateNestedManyWithoutTenantInput
+  announcements?: Prisma.AnnouncementCreateNestedManyWithoutTenantInput
+  staffCompensations?: Prisma.StaffCompensationCreateNestedManyWithoutTenantInput
+  payrollCycles?: Prisma.PayrollCycleCreateNestedManyWithoutTenantInput
+  payrollEntries?: Prisma.PayrollEntryCreateNestedManyWithoutTenantInput
 }
 
 export type TenantUncheckedCreateWithoutShiftAttendanceBreaksInput = {
@@ -13270,6 +19238,17 @@ export type TenantUncheckedCreateWithoutShiftAttendanceBreaksInput = {
   receivedConnectionRequests?: Prisma.TenantConnectionUncheckedCreateNestedManyWithoutReceiverTenantInput
   transfersSent?: Prisma.PatientTransferUncheckedCreateNestedManyWithoutSourceTenantInput
   transfersReceived?: Prisma.PatientTransferUncheckedCreateNestedManyWithoutDestinationTenantInput
+  tickets?: Prisma.TicketUncheckedCreateNestedManyWithoutTenantInput
+  ticketComments?: Prisma.TicketCommentUncheckedCreateNestedManyWithoutTenantInput
+  ticketAttachments?: Prisma.TicketAttachmentUncheckedCreateNestedManyWithoutTenantInput
+  ticketTags?: Prisma.TicketTagUncheckedCreateNestedManyWithoutTenantInput
+  ticketTagAssignments?: Prisma.TicketTagAssignmentUncheckedCreateNestedManyWithoutTenantInput
+  errorLogs?: Prisma.ErrorLogUncheckedCreateNestedManyWithoutTenantInput
+  featureFlags?: Prisma.FeatureFlagUncheckedCreateNestedManyWithoutTenantInput
+  announcements?: Prisma.AnnouncementUncheckedCreateNestedManyWithoutTenantInput
+  staffCompensations?: Prisma.StaffCompensationUncheckedCreateNestedManyWithoutTenantInput
+  payrollCycles?: Prisma.PayrollCycleUncheckedCreateNestedManyWithoutTenantInput
+  payrollEntries?: Prisma.PayrollEntryUncheckedCreateNestedManyWithoutTenantInput
 }
 
 export type TenantCreateOrConnectWithoutShiftAttendanceBreaksInput = {
@@ -13369,6 +19348,17 @@ export type TenantUpdateWithoutShiftAttendanceBreaksInput = {
   receivedConnectionRequests?: Prisma.TenantConnectionUpdateManyWithoutReceiverTenantNestedInput
   transfersSent?: Prisma.PatientTransferUpdateManyWithoutSourceTenantNestedInput
   transfersReceived?: Prisma.PatientTransferUpdateManyWithoutDestinationTenantNestedInput
+  tickets?: Prisma.TicketUpdateManyWithoutTenantNestedInput
+  ticketComments?: Prisma.TicketCommentUpdateManyWithoutTenantNestedInput
+  ticketAttachments?: Prisma.TicketAttachmentUpdateManyWithoutTenantNestedInput
+  ticketTags?: Prisma.TicketTagUpdateManyWithoutTenantNestedInput
+  ticketTagAssignments?: Prisma.TicketTagAssignmentUpdateManyWithoutTenantNestedInput
+  errorLogs?: Prisma.ErrorLogUpdateManyWithoutTenantNestedInput
+  featureFlags?: Prisma.FeatureFlagUpdateManyWithoutTenantNestedInput
+  announcements?: Prisma.AnnouncementUpdateManyWithoutTenantNestedInput
+  staffCompensations?: Prisma.StaffCompensationUpdateManyWithoutTenantNestedInput
+  payrollCycles?: Prisma.PayrollCycleUpdateManyWithoutTenantNestedInput
+  payrollEntries?: Prisma.PayrollEntryUpdateManyWithoutTenantNestedInput
 }
 
 export type TenantUncheckedUpdateWithoutShiftAttendanceBreaksInput = {
@@ -13452,6 +19442,17 @@ export type TenantUncheckedUpdateWithoutShiftAttendanceBreaksInput = {
   receivedConnectionRequests?: Prisma.TenantConnectionUncheckedUpdateManyWithoutReceiverTenantNestedInput
   transfersSent?: Prisma.PatientTransferUncheckedUpdateManyWithoutSourceTenantNestedInput
   transfersReceived?: Prisma.PatientTransferUncheckedUpdateManyWithoutDestinationTenantNestedInput
+  tickets?: Prisma.TicketUncheckedUpdateManyWithoutTenantNestedInput
+  ticketComments?: Prisma.TicketCommentUncheckedUpdateManyWithoutTenantNestedInput
+  ticketAttachments?: Prisma.TicketAttachmentUncheckedUpdateManyWithoutTenantNestedInput
+  ticketTags?: Prisma.TicketTagUncheckedUpdateManyWithoutTenantNestedInput
+  ticketTagAssignments?: Prisma.TicketTagAssignmentUncheckedUpdateManyWithoutTenantNestedInput
+  errorLogs?: Prisma.ErrorLogUncheckedUpdateManyWithoutTenantNestedInput
+  featureFlags?: Prisma.FeatureFlagUncheckedUpdateManyWithoutTenantNestedInput
+  announcements?: Prisma.AnnouncementUncheckedUpdateManyWithoutTenantNestedInput
+  staffCompensations?: Prisma.StaffCompensationUncheckedUpdateManyWithoutTenantNestedInput
+  payrollCycles?: Prisma.PayrollCycleUncheckedUpdateManyWithoutTenantNestedInput
+  payrollEntries?: Prisma.PayrollEntryUncheckedUpdateManyWithoutTenantNestedInput
 }
 
 export type TenantCreateWithoutShiftEodReportsInput = {
@@ -13535,6 +19536,17 @@ export type TenantCreateWithoutShiftEodReportsInput = {
   receivedConnectionRequests?: Prisma.TenantConnectionCreateNestedManyWithoutReceiverTenantInput
   transfersSent?: Prisma.PatientTransferCreateNestedManyWithoutSourceTenantInput
   transfersReceived?: Prisma.PatientTransferCreateNestedManyWithoutDestinationTenantInput
+  tickets?: Prisma.TicketCreateNestedManyWithoutTenantInput
+  ticketComments?: Prisma.TicketCommentCreateNestedManyWithoutTenantInput
+  ticketAttachments?: Prisma.TicketAttachmentCreateNestedManyWithoutTenantInput
+  ticketTags?: Prisma.TicketTagCreateNestedManyWithoutTenantInput
+  ticketTagAssignments?: Prisma.TicketTagAssignmentCreateNestedManyWithoutTenantInput
+  errorLogs?: Prisma.ErrorLogCreateNestedManyWithoutTenantInput
+  featureFlags?: Prisma.FeatureFlagCreateNestedManyWithoutTenantInput
+  announcements?: Prisma.AnnouncementCreateNestedManyWithoutTenantInput
+  staffCompensations?: Prisma.StaffCompensationCreateNestedManyWithoutTenantInput
+  payrollCycles?: Prisma.PayrollCycleCreateNestedManyWithoutTenantInput
+  payrollEntries?: Prisma.PayrollEntryCreateNestedManyWithoutTenantInput
 }
 
 export type TenantUncheckedCreateWithoutShiftEodReportsInput = {
@@ -13618,6 +19630,17 @@ export type TenantUncheckedCreateWithoutShiftEodReportsInput = {
   receivedConnectionRequests?: Prisma.TenantConnectionUncheckedCreateNestedManyWithoutReceiverTenantInput
   transfersSent?: Prisma.PatientTransferUncheckedCreateNestedManyWithoutSourceTenantInput
   transfersReceived?: Prisma.PatientTransferUncheckedCreateNestedManyWithoutDestinationTenantInput
+  tickets?: Prisma.TicketUncheckedCreateNestedManyWithoutTenantInput
+  ticketComments?: Prisma.TicketCommentUncheckedCreateNestedManyWithoutTenantInput
+  ticketAttachments?: Prisma.TicketAttachmentUncheckedCreateNestedManyWithoutTenantInput
+  ticketTags?: Prisma.TicketTagUncheckedCreateNestedManyWithoutTenantInput
+  ticketTagAssignments?: Prisma.TicketTagAssignmentUncheckedCreateNestedManyWithoutTenantInput
+  errorLogs?: Prisma.ErrorLogUncheckedCreateNestedManyWithoutTenantInput
+  featureFlags?: Prisma.FeatureFlagUncheckedCreateNestedManyWithoutTenantInput
+  announcements?: Prisma.AnnouncementUncheckedCreateNestedManyWithoutTenantInput
+  staffCompensations?: Prisma.StaffCompensationUncheckedCreateNestedManyWithoutTenantInput
+  payrollCycles?: Prisma.PayrollCycleUncheckedCreateNestedManyWithoutTenantInput
+  payrollEntries?: Prisma.PayrollEntryUncheckedCreateNestedManyWithoutTenantInput
 }
 
 export type TenantCreateOrConnectWithoutShiftEodReportsInput = {
@@ -13717,6 +19740,17 @@ export type TenantUpdateWithoutShiftEodReportsInput = {
   receivedConnectionRequests?: Prisma.TenantConnectionUpdateManyWithoutReceiverTenantNestedInput
   transfersSent?: Prisma.PatientTransferUpdateManyWithoutSourceTenantNestedInput
   transfersReceived?: Prisma.PatientTransferUpdateManyWithoutDestinationTenantNestedInput
+  tickets?: Prisma.TicketUpdateManyWithoutTenantNestedInput
+  ticketComments?: Prisma.TicketCommentUpdateManyWithoutTenantNestedInput
+  ticketAttachments?: Prisma.TicketAttachmentUpdateManyWithoutTenantNestedInput
+  ticketTags?: Prisma.TicketTagUpdateManyWithoutTenantNestedInput
+  ticketTagAssignments?: Prisma.TicketTagAssignmentUpdateManyWithoutTenantNestedInput
+  errorLogs?: Prisma.ErrorLogUpdateManyWithoutTenantNestedInput
+  featureFlags?: Prisma.FeatureFlagUpdateManyWithoutTenantNestedInput
+  announcements?: Prisma.AnnouncementUpdateManyWithoutTenantNestedInput
+  staffCompensations?: Prisma.StaffCompensationUpdateManyWithoutTenantNestedInput
+  payrollCycles?: Prisma.PayrollCycleUpdateManyWithoutTenantNestedInput
+  payrollEntries?: Prisma.PayrollEntryUpdateManyWithoutTenantNestedInput
 }
 
 export type TenantUncheckedUpdateWithoutShiftEodReportsInput = {
@@ -13800,6 +19834,17 @@ export type TenantUncheckedUpdateWithoutShiftEodReportsInput = {
   receivedConnectionRequests?: Prisma.TenantConnectionUncheckedUpdateManyWithoutReceiverTenantNestedInput
   transfersSent?: Prisma.PatientTransferUncheckedUpdateManyWithoutSourceTenantNestedInput
   transfersReceived?: Prisma.PatientTransferUncheckedUpdateManyWithoutDestinationTenantNestedInput
+  tickets?: Prisma.TicketUncheckedUpdateManyWithoutTenantNestedInput
+  ticketComments?: Prisma.TicketCommentUncheckedUpdateManyWithoutTenantNestedInput
+  ticketAttachments?: Prisma.TicketAttachmentUncheckedUpdateManyWithoutTenantNestedInput
+  ticketTags?: Prisma.TicketTagUncheckedUpdateManyWithoutTenantNestedInput
+  ticketTagAssignments?: Prisma.TicketTagAssignmentUncheckedUpdateManyWithoutTenantNestedInput
+  errorLogs?: Prisma.ErrorLogUncheckedUpdateManyWithoutTenantNestedInput
+  featureFlags?: Prisma.FeatureFlagUncheckedUpdateManyWithoutTenantNestedInput
+  announcements?: Prisma.AnnouncementUncheckedUpdateManyWithoutTenantNestedInput
+  staffCompensations?: Prisma.StaffCompensationUncheckedUpdateManyWithoutTenantNestedInput
+  payrollCycles?: Prisma.PayrollCycleUncheckedUpdateManyWithoutTenantNestedInput
+  payrollEntries?: Prisma.PayrollEntryUncheckedUpdateManyWithoutTenantNestedInput
 }
 
 export type TenantCreateWithoutIncidentsInput = {
@@ -13883,6 +19928,17 @@ export type TenantCreateWithoutIncidentsInput = {
   receivedConnectionRequests?: Prisma.TenantConnectionCreateNestedManyWithoutReceiverTenantInput
   transfersSent?: Prisma.PatientTransferCreateNestedManyWithoutSourceTenantInput
   transfersReceived?: Prisma.PatientTransferCreateNestedManyWithoutDestinationTenantInput
+  tickets?: Prisma.TicketCreateNestedManyWithoutTenantInput
+  ticketComments?: Prisma.TicketCommentCreateNestedManyWithoutTenantInput
+  ticketAttachments?: Prisma.TicketAttachmentCreateNestedManyWithoutTenantInput
+  ticketTags?: Prisma.TicketTagCreateNestedManyWithoutTenantInput
+  ticketTagAssignments?: Prisma.TicketTagAssignmentCreateNestedManyWithoutTenantInput
+  errorLogs?: Prisma.ErrorLogCreateNestedManyWithoutTenantInput
+  featureFlags?: Prisma.FeatureFlagCreateNestedManyWithoutTenantInput
+  announcements?: Prisma.AnnouncementCreateNestedManyWithoutTenantInput
+  staffCompensations?: Prisma.StaffCompensationCreateNestedManyWithoutTenantInput
+  payrollCycles?: Prisma.PayrollCycleCreateNestedManyWithoutTenantInput
+  payrollEntries?: Prisma.PayrollEntryCreateNestedManyWithoutTenantInput
 }
 
 export type TenantUncheckedCreateWithoutIncidentsInput = {
@@ -13966,6 +20022,17 @@ export type TenantUncheckedCreateWithoutIncidentsInput = {
   receivedConnectionRequests?: Prisma.TenantConnectionUncheckedCreateNestedManyWithoutReceiverTenantInput
   transfersSent?: Prisma.PatientTransferUncheckedCreateNestedManyWithoutSourceTenantInput
   transfersReceived?: Prisma.PatientTransferUncheckedCreateNestedManyWithoutDestinationTenantInput
+  tickets?: Prisma.TicketUncheckedCreateNestedManyWithoutTenantInput
+  ticketComments?: Prisma.TicketCommentUncheckedCreateNestedManyWithoutTenantInput
+  ticketAttachments?: Prisma.TicketAttachmentUncheckedCreateNestedManyWithoutTenantInput
+  ticketTags?: Prisma.TicketTagUncheckedCreateNestedManyWithoutTenantInput
+  ticketTagAssignments?: Prisma.TicketTagAssignmentUncheckedCreateNestedManyWithoutTenantInput
+  errorLogs?: Prisma.ErrorLogUncheckedCreateNestedManyWithoutTenantInput
+  featureFlags?: Prisma.FeatureFlagUncheckedCreateNestedManyWithoutTenantInput
+  announcements?: Prisma.AnnouncementUncheckedCreateNestedManyWithoutTenantInput
+  staffCompensations?: Prisma.StaffCompensationUncheckedCreateNestedManyWithoutTenantInput
+  payrollCycles?: Prisma.PayrollCycleUncheckedCreateNestedManyWithoutTenantInput
+  payrollEntries?: Prisma.PayrollEntryUncheckedCreateNestedManyWithoutTenantInput
 }
 
 export type TenantCreateOrConnectWithoutIncidentsInput = {
@@ -14065,6 +20132,17 @@ export type TenantUpdateWithoutIncidentsInput = {
   receivedConnectionRequests?: Prisma.TenantConnectionUpdateManyWithoutReceiverTenantNestedInput
   transfersSent?: Prisma.PatientTransferUpdateManyWithoutSourceTenantNestedInput
   transfersReceived?: Prisma.PatientTransferUpdateManyWithoutDestinationTenantNestedInput
+  tickets?: Prisma.TicketUpdateManyWithoutTenantNestedInput
+  ticketComments?: Prisma.TicketCommentUpdateManyWithoutTenantNestedInput
+  ticketAttachments?: Prisma.TicketAttachmentUpdateManyWithoutTenantNestedInput
+  ticketTags?: Prisma.TicketTagUpdateManyWithoutTenantNestedInput
+  ticketTagAssignments?: Prisma.TicketTagAssignmentUpdateManyWithoutTenantNestedInput
+  errorLogs?: Prisma.ErrorLogUpdateManyWithoutTenantNestedInput
+  featureFlags?: Prisma.FeatureFlagUpdateManyWithoutTenantNestedInput
+  announcements?: Prisma.AnnouncementUpdateManyWithoutTenantNestedInput
+  staffCompensations?: Prisma.StaffCompensationUpdateManyWithoutTenantNestedInput
+  payrollCycles?: Prisma.PayrollCycleUpdateManyWithoutTenantNestedInput
+  payrollEntries?: Prisma.PayrollEntryUpdateManyWithoutTenantNestedInput
 }
 
 export type TenantUncheckedUpdateWithoutIncidentsInput = {
@@ -14148,6 +20226,17 @@ export type TenantUncheckedUpdateWithoutIncidentsInput = {
   receivedConnectionRequests?: Prisma.TenantConnectionUncheckedUpdateManyWithoutReceiverTenantNestedInput
   transfersSent?: Prisma.PatientTransferUncheckedUpdateManyWithoutSourceTenantNestedInput
   transfersReceived?: Prisma.PatientTransferUncheckedUpdateManyWithoutDestinationTenantNestedInput
+  tickets?: Prisma.TicketUncheckedUpdateManyWithoutTenantNestedInput
+  ticketComments?: Prisma.TicketCommentUncheckedUpdateManyWithoutTenantNestedInput
+  ticketAttachments?: Prisma.TicketAttachmentUncheckedUpdateManyWithoutTenantNestedInput
+  ticketTags?: Prisma.TicketTagUncheckedUpdateManyWithoutTenantNestedInput
+  ticketTagAssignments?: Prisma.TicketTagAssignmentUncheckedUpdateManyWithoutTenantNestedInput
+  errorLogs?: Prisma.ErrorLogUncheckedUpdateManyWithoutTenantNestedInput
+  featureFlags?: Prisma.FeatureFlagUncheckedUpdateManyWithoutTenantNestedInput
+  announcements?: Prisma.AnnouncementUncheckedUpdateManyWithoutTenantNestedInput
+  staffCompensations?: Prisma.StaffCompensationUncheckedUpdateManyWithoutTenantNestedInput
+  payrollCycles?: Prisma.PayrollCycleUncheckedUpdateManyWithoutTenantNestedInput
+  payrollEntries?: Prisma.PayrollEntryUncheckedUpdateManyWithoutTenantNestedInput
 }
 
 export type TenantCreateWithoutTimesheetContainersInput = {
@@ -14231,6 +20320,17 @@ export type TenantCreateWithoutTimesheetContainersInput = {
   receivedConnectionRequests?: Prisma.TenantConnectionCreateNestedManyWithoutReceiverTenantInput
   transfersSent?: Prisma.PatientTransferCreateNestedManyWithoutSourceTenantInput
   transfersReceived?: Prisma.PatientTransferCreateNestedManyWithoutDestinationTenantInput
+  tickets?: Prisma.TicketCreateNestedManyWithoutTenantInput
+  ticketComments?: Prisma.TicketCommentCreateNestedManyWithoutTenantInput
+  ticketAttachments?: Prisma.TicketAttachmentCreateNestedManyWithoutTenantInput
+  ticketTags?: Prisma.TicketTagCreateNestedManyWithoutTenantInput
+  ticketTagAssignments?: Prisma.TicketTagAssignmentCreateNestedManyWithoutTenantInput
+  errorLogs?: Prisma.ErrorLogCreateNestedManyWithoutTenantInput
+  featureFlags?: Prisma.FeatureFlagCreateNestedManyWithoutTenantInput
+  announcements?: Prisma.AnnouncementCreateNestedManyWithoutTenantInput
+  staffCompensations?: Prisma.StaffCompensationCreateNestedManyWithoutTenantInput
+  payrollCycles?: Prisma.PayrollCycleCreateNestedManyWithoutTenantInput
+  payrollEntries?: Prisma.PayrollEntryCreateNestedManyWithoutTenantInput
 }
 
 export type TenantUncheckedCreateWithoutTimesheetContainersInput = {
@@ -14314,6 +20414,17 @@ export type TenantUncheckedCreateWithoutTimesheetContainersInput = {
   receivedConnectionRequests?: Prisma.TenantConnectionUncheckedCreateNestedManyWithoutReceiverTenantInput
   transfersSent?: Prisma.PatientTransferUncheckedCreateNestedManyWithoutSourceTenantInput
   transfersReceived?: Prisma.PatientTransferUncheckedCreateNestedManyWithoutDestinationTenantInput
+  tickets?: Prisma.TicketUncheckedCreateNestedManyWithoutTenantInput
+  ticketComments?: Prisma.TicketCommentUncheckedCreateNestedManyWithoutTenantInput
+  ticketAttachments?: Prisma.TicketAttachmentUncheckedCreateNestedManyWithoutTenantInput
+  ticketTags?: Prisma.TicketTagUncheckedCreateNestedManyWithoutTenantInput
+  ticketTagAssignments?: Prisma.TicketTagAssignmentUncheckedCreateNestedManyWithoutTenantInput
+  errorLogs?: Prisma.ErrorLogUncheckedCreateNestedManyWithoutTenantInput
+  featureFlags?: Prisma.FeatureFlagUncheckedCreateNestedManyWithoutTenantInput
+  announcements?: Prisma.AnnouncementUncheckedCreateNestedManyWithoutTenantInput
+  staffCompensations?: Prisma.StaffCompensationUncheckedCreateNestedManyWithoutTenantInput
+  payrollCycles?: Prisma.PayrollCycleUncheckedCreateNestedManyWithoutTenantInput
+  payrollEntries?: Prisma.PayrollEntryUncheckedCreateNestedManyWithoutTenantInput
 }
 
 export type TenantCreateOrConnectWithoutTimesheetContainersInput = {
@@ -14413,6 +20524,17 @@ export type TenantUpdateWithoutTimesheetContainersInput = {
   receivedConnectionRequests?: Prisma.TenantConnectionUpdateManyWithoutReceiverTenantNestedInput
   transfersSent?: Prisma.PatientTransferUpdateManyWithoutSourceTenantNestedInput
   transfersReceived?: Prisma.PatientTransferUpdateManyWithoutDestinationTenantNestedInput
+  tickets?: Prisma.TicketUpdateManyWithoutTenantNestedInput
+  ticketComments?: Prisma.TicketCommentUpdateManyWithoutTenantNestedInput
+  ticketAttachments?: Prisma.TicketAttachmentUpdateManyWithoutTenantNestedInput
+  ticketTags?: Prisma.TicketTagUpdateManyWithoutTenantNestedInput
+  ticketTagAssignments?: Prisma.TicketTagAssignmentUpdateManyWithoutTenantNestedInput
+  errorLogs?: Prisma.ErrorLogUpdateManyWithoutTenantNestedInput
+  featureFlags?: Prisma.FeatureFlagUpdateManyWithoutTenantNestedInput
+  announcements?: Prisma.AnnouncementUpdateManyWithoutTenantNestedInput
+  staffCompensations?: Prisma.StaffCompensationUpdateManyWithoutTenantNestedInput
+  payrollCycles?: Prisma.PayrollCycleUpdateManyWithoutTenantNestedInput
+  payrollEntries?: Prisma.PayrollEntryUpdateManyWithoutTenantNestedInput
 }
 
 export type TenantUncheckedUpdateWithoutTimesheetContainersInput = {
@@ -14496,6 +20618,17 @@ export type TenantUncheckedUpdateWithoutTimesheetContainersInput = {
   receivedConnectionRequests?: Prisma.TenantConnectionUncheckedUpdateManyWithoutReceiverTenantNestedInput
   transfersSent?: Prisma.PatientTransferUncheckedUpdateManyWithoutSourceTenantNestedInput
   transfersReceived?: Prisma.PatientTransferUncheckedUpdateManyWithoutDestinationTenantNestedInput
+  tickets?: Prisma.TicketUncheckedUpdateManyWithoutTenantNestedInput
+  ticketComments?: Prisma.TicketCommentUncheckedUpdateManyWithoutTenantNestedInput
+  ticketAttachments?: Prisma.TicketAttachmentUncheckedUpdateManyWithoutTenantNestedInput
+  ticketTags?: Prisma.TicketTagUncheckedUpdateManyWithoutTenantNestedInput
+  ticketTagAssignments?: Prisma.TicketTagAssignmentUncheckedUpdateManyWithoutTenantNestedInput
+  errorLogs?: Prisma.ErrorLogUncheckedUpdateManyWithoutTenantNestedInput
+  featureFlags?: Prisma.FeatureFlagUncheckedUpdateManyWithoutTenantNestedInput
+  announcements?: Prisma.AnnouncementUncheckedUpdateManyWithoutTenantNestedInput
+  staffCompensations?: Prisma.StaffCompensationUncheckedUpdateManyWithoutTenantNestedInput
+  payrollCycles?: Prisma.PayrollCycleUncheckedUpdateManyWithoutTenantNestedInput
+  payrollEntries?: Prisma.PayrollEntryUncheckedUpdateManyWithoutTenantNestedInput
 }
 
 export type TenantCreateWithoutTimesheetEntriesInput = {
@@ -14579,6 +20712,17 @@ export type TenantCreateWithoutTimesheetEntriesInput = {
   receivedConnectionRequests?: Prisma.TenantConnectionCreateNestedManyWithoutReceiverTenantInput
   transfersSent?: Prisma.PatientTransferCreateNestedManyWithoutSourceTenantInput
   transfersReceived?: Prisma.PatientTransferCreateNestedManyWithoutDestinationTenantInput
+  tickets?: Prisma.TicketCreateNestedManyWithoutTenantInput
+  ticketComments?: Prisma.TicketCommentCreateNestedManyWithoutTenantInput
+  ticketAttachments?: Prisma.TicketAttachmentCreateNestedManyWithoutTenantInput
+  ticketTags?: Prisma.TicketTagCreateNestedManyWithoutTenantInput
+  ticketTagAssignments?: Prisma.TicketTagAssignmentCreateNestedManyWithoutTenantInput
+  errorLogs?: Prisma.ErrorLogCreateNestedManyWithoutTenantInput
+  featureFlags?: Prisma.FeatureFlagCreateNestedManyWithoutTenantInput
+  announcements?: Prisma.AnnouncementCreateNestedManyWithoutTenantInput
+  staffCompensations?: Prisma.StaffCompensationCreateNestedManyWithoutTenantInput
+  payrollCycles?: Prisma.PayrollCycleCreateNestedManyWithoutTenantInput
+  payrollEntries?: Prisma.PayrollEntryCreateNestedManyWithoutTenantInput
 }
 
 export type TenantUncheckedCreateWithoutTimesheetEntriesInput = {
@@ -14662,6 +20806,17 @@ export type TenantUncheckedCreateWithoutTimesheetEntriesInput = {
   receivedConnectionRequests?: Prisma.TenantConnectionUncheckedCreateNestedManyWithoutReceiverTenantInput
   transfersSent?: Prisma.PatientTransferUncheckedCreateNestedManyWithoutSourceTenantInput
   transfersReceived?: Prisma.PatientTransferUncheckedCreateNestedManyWithoutDestinationTenantInput
+  tickets?: Prisma.TicketUncheckedCreateNestedManyWithoutTenantInput
+  ticketComments?: Prisma.TicketCommentUncheckedCreateNestedManyWithoutTenantInput
+  ticketAttachments?: Prisma.TicketAttachmentUncheckedCreateNestedManyWithoutTenantInput
+  ticketTags?: Prisma.TicketTagUncheckedCreateNestedManyWithoutTenantInput
+  ticketTagAssignments?: Prisma.TicketTagAssignmentUncheckedCreateNestedManyWithoutTenantInput
+  errorLogs?: Prisma.ErrorLogUncheckedCreateNestedManyWithoutTenantInput
+  featureFlags?: Prisma.FeatureFlagUncheckedCreateNestedManyWithoutTenantInput
+  announcements?: Prisma.AnnouncementUncheckedCreateNestedManyWithoutTenantInput
+  staffCompensations?: Prisma.StaffCompensationUncheckedCreateNestedManyWithoutTenantInput
+  payrollCycles?: Prisma.PayrollCycleUncheckedCreateNestedManyWithoutTenantInput
+  payrollEntries?: Prisma.PayrollEntryUncheckedCreateNestedManyWithoutTenantInput
 }
 
 export type TenantCreateOrConnectWithoutTimesheetEntriesInput = {
@@ -14761,6 +20916,17 @@ export type TenantUpdateWithoutTimesheetEntriesInput = {
   receivedConnectionRequests?: Prisma.TenantConnectionUpdateManyWithoutReceiverTenantNestedInput
   transfersSent?: Prisma.PatientTransferUpdateManyWithoutSourceTenantNestedInput
   transfersReceived?: Prisma.PatientTransferUpdateManyWithoutDestinationTenantNestedInput
+  tickets?: Prisma.TicketUpdateManyWithoutTenantNestedInput
+  ticketComments?: Prisma.TicketCommentUpdateManyWithoutTenantNestedInput
+  ticketAttachments?: Prisma.TicketAttachmentUpdateManyWithoutTenantNestedInput
+  ticketTags?: Prisma.TicketTagUpdateManyWithoutTenantNestedInput
+  ticketTagAssignments?: Prisma.TicketTagAssignmentUpdateManyWithoutTenantNestedInput
+  errorLogs?: Prisma.ErrorLogUpdateManyWithoutTenantNestedInput
+  featureFlags?: Prisma.FeatureFlagUpdateManyWithoutTenantNestedInput
+  announcements?: Prisma.AnnouncementUpdateManyWithoutTenantNestedInput
+  staffCompensations?: Prisma.StaffCompensationUpdateManyWithoutTenantNestedInput
+  payrollCycles?: Prisma.PayrollCycleUpdateManyWithoutTenantNestedInput
+  payrollEntries?: Prisma.PayrollEntryUpdateManyWithoutTenantNestedInput
 }
 
 export type TenantUncheckedUpdateWithoutTimesheetEntriesInput = {
@@ -14844,6 +21010,17 @@ export type TenantUncheckedUpdateWithoutTimesheetEntriesInput = {
   receivedConnectionRequests?: Prisma.TenantConnectionUncheckedUpdateManyWithoutReceiverTenantNestedInput
   transfersSent?: Prisma.PatientTransferUncheckedUpdateManyWithoutSourceTenantNestedInput
   transfersReceived?: Prisma.PatientTransferUncheckedUpdateManyWithoutDestinationTenantNestedInput
+  tickets?: Prisma.TicketUncheckedUpdateManyWithoutTenantNestedInput
+  ticketComments?: Prisma.TicketCommentUncheckedUpdateManyWithoutTenantNestedInput
+  ticketAttachments?: Prisma.TicketAttachmentUncheckedUpdateManyWithoutTenantNestedInput
+  ticketTags?: Prisma.TicketTagUncheckedUpdateManyWithoutTenantNestedInput
+  ticketTagAssignments?: Prisma.TicketTagAssignmentUncheckedUpdateManyWithoutTenantNestedInput
+  errorLogs?: Prisma.ErrorLogUncheckedUpdateManyWithoutTenantNestedInput
+  featureFlags?: Prisma.FeatureFlagUncheckedUpdateManyWithoutTenantNestedInput
+  announcements?: Prisma.AnnouncementUncheckedUpdateManyWithoutTenantNestedInput
+  staffCompensations?: Prisma.StaffCompensationUncheckedUpdateManyWithoutTenantNestedInput
+  payrollCycles?: Prisma.PayrollCycleUncheckedUpdateManyWithoutTenantNestedInput
+  payrollEntries?: Prisma.PayrollEntryUncheckedUpdateManyWithoutTenantNestedInput
 }
 
 export type TenantCreateWithoutTimesheetsInput = {
@@ -14927,6 +21104,17 @@ export type TenantCreateWithoutTimesheetsInput = {
   receivedConnectionRequests?: Prisma.TenantConnectionCreateNestedManyWithoutReceiverTenantInput
   transfersSent?: Prisma.PatientTransferCreateNestedManyWithoutSourceTenantInput
   transfersReceived?: Prisma.PatientTransferCreateNestedManyWithoutDestinationTenantInput
+  tickets?: Prisma.TicketCreateNestedManyWithoutTenantInput
+  ticketComments?: Prisma.TicketCommentCreateNestedManyWithoutTenantInput
+  ticketAttachments?: Prisma.TicketAttachmentCreateNestedManyWithoutTenantInput
+  ticketTags?: Prisma.TicketTagCreateNestedManyWithoutTenantInput
+  ticketTagAssignments?: Prisma.TicketTagAssignmentCreateNestedManyWithoutTenantInput
+  errorLogs?: Prisma.ErrorLogCreateNestedManyWithoutTenantInput
+  featureFlags?: Prisma.FeatureFlagCreateNestedManyWithoutTenantInput
+  announcements?: Prisma.AnnouncementCreateNestedManyWithoutTenantInput
+  staffCompensations?: Prisma.StaffCompensationCreateNestedManyWithoutTenantInput
+  payrollCycles?: Prisma.PayrollCycleCreateNestedManyWithoutTenantInput
+  payrollEntries?: Prisma.PayrollEntryCreateNestedManyWithoutTenantInput
 }
 
 export type TenantUncheckedCreateWithoutTimesheetsInput = {
@@ -15010,6 +21198,17 @@ export type TenantUncheckedCreateWithoutTimesheetsInput = {
   receivedConnectionRequests?: Prisma.TenantConnectionUncheckedCreateNestedManyWithoutReceiverTenantInput
   transfersSent?: Prisma.PatientTransferUncheckedCreateNestedManyWithoutSourceTenantInput
   transfersReceived?: Prisma.PatientTransferUncheckedCreateNestedManyWithoutDestinationTenantInput
+  tickets?: Prisma.TicketUncheckedCreateNestedManyWithoutTenantInput
+  ticketComments?: Prisma.TicketCommentUncheckedCreateNestedManyWithoutTenantInput
+  ticketAttachments?: Prisma.TicketAttachmentUncheckedCreateNestedManyWithoutTenantInput
+  ticketTags?: Prisma.TicketTagUncheckedCreateNestedManyWithoutTenantInput
+  ticketTagAssignments?: Prisma.TicketTagAssignmentUncheckedCreateNestedManyWithoutTenantInput
+  errorLogs?: Prisma.ErrorLogUncheckedCreateNestedManyWithoutTenantInput
+  featureFlags?: Prisma.FeatureFlagUncheckedCreateNestedManyWithoutTenantInput
+  announcements?: Prisma.AnnouncementUncheckedCreateNestedManyWithoutTenantInput
+  staffCompensations?: Prisma.StaffCompensationUncheckedCreateNestedManyWithoutTenantInput
+  payrollCycles?: Prisma.PayrollCycleUncheckedCreateNestedManyWithoutTenantInput
+  payrollEntries?: Prisma.PayrollEntryUncheckedCreateNestedManyWithoutTenantInput
 }
 
 export type TenantCreateOrConnectWithoutTimesheetsInput = {
@@ -15109,6 +21308,17 @@ export type TenantUpdateWithoutTimesheetsInput = {
   receivedConnectionRequests?: Prisma.TenantConnectionUpdateManyWithoutReceiverTenantNestedInput
   transfersSent?: Prisma.PatientTransferUpdateManyWithoutSourceTenantNestedInput
   transfersReceived?: Prisma.PatientTransferUpdateManyWithoutDestinationTenantNestedInput
+  tickets?: Prisma.TicketUpdateManyWithoutTenantNestedInput
+  ticketComments?: Prisma.TicketCommentUpdateManyWithoutTenantNestedInput
+  ticketAttachments?: Prisma.TicketAttachmentUpdateManyWithoutTenantNestedInput
+  ticketTags?: Prisma.TicketTagUpdateManyWithoutTenantNestedInput
+  ticketTagAssignments?: Prisma.TicketTagAssignmentUpdateManyWithoutTenantNestedInput
+  errorLogs?: Prisma.ErrorLogUpdateManyWithoutTenantNestedInput
+  featureFlags?: Prisma.FeatureFlagUpdateManyWithoutTenantNestedInput
+  announcements?: Prisma.AnnouncementUpdateManyWithoutTenantNestedInput
+  staffCompensations?: Prisma.StaffCompensationUpdateManyWithoutTenantNestedInput
+  payrollCycles?: Prisma.PayrollCycleUpdateManyWithoutTenantNestedInput
+  payrollEntries?: Prisma.PayrollEntryUpdateManyWithoutTenantNestedInput
 }
 
 export type TenantUncheckedUpdateWithoutTimesheetsInput = {
@@ -15192,6 +21402,17 @@ export type TenantUncheckedUpdateWithoutTimesheetsInput = {
   receivedConnectionRequests?: Prisma.TenantConnectionUncheckedUpdateManyWithoutReceiverTenantNestedInput
   transfersSent?: Prisma.PatientTransferUncheckedUpdateManyWithoutSourceTenantNestedInput
   transfersReceived?: Prisma.PatientTransferUncheckedUpdateManyWithoutDestinationTenantNestedInput
+  tickets?: Prisma.TicketUncheckedUpdateManyWithoutTenantNestedInput
+  ticketComments?: Prisma.TicketCommentUncheckedUpdateManyWithoutTenantNestedInput
+  ticketAttachments?: Prisma.TicketAttachmentUncheckedUpdateManyWithoutTenantNestedInput
+  ticketTags?: Prisma.TicketTagUncheckedUpdateManyWithoutTenantNestedInput
+  ticketTagAssignments?: Prisma.TicketTagAssignmentUncheckedUpdateManyWithoutTenantNestedInput
+  errorLogs?: Prisma.ErrorLogUncheckedUpdateManyWithoutTenantNestedInput
+  featureFlags?: Prisma.FeatureFlagUncheckedUpdateManyWithoutTenantNestedInput
+  announcements?: Prisma.AnnouncementUncheckedUpdateManyWithoutTenantNestedInput
+  staffCompensations?: Prisma.StaffCompensationUncheckedUpdateManyWithoutTenantNestedInput
+  payrollCycles?: Prisma.PayrollCycleUncheckedUpdateManyWithoutTenantNestedInput
+  payrollEntries?: Prisma.PayrollEntryUncheckedUpdateManyWithoutTenantNestedInput
 }
 
 export type TenantCreateWithoutStaffProfilesInput = {
@@ -15275,6 +21496,17 @@ export type TenantCreateWithoutStaffProfilesInput = {
   receivedConnectionRequests?: Prisma.TenantConnectionCreateNestedManyWithoutReceiverTenantInput
   transfersSent?: Prisma.PatientTransferCreateNestedManyWithoutSourceTenantInput
   transfersReceived?: Prisma.PatientTransferCreateNestedManyWithoutDestinationTenantInput
+  tickets?: Prisma.TicketCreateNestedManyWithoutTenantInput
+  ticketComments?: Prisma.TicketCommentCreateNestedManyWithoutTenantInput
+  ticketAttachments?: Prisma.TicketAttachmentCreateNestedManyWithoutTenantInput
+  ticketTags?: Prisma.TicketTagCreateNestedManyWithoutTenantInput
+  ticketTagAssignments?: Prisma.TicketTagAssignmentCreateNestedManyWithoutTenantInput
+  errorLogs?: Prisma.ErrorLogCreateNestedManyWithoutTenantInput
+  featureFlags?: Prisma.FeatureFlagCreateNestedManyWithoutTenantInput
+  announcements?: Prisma.AnnouncementCreateNestedManyWithoutTenantInput
+  staffCompensations?: Prisma.StaffCompensationCreateNestedManyWithoutTenantInput
+  payrollCycles?: Prisma.PayrollCycleCreateNestedManyWithoutTenantInput
+  payrollEntries?: Prisma.PayrollEntryCreateNestedManyWithoutTenantInput
 }
 
 export type TenantUncheckedCreateWithoutStaffProfilesInput = {
@@ -15358,6 +21590,17 @@ export type TenantUncheckedCreateWithoutStaffProfilesInput = {
   receivedConnectionRequests?: Prisma.TenantConnectionUncheckedCreateNestedManyWithoutReceiverTenantInput
   transfersSent?: Prisma.PatientTransferUncheckedCreateNestedManyWithoutSourceTenantInput
   transfersReceived?: Prisma.PatientTransferUncheckedCreateNestedManyWithoutDestinationTenantInput
+  tickets?: Prisma.TicketUncheckedCreateNestedManyWithoutTenantInput
+  ticketComments?: Prisma.TicketCommentUncheckedCreateNestedManyWithoutTenantInput
+  ticketAttachments?: Prisma.TicketAttachmentUncheckedCreateNestedManyWithoutTenantInput
+  ticketTags?: Prisma.TicketTagUncheckedCreateNestedManyWithoutTenantInput
+  ticketTagAssignments?: Prisma.TicketTagAssignmentUncheckedCreateNestedManyWithoutTenantInput
+  errorLogs?: Prisma.ErrorLogUncheckedCreateNestedManyWithoutTenantInput
+  featureFlags?: Prisma.FeatureFlagUncheckedCreateNestedManyWithoutTenantInput
+  announcements?: Prisma.AnnouncementUncheckedCreateNestedManyWithoutTenantInput
+  staffCompensations?: Prisma.StaffCompensationUncheckedCreateNestedManyWithoutTenantInput
+  payrollCycles?: Prisma.PayrollCycleUncheckedCreateNestedManyWithoutTenantInput
+  payrollEntries?: Prisma.PayrollEntryUncheckedCreateNestedManyWithoutTenantInput
 }
 
 export type TenantCreateOrConnectWithoutStaffProfilesInput = {
@@ -15457,6 +21700,17 @@ export type TenantUpdateWithoutStaffProfilesInput = {
   receivedConnectionRequests?: Prisma.TenantConnectionUpdateManyWithoutReceiverTenantNestedInput
   transfersSent?: Prisma.PatientTransferUpdateManyWithoutSourceTenantNestedInput
   transfersReceived?: Prisma.PatientTransferUpdateManyWithoutDestinationTenantNestedInput
+  tickets?: Prisma.TicketUpdateManyWithoutTenantNestedInput
+  ticketComments?: Prisma.TicketCommentUpdateManyWithoutTenantNestedInput
+  ticketAttachments?: Prisma.TicketAttachmentUpdateManyWithoutTenantNestedInput
+  ticketTags?: Prisma.TicketTagUpdateManyWithoutTenantNestedInput
+  ticketTagAssignments?: Prisma.TicketTagAssignmentUpdateManyWithoutTenantNestedInput
+  errorLogs?: Prisma.ErrorLogUpdateManyWithoutTenantNestedInput
+  featureFlags?: Prisma.FeatureFlagUpdateManyWithoutTenantNestedInput
+  announcements?: Prisma.AnnouncementUpdateManyWithoutTenantNestedInput
+  staffCompensations?: Prisma.StaffCompensationUpdateManyWithoutTenantNestedInput
+  payrollCycles?: Prisma.PayrollCycleUpdateManyWithoutTenantNestedInput
+  payrollEntries?: Prisma.PayrollEntryUpdateManyWithoutTenantNestedInput
 }
 
 export type TenantUncheckedUpdateWithoutStaffProfilesInput = {
@@ -15540,6 +21794,17 @@ export type TenantUncheckedUpdateWithoutStaffProfilesInput = {
   receivedConnectionRequests?: Prisma.TenantConnectionUncheckedUpdateManyWithoutReceiverTenantNestedInput
   transfersSent?: Prisma.PatientTransferUncheckedUpdateManyWithoutSourceTenantNestedInput
   transfersReceived?: Prisma.PatientTransferUncheckedUpdateManyWithoutDestinationTenantNestedInput
+  tickets?: Prisma.TicketUncheckedUpdateManyWithoutTenantNestedInput
+  ticketComments?: Prisma.TicketCommentUncheckedUpdateManyWithoutTenantNestedInput
+  ticketAttachments?: Prisma.TicketAttachmentUncheckedUpdateManyWithoutTenantNestedInput
+  ticketTags?: Prisma.TicketTagUncheckedUpdateManyWithoutTenantNestedInput
+  ticketTagAssignments?: Prisma.TicketTagAssignmentUncheckedUpdateManyWithoutTenantNestedInput
+  errorLogs?: Prisma.ErrorLogUncheckedUpdateManyWithoutTenantNestedInput
+  featureFlags?: Prisma.FeatureFlagUncheckedUpdateManyWithoutTenantNestedInput
+  announcements?: Prisma.AnnouncementUncheckedUpdateManyWithoutTenantNestedInput
+  staffCompensations?: Prisma.StaffCompensationUncheckedUpdateManyWithoutTenantNestedInput
+  payrollCycles?: Prisma.PayrollCycleUncheckedUpdateManyWithoutTenantNestedInput
+  payrollEntries?: Prisma.PayrollEntryUncheckedUpdateManyWithoutTenantNestedInput
 }
 
 export type TenantCreateWithoutStaffAssignmentsInput = {
@@ -15623,6 +21888,17 @@ export type TenantCreateWithoutStaffAssignmentsInput = {
   receivedConnectionRequests?: Prisma.TenantConnectionCreateNestedManyWithoutReceiverTenantInput
   transfersSent?: Prisma.PatientTransferCreateNestedManyWithoutSourceTenantInput
   transfersReceived?: Prisma.PatientTransferCreateNestedManyWithoutDestinationTenantInput
+  tickets?: Prisma.TicketCreateNestedManyWithoutTenantInput
+  ticketComments?: Prisma.TicketCommentCreateNestedManyWithoutTenantInput
+  ticketAttachments?: Prisma.TicketAttachmentCreateNestedManyWithoutTenantInput
+  ticketTags?: Prisma.TicketTagCreateNestedManyWithoutTenantInput
+  ticketTagAssignments?: Prisma.TicketTagAssignmentCreateNestedManyWithoutTenantInput
+  errorLogs?: Prisma.ErrorLogCreateNestedManyWithoutTenantInput
+  featureFlags?: Prisma.FeatureFlagCreateNestedManyWithoutTenantInput
+  announcements?: Prisma.AnnouncementCreateNestedManyWithoutTenantInput
+  staffCompensations?: Prisma.StaffCompensationCreateNestedManyWithoutTenantInput
+  payrollCycles?: Prisma.PayrollCycleCreateNestedManyWithoutTenantInput
+  payrollEntries?: Prisma.PayrollEntryCreateNestedManyWithoutTenantInput
 }
 
 export type TenantUncheckedCreateWithoutStaffAssignmentsInput = {
@@ -15706,6 +21982,17 @@ export type TenantUncheckedCreateWithoutStaffAssignmentsInput = {
   receivedConnectionRequests?: Prisma.TenantConnectionUncheckedCreateNestedManyWithoutReceiverTenantInput
   transfersSent?: Prisma.PatientTransferUncheckedCreateNestedManyWithoutSourceTenantInput
   transfersReceived?: Prisma.PatientTransferUncheckedCreateNestedManyWithoutDestinationTenantInput
+  tickets?: Prisma.TicketUncheckedCreateNestedManyWithoutTenantInput
+  ticketComments?: Prisma.TicketCommentUncheckedCreateNestedManyWithoutTenantInput
+  ticketAttachments?: Prisma.TicketAttachmentUncheckedCreateNestedManyWithoutTenantInput
+  ticketTags?: Prisma.TicketTagUncheckedCreateNestedManyWithoutTenantInput
+  ticketTagAssignments?: Prisma.TicketTagAssignmentUncheckedCreateNestedManyWithoutTenantInput
+  errorLogs?: Prisma.ErrorLogUncheckedCreateNestedManyWithoutTenantInput
+  featureFlags?: Prisma.FeatureFlagUncheckedCreateNestedManyWithoutTenantInput
+  announcements?: Prisma.AnnouncementUncheckedCreateNestedManyWithoutTenantInput
+  staffCompensations?: Prisma.StaffCompensationUncheckedCreateNestedManyWithoutTenantInput
+  payrollCycles?: Prisma.PayrollCycleUncheckedCreateNestedManyWithoutTenantInput
+  payrollEntries?: Prisma.PayrollEntryUncheckedCreateNestedManyWithoutTenantInput
 }
 
 export type TenantCreateOrConnectWithoutStaffAssignmentsInput = {
@@ -15805,6 +22092,17 @@ export type TenantUpdateWithoutStaffAssignmentsInput = {
   receivedConnectionRequests?: Prisma.TenantConnectionUpdateManyWithoutReceiverTenantNestedInput
   transfersSent?: Prisma.PatientTransferUpdateManyWithoutSourceTenantNestedInput
   transfersReceived?: Prisma.PatientTransferUpdateManyWithoutDestinationTenantNestedInput
+  tickets?: Prisma.TicketUpdateManyWithoutTenantNestedInput
+  ticketComments?: Prisma.TicketCommentUpdateManyWithoutTenantNestedInput
+  ticketAttachments?: Prisma.TicketAttachmentUpdateManyWithoutTenantNestedInput
+  ticketTags?: Prisma.TicketTagUpdateManyWithoutTenantNestedInput
+  ticketTagAssignments?: Prisma.TicketTagAssignmentUpdateManyWithoutTenantNestedInput
+  errorLogs?: Prisma.ErrorLogUpdateManyWithoutTenantNestedInput
+  featureFlags?: Prisma.FeatureFlagUpdateManyWithoutTenantNestedInput
+  announcements?: Prisma.AnnouncementUpdateManyWithoutTenantNestedInput
+  staffCompensations?: Prisma.StaffCompensationUpdateManyWithoutTenantNestedInput
+  payrollCycles?: Prisma.PayrollCycleUpdateManyWithoutTenantNestedInput
+  payrollEntries?: Prisma.PayrollEntryUpdateManyWithoutTenantNestedInput
 }
 
 export type TenantUncheckedUpdateWithoutStaffAssignmentsInput = {
@@ -15888,6 +22186,17 @@ export type TenantUncheckedUpdateWithoutStaffAssignmentsInput = {
   receivedConnectionRequests?: Prisma.TenantConnectionUncheckedUpdateManyWithoutReceiverTenantNestedInput
   transfersSent?: Prisma.PatientTransferUncheckedUpdateManyWithoutSourceTenantNestedInput
   transfersReceived?: Prisma.PatientTransferUncheckedUpdateManyWithoutDestinationTenantNestedInput
+  tickets?: Prisma.TicketUncheckedUpdateManyWithoutTenantNestedInput
+  ticketComments?: Prisma.TicketCommentUncheckedUpdateManyWithoutTenantNestedInput
+  ticketAttachments?: Prisma.TicketAttachmentUncheckedUpdateManyWithoutTenantNestedInput
+  ticketTags?: Prisma.TicketTagUncheckedUpdateManyWithoutTenantNestedInput
+  ticketTagAssignments?: Prisma.TicketTagAssignmentUncheckedUpdateManyWithoutTenantNestedInput
+  errorLogs?: Prisma.ErrorLogUncheckedUpdateManyWithoutTenantNestedInput
+  featureFlags?: Prisma.FeatureFlagUncheckedUpdateManyWithoutTenantNestedInput
+  announcements?: Prisma.AnnouncementUncheckedUpdateManyWithoutTenantNestedInput
+  staffCompensations?: Prisma.StaffCompensationUncheckedUpdateManyWithoutTenantNestedInput
+  payrollCycles?: Prisma.PayrollCycleUncheckedUpdateManyWithoutTenantNestedInput
+  payrollEntries?: Prisma.PayrollEntryUncheckedUpdateManyWithoutTenantNestedInput
 }
 
 export type TenantCreateWithoutStaffCredentialsInput = {
@@ -15971,6 +22280,17 @@ export type TenantCreateWithoutStaffCredentialsInput = {
   receivedConnectionRequests?: Prisma.TenantConnectionCreateNestedManyWithoutReceiverTenantInput
   transfersSent?: Prisma.PatientTransferCreateNestedManyWithoutSourceTenantInput
   transfersReceived?: Prisma.PatientTransferCreateNestedManyWithoutDestinationTenantInput
+  tickets?: Prisma.TicketCreateNestedManyWithoutTenantInput
+  ticketComments?: Prisma.TicketCommentCreateNestedManyWithoutTenantInput
+  ticketAttachments?: Prisma.TicketAttachmentCreateNestedManyWithoutTenantInput
+  ticketTags?: Prisma.TicketTagCreateNestedManyWithoutTenantInput
+  ticketTagAssignments?: Prisma.TicketTagAssignmentCreateNestedManyWithoutTenantInput
+  errorLogs?: Prisma.ErrorLogCreateNestedManyWithoutTenantInput
+  featureFlags?: Prisma.FeatureFlagCreateNestedManyWithoutTenantInput
+  announcements?: Prisma.AnnouncementCreateNestedManyWithoutTenantInput
+  staffCompensations?: Prisma.StaffCompensationCreateNestedManyWithoutTenantInput
+  payrollCycles?: Prisma.PayrollCycleCreateNestedManyWithoutTenantInput
+  payrollEntries?: Prisma.PayrollEntryCreateNestedManyWithoutTenantInput
 }
 
 export type TenantUncheckedCreateWithoutStaffCredentialsInput = {
@@ -16054,6 +22374,17 @@ export type TenantUncheckedCreateWithoutStaffCredentialsInput = {
   receivedConnectionRequests?: Prisma.TenantConnectionUncheckedCreateNestedManyWithoutReceiverTenantInput
   transfersSent?: Prisma.PatientTransferUncheckedCreateNestedManyWithoutSourceTenantInput
   transfersReceived?: Prisma.PatientTransferUncheckedCreateNestedManyWithoutDestinationTenantInput
+  tickets?: Prisma.TicketUncheckedCreateNestedManyWithoutTenantInput
+  ticketComments?: Prisma.TicketCommentUncheckedCreateNestedManyWithoutTenantInput
+  ticketAttachments?: Prisma.TicketAttachmentUncheckedCreateNestedManyWithoutTenantInput
+  ticketTags?: Prisma.TicketTagUncheckedCreateNestedManyWithoutTenantInput
+  ticketTagAssignments?: Prisma.TicketTagAssignmentUncheckedCreateNestedManyWithoutTenantInput
+  errorLogs?: Prisma.ErrorLogUncheckedCreateNestedManyWithoutTenantInput
+  featureFlags?: Prisma.FeatureFlagUncheckedCreateNestedManyWithoutTenantInput
+  announcements?: Prisma.AnnouncementUncheckedCreateNestedManyWithoutTenantInput
+  staffCompensations?: Prisma.StaffCompensationUncheckedCreateNestedManyWithoutTenantInput
+  payrollCycles?: Prisma.PayrollCycleUncheckedCreateNestedManyWithoutTenantInput
+  payrollEntries?: Prisma.PayrollEntryUncheckedCreateNestedManyWithoutTenantInput
 }
 
 export type TenantCreateOrConnectWithoutStaffCredentialsInput = {
@@ -16153,6 +22484,17 @@ export type TenantUpdateWithoutStaffCredentialsInput = {
   receivedConnectionRequests?: Prisma.TenantConnectionUpdateManyWithoutReceiverTenantNestedInput
   transfersSent?: Prisma.PatientTransferUpdateManyWithoutSourceTenantNestedInput
   transfersReceived?: Prisma.PatientTransferUpdateManyWithoutDestinationTenantNestedInput
+  tickets?: Prisma.TicketUpdateManyWithoutTenantNestedInput
+  ticketComments?: Prisma.TicketCommentUpdateManyWithoutTenantNestedInput
+  ticketAttachments?: Prisma.TicketAttachmentUpdateManyWithoutTenantNestedInput
+  ticketTags?: Prisma.TicketTagUpdateManyWithoutTenantNestedInput
+  ticketTagAssignments?: Prisma.TicketTagAssignmentUpdateManyWithoutTenantNestedInput
+  errorLogs?: Prisma.ErrorLogUpdateManyWithoutTenantNestedInput
+  featureFlags?: Prisma.FeatureFlagUpdateManyWithoutTenantNestedInput
+  announcements?: Prisma.AnnouncementUpdateManyWithoutTenantNestedInput
+  staffCompensations?: Prisma.StaffCompensationUpdateManyWithoutTenantNestedInput
+  payrollCycles?: Prisma.PayrollCycleUpdateManyWithoutTenantNestedInput
+  payrollEntries?: Prisma.PayrollEntryUpdateManyWithoutTenantNestedInput
 }
 
 export type TenantUncheckedUpdateWithoutStaffCredentialsInput = {
@@ -16236,6 +22578,17 @@ export type TenantUncheckedUpdateWithoutStaffCredentialsInput = {
   receivedConnectionRequests?: Prisma.TenantConnectionUncheckedUpdateManyWithoutReceiverTenantNestedInput
   transfersSent?: Prisma.PatientTransferUncheckedUpdateManyWithoutSourceTenantNestedInput
   transfersReceived?: Prisma.PatientTransferUncheckedUpdateManyWithoutDestinationTenantNestedInput
+  tickets?: Prisma.TicketUncheckedUpdateManyWithoutTenantNestedInput
+  ticketComments?: Prisma.TicketCommentUncheckedUpdateManyWithoutTenantNestedInput
+  ticketAttachments?: Prisma.TicketAttachmentUncheckedUpdateManyWithoutTenantNestedInput
+  ticketTags?: Prisma.TicketTagUncheckedUpdateManyWithoutTenantNestedInput
+  ticketTagAssignments?: Prisma.TicketTagAssignmentUncheckedUpdateManyWithoutTenantNestedInput
+  errorLogs?: Prisma.ErrorLogUncheckedUpdateManyWithoutTenantNestedInput
+  featureFlags?: Prisma.FeatureFlagUncheckedUpdateManyWithoutTenantNestedInput
+  announcements?: Prisma.AnnouncementUncheckedUpdateManyWithoutTenantNestedInput
+  staffCompensations?: Prisma.StaffCompensationUncheckedUpdateManyWithoutTenantNestedInput
+  payrollCycles?: Prisma.PayrollCycleUncheckedUpdateManyWithoutTenantNestedInput
+  payrollEntries?: Prisma.PayrollEntryUncheckedUpdateManyWithoutTenantNestedInput
 }
 
 export type TenantCreateWithoutWardsInput = {
@@ -16319,6 +22672,17 @@ export type TenantCreateWithoutWardsInput = {
   receivedConnectionRequests?: Prisma.TenantConnectionCreateNestedManyWithoutReceiverTenantInput
   transfersSent?: Prisma.PatientTransferCreateNestedManyWithoutSourceTenantInput
   transfersReceived?: Prisma.PatientTransferCreateNestedManyWithoutDestinationTenantInput
+  tickets?: Prisma.TicketCreateNestedManyWithoutTenantInput
+  ticketComments?: Prisma.TicketCommentCreateNestedManyWithoutTenantInput
+  ticketAttachments?: Prisma.TicketAttachmentCreateNestedManyWithoutTenantInput
+  ticketTags?: Prisma.TicketTagCreateNestedManyWithoutTenantInput
+  ticketTagAssignments?: Prisma.TicketTagAssignmentCreateNestedManyWithoutTenantInput
+  errorLogs?: Prisma.ErrorLogCreateNestedManyWithoutTenantInput
+  featureFlags?: Prisma.FeatureFlagCreateNestedManyWithoutTenantInput
+  announcements?: Prisma.AnnouncementCreateNestedManyWithoutTenantInput
+  staffCompensations?: Prisma.StaffCompensationCreateNestedManyWithoutTenantInput
+  payrollCycles?: Prisma.PayrollCycleCreateNestedManyWithoutTenantInput
+  payrollEntries?: Prisma.PayrollEntryCreateNestedManyWithoutTenantInput
 }
 
 export type TenantUncheckedCreateWithoutWardsInput = {
@@ -16402,6 +22766,17 @@ export type TenantUncheckedCreateWithoutWardsInput = {
   receivedConnectionRequests?: Prisma.TenantConnectionUncheckedCreateNestedManyWithoutReceiverTenantInput
   transfersSent?: Prisma.PatientTransferUncheckedCreateNestedManyWithoutSourceTenantInput
   transfersReceived?: Prisma.PatientTransferUncheckedCreateNestedManyWithoutDestinationTenantInput
+  tickets?: Prisma.TicketUncheckedCreateNestedManyWithoutTenantInput
+  ticketComments?: Prisma.TicketCommentUncheckedCreateNestedManyWithoutTenantInput
+  ticketAttachments?: Prisma.TicketAttachmentUncheckedCreateNestedManyWithoutTenantInput
+  ticketTags?: Prisma.TicketTagUncheckedCreateNestedManyWithoutTenantInput
+  ticketTagAssignments?: Prisma.TicketTagAssignmentUncheckedCreateNestedManyWithoutTenantInput
+  errorLogs?: Prisma.ErrorLogUncheckedCreateNestedManyWithoutTenantInput
+  featureFlags?: Prisma.FeatureFlagUncheckedCreateNestedManyWithoutTenantInput
+  announcements?: Prisma.AnnouncementUncheckedCreateNestedManyWithoutTenantInput
+  staffCompensations?: Prisma.StaffCompensationUncheckedCreateNestedManyWithoutTenantInput
+  payrollCycles?: Prisma.PayrollCycleUncheckedCreateNestedManyWithoutTenantInput
+  payrollEntries?: Prisma.PayrollEntryUncheckedCreateNestedManyWithoutTenantInput
 }
 
 export type TenantCreateOrConnectWithoutWardsInput = {
@@ -16501,6 +22876,17 @@ export type TenantUpdateWithoutWardsInput = {
   receivedConnectionRequests?: Prisma.TenantConnectionUpdateManyWithoutReceiverTenantNestedInput
   transfersSent?: Prisma.PatientTransferUpdateManyWithoutSourceTenantNestedInput
   transfersReceived?: Prisma.PatientTransferUpdateManyWithoutDestinationTenantNestedInput
+  tickets?: Prisma.TicketUpdateManyWithoutTenantNestedInput
+  ticketComments?: Prisma.TicketCommentUpdateManyWithoutTenantNestedInput
+  ticketAttachments?: Prisma.TicketAttachmentUpdateManyWithoutTenantNestedInput
+  ticketTags?: Prisma.TicketTagUpdateManyWithoutTenantNestedInput
+  ticketTagAssignments?: Prisma.TicketTagAssignmentUpdateManyWithoutTenantNestedInput
+  errorLogs?: Prisma.ErrorLogUpdateManyWithoutTenantNestedInput
+  featureFlags?: Prisma.FeatureFlagUpdateManyWithoutTenantNestedInput
+  announcements?: Prisma.AnnouncementUpdateManyWithoutTenantNestedInput
+  staffCompensations?: Prisma.StaffCompensationUpdateManyWithoutTenantNestedInput
+  payrollCycles?: Prisma.PayrollCycleUpdateManyWithoutTenantNestedInput
+  payrollEntries?: Prisma.PayrollEntryUpdateManyWithoutTenantNestedInput
 }
 
 export type TenantUncheckedUpdateWithoutWardsInput = {
@@ -16584,6 +22970,17 @@ export type TenantUncheckedUpdateWithoutWardsInput = {
   receivedConnectionRequests?: Prisma.TenantConnectionUncheckedUpdateManyWithoutReceiverTenantNestedInput
   transfersSent?: Prisma.PatientTransferUncheckedUpdateManyWithoutSourceTenantNestedInput
   transfersReceived?: Prisma.PatientTransferUncheckedUpdateManyWithoutDestinationTenantNestedInput
+  tickets?: Prisma.TicketUncheckedUpdateManyWithoutTenantNestedInput
+  ticketComments?: Prisma.TicketCommentUncheckedUpdateManyWithoutTenantNestedInput
+  ticketAttachments?: Prisma.TicketAttachmentUncheckedUpdateManyWithoutTenantNestedInput
+  ticketTags?: Prisma.TicketTagUncheckedUpdateManyWithoutTenantNestedInput
+  ticketTagAssignments?: Prisma.TicketTagAssignmentUncheckedUpdateManyWithoutTenantNestedInput
+  errorLogs?: Prisma.ErrorLogUncheckedUpdateManyWithoutTenantNestedInput
+  featureFlags?: Prisma.FeatureFlagUncheckedUpdateManyWithoutTenantNestedInput
+  announcements?: Prisma.AnnouncementUncheckedUpdateManyWithoutTenantNestedInput
+  staffCompensations?: Prisma.StaffCompensationUncheckedUpdateManyWithoutTenantNestedInput
+  payrollCycles?: Prisma.PayrollCycleUncheckedUpdateManyWithoutTenantNestedInput
+  payrollEntries?: Prisma.PayrollEntryUncheckedUpdateManyWithoutTenantNestedInput
 }
 
 export type TenantCreateWithoutAllergiesInput = {
@@ -16667,6 +23064,17 @@ export type TenantCreateWithoutAllergiesInput = {
   receivedConnectionRequests?: Prisma.TenantConnectionCreateNestedManyWithoutReceiverTenantInput
   transfersSent?: Prisma.PatientTransferCreateNestedManyWithoutSourceTenantInput
   transfersReceived?: Prisma.PatientTransferCreateNestedManyWithoutDestinationTenantInput
+  tickets?: Prisma.TicketCreateNestedManyWithoutTenantInput
+  ticketComments?: Prisma.TicketCommentCreateNestedManyWithoutTenantInput
+  ticketAttachments?: Prisma.TicketAttachmentCreateNestedManyWithoutTenantInput
+  ticketTags?: Prisma.TicketTagCreateNestedManyWithoutTenantInput
+  ticketTagAssignments?: Prisma.TicketTagAssignmentCreateNestedManyWithoutTenantInput
+  errorLogs?: Prisma.ErrorLogCreateNestedManyWithoutTenantInput
+  featureFlags?: Prisma.FeatureFlagCreateNestedManyWithoutTenantInput
+  announcements?: Prisma.AnnouncementCreateNestedManyWithoutTenantInput
+  staffCompensations?: Prisma.StaffCompensationCreateNestedManyWithoutTenantInput
+  payrollCycles?: Prisma.PayrollCycleCreateNestedManyWithoutTenantInput
+  payrollEntries?: Prisma.PayrollEntryCreateNestedManyWithoutTenantInput
 }
 
 export type TenantUncheckedCreateWithoutAllergiesInput = {
@@ -16750,6 +23158,17 @@ export type TenantUncheckedCreateWithoutAllergiesInput = {
   receivedConnectionRequests?: Prisma.TenantConnectionUncheckedCreateNestedManyWithoutReceiverTenantInput
   transfersSent?: Prisma.PatientTransferUncheckedCreateNestedManyWithoutSourceTenantInput
   transfersReceived?: Prisma.PatientTransferUncheckedCreateNestedManyWithoutDestinationTenantInput
+  tickets?: Prisma.TicketUncheckedCreateNestedManyWithoutTenantInput
+  ticketComments?: Prisma.TicketCommentUncheckedCreateNestedManyWithoutTenantInput
+  ticketAttachments?: Prisma.TicketAttachmentUncheckedCreateNestedManyWithoutTenantInput
+  ticketTags?: Prisma.TicketTagUncheckedCreateNestedManyWithoutTenantInput
+  ticketTagAssignments?: Prisma.TicketTagAssignmentUncheckedCreateNestedManyWithoutTenantInput
+  errorLogs?: Prisma.ErrorLogUncheckedCreateNestedManyWithoutTenantInput
+  featureFlags?: Prisma.FeatureFlagUncheckedCreateNestedManyWithoutTenantInput
+  announcements?: Prisma.AnnouncementUncheckedCreateNestedManyWithoutTenantInput
+  staffCompensations?: Prisma.StaffCompensationUncheckedCreateNestedManyWithoutTenantInput
+  payrollCycles?: Prisma.PayrollCycleUncheckedCreateNestedManyWithoutTenantInput
+  payrollEntries?: Prisma.PayrollEntryUncheckedCreateNestedManyWithoutTenantInput
 }
 
 export type TenantCreateOrConnectWithoutAllergiesInput = {
@@ -16849,6 +23268,17 @@ export type TenantUpdateWithoutAllergiesInput = {
   receivedConnectionRequests?: Prisma.TenantConnectionUpdateManyWithoutReceiverTenantNestedInput
   transfersSent?: Prisma.PatientTransferUpdateManyWithoutSourceTenantNestedInput
   transfersReceived?: Prisma.PatientTransferUpdateManyWithoutDestinationTenantNestedInput
+  tickets?: Prisma.TicketUpdateManyWithoutTenantNestedInput
+  ticketComments?: Prisma.TicketCommentUpdateManyWithoutTenantNestedInput
+  ticketAttachments?: Prisma.TicketAttachmentUpdateManyWithoutTenantNestedInput
+  ticketTags?: Prisma.TicketTagUpdateManyWithoutTenantNestedInput
+  ticketTagAssignments?: Prisma.TicketTagAssignmentUpdateManyWithoutTenantNestedInput
+  errorLogs?: Prisma.ErrorLogUpdateManyWithoutTenantNestedInput
+  featureFlags?: Prisma.FeatureFlagUpdateManyWithoutTenantNestedInput
+  announcements?: Prisma.AnnouncementUpdateManyWithoutTenantNestedInput
+  staffCompensations?: Prisma.StaffCompensationUpdateManyWithoutTenantNestedInput
+  payrollCycles?: Prisma.PayrollCycleUpdateManyWithoutTenantNestedInput
+  payrollEntries?: Prisma.PayrollEntryUpdateManyWithoutTenantNestedInput
 }
 
 export type TenantUncheckedUpdateWithoutAllergiesInput = {
@@ -16932,6 +23362,17 @@ export type TenantUncheckedUpdateWithoutAllergiesInput = {
   receivedConnectionRequests?: Prisma.TenantConnectionUncheckedUpdateManyWithoutReceiverTenantNestedInput
   transfersSent?: Prisma.PatientTransferUncheckedUpdateManyWithoutSourceTenantNestedInput
   transfersReceived?: Prisma.PatientTransferUncheckedUpdateManyWithoutDestinationTenantNestedInput
+  tickets?: Prisma.TicketUncheckedUpdateManyWithoutTenantNestedInput
+  ticketComments?: Prisma.TicketCommentUncheckedUpdateManyWithoutTenantNestedInput
+  ticketAttachments?: Prisma.TicketAttachmentUncheckedUpdateManyWithoutTenantNestedInput
+  ticketTags?: Prisma.TicketTagUncheckedUpdateManyWithoutTenantNestedInput
+  ticketTagAssignments?: Prisma.TicketTagAssignmentUncheckedUpdateManyWithoutTenantNestedInput
+  errorLogs?: Prisma.ErrorLogUncheckedUpdateManyWithoutTenantNestedInput
+  featureFlags?: Prisma.FeatureFlagUncheckedUpdateManyWithoutTenantNestedInput
+  announcements?: Prisma.AnnouncementUncheckedUpdateManyWithoutTenantNestedInput
+  staffCompensations?: Prisma.StaffCompensationUncheckedUpdateManyWithoutTenantNestedInput
+  payrollCycles?: Prisma.PayrollCycleUncheckedUpdateManyWithoutTenantNestedInput
+  payrollEntries?: Prisma.PayrollEntryUncheckedUpdateManyWithoutTenantNestedInput
 }
 
 export type TenantCreateWithoutEmergencyContactsInput = {
@@ -17015,6 +23456,17 @@ export type TenantCreateWithoutEmergencyContactsInput = {
   receivedConnectionRequests?: Prisma.TenantConnectionCreateNestedManyWithoutReceiverTenantInput
   transfersSent?: Prisma.PatientTransferCreateNestedManyWithoutSourceTenantInput
   transfersReceived?: Prisma.PatientTransferCreateNestedManyWithoutDestinationTenantInput
+  tickets?: Prisma.TicketCreateNestedManyWithoutTenantInput
+  ticketComments?: Prisma.TicketCommentCreateNestedManyWithoutTenantInput
+  ticketAttachments?: Prisma.TicketAttachmentCreateNestedManyWithoutTenantInput
+  ticketTags?: Prisma.TicketTagCreateNestedManyWithoutTenantInput
+  ticketTagAssignments?: Prisma.TicketTagAssignmentCreateNestedManyWithoutTenantInput
+  errorLogs?: Prisma.ErrorLogCreateNestedManyWithoutTenantInput
+  featureFlags?: Prisma.FeatureFlagCreateNestedManyWithoutTenantInput
+  announcements?: Prisma.AnnouncementCreateNestedManyWithoutTenantInput
+  staffCompensations?: Prisma.StaffCompensationCreateNestedManyWithoutTenantInput
+  payrollCycles?: Prisma.PayrollCycleCreateNestedManyWithoutTenantInput
+  payrollEntries?: Prisma.PayrollEntryCreateNestedManyWithoutTenantInput
 }
 
 export type TenantUncheckedCreateWithoutEmergencyContactsInput = {
@@ -17098,6 +23550,17 @@ export type TenantUncheckedCreateWithoutEmergencyContactsInput = {
   receivedConnectionRequests?: Prisma.TenantConnectionUncheckedCreateNestedManyWithoutReceiverTenantInput
   transfersSent?: Prisma.PatientTransferUncheckedCreateNestedManyWithoutSourceTenantInput
   transfersReceived?: Prisma.PatientTransferUncheckedCreateNestedManyWithoutDestinationTenantInput
+  tickets?: Prisma.TicketUncheckedCreateNestedManyWithoutTenantInput
+  ticketComments?: Prisma.TicketCommentUncheckedCreateNestedManyWithoutTenantInput
+  ticketAttachments?: Prisma.TicketAttachmentUncheckedCreateNestedManyWithoutTenantInput
+  ticketTags?: Prisma.TicketTagUncheckedCreateNestedManyWithoutTenantInput
+  ticketTagAssignments?: Prisma.TicketTagAssignmentUncheckedCreateNestedManyWithoutTenantInput
+  errorLogs?: Prisma.ErrorLogUncheckedCreateNestedManyWithoutTenantInput
+  featureFlags?: Prisma.FeatureFlagUncheckedCreateNestedManyWithoutTenantInput
+  announcements?: Prisma.AnnouncementUncheckedCreateNestedManyWithoutTenantInput
+  staffCompensations?: Prisma.StaffCompensationUncheckedCreateNestedManyWithoutTenantInput
+  payrollCycles?: Prisma.PayrollCycleUncheckedCreateNestedManyWithoutTenantInput
+  payrollEntries?: Prisma.PayrollEntryUncheckedCreateNestedManyWithoutTenantInput
 }
 
 export type TenantCreateOrConnectWithoutEmergencyContactsInput = {
@@ -17197,6 +23660,17 @@ export type TenantUpdateWithoutEmergencyContactsInput = {
   receivedConnectionRequests?: Prisma.TenantConnectionUpdateManyWithoutReceiverTenantNestedInput
   transfersSent?: Prisma.PatientTransferUpdateManyWithoutSourceTenantNestedInput
   transfersReceived?: Prisma.PatientTransferUpdateManyWithoutDestinationTenantNestedInput
+  tickets?: Prisma.TicketUpdateManyWithoutTenantNestedInput
+  ticketComments?: Prisma.TicketCommentUpdateManyWithoutTenantNestedInput
+  ticketAttachments?: Prisma.TicketAttachmentUpdateManyWithoutTenantNestedInput
+  ticketTags?: Prisma.TicketTagUpdateManyWithoutTenantNestedInput
+  ticketTagAssignments?: Prisma.TicketTagAssignmentUpdateManyWithoutTenantNestedInput
+  errorLogs?: Prisma.ErrorLogUpdateManyWithoutTenantNestedInput
+  featureFlags?: Prisma.FeatureFlagUpdateManyWithoutTenantNestedInput
+  announcements?: Prisma.AnnouncementUpdateManyWithoutTenantNestedInput
+  staffCompensations?: Prisma.StaffCompensationUpdateManyWithoutTenantNestedInput
+  payrollCycles?: Prisma.PayrollCycleUpdateManyWithoutTenantNestedInput
+  payrollEntries?: Prisma.PayrollEntryUpdateManyWithoutTenantNestedInput
 }
 
 export type TenantUncheckedUpdateWithoutEmergencyContactsInput = {
@@ -17280,6 +23754,17 @@ export type TenantUncheckedUpdateWithoutEmergencyContactsInput = {
   receivedConnectionRequests?: Prisma.TenantConnectionUncheckedUpdateManyWithoutReceiverTenantNestedInput
   transfersSent?: Prisma.PatientTransferUncheckedUpdateManyWithoutSourceTenantNestedInput
   transfersReceived?: Prisma.PatientTransferUncheckedUpdateManyWithoutDestinationTenantNestedInput
+  tickets?: Prisma.TicketUncheckedUpdateManyWithoutTenantNestedInput
+  ticketComments?: Prisma.TicketCommentUncheckedUpdateManyWithoutTenantNestedInput
+  ticketAttachments?: Prisma.TicketAttachmentUncheckedUpdateManyWithoutTenantNestedInput
+  ticketTags?: Prisma.TicketTagUncheckedUpdateManyWithoutTenantNestedInput
+  ticketTagAssignments?: Prisma.TicketTagAssignmentUncheckedUpdateManyWithoutTenantNestedInput
+  errorLogs?: Prisma.ErrorLogUncheckedUpdateManyWithoutTenantNestedInput
+  featureFlags?: Prisma.FeatureFlagUncheckedUpdateManyWithoutTenantNestedInput
+  announcements?: Prisma.AnnouncementUncheckedUpdateManyWithoutTenantNestedInput
+  staffCompensations?: Prisma.StaffCompensationUncheckedUpdateManyWithoutTenantNestedInput
+  payrollCycles?: Prisma.PayrollCycleUncheckedUpdateManyWithoutTenantNestedInput
+  payrollEntries?: Prisma.PayrollEntryUncheckedUpdateManyWithoutTenantNestedInput
 }
 
 export type TenantCreateWithoutInsurancePoliciesInput = {
@@ -17363,6 +23848,17 @@ export type TenantCreateWithoutInsurancePoliciesInput = {
   receivedConnectionRequests?: Prisma.TenantConnectionCreateNestedManyWithoutReceiverTenantInput
   transfersSent?: Prisma.PatientTransferCreateNestedManyWithoutSourceTenantInput
   transfersReceived?: Prisma.PatientTransferCreateNestedManyWithoutDestinationTenantInput
+  tickets?: Prisma.TicketCreateNestedManyWithoutTenantInput
+  ticketComments?: Prisma.TicketCommentCreateNestedManyWithoutTenantInput
+  ticketAttachments?: Prisma.TicketAttachmentCreateNestedManyWithoutTenantInput
+  ticketTags?: Prisma.TicketTagCreateNestedManyWithoutTenantInput
+  ticketTagAssignments?: Prisma.TicketTagAssignmentCreateNestedManyWithoutTenantInput
+  errorLogs?: Prisma.ErrorLogCreateNestedManyWithoutTenantInput
+  featureFlags?: Prisma.FeatureFlagCreateNestedManyWithoutTenantInput
+  announcements?: Prisma.AnnouncementCreateNestedManyWithoutTenantInput
+  staffCompensations?: Prisma.StaffCompensationCreateNestedManyWithoutTenantInput
+  payrollCycles?: Prisma.PayrollCycleCreateNestedManyWithoutTenantInput
+  payrollEntries?: Prisma.PayrollEntryCreateNestedManyWithoutTenantInput
 }
 
 export type TenantUncheckedCreateWithoutInsurancePoliciesInput = {
@@ -17446,6 +23942,17 @@ export type TenantUncheckedCreateWithoutInsurancePoliciesInput = {
   receivedConnectionRequests?: Prisma.TenantConnectionUncheckedCreateNestedManyWithoutReceiverTenantInput
   transfersSent?: Prisma.PatientTransferUncheckedCreateNestedManyWithoutSourceTenantInput
   transfersReceived?: Prisma.PatientTransferUncheckedCreateNestedManyWithoutDestinationTenantInput
+  tickets?: Prisma.TicketUncheckedCreateNestedManyWithoutTenantInput
+  ticketComments?: Prisma.TicketCommentUncheckedCreateNestedManyWithoutTenantInput
+  ticketAttachments?: Prisma.TicketAttachmentUncheckedCreateNestedManyWithoutTenantInput
+  ticketTags?: Prisma.TicketTagUncheckedCreateNestedManyWithoutTenantInput
+  ticketTagAssignments?: Prisma.TicketTagAssignmentUncheckedCreateNestedManyWithoutTenantInput
+  errorLogs?: Prisma.ErrorLogUncheckedCreateNestedManyWithoutTenantInput
+  featureFlags?: Prisma.FeatureFlagUncheckedCreateNestedManyWithoutTenantInput
+  announcements?: Prisma.AnnouncementUncheckedCreateNestedManyWithoutTenantInput
+  staffCompensations?: Prisma.StaffCompensationUncheckedCreateNestedManyWithoutTenantInput
+  payrollCycles?: Prisma.PayrollCycleUncheckedCreateNestedManyWithoutTenantInput
+  payrollEntries?: Prisma.PayrollEntryUncheckedCreateNestedManyWithoutTenantInput
 }
 
 export type TenantCreateOrConnectWithoutInsurancePoliciesInput = {
@@ -17545,6 +24052,17 @@ export type TenantUpdateWithoutInsurancePoliciesInput = {
   receivedConnectionRequests?: Prisma.TenantConnectionUpdateManyWithoutReceiverTenantNestedInput
   transfersSent?: Prisma.PatientTransferUpdateManyWithoutSourceTenantNestedInput
   transfersReceived?: Prisma.PatientTransferUpdateManyWithoutDestinationTenantNestedInput
+  tickets?: Prisma.TicketUpdateManyWithoutTenantNestedInput
+  ticketComments?: Prisma.TicketCommentUpdateManyWithoutTenantNestedInput
+  ticketAttachments?: Prisma.TicketAttachmentUpdateManyWithoutTenantNestedInput
+  ticketTags?: Prisma.TicketTagUpdateManyWithoutTenantNestedInput
+  ticketTagAssignments?: Prisma.TicketTagAssignmentUpdateManyWithoutTenantNestedInput
+  errorLogs?: Prisma.ErrorLogUpdateManyWithoutTenantNestedInput
+  featureFlags?: Prisma.FeatureFlagUpdateManyWithoutTenantNestedInput
+  announcements?: Prisma.AnnouncementUpdateManyWithoutTenantNestedInput
+  staffCompensations?: Prisma.StaffCompensationUpdateManyWithoutTenantNestedInput
+  payrollCycles?: Prisma.PayrollCycleUpdateManyWithoutTenantNestedInput
+  payrollEntries?: Prisma.PayrollEntryUpdateManyWithoutTenantNestedInput
 }
 
 export type TenantUncheckedUpdateWithoutInsurancePoliciesInput = {
@@ -17628,6 +24146,17 @@ export type TenantUncheckedUpdateWithoutInsurancePoliciesInput = {
   receivedConnectionRequests?: Prisma.TenantConnectionUncheckedUpdateManyWithoutReceiverTenantNestedInput
   transfersSent?: Prisma.PatientTransferUncheckedUpdateManyWithoutSourceTenantNestedInput
   transfersReceived?: Prisma.PatientTransferUncheckedUpdateManyWithoutDestinationTenantNestedInput
+  tickets?: Prisma.TicketUncheckedUpdateManyWithoutTenantNestedInput
+  ticketComments?: Prisma.TicketCommentUncheckedUpdateManyWithoutTenantNestedInput
+  ticketAttachments?: Prisma.TicketAttachmentUncheckedUpdateManyWithoutTenantNestedInput
+  ticketTags?: Prisma.TicketTagUncheckedUpdateManyWithoutTenantNestedInput
+  ticketTagAssignments?: Prisma.TicketTagAssignmentUncheckedUpdateManyWithoutTenantNestedInput
+  errorLogs?: Prisma.ErrorLogUncheckedUpdateManyWithoutTenantNestedInput
+  featureFlags?: Prisma.FeatureFlagUncheckedUpdateManyWithoutTenantNestedInput
+  announcements?: Prisma.AnnouncementUncheckedUpdateManyWithoutTenantNestedInput
+  staffCompensations?: Prisma.StaffCompensationUncheckedUpdateManyWithoutTenantNestedInput
+  payrollCycles?: Prisma.PayrollCycleUncheckedUpdateManyWithoutTenantNestedInput
+  payrollEntries?: Prisma.PayrollEntryUncheckedUpdateManyWithoutTenantNestedInput
 }
 
 export type TenantCreateWithoutPatientsInput = {
@@ -17711,6 +24240,17 @@ export type TenantCreateWithoutPatientsInput = {
   receivedConnectionRequests?: Prisma.TenantConnectionCreateNestedManyWithoutReceiverTenantInput
   transfersSent?: Prisma.PatientTransferCreateNestedManyWithoutSourceTenantInput
   transfersReceived?: Prisma.PatientTransferCreateNestedManyWithoutDestinationTenantInput
+  tickets?: Prisma.TicketCreateNestedManyWithoutTenantInput
+  ticketComments?: Prisma.TicketCommentCreateNestedManyWithoutTenantInput
+  ticketAttachments?: Prisma.TicketAttachmentCreateNestedManyWithoutTenantInput
+  ticketTags?: Prisma.TicketTagCreateNestedManyWithoutTenantInput
+  ticketTagAssignments?: Prisma.TicketTagAssignmentCreateNestedManyWithoutTenantInput
+  errorLogs?: Prisma.ErrorLogCreateNestedManyWithoutTenantInput
+  featureFlags?: Prisma.FeatureFlagCreateNestedManyWithoutTenantInput
+  announcements?: Prisma.AnnouncementCreateNestedManyWithoutTenantInput
+  staffCompensations?: Prisma.StaffCompensationCreateNestedManyWithoutTenantInput
+  payrollCycles?: Prisma.PayrollCycleCreateNestedManyWithoutTenantInput
+  payrollEntries?: Prisma.PayrollEntryCreateNestedManyWithoutTenantInput
 }
 
 export type TenantUncheckedCreateWithoutPatientsInput = {
@@ -17794,6 +24334,17 @@ export type TenantUncheckedCreateWithoutPatientsInput = {
   receivedConnectionRequests?: Prisma.TenantConnectionUncheckedCreateNestedManyWithoutReceiverTenantInput
   transfersSent?: Prisma.PatientTransferUncheckedCreateNestedManyWithoutSourceTenantInput
   transfersReceived?: Prisma.PatientTransferUncheckedCreateNestedManyWithoutDestinationTenantInput
+  tickets?: Prisma.TicketUncheckedCreateNestedManyWithoutTenantInput
+  ticketComments?: Prisma.TicketCommentUncheckedCreateNestedManyWithoutTenantInput
+  ticketAttachments?: Prisma.TicketAttachmentUncheckedCreateNestedManyWithoutTenantInput
+  ticketTags?: Prisma.TicketTagUncheckedCreateNestedManyWithoutTenantInput
+  ticketTagAssignments?: Prisma.TicketTagAssignmentUncheckedCreateNestedManyWithoutTenantInput
+  errorLogs?: Prisma.ErrorLogUncheckedCreateNestedManyWithoutTenantInput
+  featureFlags?: Prisma.FeatureFlagUncheckedCreateNestedManyWithoutTenantInput
+  announcements?: Prisma.AnnouncementUncheckedCreateNestedManyWithoutTenantInput
+  staffCompensations?: Prisma.StaffCompensationUncheckedCreateNestedManyWithoutTenantInput
+  payrollCycles?: Prisma.PayrollCycleUncheckedCreateNestedManyWithoutTenantInput
+  payrollEntries?: Prisma.PayrollEntryUncheckedCreateNestedManyWithoutTenantInput
 }
 
 export type TenantCreateOrConnectWithoutPatientsInput = {
@@ -17893,6 +24444,17 @@ export type TenantUpdateWithoutPatientsInput = {
   receivedConnectionRequests?: Prisma.TenantConnectionUpdateManyWithoutReceiverTenantNestedInput
   transfersSent?: Prisma.PatientTransferUpdateManyWithoutSourceTenantNestedInput
   transfersReceived?: Prisma.PatientTransferUpdateManyWithoutDestinationTenantNestedInput
+  tickets?: Prisma.TicketUpdateManyWithoutTenantNestedInput
+  ticketComments?: Prisma.TicketCommentUpdateManyWithoutTenantNestedInput
+  ticketAttachments?: Prisma.TicketAttachmentUpdateManyWithoutTenantNestedInput
+  ticketTags?: Prisma.TicketTagUpdateManyWithoutTenantNestedInput
+  ticketTagAssignments?: Prisma.TicketTagAssignmentUpdateManyWithoutTenantNestedInput
+  errorLogs?: Prisma.ErrorLogUpdateManyWithoutTenantNestedInput
+  featureFlags?: Prisma.FeatureFlagUpdateManyWithoutTenantNestedInput
+  announcements?: Prisma.AnnouncementUpdateManyWithoutTenantNestedInput
+  staffCompensations?: Prisma.StaffCompensationUpdateManyWithoutTenantNestedInput
+  payrollCycles?: Prisma.PayrollCycleUpdateManyWithoutTenantNestedInput
+  payrollEntries?: Prisma.PayrollEntryUpdateManyWithoutTenantNestedInput
 }
 
 export type TenantUncheckedUpdateWithoutPatientsInput = {
@@ -17976,6 +24538,17 @@ export type TenantUncheckedUpdateWithoutPatientsInput = {
   receivedConnectionRequests?: Prisma.TenantConnectionUncheckedUpdateManyWithoutReceiverTenantNestedInput
   transfersSent?: Prisma.PatientTransferUncheckedUpdateManyWithoutSourceTenantNestedInput
   transfersReceived?: Prisma.PatientTransferUncheckedUpdateManyWithoutDestinationTenantNestedInput
+  tickets?: Prisma.TicketUncheckedUpdateManyWithoutTenantNestedInput
+  ticketComments?: Prisma.TicketCommentUncheckedUpdateManyWithoutTenantNestedInput
+  ticketAttachments?: Prisma.TicketAttachmentUncheckedUpdateManyWithoutTenantNestedInput
+  ticketTags?: Prisma.TicketTagUncheckedUpdateManyWithoutTenantNestedInput
+  ticketTagAssignments?: Prisma.TicketTagAssignmentUncheckedUpdateManyWithoutTenantNestedInput
+  errorLogs?: Prisma.ErrorLogUncheckedUpdateManyWithoutTenantNestedInput
+  featureFlags?: Prisma.FeatureFlagUncheckedUpdateManyWithoutTenantNestedInput
+  announcements?: Prisma.AnnouncementUncheckedUpdateManyWithoutTenantNestedInput
+  staffCompensations?: Prisma.StaffCompensationUncheckedUpdateManyWithoutTenantNestedInput
+  payrollCycles?: Prisma.PayrollCycleUncheckedUpdateManyWithoutTenantNestedInput
+  payrollEntries?: Prisma.PayrollEntryUncheckedUpdateManyWithoutTenantNestedInput
 }
 
 export type TenantCreateWithoutPatientAccountInput = {
@@ -18059,6 +24632,17 @@ export type TenantCreateWithoutPatientAccountInput = {
   receivedConnectionRequests?: Prisma.TenantConnectionCreateNestedManyWithoutReceiverTenantInput
   transfersSent?: Prisma.PatientTransferCreateNestedManyWithoutSourceTenantInput
   transfersReceived?: Prisma.PatientTransferCreateNestedManyWithoutDestinationTenantInput
+  tickets?: Prisma.TicketCreateNestedManyWithoutTenantInput
+  ticketComments?: Prisma.TicketCommentCreateNestedManyWithoutTenantInput
+  ticketAttachments?: Prisma.TicketAttachmentCreateNestedManyWithoutTenantInput
+  ticketTags?: Prisma.TicketTagCreateNestedManyWithoutTenantInput
+  ticketTagAssignments?: Prisma.TicketTagAssignmentCreateNestedManyWithoutTenantInput
+  errorLogs?: Prisma.ErrorLogCreateNestedManyWithoutTenantInput
+  featureFlags?: Prisma.FeatureFlagCreateNestedManyWithoutTenantInput
+  announcements?: Prisma.AnnouncementCreateNestedManyWithoutTenantInput
+  staffCompensations?: Prisma.StaffCompensationCreateNestedManyWithoutTenantInput
+  payrollCycles?: Prisma.PayrollCycleCreateNestedManyWithoutTenantInput
+  payrollEntries?: Prisma.PayrollEntryCreateNestedManyWithoutTenantInput
 }
 
 export type TenantUncheckedCreateWithoutPatientAccountInput = {
@@ -18142,6 +24726,17 @@ export type TenantUncheckedCreateWithoutPatientAccountInput = {
   receivedConnectionRequests?: Prisma.TenantConnectionUncheckedCreateNestedManyWithoutReceiverTenantInput
   transfersSent?: Prisma.PatientTransferUncheckedCreateNestedManyWithoutSourceTenantInput
   transfersReceived?: Prisma.PatientTransferUncheckedCreateNestedManyWithoutDestinationTenantInput
+  tickets?: Prisma.TicketUncheckedCreateNestedManyWithoutTenantInput
+  ticketComments?: Prisma.TicketCommentUncheckedCreateNestedManyWithoutTenantInput
+  ticketAttachments?: Prisma.TicketAttachmentUncheckedCreateNestedManyWithoutTenantInput
+  ticketTags?: Prisma.TicketTagUncheckedCreateNestedManyWithoutTenantInput
+  ticketTagAssignments?: Prisma.TicketTagAssignmentUncheckedCreateNestedManyWithoutTenantInput
+  errorLogs?: Prisma.ErrorLogUncheckedCreateNestedManyWithoutTenantInput
+  featureFlags?: Prisma.FeatureFlagUncheckedCreateNestedManyWithoutTenantInput
+  announcements?: Prisma.AnnouncementUncheckedCreateNestedManyWithoutTenantInput
+  staffCompensations?: Prisma.StaffCompensationUncheckedCreateNestedManyWithoutTenantInput
+  payrollCycles?: Prisma.PayrollCycleUncheckedCreateNestedManyWithoutTenantInput
+  payrollEntries?: Prisma.PayrollEntryUncheckedCreateNestedManyWithoutTenantInput
 }
 
 export type TenantCreateOrConnectWithoutPatientAccountInput = {
@@ -18241,6 +24836,17 @@ export type TenantUpdateWithoutPatientAccountInput = {
   receivedConnectionRequests?: Prisma.TenantConnectionUpdateManyWithoutReceiverTenantNestedInput
   transfersSent?: Prisma.PatientTransferUpdateManyWithoutSourceTenantNestedInput
   transfersReceived?: Prisma.PatientTransferUpdateManyWithoutDestinationTenantNestedInput
+  tickets?: Prisma.TicketUpdateManyWithoutTenantNestedInput
+  ticketComments?: Prisma.TicketCommentUpdateManyWithoutTenantNestedInput
+  ticketAttachments?: Prisma.TicketAttachmentUpdateManyWithoutTenantNestedInput
+  ticketTags?: Prisma.TicketTagUpdateManyWithoutTenantNestedInput
+  ticketTagAssignments?: Prisma.TicketTagAssignmentUpdateManyWithoutTenantNestedInput
+  errorLogs?: Prisma.ErrorLogUpdateManyWithoutTenantNestedInput
+  featureFlags?: Prisma.FeatureFlagUpdateManyWithoutTenantNestedInput
+  announcements?: Prisma.AnnouncementUpdateManyWithoutTenantNestedInput
+  staffCompensations?: Prisma.StaffCompensationUpdateManyWithoutTenantNestedInput
+  payrollCycles?: Prisma.PayrollCycleUpdateManyWithoutTenantNestedInput
+  payrollEntries?: Prisma.PayrollEntryUpdateManyWithoutTenantNestedInput
 }
 
 export type TenantUncheckedUpdateWithoutPatientAccountInput = {
@@ -18324,6 +24930,17 @@ export type TenantUncheckedUpdateWithoutPatientAccountInput = {
   receivedConnectionRequests?: Prisma.TenantConnectionUncheckedUpdateManyWithoutReceiverTenantNestedInput
   transfersSent?: Prisma.PatientTransferUncheckedUpdateManyWithoutSourceTenantNestedInput
   transfersReceived?: Prisma.PatientTransferUncheckedUpdateManyWithoutDestinationTenantNestedInput
+  tickets?: Prisma.TicketUncheckedUpdateManyWithoutTenantNestedInput
+  ticketComments?: Prisma.TicketCommentUncheckedUpdateManyWithoutTenantNestedInput
+  ticketAttachments?: Prisma.TicketAttachmentUncheckedUpdateManyWithoutTenantNestedInput
+  ticketTags?: Prisma.TicketTagUncheckedUpdateManyWithoutTenantNestedInput
+  ticketTagAssignments?: Prisma.TicketTagAssignmentUncheckedUpdateManyWithoutTenantNestedInput
+  errorLogs?: Prisma.ErrorLogUncheckedUpdateManyWithoutTenantNestedInput
+  featureFlags?: Prisma.FeatureFlagUncheckedUpdateManyWithoutTenantNestedInput
+  announcements?: Prisma.AnnouncementUncheckedUpdateManyWithoutTenantNestedInput
+  staffCompensations?: Prisma.StaffCompensationUncheckedUpdateManyWithoutTenantNestedInput
+  payrollCycles?: Prisma.PayrollCycleUncheckedUpdateManyWithoutTenantNestedInput
+  payrollEntries?: Prisma.PayrollEntryUncheckedUpdateManyWithoutTenantNestedInput
 }
 
 export type TenantCreateWithoutSentConnectionRequestsInput = {
@@ -18407,6 +25024,17 @@ export type TenantCreateWithoutSentConnectionRequestsInput = {
   receivedConnectionRequests?: Prisma.TenantConnectionCreateNestedManyWithoutReceiverTenantInput
   transfersSent?: Prisma.PatientTransferCreateNestedManyWithoutSourceTenantInput
   transfersReceived?: Prisma.PatientTransferCreateNestedManyWithoutDestinationTenantInput
+  tickets?: Prisma.TicketCreateNestedManyWithoutTenantInput
+  ticketComments?: Prisma.TicketCommentCreateNestedManyWithoutTenantInput
+  ticketAttachments?: Prisma.TicketAttachmentCreateNestedManyWithoutTenantInput
+  ticketTags?: Prisma.TicketTagCreateNestedManyWithoutTenantInput
+  ticketTagAssignments?: Prisma.TicketTagAssignmentCreateNestedManyWithoutTenantInput
+  errorLogs?: Prisma.ErrorLogCreateNestedManyWithoutTenantInput
+  featureFlags?: Prisma.FeatureFlagCreateNestedManyWithoutTenantInput
+  announcements?: Prisma.AnnouncementCreateNestedManyWithoutTenantInput
+  staffCompensations?: Prisma.StaffCompensationCreateNestedManyWithoutTenantInput
+  payrollCycles?: Prisma.PayrollCycleCreateNestedManyWithoutTenantInput
+  payrollEntries?: Prisma.PayrollEntryCreateNestedManyWithoutTenantInput
 }
 
 export type TenantUncheckedCreateWithoutSentConnectionRequestsInput = {
@@ -18490,6 +25118,17 @@ export type TenantUncheckedCreateWithoutSentConnectionRequestsInput = {
   receivedConnectionRequests?: Prisma.TenantConnectionUncheckedCreateNestedManyWithoutReceiverTenantInput
   transfersSent?: Prisma.PatientTransferUncheckedCreateNestedManyWithoutSourceTenantInput
   transfersReceived?: Prisma.PatientTransferUncheckedCreateNestedManyWithoutDestinationTenantInput
+  tickets?: Prisma.TicketUncheckedCreateNestedManyWithoutTenantInput
+  ticketComments?: Prisma.TicketCommentUncheckedCreateNestedManyWithoutTenantInput
+  ticketAttachments?: Prisma.TicketAttachmentUncheckedCreateNestedManyWithoutTenantInput
+  ticketTags?: Prisma.TicketTagUncheckedCreateNestedManyWithoutTenantInput
+  ticketTagAssignments?: Prisma.TicketTagAssignmentUncheckedCreateNestedManyWithoutTenantInput
+  errorLogs?: Prisma.ErrorLogUncheckedCreateNestedManyWithoutTenantInput
+  featureFlags?: Prisma.FeatureFlagUncheckedCreateNestedManyWithoutTenantInput
+  announcements?: Prisma.AnnouncementUncheckedCreateNestedManyWithoutTenantInput
+  staffCompensations?: Prisma.StaffCompensationUncheckedCreateNestedManyWithoutTenantInput
+  payrollCycles?: Prisma.PayrollCycleUncheckedCreateNestedManyWithoutTenantInput
+  payrollEntries?: Prisma.PayrollEntryUncheckedCreateNestedManyWithoutTenantInput
 }
 
 export type TenantCreateOrConnectWithoutSentConnectionRequestsInput = {
@@ -18578,6 +25217,17 @@ export type TenantCreateWithoutReceivedConnectionRequestsInput = {
   sentConnectionRequests?: Prisma.TenantConnectionCreateNestedManyWithoutRequesterTenantInput
   transfersSent?: Prisma.PatientTransferCreateNestedManyWithoutSourceTenantInput
   transfersReceived?: Prisma.PatientTransferCreateNestedManyWithoutDestinationTenantInput
+  tickets?: Prisma.TicketCreateNestedManyWithoutTenantInput
+  ticketComments?: Prisma.TicketCommentCreateNestedManyWithoutTenantInput
+  ticketAttachments?: Prisma.TicketAttachmentCreateNestedManyWithoutTenantInput
+  ticketTags?: Prisma.TicketTagCreateNestedManyWithoutTenantInput
+  ticketTagAssignments?: Prisma.TicketTagAssignmentCreateNestedManyWithoutTenantInput
+  errorLogs?: Prisma.ErrorLogCreateNestedManyWithoutTenantInput
+  featureFlags?: Prisma.FeatureFlagCreateNestedManyWithoutTenantInput
+  announcements?: Prisma.AnnouncementCreateNestedManyWithoutTenantInput
+  staffCompensations?: Prisma.StaffCompensationCreateNestedManyWithoutTenantInput
+  payrollCycles?: Prisma.PayrollCycleCreateNestedManyWithoutTenantInput
+  payrollEntries?: Prisma.PayrollEntryCreateNestedManyWithoutTenantInput
 }
 
 export type TenantUncheckedCreateWithoutReceivedConnectionRequestsInput = {
@@ -18661,6 +25311,17 @@ export type TenantUncheckedCreateWithoutReceivedConnectionRequestsInput = {
   sentConnectionRequests?: Prisma.TenantConnectionUncheckedCreateNestedManyWithoutRequesterTenantInput
   transfersSent?: Prisma.PatientTransferUncheckedCreateNestedManyWithoutSourceTenantInput
   transfersReceived?: Prisma.PatientTransferUncheckedCreateNestedManyWithoutDestinationTenantInput
+  tickets?: Prisma.TicketUncheckedCreateNestedManyWithoutTenantInput
+  ticketComments?: Prisma.TicketCommentUncheckedCreateNestedManyWithoutTenantInput
+  ticketAttachments?: Prisma.TicketAttachmentUncheckedCreateNestedManyWithoutTenantInput
+  ticketTags?: Prisma.TicketTagUncheckedCreateNestedManyWithoutTenantInput
+  ticketTagAssignments?: Prisma.TicketTagAssignmentUncheckedCreateNestedManyWithoutTenantInput
+  errorLogs?: Prisma.ErrorLogUncheckedCreateNestedManyWithoutTenantInput
+  featureFlags?: Prisma.FeatureFlagUncheckedCreateNestedManyWithoutTenantInput
+  announcements?: Prisma.AnnouncementUncheckedCreateNestedManyWithoutTenantInput
+  staffCompensations?: Prisma.StaffCompensationUncheckedCreateNestedManyWithoutTenantInput
+  payrollCycles?: Prisma.PayrollCycleUncheckedCreateNestedManyWithoutTenantInput
+  payrollEntries?: Prisma.PayrollEntryUncheckedCreateNestedManyWithoutTenantInput
 }
 
 export type TenantCreateOrConnectWithoutReceivedConnectionRequestsInput = {
@@ -18760,6 +25421,17 @@ export type TenantUpdateWithoutSentConnectionRequestsInput = {
   receivedConnectionRequests?: Prisma.TenantConnectionUpdateManyWithoutReceiverTenantNestedInput
   transfersSent?: Prisma.PatientTransferUpdateManyWithoutSourceTenantNestedInput
   transfersReceived?: Prisma.PatientTransferUpdateManyWithoutDestinationTenantNestedInput
+  tickets?: Prisma.TicketUpdateManyWithoutTenantNestedInput
+  ticketComments?: Prisma.TicketCommentUpdateManyWithoutTenantNestedInput
+  ticketAttachments?: Prisma.TicketAttachmentUpdateManyWithoutTenantNestedInput
+  ticketTags?: Prisma.TicketTagUpdateManyWithoutTenantNestedInput
+  ticketTagAssignments?: Prisma.TicketTagAssignmentUpdateManyWithoutTenantNestedInput
+  errorLogs?: Prisma.ErrorLogUpdateManyWithoutTenantNestedInput
+  featureFlags?: Prisma.FeatureFlagUpdateManyWithoutTenantNestedInput
+  announcements?: Prisma.AnnouncementUpdateManyWithoutTenantNestedInput
+  staffCompensations?: Prisma.StaffCompensationUpdateManyWithoutTenantNestedInput
+  payrollCycles?: Prisma.PayrollCycleUpdateManyWithoutTenantNestedInput
+  payrollEntries?: Prisma.PayrollEntryUpdateManyWithoutTenantNestedInput
 }
 
 export type TenantUncheckedUpdateWithoutSentConnectionRequestsInput = {
@@ -18843,6 +25515,17 @@ export type TenantUncheckedUpdateWithoutSentConnectionRequestsInput = {
   receivedConnectionRequests?: Prisma.TenantConnectionUncheckedUpdateManyWithoutReceiverTenantNestedInput
   transfersSent?: Prisma.PatientTransferUncheckedUpdateManyWithoutSourceTenantNestedInput
   transfersReceived?: Prisma.PatientTransferUncheckedUpdateManyWithoutDestinationTenantNestedInput
+  tickets?: Prisma.TicketUncheckedUpdateManyWithoutTenantNestedInput
+  ticketComments?: Prisma.TicketCommentUncheckedUpdateManyWithoutTenantNestedInput
+  ticketAttachments?: Prisma.TicketAttachmentUncheckedUpdateManyWithoutTenantNestedInput
+  ticketTags?: Prisma.TicketTagUncheckedUpdateManyWithoutTenantNestedInput
+  ticketTagAssignments?: Prisma.TicketTagAssignmentUncheckedUpdateManyWithoutTenantNestedInput
+  errorLogs?: Prisma.ErrorLogUncheckedUpdateManyWithoutTenantNestedInput
+  featureFlags?: Prisma.FeatureFlagUncheckedUpdateManyWithoutTenantNestedInput
+  announcements?: Prisma.AnnouncementUncheckedUpdateManyWithoutTenantNestedInput
+  staffCompensations?: Prisma.StaffCompensationUncheckedUpdateManyWithoutTenantNestedInput
+  payrollCycles?: Prisma.PayrollCycleUncheckedUpdateManyWithoutTenantNestedInput
+  payrollEntries?: Prisma.PayrollEntryUncheckedUpdateManyWithoutTenantNestedInput
 }
 
 export type TenantUpsertWithoutReceivedConnectionRequestsInput = {
@@ -18937,6 +25620,17 @@ export type TenantUpdateWithoutReceivedConnectionRequestsInput = {
   sentConnectionRequests?: Prisma.TenantConnectionUpdateManyWithoutRequesterTenantNestedInput
   transfersSent?: Prisma.PatientTransferUpdateManyWithoutSourceTenantNestedInput
   transfersReceived?: Prisma.PatientTransferUpdateManyWithoutDestinationTenantNestedInput
+  tickets?: Prisma.TicketUpdateManyWithoutTenantNestedInput
+  ticketComments?: Prisma.TicketCommentUpdateManyWithoutTenantNestedInput
+  ticketAttachments?: Prisma.TicketAttachmentUpdateManyWithoutTenantNestedInput
+  ticketTags?: Prisma.TicketTagUpdateManyWithoutTenantNestedInput
+  ticketTagAssignments?: Prisma.TicketTagAssignmentUpdateManyWithoutTenantNestedInput
+  errorLogs?: Prisma.ErrorLogUpdateManyWithoutTenantNestedInput
+  featureFlags?: Prisma.FeatureFlagUpdateManyWithoutTenantNestedInput
+  announcements?: Prisma.AnnouncementUpdateManyWithoutTenantNestedInput
+  staffCompensations?: Prisma.StaffCompensationUpdateManyWithoutTenantNestedInput
+  payrollCycles?: Prisma.PayrollCycleUpdateManyWithoutTenantNestedInput
+  payrollEntries?: Prisma.PayrollEntryUpdateManyWithoutTenantNestedInput
 }
 
 export type TenantUncheckedUpdateWithoutReceivedConnectionRequestsInput = {
@@ -19020,6 +25714,17 @@ export type TenantUncheckedUpdateWithoutReceivedConnectionRequestsInput = {
   sentConnectionRequests?: Prisma.TenantConnectionUncheckedUpdateManyWithoutRequesterTenantNestedInput
   transfersSent?: Prisma.PatientTransferUncheckedUpdateManyWithoutSourceTenantNestedInput
   transfersReceived?: Prisma.PatientTransferUncheckedUpdateManyWithoutDestinationTenantNestedInput
+  tickets?: Prisma.TicketUncheckedUpdateManyWithoutTenantNestedInput
+  ticketComments?: Prisma.TicketCommentUncheckedUpdateManyWithoutTenantNestedInput
+  ticketAttachments?: Prisma.TicketAttachmentUncheckedUpdateManyWithoutTenantNestedInput
+  ticketTags?: Prisma.TicketTagUncheckedUpdateManyWithoutTenantNestedInput
+  ticketTagAssignments?: Prisma.TicketTagAssignmentUncheckedUpdateManyWithoutTenantNestedInput
+  errorLogs?: Prisma.ErrorLogUncheckedUpdateManyWithoutTenantNestedInput
+  featureFlags?: Prisma.FeatureFlagUncheckedUpdateManyWithoutTenantNestedInput
+  announcements?: Prisma.AnnouncementUncheckedUpdateManyWithoutTenantNestedInput
+  staffCompensations?: Prisma.StaffCompensationUncheckedUpdateManyWithoutTenantNestedInput
+  payrollCycles?: Prisma.PayrollCycleUncheckedUpdateManyWithoutTenantNestedInput
+  payrollEntries?: Prisma.PayrollEntryUncheckedUpdateManyWithoutTenantNestedInput
 }
 
 export type TenantCreateWithoutTransfersSentInput = {
@@ -19103,6 +25808,17 @@ export type TenantCreateWithoutTransfersSentInput = {
   sentConnectionRequests?: Prisma.TenantConnectionCreateNestedManyWithoutRequesterTenantInput
   receivedConnectionRequests?: Prisma.TenantConnectionCreateNestedManyWithoutReceiverTenantInput
   transfersReceived?: Prisma.PatientTransferCreateNestedManyWithoutDestinationTenantInput
+  tickets?: Prisma.TicketCreateNestedManyWithoutTenantInput
+  ticketComments?: Prisma.TicketCommentCreateNestedManyWithoutTenantInput
+  ticketAttachments?: Prisma.TicketAttachmentCreateNestedManyWithoutTenantInput
+  ticketTags?: Prisma.TicketTagCreateNestedManyWithoutTenantInput
+  ticketTagAssignments?: Prisma.TicketTagAssignmentCreateNestedManyWithoutTenantInput
+  errorLogs?: Prisma.ErrorLogCreateNestedManyWithoutTenantInput
+  featureFlags?: Prisma.FeatureFlagCreateNestedManyWithoutTenantInput
+  announcements?: Prisma.AnnouncementCreateNestedManyWithoutTenantInput
+  staffCompensations?: Prisma.StaffCompensationCreateNestedManyWithoutTenantInput
+  payrollCycles?: Prisma.PayrollCycleCreateNestedManyWithoutTenantInput
+  payrollEntries?: Prisma.PayrollEntryCreateNestedManyWithoutTenantInput
 }
 
 export type TenantUncheckedCreateWithoutTransfersSentInput = {
@@ -19186,6 +25902,17 @@ export type TenantUncheckedCreateWithoutTransfersSentInput = {
   sentConnectionRequests?: Prisma.TenantConnectionUncheckedCreateNestedManyWithoutRequesterTenantInput
   receivedConnectionRequests?: Prisma.TenantConnectionUncheckedCreateNestedManyWithoutReceiverTenantInput
   transfersReceived?: Prisma.PatientTransferUncheckedCreateNestedManyWithoutDestinationTenantInput
+  tickets?: Prisma.TicketUncheckedCreateNestedManyWithoutTenantInput
+  ticketComments?: Prisma.TicketCommentUncheckedCreateNestedManyWithoutTenantInput
+  ticketAttachments?: Prisma.TicketAttachmentUncheckedCreateNestedManyWithoutTenantInput
+  ticketTags?: Prisma.TicketTagUncheckedCreateNestedManyWithoutTenantInput
+  ticketTagAssignments?: Prisma.TicketTagAssignmentUncheckedCreateNestedManyWithoutTenantInput
+  errorLogs?: Prisma.ErrorLogUncheckedCreateNestedManyWithoutTenantInput
+  featureFlags?: Prisma.FeatureFlagUncheckedCreateNestedManyWithoutTenantInput
+  announcements?: Prisma.AnnouncementUncheckedCreateNestedManyWithoutTenantInput
+  staffCompensations?: Prisma.StaffCompensationUncheckedCreateNestedManyWithoutTenantInput
+  payrollCycles?: Prisma.PayrollCycleUncheckedCreateNestedManyWithoutTenantInput
+  payrollEntries?: Prisma.PayrollEntryUncheckedCreateNestedManyWithoutTenantInput
 }
 
 export type TenantCreateOrConnectWithoutTransfersSentInput = {
@@ -19274,6 +26001,17 @@ export type TenantCreateWithoutTransfersReceivedInput = {
   sentConnectionRequests?: Prisma.TenantConnectionCreateNestedManyWithoutRequesterTenantInput
   receivedConnectionRequests?: Prisma.TenantConnectionCreateNestedManyWithoutReceiverTenantInput
   transfersSent?: Prisma.PatientTransferCreateNestedManyWithoutSourceTenantInput
+  tickets?: Prisma.TicketCreateNestedManyWithoutTenantInput
+  ticketComments?: Prisma.TicketCommentCreateNestedManyWithoutTenantInput
+  ticketAttachments?: Prisma.TicketAttachmentCreateNestedManyWithoutTenantInput
+  ticketTags?: Prisma.TicketTagCreateNestedManyWithoutTenantInput
+  ticketTagAssignments?: Prisma.TicketTagAssignmentCreateNestedManyWithoutTenantInput
+  errorLogs?: Prisma.ErrorLogCreateNestedManyWithoutTenantInput
+  featureFlags?: Prisma.FeatureFlagCreateNestedManyWithoutTenantInput
+  announcements?: Prisma.AnnouncementCreateNestedManyWithoutTenantInput
+  staffCompensations?: Prisma.StaffCompensationCreateNestedManyWithoutTenantInput
+  payrollCycles?: Prisma.PayrollCycleCreateNestedManyWithoutTenantInput
+  payrollEntries?: Prisma.PayrollEntryCreateNestedManyWithoutTenantInput
 }
 
 export type TenantUncheckedCreateWithoutTransfersReceivedInput = {
@@ -19357,6 +26095,17 @@ export type TenantUncheckedCreateWithoutTransfersReceivedInput = {
   sentConnectionRequests?: Prisma.TenantConnectionUncheckedCreateNestedManyWithoutRequesterTenantInput
   receivedConnectionRequests?: Prisma.TenantConnectionUncheckedCreateNestedManyWithoutReceiverTenantInput
   transfersSent?: Prisma.PatientTransferUncheckedCreateNestedManyWithoutSourceTenantInput
+  tickets?: Prisma.TicketUncheckedCreateNestedManyWithoutTenantInput
+  ticketComments?: Prisma.TicketCommentUncheckedCreateNestedManyWithoutTenantInput
+  ticketAttachments?: Prisma.TicketAttachmentUncheckedCreateNestedManyWithoutTenantInput
+  ticketTags?: Prisma.TicketTagUncheckedCreateNestedManyWithoutTenantInput
+  ticketTagAssignments?: Prisma.TicketTagAssignmentUncheckedCreateNestedManyWithoutTenantInput
+  errorLogs?: Prisma.ErrorLogUncheckedCreateNestedManyWithoutTenantInput
+  featureFlags?: Prisma.FeatureFlagUncheckedCreateNestedManyWithoutTenantInput
+  announcements?: Prisma.AnnouncementUncheckedCreateNestedManyWithoutTenantInput
+  staffCompensations?: Prisma.StaffCompensationUncheckedCreateNestedManyWithoutTenantInput
+  payrollCycles?: Prisma.PayrollCycleUncheckedCreateNestedManyWithoutTenantInput
+  payrollEntries?: Prisma.PayrollEntryUncheckedCreateNestedManyWithoutTenantInput
 }
 
 export type TenantCreateOrConnectWithoutTransfersReceivedInput = {
@@ -19456,6 +26205,17 @@ export type TenantUpdateWithoutTransfersSentInput = {
   sentConnectionRequests?: Prisma.TenantConnectionUpdateManyWithoutRequesterTenantNestedInput
   receivedConnectionRequests?: Prisma.TenantConnectionUpdateManyWithoutReceiverTenantNestedInput
   transfersReceived?: Prisma.PatientTransferUpdateManyWithoutDestinationTenantNestedInput
+  tickets?: Prisma.TicketUpdateManyWithoutTenantNestedInput
+  ticketComments?: Prisma.TicketCommentUpdateManyWithoutTenantNestedInput
+  ticketAttachments?: Prisma.TicketAttachmentUpdateManyWithoutTenantNestedInput
+  ticketTags?: Prisma.TicketTagUpdateManyWithoutTenantNestedInput
+  ticketTagAssignments?: Prisma.TicketTagAssignmentUpdateManyWithoutTenantNestedInput
+  errorLogs?: Prisma.ErrorLogUpdateManyWithoutTenantNestedInput
+  featureFlags?: Prisma.FeatureFlagUpdateManyWithoutTenantNestedInput
+  announcements?: Prisma.AnnouncementUpdateManyWithoutTenantNestedInput
+  staffCompensations?: Prisma.StaffCompensationUpdateManyWithoutTenantNestedInput
+  payrollCycles?: Prisma.PayrollCycleUpdateManyWithoutTenantNestedInput
+  payrollEntries?: Prisma.PayrollEntryUpdateManyWithoutTenantNestedInput
 }
 
 export type TenantUncheckedUpdateWithoutTransfersSentInput = {
@@ -19539,6 +26299,17 @@ export type TenantUncheckedUpdateWithoutTransfersSentInput = {
   sentConnectionRequests?: Prisma.TenantConnectionUncheckedUpdateManyWithoutRequesterTenantNestedInput
   receivedConnectionRequests?: Prisma.TenantConnectionUncheckedUpdateManyWithoutReceiverTenantNestedInput
   transfersReceived?: Prisma.PatientTransferUncheckedUpdateManyWithoutDestinationTenantNestedInput
+  tickets?: Prisma.TicketUncheckedUpdateManyWithoutTenantNestedInput
+  ticketComments?: Prisma.TicketCommentUncheckedUpdateManyWithoutTenantNestedInput
+  ticketAttachments?: Prisma.TicketAttachmentUncheckedUpdateManyWithoutTenantNestedInput
+  ticketTags?: Prisma.TicketTagUncheckedUpdateManyWithoutTenantNestedInput
+  ticketTagAssignments?: Prisma.TicketTagAssignmentUncheckedUpdateManyWithoutTenantNestedInput
+  errorLogs?: Prisma.ErrorLogUncheckedUpdateManyWithoutTenantNestedInput
+  featureFlags?: Prisma.FeatureFlagUncheckedUpdateManyWithoutTenantNestedInput
+  announcements?: Prisma.AnnouncementUncheckedUpdateManyWithoutTenantNestedInput
+  staffCompensations?: Prisma.StaffCompensationUncheckedUpdateManyWithoutTenantNestedInput
+  payrollCycles?: Prisma.PayrollCycleUncheckedUpdateManyWithoutTenantNestedInput
+  payrollEntries?: Prisma.PayrollEntryUncheckedUpdateManyWithoutTenantNestedInput
 }
 
 export type TenantUpsertWithoutTransfersReceivedInput = {
@@ -19633,6 +26404,17 @@ export type TenantUpdateWithoutTransfersReceivedInput = {
   sentConnectionRequests?: Prisma.TenantConnectionUpdateManyWithoutRequesterTenantNestedInput
   receivedConnectionRequests?: Prisma.TenantConnectionUpdateManyWithoutReceiverTenantNestedInput
   transfersSent?: Prisma.PatientTransferUpdateManyWithoutSourceTenantNestedInput
+  tickets?: Prisma.TicketUpdateManyWithoutTenantNestedInput
+  ticketComments?: Prisma.TicketCommentUpdateManyWithoutTenantNestedInput
+  ticketAttachments?: Prisma.TicketAttachmentUpdateManyWithoutTenantNestedInput
+  ticketTags?: Prisma.TicketTagUpdateManyWithoutTenantNestedInput
+  ticketTagAssignments?: Prisma.TicketTagAssignmentUpdateManyWithoutTenantNestedInput
+  errorLogs?: Prisma.ErrorLogUpdateManyWithoutTenantNestedInput
+  featureFlags?: Prisma.FeatureFlagUpdateManyWithoutTenantNestedInput
+  announcements?: Prisma.AnnouncementUpdateManyWithoutTenantNestedInput
+  staffCompensations?: Prisma.StaffCompensationUpdateManyWithoutTenantNestedInput
+  payrollCycles?: Prisma.PayrollCycleUpdateManyWithoutTenantNestedInput
+  payrollEntries?: Prisma.PayrollEntryUpdateManyWithoutTenantNestedInput
 }
 
 export type TenantUncheckedUpdateWithoutTransfersReceivedInput = {
@@ -19716,6 +26498,17 @@ export type TenantUncheckedUpdateWithoutTransfersReceivedInput = {
   sentConnectionRequests?: Prisma.TenantConnectionUncheckedUpdateManyWithoutRequesterTenantNestedInput
   receivedConnectionRequests?: Prisma.TenantConnectionUncheckedUpdateManyWithoutReceiverTenantNestedInput
   transfersSent?: Prisma.PatientTransferUncheckedUpdateManyWithoutSourceTenantNestedInput
+  tickets?: Prisma.TicketUncheckedUpdateManyWithoutTenantNestedInput
+  ticketComments?: Prisma.TicketCommentUncheckedUpdateManyWithoutTenantNestedInput
+  ticketAttachments?: Prisma.TicketAttachmentUncheckedUpdateManyWithoutTenantNestedInput
+  ticketTags?: Prisma.TicketTagUncheckedUpdateManyWithoutTenantNestedInput
+  ticketTagAssignments?: Prisma.TicketTagAssignmentUncheckedUpdateManyWithoutTenantNestedInput
+  errorLogs?: Prisma.ErrorLogUncheckedUpdateManyWithoutTenantNestedInput
+  featureFlags?: Prisma.FeatureFlagUncheckedUpdateManyWithoutTenantNestedInput
+  announcements?: Prisma.AnnouncementUncheckedUpdateManyWithoutTenantNestedInput
+  staffCompensations?: Prisma.StaffCompensationUncheckedUpdateManyWithoutTenantNestedInput
+  payrollCycles?: Prisma.PayrollCycleUncheckedUpdateManyWithoutTenantNestedInput
+  payrollEntries?: Prisma.PayrollEntryUncheckedUpdateManyWithoutTenantNestedInput
 }
 
 export type TenantCreateWithoutDispenseRecordsInput = {
@@ -19799,6 +26592,17 @@ export type TenantCreateWithoutDispenseRecordsInput = {
   receivedConnectionRequests?: Prisma.TenantConnectionCreateNestedManyWithoutReceiverTenantInput
   transfersSent?: Prisma.PatientTransferCreateNestedManyWithoutSourceTenantInput
   transfersReceived?: Prisma.PatientTransferCreateNestedManyWithoutDestinationTenantInput
+  tickets?: Prisma.TicketCreateNestedManyWithoutTenantInput
+  ticketComments?: Prisma.TicketCommentCreateNestedManyWithoutTenantInput
+  ticketAttachments?: Prisma.TicketAttachmentCreateNestedManyWithoutTenantInput
+  ticketTags?: Prisma.TicketTagCreateNestedManyWithoutTenantInput
+  ticketTagAssignments?: Prisma.TicketTagAssignmentCreateNestedManyWithoutTenantInput
+  errorLogs?: Prisma.ErrorLogCreateNestedManyWithoutTenantInput
+  featureFlags?: Prisma.FeatureFlagCreateNestedManyWithoutTenantInput
+  announcements?: Prisma.AnnouncementCreateNestedManyWithoutTenantInput
+  staffCompensations?: Prisma.StaffCompensationCreateNestedManyWithoutTenantInput
+  payrollCycles?: Prisma.PayrollCycleCreateNestedManyWithoutTenantInput
+  payrollEntries?: Prisma.PayrollEntryCreateNestedManyWithoutTenantInput
 }
 
 export type TenantUncheckedCreateWithoutDispenseRecordsInput = {
@@ -19882,6 +26686,17 @@ export type TenantUncheckedCreateWithoutDispenseRecordsInput = {
   receivedConnectionRequests?: Prisma.TenantConnectionUncheckedCreateNestedManyWithoutReceiverTenantInput
   transfersSent?: Prisma.PatientTransferUncheckedCreateNestedManyWithoutSourceTenantInput
   transfersReceived?: Prisma.PatientTransferUncheckedCreateNestedManyWithoutDestinationTenantInput
+  tickets?: Prisma.TicketUncheckedCreateNestedManyWithoutTenantInput
+  ticketComments?: Prisma.TicketCommentUncheckedCreateNestedManyWithoutTenantInput
+  ticketAttachments?: Prisma.TicketAttachmentUncheckedCreateNestedManyWithoutTenantInput
+  ticketTags?: Prisma.TicketTagUncheckedCreateNestedManyWithoutTenantInput
+  ticketTagAssignments?: Prisma.TicketTagAssignmentUncheckedCreateNestedManyWithoutTenantInput
+  errorLogs?: Prisma.ErrorLogUncheckedCreateNestedManyWithoutTenantInput
+  featureFlags?: Prisma.FeatureFlagUncheckedCreateNestedManyWithoutTenantInput
+  announcements?: Prisma.AnnouncementUncheckedCreateNestedManyWithoutTenantInput
+  staffCompensations?: Prisma.StaffCompensationUncheckedCreateNestedManyWithoutTenantInput
+  payrollCycles?: Prisma.PayrollCycleUncheckedCreateNestedManyWithoutTenantInput
+  payrollEntries?: Prisma.PayrollEntryUncheckedCreateNestedManyWithoutTenantInput
 }
 
 export type TenantCreateOrConnectWithoutDispenseRecordsInput = {
@@ -19981,6 +26796,17 @@ export type TenantUpdateWithoutDispenseRecordsInput = {
   receivedConnectionRequests?: Prisma.TenantConnectionUpdateManyWithoutReceiverTenantNestedInput
   transfersSent?: Prisma.PatientTransferUpdateManyWithoutSourceTenantNestedInput
   transfersReceived?: Prisma.PatientTransferUpdateManyWithoutDestinationTenantNestedInput
+  tickets?: Prisma.TicketUpdateManyWithoutTenantNestedInput
+  ticketComments?: Prisma.TicketCommentUpdateManyWithoutTenantNestedInput
+  ticketAttachments?: Prisma.TicketAttachmentUpdateManyWithoutTenantNestedInput
+  ticketTags?: Prisma.TicketTagUpdateManyWithoutTenantNestedInput
+  ticketTagAssignments?: Prisma.TicketTagAssignmentUpdateManyWithoutTenantNestedInput
+  errorLogs?: Prisma.ErrorLogUpdateManyWithoutTenantNestedInput
+  featureFlags?: Prisma.FeatureFlagUpdateManyWithoutTenantNestedInput
+  announcements?: Prisma.AnnouncementUpdateManyWithoutTenantNestedInput
+  staffCompensations?: Prisma.StaffCompensationUpdateManyWithoutTenantNestedInput
+  payrollCycles?: Prisma.PayrollCycleUpdateManyWithoutTenantNestedInput
+  payrollEntries?: Prisma.PayrollEntryUpdateManyWithoutTenantNestedInput
 }
 
 export type TenantUncheckedUpdateWithoutDispenseRecordsInput = {
@@ -20064,6 +26890,17 @@ export type TenantUncheckedUpdateWithoutDispenseRecordsInput = {
   receivedConnectionRequests?: Prisma.TenantConnectionUncheckedUpdateManyWithoutReceiverTenantNestedInput
   transfersSent?: Prisma.PatientTransferUncheckedUpdateManyWithoutSourceTenantNestedInput
   transfersReceived?: Prisma.PatientTransferUncheckedUpdateManyWithoutDestinationTenantNestedInput
+  tickets?: Prisma.TicketUncheckedUpdateManyWithoutTenantNestedInput
+  ticketComments?: Prisma.TicketCommentUncheckedUpdateManyWithoutTenantNestedInput
+  ticketAttachments?: Prisma.TicketAttachmentUncheckedUpdateManyWithoutTenantNestedInput
+  ticketTags?: Prisma.TicketTagUncheckedUpdateManyWithoutTenantNestedInput
+  ticketTagAssignments?: Prisma.TicketTagAssignmentUncheckedUpdateManyWithoutTenantNestedInput
+  errorLogs?: Prisma.ErrorLogUncheckedUpdateManyWithoutTenantNestedInput
+  featureFlags?: Prisma.FeatureFlagUncheckedUpdateManyWithoutTenantNestedInput
+  announcements?: Prisma.AnnouncementUncheckedUpdateManyWithoutTenantNestedInput
+  staffCompensations?: Prisma.StaffCompensationUncheckedUpdateManyWithoutTenantNestedInput
+  payrollCycles?: Prisma.PayrollCycleUncheckedUpdateManyWithoutTenantNestedInput
+  payrollEntries?: Prisma.PayrollEntryUncheckedUpdateManyWithoutTenantNestedInput
 }
 
 export type TenantCreateWithoutDispenseItemsInput = {
@@ -20147,6 +26984,17 @@ export type TenantCreateWithoutDispenseItemsInput = {
   receivedConnectionRequests?: Prisma.TenantConnectionCreateNestedManyWithoutReceiverTenantInput
   transfersSent?: Prisma.PatientTransferCreateNestedManyWithoutSourceTenantInput
   transfersReceived?: Prisma.PatientTransferCreateNestedManyWithoutDestinationTenantInput
+  tickets?: Prisma.TicketCreateNestedManyWithoutTenantInput
+  ticketComments?: Prisma.TicketCommentCreateNestedManyWithoutTenantInput
+  ticketAttachments?: Prisma.TicketAttachmentCreateNestedManyWithoutTenantInput
+  ticketTags?: Prisma.TicketTagCreateNestedManyWithoutTenantInput
+  ticketTagAssignments?: Prisma.TicketTagAssignmentCreateNestedManyWithoutTenantInput
+  errorLogs?: Prisma.ErrorLogCreateNestedManyWithoutTenantInput
+  featureFlags?: Prisma.FeatureFlagCreateNestedManyWithoutTenantInput
+  announcements?: Prisma.AnnouncementCreateNestedManyWithoutTenantInput
+  staffCompensations?: Prisma.StaffCompensationCreateNestedManyWithoutTenantInput
+  payrollCycles?: Prisma.PayrollCycleCreateNestedManyWithoutTenantInput
+  payrollEntries?: Prisma.PayrollEntryCreateNestedManyWithoutTenantInput
 }
 
 export type TenantUncheckedCreateWithoutDispenseItemsInput = {
@@ -20230,6 +27078,17 @@ export type TenantUncheckedCreateWithoutDispenseItemsInput = {
   receivedConnectionRequests?: Prisma.TenantConnectionUncheckedCreateNestedManyWithoutReceiverTenantInput
   transfersSent?: Prisma.PatientTransferUncheckedCreateNestedManyWithoutSourceTenantInput
   transfersReceived?: Prisma.PatientTransferUncheckedCreateNestedManyWithoutDestinationTenantInput
+  tickets?: Prisma.TicketUncheckedCreateNestedManyWithoutTenantInput
+  ticketComments?: Prisma.TicketCommentUncheckedCreateNestedManyWithoutTenantInput
+  ticketAttachments?: Prisma.TicketAttachmentUncheckedCreateNestedManyWithoutTenantInput
+  ticketTags?: Prisma.TicketTagUncheckedCreateNestedManyWithoutTenantInput
+  ticketTagAssignments?: Prisma.TicketTagAssignmentUncheckedCreateNestedManyWithoutTenantInput
+  errorLogs?: Prisma.ErrorLogUncheckedCreateNestedManyWithoutTenantInput
+  featureFlags?: Prisma.FeatureFlagUncheckedCreateNestedManyWithoutTenantInput
+  announcements?: Prisma.AnnouncementUncheckedCreateNestedManyWithoutTenantInput
+  staffCompensations?: Prisma.StaffCompensationUncheckedCreateNestedManyWithoutTenantInput
+  payrollCycles?: Prisma.PayrollCycleUncheckedCreateNestedManyWithoutTenantInput
+  payrollEntries?: Prisma.PayrollEntryUncheckedCreateNestedManyWithoutTenantInput
 }
 
 export type TenantCreateOrConnectWithoutDispenseItemsInput = {
@@ -20329,6 +27188,17 @@ export type TenantUpdateWithoutDispenseItemsInput = {
   receivedConnectionRequests?: Prisma.TenantConnectionUpdateManyWithoutReceiverTenantNestedInput
   transfersSent?: Prisma.PatientTransferUpdateManyWithoutSourceTenantNestedInput
   transfersReceived?: Prisma.PatientTransferUpdateManyWithoutDestinationTenantNestedInput
+  tickets?: Prisma.TicketUpdateManyWithoutTenantNestedInput
+  ticketComments?: Prisma.TicketCommentUpdateManyWithoutTenantNestedInput
+  ticketAttachments?: Prisma.TicketAttachmentUpdateManyWithoutTenantNestedInput
+  ticketTags?: Prisma.TicketTagUpdateManyWithoutTenantNestedInput
+  ticketTagAssignments?: Prisma.TicketTagAssignmentUpdateManyWithoutTenantNestedInput
+  errorLogs?: Prisma.ErrorLogUpdateManyWithoutTenantNestedInput
+  featureFlags?: Prisma.FeatureFlagUpdateManyWithoutTenantNestedInput
+  announcements?: Prisma.AnnouncementUpdateManyWithoutTenantNestedInput
+  staffCompensations?: Prisma.StaffCompensationUpdateManyWithoutTenantNestedInput
+  payrollCycles?: Prisma.PayrollCycleUpdateManyWithoutTenantNestedInput
+  payrollEntries?: Prisma.PayrollEntryUpdateManyWithoutTenantNestedInput
 }
 
 export type TenantUncheckedUpdateWithoutDispenseItemsInput = {
@@ -20412,6 +27282,17 @@ export type TenantUncheckedUpdateWithoutDispenseItemsInput = {
   receivedConnectionRequests?: Prisma.TenantConnectionUncheckedUpdateManyWithoutReceiverTenantNestedInput
   transfersSent?: Prisma.PatientTransferUncheckedUpdateManyWithoutSourceTenantNestedInput
   transfersReceived?: Prisma.PatientTransferUncheckedUpdateManyWithoutDestinationTenantNestedInput
+  tickets?: Prisma.TicketUncheckedUpdateManyWithoutTenantNestedInput
+  ticketComments?: Prisma.TicketCommentUncheckedUpdateManyWithoutTenantNestedInput
+  ticketAttachments?: Prisma.TicketAttachmentUncheckedUpdateManyWithoutTenantNestedInput
+  ticketTags?: Prisma.TicketTagUncheckedUpdateManyWithoutTenantNestedInput
+  ticketTagAssignments?: Prisma.TicketTagAssignmentUncheckedUpdateManyWithoutTenantNestedInput
+  errorLogs?: Prisma.ErrorLogUncheckedUpdateManyWithoutTenantNestedInput
+  featureFlags?: Prisma.FeatureFlagUncheckedUpdateManyWithoutTenantNestedInput
+  announcements?: Prisma.AnnouncementUncheckedUpdateManyWithoutTenantNestedInput
+  staffCompensations?: Prisma.StaffCompensationUncheckedUpdateManyWithoutTenantNestedInput
+  payrollCycles?: Prisma.PayrollCycleUncheckedUpdateManyWithoutTenantNestedInput
+  payrollEntries?: Prisma.PayrollEntryUncheckedUpdateManyWithoutTenantNestedInput
 }
 
 export type TenantCreateWithoutMedicationsInput = {
@@ -20495,6 +27376,17 @@ export type TenantCreateWithoutMedicationsInput = {
   receivedConnectionRequests?: Prisma.TenantConnectionCreateNestedManyWithoutReceiverTenantInput
   transfersSent?: Prisma.PatientTransferCreateNestedManyWithoutSourceTenantInput
   transfersReceived?: Prisma.PatientTransferCreateNestedManyWithoutDestinationTenantInput
+  tickets?: Prisma.TicketCreateNestedManyWithoutTenantInput
+  ticketComments?: Prisma.TicketCommentCreateNestedManyWithoutTenantInput
+  ticketAttachments?: Prisma.TicketAttachmentCreateNestedManyWithoutTenantInput
+  ticketTags?: Prisma.TicketTagCreateNestedManyWithoutTenantInput
+  ticketTagAssignments?: Prisma.TicketTagAssignmentCreateNestedManyWithoutTenantInput
+  errorLogs?: Prisma.ErrorLogCreateNestedManyWithoutTenantInput
+  featureFlags?: Prisma.FeatureFlagCreateNestedManyWithoutTenantInput
+  announcements?: Prisma.AnnouncementCreateNestedManyWithoutTenantInput
+  staffCompensations?: Prisma.StaffCompensationCreateNestedManyWithoutTenantInput
+  payrollCycles?: Prisma.PayrollCycleCreateNestedManyWithoutTenantInput
+  payrollEntries?: Prisma.PayrollEntryCreateNestedManyWithoutTenantInput
 }
 
 export type TenantUncheckedCreateWithoutMedicationsInput = {
@@ -20578,6 +27470,17 @@ export type TenantUncheckedCreateWithoutMedicationsInput = {
   receivedConnectionRequests?: Prisma.TenantConnectionUncheckedCreateNestedManyWithoutReceiverTenantInput
   transfersSent?: Prisma.PatientTransferUncheckedCreateNestedManyWithoutSourceTenantInput
   transfersReceived?: Prisma.PatientTransferUncheckedCreateNestedManyWithoutDestinationTenantInput
+  tickets?: Prisma.TicketUncheckedCreateNestedManyWithoutTenantInput
+  ticketComments?: Prisma.TicketCommentUncheckedCreateNestedManyWithoutTenantInput
+  ticketAttachments?: Prisma.TicketAttachmentUncheckedCreateNestedManyWithoutTenantInput
+  ticketTags?: Prisma.TicketTagUncheckedCreateNestedManyWithoutTenantInput
+  ticketTagAssignments?: Prisma.TicketTagAssignmentUncheckedCreateNestedManyWithoutTenantInput
+  errorLogs?: Prisma.ErrorLogUncheckedCreateNestedManyWithoutTenantInput
+  featureFlags?: Prisma.FeatureFlagUncheckedCreateNestedManyWithoutTenantInput
+  announcements?: Prisma.AnnouncementUncheckedCreateNestedManyWithoutTenantInput
+  staffCompensations?: Prisma.StaffCompensationUncheckedCreateNestedManyWithoutTenantInput
+  payrollCycles?: Prisma.PayrollCycleUncheckedCreateNestedManyWithoutTenantInput
+  payrollEntries?: Prisma.PayrollEntryUncheckedCreateNestedManyWithoutTenantInput
 }
 
 export type TenantCreateOrConnectWithoutMedicationsInput = {
@@ -20677,6 +27580,17 @@ export type TenantUpdateWithoutMedicationsInput = {
   receivedConnectionRequests?: Prisma.TenantConnectionUpdateManyWithoutReceiverTenantNestedInput
   transfersSent?: Prisma.PatientTransferUpdateManyWithoutSourceTenantNestedInput
   transfersReceived?: Prisma.PatientTransferUpdateManyWithoutDestinationTenantNestedInput
+  tickets?: Prisma.TicketUpdateManyWithoutTenantNestedInput
+  ticketComments?: Prisma.TicketCommentUpdateManyWithoutTenantNestedInput
+  ticketAttachments?: Prisma.TicketAttachmentUpdateManyWithoutTenantNestedInput
+  ticketTags?: Prisma.TicketTagUpdateManyWithoutTenantNestedInput
+  ticketTagAssignments?: Prisma.TicketTagAssignmentUpdateManyWithoutTenantNestedInput
+  errorLogs?: Prisma.ErrorLogUpdateManyWithoutTenantNestedInput
+  featureFlags?: Prisma.FeatureFlagUpdateManyWithoutTenantNestedInput
+  announcements?: Prisma.AnnouncementUpdateManyWithoutTenantNestedInput
+  staffCompensations?: Prisma.StaffCompensationUpdateManyWithoutTenantNestedInput
+  payrollCycles?: Prisma.PayrollCycleUpdateManyWithoutTenantNestedInput
+  payrollEntries?: Prisma.PayrollEntryUpdateManyWithoutTenantNestedInput
 }
 
 export type TenantUncheckedUpdateWithoutMedicationsInput = {
@@ -20760,6 +27674,17 @@ export type TenantUncheckedUpdateWithoutMedicationsInput = {
   receivedConnectionRequests?: Prisma.TenantConnectionUncheckedUpdateManyWithoutReceiverTenantNestedInput
   transfersSent?: Prisma.PatientTransferUncheckedUpdateManyWithoutSourceTenantNestedInput
   transfersReceived?: Prisma.PatientTransferUncheckedUpdateManyWithoutDestinationTenantNestedInput
+  tickets?: Prisma.TicketUncheckedUpdateManyWithoutTenantNestedInput
+  ticketComments?: Prisma.TicketCommentUncheckedUpdateManyWithoutTenantNestedInput
+  ticketAttachments?: Prisma.TicketAttachmentUncheckedUpdateManyWithoutTenantNestedInput
+  ticketTags?: Prisma.TicketTagUncheckedUpdateManyWithoutTenantNestedInput
+  ticketTagAssignments?: Prisma.TicketTagAssignmentUncheckedUpdateManyWithoutTenantNestedInput
+  errorLogs?: Prisma.ErrorLogUncheckedUpdateManyWithoutTenantNestedInput
+  featureFlags?: Prisma.FeatureFlagUncheckedUpdateManyWithoutTenantNestedInput
+  announcements?: Prisma.AnnouncementUncheckedUpdateManyWithoutTenantNestedInput
+  staffCompensations?: Prisma.StaffCompensationUncheckedUpdateManyWithoutTenantNestedInput
+  payrollCycles?: Prisma.PayrollCycleUncheckedUpdateManyWithoutTenantNestedInput
+  payrollEntries?: Prisma.PayrollEntryUncheckedUpdateManyWithoutTenantNestedInput
 }
 
 export type TenantCreateWithoutRadiologyOrdersInput = {
@@ -20843,6 +27768,17 @@ export type TenantCreateWithoutRadiologyOrdersInput = {
   receivedConnectionRequests?: Prisma.TenantConnectionCreateNestedManyWithoutReceiverTenantInput
   transfersSent?: Prisma.PatientTransferCreateNestedManyWithoutSourceTenantInput
   transfersReceived?: Prisma.PatientTransferCreateNestedManyWithoutDestinationTenantInput
+  tickets?: Prisma.TicketCreateNestedManyWithoutTenantInput
+  ticketComments?: Prisma.TicketCommentCreateNestedManyWithoutTenantInput
+  ticketAttachments?: Prisma.TicketAttachmentCreateNestedManyWithoutTenantInput
+  ticketTags?: Prisma.TicketTagCreateNestedManyWithoutTenantInput
+  ticketTagAssignments?: Prisma.TicketTagAssignmentCreateNestedManyWithoutTenantInput
+  errorLogs?: Prisma.ErrorLogCreateNestedManyWithoutTenantInput
+  featureFlags?: Prisma.FeatureFlagCreateNestedManyWithoutTenantInput
+  announcements?: Prisma.AnnouncementCreateNestedManyWithoutTenantInput
+  staffCompensations?: Prisma.StaffCompensationCreateNestedManyWithoutTenantInput
+  payrollCycles?: Prisma.PayrollCycleCreateNestedManyWithoutTenantInput
+  payrollEntries?: Prisma.PayrollEntryCreateNestedManyWithoutTenantInput
 }
 
 export type TenantUncheckedCreateWithoutRadiologyOrdersInput = {
@@ -20926,6 +27862,17 @@ export type TenantUncheckedCreateWithoutRadiologyOrdersInput = {
   receivedConnectionRequests?: Prisma.TenantConnectionUncheckedCreateNestedManyWithoutReceiverTenantInput
   transfersSent?: Prisma.PatientTransferUncheckedCreateNestedManyWithoutSourceTenantInput
   transfersReceived?: Prisma.PatientTransferUncheckedCreateNestedManyWithoutDestinationTenantInput
+  tickets?: Prisma.TicketUncheckedCreateNestedManyWithoutTenantInput
+  ticketComments?: Prisma.TicketCommentUncheckedCreateNestedManyWithoutTenantInput
+  ticketAttachments?: Prisma.TicketAttachmentUncheckedCreateNestedManyWithoutTenantInput
+  ticketTags?: Prisma.TicketTagUncheckedCreateNestedManyWithoutTenantInput
+  ticketTagAssignments?: Prisma.TicketTagAssignmentUncheckedCreateNestedManyWithoutTenantInput
+  errorLogs?: Prisma.ErrorLogUncheckedCreateNestedManyWithoutTenantInput
+  featureFlags?: Prisma.FeatureFlagUncheckedCreateNestedManyWithoutTenantInput
+  announcements?: Prisma.AnnouncementUncheckedCreateNestedManyWithoutTenantInput
+  staffCompensations?: Prisma.StaffCompensationUncheckedCreateNestedManyWithoutTenantInput
+  payrollCycles?: Prisma.PayrollCycleUncheckedCreateNestedManyWithoutTenantInput
+  payrollEntries?: Prisma.PayrollEntryUncheckedCreateNestedManyWithoutTenantInput
 }
 
 export type TenantCreateOrConnectWithoutRadiologyOrdersInput = {
@@ -21025,6 +27972,17 @@ export type TenantUpdateWithoutRadiologyOrdersInput = {
   receivedConnectionRequests?: Prisma.TenantConnectionUpdateManyWithoutReceiverTenantNestedInput
   transfersSent?: Prisma.PatientTransferUpdateManyWithoutSourceTenantNestedInput
   transfersReceived?: Prisma.PatientTransferUpdateManyWithoutDestinationTenantNestedInput
+  tickets?: Prisma.TicketUpdateManyWithoutTenantNestedInput
+  ticketComments?: Prisma.TicketCommentUpdateManyWithoutTenantNestedInput
+  ticketAttachments?: Prisma.TicketAttachmentUpdateManyWithoutTenantNestedInput
+  ticketTags?: Prisma.TicketTagUpdateManyWithoutTenantNestedInput
+  ticketTagAssignments?: Prisma.TicketTagAssignmentUpdateManyWithoutTenantNestedInput
+  errorLogs?: Prisma.ErrorLogUpdateManyWithoutTenantNestedInput
+  featureFlags?: Prisma.FeatureFlagUpdateManyWithoutTenantNestedInput
+  announcements?: Prisma.AnnouncementUpdateManyWithoutTenantNestedInput
+  staffCompensations?: Prisma.StaffCompensationUpdateManyWithoutTenantNestedInput
+  payrollCycles?: Prisma.PayrollCycleUpdateManyWithoutTenantNestedInput
+  payrollEntries?: Prisma.PayrollEntryUpdateManyWithoutTenantNestedInput
 }
 
 export type TenantUncheckedUpdateWithoutRadiologyOrdersInput = {
@@ -21108,6 +28066,17 @@ export type TenantUncheckedUpdateWithoutRadiologyOrdersInput = {
   receivedConnectionRequests?: Prisma.TenantConnectionUncheckedUpdateManyWithoutReceiverTenantNestedInput
   transfersSent?: Prisma.PatientTransferUncheckedUpdateManyWithoutSourceTenantNestedInput
   transfersReceived?: Prisma.PatientTransferUncheckedUpdateManyWithoutDestinationTenantNestedInput
+  tickets?: Prisma.TicketUncheckedUpdateManyWithoutTenantNestedInput
+  ticketComments?: Prisma.TicketCommentUncheckedUpdateManyWithoutTenantNestedInput
+  ticketAttachments?: Prisma.TicketAttachmentUncheckedUpdateManyWithoutTenantNestedInput
+  ticketTags?: Prisma.TicketTagUncheckedUpdateManyWithoutTenantNestedInput
+  ticketTagAssignments?: Prisma.TicketTagAssignmentUncheckedUpdateManyWithoutTenantNestedInput
+  errorLogs?: Prisma.ErrorLogUncheckedUpdateManyWithoutTenantNestedInput
+  featureFlags?: Prisma.FeatureFlagUncheckedUpdateManyWithoutTenantNestedInput
+  announcements?: Prisma.AnnouncementUncheckedUpdateManyWithoutTenantNestedInput
+  staffCompensations?: Prisma.StaffCompensationUncheckedUpdateManyWithoutTenantNestedInput
+  payrollCycles?: Prisma.PayrollCycleUncheckedUpdateManyWithoutTenantNestedInput
+  payrollEntries?: Prisma.PayrollEntryUncheckedUpdateManyWithoutTenantNestedInput
 }
 
 export type TenantCreateWithoutRadiologyOrderItemsInput = {
@@ -21191,6 +28160,17 @@ export type TenantCreateWithoutRadiologyOrderItemsInput = {
   receivedConnectionRequests?: Prisma.TenantConnectionCreateNestedManyWithoutReceiverTenantInput
   transfersSent?: Prisma.PatientTransferCreateNestedManyWithoutSourceTenantInput
   transfersReceived?: Prisma.PatientTransferCreateNestedManyWithoutDestinationTenantInput
+  tickets?: Prisma.TicketCreateNestedManyWithoutTenantInput
+  ticketComments?: Prisma.TicketCommentCreateNestedManyWithoutTenantInput
+  ticketAttachments?: Prisma.TicketAttachmentCreateNestedManyWithoutTenantInput
+  ticketTags?: Prisma.TicketTagCreateNestedManyWithoutTenantInput
+  ticketTagAssignments?: Prisma.TicketTagAssignmentCreateNestedManyWithoutTenantInput
+  errorLogs?: Prisma.ErrorLogCreateNestedManyWithoutTenantInput
+  featureFlags?: Prisma.FeatureFlagCreateNestedManyWithoutTenantInput
+  announcements?: Prisma.AnnouncementCreateNestedManyWithoutTenantInput
+  staffCompensations?: Prisma.StaffCompensationCreateNestedManyWithoutTenantInput
+  payrollCycles?: Prisma.PayrollCycleCreateNestedManyWithoutTenantInput
+  payrollEntries?: Prisma.PayrollEntryCreateNestedManyWithoutTenantInput
 }
 
 export type TenantUncheckedCreateWithoutRadiologyOrderItemsInput = {
@@ -21274,6 +28254,17 @@ export type TenantUncheckedCreateWithoutRadiologyOrderItemsInput = {
   receivedConnectionRequests?: Prisma.TenantConnectionUncheckedCreateNestedManyWithoutReceiverTenantInput
   transfersSent?: Prisma.PatientTransferUncheckedCreateNestedManyWithoutSourceTenantInput
   transfersReceived?: Prisma.PatientTransferUncheckedCreateNestedManyWithoutDestinationTenantInput
+  tickets?: Prisma.TicketUncheckedCreateNestedManyWithoutTenantInput
+  ticketComments?: Prisma.TicketCommentUncheckedCreateNestedManyWithoutTenantInput
+  ticketAttachments?: Prisma.TicketAttachmentUncheckedCreateNestedManyWithoutTenantInput
+  ticketTags?: Prisma.TicketTagUncheckedCreateNestedManyWithoutTenantInput
+  ticketTagAssignments?: Prisma.TicketTagAssignmentUncheckedCreateNestedManyWithoutTenantInput
+  errorLogs?: Prisma.ErrorLogUncheckedCreateNestedManyWithoutTenantInput
+  featureFlags?: Prisma.FeatureFlagUncheckedCreateNestedManyWithoutTenantInput
+  announcements?: Prisma.AnnouncementUncheckedCreateNestedManyWithoutTenantInput
+  staffCompensations?: Prisma.StaffCompensationUncheckedCreateNestedManyWithoutTenantInput
+  payrollCycles?: Prisma.PayrollCycleUncheckedCreateNestedManyWithoutTenantInput
+  payrollEntries?: Prisma.PayrollEntryUncheckedCreateNestedManyWithoutTenantInput
 }
 
 export type TenantCreateOrConnectWithoutRadiologyOrderItemsInput = {
@@ -21373,6 +28364,17 @@ export type TenantUpdateWithoutRadiologyOrderItemsInput = {
   receivedConnectionRequests?: Prisma.TenantConnectionUpdateManyWithoutReceiverTenantNestedInput
   transfersSent?: Prisma.PatientTransferUpdateManyWithoutSourceTenantNestedInput
   transfersReceived?: Prisma.PatientTransferUpdateManyWithoutDestinationTenantNestedInput
+  tickets?: Prisma.TicketUpdateManyWithoutTenantNestedInput
+  ticketComments?: Prisma.TicketCommentUpdateManyWithoutTenantNestedInput
+  ticketAttachments?: Prisma.TicketAttachmentUpdateManyWithoutTenantNestedInput
+  ticketTags?: Prisma.TicketTagUpdateManyWithoutTenantNestedInput
+  ticketTagAssignments?: Prisma.TicketTagAssignmentUpdateManyWithoutTenantNestedInput
+  errorLogs?: Prisma.ErrorLogUpdateManyWithoutTenantNestedInput
+  featureFlags?: Prisma.FeatureFlagUpdateManyWithoutTenantNestedInput
+  announcements?: Prisma.AnnouncementUpdateManyWithoutTenantNestedInput
+  staffCompensations?: Prisma.StaffCompensationUpdateManyWithoutTenantNestedInput
+  payrollCycles?: Prisma.PayrollCycleUpdateManyWithoutTenantNestedInput
+  payrollEntries?: Prisma.PayrollEntryUpdateManyWithoutTenantNestedInput
 }
 
 export type TenantUncheckedUpdateWithoutRadiologyOrderItemsInput = {
@@ -21456,6 +28458,17 @@ export type TenantUncheckedUpdateWithoutRadiologyOrderItemsInput = {
   receivedConnectionRequests?: Prisma.TenantConnectionUncheckedUpdateManyWithoutReceiverTenantNestedInput
   transfersSent?: Prisma.PatientTransferUncheckedUpdateManyWithoutSourceTenantNestedInput
   transfersReceived?: Prisma.PatientTransferUncheckedUpdateManyWithoutDestinationTenantNestedInput
+  tickets?: Prisma.TicketUncheckedUpdateManyWithoutTenantNestedInput
+  ticketComments?: Prisma.TicketCommentUncheckedUpdateManyWithoutTenantNestedInput
+  ticketAttachments?: Prisma.TicketAttachmentUncheckedUpdateManyWithoutTenantNestedInput
+  ticketTags?: Prisma.TicketTagUncheckedUpdateManyWithoutTenantNestedInput
+  ticketTagAssignments?: Prisma.TicketTagAssignmentUncheckedUpdateManyWithoutTenantNestedInput
+  errorLogs?: Prisma.ErrorLogUncheckedUpdateManyWithoutTenantNestedInput
+  featureFlags?: Prisma.FeatureFlagUncheckedUpdateManyWithoutTenantNestedInput
+  announcements?: Prisma.AnnouncementUncheckedUpdateManyWithoutTenantNestedInput
+  staffCompensations?: Prisma.StaffCompensationUncheckedUpdateManyWithoutTenantNestedInput
+  payrollCycles?: Prisma.PayrollCycleUncheckedUpdateManyWithoutTenantNestedInput
+  payrollEntries?: Prisma.PayrollEntryUncheckedUpdateManyWithoutTenantNestedInput
 }
 
 export type TenantCreateWithoutRadiologyTestCatalogsInput = {
@@ -21539,6 +28552,17 @@ export type TenantCreateWithoutRadiologyTestCatalogsInput = {
   receivedConnectionRequests?: Prisma.TenantConnectionCreateNestedManyWithoutReceiverTenantInput
   transfersSent?: Prisma.PatientTransferCreateNestedManyWithoutSourceTenantInput
   transfersReceived?: Prisma.PatientTransferCreateNestedManyWithoutDestinationTenantInput
+  tickets?: Prisma.TicketCreateNestedManyWithoutTenantInput
+  ticketComments?: Prisma.TicketCommentCreateNestedManyWithoutTenantInput
+  ticketAttachments?: Prisma.TicketAttachmentCreateNestedManyWithoutTenantInput
+  ticketTags?: Prisma.TicketTagCreateNestedManyWithoutTenantInput
+  ticketTagAssignments?: Prisma.TicketTagAssignmentCreateNestedManyWithoutTenantInput
+  errorLogs?: Prisma.ErrorLogCreateNestedManyWithoutTenantInput
+  featureFlags?: Prisma.FeatureFlagCreateNestedManyWithoutTenantInput
+  announcements?: Prisma.AnnouncementCreateNestedManyWithoutTenantInput
+  staffCompensations?: Prisma.StaffCompensationCreateNestedManyWithoutTenantInput
+  payrollCycles?: Prisma.PayrollCycleCreateNestedManyWithoutTenantInput
+  payrollEntries?: Prisma.PayrollEntryCreateNestedManyWithoutTenantInput
 }
 
 export type TenantUncheckedCreateWithoutRadiologyTestCatalogsInput = {
@@ -21622,6 +28646,17 @@ export type TenantUncheckedCreateWithoutRadiologyTestCatalogsInput = {
   receivedConnectionRequests?: Prisma.TenantConnectionUncheckedCreateNestedManyWithoutReceiverTenantInput
   transfersSent?: Prisma.PatientTransferUncheckedCreateNestedManyWithoutSourceTenantInput
   transfersReceived?: Prisma.PatientTransferUncheckedCreateNestedManyWithoutDestinationTenantInput
+  tickets?: Prisma.TicketUncheckedCreateNestedManyWithoutTenantInput
+  ticketComments?: Prisma.TicketCommentUncheckedCreateNestedManyWithoutTenantInput
+  ticketAttachments?: Prisma.TicketAttachmentUncheckedCreateNestedManyWithoutTenantInput
+  ticketTags?: Prisma.TicketTagUncheckedCreateNestedManyWithoutTenantInput
+  ticketTagAssignments?: Prisma.TicketTagAssignmentUncheckedCreateNestedManyWithoutTenantInput
+  errorLogs?: Prisma.ErrorLogUncheckedCreateNestedManyWithoutTenantInput
+  featureFlags?: Prisma.FeatureFlagUncheckedCreateNestedManyWithoutTenantInput
+  announcements?: Prisma.AnnouncementUncheckedCreateNestedManyWithoutTenantInput
+  staffCompensations?: Prisma.StaffCompensationUncheckedCreateNestedManyWithoutTenantInput
+  payrollCycles?: Prisma.PayrollCycleUncheckedCreateNestedManyWithoutTenantInput
+  payrollEntries?: Prisma.PayrollEntryUncheckedCreateNestedManyWithoutTenantInput
 }
 
 export type TenantCreateOrConnectWithoutRadiologyTestCatalogsInput = {
@@ -21721,6 +28756,17 @@ export type TenantUpdateWithoutRadiologyTestCatalogsInput = {
   receivedConnectionRequests?: Prisma.TenantConnectionUpdateManyWithoutReceiverTenantNestedInput
   transfersSent?: Prisma.PatientTransferUpdateManyWithoutSourceTenantNestedInput
   transfersReceived?: Prisma.PatientTransferUpdateManyWithoutDestinationTenantNestedInput
+  tickets?: Prisma.TicketUpdateManyWithoutTenantNestedInput
+  ticketComments?: Prisma.TicketCommentUpdateManyWithoutTenantNestedInput
+  ticketAttachments?: Prisma.TicketAttachmentUpdateManyWithoutTenantNestedInput
+  ticketTags?: Prisma.TicketTagUpdateManyWithoutTenantNestedInput
+  ticketTagAssignments?: Prisma.TicketTagAssignmentUpdateManyWithoutTenantNestedInput
+  errorLogs?: Prisma.ErrorLogUpdateManyWithoutTenantNestedInput
+  featureFlags?: Prisma.FeatureFlagUpdateManyWithoutTenantNestedInput
+  announcements?: Prisma.AnnouncementUpdateManyWithoutTenantNestedInput
+  staffCompensations?: Prisma.StaffCompensationUpdateManyWithoutTenantNestedInput
+  payrollCycles?: Prisma.PayrollCycleUpdateManyWithoutTenantNestedInput
+  payrollEntries?: Prisma.PayrollEntryUpdateManyWithoutTenantNestedInput
 }
 
 export type TenantUncheckedUpdateWithoutRadiologyTestCatalogsInput = {
@@ -21804,6 +28850,17 @@ export type TenantUncheckedUpdateWithoutRadiologyTestCatalogsInput = {
   receivedConnectionRequests?: Prisma.TenantConnectionUncheckedUpdateManyWithoutReceiverTenantNestedInput
   transfersSent?: Prisma.PatientTransferUncheckedUpdateManyWithoutSourceTenantNestedInput
   transfersReceived?: Prisma.PatientTransferUncheckedUpdateManyWithoutDestinationTenantNestedInput
+  tickets?: Prisma.TicketUncheckedUpdateManyWithoutTenantNestedInput
+  ticketComments?: Prisma.TicketCommentUncheckedUpdateManyWithoutTenantNestedInput
+  ticketAttachments?: Prisma.TicketAttachmentUncheckedUpdateManyWithoutTenantNestedInput
+  ticketTags?: Prisma.TicketTagUncheckedUpdateManyWithoutTenantNestedInput
+  ticketTagAssignments?: Prisma.TicketTagAssignmentUncheckedUpdateManyWithoutTenantNestedInput
+  errorLogs?: Prisma.ErrorLogUncheckedUpdateManyWithoutTenantNestedInput
+  featureFlags?: Prisma.FeatureFlagUncheckedUpdateManyWithoutTenantNestedInput
+  announcements?: Prisma.AnnouncementUncheckedUpdateManyWithoutTenantNestedInput
+  staffCompensations?: Prisma.StaffCompensationUncheckedUpdateManyWithoutTenantNestedInput
+  payrollCycles?: Prisma.PayrollCycleUncheckedUpdateManyWithoutTenantNestedInput
+  payrollEntries?: Prisma.PayrollEntryUncheckedUpdateManyWithoutTenantNestedInput
 }
 
 export type TenantCreateWithoutAuditLogsInput = {
@@ -21887,6 +28944,17 @@ export type TenantCreateWithoutAuditLogsInput = {
   receivedConnectionRequests?: Prisma.TenantConnectionCreateNestedManyWithoutReceiverTenantInput
   transfersSent?: Prisma.PatientTransferCreateNestedManyWithoutSourceTenantInput
   transfersReceived?: Prisma.PatientTransferCreateNestedManyWithoutDestinationTenantInput
+  tickets?: Prisma.TicketCreateNestedManyWithoutTenantInput
+  ticketComments?: Prisma.TicketCommentCreateNestedManyWithoutTenantInput
+  ticketAttachments?: Prisma.TicketAttachmentCreateNestedManyWithoutTenantInput
+  ticketTags?: Prisma.TicketTagCreateNestedManyWithoutTenantInput
+  ticketTagAssignments?: Prisma.TicketTagAssignmentCreateNestedManyWithoutTenantInput
+  errorLogs?: Prisma.ErrorLogCreateNestedManyWithoutTenantInput
+  featureFlags?: Prisma.FeatureFlagCreateNestedManyWithoutTenantInput
+  announcements?: Prisma.AnnouncementCreateNestedManyWithoutTenantInput
+  staffCompensations?: Prisma.StaffCompensationCreateNestedManyWithoutTenantInput
+  payrollCycles?: Prisma.PayrollCycleCreateNestedManyWithoutTenantInput
+  payrollEntries?: Prisma.PayrollEntryCreateNestedManyWithoutTenantInput
 }
 
 export type TenantUncheckedCreateWithoutAuditLogsInput = {
@@ -21970,6 +29038,17 @@ export type TenantUncheckedCreateWithoutAuditLogsInput = {
   receivedConnectionRequests?: Prisma.TenantConnectionUncheckedCreateNestedManyWithoutReceiverTenantInput
   transfersSent?: Prisma.PatientTransferUncheckedCreateNestedManyWithoutSourceTenantInput
   transfersReceived?: Prisma.PatientTransferUncheckedCreateNestedManyWithoutDestinationTenantInput
+  tickets?: Prisma.TicketUncheckedCreateNestedManyWithoutTenantInput
+  ticketComments?: Prisma.TicketCommentUncheckedCreateNestedManyWithoutTenantInput
+  ticketAttachments?: Prisma.TicketAttachmentUncheckedCreateNestedManyWithoutTenantInput
+  ticketTags?: Prisma.TicketTagUncheckedCreateNestedManyWithoutTenantInput
+  ticketTagAssignments?: Prisma.TicketTagAssignmentUncheckedCreateNestedManyWithoutTenantInput
+  errorLogs?: Prisma.ErrorLogUncheckedCreateNestedManyWithoutTenantInput
+  featureFlags?: Prisma.FeatureFlagUncheckedCreateNestedManyWithoutTenantInput
+  announcements?: Prisma.AnnouncementUncheckedCreateNestedManyWithoutTenantInput
+  staffCompensations?: Prisma.StaffCompensationUncheckedCreateNestedManyWithoutTenantInput
+  payrollCycles?: Prisma.PayrollCycleUncheckedCreateNestedManyWithoutTenantInput
+  payrollEntries?: Prisma.PayrollEntryUncheckedCreateNestedManyWithoutTenantInput
 }
 
 export type TenantCreateOrConnectWithoutAuditLogsInput = {
@@ -22069,6 +29148,17 @@ export type TenantUpdateWithoutAuditLogsInput = {
   receivedConnectionRequests?: Prisma.TenantConnectionUpdateManyWithoutReceiverTenantNestedInput
   transfersSent?: Prisma.PatientTransferUpdateManyWithoutSourceTenantNestedInput
   transfersReceived?: Prisma.PatientTransferUpdateManyWithoutDestinationTenantNestedInput
+  tickets?: Prisma.TicketUpdateManyWithoutTenantNestedInput
+  ticketComments?: Prisma.TicketCommentUpdateManyWithoutTenantNestedInput
+  ticketAttachments?: Prisma.TicketAttachmentUpdateManyWithoutTenantNestedInput
+  ticketTags?: Prisma.TicketTagUpdateManyWithoutTenantNestedInput
+  ticketTagAssignments?: Prisma.TicketTagAssignmentUpdateManyWithoutTenantNestedInput
+  errorLogs?: Prisma.ErrorLogUpdateManyWithoutTenantNestedInput
+  featureFlags?: Prisma.FeatureFlagUpdateManyWithoutTenantNestedInput
+  announcements?: Prisma.AnnouncementUpdateManyWithoutTenantNestedInput
+  staffCompensations?: Prisma.StaffCompensationUpdateManyWithoutTenantNestedInput
+  payrollCycles?: Prisma.PayrollCycleUpdateManyWithoutTenantNestedInput
+  payrollEntries?: Prisma.PayrollEntryUpdateManyWithoutTenantNestedInput
 }
 
 export type TenantUncheckedUpdateWithoutAuditLogsInput = {
@@ -22152,6 +29242,17 @@ export type TenantUncheckedUpdateWithoutAuditLogsInput = {
   receivedConnectionRequests?: Prisma.TenantConnectionUncheckedUpdateManyWithoutReceiverTenantNestedInput
   transfersSent?: Prisma.PatientTransferUncheckedUpdateManyWithoutSourceTenantNestedInput
   transfersReceived?: Prisma.PatientTransferUncheckedUpdateManyWithoutDestinationTenantNestedInput
+  tickets?: Prisma.TicketUncheckedUpdateManyWithoutTenantNestedInput
+  ticketComments?: Prisma.TicketCommentUncheckedUpdateManyWithoutTenantNestedInput
+  ticketAttachments?: Prisma.TicketAttachmentUncheckedUpdateManyWithoutTenantNestedInput
+  ticketTags?: Prisma.TicketTagUncheckedUpdateManyWithoutTenantNestedInput
+  ticketTagAssignments?: Prisma.TicketTagAssignmentUncheckedUpdateManyWithoutTenantNestedInput
+  errorLogs?: Prisma.ErrorLogUncheckedUpdateManyWithoutTenantNestedInput
+  featureFlags?: Prisma.FeatureFlagUncheckedUpdateManyWithoutTenantNestedInput
+  announcements?: Prisma.AnnouncementUncheckedUpdateManyWithoutTenantNestedInput
+  staffCompensations?: Prisma.StaffCompensationUncheckedUpdateManyWithoutTenantNestedInput
+  payrollCycles?: Prisma.PayrollCycleUncheckedUpdateManyWithoutTenantNestedInput
+  payrollEntries?: Prisma.PayrollEntryUncheckedUpdateManyWithoutTenantNestedInput
 }
 
 export type TenantCreateWithoutNotificationsInput = {
@@ -22235,6 +29336,17 @@ export type TenantCreateWithoutNotificationsInput = {
   receivedConnectionRequests?: Prisma.TenantConnectionCreateNestedManyWithoutReceiverTenantInput
   transfersSent?: Prisma.PatientTransferCreateNestedManyWithoutSourceTenantInput
   transfersReceived?: Prisma.PatientTransferCreateNestedManyWithoutDestinationTenantInput
+  tickets?: Prisma.TicketCreateNestedManyWithoutTenantInput
+  ticketComments?: Prisma.TicketCommentCreateNestedManyWithoutTenantInput
+  ticketAttachments?: Prisma.TicketAttachmentCreateNestedManyWithoutTenantInput
+  ticketTags?: Prisma.TicketTagCreateNestedManyWithoutTenantInput
+  ticketTagAssignments?: Prisma.TicketTagAssignmentCreateNestedManyWithoutTenantInput
+  errorLogs?: Prisma.ErrorLogCreateNestedManyWithoutTenantInput
+  featureFlags?: Prisma.FeatureFlagCreateNestedManyWithoutTenantInput
+  announcements?: Prisma.AnnouncementCreateNestedManyWithoutTenantInput
+  staffCompensations?: Prisma.StaffCompensationCreateNestedManyWithoutTenantInput
+  payrollCycles?: Prisma.PayrollCycleCreateNestedManyWithoutTenantInput
+  payrollEntries?: Prisma.PayrollEntryCreateNestedManyWithoutTenantInput
 }
 
 export type TenantUncheckedCreateWithoutNotificationsInput = {
@@ -22318,6 +29430,17 @@ export type TenantUncheckedCreateWithoutNotificationsInput = {
   receivedConnectionRequests?: Prisma.TenantConnectionUncheckedCreateNestedManyWithoutReceiverTenantInput
   transfersSent?: Prisma.PatientTransferUncheckedCreateNestedManyWithoutSourceTenantInput
   transfersReceived?: Prisma.PatientTransferUncheckedCreateNestedManyWithoutDestinationTenantInput
+  tickets?: Prisma.TicketUncheckedCreateNestedManyWithoutTenantInput
+  ticketComments?: Prisma.TicketCommentUncheckedCreateNestedManyWithoutTenantInput
+  ticketAttachments?: Prisma.TicketAttachmentUncheckedCreateNestedManyWithoutTenantInput
+  ticketTags?: Prisma.TicketTagUncheckedCreateNestedManyWithoutTenantInput
+  ticketTagAssignments?: Prisma.TicketTagAssignmentUncheckedCreateNestedManyWithoutTenantInput
+  errorLogs?: Prisma.ErrorLogUncheckedCreateNestedManyWithoutTenantInput
+  featureFlags?: Prisma.FeatureFlagUncheckedCreateNestedManyWithoutTenantInput
+  announcements?: Prisma.AnnouncementUncheckedCreateNestedManyWithoutTenantInput
+  staffCompensations?: Prisma.StaffCompensationUncheckedCreateNestedManyWithoutTenantInput
+  payrollCycles?: Prisma.PayrollCycleUncheckedCreateNestedManyWithoutTenantInput
+  payrollEntries?: Prisma.PayrollEntryUncheckedCreateNestedManyWithoutTenantInput
 }
 
 export type TenantCreateOrConnectWithoutNotificationsInput = {
@@ -22417,6 +29540,17 @@ export type TenantUpdateWithoutNotificationsInput = {
   receivedConnectionRequests?: Prisma.TenantConnectionUpdateManyWithoutReceiverTenantNestedInput
   transfersSent?: Prisma.PatientTransferUpdateManyWithoutSourceTenantNestedInput
   transfersReceived?: Prisma.PatientTransferUpdateManyWithoutDestinationTenantNestedInput
+  tickets?: Prisma.TicketUpdateManyWithoutTenantNestedInput
+  ticketComments?: Prisma.TicketCommentUpdateManyWithoutTenantNestedInput
+  ticketAttachments?: Prisma.TicketAttachmentUpdateManyWithoutTenantNestedInput
+  ticketTags?: Prisma.TicketTagUpdateManyWithoutTenantNestedInput
+  ticketTagAssignments?: Prisma.TicketTagAssignmentUpdateManyWithoutTenantNestedInput
+  errorLogs?: Prisma.ErrorLogUpdateManyWithoutTenantNestedInput
+  featureFlags?: Prisma.FeatureFlagUpdateManyWithoutTenantNestedInput
+  announcements?: Prisma.AnnouncementUpdateManyWithoutTenantNestedInput
+  staffCompensations?: Prisma.StaffCompensationUpdateManyWithoutTenantNestedInput
+  payrollCycles?: Prisma.PayrollCycleUpdateManyWithoutTenantNestedInput
+  payrollEntries?: Prisma.PayrollEntryUpdateManyWithoutTenantNestedInput
 }
 
 export type TenantUncheckedUpdateWithoutNotificationsInput = {
@@ -22500,6 +29634,17 @@ export type TenantUncheckedUpdateWithoutNotificationsInput = {
   receivedConnectionRequests?: Prisma.TenantConnectionUncheckedUpdateManyWithoutReceiverTenantNestedInput
   transfersSent?: Prisma.PatientTransferUncheckedUpdateManyWithoutSourceTenantNestedInput
   transfersReceived?: Prisma.PatientTransferUncheckedUpdateManyWithoutDestinationTenantNestedInput
+  tickets?: Prisma.TicketUncheckedUpdateManyWithoutTenantNestedInput
+  ticketComments?: Prisma.TicketCommentUncheckedUpdateManyWithoutTenantNestedInput
+  ticketAttachments?: Prisma.TicketAttachmentUncheckedUpdateManyWithoutTenantNestedInput
+  ticketTags?: Prisma.TicketTagUncheckedUpdateManyWithoutTenantNestedInput
+  ticketTagAssignments?: Prisma.TicketTagAssignmentUncheckedUpdateManyWithoutTenantNestedInput
+  errorLogs?: Prisma.ErrorLogUncheckedUpdateManyWithoutTenantNestedInput
+  featureFlags?: Prisma.FeatureFlagUncheckedUpdateManyWithoutTenantNestedInput
+  announcements?: Prisma.AnnouncementUncheckedUpdateManyWithoutTenantNestedInput
+  staffCompensations?: Prisma.StaffCompensationUncheckedUpdateManyWithoutTenantNestedInput
+  payrollCycles?: Prisma.PayrollCycleUncheckedUpdateManyWithoutTenantNestedInput
+  payrollEntries?: Prisma.PayrollEntryUncheckedUpdateManyWithoutTenantNestedInput
 }
 
 export type TenantCreateWithoutFilesInput = {
@@ -22583,6 +29728,17 @@ export type TenantCreateWithoutFilesInput = {
   receivedConnectionRequests?: Prisma.TenantConnectionCreateNestedManyWithoutReceiverTenantInput
   transfersSent?: Prisma.PatientTransferCreateNestedManyWithoutSourceTenantInput
   transfersReceived?: Prisma.PatientTransferCreateNestedManyWithoutDestinationTenantInput
+  tickets?: Prisma.TicketCreateNestedManyWithoutTenantInput
+  ticketComments?: Prisma.TicketCommentCreateNestedManyWithoutTenantInput
+  ticketAttachments?: Prisma.TicketAttachmentCreateNestedManyWithoutTenantInput
+  ticketTags?: Prisma.TicketTagCreateNestedManyWithoutTenantInput
+  ticketTagAssignments?: Prisma.TicketTagAssignmentCreateNestedManyWithoutTenantInput
+  errorLogs?: Prisma.ErrorLogCreateNestedManyWithoutTenantInput
+  featureFlags?: Prisma.FeatureFlagCreateNestedManyWithoutTenantInput
+  announcements?: Prisma.AnnouncementCreateNestedManyWithoutTenantInput
+  staffCompensations?: Prisma.StaffCompensationCreateNestedManyWithoutTenantInput
+  payrollCycles?: Prisma.PayrollCycleCreateNestedManyWithoutTenantInput
+  payrollEntries?: Prisma.PayrollEntryCreateNestedManyWithoutTenantInput
 }
 
 export type TenantUncheckedCreateWithoutFilesInput = {
@@ -22666,6 +29822,17 @@ export type TenantUncheckedCreateWithoutFilesInput = {
   receivedConnectionRequests?: Prisma.TenantConnectionUncheckedCreateNestedManyWithoutReceiverTenantInput
   transfersSent?: Prisma.PatientTransferUncheckedCreateNestedManyWithoutSourceTenantInput
   transfersReceived?: Prisma.PatientTransferUncheckedCreateNestedManyWithoutDestinationTenantInput
+  tickets?: Prisma.TicketUncheckedCreateNestedManyWithoutTenantInput
+  ticketComments?: Prisma.TicketCommentUncheckedCreateNestedManyWithoutTenantInput
+  ticketAttachments?: Prisma.TicketAttachmentUncheckedCreateNestedManyWithoutTenantInput
+  ticketTags?: Prisma.TicketTagUncheckedCreateNestedManyWithoutTenantInput
+  ticketTagAssignments?: Prisma.TicketTagAssignmentUncheckedCreateNestedManyWithoutTenantInput
+  errorLogs?: Prisma.ErrorLogUncheckedCreateNestedManyWithoutTenantInput
+  featureFlags?: Prisma.FeatureFlagUncheckedCreateNestedManyWithoutTenantInput
+  announcements?: Prisma.AnnouncementUncheckedCreateNestedManyWithoutTenantInput
+  staffCompensations?: Prisma.StaffCompensationUncheckedCreateNestedManyWithoutTenantInput
+  payrollCycles?: Prisma.PayrollCycleUncheckedCreateNestedManyWithoutTenantInput
+  payrollEntries?: Prisma.PayrollEntryUncheckedCreateNestedManyWithoutTenantInput
 }
 
 export type TenantCreateOrConnectWithoutFilesInput = {
@@ -22765,6 +29932,17 @@ export type TenantUpdateWithoutFilesInput = {
   receivedConnectionRequests?: Prisma.TenantConnectionUpdateManyWithoutReceiverTenantNestedInput
   transfersSent?: Prisma.PatientTransferUpdateManyWithoutSourceTenantNestedInput
   transfersReceived?: Prisma.PatientTransferUpdateManyWithoutDestinationTenantNestedInput
+  tickets?: Prisma.TicketUpdateManyWithoutTenantNestedInput
+  ticketComments?: Prisma.TicketCommentUpdateManyWithoutTenantNestedInput
+  ticketAttachments?: Prisma.TicketAttachmentUpdateManyWithoutTenantNestedInput
+  ticketTags?: Prisma.TicketTagUpdateManyWithoutTenantNestedInput
+  ticketTagAssignments?: Prisma.TicketTagAssignmentUpdateManyWithoutTenantNestedInput
+  errorLogs?: Prisma.ErrorLogUpdateManyWithoutTenantNestedInput
+  featureFlags?: Prisma.FeatureFlagUpdateManyWithoutTenantNestedInput
+  announcements?: Prisma.AnnouncementUpdateManyWithoutTenantNestedInput
+  staffCompensations?: Prisma.StaffCompensationUpdateManyWithoutTenantNestedInput
+  payrollCycles?: Prisma.PayrollCycleUpdateManyWithoutTenantNestedInput
+  payrollEntries?: Prisma.PayrollEntryUpdateManyWithoutTenantNestedInput
 }
 
 export type TenantUncheckedUpdateWithoutFilesInput = {
@@ -22848,6 +30026,17 @@ export type TenantUncheckedUpdateWithoutFilesInput = {
   receivedConnectionRequests?: Prisma.TenantConnectionUncheckedUpdateManyWithoutReceiverTenantNestedInput
   transfersSent?: Prisma.PatientTransferUncheckedUpdateManyWithoutSourceTenantNestedInput
   transfersReceived?: Prisma.PatientTransferUncheckedUpdateManyWithoutDestinationTenantNestedInput
+  tickets?: Prisma.TicketUncheckedUpdateManyWithoutTenantNestedInput
+  ticketComments?: Prisma.TicketCommentUncheckedUpdateManyWithoutTenantNestedInput
+  ticketAttachments?: Prisma.TicketAttachmentUncheckedUpdateManyWithoutTenantNestedInput
+  ticketTags?: Prisma.TicketTagUncheckedUpdateManyWithoutTenantNestedInput
+  ticketTagAssignments?: Prisma.TicketTagAssignmentUncheckedUpdateManyWithoutTenantNestedInput
+  errorLogs?: Prisma.ErrorLogUncheckedUpdateManyWithoutTenantNestedInput
+  featureFlags?: Prisma.FeatureFlagUncheckedUpdateManyWithoutTenantNestedInput
+  announcements?: Prisma.AnnouncementUncheckedUpdateManyWithoutTenantNestedInput
+  staffCompensations?: Prisma.StaffCompensationUncheckedUpdateManyWithoutTenantNestedInput
+  payrollCycles?: Prisma.PayrollCycleUncheckedUpdateManyWithoutTenantNestedInput
+  payrollEntries?: Prisma.PayrollEntryUncheckedUpdateManyWithoutTenantNestedInput
 }
 
 export type TenantCreateWithoutSettingsInput = {
@@ -22931,6 +30120,17 @@ export type TenantCreateWithoutSettingsInput = {
   receivedConnectionRequests?: Prisma.TenantConnectionCreateNestedManyWithoutReceiverTenantInput
   transfersSent?: Prisma.PatientTransferCreateNestedManyWithoutSourceTenantInput
   transfersReceived?: Prisma.PatientTransferCreateNestedManyWithoutDestinationTenantInput
+  tickets?: Prisma.TicketCreateNestedManyWithoutTenantInput
+  ticketComments?: Prisma.TicketCommentCreateNestedManyWithoutTenantInput
+  ticketAttachments?: Prisma.TicketAttachmentCreateNestedManyWithoutTenantInput
+  ticketTags?: Prisma.TicketTagCreateNestedManyWithoutTenantInput
+  ticketTagAssignments?: Prisma.TicketTagAssignmentCreateNestedManyWithoutTenantInput
+  errorLogs?: Prisma.ErrorLogCreateNestedManyWithoutTenantInput
+  featureFlags?: Prisma.FeatureFlagCreateNestedManyWithoutTenantInput
+  announcements?: Prisma.AnnouncementCreateNestedManyWithoutTenantInput
+  staffCompensations?: Prisma.StaffCompensationCreateNestedManyWithoutTenantInput
+  payrollCycles?: Prisma.PayrollCycleCreateNestedManyWithoutTenantInput
+  payrollEntries?: Prisma.PayrollEntryCreateNestedManyWithoutTenantInput
 }
 
 export type TenantUncheckedCreateWithoutSettingsInput = {
@@ -23014,6 +30214,17 @@ export type TenantUncheckedCreateWithoutSettingsInput = {
   receivedConnectionRequests?: Prisma.TenantConnectionUncheckedCreateNestedManyWithoutReceiverTenantInput
   transfersSent?: Prisma.PatientTransferUncheckedCreateNestedManyWithoutSourceTenantInput
   transfersReceived?: Prisma.PatientTransferUncheckedCreateNestedManyWithoutDestinationTenantInput
+  tickets?: Prisma.TicketUncheckedCreateNestedManyWithoutTenantInput
+  ticketComments?: Prisma.TicketCommentUncheckedCreateNestedManyWithoutTenantInput
+  ticketAttachments?: Prisma.TicketAttachmentUncheckedCreateNestedManyWithoutTenantInput
+  ticketTags?: Prisma.TicketTagUncheckedCreateNestedManyWithoutTenantInput
+  ticketTagAssignments?: Prisma.TicketTagAssignmentUncheckedCreateNestedManyWithoutTenantInput
+  errorLogs?: Prisma.ErrorLogUncheckedCreateNestedManyWithoutTenantInput
+  featureFlags?: Prisma.FeatureFlagUncheckedCreateNestedManyWithoutTenantInput
+  announcements?: Prisma.AnnouncementUncheckedCreateNestedManyWithoutTenantInput
+  staffCompensations?: Prisma.StaffCompensationUncheckedCreateNestedManyWithoutTenantInput
+  payrollCycles?: Prisma.PayrollCycleUncheckedCreateNestedManyWithoutTenantInput
+  payrollEntries?: Prisma.PayrollEntryUncheckedCreateNestedManyWithoutTenantInput
 }
 
 export type TenantCreateOrConnectWithoutSettingsInput = {
@@ -23113,6 +30324,17 @@ export type TenantUpdateWithoutSettingsInput = {
   receivedConnectionRequests?: Prisma.TenantConnectionUpdateManyWithoutReceiverTenantNestedInput
   transfersSent?: Prisma.PatientTransferUpdateManyWithoutSourceTenantNestedInput
   transfersReceived?: Prisma.PatientTransferUpdateManyWithoutDestinationTenantNestedInput
+  tickets?: Prisma.TicketUpdateManyWithoutTenantNestedInput
+  ticketComments?: Prisma.TicketCommentUpdateManyWithoutTenantNestedInput
+  ticketAttachments?: Prisma.TicketAttachmentUpdateManyWithoutTenantNestedInput
+  ticketTags?: Prisma.TicketTagUpdateManyWithoutTenantNestedInput
+  ticketTagAssignments?: Prisma.TicketTagAssignmentUpdateManyWithoutTenantNestedInput
+  errorLogs?: Prisma.ErrorLogUpdateManyWithoutTenantNestedInput
+  featureFlags?: Prisma.FeatureFlagUpdateManyWithoutTenantNestedInput
+  announcements?: Prisma.AnnouncementUpdateManyWithoutTenantNestedInput
+  staffCompensations?: Prisma.StaffCompensationUpdateManyWithoutTenantNestedInput
+  payrollCycles?: Prisma.PayrollCycleUpdateManyWithoutTenantNestedInput
+  payrollEntries?: Prisma.PayrollEntryUpdateManyWithoutTenantNestedInput
 }
 
 export type TenantUncheckedUpdateWithoutSettingsInput = {
@@ -23196,6 +30418,17 @@ export type TenantUncheckedUpdateWithoutSettingsInput = {
   receivedConnectionRequests?: Prisma.TenantConnectionUncheckedUpdateManyWithoutReceiverTenantNestedInput
   transfersSent?: Prisma.PatientTransferUncheckedUpdateManyWithoutSourceTenantNestedInput
   transfersReceived?: Prisma.PatientTransferUncheckedUpdateManyWithoutDestinationTenantNestedInput
+  tickets?: Prisma.TicketUncheckedUpdateManyWithoutTenantNestedInput
+  ticketComments?: Prisma.TicketCommentUncheckedUpdateManyWithoutTenantNestedInput
+  ticketAttachments?: Prisma.TicketAttachmentUncheckedUpdateManyWithoutTenantNestedInput
+  ticketTags?: Prisma.TicketTagUncheckedUpdateManyWithoutTenantNestedInput
+  ticketTagAssignments?: Prisma.TicketTagAssignmentUncheckedUpdateManyWithoutTenantNestedInput
+  errorLogs?: Prisma.ErrorLogUncheckedUpdateManyWithoutTenantNestedInput
+  featureFlags?: Prisma.FeatureFlagUncheckedUpdateManyWithoutTenantNestedInput
+  announcements?: Prisma.AnnouncementUncheckedUpdateManyWithoutTenantNestedInput
+  staffCompensations?: Prisma.StaffCompensationUncheckedUpdateManyWithoutTenantNestedInput
+  payrollCycles?: Prisma.PayrollCycleUncheckedUpdateManyWithoutTenantNestedInput
+  payrollEntries?: Prisma.PayrollEntryUncheckedUpdateManyWithoutTenantNestedInput
 }
 
 export type TenantCreateWithoutSubscriptionsInput = {
@@ -23279,6 +30512,17 @@ export type TenantCreateWithoutSubscriptionsInput = {
   receivedConnectionRequests?: Prisma.TenantConnectionCreateNestedManyWithoutReceiverTenantInput
   transfersSent?: Prisma.PatientTransferCreateNestedManyWithoutSourceTenantInput
   transfersReceived?: Prisma.PatientTransferCreateNestedManyWithoutDestinationTenantInput
+  tickets?: Prisma.TicketCreateNestedManyWithoutTenantInput
+  ticketComments?: Prisma.TicketCommentCreateNestedManyWithoutTenantInput
+  ticketAttachments?: Prisma.TicketAttachmentCreateNestedManyWithoutTenantInput
+  ticketTags?: Prisma.TicketTagCreateNestedManyWithoutTenantInput
+  ticketTagAssignments?: Prisma.TicketTagAssignmentCreateNestedManyWithoutTenantInput
+  errorLogs?: Prisma.ErrorLogCreateNestedManyWithoutTenantInput
+  featureFlags?: Prisma.FeatureFlagCreateNestedManyWithoutTenantInput
+  announcements?: Prisma.AnnouncementCreateNestedManyWithoutTenantInput
+  staffCompensations?: Prisma.StaffCompensationCreateNestedManyWithoutTenantInput
+  payrollCycles?: Prisma.PayrollCycleCreateNestedManyWithoutTenantInput
+  payrollEntries?: Prisma.PayrollEntryCreateNestedManyWithoutTenantInput
 }
 
 export type TenantUncheckedCreateWithoutSubscriptionsInput = {
@@ -23362,6 +30606,17 @@ export type TenantUncheckedCreateWithoutSubscriptionsInput = {
   receivedConnectionRequests?: Prisma.TenantConnectionUncheckedCreateNestedManyWithoutReceiverTenantInput
   transfersSent?: Prisma.PatientTransferUncheckedCreateNestedManyWithoutSourceTenantInput
   transfersReceived?: Prisma.PatientTransferUncheckedCreateNestedManyWithoutDestinationTenantInput
+  tickets?: Prisma.TicketUncheckedCreateNestedManyWithoutTenantInput
+  ticketComments?: Prisma.TicketCommentUncheckedCreateNestedManyWithoutTenantInput
+  ticketAttachments?: Prisma.TicketAttachmentUncheckedCreateNestedManyWithoutTenantInput
+  ticketTags?: Prisma.TicketTagUncheckedCreateNestedManyWithoutTenantInput
+  ticketTagAssignments?: Prisma.TicketTagAssignmentUncheckedCreateNestedManyWithoutTenantInput
+  errorLogs?: Prisma.ErrorLogUncheckedCreateNestedManyWithoutTenantInput
+  featureFlags?: Prisma.FeatureFlagUncheckedCreateNestedManyWithoutTenantInput
+  announcements?: Prisma.AnnouncementUncheckedCreateNestedManyWithoutTenantInput
+  staffCompensations?: Prisma.StaffCompensationUncheckedCreateNestedManyWithoutTenantInput
+  payrollCycles?: Prisma.PayrollCycleUncheckedCreateNestedManyWithoutTenantInput
+  payrollEntries?: Prisma.PayrollEntryUncheckedCreateNestedManyWithoutTenantInput
 }
 
 export type TenantCreateOrConnectWithoutSubscriptionsInput = {
@@ -23450,6 +30705,17 @@ export type TenantCreateWithoutCurrentSubscriptionInput = {
   receivedConnectionRequests?: Prisma.TenantConnectionCreateNestedManyWithoutReceiverTenantInput
   transfersSent?: Prisma.PatientTransferCreateNestedManyWithoutSourceTenantInput
   transfersReceived?: Prisma.PatientTransferCreateNestedManyWithoutDestinationTenantInput
+  tickets?: Prisma.TicketCreateNestedManyWithoutTenantInput
+  ticketComments?: Prisma.TicketCommentCreateNestedManyWithoutTenantInput
+  ticketAttachments?: Prisma.TicketAttachmentCreateNestedManyWithoutTenantInput
+  ticketTags?: Prisma.TicketTagCreateNestedManyWithoutTenantInput
+  ticketTagAssignments?: Prisma.TicketTagAssignmentCreateNestedManyWithoutTenantInput
+  errorLogs?: Prisma.ErrorLogCreateNestedManyWithoutTenantInput
+  featureFlags?: Prisma.FeatureFlagCreateNestedManyWithoutTenantInput
+  announcements?: Prisma.AnnouncementCreateNestedManyWithoutTenantInput
+  staffCompensations?: Prisma.StaffCompensationCreateNestedManyWithoutTenantInput
+  payrollCycles?: Prisma.PayrollCycleCreateNestedManyWithoutTenantInput
+  payrollEntries?: Prisma.PayrollEntryCreateNestedManyWithoutTenantInput
 }
 
 export type TenantUncheckedCreateWithoutCurrentSubscriptionInput = {
@@ -23533,6 +30799,17 @@ export type TenantUncheckedCreateWithoutCurrentSubscriptionInput = {
   receivedConnectionRequests?: Prisma.TenantConnectionUncheckedCreateNestedManyWithoutReceiverTenantInput
   transfersSent?: Prisma.PatientTransferUncheckedCreateNestedManyWithoutSourceTenantInput
   transfersReceived?: Prisma.PatientTransferUncheckedCreateNestedManyWithoutDestinationTenantInput
+  tickets?: Prisma.TicketUncheckedCreateNestedManyWithoutTenantInput
+  ticketComments?: Prisma.TicketCommentUncheckedCreateNestedManyWithoutTenantInput
+  ticketAttachments?: Prisma.TicketAttachmentUncheckedCreateNestedManyWithoutTenantInput
+  ticketTags?: Prisma.TicketTagUncheckedCreateNestedManyWithoutTenantInput
+  ticketTagAssignments?: Prisma.TicketTagAssignmentUncheckedCreateNestedManyWithoutTenantInput
+  errorLogs?: Prisma.ErrorLogUncheckedCreateNestedManyWithoutTenantInput
+  featureFlags?: Prisma.FeatureFlagUncheckedCreateNestedManyWithoutTenantInput
+  announcements?: Prisma.AnnouncementUncheckedCreateNestedManyWithoutTenantInput
+  staffCompensations?: Prisma.StaffCompensationUncheckedCreateNestedManyWithoutTenantInput
+  payrollCycles?: Prisma.PayrollCycleUncheckedCreateNestedManyWithoutTenantInput
+  payrollEntries?: Prisma.PayrollEntryUncheckedCreateNestedManyWithoutTenantInput
 }
 
 export type TenantCreateOrConnectWithoutCurrentSubscriptionInput = {
@@ -23632,6 +30909,17 @@ export type TenantUpdateWithoutSubscriptionsInput = {
   receivedConnectionRequests?: Prisma.TenantConnectionUpdateManyWithoutReceiverTenantNestedInput
   transfersSent?: Prisma.PatientTransferUpdateManyWithoutSourceTenantNestedInput
   transfersReceived?: Prisma.PatientTransferUpdateManyWithoutDestinationTenantNestedInput
+  tickets?: Prisma.TicketUpdateManyWithoutTenantNestedInput
+  ticketComments?: Prisma.TicketCommentUpdateManyWithoutTenantNestedInput
+  ticketAttachments?: Prisma.TicketAttachmentUpdateManyWithoutTenantNestedInput
+  ticketTags?: Prisma.TicketTagUpdateManyWithoutTenantNestedInput
+  ticketTagAssignments?: Prisma.TicketTagAssignmentUpdateManyWithoutTenantNestedInput
+  errorLogs?: Prisma.ErrorLogUpdateManyWithoutTenantNestedInput
+  featureFlags?: Prisma.FeatureFlagUpdateManyWithoutTenantNestedInput
+  announcements?: Prisma.AnnouncementUpdateManyWithoutTenantNestedInput
+  staffCompensations?: Prisma.StaffCompensationUpdateManyWithoutTenantNestedInput
+  payrollCycles?: Prisma.PayrollCycleUpdateManyWithoutTenantNestedInput
+  payrollEntries?: Prisma.PayrollEntryUpdateManyWithoutTenantNestedInput
 }
 
 export type TenantUncheckedUpdateWithoutSubscriptionsInput = {
@@ -23715,6 +31003,17 @@ export type TenantUncheckedUpdateWithoutSubscriptionsInput = {
   receivedConnectionRequests?: Prisma.TenantConnectionUncheckedUpdateManyWithoutReceiverTenantNestedInput
   transfersSent?: Prisma.PatientTransferUncheckedUpdateManyWithoutSourceTenantNestedInput
   transfersReceived?: Prisma.PatientTransferUncheckedUpdateManyWithoutDestinationTenantNestedInput
+  tickets?: Prisma.TicketUncheckedUpdateManyWithoutTenantNestedInput
+  ticketComments?: Prisma.TicketCommentUncheckedUpdateManyWithoutTenantNestedInput
+  ticketAttachments?: Prisma.TicketAttachmentUncheckedUpdateManyWithoutTenantNestedInput
+  ticketTags?: Prisma.TicketTagUncheckedUpdateManyWithoutTenantNestedInput
+  ticketTagAssignments?: Prisma.TicketTagAssignmentUncheckedUpdateManyWithoutTenantNestedInput
+  errorLogs?: Prisma.ErrorLogUncheckedUpdateManyWithoutTenantNestedInput
+  featureFlags?: Prisma.FeatureFlagUncheckedUpdateManyWithoutTenantNestedInput
+  announcements?: Prisma.AnnouncementUncheckedUpdateManyWithoutTenantNestedInput
+  staffCompensations?: Prisma.StaffCompensationUncheckedUpdateManyWithoutTenantNestedInput
+  payrollCycles?: Prisma.PayrollCycleUncheckedUpdateManyWithoutTenantNestedInput
+  payrollEntries?: Prisma.PayrollEntryUncheckedUpdateManyWithoutTenantNestedInput
 }
 
 export type TenantUpsertWithoutCurrentSubscriptionInput = {
@@ -23809,6 +31108,17 @@ export type TenantUpdateWithoutCurrentSubscriptionInput = {
   receivedConnectionRequests?: Prisma.TenantConnectionUpdateManyWithoutReceiverTenantNestedInput
   transfersSent?: Prisma.PatientTransferUpdateManyWithoutSourceTenantNestedInput
   transfersReceived?: Prisma.PatientTransferUpdateManyWithoutDestinationTenantNestedInput
+  tickets?: Prisma.TicketUpdateManyWithoutTenantNestedInput
+  ticketComments?: Prisma.TicketCommentUpdateManyWithoutTenantNestedInput
+  ticketAttachments?: Prisma.TicketAttachmentUpdateManyWithoutTenantNestedInput
+  ticketTags?: Prisma.TicketTagUpdateManyWithoutTenantNestedInput
+  ticketTagAssignments?: Prisma.TicketTagAssignmentUpdateManyWithoutTenantNestedInput
+  errorLogs?: Prisma.ErrorLogUpdateManyWithoutTenantNestedInput
+  featureFlags?: Prisma.FeatureFlagUpdateManyWithoutTenantNestedInput
+  announcements?: Prisma.AnnouncementUpdateManyWithoutTenantNestedInput
+  staffCompensations?: Prisma.StaffCompensationUpdateManyWithoutTenantNestedInput
+  payrollCycles?: Prisma.PayrollCycleUpdateManyWithoutTenantNestedInput
+  payrollEntries?: Prisma.PayrollEntryUpdateManyWithoutTenantNestedInput
 }
 
 export type TenantUncheckedUpdateWithoutCurrentSubscriptionInput = {
@@ -23892,6 +31202,17 @@ export type TenantUncheckedUpdateWithoutCurrentSubscriptionInput = {
   receivedConnectionRequests?: Prisma.TenantConnectionUncheckedUpdateManyWithoutReceiverTenantNestedInput
   transfersSent?: Prisma.PatientTransferUncheckedUpdateManyWithoutSourceTenantNestedInput
   transfersReceived?: Prisma.PatientTransferUncheckedUpdateManyWithoutDestinationTenantNestedInput
+  tickets?: Prisma.TicketUncheckedUpdateManyWithoutTenantNestedInput
+  ticketComments?: Prisma.TicketCommentUncheckedUpdateManyWithoutTenantNestedInput
+  ticketAttachments?: Prisma.TicketAttachmentUncheckedUpdateManyWithoutTenantNestedInput
+  ticketTags?: Prisma.TicketTagUncheckedUpdateManyWithoutTenantNestedInput
+  ticketTagAssignments?: Prisma.TicketTagAssignmentUncheckedUpdateManyWithoutTenantNestedInput
+  errorLogs?: Prisma.ErrorLogUncheckedUpdateManyWithoutTenantNestedInput
+  featureFlags?: Prisma.FeatureFlagUncheckedUpdateManyWithoutTenantNestedInput
+  announcements?: Prisma.AnnouncementUncheckedUpdateManyWithoutTenantNestedInput
+  staffCompensations?: Prisma.StaffCompensationUncheckedUpdateManyWithoutTenantNestedInput
+  payrollCycles?: Prisma.PayrollCycleUncheckedUpdateManyWithoutTenantNestedInput
+  payrollEntries?: Prisma.PayrollEntryUncheckedUpdateManyWithoutTenantNestedInput
 }
 
 export type TenantCreateWithoutTenantSubscriptionEventInput = {
@@ -23975,6 +31296,17 @@ export type TenantCreateWithoutTenantSubscriptionEventInput = {
   receivedConnectionRequests?: Prisma.TenantConnectionCreateNestedManyWithoutReceiverTenantInput
   transfersSent?: Prisma.PatientTransferCreateNestedManyWithoutSourceTenantInput
   transfersReceived?: Prisma.PatientTransferCreateNestedManyWithoutDestinationTenantInput
+  tickets?: Prisma.TicketCreateNestedManyWithoutTenantInput
+  ticketComments?: Prisma.TicketCommentCreateNestedManyWithoutTenantInput
+  ticketAttachments?: Prisma.TicketAttachmentCreateNestedManyWithoutTenantInput
+  ticketTags?: Prisma.TicketTagCreateNestedManyWithoutTenantInput
+  ticketTagAssignments?: Prisma.TicketTagAssignmentCreateNestedManyWithoutTenantInput
+  errorLogs?: Prisma.ErrorLogCreateNestedManyWithoutTenantInput
+  featureFlags?: Prisma.FeatureFlagCreateNestedManyWithoutTenantInput
+  announcements?: Prisma.AnnouncementCreateNestedManyWithoutTenantInput
+  staffCompensations?: Prisma.StaffCompensationCreateNestedManyWithoutTenantInput
+  payrollCycles?: Prisma.PayrollCycleCreateNestedManyWithoutTenantInput
+  payrollEntries?: Prisma.PayrollEntryCreateNestedManyWithoutTenantInput
 }
 
 export type TenantUncheckedCreateWithoutTenantSubscriptionEventInput = {
@@ -24058,6 +31390,17 @@ export type TenantUncheckedCreateWithoutTenantSubscriptionEventInput = {
   receivedConnectionRequests?: Prisma.TenantConnectionUncheckedCreateNestedManyWithoutReceiverTenantInput
   transfersSent?: Prisma.PatientTransferUncheckedCreateNestedManyWithoutSourceTenantInput
   transfersReceived?: Prisma.PatientTransferUncheckedCreateNestedManyWithoutDestinationTenantInput
+  tickets?: Prisma.TicketUncheckedCreateNestedManyWithoutTenantInput
+  ticketComments?: Prisma.TicketCommentUncheckedCreateNestedManyWithoutTenantInput
+  ticketAttachments?: Prisma.TicketAttachmentUncheckedCreateNestedManyWithoutTenantInput
+  ticketTags?: Prisma.TicketTagUncheckedCreateNestedManyWithoutTenantInput
+  ticketTagAssignments?: Prisma.TicketTagAssignmentUncheckedCreateNestedManyWithoutTenantInput
+  errorLogs?: Prisma.ErrorLogUncheckedCreateNestedManyWithoutTenantInput
+  featureFlags?: Prisma.FeatureFlagUncheckedCreateNestedManyWithoutTenantInput
+  announcements?: Prisma.AnnouncementUncheckedCreateNestedManyWithoutTenantInput
+  staffCompensations?: Prisma.StaffCompensationUncheckedCreateNestedManyWithoutTenantInput
+  payrollCycles?: Prisma.PayrollCycleUncheckedCreateNestedManyWithoutTenantInput
+  payrollEntries?: Prisma.PayrollEntryUncheckedCreateNestedManyWithoutTenantInput
 }
 
 export type TenantCreateOrConnectWithoutTenantSubscriptionEventInput = {
@@ -24157,6 +31500,17 @@ export type TenantUpdateWithoutTenantSubscriptionEventInput = {
   receivedConnectionRequests?: Prisma.TenantConnectionUpdateManyWithoutReceiverTenantNestedInput
   transfersSent?: Prisma.PatientTransferUpdateManyWithoutSourceTenantNestedInput
   transfersReceived?: Prisma.PatientTransferUpdateManyWithoutDestinationTenantNestedInput
+  tickets?: Prisma.TicketUpdateManyWithoutTenantNestedInput
+  ticketComments?: Prisma.TicketCommentUpdateManyWithoutTenantNestedInput
+  ticketAttachments?: Prisma.TicketAttachmentUpdateManyWithoutTenantNestedInput
+  ticketTags?: Prisma.TicketTagUpdateManyWithoutTenantNestedInput
+  ticketTagAssignments?: Prisma.TicketTagAssignmentUpdateManyWithoutTenantNestedInput
+  errorLogs?: Prisma.ErrorLogUpdateManyWithoutTenantNestedInput
+  featureFlags?: Prisma.FeatureFlagUpdateManyWithoutTenantNestedInput
+  announcements?: Prisma.AnnouncementUpdateManyWithoutTenantNestedInput
+  staffCompensations?: Prisma.StaffCompensationUpdateManyWithoutTenantNestedInput
+  payrollCycles?: Prisma.PayrollCycleUpdateManyWithoutTenantNestedInput
+  payrollEntries?: Prisma.PayrollEntryUpdateManyWithoutTenantNestedInput
 }
 
 export type TenantUncheckedUpdateWithoutTenantSubscriptionEventInput = {
@@ -24240,6 +31594,17 @@ export type TenantUncheckedUpdateWithoutTenantSubscriptionEventInput = {
   receivedConnectionRequests?: Prisma.TenantConnectionUncheckedUpdateManyWithoutReceiverTenantNestedInput
   transfersSent?: Prisma.PatientTransferUncheckedUpdateManyWithoutSourceTenantNestedInput
   transfersReceived?: Prisma.PatientTransferUncheckedUpdateManyWithoutDestinationTenantNestedInput
+  tickets?: Prisma.TicketUncheckedUpdateManyWithoutTenantNestedInput
+  ticketComments?: Prisma.TicketCommentUncheckedUpdateManyWithoutTenantNestedInput
+  ticketAttachments?: Prisma.TicketAttachmentUncheckedUpdateManyWithoutTenantNestedInput
+  ticketTags?: Prisma.TicketTagUncheckedUpdateManyWithoutTenantNestedInput
+  ticketTagAssignments?: Prisma.TicketTagAssignmentUncheckedUpdateManyWithoutTenantNestedInput
+  errorLogs?: Prisma.ErrorLogUncheckedUpdateManyWithoutTenantNestedInput
+  featureFlags?: Prisma.FeatureFlagUncheckedUpdateManyWithoutTenantNestedInput
+  announcements?: Prisma.AnnouncementUncheckedUpdateManyWithoutTenantNestedInput
+  staffCompensations?: Prisma.StaffCompensationUncheckedUpdateManyWithoutTenantNestedInput
+  payrollCycles?: Prisma.PayrollCycleUncheckedUpdateManyWithoutTenantNestedInput
+  payrollEntries?: Prisma.PayrollEntryUncheckedUpdateManyWithoutTenantNestedInput
 }
 
 export type TenantCreateWithoutMrnSequencesInput = {
@@ -24323,6 +31688,17 @@ export type TenantCreateWithoutMrnSequencesInput = {
   receivedConnectionRequests?: Prisma.TenantConnectionCreateNestedManyWithoutReceiverTenantInput
   transfersSent?: Prisma.PatientTransferCreateNestedManyWithoutSourceTenantInput
   transfersReceived?: Prisma.PatientTransferCreateNestedManyWithoutDestinationTenantInput
+  tickets?: Prisma.TicketCreateNestedManyWithoutTenantInput
+  ticketComments?: Prisma.TicketCommentCreateNestedManyWithoutTenantInput
+  ticketAttachments?: Prisma.TicketAttachmentCreateNestedManyWithoutTenantInput
+  ticketTags?: Prisma.TicketTagCreateNestedManyWithoutTenantInput
+  ticketTagAssignments?: Prisma.TicketTagAssignmentCreateNestedManyWithoutTenantInput
+  errorLogs?: Prisma.ErrorLogCreateNestedManyWithoutTenantInput
+  featureFlags?: Prisma.FeatureFlagCreateNestedManyWithoutTenantInput
+  announcements?: Prisma.AnnouncementCreateNestedManyWithoutTenantInput
+  staffCompensations?: Prisma.StaffCompensationCreateNestedManyWithoutTenantInput
+  payrollCycles?: Prisma.PayrollCycleCreateNestedManyWithoutTenantInput
+  payrollEntries?: Prisma.PayrollEntryCreateNestedManyWithoutTenantInput
 }
 
 export type TenantUncheckedCreateWithoutMrnSequencesInput = {
@@ -24406,6 +31782,17 @@ export type TenantUncheckedCreateWithoutMrnSequencesInput = {
   receivedConnectionRequests?: Prisma.TenantConnectionUncheckedCreateNestedManyWithoutReceiverTenantInput
   transfersSent?: Prisma.PatientTransferUncheckedCreateNestedManyWithoutSourceTenantInput
   transfersReceived?: Prisma.PatientTransferUncheckedCreateNestedManyWithoutDestinationTenantInput
+  tickets?: Prisma.TicketUncheckedCreateNestedManyWithoutTenantInput
+  ticketComments?: Prisma.TicketCommentUncheckedCreateNestedManyWithoutTenantInput
+  ticketAttachments?: Prisma.TicketAttachmentUncheckedCreateNestedManyWithoutTenantInput
+  ticketTags?: Prisma.TicketTagUncheckedCreateNestedManyWithoutTenantInput
+  ticketTagAssignments?: Prisma.TicketTagAssignmentUncheckedCreateNestedManyWithoutTenantInput
+  errorLogs?: Prisma.ErrorLogUncheckedCreateNestedManyWithoutTenantInput
+  featureFlags?: Prisma.FeatureFlagUncheckedCreateNestedManyWithoutTenantInput
+  announcements?: Prisma.AnnouncementUncheckedCreateNestedManyWithoutTenantInput
+  staffCompensations?: Prisma.StaffCompensationUncheckedCreateNestedManyWithoutTenantInput
+  payrollCycles?: Prisma.PayrollCycleUncheckedCreateNestedManyWithoutTenantInput
+  payrollEntries?: Prisma.PayrollEntryUncheckedCreateNestedManyWithoutTenantInput
 }
 
 export type TenantCreateOrConnectWithoutMrnSequencesInput = {
@@ -24505,6 +31892,17 @@ export type TenantUpdateWithoutMrnSequencesInput = {
   receivedConnectionRequests?: Prisma.TenantConnectionUpdateManyWithoutReceiverTenantNestedInput
   transfersSent?: Prisma.PatientTransferUpdateManyWithoutSourceTenantNestedInput
   transfersReceived?: Prisma.PatientTransferUpdateManyWithoutDestinationTenantNestedInput
+  tickets?: Prisma.TicketUpdateManyWithoutTenantNestedInput
+  ticketComments?: Prisma.TicketCommentUpdateManyWithoutTenantNestedInput
+  ticketAttachments?: Prisma.TicketAttachmentUpdateManyWithoutTenantNestedInput
+  ticketTags?: Prisma.TicketTagUpdateManyWithoutTenantNestedInput
+  ticketTagAssignments?: Prisma.TicketTagAssignmentUpdateManyWithoutTenantNestedInput
+  errorLogs?: Prisma.ErrorLogUpdateManyWithoutTenantNestedInput
+  featureFlags?: Prisma.FeatureFlagUpdateManyWithoutTenantNestedInput
+  announcements?: Prisma.AnnouncementUpdateManyWithoutTenantNestedInput
+  staffCompensations?: Prisma.StaffCompensationUpdateManyWithoutTenantNestedInput
+  payrollCycles?: Prisma.PayrollCycleUpdateManyWithoutTenantNestedInput
+  payrollEntries?: Prisma.PayrollEntryUpdateManyWithoutTenantNestedInput
 }
 
 export type TenantUncheckedUpdateWithoutMrnSequencesInput = {
@@ -24588,6 +31986,17 @@ export type TenantUncheckedUpdateWithoutMrnSequencesInput = {
   receivedConnectionRequests?: Prisma.TenantConnectionUncheckedUpdateManyWithoutReceiverTenantNestedInput
   transfersSent?: Prisma.PatientTransferUncheckedUpdateManyWithoutSourceTenantNestedInput
   transfersReceived?: Prisma.PatientTransferUncheckedUpdateManyWithoutDestinationTenantNestedInput
+  tickets?: Prisma.TicketUncheckedUpdateManyWithoutTenantNestedInput
+  ticketComments?: Prisma.TicketCommentUncheckedUpdateManyWithoutTenantNestedInput
+  ticketAttachments?: Prisma.TicketAttachmentUncheckedUpdateManyWithoutTenantNestedInput
+  ticketTags?: Prisma.TicketTagUncheckedUpdateManyWithoutTenantNestedInput
+  ticketTagAssignments?: Prisma.TicketTagAssignmentUncheckedUpdateManyWithoutTenantNestedInput
+  errorLogs?: Prisma.ErrorLogUncheckedUpdateManyWithoutTenantNestedInput
+  featureFlags?: Prisma.FeatureFlagUncheckedUpdateManyWithoutTenantNestedInput
+  announcements?: Prisma.AnnouncementUncheckedUpdateManyWithoutTenantNestedInput
+  staffCompensations?: Prisma.StaffCompensationUncheckedUpdateManyWithoutTenantNestedInput
+  payrollCycles?: Prisma.PayrollCycleUncheckedUpdateManyWithoutTenantNestedInput
+  payrollEntries?: Prisma.PayrollEntryUncheckedUpdateManyWithoutTenantNestedInput
 }
 
 
@@ -24660,6 +32069,17 @@ export type TenantCountOutputType = {
   receivedConnectionRequests: number
   transfersSent: number
   transfersReceived: number
+  tickets: number
+  ticketComments: number
+  ticketAttachments: number
+  ticketTags: number
+  ticketTagAssignments: number
+  errorLogs: number
+  featureFlags: number
+  announcements: number
+  staffCompensations: number
+  payrollCycles: number
+  payrollEntries: number
 }
 
 export type TenantCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -24727,6 +32147,17 @@ export type TenantCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions
   receivedConnectionRequests?: boolean | TenantCountOutputTypeCountReceivedConnectionRequestsArgs
   transfersSent?: boolean | TenantCountOutputTypeCountTransfersSentArgs
   transfersReceived?: boolean | TenantCountOutputTypeCountTransfersReceivedArgs
+  tickets?: boolean | TenantCountOutputTypeCountTicketsArgs
+  ticketComments?: boolean | TenantCountOutputTypeCountTicketCommentsArgs
+  ticketAttachments?: boolean | TenantCountOutputTypeCountTicketAttachmentsArgs
+  ticketTags?: boolean | TenantCountOutputTypeCountTicketTagsArgs
+  ticketTagAssignments?: boolean | TenantCountOutputTypeCountTicketTagAssignmentsArgs
+  errorLogs?: boolean | TenantCountOutputTypeCountErrorLogsArgs
+  featureFlags?: boolean | TenantCountOutputTypeCountFeatureFlagsArgs
+  announcements?: boolean | TenantCountOutputTypeCountAnnouncementsArgs
+  staffCompensations?: boolean | TenantCountOutputTypeCountStaffCompensationsArgs
+  payrollCycles?: boolean | TenantCountOutputTypeCountPayrollCyclesArgs
+  payrollEntries?: boolean | TenantCountOutputTypeCountPayrollEntriesArgs
 }
 
 /**
@@ -25187,6 +32618,83 @@ export type TenantCountOutputTypeCountTransfersReceivedArgs<ExtArgs extends runt
   where?: Prisma.PatientTransferWhereInput
 }
 
+/**
+ * TenantCountOutputType without action
+ */
+export type TenantCountOutputTypeCountTicketsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.TicketWhereInput
+}
+
+/**
+ * TenantCountOutputType without action
+ */
+export type TenantCountOutputTypeCountTicketCommentsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.TicketCommentWhereInput
+}
+
+/**
+ * TenantCountOutputType without action
+ */
+export type TenantCountOutputTypeCountTicketAttachmentsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.TicketAttachmentWhereInput
+}
+
+/**
+ * TenantCountOutputType without action
+ */
+export type TenantCountOutputTypeCountTicketTagsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.TicketTagWhereInput
+}
+
+/**
+ * TenantCountOutputType without action
+ */
+export type TenantCountOutputTypeCountTicketTagAssignmentsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.TicketTagAssignmentWhereInput
+}
+
+/**
+ * TenantCountOutputType without action
+ */
+export type TenantCountOutputTypeCountErrorLogsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.ErrorLogWhereInput
+}
+
+/**
+ * TenantCountOutputType without action
+ */
+export type TenantCountOutputTypeCountFeatureFlagsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.FeatureFlagWhereInput
+}
+
+/**
+ * TenantCountOutputType without action
+ */
+export type TenantCountOutputTypeCountAnnouncementsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.AnnouncementWhereInput
+}
+
+/**
+ * TenantCountOutputType without action
+ */
+export type TenantCountOutputTypeCountStaffCompensationsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.StaffCompensationWhereInput
+}
+
+/**
+ * TenantCountOutputType without action
+ */
+export type TenantCountOutputTypeCountPayrollCyclesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.PayrollCycleWhereInput
+}
+
+/**
+ * TenantCountOutputType without action
+ */
+export type TenantCountOutputTypeCountPayrollEntriesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.PayrollEntryWhereInput
+}
+
 
 export type TenantSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -25271,6 +32779,17 @@ export type TenantSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs =
   receivedConnectionRequests?: boolean | Prisma.Tenant$receivedConnectionRequestsArgs<ExtArgs>
   transfersSent?: boolean | Prisma.Tenant$transfersSentArgs<ExtArgs>
   transfersReceived?: boolean | Prisma.Tenant$transfersReceivedArgs<ExtArgs>
+  tickets?: boolean | Prisma.Tenant$ticketsArgs<ExtArgs>
+  ticketComments?: boolean | Prisma.Tenant$ticketCommentsArgs<ExtArgs>
+  ticketAttachments?: boolean | Prisma.Tenant$ticketAttachmentsArgs<ExtArgs>
+  ticketTags?: boolean | Prisma.Tenant$ticketTagsArgs<ExtArgs>
+  ticketTagAssignments?: boolean | Prisma.Tenant$ticketTagAssignmentsArgs<ExtArgs>
+  errorLogs?: boolean | Prisma.Tenant$errorLogsArgs<ExtArgs>
+  featureFlags?: boolean | Prisma.Tenant$featureFlagsArgs<ExtArgs>
+  announcements?: boolean | Prisma.Tenant$announcementsArgs<ExtArgs>
+  staffCompensations?: boolean | Prisma.Tenant$staffCompensationsArgs<ExtArgs>
+  payrollCycles?: boolean | Prisma.Tenant$payrollCyclesArgs<ExtArgs>
+  payrollEntries?: boolean | Prisma.Tenant$payrollEntriesArgs<ExtArgs>
   _count?: boolean | Prisma.TenantCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["tenant"]>
 
@@ -25363,6 +32882,17 @@ export type TenantInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   receivedConnectionRequests?: boolean | Prisma.Tenant$receivedConnectionRequestsArgs<ExtArgs>
   transfersSent?: boolean | Prisma.Tenant$transfersSentArgs<ExtArgs>
   transfersReceived?: boolean | Prisma.Tenant$transfersReceivedArgs<ExtArgs>
+  tickets?: boolean | Prisma.Tenant$ticketsArgs<ExtArgs>
+  ticketComments?: boolean | Prisma.Tenant$ticketCommentsArgs<ExtArgs>
+  ticketAttachments?: boolean | Prisma.Tenant$ticketAttachmentsArgs<ExtArgs>
+  ticketTags?: boolean | Prisma.Tenant$ticketTagsArgs<ExtArgs>
+  ticketTagAssignments?: boolean | Prisma.Tenant$ticketTagAssignmentsArgs<ExtArgs>
+  errorLogs?: boolean | Prisma.Tenant$errorLogsArgs<ExtArgs>
+  featureFlags?: boolean | Prisma.Tenant$featureFlagsArgs<ExtArgs>
+  announcements?: boolean | Prisma.Tenant$announcementsArgs<ExtArgs>
+  staffCompensations?: boolean | Prisma.Tenant$staffCompensationsArgs<ExtArgs>
+  payrollCycles?: boolean | Prisma.Tenant$payrollCyclesArgs<ExtArgs>
+  payrollEntries?: boolean | Prisma.Tenant$payrollEntriesArgs<ExtArgs>
   _count?: boolean | Prisma.TenantCountOutputTypeDefaultArgs<ExtArgs>
 }
 
@@ -25434,6 +32964,17 @@ export type $TenantPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs
     receivedConnectionRequests: Prisma.$TenantConnectionPayload<ExtArgs>[]
     transfersSent: Prisma.$PatientTransferPayload<ExtArgs>[]
     transfersReceived: Prisma.$PatientTransferPayload<ExtArgs>[]
+    tickets: Prisma.$TicketPayload<ExtArgs>[]
+    ticketComments: Prisma.$TicketCommentPayload<ExtArgs>[]
+    ticketAttachments: Prisma.$TicketAttachmentPayload<ExtArgs>[]
+    ticketTags: Prisma.$TicketTagPayload<ExtArgs>[]
+    ticketTagAssignments: Prisma.$TicketTagAssignmentPayload<ExtArgs>[]
+    errorLogs: Prisma.$ErrorLogPayload<ExtArgs>[]
+    featureFlags: Prisma.$FeatureFlagPayload<ExtArgs>[]
+    announcements: Prisma.$AnnouncementPayload<ExtArgs>[]
+    staffCompensations: Prisma.$StaffCompensationPayload<ExtArgs>[]
+    payrollCycles: Prisma.$PayrollCyclePayload<ExtArgs>[]
+    payrollEntries: Prisma.$PayrollEntryPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -25858,6 +33399,17 @@ export interface Prisma__TenantClient<T, Null = never, ExtArgs extends runtime.T
   receivedConnectionRequests<T extends Prisma.Tenant$receivedConnectionRequestsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Tenant$receivedConnectionRequestsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$TenantConnectionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   transfersSent<T extends Prisma.Tenant$transfersSentArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Tenant$transfersSentArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PatientTransferPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   transfersReceived<T extends Prisma.Tenant$transfersReceivedArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Tenant$transfersReceivedArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PatientTransferPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  tickets<T extends Prisma.Tenant$ticketsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Tenant$ticketsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$TicketPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  ticketComments<T extends Prisma.Tenant$ticketCommentsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Tenant$ticketCommentsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$TicketCommentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  ticketAttachments<T extends Prisma.Tenant$ticketAttachmentsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Tenant$ticketAttachmentsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$TicketAttachmentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  ticketTags<T extends Prisma.Tenant$ticketTagsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Tenant$ticketTagsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$TicketTagPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  ticketTagAssignments<T extends Prisma.Tenant$ticketTagAssignmentsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Tenant$ticketTagAssignmentsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$TicketTagAssignmentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  errorLogs<T extends Prisma.Tenant$errorLogsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Tenant$errorLogsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ErrorLogPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  featureFlags<T extends Prisma.Tenant$featureFlagsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Tenant$featureFlagsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$FeatureFlagPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  announcements<T extends Prisma.Tenant$announcementsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Tenant$announcementsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AnnouncementPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  staffCompensations<T extends Prisma.Tenant$staffCompensationsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Tenant$staffCompensationsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$StaffCompensationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  payrollCycles<T extends Prisma.Tenant$payrollCyclesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Tenant$payrollCyclesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PayrollCyclePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  payrollEntries<T extends Prisma.Tenant$payrollEntriesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Tenant$payrollEntriesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PayrollEntryPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -27804,6 +35356,270 @@ export type Tenant$transfersReceivedArgs<ExtArgs extends runtime.Types.Extension
   take?: number
   skip?: number
   distinct?: Prisma.PatientTransferScalarFieldEnum | Prisma.PatientTransferScalarFieldEnum[]
+}
+
+/**
+ * Tenant.tickets
+ */
+export type Tenant$ticketsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Ticket
+   */
+  select?: Prisma.TicketSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Ticket
+   */
+  omit?: Prisma.TicketOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.TicketInclude<ExtArgs> | null
+  where?: Prisma.TicketWhereInput
+  orderBy?: Prisma.TicketOrderByWithRelationInput | Prisma.TicketOrderByWithRelationInput[]
+  cursor?: Prisma.TicketWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.TicketScalarFieldEnum | Prisma.TicketScalarFieldEnum[]
+}
+
+/**
+ * Tenant.ticketComments
+ */
+export type Tenant$ticketCommentsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the TicketComment
+   */
+  select?: Prisma.TicketCommentSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the TicketComment
+   */
+  omit?: Prisma.TicketCommentOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.TicketCommentInclude<ExtArgs> | null
+  where?: Prisma.TicketCommentWhereInput
+  orderBy?: Prisma.TicketCommentOrderByWithRelationInput | Prisma.TicketCommentOrderByWithRelationInput[]
+  cursor?: Prisma.TicketCommentWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.TicketCommentScalarFieldEnum | Prisma.TicketCommentScalarFieldEnum[]
+}
+
+/**
+ * Tenant.ticketAttachments
+ */
+export type Tenant$ticketAttachmentsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the TicketAttachment
+   */
+  select?: Prisma.TicketAttachmentSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the TicketAttachment
+   */
+  omit?: Prisma.TicketAttachmentOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.TicketAttachmentInclude<ExtArgs> | null
+  where?: Prisma.TicketAttachmentWhereInput
+  orderBy?: Prisma.TicketAttachmentOrderByWithRelationInput | Prisma.TicketAttachmentOrderByWithRelationInput[]
+  cursor?: Prisma.TicketAttachmentWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.TicketAttachmentScalarFieldEnum | Prisma.TicketAttachmentScalarFieldEnum[]
+}
+
+/**
+ * Tenant.ticketTags
+ */
+export type Tenant$ticketTagsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the TicketTag
+   */
+  select?: Prisma.TicketTagSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the TicketTag
+   */
+  omit?: Prisma.TicketTagOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.TicketTagInclude<ExtArgs> | null
+  where?: Prisma.TicketTagWhereInput
+  orderBy?: Prisma.TicketTagOrderByWithRelationInput | Prisma.TicketTagOrderByWithRelationInput[]
+  cursor?: Prisma.TicketTagWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.TicketTagScalarFieldEnum | Prisma.TicketTagScalarFieldEnum[]
+}
+
+/**
+ * Tenant.ticketTagAssignments
+ */
+export type Tenant$ticketTagAssignmentsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the TicketTagAssignment
+   */
+  select?: Prisma.TicketTagAssignmentSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the TicketTagAssignment
+   */
+  omit?: Prisma.TicketTagAssignmentOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.TicketTagAssignmentInclude<ExtArgs> | null
+  where?: Prisma.TicketTagAssignmentWhereInput
+  orderBy?: Prisma.TicketTagAssignmentOrderByWithRelationInput | Prisma.TicketTagAssignmentOrderByWithRelationInput[]
+  cursor?: Prisma.TicketTagAssignmentWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.TicketTagAssignmentScalarFieldEnum | Prisma.TicketTagAssignmentScalarFieldEnum[]
+}
+
+/**
+ * Tenant.errorLogs
+ */
+export type Tenant$errorLogsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the ErrorLog
+   */
+  select?: Prisma.ErrorLogSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the ErrorLog
+   */
+  omit?: Prisma.ErrorLogOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ErrorLogInclude<ExtArgs> | null
+  where?: Prisma.ErrorLogWhereInput
+  orderBy?: Prisma.ErrorLogOrderByWithRelationInput | Prisma.ErrorLogOrderByWithRelationInput[]
+  cursor?: Prisma.ErrorLogWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.ErrorLogScalarFieldEnum | Prisma.ErrorLogScalarFieldEnum[]
+}
+
+/**
+ * Tenant.featureFlags
+ */
+export type Tenant$featureFlagsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the FeatureFlag
+   */
+  select?: Prisma.FeatureFlagSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the FeatureFlag
+   */
+  omit?: Prisma.FeatureFlagOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.FeatureFlagInclude<ExtArgs> | null
+  where?: Prisma.FeatureFlagWhereInput
+  orderBy?: Prisma.FeatureFlagOrderByWithRelationInput | Prisma.FeatureFlagOrderByWithRelationInput[]
+  cursor?: Prisma.FeatureFlagWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.FeatureFlagScalarFieldEnum | Prisma.FeatureFlagScalarFieldEnum[]
+}
+
+/**
+ * Tenant.announcements
+ */
+export type Tenant$announcementsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Announcement
+   */
+  select?: Prisma.AnnouncementSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Announcement
+   */
+  omit?: Prisma.AnnouncementOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.AnnouncementInclude<ExtArgs> | null
+  where?: Prisma.AnnouncementWhereInput
+  orderBy?: Prisma.AnnouncementOrderByWithRelationInput | Prisma.AnnouncementOrderByWithRelationInput[]
+  cursor?: Prisma.AnnouncementWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.AnnouncementScalarFieldEnum | Prisma.AnnouncementScalarFieldEnum[]
+}
+
+/**
+ * Tenant.staffCompensations
+ */
+export type Tenant$staffCompensationsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the StaffCompensation
+   */
+  select?: Prisma.StaffCompensationSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the StaffCompensation
+   */
+  omit?: Prisma.StaffCompensationOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.StaffCompensationInclude<ExtArgs> | null
+  where?: Prisma.StaffCompensationWhereInput
+  orderBy?: Prisma.StaffCompensationOrderByWithRelationInput | Prisma.StaffCompensationOrderByWithRelationInput[]
+  cursor?: Prisma.StaffCompensationWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.StaffCompensationScalarFieldEnum | Prisma.StaffCompensationScalarFieldEnum[]
+}
+
+/**
+ * Tenant.payrollCycles
+ */
+export type Tenant$payrollCyclesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the PayrollCycle
+   */
+  select?: Prisma.PayrollCycleSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the PayrollCycle
+   */
+  omit?: Prisma.PayrollCycleOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.PayrollCycleInclude<ExtArgs> | null
+  where?: Prisma.PayrollCycleWhereInput
+  orderBy?: Prisma.PayrollCycleOrderByWithRelationInput | Prisma.PayrollCycleOrderByWithRelationInput[]
+  cursor?: Prisma.PayrollCycleWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.PayrollCycleScalarFieldEnum | Prisma.PayrollCycleScalarFieldEnum[]
+}
+
+/**
+ * Tenant.payrollEntries
+ */
+export type Tenant$payrollEntriesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the PayrollEntry
+   */
+  select?: Prisma.PayrollEntrySelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the PayrollEntry
+   */
+  omit?: Prisma.PayrollEntryOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.PayrollEntryInclude<ExtArgs> | null
+  where?: Prisma.PayrollEntryWhereInput
+  orderBy?: Prisma.PayrollEntryOrderByWithRelationInput | Prisma.PayrollEntryOrderByWithRelationInput[]
+  cursor?: Prisma.PayrollEntryWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.PayrollEntryScalarFieldEnum | Prisma.PayrollEntryScalarFieldEnum[]
 }
 
 /**

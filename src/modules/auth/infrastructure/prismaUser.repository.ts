@@ -1,4 +1,4 @@
-import { Prisma } from "@prisma/client";
+import { Prisma } from "../../../generated/prisma/client";
 import { db } from "../../../shared/kernel/prisma";
 import { User, UserProps } from "../domain/user.entity";
 import { UserRepository } from "../domain/user.repository";
@@ -21,6 +21,7 @@ export class PrismaUserRepository implements UserRepository {
         | "status"
         | "lastLoginAt"
         | "hasChangePassword"
+        | "profileUrl"
       >
     >,
   ): Promise<void> {
@@ -32,6 +33,9 @@ export class PrismaUserRepository implements UserRepository {
         ...(data.status !== undefined && { status: data.status }),
         ...(data.hasChangePassword !== undefined && {
           hasChangePassword: data.hasChangePassword,
+        }),
+        ...(data.profileUrl !== undefined && {
+          profileUrl: data.profileUrl,
         }),
         ...(data.lastLoginAt !== undefined && {
           lastLoginAt: data.lastLoginAt,
@@ -102,6 +106,7 @@ export class PrismaUserRepository implements UserRepository {
       createdAt: row.createdAt,
       updatedAt: row.updatedAt,
       hasChangePassword: row.hasChangePassword,
+      profileUrl: row.profileUrl ?? null,
     };
     return User.reconstitute(props);
   }

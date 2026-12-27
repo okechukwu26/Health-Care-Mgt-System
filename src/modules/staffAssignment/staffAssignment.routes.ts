@@ -1,7 +1,10 @@
 import { NextFunction, Request, Response, Router } from "express";
 import { AuthContext } from "../../types/express";
 import { successHandler } from "../../shared/middleware/successHandler";
-import { staffAssignmentRepo } from "../repo";
+import { staffAssignmentRepo, staffProfileRepo } from "../repo";
+import { ForbiddenError, NotFoundError } from "../../errors";
+import { db } from "../../shared/kernel/prisma";
+import { RoleCode } from "../role/roleEnum";
 import { AssignStaffUsecase } from "./application/assignStaff.usecase";
 import { EndStaffAssignmentUsecase } from "./application/endStaffAssignment.usecase";
 import { GetStaffAssignmentsUsecase } from "./application/getStaffAssignments.usecase";
@@ -201,15 +204,88 @@ router.get(
  *         description: Unauthorized
  */
 router.get(
+  "/me",
+  async (req: Request, res: Response, next: NextFunction) => {
+    try {
+      const { tenantId, membershipId } = req.auth as AuthContext;
+      const profile = await staffProfileRepo.findByMembershipId(
+        membershipId,
+        tenantId,
+      );
+      if (!profile) {
+        throw new NotFoundError("Staff profile not found for your account");
+      }
+
+      const data = await getStaffAssignmentsUsecase.getActiveForStaff(
+        profile.id,
+        tenantId,
+        req.query.includeEnded !== "false",
+      );
+      successHandler(res, {
+        data,
+        message: "okay",
+        statusCode: 200,
+      });
+    } catch (error) {
+      next(error);
+    }
+  },
+);
+
+router.get(
   "/staff/:staffProfileId",
   async (req: Request, res: Response, next: NextFunction) => {
     try {
       const { staffProfileId } = req.params as { staffProfileId: string };
-      const { tenantId } = req.auth as AuthContext;
+      const auth = req.auth as AuthContext;
+      const { tenantId, membershipId, roles } = auth;
+
+      const ownProfile = await staffProfileRepo.findByMembershipId(
+        membershipId,
+        tenantId,
+      );
+      const isSelf = ownProfile?.id === staffProfileId;
+      const flatRole = (roles || []).flatMap((item) => [item.code, item.name]);
+      const isPrivileged =
+        auth.isSuperAdmin ||
+        auth.membershipType === "OWNER" ||
+        flatRole.includes(RoleCode.SUPER_ADMIN) ||
+        flatRole.includes("SUPER_ADMIN") ||
+        flatRole.includes("SUPER ADMIN") ||
+        flatRole.includes("OWNER");
+
+      if (!isSelf && !isPrivileged) {
+        const granted = await db().role.findFirst({
+          where: {
+            tenantId,
+            membershipRoles: { some: { membershipId } },
+            rolePermissions: {
+              some: {
+                permission: {
+                  code: {
+                    in: [
+                      PermissionCode.StaffAssignmentRead,
+                      PermissionCode.StaffProfileRead,
+                      PermissionCode.StaffProfileUpdate,
+                    ],
+                  },
+                },
+              },
+            },
+          },
+          select: { id: true },
+        });
+        if (!granted) {
+          throw new ForbiddenError(
+            "You do not have permission to view staff assignments",
+          );
+        }
+      }
 
       const data = await getStaffAssignmentsUsecase.getActiveForStaff(
         staffProfileId,
         tenantId,
+        req.query.includeEnded !== "false",
       );
       successHandler(res, {
         data,
@@ -372,7 +448,7 @@ router.patch(
       );
       successHandler(res, {
         data,
-        statusCode: 201,
+        statusCode: 200,
         message: "operation successful",
       });
     } catch (error) {
@@ -466,7 +542,7 @@ router.patch(
       );
       successHandler(res, {
         data,
-        statusCode: 201,
+        statusCode: 200,
         message: "operation successful",
       });
     } catch (error) {

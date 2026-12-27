@@ -1,6 +1,5 @@
-import { Prisma } from "../../../generated/prisma/client";
 import { PaginatedResult } from "../../../shared/pagination";
-import { StaffCredential } from "./staffCredential.entity";
+import { CredentialStatus, StaffCredential } from "./staffCredential.entity";
 
 export interface StaffCredentialRepository {
   save(credential: StaffCredential): Promise<StaffCredential>;
@@ -9,10 +8,11 @@ export interface StaffCredentialRepository {
     staffProfileId: string,
     tenantId: string,
   ): Promise<StaffCredential[]>;
-  findPendingByTenant(
+  findByTenant(
     tenantId: string,
     page: number,
     limit: number,
+    status?: CredentialStatus,
   ): Promise<PaginatedResult<StaffCredential[] | []>>;
   delete(id: string): Promise<void>;
 }

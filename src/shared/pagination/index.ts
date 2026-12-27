@@ -30,7 +30,9 @@ export const paginate = async <T = any>(
   const prisma = db();
   const { where, include, select, page, limit, orderBy } = options;
   const safePage = Number.isFinite(Number(page)) && Number(page) > 0 ? Math.floor(Number(page)) : 1;
-  const safeLimit = Number.isFinite(Number(limit)) && Number(limit) > 0 ? Math.floor(Number(limit)) : 10;
+  const MAX_PAGE_LIMIT = 100;
+  const parsedLimit = Number.isFinite(Number(limit)) && Number(limit) > 0 ? Math.floor(Number(limit)) : 10;
+  const safeLimit = Math.min(parsedLimit, MAX_PAGE_LIMIT);
   const skip = (safePage - 1) * safeLimit;
   const take = safeLimit;
 

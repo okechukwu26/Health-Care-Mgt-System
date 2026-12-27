@@ -373,6 +373,12 @@ export class ProcessWebhookEventUsecase {
       );
     }
     if (!payment) {
+      payment = await this.paymentRepo.findByProviderTransactionRef(
+        PaymentProvider.STRIPE,
+        reference,
+      );
+    }
+    if (!payment) {
       return {
         status: "not_found",
         payment: null,

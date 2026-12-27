@@ -34,6 +34,7 @@ export type DiagnosesMinAggregateOutputType = {
   notes: string | null
   isPrimary: boolean | null
   type: $Enums.DiagnosesType | null
+  sensitivityCategory: $Enums.SensitivityCategory | null
   diagnosedAt: Date | null
   createdAt: Date | null
   deletedAt: Date | null
@@ -49,6 +50,7 @@ export type DiagnosesMaxAggregateOutputType = {
   notes: string | null
   isPrimary: boolean | null
   type: $Enums.DiagnosesType | null
+  sensitivityCategory: $Enums.SensitivityCategory | null
   diagnosedAt: Date | null
   createdAt: Date | null
   deletedAt: Date | null
@@ -64,6 +66,7 @@ export type DiagnosesCountAggregateOutputType = {
   notes: number
   isPrimary: number
   type: number
+  sensitivityCategory: number
   diagnosedAt: number
   createdAt: number
   deletedAt: number
@@ -81,6 +84,7 @@ export type DiagnosesMinAggregateInputType = {
   notes?: true
   isPrimary?: true
   type?: true
+  sensitivityCategory?: true
   diagnosedAt?: true
   createdAt?: true
   deletedAt?: true
@@ -96,6 +100,7 @@ export type DiagnosesMaxAggregateInputType = {
   notes?: true
   isPrimary?: true
   type?: true
+  sensitivityCategory?: true
   diagnosedAt?: true
   createdAt?: true
   deletedAt?: true
@@ -111,6 +116,7 @@ export type DiagnosesCountAggregateInputType = {
   notes?: true
   isPrimary?: true
   type?: true
+  sensitivityCategory?: true
   diagnosedAt?: true
   createdAt?: true
   deletedAt?: true
@@ -199,6 +205,7 @@ export type DiagnosesGroupByOutputType = {
   notes: string | null
   isPrimary: boolean
   type: $Enums.DiagnosesType
+  sensitivityCategory: $Enums.SensitivityCategory
   diagnosedAt: Date
   createdAt: Date
   deletedAt: Date | null
@@ -235,6 +242,7 @@ export type DiagnosesWhereInput = {
   notes?: Prisma.StringNullableFilter<"Diagnoses"> | string | null
   isPrimary?: Prisma.BoolFilter<"Diagnoses"> | boolean
   type?: Prisma.EnumDiagnosesTypeFilter<"Diagnoses"> | $Enums.DiagnosesType
+  sensitivityCategory?: Prisma.EnumSensitivityCategoryFilter<"Diagnoses"> | $Enums.SensitivityCategory
   diagnosedAt?: Prisma.DateTimeFilter<"Diagnoses"> | Date | string
   createdAt?: Prisma.DateTimeFilter<"Diagnoses"> | Date | string
   deletedAt?: Prisma.DateTimeNullableFilter<"Diagnoses"> | Date | string | null
@@ -253,6 +261,7 @@ export type DiagnosesOrderByWithRelationInput = {
   notes?: Prisma.SortOrderInput | Prisma.SortOrder
   isPrimary?: Prisma.SortOrder
   type?: Prisma.SortOrder
+  sensitivityCategory?: Prisma.SortOrder
   diagnosedAt?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   deletedAt?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -275,6 +284,7 @@ export type DiagnosesWhereUniqueInput = Prisma.AtLeast<{
   notes?: Prisma.StringNullableFilter<"Diagnoses"> | string | null
   isPrimary?: Prisma.BoolFilter<"Diagnoses"> | boolean
   type?: Prisma.EnumDiagnosesTypeFilter<"Diagnoses"> | $Enums.DiagnosesType
+  sensitivityCategory?: Prisma.EnumSensitivityCategoryFilter<"Diagnoses"> | $Enums.SensitivityCategory
   diagnosedAt?: Prisma.DateTimeFilter<"Diagnoses"> | Date | string
   createdAt?: Prisma.DateTimeFilter<"Diagnoses"> | Date | string
   deletedAt?: Prisma.DateTimeNullableFilter<"Diagnoses"> | Date | string | null
@@ -293,6 +303,7 @@ export type DiagnosesOrderByWithAggregationInput = {
   notes?: Prisma.SortOrderInput | Prisma.SortOrder
   isPrimary?: Prisma.SortOrder
   type?: Prisma.SortOrder
+  sensitivityCategory?: Prisma.SortOrder
   diagnosedAt?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   deletedAt?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -314,6 +325,7 @@ export type DiagnosesScalarWhereWithAggregatesInput = {
   notes?: Prisma.StringNullableWithAggregatesFilter<"Diagnoses"> | string | null
   isPrimary?: Prisma.BoolWithAggregatesFilter<"Diagnoses"> | boolean
   type?: Prisma.EnumDiagnosesTypeWithAggregatesFilter<"Diagnoses"> | $Enums.DiagnosesType
+  sensitivityCategory?: Prisma.EnumSensitivityCategoryWithAggregatesFilter<"Diagnoses"> | $Enums.SensitivityCategory
   diagnosedAt?: Prisma.DateTimeWithAggregatesFilter<"Diagnoses"> | Date | string
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"Diagnoses"> | Date | string
   deletedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"Diagnoses"> | Date | string | null
@@ -326,6 +338,7 @@ export type DiagnosesCreateInput = {
   notes?: string | null
   isPrimary?: boolean
   type?: $Enums.DiagnosesType
+  sensitivityCategory?: $Enums.SensitivityCategory
   diagnosedAt?: Date | string
   createdAt?: Date | string
   deletedAt?: Date | string | null
@@ -344,6 +357,7 @@ export type DiagnosesUncheckedCreateInput = {
   notes?: string | null
   isPrimary?: boolean
   type?: $Enums.DiagnosesType
+  sensitivityCategory?: $Enums.SensitivityCategory
   diagnosedAt?: Date | string
   createdAt?: Date | string
   deletedAt?: Date | string | null
@@ -356,6 +370,7 @@ export type DiagnosesUpdateInput = {
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isPrimary?: Prisma.BoolFieldUpdateOperationsInput | boolean
   type?: Prisma.EnumDiagnosesTypeFieldUpdateOperationsInput | $Enums.DiagnosesType
+  sensitivityCategory?: Prisma.EnumSensitivityCategoryFieldUpdateOperationsInput | $Enums.SensitivityCategory
   diagnosedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -374,6 +389,7 @@ export type DiagnosesUncheckedUpdateInput = {
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isPrimary?: Prisma.BoolFieldUpdateOperationsInput | boolean
   type?: Prisma.EnumDiagnosesTypeFieldUpdateOperationsInput | $Enums.DiagnosesType
+  sensitivityCategory?: Prisma.EnumSensitivityCategoryFieldUpdateOperationsInput | $Enums.SensitivityCategory
   diagnosedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -389,6 +405,7 @@ export type DiagnosesCreateManyInput = {
   notes?: string | null
   isPrimary?: boolean
   type?: $Enums.DiagnosesType
+  sensitivityCategory?: $Enums.SensitivityCategory
   diagnosedAt?: Date | string
   createdAt?: Date | string
   deletedAt?: Date | string | null
@@ -401,6 +418,7 @@ export type DiagnosesUpdateManyMutationInput = {
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isPrimary?: Prisma.BoolFieldUpdateOperationsInput | boolean
   type?: Prisma.EnumDiagnosesTypeFieldUpdateOperationsInput | $Enums.DiagnosesType
+  sensitivityCategory?: Prisma.EnumSensitivityCategoryFieldUpdateOperationsInput | $Enums.SensitivityCategory
   diagnosedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -416,6 +434,7 @@ export type DiagnosesUncheckedUpdateManyInput = {
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isPrimary?: Prisma.BoolFieldUpdateOperationsInput | boolean
   type?: Prisma.EnumDiagnosesTypeFieldUpdateOperationsInput | $Enums.DiagnosesType
+  sensitivityCategory?: Prisma.EnumSensitivityCategoryFieldUpdateOperationsInput | $Enums.SensitivityCategory
   diagnosedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -437,6 +456,7 @@ export type DiagnosesCountOrderByAggregateInput = {
   notes?: Prisma.SortOrder
   isPrimary?: Prisma.SortOrder
   type?: Prisma.SortOrder
+  sensitivityCategory?: Prisma.SortOrder
   diagnosedAt?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   deletedAt?: Prisma.SortOrder
@@ -452,6 +472,7 @@ export type DiagnosesMaxOrderByAggregateInput = {
   notes?: Prisma.SortOrder
   isPrimary?: Prisma.SortOrder
   type?: Prisma.SortOrder
+  sensitivityCategory?: Prisma.SortOrder
   diagnosedAt?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   deletedAt?: Prisma.SortOrder
@@ -467,6 +488,7 @@ export type DiagnosesMinOrderByAggregateInput = {
   notes?: Prisma.SortOrder
   isPrimary?: Prisma.SortOrder
   type?: Prisma.SortOrder
+  sensitivityCategory?: Prisma.SortOrder
   diagnosedAt?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   deletedAt?: Prisma.SortOrder
@@ -484,6 +506,10 @@ export type DiagnosesOrderByRelationAggregateInput = {
 
 export type EnumDiagnosesTypeFieldUpdateOperationsInput = {
   set?: $Enums.DiagnosesType
+}
+
+export type EnumSensitivityCategoryFieldUpdateOperationsInput = {
+  set?: $Enums.SensitivityCategory
 }
 
 export type DiagnosesCreateNestedManyWithoutEncounterInput = {
@@ -619,6 +645,7 @@ export type DiagnosesCreateWithoutEncounterInput = {
   notes?: string | null
   isPrimary?: boolean
   type?: $Enums.DiagnosesType
+  sensitivityCategory?: $Enums.SensitivityCategory
   diagnosedAt?: Date | string
   createdAt?: Date | string
   deletedAt?: Date | string | null
@@ -635,6 +662,7 @@ export type DiagnosesUncheckedCreateWithoutEncounterInput = {
   notes?: string | null
   isPrimary?: boolean
   type?: $Enums.DiagnosesType
+  sensitivityCategory?: $Enums.SensitivityCategory
   diagnosedAt?: Date | string
   createdAt?: Date | string
   deletedAt?: Date | string | null
@@ -679,6 +707,7 @@ export type DiagnosesScalarWhereInput = {
   notes?: Prisma.StringNullableFilter<"Diagnoses"> | string | null
   isPrimary?: Prisma.BoolFilter<"Diagnoses"> | boolean
   type?: Prisma.EnumDiagnosesTypeFilter<"Diagnoses"> | $Enums.DiagnosesType
+  sensitivityCategory?: Prisma.EnumSensitivityCategoryFilter<"Diagnoses"> | $Enums.SensitivityCategory
   diagnosedAt?: Prisma.DateTimeFilter<"Diagnoses"> | Date | string
   createdAt?: Prisma.DateTimeFilter<"Diagnoses"> | Date | string
   deletedAt?: Prisma.DateTimeNullableFilter<"Diagnoses"> | Date | string | null
@@ -691,6 +720,7 @@ export type DiagnosesCreateWithoutPatientInput = {
   notes?: string | null
   isPrimary?: boolean
   type?: $Enums.DiagnosesType
+  sensitivityCategory?: $Enums.SensitivityCategory
   diagnosedAt?: Date | string
   createdAt?: Date | string
   deletedAt?: Date | string | null
@@ -707,6 +737,7 @@ export type DiagnosesUncheckedCreateWithoutPatientInput = {
   notes?: string | null
   isPrimary?: boolean
   type?: $Enums.DiagnosesType
+  sensitivityCategory?: $Enums.SensitivityCategory
   diagnosedAt?: Date | string
   createdAt?: Date | string
   deletedAt?: Date | string | null
@@ -745,6 +776,7 @@ export type DiagnosesCreateWithoutTenantInput = {
   notes?: string | null
   isPrimary?: boolean
   type?: $Enums.DiagnosesType
+  sensitivityCategory?: $Enums.SensitivityCategory
   diagnosedAt?: Date | string
   createdAt?: Date | string
   deletedAt?: Date | string | null
@@ -761,6 +793,7 @@ export type DiagnosesUncheckedCreateWithoutTenantInput = {
   notes?: string | null
   isPrimary?: boolean
   type?: $Enums.DiagnosesType
+  sensitivityCategory?: $Enums.SensitivityCategory
   diagnosedAt?: Date | string
   createdAt?: Date | string
   deletedAt?: Date | string | null
@@ -801,6 +834,7 @@ export type DiagnosesCreateManyEncounterInput = {
   notes?: string | null
   isPrimary?: boolean
   type?: $Enums.DiagnosesType
+  sensitivityCategory?: $Enums.SensitivityCategory
   diagnosedAt?: Date | string
   createdAt?: Date | string
   deletedAt?: Date | string | null
@@ -813,6 +847,7 @@ export type DiagnosesUpdateWithoutEncounterInput = {
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isPrimary?: Prisma.BoolFieldUpdateOperationsInput | boolean
   type?: Prisma.EnumDiagnosesTypeFieldUpdateOperationsInput | $Enums.DiagnosesType
+  sensitivityCategory?: Prisma.EnumSensitivityCategoryFieldUpdateOperationsInput | $Enums.SensitivityCategory
   diagnosedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -829,6 +864,7 @@ export type DiagnosesUncheckedUpdateWithoutEncounterInput = {
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isPrimary?: Prisma.BoolFieldUpdateOperationsInput | boolean
   type?: Prisma.EnumDiagnosesTypeFieldUpdateOperationsInput | $Enums.DiagnosesType
+  sensitivityCategory?: Prisma.EnumSensitivityCategoryFieldUpdateOperationsInput | $Enums.SensitivityCategory
   diagnosedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -843,6 +879,7 @@ export type DiagnosesUncheckedUpdateManyWithoutEncounterInput = {
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isPrimary?: Prisma.BoolFieldUpdateOperationsInput | boolean
   type?: Prisma.EnumDiagnosesTypeFieldUpdateOperationsInput | $Enums.DiagnosesType
+  sensitivityCategory?: Prisma.EnumSensitivityCategoryFieldUpdateOperationsInput | $Enums.SensitivityCategory
   diagnosedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -857,6 +894,7 @@ export type DiagnosesCreateManyPatientInput = {
   notes?: string | null
   isPrimary?: boolean
   type?: $Enums.DiagnosesType
+  sensitivityCategory?: $Enums.SensitivityCategory
   diagnosedAt?: Date | string
   createdAt?: Date | string
   deletedAt?: Date | string | null
@@ -869,6 +907,7 @@ export type DiagnosesUpdateWithoutPatientInput = {
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isPrimary?: Prisma.BoolFieldUpdateOperationsInput | boolean
   type?: Prisma.EnumDiagnosesTypeFieldUpdateOperationsInput | $Enums.DiagnosesType
+  sensitivityCategory?: Prisma.EnumSensitivityCategoryFieldUpdateOperationsInput | $Enums.SensitivityCategory
   diagnosedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -885,6 +924,7 @@ export type DiagnosesUncheckedUpdateWithoutPatientInput = {
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isPrimary?: Prisma.BoolFieldUpdateOperationsInput | boolean
   type?: Prisma.EnumDiagnosesTypeFieldUpdateOperationsInput | $Enums.DiagnosesType
+  sensitivityCategory?: Prisma.EnumSensitivityCategoryFieldUpdateOperationsInput | $Enums.SensitivityCategory
   diagnosedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -899,6 +939,7 @@ export type DiagnosesUncheckedUpdateManyWithoutPatientInput = {
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isPrimary?: Prisma.BoolFieldUpdateOperationsInput | boolean
   type?: Prisma.EnumDiagnosesTypeFieldUpdateOperationsInput | $Enums.DiagnosesType
+  sensitivityCategory?: Prisma.EnumSensitivityCategoryFieldUpdateOperationsInput | $Enums.SensitivityCategory
   diagnosedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -913,6 +954,7 @@ export type DiagnosesCreateManyTenantInput = {
   notes?: string | null
   isPrimary?: boolean
   type?: $Enums.DiagnosesType
+  sensitivityCategory?: $Enums.SensitivityCategory
   diagnosedAt?: Date | string
   createdAt?: Date | string
   deletedAt?: Date | string | null
@@ -925,6 +967,7 @@ export type DiagnosesUpdateWithoutTenantInput = {
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isPrimary?: Prisma.BoolFieldUpdateOperationsInput | boolean
   type?: Prisma.EnumDiagnosesTypeFieldUpdateOperationsInput | $Enums.DiagnosesType
+  sensitivityCategory?: Prisma.EnumSensitivityCategoryFieldUpdateOperationsInput | $Enums.SensitivityCategory
   diagnosedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -941,6 +984,7 @@ export type DiagnosesUncheckedUpdateWithoutTenantInput = {
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isPrimary?: Prisma.BoolFieldUpdateOperationsInput | boolean
   type?: Prisma.EnumDiagnosesTypeFieldUpdateOperationsInput | $Enums.DiagnosesType
+  sensitivityCategory?: Prisma.EnumSensitivityCategoryFieldUpdateOperationsInput | $Enums.SensitivityCategory
   diagnosedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -955,6 +999,7 @@ export type DiagnosesUncheckedUpdateManyWithoutTenantInput = {
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isPrimary?: Prisma.BoolFieldUpdateOperationsInput | boolean
   type?: Prisma.EnumDiagnosesTypeFieldUpdateOperationsInput | $Enums.DiagnosesType
+  sensitivityCategory?: Prisma.EnumSensitivityCategoryFieldUpdateOperationsInput | $Enums.SensitivityCategory
   diagnosedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -972,6 +1017,7 @@ export type DiagnosesSelect<ExtArgs extends runtime.Types.Extensions.InternalArg
   notes?: boolean
   isPrimary?: boolean
   type?: boolean
+  sensitivityCategory?: boolean
   diagnosedAt?: boolean
   createdAt?: boolean
   deletedAt?: boolean
@@ -992,12 +1038,13 @@ export type DiagnosesSelectScalar = {
   notes?: boolean
   isPrimary?: boolean
   type?: boolean
+  sensitivityCategory?: boolean
   diagnosedAt?: boolean
   createdAt?: boolean
   deletedAt?: boolean
 }
 
-export type DiagnosesOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "tenantId" | "encounterId" | "patientId" | "code" | "name" | "notes" | "isPrimary" | "type" | "diagnosedAt" | "createdAt" | "deletedAt", ExtArgs["result"]["diagnoses"]>
+export type DiagnosesOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "tenantId" | "encounterId" | "patientId" | "code" | "name" | "notes" | "isPrimary" | "type" | "sensitivityCategory" | "diagnosedAt" | "createdAt" | "deletedAt", ExtArgs["result"]["diagnoses"]>
 export type DiagnosesInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   tenant?: boolean | Prisma.TenantDefaultArgs<ExtArgs>
   encounter?: boolean | Prisma.EncounterDefaultArgs<ExtArgs>
@@ -1021,6 +1068,7 @@ export type $DiagnosesPayload<ExtArgs extends runtime.Types.Extensions.InternalA
     notes: string | null
     isPrimary: boolean
     type: $Enums.DiagnosesType
+    sensitivityCategory: $Enums.SensitivityCategory
     diagnosedAt: Date
     createdAt: Date
     deletedAt: Date | null
@@ -1405,6 +1453,7 @@ export interface DiagnosesFieldRefs {
   readonly notes: Prisma.FieldRef<"Diagnoses", 'String'>
   readonly isPrimary: Prisma.FieldRef<"Diagnoses", 'Boolean'>
   readonly type: Prisma.FieldRef<"Diagnoses", 'DiagnosesType'>
+  readonly sensitivityCategory: Prisma.FieldRef<"Diagnoses", 'SensitivityCategory'>
   readonly diagnosedAt: Prisma.FieldRef<"Diagnoses", 'DateTime'>
   readonly createdAt: Prisma.FieldRef<"Diagnoses", 'DateTime'>
   readonly deletedAt: Prisma.FieldRef<"Diagnoses", 'DateTime'>

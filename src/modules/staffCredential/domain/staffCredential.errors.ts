@@ -6,13 +6,15 @@ export class CredentialAlreadyReviewedError extends BaseError {
   }
 }
 
-export class CannotDeleteReviewedCredentialError extends BaseError {
+export class CannotDeleteApprovedCredentialError extends BaseError {
   constructor() {
-    super(
-      "Cannot delete a credential that has already been approved or rejected",
-      "Bad Request",
-      400,
-    );
+    super("Cannot delete a credential that has already been approved", "Bad Request", 400);
+  }
+}
+
+export class CannotSelfApproveCredentialError extends BaseError {
+  constructor() {
+    super("You cannot approve or reject your own credential", "Forbidden", 403);
   }
 }
 

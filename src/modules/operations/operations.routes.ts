@@ -1,9 +1,36 @@
 import { Router, Request, Response, NextFunction } from "express";
+import { z } from "zod";
 import { AuthContext } from "../../types/express";
+import { authenticate } from "../../shared/middleware/auth.middleware";
 import { successHandler } from "../../shared/middleware/successHandler";
 import { validatePermission } from "../../shared/middleware/permission";
+import { tenantScope } from "../../shared/middleware/tenantScope.middleware";
+import { validate } from "../../shared/middleware/validate";
 import { PermissionCode } from "../role/permission.enum";
 import { operationsUseCases } from "./index";
+import { PayrollService } from "./payroll.service";
+
+const payrollService = new PayrollService();
+
+const setCompensationSchema = z.object({
+  basicSalary: z.coerce.number().min(0),
+  allowances: z.coerce.number().min(0).default(0),
+  deductionRatePercent: z.coerce.number().min(0).max(100).default(12),
+});
+
+const setEligibilitySchema = z.object({
+  isPayrollEligible: z.boolean(),
+  excludedReason: z.string().trim().max(255).nullable().optional(),
+});
+
+const runPayrollSchema = z.object({
+  cycleMonth: z.string().trim().min(3).max(20),
+  cycleYear: z.string().trim().regex(/^\d{4}$/, "Year must be 4 digits"),
+});
+
+const staffProfileIdParamSchema = z.object({
+  staffProfileId: z.string().uuid(),
+});
 
 const OperationsRouter = Router();
 
@@ -406,29 +433,113 @@ InsuranceRouter.patch("/claims/:id/status", async (req: Request, res: Response, 
 
 // ================= PAYROLL =================
 const PayrollRouter = Router();
+PayrollRouter.use(authenticate, tenantScope);
 
-PayrollRouter.get("/summary", async (req: Request, res: Response, next: NextFunction) => {
-  try {
-    const { tenantId } = (req.auth as AuthContext) || { tenantId: "default" };
-    const cycleMonth = req.query.cycleMonth ? String(req.query.cycleMonth) : undefined;
-    const cycleYear = req.query.cycleYear ? String(req.query.cycleYear) : undefined;
-    const summary = await operationsUseCases.getPayrollSummary(tenantId, cycleMonth, cycleYear);
-    successHandler(res, { data: summary, message: "Payroll summary retrieved", statusCode: 200 });
-  } catch (error) {
-    next(error);
-  }
-});
+PayrollRouter.get(
+  "/summary",
+  validatePermission(PermissionCode.PayrollRead),
+  async (req: Request, res: Response, next: NextFunction) => {
+    try {
+      const { tenantId } = req.auth as AuthContext;
+      const cycleMonth = req.query.cycleMonth
+        ? String(req.query.cycleMonth)
+        : undefined;
+      const cycleYear = req.query.cycleYear
+        ? String(req.query.cycleYear)
+        : undefined;
+      const summary = await payrollService.getSummary(
+        tenantId,
+        cycleMonth,
+        cycleYear,
+      );
+      successHandler(res, {
+        data: summary,
+        message: "Payroll summary retrieved",
+        statusCode: 200,
+      });
+    } catch (error) {
+      next(error);
+    }
+  },
+);
 
-PayrollRouter.post("/run", async (req: Request, res: Response, next: NextFunction) => {
-  try {
-    const { tenantId } = (req.auth as AuthContext) || { tenantId: "default" };
-    const { cycleMonth, cycleYear } = req.body;
-    const summary = await operationsUseCases.runPayroll(tenantId, String(cycleMonth), String(cycleYear));
-    successHandler(res, { data: summary, message: "Payroll processed successfully", statusCode: 200 });
-  } catch (error) {
-    next(error);
-  }
-});
+PayrollRouter.put(
+  "/compensation/:staffProfileId",
+  validatePermission(PermissionCode.PayrollManage),
+  validate({ params: staffProfileIdParamSchema, body: setCompensationSchema }),
+  async (req: Request, res: Response, next: NextFunction) => {
+    try {
+      const { tenantId, userId } = req.auth as AuthContext;
+      const data = await payrollService.setStaffCompensation({
+        tenantId,
+        staffProfileId: String(req.params.staffProfileId),
+        adminUserId: userId,
+        basicSalary: req.body.basicSalary,
+        allowances: req.body.allowances,
+        deductionRatePercent: req.body.deductionRatePercent,
+      });
+      successHandler(res, {
+        data,
+        message: "Staff compensation updated",
+        statusCode: 200,
+      });
+    } catch (error) {
+      next(error);
+    }
+  },
+);
+
+PayrollRouter.patch(
+  "/compensation/:staffProfileId/eligibility",
+  validatePermission(PermissionCode.PayrollManage),
+  validate({ params: staffProfileIdParamSchema, body: setEligibilitySchema }),
+  async (req: Request, res: Response, next: NextFunction) => {
+    try {
+      const { tenantId, userId } = req.auth as AuthContext;
+      const data = await payrollService.setPayrollEligibility({
+        tenantId,
+        staffProfileId: String(req.params.staffProfileId),
+        adminUserId: userId,
+        isPayrollEligible: req.body.isPayrollEligible,
+        excludedReason: req.body.excludedReason,
+      });
+      successHandler(res, {
+        data,
+        message: req.body.isPayrollEligible
+          ? "Staff restored to payroll"
+          : "Staff removed from payroll",
+        statusCode: 200,
+      });
+    } catch (error) {
+      next(error);
+    }
+  },
+);
+
+PayrollRouter.post(
+  "/run",
+  validatePermission(PermissionCode.PayrollProcess),
+  validate({ body: runPayrollSchema }),
+  async (req: Request, res: Response, next: NextFunction) => {
+    try {
+      const { tenantId, userId } = req.auth as AuthContext;
+      const { cycleMonth, cycleYear } = req.body;
+      const summary = await payrollService.runPayroll({
+        tenantId,
+        adminUserId: userId,
+        cycleMonth: String(cycleMonth),
+        cycleYear: String(cycleYear),
+      });
+      successHandler(res, {
+        data: summary,
+        message: "Payroll processed successfully",
+        statusCode: 200,
+      });
+    } catch (error) {
+      next(error);
+    }
+  },
+);
 
 // ================= STAFF PROFILES =================
 const StaffRouter = Router();

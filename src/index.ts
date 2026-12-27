@@ -11,6 +11,7 @@ import { autoClockOutWorker } from "./helper/autoClockOutWorker";
 import { verifyMailerConnection } from "./shared/kernel/mailer";
 import { startRotaEmailWorker } from "./helper/rota-email.worker";
 import { rotaEmailQueue } from "./helper/rota-email.queue";
+import { runSeed } from "./seed";
 
 const port = process.env.PORT || 8081;
 
@@ -37,7 +38,21 @@ const startApplication = async () => {
     scheduleAutoClockOutSweep(),
   ]);
 
-  server.listen(port, () => console.log(`Server running on port ${port}`));
+  server.listen(port, () => {
+    console.log(`Server running on port ${port}`);
+
+    // Run idempotent seed asynchronously in the background so startup is never blocked
+    if (process.env.AUTO_SEED_ON_START !== "false") {
+      setImmediate(() => {
+        void runSeed().catch((err) => {
+          console.error(
+            "[seed] Background seed failed (server remains running):",
+            err instanceof Error ? err.message : err,
+          );
+        });
+      });
+    }
+  });
 
   let shuttingDown = false;
   const shutdown = async () => {

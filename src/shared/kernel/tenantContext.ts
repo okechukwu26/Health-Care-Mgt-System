@@ -4,6 +4,11 @@ interface RequestContext {
   tenantId: string;
   userId?: string;
   membershipId?: string;
+  locationId?: string | null;
+  requestId?: string;
+  ipAddress?: string;
+  userAgent?: string;
+  bypassTenantScope?: boolean;
 }
 
 const storage = new AsyncLocalStorage<RequestContext>();
@@ -13,6 +18,18 @@ export function runWithTenantContext<T>(
   fn: () => Promise<T> | T,
 ): Promise<T> | T {
   return storage.run(context, fn);
+}
+
+export function runWithoutTenantScope<T>(
+  fn: () => Promise<T> | T,
+): Promise<T> | T {
+  const current = storage.getStore();
+  if (!current) return fn();
+  return storage.run({ ...current, bypassTenantScope: true }, fn);
+}
+
+export function getRequestContext(): RequestContext | undefined {
+  return storage.getStore();
 }
 
 export function currentTenantId(): string {
@@ -26,9 +43,16 @@ export function currentTenantId(): string {
   return store.tenantId;
 }
 
+export function currentTenantIdOrUndefined(): string | undefined {
+  const store = storage.getStore();
+  if (!store || store.bypassTenantScope) return undefined;
+  return store.tenantId;
+}
+
 export function currentUserId(): string | undefined {
   return storage.getStore()?.userId;
 }
+
 export function currenMembershipId(): string | undefined {
   return storage.getStore()?.membershipId;
 }

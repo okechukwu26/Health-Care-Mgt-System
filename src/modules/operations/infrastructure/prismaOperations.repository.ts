@@ -1203,13 +1203,20 @@ export class PrismaOperationsRepository implements IOperationsRepository {
           ...(filter?.action ? { action: filter.action as any } : {}),
           ...(filter?.entityType ? { entityType: filter.entityType } : {}),
         },
+        include: {
+          actorUser: {
+            select: { id: true, firstName: true, lastName: true, email: true },
+          },
+        },
         orderBy: { createdAt: "desc" },
         take: filter?.limit || 50,
       });
 
       const mapped: AuditLogItemProps[] = logs.map((l) => ({
         id: l.id,
-        actor: l.actorUserId || "System Operator",
+        actor: l.actorUser
+          ? `${l.actorUser.firstName} ${l.actorUser.lastName}`.trim()
+          : "Tenant Admin",
         action: l.action,
         entityType: l.entityType,
         entityId: l.entityId || "N/A",
