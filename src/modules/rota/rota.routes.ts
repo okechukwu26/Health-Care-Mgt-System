@@ -8,6 +8,7 @@ import { ShiftType } from "./domain/rota.entity";
 import { RotaEmailService } from "./application/rotaEmail.service";
 import { shiftRepository } from "../shift";
 import { RotaNotificationService } from "./application/rotaNotification.service";
+import { BadRequestError } from "../../errors";
 
 const RotaRouter = Router();
 const rotaRepository = new PrismaRotaRepository();
@@ -44,7 +45,7 @@ RotaRouter.post(
       const { locationId, departmentId } = req.body;
 
       if (!locationId || !departmentId) {
-        throw new Error(
+        throw new BadRequestError(
           "Location and Department are required to seed standard shift templates.",
         );
       }

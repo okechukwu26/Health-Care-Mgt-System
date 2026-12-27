@@ -18,6 +18,7 @@ import {
 } from "../domain/rota.repository";
 import { ShiftRepository } from "../../shift/domain/shift.repository";
 import { ShiftProps } from "../../shift/domain/shift.entity";
+import { BadRequestError, NotFoundError } from "../../../errors";
 
 // Move these next to your notifications service if it already exports equivalents.
 export interface NotificationRecipient {
@@ -101,7 +102,7 @@ export class RotaUseCases {
   ): Promise<ShiftTemplateProps> {
     const template = await this.rotaRepo.findShiftTemplateById(tenantId, id);
     if (!template) {
-      throw new Error(`Shift template ${id} not found`);
+      throw new NotFoundError(`Shift template ${id} not found`);
     }
     return template;
   }
@@ -171,7 +172,7 @@ export class RotaUseCases {
     }
 
     if (staffList.length === 0) {
-      throw new Error(
+      throw new BadRequestError(
         "No active clinical staff found matching the selected criteria to generate rota.",
       );
     }
@@ -191,7 +192,9 @@ export class RotaUseCases {
     const endDate = new Date(input.endDate);
 
     if (endDate < startDate) {
-      throw new Error("End date must be greater than or equal to start date.");
+      throw new BadRequestError(
+        "End date must be greater than or equal to start date.",
+      );
     }
 
     const createdShifts: ShiftProps[] = [];

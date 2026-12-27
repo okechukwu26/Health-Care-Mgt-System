@@ -12,6 +12,7 @@ import {
   UpdateShiftTemplateInput,
 } from "../domain/rota.repository";
 import { resolveStaffClinicalInfo } from "../../shift/domain/clinicalRole.helper";
+import { BadRequestError } from "../../../errors";
 
 export class PrismaRotaRepository implements RotaRepository {
   private readonly templateInclude = {
@@ -132,7 +133,7 @@ export class PrismaRotaRepository implements RotaRepository {
     departmentId: string,
   ): Promise<ShiftTemplateProps[]> {
     if (!locationId || !departmentId) {
-      throw new Error(
+      throw new BadRequestError(
         "Location and Department are required to seed standard shift templates.",
       );
     }
@@ -147,7 +148,7 @@ export class PrismaRotaRepository implements RotaRepository {
     });
 
     if (existing.length > 0) {
-      throw new Error(
+      throw new BadRequestError(
         "Standard shift templates have already been seeded for this Location and Department.",
       );
     }
