@@ -105,10 +105,10 @@ const createPermissions = async () => {
 export async function runSeed(): Promise<void> {
   const startedAt = Date.now();
   console.log("[seed] Starting database seed...");
-  await seedPlans();
-  await createPermissions();
-  await RegionSeeder();
-  await seedFeatureFlags();
+  // await seedPlans();
+  // await createPermissions();
+  // await RegionSeeder();
+  // await seedFeatureFlags();
   await seedPlatformAdmin();
   console.log(`[seed] Completed successfully in ${Date.now() - startedAt}ms`);
 }
