@@ -119,6 +119,13 @@ export class SendInviteUseCase {
     const rawToken = generateInviteToken();
     const tokenHash = hashToken(rawToken);
     await runInTransaction(async () => {
+      // Re-check inside the transaction to prevent concurrent double-submit duplicates
+      const pendingInsideTx = await this.invites.findPendingByEmailAndTenant(
+        input.email,
+        input.tenantId,
+      );
+      if (pendingInsideTx) throw new DuplicatePendingInviteError(input.email);
+
       const invite = MembershipInvite.create({
         tenantId: input.tenantId,
         email: input.email,

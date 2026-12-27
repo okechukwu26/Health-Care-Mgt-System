@@ -168,13 +168,14 @@ export class ProcessWebhookEventUsecase {
     if (!tenant) throw new BadRequestError("tenant not found");
 
     const subProps = subscription.toProps();
-    const beforeProps = subscription.toProps();
+    const beforeProps = { ...subProps };
     const targetPlanId = subProps.pendingPlanId ?? subProps.planId;
     const targetPlanPriceId =
       subProps.pendingPlanPriceId ?? subProps.planPriceId;
 
     const isDifferentSubscription =
-      subProps.pendingChangeType === PendingChangeType.UPGRADE;
+      subProps.pendingChangeType === PendingChangeType.UPGRADE ||
+      subProps.pendingChangeType === PendingChangeType.DOWNGRADE;
 
     const currentPlanPrice = await db().planPrice.findUniqueOrThrow({
       where: { id: subProps.planPriceId },

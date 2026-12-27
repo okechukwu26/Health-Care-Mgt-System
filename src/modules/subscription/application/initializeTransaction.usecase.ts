@@ -149,7 +149,15 @@ export class InitializeTransactionUsecase {
         const currentPlanPrice = await db().planPrice.findUniqueOrThrow({
           where: { id: props.planPriceId },
         });
-        const isUpgrade = planPrice.amount > currentPlanPrice.amount;
+        const newMonthlyRate =
+          planPrice.interval === "YEAR"
+            ? planPrice.amount / 12
+            : planPrice.amount;
+        const currentMonthlyRate =
+          currentPlanPrice.interval === "YEAR"
+            ? currentPlanPrice.amount / 12
+            : currentPlanPrice.amount;
+        const isUpgrade = newMonthlyRate >= currentMonthlyRate;
 
         if (isUpgrade) {
           subscription.stageUpgrade({

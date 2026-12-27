@@ -177,7 +177,7 @@ export class TenantSubscription {
     this.props.pendingChangeType = "DOWNGRADE";
     this.props.pendingPlanId = input.planId;
     this.props.pendingPlanPriceId = input.planPriceId;
-    this.props.pendingEffectiveAt = this.props.currentPeriodEnd;
+    this.props.pendingEffectiveAt = null;
     this.props.updatedAt = new Date();
   }
 
@@ -197,7 +197,11 @@ export class TenantSubscription {
   confirmPendingChange(newPeriodEnd: Date): void {
     const changeType = this.props.pendingChangeType; // capture before any mutation
 
-    if (changeType === "UPGRADE" || changeType === "RENEWAL") {
+    if (
+      changeType === "UPGRADE" ||
+      changeType === "DOWNGRADE" ||
+      changeType === "RENEWAL"
+    ) {
       if (this.props.pendingPlanId)
         this.props.planId = this.props.pendingPlanId;
       if (this.props.pendingPlanPriceId)
@@ -205,26 +209,9 @@ export class TenantSubscription {
       this.props.currentPeriodStart = new Date();
       this.props.currentPeriodEnd = newPeriodEnd;
     }
-    // DOWNGRADE: plan swap deliberately NOT applied here — stays pending
-    // until pendingEffectiveAt via a separate scheduled job.
 
     this.props.status = "ACTIVE";
     this.clearDunningState(); // successful charge — wipe failure/grace/attempt state
-    this.props.pendingChangeType = "NONE";
-
-    if (changeType !== "DOWNGRADE") {
-      this.props.pendingPlanId = null;
-      this.props.pendingPlanPriceId = null;
-    }
-    this.props.updatedAt = new Date();
-  }
-
-  applyDeferredDowngrade(): void {
-    if (this.props.pendingChangeType !== "DOWNGRADE") return;
-    if (!this.props.pendingPlanId || !this.props.pendingPlanPriceId) return;
-
-    this.props.planId = this.props.pendingPlanId;
-    this.props.planPriceId = this.props.pendingPlanPriceId;
     this.props.pendingChangeType = "NONE";
     this.props.pendingPlanId = null;
     this.props.pendingPlanPriceId = null;
