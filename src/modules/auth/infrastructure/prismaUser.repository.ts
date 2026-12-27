@@ -1,4 +1,4 @@
-import { Prisma } from "@prisma/client";
+import { Prisma } from "../../../generated/prisma/client";
 import { db } from "../../../shared/kernel/prisma";
 import { User, UserProps } from "../domain/user.entity";
 import { UserRepository } from "../domain/user.repository";

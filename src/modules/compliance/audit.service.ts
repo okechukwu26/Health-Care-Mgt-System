@@ -205,7 +205,7 @@ export class AuditService {
 
   async verifyHashChain(tenantId: string, limit = 500) {
     const rows = await db().auditLog.findMany({
-      where: { tenantId, entryHash: { not: null } },
+      where: { tenantId },
       orderBy: [{ createdAt: "asc" }, { id: "asc" }],
       take: limit,
     });
