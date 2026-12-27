@@ -123,7 +123,78 @@ async function resolveTransporter(): Promise<Transporter> {
   throw new Error(`[mailer] all SMTP ports failed — ${summary}`);
 }
 
+const BREVO_API_URL = "https://api.brevo.com/v3/smtp/email";
+const BREVO_ACCOUNT_URL = "https://api.brevo.com/v3/account";
+
+function parseSender(raw: string): { email: string; name?: string } {
+  const match = raw.trim().match(/^"?([^"<]+?)"?\s*<([^>]+)>$/);
+  if (match && match[2]) {
+    return {
+      name: match[1]?.trim() || "VitalCore",
+      email: match[2].trim(),
+    };
+  }
+  return { email: raw.trim() };
+}
+
+async function sendViaBrevo(input: {
+  apiKey: string;
+  from: string;
+  to: string;
+  subject: string;
+  html: string;
+  text: string;
+}): Promise<SendMailResult> {
+  const sender = parseSender(input.from);
+  const res = await fetch(BREVO_API_URL, {
+    method: "POST",
+    headers: {
+      "api-key": input.apiKey,
+      "Content-Type": "application/json",
+      Accept: "application/json",
+    },
+    body: JSON.stringify({
+      sender,
+      to: [{ email: input.to }],
+      subject: input.subject,
+      htmlContent: input.html,
+      textContent: input.text,
+    }),
+  });
+
+  if (!res.ok) {
+    const errText = await res.text().catch(() => "");
+    return {
+      error: new Error(
+        `[mailer] Brevo API error ${res.status}: ${errText || res.statusText}`,
+      ),
+    };
+  }
+
+  const data = (await res.json().catch(() => ({}))) as { messageId?: string };
+  console.log(
+    `[mailer] sent via Brevo "${input.subject}" to ${input.to} (messageId: ${data.messageId ?? "n/a"})`,
+  );
+  return { error: null, ...(data.messageId ? { messageId: data.messageId } : {}) };
+}
+
 export async function verifyMailerConnection(): Promise<void> {
+  const brevoApiKey = process.env.BREVO_API_KEY?.trim();
+  if (brevoApiKey) {
+    const res = await fetch(BREVO_ACCOUNT_URL, {
+      method: "GET",
+      headers: {
+        "api-key": brevoApiKey,
+        Accept: "application/json",
+      },
+    });
+    if (!res.ok) {
+      throw new Error(`[mailer] Brevo API verification failed (${res.status})`);
+    }
+    console.log("[mailer] Brevo HTTP API connection verified");
+    return;
+  }
+
   await resolveTransporter();
   console.log("[mailer] SMTP connection verified");
 }
@@ -142,19 +213,33 @@ export interface SendMailResult {
 
 /**
  * Renders a React Email component to HTML (and a plaintext fallback)
- * and sends it via SMTP. Mirrors the shape of resend.emails.send()'s
- * { error } result so call sites barely need to change.
+ * and sends it via Brevo HTTP API when `BREVO_API_KEY` is configured
+ * (recommended on Render free web services where outbound SMTP is blocked),
+ * falling back to SMTP otherwise.
  */
 export async function sendMail(input: SendMailInput): Promise<SendMailResult> {
   try {
     const html = await render(input.react);
     const text = await render(input.react, { plainText: true });
+    const from = input.from || process.env.EMAIL_FROM || configs.FROM;
+
+    const brevoApiKey = process.env.BREVO_API_KEY?.trim();
+    if (brevoApiKey) {
+      return sendViaBrevo({
+        apiKey: brevoApiKey,
+        from,
+        to: input.to,
+        subject: input.subject,
+        html,
+        text,
+      });
+    }
 
     let active = await resolveTransporter();
 
     try {
       const info = await active.sendMail({
-        from: input.from || configs.FROM,
+        from,
         to: input.to,
         subject: input.subject,
         html,
